@@ -749,12 +749,9 @@ fn a_grinder_makes_dust_for_quests() {
     game.use_from(Spot::Window { window: 0, index }, 0, 16_122, on);
     assert_eq!((game.carried(16_122), game.carried(21_507)), (2, 2));
 
-    // On anything else nothing is lost, and sapphires still enchant.
+    // On anything else nothing is lost.
     let here = game.position();
     game.lay(3271, 1, here);
     game.work_on(16_122, here, 3271);
     assert!(game.has(here, 16_122) && game.has(here, 3271));
-    game.work_on(675, here, 3271);
-    assert!(!game.has(here, 675) && !game.has(here, 3271));
-    assert!(game.has(here, 679));
 }

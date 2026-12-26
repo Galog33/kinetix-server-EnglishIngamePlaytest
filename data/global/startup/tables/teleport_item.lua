@@ -3,7 +3,7 @@
 
 TeleportItemAction = {
 	-- Feyrist shrines entrance
-	-- Path: data\scripts\actions\other\gems.lua
+	-- Path: data/scripts/quests/feyrist.lua
 	[15001] = {
 		itemId = false,
 		itemPos = {

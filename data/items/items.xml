@@ -8337,7 +8337,6 @@
 	</item>
 	<item id="3271" article="a" name="spike sword">
 		<attribute key="primarytype" value="sword weapons"/>
-		<attribute key="description" value="It can be enchanted with an element."/>
 		<attribute key="weaponType" value="sword"/>
 		<attribute key="attack" value="24"/>
 		<attribute key="extradef" value="2"/>
@@ -22056,7 +22055,7 @@
 		<attribute key="description" value="It has been temporarily imbued with fire magic and boosts your shielding skill"/>
 		<attribute key="weaponType" value="shield"/>
 		<attribute key="skillshield" value="3"/>
-		<attribute key="duration" value="1200"/>
+		<attribute key="duration" value="900"/>
 		<attribute key="decayTo" value="8077"/>
 		<attribute key="defense" value="47"/>
 		<attribute key="weight" value="6900"/>
@@ -22070,7 +22069,7 @@
 		<attribute key="primarytype" value="shields"/>
 		<attribute key="description" value="It has been temporarily imbued with ice magic and has a greatly increased shielding value"/>
 		<attribute key="weaponType" value="shield"/>
-		<attribute key="duration" value="1200"/>
+		<attribute key="duration" value="900"/>
 		<attribute key="decayTo" value="8077"/>
 		<attribute key="defense" value="51"/>
 		<attribute key="weight" value="6900"/>
@@ -22085,7 +22084,7 @@
 		<attribute key="description" value="It has been temporarily imbued with energy magic and increases your speed"/>
 		<attribute key="weaponType" value="shield"/>
 		<attribute key="speed" value="10"/>
-		<attribute key="duration" value="1200"/>
+		<attribute key="duration" value="900"/>
 		<attribute key="decayTo" value="8077"/>
 		<attribute key="defense" value="49"/>
 		<attribute key="weight" value="6900"/>
@@ -22103,7 +22102,7 @@
 		<attribute key="managain" value="4"/>
 		<attribute key="healthticks" value="3000"/>
 		<attribute key="healthgain" value="1"/>
-		<attribute key="duration" value="1200"/>
+		<attribute key="duration" value="900"/>
 		<attribute key="decayTo" value="8077"/>
 		<attribute key="defense" value="49"/>
 		<attribute key="weight" value="6900"/>
@@ -24014,7 +24013,7 @@
 	<item id="9034" article="a" name="dracoyle statue">
 		<attribute key="primarytype" value="decoration"/>
 		<attribute key="description" value="This rare treasure is said to protect its owner from misery and curses"/>
-		<attribute key="duration" value="604800"/>
+		<attribute key="duration" value="691200"/>
 		<attribute key="decayTo" value="9035"/>
 		<attribute key="rotateto" value="9039"/>
 		<attribute key="weight" value="1500"/>
@@ -24031,15 +24030,15 @@
 	<item id="9039" article="a" name="dracoyle statue">
 		<attribute key="primarytype" value="decoration"/>
 		<attribute key="description" value="This rare treasure is said to protect its owner from misery and curses"/>
-		<attribute key="duration" value="604800"/>
+		<attribute key="duration" value="691200"/>
 		<attribute key="decayTo" value="9040"/>
-		<attribute key="rotateto" value="9035"/>
+		<attribute key="rotateto" value="9034"/>
 		<attribute key="weight" value="1500"/>
 	</item>
 	<item id="9040" article="a" name="dracoyle statue">
 		<attribute key="primarytype" value="decoration"/>
 		<attribute key="description" value="This rare treasure can be charged with an enchanted emerald"/>
-		<attribute key="rotateto" value="9034"/>
+		<attribute key="rotateto" value="9035"/>
 		<attribute key="weight" value="1500"/>
 	</item>
 	<item id="9041" article="a" name="vampiric crest">

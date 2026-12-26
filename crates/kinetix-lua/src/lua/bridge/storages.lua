@@ -70,7 +70,7 @@ local function number_of(name)
 	if not number then
 		number = Storage.Quest
 		for part in tostring(name):gmatch("[^.]+") do
-			number = type(number) == "table" and number[part] or nil
+			number = type(number) == "table" and (number[part] or number[tonumber(part)]) or nil
 		end
 		if type(number) ~= "number" then
 			error(("there is no quest '%s'"):format(tostring(name)), 4)

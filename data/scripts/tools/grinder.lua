@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- What quests want ground into dust, one at a time, on a wooden grinder.
-local tools = include("tools/common")
+local tools, quests = include("tools/common"), include("tools/quests")
 
 local GRINDER = 21573
 local POFF, GREEN_SMOKE, BLUE_SPARKS = 3, 169, 199
@@ -21,23 +21,26 @@ local dusts = {
 	[27445] = { into = 27447, effect = POFF, what = "silver nuggets", made = "fine silver dust" },
 }
 
-local types = {}
-for type in pairs(dusts) do
-	types[#types + 1] = type
+local function grind(use, grinder)
+	local dust = dusts[use.item:type()]
+	if not dust or not use.item:remove(1) then
+		return false
+	end
+	use.player:hand(dust.into)
+	use.player:message(("You grind %s into %s."):format(dust.what, dust.made))
+	world.effect(grinder:position(), dust.effect)
 end
 
+-- The gem has other uses, which are in gems.lua.
+quests.want("gem", { type = GRINDER, run = grind })
+
 on.use({
-	type = types,
+	type = { 16122, 3114, 27444, 27445 },
 	run = function(use)
-		local grinder, dust = tools.item_of(use), dusts[use.item:type()]
+		local grinder = tools.item_of(use)
 		if not grinder or grinder:type() ~= GRINDER then
-			-- Enchanting with a sapphire is still in the older scripts.
-			return use.older()
-		elseif not use.item:remove(1) then
 			return false
 		end
-		use.player:hand(dust.into)
-		use.player:message(("You grind %s into %s."):format(dust.what, dust.made))
-		world.effect(grinder:position(), dust.effect)
+		return grind(use, grinder)
 	end,
 })
