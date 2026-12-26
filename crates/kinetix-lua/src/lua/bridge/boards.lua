@@ -114,6 +114,33 @@ local function daily_reward()
 	classes.own(DailyReward.retrieveHistoryEntries)
 end
 
+---------------------------------------------------------------- the boss of the day
+
+local BOSS_DAY = "boss-places.day"
+
+-- After each server save the boss of the day may be fought again at once, and
+-- one boss may leave its place for free (official manual, 3.6.16).
+local function renew_bosses(player)
+	local day = native.boosted_day()
+	if native.data(player, BOSS_DAY) == day then
+		return false
+	end
+	native.set_data(player, BOSS_DAY, day)
+	native.renew_boss_places(player)
+	player:kv():scoped("boss.cooldown"):remove(tostring(native.boosted()[2]))
+	return true
+end
+
+local function next_bosses()
+	native.set_server_save(last_save_time() % (24 * 60 * 60))
+	native.choose_boosted()
+	for _, player in ipairs(Game.getPlayers()) do
+		if renew_bosses(player) then
+			player:sendBosstiaryCooldownTimer()
+		end
+	end
+end
+
 local function next_day()
 	if not open_day() then
 		return
@@ -353,11 +380,14 @@ end
 
 function boards.after_modules()
 	native.set_server_save(last_save_time() % (24 * 60 * 60))
+	local save = tostring(configManager.getString(configKeys.GLOBAL_SERVER_SAVE_TIME))
+	local hour, minute = save:match("^(%d+):(%d+)")
+	hour, minute = tonumber(hour) or 6, tonumber(minute) or 0
+	-- Some seconds later, as the clock of the world may be a little behind.
+	kinetix.daily(hour, minute, 5, next_bosses)
 	if rawget(_G, "DailyReward") then
 		daily_reward()
-		local save = tostring(configManager.getString(configKeys.GLOBAL_SERVER_SAVE_TIME))
-		local hour, minute = save:match("^(%d+):(%d+)")
-		kinetix.daily(tonumber(hour) or 6, tonumber(minute) or 0, 0, next_day)
+		kinetix.daily(hour, minute, 0, next_day)
 		kinetix.listen("startup", open_day, function() end)
 	end
 	-- For clients that take more than the official one does.
@@ -381,6 +411,7 @@ function boards.arrive(player)
 		parts.purchases.renew_boost(player, native.data(nil, SAVES) or 0)
 	end
 	parts.purchases.arrive(player)
+	renew_bosses(player)
 	review(player)
 end
 

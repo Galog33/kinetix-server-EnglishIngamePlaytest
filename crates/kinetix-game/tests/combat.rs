@@ -1397,12 +1397,49 @@ fn bosses_give_points_and_take_places() {
     world.place_boss(hero, 0, 501).unwrap();
     assert_eq!(world.boss_removal_price(hero), 100_000);
     assert!(world.place_boss(hero, 0, 0).is_err(), "no gold");
+    // The server save makes the first time free again.
+    world.renew_boss_places(hero);
+    assert_eq!(world.boss_removal_price(hero), 0);
 
     // Known better by the third one, and no better by the fourth.
     feats(&mut world);
     kill(&mut world, 500, 2);
     kill(&mut world, 500, 1);
     assert_eq!(feats(&mut world), [beaten.clone(), boss(500, 3), beaten]);
+}
+
+#[test]
+fn the_boss_of_the_day_counts_three_times_and_changes_at_the_server_save() {
+    const HOUR: u64 = 60 * 60 * 1000;
+    let mut world = world(&[]);
+    world.set_epoch(1_798_000_000);
+    let mut boss = rat();
+    boss.key = "archfoe".into();
+    boss.boss = Some(Boss {
+        race: 500,
+        rank: BossRank::Archfoe,
+    });
+    world.define_monster(boss);
+    let hero = world.add_creature(knight("Hero", 1, 150, at(5, 5)));
+    let kind = Arc::clone(world.boss(500).unwrap());
+    world.count_kills(hero, &kind, 1);
+    assert_eq!(world.hunts(hero).unwrap().kills(500), 1);
+    world.choose_boosted();
+    world.count_kills(hero, &kind, 1);
+    assert_eq!(world.hunts(hero).unwrap().kills(500), 1 + 3);
+
+    // The day begins at the hour of the save, not at midnight.
+    let save = (world.unix_time() + 60 * 60) % (24 * 60 * 60);
+    world.set_server_save(save);
+    world.choose_boosted();
+    let day = world.boosted().day;
+    let start = world.now();
+    world.set_time(start + HOUR - 2_000);
+    world.choose_boosted();
+    assert_eq!(world.boosted().day, day);
+    world.set_time(start + HOUR);
+    world.choose_boosted();
+    assert_eq!(world.boosted().day, day + 1);
 }
 
 #[test]

@@ -64,7 +64,8 @@ pub struct Boss {
 pub struct BossPlaces {
     /// Zero for none.
     pub chosen: [u16; 2],
-    /// How often one was taken out, which makes the next time dearer.
+    /// How often one was taken out since the last server save, which makes the
+    /// next time dearer.
     pub removals: u8,
 }
 
@@ -73,14 +74,19 @@ pub struct BossPlaces {
 pub struct Boosted {
     pub beast: u16,
     pub boss: u16,
+    /// The day they were chosen for, counted from one server save to the next.
+    pub day: u32,
 }
 
 /// Points that open the second place.
 pub const SECOND_PLACE: u32 = 1500;
 /// What the boss of the day gives more, in a hundred.
+///
+/// ASSUMED(15.40): the manual names no number. Players tell this one.
 pub const BOOSTED_BOSS_BONUS: u16 = 250;
-/// What one kill of the boss of the day counts for.
-pub const BOOSTED_BOSS_KILLS: u32 = 4;
+/// What one kill of the boss of the day counts for, as the official manual
+/// (3.6.16) says.
+pub const BOOSTED_BOSS_KILLS: u32 = 3;
 
 /// What so many points give, in a hundred.
 #[must_use]
@@ -125,10 +131,10 @@ impl World {
     }
 
     /// Chooses the creature and the boss of the day, the same ones however
-    /// often the server starts on that day.
+    /// often the server starts on that day. It lasts until the server save.
     pub fn choose_boosted(&mut self) {
-        const DAY: u64 = 24 * 60 * 60;
-        let mut chance = crate::chance::Chance::seeded(self.unix_time() / DAY);
+        let day = self.server_day();
+        let mut chance = crate::chance::Chance::seeded(day.into());
         let beasts = self.beasts().filter(|(_, kind)| kind.experience > 0);
         let beasts: Vec<_> = beasts.map(|(beast, _)| beast.race).collect();
         let bosses = self.bosses().filter(|boss| boss.rank == BossRank::Archfoe);
@@ -136,7 +142,15 @@ impl World {
         self.boosted = Boosted {
             beast: chance.pick(&beasts).copied().unwrap_or(0),
             boss: chance.pick(&bosses).copied().unwrap_or(0),
+            day,
         };
+    }
+
+    /// After each server save one boss may leave its place for free.
+    pub fn renew_boss_places(&mut self, id: CreatureId) {
+        if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
+            player.boss_places.removals = 0;
+        }
     }
 
     /// How well a player knows a boss, from 0 to 3.

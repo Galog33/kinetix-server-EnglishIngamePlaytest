@@ -10,13 +10,15 @@ local BD = BossDifficulty
 
 BD.MIN_LEVEL = 0
 BD.DEFAULT_LEVEL = 1
-BD.MAX_LEVEL = 30 -- ASSUMED: o wiki lista 0 a 30; so ate 25 (Mimar Haffar), 15 (Maior Domus), 28 (Phosphorus) esta verificado.
+BD.MAX_LEVEL = 0xFFFF -- there is no last level (CipSoft press release, 2026-07-13): only what fits in the packet
+BD.MAX_HEALTH = 0xFFFFFFFF -- the most health a creature can have
 BD.UNLOCK_STEP = 3 -- vencer o nivel N libera ate N+3 (noticia da CipSoft, 2026-06-18)
 BD.KV_SCOPE = "boss-difficulty"
 BD.COMBAT_AGONY = rawget(_G, "COMBAT_AGONYDAMAGE") or 12
 
--- ASSUMED: vencer no nivel 0 (aprendizado) nao libera nada, pois nao da progresso.
-BD.LEARNING_UNLOCKS = false
+-- Beating level 0 unlocks up to 3: the news of 2026-06-18 says it of any defeat, and denies level 0 only loot and
+-- Bosstiary progress.
+BD.LEARNING_UNLOCKS = true
 -- ASSUMED: o progresso e por boss (raceId), nao compartilhado entre bosses.
 BD.SHARED_PROGRESS = false
 -- ASSUMED: o nivel 0 tambem consome o tempo de espera do boss.
@@ -94,12 +96,12 @@ function BD.hpMultiplier(level)
 	return 1 + BD.modifiers(level).hp / 100
 end
 
---- Maior dificuldade liberada, dado o maior nivel ja vencido (0 = nunca venceu).
----@param cleared number
+--- Maior dificuldade liberada, dado o maior nivel ja vencido (nil = nunca venceu).
+---@param cleared number|nil
 ---@return number
 function BD.unlockedFromCleared(cleared)
-	cleared = tonumber(cleared) or 0
-	if cleared <= 0 then
+	cleared = tonumber(cleared)
+	if not cleared then
 		return BD.DEFAULT_LEVEL
 	end
 	local unlocked = cleared + BD.UNLOCK_STEP
@@ -160,7 +162,7 @@ end
 ---@param raceId number
 ---@return number
 function BD.getUnlocked(player, raceId)
-	return BD.unlockedFromCleared(BD.getCleared(player, raceId))
+	return BD.unlockedFromCleared(player:kv():scoped(BD.KV_SCOPE):get(progressKey(raceId)))
 end
 
 --- Registra a vitoria e devolve o novo maior nivel liberado.
@@ -175,7 +177,7 @@ function BD.registerVictory(player, raceId, level)
 	end
 	local scope = player:kv():scoped(BD.KV_SCOPE)
 	local key = progressKey(raceId)
-	if level > (tonumber(scope:get(key)) or 0) then
+	if level > (tonumber(scope:get(key)) or -1) then
 		scope:set(key, level)
 	end
 	-- Phosphorus Record: maior dificuldade de uma unica vitoria (por boss).
@@ -365,7 +367,7 @@ function BD.scaleMonsterHealth(monster, multiplier)
 		return
 	end
 	local health = monster:getHealth()
-	local newMax = math.floor(oldMax * multiplier + 0.5)
+	local newMax = math.min(BD.MAX_HEALTH, math.floor(oldMax * multiplier + 0.5))
 	monster:setMaxHealth(newMax)
 	monster:setHealth(math.max(1, math.floor(health * newMax / oldMax + 0.5)))
 end

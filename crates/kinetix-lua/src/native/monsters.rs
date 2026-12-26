@@ -83,6 +83,12 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("set_server_save", |world, seconds: u32| {
         world.set_server_save(seconds.into());
     })?;
+    natives.change("choose_boosted", |world, ()| world.choose_boosted())?;
+    // The day that the creature and the boss of the day were chosen for.
+    natives.ask("boosted_day", |world, ()| world.boosted().day)?;
+    natives.change("renew_boss_places", |world, who: Who| {
+        world.renew_boss_places(who.0);
+    })?;
     // Name and place of the monsters of a raid.
     natives.ask("raid_monsters", |world, name: String| {
         let raid = world.raids().find(|news| *news.raid.name == *name);

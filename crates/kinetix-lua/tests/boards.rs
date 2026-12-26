@@ -274,3 +274,46 @@ fn tasks_mark_their_monsters_and_count_them() {
     assert_eq!(left, 0);
     assert_eq!(game.number("task-board.bounty.task-0.current"), 1);
 }
+
+#[test]
+#[ignore = "needs the content"]
+fn the_server_save_opens_the_boss_of_the_day_to_all() {
+    const DAY: u64 = 24 * 60 * 60 * 1000;
+    let mut game = start();
+    game.world.borrow_mut().set_epoch(1_798_000_000);
+    game.world.borrow_mut().choose_boosted();
+    let today = game.world.borrow().boosted();
+    assert_ne!(today.boss, 0);
+    let wait = |race: u16| -> Box<str> { format!("boss.cooldown.{race}").into() };
+    let tire = |game: &Game, races: &[u16]| {
+        game.change(|player| {
+            player.boss_places.removals = 2;
+            for &race in races {
+                player.data.set(&wait(race), Some(Data::Whole(1 << 40)));
+            }
+        });
+    };
+    let state = |game: &Game, race: u16| {
+        game.player(|it| (it.boss_places.removals, it.data.get(&wait(race)).is_some()))
+    };
+    let other = today.boss + 1;
+    tire(&game, &[today.boss, other]);
+
+    // Who was away at the save finds it done on coming in, and only once.
+    assert!(game.engine.login(game.player, game.now));
+    assert_eq!(state(&game, today.boss), (0, false));
+    assert_eq!(state(&game, other), (0, true), "the others still wait");
+    tire(&game, &[today.boss]);
+    assert!(game.engine.login(game.player, game.now));
+    assert_eq!(state(&game, today.boss), (2, true));
+
+    // Who is in the game sees it happen.
+    let all: Vec<_> = game.world.borrow().bosses().map(|it| it.race).collect();
+    tire(&game, &all);
+    game.now += DAY;
+    game.world.borrow_mut().set_time(game.now);
+    game.engine.run_timers(game.now);
+    let next = game.world.borrow().boosted();
+    assert_eq!(next.day, today.day + 1);
+    assert_eq!(state(&game, next.boss), (0, false));
+}

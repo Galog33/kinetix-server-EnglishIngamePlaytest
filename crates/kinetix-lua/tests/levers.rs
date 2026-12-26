@@ -356,5 +356,33 @@ fn learning_leaves_nothing_and_counts_for_nothing() {
     assert_eq!(world.rewards(leader), 0);
     assert_eq!(world.hunts(leader).map_or(0, |it| it.kills(HAFFAR)), 0);
     drop(world);
-    assert_eq!(game.kept("boss-difficulty.cleared.2812"), None);
+    // Any victory unlocks up to three levels above it, this one too.
+    assert_eq!(game.kept("boss-difficulty.cleared.2812"), Some(0));
+    game.old("assert(BossDifficulty.getUnlocked(Game.getPlayers()[1], 2812) == 3)");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn there_is_no_last_difficulty() {
+    let mut game = start();
+    let leader = game.player;
+    let usual = {
+        let world = game.world.borrow();
+        u64::from(world.monster_kind("mimar haffar").unwrap().max_health)
+    };
+    game.old("Game.getPlayers()[1]:kv():scoped('boss-difficulty'):set('cleared.2812', 98)");
+    game.pull();
+    game.answer(leader, START, Some(101));
+    let boss = game.boss().unwrap();
+    let health = game.world.borrow().creature(boss).unwrap().health();
+    assert_eq!(u64::from(health), usual * 6, "a twentieth more each level");
+    // Not even the last number of the packet breaks anything.
+    game.old(
+        "local BD = BossDifficulty
+        assert(BD.unlockedFromCleared(65535) == 65535)
+        local boss = Game.createMonster('Mimar Haffar', Game.getPlayers()[1]:getPosition(), true, true)
+        for _ = 1, 3 do BD.scaleMonsterHealth(boss, BD.hpMultiplier(65535)) end
+        assert(boss:getMaxHealth() <= 4294967295 and boss:getMaxHealth() > 1000000000)
+        boss:remove()",
+    );
 }

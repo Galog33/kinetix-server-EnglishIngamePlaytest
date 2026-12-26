@@ -87,6 +87,12 @@ impl World {
         self.raids.save_at = seconds % u64::from(DAY);
     }
 
+    /// The number of the day, which begins at the server save.
+    pub(crate) fn server_day(&self) -> u32 {
+        let since = self.unix_time().saturating_sub(self.raids.save_at);
+        u32::try_from(since / u64::from(DAY)).unwrap_or(u32::MAX)
+    }
+
     pub fn raids(&self) -> impl Iterator<Item = RaidNews<'_>> {
         let now = self.unix_time();
         let all = self.raids.all.iter().enumerate();
