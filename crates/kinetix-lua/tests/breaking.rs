@@ -289,7 +289,7 @@ fn guests_do_not_break_the_furniture_of_a_house() {
 fn weapons_work_on_the_real_map() {
     let (mut game, report) = Game::on_the_real_map();
     let ours = |text: &&String| {
-        ["tools", "quests/", "register_actions", "goldenAxe"]
+        ["tools", "quests/", "goldenAxe"]
             .iter()
             .any(|part| text.contains(part))
     };

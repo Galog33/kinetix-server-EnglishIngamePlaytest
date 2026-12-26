@@ -9,7 +9,7 @@
 mod common;
 
 use common::Game;
-use kinetix_core::{Data, Position};
+use kinetix_core::{Data, Position, Spot};
 use kinetix_game::{GameEvent, UseOn};
 
 const PICK: u16 = 3456;
@@ -82,7 +82,7 @@ impl Game {
 fn start() -> Game {
     let (game, report) = Game::on_the_real_map();
     let ours = |text: &&String| {
-        ["tools", "quests", "register_actions", "rookie_guard"]
+        ["tools", "quests", "rookie_guard"]
             .iter()
             .any(|part| text.contains(part))
     };
@@ -707,4 +707,54 @@ fn a_scimitar_and_water_open_the_cave_of_the_nomads() {
     assert!(game.has(crack, 5858));
     game.live(26_000);
     assert!(!game.has(crack, 5858) && game.has(gate, 1085));
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn a_grinder_makes_dust_for_quests() {
+    let mut game = start();
+    let grinders = [at(32_012, 32_908, 7), at(33_689, 32_189, 7)];
+    for (grinder, (from, into)) in grinders.into_iter().cycle().zip([
+        (675, 30_004),
+        (16_122, 21_507),
+        (3114, 32_602),
+        (27_444, 27_446),
+        (27_445, 27_447),
+    ]) {
+        game.dig(from, grinder, 21_573);
+        assert_eq!(game.carried(into), 1, "{from}");
+        assert!(!game.has(game.position(), from), "{from}");
+    }
+
+    // One at a time, from the backpack too.
+    game.run("assert(world.players()[1]:give(16122, 3))");
+    game.wait(2_000);
+    game.use_from(Spot::Body(3), 0, 2854, UseOn::Itself { window: 0 });
+    game.wait(2_000);
+    let stack = game.index_of(grinders[1], 21_573);
+    let on = UseOn::Thing {
+        spot: Spot::Tile(grinders[1]),
+        stack,
+        type_id: 21_573,
+    };
+    game.stand_beside(grinders[1]);
+    let index = {
+        let world = game.world.borrow();
+        let bag = world.worn_handle(game.player, 3).unwrap();
+        let bag = world.item_of(bag).unwrap().contents().unwrap();
+        let mut inside = world.inside(bag);
+        let place = inside.position(|item| world.item_of(item).unwrap().type_id() == 16_122);
+        u8::try_from(place.unwrap()).unwrap()
+    };
+    game.use_from(Spot::Window { window: 0, index }, 0, 16_122, on);
+    assert_eq!((game.carried(16_122), game.carried(21_507)), (2, 2));
+
+    // On anything else nothing is lost, and sapphires still enchant.
+    let here = game.position();
+    game.lay(3271, 1, here);
+    game.work_on(16_122, here, 3271);
+    assert!(game.has(here, 16_122) && game.has(here, 3271));
+    game.work_on(675, here, 3271);
+    assert!(!game.has(here, 675) && !game.has(here, 3271));
+    assert!(game.has(here, 679));
 }

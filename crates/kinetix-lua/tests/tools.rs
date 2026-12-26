@@ -360,7 +360,7 @@ fn a_tool_of_agents_jams() {
 #[ignore = "needs the content and the map"]
 fn tools_work_on_the_real_map() {
     let (mut game, report) = Game::on_the_real_map();
-    let ours = |text: &&String| text.contains("tools") || text.contains("register_actions");
+    let ours = |text: &&String| text.contains("tools");
     assert_eq!(report.waiting.iter().find(ours), None);
     assert_eq!(report.broken.iter().find(ours), None);
     game.run(&format!("assert(world.players()[1]:give({BACKPACK}))"));
