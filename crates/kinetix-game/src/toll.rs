@@ -16,8 +16,7 @@ const LOST: &str = "blessings.adventurer-lost";
 /// hundredths.
 const LEAST: u64 = 20;
 /// Players are to blame from this part of the damage on, one in so many, even
-/// if something else gave the last blow.
-/// ASSUMED(15.40): the part is the one of Canary.
+/// if something else gave the last blow (manual of the game, 4.1.8).
 const BLAME: u64 = 20;
 
 /// What a player who dies pays.
@@ -47,13 +46,14 @@ pub(crate) struct Verdict {
 
 impl Player {
     fn is_adventurer(&self) -> bool {
-        // ASSUMED(15.40): as in Canary, only with a vocation.
-        self.vocation != 0 && self.level < GROWN_UP && self.data.get(LOST).is_none()
+        self.level < GROWN_UP && self.data.get(LOST).is_none()
     }
 }
 
 /// What is left of the loss of a player when the levels of its attackers add
 /// up to more than its own.
+/// ASSUMED(15.40): the manual tells when the loss is lower and players by how
+/// much (the page of deaths of the wiki).
 fn fair_part(level: u32, attackers: u64) -> u8 {
     let level = u64::from(level);
     if attackers <= level {

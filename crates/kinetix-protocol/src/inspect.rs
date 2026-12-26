@@ -137,7 +137,7 @@ pub struct BlessingsView {
 
 pub fn blessings_dialog(writer: &mut Writer, view: BlessingsView) {
     const EVERYTHING: u8 = 255;
-    /// ASSUMED(15.40): as in Canary.
+    /// How much less who is promoted loses (manual of the game).
     const PROMOTION: u8 = 30;
     // The first one is the Adventurer's Blessing, which has no icon.
     writer.u8(0x9B).u8(8 + u8::from(view.has_twist)).u16(1);

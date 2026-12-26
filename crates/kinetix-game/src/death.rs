@@ -26,11 +26,16 @@ const ALL_BLESSINGS: u8 = 7;
 const BACKPACK: u8 = 3;
 const NECKLACE: u8 = 2;
 const AMULET_OF_LOSS: u16 = 3057;
+/// What replaces a lost backpack.
+const BAG: u16 = 2853;
+/// Nobody loses items up to this level.
+const SAFE_LEVEL: u32 = 8;
 const MALE_CORPSE: u16 = 4240;
 const FEMALE_CORPSE: u16 = 4247;
 /// Wounds older than this no longer count for a death.
 pub(crate) const MEMORY_MS: u64 = 5 * 60_000;
-/// Chance of losing the backpack, in a hundred, by number of blessings.
+/// Chance of losing the backpack, in a hundred, by number of blessings. Each
+/// other thing worn has a tenth of it (manual of the game, 4.1.8).
 const BACKPACK_LOSS: [u32; 8] = [100, 70, 45, 25, 10, 0, 0, 0];
 
 /// Where scripts write why there is more than usual in a corpse.
@@ -48,10 +53,11 @@ pub(crate) struct Harvest {
 
 impl Player {
     /// The part of everything learned that a death takes from who has this
-    /// many blessings, in hundredths of a percent.
+    /// many blessings, in hundredths of a percent (manual of the game).
     fn loss_with(&self, protections: u8, realm: Realm) -> u32 {
-        // Those who have not left the first levels lose nothing.
-        if self.level < 8 && self.vocation != 0 {
+        // ASSUMED(15.40): only players tell that nobody falls below level 6
+        // once it has a vocation (the page of deaths of the wiki).
+        if self.level <= 6 && self.vocation != 0 {
             return 0;
         }
         let mut spared = f64::from(protections) * f64::from(realm.blessing_spares()) / 10_000.0;
@@ -64,9 +70,6 @@ impl Player {
             let experience = self.experience.max(1) as f64;
             lost / experience
         } else {
-            if spared >= 0.40 {
-                spared = 0.50;
-            }
             10.0
         };
         if Vocation::get(self.vocation).promoted {
@@ -78,6 +81,12 @@ impl Player {
             ((percent * realm.harshness()).min(100.0) * (1.0 - spared.min(1.0)) * 100.0).round()
                 as u32;
         hundredths
+    }
+}
+
+impl Player {
+    fn risks_items(&self) -> bool {
+        self.vocation != 0 && self.level > SAFE_LEVEL
     }
 }
 
@@ -473,6 +482,9 @@ impl World {
     #[must_use]
     pub fn backpack_loss(&self, id: CreatureId) -> Option<u8> {
         let player = self.creature(id)?.player()?;
+        if !player.risks_items() {
+            return Some(0);
+        }
         if player.skull >= Skull::Red {
             return None;
         }
@@ -521,6 +533,7 @@ impl World {
         }
         let player = self.creature(id)?.player()?;
         let (before, blessings, skull) = (player.experience, player.protections(), player.skull);
+        let has_twist = player.blessings[0] > 0;
         let is_male = player.is_male;
         let corpse = if is_male { MALE_CORPSE } else { FEMALE_CORPSE };
         // On the ground first: what does not fit there must not take the
@@ -529,12 +542,16 @@ impl World {
             .create_item(corpse, 1)
             .and_then(|corpse| self.lay_body(position, corpse));
         if part > 0 {
-            self.drop_belongings(id, corpse, blessings, skull);
+            // The twist of fate is used up instead of the other blessings and
+            // of the amulet, and only if there is any of them.
+            let twists = by_players
+                && skull < Skull::Red
+                && self.realm.has_twist()
+                && has_twist
+                && (blessings > 0 || self.wears_amulet_of_loss(id));
+            self.drop_belongings(id, corpse, part, twists);
             self.lose_knowledge(id, killer, part);
-            self.spend_blessings(
-                id,
-                by_players && skull < Skull::Red && self.realm.has_twist(),
-            );
+            self.spend_blessings(id, twists);
         }
         let after = self.creature(id)?.player()?.experience;
         if after < before {
@@ -581,8 +598,8 @@ impl World {
             return;
         };
         let [twist, common @ ..] = &mut player.blessings;
-        if twists && *twist > 0 {
-            *twist -= 1;
+        if twists {
+            *twist = twist.saturating_sub(1);
         } else {
             for amount in common {
                 *amount = amount.saturating_sub(1);
@@ -591,14 +608,25 @@ impl World {
         self.emit(GameEvent::BlessingsChanged { id });
     }
 
-    /// Leaves in the corpse what a player does not manage to keep.
+    /// Leaves in the corpse what a player does not manage to keep. An unfair
+    /// fight leaves only `part` of the risk, in hundredths.
     fn drop_belongings(
         &mut self,
         id: CreatureId,
         corpse: Option<ItemHandle>,
-        blessings: u8,
-        skull: Skull,
+        part: u32,
+        keeps_amulet: bool,
     ) {
+        let Some(player) = self.creature(id).and_then(Creature::player) else {
+            return;
+        };
+        if !player.risks_items() {
+            return;
+        }
+        let (blessings, skull) = (player.protections(), player.skull);
+        /// A risk is told in hundredths of a percent.
+        const WHOLE: u32 = 10_000;
+        let had_backpack = self.worn_handle(id, BACKPACK).is_some();
         let Some(container) = corpse
             .and_then(|corpse| self.item_of(corpse))
             .and_then(crate::Item::contents)
@@ -610,30 +638,32 @@ impl World {
             self.item_of(item)
                 .is_some_and(|item| item.type_id == AMULET_OF_LOSS)
         });
-        if let Some(amulet) = amulet
-            && !marked
-        {
-            let _ = self.remove_item(amulet, None);
-            return;
+        if let Some(amulet) = amulet {
+            // ASSUMED(15.40): players tell that it breaks even with a skull
+            // or with all the blessings (the page of the amulet of the wiki).
+            if !keeps_amulet {
+                let _ = self.remove_item(amulet, None);
+            }
+            if !marked {
+                return;
+            }
         }
-        let risk = if marked {
-            100
-        } else {
-            BACKPACK_LOSS
-                .get(usize::from(blessings))
-                .copied()
-                .unwrap_or(0)
-        };
+        // ASSUMED(15.40): an unfair fight lowers the loss of items too (manual
+        // of the game), it is not told by how much.
+        let loss = BACKPACK_LOSS.get(usize::from(blessings));
+        let risk = loss.copied().unwrap_or(0) * part;
         for worn in 1..slot::STORE_INBOX {
             let Some(item) = self.worn_handle(id, worn) else {
                 continue;
             };
-            let risk = if worn == BACKPACK || marked {
+            let risk = if marked {
+                WHOLE
+            } else if worn == BACKPACK {
                 risk
             } else {
                 risk / 10
             };
-            if self.chance.percent(risk) {
+            if self.chance.one_in(risk, WHOLE) {
                 // A corpse has room for all the slots, whatever its size.
                 self.transfer(
                     Place::Body(id, worn),
@@ -643,6 +673,13 @@ impl World {
                 );
                 self.traders.insert(id);
             }
+        }
+        if had_backpack
+            && self.worn_handle(id, BACKPACK).is_none()
+            && let Some(bag) = self.create_item(BAG, 1)
+        {
+            let place = Place::Body(id, BACKPACK);
+            self.transfer(bag.place, bag.number, u16::MAX, place);
         }
         // Things of a player are nobody's loot in the analysers.
         let own = self.units_inside(container);

@@ -30,6 +30,8 @@ const EMBERS: u16 = 7;
 const BOW: u16 = 8;
 const ARROW: u16 = 9;
 const BACKPACK: u16 = 10;
+const BAG: u16 = 2853;
+const AMULET_OF_LOSS: u16 = 3057;
 /// What the reward chest holds for each boss.
 const REWARDS: u16 = 19202;
 const CRATE: u16 = 11;
@@ -101,6 +103,8 @@ fn types() -> ItemTypes {
             },
         ),
         (BACKPACK, holder),
+        (BAG, holder),
+        (AMULET_OF_LOSS, plain),
         (
             REWARDS,
             // As in the files: nobody can carry it.
@@ -527,7 +531,7 @@ fn monsters_wake_chase_around_walls_and_kill() {
     let messages = told(&events, MessageKind::Event);
     assert_eq!(messages[0], "You are dead.");
     // The backpack always falls without a blessing.
-    assert_eq!(world.worn(hero, 3), None);
+    assert_eq!(world.worn(hero, 3).map(|look| look.type_id), Some(BAG));
     assert!(type_ids(&world, at(8, 10)).contains(&MALE_CORPSE));
 
     assert_eq!(world.take_fallen(), [hero]);
@@ -1791,6 +1795,78 @@ fn the_adventurers_blessing_does_not_come_back() {
     world.realm = kinetix_game::Realm::Optional;
     assert!(!world.has_adventurers_blessing(other));
     let _ = killer;
+}
+
+/// Dies with these blessings and an amulet of loss, killed by a player or a
+/// rat. Whether the amulet, the twist and the others are still there.
+fn keeps(twist: u8, others: u8, by_player: bool) -> (bool, u8, u8) {
+    let (mut world, one, other) = duel();
+    world.define_monster(rat());
+    let rat = world.create_monster("rat", at(7, 5), None, true).unwrap();
+    world.equip(
+        other,
+        vec![item(AMULET_OF_LOSS, 2, 1), item(BACKPACK, 3, 1)],
+    );
+    world.set_blessing(other, 1, twist);
+    world.set_blessing(other, 2, others);
+    dies(&mut world, other, if by_player { one } else { rat });
+    let backpack = world.worn(other, 3).map(|look| look.type_id);
+    assert_eq!(backpack, Some(BACKPACK), "the amulet saves it");
+    let player = world.creature(other).unwrap().player().unwrap();
+    let blessings = (player.blessings[0], player.blessings[1]);
+    (world.worn(other, 2).is_some(), blessings.0, blessings.1)
+}
+
+#[test]
+fn the_twist_of_fate_saves_the_blessings_and_the_amulet_from_players() {
+    assert_eq!(keeps(1, 1, true), (true, 0, 1));
+    assert_eq!(keeps(1, 0, true), (true, 0, 0));
+    assert_eq!(keeps(1, 1, false), (false, 1, 0));
+    assert_eq!(keeps(0, 1, true), (false, 0, 0));
+    // With nothing to save it stays.
+    let (mut world, one, other) = duel();
+    world.set_blessing(other, 1, 1);
+    dies(&mut world, other, one);
+    let player = world.creature(other).unwrap().player().unwrap();
+    assert_eq!(player.blessings[0], 1);
+}
+
+#[test]
+fn a_bag_replaces_a_lost_backpack_and_the_young_lose_nothing_worn() {
+    for (level, left) in [(8, BACKPACK), (9, BAG)] {
+        let mut world = world(&[]);
+        world.define_monster(rat());
+        let rat = world.create_monster("rat", at(7, 5), None, true).unwrap();
+        let hero = world.add_creature(knight("Hero", 1, level, at(6, 5)));
+        world.equip(hero, vec![item(BACKPACK, 3, 1)]);
+        // The experience is lost all the same.
+        assert!(dies(&mut world, hero, rat) > 0);
+        assert_eq!(world.worn(hero, 3).map(|look| look.type_id), Some(left));
+    }
+}
+
+#[test]
+fn each_blessing_spares_the_same_at_any_level() {
+    for (level, blessings, loss) in [
+        (20, 0, 1000),
+        (20, 5, 600),
+        (20, 7, 440),
+        (7, 0, 1000),
+        (6, 0, 0),
+    ] {
+        let mut world = world(&[]);
+        let hero = world.add_creature(knight("Hero", 1, level, at(6, 5)));
+        for blessing in 2..2 + blessings {
+            world.set_blessing(hero, blessing, 1);
+        }
+        assert_eq!(world.death_loss(hero), loss, "{level} {blessings}");
+    }
+    // By the manual a level and a half at level 100.
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(6, 5)));
+    let of = kinetix_game::experience_for_level;
+    let expected = (of(100) - of(99)) * 15_000 / of(100);
+    assert!(u64::from(world.death_loss(hero)).abs_diff(expected) <= 1);
 }
 
 #[test]
