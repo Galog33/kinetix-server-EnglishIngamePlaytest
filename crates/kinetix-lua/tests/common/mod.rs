@@ -9,9 +9,10 @@
     dead_code
 )]
 
-use std::{cell::RefCell, path::PathBuf, rc::Rc};
+use std::{cell::RefCell, fs, fs::File, path::PathBuf, rc::Rc};
 
 use kinetix_core::{Position, Spot};
+use kinetix_data::{items::ItemTypes, map::BaseMap};
 use kinetix_game::{Creature, CreatureId, CreatureKind, GameEvent, Player, UseOn, UseOrder, World};
 use kinetix_lua::{Audience, Engine, Folders, Report, SharedWorld};
 
@@ -165,5 +166,116 @@ impl Game {
     pub fn wait(&mut self, milliseconds: u64) {
         self.now += milliseconds;
         self.engine.run_timers(self.now);
+    }
+}
+
+impl Game {
+    /// Uses a tool that lies under the player on the topmost item of a tile.
+    pub fn work(&mut self, tool: u16, on: Position) {
+        let types = self.types_at(on);
+        self.work_on(tool, on, *types.last().unwrap());
+    }
+
+    pub fn work_on(&mut self, tool: u16, on: Position, type_id: u16) {
+        let here = self.position();
+        if !self.types_at(here).contains(&tool) {
+            self.lay(tool, 1, here);
+        }
+        let stack = self.index_of(on, type_id);
+        let spot = Spot::Tile(on);
+        let on = UseOn::Thing {
+            spot,
+            stack,
+            type_id,
+        };
+        self.use_at(here, tool, on);
+    }
+
+    pub fn lay(&self, type_id: u16, count: u16, at: Position) {
+        let mut world = self.world.borrow_mut();
+        let item = world.create_item(type_id, count).unwrap();
+        world.lay_down(at, item).unwrap();
+        drop(world);
+        self.engine.settle(self.now);
+    }
+
+    pub fn carried(&self, type_id: u16) -> u32 {
+        self.world
+            .borrow()
+            .count_carried(self.player, type_id, None)
+    }
+
+    pub fn place_of(&self, id: CreatureId) -> Position {
+        self.world.borrow().creature(id).unwrap().position()
+    }
+
+    /// Makes every draw of scripts give this, within what was asked.
+    pub fn draw(&self, number: u32) {
+        self.run(&format!(
+            "math.random = function(a, b) return math.max(b and a or 1, math.min(b or a, {number})) end"
+        ));
+    }
+}
+
+impl Game {
+    /// On a free tile next to a place.
+    pub fn stand_beside(&self, place: Position) {
+        let free = self.free_beside(place);
+        self.place(free.unwrap_or_else(|| panic!("no free place beside {place}")));
+    }
+
+    pub fn free_beside(&self, place: Position) -> Option<Position> {
+        let mut around = (0..9).map(|n| {
+            let (x, y) = (place.x + n % 3 - 1, place.y + n / 3 - 1);
+            Position::new(x, y, place.z)
+        });
+        around.find(|&at| {
+            let world = self.world.borrow();
+            let leads = |&id: &u16| {
+                let kind = world.item_types().get(id);
+                kind.is_some_and(|kind| kind.floor_change.is_some())
+            };
+            let types = self.types_at(at);
+            at != place
+                && world.traits(at).has_ground()
+                && !world.traits(at).blocks()
+                && !types.iter().any(leads)
+        })
+    }
+
+    /// The first thing of a type within some tiles, on any floor, that one can
+    /// get beside.
+    pub fn reachable(&self, type_id: u16, from: Position, tiles: u16) -> Position {
+        let places = (0..16).flat_map(|z| {
+            let row = from.x - tiles..=from.x + tiles;
+            row.flat_map(move |x| {
+                (from.y - tiles..=from.y + tiles).map(move |y| Position::new(x, y, z))
+            })
+        });
+        let mut found = places.filter(|&at| self.types_at(at).contains(&type_id));
+        let found = found.find(|&at| self.free_beside(at).is_some());
+        found.unwrap_or_else(|| panic!("no {type_id} to get beside near {from}"))
+    }
+}
+
+impl Game {
+    /// Everything the server runs on. Needs the content and the map.
+    pub fn on_the_real_map() -> (Self, Report) {
+        let content = content();
+        let read = |path: &str| fs::read(content.join(path)).unwrap();
+        let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
+        types.apply_xml(&read("items/items.xml")).unwrap();
+        let map = File::open(content.join("world/otservbr.otbm")).unwrap();
+        let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
+        world.number_items_from(1_000);
+        let game = Self::new(world, Position::new(32_369, 32_241, 7));
+        let folders = Folders {
+            own: own_scripts(),
+            ported: Some(content),
+            festivals: false,
+        };
+        let report = game.engine.load(&folders).unwrap();
+        game.engine.startup(game.now);
+        (game, report)
     }
 }

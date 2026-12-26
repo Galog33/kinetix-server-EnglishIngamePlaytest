@@ -25,6 +25,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         describe(lua, &world, item.0, &what)
     })?;
     natives.ask("item_number", |_, item: Thing| item.0.number())?;
+    natives.ask("item_renewed", |world, item: Thing| {
+        world.renewed(item.0).map(Thing)
+    })?;
     natives.ask("item_position", |world, item: Thing| {
         let position = world.position_of(item.0);
         position.map_or((None, None, None), |at| {

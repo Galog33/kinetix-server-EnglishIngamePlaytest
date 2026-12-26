@@ -6,6 +6,7 @@
 local native, check = ...
 
 local PLAYER, ITEM = 0, 1
+local PHYSICAL = 0 -- kind of damage
 
 -- A script that catches every error would also go on after it was stopped for
 -- never ending. Once the server gives up on it, nothing may hold that back.
@@ -140,6 +141,12 @@ kinetix.events.timer = kinetix.keep(function(number)
 	end
 	return true
 end)
+
+-- Quests live in the scripts of Canary; the bridge replaces these.
+function kinetix.hooks.quest(_, name)
+	error(("the quest '%s' is not loaded"):format(tostring(name)), 3)
+end
+kinetix.hooks.set_quest = kinetix.hooks.quest
 
 -- What happens to creatures. Each has one answer, given by the bridge.
 for _, event in ipairs({ "say", "cast", "weapon", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "period", "heard", "party", "parted", "buying", "sold", "packet", "store", "named", "attacked", "struck" }) do
@@ -358,6 +365,37 @@ function Player:collect_toward(achievement, part, goal)
 	return run ~= nil and run(self, achievement, part, goal)
 end
 
+-- How far a quest is, by its name in the list of Canary, such as
+-- "U8_0.TheIceIslands.Questline"; zero if it did not begin. The scripts of
+-- Canary and the quest log read and change the same.
+function Player:quest(name)
+	return kinetix.hooks.quest(self, name)
+end
+
+function Player:set_quest(name, value)
+	return kinetix.hooks.set_quest(self, name, whole(value, "value", 0, 2 ^ 31 - 1))
+end
+
+function Player:gain_experience(amount)
+	return native.add_experience(self, whole(amount, "amount", 0, 2 ^ 53))
+end
+
+-- Takes health away, whatever protects the player.
+function Player:hurt(amount)
+	native.hurt(self, PHYSICAL, whole(amount, "amount", 0, 2 ^ 31))
+end
+
+-- Number of the outfit it shows now, which a disguise changes.
+function Player:look()
+	local outfit = native.outfit(self)
+	return outfit and outfit.lookType
+end
+
+-- Makes it look like a monster for some seconds.
+function Player:disguise(monster, seconds)
+	return kinetix.hooks.disguise(self, monster, whole(seconds, "seconds", 1, 86400))
+end
+
 -- Keeps the player from speaking for some seconds; zero ends it. False for
 -- those of the staff, who cannot be silenced.
 function Player:silence(seconds)
@@ -494,7 +532,8 @@ function world.create(kind, count, at)
 	end
 	local ok, reason = native.lay_down(item, x, y, z)
 	if ok then
-		return item
+		-- It may have joined a pile that was there.
+		return native.item_renewed(item) or world.tile(at):item(kind)
 	end
 	return nil, reason
 end

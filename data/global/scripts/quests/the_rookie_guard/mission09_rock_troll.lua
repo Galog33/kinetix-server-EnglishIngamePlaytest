@@ -128,46 +128,4 @@ end
 trunkChest:uid(40048, 40049)
 trunkChest:register()
 
--- Pick (use pick on pillars)
-
-local PILLAR_ID = {
-	BOTOM_RIGHT = 1,
-	BOTTOM_LEFT = 2,
-	TOP_LEFT = 4,
-	TOP_CENTER = 8,
-	TOP_RIGHT = 16,
-}
-
-local tunnelPillars = {
-	[40050] = PILLAR_ID.BOTOM_RIGHT,
-	[40051] = PILLAR_ID.BOTTOM_LEFT,
-	[40052] = PILLAR_ID.TOP_LEFT,
-	[40053] = PILLAR_ID.TOP_CENTER,
-	[40054] = PILLAR_ID.TOP_RIGHT,
-}
-
--- /data/scripts/lib/register_actions.lua (onUsePick)
-function onUsePickAtTunnelPillar(player, item, fromPosition, itemEx, toPosition)
-	local missionState = player:getStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission09)
-	local pillarId = tunnelPillars[itemEx.uid]
-	if missionState >= 2 and missionState <= 7 and pillarId then
-		local pillarsState = player:getStorageValue(Storage.Quest.U9_1.TheRookieGuard.TunnelPillars)
-		local hasDamagedPillar = testFlag(pillarsState, pillarId)
-		if not hasDamagedPillar then
-			local newMissionState = missionState + 1
-			if table.find({ 3, 4, 5, 6 }, newMissionState) then
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "That should weaken the beam enough to make it collapse soon.")
-			elseif newMissionState == 7 then
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "This was the last beam. Now, get out of here before the cave collapses!")
-				player:addExperience(100, true)
-			end
-			player:say("<crack>", TALKTYPE_MONSTER_SAY, false, player, toPosition)
-			toPosition:sendMagicEffect(CONST_ME_HITAREA)
-			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission09, newMissionState)
-			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.TunnelPillars, pillarsState + pillarId)
-		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You've already weakened this beam. Better leave it alone now so it won't collapse before you are out of here.")
-		end
-	end
-	return true
-end
+-- Using a pick on the beams: data/scripts/quests/rookie_guard.lua

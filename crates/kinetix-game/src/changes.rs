@@ -54,6 +54,15 @@ impl World {
         self.whereabouts(handle)
     }
 
+    /// The same item, referred to where it is now. A handle finds what moved
+    /// only while the scripts of that moment run; this one lasts longer.
+    #[must_use]
+    pub fn renewed(&self, handle: ItemHandle) -> Option<ItemHandle> {
+        let place = self.whereabouts(handle)?;
+        let number = handle.number;
+        Some(ItemHandle { number, place })
+    }
+
     /// The tile of an item or of whoever carries it.
     #[must_use]
     pub fn position_of(&self, handle: ItemHandle) -> Option<Position> {

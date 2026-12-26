@@ -105,6 +105,10 @@ function MonsterType:race()
 	return _G["RACE_" .. tostring(rawget(self, "blood") or "none"):upper()] or RACE_NONE
 end
 
+function MonsterType:getOutfit()
+	return native.monster_outfit(self.key)
+end
+
 function MonsterType:getLoot()
 	local list = native.monster_loot(self.key)
 	for index, it in ipairs(list) do

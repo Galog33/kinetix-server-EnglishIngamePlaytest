@@ -4,6 +4,7 @@
 -- Names of storages that scripts of Canary use and nobody there defines: the
 -- others who take part in the same quest know them by another name, or the
 -- number is missing altogether. Without them the quest stops where they are.
+local kinetix, parts = ...
 local storages = {}
 
 -- Far from the numbers of Canary, which end below 100,000.
@@ -60,6 +61,37 @@ function storages.after_library()
 	define(all, "Quest.U9_60.BigfootsBurden.NeedsBeer")
 	define(all, "Quest.U7_8.DruidOutfits.DefaultStart")
 	define(all, "BloodHerbQuest")
+end
+
+local numbers = {} -- by the name of a quest
+
+local function number_of(name)
+	local number = numbers[name]
+	if not number then
+		number = Storage.Quest
+		for part in tostring(name):gmatch("[^.]+") do
+			number = type(number) == "table" and number[part] or nil
+		end
+		if type(number) ~= "number" then
+			error(("there is no quest '%s'"):format(tostring(name)), 4)
+		end
+		numbers[name] = number
+	end
+	return number
+end
+
+-- Asked by the scripts of this server, which know quests by name.
+function kinetix.hooks.quest(who, name)
+	return math.max(0, parts.classes.old(who):getStorageValue(number_of(name)))
+end
+
+function kinetix.hooks.set_quest(who, name, value)
+	return parts.classes.old(who):setStorageValue(number_of(name), value)
+end
+
+function kinetix.hooks.disguise(who, monster, seconds)
+	-- Defined by the library of Canary.
+	return parts.classes.old(who):setMonsterOutfit(monster, seconds * 1000)
 end
 
 return storages

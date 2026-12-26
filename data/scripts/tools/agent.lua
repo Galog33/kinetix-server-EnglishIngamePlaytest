@@ -6,20 +6,25 @@
 local JAMS = 5 -- in a hundred. ASSUMED(15.40): from Canary
 local JAMMED = "Oh no! Your tool is jammed and can't be used for a minute."
 
+local quests = include("tools/quests")
+
 local common = { "rope", "shovel", "pick", "machete" }
--- The type that follows each is the jammed one. The crowbar and the spoon
--- only serve quests, which are asked before.
+local only_quests = { crowbar = true, spoon = true }
+-- The type that follows each is the jammed one.
 local tools = {
-	[9594] = { "kitchen_knife" }, -- sneaky stabber of eliteness
+	[9594] = { "kitchen_knife", "spoon" }, -- sneaky stabber of eliteness
 	[9596] = { "scythe", "sickle" }, -- squeezing gear of girlpower
-	[9598] = { "kitchen_knife" }, -- whacking driller of fate
+	[9598] = { "kitchen_knife", "crowbar" }, -- whacking driller of fate
 }
 
 for type, others in pairs(tools) do
-	local works = {}
-	for _, names in ipairs({ common, others }) do
-		for _, name in ipairs(names) do
-			works[#works + 1] = include("tools/" .. name)
+	local names, works = {}, {}
+	for _, list in ipairs({ common, others }) do
+		for _, name in ipairs(list) do
+			names[#names + 1] = name
+			if not only_quests[name] then
+				works[#works + 1] = include("tools/" .. name)
+			end
 		end
 	end
 
@@ -31,8 +36,11 @@ for type, others in pairs(tools) do
 				use.player:say(JAMMED)
 				use.player:count_toward("Bad Timing", 10)
 				return true
-			elseif use.older() then
-				return true
+			end
+			for _, name in ipairs(names) do
+				if quests.serve(name, use) then
+					return true
+				end
 			end
 			for _, work in ipairs(works) do
 				if work(use) then

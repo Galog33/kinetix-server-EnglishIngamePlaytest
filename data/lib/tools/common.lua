@@ -51,6 +51,23 @@ function tools.harvest(use, crops)
 	return true
 end
 
+-- Turns an item into another type for some seconds. What someone changed in
+-- the meantime stays as it is.
+function tools.change_for(seconds, item, into)
+	local before, at = item:type(), item:position()
+	if not item:become(into) then
+		return false
+	end
+	after(seconds * 1000, function()
+		local tile = world.tile(at)
+		local changed = tile and tile:item(into)
+		if changed then
+			changed:become(before)
+		end
+	end)
+	return true
+end
+
 tools.reed = { into = 30624, gives = 30975 }
 
 return tools

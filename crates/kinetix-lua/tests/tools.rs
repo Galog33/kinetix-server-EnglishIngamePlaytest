@@ -9,8 +9,6 @@
 
 mod common;
 
-use std::{fs, fs::File};
-
 use common::{Game, own_scripts};
 use kinetix_core::{Data, Position, Spot};
 use kinetix_data::{
@@ -150,41 +148,6 @@ fn game_with(special: &[(Position, u16)], safe: &[Position]) -> Game {
 }
 
 impl Game {
-    /// Uses a tool that lies under the player on the topmost item of a tile.
-    fn work(&mut self, tool: u16, on: Position) {
-        let types = self.types_at(on);
-        self.work_on(tool, on, *types.last().unwrap());
-    }
-
-    fn work_on(&mut self, tool: u16, on: Position, type_id: u16) {
-        let here = self.position();
-        if !self.types_at(here).contains(&tool) {
-            self.lay(tool, 1, here);
-        }
-        let stack = self.index_of(on, type_id);
-        let spot = Spot::Tile(on);
-        let on = UseOn::Thing {
-            spot,
-            stack,
-            type_id,
-        };
-        self.use_at(here, tool, on);
-    }
-
-    fn lay(&self, type_id: u16, count: u16, at: Position) {
-        let mut world = self.world.borrow_mut();
-        let item = world.create_item(type_id, count).unwrap();
-        world.lay_down(at, item).unwrap();
-        drop(world);
-        self.engine.settle(self.now);
-    }
-
-    fn carried(&self, type_id: u16) -> u32 {
-        self.world
-            .borrow()
-            .count_carried(self.player, type_id, None)
-    }
-
     fn friend(&self, at: Position) -> CreatureId {
         let mut creature = Creature::new("Friend", at, 100);
         let mut player = Player::default();
@@ -194,17 +157,6 @@ impl Game {
         let id = self.world.borrow_mut().add_creature(creature);
         self.engine.settle(self.now);
         id
-    }
-
-    fn place_of(&self, id: CreatureId) -> Position {
-        self.world.borrow().creature(id).unwrap().position()
-    }
-
-    /// Makes every draw of scripts give this, within what was asked.
-    fn draw(&self, number: u32) {
-        self.run(&format!(
-            "math.random = function(a, b) return math.max(b and a or 1, math.min(b or a, {number})) end"
-        ));
     }
 }
 
@@ -407,24 +359,10 @@ fn a_tool_of_agents_jams() {
 #[test]
 #[ignore = "needs the content and the map"]
 fn tools_work_on_the_real_map() {
-    let content = common::content();
-    let read = |path: &str| fs::read(content.join(path)).unwrap();
-    let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
-    types.apply_xml(&read("items/items.xml")).unwrap();
-    let map = File::open(content.join("world/otservbr.otbm")).unwrap();
-    let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
-    world.number_items_from(1_000);
-    let mut game = Game::new(world, Position::new(32_369, 32_241, 7));
-    let report = game.engine.load(&Folders {
-        own: own_scripts(),
-        ported: Some(content),
-        festivals: false,
-    });
-    let report = report.unwrap();
+    let (mut game, report) = Game::on_the_real_map();
     let ours = |text: &&String| text.contains("tools") || text.contains("register_actions");
     assert_eq!(report.waiting.iter().find(ours), None);
     assert_eq!(report.broken.iter().find(ours), None);
-    game.engine.startup(game.now);
     game.run(&format!("assert(world.players()[1]:give({BACKPACK}))"));
     game.draw(50);
     let progress = |game: &Game, name: &str| {
@@ -492,24 +430,16 @@ fn tools_work_on_the_real_map() {
     assert_eq!((game.carried(6277), game.carried(6278)), (0, 1));
 }
 
-impl Game {
-    fn stand_beside(&self, place: Position) {
-        let mut around = (0..9).map(|n| {
-            let (x, y) = (place.x + n % 3 - 1, place.y + n / 3 - 1);
-            Position::new(x, y, place.z)
-        });
-        let free = around.find(|&at| {
-            let world = self.world.borrow();
-            let leads = |&id: &u16| {
-                let kind = world.item_types().get(id);
-                kind.is_some_and(|kind| kind.floor_change.is_some())
-            };
-            let types = self.types_at(at);
-            at != place
-                && world.traits(at).has_ground()
-                && !world.traits(at).blocks()
-                && !types.iter().any(leads)
-        });
-        self.place(free.unwrap());
-    }
+#[test]
+fn a_script_may_remove_later_what_it_created() {
+    let mut game = game(&[]);
+    game.run(&format!(
+        "local spot = world.create({STONE}, 1, world.position(103, 103, 7)) \
+         local coins = world.create({COIN}, 3, world.position(102, 102, 7)) \
+         local more = world.create({COIN}, 2, world.position(102, 102, 7)) \
+         after(1000, function() assert(spot:remove()) assert(more:exists()) end)"
+    ));
+    assert!(game.types_at(at(3, 3, 7)).contains(&STONE));
+    game.live(1_500);
+    assert!(!game.types_at(at(3, 3, 7)).contains(&STONE));
 }

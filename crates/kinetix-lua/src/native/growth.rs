@@ -3,8 +3,9 @@
 
 //! What creatures and players are and become, for scripts.
 
+use kinetix_core::Outfit;
 use kinetix_game::{Creature, Feat, Vocation};
-use mlua::Table;
+use mlua::{Lua, Table};
 
 use crate::{context::Context, object::Who};
 
@@ -32,23 +33,12 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.add("outfit", |lua, who: Who| {
         let context = Context::of(lua)?;
         let look = context.world().creature(who.0).map(Creature::shown_outfit);
-        let Some(look) = look else { return Ok(None) };
-        let table = lua.create_table()?;
-        let [head, body, legs, feet] = look.colors;
-        let [mount_head, mount_body, mount_legs, mount_feet] = look.mount_colors;
-        table.raw_set("lookType", look.look)?;
-        table.raw_set("lookTypeEx", look.item)?;
-        table.raw_set("lookHead", head)?;
-        table.raw_set("lookBody", body)?;
-        table.raw_set("lookLegs", legs)?;
-        table.raw_set("lookFeet", feet)?;
-        table.raw_set("lookAddons", look.addons)?;
-        table.raw_set("lookMount", look.mount)?;
-        table.raw_set("lookMountHead", mount_head)?;
-        table.raw_set("lookMountBody", mount_body)?;
-        table.raw_set("lookMountLegs", mount_legs)?;
-        table.raw_set("lookMountFeet", mount_feet)?;
-        Ok(Some(table))
+        look.map(|look| outfit_table(lua, look)).transpose()
+    })?;
+    natives.add("monster_outfit", |lua, name: String| {
+        let context = Context::of(lua)?;
+        let look = context.world().monster_kind(&name).map(|kind| kind.outfit);
+        look.map(|look| outfit_table(lua, look)).transpose()
     })?;
     natives.ask("target_of", |world, who: Who| {
         world.creature(who.0).and_then(Creature::target).map(Who)
@@ -267,4 +257,24 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
             })
             .collect::<std::collections::HashMap<_, _>>()
     })
+}
+
+/// How something looks, as scripts read it.
+fn outfit_table(lua: &Lua, look: Outfit) -> mlua::Result<Table> {
+    let table = lua.create_table()?;
+    let [head, body, legs, feet] = look.colors;
+    let [mount_head, mount_body, mount_legs, mount_feet] = look.mount_colors;
+    table.raw_set("lookType", look.look)?;
+    table.raw_set("lookTypeEx", look.item)?;
+    table.raw_set("lookHead", head)?;
+    table.raw_set("lookBody", body)?;
+    table.raw_set("lookLegs", legs)?;
+    table.raw_set("lookFeet", feet)?;
+    table.raw_set("lookAddons", look.addons)?;
+    table.raw_set("lookMount", look.mount)?;
+    table.raw_set("lookMountHead", mount_head)?;
+    table.raw_set("lookMountBody", mount_body)?;
+    table.raw_set("lookMountLegs", mount_legs)?;
+    table.raw_set("lookMountFeet", mount_feet)?;
+    Ok(table)
 }
