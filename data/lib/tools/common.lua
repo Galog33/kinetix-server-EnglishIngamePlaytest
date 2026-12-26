@@ -12,10 +12,20 @@ function tools.set(...)
 	return found
 end
 
--- The item a tool was used on; nothing for creatures.
+-- The item a tool was used on. Clicking where someone stands aims at who is
+-- there: then it is what the place is made of, not what lies there loose.
 function tools.item_of(use)
 	local target = use.target
-	return target and target:is_item() and target:exists() and target or nil
+	if target and target:is_item() then
+		return target:exists() and target or nil
+	end
+	local tile, found = target and tools.ground_of(use), nil
+	for _, item in ipairs(tile and tile:items() or {}) do
+		if not kind(item:type(), "movable") then
+			found = item
+		end
+	end
+	return found
 end
 
 -- The tile a tool was used on; nothing for what is in a container or worn.

@@ -294,6 +294,20 @@ fn a_shovel_takes_everyone_down_and_a_pick_nobody() {
 }
 
 #[test]
+fn a_shovel_digs_under_who_is_clicked() {
+    let pile = at(3, 3, 7);
+    let mut game = game(&[(pile, PILE)]);
+    let friend = game.friend(pile);
+    let here = game.position();
+    game.lay(SHOVEL, 1, here);
+    game.lay(STONE, 1, pile);
+    game.use_at(here, SHOVEL, UseOn::Creature(friend));
+    assert!(game.types_at(pile).contains(&HOLE));
+    assert_eq!(game.place_of(friend), at(3, 3, 8));
+    assert_eq!(game.position(), at(3, 3, 8));
+}
+
+#[test]
 fn sand_rests_after_something_was_found() {
     let sand = at(3, 3, 7);
     let mut game = game(&[(sand, SAND)]);
