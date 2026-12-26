@@ -62,6 +62,10 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("teleport", |world, (who, x, y, z): (Who, u16, u16, u8)| {
         outcome(world.teleport(who.0, position((x, y, z))))
     })?;
+    // Whether zones and houses let a player go to a tile.
+    natives.ask("may_go", |world, (who, x, y, z): (Who, u16, u16, u8)| {
+        outcome(world.check_zone(who.0, position((x, y, z))))
+    })?;
     natives.change(
         "tell",
         |world, (who, kind, text): (Who, String, String)| -> Outcome {

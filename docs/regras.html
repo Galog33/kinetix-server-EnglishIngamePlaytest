@@ -48,7 +48,7 @@
 <button type="button" data-state="half" aria-pressed="false">A conferir</button>
 <button type="button" data-state="own" aria-pressed="false">Nossa</button>
 </div>
-<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a></nav>
+<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a></nav>
 <p id="none" hidden>Nada encontrado. Tente outra palavra ou escolha “Todas”.</p>
 <section class="group diff" id="diferente"><h2>O que é diferente</h2>
 <p>Pontos em que o Kinetix não age como o Canary ou ainda não age como o jogo oficial.</p>
@@ -68,6 +68,9 @@
 <tr><td>Colar que piora um elemento</td><td>Não gasta carga com o elemento que ele piora.</td><td>No Canary gasta. Jogadores do oficial contam que só gasta com o elemento protegido.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Monstro longe de casa</td><td>Sem ninguém por perto, volta direto para o lugar dele.</td><td>No Canary volta andando.</td><td><span class="s own">Nossa</span></td></tr>
 <tr><td>Fechar portas</td><td>A porta fica aberta se o que está nela não tiver para onde ir.</td><td>No Canary o item pode sumir ou ser empurrado.</td><td><span class="s own">Nossa</span></td></tr>
+<tr><td>Corda e monstros</td><td>A corda puxa jogadores e itens, mas não monstros.</td><td>No Canary também puxa monstros. No oficial, segundo jogadores, isso acabou em 2010.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Quem está na pedra solta</td><td>Cai junto quando alguém abre o buraco com a pá.</td><td>No Canary só desce quem cavou.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ferramentas de agente</td><td>Não quebram objetos, e avisam de novo se usadas enquanto emperradas.</td><td>No Canary quebram, como o machete.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Comprar e transferir casas</td><td>Só pela Cyclopedia.</td><td>Os comandos <i>!buyhouse</i>, <i>!sellhouse</i> e <i>!leavehouse</i> não existem. No oficial também dá para fazer pelo site do jogo.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Itens de moedas e de premium</td><td>O Premium Scroll e a moeda em forma de item não fazem nada.</td><td>No Canary dão premium e moedas. No oficial, o pergaminho saiu do jogo e as moedas são só da conta.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Transferência no banco</td><td>Para qualquer personagem com vocação, mesmo fora do jogo.</td><td>É o que o próprio banqueiro diz.</td><td><span class="s half">A conferir</span></td></tr>
@@ -346,6 +349,18 @@
 <tr><td>Itens no chão</td><td>Somem uma vez por dia, no server save. O que está dentro das casas fica.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Itens no chão das cidades</td><td>Somem junto com os outros.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Limite de itens</td><td>Até 1.000 no mesmo lugar do chão. Itens agrupados contam como um.</td><td><span class="s half">A conferir</span></td></tr>
+</tbody></table></section>
+<section class="group" id="ferramentas"><h2>Ferramentas</h2>
+<table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
+<tr><td>Corda</td><td>Sobe pelos pontos de corda e puxa quem ou o que está no buraco. Quem sobe sai ao sul do buraco, se houver lugar.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Corda e zona de proteção</td><td>Quem não pode entrar na zona de proteção ou na casa também não é puxado para lá.</td><td><span class="s own">Nossa</span></td></tr>
+<tr><td>Pá</td><td>Abre pedras soltas, e quem cavou desce. O buraco fecha depois de 5 minutos.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Cavar a areia</td><td>6% de chance de achar algo: quase sempre um escaravelho e, em 4,7% das vezes, uma moeda. Depois disso, o lugar descansa 1 hora.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Picareta</td><td>Abre chão fraco e gelo. Quem está em cima não cai.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Pedra brilhante</td><td>Vira diamante pequeno (49%), moeda de platina (45%), moeda de ouro (5%) ou moeda de cristal (1%).</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ferramentas de agente</td><td>Fazem o trabalho de várias. A cada uso, 5% de chance de emperrar por 1 minuto.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Triturador de gemas</td><td>Gema pequena rende de 1 a 4 fragmentos menores; média, de 2 a 8; grande, de 1 a 4 maiores. O de âmbar não se gasta e tritura até 10 por vez.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Sem espaço na mochila</td><td>O que a ferramenta rende fica no chão, aos pés do jogador.</td><td><span class="s own">Nossa</span></td></tr>
 </tbody></table></section>
 </div></main>
 <footer>

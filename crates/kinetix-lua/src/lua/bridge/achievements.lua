@@ -3,7 +3,7 @@
 
 -- Achievements are values kept about a player, under the names Canary uses.
 local kinetix, parts = ...
-local native = kinetix.native
+local native, classes = kinetix.native, parts.classes
 
 local by_id, by_name = {}, {}
 
@@ -99,6 +99,20 @@ function Player:addAchievement(value, silent)
 	if silent ~= false then
 		native.tell(self, "event", ('Congratulations! You earned the achievement "%s".'):format(achievement.name))
 	end
+	return true
+end
+
+-- Asked by the scripts of this server, which know achievements by name.
+function kinetix.hooks.counted(who, name, goal)
+	find(name)
+	local player = classes.old(who)
+	-- Defined by the library of Canary.
+	player:addAchievementProgress(name, goal)
+	return true
+end
+
+function kinetix.hooks.collected(who, name, part, goal)
+	AchievementRules.collect(classes.old(who), find(name).id, part, goal)
 	return true
 end
 

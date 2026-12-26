@@ -296,12 +296,18 @@ function Player:refuse(text)
 	return native.tell(self, "failure", text)
 end
 
+-- Words over its head, or over another place, that are no chat.
 function Player:say(text, at)
-	return native.say(self, text, at)
+	return native.say(self, text, "scene", at)
 end
 
 function Player:teleport(to)
 	return native.teleport(self, place(to))
+end
+
+-- Whether zones and houses let it be there; if not, also the reason.
+function Player:may_go(to)
+	return native.may_go(self, place(to))
 end
 
 function Player:turn(direction)
@@ -317,6 +323,16 @@ function Player:give(what, count)
 	return native.give(self, what)
 end
 
+-- Gives items of a type. What the player cannot carry lies at its feet.
+function Player:hand(kind, count)
+	local given = native.give(self, { { kind, count or 1 } })
+	if given then
+		return true
+	end
+	local item = native.create(kind, count or 1)
+	return item ~= nil and (native.lay_down(item, place(self:position())))
+end
+
 -- Takes items of a type: all or nothing.
 function Player:take(kind, count)
 	return native.take(self, kind, count or 1)
@@ -328,6 +344,18 @@ end
 
 function Player:worn(slot)
 	return native.worn(self, slot)
+end
+
+-- One more time of what an achievement asks for. The bridge knows them.
+function Player:count_toward(achievement, goal)
+	local run = kinetix.hooks.counted
+	return run ~= nil and run(self, achievement, goal)
+end
+
+-- One of the different things an achievement asks for.
+function Player:collect_toward(achievement, part, goal)
+	local run = kinetix.hooks.collected
+	return run ~= nil and run(self, achievement, part, goal)
 end
 
 -- Keeps the player from speaking for some seconds; zero ends it. False for
@@ -419,6 +447,16 @@ function Tile:item(kind)
 	end
 end
 
+-- Types of its items, from the ground up.
+function Tile:types()
+	return native.tile_types(place(self.position))
+end
+
+function Tile:is_house()
+	local x, y, z = place(self.position)
+	return native.tile_is(x, y, z, "house")
+end
+
 function Tile:items()
 	return native.tile_items(place(self.position))
 end
@@ -459,6 +497,18 @@ function world.create(kind, count, at)
 		return item
 	end
 	return nil, reason
+end
+
+-- Brings a monster to a tile, or beside it if there is no room.
+function world.monster(name, at)
+	local x, y, z = place(at)
+	return native.create_monster(name, x, y, z, nil, true)
+end
+
+-- Hour and minute of the day in the game.
+function world.clock()
+	local minutes = native.time_of_day()
+	return math.floor(minutes / 60), minutes % 60
 end
 
 function world.effect(at, effect, only)
@@ -513,13 +563,29 @@ end
 
 local on_use = { position = 1, unique_id = 1, action_id = 1, type = 1, far = 1, run = 1 }
 
+-- What the bridge has for types of items that a script here answers for.
+local older = {}
+
+function kinetix.keep_older(kind, number)
+	older[kind] = older[kind] or number
+end
+
 -- `run` receives what is used, by whom and on what. Returning false leaves the
--- item to its common use, such as opening.
+-- item to its common use, such as opening. `use.older()` asks the script of
+-- Canary for the same type, where quests not rewritten yet are; it tells
+-- whether that one took care of it.
 function on.use(given)
 	options(given, on_use, "on.use")
 	local run = given.run
-	local number = kinetix.keep(function(player, item, _, _, _, target, x, y, z)
+	local number = kinetix.keep(function(player, item, from_x, from_y, from_z, target, x, y, z)
+		local kind = native.item(item, "type")
 		return run({
+			older = function()
+				local number = older[kind]
+				return number ~= nil
+					and kinetix.can_run(number)
+					and kinetix.run(number, player, item, from_x, from_y, from_z, target, x, y, z) == true
+			end,
 			player = player,
 			item = item,
 			target = target,

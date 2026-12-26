@@ -45,7 +45,9 @@ local function answer(event, object, run, code)
 	for _, key in ipairs(object.keys) do
 		-- Whoever registered first keeps it, such as a script already rewritten
 		-- for this server.
-		native.answer(event, key[1], key[2], number, object.far or false)
+		if not native.answer(event, key[1], key[2], number, object.far or false) and event == "use" and key[1] == "type" then
+			kinetix.keep_older(key[2], number)
+		end
 	end
 	return true
 end

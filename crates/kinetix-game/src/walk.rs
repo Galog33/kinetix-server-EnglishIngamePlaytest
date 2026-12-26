@@ -297,7 +297,10 @@ impl World {
 
     /// Who fought another player waits before entering a protection zone, and
     /// only who is invited enters a house.
-    fn check_zone(&self, id: CreatureId, target: Position) -> Result<(), Refusal> {
+    ///
+    /// # Errors
+    /// Tells why it may not go there.
+    pub fn check_zone(&self, id: CreatureId, target: Position) -> Result<(), Refusal> {
         let locked = self
             .creature(id)
             .and_then(Creature::player)

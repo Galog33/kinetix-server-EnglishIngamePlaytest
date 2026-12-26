@@ -1,0 +1,52 @@
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
+
+-- The tools of secret agents do the work of many, until they jam.
+-- They are no weapons: they do not break things as a machete does.
+local JAMS = 5 -- in a hundred. ASSUMED(15.40): from Canary
+local JAMMED = "Oh no! Your tool is jammed and can't be used for a minute."
+
+local common = { "rope", "shovel", "pick", "machete" }
+-- The type that follows each is the jammed one. The crowbar and the spoon
+-- only serve quests, which are asked before.
+local tools = {
+	[9594] = { "kitchen_knife" }, -- sneaky stabber of eliteness
+	[9596] = { "scythe", "sickle" }, -- squeezing gear of girlpower
+	[9598] = { "kitchen_knife" }, -- whacking driller of fate
+}
+
+for type, others in pairs(tools) do
+	local works = {}
+	for _, names in ipairs({ common, others }) do
+		for _, name in ipairs(names) do
+			works[#works + 1] = include("tools/" .. name)
+		end
+	end
+
+	on.use({
+		type = type,
+		run = function(use)
+			if math.random(100) <= JAMS then
+				use.item:become(type + 1)
+				use.player:say(JAMMED)
+				use.player:count_toward("Bad Timing", 10)
+				return true
+			elseif use.older() then
+				return true
+			end
+			for _, work in ipairs(works) do
+				if work(use) then
+					return true
+				end
+			end
+			return false
+		end,
+	})
+
+	on.use({
+		type = type + 1,
+		run = function(use)
+			use.player:say(JAMMED)
+		end,
+	})
+end

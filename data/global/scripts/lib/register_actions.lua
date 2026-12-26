@@ -1,12 +1,7 @@
-local holeId = { 294, 369, 370, 385, 394, 411, 412, 413, 432, 433, 435, 482, 483, 594, 595, 609, 610, 615, 868, 874, 1156, 4824, 7515, 7516, 7517, 7518, 7519, 7520, 7521, 7522, 7737, 7755, 7762, 7767, 7768, 8144, 8690, 8709, 12203, 12961, 17239, 19220, 23364 }
 local itemsGrinder = {
 	[675] = { item_id = 30004, effect = CONST_ME_BLUE_FIREWORKS }, -- Sapphire dust
 	[16122] = { item_id = 21507, effect = CONST_ME_GREENSMOKE }, -- Pinch of crystal dust
 }
-local holes = { 593, 606, 608, 867, 21341 }
-local jungleGrass = { 3696, 3702, 17153 }
-local wildGrowth = { 2130, 3635, 30224 }
-local fruits = { 3584, 3585, 3586, 3587, 3588, 3589, 3590, 3591, 3592, 3593, 3595, 3596, 5096, 8011, 8012, 8013 }
 local lava = {
 	Position(32808, 32336, 11),
 	Position(32809, 32336, 11),
@@ -316,36 +311,14 @@ function onDestroyItem(player, item, fromPosition, target, toPosition, isHotkey)
 	return true
 end
 
+-- The work of each tool is in data/lib/tools. What is left here are quests.
+
 function onUseRope(player, item, fromPosition, target, toPosition, isHotkey)
-	if toPosition.x == CONTAINER_POSITION then
-		return false
+	-- The rope itself still has to climb.
+	if target.itemid == 7762 and player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.TutorialHintsStorage) < 22 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have successfully used your rope to climb out of the hole. Congratulations! Now continue to the east.")
 	end
-
-	local tile = Tile(toPosition)
-	if tile and tile:isRopeSpot() then
-		player:teleportTo(toPosition:moveUpstairs(), true)
-		if target.itemid == 7762 then
-			if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.TutorialHintsStorage) < 22 then
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have successfully used your rope to climb out of the hole. Congratulations! Now continue to the east.")
-			end
-		end
-	elseif table.contains(holeId, target.itemid) then
-		toPosition.z = toPosition.z + 1
-		tile = Tile(toPosition)
-		if tile then
-			local thing = tile:getTopVisibleThing()
-			if thing:isItem() and thing:getType():isMovable() then
-				return thing:moveTo(toPosition:moveUpstairs())
-			elseif thing:isCreature() and thing:isPlayer() then
-				return thing:teleportTo(toPosition:moveUpstairs())
-			end
-		end
-
-		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
-	else
-		return false
-	end
-	return true
+	return false
 end
 
 function onUseShovel(player, item, fromPosition, target, toPosition, isHotkey)
@@ -398,30 +371,8 @@ function onUseShovel(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 	end
 
-	if table.contains(holes, target.itemid) then
-		target:transform(target.itemid + 1)
-		target:decay()
-		toPosition.z = toPosition.z + 1
-		if Tile(toPosition):hasFlag(TILESTATE_PROTECTIONZONE) and player:isPzLocked() then
-			player:sendCancelMessage(RETURNVALUE_PLAYERISPZLOCKED)
-			return true
-		end
-		player:teleportTo(toPosition, true)
-		player:addAchievementProgress("The Undertaker", 500)
-	elseif target.itemid == 1822 and target:getPosition() == Position(33222, 31100, 7) then
+	if target.itemid == 1822 and target:getPosition() == Position(33222, 31100, 7) then
 		player:teleportTo(Position(33223, 31100, 8))
-	elseif table.contains({ 231, 231 }, target.itemid) then
-		local rand = math.random(100)
-		if target.actionid == 100 and rand <= 20 then
-			target:transform(615)
-			target:decay()
-		elseif rand == 1 then
-			Game.createItem(3042, 1, toPosition)
-			player:addAchievementProgress("Gold Digger", 100)
-		elseif rand > 95 then
-			Game.createMonster("Scarab", toPosition)
-		end
-		toPosition:sendMagicEffect(CONST_ME_POFF)
 		-- Wrath of the Emperor Quest
 	elseif target.actionid == 8024 then
 		player:addItem(11341, 1)
@@ -582,49 +533,7 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 	end
 
-	if table.contains({ 354, 355 }, target.itemid) and target.actionid == 101 then
-		target:transform(394)
-		target:decay()
-	elseif target.itemid == 10310 then
-		-- shiny stone refining
-		local chance = math.random(1, 100)
-		if chance == 1 then
-			player:addItem(3043, 1) -- 1% chance of getting crystal coin
-		elseif chance <= 6 then
-			player:addItem(3031, 1) -- 5% chance of getting gold coin
-		elseif chance <= 51 then
-			player:addItem(3035, 1) -- 45% chance of getting platinum coin
-		else
-			player:addItem(3028, 1) -- 49% chance of getting small diamond
-		end
-		target:getPosition():sendMagicEffect(CONST_ME_BLOCKHIT)
-		target:remove(1)
-		player:addAchievementProgress("Petrologist", 100)
-	elseif target.itemid == 7200 then
-		target:transform(7236)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 593 then
-		target:transform(594)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 21341 then
-		target:transform(21342)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 606 then
-		target:transform(615)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 608 then
-		target:transform(609)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 867 then
-		target:transform(868)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_HITAREA)
-	elseif target.itemid == 7806 then
+	if target.itemid == 7806 then
 		-- Sea of light quest
 		if player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Questline) ~= 4 then
 			return false
@@ -746,11 +655,6 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 			toPosition:sendMagicEffect(CONST_ME_POFF)
 			doTargetCombatHealth(0, player, COMBAT_PHYSICALDAMAGE, -31, -39, CONST_ME_NONE)
 		end
-	elseif target.itemid == 355 and target.actionid == 101 then
-		-- The Banshee Quest
-		target:transform(394)
-		target:decay()
-		toPosition:sendMagicEffect(CONST_ME_POFF)
 	elseif target.actionid == 50090 then
 		-- The Hidden City of Beregar Quest
 		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.WayToBeregar) == 1 then
@@ -799,9 +703,6 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 		-- Wrath of the emperor quest
 		player:addItem(11339, 1)
 		player:say("The cracked part of the table lets you cut out a large chunk of wood with your pick.", TALKTYPE_MONSTER_SAY)
-	elseif target.itemid == 372 then
-		target:transform(394)
-		target:decay()
 	elseif target.itemid == 2071 then
 		-- Jack to the Future Quest
 		if player:getStorageValue(Storage.Quest.U8_7.JackFutureQuest.Statue) ~= 1 then
@@ -834,28 +735,6 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	return true
-end
-
-function onUseMachete(player, item, fromPosition, target, toPosition, isHotkey)
-	if table.contains(jungleGrass, target.itemid) then
-		target:transform(target.itemid == 17153 and 17151 or target.itemid - 1)
-		target:decay()
-		player:addAchievementProgress("Nothing Can Stop Me", 100)
-		return true
-	end
-
-	if table.contains(wildGrowth, target.itemid) then
-		toPosition:sendMagicEffect(CONST_ME_POFF)
-		target:remove()
-		player:addAchievementProgress("Nothing Can Stop Me", 100)
-		return true
-	elseif target.itemid == 30623 then -- reed
-		target:transform(30624)
-		target:decay()
-		Game.createItem(30975, 1, toPosition)
-	end
-
-	return onDestroyItem(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUseCrowbar(player, item, fromPosition, target, toPosition, isHotkey)
@@ -1008,40 +887,17 @@ function onUseSpikedSquelcher(player, item, fromPosition, target, toPosition, is
 end
 
 function onUseScythe(player, item, fromPosition, target, toPosition, isHotkey)
-	if not table.contains({ 3453, 9596 }, item.itemid) then
-		return false
-	end
-
-	if target.itemid == 5464 then -- burning sugar cane
-		target:transform(5463)
-		target:decay()
-		Game.createItem(5466, 1, toPosition)
-		player:addAchievementProgress("Natural Sweetener", 50)
-		return true
-	elseif target.itemid == 3653 then -- wheat
-		target:transform(3651)
-		target:decay()
-		Game.createItem(3605, 1, toPosition)
-		player:addAchievementProgress("Happy Farmer", 200)
-		return true
-	elseif target.itemid == 30623 then -- reed
-		target:transform(30624)
-		target:decay()
-		Game.createItem(30975, 1, toPosition)
-		return true
 	-- The Secret Library Quest
-	elseif toPosition == Position(32177, 31925, 7) then
-		if player:getStorageValue(Storage.Quest.U11_80.TheSecretLibrary.LibraryPermission) == 7 then
-			player:teleportTo({ x = 32515, y = 32535, z = 12 })
-			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		else
-			Position(32177, 31925, 7):sendMagicEffect(CONST_ME_POFF)
-		end
-	else
+	if toPosition ~= Position(32177, 31925, 7) then
 		return false
 	end
-
-	return onDestroyItem(player, item, fromPosition, target, toPosition, isHotkey)
+	if player:getStorageValue(Storage.Quest.U11_80.TheSecretLibrary.LibraryPermission) == 7 then
+		player:teleportTo({ x = 32515, y = 32535, z = 12 })
+		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	else
+		toPosition:sendMagicEffect(CONST_ME_POFF)
+	end
+	return true
 end
 
 function onUseKitchenKnife(player, item, fromPosition, target, toPosition, isHotkey)
@@ -1147,12 +1003,6 @@ function onUseKitchenKnife(player, item, fromPosition, target, toPosition, isHot
 		player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.SpecialLeaves, 1)
 		player:addItem(3129, 1)
 		toPosition:sendMagicEffect(CONST_ME_BLOCKHIT)
-	elseif table.contains(fruits, target.itemid) and player:removeItem(6277, 1) then
-		target:remove(1)
-		player:addItem(6278, 1)
-		player:addAchievementProgress("With a Cherry on Top", 20)
-		AchievementRules.collect(player, 168, "decorated cake", 2) -- Piece of Cake
-		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 	else
 		return false
 	end
