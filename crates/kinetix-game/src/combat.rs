@@ -923,7 +923,7 @@ impl World {
         let by = by.filter(|&by| by != id && self.creatures.contains_key(by));
         let source = by.and_then(|by| self.named(by));
         if let Some(by) = by {
-            self.keep_busy(by);
+            self.note_attack(by, id);
         }
         let Some(victim) = self.named(id) else { return };
         let Some(creature) = self.creatures.get_mut(id).filter(|it| it.health() > 0) else {
@@ -1102,7 +1102,7 @@ impl World {
             if let Some(by) = by.filter(|&by| by != id) {
                 self.note_help(by, id, Help::Healed);
                 self.note_care(id, by, given);
-                self.keep_busy(by);
+                self.note_healed(by, id);
             }
             self.emit(GameEvent::HealthChanged { id });
             self.tell_given(id, given, false, by);

@@ -424,6 +424,14 @@ fn a_party_counts_what_monsters_leave_only_once() {
     assert_eq!(loot(&world), 60);
     world.price_hunt_by_leader(friend, true);
     assert_eq!(loot(&world), 60, "only the leader chooses");
+    let set_premium = |world: &mut World, id, until| {
+        let player = world.creature_mut(id).unwrap().player_mut().unwrap();
+        player.premium_until = until;
+    };
+    set_premium(&mut world, id, 0);
+    world.price_hunt_by_leader(id, true);
+    assert_eq!(loot(&world), 60, "it takes a premium account");
+    set_premium(&mut world, id, u32::MAX);
     world.price_hunt_by_leader(id, true);
     assert_eq!(
         loot(&world),

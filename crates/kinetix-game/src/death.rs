@@ -181,8 +181,12 @@ impl World {
         }
         let all: u64 = wounds.iter().map(|wound| wound.amount).sum();
         let mut shares: Vec<(CreatureId, u64)> = Vec::new();
+        let mut by_servants: Vec<(CreatureId, u64)> = Vec::new();
         for wound in wounds {
             let who = self.leader(wound.by);
+            if who != wound.by {
+                by_servants.push((who, wound.amount));
+            }
             match shares.iter_mut().find(|(known, _)| *known == who) {
                 Some((_, amount)) => *amount += wound.amount,
                 None => shares.push((who, wound.amount)),
@@ -234,15 +238,22 @@ impl World {
             .filter_map(|&(who, amount)| Some((who, amount, self.creature(who)?.player()?)))
             .reduce(|best, other| if other.1 > best.1 { other } else { best })
             .map(|(who, _, player)| (who, player.character, player.stamina_minutes));
-        // What members of a party that shares earn is put together.
+        // What members of a party that shares earn is put together, without the
+        // part of what serves them (tibia.com, manual 5.3.13).
+        // ASSUMED(15.40): whoever does not share earns that part too.
         let mut parties: Vec<(PartyId, u64)> = Vec::new();
         for (who, amount) in shares {
+            let party = self.sharing_party(who);
+            let lost = by_servants
+                .iter()
+                .filter(|it| party.is_some() && it.0 == who);
+            let amount = amount.saturating_sub(lost.map(|it| it.1).sum());
             let part = u128::from(experience) * u128::from(amount) / u128::from(all.max(1));
             let part = u64::try_from(part).unwrap_or(u64::MAX);
             if part == 0 {
                 continue;
             }
-            match self.sharing_party(who) {
+            match party {
                 Some(party) => match parties.iter_mut().find(|(known, _)| *known == party) {
                     Some((_, amount)) => *amount += part,
                     None => parties.push((party, part)),

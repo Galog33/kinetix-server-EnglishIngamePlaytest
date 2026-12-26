@@ -14,10 +14,12 @@ use crate::{
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct PartyId(pub u32);
 
-/// How far from the leader experience is shared, in tiles and in floors.
-/// ASSUMED(15.40): this and the time below are those of Canary.
+/// How far from the leader experience is shared, in tiles and in floors, by
+/// the manual of the game (tibia.com, 5.3.13).
 const REACH: (u16, u8) = (30, 1);
 /// Without fighting or healing for longer, a member stops all from sharing.
+/// ASSUMED(15.40): the manual asks for it without a time; this one is from
+/// what players wrote down.
 const IDLE_MS: u64 = 2 * 60_000;
 /// Monsters that give less are shared without a bonus.
 const WORTHY: u64 = 20;
@@ -90,6 +92,7 @@ pub struct Party {
     /// The leader comes first.
     people: Vec<CreatureId>,
     invited: Vec<CreatureId>,
+    /// From the start, since the update of March 2026 (tibia.com, news 8733).
     shares: bool,
     /// What each of the people did to the sharing when last looked at.
     standing: Vec<Sharing>,
@@ -232,7 +235,7 @@ impl World {
                     Party {
                         people: vec![leader],
                         invited: Vec::new(),
-                        shares: false,
+                        shares: true,
                         standing: vec![Sharing::Alone],
                         hunt,
                     },
@@ -724,8 +727,27 @@ impl World {
         self.review_hunt(party);
     }
 
-    /// Notes that a player fought or healed.
-    pub(crate) fn keep_busy(&mut self, id: CreatureId) {
+    /// Notes that a player, or what serves it, hurt a monster. Only those that
+    /// would attack count.
+    pub(crate) fn note_attack(&mut self, by: CreatureId, victim: CreatureId) {
+        let hostile = self
+            .creature(victim)
+            .and_then(Creature::monster)
+            .is_some_and(|monster| monster.kind.hostile);
+        let master = self.creature(self.leader(victim));
+        if hostile && master.is_none_or(|it| it.player().is_none()) {
+            self.keep_busy(by);
+        }
+    }
+
+    /// Notes that a player healed someone. Only its companions count.
+    pub(crate) fn note_healed(&mut self, by: CreatureId, healed: CreatureId) {
+        if self.are_companions(self.leader(by), healed) {
+            self.keep_busy(by);
+        }
+    }
+
+    fn keep_busy(&mut self, id: CreatureId) {
         let (leader, now) = (self.leader(id), self.now);
         if let Some(player) = self
             .creatures
@@ -811,7 +833,8 @@ fn it_is_new(party: Option<&Party>) -> bool {
     party.is_some_and(|it| it.people.len() == 1 && it.invited.len() == 1)
 }
 
-/// The lowest level that shares with the highest one: two thirds of it.
+/// The lowest level that shares with the highest one: not less than two thirds
+/// of it. Tables of players let one level lower in, against the manual.
 fn least_level(highest: u32) -> u32 {
     highest.saturating_mul(2).div_ceil(3)
 }
@@ -822,8 +845,8 @@ fn is_near(one: Position, other: Position) -> bool {
         && one.z.abs_diff(other.z) <= REACH.1
 }
 
-/// ASSUMED(15.40): the bonus of each number of different vocations is the one
-/// Canary took from a wiki; the official manual shows older numbers.
+/// The bonus of each number of different vocations is the one CipSoft announced
+/// in May 2026 (tibia.com, news 8783); the manual still shows older numbers.
 fn share_of(amount: u64, whole: u64, (vocations, favor): (usize, u16), people: u64) -> u64 {
     let bonus: u128 = match vocations {
         _ if whole < WORTHY => 0,

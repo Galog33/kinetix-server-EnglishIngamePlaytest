@@ -109,6 +109,10 @@ fn only_the_invited_join() {
     assert_eq!(world.party_of(eva), None);
     world.join_party(bia, ana);
     assert!(world.are_companions(ana, bia));
+    // Nobody fought yet, so they would share but do not.
+    assert_eq!(world.shield_seen(bia, ana), Shield::LeaderAtFault);
+    assert_eq!(world.shield_seen(ana, bia), Shield::MemberAtFault);
+    world.share_experience(ana, false);
     assert_eq!(world.shield_seen(bia, ana), Shield::Leader);
     assert_eq!(world.shield_seen(ana, bia), Shield::Member);
     // Only the older kind of open world marks companions.
@@ -153,7 +157,7 @@ fn the_next_one_leads_when_the_leader_goes() {
     world.invite(ana, eva);
     world.join_party(eva, ana);
     world.remove_creature(ana);
-    assert_eq!(world.shield_seen(eva, bia), Shield::Leader);
+    assert_eq!(world.shield_seen(eva, bia), Shield::LeaderAtFault);
     assert!(world.are_companions(bia, eva));
     world.remove_creature(bia);
     assert_eq!(world.party_of(eva), None);
@@ -175,8 +179,12 @@ fn nobody_leaves_during_a_fight() {
 #[test]
 fn experience_is_shared_only_while_all_take_part() {
     let (mut world, ana, bia) = pair();
-    world.share_experience(bia, true);
-    assert!(!world.party(world.party_of(ana).unwrap()).unwrap().shares());
+    let shares = |world: &World| world.party(world.party_of(ana).unwrap()).unwrap().shares();
+    assert!(shares(&world), "from the start");
+    world.share_experience(bia, false);
+    assert!(shares(&world), "only the leader decides");
+    world.share_experience(ana, false);
+    assert!(!shares(&world));
     world.share_experience(ana, true);
     hunt(&mut world, ana);
     assert_eq!((experience(&world, ana), experience(&world, bia)), (200, 0));
@@ -212,9 +220,74 @@ fn a_wide_spread_of_levels_does_not_share() {
         kinetix_game::Mark::default(),
     );
     world.heal(ana, 50, Some(bia), kinetix_game::Origin::Spell);
-    world.share_experience(ana, true);
     hunt(&mut world, ana);
     assert_eq!((experience(&world, ana), experience(&world, bia)), (200, 0));
+}
+
+/// Hurts someone a little and lets another heal it.
+fn heal(world: &mut World, hurt: CreatureId, by: CreatureId) {
+    let parts = [(Element::Physical, 100), (Element::Physical, 0)];
+    world.finish_wound(hurt, parts, None, kinetix_game::Mark::default());
+    world.heal(hurt, 50, Some(by), kinetix_game::Origin::Spell);
+}
+
+#[test]
+fn only_companions_and_monsters_that_attack_count_as_taking_part() {
+    let (mut world, ana, bia) = pair();
+    let eva = player(&mut world, "Eva", (50, 2), at(6, 6));
+    hunt(&mut world, ana);
+    let takes_part = |world: &mut World| {
+        let later = world.now() + 1000;
+        while world.take_due(later) {}
+        let party = world.party_of(ana).unwrap();
+        world.party(party).unwrap().is_sharing()
+    };
+    heal(&mut world, eva, bia);
+    assert!(!takes_part(&mut world), "a stranger was healed");
+    let sting = [(Element::Physical, 10), (Element::Physical, 0)];
+    world.finish_wound(eva, sting, Some(bia), kinetix_game::Mark::default());
+    assert!(!takes_part(&mut world), "a player was hurt");
+    world.define_monster(MonsterKind {
+        name: "Rabbit".into(),
+        max_health: 100,
+        hostile: false,
+        ..MonsterKind::default()
+    });
+    let rabbit = world.create_monster("Rabbit", at(8, 8), None, false);
+    let mark = kinetix_game::Mark::default();
+    world.finish_wound(rabbit.unwrap(), sting, Some(bia), mark);
+    assert!(!takes_part(&mut world), "it never attacks");
+    let rat = world.create_monster("Rat", at(9, 9), Some(eva), false);
+    let mark = kinetix_game::Mark::default();
+    world.finish_wound(rat.unwrap(), sting, Some(bia), mark);
+    assert!(!takes_part(&mut world), "it serves a player");
+    heal(&mut world, ana, bia);
+    assert!(takes_part(&mut world));
+}
+
+#[test]
+fn what_serves_a_member_takes_its_part_before_the_party() {
+    let (mut world, ana, bia) = pair();
+    hunt(&mut world, ana);
+    heal(&mut world, ana, bia);
+    let before = experience(&world, ana);
+    world.define_monster(MonsterKind {
+        name: "Troll".into(),
+        max_health: 100,
+        experience: 200,
+        ..MonsterKind::default()
+    });
+    let troll = world
+        .create_monster("Troll", at(8, 8), None, false)
+        .unwrap();
+    let wolf = world.create_monster("Rat", at(9, 9), Some(bia), false);
+    for (by, amount) in [(wolf.unwrap(), 50), (ana, 50)] {
+        let parts = [(Element::Physical, amount), (Element::Physical, 0)];
+        world.finish_wound(troll, parts, Some(by), kinetix_game::Mark::default());
+    }
+    // Half of 200 is left, with 35% more, for two.
+    assert_eq!(experience(&world, ana) - before, 68);
+    assert_eq!(experience(&world, bia), 68);
 }
 
 #[test]

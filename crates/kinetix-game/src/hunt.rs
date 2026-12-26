@@ -274,8 +274,13 @@ impl World {
         }
     }
 
-    /// The leader chooses whether its own prices count.
+    /// The leader chooses whether its own prices count, which takes a premium
+    /// account (tibia.com, news 5259).
     pub fn price_hunt_by_leader(&mut self, id: CreatureId, by_leader: bool) {
+        let player = self.creature(id).and_then(Creature::player);
+        if by_leader && !player.is_some_and(|it| it.is_premium(self.unix_time())) {
+            return;
+        }
         if let Some(hunt) = self.led_hunt(id) {
             hunt.changed |= hunt.by_leader != by_leader;
             hunt.by_leader = by_leader;
