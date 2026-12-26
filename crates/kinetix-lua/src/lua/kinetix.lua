@@ -396,6 +396,17 @@ function Player:look()
 	return outfit and outfit.lookType
 end
 
+-- Whether it may ride a mount, by its name: it owns the mount and has premium
+-- if that asks for it. Nobody rides one that the server took off its list.
+function Player:has_mount(name)
+	for _, mount in ipairs(native.looks("mounts")) do
+		if mount.name == name then
+			return native.has_mount(self, mount.number)
+		end
+	end
+	return false
+end
+
 -- Makes it look like a monster for some seconds.
 function Player:disguise(monster, seconds)
 	return kinetix.hooks.disguise(self, monster, whole(seconds, "seconds", 1, 86400))

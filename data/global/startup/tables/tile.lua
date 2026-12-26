@@ -1077,23 +1077,6 @@ TileAction = {
 }
 
 TileUnique = {
-	-- Lions rock quest (gems tile) scripts/actions/other/gems
-	[25006] = {
-		itemId = 21441,
-		itemPos = { x = 33069, y = 32298, z = 9 },
-	},
-	[25007] = {
-		itemId = 21442,
-		itemPos = { x = 33069, y = 32302, z = 9 },
-	},
-	[25008] = {
-		itemId = 21440,
-		itemPos = { x = 33077, y = 32302, z = 9 },
-	},
-	[25009] = {
-		itemId = 21437,
-		itemPos = { x = 33077, y = 32298, z = 9 },
-	},
 	[25010] = {
 		itemId = 431,
 		itemPos = { x = 32225, y = 32268, z = 9 },

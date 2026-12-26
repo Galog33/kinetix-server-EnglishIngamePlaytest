@@ -11,10 +11,6 @@ local masks = {
 		emptyMessage = "This palm is empty.",
 		storageKey = Storage.Quest.U12_20.KilmareshQuest.Sixth.SilverMask,
 	},
-	[31371] = { -- For Ivory mask action see data\scripts\actions\other\gems.lua
-		storage = 4,
-		storageKey = Storage.Quest.U12_20.KilmareshQuest.Sixth.IvoryMask,
-	},
 	[31372] = { -- Mirror Mask
 		storage = 8,
 		successMessage = "You have found a mirror mask.",

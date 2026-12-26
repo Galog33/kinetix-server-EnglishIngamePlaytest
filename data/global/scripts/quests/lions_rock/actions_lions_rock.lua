@@ -1,15 +1,3 @@
-local lionsRockSanctuaryRockId = 1852
-
-local rewards = {
-	"emerald bangle",
-	"giant shimmering pearl",
-	"gold ingot",
-	"green gem",
-	3039, -- red gem
-	"lion's heart",
-	"yellow gem",
-}
-
 local tests = {
 	{
 		storage = Storage.Quest.U10_70.LionsRock.OuterSanctum.LionsStrength,
@@ -108,36 +96,3 @@ end
 
 lionsGetHolyWater:position({ x = 33137, y = 32351, z = 6 })
 lionsGetHolyWater:register()
-
--- Lions rock fountain
-local lionsRockFountain = Action()
-
-function lionsRockFountain.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item:getId() ~= 6389 then
-		return false
-	end
-	if player:getStorageValue(Storage.Quest.U10_70.LionsRock.Time) < os.time() then
-		local reward = ""
-		if player:hasMount(40) then
-			repeat
-				reward = math.random(1, #rewards)
-			until rewards[reward] ~= "lion's heart"
-		else
-			reward = math.random(1, #rewards)
-		end
-		local iType = ItemType(rewards[reward])
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Something sparkles in the fountain's water. You draw out " .. iType:getArticle() .. " " .. iType:getName() .. ".")
-		player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-		player:addAchievement("Lion's Den Explorer")
-		item:transform(lionsRockSanctuaryRockId)
-		player:addItem(rewards[reward], 1)
-		player:setStorageValue(Storage.Quest.U10_70.LionsRock.Time, os.time() + 24 * 60 * 60)
-		player:setStorageValue(Storage.Quest.U10_70.LionsRock.Questline, 11)
-	else
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "At the moment there is neither a treasure nor anything else in the fountain. Perhaps you might return later.")
-	end
-	return true
-end
-
-lionsRockFountain:position({ x = 33073, y = 32300, z = 9 })
-lionsRockFountain:register()

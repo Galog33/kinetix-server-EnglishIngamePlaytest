@@ -45,7 +45,7 @@ local function empower(player, gem, thing, power)
 end
 
 on.use({
-	type = { RUBY, SAPPHIRE, EMERALD, AMETHYST, SMALL_RUBY, 3029, 3032, 3033 },
+	type = { RUBY, SAPPHIRE, EMERALD, AMETHYST, SMALL_RUBY, 3029, 3032, 3033, 9057 },
 	run = function(use)
 		if quests.serve("gem", use) then
 			return true
@@ -53,11 +53,7 @@ on.use({
 		local target = use.target
 		local known = powers[use.item:type()]
 		local power = known and target and target:is_item() and known[target:type()]
-		if power then
-			return empower(use.player, use.item, target, power)
-		end
-		-- Lion's Rock and Kilmaresh are still in the older scripts.
-		return use.older()
+		return power and empower(use.player, use.item, target, power) or false
 	end,
 })
 

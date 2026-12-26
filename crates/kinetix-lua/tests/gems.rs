@@ -21,9 +21,16 @@ const SMALL_RUBY: u16 = 3030;
 fn start() -> Game {
     let (game, report) = Game::on_the_real_map();
     let ours = |text: &&String| {
-        ["gems", "grinder", "feyrist", "elemental_spheres"]
-            .iter()
-            .any(|name| text.contains(name))
+        [
+            "gems",
+            "grinder",
+            "feyrist",
+            "elemental_spheres",
+            "lions_rock",
+            "kilmaresh",
+        ]
+        .iter()
+        .any(|name| text.contains(name))
     };
     let wrong: Vec<_> = report.waiting.iter().filter(ours).collect();
     assert!(wrong.is_empty(), "{wrong:?}");
@@ -246,4 +253,167 @@ fn the_machine_of_the_elemental_spheres_takes_twenty() {
     game.wait(2_000);
     game.work_on(AMETHYST, machine, 846);
     game.is_at(gems, 0);
+}
+
+const LINE: &str = "U10_70.LionsRock.Questline";
+const ROCKS: u16 = 1852;
+const FOUNTAIN: u16 = 6389;
+const SMALL_SAPPHIRE: u16 = 3029;
+/// Gem, socket, what the map has there and the flame.
+const SOCKETS: [(u16, Position, u16, u16); 4] = [
+    (9057, Position::new(33_077, 32_298, 9), 21_437, 21_465),
+    (SMALL_RUBY, Position::new(33_069, 32_298, 9), 21_441, 21_462),
+    (3033, Position::new(33_077, 32_302, 9), 21_440, 21_464),
+    (
+        SMALL_SAPPHIRE,
+        Position::new(33_069, 32_302, 9),
+        21_442,
+        21_463,
+    ),
+];
+const CENTER: Position = Position::new(33_073, 32_300, 9);
+
+impl Game {
+    fn read_the_signs(&self) {
+        self.set(LINE, 9);
+        for sign in ["SnakeSign", "LizardSign", "ScorpionSign", "HyenaSign"] {
+            self.set(&format!("U10_70.LionsRock.InnerSanctum.{sign}"), 1);
+        }
+    }
+
+    fn place_gem(&mut self, gem: u16, socket: Position) {
+        self.stand_beside(socket);
+        let top = *self.types_at(socket).last().unwrap();
+        self.work_on(gem, socket, top);
+        self.wait(1_500);
+    }
+
+    /// Whether the gem was spent; one that was not is taken away.
+    fn spent(&self, gem: u16) -> bool {
+        let left = self.has(self.position(), gem);
+        self.clean(&[gem]);
+        !left
+    }
+
+    fn light_all(&mut self) {
+        for (gem, socket, _, flame) in SOCKETS {
+            self.place_gem(gem, socket);
+            assert!(self.spent(gem) && self.has(socket, flame), "{gem}");
+        }
+    }
+
+    /// How many of a treasure it has, or lie at its feet for lack of a backpack.
+    fn drawn(&self, type_id: u16) -> u32 {
+        let here = self.types_at(self.position());
+        let lying = here.iter().filter(|&&kind| kind == type_id).count();
+        self.carried(type_id) + u32::try_from(lying).unwrap()
+    }
+
+    fn draw_treasure(&mut self) {
+        self.stand_beside(CENTER);
+        self.use_thing(CENTER, FOUNTAIN);
+        self.wait(1_500);
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn four_gems_make_the_fountain_of_lions_rock() {
+    let mut game = start();
+    let (ruby, socket, tile, flame) = SOCKETS[1];
+    game.place_gem(ruby, socket);
+    assert!(!game.spent(ruby), "without the inscriptions");
+    game.read_the_signs();
+    game.place_gem(SMALL_SAPPHIRE, socket);
+    assert!(!game.spent(SMALL_SAPPHIRE), "the wrong gem");
+    assert_eq!(*game.types_at(socket).last().unwrap(), tile);
+
+    game.place_gem(ruby, socket);
+    assert!(game.spent(ruby) && game.has(socket, flame));
+    game.place_gem(ruby, socket);
+    assert!(!game.spent(ruby), "it already burns");
+    game.live(61_000);
+    assert!(!game.has(socket, flame), "it burns on");
+    game.is_at(LINE, 9);
+
+    // In any order, after some went out.
+    game.light_all();
+    assert!(game.has(CENTER, FOUNTAIN) && !game.has(CENTER, ROCKS));
+    game.live(61_000);
+    for (gem, socket, tile, _) in SOCKETS {
+        assert_eq!(*game.types_at(socket).last().unwrap(), tile);
+        game.place_gem(gem, socket);
+        assert!(!game.spent(gem), "the fountain is there");
+    }
+
+    game.draw(1);
+    game.draw_treasure();
+    assert_eq!(game.drawn(3010), 1);
+    assert!(game.has(CENTER, ROCKS) && !game.has(CENTER, FOUNTAIN));
+    game.is_at(LINE, 11);
+    let told = game.told().join(" ");
+    for text in [
+        "ruby on the small socket",
+        "Something happens",
+        "an emerald bangle",
+        "Den Explorer",
+    ] {
+        assert!(told.contains(text), "{text}: {told}");
+    }
+
+    // Gems still work on the same day, but the fountain gives nothing.
+    game.light_all();
+    game.draw_treasure();
+    assert!(game.has(CENTER, FOUNTAIN) && game.drawn(3010) == 1);
+    game.set("U10_70.LionsRock.Time", 1);
+    game.draw_treasure();
+    assert!(game.has(CENTER, ROCKS) && game.drawn(3010) == 2);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn who_rides_the_lion_does_not_find_its_heart() {
+    let mut game = start();
+    let mounts = std::fs::read_to_string(common::content().join("items/mounts.xml")).unwrap();
+    game.world.borrow_mut().wardrobe.read(&mounts).unwrap();
+    game.read_the_signs();
+    for (rides, treasure) in [(false, 21_439), (true, 3037)] {
+        if rides {
+            let player = game.player;
+            let mut world = game.world.borrow_mut();
+            assert!(world.give_mount(player, 40));
+            let rider = world.creature_mut(player).unwrap().player_mut().unwrap();
+            rider.premium_until = u32::MAX; // the lion is only for who has it
+        }
+        game.set("U10_70.LionsRock.Time", 1);
+        game.light_all();
+        game.draw(82); // the first draw after the bangles
+        game.draw_treasure();
+        assert_eq!(game.drawn(treasure), 1, "{rides}");
+        game.live(61_000); // until the flames are out
+    }
+    assert_eq!(game.drawn(21_439), 1);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn a_small_emerald_opens_the_ankh_mosaic() {
+    let mut game = start();
+    let favor = "U12_20.KilmareshQuest.Sixth.";
+    let mosaic = Position::new(33_879, 31_490, 6);
+    game.place_gem(3032, mosaic);
+    assert!(!game.spent(3032), "before the favor");
+    game.set(&format!("{favor}Favor"), 2);
+    game.set(&format!("{favor}FourMasks"), 1);
+    game.place_gem(SMALL_RUBY, mosaic);
+    assert!(!game.spent(SMALL_RUBY), "the wrong gem");
+
+    game.place_gem(3032, mosaic);
+    assert!(game.spent(3032));
+    assert_eq!(game.carried(31_371), 1);
+    for (name, value) in [("Favor", 3), ("FourMasks", 5), ("IvoryMask", 1)] {
+        game.is_at(&format!("{favor}{name}"), value);
+    }
+    game.place_gem(3032, mosaic);
+    assert!(!game.spent(3032) && game.carried(31_371) == 1, "only once");
 }
