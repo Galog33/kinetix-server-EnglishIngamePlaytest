@@ -80,6 +80,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let access = |house: &House| world.house_access(who.0, house);
         world.house(house).map(access) > Some(HouseAccess::None)
     })?;
+    natives.ask("may_change", |world, (who, at): (Who, At)| {
+        world.may_change(who.0, position(at))
+    })?;
     natives.change(
         "house_write",
         |world, (house, number, text): (u32, u32, String)| {

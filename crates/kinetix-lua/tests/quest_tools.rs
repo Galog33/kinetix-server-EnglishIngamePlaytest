@@ -10,7 +10,7 @@ mod common;
 
 use common::Game;
 use kinetix_core::{Data, Position};
-use kinetix_game::GameEvent;
+use kinetix_game::{GameEvent, UseOn};
 
 const PICK: u16 = 3456;
 const SHOVEL: u16 = 3457;
@@ -609,4 +609,102 @@ fn progress_is_the_same_for_every_script() {
         .engine
         .run("test", "world.players()[1]:quest('U8_4.Nothing')");
     assert!(wrong.unwrap_err().to_string().contains("there is no quest"));
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn spider_eggs_crack_when_used() {
+    let mut game = start();
+    let itself = UseOn::Itself { window: 0 };
+    let cult = "U8_1.TibiaTales.AgainstTheSpiderCult";
+    let lair = at(33_181, 31_869, 12);
+    let eggs = [
+        at(33_173, 31_869, 12),
+        at(33_178, 31_862, 12),
+        at(33_178, 31_873, 12),
+        at(33_188, 31_868, 12),
+    ];
+    let crack = |game: &mut Game, egg: Position| {
+        // The webs hide them from who comes on foot.
+        game.place(egg);
+        game.use_at(egg, 233, itself);
+        assert!(game.has(egg, 234));
+    };
+    crack(&mut game, eggs[0]);
+    game.is_at(cult, 0);
+    assert_eq!(game.alive("Giant Spider", lair), 1);
+    game.live(181_000);
+    assert!(game.has(eggs[0], 233));
+
+    game.set(cult, 1);
+    crack(&mut game, eggs[0]);
+    game.is_at(cult, 2);
+    game.live(181_000);
+    crack(&mut game, eggs[0]);
+    game.is_at(cult, 2);
+    for (egg, done) in [(eggs[1], 3), (eggs[2], 4), (eggs[3], 5)] {
+        crack(&mut game, egg);
+        game.is_at(cult, done);
+    }
+
+    // Weapons do nothing to them, and others may be empty.
+    let egg = game.reachable(181, at(33_190, 31_395, 8), 40);
+    game.dig(3264, egg, 181);
+    assert!(game.has(egg, 181));
+    game.draw(373);
+    let before = game.alive("Spider", egg);
+    game.use_at(egg, 181, itself);
+    assert!(game.has(egg, 211));
+    assert_eq!(game.alive("Spider", egg), before);
+    game.live(181_000);
+    assert!(game.has(egg, 181));
+    game.draw(1);
+    game.use_at(egg, 181, itself);
+    assert_eq!(game.alive("Tarantula", egg), 1);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn a_scimitar_and_water_open_the_cave_of_the_nomads() {
+    let mut game = start();
+    let (crack, gate) = (at(33_205, 32_537, 6), at(33_206, 32_536, 6));
+    let (front, floor) = (at(33_206, 32_537, 6), at(33_207, 32_537, 6));
+    let place = |game: &mut Game| {
+        game.place(front);
+        game.work_on(3307, crack, 6298);
+    };
+    let pour = |game: &mut Game| {
+        if game.types_at(front).contains(&2874) {
+            game.run("world.tile(world.position(33206, 32537, 6)):item(2874):remove()");
+        }
+        game.work_on(2874, floor, 7356);
+    };
+    place(&mut game);
+    assert!(!game.has(crack, 5858), "nobody told how");
+    assert!(game.has(front, 3307));
+
+    game.set("U8_1.TibiaTales.AritosTask", 1);
+    pour(&mut game);
+    assert!(game.has(gate, 1085), "without a scimitar");
+    place(&mut game);
+    assert!(game.has(crack, 5858) && !game.has(front, 3307));
+    pour(&mut game);
+    assert!(game.has(gate, 7181));
+    // One goes in, and it closes.
+    game.world.borrow_mut().add_speed(game.player, 200);
+    let north = vec![kinetix_core::Direction::North];
+    let (player, now) = (game.player, game.now);
+    game.world.borrow_mut().follow_path(player, north, now);
+    game.engine.settle(now);
+    game.live(2_000);
+    assert_eq!(game.position().z, 7);
+    assert!(game.has(gate, 1085) && !game.has(crack, 5858));
+
+    // By itself after a minute; the minute of the first does not count.
+    game.live(30_000);
+    place(&mut game);
+    game.live(35_000);
+    assert!(game.has(crack, 5858));
+    game.live(26_000);
+    assert!(!game.has(crack, 5858) && game.has(gate, 1085));
 }

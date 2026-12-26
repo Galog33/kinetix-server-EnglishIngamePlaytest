@@ -317,6 +317,11 @@ function Player:may_go(to)
 	return native.may_go(self, place(to))
 end
 
+-- Whether it may change what stands on a tile; guests of a house may not.
+function Player:may_change(at)
+	return native.may_change(self, place(at))
+end
+
 function Player:turn(direction)
 	return native.turn(self, direction)
 end

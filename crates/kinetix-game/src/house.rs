@@ -415,6 +415,14 @@ impl World {
             .is_none_or(|house| self.house_access(id, house) > HouseAccess::None)
     }
 
+    /// Whether a player may change what stands on a tile, such as breaking it.
+    /// ASSUMED(15.40): in a house, whoever may also take things from there.
+    #[must_use]
+    pub fn may_change(&self, id: CreatureId, position: Position) -> bool {
+        self.house_at(position)
+            .is_none_or(|house| self.house_access(id, house) >= HouseAccess::Subowner)
+    }
+
     /// Whether a player may use what is on a tile, or inside something there.
     pub(crate) fn may_use_there(
         &self,
