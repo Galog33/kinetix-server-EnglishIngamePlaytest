@@ -346,25 +346,7 @@ end
 
 local function add_kind()
 	local kind = Game.createNpcType("Hireling")
-	local keywords = KeywordHandler:new()
-	says, talks = NpcHandler:new(keywords), {}
-
-	function kind.onSay(npc, creature, type, message)
-		says:onSay(npc, creature, type, message)
-	end
-	function kind.onCloseChannel(npc, creature)
-		says:onCloseChannel(npc, creature)
-	end
-	function kind.onThink(npc, interval)
-		says:onThink(npc, interval)
-	end
-	function kind.onBuyItem(npc, player, item, sub_type, amount, ignores, in_bags)
-		npc:sellItem(player, item, amount, sub_type, 0, ignores, in_bags)
-	end
-	function kind.onSellItem(_, player, _, _, amount, _, name, price)
-		player:sendTextMessage(MESSAGE_TRADE, ("Sold %ix %s for %i gold."):format(amount, name, price))
-	end
-
+	says, talks = kind:converse({ trades = false }), {}
 	says:setMessage(MESSAGE_GREET, WORDS.greet)
 	says:setMessage(MESSAGE_FAREWELL, WORDS.farewell)
 	says:setMessage(MESSAGE_WALKAWAY, WORDS.walk_away)
@@ -374,7 +356,6 @@ local function add_kind()
 		npc:closeShopWindow(player)
 		return true
 	end)
-	says:addModule(FocusModule:new(), "Hireling", true, true, false)
 	-- Each one has its own name and clothes, written on its lamp.
 	kind:register({
 		name = "Hireling",
@@ -541,7 +522,7 @@ end
 
 function hirelings.after_scripts()
 	-- Without the library of conversations there is nobody to hire.
-	if not (KeywordHandler and NpcHandler) then
+	if not NpcHandler then
 		return
 	end
 	add_kind()

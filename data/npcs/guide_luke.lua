@@ -34,32 +34,7 @@ npcConfig.voices = {
 	{ text = "Talk to me if you need directions." },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local configMarks = {
 	{ mark = "shops", position = Position(32367, 32197, 7), markId = MAPMARK_BAG, description = "Shops" },
@@ -119,8 +94,6 @@ keywordHandler:addKeyword({ "tools" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "Magical equipment like runes and potions can be bought at Xodet's. Walk to the east from this harbour, pass by the depot and crossroads and you will eventually pass his shop. Or go to Topsy in the north-eastern part of town." })
 keywordHandler:addKeyword({ "gems" }, StdModule.say, { npcHandler = npcHandler, text = "Hanna buys and sells gems. Her shop is just to the right of the magic shop. Walk east from here and you can't miss it." })
 keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "You could buy food at the McRonald's farm in the eastern part of town or at Frodo's tavern, north of the temple." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

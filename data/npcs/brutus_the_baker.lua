@@ -30,7 +30,7 @@ npcConfig.voices = {
 	{ text = "I guess we made it this year!" },
 }
 
-local keywordHandler, npcHandler = PieceOfCake.setupNpc(npcType)
+local npcHandler, keywordHandler = npcType:converse()
 
 local function claim(npc, creature, player, kind, choice)
 	local result = PieceOfCake.claim(player, kind, choice)
@@ -95,6 +95,5 @@ npcHandler:setMessage(MESSAGE_GREET, "Hi there |PLAYERNAME|. I guess you are her
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcType:register(npcConfig)

@@ -27,32 +27,7 @@ npcConfig.voices = {
 	{ text = "Just great. Getting stranded on a remote underground isle was not that bad but now I'm becoming a tourist attraction!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -118,8 +93,6 @@ keywordHandler:addKeyword({ "isle" }, StdModule.say, {
 	text = "It seems there was once a building in the centre of the isle. The ruins are still there. Some of the pillars outside remind me of what I've seen in a bonelord hideout that we've raided when I was younger. ... The rest of the ruins here, though, does not fit into that. Either the isle has been populated by different inhabitants, or by some race that I don't know at all. ... Be it as it may, there has to be something about this isle that attracted inhabitants before me and I wonder what that might be. ... I could not figure it out in all those years though. So I doubt anyone can do that during my lifetime.",
 })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I was once a trader but after some years stranded on this remote isle, I felt that I liked that kind of life better and just stayed here even after steamships found that isle." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

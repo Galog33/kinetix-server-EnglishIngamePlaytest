@@ -5,7 +5,7 @@ if KeywordHandler == nil then
 		keywords = nil,
 		callback = nil,
 		parameters = nil,
-		children = nil,
+		children = {}, -- shared by all that have none
 		parent = nil,
 		condition = nil,
 		action = nil,
@@ -13,21 +13,21 @@ if KeywordHandler == nil then
 
 	-- Created a new keywordnode with the given keywords, callback function and parameters and without any childNodes.
 	function KeywordNode:new(keys, func, param, condition, action)
-		local obj = {}
-		obj.keywords = keys
-		obj.callback = func
-		obj.parameters = param
-		obj.children = {}
-		obj.condition = condition
-		obj.action = action
-		setmetatable(obj, self)
-		self.__index = self
-		return obj
+		local obj = { keywords = keys, callback = func, parameters = param }
+		if condition then
+			obj.condition = condition
+		end
+		if action then
+			obj.action = action
+		end
+		return setmetatable(obj, self)
 	end
+	KeywordNode.__index = KeywordNode
 
 	-- Calls the underlying callback function if it is not nil.
-	function KeywordNode:processMessage(npc, player, message)
-		return (self.callback == nil or self.callback(npc, player, message, self.keywords, self.parameters, self))
+	-- The function also gets the keywordhandler of who is spoken to.
+	function KeywordNode:processMessage(npc, player, message, keywordHandler)
+		return (self.callback == nil or self.callback(npc, player, message, self.keywords, self.parameters, self, keywordHandler))
 	end
 
 	function KeywordNode:processAction(player, message)
@@ -113,24 +113,32 @@ if KeywordHandler == nil then
 
 	-- Adds a pre-created childNode to this node. Should be used for example if several nodes should have a common child.
 	function KeywordNode:addChildKeywordNode(childNode)
+		if not rawget(self, "children") then
+			self.children = {}
+		end
 		self.children[#self.children + 1] = childNode
-		childNode.parent = self
+		if not childNode.isCommon then
+			childNode.parent = self
+		end
 		return childNode
 	end
 
 	KeywordHandler = {
 		root = nil,
-		lastNode = nil,
+		lastNode = {}, -- by player; shared by all that nobody talks to
 	}
+	KeywordHandler.__index = KeywordHandler
+
+	local function remember(handler, playerId, node)
+		if not rawget(handler, "lastNode") then
+			handler.lastNode = {}
+		end
+		handler.lastNode[playerId] = node
+	end
 
 	-- Creates a new keywordhandler with an empty rootnode.
 	function KeywordHandler:new()
-		local obj = {}
-		obj.root = KeywordNode:new(nil, nil, nil)
-		obj.lastNode = {}
-		setmetatable(obj, self)
-		self.__index = self
-		return obj
+		return setmetatable({ root = KeywordNode:new(nil, nil, nil) }, self)
 	end
 
 	-- Resets the lastNode field, and this resetting the current position in the node hierarchy to root.
@@ -181,10 +189,13 @@ if KeywordHandler == nil then
 		for _, childNode in pairs(node.children) do
 			if childNode:checkMessage(player, messageLower) then
 				local oldLast = self.lastNode[playerId]
-				self.lastNode[playerId] = childNode
+				remember(self, playerId, childNode)
 				-- Make sure node is the parent of childNode (as one node can be parent to several nodes).
-				childNode.parent = node
-				if childNode:processMessage(npc, player, messageLower) then
+				-- What all NPCs know has none: several of them may be talking at once.
+				if not childNode.isCommon then
+					childNode.parent = node
+				end
+				if childNode:processMessage(npc, player, messageLower, self) then
 					childNode:processAction(player, messageLower)
 					return true
 				end

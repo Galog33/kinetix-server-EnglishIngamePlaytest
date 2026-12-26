@@ -20,32 +20,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 npcHandler:setMessage(MESSAGE_GREET, "Oink.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
@@ -82,8 +57,6 @@ keywordHandler:addKeyword({ "lift" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "oink" }, StdModule.say, { npcHandler = npcHandler, text = "Don't kill me! I taste bad!" })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Once I was a beautiful princess but now I'm only an ordinary pig without much dignity!" })
 keywordHandler:addKeyword({ "pig" }, StdModule.say, { npcHandler = npcHandler, text = "It's just the appearance. Inside I am still the beautiful princess I used to be." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

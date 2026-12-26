@@ -20,32 +20,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 -- Dialogue keywords the NPC answers on the official server
 keywordHandler:addKeyword({ "robson" }, StdModule.say, { npcHandler = npcHandler, text = "He good dwarf. Not kill me but gave me food and bandages. Me and Robson very great friends!" })
@@ -60,8 +35,6 @@ keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "isle" }, StdModule.say, { npcHandler = npcHandler, text = "Isle so scary. Evil monsters everywhere. Robson sometimes gone exploring. Me begging him not to go but he so brave. Gladly he always back for Lunch." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am many, many things. Me bodyguard for Robson. Watching over him when sleeping. Me good fisherman. Me fish soo many fish that sometime no fish is left. ... Aaaand me many, many other things. All so more much fun with Robson. At home at goblin camp me only was punching ball for bigger goblins." })
 keywordHandler:addKeyword({ "new" }, StdModule.say, { npcHandler = npcHandler, text = "Me old name no word was. Hard to make noises for Robson. Robson named me Lunch because we met at lunchtime." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

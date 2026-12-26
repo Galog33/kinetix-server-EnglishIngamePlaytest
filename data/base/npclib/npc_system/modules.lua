@@ -392,6 +392,39 @@ if Modules == nil then
 		return false
 	end
 
+	-- What NPCs answer to without being told so, one for all of them.
+	local function common(words, run)
+		local nodes = {}
+		for _, word in ipairs(words) do
+			local node = KeywordNode:new({ word, callback = FocusModule.messageMatcher }, run)
+			node.isCommon = true
+			nodes[#nodes + 1] = node
+		end
+		return nodes
+	end
+
+	local greetings = common(FOCUS_GREETWORDS, function(npc, player, message, _, _, _, keywordHandler)
+		keywordHandler.npcHandler:onGreet(npc, player, message)
+		return true
+	end)
+	local farewells = common(FOCUS_FAREWELLWORDS, function(npc, player, _, _, _, _, keywordHandler)
+		keywordHandler.npcHandler:onFarewell(npc, player)
+		return true
+	end)
+	local trades = common(FOCUS_TRADE_MESSAGE, function(npc, player, message, _, _, _, keywordHandler)
+		keywordHandler.npcHandler:onTradeRequest(npc, player, message)
+		return true
+	end)
+
+	-- Teaches those words to a kind of NPC.
+	function FocusModule.teach(keywordHandler, withTrade)
+		for _, nodes in ipairs({ greetings, farewells, withTrade and trades or nil }) do
+			for _, node in ipairs(nodes) do
+				keywordHandler:getRoot():addChildKeywordNode(node)
+			end
+		end
+	end
+
 	KeywordModule = {
 		npcHandler = nil,
 	}

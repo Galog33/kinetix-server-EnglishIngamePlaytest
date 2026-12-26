@@ -20,30 +20,9 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_TRADE
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
+local npcHandler, keywordHandler = npcType:converse()
 
 local talkState = {}
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
 local function isDateWithinEvent()
 	local currentDate = os.date("*t")
 	local startDate = { day = 14, month = 1 }
@@ -378,7 +357,6 @@ nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, on
 npcHandler:setMessage(MESSAGE_GREET, "Another pesky mortal who believes his gold outweighs his nutrition value.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcConfig.shop = {
 	{ itemName = "blue gem", clientId = 3041, sell = 5000 },
@@ -389,16 +367,5 @@ npcConfig.shop = {
 	{ itemName = "white gem", clientId = 32769, sell = 12000 },
 	{ itemName = "yellow gem", clientId = 3037, sell = 1000 },
 }
-
--- On buy npc shop message
-npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
-	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
-end
--- On sell npc shop message
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
--- On check npc shop message (look item)
-npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 npcType:register(npcConfig)

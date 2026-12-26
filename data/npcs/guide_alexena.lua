@@ -35,32 +35,7 @@ npcConfig.voices = {
 	{ text = "Need some help finding your way through Carlin?" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local configMarks = {
 	{ mark = "shops", position = Position(32335, 31803, 7), markId = MAPMARK_BAG, description = "Shops" },
@@ -126,8 +101,6 @@ keywordHandler:addKeyword({ "keyword" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "harbour" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are standing right now. You can travel between the Tibian settlements using this ship if you have a premium account, that is." })
 keywordHandler:addKeyword({ "post" }, StdModule.say, { npcHandler = npcHandler, text = "The post office is at the entrance of the depot. Very convenient! Liane will be glad to help you." })
 keywordHandler:addKeyword({ "blessings" }, StdModule.say, { npcHandler = npcHandler, text = "Blessings reduce the death penalty, meaning that if you should die, you will lose less experience, fewer skill points and fewer to no items, if you have all five blessings." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

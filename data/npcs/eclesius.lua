@@ -36,32 +36,7 @@ npcConfig.voices = {
 	{ text = "So much to do, so much to do... uh... where should I start?" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 npcHandler:setMessage(MESSAGE_GREET, "Who are you? What do you want? You seem too experienced to become my assistant. Please leave.")
 
@@ -81,8 +56,6 @@ keywordHandler:addKeyword({ "frog" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "hint" }, StdModule.say, { npcHandler = npcHandler, text = "Hint? What kind of hint?" })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I have a lot of work to do. I'm a very wise sorcerer, you see. So I'm busy creating magic fields, inventing new spells, reading books, summoning creatures... all very complex. That's why I need assistants for the easy work." })
 keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "Where did I put that key, erm... I think it's somewhere in my lab. But then again my memory is not the best." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

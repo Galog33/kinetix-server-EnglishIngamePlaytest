@@ -39,18 +39,8 @@ npcConfig.shop = {
 	{ itemName = "spellwand", clientId = 651, buy = 299 },
 	{ itemName = "yellow pillow", clientId = 2397, buy = 299 },
 }
--- On buy npc shop message
-npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
-	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
-end
--- On sell npc shop message
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
--- On check npc shop message (look item)
-npcType.onCheckItem = function(npc, player, clientId, subType) end
 
-local keywordHandler, npcHandler = PieceOfCake.setupNpc(npcType)
+local npcHandler, keywordHandler = npcType:converse()
 
 local DOLL = 8778
 local DOLL_PARTS = { 8779, 8780, 8781, 8782, 8783, 8784 }
@@ -113,6 +103,5 @@ npcHandler:setMessage(MESSAGE_SENDTRADE, "Have fun with all my ... funny stuff."
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye |PLAYERNAME|, have fun pranking your friends!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, have fun pranking your friends!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcType:register(npcConfig)

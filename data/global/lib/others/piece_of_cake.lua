@@ -164,32 +164,6 @@ end
 
 -- ---------------------------------------------------------------- npcs
 
--- Handlers that every npc of the event has
----@return table keywordHandler, table npcHandler
-function PieceOfCake.setupNpc(npcType)
-	local keywordHandler = KeywordHandler:new()
-	local npcHandler = NpcHandler:new(keywordHandler)
-	npcType.onThink = function(npc, interval)
-		npcHandler:onThink(npc, interval)
-	end
-	npcType.onAppear = function(npc, creature)
-		npcHandler:onAppear(npc, creature)
-	end
-	npcType.onDisappear = function(npc, creature)
-		npcHandler:onDisappear(npc, creature)
-	end
-	npcType.onMove = function(npc, creature, fromPosition, toPosition)
-		npcHandler:onMove(npc, creature, fromPosition, toPosition)
-	end
-	npcType.onSay = function(npc, creature, type, message)
-		npcHandler:onSay(npc, creature, type, message)
-	end
-	npcType.onCloseChannel = function(npc, creature)
-		npcHandler:onCloseChannel(npc, creature)
-	end
-	return keywordHandler, npcHandler
-end
-
 -- One of the five bakers of the cities. The wiki tells that "mass" and "base" answer how much was delivered;
 -- ASSUMED(15.40): the wording, the clothes and that the substances are handed over with "deliver"
 function PieceOfCake.registerBaker(name)
@@ -204,7 +178,7 @@ function PieceOfCake.registerBaker(name)
 		outfit = { lookType = 128, lookHead = 0, lookBody = 0, lookLegs = 0, lookFeet = 114, lookAddons = 0 },
 		flags = { floorchange = false },
 	}
-	local keywordHandler, npcHandler = PieceOfCake.setupNpc(npcType)
+	local npcHandler, keywordHandler = npcType:converse()
 
 	npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, type, message)
 		local player = Player(creature)
@@ -248,6 +222,5 @@ function PieceOfCake.registerBaker(name)
 	npcHandler:setMessage(MESSAGE_GREET, "Hello, |PLAYERNAME|! The cake golems are here again. Do you want to {help} us with the {bridge}?")
 	npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
 	npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-	npcHandler:addModule(FocusModule:new(), name, true, true, true)
 	npcType:register(npcConfig)
 end

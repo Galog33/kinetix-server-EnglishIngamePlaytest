@@ -26,32 +26,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_BANKER
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, player)
-	npcHandler:onAppear(npc, player)
-end
-
-npcType.onDisappear = function(npc, player)
-	npcHandler:onDisappear(npc, player)
-end
-
-npcType.onMove = function(npc, player, fromPosition, toPosition)
-	npcHandler:onMove(npc, player, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, player, type, message)
-	npcHandler:onSay(npc, player, type, message)
-end
-
-npcType.onCloseChannel = function(npc, player)
-	npcHandler:onCloseChannel(npc, player)
-end
+local npcHandler = npcType:converse()
 
 local function playerSayCallback(npc, player, type, message)
 	if not npcHandler:checkInteraction(npc, player) then
@@ -198,8 +173,6 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, playerSayCallback)
 
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted, living soul!")
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

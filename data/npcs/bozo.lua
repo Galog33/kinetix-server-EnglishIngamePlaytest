@@ -34,32 +34,7 @@ npcConfig.voices = {
 	{ text = "Welcome, welcome, step closer!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local config = {
 	[1] = {
@@ -932,8 +907,6 @@ keywordHandler:addKeyword({ "ghost" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Most men in town are mad about her but she is some kind of an iron maiden, you know?" })
 keywordHandler:addKeyword({ "fool" }, StdModule.say, { npcHandler = npcHandler, text = "Wow, your stupidity would be pride and joy for every fool. You've already applied as a member. Let's rather talk about your current mission." })
 keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Since you met me it is happy hour for you." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

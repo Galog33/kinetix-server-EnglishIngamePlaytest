@@ -26,34 +26,13 @@ npcConfig.voices = {
 	{ text = "AHHHH THE PAIN OF AGESSS! THE PAIN!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
+local npcHandler = npcType:converse()
 
 npcType.onSay = function(npc, creature, type, message)
 	if not (MsgContains(message, "hi") or MsgContains(message, "hello")) then
 		npcHandler:say("LEAVE THE DRAGONS' CEMETERY AT ONCE!", npc, creature)
 	end
 	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
 end
 
 local function greetCallback(npc, creature)
@@ -77,7 +56,6 @@ local function greetCallback(npc, creature)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

@@ -26,32 +26,7 @@ npcConfig.flags = {
 	floorchange = false,
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler = npcType:converse()
 
 local KIND_TOPIC = { horse = 1, spider = 2 }
 local TOPIC_KIND = { "horse", "spider" }
@@ -131,7 +106,6 @@ npcHandler:setMessage(MESSAGE_GREET, "Cheers, |PLAYERNAME|! Are you here for the
 npcHandler:setMessage(MESSAGE_FAREWELL, "Cheers!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Cheers!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

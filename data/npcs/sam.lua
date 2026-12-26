@@ -31,32 +31,7 @@ npcConfig.voices = {
 	{ text = "Hello there, adventurer! Need a deal in weapons or armor? I'm your man!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -188,8 +163,6 @@ keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I know nothing of interest." })
 keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "I was named after my grandfather." })
 
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
-
 npcConfig.shop = {
 	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
 	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
@@ -271,15 +244,5 @@ npcConfig.shop = {
 	{ itemName = "war hammer", clientId = 3279, buy = 10000, sell = 470 },
 	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 5 },
 }
--- On buy npc shop message
-npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
-	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
-end
--- On sell npc shop message
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
--- On check npc shop message (look item)
-npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 npcType:register(npcConfig)

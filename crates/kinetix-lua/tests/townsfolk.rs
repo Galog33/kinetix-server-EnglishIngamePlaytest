@@ -13,7 +13,7 @@ use std::{collections::BTreeMap, fs, fs::File};
 use common::{Game, own_scripts};
 use kinetix_core::{GuildRank, GuildRecord, GuildSeat, Position};
 use kinetix_data::{items::ItemTypes, map::BaseMap, spawns};
-use kinetix_game::{CreatureId, Deal, GameEvent, World};
+use kinetix_game::{Creature, CreatureId, CreatureKind, Deal, GameEvent, Player, World};
 use kinetix_lua::Folders;
 
 const COIN: u16 = 3031;
@@ -168,7 +168,11 @@ fn npcs_of_canary_talk_trade_and_keep_money() {
     assert_eq!(game.carries(ROPE), 2);
     let paid = 30_000 - game.world.borrow().purse(me);
     assert_eq!(paid, 100);
-    println!("{:?}", game.deal(ROPE, 1, false));
+    let sold = game.deal(ROPE, 1, false);
+    assert!(
+        sold.contains(&"Sold 1x rope for 8 gold.".to_owned()),
+        "{sold:?}"
+    );
     assert_eq!(game.carries(ROPE), 1);
     assert_eq!(game.world.borrow().purse(me), 29_908);
     println!("{:?}", game.deal(SHOVEL, 1, true));
@@ -305,6 +309,40 @@ fn gold_of_the_guild(game: &mut Game) {
     assert!(hear(game, "guild withdraw 1").contains("Only guild leaders"));
     assert!(hear(game, "guild transfer 1 to mages").contains("Only guild leaders"));
     game.world.borrow_mut().set_guild(me, None);
+}
+
+/// The words that all NPCs know are the same for all of them. Who is talking
+/// to one must not get answers of another that was greeted meanwhile.
+#[test]
+#[ignore = "needs the content and the map"]
+fn two_talks_at_once_do_not_mix() {
+    let mut game = start();
+    let (shopkeeper, banker) = (game.npc("Al Dee"), game.npc("Naji"));
+    let first = game.player;
+    let mut creature = Creature::new("Other", Position::new(32_369, 32_241, 7), 100);
+    let mut other = Player::default();
+    other.character = 8;
+    other.level = 20;
+    creature.kind = CreatureKind::Player(Box::new(other));
+    let second = game.world.borrow_mut().add_creature(creature);
+    game.engine.settle(game.now);
+
+    game.visit(shopkeeper);
+    assert!(!game.talk("hi").is_empty());
+    game.player = second;
+    game.visit(banker);
+    assert!(!game.talk("hi").is_empty());
+    game.player = first;
+    let job = game.talk("job").join(" ");
+    assert!(job.contains("merchant"), "{job}");
+    game.player = second;
+    let balance = game.talk("balance").join(" ");
+    assert!(balance.contains("account"), "{balance}");
+    // One goes away and the other stays in talk.
+    game.talk("bye");
+    let world = game.world.borrow();
+    assert_eq!(world.topic(banker, second), None);
+    assert!(world.topic(shopkeeper, first).is_some());
 }
 
 /// Greets every kind of NPC, one of each.

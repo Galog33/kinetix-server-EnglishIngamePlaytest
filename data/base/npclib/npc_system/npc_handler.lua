@@ -71,17 +71,19 @@ if NpcHandler == nil then
 	TAG_PVPBLESSCOST = "|PVPBLESSCOST|"
 	TAG_TRAVELCOST = "|TRAVELCOST|"
 
+	-- There are more than a thousand NPCs and most are not talking, so what is
+	-- empty is shared by all of them. Write with `keep`, never straight to it.
 	NpcHandler = {
 		keywordHandler = nil,
-		talkStart = nil,
+		talkStart = {}, -- by player, as the next three
+		eventSay = {},
+		eventDelayedSay = {},
+		topic = {},
 		talkDelay = 300, -- Delay from each messages
 		talkDelayTimeForOutgoingMessages = 1, -- Seconds to delay outgoing messages
-		callbackFunctions = nil,
-		modules = nil,
-		npcName = nil,
-		eventSay = nil,
-		eventDelayedSay = nil,
-		topic = nil,
+		callbackFunctions = {},
+		modules = {},
+		npcName = "",
 		talkRange = 4,
 		messages = {
 			-- These are the default replies of all npcs. They can/should be changed individually for each npc.
@@ -106,25 +108,69 @@ if NpcHandler == nil then
 		},
 	}
 
+	NpcHandler.__index = NpcHandler
+	NpcHandler.messages.__index = NpcHandler.messages
+
+	-- Writes in a table of one NPC, which it only gets when there is something
+	-- to write.
+	local function keep(handler, name, key, value)
+		local own = rawget(handler, name)
+		if not own then
+			if value == nil then
+				return
+			end
+			own = {}
+			handler[name] = own
+		end
+		own[key] = value
+	end
+
 	-- Creates a new NpcHandler with an empty callbackFunction stack.
 	function NpcHandler:new(keywordHandler)
-		local obj = {}
-		obj.callbackFunctions = {}
-		obj.modules = {}
-		obj.npcName = ""
-		obj.eventSay = {}
-		obj.eventDelayedSay = {}
-		obj.topic = {}
-		obj.talkStart = {}
-		obj.keywordHandler = keywordHandler
-		obj.messages = {}
+		return setmetatable({ keywordHandler = keywordHandler }, self)
+	end
 
-		setmetatable(obj.messages, self.messages)
-		self.messages.__index = self.messages
+	-- Makes a kind of NPC talk: it listens, says hello and goodbye, trades and
+	-- notices who goes away. Gives where its words and its answers are set.
+	-- With `greets = false` it has its own words for all that, and with
+	-- `trades = false` it does not answer to "trade".
+	function NpcType:converse(options)
+		local keywordHandler = KeywordHandler:new()
+		local npcHandler = NpcHandler:new(keywordHandler)
+		keywordHandler.npcHandler = npcHandler
+		if options then
+			for name, value in pairs(options) do
+				if (name ~= "greets" and name ~= "trades") or type(value) ~= "boolean" then
+					error(("converse has no option '%s' like that"):format(tostring(name)), 2)
+				end
+			end
+			npcHandler.options = options
+		end
+		self.handler = npcHandler
+		return npcHandler, keywordHandler
+	end
 
-		setmetatable(obj, self)
-		self.__index = self
-		return obj
+	-- Adds the words all NPCs know after its own, which come first. Done as the
+	-- kind is registered.
+	function NpcHandler:complete()
+		local options = self.options
+		self.options = nil
+		if not options or options.greets ~= false then
+			FocusModule.teach(self.keywordHandler, not options or options.trades ~= false)
+		end
+	end
+
+	-- Whether it has something to do every second.
+	function NpcHandler:thinks()
+		if self.callbackFunctions[CALLBACK_ON_THINK] then
+			return true
+		end
+		for _, module in pairs(self.modules) do
+			if module.callbackOnThink then
+				return true
+			end
+		end
+		return false
 	end
 
 	function NpcHandler:getTalkRange()
@@ -154,7 +200,7 @@ if NpcHandler == nil then
 
 	-- npcHandler:setEventDelayedSay(playerId, nil)
 	function NpcHandler:setEventDelayedSay(playerId, newEventDelayedSay)
-		self.eventDelayedSay[playerId] = newEventDelayedSay
+		keep(self, "eventDelayedSay", playerId, newEventDelayedSay)
 	end
 
 	-- npcHandler:getEventSay(playerId)
@@ -164,7 +210,7 @@ if NpcHandler == nil then
 
 	-- npcHandler:setEventSay(playerId, nil)
 	function NpcHandler:setEventSay(playerId, newEventSay)
-		self.eventSay[playerId] = newEventSay
+		keep(self, "eventSay", playerId, newEventSay)
 	end
 
 	-- npcHandler:getTalkStart(playerId)
@@ -174,7 +220,7 @@ if NpcHandler == nil then
 
 	-- npcHandler:setTalkStart(playerId, nil)
 	function NpcHandler:setTalkStart(playerId, newTalkStart)
-		self.talkStart[playerId] = newTalkStart
+		keep(self, "talkStart", playerId, newTalkStart)
 	end
 
 	-- npcHandler:getTopic(playerId) == topicId
@@ -184,7 +230,7 @@ if NpcHandler == nil then
 
 	-- npcHandler:setTopic(playerId, nil)
 	function NpcHandler:setTopic(playerId, newTopic)
-		self.topic[playerId] = newTopic
+		keep(self, "topic", playerId, newTopic)
 	end
 
 	-- Npc handler interaction functions
@@ -257,25 +303,19 @@ if NpcHandler == nil then
 
 	-- Returns the callback function with the specified id or nil if no such callback function exists
 	function NpcHandler:getCallback(id)
-		local ret = nil
-		if self.callbackFunctions ~= nil then
-			ret = self.callbackFunctions[id]
-		end
-		return ret
+		return self.callbackFunctions[id]
 	end
 
 	-- Changes the callback function for the given id to callback
 	function NpcHandler:setCallback(id, callback)
-		if self.callbackFunctions ~= nil then
-			self.callbackFunctions[id] = callback
-		end
+		keep(self, "callbackFunctions", id, callback)
 	end
 
 	-- Adds a module to this npc handler and inits it
 	-- Variables "greetCallback, farewellCallback and tradeCallback" are boolean value, true by default
 	function NpcHandler:addModule(module, initNpcName, greetCallback, farewellCallback, tradeCallback)
 		if self.modules ~= nil then
-			self.modules[#self.modules + 1] = module
+			keep(self, "modules", #self.modules + 1, module)
 			self.npcName = initNpcName
 			if greetCallback == nil then
 				logger.warn("[NpcHandler:addModule] - Greet callback is missing for npc with name: {}, setting to true", initNpcName)
@@ -337,20 +377,17 @@ if NpcHandler == nil then
 
 	-- Returns the message represented by id
 	function NpcHandler:getMessage(id)
-		local ret = nil
-		if self.messages ~= nil then
-			ret = self.messages[id]
-		end
-		return ret
+		return self.messages[id]
 	end
 
 	-- Changes the default response message with the specified id to newMessage
 	function NpcHandler:setMessage(id, newMessage, delay)
-		if self.messages ~= nil then
-			self.messages[id] = newMessage
-			if delay ~= nil and delay > 1 then
-				self.talkDelay = delay
-			end
+		if not rawget(self, "messages") then
+			self.messages = setmetatable({}, NpcHandler.messages)
+		end
+		self.messages[id] = newMessage
+		if delay ~= nil and delay > 1 then
+			self.talkDelay = delay
 		end
 	end
 
@@ -579,12 +616,12 @@ if NpcHandler == nil then
 				local message_female = self:parseMessage(msg_female, parseInfo)
 				if message_female ~= message_male then
 					if playerSex == PLAYERSEX_FEMALE then
-						npc:sayWithDelay(npc:getId(), message_female, TALKTYPE_SAY, self.talkDelay, self.eventDelayedSay)
+						npc:sayWithDelay(npc:getId(), message_female, TALKTYPE_SAY, self.talkDelay, {})
 					else
-						npc:sayWithDelay(npc:getId(), message_male, TALKTYPE_SAY, self.talkDelay, self.eventDelayedSay)
+						npc:sayWithDelay(npc:getId(), message_male, TALKTYPE_SAY, self.talkDelay, {})
 					end
 				elseif message ~= "" then
-					npc:sayWithDelay(npc:getId(), message, TALKTYPE_SAY, self.talkDelay, self.eventDelayedSay)
+					npc:sayWithDelay(npc:getId(), message, TALKTYPE_SAY, self.talkDelay, {})
 				end
 				NpcDialog.remove(player, npc:getId())
 				NpcDialog.sendWindow(player)
@@ -631,7 +668,7 @@ if NpcHandler == nil then
 			return logger.error("[NpcHandler:doNPCTalkALot] - npcUniqueId is wrong or unsafe.")
 		end
 
-		self.eventDelayedSay[playerId] = {}
+		self:setEventDelayedSay(playerId, {})
 		local ret = {}
 		local parseInfo = {
 			[TAG_PLAYERNAME] = player:getName(),
@@ -667,7 +704,7 @@ if NpcHandler == nil then
 		end
 
 		stopEvent(self.eventSay[playerId])
-		self.eventSay[playerId] = addEvent(SayEvent, self.talkDelayTimeForOutgoingMessages * 1000, npc:getId(), player:getId(), message, self, textType)
+		self:setEventSay(playerId, addEvent(SayEvent, self.talkDelayTimeForOutgoingMessages * 1000, npc:getId(), player:getId(), message, self, textType))
 	end
 
 	-- sendMessages(msg, messagesTable, npc, player, useDelay(true or false), delay)

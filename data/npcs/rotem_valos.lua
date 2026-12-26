@@ -31,32 +31,8 @@ npcConfig.voices = {
 	{ text = "<sigh> The world has grown complicated since my youth." },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
+local npcHandler, keywordHandler = npcType:converse()
 
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
 -- Dialogue keywords the NPC answers on the official server
 keywordHandler:addKeyword({ "adventurers" }, StdModule.say, { npcHandler = npcHandler, text = "Welcome to the Adventurers' Guild, my friend." })
 keywordHandler:addKeyword({ "adventuring" }, StdModule.say, {
@@ -115,8 +91,6 @@ keywordHandler:addKeyword({ "loot" }, StdModule.say, {
 })
 keywordHandler:addKeyword({ "work" }, StdModule.say, { npcHandler = npcHandler, text = "We always need a hand charting Tibia. Our map of the world can't be detailed enough. Talk to me if you're interested or if you already have a map and lost it." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Welcome to the Adventurers' Guild, my friend." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

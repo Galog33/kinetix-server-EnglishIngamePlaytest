@@ -25,32 +25,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 -- Dialogue keywords the NPC answers on the official server
 keywordHandler:addKeyword({ "transfer" }, StdModule.say, { npcHandler = npcHandler, text = "Are you here for the character world transfer? Well, if you have any questions I suggest asking Sharon, below on the deck. She knows everything and more." })
@@ -67,8 +42,6 @@ keywordHandler:addKeyword({ "dead" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Captain Tiberius, at your service." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I transport my passengers back to the continent." })
 keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "We have to keep track of changes in these waters of course, lest we navigate into a reef." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

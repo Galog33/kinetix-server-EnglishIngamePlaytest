@@ -31,32 +31,7 @@ npcConfig.voices = {
 	{ text = "Oh, this misery..." },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome to my humble home!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
@@ -80,8 +55,6 @@ keywordHandler:addKeyword({ "boat" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "I think they can talk, but they are wise enough to be silent. Once I saw a mermaid." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm just a poor fisherman. Leave me alone in my misery, ok?" })
 keywordHandler:addKeyword({ "map" }, StdModule.say, { npcHandler = npcHandler, text = "If you go north-west you will find Lubo and his adventurer shop. I think he sells maps." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

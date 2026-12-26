@@ -85,10 +85,11 @@ end
 -------------------------------------------------------------------- handlers
 
 -- Keeps a function for the engine to call. `code` is the one the script
--- wrote, when `run` only prepares its arguments.
-function kinetix.keep(run, code)
+-- wrote, when `run` only prepares its arguments. With `shared`, the function is
+-- of a library that calls what the file wrote.
+function kinetix.keep(run, code, shared)
 	local number = #handlers + 1
-	handlers[number] = { run = run, code = code or run, file = current }
+	handlers[number] = { run = run, code = code or run, file = current, shared = shared }
 	return number
 end
 
@@ -801,7 +802,7 @@ function kinetix.finish()
 	local ready, waiting, needed = 0, {}, {}
 	local handled = {}
 	for _, handler in ipairs(handlers) do
-		if handler.file then
+		if handler.file and not handler.shared then
 			handled[handler.file .. ":" .. check.lines(handler.code)] = true
 		end
 	end
@@ -819,7 +820,7 @@ function kinetix.finish()
 			end
 			kinetix.unknown(names_of(handler.code), lacks)
 			-- The functions of the file it may call, except other handlers.
-			if chunk and check.has_upvalues(handler.code) then
+			if chunk and (handler.shared or check.has_upvalues(handler.code)) then
 				if not memory[handler.file] then
 					local names = {}
 					for lines, code in pairs(check.functions(chunk)) do

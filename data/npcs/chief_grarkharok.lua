@@ -28,32 +28,7 @@ npcConfig.voices = {
 	{ text = "Me like to throw rocks, me also like frogs! Yumyum!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local mission = Storage.Quest.U8_2.TrollSabotageQuest
 local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
@@ -162,6 +137,5 @@ npcHandler:setMessage(MESSAGE_FAREWELL, "Grarkharok be {chief}!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Grarkharok be {chief}!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcType:register(npcConfig)

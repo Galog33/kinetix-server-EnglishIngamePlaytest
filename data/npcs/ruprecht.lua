@@ -25,32 +25,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_TRADE
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local storeTable = {}
 local itemsTable = {
@@ -180,8 +155,6 @@ keywordHandler:addKeyword({ "token" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "If you have any tokens you'd like to turn in, just tell me to turn in the tokens. ... For 1 token you will get a gingerbread man or christmas cookie tray. For 10 tokens I will give you a recipe so you can make your own gingerbread men in the christmas bakery. ... For 25 tokens I will give you a jewel box, while you can trade 50 tokens for a hat, just like the one Santa has. ... 75 tokens are enough for a fluffy santa backpack or a snowflake tapestry, and for 100 tokens you will get a santa doll. I trade 150 tokens for a snowman doll or a snow globe. ... 250 tokens are enough for a frazzlemaw santa, a leaf golem santa, a maxxen santa, a ferumbras' teddy santa, an orclops santa, a santa music box, a santa fox, a nightmare beast santa ... a santa leech, a raccoon santa and finally 500 tokens for a santa teddy.",
 })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

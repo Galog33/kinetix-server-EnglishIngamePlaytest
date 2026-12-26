@@ -31,32 +31,7 @@ npcConfig.voices = {
 	{ text = "I enjoy the peace and solitude out here. You're welcome to be my guest as long as you behave in a quiet and tolerable manner." },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 keywordHandler:addKeyword({ "here" }, StdModule.say, { npcHandler = npcHandler, text = "Some call me {animal} whisperer. Others say I'm just crazy. I refer to myself as a simple {stable} keeper." })
 keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Some call me {animal} whisperer. Others say I'm just crazy. I refer to myself as a simple {stable} keeper." })
@@ -143,8 +118,6 @@ keywordHandler:addKeyword({ "red silk flower" }, StdModule.say, {
 keywordHandler:addKeyword({ "spectral scrap of cloth" }, StdModule.say, { npcHandler = npcHandler, text = "This piece of cloth will enable you to gather ghostly residue, that will be shaped by your willpower to create a rideable haze." })
 keywordHandler:addKeyword({ "the lion's heart" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, what a beautiful amulet. Really very artful and elaborate! It would be a fitting adornment even for a creature as majestic as a noble lion. If you offer it respectfully such a kingly animal might accompany you." })
 keywordHandler:addKeyword({ "the regalia of suon" }, StdModule.say, { npcHandler = npcHandler, text = "The Regalia of Suon! Only a few of them were ever forged, back in the times of the old empire of Kilmaresh. This is a very rare and precious treasure. The Regalia of Suon are a gift that would be worth even a gryphon's favour." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

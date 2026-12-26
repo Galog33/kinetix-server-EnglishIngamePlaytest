@@ -369,29 +369,9 @@ end
 -- other two answer in the same way.
 ---@param fan table { colour, name, element, others }
 function ColoursOfMagic.setupFan(npcType, npcConfig, fan)
-	local keywordHandler = KeywordHandler:new()
-	local npcHandler = NpcHandler:new(keywordHandler)
+	local npcHandler, keywordHandler = npcType:converse()
 	local wizard = config.wizards[fan.colour]
 	local talk = {}
-
-	npcType.onThink = function(npc, interval)
-		npcHandler:onThink(npc, interval)
-	end
-	npcType.onAppear = function(npc, creature)
-		npcHandler:onAppear(npc, creature)
-	end
-	npcType.onDisappear = function(npc, creature)
-		npcHandler:onDisappear(npc, creature)
-	end
-	npcType.onMove = function(npc, creature, fromPosition, toPosition)
-		npcHandler:onMove(npc, creature, fromPosition, toPosition)
-	end
-	npcType.onSay = function(npc, creature, type, message)
-		npcHandler:onSay(npc, creature, type, message)
-	end
-	npcType.onCloseChannel = function(npc, creature)
-		npcHandler:onCloseChannel(npc, creature)
-	end
 
 	local function handOver(piece, reason)
 		if piece then
@@ -473,5 +453,4 @@ function ColoursOfMagic.setupFan(npcType, npcConfig, fan)
 	npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. I bring {news} about the {contest} of the three wizards. We can also talk about your {bonus} first.")
 	npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell friend.")
 	npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell friend.")
-	npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 end

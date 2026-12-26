@@ -46,6 +46,13 @@ end
 local function register(self, mask)
 	local name = self.key
 	self.mask, self.shown = mask, mask.name
+	local handler = rawget(self, "handler")
+	if handler then
+		handler:complete()
+		-- One function of the library answers for all of them, but only if
+		-- what this file wrote can run.
+		self.talking = kinetix.keep(NpcHandler.onSay, nil, true)
+	end
 	if not kinds[name:lower()] then
 		kinds[name:lower()] = self
 	end
@@ -79,8 +86,13 @@ end
 -- Gives the kinds to the engine, once it is known which scripts can run.
 function npcs.finish()
 	for name, kind in pairs(kinds) do
-		local think = kind.calls and kind.calls.onThink
-		kind.mask.thinks = think ~= nil and kinetix.can_run(think.number)
+		-- Few have something to do every second; the others are left alone.
+		local think, handler = kind.calls and kind.calls.onThink, rawget(kind, "handler")
+		if think then
+			kind.mask.thinks = kinetix.can_run(think.number)
+		else
+			kind.mask.thinks = handler ~= nil and kinetix.can_run(kind.talking) and handler:thinks()
+		end
 		local ok, notes = pcall(native.define_npc, name, kind.mask)
 		if ok then
 			for _, note in ipairs(notes) do
@@ -103,10 +115,20 @@ end
 local function call(npc, what, ...)
 	local kind = kind_of(npc)
 	local known = kind and kind.calls and kind.calls[what]
-	if not known or not kinetix.can_run(known.number) then
+	if known then
+		if not kinetix.can_run(known.number) then
+			return false
+		end
+		known.run(old(npc), ...)
+		return true
+	end
+	-- Those made with `NpcType:converse` leave it to the library.
+	local handler = kind and rawget(kind, "handler")
+	local answer = handler and handler[what]
+	if not answer or not kinetix.can_run(kind.talking) then
 		return false
 	end
-	known.run(old(npc), ...)
+	answer(handler, old(npc), ...)
 	return true
 end
 
@@ -167,9 +189,9 @@ function kinetix.hooks.buying(npc, who, kind, amount, count, ignores_weight, in_
 end
 
 function kinetix.hooks.sold(npc, who, kind, amount, count, keeps_worn, price)
-	local player = old(who)
-	if player then
-		call(npc, "onSellItem", player, kind, amount, count, keeps_worn, native.type(kind, "name"), price)
+	local player, name = old(who), native.type(kind, "name")
+	if player and not call(npc, "onSellItem", player, kind, amount, count, keeps_worn, name, price) then
+		player:sendTextMessage(MESSAGE_TRADE, ("Sold %ix %s for %i gold."):format(count, name, price))
 	end
 end
 

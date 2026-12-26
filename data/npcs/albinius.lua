@@ -28,41 +28,10 @@ npcConfig.speechBubble = SPEECHBUBBLE_TRADE
 npcConfig.shop = {
 	{ itemName = "heavy old tome", clientId = 23986, sell = 30 },
 }
--- On buy npc shop message
-npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
-	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
-end
--- On sell npc shop message
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
--- On check npc shop message (look item)
-npcType.onCheckItem = function(npc, player, clientId, subType) end
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
+local npcHandler, keywordHandler = npcType:converse()
 
 local talkState = {}
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
 local runes = {
 	{ runeid = 24954 },
 	{ runeid = 24955 },
@@ -280,12 +249,6 @@ npcConfig.shop = {
 	{ itemName = "etcher", clientId = 51443, buy = 30000 },
 }
 
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
-
-npcType.onCheckItem = function(npc, player, clientId, subType) end
-
 -- Dialogue keywords the NPC answers on the official server
 keywordHandler:addKeyword({ "messengers" }, StdModule.say, {
 	npcHandler = npcHandler,
@@ -320,7 +283,5 @@ keywordHandler:addKeyword({ "blog" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "brog" }, StdModule.say, { npcHandler = npcHandler, text = "Brog is the son of Zathroth and Fafnar is a malovent god. He tried to conquer the realms long ago." })
 keywordHandler:addKeyword({ "suon" }, StdModule.say, { npcHandler = npcHandler, text = "The suns will always shine on Tibia." })
 keywordHandler:addKeyword({ "toth" }, StdModule.say, { npcHandler = npcHandler, text = "He's the guardian of the dead. He was created by Fardos when it when he saw that Urgith wouldn't keep the dead at their rest but using them as an army of undeath. Therefore Toth is called the Warden of Souls." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 npcType:register(npcConfig)

@@ -31,34 +31,7 @@ npcConfig.voices = {
 	{ text = "Come visit my little pawnshop! General equipment and such. Don't miss it!" },
 }
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+local npcHandler, keywordHandler = npcType:converse()
 
 npcConfig.shop = {
 	{ itemName = "basket", clientId = 2855, buy = 6 },
@@ -110,7 +83,8 @@ keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "loveless" }, StdModule.say, { npcHandler = npcHandler, text = "That guy is a shrewd trader, sweetie. I bet even I could learn a thing or two from him." })
 keywordHandler:addAliasKeyword({ "theodore" })
 
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff. Just ask me for a {trade}." })
+-- Only the whole word: "offers" opens the shop.
+keywordHandler:addKeyword({ "offer%f[%A]" }, StdModule.say, { npcHandler = npcHandler, text = "I have shovels, picks, scythes, bags, ropes, backpacks, plates, scrolls, watches, some lightsources, and other stuff. Just ask me for a {trade}." })
 keywordHandler:addAliasKeyword({ "buy" })
 keywordHandler:addAliasKeyword({ "goods" })
 keywordHandler:addAliasKeyword({ "sell" })
@@ -140,15 +114,5 @@ keywordHandler:addKeyword({ "wyrmslicer" }, StdModule.say, { npcHandler = npcHan
 npcHandler:setMessage(MESSAGE_GREET, "Hello sweetie. If you need general equipment, stuff like that, let me know.")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye sweetie.")
 npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Remember that if you buy vials of oil, there's a deposit of 5 gold on the empty one.")
--- On buy npc shop message
-npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
-	npc:sellItem(player, itemId, amount, subType, 0, ignore, inBackpacks)
-end
--- On sell npc shop message
-npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
-	player:sendTextMessage(MESSAGE_TRADE, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
-end
--- On check npc shop message (look item)
-npcType.onCheckItem = function(npc, player, clientId, subType) end
 
 npcType:register(npcConfig)

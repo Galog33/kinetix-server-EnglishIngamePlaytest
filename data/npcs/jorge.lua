@@ -24,32 +24,7 @@ npcConfig.flags = {
 }
 npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
 
-local keywordHandler = KeywordHandler:new()
-local npcHandler = NpcHandler:new(keywordHandler)
-
-npcType.onThink = function(npc, interval)
-	npcHandler:onThink(npc, interval)
-end
-
-npcType.onAppear = function(npc, creature)
-	npcHandler:onAppear(npc, creature)
-end
-
-npcType.onDisappear = function(npc, creature)
-	npcHandler:onDisappear(npc, creature)
-end
-
-npcType.onMove = function(npc, creature, fromPosition, toPosition)
-	npcHandler:onMove(npc, creature, fromPosition, toPosition)
-end
-
-npcType.onSay = function(npc, creature, type, message)
-	npcHandler:onSay(npc, creature, type, message)
-end
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-end
+local npcHandler, keywordHandler = npcType:converse()
 
 local function onAddFocus(npc, creature)
 	local playerId = creature:getId()
@@ -152,8 +127,6 @@ keywordHandler:addKeyword(
 	{ npcHandler = npcHandler, text = "Yes, carving. The fine art of taking an undefined, amorphous, something, a knife and making something beautiful out of it. ... Actually, it is creating something by reducing it. Beautiful, eh? I had some years to practice what my grandpa taught me - so feel free to look around later, but first - can you help me?" }
 )
 keywordHandler:addKeyword({ "raids" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, raids. From time to time, a special horde of monsters appears somewhere on this world. You will see it when it happens - just follow the people rushing there! Or ask your fellow adventurers when and where a certain raid is expected." })
-
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)
