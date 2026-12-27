@@ -4,7 +4,7 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 
 | Pasta | O que tem |
 |---|---|
-| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros |
+| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Como escrever uma magia: [scripts/spells/README.md](scripts/spells/README.md) |
 | `base/` | Biblioteca, magias, runas, loja, janelas e comandos |
 | `global/` | Missões, alavancas, chefes e acontecimentos do mundo |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |

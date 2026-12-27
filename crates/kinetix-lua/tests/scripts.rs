@@ -1048,3 +1048,224 @@ fn the_staff_hides_silences_and_closes_the_world() {
     let _ = game.engine.say(id, "!staff", game.now);
     assert_eq!(game.told(), ["all done"]);
 }
+
+/// What a spell needs, to be changed in one place by each case.
+const SPARK: [(&str, &str); 9] = [
+    ("id", "900"),
+    ("words", "'exori test'"),
+    ("group", "'attack'"),
+    ("vocations", "{ 'druid' }"),
+    ("level", "8"),
+    ("mana", "20"),
+    ("cooldown", "2"),
+    ("aim", "'self'"),
+    ("heal", "{ magic = { 1, 2 } }"),
+];
+
+fn spark(name: &str, changes: &[(&str, &str)]) -> String {
+    let mut options = SPARK.to_vec();
+    options.retain(|(option, _)| changes.iter().all(|(changed, _)| changed != option));
+    options.extend(changes.iter().filter(|(_, value)| !value.is_empty()));
+    let options: Vec<_> = options
+        .iter()
+        .map(|(option, value)| format!("{option} = {value}"))
+        .collect();
+    format!("spell('{name}', {{ {} }})\n", options.join(", "))
+}
+
+const SHARD: &str = "
+rune('Shard Rune', { id = 900, item = 3155, group = 'attack', level = 8, magic_level = 0,
+    cooldown = 2, aim = 'tile', element = 'ice', damage = { magic = { 1, 2 } } })";
+
+#[test]
+fn a_spell_written_wrong_says_what_is_wrong() {
+    let area = |rows: &str| spark("Spark", &[("area", rows)]);
+    let hurt = |amount: &str| {
+        spark(
+            "Spark",
+            &[("heal", ""), ("damage", amount), ("element", "'fire'")],
+        )
+    };
+    let lasting = |given: &str| {
+        spark(
+            "Spark",
+            &[("heal", ""), ("over_time", given), ("element", "'fire'")],
+        )
+    };
+    let good = [
+        spark("Spark", &[]),
+        spark("Spark", &[("effect", "'fire area'"), ("cures", "'poison'")]),
+        spark(
+            "Spark",
+            &[
+                ("effect", "40"),
+                ("cooldown", "0.5"),
+                ("vocations", "{ 'elder druid' }"),
+            ],
+        ),
+        area("{ '. x .', 'x + x' }"),
+        hurt("{ magic = { 0, 1 }, plus = { 2, 2 } }"),
+        hurt("function() return 1, 2 end"),
+        hurt("{ skill = { 1 / 3, 1 }, attack = { 1, 2 }, plus = { 7, 13 }, times = 1.28 }"),
+        hurt("{ power = 15, at_least = { 5, 10 } }") + SHARD,
+        area("{ 'x o x', diagonal = { 'x .', '. o' } }"),
+        lasting("{ condition = 'fire', every = 3, times = 25, each = 45 }"),
+        lasting("{ condition = 'curse', every = 3, hits = { 45, 40, 5 } }"),
+    ];
+    for (index, script) in good.iter().enumerate() {
+        game().load(&own(&format!("spell_good_{index}"), script));
+    }
+    let bad = [
+        (spark("Spark", &[("mana", "")]), "it needs 'mana'"),
+        (
+            spark("Spark", &[("mana", "-1")]),
+            "'mana' must be a whole number",
+        ),
+        (
+            spark("Spark", &[("manna", "1")]),
+            "there is no option 'manna'",
+        ),
+        (
+            spark("Spark", &[("aim", "'back'")]),
+            "'aim' must be one of: ahead",
+        ),
+        (
+            spark("Spark", &[("vocations", "{ 'wizard' }")]),
+            "'vocations' must be",
+        ),
+        (
+            spark("Spark", &[("effect", "'fireworks'")]),
+            "'effect' must be",
+        ),
+        (
+            spark("Spark", &[("cooldown", "0 / 0")]),
+            "'cooldown' must be",
+        ),
+        (spark("Spark", &[("heal", "")]), "it needs something to do"),
+        (hurt("{ power = -1 }"), "'damage' must be"),
+        (hurt("{ plus = { 1, 2 } }"), "'damage' must be"),
+        (hurt("{ magic = { 1, 2 }, times = 0 }"), "'damage' must be"),
+        (
+            spark("Spark", &[("element", "'fire'")]),
+            "only what hurts has an 'element'",
+        ),
+        (
+            spark("Spark", &[("leaves", "'fire field'")]),
+            "cannot both hurt and help",
+        ),
+        (
+            area("{ 'x o x', diagonal = { 'x x' } }"),
+            "'area' must be a drawing",
+        ),
+        (
+            spark("Spark", &[("light", "{ level = 8, lasts = 60 }")]),
+            "'light' must be a table with: color, lasts, level",
+        ),
+        (
+            lasting("{ condition = 'fire', every = 3, times = 25 }"),
+            "either 'hits' or 'times'",
+        ),
+        (
+            lasting("{ condition = 'fire', every = 0.1, hits = { 1 } }"),
+            "1 second or more",
+        ),
+        (
+            lasting("{ condition = 'fire', every = 3, hits = { 0 } }"),
+            "whole numbers above 0",
+        ),
+        (
+            SHARD.replace("'tile'", "'self'"),
+            "'aim' must be one of: target, tile",
+        ),
+        (
+            SHARD.replace("item = 3155,", ""),
+            "rune 'Shard Rune': it needs 'item'",
+        ),
+        (
+            SHARD.to_owned() + &SHARD.replace("Shard", "Other"),
+            "'Shard Rune' already has this",
+        ),
+        (
+            spark("Spark", &[("heal", "{ magic = { 2, 1 } }")]),
+            "'heal' must be",
+        ),
+        (
+            spark("Spark", &[("heal", "{ magic = { 1, 2 }, extra = 1 }")]),
+            "'heal' must be",
+        ),
+        (
+            spark("Spark", &[("heal", ""), ("damage", "{ magic = { 1, 2 } }")]),
+            "needs an 'element'",
+        ),
+        (
+            spark("Spark", &[("second_group", "'focus'")]),
+            "go together",
+        ),
+        (area("{ '. x .', 'x x x' }"), "'area' must be a drawing"),
+        (area("{ 'x o x', 'x x' }"), "'area' must be a drawing"),
+        (area("{ 'o o' }"), "'area' must be a drawing"),
+        (
+            spark("Spark", &[]) + &spark("spark", &[("id", "901"), ("words", "'a'")]),
+            "already has this name",
+        ),
+        (
+            spark("Spark", &[]) + &spark("Other", &[("id", "901"), ("words", "'EXORI test'")]),
+            "already has this words",
+        ),
+        (
+            spark("Spark", &[]) + &spark("Other", &[("words", "'a'")]),
+            "already has this id",
+        ),
+    ];
+    for (index, (script, reason)) in bad.iter().enumerate() {
+        let folders = own(&format!("spell_bad_{index}"), script);
+        let broken = game().engine.load(&folders).unwrap().broken;
+        assert_eq!(broken.len(), 1, "{script}");
+        assert!(
+            broken[0].contains("test.lua:") && broken[0].contains(reason),
+            "{broken:?}"
+        );
+    }
+}
+
+#[test]
+fn a_spell_of_this_server_replaces_that_of_canary() {
+    let old = "local spell = Spell('instant')
+        spell:name('Spark') spell:id(900) spell:words('exori test') spell:vocation('druid;true')
+        function spell.onCastSpell(player) player:sendTextMessage(MESSAGE_EVENT_ADVANCE, 'old') return true end
+        spell:register()";
+    let new = "spell('Spark', { id = 900, words = 'exori test', group = 'healing', vocations = { 'druid' },
+        level = 8, mana = 20, cooldown = 1, aim = 'self',
+        heal = function(caster)
+            caster.player:message(caster.level .. ' ' .. caster.magic)
+            return 30, 30
+        end })";
+    for (index, script, told) in [(0, "", "old"), (1, new, "20 0")] {
+        let mut folders = canary(&format!("spell_both_{index}"), old);
+        folders.own = folder(
+            &format!("spell_ours_{index}"),
+            &[("scripts/test.lua", script)],
+        );
+        let game = game();
+        {
+            let mut world = game.world.borrow_mut();
+            let druid = world
+                .creature_mut(game.player)
+                .unwrap()
+                .player_mut()
+                .unwrap();
+            druid.vocation = 2;
+            druid.mana = 100;
+            world.set_health(game.player, 50);
+        }
+        game.load(&folders);
+        assert!(game.engine.say(game.player, "exori test", game.now));
+        assert_eq!(game.told()[0], told);
+        if index == 1 {
+            let world = game.world.borrow();
+            let druid = world.creature(game.player).unwrap();
+            assert!(druid.health() >= 80, "{}", druid.health());
+            assert_eq!(druid.player().unwrap().mana, 80);
+        }
+    }
+}

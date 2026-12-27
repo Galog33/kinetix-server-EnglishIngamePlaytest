@@ -1,0 +1,387 @@
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
+
+-- The spells and runes of this server, each told by a table. What is written wrong is an
+-- error as the server starts, with the file and the line. The bridge gives
+-- them to the engine beside those of Canary.
+local kinetix = ...
+
+local made = {} -- in the order they were written
+
+-- Names for what scripts would otherwise write as numbers. Numbers do too, for
+-- what has no name here yet.
+local elements = {
+	physical = 0, fire = 1, earth = 2, energy = 3, ["life drain"] = 5, ["mana drain"] = 6,
+	drown = 8, ice = 9, holy = 10, death = 11,
+}
+local effects = {
+	blood = 1, explosion = 5, ["fire area"] = 7, ["green rings"] = 9, ["hit area"] = 10, ["energy hit"] = 12,
+	["blue magic"] = 13, ["red magic"] = 14, ["green magic"] = 15, burning = 16, ["death area"] = 18,
+	groundshaker = 35, ["fire attack"] = 37, ["energy area"] = 38, ["small clouds"] = 39, holy = 40,
+	["big clouds"] = 41, ["ice area"] = 42, ["ice tornado"] = 43, ["ice attack"] = 44, stones = 45,
+	["small plants"] = 46, ["biting plant"] = 47, ["holy area"] = 50, ["white whirlwind"] = 276,
+	["white claw"] = 282, ["white blow"] = 285,
+}
+local missiles = {
+	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,
+	["sudden death"] = 32, ["energy ball"] = 36, ["small ice"] = 37, ["small holy"] = 38, ["small earth"] = 39,
+	explosion = 41,
+	weapon = 254, -- what the weapon in hand looks like
+}
+local fields = { ["poison field"] = 105, ["fire field"] = 2118, ["energy field"] = 2122 }
+local conditions = {
+	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, freezing = 21, dazzle = 22, curse = 23,
+}
+
+-- With the wait of each when the spell does not say another, in seconds.
+-- ASSUMED(15.40): the scripts of Canary have these in nearly every spell.
+local groups = { attack = 2, healing = 1, support = 2 }
+local second_groups = {
+	special = true, crippling = true, focus = true, ultimatestrikes = true, greatbeams = true,
+	burstsofnature = true, virtue = true,
+}
+
+-- Naming a vocation means the promoted one too.
+local promoted = {
+	knight = "elite knight", paladin = "royal paladin", sorcerer = "master sorcerer", druid = "elder druid",
+	monk = "exalted monk",
+}
+local vocations = {}
+for plain, better in pairs(promoted) do
+	vocations[plain], vocations[better] = { plain, better }, { better }
+end
+
+local aims = { self = true, target = true, ahead = true, ["target or ahead"] = true }
+local rune_aims = { target = true, tile = true }
+local harmonies = { gathers = true, spends = true }
+
+local LONGEST_WAIT = 7 * 86400 -- seconds
+
+---------------------------------------------------------------------- checking
+
+-- Each check returns the value as the bridge wants it, or nothing and what it
+-- should have been.
+
+local function whole(first, last)
+	return function(value)
+		if type(value) == "number" and value % 1 == 0 and value >= first and value <= last then
+			return value
+		end
+		return nil, ("a whole number from %d to %d"):format(first, last)
+	end
+end
+
+local function names_in(list)
+	local sorted = {}
+	for name in pairs(list) do
+		sorted[#sorted + 1] = name
+	end
+	table.sort(sorted)
+	return table.concat(sorted, ", ")
+end
+
+local function one_of(list)
+	return function(value)
+		if type(value) == "string" and list[value] then
+			return value
+		end
+		return nil, "one of: " .. names_in(list)
+	end
+end
+
+local function numbered(list, last)
+	return function(value)
+		local number = type(value) == "number" and value or list[value]
+		if number and number % 1 == 0 and number >= 0 and number <= last then
+			return number
+		end
+		return nil, "a number or one of: " .. names_in(list)
+	end
+end
+
+local function text(value)
+	if type(value) == "string" and value:match("%S") then
+		return value
+	end
+	return nil, "a text"
+end
+
+local function yes_or_no(value)
+	if type(value) == "boolean" then
+		return value
+	end
+	return nil, "true or false"
+end
+
+local function seconds(value)
+	if type(value) == "number" and value >= 0 and value <= LONGEST_WAIT then
+		return math.floor(value * 1000 + 0.5)
+	end
+	return nil, "a time in seconds"
+end
+
+local function who(list)
+	local wanted = "a list with some of: " .. names_in(vocations) .. "; or { \"none\" }"
+	if type(list) == "table" and #list == 1 and list[1] == "none" then
+		return { none = true }
+	elseif type(list) ~= "table" or #list == 0 then
+		return nil, wanted
+	end
+	local found = {}
+	for _, name in ipairs(list) do
+		if not vocations[name] then
+			return nil, wanted
+		end
+		for _, vocation in ipairs(vocations[name]) do
+			found[vocation] = true
+		end
+	end
+	return found
+end
+
+-- Rows of a drawing, as if facing north: "x" is hit, "." is not, and "o" is the
+-- center, hit too. With "+" the center is left alone. Spaces are only for the
+-- eyes. A second drawing, `diagonal`, is for who faces a corner.
+local marks = { ["."] = 0, x = 1, ["+"] = 2, o = 3 }
+
+local function rows_of(rows)
+	local wanted = "a drawing: rows of the same length with '.', 'x' and one center, 'o' or '+'"
+	if type(rows) ~= "table" or #rows == 0 then
+		return nil, wanted
+	end
+	local drawn, centers = {}, 0
+	for y, row in ipairs(rows) do
+		if type(row) ~= "string" then
+			return nil, wanted
+		end
+		drawn[y] = {}
+		for mark in row:gmatch("%S") do
+			local number = marks[mark]
+			if not number then
+				return nil, wanted
+			end
+			table.insert(drawn[y], number)
+			centers = centers + (number >= 2 and 1 or 0)
+		end
+		if #drawn[y] == 0 or #drawn[y] ~= #drawn[1] then
+			return nil, wanted
+		end
+	end
+	if centers ~= 1 then
+		return nil, wanted
+	end
+	return drawn
+end
+
+local function drawing(rows)
+	local drawn, wanted = rows_of(rows)
+	if drawn and rows.diagonal ~= nil then
+		drawn.diagonal, wanted = rows_of(rows.diagonal)
+		if not drawn.diagonal then
+			return nil, wanted
+		end
+	end
+	return drawn, wanted
+end
+
+local function range_of(value)
+	return type(value) == "table" and type(value[1]) == "number" and type(value[2]) == "number"
+		and #value == 2 and value[1] >= 0 and value[1] <= value[2]
+end
+
+-- How much, from the least to the most. Each part is multiplied by what it is
+-- named after, but for `plus`. What the level gives is always added, and
+-- `times` multiplies it all. A function may tell the amounts too.
+local by_range = { magic = true, skill = true, attack = true, skill_attack = true, plus = true, at_least = true }
+
+local function amount(value)
+	if type(value) == "function" then
+		return value
+	end
+	local wanted = "a function or a table such as { magic = { least, most }, plus = { least, most } }"
+	if type(value) ~= "table" then
+		return nil, wanted
+	end
+	local told = {}
+	for part, given in pairs(value) do
+		if by_range[part] and range_of(given) or (part == "power" or part == "times") and type(given) == "number" and given > 0 then
+			told[part] = given
+		else
+			return nil, wanted
+		end
+	end
+	if not (told.magic or told.skill or told.attack or told.skill_attack or told.power) then
+		return nil, wanted
+	end
+	return told
+end
+
+-- Every option given has to be there and pass its check; those in `optional`
+-- may be missing.
+local function described(options, optional)
+	local wanted = "a table with: " .. names_in(options)
+	return function(value)
+		if type(value) ~= "table" then
+			return nil, wanted
+		end
+		local told = {}
+		for option, given in pairs(value) do
+			if not options[option] then
+				return nil, wanted
+			end
+			local good, reason = options[option](given)
+			if good == nil then
+				return nil, ("a table where '%s' is %s"):format(option, reason)
+			end
+			told[option] = good
+		end
+		for option in pairs(options) do
+			if told[option] == nil and not (optional and optional[option]) then
+				return nil, wanted
+			end
+		end
+		return told
+	end
+end
+
+local MOST_HITS = 200
+
+local function hits(list)
+	local good = type(list) == "table" and #list > 0 and #list <= MOST_HITS
+	for _, hit in ipairs(good and list or {}) do
+		good = good and type(hit) == "number" and hit % 1 == 0 and hit > 0
+	end
+	if not good then
+		return nil, "a list of whole numbers above 0"
+	end
+	return list
+end
+
+local over_time = described({
+	condition = numbered(conditions, 39), every = seconds, times = whole(1, MOST_HITS), each = whole(1, 65535),
+	hits = hits,
+}, { times = true, each = true, hits = true })
+
+-- Told by a list of hits or by many that are alike.
+local function hurting(value)
+	local told, wanted = over_time(value)
+	if not told then
+		return nil, wanted
+	elseif (told.hits ~= nil) == (told.times ~= nil or told.each ~= nil) or (told.times == nil) ~= (told.each == nil) then
+		return nil, "a table with either 'hits' or 'times' and 'each'"
+	elseif told.every < 1000 then
+		return nil, "a table where 'every' is 1 second or more"
+	end
+	if not told.hits then
+		told.hits = {}
+		for index = 1, told.times do
+			told.hits[index] = told.each
+		end
+	end
+	return told
+end
+
+-- What spells and runes share.
+local shared = {
+	id = whole(1, 65535), group = one_of(groups), second_group = one_of(second_groups),
+	cooldown = seconds, group_cooldown = seconds, second_cooldown = seconds,
+	vocations = who, level = whole(0, 65535), magic_level = whole(0, 65535), mana = whole(0, 65535),
+	premium = yes_or_no, range = whole(1, 15), area = drawing,
+	element = numbered(elements, 13), effect = numbered(effects, 65535), missile = numbered(missiles, 65535),
+	damage = amount, heal = amount, cures = numbered(conditions, 39), over_time = hurting,
+	leaves = numbered(fields, 65535),
+	light = described({ level = whole(1, 15), color = whole(0, 255), lasts = seconds }),
+	regeneration = described({ health = whole(1, 65535), every = seconds, lasts = seconds }),
+}
+
+local function kind_of(own, needed, unique)
+	local kind = { checks = own, needed = needed, taken = {} }
+	for option, check in pairs(shared) do
+		own[option] = check
+	end
+	for _, mark in ipairs(unique) do
+		kind.taken[mark] = {}
+	end
+	return kind
+end
+
+local spells = kind_of({
+	words = text, aim = one_of(aims), weapon = yes_or_no, learned = yes_or_no, harmony = one_of(harmonies),
+}, { "id", "words", "group", "cooldown", "vocations", "level", "mana", "aim" }, { "name", "words", "id" })
+
+local runes = kind_of({
+	item = whole(1, 65535), aim = one_of(rune_aims), needs_open_tile = yes_or_no,
+}, { "id", "item", "group", "cooldown", "level", "magic_level", "aim" }, { "name", "item", "id" })
+
+local does = { "damage", "heal", "over_time", "cures", "leaves", "light", "regeneration" }
+
+local function read(kind, name, given)
+	if type(given) ~= "table" then
+		return nil, "it needs a table that describes it"
+	end
+	local told = { name = name }
+	for option, value in pairs(given) do
+		local check = kind.checks[option]
+		if not check then
+			return nil, ("there is no option '%s'"):format(tostring(option))
+		end
+		local good, wanted = check(value)
+		if good == nil then
+			return nil, ("'%s' must be %s"):format(option, wanted)
+		end
+		told[option] = good
+	end
+	for _, option in ipairs(kind.needed) do
+		if told[option] == nil then
+			return nil, ("it needs '%s'"):format(option)
+		end
+	end
+	local hurts, something = told.damage or told.over_time or told.leaves, false
+	for _, option in ipairs(does) do
+		something = something or told[option] ~= nil
+	end
+	if not something then
+		return nil, "it needs something to do: one of " .. table.concat(does, ", ")
+	elseif hurts and (told.heal or told.light or told.regeneration) then
+		return nil, "it cannot both hurt and help"
+	elseif hurts and not told.element then
+		return nil, "what hurts needs an 'element'"
+	elseif not hurts and told.element then
+		return nil, "only what hurts has an 'element'"
+	elseif (told.second_group == nil) ~= (told.second_cooldown == nil) then
+		return nil, "'second_group' and 'second_cooldown' go together"
+	end
+	told.hurts = hurts ~= nil
+	told.group_cooldown = told.group_cooldown or groups[told.group] * 1000
+	return told
+end
+
+----------------------------------------------------------------------- writing
+
+local function writer(what, kind)
+	return function(name, given)
+		if not text(name) then
+			error(("a %s needs a name"):format(what), 2)
+		end
+		local told, reason = read(kind, name, given)
+		local keys = {}
+		for mark, known in pairs(told and kind.taken or {}) do
+			keys[mark] = type(told[mark]) == "string" and told[mark]:lower() or told[mark]
+			if known[keys[mark]] then
+				reason = ("'%s' already has this %s"):format(known[keys[mark]], mark)
+			end
+		end
+		if reason then
+			error(("%s '%s': %s"):format(what, name, reason), 2)
+		end
+		for mark, key in pairs(keys) do
+			kind.taken[mark][key] = name
+		end
+		told.rune = kind == runes
+		made[#made + 1] = told
+	end
+end
+
+kinetix.environment.spell = writer("spell", spells)
+kinetix.environment.rune = writer("rune", runes)
+kinetix.spells = made

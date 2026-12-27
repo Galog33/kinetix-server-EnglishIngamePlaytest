@@ -410,6 +410,8 @@ fn no_entry(game: &mut Game) {
 #[ignore = "needs the content and the map"]
 fn taints_of_the_soul_war_make_its_monsters_hit_harder() {
     let mut game = start();
+    // A critical hit would change what is measured.
+    game.world.borrow_mut().choose_luck(7);
     // The first place of the furious crater where someone can stand.
     let place = (33_830..33_900).find_map(|x| {
         let place = Position::new(x, 31_870, 5);

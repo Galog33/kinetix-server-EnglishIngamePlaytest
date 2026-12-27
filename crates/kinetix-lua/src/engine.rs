@@ -59,6 +59,7 @@ pub struct Engine {
 }
 
 const KINETIX: &str = include_str!("lua/kinetix.lua");
+const SPELLS: &str = include_str!("lua/spells.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
 const BRIDGE: [(&str, &str); 40] = [
@@ -122,6 +123,9 @@ impl Engine {
             .load(KINETIX)
             .set_name("@kinetix")
             .call((native, check))?;
+        lua.load(SPELLS)
+            .set_name("@spells")
+            .call::<()>(kinetix.clone())?;
         context.set_runner(kinetix.get("run")?, kinetix.get("events")?);
         Ok(Self {
             lua,

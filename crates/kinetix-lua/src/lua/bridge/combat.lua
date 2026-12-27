@@ -436,6 +436,8 @@ local function amounts(self, creature)
 	elseif calls[CALLBACK_PARAM_SKILLVALUE] then
 		local skill, attack, element, extra = native.weapon_facts(creature)
 		local least, most = calls[CALLBACK_PARAM_SKILLVALUE](creature, skill, attack, 1)
+		-- A weapon only hurts, and the scripts of monks forget the sign.
+		least, most = -math.abs(least), -math.abs(most)
 		return least, most, element, extra and attack > 0 and extra / attack
 	elseif formula and formula[1] == COMBAT_FORMULA_LEVELMAGIC then
 		local base = creature:getLevel() * 2 + creature:getMagicLevel() * 3

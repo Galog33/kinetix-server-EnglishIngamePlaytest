@@ -460,6 +460,11 @@ function Spell:register()
 		error("the spell has no name or no onCastSpell", 2)
 	end
 	local list = self.rune and runes or names
+	local known = list[facts.name:lower()]
+	if known and known.ours and not self.ours then
+		-- One written for this server takes the place of that of Canary.
+		return true
+	end
 	list[facts.name:lower()] = self
 	self.rules = rules_of(self)
 	if self.rune then
@@ -486,6 +491,155 @@ function Spell:register()
 		longest = math.max(longest, #said)
 	end
 	return true
+end
+
+------------------------------------------------------------ of this server
+
+local NOTHING = { 0, 0 }
+
+-- How much a spell does, always with what the level gives. Says also what the
+-- combat has to ask it with.
+local function formula(told)
+	local amount = told.damage or told.heal
+	local sign = told.damage and -1 or 1
+	local spends = told.harmony == "spends"
+	if type(amount) == "function" then
+		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
+			local skill, attack = native.weapon_facts(player)
+			local least, most = amount({
+				player = native.as_class(player, 0), level = level, magic = magic, skill = skill, attack = attack,
+				base = native.flat_bonus(level),
+			})
+			if type(least) ~= "number" or type(most) ~= "number" then
+				error(("the amount of '%s' must be two numbers"):format(told.name), 0)
+			end
+			least, most = math.max(0, least), math.max(0, most)
+			if spends then
+				least, most = player:getHarmonyDamage(least, most)
+			end
+			return sign * least, sign * most
+		end
+	end
+	local plus, times, at_least = amount.plus or NOTHING, amount.times or 1, amount.at_least or NOTHING
+	local function finished(player, least, most)
+		least, most = math.max(at_least[1], least * times), math.max(at_least[2], most * times)
+		if spends then
+			least, most = player:getHarmonyDamage(least, most)
+		end
+		return sign * least, sign * most
+	end
+	local by_magic = amount.magic or NOTHING
+	if not (amount.skill or amount.attack or amount.skill_attack or amount.power) then
+		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
+			local base = native.flat_bonus(level)
+			return finished(player, base + magic * by_magic[1] + plus[1], base + magic * by_magic[2] + plus[2])
+		end
+	end
+	local by_skill, by_attack = amount.skill or NOTHING, amount.attack or NOTHING
+	local by_both, power = amount.skill_attack or NOTHING, (amount.power or 0) / 1000
+	return CALLBACK_PARAM_SKILLVALUE, function(player, skill, attack)
+		local base = native.flat_bonus(player:getLevel()) + skill * attack * power
+		local magic = amount.magic and player:getMagicLevel() or 0
+		-- A power is told as it is on average.
+		local spread = power > 0 and base / 10 or 0
+		return finished(player,
+			base - spread + skill * by_skill[1] + attack * by_attack[1] + skill * attack * by_both[1] + magic * by_magic[1] + plus[1],
+			base + spread + skill * by_skill[2] + attack * by_attack[2] + skill * attack * by_both[2] + magic * by_magic[2] + plus[2])
+	end
+end
+
+-- What stays on who is reached.
+local function conditions_of(told)
+	local list = {}
+	local function add(kind, lasts, parameters)
+		local condition = Condition(kind)
+		if lasts then
+			condition:setTicks(lasts)
+		end
+		for parameter, value in pairs(parameters) do
+			condition:setParameter(parameter, value)
+		end
+		list[#list + 1] = condition
+		return condition
+	end
+	local over_time, light, regeneration = told.over_time, told.light, told.regeneration
+	if over_time then
+		local condition = add(over_time.condition, nil, { [CONDITION_PARAM_DELAYED] = 1 })
+		for _, hit in ipairs(over_time.hits) do
+			condition:addDamage(1, over_time.every, hit)
+		end
+	end
+	if light then
+		add(CONDITION_LIGHT, light.lasts, { [CONDITION_PARAM_LIGHT_LEVEL] = light.level, [CONDITION_PARAM_LIGHT_COLOR] = light.color })
+	end
+	if regeneration then
+		add(CONDITION_REGENERATION, regeneration.lasts, {
+			[CONDITION_PARAM_HEALTHGAIN] = regeneration.health, [CONDITION_PARAM_HEALTHTICKS] = regeneration.every,
+			[CONDITION_PARAM_BUFF_SPELL] = 1,
+		})
+	end
+	return list
+end
+
+-- What the table of a spell says, in the parts those of Canary are made of, so
+-- that both follow the same rules.
+local function blow_of(told)
+	local blow = Combat()
+	local wears = false
+	if told.damage or told.heal then
+		blow:setCallback(formula(told))
+		local amount = told.damage
+		wears = type(amount) == "table" and (amount.attack or amount.skill_attack or amount.power) ~= nil
+	end
+	for parameter, value in pairs({
+		[COMBAT_PARAM_TYPE] = told.heal and COMBAT_HEALING or told.element or false,
+		[COMBAT_PARAM_EFFECT] = told.effect or false,
+		[COMBAT_PARAM_DISTANCEEFFECT] = told.missile or false,
+		[COMBAT_PARAM_DISPEL] = told.cures or false,
+		[COMBAT_PARAM_CREATEITEM] = told.leaves or false,
+		-- Armor is against what is physical, and only the attack of a weapon
+		-- wears it.
+		[COMBAT_PARAM_BLOCKARMOR] = told.damage and told.element == COMBAT_PHYSICALDAMAGE and 1 or false,
+		[COMBAT_PARAM_USECHARGES] = wears and 1 or false,
+	}) do
+		if value then
+			blow:setParameter(parameter, value)
+		end
+	end
+	blow:setParameter(COMBAT_PARAM_AGGRESSIVE, told.hurts and 1 or 0)
+	if told.area then
+		blow:setArea(createCombatArea(told.area, told.area.diagonal))
+	end
+	for _, condition in ipairs(conditions_of(told)) do
+		blow:addCondition(condition)
+	end
+	return blow
+end
+
+local harmonies = { gathers = MonkSpell_Builder, spends = MonkSpell_Spender }
+
+for _, told in ipairs(kinetix.spells) do
+	local blow = blow_of(told)
+	local spell = Spell(told.rune and "rune" or "instant")
+	local open = told.needs_open_tile
+	if told.rune and open == nil then
+		open = told.area == nil
+	end
+	spell.ours = true
+	spell.facts = {
+		name = told.name, id = told.id, words = told.words, runeId = told.item, level = told.level,
+		magicLevel = told.magic_level, mana = told.mana, range = told.range, isPremium = told.premium,
+		vocations = told.vocations, isAggressive = told.hurts, solid = open or nil,
+		cooldown = told.cooldown, group = groups[told.group], group_cooldown = told.group_cooldown,
+		second_group = groups[told.second_group], second_cooldown = told.second_cooldown,
+		isSelfTarget = told.aim == "self", needTarget = told.aim == "target",
+		needDirection = told.aim == "ahead", needCasterTargetOrDirection = told.aim == "target or ahead",
+		needWeapon = told.weapon, needLearn = told.learned, monkSpellType = harmonies[told.harmony],
+	}
+	spell.run = function(player, variant)
+		return blow:execute(player, variant)
+	end
+	spell:register()
 end
 
 ----------------------------------------------------------------------- weapons

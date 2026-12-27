@@ -734,6 +734,7 @@ local environment = {
 	type = type, unpack = unpack, math = math, string = string, table = table, bit = bit,
 }
 environment.__index = environment
+kinetix.environment = environment
 
 function kinetix.compile(path, name)
 	local source, reason = native.read(path)

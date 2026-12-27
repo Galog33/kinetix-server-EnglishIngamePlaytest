@@ -7,7 +7,7 @@
 
 mod common;
 
-use std::{fs, fs::File, path::PathBuf};
+use std::{fs, fs::File};
 
 use common::Game;
 use kinetix_core::{Element, Position, Spot};
@@ -34,10 +34,8 @@ fn start() -> Game {
     world.provisions.read_potions(&potions).unwrap();
     let field = open_field(&world);
     let game = Game::new(world, field);
-    let nothing = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("nothing");
-    fs::create_dir_all(nothing.join("scripts")).unwrap();
     let folders = Folders {
-        own: nothing,
+        own: common::own_scripts(),
         ported: Some(content),
         festivals: false,
     };
@@ -407,7 +405,11 @@ fn every_monster_of_canary_fights() {
 fn every_spell_of_canary_can_be_cast() {
     let mut game = start();
     let place = game.position();
-    for words in quoted("base/scripts/spells", ":words(\"") {
+    let mut spells = quoted("base/scripts/spells", ":words(\"");
+    let ours = quoted("scripts/spells", "words = \"");
+    assert!(ours.contains(&"exura".to_owned()) && !spells.contains(&"exura".to_owned()));
+    spells.extend(ours);
+    for words in spells {
         for vocation in [5, 6, 7, 8, 10] {
             println!("casting {words}");
             game.become_hunter(vocation, 1_000);
@@ -553,6 +555,54 @@ fn the_wheel_teaches_spells_of_canary() {
         game.change(|player| {
             player.wheel = kinetix_game::Wheel::default();
         });
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn spells_of_weapons_hurt_whoever_they_hit() {
+    let mut game = start();
+    // Of this server and, for the last of each, of Canary. Those of monks once
+    // healed.
+    for (vocation, weapon, spells) in [
+        (KNIGHT, 3265, vec!["exori", "exori ico", "exori min"]),
+        (7, 3277, vec!["exori con", "exori gran con"]),
+        (
+            10,
+            17_828,
+            vec!["exori pug", "exori infir nia", "exori nia", "exori mas pug"],
+        ),
+    ] {
+        game.become_hunter(vocation, 200);
+        let worn = game.world.borrow().worn_handle(game.player, 6);
+        if let Some(worn) = worn {
+            game.world.borrow_mut().remove_item(worn, None).unwrap();
+        }
+        let item = kinetix_core::StoredItem {
+            id: 900 + u64::from(vocation),
+            place: kinetix_core::ItemPlace::Body(6),
+            type_id: weapon,
+            count: 1,
+            attributes: None,
+        };
+        game.world.borrow_mut().equip(game.player, vec![item]);
+        for words in spells {
+            let demon = game.monster("Demon", 1, 0);
+            let whole = game.health(demon).unwrap();
+            {
+                let mut world = game.world.borrow_mut();
+                world.turn(game.player, kinetix_core::Direction::East);
+                world.set_target(game.player, Some(demon));
+            }
+            assert!(game.say(words));
+            assert!(
+                game.health(demon).unwrap() < whole,
+                "{words}: {:?}",
+                game.told()
+            );
+            game.world.borrow_mut().remove_creature(demon);
+            game.engine.settle(game.now);
+        }
     }
 }
 

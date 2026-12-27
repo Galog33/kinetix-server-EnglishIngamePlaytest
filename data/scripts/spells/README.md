@@ -1,0 +1,124 @@
+# Spells and runes
+
+Each spell and each rune is one table. To change one, change its numbers and
+restart the server. A mistake leaves the file out, and the server tells the
+file, the line and what is wrong.
+
+```lua
+spell("Energy Strike", {
+	id = 88, words = "exori vis", group = "attack",
+	vocations = { "druid", "sorcerer" }, level = 12, mana = 20,
+	cooldown = 2,
+	aim = "target or ahead", range = 3,
+	element = "energy", effect = "energy area", missile = "energy",
+	damage = { magic = { 1.403, 2.203 }, plus = { 8, 13 } },
+})
+```
+
+| File | What is in it |
+|---|---|
+| `attack/` | Spells that hurt, by vocation. `shared.lua` has those of more than one |
+| `healing.lua` | Spells that heal and cure |
+| `support.lua` | Light |
+| `runes.lua` | Runes |
+
+## What it asks for
+
+| What | Meaning |
+|---|---|
+| `id` | Number of the spell in the client. No two spells share one |
+| `words` | What the player says |
+| `group` | `attack`, `healing` or `support`. Casting one spell makes the others of the group wait |
+| `vocations` | Who may cast it. `druid` means Elder Druid too; `elder druid` leaves out those not promoted; `{ "none" }` is for who has no vocation yet |
+| `level`, `mana`, `premium` | `premium` is `false` if left out |
+| `weapon` | `true` if it needs a weapon in hand |
+| `learned` | `true` if the player has to be taught it first |
+| `cooldown` | Seconds until the same spell can be cast again |
+| `group_cooldown` | Seconds the group waits. If left out: 2 for attack and support, 1 for healing |
+| `second_group`, `second_cooldown` | Another group that waits, such as `focus` |
+| `harmony` | Of monks: `gathers` one harmony, or `spends` them all for more damage |
+
+## Who it reaches
+
+| What | Meaning |
+|---|---|
+| `aim` | `self`, `target`, `ahead` or `target or ahead` |
+| `range` | How far the target may be |
+| `area` | The tiles it reaches, drawn as in `lib/areas.lua`. Without it, only the target |
+| `effect`, `missile` | What is seen: a name or the number the client gives it. The missile `weapon` looks like the weapon in hand |
+
+## What it does
+
+At least one of these:
+
+| What | Meaning |
+|---|---|
+| `damage` | Hurts. Needs an `element`: `physical`, `fire`, `earth`, `energy`, `ice`, `holy`, `death`, `drown`, `life drain` or `mana drain`. Armor counts against `physical` |
+| `heal` | Heals |
+| `cures` | Ends a condition, such as `paralysis` or `poison` |
+| `over_time` | Keeps hurting: `{ condition = "fire", every = 3, times = 25, each = 45 }`. For hits that are not alike: `hits = { 45, 40, 35 }` in place of `times` and `each` |
+| `leaves` | A `fire field`, `energy field` or `poison field` on each tile |
+| `light` | `{ level = 8, color = 215, lasts = 695 }`, in seconds |
+| `regeneration` | `{ health = 20, every = 3, lasts = 60 }`: this much health every 3 seconds for a minute |
+
+### How much
+
+`damage` and `heal` say the least and the most. Use the parts you need:
+
+| Part | Multiplied by |
+|---|---|
+| `magic = { 1.4, 2.2 }` | The magic level |
+| `skill = { 0.5, 1.5 }` | The fighting skill of the weapon |
+| `attack = { 0.5, 1.5 }` | The attack of the weapon |
+| `skill_attack = { 0.02, 0.04 }` | The skill times the attack |
+| `plus = { 8, 13 }` | Nothing: it is only added |
+| `power = 40` | The base power of monks, 10% more or less |
+| `at_least = { 5, 10 }` | Nothing: it is never less than this |
+| `times = 1.28` | Multiplies everything |
+
+What the level of the player gives is always added.
+
+They also take a function, for any other formula. It receives the `level`, the
+magic level (`magic`), the `skill` and `attack` of the weapon, what the level
+gives (`base`) and the `player`, and returns the least and the most:
+
+```lua
+damage = function(caster)
+	local magic = math.min(caster.magic, 20)
+	return caster.base + magic, caster.base + magic * 2
+end,
+```
+
+What the element, the Wheel of Destiny, critical hits and protections change
+comes after this, for every spell alike.
+
+## Runes
+
+A rune is written with `rune` and has the same options, but for these:
+
+```lua
+rune("Fire Bomb Rune", {
+	id = 17, item = 3192, group = "attack",
+	level = 27, magic_level = 5,
+	cooldown = 2,
+	aim = "tile", area = areas.square1,
+	element = "fire", effect = "burning", missile = "fire", leaves = "fire field",
+})
+```
+
+| What | Meaning |
+|---|---|
+| `item` | The number of the rune in `items.xml` |
+| `magic_level` | The magic level it asks for |
+| `vocations` | Everyone, if left out |
+| `aim` | `target` or `tile` |
+| `needs_open_tile` | `true` if it cannot be used on a blocked tile. If left out, only a rune with an `area` can |
+
+The name has to be that of the spell that makes the rune.
+
+## Spells with their own rules
+
+This format is for spells that only do what is above. The others, such as those
+that jump from target to target, summon or make items, are still in
+`base/scripts/spells` and `base/scripts/runes`, and keep working as they are. A
+spell here takes the place of one with the same name there.
