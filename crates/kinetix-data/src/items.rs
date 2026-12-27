@@ -770,6 +770,7 @@ enum Rule {
     Role(Role),
     Fixed(bool),
     BlocksSight(bool),
+    Blocks(bool),
 }
 
 impl Rule {
@@ -806,6 +807,8 @@ impl Rule {
             },
             "movable" | "moveable" => Self::Fixed(!flag()?),
             "blockprojectile" => Self::BlocksSight(flag()?),
+            // Magic walls: the client does not say that they stop who walks.
+            "blocking" => Self::Blocks(flag()?),
             _ => return Ok(None),
         }))
     }
@@ -821,6 +824,7 @@ impl Rule {
             Self::Role(role) => item.role = role,
             Self::Fixed(fixed) => item.fixed = fixed,
             Self::BlocksSight(blocks) => item.blocks_sight = blocks,
+            Self::Blocks(blocks) => item.blocks = blocks,
         }
     }
 }
@@ -1076,7 +1080,7 @@ mod tests {
         items.insert(1, ItemType::default());
         let file = br#"<items><item id="1" name="bow"><attribute key="weight" value="3100"/>
             <attribute key="weaponType" value="distance"/><attribute key="slotType" value="two-handed"/>
-            <attribute key="containersize" value="6"/></item><item id="2" name="ghost"/></items>"#;
+            <attribute key="containersize" value="6"/><attribute key="blocking" value="1"/></item><item id="2" name="ghost"/></items>"#;
         items.apply_xml(file).unwrap();
         let bow = items.get(1).unwrap();
         assert_eq!((bow.weight, bow.capacity), (3100, 6));
@@ -1085,6 +1089,7 @@ mod tests {
             (Weapon::Distance, Some(Wear::BothHands))
         );
         assert_eq!((items.name(1), items.name(2)), ("bow", ""));
+        assert!(bow.blocks);
     }
 
     #[test]

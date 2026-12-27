@@ -1,0 +1,407 @@
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
+
+-- What spells of this server ask of creatures: strength, shields, summons,
+-- stances and the like. Added to the own API of kinetix.lua, on top of what the
+-- classes of Canary already know.
+local kinetix, parts = ...
+local native, classes = kinetix.native, parts.classes
+local old = classes.old
+local Creature, world, Item = kinetix.members.creature, kinetix.members.world, kinetix.members.item
+
+local abilities = {}
+
+local function own(creature)
+	return native.as_class(creature, 0)
+end
+
+local function milliseconds(seconds, name)
+	if type(seconds) ~= "number" or seconds <= 0 or seconds > 7 * 86400 then
+		error((name or "seconds") .. " must be a time in seconds", 3)
+	end
+	return math.floor(seconds * 1000 + 0.5)
+end
+
+local function whole(value, name, first, last)
+	if type(value) ~= "number" or value % 1 ~= 0 or value < first or value > last then
+		error(("%s must be a whole number from %d to %d"):format(name, first, last), 3)
+	end
+	return value
+end
+
+local function only(given, known, what)
+	if type(given) ~= "table" then
+		error(what .. " needs a table", 3)
+	end
+	for option in pairs(given) do
+		if not known[option] then
+			error(("%s has no option '%s'"):format(what, tostring(option)), 3)
+		end
+	end
+end
+
+---------------------------------------------------------------- who it is
+
+function Creature:is_monster()
+	return native.monster_key(self) ~= nil
+end
+
+-- A fact of the kind of monster it is, such as "mana", "distance",
+-- "convinceable" or "health". Nothing for who is no monster.
+function Creature:monster(fact)
+	local key = native.monster_key(self)
+	return key and native.monster_kind(key, fact)
+end
+
+-- The same of any monster, by its name.
+function world.monster_fact(name, fact)
+	return native.monster_kind(name, fact)
+end
+
+-- Whether it is one of the bosses with a reward chest.
+function Creature:is_great_boss()
+	return self:is_monster() and old(self):getType():isRewardBoss()
+end
+
+function Creature:master()
+	return native.master_of(self)
+end
+
+function Creature:summons()
+	return native.summons(self)
+end
+
+function Creature:has_black_skull()
+	return native.creature(self, "skull") == SKULL_BLACK
+end
+
+-- A skill with everything that changes it now: "fist", "club", "sword", "axe",
+-- "distance", "shielding" or "fishing".
+local skills = { fist = 0, club = 1, sword = 2, axe = 3, distance = 4, shielding = 5, fishing = 6 }
+
+function Creature:skill(name)
+	local known = native.skill(self, skills[name] or error(("there is no skill '%s'"):format(tostring(name)), 2))
+	return known and known[2] or 0
+end
+
+-- Defense of the shield it holds; nothing without one.
+function Creature:shield_defense()
+	local held = native.worn(self, CONST_SLOT_LEFT)
+	local kind = held and native.item(held, "type")
+	if kind and native.type(kind, "arm") == WEAPON_SHIELD then
+		return native.type(kind, "defense") or 0
+	end
+end
+
+-- In deep water some magic does not work.
+function Creature:swims()
+	return isSwimming(old(self))
+end
+
+function Creature:may_find(other)
+	return native.may_find(self, other)
+end
+
+-- Whether the bestiary has everything about a kind of monster.
+function Creature:knows_monster(other)
+	return old(self):isMonsterBestiaryUnlocked(old(other):getType():raceId())
+end
+
+-- How many have to be killed to know everything about it.
+function Creature:kills_to_know()
+	return old(self):getType():BestiarytoKill() or 0
+end
+
+------------------------------------------------------------------- strength
+
+local add = {
+	melee = CONDITION_PARAM_SKILL_MELEE, fist = CONDITION_PARAM_SKILL_FIST, distance = CONDITION_PARAM_SKILL_DISTANCE,
+	shielding = CONDITION_PARAM_SKILL_SHIELD, magic = CONDITION_PARAM_STAT_MAGICPOINTS,
+}
+local multiply = {
+	melee = CONDITION_PARAM_SKILL_MELEEPERCENT, fist = CONDITION_PARAM_SKILL_FISTPERCENT,
+	distance = CONDITION_PARAM_SKILL_DISTANCEPERCENT, shielding = CONDITION_PARAM_SKILL_SHIELDPERCENT,
+	dealt = CONDITION_PARAM_BUFF_DAMAGEDEALT, received = CONDITION_PARAM_BUFF_DAMAGERECEIVED,
+}
+
+local function afflict(who, kind, slot, lasts, parameters)
+	local condition = Condition(kind, CONDITIONID_COMBAT, slot)
+	condition:setTicks(lasts)
+	for parameter, value in pairs(parameters) do
+		condition:setParameter(parameter, value)
+	end
+	condition:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
+	return old(who):addCondition(condition)
+end
+
+-- Changes its skills and the damage it deals and takes for some seconds, or
+-- until told if `lasts` is left out: { slot = 2, lasts = 120, plus = { shielding =
+-- 3 }, times = { dealt = 0.85 } }. What is in a slot takes the place of what
+-- was there.
+function Creature:strengthen(given)
+	only(given, { slot = 1, lasts = 1, plus = 1, times = 1 }, "strengthen")
+	local parameters = {}
+	for name, value in pairs(given.plus or {}) do
+		parameters[add[name] or error(("nothing is added to '%s'"):format(tostring(name)), 2)] = value
+	end
+	for name, value in pairs(given.times or {}) do
+		parameters[multiply[name] or error(("nothing multiplies '%s'"):format(tostring(name)), 2)] = math.floor(value * 100 + 0.5)
+	end
+	local slot = whole(given.slot, "slot", 0, 2 ^ 31)
+	return afflict(self, CONDITION_ATTRIBUTES, slot, given.lasts and milliseconds(given.lasts, "lasts") or -1, parameters)
+end
+
+function Creature:end_strength(slot)
+	return native.end_condition(self, CONDITION_ATTRIBUTES, CONDITIONID_COMBAT, whole(slot, "slot", 0, 2 ^ 31))
+end
+
+-- Gives health or mana every so many seconds: { slot = 1, health = 20, every =
+-- 2, lasts = 120 }.
+function Creature:regenerate(given)
+	only(given, { slot = 1, health = 1, mana = 1, every = 1, lasts = 1 }, "regenerate")
+	local every, parameters = milliseconds(given.every, "every"), {}
+	if given.health then
+		parameters[CONDITION_PARAM_HEALTHGAIN], parameters[CONDITION_PARAM_HEALTHTICKS] = given.health, every
+	end
+	if given.mana then
+		parameters[CONDITION_PARAM_MANAGAIN], parameters[CONDITION_PARAM_MANATICKS] = given.mana, every
+	end
+	return afflict(self, CONDITION_REGENERATION, whole(given.slot, "slot", 0, 2 ^ 31), milliseconds(given.lasts, "lasts"), parameters)
+end
+
+-- Damage goes to a shield of mana first, until it breaks.
+function Creature:shield(amount, seconds)
+	local condition = Condition(CONDITION_MANASHIELD)
+	condition:setTicks(milliseconds(seconds))
+	condition:setParameter(CONDITION_PARAM_MANASHIELD, amount)
+	return old(self):addCondition(condition)
+end
+
+function Creature:end_shield()
+	return native.end_condition(self, CONDITION_MANASHIELD)
+end
+
+function Creature:hide(seconds)
+	local condition = Condition(CONDITION_INVISIBLE)
+	condition:setTicks(milliseconds(seconds))
+	return old(self):addCondition(condition)
+end
+
+local weakened = {} -- by number: { till when, share left }
+
+-- The next blow of its weapon or claws that hits a player does less.
+function Creature:weaken(percent, seconds)
+	local number, lasts = native.creature(self, "number"), milliseconds(seconds)
+	if number then
+		local mark = 1 - whole(percent, "percent", 1, 100) / 100
+		local entry = { mark }
+		weakened[number] = entry
+		kinetix.after(lasts, function()
+			if weakened[number] == entry then
+				weakened[number] = nil
+			end
+		end)
+	end
+end
+
+-- Asked as a player is hurt.
+function abilities.hurt(by, one, first, second, origin)
+	local number = by and next(weakened) and native.creature(by, "number")
+	local entry = number and weakened[number]
+	if entry and (origin == ORIGIN_MELEE or origin == ORIGIN_RANGED) and one ~= COMBAT_HEALING then
+		weakened[number] = nil
+		return math.floor(first * entry[1]), math.floor(second * entry[1])
+	end
+	return first, second
+end
+
+-- Spends mana, which trains the magic level. False without enough of it.
+function Creature:pay_mana(amount)
+	return (native.spend_mana(self, whole(amount, "amount", 0, 2 ^ 31)))
+end
+
+----------------------------------------------------------------------- looks
+
+local function look_like(who, look, seconds)
+	local condition = Condition(CONDITION_OUTFIT)
+	condition:setOutfit(look)
+	condition:setTicks(seconds)
+	return old(who):addCondition(condition)
+end
+
+function Creature:disguise_as_item(kind, seconds)
+	return look_like(self, { lookTypeEx = whole(kind, "kind", 1, 65535) }, milliseconds(seconds))
+end
+
+-- What the last lesson of the wheel turns a player into.
+function Creature:become_avatar(look, seconds)
+	local lasts = milliseconds(seconds)
+	native.become_avatar(self, lasts)
+	return look_like(self, { lookType = whole(look, "look", 1, 65535) }, lasts)
+end
+
+--------------------------------------------------------------------- summons
+
+-- Brings a monster that obeys it, or nothing if there is no room.
+function Creature:summon(name, at)
+	at = at or self:position()
+	return native.create_monster(name, at.x, at.y, at.z, self, true)
+end
+
+function Creature:lead(monster)
+	native.set_master(monster, self)
+end
+
+-- Calls its familiar, which also decides how long until the next.
+function Creature:call_familiar(spell)
+	return old(self):CreateFamiliarSpell(whole(spell, "spell", 1, 65535))
+end
+
+-- Its familiar gets as much faster as it does.
+function abilities.hasten(player, haste)
+	for _, summon in ipairs(player:getSummons()) do
+		local kind = summon:getType()
+		if kind and kind:familiar() then
+			local base, lead = summon:getBaseSpeed(), player:getBaseSpeed()
+			local condition = Condition(CONDITION_HASTE)
+			condition:setTicks(haste.lasts)
+			condition:setFormula(haste.times, haste.plus, haste.times, haste.plus)
+			if lead > base then
+				local SLOWEST = 40
+				condition:setParameter(CONDITION_PARAM_SPEED, math.floor(haste.times * (lead - SLOWEST) + haste.plus - lead))
+			end
+			summon:addCondition(condition)
+		end
+	end
+end
+
+-- Makes a monster go after it.
+function Creature:challenge(monster)
+	return native.challenge(monster, self)
+end
+
+-- Makes a monster fight from beside who it is after.
+function Creature:come_near(seconds)
+	return native.keep_distance(self, 1, milliseconds(seconds))
+end
+
+------------------------------------------------------------------- vocations
+
+-- Turns a stance on or off; those that do not go together with it end.
+function Creature:toggle_stance(name)
+	return StanceGroup.toggle(old(self), name)
+end
+
+local virtues = { harmony = Virtue_Harmony, justice = Virtue_Justice, sustain = Virtue_Sustain }
+
+function Creature:set_virtue(name)
+	native.set_virtue(self, virtues[name] or error(("there is no virtue '%s'"):format(tostring(name)), 2))
+end
+
+function Creature:fill_harmony()
+	return old(self):fillHarmony()
+end
+
+function Creature:is_serene()
+	return old(self):isSerene()
+end
+
+function Creature:become_serene(seconds)
+	return old(self):setSerene(true, milliseconds(seconds))
+end
+
+-- Its spells that spend harmony may be cast again at once.
+function Creature:end_spender_waits()
+	return old(self):clearSpellCooldowns(true)
+end
+
+function Creature:harmony()
+	return old(self):getHarmony()
+end
+
+-- The field of Divine Empowerment counts from now on.
+function Creature:feel_field()
+	native.call_field(self)
+end
+
+---------------------------------------------------------------------- items
+
+function Item:is_movable()
+	local kind = native.item(self, "type")
+	return kind ~= nil and native.type(kind, "movable") == true
+end
+
+function Item:is_corpse()
+	local kind = native.item(self, "type")
+	return kind ~= nil and native.type(kind, "role") == "corpse"
+end
+
+-- Says whose it is, such as a field that only helps who made it.
+function Item:belong_to(creature)
+	return native.set_attribute(self, "owner", native.creature(creature, "number"))
+end
+
+--------------------------------------------------------------------- others
+
+-- Those of its party within some tiles, itself too; none without a party.
+function Creature:party(range)
+	local party, found, here = native.party_of(self), {}, self:position()
+	for _, member in ipairs(party and native.party_people(party) or {}) do
+		local at = own(member):position()
+		if at and math.max(math.abs(at.x - here.x), math.abs(at.y - here.y)) <= range then
+			found[#found + 1] = own(member)
+		end
+	end
+	return found
+end
+
+local GUESTS, SUBOWNERS = GUEST_LIST, SUBOWNER_LIST
+
+-- Opens a list of the house it is in: "guests", "subowners" or that of the
+-- door ahead. False if there is none or it may not.
+function Creature:edit_house_list(what)
+	local at = self:position()
+	local house = native.house_at(at.x, at.y, at.z)
+	local list = what == "guests" and GUESTS or what == "subowners" and SUBOWNERS
+	if house and what == "door" then
+		local ahead = at:ahead(self:direction())
+		list = native.house_door(house, ahead.x, ahead.y, ahead.z) or native.house_door(house, at.x, at.y, at.z)
+	end
+	return house and list and native.house_may_edit(house, list, self) and native.house_show(self, house, list) or false
+end
+
+-- Goes out of the house it is in. False if it is in none.
+function Creature:leave_house()
+	local at = self:position()
+	local house = native.house_at(at.x, at.y, at.z)
+	return house ~= nil and native.teleport(self, native.house_entry(house))
+end
+
+-- Sends someone out of the house both are in, if it may.
+function Creature:kick_from_house(other)
+	local here, there = self:position(), other:position()
+	local house = native.house_at(here.x, here.y, here.z)
+	return house ~= nil and house == native.house_at(there.x, there.y, there.z)
+		and native.house_may_edit(house, GUESTS, self) and (native.house_kick(self, other)) or false
+end
+
+-- Takes away an effect that would still go on.
+function world.end_effect(at, effect)
+	Position(at.x, at.y, at.z):removeMagicEffect(kinetix.effects[effect] or effect)
+end
+
+-- Creatures around a place, whoever stands there too.
+function world.around(at, reach)
+	return native.around(at.x, at.y, at.z, reach, reach, false)
+end
+
+-- Those that are fiendish now, and the seconds each has left.
+function world.fiendish()
+	local list = {}
+	for _, creature in ipairs(native.fiendish()) do
+		list[#list + 1] = { creature = creature, left = math.floor((native.fiendish_left(creature) or 0) / 1000) }
+	end
+	return list
+end
+
+return abilities

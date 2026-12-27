@@ -332,3 +332,42 @@ fn the_store_finds_what_it_asks_for() {
         assert(not me:hasHirelingSkill('banker'))",
     );
 }
+
+#[test]
+#[ignore = "needs the content"]
+fn the_owner_changes_the_lists_and_leaves_with_words() {
+    let mut game = start();
+    {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(game.player).unwrap();
+        let player = player.player_mut().unwrap();
+        player.vocation = 8;
+        player.level = 20;
+        player.premium_until = u32::MAX;
+    }
+    let mut say = |words: &str| {
+        game.now += 10_000;
+        game.world.borrow_mut().set_time(game.now);
+        assert!(game.engine.say(game.player, words, game.now), "{words}");
+        (game.events(), game.position())
+    };
+    let shown = |events: &[GameEvent]| {
+        let shows = |it: &GameEvent| matches!(it, GameEvent::HouseListShown { house: HOUSE, .. });
+        events.iter().any(shows)
+    };
+    let refused = |events: &[GameEvent]| {
+        let tells = |it: &GameEvent| matches!(it, GameEvent::Told { text, .. } if &**text == "Sorry, not possible.");
+        events.iter().any(tells)
+    };
+    for words in ["aleta sio", "aleta som"] {
+        let (events, _) = say(words);
+        assert!(shown(&events), "{words}: {events:?}");
+    }
+    let (events, _) = say("aleta grav");
+    assert!(refused(&events), "there is no door ahead: {events:?}");
+    let (_, at) = say("alana sio");
+    assert_eq!(at, OUTSIDE);
+    // Outside there is no list to change.
+    let (events, _) = say("aleta sio");
+    assert!(!shown(&events) && refused(&events), "{events:?}");
+}

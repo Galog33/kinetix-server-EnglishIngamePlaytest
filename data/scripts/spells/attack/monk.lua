@@ -86,3 +86,78 @@ spell("Devastating Knockout", {
 	element = "physical", effect = "white claw",
 	damage = { power = 62 },
 })
+
+spell("Flurry of Blows", {
+	id = 287, words = "exori mas pug", group = "attack",
+	vocations = { "monk" }, level = 35, mana = 110, premium = true,
+	cooldown = 4, harmony = "gathers",
+	aim = "ahead", area = areas.small_flurry, wider = areas.wide_flurry,
+	element = "physical", effect = "white whirlwind",
+	damage = { power = 55 },
+})
+
+-- By how far the fists are beyond 110, more and more.
+local steps = {
+	{ 250, 0.043 }, { 230, 0.039 }, { 210, 0.037 }, { 190, 0.035 }, { 160, 0.033 }, { 140, 0.029 }, { 130, 0.026 },
+	{ 120, 0.024 }, { 110, 0.022 },
+}
+
+spell("Sweeping Takedown", {
+	id = 294, words = "exori mas nia", group = "attack",
+	vocations = { "monk" }, level = 60, mana = 195, premium = true,
+	cooldown = 8, harmony = "spends",
+	aim = "ahead", range = 1, area = areas.sweep_middle,
+	element = "physical", effect = "white blow",
+	damage = function(caster)
+		local amount = caster.skill * caster.attack * 48 / 1000 + caster.base
+		for _, step in ipairs(steps) do
+			if caster.skill > step[1] then
+				amount = amount + (caster.skill - 110) ^ 2 * step[2]
+				break
+			end
+		end
+		return amount * 1.3, amount * 1.7
+	end,
+	cast = function(cast)
+		cast:strike()
+		cast:strike({ area = areas.sweep_edge, times = 0.75 })
+	end,
+})
+
+-- ASSUMED(15.40): the client calls its chain CHAIN_LIGHTNING_DEATH, whose number
+-- is not confirmed.
+spell("Chained Penance", {
+	id = 288, words = "exori med pug", group = "attack",
+	vocations = { "monk" }, level = 70, mana = 180, premium = true,
+	cooldown = 4, harmony = "gathers",
+	aim = "self", chain = { targets = 3, reach = 4, effect = "white spark" },
+	element = "physical",
+	damage = { power = 70 },
+})
+
+spell("Thousand Fist Blows", {
+	id = 301, words = "exori mas amp pug", group = "attack",
+	vocations = { "monk" }, level = 120, mana = 145, premium = true,
+	cooldown = 8, harmony = "gathers",
+	aim = "spot", range = 7, area = areas.circle3,
+	element = "physical", effect = "thousand fists",
+	damage = { power = 62 },
+})
+
+spell("Spiritual Outburst", {
+	id = 295, words = "exori gran mas nia", group = "attack",
+	vocations = { "monk" }, level = 0, mana = 425, premium = true, learned = true,
+	cooldown = 24, harmony = "spends",
+	aim = "self", chain = { targets = 8, reach = 3, effect = "white chain" },
+	element = "physical",
+	damage = { power = 42 },
+	cast = function(cast)
+		if cast.player:harmony() == 5 then
+			-- Once more, stronger with each stage of the Wheel.
+			local times = (37.5 + 12.5 * (cast.stage - 1)) / 100
+			after(1000, function()
+				cast:strike({ times = times })
+			end)
+		end
+	end,
+})

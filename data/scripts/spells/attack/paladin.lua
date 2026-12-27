@@ -59,3 +59,39 @@ spell("Strong Ethereal Spear", {
 	element = "physical", effect = "hit area", missile = "ethereal spear",
 	damage = { skill = { 4.6, 6.6 }, plus = { 7, 13 } },
 })
+
+spell("Ethereal Barrage", {
+	id = 303, words = "exori dir moe", group = "attack",
+	vocations = { "paladin" }, level = 60, mana = 135, premium = true, weapon = true,
+	cooldown = 4,
+	aim = "spot", range = 7, area = areas.circle2,
+	element = "physical", effect = "ethereal barrage", missile = "ethereal spear",
+	damage = { power = 40 },
+})
+
+spell("Divine Barrage", {
+	id = 302, words = "exori dir san", group = "attack",
+	vocations = { "paladin" }, level = 70, mana = 175, premium = true,
+	cooldown = 4,
+	aim = "spot", range = 7, area = areas.circle2,
+	element = "holy", effect = "divine barrage", missile = "small holy",
+	damage = { magic_power = 130 },
+})
+
+-- The Wheel of Destiny makes it stronger and the wait shorter.
+spell("Divine Grenade", {
+	id = 258, words = "exevo tempo mas san", group = "attack",
+	vocations = { "paladin" }, level = 0, mana = 160, premium = true, learned = true,
+	cooldown = 26,
+	aim = "spot", range = 4, area = areas.circle2,
+	element = "holy", effect = "holy",
+	damage = { magic = { 4, 6 } },
+	cast = function(cast)
+		world.effect(cast.at, "divine grenade")
+		after(3000, function()
+			world.end_effect(cast.at, "divine grenade")
+			cast:strike()
+		end)
+		return true
+	end,
+})

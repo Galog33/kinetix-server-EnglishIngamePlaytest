@@ -2,6 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Spells that heal and cure. How to write one: scripts/spells/README.md.
+local areas = include("areas")
 
 spell("Bruise Bane", {
 	id = 175, words = "exura infir ico", group = "healing",
@@ -183,5 +184,71 @@ spell("Restoration", {
 	heal = function(caster)
 		local base = caster.level / 5
 		return (base + caster.magic * 9.22 + 44) * 1.4, (base + caster.magic * 10.79 + 79) * 1.4
+	end,
+})
+
+spell("Heal Friend", {
+	id = 84, words = "exura sio", group = "healing",
+	vocations = { "druid" }, level = 18, mana = 120, premium = true,
+	cooldown = 1,
+	aim = "named",
+	effect = "green magic", cures = "paralysis",
+	heal = { magic = { 10, 14 }, plus = { 3, 5 } },
+	cast = function(cast)
+		world.effect(cast.player:position(), "blue magic")
+	end,
+})
+
+spell("Nature's Embrace", {
+	id = 242, words = "exura gran sio", group = "healing",
+	vocations = { "druid" }, level = 275, mana = 400, premium = true,
+	cooldown = 60,
+	aim = "named",
+	effect = "blue magic", cures = "paralysis",
+	heal = function(caster)
+		-- The level counts more than in others, and the power is 2000 where it was 650.
+		local power = 2000 / 650
+		return caster.level / 2.5 + caster.magic * 20 * power, caster.level / 2.5 + caster.magic * 28 * power
+	end,
+})
+
+spell("Restore Balance", {
+	id = 297, words = "exura tio sio", group = "healing",
+	vocations = { "monk" }, level = 18, mana = 120, premium = true,
+	cooldown = 2,
+	aim = "named", range = 7,
+	effect = "green magic", cures = "paralysis",
+	heal = function(caster)
+		return caster.level * 0.5 + caster.magic * 10 + 3, caster.level * 0.5 + caster.magic * 14 + 5
+	end,
+})
+
+-- Monsters that players have to keep alive, or heal to death.
+local fragile = {
+	"Leiden", "Ravennous Hunger", "Dorokoll the Mystic", "Eshtaba the Conjurer", "Eliz the Unyielding",
+	"Mezlon the Defiler", "Malkhar Deathbringer", "Containment Crystal",
+}
+
+spell("Mass Healing", {
+	id = 82, words = "exura gran mas res", group = "healing",
+	vocations = { "druid" }, level = 36, mana = 150, premium = true,
+	cooldown = 2,
+	aim = "self", area = areas.circle3, wider = areas.circle4, also_heals = fragile,
+	effect = "blue magic", cures = "paralysis",
+	heal = { magic = { 5.7, 10.43 }, plus = { 26, 62 } },
+})
+
+spell("Mass Spirit Mend", {
+	id = 296, words = "exura mas nia", group = "healing",
+	vocations = { "monk" }, level = 150, mana = 400, premium = true,
+	cooldown = 12,
+	aim = "self", area = areas.circle4, also_heals = fragile,
+	effect = "blue magic", cures = "paralysis",
+	heal = function(caster)
+		if caster.on_self then
+			return caster.base + caster.magic * 7.22 + 44, caster.base + caster.magic * 12.79 + 79
+		end
+		local average = caster.base + caster.magic * 800 / 26 -- a power of 800
+		return average * 0.9, average * 1.1
 	end,
 })

@@ -145,3 +145,75 @@ spell("Ultimate Energy Strike", {
 	element = "energy", effect = "energy area", missile = "energy",
 	damage = { magic = { 4.5 * 210 / 150, 7.3 * 210 / 150 }, plus = { 35 * 210 / 150, 55 * 210 / 150 } },
 })
+
+spell("Energy Beam", {
+	id = 22, words = "exevo vis lux", group = "attack",
+	vocations = { "sorcerer" }, level = 23, mana = 40,
+	cooldown = 4,
+	aim = "ahead", area = areas.beam[5], wider = areas.beam[7],
+	element = "energy", effect = "energy hit",
+	damage = { magic = { 1.8, 3 }, plus = { 11, 19 } },
+})
+
+-- ASSUMED(15.40): the power went from 170 to 155 and the formula is not public,
+-- so the old one is made smaller by as much. The same for the Great Death Beam.
+local WEAKER = 155 / 170
+
+spell("Great Energy Beam", {
+	id = 23, words = "exevo gran vis lux", group = "attack",
+	vocations = { "sorcerer" }, level = 29, mana = 110,
+	cooldown = 6, second_group = "greatbeams", second_cooldown = 6,
+	aim = "ahead", area = areas.beam[8], wider = areas.beam[10],
+	element = "energy", effect = "energy area",
+	damage = { magic = { 4 * WEAKER, 7 * WEAKER } },
+})
+
+spell("Great Death Beam", {
+	id = 260, words = "exevo max mort", group = "attack",
+	vocations = { "sorcerer" }, level = 66, mana = 140, premium = true, learned = true,
+	cooldown = 6, second_group = "greatbeams", second_cooldown = 6,
+	aim = "ahead", area = areas.beam[6],
+	element = "death", effect = "death area",
+	damage = { magic = { 5.5 * WEAKER, 9 * WEAKER } },
+	cast = function(cast)
+		-- One tile longer with each stage of the Wheel.
+		cast:strike({ area = areas.beam[5 + math.max(1, cast.stage)] })
+	end,
+})
+
+spell("Energy Wave", {
+	id = 13, words = "exevo vis hur", group = "attack",
+	vocations = { "sorcerer" }, level = 38, mana = 170,
+	cooldown = 8,
+	aim = "ahead", area = areas.narrow_wave, wider = areas.wave4,
+	element = "energy", effect = "energy area", missile = "energy",
+	damage = { magic = { 4.5, 9 } },
+})
+
+-- ASSUMED(15.40): the power went from 70 to 110; the old formula is made
+-- stronger by as much.
+local STRONGER = 110 / 70
+
+spell("Lightning", {
+	id = 149, words = "exori amp vis", group = "attack",
+	vocations = { "sorcerer" }, level = 55, mana = 60, premium = true,
+	cooldown = 8, second_group = "special", second_cooldown = 8,
+	aim = "target or ahead", range = 7, chain = { targets = 3, reach = 3, effect = "purple chain" },
+	element = "energy", effect = "energy area",
+	damage = { magic = { 2.2 * STRONGER, 3.4 * STRONGER }, plus = { 12 * STRONGER, 21 * STRONGER } },
+})
+
+spell("Death Echo", {
+	id = 310, words = "exevo mort ora", group = "attack",
+	vocations = { "sorcerer" }, level = 120, mana = 150, premium = true,
+	cooldown = 6,
+	aim = "spot", range = 7, area = areas.square2,
+	element = "death", effect = "death echo",
+	damage = { magic_power = 75 },
+	cast = function(cast)
+		cast:strike()
+		after(1000, function()
+			cast:strike({ times = 0.5 })
+		end)
+	end,
+})

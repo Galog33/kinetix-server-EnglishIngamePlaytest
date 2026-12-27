@@ -19,7 +19,12 @@ spell("Energy Strike", {
 |---|---|
 | `attack/` | Spells that hurt, by vocation. `shared.lua` has those of more than one |
 | `healing.lua` | Spells that heal and cure |
-| `support.lua` | Light |
+| `support.lua` | Light, haste, magic shield, invisibility, levitate, rope, challenges |
+| `stances.lua` | Stances and virtues: what stays on until it is changed |
+| `creatures.lua` | Summons, familiars, avatars and the illusion of a creature |
+| `party.lua` | Spells for the whole party |
+| `finding.lua` | Spells that tell where someone is |
+| `house.lua` | Spells for who lives in a house |
 | `making.lua` | Spells that make items: runes, arrows, a wand |
 | `runes.lua` | Runes, as they are used |
 
@@ -27,7 +32,7 @@ spell("Energy Strike", {
 
 | What | Meaning |
 |---|---|
-| `id` | Number of the spell in the client. No two spells share one |
+| `id` | Number of the spell in the client. No two spells share one. `false` for one the client does not list |
 | `words` | What the player says |
 | `group` | `attack`, `healing` or `support`. Casting one spell makes the others of the group wait |
 | `vocations` | Who may cast it. `druid` means Elder Druid too; `elder druid` leaves out those not promoted; `{ "none" }` is for who has no vocation yet |
@@ -38,15 +43,20 @@ spell("Energy Strike", {
 | `cooldown` | Seconds until the same spell can be cast again |
 | `group_cooldown` | Seconds the group waits. If left out: 2 for attack and support, 1 for healing |
 | `second_group`, `second_cooldown` | Another group that waits, such as `focus` |
+| `text` | `true` if more may be said after the words, such as a name |
 | `harmony` | Of monks: `gathers` one harmony, or `spends` them all for more damage |
 
 ## Who it reaches
 
 | What | Meaning |
 |---|---|
-| `aim` | `self`, `target`, `ahead` or `target or ahead` |
+| `aim` | `self`, `target`, `ahead` or `target or ahead`. `named` is the player whose name is said; `spot` is where the crosshair of the client points |
 | `range` | How far the target may be |
 | `area` | The tiles it reaches, drawn as in `lib/areas.lua`. Without it, only the target |
+| `wider` | The `area` for who made it larger in the Wheel of Destiny |
+| `chain` | Jumps from one to the next: `{ targets = 3, reach = 4, effect = "white chain" }`. In place of an `area` |
+| `only_enemies` | `true` if it leaves alone the caster and whoever cannot be attacked there |
+| `also_heals` | Names of creatures that an `area` that heals reaches too |
 | `effect`, `missile` | What is seen: a name or the number the client gives it. The missile `weapon` looks like the weapon in hand |
 
 ## What it does
@@ -59,7 +69,10 @@ At least one of these:
 | `heal` | Heals |
 | `cures` | Ends a condition, such as `paralysis` or `poison` |
 | `over_time` | Keeps hurting: `{ condition = "fire", every = 3, times = 25, each = 45 }`. For hits that are not alike: `hits = { 45, 40, 35 }` in place of `times` and `each` |
-| `leaves` | A `fire field`, `energy field` or `poison field` on each tile |
+| `haste` | `{ times = 1.3, plus = 24, lasts = 31 }`: how much faster, and for how long |
+| `slows` | `{ times = 0.4, lasts = 10 }`: how slow it leaves the target |
+| `leaves` | A `fire field`, `energy field`, `poison field`, `magic wall` or `wild growth` on each tile. `lasts` says for how long: `30`, or `{ 16, 24 }` for a time drawn between both |
+| `cast`, `reached` | A function, for rules of its own: see below |
 | `light` | `{ level = 8, color = 215, lasts = 695 }`, in seconds |
 | `regeneration` | `{ health = 20, every = 3, lasts = 60 }`: this much health every 3 seconds for a minute |
 
@@ -75,6 +88,7 @@ At least one of these:
 | `skill_attack = { 0.02, 0.04 }` | The skill times the attack |
 | `plus = { 8, 13 }` | Nothing: it is only added |
 | `power = 40` | The base power of monks, 10% more or less |
+| `magic_power = 90` | The base power of who fights with magic, 10% more or less |
 | `at_least = { 5, 10 }` | Nothing: it is never less than this |
 | `times = 1.28` | Multiplies everything |
 
@@ -131,13 +145,41 @@ rune("Fire Bomb Rune", {
 | `magic_level` | The magic level it asks for |
 | `vocations` | Everyone, if left out |
 | `aim` | `target` or `tile` |
+| `needs_free_tile` | `true` if nobody may stand there, nor anything that blocks |
 | `needs_open_tile` | `true` if it cannot be used on a blocked tile. If left out, only a rune with an `area` can |
 
 The name has to be that of the spell that makes the rune.
 
 ## Spells with their own rules
 
-This format is for spells that only do what is above. The others, such as those
-that jump from target to target or summon, are still in
-`base/scripts/spells` and `base/scripts/runes`, and keep working as they are. A
-spell here takes the place of one with the same name there.
+What the options do not say is written in `cast`, which runs when the spell is
+cast, after the level, the mana and the waits were checked:
+
+```lua
+cast = function(cast)
+	if not cast.player:climb_rope() then
+		return cast:refuse("Sorry, not possible.")
+	end
+end,
+```
+
+| `cast` has | Meaning |
+|---|---|
+| `player`, `target`, `at`, `item` | Who casts, at whom, on which tile and, for a rune, on which item |
+| `text` | What was said after the words |
+| `upgrades`, `stage` | How far the player took the spell in the Wheel of Destiny |
+| `cast:refuse(text)` | Tells the player why not. Return it: nothing is spent |
+| `cast:strike({ at, area, times, targets })` | Does the `damage` or `heal` of the table now. All of it may be left out. `times = 0.5` is half |
+
+What the function returns decides the rest:
+
+- `false`, or what `refuse` gives: it was not cast, and nothing is spent.
+- `true`: the function did everything, or left it for later with `after`.
+- nothing: the rest of the table happens too, unless `strike` was called.
+
+`reached(player, other, wheel)` runs for each creature that an `area` or a
+`chain` reaches.
+
+What may be done to players and creatures there is in
+`crates/kinetix-lua/src/lua/bridge/abilities.lua`, with a line on each. The
+spells of this folder are the best examples.

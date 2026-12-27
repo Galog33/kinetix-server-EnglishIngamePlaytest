@@ -12,7 +12,9 @@ use std::{fs, fs::File};
 use common::Game;
 use kinetix_core::{Element, Position, Spot};
 use kinetix_data::{items::ItemTypes, map::BaseMap};
-use kinetix_game::{Creature, CreatureId, GameEvent, MoveOrder, Player, STAFF, UseOn, World};
+use kinetix_game::{
+    Creature, CreatureId, CreatureKind, GameEvent, MoveOrder, Player, STAFF, UseOn, World,
+};
 use kinetix_lua::Folders;
 
 /// Grass outside of any protection zone.
@@ -716,4 +718,95 @@ fn a_scroll_of_canary_gives_points_once() {
     let world = game.world.borrow();
     assert_eq!(world.wheel_points(game.player), (50, 5));
     assert_eq!(world.count_carried(game.player, SCROLL, None), 1);
+}
+
+/// Someone else, called Friend, one step to the west.
+fn friend(game: &mut Game) -> CreatureId {
+    let mut player = Player::default();
+    player.character = 8;
+    player.rank = 1;
+    player.level = 100;
+    let at = game.position();
+    let mut creature = Creature::new("Friend", Position::new(at.x - 1, at.y, at.z), 1_000);
+    creature.kind = CreatureKind::Player(Box::new(player));
+    let id = game.world.borrow_mut().add_creature(creature);
+    game.world.borrow_mut().equip(id, Vec::new());
+    assert!(game.engine.login(id, game.now));
+    game.wait(3_000);
+    game.events();
+    id
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn spells_help_who_they_name_and_the_party() {
+    const DRUID: u8 = 6;
+    let mut game = start();
+    game.become_hunter(DRUID, 100);
+    let other = friend(&mut game);
+    game.world.borrow_mut().set_health(other, 100);
+
+    let full = game.mana();
+    assert!(game.say("exura sio \"Friend\""));
+    let healed = game.health(other).unwrap();
+    assert!(healed > 100, "{:?}", game.told());
+    assert_eq!(game.mana(), full - 120);
+    // Nobody has this name: nothing is spent.
+    let before = game.mana();
+    assert!(game.say("exura sio \"Nobody at all\""));
+    assert_eq!(game.mana(), before);
+
+    // Alone there is no party to help.
+    game.told();
+    assert!(game.say("utura mas sio"));
+    assert_eq!(game.told(), ["No party members in range."]);
+    assert_eq!(game.mana(), before);
+    {
+        let mut world = game.world.borrow_mut();
+        world.invite(game.player, other);
+        world.join_party(other, game.player);
+    }
+    // For two: nine tenths of 120 times two.
+    assert!(game.say("utura mas sio"));
+    assert_eq!(game.mana(), before - 216, "{:?}", game.told());
+    game.world.borrow_mut().set_health(other, 100);
+    game.live(10_000);
+    assert!(game.health(other) >= Some(180), "{:?}", game.health(other));
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn walls_of_runes_stand_for_a_while() {
+    const RUNES: [(u16, u16, u64); 2] = [(3180, 2128, 25_000), (3156, 2130, 31_000)];
+    let mut game = start();
+    game.become_hunter(6, 200);
+    let me = game.position();
+    let at = Position::new(me.x + 2, me.y, me.z);
+    let beside = Position::new(me.x + 3, me.y, me.z);
+    for (rune, wall, lasts) in RUNES {
+        game.lay(rune, 2, me);
+        game.now += 10_000;
+        game.world.borrow_mut().set_time(game.now);
+        game.work(rune, at);
+        assert!(game.types_at(at).contains(&wall), "{:?}", game.told());
+        assert!(!game.types_at(beside).contains(&wall), "only one tile");
+        assert!(game.types_at(me).contains(&rune), "one of two is left");
+        assert!(
+            game.world.borrow().traits(at).blocks(),
+            "nobody walks through it"
+        );
+        game.events();
+        // Not on top of another, and the rune is kept.
+        game.now += 5_000;
+        game.world.borrow_mut().set_time(game.now);
+        game.work(rune, at);
+        assert!(
+            game.types_at(me).contains(&rune),
+            "{:?} {:?}",
+            game.types_at(at),
+            game.events()
+        );
+        game.live(lasts);
+        assert!(!game.types_at(at).contains(&wall), "it goes away");
+    }
 }

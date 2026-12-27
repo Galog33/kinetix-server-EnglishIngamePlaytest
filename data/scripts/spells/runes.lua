@@ -236,3 +236,174 @@ rune("Sudden Death Rune", {
 	element = "death", effect = "death area", missile = "sudden death",
 	damage = { magic = { 4.605, 7.395 }, plus = { 28, 46 } },
 })
+
+local MOST_SUMMONS = 2
+local STAFF = 5 -- rank from which no rule about monsters counts
+
+-- Runes heal who is no monster.
+local function not_a_monster(cast)
+	if cast.target:is_monster() then
+		return cast:refuse("Sorry, not possible.")
+	end
+end
+
+rune("Intense Healing Rune", {
+	id = 4, item = 3152, group = "healing",
+	level = 15, magic_level = 1,
+	cooldown = 1,
+	aim = "target", effect = "blue magic", cures = "paralysis",
+	heal = { magic = { 3.2, 5.4 }, plus = { 20, 40 } },
+	cast = not_a_monster,
+})
+
+rune("Ultimate Healing Rune", {
+	id = 5, item = 3160, group = "healing",
+	vocations = { "druid", "knight", "paladin", "sorcerer" }, level = 24, magic_level = 4,
+	cooldown = 1,
+	aim = "target", effect = "blue magic", cures = "paralysis",
+	heal = { magic = { 7.3, 12.4 }, plus = { 42, 90 } },
+	cast = not_a_monster,
+})
+
+rune("Convince Creature Rune", {
+	id = 12, item = 3177, group = "support",
+	level = 16, magic_level = 5,
+	cooldown = 2,
+	aim = "target",
+	cast = function(cast)
+		local player, monster = cast.player, cast.target
+		if not monster:is_monster() then
+			return cast:refuse("Sorry, not possible.")
+		end
+		local cost = monster:monster("mana")
+		if player:rank() < STAFF then
+			if not monster:monster("convinceable") or monster:master() then
+				return cast:refuse("Sorry, not possible.")
+			elseif #player:summons() >= MOST_SUMMONS then
+				return cast:refuse("You cannot control more creatures.")
+			elseif player:mana() < cost then
+				return cast:refuse("You do not have enough mana.")
+			end
+		end
+		player:pay_mana(math.min(cost, player:mana()))
+		player:lead(monster)
+		world.effect(player:position(), "blue magic")
+		return true
+	end,
+})
+
+rune("Animate Dead Rune", {
+	id = 83, item = 3203, group = "support",
+	level = 27, magic_level = 4,
+	cooldown = 2,
+	aim = "tile",
+	cast = function(cast)
+		local player, tile = cast.player, world.tile(cast.at)
+		local corpse = tile and tile:top_item()
+		if not corpse or not corpse:is_corpse() or not corpse:is_movable() then
+			return cast:refuse("Sorry, not possible.")
+		elseif #player:summons() >= MOST_SUMMONS or player:has_black_skull() then
+			return cast:refuse("You cannot control more creatures.")
+		elseif not player:summon("Skeleton", cast.at) then
+			return cast:refuse("Sorry, not possible.")
+		end
+		corpse:remove()
+		world.effect(cast.at, "blue magic")
+		return true
+	end,
+})
+
+rune("Chameleon Rune", {
+	id = 14, item = 3178, group = "support",
+	level = 27, magic_level = 4,
+	cooldown = 2,
+	aim = "tile",
+	cast = function(cast)
+		local player, item = cast.player, cast.item
+		if player:swims() or not item or not item:is_movable() then
+			return cast:refuse("Sorry, not possible.")
+		end
+		player:disguise_as_item(item:type(), 200)
+		world.effect(player:position(), "red magic")
+		return true
+	end,
+})
+
+local MOST_REMOVED = 500
+-- Bodies of players.
+local kept = { [4240] = true, [4241] = true, [4242] = true, [4243] = true, [4246] = true, [4247] = true, [4248] = true }
+
+rune("Disintegrate Rune", {
+	id = 78, item = 3197, group = "support",
+	level = 21, magic_level = 4,
+	cooldown = 2,
+	aim = "tile", range = 1, needs_open_tile = false,
+	cast = function(cast)
+		local tile = world.tile(cast.at)
+		for index, item in ipairs(tile and tile:items() or {}) do
+			if index > MOST_REMOVED then
+				break
+			elseif item:is_movable() and not kept[item:type()]
+				and (item:unique_id() or 0) == 0 and (item:action_id() or 0) == 0 then
+				item:remove()
+			end
+		end
+		world.effect(cast.at, "poff")
+		return true
+	end,
+})
+
+local fields = {}
+for _, kind in ipairs({ 105, 2118, 2119, 2120, 2121, 2122, 2123, 2124, 2125, 2126, 2132, 2133, 2134, 2135, 21465 }) do
+	fields[kind] = true
+end
+
+rune("Destroy Field Rune", {
+	id = 30, item = 3148, group = "support",
+	level = 17, magic_level = 3,
+	cooldown = 2,
+	aim = "tile", range = 5, needs_open_tile = false,
+	cast = function(cast)
+		local tile = world.tile(cast.at)
+		if tile and not world.tile(cast.player:position()):is_protected() then
+			for _, item in ipairs(tile:items()) do
+				if fields[item:type()] then
+					item:remove()
+					world.effect(cast.at, "poff")
+					return true
+				end
+			end
+		end
+		return cast:refuse("Sorry, not possible.")
+	end,
+})
+
+rune("Magic Wall Rune", {
+	id = 86, item = 3180, group = "attack",
+	level = 32, magic_level = 9,
+	cooldown = 2,
+	aim = "tile", needs_open_tile = true, needs_free_tile = true,
+	missile = "energy", leaves = "magic wall", lasts = { 16, 24 },
+})
+
+rune("Wild Growth Rune", {
+	id = 94, item = 3156, group = "attack",
+	vocations = { "druid" }, level = 27, magic_level = 8,
+	cooldown = 2,
+	aim = "tile", needs_open_tile = true, needs_free_tile = true,
+	missile = "energy", leaves = "wild growth", lasts = 30,
+})
+
+rune("Paralyse Rune", {
+	id = 54, item = 3165, group = "attack",
+	vocations = { "druid" }, level = 54, magic_level = 18, mana = 1400,
+	cooldown = 6,
+	aim = "target",
+	effect = "red magic", slows = { times = 0, lasts = 6 },
+	cast = function(cast)
+		if not cast:strike() then
+			return false
+		end
+		world.effect(cast.player:position(), "green magic")
+	end,
+})

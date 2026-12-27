@@ -5,12 +5,13 @@
 -- starts the scripts that follow every player. The other half of that file is
 -- in `data/scripts/players/arrival.lua`, or done by the engine.
 local kinetix, parts = ...
+local native = kinetix.native
 
 -- Not here: DropLoot, as the engine takes what a dead player loses. Those that
 -- need what does not exist yet are not started by `registerEvent`.
 local FOLLOWERS = {
-	"PlayerDeath", "BossParticipation", "UpdatePlayerOnAdvancedLevel", "ContainerSort", "ShieldSlamWeaken",
-	"SpellAim", "StanceDodge", "StanceLogout", "StoreHistoryDetails", "TaskboardElite",
+	"PlayerDeath", "BossParticipation", "UpdatePlayerOnAdvancedLevel", "ContainerSort", "StanceDodge", "StanceLogout",
+	"StoreHistoryDetails", "TaskboardElite",
 }
 
 -- Calls a method of the libraries of Canary, if it was loaded.
@@ -31,6 +32,8 @@ local function arrive(player)
 	for _, name in ipairs(FOLLOWERS) do
 		player:registerEvent(name)
 	end
+	-- What weakens those who hit it is asked about here.
+	native.heed(player, "hurt", true)
 	if StanceGroup and StanceGroup.restore then
 		StanceGroup.restore(player)
 	end

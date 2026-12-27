@@ -62,7 +62,7 @@ const KINETIX: &str = include_str!("lua/kinetix.lua");
 const SPELLS: &str = include_str!("lua/spells.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 40] = [
+const BRIDGE: [(&str, &str); 41] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -101,6 +101,7 @@ const BRIDGE: [(&str, &str); 40] = [
     ("hirelings", include_str!("lua/bridge/hirelings.lua")),
     ("boards", include_str!("lua/bridge/boards.lua")),
     ("purchases", include_str!("lua/bridge/purchases.lua")),
+    ("abilities", include_str!("lua/bridge/abilities.lua")),
     ("arrival", include_str!("lua/bridge/arrival.lua")),
     ("staff", include_str!("lua/bridge/staff.lua")),
     ("quests", include_str!("lua/bridge/quests.lua")),

@@ -7,6 +7,7 @@ local native, check = ...
 
 local PLAYER, ITEM = 0, 1
 local PHYSICAL = 0 -- kind of damage
+local PROTECTED = 1 -- flag of the tiles where nobody fights
 
 -- A script that catches every error would also go on after it was stopped for
 -- never ending. Once the server gives up on it, nothing may hold that back.
@@ -238,6 +239,18 @@ function Position:offset(x, y, z)
 	return position(self.x + x, self.y + y, self.z + (z or 0))
 end
 
+-- By direction: north, east, south, west, south-west, south-east, north-west
+-- and north-east.
+local steps = {
+	[0] = { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 }, { -1, 1 }, { 1, 1 }, { -1, -1 }, { 1, -1 },
+}
+
+-- The next position in a direction.
+function Position:ahead(direction)
+	local step = steps[direction] or error("there is no such direction", 2)
+	return self:offset(step[1], step[2])
+end
+
 -- Tiles between two positions of a floor; nothing across floors.
 function Position:distance(other)
 	if self.z == other.z then
@@ -327,6 +340,11 @@ end
 -- False if there is nothing to do with a rope there.
 function Player:use_rope(at)
 	return native.use_rope(self, place(at))
+end
+
+-- The same from the tile where it stands; if not, also the reason.
+function Player:climb_rope()
+	return native.climb_rope(self)
 end
 
 -- Opens a pile or searches the sand. False if a shovel does nothing to it.
@@ -536,6 +554,33 @@ function Tile:creatures()
 	return native.tile_creatures(place(self.position))
 end
 
+-- What lies on top, creatures aside, or nothing but the ground.
+function Tile:top_item()
+	local x, y, z = place(self.position)
+	local index = native.tile_top(x, y, z, true)
+	return index and native.tile_item(x, y, z, index)
+end
+
+-- "ground", "blocked", "walled" (by what does not move), "avoided" or "opaque".
+function Tile:is(what)
+	local x, y, z = place(self.position)
+	return native.tile_is(x, y, z, what)
+end
+
+function Tile:is_protected()
+	return bit.band(native.tile_flags(place(self.position)), PROTECTED) ~= 0
+end
+
+-- Whether it leads to another floor, as stairs do.
+function Tile:changes_floor()
+	for _, kind in ipairs(self:types()) do
+		if native.type(kind, "floor_change") then
+			return true
+		end
+	end
+	return false
+end
+
 -- Whether someone could stand there.
 function Tile:is_free()
 	local x, y, z = place(self.position)
@@ -583,8 +628,12 @@ function world.clock()
 	return math.floor(minutes / 60), minutes % 60
 end
 
+-- An effect goes by its number, or by the name spells give it.
 function world.effect(at, effect, only)
 	local x, y, z = place(at)
+	if type(effect) == "string" then
+		effect = kinetix.effects[effect] or error(("there is no effect '%s'"):format(effect), 2)
+	end
 	native.effect(x, y, z, effect, only)
 end
 
@@ -895,4 +944,5 @@ function kinetix.finish()
 end
 
 kinetix.position = position
+kinetix.members = { creature = Player, item = Item, tile = Tile, world = world }
 return kinetix

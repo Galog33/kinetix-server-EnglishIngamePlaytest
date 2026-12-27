@@ -15,12 +15,16 @@ local elements = {
 	drown = 8, ice = 9, holy = 10, death = 11,
 }
 local effects = {
-	blood = 1, explosion = 5, ["fire area"] = 7, ["green rings"] = 9, ["hit area"] = 10, ["energy hit"] = 12,
+	blood = 1, poff = 3, explosion = 5, ["fire area"] = 7, ["green rings"] = 9, ["hit area"] = 10, teleport = 11, ["energy hit"] = 12,
 	["blue magic"] = 13, ["red magic"] = 14, ["green magic"] = 15, burning = 16, ["death area"] = 18,
 	groundshaker = 35, ["fire attack"] = 37, ["energy area"] = 38, ["small clouds"] = 39, holy = 40,
 	["big clouds"] = 41, ["ice area"] = 42, ["ice tornado"] = 43, ["ice attack"] = 44, stones = 45,
 	["small plants"] = 46, ["biting plant"] = 47, ["holy area"] = 50, ["white whirlwind"] = 276,
-	["white pulse"] = 279, ["white claw"] = 282, ["white blow"] = 285,
+	["white spark"] = 180, ["knight chain"] = 219, ["holy chain"] = 220, avatar = 244, ["divine grenade"] = 245,
+	["white pulse"] = 279, ["white claw"] = 282, ["white blow"] = 285, ["green blow"] = 286, ["blue blow"] = 287,
+	["pink blow"] = 288, ["white chain"] = 301, ["purple chain"] = 303, ["shield slam"] = 318,
+	["divine barrage"] = 319, ["ethereal barrage"] = 320, ["death echo"] = 321, ["forked glacier"] = 324,
+	["forked thorns"] = 325, ["thousand fists"] = 326,
 }
 local missiles = {
 	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,
@@ -28,9 +32,12 @@ local missiles = {
 	explosion = 41,
 	weapon = 254, -- what the weapon in hand looks like
 }
-local fields = { ["poison field"] = 105, ["fire field"] = 2118, ["energy field"] = 2122 }
+local fields = {
+	["poison field"] = 105, ["fire field"] = 2118, ["energy field"] = 2122, ["magic wall"] = 2128,
+	["wild growth"] = 2130,
+}
 local conditions = {
-	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, freezing = 21, dazzle = 22, curse = 23,
+	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, invisibility = 8, freezing = 21, dazzle = 22, curse = 23,
 }
 
 -- With the wait of each when the spell does not say another, in seconds.
@@ -51,7 +58,7 @@ for plain, better in pairs(promoted) do
 	vocations[plain], vocations[better] = { plain, better }, { better }
 end
 
-local aims = { self = true, target = true, ahead = true, ["target or ahead"] = true }
+local aims = { self = true, target = true, ahead = true, ["target or ahead"] = true, named = true, spot = true }
 local rune_aims = { target = true, tile = true }
 local harmonies = { gathers = true, spends = true }
 
@@ -118,6 +125,45 @@ local function seconds(value)
 		return math.floor(value * 1000 + 0.5)
 	end
 	return nil, "a time in seconds"
+end
+
+-- One time, or the shortest and the longest.
+local function lasting(value)
+	if type(value) == "number" then
+		value = { value, value }
+	end
+	if type(value) == "table" and #value == 2 and whole(1, 86400)(value[1]) and whole(value[1], 86400)(value[2]) then
+		return value
+	end
+	return nil, "whole seconds, or { shortest, longest }"
+end
+
+local function runs(value)
+	if type(value) == "function" then
+		return value
+	end
+	return nil, "a function"
+end
+
+-- The client knows nearly all of them by a number.
+local function identity(value)
+	if value == false then
+		return false
+	end
+	return whole(1, 65535)(value)
+end
+
+local function names(list)
+	local good = type(list) == "table" and #list > 0
+	local found = {}
+	for _, name in ipairs(good and list or {}) do
+		good = good and type(name) == "string"
+		found[tostring(name):lower()] = true
+	end
+	if not good then
+		return nil, "a list of names"
+	end
+	return found
 end
 
 local function who(list)
@@ -204,13 +250,13 @@ local function amount(value)
 	end
 	local told = {}
 	for part, given in pairs(value) do
-		if by_range[part] and range_of(given) or (part == "power" or part == "times") and type(given) == "number" and given > 0 then
+		if by_range[part] and range_of(given) or (part == "power" or part == "magic_power" or part == "times") and type(given) == "number" and given > 0 then
 			told[part] = given
 		else
 			return nil, wanted
 		end
 	end
-	if not (told.magic or told.skill or told.attack or told.skill_attack or told.power) then
+	if not (told.magic or told.skill or told.attack or told.skill_attack or told.power or told.magic_power) then
 		return nil, wanted
 	end
 	return told
@@ -281,6 +327,18 @@ local function hurting(value)
 	return told
 end
 
+-- How fast someone gets: `times` what it was, and `plus` a little.
+local function between(least, most)
+	return function(value)
+		if type(value) == "number" and value >= least and value <= most then
+			return value
+		end
+		return nil, ("a number from %g to %g"):format(least, most)
+	end
+end
+local haste = described({ times = between(1, 5), plus = whole(0, 1000), lasts = seconds })
+local slowness = described({ times = between(0, 1), lasts = seconds })
+
 -- What spells and runes share.
 local shared = {
 	id = whole(1, 65535), group = one_of(groups), second_group = one_of(second_groups),
@@ -289,7 +347,10 @@ local shared = {
 	premium = yes_or_no, range = whole(1, 15), area = drawing,
 	element = numbered(elements, 13), effect = numbered(effects, 65535), missile = numbered(missiles, 65535),
 	damage = amount, heal = amount, cures = numbered(conditions, 39), over_time = hurting,
-	leaves = numbered(fields, 65535),
+	leaves = numbered(fields, 65535), lasts = lasting, slows = slowness, cast = runs, reached = runs,
+	chain = described({
+		targets = whole(1, 12), reach = whole(1, 15), effect = numbered(effects, 65535), picks = runs,
+	}, { picks = true, effect = true }),
 	light = described({ level = whole(1, 15), color = whole(0, 255), lasts = seconds }),
 	regeneration = described({ health = whole(1, 65535), every = seconds, lasts = seconds }),
 }
@@ -297,7 +358,7 @@ local shared = {
 local function kind_of(own, needed, unique)
 	local kind = { checks = own, needed = needed, taken = {} }
 	for option, check in pairs(shared) do
-		own[option] = check
+		own[option] = own[option] or check
 	end
 	for _, mark in ipairs(unique) do
 		kind.taken[mark] = {}
@@ -306,16 +367,20 @@ local function kind_of(own, needed, unique)
 end
 
 local spells = kind_of({
-	words = text, aim = one_of(aims), weapon = yes_or_no, learned = yes_or_no, harmony = one_of(harmonies),
-	soul = whole(0, 200),
+	id = identity, words = text, aim = one_of(aims), weapon = yes_or_no, learned = yes_or_no,
+	harmony = one_of(harmonies), soul = whole(0, 200), text = yes_or_no, haste = haste, wider = drawing,
+	also_heals = names, hostile = yes_or_no, only_enemies = yes_or_no,
 	makes = described({ item = whole(1, 65535), count = whole(1, 100), from = whole(1, 65535) }, { from = true }),
 }, { "id", "words", "group", "cooldown", "vocations", "level", "mana", "aim" }, { "name", "words", "id" })
 
 local runes = kind_of({
-	item = whole(1, 65535), aim = one_of(rune_aims), needs_open_tile = yes_or_no,
+	item = whole(1, 65535), aim = one_of(rune_aims), needs_open_tile = yes_or_no, needs_free_tile = yes_or_no,
 }, { "id", "item", "group", "cooldown", "level", "magic_level", "aim" }, { "name", "item", "id" })
 
-local does = { "damage", "heal", "over_time", "cures", "leaves", "light", "regeneration", "makes" }
+local does = {
+	"damage", "heal", "over_time", "cures", "leaves", "light", "regeneration", "makes", "haste", "slows", "cast",
+	"reached",
+}
 
 -- What a spell that makes items has beside them, unless it says otherwise.
 local making = { group = "support", aim = "self", effect = effects["red magic"] }
@@ -348,7 +413,8 @@ local function read(kind, name, given)
 			return nil, ("it needs '%s'"):format(option)
 		end
 	end
-	local hurts, something = told.damage or told.over_time or told.leaves, 0
+	local wounds = told.damage or told.over_time
+	local hurts, something = wounds or told.leaves or told.slows or told.hostile, 0
 	for _, option in ipairs(does) do
 		something = something + (told[option] ~= nil and 1 or 0)
 	end
@@ -362,16 +428,26 @@ local function read(kind, name, given)
 	end
 	if something == 0 then
 		return nil, "it needs something to do: one of " .. table.concat(does, ", ")
-	elseif hurts and (told.heal or told.light or told.regeneration) then
+	elseif hurts and (told.heal or told.light or told.regeneration or told.haste) then
 		return nil, "it cannot both hurt and help"
-	elseif hurts and not told.element then
+	elseif wounds and not told.element then
 		return nil, "what hurts needs an 'element'"
 	elseif not hurts and told.element then
 		return nil, "only what hurts has an 'element'"
 	elseif (told.second_group == nil) ~= (told.second_cooldown == nil) then
 		return nil, "'second_group' and 'second_cooldown' go together"
+	elseif told.lasts and not told.leaves then
+		return nil, "'lasts' is of what it 'leaves'"
+	elseif told.wider and not told.area then
+		return nil, "'wider' takes the place of an 'area'"
+	elseif told.chain and told.area then
+		return nil, "it has either a 'chain' or an 'area'"
+	elseif told.also_heals and not (told.heal and told.area) then
+		return nil, "'also_heals' is for what heals an 'area'"
+	elseif told.reached and not (told.chain or told.area) then
+		return nil, "'reached' needs a 'chain' or an 'area'"
 	end
-	told.hurts = hurts ~= nil
+	told.hurts = hurts and true or false
 	told.group_cooldown = told.group_cooldown or groups[told.group] * 1000
 	return told
 end
@@ -387,7 +463,7 @@ local function writer(what, kind)
 		local keys = {}
 		for mark, known in pairs(told and kind.taken or {}) do
 			keys[mark] = type(told[mark]) == "string" and told[mark]:lower() or told[mark]
-			if known[keys[mark]] then
+			if keys[mark] and known[keys[mark]] then
 				reason = ("'%s' already has this %s"):format(known[keys[mark]], mark)
 			end
 		end
@@ -395,7 +471,9 @@ local function writer(what, kind)
 			error(("%s '%s': %s"):format(what, name, reason), 2)
 		end
 		for mark, key in pairs(keys) do
-			kind.taken[mark][key] = name
+			if key then
+				kind.taken[mark][key] = name
+			end
 		end
 		told.rune = kind == runes
 		made[#made + 1] = told
@@ -405,3 +483,4 @@ end
 kinetix.environment.spell = writer("spell", spells)
 kinetix.environment.rune = writer("rune", runes)
 kinetix.spells = made
+kinetix.drawing, kinetix.effects = drawing, effects

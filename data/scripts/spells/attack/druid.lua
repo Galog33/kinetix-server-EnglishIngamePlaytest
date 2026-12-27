@@ -130,3 +130,39 @@ spell("Ultimate Ice Strike", {
 	element = "ice", effect = "ice attack", missile = "small ice",
 	damage = { magic = { 4.5 * 195 / 150, 7.3 * 195 / 150 }, plus = { 35 * 195 / 150, 55 * 195 / 150 } },
 })
+
+spell("Forked Thorns", {
+	id = 318, words = "exevo fur tera", group = "attack",
+	vocations = { "druid" }, level = 80, mana = 180, premium = true,
+	cooldown = 6,
+	aim = "target", range = 7, chain = { targets = 6, reach = 4, effect = "forked thorns" },
+	element = "earth",
+	damage = { magic_power = 97 },
+})
+
+spell("Forked Glacier", {
+	id = 317, words = "exevo fur frigo", group = "attack",
+	vocations = { "druid" }, level = 90, mana = 180, premium = true,
+	cooldown = 6,
+	aim = "target", range = 7, chain = { targets = 6, reach = 4, effect = "forked glacier" },
+	element = "ice",
+	damage = { magic_power = 90 },
+})
+
+spell("Terra Burst", {
+	id = 262, words = "exevo ulus tera", group = "attack",
+	vocations = { "druid" }, level = 0, mana = 230, premium = true, learned = true,
+	cooldown = 22, second_group = "burstsofnature", second_cooldown = 22,
+	aim = "self", area = areas.ring,
+	element = "earth", effect = "small plants",
+	damage = { magic = { 7, 10.5 } },
+})
+
+spell("Ice Burst", {
+	id = 263, words = "exevo ulus frigo", group = "attack",
+	vocations = { "druid" }, level = 0, mana = 230, premium = true, learned = true,
+	cooldown = 22, second_group = "burstsofnature", second_cooldown = 22,
+	aim = "self", area = areas.ring,
+	element = "ice", effect = "ice attack",
+	damage = { magic = { 7, 10.5 } },
+})

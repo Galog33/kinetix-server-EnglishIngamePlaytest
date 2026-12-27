@@ -233,13 +233,46 @@ local function cast(spell, player, variant, text)
 	return true
 end
 
-local FIND_PERSON = 20 -- "exiva"
+-- Where a player points a spell that is thrown at a place: at the crosshair or
+-- the cursor, at the target, or at itself, as chosen in the client.
+-- ASSUMED(15.40): seen in the official game for Divine Barrage and Thousand
+-- Fist Blows; the client marks them all alike.
+local THE_PLACE, THE_CURSOR, ITSELF = 1, 2, 4
+local AIM_REACH = 7
+
+local function spot(player, range)
+	local choice, place = player:getSpellAim()
+	local here = player:getPosition()
+	if choice == ITSELF then
+		return here
+	elseif choice ~= THE_PLACE and choice ~= THE_CURSOR then
+		local target = old(native.target_of(player))
+		if not target then
+			return here
+		end
+		place = target:getPosition()
+	end
+	if place and place.z == here.z and here:getDistance(place) <= (range or AIM_REACH)
+		and native.tile_exists(place.x, place.y, place.z)
+		and native.clear_line(here.x, here.y, here.z, place.x, place.y, place.z) then
+		return place
+	end
+end
 
 -- Who or what a spell a player says is for. Nothing when it is not possible.
 local function aim(spell, player, param)
 	local facts = spell.facts
 	if facts.isSelfTarget then
-		return Variant(player:getId())
+		local variant = Variant(player:getId())
+		variant.text = param
+		return variant
+	elseif facts.aimed then
+		local place = spot(player, facts.range)
+		if not place then
+			fizzle(player, parts.messages[RETURNVALUE_DESTINATIONOUTOFREACH])
+			return
+		end
+		return Variant(place)
 	elseif facts.needTarget or facts.needCasterTargetOrDirection then
 		local target
 		if param and facts.hasPlayerNameParam then
@@ -268,15 +301,6 @@ local function aim(spell, player, param)
 		end
 		return Variant(target:getId())
 	elseif facts.hasParams then
-		if facts.id == FIND_PERSON and param then
-			local sought = Player(param)
-			-- One of the staff is not even said to be here.
-			if sought and not sought:getGroup():getAccess() and not native.may_find(player, sought) then
-				native.tell(player, "trade", "The character you are trying to find with Exiva is currently protected from your spell.")
-				player:getPosition():sendMagicEffect(CONST_ME_POFF)
-				return
-			end
-		end
 		local variant = Variant(param or "")
 		if not facts.needDirection then
 			return variant
@@ -439,6 +463,7 @@ local function use_rune(spell, player, item, target, x, y, z)
 	else
 		variant = Variant(Position(x, y, z))
 	end
+	variant.item = target and native.class_of(target) == 1 and target or nil
 	if not cast(spell, player, variant) then
 		return
 	end
@@ -496,6 +521,8 @@ end
 ------------------------------------------------------------ of this server
 
 local NOTHING = { 0, 0 }
+local share = 1 -- how much of its strength a blow has now
+local mending -- who an area heals now
 
 -- How much a spell does, always with what the level gives. Says also what the
 -- combat has to ask it with.
@@ -504,35 +531,48 @@ local function formula(told)
 	local sign = told.damage and -1 or 1
 	local spends = told.harmony == "spends"
 	if type(amount) == "function" then
-		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
-			local skill, attack = native.weapon_facts(player)
+		local function by_function(player, level, magic, skill, attack)
 			local least, most = amount({
 				player = native.as_class(player, 0), level = level, magic = magic, skill = skill, attack = attack,
-				base = native.flat_bonus(level),
+				base = native.flat_bonus(level), on_self = mending == nil or mending == player,
 			})
 			if type(least) ~= "number" or type(most) ~= "number" then
 				error(("the amount of '%s' must be two numbers"):format(told.name), 0)
 			end
-			least, most = math.max(0, least), math.max(0, most)
+			least, most = math.max(0, least) * share, math.max(0, most) * share
 			if spends then
 				least, most = player:getHarmonyDamage(least, most)
 			end
 			return sign * least, sign * most
 		end
+		if told.damage and told.element == COMBAT_PHYSICALDAMAGE and not told.rune then
+			-- Of the weapon, whose own element takes part.
+			return CALLBACK_PARAM_SKILLVALUE, function(player, skill, attack)
+				return by_function(player, player:getLevel(), player:getMagicLevel(), skill, attack)
+			end
+		end
+		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
+			return by_function(player, level, magic, native.weapon_facts(player))
+		end
 	end
 	local plus, times, at_least = amount.plus or NOTHING, amount.times or 1, amount.at_least or NOTHING
 	local function finished(player, least, most)
-		least, most = math.max(at_least[1], least * times), math.max(at_least[2], most * times)
+		least, most = math.max(at_least[1], least * times) * share, math.max(at_least[2], most * times) * share
 		if spends then
 			least, most = player:getHarmonyDamage(least, most)
 		end
 		return sign * least, sign * most
 	end
 	local by_magic = amount.magic or NOTHING
+	-- What the client tells as the power of a spell: on average, this much for
+	-- each 26 magic levels.
+	-- ASSUMED(15.40): the formula is not public; it fits the spells measured.
+	local mean = (amount.magic_power or 0) / 26
 	if not (amount.skill or amount.attack or amount.skill_attack or amount.power) then
 		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
-			local base = native.flat_bonus(level)
-			return finished(player, base + magic * by_magic[1] + plus[1], base + magic * by_magic[2] + plus[2])
+			local base = native.flat_bonus(level) + magic * mean
+			local spread = mean > 0 and base / 10 or 0
+			return finished(player, base - spread + magic * by_magic[1] + plus[1], base + spread + magic * by_magic[2] + plus[2])
 		end
 	end
 	local by_skill, by_attack = amount.skill or NOTHING, amount.attack or NOTHING
@@ -547,6 +587,8 @@ local function formula(told)
 			base + spread + skill * by_skill[2] + attack * by_attack[2] + skill * attack * by_both[2] + magic * by_magic[2] + plus[2])
 	end
 end
+
+local SLOWEST = 40 -- nobody gets slower than this
 
 -- What stays on who is reached.
 local function conditions_of(told)
@@ -563,6 +605,12 @@ local function conditions_of(told)
 		return condition
 	end
 	local over_time, light, regeneration = told.over_time, told.light, told.regeneration
+	if told.haste then
+		add(CONDITION_HASTE, told.haste.lasts, {}):setFormula(told.haste.times, told.haste.plus, told.haste.times, told.haste.plus)
+	end
+	if told.slows then
+		add(CONDITION_PARALYZE, told.slows.lasts, {}):setFormula(told.slows.times, SLOWEST, told.slows.times, SLOWEST)
+	end
 	if over_time then
 		local condition = add(over_time.condition, nil, { [CONDITION_PARAM_DELAYED] = 1 })
 		for _, hit in ipairs(over_time.hits) do
@@ -581,22 +629,76 @@ local function conditions_of(told)
 	return list
 end
 
+-- Heals who an area reaches. Monsters are left out, but for the summons of
+-- players and those the spell names.
+local function mends(told)
+	local touch = Combat()
+	touch:setCallback(formula(told))
+	touch:setParameter(COMBAT_PARAM_TYPE, COMBAT_HEALING)
+	if told.cures then
+		touch:setParameter(COMBAT_PARAM_DISPEL, told.cures)
+	end
+	touch:setParameter(COMBAT_PARAM_AGGRESSIVE, 0)
+	return function(player, other)
+		local leads = native.master_of(other) or other
+		if native.monster_key(leads) and not (told.also_heals and told.also_heals[other:getName():lower()]) then
+			return
+		end
+		mending = other
+		local ok, reason = pcall(touch.execute, touch, player, Variant(other:getId()))
+		mending = nil
+		if not ok then
+			error(reason, 0)
+		end
+	end
+end
+
+-- Walls and plants somebody makes stand for a while and tell who made them.
+-- Where nobody fights, they are those that stop everyone but harm no one.
+local calm = { [ITEM_MAGICWALL] = ITEM_MAGICWALL_SAFE, [ITEM_WILDGROWTH] = ITEM_WILDGROWTH_SAFE }
+
+local function stands(told)
+	return function(player, position)
+		local tile = Tile(position)
+		if not tile or tile:hasFlag(TILESTATE_FLOORCHANGE) then
+			return
+		end
+		local kind = told.leaves
+		if IsExpertPVP() or Game.getWorldType() == WORLD_TYPE_NO_PVP then
+			kind = calm[kind] or kind
+		end
+		local item = Game.createItem(kind, 1)
+		item:setExpertPvpFieldContext(player)
+		item:setDuration(told.lasts[1], told.lasts[2])
+		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Casted by: " .. player:getName())
+		tile:addItemEx(item, FLAG_NOLIMIT)
+	end
+end
+
+local MOST_LINKS = 12 -- targets, whatever the wheel adds
+
 -- What the table of a spell says, in the parts those of Canary are made of, so
 -- that both follow the same rules.
-local function blow_of(told)
+local function blow_of(told, area)
 	local blow = Combat()
 	local wears = false
-	if told.damage or told.heal then
+	local heals_area = told.heal and area
+	if (told.damage or told.heal) and not heals_area then
 		blow:setCallback(formula(told))
 		local amount = told.damage
-		wears = type(amount) == "table" and (amount.attack or amount.skill_attack or amount.power) ~= nil
+		if type(amount) == "table" then
+			wears = (amount.attack or amount.skill_attack or amount.power) ~= nil
+		else
+			wears = amount and told.element == COMBAT_PHYSICALDAMAGE and not told.rune
+		end
 	end
 	for parameter, value in pairs({
-		[COMBAT_PARAM_TYPE] = told.heal and COMBAT_HEALING or told.element or false,
+		[COMBAT_PARAM_TYPE] = not heals_area and (told.heal and COMBAT_HEALING or told.element) or false,
 		[COMBAT_PARAM_EFFECT] = told.effect or false,
 		[COMBAT_PARAM_DISTANCEEFFECT] = told.missile or false,
-		[COMBAT_PARAM_DISPEL] = told.cures or false,
-		[COMBAT_PARAM_CREATEITEM] = told.leaves or false,
+		[COMBAT_PARAM_DISPEL] = not heals_area and told.cures or false,
+		[COMBAT_PARAM_CREATEITEM] = not told.lasts and told.leaves or false,
+		[COMBAT_PARAM_CHAIN_EFFECT] = told.chain and told.chain.effect or false,
 		-- Armor is against what is physical, and only the attack of a weapon
 		-- wears it.
 		[COMBAT_PARAM_BLOCKARMOR] = told.damage and told.element == COMBAT_PHYSICALDAMAGE and 1 or false,
@@ -606,14 +708,148 @@ local function blow_of(told)
 			blow:setParameter(parameter, value)
 		end
 	end
-	blow:setParameter(COMBAT_PARAM_AGGRESSIVE, told.hurts and 1 or 0)
-	if told.area then
-		blow:setArea(createCombatArea(told.area, told.area.diagonal))
+	blow:setParameter(COMBAT_PARAM_AGGRESSIVE, (told.hurts or told.only_enemies) and 1 or 0)
+	if area then
+		blow:setArea(createCombatArea(area, area.diagonal))
 	end
 	for _, condition in ipairs(conditions_of(told)) do
 		blow:addCondition(condition)
 	end
+	local reached = told.reached
+	if heals_area then
+		blow:setCallback(CALLBACK_PARAM_TARGETCREATURE, mends(told))
+	elseif reached then
+		blow:setCallback(CALLBACK_PARAM_TARGETCREATURE, function(player, other)
+			local wheel = native.spell_wheel(player, told.id or 0)
+			reached(native.as_class(player, 0), native.as_class(other, 0), {
+				upgrades = wheel and wheel[1] or 0, stage = wheel and wheel[2] or 0, longer = wheel and wheel[6] or 0,
+			})
+		end)
+	end
+	if told.lasts then
+		blow:setCallback(CALLBACK_PARAM_TARGETTILE, stands(told))
+	end
+	local links = told.chain
+	if links then
+		blow:setCallback(CALLBACK_PARAM_CHAINVALUE, function(player)
+			local more = native.spell_wheel(player, told.id or 0)
+			local targets, reach = blow.targets or links.targets, links.reach
+			if more then
+				targets, reach = targets + more[4], math.min(2 * reach, reach + more[5])
+			end
+			return math.min(MOST_LINKS, targets), reach, false
+		end)
+		if links.picks then
+			blow:setCallback(CALLBACK_PARAM_CHAINPICKER, function(_, other)
+				return links.picks(native.as_class(other, 0))
+			end)
+		end
+	end
 	return blow
+end
+
+-- Beams that get longer with the Beam Mastery, which has no spell of its own
+-- in the wheel: it comes with the Great Death Beam.
+local BEAMS, BEAM_MASTERY = { [22] = true, [23] = true }, 260
+
+local function is_wider(player, spell)
+	local known = native.spell_wheel(player, spell)
+	if known and BEAMS[spell] then
+		return native.spell_wheel(player, BEAM_MASTERY)[2] > 0
+	end
+	return known ~= nil and known[3] > 0
+end
+
+local strike_options = { at = true, area = true, times = true, targets = true }
+
+-- What a spell does each time it is cast.
+local function runner(told)
+	local usual = blow_of(told, told.area)
+	local wider = told.wider and blow_of(told, told.wider)
+	local drawn = {} -- blows on other areas, by their drawing
+
+	local function blow_on(area)
+		if not drawn[area] then
+			local good, wanted = kinetix.drawing(area)
+			if not good then
+				error("'area' must be " .. wanted, 0)
+			end
+			drawn[area] = blow_of(told, good)
+		end
+		return drawn[area]
+	end
+
+	local function plain(player, variant)
+		return (wider and is_wider(player, told.id) and wider or usual):execute(player, variant)
+	end
+	if told.haste then
+		local alone = plain
+		function plain(player, variant)
+			parts.abilities.hasten(player, told.haste)
+			return alone(player, variant)
+		end
+	end
+	if not told.cast then
+		return plain
+	end
+
+	return function(player, variant)
+		local own, struck = native.as_class(player, 0), false
+		local casting = combat.casting
+		local target = variant.number and Creature(variant.number)
+		local wheel = native.spell_wheel(player, told.id or 0) or { 0, 0, 0, 0, 0, 0 }
+		local x, y, z = native.creature_position(target or player)
+		if variant.pos then
+			x, y, z = variant.pos.x, variant.pos.y, variant.pos.z
+		end
+		local now = {
+			player = own, target = target and native.as_class(target, 0) or nil, at = kinetix.position(x, y, z),
+			item = variant.item, text = variant.text or variant.string,
+			upgrades = wheel[1], stage = wheel[2], longer = wheel[6],
+		}
+		function now.refuse(_, text)
+			return fizzle(player, text)
+		end
+		-- Does what the table says, now or later: somewhere else, on another
+		-- area, on more targets or with a part of the strength.
+		function now.strike(_, given)
+			struck = true
+			given = given or {}
+			for option in pairs(given) do
+				if not strike_options[option] then
+					error(("strike has no option '%s'"):format(tostring(option)), 2)
+				end
+			end
+			local there = variant
+			if given.at then
+				there = Variant(given.at)
+				there.cast = variant.cast
+			end
+			if not native.creature(player, "kind") then
+				return false
+			end
+			local blow = given.area and blow_on(given.area)
+			local before, cast_before = share, combat.casting
+			share, combat.casting = given.times or 1, casting
+			usual.targets = given.targets
+			local ok, done
+			if blow then
+				ok, done = pcall(blow.execute, blow, player, there)
+			else
+				ok, done = pcall(plain, player, there)
+			end
+			share, combat.casting, usual.targets = before, cast_before, nil
+			if not ok then
+				error(done, 0)
+			end
+			return done
+		end
+		local answer = told.cast(now)
+		if answer == false then
+			return false
+		end
+		return answer == true or struck or now:strike()
+	end
 end
 
 -- Makes items, some of them out of others. What the player cannot carry lies at
@@ -645,26 +881,41 @@ local harmonies = { gathers = MonkSpell_Builder, spends = MonkSpell_Spender }
 
 for _, told in ipairs(kinetix.spells) do
 	local makes = told.makes and maker(told)
-	local blow = not makes and blow_of(told)
 	local spell = Spell(told.rune and "rune" or "instant")
 	local open = told.needs_open_tile
 	if told.rune and open == nil then
 		open = told.area == nil
 	end
+	local by_name = told.aim == "named"
 	spell.ours = true
 	spell.facts = {
-		name = told.name, id = told.id, words = told.words, runeId = told.item, level = told.level,
+		name = told.name, id = told.id or nil, words = told.words, runeId = told.item, level = told.level,
 		magicLevel = told.magic_level, mana = told.mana, soul = told.soul, range = told.range, isPremium = told.premium,
 		vocations = told.vocations, isAggressive = told.hurts, solid = open or nil,
 		cooldown = told.cooldown, group = groups[told.group], group_cooldown = told.group_cooldown,
 		second_group = groups[told.second_group], second_cooldown = told.second_cooldown,
-		isSelfTarget = told.aim == "self", needTarget = told.aim == "target",
+		isSelfTarget = told.aim == "self", needTarget = told.aim == "target" or by_name,
+		allowOnSelf = not by_name, hasPlayerNameParam = by_name, hasParams = by_name or told.text,
+		aimed = told.aim == "spot", creature = told.needs_free_tile,
 		needDirection = told.aim == "ahead", needCasterTargetOrDirection = told.aim == "target or ahead",
 		needWeapon = told.weapon, needLearn = told.learned, monkSpellType = harmonies[told.harmony],
 	}
-	spell.run = makes or function(player, variant)
-		return blow:execute(player, variant)
+	local run = makes or runner(told)
+	if by_name and told.heal then
+		-- The stance of druids that heals one more asks which spell it was.
+		local heal = run
+		run = function(player, variant)
+			local heard, number = StanceSpellContext or {}, player:getId()
+			heard[number] = told.name
+			local ok, done = pcall(heal, player, variant)
+			heard[number] = nil
+			if not ok then
+				error(done, 0)
+			end
+			return done
+		end
 	end
+	spell.run = run
 	spell:register()
 end
 

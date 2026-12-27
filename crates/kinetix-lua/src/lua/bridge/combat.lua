@@ -531,8 +531,12 @@ local function chain(self, creature, target)
 			break
 		end
 	end
+	local on_creature = self.calls[CALLBACK_PARAM_TARGETCREATURE]
 	for _, other in ipairs(path) do
 		hit(self, creature, other)
+		if on_creature then
+			on_creature(creature, other)
+		end
 	end
 	return #path > 0
 end
@@ -579,7 +583,8 @@ function Combat:carry_out(creature, variant)
 		return false
 	end
 	if self.calls[CALLBACK_PARAM_CHAINVALUE] then
-		return chain(self, creature, target)
+		-- From the caster itself, the first is the nearest.
+		return chain(self, creature, target ~= creature and target or nil)
 	end
 	if target and self.area then
 		target, position = nil, target:getPosition()

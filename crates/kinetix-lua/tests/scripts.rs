@@ -1119,6 +1119,23 @@ fn a_spell_written_wrong_says_what_is_wrong() {
         area("{ 'x o x', diagonal = { 'x .', '. o' } }"),
         lasting("{ condition = 'fire', every = 3, times = 25, each = 45 }"),
         lasting("{ condition = 'curse', every = 3, hits = { 45, 40, 5 } }"),
+        spark("Spark", &[("aim", "'named'")]),
+        spark("Spark", &[("id", "false"), ("text", "true")]),
+        spark("Spark", &[("heal", ""), ("cast", "function() end")]),
+        spark(
+            "Spark",
+            &[
+                ("heal", ""),
+                ("haste", "{ times = 1.3, plus = 24, lasts = 31 }"),
+            ],
+        ),
+        hurt("{ magic_power = 90 }, chain = { targets = 6, reach = 4, effect = 40 }"),
+        hurt("{ magic_power = 90 }, area = { 'x o' }, wider = { 'x x o' }"),
+        hurt("{ magic_power = 90 }, area = { 'x o' }, reached = function() end"),
+        SHARD.replace(
+            "cooldown",
+            "needs_free_tile = true, leaves = 'magic wall', lasts = { 16, 24 }, cooldown",
+        ),
     ];
     for (index, script) in good.iter().enumerate() {
         game().load(&own(&format!("spell_good_{index}"), script));
@@ -1198,6 +1215,35 @@ fn a_spell_written_wrong_says_what_is_wrong() {
             lasting("{ condition = 'fire', every = 3, hits = { 0 } }"),
             "whole numbers above 0",
         ),
+        (
+            hurt("{ power = 9 }, chain = { targets = 3, reach = 4 }, area = { 'x o' }"),
+            "either a 'chain' or an 'area'",
+        ),
+        (
+            hurt("{ power = 9 }, chain = { targets = 0, reach = 4 }"),
+            "'chain' must be",
+        ),
+        (
+            hurt("{ power = 9 }, wider = { 'x x o' }"),
+            "'wider' takes the place",
+        ),
+        (
+            hurt("{ power = 9 }, reached = function() end"),
+            "'reached' needs",
+        ),
+        (
+            spark("Spark", &[("lasts", "10")]),
+            "'lasts' is of what it 'leaves'",
+        ),
+        (
+            spark("Spark", &[("also_heals", "{ 'Rat' }")]),
+            "'also_heals' is for",
+        ),
+        (
+            spark("Spark", &[("haste", "{ times = 9, plus = 0, lasts = 1 }")]),
+            "a number from 1 to 5",
+        ),
+        (spark("Spark", &[("cast", "'heal'")]), "'cast' must be"),
         (
             SHARD.replace("'tile'", "'self'"),
             "'aim' must be one of: target, tile",

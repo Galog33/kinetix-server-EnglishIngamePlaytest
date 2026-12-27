@@ -79,3 +79,62 @@ spell("Annihilation", {
 	element = "physical", effect = "hit area", missile = "weapon",
 	damage = { skill_attack = { 0.17, 0.20 }, plus = { 13, 34 }, times = 1.28 },
 })
+
+-- Those that hit with the shield: by the shielding of the knight and the
+-- defense of the shield. Whoever is hit does less with the next blow.
+local WEAK_FOR = 10 -- seconds
+
+local function by_shield(power)
+	return function(caster)
+		local defense = caster.player:shield_defense() or 0
+		local amount = power * caster.player:skill("shielding") / 100 * defense / 10 + caster.base
+		return amount * 0.9, amount * 1.1
+	end
+end
+
+local function has_shield(cast)
+	if not cast.player:shield_defense() then
+		return cast:refuse("You need to wield a shield to use this spell.")
+	end
+end
+
+spell("Shield Bash", {
+	id = 315, words = "exori ico scu", group = "attack",
+	vocations = { "knight" }, level = 18, mana = 30, premium = true,
+	cooldown = 4,
+	aim = "target", range = 1,
+	element = "physical", effect = "shield slam",
+	damage = by_shield(55),
+	cast = function(cast)
+		if has_shield(cast) == false or not cast:strike() then
+			return false
+		end
+		cast.target:weaken(50, WEAK_FOR)
+	end,
+})
+
+spell("Shield Slam", {
+	id = 316, words = "exori scu", group = "attack",
+	vocations = { "knight" }, level = 30, mana = 110, premium = true,
+	cooldown = 6,
+	aim = "self", area = areas.square1,
+	element = "physical", effect = "shield slam",
+	damage = by_shield(52),
+	cast = has_shield,
+	reached = function(_, other, wheel)
+		other:weaken(wheel.upgrades >= 2 and 75 or 50, WEAK_FOR)
+	end,
+})
+
+spell("Executioner's Throw", {
+	id = 261, words = "exori amp kor", group = "attack",
+	vocations = { "knight" }, level = 0, mana = 225, premium = true, learned = true, weapon = true,
+	cooldown = 18,
+	aim = "target", range = 5, chain = { targets = 3, reach = 3 },
+	element = "physical", missile = "weapon",
+	damage = { skill_attack = { 0.17, 0.2 }, plus = { 17, 40 }, times = 1.28 },
+	cast = function(cast)
+		-- One more with each stage of the Wheel.
+		cast:strike({ targets = 2 + cast.stage })
+	end,
+})
