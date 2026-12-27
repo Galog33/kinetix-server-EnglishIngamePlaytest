@@ -302,13 +302,6 @@ impl Context {
                 let told = (Who(id), target.map(Who), &*name, least, most);
                 self.fire::<()>(lua, "cast", told);
             }
-            Trigger::Weapon {
-                id,
-                target,
-                type_id,
-            } => {
-                self.fire::<()>(lua, "weapon", (Who(id), Who(target), type_id));
-            }
         }
     }
 

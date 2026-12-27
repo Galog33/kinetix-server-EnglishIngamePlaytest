@@ -39,6 +39,12 @@ const GREAT_DEATH_BEAM: u16 = 260;
 const BEAMS: [u16; 3] = [22, 23, GREAT_DEATH_BEAM];
 /// Heals the caster too, with the healing link.
 const LINKED: [u16; 2] = [84, 242];
+
+/// Whether a spell heals someone else: Heal Friend and Nature's Embrace.
+pub(crate) fn heals_a_friend(spell: u16) -> bool {
+    LINKED.contains(&spell)
+}
+
 /// Hell's Core and Rage of the Skies.
 pub(super) const FOCUS_SPELLS: [u16; 2] = [24, 119];
 pub(super) const FOCUS_SOONER: u32 = 2_000;
@@ -566,7 +572,7 @@ impl World {
         let flat = u32::from(powers.flat);
         let amount = part(amount, WHOLE + powers.boost(blow.spell).heal);
         let mut amount = amount.saturating_add(flat);
-        if by != target && LINKED.contains(&blow.spell) && self.has_first(by, Path::Druid) {
+        if by != target && heals_a_friend(blow.spell) && self.has_first(by, Path::Druid) {
             self.heal(by, part(amount, 2_500), None, Origin::Spell);
         }
         amount = part(amount, WHOLE + party);

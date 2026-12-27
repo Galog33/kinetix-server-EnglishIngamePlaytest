@@ -1,5 +1,6 @@
 monster("Paladin familiar", {
 	health = 15000, experience = 0, speed = 154,
+	outfit = { look = 992 },
 	race = "undead",
 	mana = 2000, hostile = false, pushes_items = false, familiar = true,
 

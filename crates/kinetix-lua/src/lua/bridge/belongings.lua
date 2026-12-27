@@ -141,6 +141,15 @@ function Player:has_familiar(name)
 	return native.has_familiar(self, looks_named("familiars", name)[1].look)
 end
 
+function Player:take_familiar(name)
+	return native.take_familiar(self, looks_named("familiars", name)[1].look)
+end
+
+-- The look chosen for its familiar; zero for none.
+function Player:familiar_look()
+	return native.creature(self, "familiar") or 0
+end
+
 -- Gives another look for its familiar, which takes it if it had none.
 function Player:give_familiar(name)
 	local look = looks_named("familiars", name)[1].look
@@ -281,7 +290,9 @@ function Tile:house()
 end
 
 function world.missile(from, to, missile)
-	missile = kinetix.missiles[missile] or missile
+	if type(missile) ~= "number" then
+		missile = kinetix.checks.missiles[missile] or error(("there is no missile '%s'"):format(tostring(missile)), 2)
+	end
 	native.missile(from.x, from.y, from.z, to.x, to.y, to.z, missile)
 end
 

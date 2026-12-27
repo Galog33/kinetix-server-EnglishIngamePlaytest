@@ -70,6 +70,8 @@ pub struct Player {
     pub kills: Vec<crate::Murder>,
     /// The element whose spells its stance makes better.
     pub(crate) stance: Option<Element>,
+    /// What its other stances do.
+    pub(crate) poise: crate::Poise,
     pub harmony: u8,
     pub virtue: Virtue,
     pub tactics: Tactics,

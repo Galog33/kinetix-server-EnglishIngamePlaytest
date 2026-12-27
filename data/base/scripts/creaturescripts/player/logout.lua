@@ -3,10 +3,6 @@ local playerLogout = CreatureEvent("PlayerLogout")
 function playerLogout.onLogout(player)
 	local playerId = player:getId()
 
-	if _G.NextUseStaminaTime[playerId] then
-		_G.NextUseStaminaTime[playerId] = nil
-	end
-
 	if LastQuestlogUpdate then
 		LastQuestlogUpdate[playerId] = nil
 	end

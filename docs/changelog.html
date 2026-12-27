@@ -37,7 +37,17 @@
 <div class="in">
 <p>O projeto ainda não tem versões numeradas. Cada item abaixo é uma entrega já publicada no repositório.</p>
 <ol class="log" reversed>
-<li><div><h3>Apresentação no console</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Ao abrir, o servidor mostra primeiro o nome Kinetix Server, a versão, o autor, Lucas Giovanni, a licença e o endereço do projeto. As mensagens de abertura vêm logo abaixo.</p></div></li>
+<li><div><h3>Pisos, armas e rotinas do servidor</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Água, armadilhas, placas de nível, neve, forno, flechas que explodem, itens iniciais, bênçãos de iniciante, descanso, treino fora do jogo, familiares, troca de nome obrigatória e salvamento diário foram reescritos na linguagem do Kinetix, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">um guia</a> para criar os seus.</p><ul>
+<li>Quatro posturas que não faziam nada nas lutas agora funcionam: Divine Defiance, Shared Conservation e as duas auras do Sorcerer.</li>
+<li>Flechas especiais não chamam mais um script a cada tiro, e o tiro com elas voltou a treinar a habilidade.</li>
+<li>O loot em dobro da criatura do dia, o da prey e as gemas da Roda são sorteados pelo próprio servidor.</li>
+<li>Andar debaixo d’água não adia mais o afogamento.</li>
+<li>O familiar volta com o dono só pelo tempo que faltava, e os avisos de que ele vai sumir não se repetem.</li>
+<li>O familiar aparece sempre: antes podia ficar invisível para quem não tinha escolhido a aparência dele.</li>
+<li>Quem perde o premium perde também a aparência de familiar da vocação, e a recebe de volta ao renovar.</li>
+<li>Saíram 51 arquivos antigos. Parte deles repetia o que o servidor já faz sozinho.</li>
+</ul></div></li>
+<li><div><h3>Apresentação no console</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Ao abrir, o servidor mostra primeiro o nome Kinetix Server, a versão, o autor, Lucas Giovanni, a licença e o endereço do projeto. As mensagens de abertura vêm logo abaixo.</p><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/953c16d">Ver no GitHub</a></p></div></li>
 <li><div><h3>Itens de uso e objetos do mapa</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Sacolas, pratos especiais, montarias e roupas em item, brinquedos, moedas, barris de poção, tapetes, janelas, camas e lâmpadas foram reescritos em listas curtas: 1.112 tipos de item. Para criar uma sacola nova ou mudar uma chance, basta mexer em uma linha, com um guia ao lado.</p><ul>
 <li>Cobrar e entregar agora é um passo só: se algo der errado, ninguém perde o que pagou nem recebe duas vezes.</li>
 <li>Montarias, roupas e familiares que o jogador já tem não gastam mais o item.</li>
@@ -47,7 +57,7 @@
 <li>Abrir um tapete de uma pilha gasta um, e não a pilha inteira. O kit de cama só muda a cama se as duas partes estiverem lá.</li>
 <li>Sacolas-surpresa, ferrugem, lodo, bilhete, cofrinho e argila seguem as chances contadas por jogadores do oficial.</li>
 <li>A fantasia dura 5 horas, e a Demonic Candy Ball tem os efeitos que os jogadores contam.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/953c16d">Ver no GitHub</a></p></div></li>
 <li><div><h3>Monstros voltam andando para casa</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Um monstro atraído para longe agora volta a pé pelo caminho que fez, assim que perde o alvo, como a CipSoft anunciou em 2010. Antes ele era levado direto quando ninguém via.</p><ul>
 <li>Monstro longe de casa e sem alvo não fica mais parado na frente dos jogadores.</li>
 <li>Quem não alcança o alvo passa a atacar outro jogador que consiga alcançar.</li>

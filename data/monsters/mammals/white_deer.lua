@@ -12,7 +12,6 @@ monster("White Deer", {
 	prefers = { nearest = 100 },
 	flees_below = 195,
 	avoids = { "fire", "energy", "poison" },
-	events = { "WhiteDeerDeath" },
 
 	says = { "*bell*", "*sniff*", "*wheeze*" },
 	shouts = { "ROOOAAARR!!" },

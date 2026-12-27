@@ -118,27 +118,12 @@ function isSwimming(creature)
 	return ground ~= nil and table.contains(swimmingTiles, ground:getId())
 end
 
--- Cancels a spell or rune that the manual forbids in the water; returns true when it was cancelled.
-function cancelWhileSwimming(creature)
-	if not isSwimming(creature) then
-		return false
-	end
-
-	creature:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE) -- ASSUMED(15.40): official message unknown
-	creature:getPosition():sendMagicEffect(CONST_ME_POFF)
-	return true
-end
-
 -- Global tables for systems
 if not _G.GlobalBosses then
 	_G.GlobalBosses = {}
 end
 
 -- Stamina
-if not _G.NextUseStaminaTime then
-	_G.NextUseStaminaTime = {}
-end
-
 if not _G.NextUseXpStamina then
 	_G.NextUseXpStamina = {}
 end
@@ -156,18 +141,6 @@ table.contains = function(array, value)
 	return false
 end
 
--- for use of: data\scripts\globalevents\customs\save_interval.lua
-SAVE_INTERVAL_TYPE = configManager.getString(configKeys.SAVE_INTERVAL_TYPE)
-SAVE_INTERVAL_CONFIG_TIME = configManager.getNumber(configKeys.SAVE_INTERVAL_TIME)
-SAVE_INTERVAL_TIME = 0
-if SAVE_INTERVAL_TYPE == "second" then
-	SAVE_INTERVAL_TIME = 1000
-elseif SAVE_INTERVAL_TYPE == "minute" then
-	SAVE_INTERVAL_TIME = 60 * 1000
-elseif SAVE_INTERVAL_TYPE == "hour" then
-	SAVE_INTERVAL_TIME = 60 * 60 * 1000
-end
-
 -- Increase Stamina when Attacking Trainer
 staminaBonus = {
 	target = "Training Machine",
@@ -175,14 +148,6 @@ staminaBonus = {
 	bonus = configManager.getNumber(configKeys.STAMINA_TRAINER_GAIN), -- gain stamina trainers
 	eventsTrainer = {}, -- stamina in trainers
 	eventsPz = {}, -- stamina in Pz
-}
-
-FAMILIARSNAME = {
-	"sorcerer familiar",
-	"knight familiar",
-	"druid familiar",
-	"paladin familiar",
-	"monk familiar",
 }
 
 function addStamina(playerId, ...)

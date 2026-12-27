@@ -257,7 +257,7 @@ monster_spell("doctor marrow explosion", {
 	aim = "target", area = areas.circle6, effect = "orange teleport",
 	reached = function(caster, other)
 		local amount = blast.amount / 2 ^ (blast.at:distance(other:position()) or 0)
-		other:wound("earth", amount)
+		other:wound({ element = "earth", from = math.floor(amount) })
 		if blast.critical then
 			world.effect(other:position(), "critical hit")
 		end

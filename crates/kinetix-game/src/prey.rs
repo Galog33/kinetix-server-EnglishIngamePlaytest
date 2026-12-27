@@ -167,6 +167,29 @@ impl World {
         }
     }
 
+    /// Chance of a player to get what a race leaves twice, in a hundred. In
+    /// worlds where a party shares it, also the names of who has the bonus.
+    pub(crate) fn prey_luck(&mut self, id: CreatureId, race: u16) -> (f64, Option<String>) {
+        let shares = self.shared_prey_luck.is_some() && self.sharing_party(id).is_some();
+        let bonus = |id| f64::from(self.prey_bonus(id, race, PreyBonus::Loot));
+        let Some(fade) = self.shared_prey_luck else {
+            return (bonus(id), None);
+        };
+        let mut hunters = vec![id];
+        if shares {
+            hunters.extend(self.companions(id).filter(|&other| other != id));
+        }
+        let lucky = hunters.into_iter().map(|hunter| (hunter, bonus(hunter)));
+        let lucky: Vec<_> = lucky.filter(|&(_, luck)| luck > 0.0).collect();
+        // A handful of people, so nothing is lost here.
+        #[allow(clippy::cast_precision_loss)]
+        let share = (lucky.len().max(1) as f64).powf(fade);
+        let names = lucky.iter().filter_map(|&(hunter, _)| self.named(hunter));
+        let names: Vec<_> = names.map(|named| named.name.to_string()).collect();
+        let whole: f64 = lucky.iter().map(|&(_, luck)| luck).sum();
+        (whole / share, Some(names.join(", ")))
+    }
+
     /// The race of the bestiary of a wild monster.
     pub(crate) fn race_of(&self, id: CreatureId) -> u16 {
         let creature = self.creature(id).filter(|it| it.master.is_none());

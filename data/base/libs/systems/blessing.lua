@@ -7,7 +7,6 @@ Blessings.Credits = {
 }
 
 Blessings.Config = {
-	AdventurerBlessingLevel = configManager.getNumber(configKeys.ADVENTURERSBLESSING_LEVEL), -- Free full bless until level
 	HasToF = not IsRetroPVP() and not IsRetroHardcorePVP(), -- No Twist of Fate in Retro Open and Retro Hardcore (tibia.com)
 	InquisitonBlessPriceMultiplier = 1.1, -- Bless price multiplier by henricus
 	SkulledDeathLoseStoreItem = configManager.getBoolean(configKeys.SKULLED_DEATH_LOSE_STORE_ITEM), -- Destroy all items on store when dying with red/blackskull
@@ -208,18 +207,6 @@ Blessings.checkBless = function(player)
 	end
 
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, 20 > result:len() and "No blessings received." or result)
-	return true
-end
-
-Blessings.doAdventurerBlessing = function(player)
-	if player:getLevel() > Blessings.Config.AdventurerBlessingLevel then
-		return true
-	end
-
-	player:addMissingBless(true, true)
-
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have adventurer's blessings for being level lower than " .. Blessings.Config.AdventurerBlessingLevel .. "!")
-	player:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
 	return true
 end
 

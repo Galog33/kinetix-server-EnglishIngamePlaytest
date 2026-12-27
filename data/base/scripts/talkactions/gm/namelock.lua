@@ -24,10 +24,8 @@ function namelock.onSay(player, words, param)
 	end
 
 	local target = Player(name)
-	local online = true
 	if not target then
 		target = Game.getOfflinePlayer(name)
-		online = false
 	end
 	if target and target:isPlayer() then
 		target:kv():set("namelock", reason)
@@ -35,9 +33,6 @@ function namelock.onSay(player, words, param)
 		logger.info(text .. ", reason: " .. reason)
 		player:sendTextMessage(MESSAGE_ADMINISTRATOR, text)
 		Webhook.sendMessage("Player Namelocked", text .. " reason: " .. reason .. ".", WEBHOOK_COLOR_YELLOW, announcementChannels["serverAnnouncements"])
-		if online then
-			CheckNamelock(target)
-		end
 	else
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, name .. " was not found.")
 	end

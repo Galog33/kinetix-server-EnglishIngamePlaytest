@@ -100,17 +100,32 @@ pub(super) fn unrevealed(path: Path) -> [u16; 3] {
     }
 }
 
+/// Which quality of gem, how many at most and how often, in a hundred.
+type GemOdds = [(usize, u32, u32)];
+
 /// Unrevealed gems a boss leaves for one player.
 ///
 /// ASSUMED(15.40): only archfoes do, with the odds of Canary.
 pub(crate) fn of_a_boss(rank: BossRank, chance: &mut Chance) -> Vec<u16> {
-    // Which quality, how many at most and how often, in a hundred.
-    const ODDS: [(usize, u32, u32); 2] = [(1, 2, 9), (2, 1, 3)];
-    let mut found = Vec::new();
-    if rank != BossRank::Archfoe {
-        return found;
+    match rank {
+        BossRank::Archfoe => draw(&[(1, 2, 9), (2, 1, 3)], chance),
+        _ => Vec::new(),
     }
-    for (quality, most, percent) in ODDS {
+}
+
+/// Unrevealed gems in the corpse of a monster that is fiendish or influenced.
+///
+/// ASSUMED(15.40): the odds are those of Canary.
+pub(crate) fn of_the_touched(is_fiendish: bool, chance: &mut Chance) -> Vec<u16> {
+    match is_fiendish {
+        true => draw(&[(0, 2, 3), (1, 2, 3), (2, 1, 9)], chance),
+        false => draw(&[(0, 2, 9)], chance),
+    }
+}
+
+fn draw(odds: &GemOdds, chance: &mut Chance) -> Vec<u16> {
+    let mut found = Vec::new();
+    for &(quality, most, percent) in odds {
         for _ in 0..most {
             if !chance.percent(percent) {
                 break;
@@ -457,6 +472,28 @@ mod tests {
         assert_eq!(count(0), 0);
         assert!((140..260).contains(&count(1)), "{}", count(1));
         assert!((30..100).contains(&count(2)), "{}", count(2));
+    }
+
+    #[test]
+    fn touched_monsters_leave_gems_now_and_then() {
+        let mut chance = Chance::seeded(7);
+        let mut left = |is_fiendish| {
+            let fights = 0..2_000;
+            let found: Vec<_> = fights
+                .flat_map(|_| of_the_touched(is_fiendish, &mut chance))
+                .collect();
+            [0, 1, 2].map(|quality| {
+                let kinds = Path::ALL.map(|path| unrevealed(path)[quality]);
+                found.iter().filter(|gem| kinds.contains(gem)).count()
+            })
+        };
+        let [lesser, regular, greater] = left(false);
+        assert!((140..260).contains(&lesser), "{lesser}");
+        assert_eq!((regular, greater), (0, 0));
+        let [lesser, regular, greater] = left(true);
+        assert!((30..100).contains(&lesser), "{lesser}");
+        assert!((30..100).contains(&regular), "{regular}");
+        assert!((140..230).contains(&greater), "{greater}");
     }
 
     #[test]

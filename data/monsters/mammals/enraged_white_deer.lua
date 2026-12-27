@@ -7,7 +7,6 @@ monster("Enraged White Deer", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "WhiteDeerScoutsDeath" },
 
 	says = { "*wheeze*", "ROOOAAARR!!", "*sniff*", "*bell*" },
 

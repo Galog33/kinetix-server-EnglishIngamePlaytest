@@ -463,6 +463,89 @@ fn events_change_what_everyone_gets() {
 }
 
 #[test]
+fn the_creature_of_the_day_leaves_its_loot_twice() {
+    use kinetix_game::Beast;
+    for (experience, coins) in [(20_000, "2 gold coins"), (0, "gold coin")] {
+        let mut world = world(&[]);
+        let mut rat = rat();
+        rat.loot[0].count = (1, 1);
+        rat.experience = experience;
+        rat.beast = Some(Box::new(Beast {
+            race: 21,
+            ..Beast::default()
+        }));
+        world.define_monster(rat);
+        world.set_epoch(1_000_000_000);
+        world.choose_boosted();
+        assert_eq!(world.boosted().beast == 21, experience > 0);
+        let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+        let prey = world.create_monster("Rat", at(6, 5), None, true).unwrap();
+        world.take_events();
+        world.strike(Some(hero), Aim::Creature(prey), &hurt(500));
+        let events = live(&mut world, 1);
+        let loot = told(&events, MessageKind::Loot);
+        let is_told = loot[0].contains("(boosted loot)");
+        assert!(loot[0].contains(coins) || is_told, "{loot:?}");
+        assert_eq!(is_told, experience > 0, "{loot:?}");
+    }
+}
+
+#[test]
+fn stances_change_dodges_and_healing() {
+    use kinetix_game::Poise;
+    let mut world = world(&[]);
+    world.choose_luck(3);
+    let [druid, friend, other] = [(1, 5), (2, 6), (3, 7)].map(|(number, x)| {
+        let hero = knight(&format!("Hero {number}"), number, 20, at(x, 5));
+        world.add_creature(hero)
+    });
+    for guest in [friend, other] {
+        world.invite(druid, guest);
+        world.join_party(guest, druid);
+    }
+    let heal = |spell| Strike {
+        blow: Blow {
+            amount: Some((100, 100)),
+            heals: true,
+            aggressive: false,
+            spell,
+            ..Blow::default()
+        },
+        ..Strike::default()
+    };
+    let gained = |world: &mut World, target, spell| {
+        for id in [druid, friend, other] {
+            world.set_health(id, 10);
+        }
+        world.strike(Some(druid), Aim::Creature(target), &heal(spell));
+        [druid, friend, other].map(|id| world.creature(id).unwrap().health() - 10)
+    };
+    assert_eq!(gained(&mut world, friend, 84), [0, 100, 0]);
+    world.set_poise(druid, Poise::SHARES, true);
+    assert_eq!(gained(&mut world, friend, 84), [0, 100, 30]);
+    assert_eq!(gained(&mut world, druid, 84), [110, 0, 0]);
+    assert_eq!(gained(&mut world, druid, 0), [100, 0, 0]);
+    world.set_poise(druid, Poise::SHARES, false);
+    assert_eq!(gained(&mut world, druid, 84), [100, 0, 0]);
+
+    // About one in eight attacks from afar, and none from beside.
+    world.set_poise(druid, Poise::DODGES, true);
+    world.define_monster(rat());
+    for (place, dodged) in [(at(5, 9), 70..=170), (at(5, 6), 0..=0)] {
+        let rat = world.create_monster("Rat", place, None, true).unwrap();
+        world.take_events();
+        for _ in 0..1_000 {
+            world.set_health(druid, 100);
+            world.strike(Some(rat), Aim::Creature(druid), &hurt(1));
+        }
+        let events = world.take_events();
+        let told = told(&events, MessageKind::Attention);
+        assert!(dodged.contains(&told.len()), "{} from {place}", told.len());
+        world.remove_creature(rat);
+    }
+}
+
+#[test]
 fn a_corpse_belongs_to_who_earned_it_and_rots() {
     let mut world = world(&[]);
     world.define_monster(rat());

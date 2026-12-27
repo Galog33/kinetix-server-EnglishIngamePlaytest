@@ -30,6 +30,7 @@ local function read_settings(folder)
 		parts.config[setting[1]] = rawget(values, setting[1])
 	end
 	native.keep_potions(nil, parts.config.removeChargesFromPotions == false)
+	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)
 end
 
 -- What the library of Canary does in a way that has no place here.
@@ -176,6 +177,6 @@ return function(folder, has_festivals)
 	end
 	table.insert(kinetix.after_loading, parts.monsters.finish)
 	table.insert(kinetix.after_loading, parts.npcs.finish)
-	table.insert(kinetix.after_loading, parts.finish_weapons)
+	table.insert(kinetix.after_loading, kinetix.check_deaths)
 	classes.loading = false
 end

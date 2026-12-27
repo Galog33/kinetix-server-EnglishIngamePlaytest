@@ -3,6 +3,8 @@
 
 //! Players attacking with what they hold.
 
+use std::sync::Arc;
+
 use kinetix_core::{Element, Position};
 use kinetix_data::{
     gear::{Ammunition, Arm, FightSkill, Gear},
@@ -10,11 +12,12 @@ use kinetix_data::{
 };
 
 use crate::{
-    Creature, CreatureId, GameEvent, Moment, Origin, Refusal, Trigger, World,
+    Affliction, Area, Creature, CreatureId, GameEvent, Moment, Origin, Refusal, World,
     agenda::Due,
     combat::{Aim, Blow, Strike, effect},
     inventory::slot,
     item::Place,
+    pvp::Skull,
 };
 
 /// Milliseconds between attacks.
@@ -25,6 +28,21 @@ const RETRY: u64 = 200;
 const FAR_X: u16 = 8;
 const FAR_Y: u16 = 6;
 const BARE_HANDS: u16 = 7;
+
+/// What a weapon or ammunition does beyond a common attack.
+#[derive(Clone, Debug, Default)]
+pub struct SpecialAttack {
+    /// Hits everyone around the target. It never misses, and no shield stops
+    /// it.
+    ///
+    /// ASSUMED(15.40): Canary has both of the burst and the diamond arrow.
+    pub area: Option<Arc<Area>>,
+    /// Shown where it hits; zero for none.
+    pub effect: u16,
+    pub afflictions: Vec<Affliction>,
+    /// Who has a black skull may not use it.
+    pub needs_honor: bool,
+}
 
 /// What a player attacks with, worked out from what it holds.
 struct Attack {
@@ -191,20 +209,26 @@ impl World {
         if distance > attack.range.into() || !self.can_shoot(from, to) {
             return false;
         }
+        if let Some(special) = self.special_attacks.get(&attack.type_id) {
+            let player = self.creature(id).and_then(Creature::player);
+            let is_outcast = player.is_some_and(|it| it.skull == Skull::Black);
+            if special.needs_honor && is_outcast {
+                return false;
+            }
+            let blow = &mut attack.strike.blow;
+            blow.effect = special.effect;
+            blow.afflictions.clone_from(&special.afflictions);
+            if let Some(area) = &special.area {
+                blow.defended = false;
+                attack.hit_chance = None;
+                attack.strike.area = Some(Arc::clone(area));
+            }
+        }
         if attack.mana > 0 && self.spend_mana(id, attack.mana).is_err() {
             return false;
         }
         if let Some((place, item)) = attack.spends {
             self.spend(place, item, attack.breaks, attack.thrown, to);
-        }
-        if self.scripted_weapons.contains(&attack.type_id) {
-            // The script knows what it does; the cost is already paid.
-            self.triggers.push_back(Trigger::Weapon {
-                id,
-                target,
-                type_id: attack.type_id,
-            });
-            return true;
         }
         if let Some(chance) = attack.hit_chance
             && !self.chance.percent(chance)

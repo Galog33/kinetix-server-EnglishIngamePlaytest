@@ -1,5 +1,6 @@
 monster("Knight familiar", {
 	health = 10000, experience = 0, speed = 154,
+	outfit = { look = 991 },
 	race = "undead",
 	mana = 1000, hostile = false, pushes_items = false, familiar = true,
 

@@ -533,7 +533,8 @@ impl World {
                     _ => {
                         let amount = by.map_or(first, |by| {
                             let amount = self.perk_healing(by, blow, first);
-                            self.wheel_healing(by, target, blow, amount)
+                            let amount = self.wheel_healing(by, target, blow, amount);
+                            self.share_healing(by, target, blow, amount)
                         });
                         self.heal(target, amount, by, blow.origin);
                     }
@@ -573,9 +574,13 @@ impl World {
         if let Some(by) = by.filter(|&by| by != target)
             && (self.dodges(target)
                 || self.dodges_by_hazard(target, by)
-                || self.dodges_by_echo(target))
+                || self.dodges_by_echo(target)
+                || self.dodges_from_afar(target, by))
         {
             return;
+        }
+        if let Some(by) = by {
+            self.weaken_with_aura(by, target);
         }
         let charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
         let mut helper = None;
@@ -649,7 +654,9 @@ impl World {
             // A shield stops only the first part.
             let defended = blow.defended && order == 0;
             let pierce = by.map_or_else(Pierce::default, |by| Pierce {
-                resistance: self.pierce(by, *element) + self.perk_pierce(by, *element),
+                resistance: self.pierce(by, *element)
+                    + self.perk_pierce(by, *element)
+                    + self.exposure(target, *element),
                 armor: self.perk_penetration(by),
             });
             let stops = (defended, blow.armored);

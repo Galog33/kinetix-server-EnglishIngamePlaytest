@@ -324,6 +324,7 @@ Player.refreshVisibleCreatureIcons = review
 
 -- Whenever a script keeps something of a player.
 function parts.on_kept(owner, name)
+	kinetix.tell_kept(owner, name)
 	if owner and name:sub(1, 11) == "task-board." then
 		review(owner)
 	end

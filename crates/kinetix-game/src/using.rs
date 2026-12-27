@@ -189,12 +189,6 @@ pub enum Trigger {
         name: Arc<str>,
         amount: (u32, u32),
     },
-    /// A player attacks with something whose effect is up to a script.
-    Weapon {
-        id: CreatureId,
-        target: CreatureId,
-        type_id: u16,
-    },
 }
 
 /// What scripts can be registered for about an item.

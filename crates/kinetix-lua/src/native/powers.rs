@@ -4,7 +4,7 @@
 //! Icons, being held or immune, and what only monks have, for scripts.
 
 use kinetix_core::{Direction, Element};
-use kinetix_game::{Creature, Icon, Virtue, flat_bonus};
+use kinetix_game::{Creature, Icon, Poise, Virtue, flat_bonus};
 
 use crate::object::Who;
 
@@ -153,5 +153,21 @@ fn add_casting(natives: &Natives<'_>) -> mlua::Result<()> {
     })?;
     natives.change("set_stance", |world, (who, kind): (Who, Option<u8>)| {
         world.set_stance(who.0, kind.and_then(Element::numbered));
+    })?;
+    // What other stances do in a fight, by what each does.
+    natives.change(
+        "set_poise",
+        |world, (who, name, wanted): (Who, String, bool)| {
+            let poise = Poise::named(&name);
+            if let Some(poise) = poise {
+                world.set_poise(who.0, poise, wanted);
+            }
+            poise.is_some()
+        },
+    )?;
+    // Whether a party puts its luck with prey together, and how much less each
+    // one more is worth.
+    natives.change("share_prey_luck", |world, fade: Option<f64>| {
+        world.shared_prey_luck = fade.filter(|fade| (0.0..=10.0).contains(fade));
     })
 }

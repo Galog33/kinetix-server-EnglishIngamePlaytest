@@ -471,10 +471,6 @@ function members:foe()
 	return native.target_of(self)
 end
 
-function members:vanish()
-	return old(self):remove()
-end
-
 -- Keeps it where it is, until told.
 function members:hold(held)
 	native.hold(self, held)
@@ -520,16 +516,4 @@ function members:slow(least, most, seconds)
 	condition:setTicks(math.floor(seconds * 1000))
 	condition:setFormula(-least, 0, -most, 0)
 	return old(self):addCondition(condition)
-end
-
--- Hurt by an element, which what it wears protects from.
-function members:wound(element, amount)
-	local kind = kinetix.checks.elements[element] or error(("there is no element '%s'"):format(tostring(element)), 2)
-	amount = math.floor(amount)
-	return doTargetCombatHealth(0, old(self), kind, -amount, -amount, CONST_ME_NONE)
-end
-
-function world.missile(from, to, name)
-	local missile = kinetix.checks.missiles[name] or error(("there is no missile '%s'"):format(tostring(name)), 2)
-	native.missile(from.x, from.y, from.z, to.x, to.y, to.z, missile)
 end

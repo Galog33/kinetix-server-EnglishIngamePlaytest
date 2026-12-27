@@ -159,6 +159,11 @@ local elements = {
 	["Master of Decay"] = COMBAT_DEATHDAMAGE,
 }
 local others = { ["Elemental Synthesis"] = "synthesis", ["Divine Defiance"] = "defiance" }
+-- What the engine does by itself while they last.
+local poises = {
+	["Divine Defiance"] = "dodges", ["Shared Conservation"] = "shares",
+	["Aura of Sapped Strength"] = "saps", ["Aura of Exposed Weakness"] = "exposes",
+}
 
 local function stance_of(player)
 	local number = player:getId()
@@ -173,6 +178,9 @@ end)
 
 function Player:setStance(name, active)
 	local mine = stance_of(self)
+	if poises[name] then
+		native.set_poise(self, poises[name], active == true)
+	end
 	if others[name] then
 		mine[others[name]] = active or nil
 	elseif elements[name] then
@@ -184,10 +192,8 @@ function Player:setStance(name, active)
 		-- Another stance drops the conversion that was waiting.
 		mine.armed = nil
 		native.set_stance(self, mine.element)
-	else
-		return false
 	end
-	return true
+	return others[name] ~= nil or poises[name] ~= nil or elements[name] ~= nil
 end
 
 -- The element a spell takes this time, when a stance changes it.

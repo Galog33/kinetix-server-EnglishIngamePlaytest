@@ -117,9 +117,9 @@ function kinetix.can_run(number)
 end
 
 -- One bad script must not keep the others from hearing the event.
-local function all(event, ...)
+local function each_of(list, event, ...)
 	local answer = true
-	for _, number in ipairs(listeners[event]) do
+	for _, number in ipairs(list) do
 		if not handlers[number].waiting then
 			native.next_script()
 			local ok, result = try(handlers[number].run, ...)
@@ -132,6 +132,10 @@ local function all(event, ...)
 		end
 	end
 	return answer
+end
+
+local function all(event, ...)
+	return each_of(listeners[event], event, ...)
 end
 
 for event in pairs(listeners) do
@@ -155,9 +159,15 @@ function kinetix.hooks.quest(_, name)
 end
 kinetix.hooks.set_quest = kinetix.hooks.quest
 
+-- What scripts of this server hear first, from `on.death` and `on.advance`.
+local before = {}
+
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "weapon", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "period", "heard", "party", "parted", "buying", "sold", "packet", "store", "named", "attacked", "struck" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "period", "heard", "party", "parted", "buying", "sold", "packet", "store", "named", "attacked", "struck" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
+		if before[event] then
+			before[event](...)
+		end
 		local run = kinetix.hooks[event]
 		if run then
 			return run(...)
@@ -196,10 +206,14 @@ function kinetix.every(delay, run, code)
 	end, function() end)
 end
 
--- Runs a function every day at an hour.
+-- Runs a function every day at an hour. A function in its place tells the
+-- hour, the minute and the second once the server started.
 function kinetix.daily(hour, minute, second, run, code)
 	local number = kinetix.keep(run, code)
 	local function schedule()
+		if type(hour) == "function" then
+			hour, minute, second = hour()
+		end
 		local now = os.time()
 		local at = os.date("*t", now)
 		at.hour, at.min, at.sec, at.isdst = hour, minute, second, nil
@@ -465,7 +479,9 @@ function Player:data(name)
 end
 
 function Player:set_data(name, value)
-	return native.set_data(self, name, value)
+	local done = native.set_data(self, name, value)
+	kinetix.tell_kept(self, name)
+	return done
 end
 
 local Item = class(ITEM, {})
@@ -666,6 +682,7 @@ end
 
 ---------------------------------------------------------------------- events
 
+local environment -- what scripts see, below
 local on = {}
 local marks = { "position", "unique_id", "action_id", "type" }
 
@@ -742,6 +759,111 @@ end
 on.step_in = step("step_in")
 on.step_out = step("step_out")
 
+-- Something is laid on an item of a type: `event.moved`, on `event.item`.
+function on.laid(given)
+	options(given, on_step, "on.laid")
+	local run = given.run
+	answer("laid", given, kinetix.keep(function(moved, item, x, y, z)
+		run({ moved = moved, item = item, position = position(x, y, z) })
+		return true
+	end, run), "on.laid")
+end
+
+-- An item of a type is taken from a tile: `event.moved`, from `event.position`.
+function on.lifted(given)
+	options(given, on_step, "on.lifted")
+	local run = given.run
+	answer("lifted", given, kinetix.keep(function(moved, _, x, y, z)
+		run({ moved = moved, position = position(x, y, z) })
+		return true
+	end, run), "on.lifted")
+end
+
+-- A player puts on an item of a type, or takes it off: `event.player`,
+-- `event.item` and the number of the slot.
+for name, event in pairs({ worn = "worn", taken_off = "taken_off" }) do
+	on[name] = function(given)
+		options(given, { type = 1, run = 1 }, "on." .. name)
+		local run = given.run
+		answer(event, given, kinetix.keep(function(player, item, slot)
+			run({ player = player, item = item, slot = slot })
+			return true
+		end, run), "on." .. name)
+	end
+end
+
+local advances, deaths = {}, {}
+local skill_names = { [0] = "fist", "club", "sword", "axe", "distance", "shielding", "fishing", "magic" }
+
+-- Runs as a player gets better: { player, skill, from, to }. The skill is
+-- "level", "magic", "sword" and the like.
+function on.advance(run)
+	if type(run) ~= "function" then
+		fail("on.advance needs a function")
+	end
+	advances[#advances + 1] = kinetix.keep(run)
+end
+
+function before.advance(player, skill, from, to)
+	if #advances > 0 and to > from then
+		each_of(advances, "advance", { player = player, skill = skill and skill_names[skill] or "level", from = from, to = to })
+	end
+end
+
+-- Runs as monsters with a name, or with one of several, die: { creature,
+-- corpse, killer, worst, position }. The killer gave the last blow, and `worst`
+-- hurt it the most; either may be a summon, or nobody.
+function on.death(given)
+	options(given, { monster = 1, run = 1 }, "on.death")
+	if given.monster == nil then
+		fail("on.death needs the name of a 'monster'")
+	end
+	local number = kinetix.keep(given.run)
+	for _, name in each(given.monster) do
+		local key = tostring(name):lower()
+		deaths[key] = deaths[key] or {}
+		table.insert(deaths[key], number)
+	end
+end
+
+function before.death(creature, corpse, killer, worst)
+	local key = next(deaths) and native.monster_key(creature)
+	local list = key and deaths[key]
+	if list then
+		each_of(list, "death", {
+			creature = creature, corpse = corpse, killer = killer, worst = worst,
+			position = position(native.creature_position(creature)),
+		})
+	end
+end
+
+local kept = {}
+
+-- Runs as something kept about a player who is here changes, whoever changed
+-- it: `run(player, value)`.
+function on.kept(name, run)
+	if type(name) ~= "string" or type(run) ~= "function" then
+		fail("on.kept needs a name and a function")
+	end
+	kept[name] = kept[name] or {}
+	table.insert(kept[name], kinetix.keep(run))
+end
+
+function kinetix.tell_kept(owner, name)
+	if owner and kept[name] and native.creature(owner, "character") then
+		each_of(kept[name], "kept", native.as_class(owner, PLAYER), native.data(owner, name))
+	end
+end
+
+-- Only known once the monsters are there.
+function kinetix.check_deaths()
+	for name in pairs(deaths) do
+		if not native.monster_kind(name, "name") then
+			native.log("warn", ("on.death: there is no monster '%s'"):format(name))
+		end
+	end
+end
+
 -- Commands; `access` is the lowest rank that has them, 1 for everyone.
 function on.say(given)
 	options(given, { words = 1, access = 1, run = 1 }, "on.say")
@@ -766,7 +888,25 @@ function on.every(seconds, run)
 	kinetix.every(whole(seconds, "seconds", 1, 86400) * 1000, run)
 end
 
+-- `on.daily(6, 30, run)`, or the name of the setting that has the hour:
+-- `on.daily("globalServerSaveTime", run)`.
 function on.daily(hour, minute, run)
+	if type(hour) == "string" then
+		local name = hour
+		run = minute
+		if type(run) ~= "function" then
+			fail("on.daily needs a function")
+		end
+		return kinetix.daily(function()
+			local text = tostring(environment.setting(name))
+			local h, m, s = text:match("^(%d+):(%d+):?(%d*)$")
+			h, m, s = tonumber(h), tonumber(m), tonumber(s) or 0
+			if not h or h > 23 or m > 59 or s > 59 then
+				error(("the setting '%s' is no hour: %s"):format(name, text), 0)
+			end
+			return h, m, s
+		end, nil, nil, run)
+	end
 	kinetix.daily(whole(hour, "hour", 0, 23), whole(minute, "minute", 0, 59), 0, run)
 end
 
@@ -774,7 +914,7 @@ end
 
 -- What scripts of this server may use. They have no way to files or to the
 -- system: a script is only about the game.
-local environment = {
+environment = {
 	on = on,
 	world = world,
 	after = kinetix.after,

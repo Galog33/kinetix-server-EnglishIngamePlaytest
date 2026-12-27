@@ -8,7 +8,8 @@ use std::sync::Arc;
 use kinetix_core::{Attribute, Attributes, Position};
 
 use crate::{
-    Creature, CreatureId, GameEvent, ItemHandle, MessageKind, Player, Realm, Toll, Trigger, World,
+    BossRank, Creature, CreatureId, GameEvent, ItemHandle, MessageKind, Player, Realm, Toll,
+    Trigger, World,
     combat::effect,
     growth::{Prized, TIRED},
     inventory::slot,
@@ -300,6 +301,14 @@ impl World {
             {
                 let _ = self.put_inside(container, slivers);
             }
+            self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
+            if let Some((owner, _, _)) = owner {
+                let reasons = self.fill_again(owner, race, &kind.loot, container);
+                if !reasons.is_empty() {
+                    let text = Attribute::Text(reasons.join(", ").into());
+                    let _ = self.set_attribute(corpse, SUFFIX, Some(text));
+                }
+            }
         }
         let corpse = self.lay_body(position, corpse)?;
         if let Some((player, character, _)) = owner {
@@ -475,6 +484,61 @@ impl World {
                 }
             }
         }
+    }
+
+    fn fill_with_gems(
+        &mut self,
+        id: CreatureId,
+        rank: Option<BossRank>,
+        container: crate::ContainerId,
+    ) {
+        let is_fiendish = self.is_fiendish(id);
+        let gems = if is_fiendish || self.forge_stacks(id) > 0 {
+            crate::wheel::gems::of_the_touched(is_fiendish, &mut self.chance)
+        } else if let Some(rank) = rank {
+            crate::wheel::gems::of_a_boss(rank, &mut self.chance)
+        } else {
+            return;
+        };
+        for gem in gems {
+            if let Some(gem) = self.create_item(gem, 1) {
+                let _ = self.put_inside(container, gem);
+            }
+        }
+    }
+
+    /// Draws all that a monster leaves once more for each reason there is, and
+    /// tells what they are: it is the creature of the day, or the prey of who
+    /// defeated it.
+    fn fill_again(
+        &mut self,
+        owner: CreatureId,
+        race: u16,
+        loot: &[Drop],
+        container: crate::ContainerId,
+    ) -> Vec<String> {
+        let mut reasons = Vec::new();
+        if race == 0 {
+            return reasons;
+        }
+        if self.boosted().beast == race {
+            reasons.push("boosted loot".to_owned());
+        }
+        let (luck, names) = self.prey_luck(owner, race);
+        if luck > 0.0 && f64::from(self.chance.between(1, 100)) <= luck {
+            reasons.push(match names {
+                Some(names) => format!("active prey bonus for {names}"),
+                None => "active prey bonus".to_owned(),
+            });
+        }
+        for _ in &reasons {
+            let draw = Draw {
+                factor: self.festivity.loot(),
+                ..Draw::usual()
+            };
+            self.fill(container, loot, 0, draw);
+        }
+        reasons
     }
 
     /// "a sword" or "3 gold coins".

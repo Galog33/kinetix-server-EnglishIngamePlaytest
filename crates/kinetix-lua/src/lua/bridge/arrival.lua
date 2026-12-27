@@ -10,8 +10,7 @@ local native = kinetix.native
 -- Not here: DropLoot, as the engine takes what a dead player loses. Those that
 -- need what does not exist yet are not started by `registerEvent`.
 local FOLLOWERS = {
-	"PlayerDeath", "BossParticipation", "UpdatePlayerOnAdvancedLevel", "ContainerSort", "StanceDodge", "StanceLogout",
-	"StoreHistoryDetails", "TaskboardElite",
+	"PlayerDeath", "BossParticipation",
 }
 
 -- Calls a method of the libraries of Canary, if it was loaded.
@@ -34,9 +33,6 @@ local function arrive(player)
 	end
 	-- What weakens those who hit it is asked about here.
 	native.heed(player, "hurt", true)
-	if StanceGroup and StanceGroup.restore then
-		StanceGroup.restore(player)
-	end
 	parts.boards.arrive(player)
 	parts.records.arrive(player)
 	parts.hazard.arrive(player)

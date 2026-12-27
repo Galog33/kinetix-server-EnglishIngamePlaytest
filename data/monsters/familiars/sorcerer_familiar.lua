@@ -1,5 +1,6 @@
 monster("Sorcerer familiar", {
 	health = 20000, experience = 0, speed = 154,
+	outfit = { look = 994 },
 	race = "undead",
 	mana = 3000, hostile = false, pushes_items = false, familiar = true,
 

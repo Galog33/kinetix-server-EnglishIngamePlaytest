@@ -55,8 +55,26 @@ spell("Creature Illusion", {
 	end,
 })
 
--- Familiars. How long each stays and the wait for the next come from its
--- library.
+-- Familiars: each stays for half of the time in settings.lua, and the next one
+-- comes only after all of it.
+local familiars = include("familiars")
+
+local function call_familiar(cast, id)
+	local player = cast.player
+	if #player:summons() > 0 and player:rank() < STAFF then
+		return cast:refuse("You can't have other summons.")
+	elseif not familiars.of(player) then
+		return cast:refuse("Sorry, not possible.")
+	end
+	local minutes = setting("familiarTime") / 2
+	if not familiars.call(player, minutes * 60) then
+		return cast:refuse("There is not enough room.")
+	end
+	local sooner = player:is_vip() and math.min(setting("vipFamiliarTimeCooldownReduction"), minutes) or 0
+	player:wait_for_spell(id, (minutes * 2 - sooner) * 60 / setting("rateSpellCooldown"))
+	return true
+end
+
 local function familiar(name, id, words, vocation, mana)
 	spell(name, {
 		id = id, words = words, group = "support",
@@ -64,7 +82,7 @@ local function familiar(name, id, words, vocation, mana)
 		cooldown = 0,
 		aim = "self",
 		cast = function(cast)
-			return cast.player:call_familiar(id) and true or false
+			return call_familiar(cast, id)
 		end,
 	})
 end

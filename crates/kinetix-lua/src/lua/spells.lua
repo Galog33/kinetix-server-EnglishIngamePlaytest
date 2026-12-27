@@ -512,6 +512,59 @@ local function writer(what, kind)
 	end
 end
 
+---------------------------------------------------------------------- weapons
+
+local weapon_does = { area = drawing, effect = numbered(effects, 65535), over_time = hurting, black_skull = yes_or_no }
+
+-- What a weapon or ammunition does beyond a common attack: hits an `area`
+-- around the target, hurts little by little (`over_time`) or shows an `effect`
+-- where it hits. Attack, range and the like are in items.xml.
+--
+--     weapon(3449, { area = areas.square1, effect = "fire area", black_skull = false })
+--
+-- The engine does it all: no script runs as it is shot.
+function kinetix.environment.weapon(kinds, given)
+	kinds = type(kinds) == "table" and kinds or { kinds }
+	local told, reason = checked(weapon_does, given)
+	if not told then
+		error(("weapon %s: %s"):format(tostring(kinds[1]), reason), 2)
+	end
+	local native, area, afflictions = kinetix.native, nil, nil
+	if told.area then
+		area = {}
+		for y, row in ipairs(told.area) do
+			for x, mark in ipairs(row) do
+				if mark >= 2 then
+					area.x, area.y = x, y
+				end
+			end
+		end
+		local tiles = {}
+		for y, row in ipairs(told.area) do
+			for x, mark in ipairs(row) do
+				if mark == 1 or mark == 3 then
+					tiles[#tiles + 1], tiles[#tiles + 2] = x - area.x, y - area.y
+				end
+			end
+		end
+		area = native.area(tiles)
+	end
+	if told.over_time then
+		afflictions = { native.affliction({
+			kind = told.over_time.condition, rounds = told.over_time.hits, every = told.over_time.every, delayed = true,
+		}) }
+	end
+	for _, kind in ipairs(kinds) do
+		if type(kind) ~= "number" or not native.type(kind, "name") then
+			native.log("warn", ("weapon %s: there is no such type of item"):format(tostring(kind)))
+		else
+			native.special_attack(kind, {
+				area = area, effect = told.effect, afflictions = afflictions, needs_honor = told.black_skull == false,
+			})
+		end
+	end
+end
+
 kinetix.environment.spell = writer("spell", spells)
 kinetix.environment.rune = writer("rune", runes)
 kinetix.spells = made

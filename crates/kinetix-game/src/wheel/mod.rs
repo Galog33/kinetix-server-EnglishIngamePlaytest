@@ -12,7 +12,7 @@ mod powers;
 use kinetix_core::Data;
 
 pub use board::{Domain, Points, SLICES};
-pub(crate) use fight::Fervor;
+pub(crate) use fight::{Fervor, heals_a_friend};
 pub use gems::{
     BASIC_MODS, Gem, LAST_GRADE, MOST_GEMS, Quality, SUPREME_MODS, VESSELS, basic_mods,
     supreme_mods,

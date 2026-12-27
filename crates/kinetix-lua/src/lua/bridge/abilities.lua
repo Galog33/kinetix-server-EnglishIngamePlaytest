@@ -171,13 +171,21 @@ function Creature:regenerate(given)
 end
 
 -- Makes it faster for some seconds: { plus = 80, lasts = 3600 }. What makes it
--- faster or slower later takes the place of this.
+-- faster or slower later takes the place of this, unless it has another `slot`.
+-- Without `lasts` it stays until `end_haste` with the same slot.
 function Creature:hasten(given)
-	only(given, { plus = 1, lasts = 1 }, "hasten")
-	local condition = Condition(CONDITION_HASTE)
+	only(given, { plus = 1, lasts = 1, slot = 1 }, "hasten")
+	if not given.lasts and not given.slot then
+		error("hasten needs 'lasts', or a 'slot' to be ended by", 2)
+	end
+	local condition = Condition(CONDITION_HASTE, CONDITIONID_COMBAT, whole(given.slot or 0, "slot", 0, 2 ^ 31))
 	condition:setParameter(CONDITION_PARAM_SPEED, whole(given.plus, "plus", 1, 1000))
-	condition:setTicks(milliseconds(given.lasts, "lasts"))
+	condition:setTicks(given.lasts and milliseconds(given.lasts, "lasts") or -1)
 	return old(self):addCondition(condition)
+end
+
+function Creature:end_haste(slot)
+	return native.end_condition(self, CONDITION_HASTE, CONDITIONID_COMBAT, whole(slot, "slot", 1, 2 ^ 31))
 end
 
 -- Makes it shine for some seconds: { level = 6, color = 198, lasts = 3600 }.
@@ -196,14 +204,23 @@ local ills = {
 	freezing = CONDITION_FREEZING, dazzle = CONDITION_DAZZLED, curse = CONDITION_CURSED,
 }
 
+-- They hold it, and end only by name.
+local holds = { roots = CONDITION_ROOTED, fear = CONDITION_FEARED }
+
 local function ill(name)
 	return ills[name] or error(("there is no ill '%s'"):format(tostring(name)), 3)
 end
 
--- Ends what harms it: the ills named, or all of them.
+-- Whether it has an ill now.
+function Creature:is_ill(name)
+	return native.condition(self, ill(name)) ~= nil
+end
+
+-- Ends what harms it: the ills named, or all of them. What holds it, "roots"
+-- and "fear", ends only if named.
 function Creature:cure(...)
 	for _, name in ipairs({ ... }) do
-		native.end_condition(self, ill(name))
+		native.end_condition(self, holds[name] or ill(name))
 	end
 	if select("#", ...) == 0 then
 		for _, kind in pairs(ills) do
@@ -213,11 +230,18 @@ function Creature:cure(...)
 end
 
 -- Hurts it little by little: { ill = "curse", hits = { 1, 2, 4 }, every = 4 },
--- or { ill = "curse", total = { 800, 1200 }, first = 1, every = 4 }.
+-- or { ill = "curse", total = { 800, 1200 }, first = 1, every = 4 }. With `each`
+-- it goes on until cured: { ill = "drowning", each = 20, every = 2 }.
 function Creature:sicken(given)
-	only(given, { ill = 1, hits = 1, total = 1, first = 1, every = 1 }, "sicken")
+	only(given, { ill = 1, hits = 1, total = 1, first = 1, each = 1, every = 1 }, "sicken")
 	local condition = Condition(ill(given.ill))
 	local every = milliseconds(given.every, "every")
+	if given.each then
+		condition:setParameter(CONDITION_PARAM_PERIODICDAMAGE, -whole(given.each, "each", 1, 2 ^ 31))
+		condition:setParameter(CONDITION_PARAM_TICKINTERVAL, every)
+		condition:setTicks(-1)
+		return old(self):addCondition(condition)
+	end
 	condition:setParameter(CONDITION_PARAM_DELAYED, true)
 	if given.hits then
 		for _, hit in ipairs(given.hits) do
@@ -256,6 +280,25 @@ function Creature:hide(seconds)
 	local condition = Condition(CONDITION_INVISIBLE)
 	condition:setTicks(milliseconds(seconds))
 	return old(self):addCondition(condition)
+end
+
+-- Ends what hides it, by a spell or by a ring.
+function Creature:reveal()
+	native.end_condition(self, CONDITION_INVISIBLE, CONDITIONID_COMBAT)
+	native.end_condition(self, CONDITION_INVISIBLE, CONDITIONID_RING)
+end
+
+-- Damage nobody deals, as of a trap: { element = "earth", from = 15, to = 30,
+-- effect = "blood" }. Its defenses count.
+function Creature:wound(given)
+	only(given, { element = 1, from = 1, to = 1, effect = 1 }, "wound")
+	local least = whole(given.from, "from", 0, 2 ^ 31)
+	local most = whole(given.to or least, "to", least, 2 ^ 31)
+	local element = kinetix.checks.elements[given.element or "physical"]
+	if not element then
+		error(("there is no element '%s'"):format(tostring(given.element)), 2)
+	end
+	doTargetCombatHealth(0, old(self), element, -least, -most, kinetix.effects[given.effect] or given.effect or CONST_ME_NONE)
 end
 
 local weakened = {} -- by number: { till when, share left }
@@ -300,8 +343,17 @@ local function look_like(who, look, seconds)
 	return old(who):addCondition(condition)
 end
 
+-- Both stay until `end_disguise` if no time is told.
 function Creature:disguise_as_item(kind, seconds)
-	return look_like(self, { lookTypeEx = whole(kind, "kind", 1, 65535) }, milliseconds(seconds))
+	return look_like(self, { lookTypeEx = whole(kind, "kind", 1, 65535) }, seconds and milliseconds(seconds) or -1)
+end
+
+function Creature:disguise_as(look, seconds)
+	return look_like(self, { lookType = whole(look, "look", 1, 65535) }, seconds and milliseconds(seconds) or -1)
+end
+
+function Creature:end_disguise()
+	return native.end_condition(self, CONDITION_OUTFIT)
 end
 
 -- What the last lesson of the wheel turns a player into.
@@ -323,9 +375,22 @@ function Creature:lead(monster)
 	native.set_master(monster, self)
 end
 
--- Calls its familiar, which also decides how long until the next.
-function Creature:call_familiar(spell)
-	return old(self):CreateFamiliarSpell(whole(spell, "spell", 1, 65535))
+-- Changes how it really looks, by the number of an outfit.
+function Creature:set_look(look)
+	native.set_outfit(self, { lookType = whole(look, "look", 1, 65535) })
+end
+
+-- Makes it as fast as another by nature, if it is slower.
+function Creature:keep_up_with(other)
+	local slower = (native.creature(other, "speed") or 0) - (native.creature(self, "own_speed") or 0)
+	if slower > 0 then
+		native.add_speed(self, slower)
+	end
+end
+
+-- A spell may not be cast again for some seconds.
+function Creature:wait_for_spell(spell, seconds)
+	native.wait_spell(self, whole(spell, "spell", 1, 65535), milliseconds(seconds))
 end
 
 -- Its familiar gets as much faster as it does.
@@ -358,15 +423,21 @@ end
 
 ------------------------------------------------------------------- vocations
 
--- Turns a stance on or off; those that do not go together with it end.
-function Creature:toggle_stance(name)
-	return StanceGroup.toggle(old(self), name)
+-- Turns on or off what a stance does to spells and fights. Which go together,
+-- and what skills they change, is in data/scripts/spells/stances.lua. False if
+-- there is nothing to turn on.
+function Creature:set_stance(name, active)
+	return old(self):setStance(name, active == true)
 end
 
 local virtues = { harmony = Virtue_Harmony, justice = Virtue_Justice, sustain = Virtue_Sustain }
 
 function Creature:set_virtue(name)
 	native.set_virtue(self, virtues[name] or error(("there is no virtue '%s'"):format(tostring(name)), 2))
+end
+
+function Creature:has_virtue(name)
+	return old(self):getVirtue() == (virtues[name] or error(("there is no virtue '%s'"):format(tostring(name)), 2))
 end
 
 function Creature:fill_harmony()
@@ -405,6 +476,11 @@ end
 function Item:is_corpse()
 	local kind = native.item(self, "type")
 	return kind ~= nil and native.type(kind, "role") == "corpse"
+end
+
+-- Its time counts from now on, for a type that turns into another by itself.
+function Item:start_fading()
+	native.resume_fading(self)
 end
 
 -- Says whose it is, such as a field that only helps who made it.

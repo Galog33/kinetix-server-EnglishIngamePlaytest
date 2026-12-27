@@ -48990,7 +48990,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="25756" article="an" name="energized tile"/>
 	<item id="25757" article="a" name="diamond arrow">
 		<attribute key="primarytype" value="ammunition"/>
-		<attribute key="ammotype" value="arrow"/>
+		<attribute key="weaponType" value="ammunition"/>
 		<attribute key="attack" value="37"/>
 		<attribute key="decayTo" value="0"/>
 		<attribute key="duration" value="3600"/>
@@ -49004,6 +49004,13 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="decayTo" value="0"/>
 		<attribute key="attack" value="37"/>
 		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="150"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
 	</item>
 	<item id="25758" article="a" name="spectral bolt">
 		<attribute key="primarytype" value="ammunition"/>
@@ -66662,6 +66669,13 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="maxhitchance" value="100"/>
 		<attribute key="attack" value="37"/>
 		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="150"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
 	</item>
 	<item id="35902" article="a" name="spectral bolt">
 		<attribute key="primarytype" value="ammunition"/>

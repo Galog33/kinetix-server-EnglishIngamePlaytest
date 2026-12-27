@@ -10,7 +10,6 @@ monster("Giant Spider Wyda", {
 	prefers = { nearest = 70, weakest = 20, random = 10 },
 	flees_below = 6,
 	avoids = { "fire", "energy", "poison" },
-	events = { "Wyda" },
 
 	loot = {
 		{ "gold coin", chance = 65.15, count = 5 },

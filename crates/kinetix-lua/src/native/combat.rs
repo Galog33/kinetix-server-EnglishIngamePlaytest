@@ -9,7 +9,7 @@ use std::sync::Arc;
 use kinetix_core::{Element, Outfit, Position, Resistances};
 use kinetix_game::{
     Affliction, Ailment, Aim, Area, Blow, Creature, Dose, GameEvent, Heeds, Hurt, Origin,
-    SpellRules, Strength, Strike, Work,
+    SpecialAttack, SpellRules, Strength, Strike, Work,
 };
 use mlua::{FromLua, Lua, Table, UserData, Value};
 
@@ -134,8 +134,22 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.ask("may_harm", |world, (who, target): (Who, Who)| {
         world.may_harm(who.0, target.0).is_ok()
     })?;
-    natives.change("script_weapon", |world, type_id: u16| {
-        world.scripted_weapons.insert(type_id);
+    natives.add("special_attack", |lua, (type_id, told): (u16, Table)| {
+        let area: Option<Held<Arc<Area>>> = told.get("area")?;
+        let afflictions: Option<Vec<Held<Affliction>>> = told.get("afflictions")?;
+        let special = SpecialAttack {
+            area: area.map(|area| area.0),
+            effect: told.get::<Option<u16>>("effect")?.unwrap_or(0),
+            afflictions: afflictions
+                .unwrap_or_default()
+                .into_iter()
+                .map(|held| held.0)
+                .collect(),
+            needs_honor: told.get::<Option<bool>>("needs_honor")?.unwrap_or(false),
+        };
+        let context = Context::of(lua)?;
+        context.world().special_attacks.insert(type_id, special);
+        Ok(())
     })?;
     // The skill a player attacks with, the attack of the weapon and how much
     // of it is of an element.

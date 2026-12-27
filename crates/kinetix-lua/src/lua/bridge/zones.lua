@@ -157,10 +157,6 @@ local called = {
 	playerOnKill = {}, playerOnThink = {}, partyOnDisband = {},
 	monsterOnDropLoot = {}, monsterPostDropLoot = {}, creatureOnCombat = {},
 }
--- What the engine does by itself, by the names Canary gives them.
-parts.is_done = {
-	MonsterOnDropLootBaseEvent = true, StancesCreatureOnCombat = true, TaskboardCreatureOnCombat = true,
-}
 
 local EventCallback, callback_meta
 EventCallback, callback_meta = classes.make("EventCallback", nil, function(name)
@@ -176,9 +172,7 @@ end
 function EventCallback:register()
 	for key, run in pairs(self) do
 		if type(run) == "function" then
-			if parts.is_done[self.name] then
-				parts.ignore("callback " .. key .. ", which the engine does")
-			elseif called[key] then
+			if called[key] then
 				table.insert(called[key], kinetix.keep(run, run))
 			else
 				parts.ignore("callback " .. key)

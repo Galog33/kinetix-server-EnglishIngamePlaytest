@@ -69,6 +69,7 @@ mod patch;
 mod path;
 mod player;
 mod podium;
+mod poise;
 mod presence;
 mod prey;
 mod proficiency;
@@ -172,6 +173,7 @@ pub use player::{
     Player, STAFF, Skill, experience_for_level, level_for_experience, level_progress,
 };
 pub use podium::{Display, PodiumKind, Shown, podium_name, podium_outfit};
+pub use poise::Poise;
 pub use prey::{ANY_CARDS, BONUS_CARDS, PREYS, Prey, PreyBonus, PreyOrder, PreyRenewal, Preys};
 pub use proficiency::{
     MOST_SHAPED, Masteries, Mastery, Offer as PerkOffer, Shape, ShapeAct, ShapeOrder,
@@ -193,7 +195,7 @@ pub use staff::{Demand, Gate, Silence};
 pub use stance::{Frame, Stance};
 pub use stash::Stow;
 pub use store::{Changes, Store};
-pub use swing::{WeaponFacts, most_melee_damage};
+pub use swing::{SpecialAttack, WeaponFacts, most_melee_damage};
 pub use team::{Team, TeamGoal, TeamMember, TeamOrder, TeamStatus};
 pub use tier::TierPower;
 pub use toll::Toll;

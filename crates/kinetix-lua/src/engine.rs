@@ -65,7 +65,7 @@ const MONSTERS: &str = include_str!("lua/monsters.lua");
 const NPCS: &str = include_str!("lua/npcs.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 44] = [
+const BRIDGE: [(&str, &str); 45] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -107,6 +107,7 @@ const BRIDGE: [(&str, &str); 44] = [
     ("purchases", include_str!("lua/bridge/purchases.lua")),
     ("abilities", include_str!("lua/bridge/abilities.lua")),
     ("belongings", include_str!("lua/bridge/belongings.lua")),
+    ("progress", include_str!("lua/bridge/progress.lua")),
     (
         "monster_spells",
         include_str!("lua/bridge/monster_spells.lua"),

@@ -14,7 +14,7 @@ use rustc_hash::FxHashMap;
 use slotmap::SlotMap;
 
 use crate::{
-    Item, Place, Rates, Region, Store, Trigger, Voice,
+    Item, Place, Rates, Region, SpecialAttack, Store, Trigger, Voice,
     agenda::Due,
     chance::Chance,
     creature::{Creature, CreatureId},
@@ -162,8 +162,11 @@ pub struct World {
     /// The value scripts keep about the shrines of monks, and how much of it
     /// means that all were seen.
     pub(crate) shrines: Option<(Box<str>, i64)>,
-    /// Weapons and ammunition whose effect is up to a script.
-    pub scripted_weapons: HashSet<u16>,
+    /// Weapons and ammunition that do more than a common attack.
+    pub special_attacks: FxHashMap<u16, SpecialAttack>,
+    /// Lets a party that shares experience put its luck with prey together:
+    /// how much less each one more is worth.
+    pub shared_prey_luck: Option<f64>,
 }
 
 impl World {
