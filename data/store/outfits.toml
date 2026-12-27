@@ -1,0 +1,620 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Outfits"
+icon = "Category_Outfits.png"
+takes_tokens = true
+shortcut = "outfits"
+
+[[product]]
+name = "Full Arbalester Outfit"
+outfit = { male = 1449, female = 1450, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Armed with a powerful crossbow, and gifted with steady hands as well as a sharp eye, the Arbalester is not one to be trifled with. Requiring both skill and strength to properly wield, the arbalest is a mighty tool in the hands of an able marksman, shooting deadly bolts across great distance.</i>"""
+
+[[product]]
+name = "Full Arena Champion Outfit"
+outfit = { male = 884, female = 885, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Fight your bloody battles in the arena and become a darling of the crowd. Once you have made it to the top and everyone is cheering your name, the fashionable outfit of an Arena Champion will show the world what you are made of.</i>"""
+
+[[product]]
+name = "Full Armoured Archer Outfit"
+outfit = { male = 1618, female = 1619, addons = 3 }
+price = 600
+new = true
+featured = true
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Armoured Archers are the epitome of invisible danger. Silently and nimbly, they advance in the background. For hours, they wait patiently, almost motionless, for the decisive moment. Just to be perfectly present in a deadly second.</i>"""
+
+[[product]]
+name = "Full Beastmaster Outfit"
+outfit = { male = 637, female = 636, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Do you have enough authority to make wild animals subservient to you? Become a Beastmaster and surround yourself with fearsome companions. When your beasts bare their teeth, your enemies will turn tails and run.</i>"""
+
+[[product]]
+name = "Full Breezy Garb Outfit"
+outfit = { male = 1245, female = 1246, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Even the most eager adventurers and toughest warriors need some time to rest and recharge. Enjoy tranquility and peace as you picnic in good company at one of your favourite places in Tibia. Put on your Breezy Garb outfit, grab your walking stick, a basket filled with tasty snacks and then head out into nature!</i>"""
+
+[[product]]
+name = "Full Ceremonial Garb Outfit"
+outfit = { male = 695, female = 694, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>If you want to make a great entrance at a Tibian costume party, the Ceremonial Garb is certainly a good choice. With a drum over your shoulder and adorned with feathers you are perfectly dressed to lead a carnival parade through the streets of Thais.</i>"""
+
+[[product]]
+name = "Full Champion Outfit"
+outfit = { male = 633, female = 632, addons = 3 }
+price = 570
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Protect your body with heavy armour plates and spiky bones to teach your enemies the meaning of fear! The Champion outfit perfectly suits battle-hardened warriors who rely on their trusty sword and shield.</i>"""
+
+[[product]]
+name = "Full Chaos Acolyte Outfit"
+outfit = { male = 665, female = 664, addons = 3 }
+price = 900
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>You have always felt like the cat among the pigeons and have a fable for dark magic? The Chaos Acolyte outfit is a perfect way to express your inner nature. Show your commitment for the higher cause and wreak havoc on your enemies in this unique outfit.</i>"""
+
+[[product]]
+name = "Full Conjurer Outfit"
+outfit = { male = 634, female = 635, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>You recently graduated from the Magic Academy and want to bring your knowledge to good use? Congratulations, you are now an honourable disciple of magic! Open up a bottle of well-aged mana and treat yourself with the fashionable Conjurer outfit.</i>"""
+
+[[product]]
+name = "Full Death Herald Outfit"
+outfit = { male = 667, female = 666, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Death and decay are your ever-present companions? Your enemies are dropping like flies and your path is covered with their bodies? However, as decency demands, you want to at least give them a proper funeral? Then the Death Herald is just the right outfit for you.</i>"""
+
+[[product]]
+name = "Full Dragon Knight Outfit"
+outfit = { male = 1444, female = 1445, addons = 3 }
+price = 870
+limited = true
+featured = true
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>A Dragon Knight is ready for everything, channeling the primordial might of the winged, ancient beasts into weapons and armour. Their imposing demeanour and impressive appearance are often enough to quell any animosity towards them, and those who still dare oppose them are not long for this world.</i>"""
+
+[[product]]
+name = "Full Entrepreneur Outfit"
+outfit = { male = 472, female = 471, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Slaughter through hordes of monsters during your early morning hunt and kiss the hand of Queen Eloise later on at the evening reception in her historical residence. With the Entrepreneur outfit you will cut a fine figure on every occasion.</i>"""
+
+[[product]]
+name = "Full Evoker Outfit"
+outfit = { male = 725, female = 724, addons = 3 }
+price = 840
+sale = { price = 630, monthly_until = 31 }
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Dance around flickering fires in the Evoker outfit while singing unholy chants to praise witchcraft and wizardry. Your faithful bat will always be by your side.</i>"""
+
+[[product]]
+name = "Full Fencer Outfit"
+outfit = { male = 1575, female = 1576, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>They are skilled, they are disciplined, they wield their weapon with deadly precision as a form of art. Fencers are true masters of the blade who can cut through anything and anyone in the blink of an eye. While being feared for their lethal attacks, they are also admired for their elegant and fierce style, their dashing looks. Do not be on the fence, be a fencer, or at least dress like one with this fashionable, cutting-edge outfit.</i>"""
+
+[[product]]
+name = "Full Flamefury Mage Outfit"
+outfit = { male = 1680, female = 1681, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Flame fury mages not only embraced the fury to fire, they became it! Relishing in purging destruction they don't just want to see the world burn, but be an active part in it. They just love the smell of sulphur in the morning!</i>"""
+
+[[product]]
+name = "Full Forest Warden Outfit"
+outfit = { male = 1415, female = 1416, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Forest Warden watches over all living things in the woods, be they plants or beasts. They have a special connection to the earth they tread on, the air they breathe, and the wind which whispers around them. Naturally, the suit that they don is not made out of dead vegetation, but is a living being itself.</i>"""
+
+[[product]]
+name = "Full Frost Tracer Outfit"
+outfit = { male = 1612, female = 1613, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Their imposing appearance alone made many experienced warriors shudder. Frost Tracers are true giants that are used to survive even under the most inhospitable circumstances. Tough, strong and untamable, they follow their own path through roughness and obscurity. Nobody wants to mess with one of their kind.</i>"""
+
+[[product]]
+name = "Full Ghost Blade Outfit"
+outfit = { male = 1489, female = 1490, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Being a Ghost Blade means having mastered the way of the warrior. No matter the circumstances, these fighters retain full control over their body and mind, with the sole focus of vanquishing their foe. So great is their ability that they not only control the weapons in their hands perfectly, but two floating blades following them as well.</i>"""
+
+[[product]]
+name = "Full Grove Keeper Outfit"
+outfit = { male = 908, female = 909, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Feeling the springy grass under your feet and inhaling the spicy air of the forest is pure satisfaction for your soul? Every animal is your friend and you caringly look after trees and plants all the time? Then it is time to become one with nature: Become a Grove Keeper!</i>"""
+
+[[product]]
+name = "Full Guidon Bearer Outfit"
+outfit = { male = 1186, female = 1187, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Carrying the guidon of a unit, always marching in front, is not only an honour but also comes with great responsibility. Guidon bearers wield great power, they lead where others follow and keep the spirits of the troops up as they wave their flag against the golden suns of Tibia.</i>"""
+
+[[product]]
+name = "Full Herbalist Outfit"
+outfit = { male = 1021, female = 1020, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Herbalist outfit is the perfect outfit for all herbs collectors. Those of you who are aware that you do not necessarily have to reach into the mouth of a hydra to get a hydra tongue and those who know exactly where to get blood- and shadow-herbs will find a matching outfit for their daily hobby. Show the world your affinity for herbs and impress your friends with your knowledge of medicine and potions.</i>"""
+
+[[product]]
+name = "Full Herder Outfit"
+outfit = { male = 1279, female = 1280, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Herder is one with nature, being outside all day, watching carefully over his flock. If you like to spend time on picturesque meadows and are always looking for greener pastures, then this outfit is for you.</i>"""
+
+[[product]]
+name = "Full Jouster Outfit"
+outfit = { male = 1331, female = 1332, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>The Jouster is all geared up for a tournament, ready to partake in festive activities involving friendly competition to prove their chivalry. However, being well-armoured, they are also a force to be reckoned with on the battlefield, especially with a trusty steed at their service.</i>"""
+
+[[product]]
+name = "Full Lupine Warden Outfit"
+outfit = { male = 899, female = 900, addons = 3 }
+price = 840
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Do you feel the adrenaline rushing through your veins when the sun goes down and a full moon lightens the night? Do you have the urge to hunt down your target no matter what? Unleash the beast inside of you and lead your friends to battle with the Lupine Warden outfit!</i>"""
+
+[[product]]
+name = "Full Mercenary Outfit"
+outfit = { male = 1056, female = 1057, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Mercenary carries a powerful, razor-sharp axe on his shoulders that effortlessly cuts through any armour and bone. You should better tell your friends to keep a safe distance, since heads will roll over the blood-soaked battleground after a powerful swing of yours.
+Considering the sheer size of this axe, it might even be possible to chop onions without shedding a tear.</i>"""
+
+[[product]]
+name = "Full Merry Garb Outfit"
+outfit = { male = 1382, female = 1383, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Are you ready for the festive season? Or feeling festive regardless of the time of year? Then the Merry Garb is perfect for you. Donning the outfit not only puts you in a mirthful mood, but spreads blitheness on your travels throughout the lands.</i>"""
+
+[[product]]
+name = "Full Moth Cape Outfit"
+outfit = { male = 1338, female = 1339, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>If you are fascinated by this particular group of insects and want to show your deep appreciation of these critters, the Moth Cape is for you. The wing-shaped coat and the antennae provide you with the feeling of being a moth without experiencing the downside of inevitably being drawn to light.</i>"""
+
+[[product]]
+name = "Full Nordic Chieftain Outfit"
+outfit = { male = 1500, female = 1501, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Where others not dare to tread due to the biting cold and freezing winds, the Nordic Chieftain feels right at home. Braving the harsh conditions is possible due to a protective layer of warm clothing, as well as suitable armament to fend off any hostile wildlife. The helmet's massive horns are a tad heavy and unwieldy, but show the chieftain's status.</i>"""
+
+[[product]]
+name = "Full Owl Keeper Outfit"
+outfit = { male = 1173, female = 1174, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Owl Keepers are often referred to as spirits walking through the forest at night, mere shadows during the day. They are also said to be shamans, protecting the flora and fauna of the Tibian lands. You often see them wearing a stag's antlers on their head and in the company of an owl, for they are as wise and mysterious as these intriguing creatures.</i>"""
+
+[[product]]
+name = "Full Pharaoh Outfit"
+outfit = { male = 955, female = 956, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>You know how to read hieroglyphs? You admire the exceptional architectural abilities and the unsolved mysteries of an ancient high culture? Next time you pay a visit to your friends, tell them to prepare a bathtub full of milk and honey for you because a Pharaoh is now walking through the streets of Ankrahmun!</i>"""
+
+[[product]]
+name = "Full Philosopher Outfit"
+outfit = { male = 873, female = 874, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Do you feel the urge to tell people what is really going on in the world? Do you know all answers to the important questions of life? Are you a true philosopher? Then dress like one to showcase the latest fashion for all wise theorists.</i>"""
+
+[[product]]
+name = "Full Pumpkin Mummy Outfit"
+outfit = { male = 1127, female = 1128, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>If you cannot decide whether to wrap yourself up as a mummy or flaunt an enormous pumpkin head for your next hunting party, why not combine both? The Pumpkin Mummy outfit is the perfect costume for scary nights and spooky days.</i>"""
+
+[[product]]
+name = "Full Puppeteer Outfit"
+outfit = { male = 697, female = 696, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Are you a fan of puppetry? You like to travel the world together with one or two little acting fellows? Or are you simply the one who likes to pull the strings? Then the Puppeteer outfit is the right choice for you.</i>"""
+
+[[product]]
+name = "Full Ranger Outfit"
+outfit = { male = 684, female = 683, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Most of the day, the Ranger is looking over his forest. He is taking care of all animals and plants and tries to keep everything in balance. Intruders are greeted by a warning shot from his deadly longbow. It is the perfect outfit for Paladins who live in close touch with nature.</i>"""
+
+[[product]]
+name = "Full Royal Pumpkin Outfit"
+outfit = { male = 760, female = 759, addons = 3 }
+price = 840
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The mutated pumpkin is too weak for your mighty weapons? Time to show that evil vegetable how to scare the living daylight out of people! Put on a scary looking pumpkin on your head and spread terror and fear amongst the Tibian population.</i>"""
+
+[[product]]
+name = "Full Rune Master Outfit"
+outfit = { male = 1384, female = 1385, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>A Rune Master has dedicated their whole life to the study and mastery of runes. They are intrigued by the ancient symbols, shrouded in mystery, and how their magic works. Rune Masters have a deep understanding of the awesome power they are wielding and can make use of the full potential of runes.</i>"""
+
+[[product]]
+name = "Full Sea Dog Outfit"
+outfit = { male = 750, female = 749, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Ahoy mateys! Flaunt the swashbuckling Sea Dog outfit and strike a pose with your hook to impress both landlubbers and fellow pirates. Board your next ship in style!</i>"""
+
+[[product]]
+name = "Full Seaweaver Outfit"
+outfit = { male = 733, female = 732, addons = 3 }
+price = 570
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Seaweaver outfit is the perfect choice if you want to show the world that you are indeed a son or a daughter of the submarine kingdom. You can almost feel the salty taste and the rough wind of the sea when wearing it.</i>"""
+
+[[product]]
+name = "Full Shadowlotus Disciple Outfit"
+outfit = { male = 1581, female = 1582, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The path of the Shadowlotus Disciple is a lonesome and threatening one. Only those who forget their name will learn to sneak within shadows. And only those who will overcome their greatest fear can become a true master of assassination.</i>"""
+
+[[product]]
+name = "Full Siege Master Outfit"
+outfit = { male = 1051, female = 1050, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Neither thick stone walls nor heavily armoured gates can stop the Siege Master, who brings down hostile fortifications in the blink of an eye. Whenever he tenses his muscular arms to lift the powerful battering ram, his enemies' knees begin to buckle. It is the perfect outfit for those who also stand for brute strength and immense destruction.</i>"""
+
+[[product]]
+name = "Full Sinister Archer Outfit"
+outfit = { male = 1102, female = 1103, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>From an early age, the Sinister Archer has been fascinated by people's dark machinations and perversions. Sinister Archers claim that they advocate the good and that they only use their arrows to pierce the hearts of those who have committed many crimes and misdeeds. However, they are still viewed by the public with much suspicion due to their dubious appearance. To keep their identity secret, they often hide themselves behind a skull-like face guard that can easily withstand even axe and club blows.</i>"""
+
+[[product]]
+name = "Full Spirit Caller Outfit"
+outfit = { male = 699, female = 698, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>You are in love with the deep soul of Mother Earth and prefer to walk in the shadows of her wooden children? Choose the Spirit Caller outfit to live in harmony with nature.</i>"""
+
+[[product]]
+name = "Full Sun Priest Outfit"
+outfit = { male = 1023, female = 1024, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Do you worship warm temperatures and are opposed to the thought of long and dark winter nights? Do you refuse to spend countless evenings in front of your chimney while ice-cold wind whistles through the cracks and niches of your house? It is time to stop freezing and to become an honourable Sun Priest! With this stylish outfit, you can finally show the world your unconditional dedication and commitment to the sun!</i>"""
+
+[[product]]
+name = "Full Trailblazer Outfit"
+outfit = { male = 1292, female = 1293, addons = 3 }
+price = 600
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>The Trailblazer is on a mission of enlightenment and carries the flame of wisdom near and far. The everlasting shine brightens the hearts and minds of all creatures its rays touch, bringing light even to the darkest corners of the world as a beacon of insight and knowledge.</i>"""
+
+[[product]]
+name = "Full Trophy Hunter Outfit"
+outfit = { male = 957, female = 958, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>You spend hours in the woods in search of wild and rare animals? Countless stuffed skulls of deer, wolves and other creatures are decorating your walls? Now you have the chance to present your trophies in public. Become a Trophy Hunter and cover your shoulders with the finest bear skulls!</i>"""
+
+[[product]]
+name = "Full Veteran Paladin Outfit"
+outfit = { male = 1204, female = 1205, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>A Veteran Paladin has mastered the art of distance fighting. No matter how far away his prey may be, a marksman like the Veteran Paladin will always hit with extraordinary precision. No one can escape his keen hawk-eyed vision and even small stones become deadly weapons in his hands.</i>"""
+
+[[product]]
+name = "Full Void Master Outfit"
+outfit = { male = 1202, female = 1203, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>According to ancient rumours, the pulsating orb that the Void Master balances skilfully on the tip of his staff consists of powerful cosmic spheres. If you gaze too long into the infinite emptiness inside the orb, its powers will absorb your mind.</i>"""
+
+[[product]]
+name = "Full Winter Warden Outfit"
+outfit = { male = 853, female = 852, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The warm and cosy cloak of the Winter Warden outfit will keep you warm in every situation. Best thing, it is not only comfortable but fashionable as well. You will be the envy of any snow queen or king, guaranteed!</i>"""
+
+[[product]]
+name = "Full Winged Druid Outfit"
+outfit = { male = 1831, female = 1832, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Winged Druids are figures of both grace and menace. Wings that cut through the air like blades and an aura of unshakable determination make them a true force to be reckoned with. Harness the raw fury of nature and unleash its vengeance upon those who threaten it!</i>"""
+
+[[product]]
+name = "Retro Citizen"
+outfit = { male = 974, female = 975 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>Do you still remember your first stroll through the streets of Thais? For old times' sake, walk the paths of Nostalgia as a Retro Citizen!</i>"""
+
+[[product]]
+name = "Retro Hunter"
+outfit = { male = 972, female = 973 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>Whenever you pick up your bow and spears, you walk down memory lane and think of your early days? Treat yourself with the fashionable Retro Hunter outfit and hunt some good old monsters from your childhood.</i>"""
+
+[[product]]
+name = "Retro Knight"
+outfit = { male = 970, female = 971 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>Who needs a fancy looking sword with bling-bling and ornaments? Back in the days, we survived without such unnecessary accessories! Time to show those younkers what a Retro Knight is made of.</i>"""
+
+[[product]]
+name = "Retro Mage"
+outfit = { male = 968, female = 969 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>Dress up as a Retro Mage and you will always cut a fine figure on the battleground while eliminating your enemies with your magical powers the old-fashioned way.</i>"""
+
+[[product]]
+name = "Retro Noble(wo)man"
+outfit = { male = 966, female = 967 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>King Tibianus has invited you to a summer ball and you have nothing to wear for this special event? Do not worry, the Retro Noble(wo)man outfit makes you a real eye catcher on every festive occasion.</i>"""
+
+[[product]]
+name = "Retro Summoner"
+outfit = { male = 964, female = 965 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>While the Retro Mage usually throws runes and mighty spells directly at the enemies, the Retro Summoner outfit might be the better choice for Tibians that prefer to send mighty summons to the battlefield to keep their enemies at distance.</i>"""
+
+[[product]]
+name = "Retro Warrior"
+outfit = { male = 962, female = 963 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+
+<i>You are fearless and strong as a behemoth but have problems finding the right outfit for your adventures? The Retro Warrior outfit is a must-have for all fashion-conscious old-school Tibians out there.</i>"""

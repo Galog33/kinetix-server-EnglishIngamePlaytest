@@ -1,5 +1,7 @@
 -- The island of the Percht Queen is always on the map; only the boat in Svargrond depends on the event.
--- WinterlightSolsticeActive comes from the script of the event (data/json/eventscheduler/scripts).
+--
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Winterlight Solstice")
 local config = {
 	svargrondBoat = 35744, -- action id of the bones in the boat, north of the ship of Svargrond
 	islandBoat = 35745,
@@ -42,7 +44,7 @@ function boat.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 
-	if not WinterlightSolsticeActive then
+	if not is_on then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "This boat only sails during the Winterlight Solstice.")
 		return true
 	end
@@ -58,7 +60,7 @@ boat:register()
 local islandLogin = CreatureEvent("WinterlightSolsticeLogin")
 
 function islandLogin.onLogin(player)
-	if not WinterlightSolsticeActive and not player:getGroup():getAccess() and isOnIsland(player:getPosition()) then
+	if not is_on and not player:getGroup():getAccess() and isOnIsland(player:getPosition()) then
 		travel(player, config.svargrond)
 	end
 	return true
@@ -76,7 +78,7 @@ function islandPortals.onStartup()
 			item:setDestination(portal.destination)
 		end
 	end
-	if WinterlightSolsticeActive then
+	if is_on then
 		logger.info("[Winterlight Solstice] The boat in Svargrond sails to the island")
 	end
 	return true

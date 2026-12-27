@@ -1,92 +1,94 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! What the events of today change for everyone.
+//! The events of the year: which ones take place now, and what they change
+//! for everyone.
 
-use crate::World;
+use kinetix_core::{Day, Moment};
+use kinetix_data::festivals::Changes;
 
-/// In hundredths of the usual.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Festivity {
-    pub skill: u16,
-    pub loot: u16,
-    /// Of what bosses that reward each fighter give.
-    pub boss_loot: u16,
-    pub births: u16,
-    /// Added to the chance of a fusion, in a hundred.
-    pub forge: i16,
-    pub double_bestiary: bool,
-    pub double_bosstiary: bool,
-}
+use crate::{GameEvent, World, agenda::Due};
 
-impl Default for Festivity {
-    fn default() -> Self {
-        Self {
-            skill: 100,
-            loot: 100,
-            boss_loot: 100,
-            births: 100,
-            forge: 0,
-            double_bestiary: false,
-            double_bosstiary: false,
-        }
-    }
-}
-
-impl Festivity {
-    pub(crate) fn skill(self) -> f64 {
-        f64::from(self.skill) / 100.0
-    }
-
-    /// How much more likely loot is.
-    pub(crate) fn loot(self) -> f64 {
-        f64::from(self.loot) / 100.0
-    }
-
-    pub(crate) fn boss_loot(self) -> f64 {
-        f64::from(self.boss_loot) / 100.0
-    }
-
-    /// How long a monster takes to return.
-    pub(crate) fn wait(self, usual: u64) -> u64 {
-        usual * 100 / u64::from(self.births.max(1))
-    }
-
-    pub(crate) fn fusion(self, usual: u32) -> u32 {
-        usual.saturating_add_signed(self.forge.into()).min(100)
-    }
-}
+const LOOK_EVERY_MS: u64 = 60_000;
 
 impl World {
+    /// When the server save of a day is, in Unix time. The hour is the one on
+    /// the clocks, also where they change along the year.
+    pub(crate) fn save_of(&self, day: Day) -> u64 {
+        let save = Moment::of(self.last_server_save());
+        day.at(save.hour, save.minute, 0).unix()
+    }
+
+    /// Whether an event of the year takes place now.
     #[must_use]
-    pub fn festivity(&self) -> Festivity {
+    pub fn has_festival(&self, name: &str) -> bool {
+        self.festivals_now().any(|it| &*it.name == name)
+    }
+
+    /// The events that take place now.
+    pub fn festivals_now(&self) -> impl Iterator<Item = &kinetix_data::festivals::Festival> {
+        let now = Moment::of(self.unix_time());
+        let day = Moment::of(self.last_server_save()).date;
+        self.festivals.iter().filter(move |it| it.is_on(now, day))
+    }
+
+    /// Begins to follow the events of the year.
+    pub fn open_festivals(&mut self) {
+        if !self.festivals.is_empty() {
+            self.renew_festivals();
+            self.schedule(self.now + LOOK_EVERY_MS, Due::Festivals);
+        }
+    }
+
+    pub(crate) fn festival_clock(&mut self) {
+        self.schedule(self.now + LOOK_EVERY_MS, Due::Festivals);
+        self.renew_festivals();
+    }
+
+    /// Puts the changes of the events that take place now to work.
+    pub fn renew_festivals(&mut self) {
+        let changes: Vec<_> = self.festivals_now().map(|it| it.changes).collect();
+        let changes = Changes::together(&changes);
+        if changes != self.festivity {
+            self.celebrate(changes);
+            self.emit(GameEvent::FestivalsChanged);
+        }
+    }
+
+    #[must_use]
+    pub fn festivity(&self) -> Changes {
         self.festivity
     }
 
     /// Changes what is different today. Monsters already on their way back
     /// keep the time they had.
-    pub fn celebrate(&mut self, festivity: Festivity) {
-        self.festivity = festivity;
+    pub fn celebrate(&mut self, changes: Changes) {
+        let before = std::mem::replace(&mut self.festivity, changes);
+        if before.experience != changes.experience {
+            self.tell_experience();
+        }
     }
-}
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+    /// What everyone learns, in hundredths of the usual, on top of the events
+    /// of the year. Scripts change it.
+    pub fn set_extra_experience(&mut self, percent: u16) {
+        let extra = Some(percent).filter(|&percent| percent != 100);
+        if std::mem::replace(&mut self.extra_experience, extra) != extra {
+            self.tell_experience();
+        }
+    }
 
-    #[test]
-    fn changes_are_parts_of_the_usual() {
-        let usual = Festivity::default();
-        assert_eq!((usual.wait(60_000), usual.fusion(50)), (60_000, 50));
-        let more = Festivity {
-            births: 200,
-            forge: 20,
-            ..usual
-        };
-        assert_eq!((more.wait(60_000), more.fusion(65)), (30_000, 85));
-        assert_eq!(more.fusion(95), 100);
-        // Nobody is born all at once because of a mistake in a file.
-        let none = Festivity { births: 0, ..usual };
-        assert_eq!(none.wait(1_000), 100_000);
+    /// How much more everyone learns today.
+    #[must_use]
+    pub fn feast(&self) -> f64 {
+        let extra = self.extra_experience.unwrap_or(100);
+        f64::from(self.festivity.experience) * f64::from(extra) / 10_000.0
+    }
+
+    fn tell_experience(&mut self) {
+        let players: Vec<_> = self.players().map(|(id, _)| id).collect();
+        for id in players {
+            self.tell_once(GameEvent::StatsChanged { id });
+        }
     }
 }

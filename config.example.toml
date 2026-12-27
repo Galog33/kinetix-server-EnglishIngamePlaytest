@@ -18,9 +18,12 @@ pvp = "open"
 # and must use the same number. On a world that was closed for longer than
 # this, everybody would get it.
 # welcome_back_after = 180
-# The events of the year (data/base/json/eventscheduler/events.json) begin and
+# The events of the year (data/events/events.toml) begin and
 # end by themselves. False leaves them out.
 # festivals = true
+# Websites tell clients about them, from a file that this server writes here
+# each time it starts.
+# festivals_for_website = "events.json"
 
 [network]
 # Address clients connect to for the game.

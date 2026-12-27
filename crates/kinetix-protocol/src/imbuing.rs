@@ -166,6 +166,8 @@ pub fn imbuing_closed(writer: &mut Writer) {
 pub enum Outcome {
     Imbued = 0,
     NotImbued = 1,
+    /// Something else that was not possible.
+    Refused = 0x14,
 }
 
 pub fn outcome(writer: &mut Writer, outcome: Outcome, text: &str) {

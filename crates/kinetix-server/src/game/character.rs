@@ -216,6 +216,7 @@ pub fn save_of(world: &mut World, id: CreatureId, leaving: bool) -> Option<Chara
         Some(&Data::Whole(level)) => u64::try_from(level).unwrap_or(0),
         _ => 0,
     };
+    creature.player_mut()?.keep_tasks();
     let data = creature.player_mut()?.data.take_changes();
     let purchases = creature.player_mut()?.take_delivered();
     let homecoming = creature.player_mut()?.take_homecoming();

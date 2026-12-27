@@ -178,7 +178,6 @@ fn the_content_leaves_them_to_the_engine() {
         .load(&Folders {
             own: own_scripts(),
             ported: Some(content.clone()),
-            festivals: false,
         })
         .unwrap();
     assert!(report.broken.len() < 5, "{:#?}", report.broken);

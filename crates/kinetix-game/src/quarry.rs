@@ -61,7 +61,7 @@ impl World {
 
     /// The task of a player about a monster. Those that serve players are
     /// nobody's prey.
-    fn quarry(&self, id: CreatureId, target: CreatureId) -> Option<&Quarry> {
+    pub(crate) fn quarry(&self, id: CreatureId, target: CreatureId) -> Option<&Quarry> {
         let quarries = &self.creature(id)?.player()?.quarries;
         if quarries.is_empty() {
             return None;

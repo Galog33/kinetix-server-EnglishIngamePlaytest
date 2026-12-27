@@ -1,0 +1,225 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The Anniversary Calendar: a reward for each day, claimed in its window.
+# README.md tells more.
+
+# Every day begins with the server save. The client writes "December 01" on
+# the first one whatever the date is, and has names for 40 days.
+first_day = "2026-12-01"
+
+# At the server save of this day the bonus of experience, the mounts and the
+# one who hands them out are gone.
+until = "2027-01-15"
+
+# How many days a reward waits: 2 is its own day and the next one.
+claim_days = 2
+
+# What each claimed reward adds to the experience, in a hundred, and at most.
+experience = 1
+most_experience = 30
+
+# How long the favors last. Only the time in fights counts.
+favor_minutes = 120
+
+# The item given as a present: a candy cane.
+present = 3599
+
+# Who claims enough rewards chooses one mount from this day on.
+[mount]
+claims = 30
+from = "2027-01-07"
+
+[[mount.kind]]
+name = "horse"
+achievement = "Party in the Saddle"
+colors = { red = 237, blue = 238, green = 239, pink = 240, yellow = 241 }
+
+[[mount.kind]]
+name = "spider"
+achievement = "Eight Legs to Party"
+colors = { red = 242, blue = 243, green = 244, pink = 245, yellow = 246 }
+
+# The days, in order. Each gives one or more of these:
+#
+#   cosmetic_tokens, prey_wildcards, hunting_points, bounty_points, presents
+#   in a hundred, as favors: loot, bestiary (the chance of a kill counting
+#   twice), weapon_experience, bounty_experience, onslaught, ruse, momentum,
+#   transcendence, amplification
+#
+# A new favor takes the place of the ones before; the client asks first.
+#
+# ASSUMED(15.40): the first six days were seen in the official client. The
+# others come from a page of fans.
+
+# December 01
+[[day]]
+cosmetic_tokens = 5
+
+# December 02
+[[day]]
+weapon_experience = 100
+
+# December 03
+[[day]]
+hunting_points = 1000
+
+# December 04
+[[day]]
+transcendence = 1
+
+# December 05
+[[day]]
+cosmetic_tokens = 5
+
+# December 06
+[[day]]
+presents = 2
+
+# December 07
+[[day]]
+loot = 50
+
+# December 08
+[[day]]
+prey_wildcards = 3
+
+# December 09
+[[day]]
+onslaught = 4
+
+# December 10
+[[day]]
+cosmetic_tokens = 5
+
+# December 11
+[[day]]
+bestiary = 50
+
+# December 12
+[[day]]
+cosmetic_tokens = 5
+
+# December 13
+[[day]]
+bounty_points = 200
+
+# December 14
+[[day]]
+onslaught = 1.5
+ruse = 1.5
+momentum = 6
+transcendence = 0.4
+amplification = 9
+
+# December 15
+[[day]]
+cosmetic_tokens = 5
+
+# December 16
+[[day]]
+momentum = 13
+
+# December 17
+[[day]]
+prey_wildcards = 3
+
+# December 18
+[[day]]
+bounty_experience = 100
+
+# December 19
+[[day]]
+cosmetic_tokens = 5
+
+# December 20
+[[day]]
+amplification = 25
+
+# December 21
+[[day]]
+bounty_points = 200
+
+# December 22
+[[day]]
+loot = 50
+
+# December 23
+[[day]]
+prey_wildcards = 3
+
+# December 24
+[[day]]
+weapon_experience = 100
+
+# December 25
+[[day]]
+hunting_points = 1000
+
+# December 26
+[[day]]
+onslaught = 1.5
+ruse = 1.5
+momentum = 6
+transcendence = 0.4
+amplification = 9
+
+# December 27
+[[day]]
+cosmetic_tokens = 5
+
+# December 28
+[[day]]
+ruse = 3.5
+
+# December 29
+[[day]]
+cosmetic_tokens = 5
+
+# December 30
+[[day]]
+loot = 50
+
+# December 31
+[[day]]
+prey_wildcards = 3
+
+# January 01
+[[day]]
+bounty_experience = 100
+
+# January 02
+[[day]]
+hunting_points = 1000
+
+# January 03
+[[day]]
+onslaught = 1.5
+ruse = 1.5
+momentum = 6
+transcendence = 0.4
+amplification = 9
+
+# January 04
+[[day]]
+bounty_points = 200
+
+# January 05
+[[day]]
+bestiary = 50
+
+# January 06
+[[day]]
+cosmetic_tokens = 5
+
+# January 07
+[[day]]
+loot = 50
+bounty_experience = 100
+weapon_experience = 100
+bestiary = 50
+onslaught = 1.5
+ruse = 1.5
+momentum = 6
+transcendence = 0.4
+amplification = 9

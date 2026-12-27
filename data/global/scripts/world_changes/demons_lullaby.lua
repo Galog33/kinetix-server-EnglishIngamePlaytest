@@ -1,10 +1,11 @@
--- Demon's Lullaby: from the server save of May 7 to the one of May 14. DemonsLullabyActive comes from the script of the event
--- (data/json/eventscheduler/scripts). From the fansites:
+-- Demon's Lullaby: from the server save of May 7 to the one of May 14. From the fansites:
 -- * the Demon Mother, in the Jakundaf Desert, gives one of her babies. Used once it tells what it wants, used on that thing within 15
 --   seconds it is happy and sleeps for 20 hours. After six wishes it is pleased and goes back to the mother
 -- * each character who brings one back gets a demon baby doll and the achievement Baby Sitter; after five years, Nanny from Hell
 -- * with 500 babies back the world has 50% more experience for the next seven days
 -- ASSUMED(15.40): the order of the wishes, how often a wish asks for more of the same and the words of the messages.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Demon's Lullaby")
 DemonsLullaby = DemonsLullaby or {}
 local Event = DemonsLullaby
 
@@ -213,7 +214,7 @@ end
 
 local startup = GlobalEvent("DemonsLullabyStartup")
 function startup.onStartup()
-	if DemonsLullabyActive then
+	if is_on then
 		quest:keepEdition(os.time())
 		WorldQuest.placeNpc("Demon Mother", config.mother)
 	else
@@ -225,7 +226,7 @@ startup:register()
 
 local clock = GlobalEvent("DemonsLullabyClock")
 function clock.onThink()
-	if DemonsLullabyActive then
+	if is_on then
 		quest:keepEdition(os.time())
 	end
 	return true
@@ -237,7 +238,7 @@ local login = CreatureEvent("DemonsLullabyLogin")
 function login.onLogin(player)
 	if quest.reward then
 		player:sendTextMessage(MESSAGE_LOGIN, "Your world has pleased the demon mother. You gain more experience!")
-	elseif not DemonsLullabyActive and quest:canClaim(os.time()) then
+	elseif not is_on and quest:canClaim(os.time()) then
 		player:sendTextMessage(MESSAGE_LOGIN, "The demon mother is disappointed with your world.")
 	end
 	return true
@@ -247,7 +248,7 @@ login:register()
 local infant = Action()
 function infant.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local id, now = item:getId(), os.time()
-	if not DemonsLullabyActive then
+	if not is_on then
 		say(player, "The baby does not react any more.")
 	elseif id == Event.SLEEP then
 		if now < quest:getMark(player, "sleep") then

@@ -1,0 +1,370 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Runes"
+icon = "Category_Runes.png"
+shortcut = "runes"
+
+[[product]]
+name = "Animate Dead Rune"
+item = 3203
+count = 250
+price = 75
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck} only buyable if fitting vocation and level of purchasing character
+{battlesign}
+{capacity}
+
+<i>After a long time of research, the magicians of Edron succeeded in storing some life energy in a rune. When this energy was unleashed onto a body it was found that an undead creature arose that could be mentally controlled by the user of the rune. This rune is useful to create allies in combat.</i>"""
+
+[[product]]
+name = "Avalanche Rune"
+item = 3161
+count = 250
+price = 12
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>The ice damage which arises from this rune is a useful weapon in every battle but it comes in particularly handy if you fight against a horde of creatures dominated by the element fire.</i>"""
+
+[[product]]
+name = "Chameleon Rune"
+item = 3178
+count = 250
+price = 42
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>The metamorphosis caused by this rune is only superficial, and while casters who are using the rune can take on the exterior form of nearly any inanimate object, they will always retain their original smell and mental abilities. So there is no real practical use for this rune, making this largely a fun rune.</i>"""
+
+[[product]]
+name = "Convince Creature Rune"
+item = 3177
+count = 250
+price = 16
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Using this rune together with some mana, you can convince certain creatures. The needed amount of mana is determined by the power of the creature one wishes to convince, so the amount of mana to convince a rat is lower than that which is needed for an orc.</i>"""
+
+[[product]]
+name = "Cure Poison Rune"
+item = 3153
+count = 250
+price = 13
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>In the old days, many adventurers fell prey to poisonous creatures that were roaming the caves and forests. After many years of research druids finally succeeded in altering the cure poison spell so it could be bound to a rune. By using this rune it is possible to stop the effect of any known poison.</i>"""
+
+[[product]]
+name = "Disintegrate Rune"
+item = 3197
+count = 250
+price = 5
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Nothing is worse than being cornered when fleeing from an enemy you just cannot beat, especially if the obstacles in your way are items you could easily remove if only you had the time! However, there is one reliable remedy: The Disintegrate rune will instantly destroy up to 500 movable items that are in your way, making room for a quick escape.</i>"""
+
+[[product]]
+name = "Energy Bomb Rune"
+item = 3149
+count = 250
+price = 40
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Using the Energy Bomb rune will create a field of deadly energy that deals damage to all who carelessly step into it. Its area of effect is covering a full 9 square metres! Creatures that are caught in the middle of an Energy Bomb are frequently confused by the unexpected effect, and some may even stay in the field of deadly sparks for a while.</i>"""
+
+[[product]]
+name = "Energy Field Rune"
+item = 3164
+count = 250
+price = 8
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This spell creates a limited barrier made up of crackling energy that will cause electrical damage to all those passing through. Since there are few creatures that are immune to the harmful effects of energy this spell is not to be underestimated.</i>"""
+
+[[product]]
+name = "Energy Wall Rune"
+item = 3166
+count = 250
+price = 17
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Casting this spell generates a solid wall made up of magical energy. Walls made this way surpass any other magically created obstacle in width, so it is always a good idea to have an Energy Wall rune or two in one's pocket when travelling through the wilderness.</i>"""
+
+[[product]]
+name = "Explosion Rune"
+item = 3200
+count = 250
+price = 6
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This rune must be aimed at areas rather than at specific creatures, so it is possible for explosions to be unleashed even if no targets are close at all. These explosions cause a considerable physical damage within a substantial blast radius.</i>"""
+
+[[product]]
+name = "Fireball Rune"
+item = 3189
+count = 250
+price = 6
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>When this rune is used a massive fiery ball is released which hits the aimed foe with immense power. It is especially effective against opponents of the element earth.</i>"""
+
+[[product]]
+name = "Fire Bomb Rune"
+item = 3192
+count = 250
+price = 29
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This rune is a deadly weapon in the hands of the skilled user. On releasing it an area of 9 square metres is covered by searing flames that will scorch all those that are unfortunate enough to be caught in them. Worse, many monsters are confused by the unexpected blaze, and with a bit of luck a caster will even manage to trap his opponents by using the spell.</i>"""
+
+[[product]]
+name = "Fire Field Rune"
+item = 3188
+count = 250
+price = 6
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>When this rune is used a field of one square metre is covered by searing fire that will last for some minutes, gradually diminishing as the blaze wears down. As with all field spells, Fire Field is quite useful to block narrow passageways or to create large, connected barriers.</i>"""
+
+[[product]]
+name = "Fire Wall Rune"
+item = 3190
+count = 250
+price = 12
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This rune offers reliable protection against all creatures that are afraid of fire. The exceptionally long duration of the spell as well as the possibility to form massive barriers or even protective circles out of fire walls make this a versatile, practical spell.</i>"""
+
+[[product]]
+name = "Great Fireball Rune"
+item = 3191
+count = 250
+price = 12
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>A shot of this rune affects a huge area - up to 37 square metres! It stands to reason that the Great Fireball is a favourite of most Tibians, as it is well suited both to hit whole crowds of monsters and individual targets that are difficult to hit because they are fast or hard to spot.</i>"""
+
+[[product]]
+name = "Icicle Rune"
+item = 3158
+count = 250
+price = 6
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Particularly creatures determined by the element fire are vulnerable against this ice-cold rune. Being hit by the magic stored in this rune, an ice arrow seems to pierce the heart of the struck victim. The damage done by this rune is quite impressive which makes this a quite popular rune among Tibian mages.</i>"""
+
+[[product]]
+name = "Intense Healing Rune"
+item = 3152
+count = 250
+price = 19
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This rune is commonly used by young adventurers who are not skilled enough to use the rune's stronger version. Also, since the rune's effectiveness is determined by the user's magic skill, it is still popular among experienced spell casters who use it to get effective healing magic at a cheap price.</i>"""
+
+[[product]]
+name = "Magic Wall Rune"
+item = 3180
+count = 250
+price = 23
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This spell causes all particles that are contained in the surrounding air to quickly gather and contract until a solid wall is formed that covers one full square metre. The wall that is formed that way is impenetrable to any missiles or to light and no creature or character can walk through it. However, the wall will only last for a couple of seconds.</i>"""
+
+[[product]]
+name = "Poison Bomb Rune"
+item = 3173
+count = 250
+price = 17
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>This rune causes an area of 9 square metres to be contaminated with toxic gas that will poison anybody who is caught within it. Conceivable applications include the blocking of areas or the combat against fast-moving or invisible targets. Keep in mind, however, that there are a number of creatures that are immune to poison.</i>"""
+
+[[product]]
+name = "Poison Wall Rune"
+item = 3176
+count = 250
+price = 10
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>When this rune is used a wall of concentrated toxic fumes is created which inflicts a moderate poison on all those who are foolish enough to enter it. The effect is usually impressive enough to discourage monsters from doing so, although few of the stronger ones will hesitate if there is nothing but a poison wall between them and their dinner.</i>"""
+
+[[product]]
+name = "Soulfire Rune"
+item = 3195
+count = 250
+price = 9
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Soulfire is an immensely evil spell as it directly targets a creature's very life essence. When the rune is used on a victim, its soul is temporarily moved out of its body, casting it down into the blazing fires of hell itself! Note that the experience and the mental strength of the caster influence the damage that is caused.</i>"""
+
+[[product]]
+name = "Stone Shower Rune"
+item = 3175
+count = 250
+price = 7
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Particularly creatures with an affection to energy will suffer greatly from this rune filled with powerful earth damage. As the name already says, a shower of stones drums on the opponents of the rune user in an area up to 37 squares.</i>"""
+
+[[product]]
+name = "Sudden Death Rune"
+item = 3155
+count = 250
+price = 28
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Nearly no other spell can compare to Sudden Death when it comes to sheer damage. For this reason it is immensely popular despite the fact that only a single target is affected. However, since the damage caused by the rune is of deadly nature, it is less useful against most undead creatures.</i>"""
+
+[[product]]
+name = "Thunderstorm Rune"
+item = 3202
+count = 250
+price = 9
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>Flashes filled with dangerous energy hit the rune user's opponent when this rune is being used. It is especially effective against ice dominated creatures. Covering up an area up to 37 squares, this rune is particularly useful when you meet a whole mob of opponents.</i>"""
+
+[[product]]
+name = "Ultimate Healing Rune"
+item = 3160
+count = 250
+price = 35
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>The coveted Ultimate Healing rune is an all-time favourite among all vocations. No other healing enchantments that are bound into runes can compare to its salutary effect.</i>"""
+
+[[product]]
+name = "Wild Growth Rune"
+item = 3156
+count = 250
+price = 32
+description = """
+{character}
+{storeinbox}
+{vocationlevelcheck}
+{battlesign}
+{capacity}
+
+<i>By unleashing this spell, all seeds that are lying dormant in the surrounding quickly sprout and grow into full-sized plants, thus forming an impenetrable thicket. Unfortunately, plant life created this way is short-lived and will collapse within minutes, so the magically created obstacle will not last long.</i>"""

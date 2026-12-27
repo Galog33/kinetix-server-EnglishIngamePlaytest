@@ -1,7 +1,9 @@
--- Christmas. ChristmasActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- Christmas.
 -- From the wikis: Santa Claus and a Messenger of Santa stay in every main city from December 12 to 31, and from the server save of
 -- December 20 to the one of December 28 the Grynch Clan Goblins invade every city every day, in three spawns.
 -- ASSUMED(15.40): the hours of the invasions, the number of goblins in each spawn and how long they stay.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Christmas")
 Christmas = Christmas or {}
 local Event = Christmas
 
@@ -168,12 +170,12 @@ function Event.check(now)
 	for _, invasion in ipairs(Event.plan(now)) do
 		local city, late = invasion.city, now - invasion.time
 		-- the Cyclopedia map tells about the raids of the next hour
-		CyclopediaMap.eventRaids[raidName(city)] = {
+		Game.showRaid(raidName(city), {
 			position = city.center,
 			monsters = { config.invasion.monster },
 			running = city.goblins ~= nil,
 			startsAt = late < 0 and invasion.time or nil,
-		}
+		})
 		if late >= 0 and late < 5 * 60 and city.lastInvasion ~= invasion.time then
 			city.lastInvasion = invasion.time
 			Event.invade(city)
@@ -183,7 +185,7 @@ end
 
 local startup = GlobalEvent("ChristmasStartup")
 function startup.onStartup()
-	if ChristmasActive then
+	if is_on then
 		Event.placeSanta()
 	end
 	return true
@@ -192,7 +194,7 @@ startup:register()
 
 local invasions = GlobalEvent("ChristmasInvasions")
 function invasions.onThink()
-	if ChristmasActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

@@ -19,6 +19,11 @@ pub fn effect(writer: &mut Writer, position: Position, effect: u16) {
     writer.u8(3).u16(effect).u8(OWN).u8(END);
 }
 
+/// One that has no end of its own goes away.
+pub fn effect_ended(writer: &mut Writer, position: Position, effect: u16) {
+    writer.u8(0x84).position(position).u16(effect);
+}
+
 /// Something that flies from one tile to another. Nothing is shown if they
 /// are too far apart for the message.
 pub fn missile(writer: &mut Writer, from: Position, to: Position, missile: u16) {

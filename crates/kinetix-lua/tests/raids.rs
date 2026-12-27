@@ -18,7 +18,7 @@ use kinetix_data::{
     map::BaseMap,
     raids::{self, Happening, Raid},
 };
-use kinetix_game::{GameEvent, World};
+use kinetix_game::{GameEvent, MapNews, World};
 use kinetix_lua::Folders;
 
 const TEMPLE: Position = Position::new(32_369, 32_241, 7);
@@ -46,14 +46,15 @@ fn start() -> Game {
     world.number_items_from(1_000);
     world.choose_luck(5);
     world.load_raids(raids_of_each_file());
+    world.atlas = common::atlas();
     let game = Game::new(world, TEMPLE);
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     game.engine.load(&folders).unwrap();
     game.engine.startup(game.now);
+    game.world.borrow_mut().open_atlas();
     game
 }
 
@@ -122,37 +123,43 @@ fn rats_do_not_come_to_the_temple_nor_to_houses() {
     assert_eq!(warnings, ["Rat Plague in Thais!"; 2]);
 }
 
+/// Raids that appear on the map in the next seconds.
+fn marks(game: &mut Game) -> usize {
+    game.events();
+    game.live(11_000);
+    let events = game.events().into_iter();
+    let shown = events.filter(|event| {
+        matches!(
+            event,
+            GameEvent::MapNews {
+                news: MapNews::Raid { is_on: true, .. },
+                ..
+            }
+        )
+    });
+    shown.count()
+}
+
 #[test]
 #[ignore = "needs the content and the map"]
 fn the_map_tells_only_about_raids_with_a_warning() {
     let mut game = start();
-    game.old(
-        r#"
-        local raids = CyclopediaMap.getRaids()
-        assert(raids["Rats in Thais"].announced and not raids["Tyrn"].announced)
-        assert(raids["Rats in Thais"].area and raids["Rats in Thais"].subarea)
-        marks = {}
-        CyclopediaMap.sendActiveRaid = function(_, position)
-            marks[#marks + 1] = position
-        end
-        Game.startRaid("Tyrn")
-        CyclopediaMap.updateRaids()
-        assert(#marks == 0)
-        Game.startRaid("Rats in Thais")
-        CyclopediaMap.updateRaids()
-        assert(#marks == 1)
-        "#,
-    );
-    // By now it is known when each one comes, but for those only called.
-    game.live(61_000);
-    game.old(
-        r#"
-        local called = { Chayenne = true, Morshabaal = true }
-        for _, raid in ipairs(Game.getRaids()) do
-            assert((raid.startsIn == nil) == (called[raid.name] == true), raid.name)
-        end
-        "#,
-    );
+    game.engine
+        .run_old("test", r#"Game.startRaid("Tyrn")"#)
+        .unwrap();
+    assert_eq!(marks(&mut game), 0);
+    game.engine
+        .run_old("test", r#"Game.startRaid("Rats in Thais")"#)
+        .unwrap();
+    assert_eq!(marks(&mut game), 1);
+    // One of a script, as those of festivals.
+    game.engine
+        .run_old(
+            "test",
+            r#"Game.showRaid("Clowns", { position = Position(32369, 32241, 7), running = true })"#,
+        )
+        .unwrap();
+    assert_eq!(marks(&mut game), 1);
 }
 
 #[test]

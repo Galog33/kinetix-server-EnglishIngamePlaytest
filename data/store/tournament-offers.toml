@@ -1,0 +1,241 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Exclusive Offers"
+icon = "Category_ExclusiveOffers.png"
+description = """
+{house}
+{box}
+{storeinbox}
+{backtoinbox}"""
+
+[[product]]
+name = "Baby Brain Squid"
+kit = 32909
+price = 800
+
+[[product]]
+name = "Baby Vulcongra"
+kit = 32908
+price = 800
+
+[[product]]
+name = "Carved Table"
+kit = 32972
+price = 100
+
+[[product]]
+name = "Carved Table Centre"
+kit = 32974
+price = 100
+
+[[product]]
+name = "Carved Table Corner"
+kit = 32969
+price = 100
+
+[[product]]
+name = "Cerberus Champion"
+mount = 146
+price = 1250
+description = """
+{info} usable by all characters of the account
+{speedboost}
+
+<i>A fierce and grim guardian of the underworld has risen to fight side by side with the bravest warriors in order to send evil creatures into the realm of the dead. The three headed Cerberus Champion is constantly baying for blood and using its sharp fangs it easily rips apart even the strongest armour and shield."""
+
+[[product]]
+name = "Cerberus Champion Puppy"
+kit = 31464
+price = 800
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Cozy Couch"
+kit = 32948
+price = 100
+
+[[product]]
+name = "Cozy Couch Left End"
+kit = 32952
+price = 100
+
+[[product]]
+name = "Cozy Couch Right End"
+kit = 32956
+price = 100
+
+[[product]]
+name = "Cozy Couch Corner"
+kit = 32964
+price = 100
+
+[[product]]
+name = "Demon Doll"
+kit = 32918
+price = 400
+
+[[product]]
+name = "Full Dragon Slayer Outfit"
+outfit = { male = 1288, female = 1289, addons = 3 }
+price = 5000
+description = """
+{info} usable by all characters of the account
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The souls of countless slain dragons have been fused over the years with this armour, wrought from the impervious scales of the ancestors of those very same beings, wicked and wise, winged and wild. The Dragon Slayer Outfit has seen an unfathomable amount of bloodshed, but it pales in comparison to the untold lives lost in the strife over the armour itself. Only the mightiest warriors can even begin to dream of ever owning this exceedingly rare token of power.</i>"""
+
+[[product]]
+name = "Gilded Blessed Shield"
+kit = 37165
+price = 1500
+new = true
+featured = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Gilded Crown"
+kit = 34332
+price = 1500
+new = true
+featured = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Gilded Horned Helmet"
+kit = 38640
+price = 1500
+new = true
+featured = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Gilded Magic Longsword"
+kit = 36995
+price = 1500
+new = true
+featured = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Gilded Warlord Sword"
+kit = 39767
+price = 1500
+new = true
+featured = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Guzzlemaw Grub"
+kit = 32907
+price = 800
+
+[[product]]
+name = "Jousting Eagle"
+mount = 145
+price = 1250
+description = """
+{info} usable by all characters of the account
+{speedboost}
+
+<i>High above the clouds far away from dry land, the training of giant eagles takes place. Only the cream of the crop is able to survive in such harsh environment long enough to call themselves Jousting Eagles while the weaklings find themselves at the bottom of the sea. The tough ones become noble and graceful mounts that are well known for their agility and endurance.</i>"""
+
+[[product]]
+name = "Jousting Eagle Baby"
+kit = 31462
+price = 800
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Full Lion of War Outfit"
+outfit = { male = 1206, female = 1207, addons = 3 }
+price = 1750
+description = """
+{info} usable by all characters of the account
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The Lion of War has fought on countless battlefields and never lost once. Enemies tremble with fear when he batters his sword against his almighty shield. Realising that a Lion of War knows no mercy, his opponents often surrender before the battle even begins.</i>"""
+
+[[product]]
+name = "Ogre Rowdy Doll"
+kit = 32944
+price = 400
+
+[[product]]
+name = "Retching Horror Doll"
+kit = 32945
+price = 400
+
+[[product]]
+name = "Sublime Tournament Accolade"
+kit = 31472
+price = 500
+
+[[product]]
+name = "Sublime Tournament Carpet"
+kit = 31467
+price = 70
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use an unwrapped carpet to roll it out or up
+{backtoinbox}"""
+
+[[product]]
+name = "Tournament Accolade"
+kit = 31470
+price = 500
+
+[[product]]
+name = "Tournament Carpet"
+kit = 31466
+price = 70
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use an unwrapped carpet to roll it out or up
+{backtoinbox}"""
+
+[[product]]
+name = "Vexclaw Doll"
+kit = 32943
+price = 400

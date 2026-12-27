@@ -33,10 +33,6 @@ pub const SCROLLS: [(u16, &str, u8); 5] = [
     (43_949, "extended", 13),
     (43_950, "advanced", 20),
 ];
-/// Where the shops of the task board keep how many points were bought with
-/// hunting task points and with those of elite bounties.
-const TASK_SHOP: &str = "task-board.wheel.multiplier";
-const ELITE_SHOP: &str = "task-board.elite-wheel.multiplier";
 /// Points for monks who saw all the shrines.
 const SHRINE_POINTS: u16 = 10;
 
@@ -249,7 +245,7 @@ impl World {
         let read = read.filter(|(place, _)| player.wheel.scrolls >> place & 1 == 1);
         let mut extra: u16 = read.map(|(_, (_, _, points))| u16::from(points)).sum();
         extra = extra.saturating_add(self.bought_points(id));
-        extra = extra.saturating_add(self.shop_points(player, ELITE_SHOP));
+        extra = extra.saturating_add(player.tasks.elite_wheel);
         if self.saw_shrines(id) {
             extra = extra.saturating_add(SHRINE_POINTS);
         }
@@ -260,17 +256,7 @@ impl World {
     #[must_use]
     pub fn bought_points(&self, id: CreatureId) -> u16 {
         let player = self.creature(id).and_then(Creature::player);
-        player.map_or(0, |player| self.shop_points(player, TASK_SHOP))
-    }
-
-    fn shop_points(&self, player: &crate::Player, shop: &str) -> u16 {
-        const MOST: i64 = 50;
-        // What is kept is the number of the next one to buy.
-        let bought = match player.data.get(shop) {
-            Some(Data::Whole(next)) => next.saturating_sub(1).clamp(0, MOST),
-            _ => 0,
-        };
-        u16::try_from(bought).unwrap_or(0)
+        player.map_or(0, |player| player.tasks.wheel)
     }
 
     /// Tells which value scripts keep about the shrines of monks, and from

@@ -1,0 +1,1401 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Mounts"
+icon = "Category_Mounts.png"
+takes_tokens = true
+shortcut = "mounts"
+description = """
+{character}
+{speedboost}
+
+<i>Badgers have been a staple of the Tibian fauna for a long time, and finally some daring souls have braved the challenge to tame some exceptional specimens - and succeeded! While the common badger you can encounter during your travels might seem like a rather unassuming creature, the Battle Badger, the Ether Badger, and the Zaoan Badger are fierce and mighty beasts, which are at your beck and call.</i>"""
+
+[[product]]
+name = "Armoured War Horse"
+mount = 23
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>The Armoured War Horse is a dangerous black beauty! When you see its threatening, blood-red eyes coming towards you, you'll know trouble is on its way. Protected by its heavy armour plates, the warhorse is the perfect partner for dangerous hunting sessions and excessive enemy slaughtering.</i>"""
+
+[[product]]
+name = "Artic Unicorn"
+mount = 114
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>The Arctic Unicorn lives in a deep rivalry with its cousin the Blazing Unicorn. Even though they were born in completely different areas, they somehow share the same bloodline. The eternal battle between fire and ice continues. Who will win? Tangerine vs.crystal blue! The choice is yours!</i>"""
+
+[[product]]
+name = "Batcat"
+mount = 77
+price = 870
+closed = "This product is currently not available."
+description = """
+{character}
+{speedboost}
+
+<i>Rumour has it that many years ago elder witches had gathered to hold a magical feast high up in the mountains. They had crossbred Batcat to easily conquer rocky canyons and deep valleys. Nobody knows what happened on their way up but only the mount has been seen ever since.</i>"""
+
+[[product]]
+name = "Battle Badger"
+mount = 153
+price = 690
+
+[[product]]
+name = "Black Stag"
+mount = 73
+price = 660
+description = """
+{character}
+{speedboost}
+
+<i>Treat your character to a new travelling companion with a gentle nature and an impressive antler: The noble Black Stag will carry you through the deepest snow.</i>"""
+
+[[product]]
+name = "Blackpelt"
+mount = 58
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The Blackpelt is out searching for the best bamboo in Tibia. Its heavy armour allows it to visit even the most dangerous places. Treat it nicely with its favourite food from time to time and it will become a loyal partner.</i>"""
+
+[[product]]
+name = "Blazing Unicorn"
+mount = 113
+price = 870
+sale = { price = 609, monthly_until = 31 }
+featured = true
+description = """
+{character}
+{speedboost}
+
+<i>The Blazing Unicorn lives in a deep rivalry with its cousin the Arctic Unicorn. Even though they were born in completely different areas, they somehow share the same bloodline. The eternal battle between fire and ice continues. Who will win? Crystal blue vs. tangerine! The choice is yours!</i>"""
+
+[[product]]
+name = "Bloodcurl"
+mount = 92
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>You are fascinated by insectoid creatures and can picture yourself riding one during combat or just for travelling? The Bloodcurl will carry you through the Tibian wilderness with ease.</i>"""
+
+[[product]]
+name = "Bogwurm"
+mount = 189
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>The Bogwurm, Gloomwurm, and Rustwurm belong to a little known subset of the dragon family, and usually live out their lives in habitats far away from human interaction. Them being cunning hunters, and their keen sense of perception make these wurms great companions for whomever can locate and tame them.</i>"""
+
+[[product]]
+name = "Boreal Owl"
+mount = 129
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Owls have always been a symbol of mystery, magic and wisdom in Tibian myths and fairy tales. Having one of these enigmatic creatures of the night as a trustworthy companion provides you with a silent guide whose ever-watchful eyes will cut through the shadows, help you navigate the darkness and unravel great secrets.</i>"""
+
+[[product]]
+name = "Brass Speckled Koi"
+mount = 208
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The vibrant colours and elegance of a Tangerine Flecked Koi, a Brass Speckled Koi, and an Ink Spotted Koi make them a fascinating sight to behold, and their boisterous nature and speed will make you the first to arrive wherever there are riches to gain. Wield your weapon as gracefully and effortlessly as your swimming companion glides through the water, and the two of you will make the perfect and most deadly pair.</i>"""
+
+[[product]]
+name = "Bunny Dray"
+mount = 139
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Your lower back worsens with every trip you spend on the back of your mount and you are looking for a more comfortable alternative to travel through the lands? Say no more! The Bunny Dray comes with two top-performing hares that never get tired thanks to the brand new and highly innovative propulsion technology. Just keep some back-up carrots in your pocket and you will be fine!</i>"""
+
+[[product]]
+name = "Caped Snowman"
+mount = 137
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>When the nights are getting longer and freezing wind brings driving snow into the land, snowmen rise and shine on every corner. Lately, a peaceful, arcane creature has found shelter in one of them and used its magical power to call the Caped Snowman into being. Wrap yourself up well and warmly and jump on the back of your new frosty companion.</i>"""
+
+[[product]]
+name = "Cave Tarantula"
+mount = 117
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>It is said that the Cave Tarantula was born long before Banor walked the earth of Tibia. While its parents died in the war against the cruel hordes sent by Brog and Zathroth, their child survived by hiding in skulls of burned enemies. It never left its hiding spot and as it grew older, the skulls merged into its body. Now, it is fully-grown and thirsts for revenge.</i>"""
+
+[[product]]
+name = "Cinderhoof"
+mount = 90
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are more of an imp than an angel, you may prefer riding out on a Cinderhoof to scare fellow Tibians on their festive strolls. Its devilish mask, claw-like hands and sharp hooves makes it the perfect companion for any daring adventurer who likes to stand out.</i>"""
+
+[[product]]
+name = "Cinnamon Ibex"
+mount = 200
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>No mountain is too high, no wall too steep to climb for the agile Poppy, Mint and Cinnamon Ibex. They keep their balance on the thinnest of ledges, so you will never stumble, slip or go flying off the edges. Moreover, these sturdy fellows certainly know how to make an entrance as they dive down from the highest peaks and attack opponents with their impressive horns. And if you dare to call them a wild goat, they might kick you with their legs.</i>"""
+
+[[product]]
+name = "Cony Cart"
+mount = 140
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Your lower back worsens with every trip you spend on the back of your mount and you are looking for a more comfortable alternative to travel through the lands? Say no more! The Cony Cart comes with two top-performing hares that never get tired thanks to the brand new and highly innovative propulsion technology. Just keep some back-up carrots in your pocket and you will be fine!</i>"""
+
+[[product]]
+name = "Copper Fly"
+mount = 61
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are more interested in the achievements of science, you may enjoy a ride on the Copper Fly, one of the new insect-like flying machines. Even if you do not move around, the wings of these unusual vehicles are always in motion.</i>"""
+
+[[product]]
+name = "Coral Rhea"
+mount = 169
+price = 500
+description = """
+{character}
+{speedboost}
+
+<i>These birds have a strong maternal instinct since their fledglings are completely dependent on their parents for protection. Do not expect them to abandon their brood only because they are carrying you around. In fact, if you were to separate them from their chick, the Savanna Ostrich, Coral Rhea and Eventide Nandu would turn into vicious beings, so don't even try it!</i>"""
+
+[[product]]
+name = "Coralripper"
+mount = 79
+price = 570
+description = """
+{character}
+{speedboost}
+
+<i>If the Coralripper moves its fins, it generates enough air pressure that it can even float over land. Its numerous eyes allow it to quickly detect dangers even in confusing situations and eliminate them with one powerful bite. If you watch your fingers, you are going to be good friends.</i>"""
+
+[[product]]
+name = "Cranium Spider"
+mount = 116
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>It is said that the Cranium Spider was born long before Banor walked the earth of Tibia. While its parents died in the war against the cruel hordes sent by Brog and Zathroth, their child survived by hiding in skulls of burned enemies. It never left its hiding spot and as it grew older, the skulls merged into its body. Now, it is fully-grown and thirsts for revenge.</i>"""
+
+[[product]]
+name = "Crimson Ray"
+mount = 33
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Have you ever dreamed of gliding through the air on the back of a winged creature? With its deep red wings, the majestic Crimson Ray is a worthy mount for courageous heroes. Feel like a king on its back as you ride into your next adventure.</i>"""
+
+[[product]]
+name = "Cunning Hyaena"
+mount = 172
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Cunning Hyaena, Scruffy Hyaena and Voracious Hyaena are highly social animals and loyal companions to whomever is able to befriend them. Coming from sun-soaked places, they prefer a warm climate, but are able to cope in other environments as well.</i>"""
+
+[[product]]
+name = "Dandelion"
+mount = 187
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the depths of the forest, where flora and fauna intertwine in mysterious ways, the Floral Beast is a colourful creature that is sure to turn some heads. The Hyacinth, Peony, and Dandelion mount are loyal companions that will safely carry you through their natural habitat of the woods, or lands unknown to them.</i>"""
+
+[[product]]
+name = "Darkfire Devourer"
+mount = 216
+price = 1300
+description = """
+{character}
+{speedboost}
+
+<i>A wild, ancient creature, which had been hiding in the depths of the shadows for a very long time, has been spotted in Tibia again! The almighty Shadow Draptor has returned and only the bravest Tibians can control such a beast!</i>"""
+
+[[product]]
+name = "Dawn Strayer"
+mount = 166
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A magical fire burns inside these wolves. Bred as the faithful guardians for an eccentric wizard's tower, these creatures make for loyal companions during your travels. While not originally intended for riding, their sturdy frame makes the Dawn Strayer, Dusk Pryer and Snow Strider suitable mounts.</i>"""
+
+[[product]]
+name = "Death Crawler"
+mount = 46
+price = 600
+description = """
+{character}
+{speedboost}
+
+<i>The Death Crawler is a scorpion that has surpassed the natural boundaries of its own kind. Way bigger, stronger and faster than ordinary scorpions, it makes a perfect companion for fearless heroes and explorers. Just be careful of his poisonous sting when you mount it.</i>"""
+
+[[product]]
+name = "Desert King"
+mount = 41
+price = 450
+description = """
+{character}
+{speedboost}
+
+<i>Its roaring is piercing marrow and bone and can be heard over ten miles away. The Desert King is the undisputed ruler of its territory and no one messes with this animal. Show no fear and prove yourself worthy of its trust and you will get yourself a valuable companion for your adventures.</i>"""
+
+[[product]]
+name = "Doombringer"
+mount = 53
+price = 780
+limited = true
+description = """
+{character}
+{speedboost}
+
+<i>Once captured and held captive by a mad hunter, the Doombringer is the result of sick experiments. Fed only with demon dust and concentrated demonic blood it had to endure a dreadful transformation. The demonic blood that is now running through its veins, however, provides it with incredible strength and endurance.</i>"""
+
+[[product]]
+name = "Dreadhare"
+mount = 104
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Do you like fluffy bunnies but think they are too small? Do you admire the majesty of stags and their antlers but are afraid of their untameable wilderness? Do not worry, the mystic creature Dreadhare consolidates the best qualities of both animals. Hop on its backs and enjoy the ride.</i>"""
+
+[[product]]
+name = "Dusk Pryer"
+mount = 165
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A magical fire burns inside these wolves. Bred as the faithful guardians for an eccentric wizard's tower, these creatures make for loyal companions during your travels. While not originally intended for riding, their sturdy frame makes the Dawn Strayer, Dusk Pryer and Snow Strider suitable mounts.</i>"""
+
+[[product]]
+name = "Ebony Tiger"
+mount = 123
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>It is said that in ancient times, the sabre-tooth tiger was already used as a mount by elder warriors of Svargrond. As seafaring began to expand, this noble big cat was also transported to other regions in Tibia. Influenced by the new environment and climatic changes, the fur of the Ebony Tiger has developed its extraordinary colouring over several generations.</i>"""
+
+[[product]]
+name = "Ember Saurian"
+mount = 111
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Thousands of years ago, its ancestors ruled the world. Only recently, it found its way into Tibia. The Ember Saurian has been spotted in a sea of flames and fire deep down in the depths of Kazordoon.</i>"""
+
+[[product]]
+name = "Emerald Raven"
+mount = 191
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The origins of the Emerald Raven, Mystic Raven, and Radiant Raven are shrouded in darkness, as no written record nor tale told by even the most knowing storytellers mentions but a trace of them. Superstition surrounds them, as some see these gigantic birds as an echo of a long forgotten past, while others believe them to herald hitherto unknown events. What is clear is that they are highly intelligent beings which make great companions if they deem somebody worthy.</i>"""
+
+[[product]]
+name = "Emerald Sphinx"
+mount = 108
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Ride an Emerald Sphinx on your way through ancient chambers and tombs and have a loyal friend by your side while fighting countless mummies and other creatures.</i>"""
+
+[[product]]
+name = "Emerald Waccoon"
+mount = 70
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Waccoons are cuddly creatures that love nothing more than to be petted and snuggled! Share a hug, ruffle the fur of the Emerald Waccoon and scratch it behind its ears to make it happy.</i>"""
+
+[[product]]
+name = "Emperor Deer"
+mount = 74
+price = 660
+description = """
+{character}
+{speedboost}
+
+<i>Treat your character to a new travelling companion with a gentle nature and an impressive antler: The noble Emperor Deer will carry you through the deepest snow.</i>"""
+
+[[product]]
+name = "Ether Badger"
+mount = 154
+price = 690
+
+[[product]]
+name = "Eventide Nandu"
+mount = 170
+price = 500
+description = """
+{character}
+{speedboost}
+
+<i>These birds have a strong maternal instinct since their fledglings are completely dependent on their parents for protection. Do not expect them to abandon their brood only because they are carrying you around. In fact, if you were to separate them from their chick, the Savanna Ostrich, Coral Rhea and Eventide Nandu would turn into vicious beings, so don't even try it!</i>"""
+
+[[product]]
+name = "Feral Tiger"
+mount = 124
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>It is said that in ancient times, the sabre-tooth tiger was already used as a mount by elder warriors of Svargrond. As seafaring began to expand, this noble big cat was also transported to other regions in Tibia. Influenced by the new environment and climatic changes, the fur of the Feral Tiger has developed its extraordinary colouring over several generations.</i>"""
+
+[[product]]
+name = "Festive Mammoth"
+mount = 178
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Festive Mammoth, Holiday Mammoth and Merry Mammoth are gentle giants with a massive appearance and impressive tusks, whose mission it is to deliver gifts all across Tibia. They are good-natured beings, spreading joy wherever they go, but you best not cross them - a mammoth never forgets.</i>"""
+
+[[product]]
+name = "Festive Snowman"
+mount = 135
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>When the nights are getting longer and freezing wind brings driving snow into the land, snowmen rise and shine on every corner. Lately, a peaceful, arcane creature has found shelter in one of them and used its magical power to call the Festive Snowman into being. Wrap yourself up well and warmly and jump on the back of your new frosty companion.</i>"""
+
+[[product]]
+name = "Flamesteed"
+mount = 47
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>Once a majestic and proud warhorse, the Flamesteed has fallen in a horrible battle many years ago. Driven by agony and pain, its spirit once again took possession of its rotten corpse to avenge its death. Stronger than ever, it seeks a master to join the battlefield, aiming for nothing but death and destruction.</i>"""
+
+[[product]]
+name = "Flitterkatzen"
+mount = 75
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Rumour has it that many years ago elder witches had gathered to hold a magical feast high up in the mountains. They had crossbred Flitterkatzen to easily conquer rocky canyons and deep valleys. Nobody knows what happened on their way up but only the mount has been seen ever since.</i>"""
+
+[[product]]
+name = "Floating Augur"
+mount = 161
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>These creatures are Floating Savants whose mind has been warped and bent to focus their extraordinary mental capabilities on one single goal: to do their master's bidding. Instead of being filled with an endless pursuit of knowledge, their live is now one of continuous thralldom and serfhood. The Floating Sage, the Floating Scholar and the Floating Augur are at your disposal.</i>"""
+
+[[product]]
+name = "Floating Kashmir"
+mount = 67
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>The Floating Kashmir is the perfect mount for those who are too busy to take care of an animal mount or simply like to travel on a beautiful, magic hand-woven carpet.</i>"""
+
+[[product]]
+name = "Floating Sage"
+mount = 159
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>These creatures are Floating Savants whose mind has been warped and bent to focus their extraordinary mental capabilities on one single goal: to do their master's bidding. Instead of being filled with an endless pursuit of knowledge, their live is now one of continuous thralldom and serfhood. The Floating Sage, the Floating Scholar and the Floating Augur are at your disposal.</i>"""
+
+[[product]]
+name = "Floating Scholar"
+mount = 160
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>These creatures are Floating Savants whose mind has been warped and bent to focus their extraordinary mental capabilities on one single goal: to do their master's bidding. Instead of being filled with an endless pursuit of knowledge, their live is now one of continuous thralldom and serfhood. The Floating Sage, the Floating Scholar and the Floating Augur are at your disposal.</i>"""
+
+[[product]]
+name = "Flying Divan"
+mount = 65
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>The Flying Divan is the perfect mount for those who are too busy to take care of an animal mount or simply like to travel on a beautiful, magic hand-woven carpet.</i>"""
+
+[[product]]
+name = "Frostbringer"
+mount = 210
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Tenacity, strength and loyalty are the hallmarks of a Frostbringer, a Winterstride or an Icebreacher. Those travelling through barren lands, pursuing goals in forbidding environments, or simply wanting a comrade for a lifetime should fall back on this stalwart companion.</i>"""
+
+[[product]]
+name = "Frostflare"
+mount = 89
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are more of an imp than an angel, you may prefer riding out on a Frostflare to scare fellow Tibians on their festive strolls. Its devilish mask, claw-like hands and sharp hooves makes it the perfect companion for any daring adventurer who likes to stand out.</i>"""
+
+[[product]]
+name = "Glacier Vagabond"
+mount = 64
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>With its thick, shaggy hair, the Glacier Vagabond will keep you warm even in the chilly climate of the Ice Islands. Due to its calm and peaceful nature, it is not letting itself getting worked up easily.</i>"""
+
+[[product]]
+name = "Gloom Widow"
+mount = 118
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>It is said that the Gloom Widow was born long before Banor walked the earth of Tibia. While its parents died in the war against the cruel hordes sent by Brog and Zathroth, their child survived by hiding in skulls of burned enemies. It never left its hiding spot and as it grew older, the skulls merged into its body. Now, it is fully-grown and thirsts for revenge.</i>"""
+
+[[product]]
+name = "Gloomwurm"
+mount = 190
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>The Bogwurm, Gloomwurm, and Rustwurm belong to a little known subset of the dragon family, and usually live out their lives in habitats far away from human interaction. Them being cunning hunters, and their keen sense of perception make these wurms great companions for whomever can locate and tame them.</i>"""
+
+[[product]]
+name = "Gold Sphinx"
+mount = 107
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Ride a Gold Sphinx on your way through ancient chambers and tombs and have a loyal friend by your side while fighting countless mummies and other creatures.</i>"""
+
+[[product]]
+name = "Golden Dragonfly"
+mount = 59
+price = 600
+description = """
+{character}
+{speedboost}
+
+<i>If you are more interested in the achievements of science, you may enjoy a ride on the Golden Dragonfly, one of the new insect-like flying machines. Even if you do not move around, the wings of these unusual vehicles are always in motion.</i>"""
+
+[[product]]
+name = "Gorongra"
+mount = 81
+price = 720
+description = """
+{character}
+{speedboost}
+
+<i>Get yourself a mighty travelling companion with broad shoulders and a gentle heart. Gorongra is a physically imposing creature that is much more peaceful than its relatives, Tiquanda's wild kongras, and will carry you safely wherever you ask it to go.</i>"""
+
+[[product]]
+name = "Hailstorm Fury"
+mount = 55
+price = 780
+description = """
+{character}
+{speedboost}
+
+<i>Once captured and held captive by a mad hunter, the Hailstorm Fury is the result of sick experiments. Fed only with demon dust and concentrated demonic blood it had to endure a dreadful transformation. The demonic blood that is now running through its veins, however, provides it with incredible strength and endurance.</i>"""
+
+[[product]]
+name = "Highland Yak"
+mount = 63
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>With its thick, shaggy hair, the Highland Yak will keep you warm even in the chilly climate of the Ice Islands. Due to its calm and peaceful nature, it is not letting itself getting worked up easily.</i>"""
+
+[[product]]
+name = "Holiday Mammoth"
+mount = 177
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Festive Mammoth, Holiday Mammoth and Merry Mammoth are gentle giants with a massive appearance and impressive tusks, whose mission it is to deliver gifts all across Tibia. They are good-natured beings, spreading joy wherever they go, but you best not cross them - a mammoth never forgets.</i>"""
+
+[[product]]
+name = "Hyacinth"
+mount = 185
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the depths of the forest, where flora and fauna intertwine in mysterious ways, the Floral Beast is a colourful creature that is sure to turn some heads. The Hyacinth, Peony, and Dandelion mount are loyal companions that will safely carry you through their natural habitat of the woods, or lands unknown to them.</i>"""
+
+[[product]]
+name = "Icebreacher"
+mount = 212
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Tenacity, strength and loyalty are the hallmarks of a Frostbringer, a Winterstride or an Icebreacher. Those travelling through barren lands, pursuing goals in forbidding environments, or simply wanting a comrade for a lifetime should fall back on this stalwart companion.</i>"""
+
+[[product]]
+name = "Ink Spotted Koi"
+mount = 209
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The vibrant colours and elegance of a Tangerine Flecked Koi, a Brass Speckled Koi, and an Ink Spotted Koi make them a fascinating sight to behold, and their boisterous nature and speed will make you the first to arrive wherever there are riches to gain. Wield your weapon as gracefully and effortlessly as your swimming companion glides through the water, and the two of you will make the perfect and most deadly pair.</i>"""
+
+[[product]]
+name = "Ivory Fang"
+mount = 100
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Incredible strength and smartness, an irrepressible will to survive, passionately hunting in groups. If these attributes apply to your character, we have found the perfect partner for you. Have a proper look at Ivory Fang, which stands loyally by its master's side in every situation. It is time to become the leader of the wolf pack!</i>"""
+
+[[product]]
+name = "Jackalope"
+mount = 103
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Do you like fluffy bunnies but think they are too small? Do you admire the majesty of stags and their antlers but are afraid of their untameable wilderness? Do not worry, the mystic creature Jackalope consolidates the best qualities of both animals. Hop on its backs and enjoy the ride.</i>"""
+
+[[product]]
+name = "Jade Lion"
+mount = 48
+price = 450
+description = """
+{character}
+{speedboost}
+
+<i>Its roaring is piercing marrow and bone and can be heard over ten miles away. The Jade Lion is the undisputed ruler of its territory and no one messes with this animal. Show no fear and prove yourself worthy of its trust and you will get yourself a valuable companion for your adventures.</i>"""
+
+[[product]]
+name = "Jade Pincer"
+mount = 49
+price = 600
+description = """
+{character}
+{speedboost}
+
+<i>The Jade Pincer is a scorpion that has surpassed the natural boundaries of its own kind. Way bigger, stronger and faster than ordinary scorpions, it makes a perfect companion for fearless heroes and explorers. Just be careful of his poisonous sting when you mount it.</i>"""
+
+[[product]]
+name = "Jade Shrine"
+mount = 196
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The famous Wandering Shrines were first raised by the nomad people of the Zaoan steppe. Their exceptional craftsmanship, combining architectonic features with living animals, is acknowledged even far beyond the continent of Zao. These spiritual companions will give you the opportunity to regain your strength during long and exciting journeys.</i>"""
+
+[[product]]
+name = "Jousting Horse"
+mount = 204
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A seasoned warrior knows how to make an entry, and so does his faithful companion: Fully armored! Saddle up your impressive Jousting Horse to charge into battle in style, gallop into the arena on the back of your striking Tourney Horse, and ride your distinguished Parade Horse through the streets of Thais to show off your chivalrous qualities. With a horse in full barding, nobody will ever rain on your parade again.</i>"""
+
+[[product]]
+name = "Jungle Saurian"
+mount = 110
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Thousands of years ago, its ancestors ruled the world. Only recently, it found its way into Tibia. The Jungle Saurian likes to hide in dense wood and overturned trees.</i>"""
+
+[[product]]
+name = "Jungle Tiger"
+mount = 125
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>It is said that in ancient times, the sabre-tooth tiger was already used as a mount by elder warriors of Svargrond. As seafaring began to expand, this noble big cat was also transported to other regions in Tibia. Influenced by the new environment and climatic changes, the fur of the Jungle Tiger has developed its extraordinary colouring over several generations.</i>"""
+
+[[product]]
+name = "Lagoon Saurian"
+mount = 112
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Thousands of years ago, its ancestors ruled the world. Only recently, it found its way into Tibia. The Lagoon Saurian feels most comfortable in torrential rivers and behind dangerous waterfalls.</i>"""
+
+[[product]]
+name = "Leafscuttler"
+mount = 93
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>You are fascinated by insectoid creatures and can picture yourself riding one during combat or just for travelling? The Leafscuttler will carry you through the Tibian wilderness with ease.</i>"""
+
+[[product]]
+name = "Magic Carpet"
+mount = 66
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>The Magic Carpet is the perfect mount for those who are too busy to take care of an animal mount or simply like to travel on a beautiful, magic hand-woven carpet.</i>"""
+
+[[product]]
+name = "Marsh Toad"
+mount = 120
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>For centuries, humans and monsters have dumped their garbage in the swamps around Venore. The combination of old, rusty weapons, stale mana and broken runes have turned some of the swamp dwellers into gigantic frogs. Benefit from those mutations and make the Marsh Toad a faithful mount for your adventures even beyond the bounds of the swamp.</i>"""
+
+[[product]]
+name = "Merry Mammoth"
+mount = 176
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Festive Mammoth, Holiday Mammoth and Merry Mammoth are gentle giants with a massive appearance and impressive tusks, whose mission it is to deliver gifts all across Tibia. They are good-natured beings, spreading joy wherever they go, but you best not cross them - a mammoth never forgets.</i>"""
+
+[[product]]
+name = "Mint Ibex"
+mount = 199
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>No mountain is too high, no wall too steep to climb for the agile Poppy, Mint and Cinnamon Ibex. They keep their balance on the thinnest of ledges, so you will never stumble, slip or go flying off the edges. Moreover, these sturdy fellows certainly know how to make an entrance as they dive down from the highest peaks and attack opponents with their impressive horns. And if you dare to call them a wild goat, they might kick you with their legs.</i>"""
+
+[[product]]
+name = "Mould Shell"
+mount = 96
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>You are intrigued by tortoises and would love to throne on a tortoise shell when travelling the Tibian wilderness? The Mould Shell might become your new trustworthy companion then, which will transport you safely and even carry you during combat.</i>"""
+
+[[product]]
+name = "Mouldpincer"
+mount = 91
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>You are fascinated by insectoid creatures and can picture yourself riding one during combat or just for travelling? The Mouldpincer will carry you through the Tibian wilderness with ease.</i>"""
+
+[[product]]
+name = "Muffled Snowman"
+mount = 136
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>When the nights are getting longer and freezing wind brings driving snow into the land, snowmen rise and shine on every corner. Lately, a peaceful, arcane creature has found shelter in one of them and used its magical power to call the Muffled Snowman into being. Wrap yourself up well and warmly and jump on the back of your new frosty companion.</i>"""
+
+[[product]]
+name = "Mystic Raven"
+mount = 192
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The origins of the Emerald Raven, Mystic Raven, and Radiant Raven are shrouded in darkness, as no written record nor tale told by even the most knowing storytellers mentions but a trace of them. Superstition surrounds them, as some see these gigantic birds as an echo of a long forgotten past, while others believe them to herald hitherto unknown events. What is clear is that they are highly intelligent beings which make great companions if they deem somebody worthy.</i>"""
+
+[[product]]
+name = "Nethersteed"
+mount = 50
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>Once a majestic and proud warhorse, the Nethersteed has fallen in a horrible battle many years ago. Driven by agony and pain, its spirit once again took possession of its rotten corpse to avenge its death. Stronger than ever, it seeks a master to join the battlefield, aiming for nothing but death and destruction.</i>"""
+
+[[product]]
+name = "Night Waccoon"
+mount = 69
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Waccoons are cuddly creatures that love nothing more than to be petted and snuggled! Share a hug, ruffle the fur of the Night Waccoon and scratch it behind its ears to make it happy.</i>"""
+
+[[product]]
+name = "Nightdweller"
+mount = 88
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are more of an imp than an angel, you may prefer riding out on a Nightdweller to scare fellow Tibians on their festive strolls. Its devilish mask, claw-like hands and sharp hooves makes it the perfect companion for any daring adventurer who likes to stand out.</i>"""
+
+[[product]]
+name = "Nightmarish Crocovile"
+mount = 143
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>To the keen observer, the crocovile is clearly a relative of the crocodile, albeit their look suggests an even more aggressive nature. While it is true that the power of its massive and muscular body can not only crush enemies dead but also break through any gate like a battering ram, a crocovile is, above all, a steadfast companion showing unwavering loyalty to its owner.</i>"""
+
+[[product]]
+name = "Nightstinger"
+mount = 85
+price = 780
+description = """
+{character}
+{speedboost}
+
+<i>The Nightstinger has external characteristics of different breeds. It is assumed that his brain is also composed of many different species, which makes it completely unpredictable. Only few have managed to approach this creature unharmed and only the best could tame it.</i>"""
+
+[[product]]
+name = "Noctungra"
+mount = 82
+price = 720
+description = """
+{character}
+{speedboost}
+
+<i>Get yourself a mighty travelling companion with broad shoulders and a gentle heart. Noctungra is a physically imposing creature that is much more peaceful than its relatives, Tiquanda's wild kongras, and will carry you safely wherever you ask it to go.</i>"""
+
+[[product]]
+name = "Obsidian Shrine"
+mount = 197
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The famous Wandering Shrines were first raised by the nomad people of the Zaoan steppe. Their exceptional craftsmanship, combining architectonic features with living animals, is acknowledged even far beyond the continent of Zao. These spiritual companions will give you the opportunity to regain your strength during long and exciting journeys.</i>"""
+
+[[product]]
+name = "Parade Horse"
+mount = 203
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A seasoned warrior knows how to make an entry, and so does his faithful companion: Fully armored! Saddle up your impressive Jousting Horse to charge into battle in style, gallop into the arena on the back of your striking Tourney Horse, and ride your distinguished Parade Horse through the streets of Thais to show off your chivalrous qualities. With a horse in full barding, nobody will ever rain on your parade again.</i>"""
+
+[[product]]
+name = "Peony"
+mount = 186
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the depths of the forest, where flora and fauna intertwine in mysterious ways, the Floral Beast is a colourful creature that is sure to turn some heads. The Hyacinth, Peony, and Dandelion mount are loyal companions that will safely carry you through their natural habitat of the woods, or lands unknown to them.</i>"""
+
+[[product]]
+name = "Plumfish"
+mount = 80
+price = 570
+description = """
+{character}
+{speedboost}
+
+<i>If the Plumfish moves its fins, it generates enough air pressure that it can even float over land. Its numerous eyes allow it to quickly detect dangers even in confusing situations and eliminate them with one powerful bite. If you watch your fingers, you are going to be good friends.</i>"""
+
+[[product]]
+name = "Poisonbane"
+mount = 57
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The Poisonbane is out searching for the best bamboo in Tibia. Its heavy armour allows it to visit even the most dangerous places. Treat it nicely with its favourite food from time to time and it will become a loyal partner.</i>"""
+
+[[product]]
+name = "Poppy Ibex"
+mount = 198
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>No mountain is too high, no wall too steep to climb for the agile Poppy, Mint and Cinnamon Ibex. They keep their balance on the thinnest of ledges, so you will never stumble, slip or go flying off the edges. Moreover, these sturdy fellows certainly know how to make an entrance as they dive down from the highest peaks and attack opponents with their impressive horns. And if you dare to call them a wild goat, they might kick you with their legs.</i>"""
+
+[[product]]
+name = "Prismatic Unicorn"
+mount = 115
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Legend has it that a mare and a stallion once reached the end of a rainbow and decided to stay there. Influenced by the mystical power of the rainbow, the mare gave birth to an exceptional foal: Not only the big, strong horn on its forehead but the unusual colouring of its hair makes the Prismatic Unicorn a unique mount in every respect.</i>"""
+
+[[product]]
+name = "Rabbit Rickshaw"
+mount = 138
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Your lower back worsens with every trip you spend on the back of your mount and you are looking for a more comfortable alternative to travel through the lands? Say no more! The Rabbit Rickshaw comes with two top-performing hares that never get tired thanks to the brand new and highly innovative propulsion technology. Just keep some back-up carrots in your pocket and you will be fine!</i>"""
+
+[[product]]
+name = "Radiant Raven"
+mount = 193
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The origins of the Emerald Raven, Mystic Raven, and Radiant Raven are shrouded in darkness, as no written record nor tale told by even the most knowing storytellers mentions but a trace of them. Superstition surrounds them, as some see these gigantic birds as an echo of a long forgotten past, while others believe them to herald hitherto unknown events. What is clear is that they are highly intelligent beings which make great companions if they deem somebody worthy.</i>"""
+
+[[product]]
+name = "Razorcreep"
+mount = 86
+price = 780
+description = """
+{character}
+{speedboost}
+
+<i>The Razorcreep has external characteristics of different breeds. It is assumed that his brain is also composed of many different species, which makes it completely unpredictable. Only few have managed to approach this creature unharmed and only the best could tame it.</i>"""
+
+[[product]]
+name = "Reed Lurker"
+mount = 97
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>You are intrigued by tortoises and would love to throne on a tortoise shell when travelling the Tibian wilderness? The Reed Lurker might become your new trustworthy companion then, which will transport you safely and even carry you during combat.</i>"""
+
+[[product]]
+name = "Rift Watcher"
+mount = 181
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are looking for a vigilant and faithful companion, look no further! Glide through every realm and stare into the darkest abyss on the back of a Rift Watcher. They already know everything about you anyway for they have been watching you from the shadows!</i>"""
+
+[[product]]
+name = "Ringtail Waccoon"
+mount = 68
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Waccoons are cuddly creatures that love nothing more than to be petted and snuggled! Share a hug, ruffle the fur of the Ringtail Waccoon and scratch it behind its ears to make it happy.</i>"""
+
+[[product]]
+name = "River Crocovile"
+mount = 141
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>To the keen observer, the crocovile is clearly a relative of the crocodile, albeit their look suggests an even more aggressive nature. While it is true that the power of its massive and muscular body can not only crush enemies dead but also break through any gate like a battering ram, a crocovile is, above all, a steadfast companion showing unwavering loyalty to its owner.</i>"""
+
+[[product]]
+name = "Rune Watcher"
+mount = 180
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are looking for a vigilant and faithful companion, look no further! Glide through every realm and stare into the darkest abyss on the back of a Rune Watcher. They already know everything about you anyway for they have been watching you from the shadows!</i>"""
+
+[[product]]
+name = "Rustwurm"
+mount = 188
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>The Bogwurm, Gloomwurm, and Rustwurm belong to a little known subset of the dragon family, and usually live out their lives in habitats far away from human interaction. Them being cunning hunters, and their keen sense of perception make these wurms great companions for whomever can locate and tame them.</i>"""
+
+[[product]]
+name = "Sanguine Frog"
+mount = 121
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>For centuries, humans and monsters have dumped their garbage in the swamps around Venore. The combination of old, rusty weapons, stale mana and broken runes have turned some of the swamp dwellers into gigantic frogs. Benefit from those mutations and make the Sanguine Frog a faithful mount for your adventures even beyond the bounds of the swamp.</i>"""
+
+[[product]]
+name = "Savanna Ostrich"
+mount = 168
+price = 500
+description = """
+{character}
+{speedboost}
+
+<i>These birds have a strong maternal instinct since their fledglings are completely dependent on their parents for protection. Do not expect them to abandon their brood only because they are carrying you around. In fact, if you were to separate them from their chick, the Savanna Ostrich, Coral Rhea and Eventide Nandu would turn into vicious beings, so don't even try it!</i>"""
+
+[[product]]
+name = "Scruffy Hyaena"
+mount = 173
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Cunning Hyaena, Scruffy Hyaena and Voracious Hyaena are highly social animals and loyal companions to whomever is able to befriend them. Coming from sun-soaked places, they prefer a warm climate, but are able to cope in other environments as well.</i>"""
+
+[[product]]
+name = "Sea Devil"
+mount = 78
+price = 570
+description = """
+{character}
+{speedboost}
+
+<i>If the Sea Devil moves its fins, it generates enough air pressure that it can even float over land. Its numerous eyes allow it to quickly detect dangers even in confusing situations and eliminate them with one powerful bite. If you watch your fingers, you are going to be good friends.</i>"""
+
+[[product]]
+name = "Shadow Claw"
+mount = 101
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Incredible strength and smartness, an irrepressible will to survive, passionately hunting in groups. If these attributes apply to your character, we have found the perfect partner for you. Have a proper look at Shadow Claw, which stands loyally by its master's side in every situation. It is time to become the leader of the wolf pack!</i>"""
+
+[[product]]
+name = "Shadow Draptor"
+mount = 24
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A wild, ancient creature, which had been hiding in the depths of the shadows for a very long time, has been spotted in Tibia again! The almighty Shadow Draptor has returned and only the bravest Tibians can control such a beast!</i>"""
+
+[[product]]
+name = "Shadow Hart"
+mount = 72
+price = 660
+description = """
+{character}
+{speedboost}
+
+<i>Treat your character to a new travelling companion with a gentle nature and an impressive antler: The noble Shadow Hart will carry you through the deepest snow.</i>"""
+
+[[product]]
+name = "Shadow Sphinx"
+mount = 109
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Ride a Shadow Sphinx on your way through ancient chambers and tombs and have a loyal friend by your side while fighting countless mummies and other creatures.</i>"""
+
+[[product]]
+name = "Siegebreaker"
+mount = 56
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The Siegebreaker is out searching for the best bamboo in Tibia. Its heavy armour allows it to visit even the most dangerous places. Treat it nicely with its favourite food from time to time and it will become a loyal partner.</i>"""
+
+[[product]]
+name = "Silverneck"
+mount = 83
+price = 720
+description = """
+{character}
+{speedboost}
+
+<i>Get yourself a mighty travelling companion with broad shoulders and a gentle heart. Silverneck is a physically imposing creature that is much more peaceful than its relatives, Tiquanda's wild kongras, and will carry you safely wherever you ask it to go.</i>"""
+
+[[product]]
+name = "Slagsnare"
+mount = 84
+price = 780
+description = """
+{character}
+{speedboost}
+
+<i>The Slagsnare has external characteristics of different breeds. It is assumed that his brain is also composed of many different species, which makes it completely unpredictable. Only few have managed to approach this creature unharmed and only the best could tame it.</i>"""
+
+[[product]]
+name = "Snow Pelt"
+mount = 102
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Incredible strength and smartness, an irrepressible will to survive, passionately hunting in groups. If these attributes apply to your character, we have found the perfect partner for you. Have a proper look at Snow Pelt, which stands loyally by its master's side in every situation. It is time to become the leader of the wolf pack!</i>"""
+
+[[product]]
+name = "Snow Strider"
+mount = 164
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A magical fire burns inside these wolves. Bred as the faithful guardians for an eccentric wizard's tower, these creatures make for loyal companions during your travels. While not originally intended for riding, their sturdy frame makes the Dawn Strayer, Dusk Pryer and Snow Strider suitable mounts.</i>"""
+
+[[product]]
+name = "Snowy Owl"
+mount = 128
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Owls have always been a symbol of mystery, magic and wisdom in Tibian myths and fairy tales. Having one of these enigmatic creatures of the night as a trustworthy companion provides you with a silent guide whose ever-watchful eyes will cut through the shadows, help you navigate the darkness and unravel great secrets.</i>"""
+
+[[product]]
+name = "Steel Bee"
+mount = 60
+price = 600
+description = """
+{character}
+{speedboost}
+
+<i>If you are more interested in the achievements of science, you may enjoy a ride on the Steel Bee, one of the new insect-like flying machines. Even if you do not move around, the wings of these unusual vehicles are always in motion.</i>"""
+
+[[product]]
+name = "Steelbeak"
+mount = 34
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Forged by only the highest skilled blacksmiths in the depths of Kazordoon's furnaces, a wild animal made out of the finest steel arose from glowing embers and blazing heat. Protected by its impenetrable armour, the Steelbeak is ready to accompany its master on every battleground.</i>"""
+
+[[product]]
+name = "Swamp Crocovile"
+mount = 142
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>To the keen observer, the crocovile is clearly a relative of the crocodile, albeit their look suggests an even more aggressive nature. While it is true that the power of its massive and muscular body can not only crush enemies dead but also break through any gate like a battering ram, a crocovile is, above all, a steadfast companion showing unwavering loyalty to its owner.</i>"""
+
+[[product]]
+name = "Swamp Snapper"
+mount = 95
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>You are intrigued by tortoises and would love to throne on a tortoise shell when travelling the Tibian wilderness? The Swamp Snapper might become your new trustworthy companion then, which will transport you safely and even carry you during combat.</i>"""
+
+[[product]]
+name = "Tangerine Speckled Koi"
+mount = 207
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The vibrant colours and elegance of a Tangerine Flecked Koi, a Brass Speckled Koi, and an Ink Spotted Koi make them a fascinating sight to behold, and their boisterous nature and speed will make you the first to arrive wherever there are riches to gain. Wield your weapon as gracefully and effortlessly as your swimming companion glides through the water, and the two of you will make the perfect and most deadly pair.</i>"""
+
+[[product]]
+name = "Tawny Owl"
+mount = 127
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Owls have always been a symbol of mystery, magic and wisdom in Tibian myths and fairy tales. Having one of these enigmatic creatures of the night as a trustworthy companion provides you with a silent guide whose ever-watchful eyes will cut through the shadows, help you navigate the darkness and unravel great secrets.</i>"""
+
+[[product]]
+name = "Tempest"
+mount = 51
+price = 900
+description = """
+{character}
+{speedboost}
+
+<i>Once a majestic and proud warhorse, the Tempest has fallen in a horrible battle many years ago. Driven by agony and pain, its spirit once again took possession of its rotten corpse to avenge its death. Stronger than ever, it seeks a master to join the battlefield, aiming for nothing but death and destruction.</i>"""
+
+[[product]]
+name = "Tombstinger"
+mount = 36
+price = 600
+description = """
+{character}
+{speedboost}
+
+<i>The Tombstinger is a scorpion that has surpassed the natural boundaries of its own kind. Way bigger, stronger and faster than ordinary scorpions, it makes a perfect companion for fearless heroes and explorers. Just be careful of his poisonous sting when you mount it.</i>"""
+
+[[product]]
+name = "Topaz Shrine"
+mount = 195
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>The famous Wandering Shrines were first raised by the nomad people of the Zaoan steppe. Their exceptional craftsmanship, combining architectonic features with living animals, is acknowledged even far beyond the continent of Zao. These spiritual companions will give you the opportunity to regain your strength during long and exciting journeys.</i>"""
+
+[[product]]
+name = "Tourney Horse"
+mount = 205
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A seasoned warrior knows how to make an entry, and so does his faithful companion: Fully armored! Saddle up your impressive Jousting Horse to charge into battle in style, gallop into the arena on the back of your striking Tourney Horse, and ride your distinguished Parade Horse through the streets of Thais to show off your chivalrous qualities. With a horse in full barding, nobody will ever rain on your parade again.</i>"""
+
+[[product]]
+name = "Toxic Toad"
+mount = 122
+price = 690
+description = """
+{character}
+{speedboost}
+
+<i>For centuries, humans and monsters have dumped their garbage in the swamps around Venore. The combination of old, rusty weapons, stale mana and broken runes have turned some of the swamp dwellers into gigantic frogs. Benefit from those mutations and make the Toxic Toad a faithful mount for your adventures even beyond the bounds of the swamp.</i>"""
+
+[[product]]
+name = "Tundra Rambler"
+mount = 62
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>With its thick, shaggy hair, the Tundra Rambler will keep you warm even in the chilly climate of the Ice Islands. Due to its calm and peaceful nature, it is not letting itself getting worked up easily.</i>"""
+
+[[product]]
+name = "Venompaw"
+mount = 76
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Rumour has it that many years ago elder witches had gathered to hold a magical feast high up in the mountains. They had crossbred Venompaw to easily conquer rocky canyons and deep valleys. Nobody knows what happened on their way up but only the mount has been seen ever since.</i>"""
+
+[[product]]
+name = "Void Watcher"
+mount = 179
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>If you are looking for a vigilant and faithful companion, look no further! Glide through every realm and stare into the darkest abyss on the back of a Void Watcher. They already know everything about you anyway for they have been watching you from the shadows!</i>"""
+
+[[product]]
+name = "Voracious Hyaena"
+mount = 171
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>The Cunning Hyaena, Scruffy Hyaena and Voracious Hyaena are highly social animals and loyal companions to whomever is able to befriend them. Coming from sun-soaked places, they prefer a warm climate, but are able to cope in other environments as well.</i>"""
+
+[[product]]
+name = "Winter King"
+mount = 52
+price = 450
+description = """
+{character}
+{speedboost}
+
+<i>Its roaring is piercing marrow and bone and can be heard over ten miles away. The Winter King is the undisputed ruler of its territory and no one messes with this animal. Show no fear and prove yourself worthy of its trust and you will get yourself a valuable companion for your adventures.</i>"""
+
+[[product]]
+name = "Winterstride"
+mount = 211
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Tenacity, strength and loyalty are the hallmarks of a Frostbringer, a Winterstride or an Icebreacher. Those travelling through barren lands, pursuing goals in forbidding environments, or simply wanting a comrade for a lifetime should fall back on this stalwart companion.</i>"""
+
+[[product]]
+name = "Wolpertinger"
+mount = 105
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Once captured and held captive by a mad hunter, the Woodland Prince is the result of sick experiments. Fed only with demon dust and concentrated demonic blood it had to endure a dreadful transformation. The demonic blood that is now running through its veins, however, provides it with incredible strength and endurance.</i>"""
+
+[[product]]
+name = "Woodland Prince"
+mount = 54
+price = 780
+description = """
+{character}
+{speedboost}
+
+<i>Once captured and held captive by a mad hunter, the Woodland Prince is the result of sick experiments. Fed only with demon dust and concentrated demonic blood it had to endure a dreadful transformation. The demonic blood that is now running through its veins, however, provides it with incredible strength and endurance.</i>"""
+
+[[product]]
+name = "Zaoan Badger"
+mount = 155
+price = 690
+
+[[product]]
+name = "Night Locust"
+mount = 233
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the buzzing chaos of nature's most untamed corners, the Night Locust, Leaf Locust, and Pearl Locust are said to be harbingers of fortune for their allies and heralds of despair for their foes. With their vibrant wings and shimmering shells, these eerie yet majestic creatures are exceptional mounts for adventurers who thrive in the wilds.</i>"""
+
+[[product]]
+name = "Leaf Locust"
+mount = 234
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the buzzing chaos of nature's most untamed corners, the Night Locust, Leaf Locust, and Pearl Locust are said to be harbingers of fortune for their allies and heralds of despair for their foes. With their vibrant wings and shimmering shells, these eerie yet majestic creatures are exceptional mounts for adventurers who thrive in the wilds.</i>"""
+
+[[product]]
+name = "Pearl Locust"
+mount = 235
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Born from the buzzing chaos of nature's most untamed corners, the Night Locust, Leaf Locust, and Pearl Locust are said to be harbingers of fortune for their allies and heralds of despair for their foes. With their vibrant wings and shimmering shells, these eerie yet majestic creatures are exceptional mounts for adventurers who thrive in the wilds.</i>"""

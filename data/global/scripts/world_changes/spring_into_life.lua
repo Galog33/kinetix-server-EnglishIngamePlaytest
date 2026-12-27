@@ -1,8 +1,9 @@
--- Spring into Life: from the server save of April 16 to the one of April 24. SpringIntoLifeActive comes from the script of the event
--- (data/json/eventscheduler/scripts). From the fansites: hidden nests in and around fourteen cities give a surprise nest, rabbits
+-- Spring into Life: from the server save of April 16 to the one of April 24. From the fansites: hidden nests in and around fourteen cities give a surprise nest, rabbits
 -- drop coloured eggs, dragon's nests in the lairs hatch young dragons, and Dragon Hatchlings give 25% more experience.
 -- The places of the hidden nests are the ones of the wiki. ASSUMED(15.40): one nest for each city at a time and its hour, the
 -- places of the dragon's nests and how fast they hatch, and the chance of the eggs.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Spring into Life")
 SpringIntoLife = SpringIntoLife or {}
 local Event = SpringIntoLife
 
@@ -47,7 +48,7 @@ Event.config = {
 local config = Event.config
 
 function Event.getExperienceFactor(name)
-	return SpringIntoLifeActive and name == config.monster and config.experience or 1
+	return is_on and name == config.monster and config.experience or 1
 end
 
 -- The nest of a city moves every hour, whether somebody found it or not
@@ -94,7 +95,7 @@ end
 
 local startup = GlobalEvent("SpringIntoLifeStartup")
 function startup.onStartup()
-	if SpringIntoLifeActive then
+	if is_on then
 		local loot = {}
 		for index, egg in ipairs(config.eggs) do
 			loot[index] = { id = egg, chance = config.eggChance }
@@ -110,7 +111,7 @@ startup:register()
 
 local clock = GlobalEvent("SpringIntoLifeClock")
 function clock.onThink()
-	if SpringIntoLifeActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

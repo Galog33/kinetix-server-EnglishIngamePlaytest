@@ -125,7 +125,6 @@ fn folder(name: &str, monster: &str, npc: &str) -> Folders {
     Folders {
         ported: Some(root.join("old")),
         own: root,
-        festivals: false,
     }
 }
 

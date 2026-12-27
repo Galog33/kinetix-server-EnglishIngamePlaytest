@@ -184,6 +184,8 @@ pub(crate) mod effect {
     pub const TELEPORT: u16 = 11;
     pub const MAGIC_BLUE: u16 = 13;
     pub const CRITICAL: u16 = 173;
+    pub const PINK_VORTEX: u16 = 193;
+    pub const PINK_BEAM: u16 = 195;
     pub const FATAL: u16 = 230;
 }
 

@@ -187,92 +187,16 @@ end
 
 -- What events add is of the whole world, not of each player.
 function Player:getBaseXpGain()
-	return rawget(_G, "SCHEDULE_EXP_RATE") or 100
+	return math.floor(100 * native.experience_today() + 0.5)
 end
 
 function Player:setBaseXpGain()
 	return true
 end
 
--- During its party, the anniversary changes what everyone learns.
-local function anniversary(Event)
-	for _, name in ipairs({ "startParty", "stopParty" }) do
-		local run = Event[name]
-		Event[name] = function(...)
-			local answer = run(...)
-			native.set_event_experience(math.max(0, SCHEDULE_EXP_RATE or 100))
-			return answer
-		end
-	end
-end
-
 -- Whoever sees a part of the map change is told so as it happens.
 function Player:sendCreatureAppear()
 	return true
-end
-
--- Every place where a monster of the bestiary is born, a few at a time: all of
--- them at once would take tens of megabytes.
-local function births()
-	local done, some, index = 0, {}, 0
-	return function()
-		index = index + 1
-		if index > #some then
-			some, index = native.birthplaces(done, 1000), 1
-			done = done + #some
-		end
-		return some[index]
-	end
-end
-
-function Game.getMonsterSpawns()
-	local list = {}
-	for birth in births() do
-		list[#list + 1] = birth
-	end
-	return list
-end
-
--- The map of the Cyclopedia asks whether each monster has one or more places in
--- a part of the world, and how often it returns: two of them are enough.
-local function parts_of_map(Map)
-	local count = Map.getSubareaCreatures
-	local function few()
-		local list, known = {}, {}
-		for birth in births() do
-			local part = Map.subareaAt({ x = birth[2], y = birth[3] })
-			if part then
-				local key = part .. ":" .. birth[1]
-				local places = known[key]
-				if not places then
-					known[key] = { birth }
-					list[#list + 1] = birth
-				elseif not places[2] then
-					places[2] = birth
-					list[#list + 1] = birth
-				else
-					places[2][5] = math.min(places[2][5], birth[5])
-				end
-			end
-		end
-		return list
-	end
-	Map.getSubareaCreatures = function()
-		local all = Game.getMonsterSpawns
-		Game.getMonsterSpawns = few
-		local done, creatures = pcall(count)
-		Game.getMonsterSpawns = all
-		return done and creatures or error(creatures, 0)
-	end
-end
-
--- Areas as `{ x, y, z, width, height, improved }`.
-function Game.setRespawnAreas(areas)
-	local corners, sizes, hastened = {}, {}, {}
-	for index, area in ipairs(areas) do
-		corners[index], sizes[index], hastened[index] = { area[1], area[2], area[3] }, { area[4], area[5] }, area[6] == true
-	end
-	return native.hasten_births(corners, sizes, hastened)
 end
 
 function records.after_library()
@@ -282,12 +206,6 @@ function records.after_library()
 end
 
 function records.after_scripts()
-	if rawget(_G, "TibiaAnniversary") and TibiaAnniversary.startParty then
-		anniversary(TibiaAnniversary)
-	end
-	if rawget(_G, "CyclopediaMap") and CyclopediaMap.getSubareaCreatures then
-		parts_of_map(CyclopediaMap)
-	end
 	-- A folder of scripts may come without the quests.
 	if rawget(_G, "Storage") and Storage.Dawnport and Storage.OutfitQuest then
 		account_storage()

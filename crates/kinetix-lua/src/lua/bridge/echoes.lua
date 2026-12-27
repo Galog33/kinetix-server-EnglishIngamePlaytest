@@ -2,8 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Echo raids. The engine has the echoes, the raids and the wardens; here is
--- what only scripts know: the parts of the map, the rooms of bosses and the
--- achievements.
+-- what only scripts know: the rooms of bosses and the achievements.
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 
@@ -11,45 +10,15 @@ local echoes = {}
 
 local WOKEN = { { "Echo Initiate", 1 }, { "Echo Hunter", 50 }, { "Echo Walker", 500 } }
 local DEFEATED = { "Echo Conqueror", 100 }
--- ASSUMED(15.40): the notes tell that monsters killed there leave none; no
--- others come there either, as the forge touches nothing there.
-local BEGINNERS = { Rookgaard = true, Newhaven = true }
-local AT_ONCE = 1000
 
 ---------------------------------------------------------------- where they are
 
-local function bar_places(areas)
+local function begin()
 	for _, zone in ipairs(Zone.getAll()) do
 		if zone:getName():sub(1, 5) == "boss." then
 			native.region_rule(zone.number, "bars_echoes", true)
 		end
 	end
-	for _, part in pairs(areas.subareas) do
-		local area = areas.areas[part.parent]
-		if BEGINNERS[part.name] or area and BEGINNERS[area.name] then
-			for _, rect in ipairs(part.rects or {}) do
-				local x, y, _, width, height = unpack(rect)
-				native.bar_echoes(x, y, x + width - 1, y + height - 1)
-			end
-		end
-	end
-end
-
-local function begin()
-	local map, areas = rawget(_G, "CyclopediaMap"), rawget(_G, "CyclopediaMapAreas")
-	if not map or not areas then
-		return
-	end
-	bar_places(areas)
-	local done = 0
-	repeat
-		local births, list = native.birthplaces(done, AT_ONCE), {}
-		for index, birth in ipairs(births) do
-			list[index] = map.subareaAt({ x = birth[2], y = birth[3] }) or 0
-		end
-		native.echo_parts(done, list)
-		done = done + #births
-	until #births == 0
 	native.start_echoes()
 end
 

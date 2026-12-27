@@ -236,17 +236,12 @@ impl World {
         self.study_weapon(id, weapon, amount);
     }
 
-    /// Chance of learning twice as much: 1% for each day in a row with a
-    /// daily reward.
+    /// Chance, in a hundred, of learning twice as much, for the days in a row
+    /// with a daily reward.
     fn reward_streak(&self, id: CreatureId) -> u32 {
-        const MOST: i64 = 7;
-        let player = self.creature(id).and_then(Creature::player);
-        match player.and_then(|player| player.data.get("daily-reward.streak")) {
-            Some(kinetix_core::Data::Whole(days)) => {
-                u32::try_from((*days).clamp(0, MOST)).unwrap_or(0)
-            }
-            _ => 0,
-        }
+        let wall = self.reward_wall(id);
+        let chance = wall.map(|wall| self.rewards.mastery_chance(wall.streak));
+        chance.unwrap_or(0).into()
     }
 
     /// Shows what a player knows about a weapon.

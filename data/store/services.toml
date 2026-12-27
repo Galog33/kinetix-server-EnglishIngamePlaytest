@@ -1,0 +1,50 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Extra Services"
+icon = "Category_ExtraServices.png"
+shortcut = "services"
+
+[[product]]
+name = "Character Name Change"
+service = "name-change"
+price = 250
+picture = "Name_Change.png"
+description = """
+<i>Tired of your current character name? Purchase a new one!</i>
+
+{character}
+{info} relog required after purchase to finalise the name change"""
+
+[[product]]
+name = "Character Sex Change"
+service = "sex-change"
+price = 120
+picture = "Sex_Change.png"
+description = """
+<i>Turns your female character into a male one - or vice versa.</i>
+
+{character}
+{activated}
+{info} you will keep all outfits you have purchased or earned in quest"""
+
+[[product]]
+name = "Character World Transfer"
+service = "world-transfer"
+price = 750
+picture = "World_Transfer.png"
+description = """
+<i>Move your character to another game world.</i>
+
+{character}
+{info} this server runs a single game world: no world is offered for a transfer"""
+
+[[product]]
+name = "Main Character Change"
+service = "main-character"
+price = 250
+picture = "Main_Character_Change.png"
+description = """
+<i>Choose another character of your account as your main character.</i>
+
+{character}"""

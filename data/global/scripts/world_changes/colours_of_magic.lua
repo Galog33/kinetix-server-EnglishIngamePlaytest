@@ -1,5 +1,7 @@
 -- The Colours of Magic: start and end of the contest, envelopes, powders and the festive reward. The rules are in
--- lib/others/colours_of_magic.lua. ColoursOfMagicActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- lib/others/colours_of_magic.lua.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("The Colours of Magic")
 local config = ColoursOfMagic.config
 
 local fans = {
@@ -52,7 +54,7 @@ end
 
 local startup = GlobalEvent("ColoursOfMagicStartup")
 function startup.onStartup()
-	if ColoursOfMagicActive then
+	if is_on then
 		ColoursOfMagic.start()
 	else
 		ColoursOfMagic.finish()
@@ -63,7 +65,7 @@ startup:register()
 
 local alive = GlobalEvent("ColoursOfMagicAlive")
 function alive.onThink()
-	if ColoursOfMagicActive then
+	if is_on then
 		ColoursOfMagic.keepContest(os.time())
 	end
 	return true
@@ -96,7 +98,7 @@ for colour, powder in pairs(config.powders) do
 end
 
 function full.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not ColoursOfMagicActive then
+	if not is_on then
 		answer(player, false, "The contest of the three wizards is over.")
 		return true
 	end
@@ -116,7 +118,7 @@ function rest.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	if not target or not target:isPlayer() then
 		return false
 	end
-	if not ColoursOfMagicActive then
+	if not is_on then
 		answer(player, false, "The contest of the three wizards is over.")
 		return true
 	end

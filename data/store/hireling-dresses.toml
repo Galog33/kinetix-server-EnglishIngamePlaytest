@@ -1,0 +1,86 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Hireling Dresses"
+icon = "Category_HouseTools_NPCDresses.png"
+takes_tokens = true
+description = """
+{info} can only be used for hirelings of the purchasing character
+{activated}
+{info} the purchased dress can be used by all hirelings, however, how many hirelings can wear this outfit at the same time depends on the number of dresses you own
+{info} colours can be changed using the Outfit dialog
+{info} number that can be purchased depends on the amount of hirelings you own"""
+
+[[product]]
+name = "Banker Dress"
+hireling_dress = "banker"
+price = 500
+picture = "Hireling_Banker.png"
+
+[[product]]
+name = "Trader Dress"
+hireling_dress = "trader"
+price = 500
+picture = "Hireling_Trader.png"
+
+[[product]]
+name = "Cook Dress"
+hireling_dress = "cooker"
+price = 500
+picture = "Hireling_Cook.png"
+
+[[product]]
+name = "Steward Dress"
+hireling_dress = "steward"
+price = 500
+picture = "Hireling_Steward.png"
+
+[[product]]
+name = "Servant Dress"
+hireling_dress = "servant"
+price = 300
+picture = "Hireling_Servant.png"
+
+[[product]]
+name = "Hydra Dress"
+hireling_dress = "hydra"
+price = 900
+picture = "Hireling_Hydra.png"
+description = """
+{info} can only be used for hirelings of the purchasing character
+{activated}
+{info} the purchased dress can be used by all hirelings, however, how many hirelings can wear this outfit at the same time depends on the number of dresses you own
+{info} number that can be purchased depends on the amount of hirelings you own"""
+
+[[product]]
+name = "Ferumbras Dress"
+hireling_dress = "ferumbras"
+price = 900
+picture = "Hireling_Ferumbras.png"
+description = """
+{info} can only be used for hirelings of the purchasing character
+{activated}
+{info} the purchased dress can be used by all hirelings, however, how many hirelings can wear this outfit at the same time depends on the number of dresses you own
+{info} number that can be purchased depends on the amount of hirelings you own"""
+
+[[product]]
+name = "Bonelord Dress"
+hireling_dress = "bonelord"
+price = 900
+picture = "Hireling_Bonelord.png"
+description = """
+{info} can only be used for hirelings of the purchasing character
+{activated}
+{info} the purchased dress can be used by all hirelings, however, how many hirelings can wear this outfit at the same time depends on the number of dresses you own
+{info} number that can be purchased depends on the amount of hirelings you own"""
+
+[[product]]
+name = "Dragon Dress"
+hireling_dress = "dragon"
+price = 900
+picture = "Hireling_Dragon.png"
+description = """
+{info} can only be used for hirelings of the purchasing character
+{activated}
+{info} the purchased dress can be used by all hirelings, however, how many hirelings can wear this outfit at the same time depends on the number of dresses you own
+{info} number that can be purchased depends on the amount of hirelings you own"""

@@ -29,11 +29,11 @@ use crate::{
 };
 
 /// Keeps something that was packed until it is put up again.
-const DECORATION_KIT: u16 = 23398;
+pub(crate) const DECORATION_KIT: u16 = 23398;
 /// Under this name a kit keeps the type of what it has inside.
 pub(crate) const PACKED: &str = "custom.unWrapId";
 pub(crate) const DESCRIPTION: &str = "description";
-const AMOUNT: &str = "amount";
+pub(crate) const AMOUNT: &str = "amount";
 const OWNER: &str = "owner";
 
 const PUFF: u16 = 3;

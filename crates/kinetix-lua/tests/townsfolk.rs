@@ -34,7 +34,6 @@ fn start() -> Game {
     let folders = Folders {
         own: own_scripts(),
         ported: Some(content.clone()),
-        festivals: false,
     };
     let report = game.engine.load(&folders).unwrap();
     println!("broken: {:#?}", report.broken);

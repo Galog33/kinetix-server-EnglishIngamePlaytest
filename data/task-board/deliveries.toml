@@ -1,0 +1,296 @@
+# What the weekly deliveries may ask for. Each task picks one of these, never
+# the same twice in a week.
+#   1234                                 as many as the difficulty says, in
+#                                        `weekly_items` of task-board.toml
+#   { item = 1234, amount = [10, 40] }   its own amount, least and most
+# Take care with expensive things: a task may ask for a hundred of them.
+
+items = [
+    { item = 3031, amount = [50, 250] }, # gold coin
+    { item = 3582, amount = [10, 40] }, # ham
+    { item = 3577, amount = [10, 40] }, # meat
+    { item = 3592, amount = [10, 40] }, # grapes
+    { item = 3601, amount = [10, 40] }, # roll
+    { item = 3578, amount = [10, 40] }, # fish
+    { item = 3600, amount = [10, 40] }, # bread
+    { item = 3586, amount = [10, 40] }, # orange
+    { item = 3583, amount = [10, 40] }, # dragon ham
+    9632, # ancient stone
+    33933, # apron
+    10404, # bone shoulderplate
+    17830, # bonecarving knife
+    10277, # bony tail
+    28569, # book page
+    48252, # brigadeiro
+    50056, # brinebrute claw
+    11660, # broken draken mail
+    9656, # broken gladiator shield
+    10418, # broken halberd
+    44438, # broken mitmah necklace
+    11661, # broken slicer
+    17851, # broken throwing axe
+    50058, # broodrider saddle
+    34138, # capricious heart
+    34145, # capricious robe
+    36806, # carnisylvan bark
+    36805, # carnisylvan finger
+    40586, # carnivostrich feather
+    36787, # cave chimera head
+    36788, # cave chimera leg
+    27599, # cave devourer eyes
+    27601, # cave devourer legs
+    27600, # cave devourer maw
+    10301, # centipede leg
+    27603, # chasm spawn abdomen
+    27602, # chasm spawn head
+    27604, # chasm spawn tail
+    17817, # cheese cutter
+    17818, # cheesy figurine
+    31678, # cobra crest
+    11514, # colourful feather
+    25696, # colourful snail shell
+    14083, # compound eye
+    39406, # coral branch
+    21204, # cowbell
+    40582, # crab man claws
+    24385, # cracked alabaster vase
+    39394, # cry-stal
+    23521, # crystal bone
+    44439, # crystal of the mitmah
+    16138, # crystalline spikes
+    23511, # curious matter
+    10410, # cursed shoulder spikes
+    28822, # damaged armor plates
+    25695, # dandelion seeds
+    23515, # dangerous proto matter
+    43850, # dark obsidian splinter
+    10303, # dark rosary
+    43852, # darklight basalt chunk
+    43853, # darklight core
+    43851, # darklight matter
+    20202, # dead weight
+    43846, # decayed finger bone
+    14011, # deepling breaktime snack
+    14044, # deepling claw
+    14010, # deepling guard belt buckle
+    14041, # deepling ridge
+    14017, # deepling scales
+    14013, # deeptags
+    27594, # deepworm jaws
+    27593, # deepworm spike roots
+    27592, # deepworm spikes
+    48510, # demon root
+    27597, # diremaw brainpan
+    27598, # diremaw legs
+    11456, # dirty turban
+    34142, # distorted heart
+    34149, # distorted robe
+    19110, # dowser
+    44746, # dragolisk eye
+    44747, # dragolisk poison gland
+    24938, # dragon tongue
+    11659, # draken wristbands
+    30005, # dream essence egg
+    17819, # earflap
+    10276, # elder bonelord tentacle
+    11465, # elven astral observer
+    39379, # emerald tortoise shell
+    31331, # empty honey glass
+    23523, # energy ball
+    32698, # ensouled essence
+    21201, # execowtioner mask
+    36776, # eyeless devourer legs
+    36775, # eyeless devourer maw
+    36777, # eyeless devourer tongue
+    31443, # fafnar symbol
+    28823, # falcon crest
+    25742, # fig leaf
+    19111, # fir cone
+    39407, # flotsam
+    27462, # fox paw
+    20198, # frazzle tongue
+    23519, # frozen lightning
+    9649, # gauze bandage
+    10449, # ghastly dragon head
+    21199, # giant pacifier
+    11443, # girlish hair decoration
+    36971, # girtablilu warrior carapace
+    21103, # glooth injection tube
+    28570, # glowing rune
+    31561, # goanna claw
+    31560, # goanna meat
+    21974, # golden lotus brooch
+    39392, # gorerilla mane
+    39393, # gorerilla tail
+    50059, # gorger antlers
+    25697, # green bandage
+    27369, # half-digested stones
+    9659, # half-eaten brain
+    33936, # hand
+    40585, # harpy feathers
+    39387, # headpecker beak
+    39388, # headpecker feather
+    9637, # hellhound slobber
+    20206, # hemp rope
+    16140, # hideous chunk
+    10415, # high guard flag
+    10416, # high guard shoulderplates
+    17850, # holy ash
+    18926, # horoscope
+    36807, # human teeth
+    16139, # humongous chunk
+    10282, # hydra head
+    39410, # hydrophytes
+    34139, # infernal heart
+    34146, # infernal robe
+    23516, # instable proto matter
+    33945, # ivory carving
+    34014, # jaws
+    31441, # lamassu hoof
+    31442, # lamassu horn
+    10455, # lancer beetle shell
+    18925, # lancet
+    36785, # lavafungus head
+    36786, # lavafungus ring
+    36771, # lavaworm jaws
+    36769, # lavaworm spike roots
+    36770, # lavaworm spikes
+    48255, # lime tart
+    40583, # liodile fang
+    34162, # lion cloak patch
+    34160, # lion crest
+    17853, # lost bracers
+    11454, # luminous orb
+    17854, # mad froth
+    16130, # magma clump
+    39401, # makara fin
+    39402, # makara tongue
+    10321, # mammoth tusk
+    31440, # manticore ear
+    31439, # manticore tail
+    39386, # mantosaurus jaw
+    44745, # mega dragon heart
+    39395, # mercurial wing
+    21193, # metal jaw
+    44744, # molten dragon essence
+    34141, # mould heart
+    34148, # mould robe
+    35596, # mouldy powder
+    9662, # mutated bat ear
+    10308, # mutated flesh
+    9668, # mutated rat tail
+    39413, # naga archer scales
+    39411, # naga armring
+    39412, # naga earring
+    39414, # naga warrior scales
+    21196, # necromantic rust
+    39381, # nighthunter wing
+    44743, # nimmersatt's seal
+    23510, # odd organ
+    22188, # ogre ear stud
+    36972, # old girtablilu carapace
+    11477, # orcish gear
+    35572, # pirate coin
+    23506, # plasma pearls
+    23520, # plasmatic lightning
+    21195, # poisoned fang
+    39383, # prehemoth claw
+    39382, # prehemoth horns
+    16133, # pulverized ore
+    11491, # quara bone
+    11488, # quara eye
+    11490, # quara pincers
+    11487, # quara tentacle
+    22186, # raw meat
+    31558, # red goanna scale
+    17855, # red hair dye
+    48511, # resin parasite
+    48509, # resinous fish fin
+    40587, # rhindeer antlers
+    39389, # ripptor claw
+    39391, # ripptor scales
+    40528, # ritual tooth
+    33938, # roots
+    40527, # rotten feather
+    43849, # rotten roots
+    43847, # rotten vermin ichor
+    39378, # sabretooth fur
+    10456, # sandcrawler shell
+    9631, # scarab pincers
+    36822, # scorpion charm
+    10312, # scythe leg
+    10407, # shaggy tail
+    22184, # shamanic talisman
+    35574, # shark fins
+    25693, # shimmering beetles
+    10310, # shiny stone
+    20201, # silencer resonating chamber
+    28566, # silken bookmark
+    50057, # sineater wing
+    25701, # single human eye
+    22191, # skull fetish
+    21197, # slimy leaf tentacle
+    11450, # small notebook
+    35571, # small treasure chest
+    39408, # small tropical fish
+    23518, # spark sphere
+    23502, # sparkion claw
+    23504, # sparkion legs
+    23505, # sparkion stings
+    23503, # sparkion tail
+    31438, # sphinx tiara
+    10408, # spiked iron ball
+    14078, # spitter nose
+    39384, # stalking seeds
+    12313, # stampor talons
+    10278, # stone wing
+    36772, # streaked devourer eyes
+    36774, # streaked devourer legs
+    36773, # streaked devourer maw
+    10293, # striped fur
+    39375, # sulphider shell
+    39376, # sulphur powder
+    10315, # sulphurous stone
+    14076, # swarmer antenna
+    33934, # telescope eye
+    10454, # terramite legs
+    9643, # thorn
+    18924, # tooth file
+    20203, # trapped bad dream monster
+    36783, # tremendous tyrant head
+    36784, # tremendous tyrant shell
+    27595, # tunnel tyrant head
+    27596, # tunnel tyrant shell
+    39409, # two-headed turtle heads
+    39380, # undertaker fangs
+    10316, # unholy bone
+    36781, # varnished diremaw brainpan
+    36782, # varnished diremaw legs
+    18995, # venison
+    34143, # vibrant heart
+    34144, # vibrant robe
+    23514, # volatile proto matter
+    44748, # wardragon claw
+    44749, # wardragon tooth
+    14080, # waspoid claw
+    22051, # werebadger claws
+    22055, # werebadger skull
+    22057, # werebear fur
+    22056, # werebear skull
+    22054, # wereboar tusks
+    43729, # werecrocodile tongue
+    27463, # werefox tail
+    33943, # werehyaena nose
+    33944, # werehyaena talisman
+    43731, # werepanther claw
+    43730, # weretiger tooth
+    10317, # werewolf fur
+    25691, # wild flowers
+    17847, # wimp tooth chain
+    10313, # winged tail
+    9652, # witch broom
+    43848, # worm sponge
+    44440, # yapunac dagger
+    10413, # zaogun flag
+    10414, # zaogun shoulderplates
+]

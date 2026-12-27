@@ -1,0 +1,112 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Upgrades"
+icon = "Category_HouseUpgrades.png"
+description = """
+<i>Train your skills more effectively at home than in public on this expert exercise dummy!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{info} can only be used by one character at a time
+{useicon} use one of the exercise weapons on this dummy
+{backtoinbox}"""
+
+[[product]]
+name = "Daily Reward Shrine"
+kit = 25721
+price = 150
+description = """
+<i>Pick up your daily reward comfortably in your own four walls!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{useicon} use it to open the reward wall
+{backtoinbox}"""
+
+[[product]]
+name = "Demon Exercise Dummy"
+kit = 28561
+price = 900
+
+[[product]]
+name = "Ferumbras Exercise Dummy"
+kit = 28559
+price = 900
+
+[[product]]
+name = "Gilded Imbuing Shrine"
+kit = 25183
+price = 200
+description = """
+<i>Enhance your equipment comfortably in your own four walls!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{useicon} use it with an imbuable item to open the imbuing dialog
+{backtoinbox}"""
+
+[[product]]
+name = "Imbuing Shrine"
+kit = 25175
+price = 150
+description = """
+<i>Enhance your equipment comfortably in your own four walls!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{useicon} use it with an imbuable item to open the imbuing dialog
+{backtoinbox}"""
+
+[[product]]
+name = "Mailbox"
+kit = 23399
+price = 150
+description = """
+<i>Send your letters and parcels right from your own home!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{backtoinbox}"""
+
+[[product]]
+name = "Monk Exercise Dummy"
+kit = 28563
+price = 900
+
+[[product]]
+name = "Ornate Mailbox"
+kit = 23401
+price = 200
+description = """
+<i>Send your letters and parcels right from your own home!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{backtoinbox}"""
+
+[[product]]
+name = "Shiny Daily Reward Shrine"
+kit = 25723
+price = 200
+description = """
+<i>Pick up your daily reward comfortably in your own four walls!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyall}
+{useicon} use it to open the reward wall
+{backtoinbox}"""

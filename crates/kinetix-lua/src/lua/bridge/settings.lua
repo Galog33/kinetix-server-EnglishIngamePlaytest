@@ -303,7 +303,6 @@ return {
 	STAMINA_TRAINER = { "staminaTrainer", false },
 	STAMINA_TRAINER_DELAY = { "staminaTrainerDelay", 5 },
 	STAMINA_TRAINER_GAIN = { "staminaTrainerGain", 1 },
-	START_STREAK_LEVEL = { "startStreakLevel", 0 },
 	STASH_MANAGE_AMOUNT = { "stashCountByEachTime", 100000 },
 	STASH_MOVING = { "stashMoving", false },
 	STATUSQUERY_TIMEOUT = { "statusTimeout", 5000 },

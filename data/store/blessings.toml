@@ -1,0 +1,99 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Blessings"
+icon = "Category_Blessings.png"
+shortcut = "blessings"
+description = """
+<i>Reduces your character's chance to lose any items as well as the amount of your character's experience and skill loss upon death:</i>
+
+&#8226; 1 blessing = 8.00% less Skill / XP loss, 30% equipment protection
+&#8226; 2 blessing = 16.00% less Skill / XP loss, 55% equipment protection
+&#8226; 3 blessing = 24.00% less Skill / XP loss, 75% equipment protection
+&#8226; 4 blessing = 32.00% less Skill / XP loss, 90% equipment protection
+&#8226; 5 blessing = 40.00% less Skill / XP loss, 100% equipment protection
+&#8226; 6 blessing = 48.00% less Skill / XP loss, 100% equipment protection
+&#8226; 7 blessing = 56.00% less Skill / XP loss, 100% equipment protection
+
+{character} 
+{limit|5} 
+{info} added directly to the Record of Blessings 
+{info} characters with a red or black skull will always lose all equipment upon death"""
+
+[[product]]
+name = "All Regular Blessings"
+service = "all-blessings"
+amounts = [
+    { count = 1, price = 130 },
+    { count = 5, price = 650 },
+]
+picture = "All_PvE_Blessings.png"
+
+[[product]]
+name = "Blood of the Mountain"
+blessing = 7
+price = 25
+picture = "Blood_of_the_Mountain.png"
+
+[[product]]
+name = "Death Redemption"
+service = "death-redemption"
+price = 260
+picture = "Death_Redemption.png"
+description = """
+<i>Reduces the penalty of your character's most recent death.</i>
+
+{character}
+{info} can only be used for the most recent death and only within 24 hours after this death"""
+
+[[product]]
+name = "Heart of the Mountain"
+blessing = 8
+price = 25
+picture = "Heart_of_the_Mountain.png"
+
+[[product]]
+name = "The Embrace of Tibia"
+blessing = 6
+price = 15
+picture = "Embrace_of_Tibia.png"
+
+[[product]]
+name = "The Fire of the Suns"
+blessing = 4
+price = 15
+picture = "Fire_of_the_Suns.png"
+
+[[product]]
+name = "The Spark of the Phoenix"
+blessing = 3
+price = 20
+picture = "Spark_of_the_Phoenix.png"
+
+[[product]]
+name = "The Spiritual Shielding"
+blessing = 5
+price = 15
+picture = "Spiritual_Shielding.png"
+
+[[product]]
+name = "The Wisdom of Solitude"
+blessing = 2
+price = 15
+picture = "Wisdom_of_Solitude.png"
+
+[[product]]
+name = "Twist of Fate"
+blessing = 1
+amounts = [
+    { count = 1, price = 8 },
+    { count = 5, price = 40 },
+]
+picture = "Twist_of_Fate.png"
+description = """
+<i>Protects your character's regular blessings or an Amulet of Loss if you are unfortunate enough to die in a PvP fight.</i>
+
+{character}
+{limit|5}
+{info} added directly to the Record of Blessings
+{info} does not work for characters with a red or black skull"""

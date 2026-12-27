@@ -4,8 +4,11 @@
 //! Echoes, the raids they call and the wardens that lead some of them.
 #![allow(clippy::unwrap_used, clippy::field_reassign_with_default)]
 
+use std::sync::Arc;
+
 use kinetix_core::Position;
 use kinetix_data::{
+    atlas::Atlas,
     items::{ItemType, ItemTypes, Layer},
     map::BaseMap,
     otbm::{RawItem, RawTile},
@@ -288,6 +291,38 @@ fn a_warden_gives_dust_scroll_catalyst_and_points_once() {
     assert!(now - start >= 600);
 }
 
+/// Four parts, one below the other. None comes to the last.
+fn atlas() -> Atlas {
+    let part = |y| match y {
+        0..15 => 1,
+        15..30 => 3,
+        30..50 => 2,
+        _ => 4,
+    };
+    let ground = (0..60).map(|y| format!("{}: 100 60 {}\n", 100 + y, part(y)));
+    let ground: String = ground.collect();
+    Atlas::read(|name| {
+        Ok(match name {
+            "map.toml" => include_str!("../../../data/cyclopedia-map/map.toml").into(),
+            "areas.toml" => r#"
+                [[area]]
+                id = 1
+                name = "Area"
+                parts = [
+                    { id = 1, name = "One" },
+                    { id = 2, name = "Two" },
+                    { id = 3, name = "Three" },
+                    { id = 4, name = "Four", echoes = false },
+                ]"#
+            .into(),
+            "points.toml" => String::new(),
+            "passages.toml" => "passages = []".into(),
+            _ => ground.clone(),
+        })
+    })
+    .unwrap()
+}
+
 fn born_in(world: &mut World, name: &str, places: impl Iterator<Item = Position>) {
     let spawns = places.map(|position| Spawn {
         name: name.into(),
@@ -306,10 +341,7 @@ fn each_part_of_the_map_has_one_echo_and_another_after_it() {
     // Too small a part, and a barred one.
     born_in(&mut world, "rat", (0..3).map(|n| at(2 * n, 20)));
     born_in(&mut world, "rat", (0..10).map(|n| at(2 * n, 55)));
-    let parts = [[1_u16; 10].as_slice(), &[2; 10], &[3; 3], &[4; 10]].concat();
-    world.note_echo_parts(0, &parts[..15]);
-    world.note_echo_parts(15, &parts[15..]);
-    world.bar_echoes(at(0, 50), at(59, 59));
+    world.atlas = Arc::new(atlas());
     assert_eq!(world.start_echoes(), 2);
     let mut found: Vec<_> = world.echoes().collect();
     found.sort_by_key(|it| it.0.y);

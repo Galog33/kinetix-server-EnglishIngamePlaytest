@@ -142,7 +142,6 @@ fn game(thing: u16) -> Game {
     let report = game.load(&Folders {
         own: own_scripts(),
         ported: None,
-        festivals: false,
     });
     assert!(report.waiting.is_empty(), "{:?}", report.waiting);
     assert!(report.broken.is_empty(), "{:?}", report.broken);

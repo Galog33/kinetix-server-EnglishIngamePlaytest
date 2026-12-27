@@ -18,7 +18,7 @@ mod position;
 mod stand;
 
 pub use attributes::{Attribute, Attributes};
-pub use calendar::date_of;
+pub use calendar::{Day, Moment, date_of};
 pub use coins::{
     COIN_PACK, CoinDetails, CoinPayment, CoinTrade, Coins, Price, Sibling, StoreEntry,
 };

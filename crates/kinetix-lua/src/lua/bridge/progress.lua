@@ -126,13 +126,11 @@ end
 
 -- Opens the store where it changes its name, and asks for the new one.
 function Player:ask_new_name()
-	local NAME_CHANGE = 65002 -- number of the offer
-	local ASKS_AFTER = 100
-	old(self):openStore("extras")
+	local ASKS_AFTER = 100 -- milliseconds, for the client to open the window
+	native.ask_name(self, true)
 	kinetix.after(ASKS_AFTER, function()
 		if self:exists() then
-			local send = require("gamestore.senders").sendRequestPurchaseData
-			send(native.creature(self, "number"), NAME_CHANGE, GameStore.ClientOfferTypes.CLIENT_STORE_OFFER_NAMECHANGE)
+			native.ask_name(self, false)
 		end
 	end)
 end
@@ -164,5 +162,5 @@ end
 
 -- The daily reward may be taken once more.
 function world.renew_daily_rewards()
-	return UpdateDailyRewardServerSave()
+	return native.renew_reward_day()
 end

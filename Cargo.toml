@@ -24,6 +24,7 @@ anyhow = "1"
 fastrand = "2"
 flate2 = "1"
 hashbrown = "0.17"
+jiff = "1"
 memory-stats = "1"
 mlua = { version = "0.12", features = ["luajit", "vendored"] }
 proptest = "1"

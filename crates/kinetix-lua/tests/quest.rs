@@ -47,7 +47,6 @@ fn start() -> Game {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content.clone()),
-        festivals: false,
     };
     game.engine.load(&folders).unwrap();
     let places = fs::read_to_string(content.join("world/otservbr-npc.xml"));

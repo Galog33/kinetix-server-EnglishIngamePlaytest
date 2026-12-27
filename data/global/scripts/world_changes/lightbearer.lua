@@ -1,5 +1,4 @@
--- The Lightbearer: from the server save of November 11 to the one of November 15 ten basins have to stay lit. LightbearerActive comes
--- from the script of the event (data/json/eventscheduler/scripts). From the news of tibia.com and the fansites:
+-- The Lightbearer: from the server save of November 11 to the one of November 15 ten basins have to stay lit. From the news of tibia.com and the fansites:
 -- * a basin burns for 3 hours after the last torch; if a single one goes out, the world has failed
 -- * Lucius, in the Magician Quarter of Yalahar, gives the magical torch; each character lights each basin once
 -- * each light gives 1 to 3 midnight shards and calls the creatures of darkness of that basin
@@ -11,6 +10,8 @@
 -- * on the day of the success the Spirits of Light wander around the cities and heal
 -- ASSUMED(15.40): the chance of the celestial torch, how many spirits each city has, the exact place of the basins (the sources only name the regions), how many creatures come, that the prizes ask for
 -- the success of the world, and that Lucius leads to the hall of the prizes (officially by a wagon of Kazordoon).
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("The Lightbearer")
 Lightbearer = Lightbearer or {}
 local Event = Lightbearer
 
@@ -88,7 +89,7 @@ function Event.countLit(player)
 end
 
 function Event.canClaim(player, now)
-	return not LightbearerActive and quest:isDone() and quest:canClaim(now) and Event.countLit(player) > 0
+	return not is_on and quest:isDone() and quest:canClaim(now) and Event.countLit(player) > 0
 end
 
 local function showBasins(id)
@@ -188,7 +189,7 @@ function Event.light(player, position, now)
 	if not index then
 		return false
 	end
-	if not LightbearerActive or Event.hasFailed() then
+	if not is_on or Event.hasFailed() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is too late to light this basin.")
 		return true
 	end
@@ -266,7 +267,7 @@ end
 -- How many shards the character can trade now and what Lucius gives for them
 ---@return number shards, number experience
 function Event.getExperienceOffer(player, now)
-	if LightbearerActive or not quest:isDone() or not quest:canClaim(now) then
+	if is_on or not quest:isDone() or not quest:canClaim(now) then
 		return 0, 0
 	end
 	local left = config.trade.limit - quest:getMark(player, "shards-traded")
@@ -314,7 +315,7 @@ end
 
 local startup = GlobalEvent("LightbearerStartup")
 function startup.onStartup()
-	if LightbearerActive then
+	if is_on then
 		Event.start(os.time())
 	else
 		Event.finish(os.time())
@@ -325,7 +326,7 @@ startup:register()
 
 local clock = GlobalEvent("LightbearerClock")
 function clock.onThink()
-	if LightbearerActive then
+	if is_on then
 		Event.check(os.time())
 	elseif quest.reward then
 		for _, player in ipairs(Game.getPlayers()) do

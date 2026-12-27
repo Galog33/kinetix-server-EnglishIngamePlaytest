@@ -1,70 +1,25 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! Reads the events of the year: when each one lasts and what it changes.
+//! The events of the year: when each one lasts and what it changes.
 
-use serde::Deserialize;
-
-/// A moment as clocks where the server is show it.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
-pub struct Moment {
-    pub year: u16,
-    pub month: u8,
-    pub day: u8,
-    pub hour: u8,
-    pub minute: u8,
-    pub second: u8,
-}
-
-impl Moment {
-    fn read(date: &str, time: &str) -> Option<Self> {
-        let mut date = date.split('/').map(str::trim);
-        let (month, day) = (date.next()?.parse().ok()?, date.next()?.parse().ok()?);
-        let year = date.next()?.parse().ok()?;
-        let mut time = time.split(':').map(str::trim);
-        let (hour, minute) = (time.next()?.parse().ok()?, time.next()?.parse().ok()?);
-        let second = time.next().map_or(Ok(0), str::parse).ok()?;
-        let is_real = (1970..=2200).contains(&year)
-            && (1..=12).contains(&month)
-            && (1..=31).contains(&day)
-            && hour < 24
-            && minute < 60
-            && second < 60;
-        is_real.then_some(Self {
-            year,
-            month,
-            day,
-            hour,
-            minute,
-            second,
-        })
-    }
-}
+use kinetix_core::{Day, Moment};
+use serde::{Deserialize, Serialize};
 
 /// What an event changes, in hundredths of the usual.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Changes {
-    #[serde(rename = "exprate")]
     pub experience: u16,
-    #[serde(rename = "skillrate")]
     pub skill: u16,
-    #[serde(rename = "lootrate")]
     pub loot: u16,
-    #[serde(rename = "bosslootrate")]
+    /// Of what bosses that reward each fighter give.
     pub boss_loot: u16,
-    #[serde(rename = "spawnrate")]
     pub births: u16,
-    /// 120 adds 20 points to the chance of a fusion.
-    #[serde(rename = "forgechance", alias = "forge-chance")]
-    pub forge: u16,
-    #[serde(rename = "bosscooldown")]
     pub boss_wait: u16,
-    #[serde(rename = "doublebestiary")]
+    /// Points, in a hundred, that add to the chance of a fusion.
+    pub forge: i16,
     pub double_bestiary: bool,
-    #[serde(rename = "doublebosstiary")]
     pub double_bosstiary: bool,
-    #[serde(rename = "fastexercise", alias = "doubleexercise")]
     pub fast_exercise: bool,
 }
 
@@ -76,8 +31,8 @@ impl Default for Changes {
             loot: 100,
             boss_loot: 100,
             births: 100,
-            forge: 100,
             boss_wait: 100,
+            forge: 0,
             double_bestiary: false,
             double_bosstiary: false,
             fast_exercise: false,
@@ -85,111 +40,401 @@ impl Default for Changes {
     }
 }
 
+impl Changes {
+    /// All of them at once. Different changes to the same thing go together,
+    /// and the same one counts once.
+    #[must_use]
+    pub fn together(all: &[Self]) -> Self {
+        let rate = |of: fn(&Self) -> u16| {
+            let mut seen = Vec::new();
+            for rate in all.iter().map(of) {
+                if !seen.contains(&rate) {
+                    seen.push(rate);
+                }
+            }
+            let start = 100_u32;
+            let all = seen.iter().fold(start, |total, &rate| {
+                (total.saturating_mul(rate.into()) / 100).min(u16::MAX.into())
+            });
+            u16::try_from(all).unwrap_or(u16::MAX)
+        };
+        let mut forge: Vec<_> = all.iter().map(|it| it.forge).collect();
+        forge.sort_unstable();
+        forge.dedup();
+        Self {
+            experience: rate(|it| it.experience),
+            skill: rate(|it| it.skill),
+            loot: rate(|it| it.loot),
+            boss_loot: rate(|it| it.boss_loot),
+            births: rate(|it| it.births),
+            boss_wait: rate(|it| it.boss_wait),
+            forge: forge.into_iter().fold(0, i16::saturating_add),
+            double_bestiary: all.iter().any(|it| it.double_bestiary),
+            double_bosstiary: all.iter().any(|it| it.double_bosstiary),
+            fast_exercise: all.iter().any(|it| it.fast_exercise),
+        }
+    }
+}
+
+impl Changes {
+    #[must_use]
+    pub fn skill(&self) -> f64 {
+        f64::from(self.skill) / 100.0
+    }
+
+    /// How much more likely loot is.
+    #[must_use]
+    pub fn loot(&self) -> f64 {
+        f64::from(self.loot) / 100.0
+    }
+
+    #[must_use]
+    pub fn boss_loot(&self) -> f64 {
+        f64::from(self.boss_loot) / 100.0
+    }
+
+    /// How long a monster takes to return.
+    #[must_use]
+    pub fn wait(&self, usual: u64) -> u64 {
+        usual * 100 / u64::from(self.births.max(1))
+    }
+
+    #[must_use]
+    pub fn fusion(&self, usual: u32) -> u32 {
+        usual.saturating_add_signed(self.forge.into()).min(100)
+    }
+}
+
+/// How calendars show an event.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Kind {
+    #[default]
+    Bonus,
+    Special,
+    /// Only an icon beside the day.
+    Seasonal,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Festival {
-    pub name: String,
-    pub from: Moment,
-    pub until: Moment,
-    /// A script that runs only while it lasts.
-    pub script: Option<String>,
+    pub name: Box<str>,
+    pub description: Box<str>,
+    pub kind: Kind,
+    /// The highest is shown first.
+    pub priority: u8,
+    /// Dark and light, as "#235c00".
+    pub colors: [Box<str>; 2],
+    /// From the server save of one day to that of another.
+    pub days: Vec<(Day, Day)>,
+    /// Between these hours and minutes of each day instead.
+    pub hours: Option<[(u8, u8); 2]>,
     pub changes: Changes,
 }
 
-#[derive(Deserialize)]
-struct RawYear {
-    events: Vec<serde_json::Value>,
+impl Festival {
+    /// Whether it takes place at a moment. `day` is the one of the last server
+    /// save, which clocks past midnight do not say.
+    #[must_use]
+    pub fn is_on(&self, now: Moment, day: Day) -> bool {
+        let mut days = self.days.iter();
+        let Some([start, end]) = self.hours else {
+            return days.any(|&(first, last)| first <= day && day < last);
+        };
+        let clock = (now.hour, now.minute);
+        days.any(|&(first, last)| first <= now.date && now.date <= last)
+            && start <= clock
+            && clock < end
+    }
 }
 
 #[derive(Deserialize)]
-struct RawFestival {
+#[serde(deny_unknown_fields)]
+struct RawYear {
     #[serde(default)]
+    event: Vec<RawFestival>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawFestival {
     name: String,
-    startdate: String,
-    enddate: String,
-    hour: Option<String>,
-    starthour: Option<String>,
-    endhour: Option<String>,
-    script: Option<String>,
-    ingame: Option<Changes>,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    kind: Kind,
+    priority: Option<u8>,
+    colors: Option<[String; 2]>,
+    days: Vec<[Day; 2]>,
+    hours: Option<[String; 2]>,
+    experience: Option<u16>,
+    skill: Option<u16>,
+    loot: Option<u16>,
+    boss_loot: Option<u16>,
+    births: Option<u16>,
+    boss_wait: Option<u16>,
+    #[serde(default)]
+    forge: i16,
+    #[serde(default)]
+    double_bestiary: bool,
+    #[serde(default)]
+    double_bosstiary: bool,
+    #[serde(default)]
+    fast_exercise: bool,
+}
+
+/// An hour of a day, written as "18:30".
+fn clock(text: &str) -> Option<(u8, u8)> {
+    let (hour, minute) = text.split_once(':')?;
+    let (hour, minute) = (hour.parse().ok()?, minute.parse().ok()?);
+    let is_real = minute < 60 && (hour < 24 || (hour, minute) == (24, 0));
+    is_real.then_some((hour, minute))
 }
 
 impl RawFestival {
     fn check(self) -> Result<Festival, String> {
-        let hour = self.hour.as_deref();
-        let from = self.starthour.as_deref().or(hour).unwrap_or("00:00");
-        let until = self.endhour.as_deref().or(hour).unwrap_or("23:59:59");
-        let dates = Moment::read(&self.startdate, from).zip(Moment::read(&self.enddate, until));
-        let (from, until) = dates
-            .filter(|(from, until)| from <= until)
-            .ok_or_else(|| format!("{:?} has dates that make no sense", self.name))?;
-        let script = self.script.filter(|script| !script.is_empty());
-        // It names a file of one folder, not one anywhere else.
-        if let Some(script) = &script
-            && script.contains(['/', '\\', ':'])
-        {
-            return Err(format!("{:?} has a script out of its folder", self.name));
+        /// More than this is a slip of the fingers.
+        const MOST: u16 = 10_000;
+        let is_color = |color: &String| {
+            let digits = color.strip_prefix('#').unwrap_or_default();
+            digits.len() == 6 && digits.bytes().all(|digit| digit.is_ascii_hexdigit())
+        };
+        let hours = match &self.hours {
+            None => None,
+            Some([start, end]) => {
+                let hours = clock(start).zip(clock(end));
+                let hours = hours.filter(|(start, end)| start < end);
+                let (start, end) =
+                    hours.ok_or("hours have to be such as [\"18:00\", \"22:30\"]")?;
+                Some([start, end])
+            }
+        };
+        for [first, last] in &self.days {
+            if first > last || (first == last && hours.is_none()) {
+                return Err("an event has to end after it begins".into());
+            }
         }
+        let rates = [
+            self.experience,
+            self.skill,
+            self.loot,
+            self.boss_loot,
+            self.births,
+            self.boss_wait,
+        ];
+        if rates.iter().flatten().any(|&rate| rate > MOST) || self.births == Some(0) {
+            return Err(format!("what is 100 as usual goes up to {MOST}"));
+        }
+        if !(-100..=100).contains(&self.forge) {
+            return Err("forge goes from -100 to 100".into());
+        }
+        let colors = self
+            .colors
+            .unwrap_or_else(|| ["#235c00".into(), "#2d7400".into()]);
+        if !colors.iter().all(is_color) {
+            return Err("a color has to be such as \"#235c00\"".into());
+        }
+        let usual = Changes::default();
         Ok(Festival {
-            name: self.name,
-            from,
-            until,
-            script,
-            changes: self.ingame.unwrap_or_default(),
+            name: self.name.into(),
+            description: self.description.into(),
+            kind: self.kind,
+            priority: self.priority.unwrap_or(match self.kind {
+                Kind::Bonus => 2,
+                Kind::Special => 5,
+                Kind::Seasonal => 6,
+            }),
+            colors: colors.map(Into::into),
+            days: self.days.into_iter().map(Into::into).collect(),
+            hours,
+            changes: Changes {
+                experience: self.experience.unwrap_or(usual.experience),
+                skill: self.skill.unwrap_or(usual.skill),
+                loot: self.loot.unwrap_or(usual.loot),
+                boss_loot: self.boss_loot.unwrap_or(usual.boss_loot),
+                births: self.births.unwrap_or(usual.births),
+                boss_wait: self.boss_wait.unwrap_or(usual.boss_wait),
+                forge: self.forge,
+                double_bestiary: self.double_bestiary,
+                double_bosstiary: self.double_bosstiary,
+                fast_exercise: self.fast_exercise,
+            },
         })
     }
 }
 
-/// Reads the events of a file, and says what is wrong with those it leaves
-/// out.
+/// Reads the events of the year.
 ///
 /// # Errors
-/// Fails if the file is not a list of events at all.
-pub fn read(file: &str) -> Result<(Vec<Festival>, Vec<String>), serde_json::Error> {
-    let year: RawYear = serde_json::from_str(file)?;
-    let (mut festivals, mut refused) = (Vec::new(), Vec::new());
-    for (place, raw) in year.events.into_iter().enumerate() {
-        let read = serde_json::from_value::<RawFestival>(raw);
-        match read
-            .map_err(|error| error.to_string())
-            .and_then(RawFestival::check)
-        {
-            Ok(festival) => festivals.push(festival),
-            Err(reason) => refused.push(format!("event {}: {reason}", place + 1)),
+/// Fails with what is wrong in the text, and in which event.
+pub fn read(text: &str) -> Result<Vec<Festival>, String> {
+    let year: RawYear = toml::from_str(text).map_err(|error| error.to_string())?;
+    let mut festivals = Vec::<Festival>::new();
+    for raw in year.event {
+        let name = raw.name.clone();
+        let festival = raw.check().map_err(|reason| format!("{name}: {reason}"))?;
+        if festivals.iter().any(|known| known.name == festival.name) {
+            return Err(format!("{name}: it is there twice"));
         }
+        festivals.push(festival);
     }
-    Ok((festivals, refused))
+    Ok(festivals)
+}
+
+#[derive(Serialize)]
+struct ShownYear<'a> {
+    events: Vec<Shown<'a>>,
+}
+
+#[derive(Serialize)]
+struct Shown<'a> {
+    name: &'a str,
+    startdate: String,
+    enddate: String,
+    description: &'a str,
+    colors: ShownColors<'a>,
+    details: ShownDetails,
+}
+
+#[derive(Serialize)]
+struct ShownColors<'a> {
+    colordark: &'a str,
+    colorlight: &'a str,
+}
+
+#[derive(Serialize)]
+struct ShownDetails {
+    displaypriority: u8,
+    isseasonal: u8,
+    specialevent: u8,
+}
+
+/// The events as the websites of these servers read them, to show them in the
+/// calendar of the client.
+///
+/// # Errors
+/// Fails if they cannot be written, which no event does.
+pub fn for_websites(festivals: &[Festival]) -> Result<String, serde_json::Error> {
+    let date = |day: Day| format!("{:02}/{:02}/{:04}", day.month, day.day, day.year);
+    let mut days: Vec<_> = festivals
+        .iter()
+        .flat_map(|festival| festival.days.iter().map(move |&days| (days, festival)))
+        .collect();
+    days.sort_by_key(|&(days, _)| days);
+    let events = days.into_iter().map(|((first, last), festival)| Shown {
+        name: &festival.name,
+        startdate: date(first),
+        enddate: date(last),
+        description: &festival.description,
+        colors: ShownColors {
+            colordark: &festival.colors[0],
+            colorlight: &festival.colors[1],
+        },
+        details: ShownDetails {
+            displaypriority: festival.priority,
+            isseasonal: (festival.kind == Kind::Seasonal).into(),
+            specialevent: (festival.kind == Kind::Special).into(),
+        },
+    });
+    serde_json::to_string_pretty(&ShownYear {
+        events: events.collect(),
+    })
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
+    const REAL: &str = include_str!("../../../data/events/events.toml");
+
+    fn day(text: &str) -> Day {
+        Day::read(text).unwrap()
+    }
+
     #[test]
-    fn events_of_a_year_are_read_and_bad_ones_told() {
-        let file = r#"{ "events": [
-            { "name": "Double Loot", "startdate": "12/18/2026", "enddate": "12/21/2026",
-              "hour": "06:00", "ingame": { "lootrate": 200 }, "colors": {} },
-            { "name": "Day", "startdate": "1/2/2027", "enddate": "1/2/2027", "script": "day.lua" },
-            { "name": "Back", "startdate": "1/2/2027", "enddate": "1/1/2027" },
-            { "name": "Out", "startdate": "1/2/2027", "enddate": "1/3/2027", "script": "../x.lua" },
-            { "name": "Odd", "startdate": "1/2/2027", "enddate": "1/3/2027",
-              "ingame": { "exprate": -5 } }
-        ] }"#;
-        let (festivals, refused) = read(file).unwrap();
-        assert_eq!((festivals.len(), refused.len()), (2, 3));
-        let [loot, day] = &festivals[..] else {
-            panic!("two are right")
+    fn the_file_of_the_server_is_read() {
+        let year = read(REAL).unwrap();
+        assert_eq!(year.len(), 31);
+        assert_eq!(year.iter().map(|it| it.days.len()).sum::<usize>(), 80);
+        let forge = year.iter().find(|it| &*it.name == "Forge Time").unwrap();
+        assert_eq!(forge.changes.forge, 20);
+        let shown = for_websites(&year).unwrap();
+        let shown: serde_json::Value = serde_json::from_str(&shown).unwrap();
+        let first = &shown["events"][0];
+        assert_eq!(shown["events"].as_array().unwrap().len(), 80);
+        assert_eq!(first["startdate"], "12/04/2026");
+        assert_eq!(first["details"]["displaypriority"], 2);
+    }
+
+    #[test]
+    fn they_last_from_one_server_save_to_another() {
+        let text = "[[event]]\nname = \"One\"\ndays = [[\"2026-12-18\", \"2026-12-20\"]]";
+        let days = &read(text).unwrap()[0];
+        // At two in the morning the save was that of the day before.
+        let night = |of: &str, save: &str| days.is_on(day(of).at(2, 0, 0), day(save));
+        assert!(!night("2026-12-18", "2026-12-17"));
+        assert!(night("2026-12-19", "2026-12-18") && night("2026-12-20", "2026-12-19"));
+        assert!(!night("2026-12-21", "2026-12-20"));
+        let hours = format!("{text}\nhours = [\"18:00\", \"22:30\"]");
+        let hours = &read(&hours).unwrap()[0];
+        let at =
+            |hour, minute| hours.is_on(day("2026-12-20").at(hour, minute, 0), day("2026-12-20"));
+        assert_eq!(
+            [at(17, 59), at(18, 0), at(22, 29), at(22, 30)],
+            [false, true, true, false]
+        );
+    }
+
+    #[test]
+    fn mistakes_are_told_with_their_event() {
+        let days = "days = [[\"2026-12-18\", \"2026-12-20\"]]";
+        for (wrong, reason) in [
+            ("days = [[\"2026-12-18\", \"2026-12-18\"]]", "end after"),
+            ("days = [[\"2026-13-18\", \"2026-12-18\"]]", "2026-13-18"),
+            (&*format!("{days}\nlot = 200"), "lot"),
+            (&*format!("{days}\nloot = 20000"), "10000"),
+            (&*format!("{days}\nhours = [\"22:00\", \"6:00\"]"), "hours"),
+            (
+                &*format!("{days}\ncolors = [\"red\", \"#123456\"]"),
+                "color",
+            ),
+        ] {
+            let text = format!("[[event]]\nname = \"One\"\n{wrong}");
+            let told = read(&text).unwrap_err();
+            assert!(told.contains(reason), "{told}");
+        }
+        let twice = format!("[[event]]\nname = \"One\"\n{days}\n").repeat(2);
+        assert!(read(&twice).unwrap_err().contains("twice"));
+    }
+
+    #[test]
+    fn changes_are_parts_of_the_usual() {
+        let usual = Changes::default();
+        assert_eq!((usual.wait(60_000), usual.fusion(50)), (60_000, 50));
+        let more = Changes {
+            births: 200,
+            forge: 20,
+            ..usual
         };
-        assert_eq!(
-            (loot.from.day, loot.until.day, loot.until.hour),
-            (18, 21, 6)
-        );
-        assert_eq!((loot.changes.loot, loot.changes.experience), (200, 100));
-        assert_eq!(
-            (day.from.hour, day.until.hour, day.until.second),
-            (0, 23, 59)
-        );
-        assert_eq!(day.script.as_deref(), Some("day.lua"));
-        assert!(read("[]").is_err());
+        assert_eq!((more.wait(60_000), more.fusion(65)), (30_000, 85));
+        assert_eq!(more.fusion(95), 100);
+        // Nobody is born all at once because of a mistake in a file.
+        let none = Changes { births: 0, ..usual };
+        assert_eq!(none.wait(1_000), 100_000);
+    }
+
+    #[test]
+    fn different_changes_go_together_and_the_same_one_counts_once() {
+        let of = |experience, forge| Changes {
+            experience,
+            forge,
+            ..Changes::default()
+        };
+        let all = Changes::together(&[of(200, 20), of(150, 0), of(200, 20), of(100, 5)]);
+        assert_eq!((all.experience, all.forge, all.loot), (300, 25, 100));
+        let most = Changes::together(&[of(10_000, 0), of(9_999, 0)]);
+        assert_eq!(most.experience, u16::MAX);
+        assert_eq!(Changes::together(&[]), Changes::default());
     }
 }

@@ -11,7 +11,7 @@ function MonsterType:generateLootRoll(config, resultTable, player)
 
 	local factor = config.factor or 1.0
 	if self:isRewardBoss() then
-		factor = factor * SCHEDULE_BOSS_LOOT_RATE / 100
+		factor = factor * Game.getEventBonus("boss_loot") / 100
 	end
 
 	local result = resultTable or {}

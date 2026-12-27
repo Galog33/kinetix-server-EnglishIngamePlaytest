@@ -1,0 +1,697 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Furniture"
+icon = "Category_HouseFurniture.png"
+takes_tokens = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Alchemistic Cabinet"
+kit = 27664
+price = 100
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Alchemistic Chair"
+kit = 27662
+price = 50
+
+[[product]]
+name = "Alchemistic Table"
+kit = 27665
+price = 80
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Artist Chair"
+kit = 34036
+price = 50
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Artist Chest"
+kit = 34040
+price = 50
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Artist Shelf"
+kit = 34030
+price = 110
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Artist Table"
+kit = 34034
+price = 80
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Comfy Cabinet"
+kit = 28942
+price = 100
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Comfy Chair"
+kit = 28934
+price = 70
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Comfy Chest"
+kit = 28938
+price = 60
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Comfy Table"
+kit = 28936
+price = 60
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Cupboard"
+kit = 34276
+price = 90
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Dwarven Stone Cabinet"
+kit = 31192
+price = 100
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Dwarven Stone Chair"
+kit = 31185
+price = 50
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Dwarven Stone Chest"
+kit = 31187
+price = 80
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Dwarven Stone Table"
+kit = 31191
+price = 50
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use it to open up some storage space
+{backtoinbox}"""
+
+[[product]]
+name = "Ferocious Cabinet"
+kit = 23421
+price = 110
+
+[[product]]
+name = "Ferocious Chair"
+kit = 23409
+price = 50
+
+[[product]]
+name = "Ferocious Table"
+kit = 23414
+price = 50
+
+[[product]]
+name = "Ferocious Trunk"
+kit = 23423
+price = 80
+
+[[product]]
+name = "Flower Cabinet"
+kit = 39775
+price = 90
+
+[[product]]
+name = "Flower Chair"
+kit = 39768
+price = 60
+
+[[product]]
+name = "Flower Chest"
+kit = 39777
+price = 60
+
+[[product]]
+name = "Flower Table"
+kit = 39772
+price = 80
+
+[[product]]
+name = "Grandiose Chair"
+kit = 35915
+price = 60
+
+[[product]]
+name = "Grandiose Couch Left"
+kit = 35959
+price = 60
+
+[[product]]
+name = "Grandiose Couch Middle"
+kit = 35960
+price = 60
+
+[[product]]
+name = "Grandiose Couch Right"
+kit = 35961
+price = 60
+
+[[product]]
+name = "Grandiose Cupboard"
+kit = 35911
+price = 100
+
+[[product]]
+name = "Grandiose Gilded Chest"
+kit = 35923
+price = 90
+
+[[product]]
+name = "Grandiose Refined Chest"
+kit = 35919
+price = 70
+
+[[product]]
+name = "Grandiose Table"
+kit = 35913
+price = 50
+
+[[product]]
+name = "Heart Cabinet"
+kit = 33032
+price = 100
+
+[[product]]
+name = "Heart Chair"
+kit = 33036
+price = 50
+
+[[product]]
+name = "Heart Chest"
+kit = 33043
+price = 80
+
+[[product]]
+name = "Heart Table"
+kit = 33034
+price = 80
+
+[[product]]
+name = "Hrodmir Chair"
+kit = 31693
+price = 50
+
+[[product]]
+name = "Hrodmir Chest"
+kit = 31687
+price = 80
+
+[[product]]
+name = "Hrodmir Cupboard"
+kit = 31705
+price = 100
+
+[[product]]
+name = "Hrodmir Table"
+kit = 31679
+price = 50
+
+[[product]]
+name = "Ice Cabinet"
+kit = 32775
+price = 100
+
+[[product]]
+name = "Ice Chest"
+kit = 32780
+price = 80
+
+[[product]]
+name = "Ice Stool"
+kit = 32778
+price = 50
+
+[[product]]
+name = "Ice Table"
+kit = 32777
+price = 60
+
+[[product]]
+name = "Katana Display"
+kit = 37804
+price = 70
+
+[[product]]
+name = "Kitchen Chair"
+kit = 34292
+price = 50
+
+[[product]]
+name = "Kitchen Chest"
+kit = 34296
+price = 50
+
+[[product]]
+name = "Kitchen Table"
+kit = 34285
+price = 100
+
+[[product]]
+name = "Knightly Bench Large Left"
+kit = 39518
+price = 80
+
+[[product]]
+name = "Knightly Bench Large Right"
+kit = 39520
+price = 80
+
+[[product]]
+name = "Knightly Bench Left"
+kit = 39517
+price = 60
+
+[[product]]
+name = "Knightly Bench Middle"
+kit = 39519
+price = 80
+
+[[product]]
+name = "Knightly Bench Right"
+kit = 39521
+price = 60
+
+[[product]]
+name = "Knightly Cabinet"
+kit = 39441
+price = 100
+
+[[product]]
+name = "Knightly Chair"
+kit = 39419
+price = 70
+
+[[product]]
+name = "Knightly Chess Table"
+kit = 39427
+price = 60
+
+[[product]]
+name = "Knightly Chest"
+kit = 39504
+price = 60
+
+[[product]]
+name = "Knightly Decorative Shield"
+kit = 39502
+price = 60
+
+[[product]]
+name = "Knightly Table"
+kit = 39423
+price = 60
+
+[[product]]
+name = "Kraken Cabinet"
+kit = 37179
+price = 100
+
+[[product]]
+name = "Kraken Chair"
+kit = 37174
+price = 60
+
+[[product]]
+name = "Kraken Chest"
+kit = 37181
+price = 70
+
+[[product]]
+name = "Kraken Table"
+kit = 37178
+price = 60
+
+[[product]]
+name = "Leaf Chair"
+kit = 37004
+price = 80
+
+[[product]]
+name = "Log Chest"
+kit = 37011
+price = 80
+
+[[product]]
+name = "Magnificent Cabinet"
+kit = 23419
+price = 100
+
+[[product]]
+name = "Magnificent Chair"
+kit = 23405
+price = 60
+
+[[product]]
+name = "Magnificent Table"
+kit = 23418
+price = 60
+
+[[product]]
+name = "Magnificent Trunk"
+kit = 23427
+price = 70
+
+[[product]]
+name = "Opulent Book Case"
+kit = 42332
+price = 100
+
+[[product]]
+name = "Opulent Chair"
+kit = 42320
+price = 60
+
+[[product]]
+name = "Opulent Chest"
+kit = 42328
+price = 60
+
+[[product]]
+name = "Opulent Item Stand"
+kit = 42350
+price = 50
+
+[[product]]
+name = "Opulent Spice Rack"
+kit = 42334
+price = 100
+
+[[product]]
+name = "Opulent Table"
+kit = 42324
+price = 70
+
+[[product]]
+name = "Ornate Cabinet"
+kit = 26162
+price = 100
+
+[[product]]
+name = "Ornate Chair"
+kit = 26158
+price = 50
+
+[[product]]
+name = "Ornate Chest"
+kit = 26165
+price = 80
+
+[[product]]
+name = "Ornate Table"
+kit = 26161
+price = 50
+
+[[product]]
+name = "Round Side Table"
+kit = 31208
+price = 50
+
+[[product]]
+name = "Rustic Cabinet"
+kit = 23700
+price = 100
+
+[[product]]
+name = "Rustic Chair"
+kit = 23695
+price = 50
+
+[[product]]
+name = "Rustic Table"
+kit = 23698
+price = 50
+
+[[product]]
+name = "Rustic Trunk"
+kit = 23702
+price = 80
+
+[[product]]
+name = "Sculptor Chair"
+kit = 34050
+price = 50
+
+[[product]]
+name = "Sculptor Chest"
+kit = 34054
+price = 50
+
+[[product]]
+name = "Sculptor Shelf"
+kit = 34044
+price = 110
+
+[[product]]
+name = "Sculptor Table"
+kit = 34048
+price = 80
+
+[[product]]
+name = "Seafarer Cabinet"
+kit = 42273
+price = 100
+
+[[product]]
+name = "Seafarer Chair"
+kit = 42267
+price = 60
+
+[[product]]
+name = "Seafarer Chest"
+kit = 42275
+price = 60
+
+[[product]]
+name = "Seafarer Table"
+kit = 42271
+price = 70
+
+[[product]]
+name = "Shroom Cupboard"
+kit = 37009
+price = 80
+
+[[product]]
+name = "Skeletal Cabinet"
+kit = 28687
+price = 100
+
+[[product]]
+name = "Skeletal Chair"
+kit = 28676
+price = 50
+
+[[product]]
+name = "Skeletal Chest"
+kit = 28682
+price = 80
+
+[[product]]
+name = "Skeletal Table"
+kit = 28680
+price = 50
+
+[[product]]
+name = "Square Side Table"
+kit = 31207
+price = 50
+
+[[product]]
+name = "Stump Table"
+kit = 37008
+price = 50
+
+[[product]]
+name = "Toolbox"
+kit = 35171
+price = 50
+
+[[product]]
+name = "Vengothic Cabinet"
+kit = 25227
+price = 100
+
+[[product]]
+name = "Vengothic Chair"
+kit = 25223
+price = 50
+
+[[product]]
+name = "Vengothic Chest"
+kit = 25229
+price = 80
+
+[[product]]
+name = "Vengothic Table"
+kit = 25225
+price = 50
+
+[[product]]
+name = "Verdant Cabinet"
+kit = 26105
+price = 100
+
+[[product]]
+name = "Verdant Chair"
+kit = 26103
+price = 50
+
+[[product]]
+name = "Verdant Table"
+kit = 26111
+price = 80
+
+[[product]]
+name = "Verdant Trunk"
+kit = 26107
+price = 50
+
+[[product]]
+name = "Volcanic Chair"
+kit = 36634
+price = 60
+
+[[product]]
+name = "Volcanic Chest"
+kit = 36630
+price = 80
+
+[[product]]
+name = "Volcanic Shelf"
+kit = 36640
+price = 100
+
+[[product]]
+name = "Volcanic Table"
+kit = 36638
+price = 50
+
+[[product]]
+name = "Wooden Bookcase"
+kit = 31194
+price = 50
+
+[[product]]
+name = "Wooden Cabinet"
+kit = 35175
+price = 90
+
+[[product]]
+name = "Wooden Stool"
+kit = 35167
+price = 50
+
+[[product]]
+name = "Workbench"
+kit = 35163
+price = 90
+
+[[product]]
+name = "Zaoan Cabinet"
+kit = 37782
+price = 100
+
+[[product]]
+name = "Zaoan Hassock"
+kit = 37778
+price = 60
+
+[[product]]
+name = "Zaoan Side Table"
+kit = 37803
+price = 60

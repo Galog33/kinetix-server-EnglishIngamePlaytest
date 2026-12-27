@@ -52,10 +52,13 @@ local function replace()
 	parts.soulpit.after_library()
 	parts.taints.after_library()
 	parts.hirelings.after_library()
+	parts.atlas.after_library()
 end
 
-return function(folder, has_festivals)
+return function(folder)
 	read_settings(folder)
+	-- Scripts ask for the events of today as they are read.
+	parts.boards.follow_server_save()
 	parts.folder = folder
 	local core, pack = folder .. "/base", folder .. "/global"
 
@@ -172,9 +175,6 @@ return function(folder, has_festivals)
 	parts.echoes.after_scripts()
 	parts.hirelings.after_scripts()
 	parts.follow_arrivals()
-	if has_festivals then
-		parts.festivals.open(core, run)
-	end
 	table.insert(kinetix.after_loading, parts.monsters.finish)
 	table.insert(kinetix.after_loading, parts.npcs.finish)
 	table.insert(kinetix.after_loading, kinetix.check_deaths)

@@ -47,6 +47,9 @@ pub enum Feat {
         kind: u8,
     },
     Spell(u16),
+    /// A part of the map discovered completely, or a whole area.
+    Part(u16),
+    Area(u16),
 }
 
 impl World {

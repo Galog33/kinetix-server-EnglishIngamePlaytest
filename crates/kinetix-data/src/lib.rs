@@ -3,6 +3,9 @@
 
 //! Readers for the static files the server loads at startup.
 
+pub mod atlas;
+pub mod calendar;
+pub mod catalog;
 pub mod digging;
 pub mod festivals;
 pub mod gear;
@@ -16,8 +19,10 @@ pub mod proficiency;
 mod protobuf;
 pub mod provisions;
 pub mod raids;
+pub mod rewards;
 pub mod spawns;
 mod tag;
+pub mod tasks;
 pub mod wardrobe;
 
 pub use tag::ListError;

@@ -1,12 +1,11 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! What the store, the calendar and the task board change in the game.
+//! What the store and the calendar change in the game.
 
-use kinetix_game::{Act, Attack, Creature, Elite, Might, Player, Quarry, Talisman};
-use mlua::Table;
+use kinetix_game::{Act, Attack, Creature, Might, Player};
 
-use crate::{context::Context, object::Who};
+use crate::object::Who;
 
 use super::Natives;
 
@@ -34,9 +33,6 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         world.practise(who.0, practises);
     })?;
     natives.ask("practises", |world, who: Who| world.practises(who.0))?;
-    natives.change("set_event_experience", |world, percent: u16| {
-        world.set_event_experience(percent);
-    })?;
     natives.change(
         "strengthen_potions",
         |world, (percent, bonus): (u16, i16)| {
@@ -44,24 +40,6 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         },
     )?;
     natives.change("keep_potions", |world, last: bool| world.keep_potions(last))?;
-    natives.change(
-        "celebrate",
-        |world, (rates, beasts, bosses): ([u16; 5], bool, bool)| {
-            let [skill, loot, boss_loot, births, forge] = rates;
-            world.celebrate(kinetix_game::Festivity {
-                skill,
-                loot,
-                boss_loot,
-                births,
-                forge: i16::try_from(i32::from(forge) - 100).unwrap_or(i16::MAX),
-                double_bestiary: beasts,
-                double_bosstiary: bosses,
-            });
-        },
-    )?;
-    natives.change("set_calendar_boost", |world, (who, percent): (Who, u16)| {
-        world.set_calendar_boost(who.0, percent);
-    })?;
     natives.change("set_hazard", |world, (who, level): (Who, u16)| {
         world.set_hazard(who.0, level);
     })?;
@@ -71,12 +49,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("spare_hazard", |world, (who, spared): (Who, bool)| {
         world.spare_hazard(who.0, spared);
     })?;
-    souls(natives)?;
-    natives.add("set_quarries", |lua, (who, list): (Who, Vec<Table>)| {
-        let quarries = list.iter().map(quarry).collect::<mlua::Result<_>>()?;
-        Context::of(lua)?.world().set_quarries(who.0, quarries);
-        Ok(())
-    })
+    souls(natives)
 }
 
 /// The soulpit and animus mastery.
@@ -119,29 +92,5 @@ fn souls(natives: &Natives<'_>) -> mlua::Result<()> {
     })?;
     natives.change("master_soul", |world, (who, race): (Who, u16)| {
         world.master_soul(who.0, race);
-    })
-}
-
-fn quarry(table: &Table) -> mlua::Result<Quarry> {
-    let talisman = match table.get::<Option<Table>>("talisman")? {
-        Some(talisman) => Some(Talisman {
-            item: talisman.get("item")?,
-            damage: (talisman.get("damage")?, talisman.get("damage_chance")?),
-            life_leech: (talisman.get("leech")?, talisman.get("leech_chance")?),
-        }),
-        None => None,
-    };
-    let elite = match table.get::<Option<Table>>("elite")? {
-        Some(elite) => Some(Elite {
-            hits_harder: elite.get("hits_harder")?,
-            hurts_less: elite.get("hurts_less")?,
-        }),
-        None => None,
-    };
-    Ok(Quarry {
-        race: table.get("race")?,
-        marks: table.get("marks")?,
-        talisman,
-        elite,
     })
 }

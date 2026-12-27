@@ -46,6 +46,10 @@ pub(crate) enum Due {
     RaidStep,
     /// The monsters of a raid have been there for long enough.
     RaidEnd,
+    /// Time to see what changed on the map of the Cyclopedia.
+    Atlas,
+    /// Time to see which events of the year take place.
+    Festivals,
 }
 
 impl World {
@@ -114,6 +118,8 @@ impl World {
             Due::Raid => self.raid_clock(),
             Due::RaidStep => self.raid_step(),
             Due::RaidEnd => self.end_raids(),
+            Due::Atlas => self.atlas_clock(),
+            Due::Festivals => self.festival_clock(),
             Due::Fade { item, x, y, z } => {
                 self.fade(
                     item,

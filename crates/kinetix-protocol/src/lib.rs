@@ -4,9 +4,11 @@
 //! Wire format of the 15.40 client protocol: bytes in, typed messages out.
 //! No sockets and no game rules here.
 
+mod atlas;
 mod banner;
 mod bestiary;
 mod bosstiary;
+mod calendar;
 mod chat;
 mod client;
 mod combat;
@@ -30,9 +32,12 @@ mod prey;
 mod proficiency;
 mod profile;
 mod report;
+mod rewards;
 mod rsa;
 mod server;
 mod social;
+mod storefront;
+mod tasks;
 mod team;
 mod thing;
 mod trade;
@@ -41,6 +46,10 @@ mod wheel;
 mod wire;
 mod xtea;
 
+pub use atlas::{
+    AreaShare, Dweller, MapRequest, area_raids, map_creature_met, map_creatures, map_discovered,
+    map_donations, map_here, map_part, map_passage, map_raid, map_speed, part_raids,
+};
 pub use banner::{Banner, banner};
 pub use bestiary::{
     BeastView, BestiaryAction, CharmTarget, CharmView, LootView, RaceView, TrackedView,
@@ -51,6 +60,7 @@ pub use bosstiary::{
     BossPoints, BossView, BosstiaryAction, ChosenBoss, PlaceView, boss_learned, boss_places,
     bosstiary, bosstiary_rules,
 };
+pub use calendar::{CalendarGift, ShownDay, ShownGift, ShownState, calendar};
 pub use chat::{
     Heard, Message, channel_closed, channel_news, channel_opened, channels, message, motto_editor,
     private_opened, talk,
@@ -63,7 +73,7 @@ pub use combat::{
     spell_waits, target_lost, unjustified,
 };
 pub use dialog::{Dialog, DialogAnswer, dialog};
-pub use effects::{effect, missile, sound};
+pub use effects::{effect, effect_ended, missile, sound};
 pub use exiva::{ExivaView, exiva_options, exiva_suppressed};
 pub use forge::{
     ForgeEntry, ForgeGroup, ForgeItem, ForgeRequest, ForgeResult, ForgeView, TierPrice, forge,
@@ -123,6 +133,9 @@ pub use profile::{
     profile_titles, profile_victims, ranking,
 };
 pub use report::{Flaw, Offence, ReportRequest, text_to_report};
+pub use rewards::{
+    RewardBundle, reward_balance, reward_days, reward_history, reward_today, reward_wall,
+};
 pub use rsa::{RsaError, RsaKey};
 pub use server::{
     Basics, BoostView, Skill, Skills, Stats, basic_data, creature_light, creature_moved,
@@ -134,6 +147,18 @@ pub use social::{
     AccountView, FoundAccount, InvitationView, MemberView, SocialProblem, SocialRequest,
     social_badges, social_blocked, social_found, social_friends, social_invitations, social_notice,
     social_problem, social_rules,
+};
+pub use storefront::{
+    StoreAmount, StoreAnswer, StoreBanner, StoreEnd, StoreLine, StoreLook, StoreProduct,
+    StoreQuestion, StoreRequest, StoreSection, StoreShelf, StoreSibling, StoreTarget, StoreTrade,
+    StoreTrouble, ask_hireling_name, cosmetic_tokens, store_bought, store_button, store_coins,
+    store_description, store_featured, store_history, store_question, store_refusal,
+    store_sections, store_shelf, store_trade,
+};
+pub use tasks::{
+    BountyView, BountyWindow, DeliveryView, KillView, TaskFunds, TaskGoods, TaskOfferView,
+    TaskPraise, TaskRequest, TaskShopWindow, WeeklyWindow, bounty_window, pit_window, task_done,
+    task_funds, task_shop, weekly_window,
 };
 pub use team::{
     Goal, LeaderRequest, MemberRequest, TeamMemberView, TeamTerms, TeamView, own_team, teams,

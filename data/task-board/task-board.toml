@@ -1,0 +1,107 @@
+# The task board. See README.md in this folder.
+# "A hundred" means percent. Pairs are [least, most] unless they say otherwise.
+
+enabled = true
+
+[bounty]
+# Percent for a better task: [at first, at most]. Each time a creature is
+# offered and not taken its chances rise, until `steps` times.
+silver_chance = [10, 75]
+gold_chance = [5, 20]
+platinum_chance = 5
+steps = 15
+# How many reroll tokens can be kept: [usual, after buying the higher limit].
+reroll_tokens = [10, 20]
+# A preferred creature comes this many times more often.
+preferred_weight = 5
+# In bounty points. The first place for creatures is free, the second costs
+# `place_price`, the third twice that, and so on.
+clear_price = 10
+place_price = 300
+
+[elite]
+# Percent more damage from the monster, and less damage to it.
+hits_harder = 75
+hurts_less = 25
+experience_times = 2
+# In elite bounty points.
+talisman_price = 2500
+reroll_limit_price = 1000
+
+[talisman]
+item = 51978
+# Percent, for each attack.
+damage_chance = 15
+life_leech_chance = 10
+# In bounty points: [the first level, more for each level].
+price = [5, 12]
+levels = 355
+
+[weekly]
+# Creatures of any kind: this many for Beginner, twice for Adept and so on.
+any_creature = 1000
+# How many tasks: [usual, with the expansion of the store].
+kill_tasks = [5, 8]
+delivery_tasks = [6, 9]
+# Hunting task points of a delivery; those of a kill task are below.
+delivery_points = 75
+# Soulseals of each finished task.
+soulseals = 1
+# From so many finished tasks on, the points of the week are worth more:
+# [tasks, times].
+multipliers = [[4, 2], [8, 3], [12, 5], [16, 8]]
+
+# The client has exactly four difficulties.
+[[difficulty]]
+name = "Beginner"
+level = 1
+stars = [2, 2]
+kills = [50, 110]
+bounty_points = 3
+elite_points = 1
+# Experience for each creature a bounty task asks for.
+experience = 15
+weekly_kills = [10, 30]
+weekly_items = [5, 15]
+weekly_points = 25
+# The most experience of a weekly kill task; 0 for no limit.
+weekly_experience = 200000
+
+[[difficulty]]
+name = "Adept"
+level = 30
+stars = [2, 3]
+kills = [80, 190]
+bounty_points = 7
+elite_points = 10
+experience = 97.5
+weekly_kills = [30, 60]
+weekly_items = [15, 30]
+weekly_points = 50
+weekly_experience = 800000
+
+[[difficulty]]
+name = "Expert"
+level = 150
+stars = [3, 4]
+kills = [150, 310]
+bounty_points = 16
+elite_points = 30
+experience = 510
+weekly_kills = [50, 80]
+weekly_items = [30, 50]
+weekly_points = 100
+weekly_experience = 3000000
+
+[[difficulty]]
+name = "Master"
+level = 400
+stars = [4, 5]
+kills = [300, 600]
+bounty_points = 27
+elite_points = 60
+experience = 1875
+weekly_kills = [80, 200]
+weekly_items = [50, 100]
+weekly_points = 110
+weekly_experience = 0

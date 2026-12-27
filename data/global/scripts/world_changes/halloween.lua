@@ -1,9 +1,11 @@
--- Halloween. HalloweenActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- Halloween.
 -- From the wikis: from the server save of October 31 to the one of November 3, The Mutated Pumpkin appears every 4 hours in the
 -- desert west of Darashia. For 30 minutes after its death, those who fought it reach its remains by a gate east of Darashia and use
 -- an obsidian knife on them. The Halloween Hare walks around only on October 31.
 -- ASSUMED(15.40): the exact positions and the text of the message about the death. The room behind the gate is not in the map, so the
 -- remains lie where the gate should be.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Halloween")
 Halloween = Halloween or {}
 local Event = Halloween
 
@@ -144,7 +146,7 @@ function Event.check(now)
 			remove(Event.pumpkin)
 		end
 		Event.pumpkin = nil
-		CyclopediaMap.eventRaids[config.pumpkin.monster] = nil
+		Game.showRaid(config.pumpkin.monster, nil)
 		return
 	end
 
@@ -158,12 +160,12 @@ function Event.check(now)
 	-- the Cyclopedia map tells about the raids of the next hour
 	local nextStart = start + config.pumpkin.interval
 	local hasNext = Event.day(nextStart) ~= nil
-	CyclopediaMap.eventRaids[config.pumpkin.monster] = (running or hasNext) and {
+	Game.showRaid(config.pumpkin.monster, (running or hasNext) and {
 		position = Event.place(running and start or nextStart),
 		monsters = { config.pumpkin.monster },
 		running = running,
 		startsAt = not running and nextStart or nil,
-	} or nil
+	} or nil)
 end
 
 local death = CreatureEvent("HalloweenPumpkinDeath")
@@ -182,7 +184,7 @@ death:register()
 
 local clock = GlobalEvent("HalloweenClock")
 function clock.onThink()
-	if HalloweenActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

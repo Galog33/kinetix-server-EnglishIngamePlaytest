@@ -212,6 +212,7 @@ impl World {
             return;
         };
         let tally = hunts.tallies.entry(beast.race).or_default();
+        let is_first = tally.kills == 0;
         let before = beast.stage(tally.kills);
         tally.kills = tally.kills.saturating_add(amount);
         let after = beast.stage(tally.kills);
@@ -225,6 +226,10 @@ impl World {
             let race = beast.race;
             self.emit(GameEvent::BeastLearned { id, race });
             self.celebrate_feat(id, Feat::Beast { race, stage: after });
+        }
+        if is_first {
+            let news = crate::MapNews::Met(beast.race);
+            self.emit(GameEvent::MapNews { id, news });
         }
         if tracked {
             self.tell_once(GameEvent::TrackedChanged { id });

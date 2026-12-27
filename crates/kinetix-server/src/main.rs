@@ -26,13 +26,18 @@ use std::{
 
 use anyhow::{Context, Result};
 use kinetix_data::{
+    atlas::Atlas,
+    calendar::CalendarRules,
+    catalog::Catalog,
     digging::Digging,
-    houses, imbuements,
+    festivals, houses, imbuements,
     items::ItemTypes,
     map::MapBuilder,
     proficiency::Proficiencies,
     raids::{self, Raid},
+    rewards::RewardRules,
     spawns::{self, Spawn},
+    tasks::TaskRules,
 };
 use kinetix_db::{Address, Database, Estate, Opened, Storage, StorageError};
 use kinetix_game::{Store, World};
@@ -178,11 +183,11 @@ async fn run(config: Config) -> Result<()> {
     open_houses(&mut world, estate);
     info!("{} offers in the market", market.offers.len());
     world.open_the_market(market.offers, market.deals);
+    follow_festivals(&mut world, &config.world)?;
     let scripts = Folders {
         ported: Some(config.data.folder.clone())
             .filter(|folder| folder.join("base/core.lua").exists()),
         own: config.data.folder,
-        festivals: config.world.festivals,
     };
 
     let (commands, inbox) = mpsc::channel(COMMAND_QUEUE);
@@ -296,6 +301,16 @@ fn load_world(files: &config::Data) -> Result<World> {
     if let Some(folder) = there(files.folder.join("raids")) {
         world.load_raids(read_raids(&folder)?);
     }
+    let store = files.folder.join("store");
+    if let Some(path) = there(store.join("store.toml")) {
+        let page = |name: &str| {
+            fs::read_to_string(store.join(name)).map_err(|error| format!("{name}: {error}"))
+        };
+        let catalog = Catalog::read(&text(&path)?, page);
+        let catalog = catalog.map_err(|problem| anyhow::anyhow!("the store: {problem}"))?;
+        info!("the store sells {} products", catalog.products.len());
+        world.catalog = Arc::new(catalog);
+    }
     if let Some(path) = there(files.item("imbuements.xml")) {
         world.imbuements = imbuements::read(&text(&path)?).with_context(|| invalid(&path))?;
     }
@@ -330,7 +345,66 @@ fn load_world(files: &config::Data) -> Result<World> {
             looks.with_context(|| invalid(&path))?;
         }
     }
+    let board = files.folder.join("task-board");
+    if there(board.join("task-board.toml")).is_some() {
+        let file = |name: &str| {
+            fs::read_to_string(board.join(name)).map_err(|error| format!("{name}: {error}"))
+        };
+        let rules = TaskRules::read(file).map_err(anyhow::Error::msg);
+        world.task_rules = Arc::new(rules.with_context(|| invalid(&board))?);
+    }
+    let rewards = files.folder.join("daily-reward/daily-reward.toml");
+    if let Some(rewards) = there(rewards) {
+        let read = RewardRules::read(&fs::read_to_string(&rewards)?);
+        let read = read.map_err(anyhow::Error::msg);
+        world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
+    }
+    let festivals = files.folder.join("events/events.toml");
+    if let Some(path) = there(festivals) {
+        let read = festivals::read(&fs::read_to_string(&path)?).map_err(anyhow::Error::msg);
+        world.festivals = Arc::new(read.with_context(|| invalid(&path))?);
+    }
+    let calendar = files
+        .folder
+        .join("anniversary-calendar/anniversary-calendar.toml");
+    if let Some(path) = there(calendar) {
+        let read = CalendarRules::read(&fs::read_to_string(&path)?).map_err(anyhow::Error::msg);
+        world.calendar = Arc::new(read.with_context(|| invalid(&path))?);
+    }
+    let atlas = files.folder.join("cyclopedia-map");
+    if there(atlas.join("map.toml")).is_some() {
+        let file = |name: &str| {
+            fs::read_to_string(atlas.join(name)).map_err(|error| format!("{name}: {error}"))
+        };
+        let read = Atlas::read(file).map_err(anyhow::Error::msg);
+        world.atlas = Arc::new(read.with_context(|| invalid(&atlas))?);
+    }
+    for problem in world.calendar_problems() {
+        warn!("anniversary-calendar: {problem}");
+    }
+    for problem in world.reward_problems() {
+        warn!("daily-reward: {problem}");
+    }
+    for problem in world.check_task_rules() {
+        warn!("task board: {problem}");
+    }
+    for problem in world.catalog_problems() {
+        warn!("store: {problem}");
+    }
     Ok(world)
+}
+
+/// Leaves the events of the year out if this world has none, or writes them for
+/// the website.
+fn follow_festivals(world: &mut World, config: &config::World) -> anyhow::Result<()> {
+    if !config.festivals {
+        world.festivals = Arc::default();
+    }
+    if let Some(path) = &config.festivals_for_website {
+        let events = festivals::for_websites(&world.festivals)?;
+        fs::write(path, events).with_context(|| format!("could not write {}", path.display()))?;
+    }
+    Ok(())
 }
 
 /// Gives the houses back what was in them and does what was due since the

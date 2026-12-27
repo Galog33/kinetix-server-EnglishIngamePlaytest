@@ -12,18 +12,15 @@ use std::fs;
 use common::Game;
 use kinetix_core::{Data, Position};
 use kinetix_data::{
+    calendar::CalendarRules,
     items::ItemTypes,
     map::BaseMap,
     otbm::{RawItem, RawTile},
+    rewards::RewardRules,
+    tasks::{Delivery, TaskRules},
 };
-use kinetix_game::{Favor, GameEvent, Player, World};
+use kinetix_game::{GameEvent, Player, RewardNews, TaskOrder, World};
 use kinetix_lua::Folders;
-
-const WALL: u8 = 0xD8;
-const HISTORY: u8 = 0xD9;
-const CLAIM: u8 = 0xDA;
-const CALENDAR: u8 = 0x5E;
-const BOARD: u8 = 0x5F;
 
 /// Who asks, for the pieces of script of these tests.
 const ME: &str = "local me = Game.getPlayers()[1] ";
@@ -45,22 +42,23 @@ fn start() -> Game {
         .collect();
     let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
     world.number_items_from(1_000);
+    let rewards = fs::read_to_string(content.join("daily-reward/daily-reward.toml"));
+    world.rewards = RewardRules::read(&rewards.unwrap()).unwrap().into();
     let mut game = Game::new(world, Position::new(105, 105, 7));
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     game.engine.load(&folders).unwrap();
-    // The calendar runs once a year: here today is its second day. Its days
-    // change at the hour of the server save.
-    game.old(
-        "local hour = tonumber(configManager.getString(configKeys.GLOBAL_SERVER_SAVE_TIME):match('^%d+'))
-        local config, day = AnniversaryCalendar.config, os.date('*t', os.time() - (24 + hour) * 3600)
-        config.startYear, config.startMonth, config.startDay = day.year, day.month, day.day
-        local last = os.date('*t', os.time() + 60 * 86400)
-        config.xpEnd = { year = last.year, month = last.month, day = last.day }",
-    );
+    // The calendar runs once a year: here today is its second day.
+    {
+        let mut world = game.world.borrow_mut();
+        let path = "anniversary-calendar/anniversary-calendar.toml";
+        let calendar = fs::read_to_string(common::content().join(path)).unwrap();
+        world.calendar = CalendarRules::read(&calendar).unwrap().into();
+        let today = world.calendar.first.plus(1).at(12, 0, 0).unix();
+        world.set_epoch(today);
+    }
     game.engine.startup(game.now);
     game.world.borrow_mut().equip(game.player, Vec::new());
     game.run("assert(world.players()[1]:give(2854))");
@@ -104,139 +102,89 @@ impl Game {
             other => panic!("{name} is {other:?}"),
         }
     }
+}
 
-    /// Sends a packet and returns the ones that come back.
-    fn ask(&mut self, opcode: u8, rest: &[u8]) -> Vec<Vec<u8>> {
-        self.now += 6_000;
-        self.world.borrow_mut().set_time(self.now);
-        assert!(self.engine.receive(self.player, opcode, rest, self.now));
-        self.engine.settle(self.now);
-        self.wait(700);
-        let events = self.events().into_iter();
-        let sent = events.filter_map(|event| match event {
-            GameEvent::Sent { message, .. } => Some(message.to_vec()),
+#[test]
+#[ignore = "needs the content and the map"]
+fn scripts_open_the_daily_reward_and_hear_of_it() {
+    let game = start();
+    let streak = |game: &Game| {
+        let world = game.world.borrow();
+        world.reward_wall(game.player).unwrap().streak
+    };
+    game.run(
+        "on.daily_reward(function(player, day, streak)
+            player:set_data('test.told', day * 10 + streak)
+        end)
+        local me = world.players()[1]
+        me:open('daily reward', me:position())",
+    );
+    let news = |game: &Game| {
+        let events = game.events().into_iter();
+        let news = events.filter_map(|event| match event {
+            GameEvent::RewardNews { news, .. } => Some(news),
             _ => None,
         });
-        sent.collect()
-    }
-
-    fn at_shrine(&self) {
-        self.old(&format!(
-            "{ME} DailyReward.loadDailyReward(me:getId(), 0, me:getPosition())"
-        ));
-        self.events();
-    }
-}
-
-fn answer(sent: &[Vec<u8>], opcode: u8) -> &[u8] {
-    let found = sent.iter().find(|message| message[0] == opcode);
-    found.unwrap_or_else(|| panic!("no {opcode:#04X} in {sent:02X?}"))
-}
-
-fn has_text(message: &[u8], text: &str) -> bool {
-    message.windows(text.len()).any(|it| it == text.as_bytes())
-}
-
-#[test]
-#[ignore = "needs the content and the map"]
-fn the_daily_reward_is_given_once_a_day() {
-    let mut game = start();
-    let wall = game.ask(WALL, &[]);
-    answer(&wall, 0xE4);
-    // Not taken yet, on the first day.
-    assert_eq!(answer(&wall, 0xE2)[1..8], [0, 0, 0, 0, 0, 0, 0]);
-    assert!(has_text(
-        answer(&game.ask(HISTORY, &[]), 0xED),
-        "don't have any entries"
-    ));
-    // Far from a shrine it costs a token.
-    let refused = game.ask(CLAIM, &[0]);
-    assert!(has_text(answer(&refused, 0xED), "enough collection tokens"));
-    game.at_shrine();
-    answer(&game.ask(CLAIM, &[0]), 0xE2);
-    assert_eq!(game.number("daily-reward.cosmetic-tokens"), 4);
-    assert_eq!(game.number("daily-reward.streak"), 1);
-    // Not twice.
-    let refused = game.ask(CLAIM, &[0]);
-    assert!(has_text(answer(&refused, 0xED), "already collected"));
-    assert_eq!(game.number("daily-reward.cosmetic-tokens"), 4);
-    assert!(has_text(
-        answer(&game.ask(HISTORY, &[]), 0xE5),
-        "Claimed reward no.1"
-    ));
-    // The next save opens another day; the fourth one gives experience.
-    let another_day = "kv.set('daily-reward.last-save', 5) UpdateDailyRewardServerSave()";
-    for day in 2..=4 {
-        // The save is told by its time, which is the same here all along.
-        game.old(&format!(
-            "{ME} me:setStorageValue(DailyReward.storages.avoidDouble, 0)"
-        ));
-        game.old(another_day);
-        game.old(&format!("{ME} DailyReward.init(me:getId())"));
-        game.at_shrine();
-        game.ask(CLAIM, &[0]);
-        assert_eq!(game.number("daily-reward.streak"), day);
-    }
-    assert_eq!(game.player(|it| it.boosts().daily), (25, 1_800));
-    assert_eq!(game.player(|it| it.boosts().percent()), 25);
-}
-
-#[test]
-#[ignore = "needs the content and the map"]
-fn a_day_without_the_reward_ends_the_streak() {
-    let mut game = start();
-    game.at_shrine();
-    game.ask(CLAIM, &[0]);
-    assert_eq!(game.number("daily-reward.streak"), 1);
-    let again = format!("{ME} DailyReward.init(me:getId())");
-    // Three days were missed, with one joker or none to pay for them. The
-    // last save is another one each day.
-    game.old(
-        "for day = 1, 4 do
-            kv.set('daily-reward.last-save', day) UpdateDailyRewardServerSave()
-        end",
-    );
-    game.old(&again);
-    assert_eq!(game.number("daily-reward.streak"), 0);
-}
-
-#[test]
-#[ignore = "needs the content and the map"]
-fn the_calendar_gives_its_rewards() {
-    let mut game = start();
-    // Today it is the experience of weapons, for some hours of fighting.
-    let sent = game.ask(CALENDAR, &[1]);
-    assert_eq!(answer(&sent, 0x5A)[0], 0x5A);
-    let favor = |game: &Game| {
-        let world = game.world.borrow();
-        world.favor(game.player, Favor::Mastery)
+        news.collect::<Vec<_>>()
     };
-    assert!((favor(&game) - 100.0).abs() < 0.01);
-    assert_eq!(game.player(|it| it.boosts().calendar), 1);
-    // Neither the same day again nor one to come.
-    game.ask(CALENDAR, &[1]);
-    game.ask(CALENDAR, &[9]);
-    game.ask(CALENDAR, &[200]);
-    assert_eq!(game.player(|it| it.boosts().calendar), 1);
-    // Yesterday can still be claimed: tokens.
-    game.ask(CALENDAR, &[0]);
-    assert_eq!(game.player(|it| it.boosts().calendar), 2);
-    assert_eq!(game.number("daily-reward.cosmetic-tokens"), 5);
+    assert!(news(&game).contains(&RewardNews::Wall { at_shrine: true }));
+    game.world.borrow_mut().take_reward(game.player);
+    game.engine.settle(game.now);
+    assert_eq!(streak(&game), 1);
+    assert_eq!(game.number("test.told"), 11);
+    // A script renews the day only once its time has come.
+    game.run("world.renew_daily_rewards()");
+    game.world.borrow_mut().take_reward(game.player);
+    assert_eq!(streak(&game), 1);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn scripts_open_the_calendar_and_give_its_mounts() {
+    let game = start();
+    game.run(
+        "local me = world.players()[1]
+        assert(world.calendar_is_on())
+        me:open('calendar')
+        local mounts = world.calendar_mounts()
+        assert(mounts.claims == 30 and mounts['until'] - mounts.from == 8 * 86400)
+        assert(mounts.kinds[1].name == 'horse' and #mounts.kinds[1].colors == 5)
+        local state, claims = me:calendar_mount()
+        assert(state == 'claims' and claims == 0)
+        assert(not me:choose_calendar_mount('horse', 'red'))",
+    );
+    game.old(&format!(
+        "{ME} assert(Game.isCalendarOpen() and me:getCalendarMount() == 'claims')"
+    ));
+    let events = game.events();
+    let shown = |event: &GameEvent| matches!(event, GameEvent::CalendarShown { .. });
+    assert!(events.iter().any(shown));
 }
 
 #[test]
 #[ignore = "needs the content and the map"]
 fn tasks_mark_their_monsters_and_count_them() {
     let mut game = start();
-    let sent = game.ask(BOARD, &[0]);
-    assert_eq!(answer(&sent, 0x5B)[1], 0);
-    assert_eq!(answer(&game.ask(BOARD, &[1]), 0x5B)[1], 1);
-    assert_eq!(answer(&game.ask(BOARD, &[10]), 0x5B)[1], 2);
-    // An elite task, and one of its monsters beside the player.
-    answer(&game.ask(BOARD, &[2, 0, 1]), 0x5B);
-    answer(&game.ask(BOARD, &[5, 0]), 0x5B);
-    game.wait(10);
-    let race = game.number("task-board.bounty.task-0.race-id");
+    let folder = common::content().join("task-board");
+    let read = |name: &str| fs::read_to_string(folder.join(name)).map_err(|it| it.to_string());
+    let rules = TaskRules::read(read).unwrap();
+    {
+        let mut world = game.world.borrow_mut();
+        // A task may ask for a hundred of these.
+        let alone = rules.deliveries.iter().map(Delivery::item).filter(|&item| {
+            let kind = world.item_types().get(item);
+            !kind.is_some_and(|kind| kind.stackable() && kind.takeable)
+        });
+        assert_eq!(alone.collect::<Vec<_>>(), [0; 0], "these do not stack");
+        world.task_rules = rules.into();
+        let elite = TaskOrder::ChooseBounty {
+            difficulty: 0,
+            elite: true,
+        };
+        world.order_task(game.player, elite);
+        world.order_task(game.player, TaskOrder::Select(0));
+    }
+    let race = game.player(|it| it.tasks.bounty[0].race);
     game.old(&format!(
         "{ME} local at = me:getPosition()
         local kind = MonsterType({race})
@@ -272,7 +220,17 @@ fn tasks_mark_their_monsters_and_count_them() {
         .creature(monster)
         .map_or(0, |it| it.health());
     assert_eq!(left, 0);
-    assert_eq!(game.number("task-board.bounty.task-0.current"), 1);
+    assert_eq!(game.player(|it| it.tasks.bounty[0].current), 1);
+    game.run(
+        "local me = world.players()[1]
+        me:give_points('soulseals', 5)
+        me:give_points('task', 7)
+        assert(me:take_points('soulseals', 2) and not me:take_points('soulseals', 4))
+        assert(me:points('soulseals') == 3 and me:points('task') == 7 and me:points('elite') == 0)
+        assert(not pcall(me.give_points, me, 'gold', 1) and not pcall(me.give_points, me, 'task', -1))
+        me:expand_tasks()",
+    );
+    assert!(game.player(|it| it.tasks.expansion));
 }
 
 #[test]

@@ -1,4 +1,6 @@
 -- ASSUMED(15.40): his words, and that he leads to the hall of the lightbearers and back
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("The Lightbearer")
 local TOPIC_TORCH, TOPIC_EXPERIENCE, TOPIC_GOLD = 1, 2, 3
 
 local npcHandler = npc("Lucius", {
@@ -67,7 +69,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			config.lucius:sendMagicEffect(CONST_ME_TELEPORT)
 		end
 	elseif MsgContains(message, "light") or MsgContains(message, "torch") then
-		if not LightbearerActive then
+		if not is_on then
 			npcHandler:say("The veil between the worlds is safe for now.", npc, creature)
 		elseif Lightbearer.hasFailed() then
 			npcHandler:say("One of the basins has gone out. We have failed.", npc, creature)

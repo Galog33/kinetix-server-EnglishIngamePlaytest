@@ -359,9 +359,32 @@ local function use_obelisk(player, item)
 	if item:getId() == SoulPit.obeliskActive or not is_free() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Someone is fighting in the soulpit!")
 	else
-		Taskboard.openSoulpitWindow(player)
+		if not native.open_pit(player) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Soulpit encounters are not available on this server.")
+		end
 	end
 	return true
+end
+
+-- Who chose a race in the window begins the fight, unless it is told why not.
+-- No level is needed.
+function kinetix.hooks.pit(who, race)
+	local player = classes.old(who)
+	if not rawget(_G, "SoulPit") then
+		return "Soulpit encounters are not available on this server."
+	end
+	local kinds, cores = soulpit.cores()
+	local kind = kinds[cores[race] or 0]
+	if not kind then
+		return "That creature is not available in the Soulpit."
+	end
+	local here, there = player:getPosition(), SoulPit.obeliskPosition
+	if here.z ~= there.z or here:getDistance(there) > 3 then
+		return "The Soulpit entrance is no longer authorized."
+	elseif not is_free() then
+		return "Someone is fighting in the soulpit!"
+	end
+	start(kind, { player })
 end
 
 ------------------------------------------------------------------- for others
@@ -418,24 +441,6 @@ function soulpit.after_library()
 		SoulPit[name] = run
 		classes.own(run)
 	end
-	-- What the window of soulseals asks for. No level is needed.
-	own("canOpenWindow", function(player)
-		local here, there = player:getPosition(), SoulPit.obeliskPosition
-		return is_free() and here.z == there.z and here:getDistance(there) <= 3
-	end)
-	own("startSoloFight", function(player, name)
-		local kind = MonsterType(name)
-		if not kind or not SoulPit.canOpenWindow(player) then
-			return false
-		end
-		start(kind, { player })
-		return true
-	end)
-	own("abortSoloFight", function(player)
-		if fight and fight.fighters[player:getId()] then
-			finish()
-		end
-	end)
 	SoulPit.zone:blockFamiliars()
 	SoulPit.zone:trapMonsters()
 

@@ -37,6 +37,16 @@
 <div class="in">
 <p>O projeto ainda não tem versões numeradas. Cada item abaixo é uma entrega já publicada no repositório.</p>
 <ol class="log" reversed>
+<li><div><h3>Loja, Task Board, mapa, prêmio diário e calendário</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>As cinco janelas grandes foram refeitas. Cobrar, contar e entregar agora é com o próprio servidor, e o que cada dono quer mudar ficou em arquivos simples, um guia para cada um: <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/store/README.md">loja</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/task-board/README.md">Task Board</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/cyclopedia-map/README.md">mapa</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/daily-reward/README.md">prêmio diário</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/events/README.md">eventos do ano</a> e <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/anniversary-calendar/README.md">calendário de aniversário</a>.</p><ul>
+<li>Um preço ou prêmio escrito errado é avisado ao abrir o servidor, com o arquivo e o motivo.</li>
+<li>Produtos com regra sua ainda podem chamar um script, e as moedas voltam se ele falhar.</li>
+<li>As entregas da semana sorteiam entre 287 itens. Antes eram 9.</li>
+<li>Servidor fechado por vários dias não quebra mais a sequência do prêmio diário.</li>
+<li>Os eventos do ano têm um arquivo só, e o servidor o escreve também para o site mostrar no calendário do cliente.</li>
+<li>Abrir a loja numa conexão rápida não mostra mais “You are exhausted”.</li>
+<li>O servidor parado usa cerca de 14 MB a menos, e 28 MB a menos no pico ao abrir, medido antes e depois.</li>
+<li>Scripts podem perguntar se um evento está acontecendo e quanto ele dá.</li>
+</ul></div></li>
 <li><div><h3>Tibiadrome, preparados, charms e lutas por etapas</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>O Tibiadrome foi refeito a partir do manual do jogo, e as lutas de chefe que mudam de fase ganharam um formato curto, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/fights/README.md">um guia</a> para criar as suas.</p><ul>
 <li>Na arena, poções de vida e mana, runas e munição não acabam, e não há experiência nem treino.</li>
 <li>Trocar pontos com o Lorenzo é um passo só: sem espaço para o prêmio, nada é cobrado. Preparados ganhos que não cabem esperam por você.</li>
@@ -47,7 +57,7 @@
 <li>Se todos saem ou caem, a luta termina e a sala fica livre.</li>
 <li>O preparado de dano físico passou de 8% para 16%, e o de charms só fortalece os que dão dano elemental ou físico.</li>
 <li>Os números de cada charm ficam em uma linha, fáceis de mudar.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6bd77be">Ver no GitHub</a></p></div></li>
 <li><div><h3>Banimentos e comandos</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Os comandos dos jogadores e da equipe foram reescritos na linguagem do Kinetix, um por um, com revisão de segurança. E agora dá para banir pelo jogo.</p><ul>
 <li>Quem é banido sai na hora. Antes, um banimento só valia na próxima entrada.</li>
 <li>Banimentos somam, como no oficial, e há banimento de endereço para casos graves.</li>

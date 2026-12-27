@@ -32,7 +32,7 @@ pub(crate) struct Raids {
     all: Vec<Known>,
     running: Vec<Running>,
     /// Seconds from midnight to the server save, in unix time.
-    save_at: u64,
+    pub(crate) save_at: u64,
 }
 
 #[derive(Debug)]
@@ -91,6 +91,12 @@ impl World {
     pub(crate) fn server_day(&self) -> u32 {
         let since = self.unix_time().saturating_sub(self.raids.save_at);
         u32::try_from(since / u64::from(DAY)).unwrap_or(u32::MAX)
+    }
+
+    /// When the last server save was, or should have been, in Unix time.
+    pub(crate) fn last_server_save(&self) -> u64 {
+        let now = self.unix_time();
+        now - now.saturating_sub(self.raids.save_at) % u64::from(DAY)
     }
 
     pub fn raids(&self) -> impl Iterator<Item = RaidNews<'_>> {

@@ -1,4 +1,4 @@
--- Annual Autumn Vintage, in October. VintageActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- Annual Autumn Vintage, in October.
 -- From the news of tibia.com and the fansites:
 -- * monsters lose bunches of winterberries. Emilie in Thais leads to the cellar those who have three of them, Gruffy leads back
 -- * a character uses up to 10 bunches a day on the moulds. With 100 of them the vat is full and has to be trodden by walking on it;
@@ -7,6 +7,8 @@
 -- * after 40 vats the world has, for 7 days, health, mana and spirit potions that are 33% better
 -- * three successful years give the achievement Berry Picker
 -- ASSUMED(15.40): the monsters with winterberries, the numbers of the second and third phase and most of the messages.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Annual Autumn Vintage")
 Vintage = Vintage or {}
 local Event = Vintage
 
@@ -129,7 +131,7 @@ end
 
 ---@return string message, boolean the bunch was used
 function Event.squish(player, now)
-	if not VintageActive or quest:isDone() then
+	if not is_on or quest:isDone() then
 		return "The moulds are not used now.", false
 	end
 	if Event.isTreading() then
@@ -278,7 +280,7 @@ end)
 
 -- A successful year counts once for each character who took part, at the first login after it
 function Event.rewardPlayer(player)
-	if VintageActive or not quest:isDone() or quest:getMark(player, "part") == 0 or quest:getMark(player, "counted") > 0 then
+	if is_on or not quest:isDone() or quest:getMark(player, "part") == 0 or quest:getMark(player, "counted") > 0 then
 		return
 	end
 	quest:setMark(player, "counted", 1)
@@ -298,7 +300,7 @@ end
 local startup = GlobalEvent("VintageStartup")
 function startup.onStartup()
 	local now = os.time()
-	if not VintageActive then
+	if not is_on then
 		if quest:updateReward(now) then
 			Game.strengthenPotions(config.potionFactor, 0)
 		end
@@ -320,7 +322,7 @@ startup:register()
 
 local clock = GlobalEvent("VintageClock")
 function clock.onThink()
-	if VintageActive then
+	if is_on then
 		quest:keepEdition(os.time())
 		Event.goBack()
 	end
@@ -365,7 +367,7 @@ berries:register()
 
 local heap = Action()
 function heap.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not VintageActive then
+	if not is_on then
 		return false
 	end
 	if player:getItemCount(config.sugarItem) > 0 then
@@ -381,7 +383,7 @@ heap:register()
 local step = MoveEvent()
 function step.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
-	if player and VintageActive then
+	if player and is_on then
 		Event.tread(player, position)
 	end
 	return true

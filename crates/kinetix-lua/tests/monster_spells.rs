@@ -86,7 +86,6 @@ fn own(name: &str, script: &str) -> Folders {
     Folders {
         ported: Some(root.join("old")),
         own: root,
-        festivals: false,
     }
 }
 

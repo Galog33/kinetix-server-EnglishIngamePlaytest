@@ -22,24 +22,6 @@ pub(crate) struct Cradle {
     hastened: bool,
 }
 
-/// Part of a floor where monsters may return faster.
-#[derive(Clone, Copy, Debug)]
-pub struct Ground {
-    pub corner: Position,
-    pub width: u16,
-    pub height: u16,
-    pub hastened: bool,
-}
-
-impl Ground {
-    fn holds(&self, position: Position) -> bool {
-        let within = |at: u16, from: u16, size: u16| at >= from && at - from < size;
-        position.z == self.corner.z
-            && within(position.x, self.corner.x, self.width)
-            && within(position.y, self.corner.y, self.height)
-    }
-}
-
 /// Farthest anyone sees on a floor.
 const SIGHT: u16 = 9;
 /// Warnings before a monster appears in front of someone, and their pace.
@@ -139,23 +121,15 @@ impl World {
         (born, unknown)
     }
 
-    /// Tells where monsters return faster from now on. Where some of these
-    /// overlap, the smallest counts. Gives how many places are in them.
-    pub fn hasten_births(&mut self, mut grounds: Vec<Ground>) -> usize {
-        grounds.sort_by_key(|it| u32::from(it.width) * u32::from(it.height));
-        let any = grounds.iter().any(|it| it.hastened);
-        let mut count = 0;
+    /// Monsters return faster from now on in the areas picked for it, and only
+    /// there.
+    pub(crate) fn hasten_births(&mut self) {
         for cradle in &mut self.cradles {
+            let area = self.atlas.area_at(cradle.position);
             // ASSUMED(15.40): not those of bosses.
-            cradle.hastened = any
-                && cradle.kind.boss.is_none()
-                && grounds
-                    .iter()
-                    .find(|it| it.holds(cradle.position))
-                    .is_some_and(|it| it.hastened);
-            count += usize::from(cradle.hastened);
+            cradle.hastened = cradle.kind.boss.is_none()
+                && area.is_some_and(|area| self.survey.improved.contains(&area));
         }
-        count
     }
 
     /// Where each monster of the bestiary is born: its number there, the place

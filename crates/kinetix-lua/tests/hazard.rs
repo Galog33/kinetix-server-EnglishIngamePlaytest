@@ -50,7 +50,6 @@ fn start() -> (Game, Report) {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     let report = game.engine.load(&folders).unwrap();
     game.engine.startup(game.now);

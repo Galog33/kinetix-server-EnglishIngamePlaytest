@@ -19,10 +19,6 @@ const FIRST: Position = Position::new(34_330, 32_360, 10);
 const SECOND: Position = Position::new(34_329, 32_360, 10);
 
 fn start() -> (Game, Report) {
-    start_with(false)
-}
-
-fn start_with(festivals: bool) -> (Game, Report) {
     let content = common::content();
     let read = |path: &str| fs::read(content.join(path)).unwrap();
     let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
@@ -35,7 +31,6 @@ fn start_with(festivals: bool) -> (Game, Report) {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals,
     };
     let report = game.engine.load(&folders).unwrap();
     game.engine.startup(game.now);
@@ -79,8 +74,6 @@ fn what_read_the_database_is_ready() {
         "npc/lynda.lua",
         "title_rules.lua",
         "tibia_anniversary.lua",
-        "cyclopedia_map_raids.lua",
-        "improved_respawn.lua",
     ] {
         let waiting: Vec<_> = report
             .waiting
@@ -226,35 +219,6 @@ fn charms_cost_and_work_as_the_list_says() {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn the_map_knows_which_monsters_live_in_each_part() {
-    let (game, _) = start();
-    // Three of one kind and a single one of another, near Thais.
-    let spawn = |name: &str, x, seconds| kinetix_data::spawns::Spawn {
-        name: name.into(),
-        position: Position::new(x, 32_360, 10),
-        seconds,
-    };
-    let spawns = [
-        spawn("Rat", 34_330, 90),
-        spawn("Rat", 34_329, 60),
-        spawn("Rat", 34_328, 30),
-        spawn("Rotworm", 34_330, 60),
-    ];
-    assert_eq!(game.world.borrow_mut().populate(&spawns).0, 4);
-    check(
-        &game,
-        "assert(#Game.getMonsterSpawns() == 4)
-        CyclopediaMap.subareaAt = function() return 1 end
-        local lives = {}
-        for _, it in ipairs(CyclopediaMap.getSubareaCreatures()[1]) do lives[it.race] = it.occurrence end
-        assert(lives[MonsterType('Rat'):raceId()] == CyclopediaMap.OCCURRENCE_COMMON)
-        assert(lives[MonsterType('Rotworm'):raceId()] == CyclopediaMap.OCCURRENCE_RARE)
-        assert(#Game.getMonsterSpawns() == 4)",
-    );
-}
-
-#[test]
-#[ignore = "needs the content and the map"]
 fn wealth_duplex_brings_the_loot_of_a_monster_twice() {
     let (mut game, _) = start();
     check(&game, "assert(Game.createItem(36727, 1, me:getPosition()))");
@@ -286,52 +250,40 @@ fn the_party_of_the_anniversary_teaches_more_while_it_lasts() {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn events_of_the_year_begin_and_end_at_their_hour() {
-    let (game, _) = start_with(true);
-    let at = |date: &str| {
-        let source = format!("EventsScheduler.look(os.time({{ {date} }}))");
-        check(&game, &source);
-        let world = game.world.borrow();
-        let now = world.festivity();
-        let rate = world.experience_rates(game.player).0;
-        (rate, now.skill, now.loot, now.births)
+fn scripts_ask_for_the_events_of_the_year() {
+    let (game, _) = start();
+    let year = std::fs::read_to_string(common::content().join("events/events.toml")).unwrap();
+    game.world.borrow_mut().festivals = kinetix_data::festivals::read(&year).unwrap().into();
+    let at = |day: &str| {
+        let day = kinetix_core::Day::read(day).unwrap();
+        let mut world = game.world.borrow_mut();
+        let now = world.now() / 1_000;
+        world.set_epoch(day.at(12, 0, 0).unix() - now);
+        world.renew_festivals();
+        world.experience_rates(game.player).0
     };
-    assert_eq!(
-        at("year = 2026, month = 12, day = 5, hour = 12"),
-        (100, 100, 100, 200)
-    );
-    assert_eq!(
-        at("year = 2026, month = 12, day = 7, hour = 6, min = 1"),
-        (100, 100, 100, 100)
-    );
-    assert_eq!(
-        at("year = 2026, month = 12, day = 20, hour = 12"),
-        (100, 100, 200, 100)
-    );
-    assert_eq!(
-        at("year = 2026, month = 12, day = 24, hour = 12"),
-        (200, 200, 100, 100)
-    );
-    let source = "assert(EventsScheduler.getEventSExp() == 200 and SCHEDULE_SKILL_RATE == 200)";
-    check(&game, source);
-    // The party of the anniversary counts on top of the event, and only for as
-    // long as it lasts.
-    check(&game, "assert(TibiaAnniversary.startParty())");
-    assert_eq!(at("year = 2026, month = 12, day = 24, hour = 12").0, 230);
-    assert_eq!(at("year = 2026, month = 12, day = 29, hour = 12").0, 115);
-    check(&game, "TibiaAnniversary.stopParty()");
-    let quiet = "year = 2026, month = 12, day = 29, hour = 13";
-    assert_eq!(at(quiet), (100, 100, 100, 100));
-    at("year = 2027, month = 1, day = 9, hour = 12");
-    check(&game, "assert(Game.getBossCooldownTime(100) == 50)");
-    at("year = 2027, month = 1, day = 30, hour = 12");
+    assert_eq!(at("2026-12-24"), 200);
     check(
         &game,
-        "assert(Game.getBossCooldownTime(100) == 100)
-        assert(KV.scoped('eventscheduler'):get('fast-exercise') == true)",
+        "assert(Game.hasEvent('Christmas') and Game.hasEvent('Double XP and Skill'))
+        assert(not Game.hasEvent('Halloween'))
+        assert(Game.getEventBonus('skill') == 200 and Game.getEventBonus('loot') == 100)
+        assert(not pcall(Game.getEventBonus, 'lot') and not pcall(Game.setExtraExperience, 1.5))
+        assert(TibiaAnniversary.startParty())",
     );
-    at("year = 2027, month = 1, day = 16, hour = 12");
-    assert_eq!(game.world.borrow().festivity().forge, 20);
+    // The party of the anniversary counts on top of the event, and only for as
+    // long as it lasts.
+    assert_eq!(at("2026-12-24"), 230);
+    assert_eq!(at("2026-12-29"), 115);
+    check(&game, "TibiaAnniversary.stopParty()");
+    assert_eq!(at("2026-12-29"), 100);
+    at("2027-01-09");
+    check(&game, "assert(Game.getBossCooldownTime(100) == 50)");
+    at("2027-01-30");
+    check(
+        &game,
+        "assert(Game.getBossCooldownTime(100) == 100 and Game.getEventBonus('fast_exercise'))",
+    );
 }
 
 #[test]

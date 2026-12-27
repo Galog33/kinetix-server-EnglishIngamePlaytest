@@ -246,12 +246,11 @@ fn scrolls_and_shrines_give_points() {
     assert!(!world.read_scroll(id, "basic"), "only once");
     assert!(!world.read_scroll(id, "unknown"));
     assert_eq!(world.wheel_points(id), (10, 25));
-    let shop = "task-board.wheel.multiplier";
     let player = world.creature_mut(id).unwrap().player_mut().unwrap();
-    player.data.set(shop, Some(Data::Whole(4)));
+    player.tasks.wheel = 3;
     assert_eq!(world.wheel_points(id), (10, 28));
     let player = world.creature_mut(id).unwrap().player_mut().unwrap();
-    player.data.set(shop, None);
+    player.tasks.wheel = 0;
     world.set_shrines("storage.1", 11);
     let monk = someone(&mut world, 10, 60, at(0));
     for (who, seen, extra) in [(monk, 10, 0), (monk, 11, 10), (id, 11, 25)] {

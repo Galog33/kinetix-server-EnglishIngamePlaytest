@@ -27,6 +27,7 @@ fn start() -> Game {
     let map = File::open(content.join("world/otservbr.otbm")).unwrap();
     let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
     world.number_items_from(1_000);
+    world.atlas = common::atlas();
     world.choose_luck(5);
     let game = Game::new(world, START);
     let monsters = read("world/otservbr-monster.xml");
@@ -34,7 +35,6 @@ fn start() -> Game {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     game.engine.load(&folders).unwrap();
     assert!(game.world.borrow_mut().populate(&monsters).0 > 50_000);
@@ -113,17 +113,17 @@ fn every_part_of_the_map_gets_one_where_players_go() {
         assert!(!rookgaard, "{at:?}");
     }
     // Each one lies in another part of the map, and in no room of a boss.
+    let parts = echoes
+        .iter()
+        .map(|(at, _)| game.world.borrow().map_part(*at).unwrap());
+    assert_eq!(parts.collect::<BTreeSet<_>>().len(), echoes.len());
     let places: Vec<_> = echoes
         .iter()
         .map(|(at, _)| format!("{{ x = {}, y = {}, z = {} }}", at.x, at.y, at.z))
         .collect();
     game.old(&format!(
         r#"
-        local seen = {{}}
         for _, place in ipairs({{ {} }}) do
-            local part = CyclopediaMap.subareaAt(place)
-            assert(part and not seen[part])
-            seen[part] = true
             for _, zone in ipairs(Position(place):getZones()) do
                 assert(zone:getName():sub(1, 5) ~= "boss.")
             end

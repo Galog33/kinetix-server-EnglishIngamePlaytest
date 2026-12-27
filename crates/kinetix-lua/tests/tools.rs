@@ -142,7 +142,6 @@ fn game_with(special: &[(Position, u16)], safe: &[Position]) -> Game {
     let report = game.load(&Folders {
         own: own_scripts(),
         ported: None,
-        festivals: false,
     });
     assert!(report.waiting.is_empty());
     game

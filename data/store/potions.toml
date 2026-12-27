@@ -1,0 +1,151 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Potions"
+icon = "Category_Potions.png"
+shortcut = "potions"
+description = """
+<i>Restores your character's hit points.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Great Health Potion"
+item = 239
+amounts = [
+    { count = 100, price = 18 },
+    { count = 250, price = 41 },
+]
+
+[[product]]
+name = "Great Mana Potion"
+item = 238
+amounts = [
+    { count = 100, price = 11 },
+    { count = 250, price = 26, sale = { price = 20, monthly_until = 31 } },
+]
+new = true
+description = """
+<i>Refills your character's mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Great Spirit Potion"
+item = 7642
+amounts = [
+    { count = 100, price = 18 },
+    { count = 250, price = 41 },
+]
+description = """
+<i>Restores your character's hit points and mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Health Potion"
+item = 266
+amounts = [
+    { count = 125, price = 6 },
+    { count = 300, price = 11 },
+]
+
+[[product]]
+name = "Mana Potion"
+item = 268
+amounts = [
+    { count = 125, price = 6 },
+    { count = 300, price = 12 },
+]
+description = """
+<i>Refills your character's mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Strong Health Potion"
+item = 236
+amounts = [
+    { count = 100, price = 10 },
+    { count = 250, price = 21 },
+]
+
+[[product]]
+name = "Strong Mana Potion"
+item = 237
+amounts = [
+    { count = 100, price = 7 },
+    { count = 250, price = 17 },
+]
+description = """
+<i>Refills your character's mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Supreme Health Potion"
+item = 23375
+amounts = [
+    { count = 100, price = 47 },
+    { count = 250, price = 113 },
+]
+
+[[product]]
+name = "Ultimate Health Potion"
+item = 7643
+amounts = [
+    { count = 100, price = 29 },
+    { count = 250, price = 68 },
+]
+
+[[product]]
+name = "Ultimate Mana Potion"
+item = 23373
+amounts = [
+    { count = 100, price = 33 },
+    { count = 250, price = 79 },
+]
+description = """
+<i>Refills your character's mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""
+
+[[product]]
+name = "Ultimate Spirit Potion"
+item = 23374
+amounts = [
+    { count = 100, price = 33 },
+    { count = 250, price = 79 },
+]
+description = """
+<i>Restores your character's hit points and mana.</i>
+
+{character}
+{vocationlevelcheck}
+{storeinbox}
+{battlesign}
+{capacity}"""

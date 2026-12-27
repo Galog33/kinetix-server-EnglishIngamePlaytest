@@ -1,4 +1,4 @@
--- Discovery of the Cyclopedia Map: the values are kept by data/libs/systems/cyclopedia_map.lua
+-- What a player discovered on the map of the Cyclopedia, which the engine tells
 local quest = {
 	name = "Measuring Tibia",
 	startStorageId = Storage.Quest.U11_80.MeasuringTibia.Questline,
@@ -11,7 +11,7 @@ local quest = {
 			startValue = 0,
 			endValue = 100000, -- every area discovered
 			description = function(player)
-				return CyclopediaMap.getSpeckOfLandText(player)
+				return player:getExploringText()
 			end,
 		},
 		[2] = {
@@ -21,7 +21,7 @@ local quest = {
 			startValue = 0,
 			endValue = 20,
 			description = function(player)
-				return string.format("You have completely discovered %d of %d areas of Tibia.", math.max(player:getStorageValue(Storage.Quest.U11_80.MeasuringTibia.TheWideWorld), 0), CyclopediaMap.areaCount())
+				return string.format("You have completely discovered %d of %d areas of Tibia.", player:getDiscoveredAreas())
 			end,
 		},
 	},

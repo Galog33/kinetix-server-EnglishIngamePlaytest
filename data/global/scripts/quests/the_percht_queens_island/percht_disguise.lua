@@ -1,5 +1,7 @@
 -- How to look like a percht and pass the portal to the lair of the Percht Queen.
 -- Snow heap and barrel -> stunned bunny -> frozen carrot -> animated snowman -> twig arms, with a broken bell and percht horns.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Winterlight Solstice")
 local config = {
 	items = {
 		snowHeap = 611,
@@ -30,7 +32,7 @@ end
 local snowHeap = Action()
 
 function snowHeap.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not WinterlightSolsticeActive then
+	if not is_on then
 		return false
 	end
 	player:addItem(items.snowball, 1)
@@ -96,7 +98,7 @@ stunnedBunny:register()
 local snowball = Action()
 
 function snowball.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not WinterlightSolsticeActive or not target or not target.isItem or not target:isItem() or target:getId() ~= items.snowball then
+	if not is_on or not target or not target.isItem or not target:isItem() or target:getId() ~= items.snowball then
 		return false
 	end
 
@@ -124,7 +126,7 @@ snowball:register()
 local frozenCarrot = Action()
 
 function frozenCarrot.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not WinterlightSolsticeActive or not target or not target.isItem or not target:isItem() or target:getId() ~= items.largeSnowball then
+	if not is_on or not target or not target.isItem or not target:isItem() or target:getId() ~= items.largeSnowball then
 		return false
 	end
 

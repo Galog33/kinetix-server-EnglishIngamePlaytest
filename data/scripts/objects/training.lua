@@ -75,7 +75,7 @@ local function hit(name, own)
 		return stop(name, "Your training weapon has disappeared.", "event")
 	end
 	local pace = PACE / setting("rateExerciseTrainingSpeed")
-	after(math.max(1, math.floor(world.has_event("fast-exercise") and pace / 2 or pace)), hit, name, own)
+	after(math.max(1, math.floor(world.event_bonus("fast_exercise") and pace / 2 or pace)), hit, name, own)
 end
 
 local function count_at(place)

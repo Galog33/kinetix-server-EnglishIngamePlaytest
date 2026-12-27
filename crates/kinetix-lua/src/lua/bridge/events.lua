@@ -593,7 +593,7 @@ end
 
 local function keep(owner, name, value)
 	local done = native.set_data(owner, name, value)
-	parts.on_kept(owner, name)
+	kinetix.tell_kept(owner, name)
 	return done
 end
 

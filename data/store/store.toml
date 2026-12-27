@@ -1,0 +1,61 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What the store sells is in the other files of this folder, one for each
+# page. README.md tells how to change them.
+
+# What the XP Boost costs each time a character buys it on the same day. The
+# last price is for the last time it can be bought.
+xp_boost_prices = [30, 45, 90, 180, 360]
+
+# Words that no character or hireling may have in a name chosen in the store.
+forbidden_names = [
+    "owner", "gamemaster", "hoster", "admin", "staff", "tibia", "account",
+    "god", "anal", "ass", "fuck", "sex", "hitler", "pussy", "dick", "rape",
+    "adm", "cm", "gm", "tutor", "counsellor",
+]
+
+# The pages in the order they are shown. A group has a name and a picture of
+# its own, and opens its first page.
+pages = [
+    "premium.toml",
+    { name = "Consumables", icon = "Category_Consumables.png", pages = [
+        "blessings.toml",
+        "casks.toml",
+        "exercise-weapons.toml",
+        "kegs.toml",
+        "potions.toml",
+        "runes.toml",
+    ] },
+    "bundles.toml",
+    { name = "Cosmetics", icon = "Category_Cosmetics.png", pages = [
+        "mounts.toml",
+        "outfits.toml",
+    ] },
+    { name = "Houses", icon = "Category_HouseTools.png", pages = [
+        "decorations.toml",
+        "furniture.toml",
+        "beds.toml",
+        "house-upgrades.toml",
+        "hirelings.toml",
+        "hireling-dresses.toml",
+    ] },
+    "boosts.toml",
+    { name = "Extras", icon = "Category_Extras.png", pages = [
+        "services.toml",
+        "useful-things.toml",
+    ] },
+    { name = "Tournament", icon = "Category_Tournament.png", pages = [
+        "tournament-tickets.toml",
+        "tournament-offers.toml",
+    ] },
+]
+
+# The first page shows the products that say 'featured', and these pictures,
+# each for so many seconds. A picture opens the product it names.
+[home]
+seconds = 10
+banners = [
+    { image = "home/banner_armouredarcher.png", offer = "Full Armoured Archer Outfit" },
+    { image = "home/banner_podiumoftenacity.png", offer = "Podium of Tenacity" },
+]

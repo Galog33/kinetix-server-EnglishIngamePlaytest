@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 //! What players do with the coins of their account, which is not of this
-//! world: it is asked here and told to the scripts once it is answered.
+//! world: it is asked here and told to the player once it is answered.
 
 use std::time::Duration;
 
@@ -169,9 +169,10 @@ impl Game {
         self.reply(id, &reply);
     }
 
-    fn reply(&self, id: CreatureId, reply: &Reply) {
-        if self.world.borrow().creature(id).is_some() {
-            self.scripts.store(id, reply, self.now());
+    fn reply(&mut self, id: CreatureId, reply: &Reply) {
+        let is_here = self.world.borrow().creature(id).is_some();
+        if is_here {
+            self.answer_in_store(id, reply);
         }
     }
 
@@ -239,7 +240,7 @@ impl Game {
     /// Gives back what was paid for something the player does not have.
     fn return_unkept(&mut self, id: CreatureId, paid: Option<u64>) {
         let is_here = self.world.borrow().creature(id).is_some();
-        // Whoever left did not get it, nor who the scripts could not give to.
+        // Whoever left did not get it, nor who could not have it.
         let unkept = match is_here {
             true => self.world.borrow_mut().take_unkept(id),
             false => paid,

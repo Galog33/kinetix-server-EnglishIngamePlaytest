@@ -165,7 +165,6 @@ fn what_scripts_wait_for() {
     let folders = Folders {
         own: own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     let report = game.engine.load(&folders).unwrap();
     for reason in report.broken.iter().chain(&report.waiting) {

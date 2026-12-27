@@ -92,6 +92,12 @@ pub struct Player {
     pub(crate) wallet: crate::coins::Wallet,
     /// The gift for coming back that it has and is not saved with yet.
     pub(crate) homecoming: Option<u64>,
+    pub tasks: crate::TaskBoard,
+    /// The reward shrine it used last.
+    pub(crate) shrine: crate::daily::Shrine,
+    pub(crate) rested: crate::daily::Rested,
+    /// What it discovered on the map.
+    pub(crate) journey: crate::atlas::Journey,
     /// Monsters it hunts for the task board.
     pub(crate) quarries: Vec<crate::Quarry>,
     /// Tiles it looks into.

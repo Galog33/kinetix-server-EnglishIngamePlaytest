@@ -21,6 +21,9 @@ pub enum Banner<'a> {
     /// An outfit, one of its two addons or a mount, by its look.
     Look(u16, &'a str, u8),
     Spell(u16),
+    /// A part of the map of the Cyclopedia, or an area.
+    Part(u16),
+    Area(u16),
 }
 
 /// How the client numbers skills here: fist, club, sword, axe, distance,
@@ -43,6 +46,8 @@ pub fn banner(writer: &mut Writer, banner: Banner<'_>) {
         Banner::Boss(race, stage) => writer.u8(7).u16(race).u8(stage),
         Banner::Look(look, name, kind) => writer.u8(9).u16(look).text(name).u8(kind),
         Banner::Spell(spell) => writer.u8(13).u32(spell.into()),
+        Banner::Part(part) => writer.u8(15).u16(part),
+        Banner::Area(area) => writer.u8(16).u16(area),
     };
 }
 
@@ -74,5 +79,7 @@ mod tests {
             [0x75, 9, 128, 0, 1, 0, b'a', 3]
         );
         assert_eq!(bytes(Banner::Spell(5)), [0x75, 13, 5, 0, 0, 0]);
+        assert_eq!(bytes(Banner::Part(28)), [0x75, 15, 28, 0]);
+        assert_eq!(bytes(Banner::Area(24)), [0x75, 16, 24, 0]);
     }
 }

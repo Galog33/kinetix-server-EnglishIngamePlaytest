@@ -251,6 +251,19 @@ pub enum ClientMessage {
     JoinFight(u32),
     /// The answer to a window that asked something.
     Dialog(crate::DialogAnswer),
+    /// Uses the store window.
+    Store(crate::StoreRequest),
+    OpenRewards,
+    OpenRewardHistory,
+    TakeReward,
+    /// Takes the reward of a day of the Anniversary Calendar, from zero.
+    TakeCalendarReward(u8),
+    /// Uses the map of the Cyclopedia.
+    Map(crate::MapRequest),
+    /// Uses the task board.
+    Tasks(crate::TaskRequest),
+    /// Fights a race in the soulpit, for soulseals.
+    FightSoul(u16),
     /// What the client tells about itself, which nothing here depends on.
     About,
     /// Something the server does not handle yet.
@@ -510,6 +523,17 @@ impl ClientMessage {
             0xD3 => Self::Dress(Chosen::read(&mut reader)?),
             0xD4 => Self::Ride(reader.u8()? != 0),
             0xF9 => Self::Dialog(crate::DialogAnswer::read(&mut reader)?),
+            0x5F => Self::Tasks(crate::TaskRequest::read(&mut reader)?),
+            0xBA => Self::FightSoul(reader.u16()?),
+            0xD8 => Self::OpenRewards,
+            0xD9 => Self::OpenRewardHistory,
+            // Whether it comes from a shrine follows, which the server knows.
+            0xDA => Self::TakeReward,
+            0x5E => Self::TakeCalendarReward(reader.u8()?),
+            0xDB => Self::Map(crate::MapRequest::read(&mut reader)?),
+            opcode if crate::StoreRequest::OPCODES.contains(&opcode) => {
+                Self::Store(crate::StoreRequest::read(opcode, &mut reader)?)
+            }
             opcode => Self::Other {
                 opcode,
                 rest: reader.rest().into(),

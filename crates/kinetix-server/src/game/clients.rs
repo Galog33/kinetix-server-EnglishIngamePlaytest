@@ -41,6 +41,8 @@ fn banner_of(feat: &Feat) -> Banner<'_> {
         Feat::Boss { race, stage } => Banner::Boss(*race, *stage),
         Feat::Look { look, name, kind } => Banner::Look(*look, name, *kind),
         Feat::Spell(spell) => Banner::Spell(*spell),
+        Feat::Part(part) => Banner::Part(*part),
+        Feat::Area(area) => Banner::Area(*area),
     }
 }
 
@@ -420,6 +422,13 @@ impl Sessions {
                         view::write_basics(session, world, id);
                     }
                 }
+                GameEvent::NameAsked { id, opens } => {
+                    let write = match opens {
+                        true => super::storefront::write_name_change,
+                        false => super::storefront::write_name_question,
+                    };
+                    self.tell_self(world, id, write);
+                }
                 GameEvent::ProficiencyChanged { id, weapon } => {
                     if let Some(session) = self.by_player.get_mut(&id) {
                         proficiency::write_bar(session, world, id, weapon);
@@ -581,6 +590,34 @@ impl Sessions {
                 } => self.show(world, [position; 2], only, |writer| {
                     protocol::effect(writer, position, effect);
                 }),
+                GameEvent::EffectEnded {
+                    position,
+                    effect,
+                    only,
+                } => self.tell_self(world, only, |session, _, _| {
+                    session.write(|writer| protocol::effect_ended(writer, position, effect));
+                }),
+                GameEvent::RewardNews { id, news } => {
+                    self.tell_self(world, id, |session, world, id| {
+                        super::rewards::write_news(session, world, id, news);
+                    });
+                }
+                GameEvent::CalendarShown { id } => {
+                    self.tell_self(world, id, |session, world, id| {
+                        super::calendar::write(session, world, id);
+                    });
+                }
+                GameEvent::FestivalsChanged => {
+                    let names: Vec<_> = world.festivals_now().map(|it| &*it.name).collect();
+                    let names = names.join(", ");
+                    let names = if names.is_empty() { "none" } else { &names };
+                    tracing::info!("events of today: {names}");
+                }
+                GameEvent::MapNews { id, ref news } => {
+                    self.tell_self(world, id, |session, world, id| {
+                        super::atlas::write_news(session, world, id, news);
+                    });
+                }
                 GameEvent::Missile { from, to, missile } => {
                     self.show(world, [from, to], None, |writer| {
                         protocol::missile(writer, from, to, missile);
@@ -755,6 +792,22 @@ impl Sessions {
                         session.write(|writer| kinetix_protocol::boss_learned(writer, race));
                     })
                 }
+                GameEvent::TasksShown { id, window } => {
+                    self.tell_self(world, id, |session, world, id| {
+                        super::tasks::write_window(session, world, id, window);
+                    });
+                }
+                GameEvent::TaskFundsChanged { id } => {
+                    self.tell_self(world, id, super::tasks::write_funds);
+                }
+                GameEvent::TaskDone { id, done } => {
+                    self.tell_self(world, id, |session, _, _| {
+                        super::tasks::write_done(session, done);
+                    });
+                }
+                GameEvent::PitShown { id } => {
+                    self.tell_self(world, id, super::tasks::write_pit);
+                }
                 GameEvent::PreysChanged { id } => {
                     self.tell_self(world, id, super::prey::write_preys);
                 }
@@ -901,6 +954,7 @@ impl Sessions {
                 position,
                 experience,
                 mastery,
+                source,
                 color,
             } => {
                 let points = if experience == 1 { "point" } else { "points" };
@@ -910,7 +964,11 @@ impl Sessions {
                     } else {
                         (Counted::ExperienceOfOthers, &*who.name)
                     };
-                    let mut text = format!("{name} gained {experience} experience {points}.");
+                    let mut text = format!("{name} gained {experience} experience {points}");
+                    if !source.is_empty() {
+                        text += &format!(" ({source})");
+                    }
+                    text.push('.');
                     // ASSUMED(15.40): the words of Canary, only for who has it.
                     if mastery > 0 && viewer == who.id {
                         let (whole, part) = (mastery / 10, mastery % 10);

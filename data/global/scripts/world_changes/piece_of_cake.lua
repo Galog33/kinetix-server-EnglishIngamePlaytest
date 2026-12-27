@@ -1,6 +1,8 @@
 -- A Piece of Cake: golem raids, extraction machines, bridge and giant cake. The rules, the numbers and the mission are in
--- lib/others/piece_of_cake.lua. PieceOfCakeActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- lib/others/piece_of_cake.lua.
 -- ASSUMED(15.40): the texts of the messages, except the one about the eaten layer, and that the isle stays while the reward lasts.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("A Piece of Cake")
 local config = PieceOfCake.config
 
 local GIANT_CAKE = 12085 -- the only piece that can be eaten; the other ones are the edges
@@ -251,11 +253,11 @@ end
 -- ---------------------------------------------------------------- start and clock
 
 function PieceOfCake.start(now)
-	if PieceOfCakeActive then
+	if is_on then
 		PieceOfCake.keepEdition(now)
 	end
 	PieceOfCake.updateReward(now)
-	if not PieceOfCakeActive and not PieceOfCake.reward then
+	if not is_on and not PieceOfCake.reward then
 		return
 	end
 	buildLibertyBayMachine()
@@ -302,7 +304,7 @@ startup:register()
 
 local clock = GlobalEvent("PieceOfCakeClock")
 function clock.onThink()
-	if PieceOfCakeActive then
+	if is_on then
 		PieceOfCake.check(os.time())
 	end
 	return true
@@ -338,7 +340,7 @@ regeneration:register()
 
 local bite = Action()
 function bite.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not PieceOfCakeActive or not PieceOfCake.hasBridge() then
+	if not is_on or not PieceOfCake.hasBridge() then
 		return false
 	end
 	local food = player:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
@@ -358,7 +360,7 @@ bite:register()
 local base = MoveEvent()
 function base.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
-	if player and (PieceOfCakeActive or PieceOfCake.reward) then
+	if player and (is_on or PieceOfCake.reward) then
 		player:addAchievement("Cake Conqueror")
 		if PieceOfCake.stickMass(player) then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Some cake mass sticks to you. Bring it to a cake extraction machine.")
@@ -392,7 +394,7 @@ function PieceOfCake.stepOnGrille(creature, position)
 		end
 		return machines ~= nil
 	end
-	if creature:getName() ~= config.monster or not PieceOfCakeActive or PieceOfCake.hasBridge() then
+	if creature:getName() ~= config.monster or not is_on or PieceOfCake.hasBridge() then
 		return false
 	end
 	local id = creature:getId()

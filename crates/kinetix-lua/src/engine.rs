@@ -7,7 +7,7 @@ use std::{
     time::Duration,
 };
 
-use kinetix_game::{CreatureId, Reply};
+use kinetix_game::CreatureId;
 use mlua::{Function, IntoLuaMulti, Lua, Table};
 use thiserror::Error;
 
@@ -29,8 +29,6 @@ pub struct Folders {
     pub own: PathBuf,
     /// The folder with what came from Canary, which runs through the bridge.
     pub ported: Option<PathBuf>,
-    /// Whether the events of the year in that folder take place.
-    pub festivals: bool,
 }
 
 /// How loading went.
@@ -102,13 +100,13 @@ const BRIDGE: [(&str, &str); 47] = [
     ("soulpit", include_str!("lua/bridge/soulpit.lua")),
     ("taints", include_str!("lua/bridge/taints.lua")),
     ("echoes", include_str!("lua/bridge/echoes.lua")),
+    ("atlas", include_str!("lua/bridge/atlas.lua")),
     (
         "hireling_goods",
         include_str!("lua/bridge/hireling_goods.lua"),
     ),
     ("hirelings", include_str!("lua/bridge/hirelings.lua")),
     ("boards", include_str!("lua/bridge/boards.lua")),
-    ("purchases", include_str!("lua/bridge/purchases.lua")),
     ("abilities", include_str!("lua/bridge/abilities.lua")),
     ("belongings", include_str!("lua/bridge/belongings.lua")),
     ("progress", include_str!("lua/bridge/progress.lua")),
@@ -210,7 +208,7 @@ impl Engine {
                 parts.set(name, part)?;
             }
             let load: Function = parts.get("loading")?;
-            load.call::<()>((text(ported), folders.festivals))?;
+            load.call::<()>(text(ported))?;
             let ignored: Table = parts.get("ignored")?;
             for pair in ignored.pairs::<String, u32>() {
                 unheard.push(pair?);
@@ -282,14 +280,51 @@ impl Engine {
         self.fire("packet", (Who(id), opcode, rest)) == Some(true)
     }
 
-    /// Tells scripts what became of something a player did in the store.
-    pub fn store(&self, id: CreatureId, reply: &Reply, now: u64) {
+    /// Whether a script sells something with this name.
+    #[must_use]
+    pub fn sells(&self, name: &str) -> bool {
+        self.fire("sells", name) == Some(true)
+    }
+
+    /// Why a script does not sell something to a player, if so.
+    #[must_use]
+    pub fn store_refusal(&self, id: CreatureId, name: &str, now: u64) -> Option<String> {
         self.context.now.set(now);
-        match native::told(&self.lua, reply) {
-            Ok((kind, lines, total)) => {
-                self.fire("store", (Who(id), kind, lines, total));
-            }
-            Err(error) => tracing::error!("an answer of the store was lost: {error}"),
+        let answer = self.context.fire(&self.lua, "wanted", (Who(id), name));
+        self.context.settle(&self.lua);
+        // A script with an error sells nothing.
+        answer.unwrap_or_else(|| Some("This product is not available for this character.".into()))
+    }
+
+    /// Lets a script give what a player paid for.
+    ///
+    /// # Errors
+    /// Tells what the script says is wrong, or nothing if it has an error.
+    pub fn deliver(&self, id: CreatureId, name: &str, count: u16, now: u64) -> Result<(), String> {
+        self.context.now.set(now);
+        let answer: Option<Option<String>> =
+            self.context
+                .fire(&self.lua, "purchase", (Who(id), name, count));
+        self.context.settle(&self.lua);
+        match answer {
+            Some(None) => Ok(()),
+            Some(Some(problem)) => Err(problem),
+            None => Err(String::new()),
+        }
+    }
+
+    /// Starts a fight of a player against a race in the soulpit.
+    ///
+    /// # Errors
+    /// Tells why there is none.
+    pub fn start_pit(&self, id: CreatureId, race: u16, now: u64) -> Result<(), String> {
+        self.context.now.set(now);
+        let answer: Option<Option<String>> = self.context.fire(&self.lua, "pit", (Who(id), race));
+        self.context.settle(&self.lua);
+        match answer {
+            Some(None) => Ok(()),
+            Some(Some(problem)) => Err(problem),
+            None => Err("The Soulpit encounter could not be started.".into()),
         }
     }
 

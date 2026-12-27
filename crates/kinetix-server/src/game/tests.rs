@@ -8,6 +8,7 @@ use kinetix_core::{
     ItemPlace, Position, Price, StoredItem, Tenant,
 };
 use kinetix_data::{
+    catalog::Catalog,
     gear::{Arm, FightSkill, Gear},
     houses::HousePlan,
     items::{Extra, ItemType, ItemTypes, Layer, Role, Wear},
@@ -15,17 +16,17 @@ use kinetix_data::{
     otbm::{RawItem, RawTile},
 };
 use kinetix_db::{
-    Answer, Character, CharacterSave, Charge, Goods, Known, Membership, Present, Progress, Ranked,
-    Request, Ruling, StoredFall, StoredPerk, StoredWeapon,
+    Answer, Bill, Character, CharacterSave, Charge, Goods, Known, Membership, Present, Progress,
+    Ranked, Request, Ruling, StoredFall, StoredPerk, StoredWeapon,
 };
 use kinetix_protocol::{
     Assigned, Closeness, ExivaView, ForgeRequest, FriendRequest, Handling, HouseAction, Inspected,
     MarketAction, Offence, OfferId, ProfilePage, ProfileRequest, RankingRequest, ReportRequest,
-    SocialRequest, Speech, Ware,
+    SocialRequest, Speech, StoreAnswer, StoreRequest, StoreTarget, Ware,
 };
 use tokio::sync::mpsc::{Receiver, UnboundedReceiver};
 
-use kinetix_game::{CoinSale, MarketOrder, Order, Verdict, Wanted};
+use kinetix_game::{Choice, CoinSale, MarketOrder, Order, Verdict, Wanted};
 
 use super::*;
 
@@ -2555,6 +2556,8 @@ async fn a_purchase_is_saved_with_the_player_or_given_back() {
     let (mut game, mut requests) = game();
     let _ana = enter((&mut game, &mut requests), 1, character(1, 1010)).await;
     let id = game.players[&SessionId(1)];
+    // It asks how many coins there are; nobody answers here.
+    game.world.borrow_mut().take_orders();
 
     // Nothing gives it: the coins go back.
     pay(&mut game, &mut requests, 70).await;
@@ -2704,4 +2707,243 @@ async fn who_comes_back_is_saved_with_the_gift() {
     assert_eq!(saved[0].homecoming, Some(77));
     assert_eq!(saved[0].progress.blessings, [0, 1, 1, 1, 1, 1, 1, 1]);
     assert!(saved[1..].iter().all(|save| save.homecoming.is_none()));
+}
+
+const STORE_TROUBLE: u8 = 0xE0;
+
+fn store(products: &str) -> (Game, Requests) {
+    let (game, requests) = game();
+    let main = r#"
+        xp_boost_prices = [30, 45]
+        forbidden_names = ["god"]
+        pages = ["page.toml"]
+        home = { seconds = 1 }
+    "#;
+    let page = format!("name = \"Goods\"\nicon = \"\"\n{products}");
+    let catalog = Catalog::read(main, |_| Ok(page.clone())).unwrap();
+    game.world.borrow_mut().catalog = std::sync::Arc::new(catalog);
+    (game, requests)
+}
+
+fn buy(game: &mut Game, name: &str, answer: StoreAnswer) {
+    let number = {
+        let world = game.world.borrow();
+        let mut products = world.catalog.products.iter();
+        let product = products.find(|product| &*product.name == name).unwrap();
+        world.catalog.offers_of(product)[0].number
+    };
+    ask_store(
+        game,
+        StoreRequest::Buy {
+            offer: number,
+            with_tokens: false,
+            answer,
+        },
+    );
+}
+
+/// As if some time had passed since the last request.
+fn ask_store(game: &mut Game, request: StoreRequest) {
+    game.visits.rest();
+    say(game, 1, ClientMessage::Store(request));
+    game.start_orders();
+}
+
+fn next_charge(requests: &mut Requests) -> Option<(Box<Bill>, impl FnOnce(Charge))> {
+    std::iter::from_fn(|| requests.try_recv().ok()).find_map(|asked| match asked {
+        Request::Charge { bill, reply } => Some((bill, move |charge| {
+            assert!(reply.send(Ok(charge)).is_ok());
+        })),
+        _ => None,
+    })
+}
+
+#[tokio::test]
+async fn a_product_is_paid_then_given_or_its_coins_go_back() {
+    let (mut game, mut requests) = store(
+        r#"
+        [[product]]
+        name = "Twist"
+        blessing = 1
+        price = 40
+        [[product]]
+        name = "Secret"
+        script = "secret"
+        price = 10
+        [[product]]
+        name = "Broken"
+        script = "broken"
+        price = 10
+        "#,
+    );
+    let script = r#"
+        on.purchase({
+            name = "secret",
+            refuses = function(player) return player:data("secret") and "You know it." or nil end,
+            run = function(player, count) player:set_data("secret", count) end,
+        })
+        on.purchase({ name = "broken", run = function() return "It fell apart." end })
+    "#;
+    game.scripts.run("test", script).unwrap();
+    assert!(game.unscripted_products().is_empty());
+    let mut inbox = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
+    let id = player(&game, 1);
+    let coins = Coins {
+        regular: 100,
+        ..Coins::default()
+    };
+    let paid = |number| Charge::Paid {
+        number,
+        coins,
+        premium_until: None,
+    };
+    game.world.borrow_mut().take_orders();
+
+    // Without coins nothing is even asked.
+    buy(&mut game, "Twist", StoreAnswer::None);
+    assert!(tells(&drain(&mut inbox), "You don't have enough coins"));
+    game.world.borrow_mut().set_coins(id, coins);
+
+    buy(&mut game, "Twist", StoreAnswer::None);
+    let (bill, reply) = next_charge(&mut requests).unwrap();
+    assert_eq!((bill.price.coins, &*bill.product), (40, "Twist"));
+    // One at a time.
+    buy(&mut game, "Twist", StoreAnswer::None);
+    assert!(tells(&drain(&mut inbox), "simultaneously"));
+    reply(paid(7));
+    hear(&mut game).await;
+    assert!(tells(
+        &drain(&mut inbox),
+        "You have purchased Twist for 40 coins."
+    ));
+    let blessings = |game: &Game| {
+        let world = game.world.borrow();
+        world.creature(id).unwrap().player().unwrap().blessings[0]
+    };
+    assert_eq!(blessings(&game), 1);
+    assert_eq!(game.world.borrow().sales("Twist"), 1);
+    assert_eq!(given_back(&mut requests), None);
+
+    // What a script sells, and refuses the second time.
+    buy(&mut game, "Secret", StoreAnswer::None);
+    let (_, reply) = next_charge(&mut requests).unwrap();
+    reply(paid(8));
+    hear(&mut game).await;
+    assert!(tells(&drain(&mut inbox), "You have purchased Secret"));
+    buy(&mut game, "Secret", StoreAnswer::None);
+    assert!(tells(&drain(&mut inbox), "You know it."));
+
+    // A script that does not give it.
+    buy(&mut game, "Broken", StoreAnswer::None);
+    let (_, reply) = next_charge(&mut requests).unwrap();
+    reply(paid(9));
+    hear(&mut game).await;
+    assert!(tells(&drain(&mut inbox), "It fell apart."));
+    assert_eq!(given_back(&mut requests), Some(9));
+    // Nobody answers how many there are now.
+    hear(&mut game).await;
+
+    // It got the last one elsewhere while it was being paid.
+    buy(&mut game, "Twist", StoreAnswer::None);
+    let (_, reply) = next_charge(&mut requests).unwrap();
+    game.world.borrow_mut().set_blessing(id, 1, 5);
+    reply(paid(10));
+    hear(&mut game).await;
+    assert!(tells(&drain(&mut inbox), "You reached the maximum amount"));
+    assert_eq!(given_back(&mut requests), Some(10));
+}
+
+#[tokio::test]
+async fn pages_show_what_can_be_bought_and_prices_are_kept() {
+    let (mut game, mut requests) = store(
+        r#"
+        [[product]]
+        name = "Boost"
+        service = "xp-boost"
+        price = 30
+        group = "Power"
+        [[product]]
+        name = "New Name"
+        service = "name-change"
+        price = 250
+        "#,
+    );
+    let mut buyer = character(1, 1020);
+    buyer.progress.position = Position::new(1019, 1006, 7);
+    let mut inbox = enter((&mut game, &mut requests), 1, buyer).await;
+    let id = player(&game, 1);
+    game.world.borrow_mut().take_orders();
+    game.flush();
+    drain(&mut inbox);
+
+    ask_store(&mut game, StoreRequest::Open);
+    let page = drain(&mut inbox);
+    for text in ["Goods", "Boost", "Power", "New Name"] {
+        assert!(tells(&page, text), "{text}");
+    }
+    // The client asks for more at once, but not for so many.
+    for _ in 0..7 {
+        say(&mut game, 1, ClientMessage::Store(StoreRequest::Open));
+    }
+    assert!(!tells(&drain(&mut inbox), "You are exhausted."));
+    say(&mut game, 1, ClientMessage::Store(StoreRequest::Open));
+    assert!(tells(&drain(&mut inbox), "You are exhausted."));
+    ask_store(
+        &mut game,
+        StoreRequest::Show {
+            target: StoreTarget::Search("sword".into()),
+            sorting: 0,
+        },
+    );
+    assert!(tells(&drain(&mut inbox), "No results found for \"sword\"."));
+
+    // The price rose since the page was shown.
+    game.world.borrow_mut().set_coins(
+        id,
+        Coins {
+            regular: 1_000,
+            ..Coins::default()
+        },
+    );
+    let boost = game.world.borrow().catalog.offers[0];
+    let bought = game
+        .world
+        .borrow_mut()
+        .deliver_offer(id, &boost, &Choice::None);
+    assert_eq!(bought, Ok(()));
+    game.world
+        .borrow_mut()
+        .set_store_boost(id, Some(0), Some(0));
+    buy(&mut game, "Boost", StoreAnswer::None);
+    assert!(tells(
+        &drain(&mut inbox),
+        "The price of this product has changed."
+    ));
+    assert!(next_charge(&mut requests).is_none());
+    // The page came again, with the new one.
+    buy(&mut game, "Boost", StoreAnswer::None);
+    let (bill, reply) = next_charge(&mut requests).unwrap();
+    assert_eq!(bill.price.coins, 45);
+    reply(Charge::Gone);
+    hear(&mut game).await;
+    assert!(drain(&mut inbox).contains(&STORE_TROUBLE));
+
+    // Names are looked at before they are paid.
+    buy(&mut game, "New Name", StoreAnswer::Name("Tibia God".into()));
+    assert!(tells(&drain(&mut inbox), "You can't use the word 'god'"));
+    buy(
+        &mut game,
+        "New Name",
+        StoreAnswer::Name("ann of the north".into()),
+    );
+    assert!(tells(&drain(&mut inbox), "more than 2 spaces"));
+    buy(
+        &mut game,
+        "New Name",
+        StoreAnswer::Name("ann  north".into()),
+    );
+    drain(&mut inbox);
+    buy(&mut game, "New Name", StoreAnswer::Name("ann north".into()));
+    let (bill, _reply) = next_charge(&mut requests).unwrap();
+    assert_eq!(bill.goods, Goods::Name("Ann North".into()));
 }

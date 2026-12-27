@@ -4,11 +4,13 @@
 //! The functions Lua is given. They check their values and leave the rules to
 //! the world; names and conveniences are made in Lua, on top of them.
 
+mod atlas;
 mod boards;
 mod coins;
 mod combat;
 mod creatures;
 mod echoes;
+mod festivals;
 mod files;
 mod forge;
 mod growth;
@@ -23,7 +25,9 @@ mod places;
 mod powers;
 mod proficiency;
 mod regions;
+mod rewards;
 mod staff;
+mod tasks;
 mod values;
 mod wardrobe;
 mod wheel;
@@ -37,8 +41,6 @@ use crate::{
     object::{self, Thing, Who, finder, make},
     registry::{Command, Event, Handler, Key},
 };
-
-pub use coins::told;
 
 /// What an operation answers: whether it was done and, if not, why.
 type Outcome = (bool, Option<String>);
@@ -129,6 +131,10 @@ pub fn table(lua: &Lua) -> mlua::Result<Table> {
     forge::add(&natives)?;
     echoes::add(&natives)?;
     coins::add(&natives)?;
+    tasks::add(&natives)?;
+    atlas::add(&natives)?;
+    festivals::add(&natives)?;
+    rewards::add(&natives)?;
     hirelings::add(&natives)?;
     regions::add(&natives)?;
     items::add(&natives)?;

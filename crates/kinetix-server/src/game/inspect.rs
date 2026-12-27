@@ -4,7 +4,7 @@
 //! Windows that tell about one thing: an item or the blessings.
 
 use kinetix_game::{Creature, CreatureId, Look, Profession, Sheet, Skull, Vocation, World};
-use kinetix_protocol::{self as protocol, BlessingsView, Inspected, Resource};
+use kinetix_protocol::{self as protocol, BlessingsView, Inspected, Resource, TaskFunds};
 use tracing::debug;
 
 use super::{Game, bestiary, prey, session::Session, view};
@@ -95,6 +95,9 @@ impl Game {
                 }
                 number if CHARMS.contains(&number) => {
                     return bestiary::write_funds(session, &world, id);
+                }
+                number if TaskFunds::NUMBERS.contains(&number) => {
+                    return super::tasks::write_funds(session, &world, id);
                 }
                 _ => {}
             }

@@ -1,0 +1,62 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Hirelings"
+icon = "Category_HouseTools_NPCApprenticeships.png"
+
+[[product]]
+name = "Hireling Apprentice"
+service = "hireling"
+price = 150
+description = """
+Get your very own hireling to serve you and your guests in your own four walls!
+
+{house} can only be unwrapped in a house owned by the purchasing character
+{boxicon} comes in a magic lamp which can only be used by purchasing character
+{storeinbox}
+{usablebyallicon} can be used by all characters that have access to the house
+{useicon} use the magic lamp to summon your hireling
+{backtoinbox}
+{info} maximum amount that can be owned by character: 10"""
+
+[[product]]
+name = "Hireling Name Change"
+service = "hireling-name"
+price = 250
+picture = "Hireling_Male.png"
+description = "{info} Change the name of one of your hirelings"
+
+[[product]]
+name = "Hireling Sex Change"
+service = "hireling-sex"
+price = 120
+picture = "Hireling_Male.png"
+description = "{info} Change the sex of one of your hirelings"
+
+[[product]]
+name = "Hireling Cook"
+hireling_job = "cooker"
+price = 900
+picture = "Hireling_Cook.png"
+description = "{info} Give your hirelings the ability to cook exclusive status enhancement and instant recovery meals!"
+
+[[product]]
+name = "Hireling Trader"
+hireling_job = "trader"
+price = 250
+picture = "Hireling_Trader.png"
+description = "{info} Give your hirelings the ability of trading several types of items, including equipment, tools, potions, runes, wands and rods."
+
+[[product]]
+name = "Hireling Steward"
+hireling_job = "steward"
+price = 250
+picture = "Hireling_Steward.png"
+description = "{info} Give your hirelings the ability to access and manage your stash at the comfort of your home"
+
+[[product]]
+name = "Hireling Banker"
+hireling_job = "banker"
+price = 250
+picture = "Hireling_Banker.png"
+description = "{info} Give your hirelings the ability of managing your banking business."

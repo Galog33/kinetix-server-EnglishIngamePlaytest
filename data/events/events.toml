@@ -1,0 +1,329 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The events of the year: when each one happens and what it changes. README.md
+# tells more.
+#
+#   days = [first, last]   from the server save of one day to that of another
+#   hours = [start, end]   optional: between these hours of each day instead
+#   experience, skill, loot, boss_loot, births = 200    twice the usual
+#   boss_wait = 50         half the usual wait to fight a boss again
+#   forge = 20             points more in the chance of a fusion
+#   double_bestiary, double_bosstiary, fast_exercise = true
+
+# What changes how much everyone gets.
+
+[[event]]
+name = "Rapid Respawn"
+description = "Monsters respawn twice as fast."
+kind = "bonus"
+colors = ["#6e3e00", "#9a5a08"]
+births = 200
+days = [
+  ["2026-12-04", "2026-12-07"],
+  ["2027-01-22", "2027-01-25"],
+  ["2027-06-04", "2027-06-07"],
+  ["2027-08-13", "2027-08-16"],
+  ["2027-12-03", "2027-12-06"],
+]
+
+[[event]]
+name = "Double Loot"
+description = "The chance of loot from monsters is doubled."
+kind = "bonus"
+colors = ["#5c4300", "#8a6710"]
+loot = 200
+days = [
+  ["2026-12-18", "2026-12-21"],
+  ["2027-02-19", "2027-02-22"],
+  ["2027-07-16", "2027-07-19"],
+  ["2027-10-22", "2027-10-25"],
+  ["2027-12-17", "2027-12-20"],
+]
+
+[[event]]
+name = "Double XP and Skill"
+description = "Double experience points from monsters and double skill and magic level training."
+kind = "bonus"
+colors = ["#002d00", "#1f6b1f"]
+experience = 200
+skill = 200
+days = [
+  ["2026-12-23", "2026-12-28"],
+  ["2027-03-05", "2027-03-08"],
+  ["2027-04-30", "2027-05-03"],
+  ["2027-07-02", "2027-07-05"],
+  ["2027-09-03", "2027-09-06"],
+  ["2027-11-19", "2027-11-22"],
+  ["2027-12-23", "2027-12-28"],
+]
+
+[[event]]
+name = "Reduced Boss Cooldown"
+description = "The time to wait before facing a boss again is halved for fights during the event."
+kind = "bonus"
+colors = ["#1d4a5a", "#2c6e86"]
+boss_wait = 50
+days = [
+  ["2027-01-08", "2027-01-11"],
+  ["2027-05-28", "2027-05-31"],
+  ["2027-09-10", "2027-09-13"],
+]
+
+[[event]]
+name = "Forge Time"
+description = "The success chance of a fusion in the Exaltation Forge is 20 percentage points higher."
+kind = "bonus"
+colors = ["#2b3e50", "#3d5a73"]
+forge = 20
+days = [
+  ["2027-01-15", "2027-01-18"],
+  ["2027-04-09", "2027-04-12"],
+  ["2027-07-23", "2027-07-26"],
+  ["2027-10-01", "2027-10-04"],
+]
+
+[[event]]
+name = "Fast Exercise"
+description = "Training with exercise weapons is twice as fast."
+kind = "bonus"
+colors = ["#5a3a2a", "#7b4f3a"]
+fast_exercise = true
+days = [
+  ["2027-01-29", "2027-02-01"],
+  ["2027-04-16", "2027-04-19"],
+  ["2027-08-06", "2027-08-09"],
+  ["2027-10-08", "2027-10-11"],
+]
+
+[[event]]
+name = "Double Bestiary"
+description = "Every kill counts twice for the Bestiary."
+kind = "bonus"
+colors = ["#1f4a4a", "#2f6f6f"]
+double_bestiary = true
+days = [
+  ["2027-02-05", "2027-02-08"],
+  ["2027-05-21", "2027-05-24"],
+  ["2027-08-27", "2027-08-30"],
+  ["2027-11-05", "2027-11-08"],
+]
+
+[[event]]
+name = "50% More XP"
+description = "Monsters give 50% more experience points."
+kind = "bonus"
+colors = ["#234d00", "#3a7500"]
+experience = 150
+days = [
+  ["2027-02-26", "2027-03-01"],
+  ["2027-08-20", "2027-08-23"],
+]
+
+[[event]]
+name = "Double Bosstiary"
+description = "Every boss kill counts twice for the Bosstiary."
+kind = "bonus"
+colors = ["#3a005a", "#5a1a80"]
+double_bosstiary = true
+days = [
+  ["2027-03-19", "2027-03-22"],
+  ["2027-06-18", "2027-06-21"],
+  ["2027-09-17", "2027-09-20"],
+  ["2027-12-10", "2027-12-13"],
+]
+
+[[event]]
+name = "Boss Loot Bonus"
+description = "The chance of loot from bosses is 50% higher."
+kind = "bonus"
+colors = ["#5a1a1a", "#862a2a"]
+boss_loot = 150
+days = [
+  ["2027-04-23", "2027-04-26"],
+  ["2027-09-24", "2027-09-27"],
+  ["2027-11-26", "2027-11-29"],
+]
+
+[[event]]
+name = "Double Skill"
+description = "Double skill and magic level training."
+kind = "bonus"
+colors = ["#4b1f5e", "#6f2f8a"]
+skill = 200
+days = [["2027-06-11", "2027-06-14"]]
+
+# The ones with scripts of their own, which ask for them by name.
+
+[[event]]
+name = "Christmas"
+description = "Santa Claus visits the cities of Tibia. Ask him for a present, and beware of the Grynch Clan from December 20 on."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [
+  ["2026-12-12", "2027-01-01"],
+  ["2027-12-12", "2028-01-01"],
+]
+
+[[event]]
+name = "Full Moon"
+description = "The full moon rises. Beware of the werecreatures in Grimvale."
+kind = "special"
+priority = 7
+colors = ["#2d3c5a", "#4a5f7d"]
+days = [
+  ["2026-12-12", "2026-12-16"],
+  ["2027-01-12", "2027-01-16"],
+  ["2027-02-12", "2027-02-16"],
+  ["2027-03-12", "2027-03-16"],
+  ["2027-04-12", "2027-04-16"],
+  ["2027-05-12", "2027-05-16"],
+  ["2027-06-12", "2027-06-16"],
+  ["2027-07-12", "2027-07-16"],
+  ["2027-08-12", "2027-08-16"],
+  ["2027-09-12", "2027-09-16"],
+  ["2027-10-12", "2027-10-16"],
+  ["2027-11-12", "2027-11-16"],
+  ["2027-12-12", "2027-12-16"],
+]
+
+[[event]]
+name = "Winterlight Solstice"
+description = "The longest night of the year has come. A boat north of the ship of Svargrond sails to the island of the perchts."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [
+  ["2026-12-22", "2027-01-11"],
+  ["2027-12-22", "2028-01-11"],
+]
+
+[[event]]
+name = "New Year"
+description = "Tibia welcomes the new year. Ned Nobel sells fireworks rockets near the entrance of Ab'Dendriel."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [
+  ["2026-12-31", "2027-01-04"],
+  ["2027-12-31", "2028-01-04"],
+]
+
+[[event]]
+name = "Tibia Anniversary"
+description = "Tibia celebrates its birthday. Use old rags on the sewing table in the sorcerer guild of Thais to call the pinata dragons."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-01-07", "2027-01-11"]]
+
+[[event]]
+name = "Valentine's Day"
+description = "Love is in the air."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [["2027-02-14", "2027-02-15"]]
+
+[[event]]
+name = "A Piece of Cake"
+description = "The bakers of Tibia need help. Lure the cake golems into the machines, build a bridge and eat the giant cake south of Cormaya."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-02-21", "2027-02-26"]]
+
+[[event]]
+name = "Orcsoberfest"
+description = "The orcs are celebrating, and everybody is invited to their party."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [
+  ["2027-03-14", "2027-03-22"],
+  ["2027-10-10", "2027-10-18"],
+]
+
+[[event]]
+name = "The Colours of Magic"
+description = "Three wizards compete for followers. Look for their envelopes, use the powder on yourself and mix your colour with another player."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [
+  ["2027-03-15", "2027-03-23"],
+  ["2027-09-15", "2027-09-23"],
+]
+
+[[event]]
+name = "Chyllfroest"
+description = "The icy island of Chyllfroest can be reached."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-04-01", "2027-05-01"]]
+
+[[event]]
+name = "April's Fools"
+description = "Undead jesters raid the cities of Tibia once a day. Do not believe everything you see."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [["2027-04-01", "2027-04-15"]]
+
+[[event]]
+name = "Spring into Life"
+description = "Nature awakes. Help spring to arrive."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-04-16", "2027-04-24"]]
+
+[[event]]
+name = "Demon's Lullaby"
+description = "Take care of a demon baby and bring it back to its mother."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-05-07", "2027-05-15"]]
+
+[[event]]
+name = "Flower Month"
+description = "Flowers are in bloom all over Tibia."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [["2027-06-01", "2027-07-01"]]
+
+[[event]]
+name = "Bewitched"
+description = "Help the witches of the Green Claw Swamp to keep their cauldron boiling."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-06-21", "2027-06-26"]]
+
+[[event]]
+name = "Hot Cuisine"
+description = "A master chef shares the secrets of his recipes."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [["2027-08-01", "2027-09-01"]]
+
+[[event]]
+name = "Rise of Devovorga"
+description = "Devovorga is rising. Join forces to stop her."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-09-01", "2027-09-08"]]
+
+[[event]]
+name = "Annual Autumn Vintage"
+description = "Bring winterberries and help to tread them in the cellar."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [
+  ["2027-10-01", "2027-10-09"],
+  ["2027-10-17", "2027-10-25"],
+]
+
+[[event]]
+name = "Halloween"
+description = "The Mutated Pumpkin appears west of Darashia every four hours until the server save of November 3. The Halloween Hare is only around on October 31."
+kind = "seasonal"
+colors = ["#735D10", "#8B6D05"]
+days = [["2027-10-31", "2027-11-04"]]
+
+[[event]]
+name = "The Lightbearer"
+description = "Keep the basins burning to hold back the darkness."
+kind = "special"
+colors = ["#235c00", "#2d7400"]
+days = [["2027-11-11", "2027-11-16"]]

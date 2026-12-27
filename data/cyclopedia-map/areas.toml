@@ -1,0 +1,413 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The areas of the map of the Cyclopedia and the parts of each one, with the
+# numbers the client knows them by. Where they are drawn is in ground.txt.
+#
+# An area that is not 'explorable' has nothing to be discovered. The
+# achievement comes to who discovers the whole area.
+#
+# Echo raids do not come to a part with "echoes = false". The notes of the game
+# tell that monsters killed in those places leave none.
+
+[[area]]
+id = 1
+name = "Ab'Dendriel"
+achievement = "Elven Woods"
+parts = [
+    { id = 53, name = "Draconia" },
+    { id = 54, name = "Elvenbane" },
+    { id = 55, name = "Ab'Dendriel Surroundings" },
+    { id = 273, name = "Ab'Dendriel City" },
+    { id = 451, name = "Ab'Dendriel" },
+]
+
+[[area]]
+id = 2
+name = "Southern Darama"
+achievement = "Mummy's Dearest"
+parts = [
+    { id = 81, name = "Ankrahmun Pharaoh Tombs" },
+    { id = 83, name = "Mal'ouquah" },
+    { id = 84, name = "Kha'zeel Dragon Lairs" },
+    { id = 85, name = "Southern Darama Desert" },
+    { id = 184, name = "Southern Terramite Tunnels" },
+    { id = 297, name = "Ankrahmun City" },
+    { id = 354, name = "Cobra Bastion" },
+    { id = 457, name = "Southern Darama" },
+]
+
+[[area]]
+id = 3
+name = "Carlin"
+achievement = "Long Live the Queen"
+parts = [
+    { id = 38, name = "Ghostlands" },
+    { id = 39, name = "Folda" },
+    { id = 40, name = "Fields of Glory" },
+    { id = 43, name = "Carlin Surroundings" },
+    { id = 271, name = "Carlin City" },
+    { id = 279, name = "Ice Islands" },
+    { id = 280, name = "Vega" },
+    { id = 281, name = "Senja" },
+    { id = 288, name = "Isle of the Kings" },
+    { id = 456, name = "Carlin" },
+]
+
+[[area]]
+id = 4
+name = "Northern Darama"
+achievement = "Daraman's Footsteps"
+parts = [
+    { id = 64, name = "Daramian Minotaur Pyramid" },
+    { id = 66, name = "Drefia" },
+    { id = 68, name = "Northern Darama Desert" },
+    { id = 82, name = "Ashta'daramai" },
+    { id = 217, name = "Lion's Rock" },
+    { id = 296, name = "Darashia City" },
+    { id = 452, name = "Northern Darama" },
+]
+
+[[area]]
+id = 5
+name = "Dawnport"
+explorable = false
+parts = [
+    { id = 315, name = "Dawnport Centre" },
+]
+
+[[area]]
+id = 7
+name = "Edron"
+achievement = "Stronghold of Edron"
+parts = [
+    { id = 57, name = "Edron Troll Den" },
+    { id = 58, name = "Edron Goblin Den" },
+    { id = 59, name = "Edron Orc Lands" },
+    { id = 60, name = "Edron Dragon Lair" },
+    { id = 61, name = "Cyclopolis" },
+    { id = 63, name = "Edron Surroundings" },
+    { id = 242, name = "Edron Hero Fortress" },
+    { id = 243, name = "Grimvale" },
+    { id = 274, name = "Stonehome" },
+    { id = 275, name = "Edron Castle" },
+    { id = 286, name = "Cormaya" },
+    { id = 327, name = "Cake Keep Isle" },
+    { id = 455, name = "Edron" },
+    { id = 504, name = "Azzilon Castle" },
+]
+
+[[area]]
+id = 8
+name = "Zao"
+achievement = "Lizard Kingdom"
+parts = [
+    { id = 125, name = "Vengoth" },
+    { id = 141, name = "Zao Orc Fortress" },
+    { id = 142, name = "Zao Steppe" },
+    { id = 143, name = "Zzaion" },
+    { id = 144, name = "Dragonblaze Peaks" },
+    { id = 145, name = "Muggy Plains" },
+    { id = 148, name = "Razachai" },
+    { id = 149, name = "Corrupted Gardens" },
+    { id = 150, name = "Emperor's Castle" },
+    { id = 151, name = "Chazorai" },
+    { id = 152, name = "Spirittrails" },
+    { id = 319, name = "Falcon Bastion" },
+    { id = 449, name = "Zao" },
+    { id = 511, name = "Norcferatu Fortress" },
+]
+
+[[area]]
+id = 9
+name = "Feyrist"
+achievement = "Realms of Dreams"
+parts = [
+    { id = 308, name = "Fae Village" },
+    { id = 314, name = "Feyrist Meadows" },
+    { id = 498, name = "Candia" },
+]
+
+[[area]]
+id = 10
+name = "Gnome Deep Hub"
+explorable = false
+parts = []
+
+[[area]]
+id = 11
+name = "Quirefang"
+achievement = "Trip to the Beach"
+parts = [
+    { id = 167, name = "Hive Pools" },
+    { id = 168, name = "Hive Pyramids" },
+    { id = 169, name = "Hive Secondary Structure" },
+    { id = 302, name = "Gray Beach" },
+    { id = 507, name = "Blue Valley" },
+]
+
+[[area]]
+id = 14
+name = "Kazordoon"
+achievement = "Dwarven Mines"
+parts = [
+    { id = 45, name = "Kazordoon Troll Den" },
+    { id = 46, name = "Orc Lands" },
+    { id = 47, name = "Femor Hills" },
+    { id = 49, name = "Horned Fox Lair" },
+    { id = 50, name = "Kazordoon Surroundings" },
+    { id = 106, name = "Ulderek's Rock" },
+    { id = 192, name = "Rorc Plains" },
+    { id = 272, name = "Kazordoon City" },
+    { id = 448, name = "Kazordoon" },
+]
+
+[[area]]
+id = 16
+name = "Krailos"
+achievement = "The Ogre Steppe"
+parts = [
+    { id = 254, name = "Krailos Steppe" },
+    { id = 256, name = "Krailos Ruins" },
+    { id = 303, name = "Ogre Village" },
+    { id = 313, name = "Krailos Mines" },
+    { id = 463, name = "Krailos" },
+]
+
+[[area]]
+id = 17
+name = "Vandura"
+achievement = "Liberty Bay Watch"
+parts = [
+    { id = 94, name = "Vandura Cultist Hideout" },
+    { id = 95, name = "Liberty Bay Surroundings" },
+    { id = 96, name = "Meriana" },
+    { id = 97, name = "Nargor" },
+    { id = 98, name = "Talahu" },
+    { id = 99, name = "Hellgorge" },
+    { id = 100, name = "Laguna Islands" },
+    { id = 101, name = "Treasure Island" },
+    { id = 102, name = "Calassa" },
+    { id = 228, name = "Vandura Quara Caves" },
+    { id = 282, name = "Goroma" },
+    { id = 283, name = "Ramoa" },
+    { id = 284, name = "Malada" },
+    { id = 285, name = "Kharos" },
+    { id = 312, name = "Liberty Bay City" },
+    { id = 391, name = "Bounac" },
+    { id = 462, name = "Vandura" },
+]
+
+[[area]]
+id = 18
+name = "Nostalgia"
+explorable = false
+parts = []
+
+[[area]]
+id = 19
+name = "Tiquanda"
+achievement = "King of the Jungle"
+parts = [
+    { id = 86, name = "Banuta" },
+    { id = 87, name = "Chor" },
+    { id = 90, name = "Forbidden Lands of Tiquanda" },
+    { id = 92, name = "Port Hope Surroundings" },
+    { id = 107, name = "Kha'zeel Mountains" },
+    { id = 235, name = "Asura Palace" },
+    { id = 238, name = "Medusa Tower" },
+    { id = 309, name = "Port Hope City" },
+    { id = 459, name = "Tiquanda" },
+    { id = 475, name = "Oskayaat" },
+]
+
+[[area]]
+id = 20
+name = "Oramond"
+achievement = "Glooth Punk"
+parts = [
+    { id = 208, name = "Rathleton Slum" },
+    { id = 209, name = "Oramond Mountain Hideout" },
+    { id = 210, name = "Oramond Minotaur Camp" },
+    { id = 213, name = "Oramond Marshes" },
+    { id = 214, name = "Rathleton Workshops" },
+    { id = 301, name = "Rathleton City" },
+    { id = 453, name = "Oramond" },
+    { id = 496, name = "Podzilla Maw" },
+]
+
+[[area]]
+id = 22
+name = "Roshamuul"
+achievement = "Twisted Dreams"
+parts = [
+    { id = 195, name = "Upper Roshamuul" },
+    { id = 198, name = "Lower Roshamuul" },
+    { id = 200, name = "Roshamuul Mountains" },
+    { id = 445, name = "Ingol" },
+    { id = 450, name = "Roshamuul" },
+    { id = 515, name = "Isle of Ada - Landing" },
+    { id = 516, name = "Isle of Ada - Adaean Mines" },
+    { id = 518, name = "Isle of Ada - Outskirts" },
+    { id = 519, name = "Isle of Ada - Bastion" },
+    { id = 521, name = "Isle of Ada - Warlock Tower" },
+    { id = 522, name = "Isle of Ada" },
+]
+
+[[area]]
+id = 23
+name = "Hrodmir"
+achievement = "Race to the Pole"
+parts = [
+    { id = 109, name = "Nibelor" },
+    { id = 110, name = "Okolnir" },
+    { id = 111, name = "Helheim" },
+    { id = 112, name = "Grimlund" },
+    { id = 113, name = "Tyrsung" },
+    { id = 114, name = "Formorgar Glacier" },
+    { id = 116, name = "Krimhorn" },
+    { id = 117, name = "Svargrond Surroundings" },
+    { id = 201, name = "Chyllfroest Chakoya Caves" },
+    { id = 202, name = "Chyllfroest Icefire Caves" },
+    { id = 287, name = "Inukaya" },
+    { id = 289, name = "Bittermor" },
+    { id = 290, name = "Ragnir" },
+    { id = 298, name = "Svargrond City" },
+    { id = 458, name = "Hrodmir" },
+]
+
+[[area]]
+id = 24
+name = "Thais"
+achievement = "All Hail the King"
+parts = [
+    { id = 28, name = "Thais City" },
+    { id = 29, name = "Thais Surroundings" },
+    { id = 33, name = "Thais Trolls' Cave" },
+    { id = 34, name = "Mount Sternum" },
+    { id = 35, name = "Fibula" },
+    { id = 120, name = "Isle of Destiny" },
+    { id = 291, name = "Meluna" },
+    { id = 292, name = "Travora" },
+    { id = 293, name = "Temple of Light" },
+    { id = 295, name = "Greenshore" },
+    { id = 307, name = "Adventurers' Guild" },
+    { id = 317, name = "Rookgaard", echoes = false },
+    { id = 454, name = "Thais" },
+    { id = 478, name = "Thais Peninsula" },
+    { id = 514, name = "Newhaven", echoes = false },
+    { id = 526, name = "Targuna" },
+    { id = 528, name = "Aragonia" },
+    { id = 530, name = "Great Expedition Wharf" },
+]
+
+[[area]]
+id = 25
+name = "Venore"
+achievement = "Jewel in the Swamp"
+parts = [
+    { id = 69, name = "Amazon Camp" },
+    { id = 70, name = "Black Knight Villa" },
+    { id = 71, name = "Venore Dragon Lair" },
+    { id = 72, name = "Green Claw Swamp" },
+    { id = 73, name = "Outlaw Camp" },
+    { id = 74, name = "Dark Cathedral" },
+    { id = 75, name = "Plains of Havoc" },
+    { id = 76, name = "Shadowthorn" },
+    { id = 77, name = "Venore Southern Swamp" },
+    { id = 78, name = "Venore Surroundings" },
+    { id = 104, name = "Jakundaf Desert" },
+    { id = 239, name = "Gloom Caverns" },
+    { id = 276, name = "Venore City" },
+    { id = 460, name = "Venore" },
+]
+
+[[area]]
+id = 27
+name = "Yalahar"
+achievement = "Ancient Splendor"
+parts = [
+    { id = 127, name = "Yalahar Trade Quarter" },
+    { id = 128, name = "Yalahar Sunken Quarter" },
+    { id = 129, name = "Yalahar Factory Quarter" },
+    { id = 130, name = "Yalahar Magician Quarter" },
+    { id = 131, name = "Yalahar Cemetery Quarter" },
+    { id = 132, name = "Yalahar Alchemist Quarter" },
+    { id = 133, name = "Yalahar Arena Quarter" },
+    { id = 134, name = "Yalahar Foreigner Quarter" },
+    { id = 135, name = "Mistrock" },
+    { id = 136, name = "Fenrock" },
+    { id = 138, name = "Isle of Evil" },
+    { id = 299, name = "Yalahar Centre" },
+    { id = 461, name = "Yalahar" },
+]
+
+[[area]]
+id = 305
+name = "Boss Lairs"
+explorable = false
+parts = [
+    { id = 306, name = "Boss Lairs" },
+]
+
+[[area]]
+id = 329
+name = "The Void"
+explorable = false
+parts = []
+
+[[area]]
+id = 352
+name = "Secluded Island"
+explorable = false
+parts = []
+
+[[area]]
+id = 355
+name = "Kilmaresh"
+achievement = "The Empire's Glory"
+parts = [
+    { id = 356, name = "Nykri Delta" },
+    { id = 357, name = "Issavi" },
+    { id = 360, name = "Central Steppe" },
+    { id = 361, name = "Southern Steppe" },
+    { id = 362, name = "Green Belt" },
+    { id = 365, name = "Kilmaresh Mountains" },
+    { id = 388, name = "Furious Crater" },
+    { id = 394, name = "Rascacoon" },
+    { id = 397, name = "The Wreckoning" },
+    { id = 531, name = "Great Expedition Island" },
+]
+
+[[area]]
+id = 434
+name = "Marapur"
+achievement = "Snake Pit"
+parts = [
+    { id = 437, name = "Murmuring Wilderness" },
+    { id = 438, name = "Silent Waters" },
+    { id = 439, name = "Fading Isles" },
+    { id = 440, name = "Emerald Gardens" },
+    { id = 441, name = "Sparkling Lagoon" },
+    { id = 442, name = "Stardance Mountains" },
+    { id = 443, name = "Moonfall" },
+    { id = 444, name = "Silvertides" },
+    { id = 537, name = "Salgadora" },
+    { id = 538, name = "Thalassara Surroundings" },
+    { id = 539, name = "Moonstone Crater" },
+    { id = 547, name = "Red Gullet" },
+    { id = 548, name = "Darkfire Gorge" },
+    { id = 549, name = "Onyx Massif" },
+]
+
+[[area]]
+id = 466
+name = "Secret Area"
+explorable = false
+parts = []
+
+[[area]]
+id = 467
+name = "Water"
+explorable = false
+parts = []

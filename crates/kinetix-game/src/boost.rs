@@ -17,7 +17,7 @@ const DAILY_PERCENT: &str = "daily-reward-xp-boost-percent";
 const DAILY_MINUTES: &str = "daily-reward-xp-boost";
 const STORE_PERCENT: &str = "store-xp-boost.percent";
 const STORE_SECONDS: &str = "store-xp-boost.seconds";
-const FAVOR_SECONDS: &str = "anniversary-calendar.buff-seconds";
+pub(crate) const FAVOR_SECONDS: &str = "anniversary-calendar.buff-seconds";
 /// The store sells no more than this at a time.
 const MOST_SECONDS: u32 = 12 * 3600;
 
@@ -50,15 +50,33 @@ pub enum Favor {
     Mastery,
     /// The chance of a kill counting twice in the bestiary.
     Bestiary,
+    /// More of what monsters leave.
+    Loot,
+    /// More experience of the bounty tasks that are done.
+    Bounty,
     /// More chance of what a tier does.
     Tier(TierPower),
 }
 
 impl Favor {
-    fn key(self) -> &'static str {
+    pub(crate) const ALL: [Self; 9] = [
+        Self::Mastery,
+        Self::Bestiary,
+        Self::Loot,
+        Self::Bounty,
+        Self::Tier(TierPower::Onslaught),
+        Self::Tier(TierPower::Ruse),
+        Self::Tier(TierPower::Momentum),
+        Self::Tier(TierPower::Transcendence),
+        Self::Tier(TierPower::Amplification),
+    ];
+
+    pub(crate) fn key(self) -> &'static str {
         match self {
             Self::Mastery => "anniversary-calendar.buff-proficiency-xp",
             Self::Bestiary => "anniversary-calendar.buff-bestiary",
+            Self::Loot => "anniversary-calendar.buff-loot",
+            Self::Bounty => "anniversary-calendar.buff-bounty-xp",
             Self::Tier(TierPower::Onslaught) => "anniversary-calendar.buff-onslaught",
             Self::Tier(TierPower::Ruse) => "anniversary-calendar.buff-ruse",
             Self::Tier(TierPower::Momentum) => "anniversary-calendar.buff-momentum",
@@ -70,7 +88,7 @@ impl Favor {
 
 impl Player {
     /// A number scripts keep. What is no number, or below zero, is zero.
-    fn kept(&self, name: &str) -> f64 {
+    pub(crate) fn kept(&self, name: &str) -> f64 {
         let number = match self.data.get(name) {
             // Far from where a number loses its units.
             #[allow(clippy::cast_precision_loss)]
@@ -109,7 +127,7 @@ impl Player {
     }
 
     /// Keeps a number, or forgets it when there is nothing left.
-    fn keep(&mut self, name: &str, number: u32) {
+    pub(crate) fn keep(&mut self, name: &str, number: u32) {
         let value = (number > 0).then_some(Data::Whole(number.into()));
         self.data.set(name, value);
     }
@@ -205,6 +223,14 @@ impl World {
             if let Some(seconds) = seconds {
                 player.keep(STORE_SECONDS, seconds.min(MOST_SECONDS));
             }
+        });
+    }
+
+    /// Sets the boost of the daily reward, which goes along with the others.
+    pub(crate) fn set_daily_boost(&mut self, id: CreatureId, percent: u8, minutes: u8) {
+        self.change_boosts(id, |player| {
+            player.keep(DAILY_PERCENT, percent.into());
+            player.keep(DAILY_MINUTES, minutes.into());
         });
     }
 

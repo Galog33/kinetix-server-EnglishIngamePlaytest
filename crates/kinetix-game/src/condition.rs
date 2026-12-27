@@ -742,7 +742,7 @@ impl World {
 
     /// Speed with what the creature wears and has on it.
     pub(crate) fn refresh_speed(&mut self, id: CreatureId) {
-        let worn = self.gear_speed(id) + self.mount_speed(id);
+        let worn = self.gear_speed(id) + self.mount_speed(id) + self.journey_speed(id);
         let Some(creature) = self.creatures.get_mut(id) else {
             return;
         };

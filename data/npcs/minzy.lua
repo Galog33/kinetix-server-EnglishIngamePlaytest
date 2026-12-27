@@ -1,4 +1,6 @@
 -- Only her prices are known. ASSUMED(15.40): her words
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Bewitched")
 local offer = {}
 
 local npcHandler = npc("Minzy", {
@@ -61,7 +63,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "favour") then
 		npcHandler:say("Your current favour is " .. Bewitched.getFavour(player) .. ". I trade it for {potions} and {ravens}.", npc, creature)
 	elseif MsgContains(message, "ingredient") or MsgContains(message, "cauldron") or MsgContains(message, "help") then
-		local phase = BewitchedActive and Bewitched.phase(os.time())
+		local phase = is_on and Bewitched.phase(os.time())
 		if phase then
 			npcHandler:say("The cauldron needs this now: " .. Bewitched.ingredient(phase)[2] .. ". It has " .. Bewitched.brewed(phase) .. " of " .. config.perPhase .. ". Lay them on the counters beside it, and put dry wood on the slide!", npc, creature)
 		else

@@ -53,7 +53,7 @@ impl Player {
         u64::from(self.premium_until) > unix || self.rank >= STAFF
     }
 
-    fn addons(&self, outfit: &Garment) -> Option<u8> {
+    pub(crate) fn addons(&self, outfit: &Garment) -> Option<u8> {
         const ALL: u8 = 3;
         if self.rank >= STAFF {
             return Some(ALL);

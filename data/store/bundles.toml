@@ -1,0 +1,80 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Bundles"
+icon = "Category_Bundles.png"
+new = true
+description = """
+{character}
+{storeinbox}
+{info} the outfit and the mount are added to your character, the decoration is sent to your Store inbox
+{info} cannot be bought if you already own the outfit or the mount"""
+
+[[product]]
+name = "Frost Bundle"
+bundle = [
+    { product = "Full Frost Tracer Outfit" },
+    { product = "Frostbringer" },
+    { product = "Ice Chandelier" },
+]
+price = 1500
+new = true
+featured = true
+group = "Cosmetics"
+
+[[product]]
+name = "Archer Bundle"
+bundle = [
+    { product = "Full Armoured Archer Outfit" },
+    { product = "Armoured War Horse" },
+    { product = "Podium of Tenacity" },
+]
+price = 1500
+sale = { price = 1200, monthly_until = 31 }
+featured = true
+group = "Cosmetics"
+
+[[product]]
+name = "Hunting Supplies Bundle"
+bundle = [
+    { product = "Great Health Potion", count = 100 },
+    { product = "Great Mana Potion", count = 100 },
+    { product = "Prey Wildcard", count = 5 },
+]
+price = 60
+limited = true
+group = "Supplies"
+description = """
+{character}
+{storeinbox}
+{capacity}
+{info} the Prey Wildcards are added to your prey dialog"""
+
+[[product]]
+name = "Winter Bundle"
+bundle = [
+    { product = "Full Winter Warden Outfit" },
+    { product = "Glacier Vagabond" },
+    { product = "Podium of Renown" },
+    { product = "Ferumbras Snowman" },
+]
+price = 1800
+group = "Cosmetics"
+description = """
+{character}
+{storeinbox}
+{info} the outfit and the mount are added to your character, the decorations are sent to your Store inbox
+{info} cannot be bought if you already own the outfit or the mount"""
+
+[[product]]
+name = "Potion Bundle"
+bundle = [
+    { product = "Great Health Potion", count = 100 },
+    { product = "Great Mana Potion", count = 100 },
+]
+price = 25
+group = "Supplies"
+description = """
+{character}
+{storeinbox}
+{capacity}"""

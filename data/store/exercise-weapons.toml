@@ -1,0 +1,310 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Exercise Weapons"
+icon = "Category_ExerciseWeapons.png"
+description = """
+<i>Use it to train your magic level on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your magic level
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Axe"
+charged = 35280
+count = 1800
+price = 90
+description = """
+<i>Use it to train your axe fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your axe fighting skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Bow"
+charged = 35282
+count = 1800
+price = 90
+description = """
+<i>Use it to train your distance fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your distance fighting skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Club"
+charged = 35281
+count = 1800
+price = 90
+description = """
+<i>Use it to train your club fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your club fighting skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Rod"
+charged = 35283
+count = 1800
+price = 90
+
+[[product]]
+name = "Durable Exercise Sword"
+charged = 35279
+count = 1800
+price = 90
+description = """
+<i>Use it to train your sword fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your sword fighting skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Wand"
+charged = 35284
+count = 1800
+price = 90
+
+[[product]]
+name = "Durable Exercise Shield"
+charged = 44066
+count = 1800
+price = 90
+description = """
+<i>Use it to train your shielding skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your shielding skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Durable Exercise Wraps"
+charged = 50294
+count = 1800
+price = 90
+description = """
+<i>Use it to train your fist skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your fist skill
+{info} usable 1800 times a piece"""
+
+[[product]]
+name = "Exercise Axe"
+charged = 28553
+count = 500
+price = 25
+description = """
+<i>Use it to train your axe fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your axe fighting skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Bow"
+charged = 28555
+count = 500
+price = 25
+description = """
+<i>Use it to train your distance fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your distance fighting skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Club"
+charged = 28554
+count = 500
+price = 25
+description = """
+<i>Use it to train your club fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your club fighting skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Rod"
+charged = 28556
+count = 500
+price = 25
+description = """
+<i>Use it to train your magic level on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your magic level
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Sword"
+charged = 28552
+count = 500
+price = 25
+description = """
+<i>Use it to train your sword fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your sword fighting skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Wand"
+charged = 28557
+count = 500
+price = 25
+description = """
+<i>Use it to train your magic level on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your magic level
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Shield"
+charged = 44065
+count = 500
+price = 25
+description = """
+<i>Use it to train your shielding skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your shielding skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Exercise Wraps"
+charged = 50293
+count = 500
+price = 25
+description = """
+<i>Use it to train your fist skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your fist skill
+{info} usable 500 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Axe"
+charged = 35286
+count = 14400
+price = 720
+description = """
+<i>Use it to train your axe fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your axe fighting skill
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Bow"
+charged = 35288
+count = 14400
+price = 720
+description = """
+<i>Use it to train your distance fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your distance fighting skill
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Club"
+charged = 35287
+count = 14400
+price = 720
+description = """
+<i>Use it to train your club fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your club fighting skill
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Rod"
+charged = 35289
+count = 14400
+price = 720
+description = """
+<i>Use it to train your magic level on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your magic level
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Sword"
+charged = 35285
+count = 14400
+price = 720
+description = """
+<i>Use it to train your sword fighting skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your sword fighting skill
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Wand"
+charged = 35290
+count = 14400
+price = 720
+description = """
+<i>Use it to train your magic level on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your magic level
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Shield"
+charged = 44067
+count = 14400
+price = 720
+description = """
+<i>Use it to train your shielding skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your shielding skill
+{info} usable 14400 times a piece"""
+
+[[product]]
+name = "Lasting Exercise Wraps"
+charged = 50295
+count = 14400
+price = 720
+description = """
+<i>Use it to train your fist skill on an exercise dummy!</i>
+
+{character}
+{storeinbox}
+{info} use it on an exercise dummy to train your fist skill
+{info} usable 14400 times a piece"""

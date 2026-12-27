@@ -1,0 +1,1250 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Decorations"
+icon = "Category_HouseDecorations.png"
+takes_tokens = true
+description = """
+{house}
+{box}
+{storeinbox}
+{use}
+{backtoinbox}"""
+
+[[product]]
+name = "Alchemistic Bookstand"
+kit = 27679
+price = 100
+
+[[product]]
+name = "Alchemistic Cupboard"
+kit = 27689
+price = 50
+
+[[product]]
+name = "Alchemistic Scales"
+kit = 27683
+price = 120
+
+[[product]]
+name = "All-Seeing Tapestry"
+kit = 23450
+price = 60
+
+[[product]]
+name = "Anglerfish Lamp"
+kit = 28675
+price = 120
+
+[[product]]
+name = "Anvil"
+kit = 35185
+price = 120
+
+[[product]]
+name = "Arrival The Thais Paint"
+kit = 27698
+price = 50
+
+[[product]]
+name = "Azure Carpet"
+kit = 23710
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Baby Bonelord"
+kit = 34026
+price = 250
+
+[[product]]
+name = "Baby Dragon"
+kit = 23442
+price = 250
+
+[[product]]
+name = "Baby Elephant"
+kit = 35153
+price = 250
+
+[[product]]
+name = "Baby Polar Bear"
+kit = 32790
+price = 250
+
+[[product]]
+name = "Baby Rotworm"
+kit = 28690
+price = 150
+
+[[product]]
+name = "Baby Seal"
+kit = 32788
+price = 250
+
+[[product]]
+name = "Baby Unicorn"
+kit = 31703
+price = 250
+
+[[product]]
+name = "Bamboo Mat"
+kit = 23433
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Barrel"
+kit = 34300
+price = 60
+
+[[product]]
+name = "Barrel & Anchor Lamp"
+kit = 31937
+price = 80
+
+[[product]]
+name = "Bat"
+kit = 33040
+price = 180
+
+[[product]]
+name = "Bath Tub"
+kit = 26076
+price = 250
+
+[[product]]
+name = "Bellflower"
+kit = 28697
+price = 50
+
+[[product]]
+name = "Bitter-Smack Leaf"
+kit = 25217
+price = 50
+
+[[product]]
+name = "Blank Zaoan Panel"
+kit = 37777
+price = 50
+
+[[product]]
+name = "Blooming Cactus"
+kit = 25216
+price = 50
+
+[[product]]
+name = "Blue Round Cushion"
+kit = 31222
+price = 50
+
+[[product]]
+name = "Blue Square Cushion"
+kit = 31219
+price = 50
+
+[[product]]
+name = "Brocade Tapestry"
+kit = 23725
+price = 50
+
+[[product]]
+name = "Captain Crab"
+kit = 42308
+price = 180
+
+[[product]]
+name = "Carnivorous Plant"
+kit = 28689
+price = 50
+
+[[product]]
+name = "Cat in a Basket"
+kit = 23451
+price = 150
+
+[[product]]
+name = "Chameleon"
+kit = 25213
+price = 250
+
+[[product]]
+name = "Chest of Abundance"
+kit = 28945
+price = 120
+
+[[product]]
+name = "Colourful Carpet"
+kit = 24416
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Colourful Pom-Pom Carpet"
+kit = 35889
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Crested Carpet"
+kit = 26152
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Crimson Carpet"
+kit = 23707
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Crystal Lamp"
+kit = 31196
+price = 80
+
+[[product]]
+name = "Curly Hortensis Lamp"
+kit = 31695
+price = 120
+
+[[product]]
+name = "Dark Parquet"
+kit = 23713
+price = 30
+
+[[product]]
+name = "Decorated Carpet"
+kit = 26154
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Demon Baller"
+kit = 36646
+price = 250
+
+[[product]]
+name = "Demon Pet"
+kit = 26173
+price = 250
+
+[[product]]
+name = "Demon Skull"
+kit = 31212
+price = 50
+
+[[product]]
+name = "Demon Statue"
+kit = 34058
+price = 25
+
+[[product]]
+name = "Diamond Carpet"
+kit = 24420
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Djinn Lamp"
+kit = 42363
+price = 180
+
+[[product]]
+name = "Dog House"
+kit = 23697
+price = 150
+
+[[product]]
+name = "Dragon Plant"
+kit = 37021
+price = 180
+
+[[product]]
+name = "Drawing Board"
+kit = 34062
+price = 100
+
+[[product]]
+name = "Dungeon Scene Painting"
+kit = 27697
+price = 100
+
+[[product]]
+name = "Emerald Carpet"
+kit = 23711
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Fennec"
+kit = 28694
+price = 150
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} to trigger an animation feed it with meat, ham, dragon ham, haunch of a boar, roasted meat or bug meat
+{info} can be fed once every 65 seconds
+{backtoinbox}"""
+
+[[product]]
+name = "Ferumbras Dust"
+kit = 27692
+price = 70
+description = """
+{house}
+{box}
+{storeinbox}
+{backtoinbox}
+{useicon} house owner can use it to display a duplicate of an owned Ferumbras' Hat on this bust - also works if the character has already turned Ferumbras' hat in to earn the outfit addon"""
+
+[[product]]
+name = "Ferumbras Portrait"
+kit = 27700
+price = 100
+
+[[product]]
+name = "Ferumbras Snowman"
+kit = 32786
+price = 100
+
+[[product]]
+name = "Festive Filled Shoes"
+kit = 30227
+price = 50
+
+[[product]]
+name = "Festive Fireplace"
+kit = 30233
+price = 180
+
+[[product]]
+name = "Festive Pile of Presents"
+kit = 30245
+price = 50
+
+[[product]]
+name = "Festive Pyramid"
+kit = 30248
+price = 120
+
+[[product]]
+name = "Festive Rocking Chair"
+kit = 30241
+price = 50
+
+[[product]]
+name = "Festive Sack of Presents"
+kit = 30247
+price = 50
+
+[[product]]
+name = "Festive Sleigh"
+kit = 30244
+price = 50
+
+[[product]]
+name = "Festive Table"
+kit = 30229
+price = 100
+
+[[product]]
+name = "Festive Tree"
+kit = 30237
+price = 180
+
+[[product]]
+name = "Fish Hook Board"
+kit = 42304
+price = 50
+
+[[product]]
+name = "Fish Tank"
+kit = 23691
+price = 180
+
+[[product]]
+name = "Flowery Carpet"
+kit = 24417
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Flowery Grass"
+kit = 39797
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Fluorescent Fungi"
+kit = 28920
+price = 60
+
+[[product]]
+name = "Forge"
+kit = 35155
+price = 120
+
+[[product]]
+name = "Forget-Me-Not"
+kit = 28698
+price = 50
+
+[[product]]
+name = "Four Hearts Lamp"
+kit = 33028
+price = 120
+
+[[product]]
+name = "Fur Carpet"
+kit = 24419
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Gloomy Poisonous Fungi"
+kit = 28926
+price = 60
+
+[[product]]
+name = "Glowing Sulphur Fungi"
+kit = 28924
+price = 60
+
+[[product]]
+name = "Glowworms"
+kit = 34270
+price = 180
+
+[[product]]
+name = "Golden Demon Skull"
+kit = 31211
+price = 80
+
+[[product]]
+name = "Golden Dragon Tapestry"
+kit = 23723
+price = 70
+description = """
+{house}
+{box}
+{storeinbox}
+{info} drag the unwrapped tapestry to a wall to hang it up
+{backtoinbox}"""
+
+[[product]]
+name = "Golden Minotaur Skull"
+kit = 31209
+price = 100
+
+[[product]]
+name = "Grandiose Carpet"
+kit = 35942
+price = 35
+
+[[product]]
+name = "Grandiose Lamp"
+kit = 35943
+price = 80
+
+[[product]]
+name = "Grandiose Painting"
+kit = 35940
+price = 50
+
+[[product]]
+name = "Grass"
+kit = 37019
+price = 30
+
+[[product]]
+name = "Green Round Cushion"
+kit = 31221
+price = 50
+
+[[product]]
+name = "Green Square Cushion"
+kit = 31218
+price = 50
+
+[[product]]
+name = "Grinding Wheel"
+kit = 35177
+price = 80
+
+[[product]]
+name = "Hamster in a Wheel"
+kit = 23444
+price = 180
+
+[[product]]
+name = "Heart Lamp"
+kit = 33026
+price = 180
+
+[[product]]
+name = "Hedgehog"
+kit = 31680
+price = 150
+
+[[product]]
+name = "Hrodmir Weapons Rack"
+kit = 26081
+price = 90
+
+[[product]]
+name = "Ice Chandelier"
+kit = 32784
+price = 180
+
+[[product]]
+name = "Idol Lamp"
+kit = 31214
+price = 80
+
+[[product]]
+name = "Incomprehensible Riches"
+kit = 28944
+price = 90
+
+[[product]]
+name = "King Tibianus Bust"
+kit = 27702
+price = 50
+
+[[product]]
+name = "Kitchen Clock"
+kit = 34309
+price = 80
+
+[[product]]
+name = "Kitchen Lamp"
+kit = 34304
+price = 80
+
+[[product]]
+name = "Kitchen Shelf"
+kit = 34282
+price = 80
+
+[[product]]
+name = "Knightly Candelabra"
+kit = 39498
+price = 60
+
+[[product]]
+name = "Knightly Candle Holder"
+kit = 39500
+price = 60
+
+[[product]]
+name = "Knightly Fire Bowl"
+kit = 39443
+price = 80
+
+[[product]]
+name = "Knightly Guard"
+kit = 39508
+price = 250
+
+[[product]]
+name = "Knightly Sword Lamp"
+kit = 39496
+price = 60
+
+[[product]]
+name = "Knightly Wall Lamp"
+kit = 39446
+price = 60
+
+[[product]]
+name = "Kraken Buoy Lamp"
+kit = 37187
+price = 60
+
+[[product]]
+name = "Kraken Shelf"
+kit = 37189
+price = 100
+
+[[product]]
+name = "Kraken Tentacle Lamp"
+kit = 37520
+price = 60
+
+[[product]]
+name = "Kraken Watcher Lamp"
+kit = 37700
+price = 80
+
+[[product]]
+name = "Life Buoy"
+kit = 42305
+price = 50
+
+[[product]]
+name = "Light of Change"
+kit = 27667
+price = 180
+
+[[product]]
+name = "Light Parquet"
+kit = 23712
+price = 30
+
+[[product]]
+name = "Lit Predator Lamp"
+kit = 23436
+price = 60
+
+[[product]]
+name = "Lit Protectress Lamp"
+kit = 23440
+price = 90
+
+[[product]]
+name = "Lit Skull Lamp"
+kit = 24435
+price = 90
+
+[[product]]
+name = "Little Big Flower Lamp"
+kit = 31697
+price = 80
+
+[[product]]
+name = "Loose Opulent Floor Intarsia"
+kit = 42338
+price = 30
+
+[[product]]
+name = "Lordly Tapestry"
+kit = 23448
+price = 50
+
+[[product]]
+name = "Luminescent Fungi"
+kit = 28922
+price = 60
+
+[[product]]
+name = "Marble Floor"
+kit = 23720
+price = 30
+
+[[product]]
+name = "Menacing Tapestry"
+kit = 23449
+price = 70
+
+[[product]]
+name = "Merchant Portrait"
+kit = 42343
+price = 100
+
+[[product]]
+name = "Mermaid Figure Head"
+kit = 31949
+price = 120
+
+[[product]]
+name = "Metal Wall Lamp"
+kit = 35161
+price = 80
+
+[[product]]
+name = "Midnight Panther Rug"
+kit = 35895
+price = 30
+
+[[product]]
+name = "Minotaur Skull"
+kit = 31210
+price = 70
+
+[[product]]
+name = "Model Ship Lamp"
+kit = 31942
+price = 80
+
+[[product]]
+name = "Monkey"
+kit = 31955
+price = 180
+
+[[product]]
+name = "Moon Carpet"
+kit = 35898
+price = 35
+
+[[product]]
+name = "Mystic Carpet"
+kit = 26118
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Natural Pom-Pom Carpet"
+kit = 35891
+price = 30
+
+[[product]]
+name = "Night Sky Carpet"
+kit = 24422
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Octoputz"
+kit = 37211
+price = 180
+
+[[product]]
+name = "Opulent Floor Intarsia"
+kit = 42339
+price = 30
+
+[[product]]
+name = "Opulent Floor Lamp"
+kit = 42348
+price = 60
+
+[[product]]
+name = "Opulent Wooden Floor"
+kit = 42337
+price = 30
+
+[[product]]
+name = "Opulent Wood Floor Planks"
+kit = 42336
+price = 30
+
+[[product]]
+name = "Oven"
+kit = 34272
+price = 120
+
+[[product]]
+name = "Owin Rug"
+kit = 35893
+price = 30
+
+[[product]]
+name = "Painting of Tibiasula"
+kit = 28947
+price = 250
+
+[[product]]
+name = "Pair of Bellows"
+kit = 35181
+price = 250
+
+[[product]]
+name = "Parrot"
+kit = 24432
+price = 180
+
+[[product]]
+name = "Rolled-Up Opulent Carpet"
+kit = 42340
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Patterned Carpet"
+kit = 24421
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Pile of Alchemistic Books"
+kit = 27687
+price = 120
+
+[[product]]
+name = "Pile of Riches"
+kit = 42342
+price = 90
+
+[[product]]
+name = "Pink Roses"
+kit = 25218
+price = 50
+
+[[product]]
+name = "Pink Shroom Lamp"
+kit = 37018
+price = 80
+
+[[product]]
+name = "Pirate Flag"
+kit = 31945
+price = 50
+
+[[product]]
+name = "Pirate Ship Ballista"
+kit = 31933
+price = 120
+
+[[product]]
+name = "Pirate Skeleton Cage"
+kit = 31947
+price = 120
+
+[[product]]
+name = "Pirate Treasure Chest"
+kit = 31936
+price = 120
+
+[[product]]
+name = "Pirate Treasure Map"
+kit = 31946
+price = 50
+
+[[product]]
+name = "Podium of Renown"
+kit = 35973
+price = 500
+sale = { price = 400, monthly_until = 31 }
+
+[[product]]
+name = "Podium of Tenacity"
+kit = 42367
+price = 375
+new = true
+featured = true
+
+[[product]]
+name = "Portable Aqueduct"
+kit = 35949
+price = 250
+
+[[product]]
+name = "Purple Flower Lamp"
+kit = 39795
+price = 80
+
+[[product]]
+name = "Queen Eloise Bust"
+kit = 27695
+price = 50
+
+[[product]]
+name = "Red Geranium"
+kit = 28699
+price = 50
+
+[[product]]
+name = "Red Roses"
+kit = 25219
+price = 50
+
+[[product]]
+name = "Romantic Carpet"
+kit = 35899
+price = 30
+
+[[product]]
+name = "Sabertooth Skull"
+kit = 34060
+price = 100
+
+[[product]]
+name = "Sarcophagus"
+kit = 31683
+price = 120
+
+[[product]]
+name = "Scales Wall Lamp"
+kit = 42345
+price = 60
+
+[[product]]
+name = "Sculpture of a Fox"
+kit = 37811
+price = 180
+
+[[product]]
+name = "Sculpture of a Noblewoman"
+kit = 34064
+price = 120
+
+[[product]]
+name = "Sculpture of an Octoputz"
+kit = 37205
+price = 120
+
+[[product]]
+name = "Sea-devil Wall Lamp"
+kit = 42300
+price = 60
+
+[[product]]
+name = "Seafood Bucket"
+kit = 42301
+price = 60
+
+[[product]]
+name = "Seashell Lamp"
+kit = 42292
+price = 80
+
+[[product]]
+name = "Shaggy Carpet"
+kit = 26116
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Ship Bell"
+kit = 42303
+price = 50
+
+[[product]]
+name = "Ship's Wheel"
+kit = 31948
+price = 50
+
+[[product]]
+name = "Small Hearts Lamp"
+kit = 33030
+price = 90
+
+[[product]]
+name = "Star Carpet"
+kit = 24423
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Stone Tiles"
+kit = 26121
+price = 25
+
+[[product]]
+name = "Striped Carpet"
+kit = 24418
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Stuffed Bear Display"
+kit = 28928
+price = 90
+
+[[product]]
+name = "Stuffed Teddy Display"
+kit = 28930
+price = 50
+
+[[product]]
+name = "Sulphur Blossom Lamp"
+kit = 31723
+price = 80
+
+[[product]]
+name = "Sword Tapestry"
+kit = 23724
+price = 60
+
+[[product]]
+name = "Tendrils"
+kit = 39803
+price = 50
+
+[[product]]
+name = "Tentacle Lamp"
+kit = 42298
+price = 80
+
+[[product]]
+name = "Terrarium Snake"
+kit = 26171
+price = 180
+
+[[product]]
+name = "Terrarium Spider"
+kit = 26078
+price = 180
+
+[[product]]
+name = "Tibia Streets Painting"
+kit = 27699
+price = 100
+
+[[product]]
+name = "Torch of Change"
+kit = 27673
+price = 120
+
+[[product]]
+name = "Turquoise Flower Lamp"
+kit = 39793
+price = 60
+
+[[product]]
+name = "Vegetable Basket"
+kit = 34302
+price = 50
+
+[[product]]
+name = "Vengothic Lamp"
+kit = 25210
+price = 180
+
+[[product]]
+name = "Venorean Table Clock"
+kit = 26112
+price = 120
+
+[[product]]
+name = "Verdant Carpet"
+kit = 26114
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "Violet Round Cushion"
+kit = 31220
+price = 50
+
+[[product]]
+name = "Violet Square Cushion"
+kit = 31217
+price = 50
+
+[[product]]
+name = "Volcanic Basin"
+kit = 36618
+price = 90
+
+[[product]]
+name = "Volcanic Bulb"
+kit = 36624
+price = 80
+
+[[product]]
+name = "Volcanic Mirror"
+kit = 36626
+price = 120
+
+[[product]]
+name = "Volcanic Sphere"
+kit = 36620
+price = 90
+
+[[product]]
+name = "Volcanic Spire"
+kit = 36622
+price = 80
+
+[[product]]
+name = "Wall Fern"
+kit = 39800
+price = 50
+
+[[product]]
+name = "Wall Flowers"
+kit = 39799
+price = 50
+
+[[product]]
+name = "Wall Leaves"
+kit = 39801
+price = 50
+
+[[product]]
+name = "Wallcupboard"
+kit = 34280
+price = 50
+
+[[product]]
+name = "Water Bucket"
+kit = 35188
+price = 60
+
+[[product]]
+name = "Water Floor"
+kit = 49216
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+description = """
+{house}
+{box}
+{storeinbox}
+{useicon} use a bucket to pour it out or fill it back in
+{backtoinbox}"""
+
+[[product]]
+name = "Water Nymph"
+kit = 39805
+price = 180
+
+[[product]]
+name = "Wheat Carpet"
+kit = 26151
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "White Fur Carpet"
+kit = 23432
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+
+[[product]]
+name = "White Shark Trophy"
+kit = 31951
+price = 80
+
+[[product]]
+name = "Wooden Planks"
+kit = 26123
+amounts = [
+    { count = 1, price = 25 },
+    { count = 5, price = 125 },
+]
+
+[[product]]
+name = "Wooden Sandals"
+kit = 37801
+price = 40
+
+[[product]]
+name = "Yalaharian Carpet"
+kit = 23431
+amounts = [
+    { count = 1, price = 35 },
+    { count = 5, price = 175 },
+]
+
+[[product]]
+name = "Yellow Roses"
+kit = 25220
+price = 50
+
+[[product]]
+name = "Yellow Shroom Lamp"
+kit = 37015
+price = 60
+
+[[product]]
+name = "Zaoan Bamboo Tiles 1"
+kit = 37763
+price = 30
+
+[[product]]
+name = "Zaoan Bamboo Tiles 2"
+kit = 37764
+price = 30
+
+[[product]]
+name = "Zaoan Bamboo Tiles 3"
+kit = 37765
+price = 30
+
+[[product]]
+name = "Zaoan Bamboo Tiles 4"
+kit = 37766
+price = 30
+
+[[product]]
+name = "Zaoan Bamboo Tiles 5"
+kit = 37767
+price = 30
+
+[[product]]
+name = "Zaoan Bamboo Tiles 6"
+kit = 37768
+price = 30
+
+[[product]]
+name = "Zaoan Bonsai"
+kit = 37798
+price = 50
+
+[[product]]
+name = "Zaoan Divider"
+kit = 37815
+price = 60
+
+[[product]]
+name = "Zaoan Drawing"
+kit = 37800
+price = 50
+
+[[product]]
+name = "Zaoan Panel"
+kit = 37776
+price = 50
+
+[[product]]
+name = "Zaoan Panel Base"
+kit = 37775
+price = 50
+
+[[product]]
+name = "Zaoan Paravent"
+kit = 37784
+price = 60
+
+[[product]]
+name = "Zaoan Pot Bamboo"
+kit = 37799
+price = 50
+
+[[product]]
+name = "Zaoan Wall Lamp"
+kit = 37806
+price = 60
+
+[[product]]
+name = "Zaoan Wall Lamps"
+kit = 37808
+price = 60

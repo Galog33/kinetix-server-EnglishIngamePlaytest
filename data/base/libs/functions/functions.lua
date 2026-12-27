@@ -68,7 +68,7 @@ end
 
 function getLootRandom(modifier)
 	local baseRateLoot = configManager.getNumber(configKeys.RATE_LOOT)
-	local scheduleRate = SCHEDULE_LOOT_RATE
+	local scheduleRate = Game.getEventBonus("loot")
 
 	local multi = math.max(1, baseRateLoot * scheduleRate * (modifier or 1))
 

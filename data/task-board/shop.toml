@@ -1,0 +1,71 @@
+# What hunting task points buy. Each [[offer]] gives one of:
+#   item = 3043              an item, by its number
+#   kit = [100]              something for the house, or two: [100, 101]
+#   mount = 163              a mount, by its number in items/mounts.xml
+#   outfit = [1282, 1283]    an outfit, by its looks (male, female)
+#   addon = 1                with `outfit`: only that addon, 1 or 2
+# The promotion points of the wheel and the elite offers are always there.
+
+[[offer]]
+name = "crystal coin"
+description = "A compact reward for a successful hunt."
+price = 100
+item = 3043
+
+[[offer]]
+name = "Falconer (Base Outfit)"
+description = "Show off your hunting skills wearing this fashionable outfit."
+price = 100000
+outfit = [1282, 1283]
+
+[[offer]]
+name = "Falconer (Addon 1)"
+description = "Boar-ed running around without a helmet?"
+price = 35000
+outfit = [1282, 1283]
+addon = 1
+
+[[offer]]
+name = "Falconer (Addon 2)"
+description = "Pro: Fal Con: None"
+price = 35000
+outfit = [1282, 1283]
+addon = 2
+
+[[offer]]
+name = "Beastmaster (Base Outfit)"
+description = "Show who is in charge of the hunt."
+price = 100000
+outfit = [637, 636]
+
+[[offer]]
+name = "Beastmaster (Addon 1)"
+description = "Spice up your outfit for long hunts."
+price = 35000
+outfit = [637, 636]
+addon = 1
+
+[[offer]]
+name = "Beastmaster (Addon 2)"
+description = "Spice up your outfit for long hunts."
+price = 35000
+outfit = [637, 636]
+addon = 2
+
+[[offer]]
+name = "Antelope (Mount)"
+description = "A swift companion for the hunt."
+price = 145000
+mount = 163
+
+[[offer]]
+name = "Black Stag (Mount)"
+description = "A swift companion for the hunt."
+price = 145000
+mount = 73
+
+[[offer]]
+name = "Rapid Boar (Mount)"
+description = "A swift companion for the hunt."
+price = 145000
+mount = 10

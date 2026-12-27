@@ -1,0 +1,149 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Casks"
+icon = "Category_Casks.png"
+only_transferable = true
+description = """
+<i>Place it in your house and fill up potions to restore your hit points!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Great Health Cask"
+cask = 25881
+count = 1000
+price = 22
+
+[[product]]
+name = "Great Mana Cask"
+cask = 25891
+count = 1000
+price = 14
+description = """
+<i>Place it in your house and fill up potions to refill your mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Great Spirit Cask"
+cask = 25899
+count = 1000
+price = 22
+description = """
+<i>Place it in your house and fill up potions to restore your hit points and mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Health Cask"
+cask = 25879
+count = 1000
+price = 5
+
+[[product]]
+name = "Mana Cask"
+cask = 25889
+count = 1000
+price = 5
+description = """
+<i>Place it in your house and fill up potions to refill your mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Strong Health Cask"
+cask = 25880
+count = 1000
+price = 11
+
+[[product]]
+name = "Strong Mana Cask"
+cask = 25890
+count = 1000
+price = 9
+description = """
+<i>Place it in your house and fill up potions to refill your mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Supreme Health Cask"
+cask = 25883
+count = 1000
+price = 59
+
+[[product]]
+name = "Ultimate Health Cask"
+cask = 25882
+count = 1000
+price = 36
+
+[[product]]
+name = "Ultimate Mana Cask"
+cask = 25892
+count = 1000
+price = 42
+description = """
+<i>Place it in your house and fill up potions to refill your mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""
+
+[[product]]
+name = "Ultimate Spirit Cask"
+cask = 25900
+count = 1000
+price = 42
+description = """
+<i>Place it in your house and fill up potions to restore your hit points and mana!</i>
+
+{house}
+{box}
+{storeinbox}
+{usablebyallicon} can be used to fill up potions by all characters that have access to the house
+{storeinboxicon} potions created from this cask will be sent to your Store inbox and can only be stored there and in depot box
+{backtoinbox}
+{info} usable 1000 times a piece
+{transferableprice}"""

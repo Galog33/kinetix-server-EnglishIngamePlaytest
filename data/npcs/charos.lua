@@ -120,7 +120,7 @@ local function outfitTalk(npc, player, message)
 		if reward then
 			if ownsReward(player, reward.addon) then
 				npcHandler:say("I'm sorry. But you already gained this outfit.", npc, player)
-			elseif CyclopediaMap.getDiscoveredCount(player) < reward.areas then
+			elseif player:getDiscoveredAreas() < reward.areas then
 				npcHandler:say("I'm sorry, that's not enough.", npc, player)
 			else
 				giveReward(player, reward)

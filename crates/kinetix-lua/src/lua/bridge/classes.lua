@@ -348,7 +348,7 @@ end
 kinetix.unknown = unknown
 
 -- Adds the modules a file names outside its functions, as in
--- `local Map = CyclopediaMap`: its functions may use the other name.
+-- `local Rules = PieceOfCake`: its functions may use the other name.
 function kinetix.renamed(names, outside)
 	if not written then
 		survey()

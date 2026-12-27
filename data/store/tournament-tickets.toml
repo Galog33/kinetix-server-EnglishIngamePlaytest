@@ -1,0 +1,11 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Tickets"
+icon = "Category_Tickets.png"
+
+[[product]]
+name = "Restricted Tournament Ticket"
+price = 500
+closed = "This product is currently not available."
+picture = "Tournament_Restricted.png"

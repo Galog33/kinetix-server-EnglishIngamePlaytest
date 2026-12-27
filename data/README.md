@@ -5,7 +5,13 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 | Pasta | O que tem |
 |---|---|
 | `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma luta por etapas: [scripts/fights/README.md](scripts/fights/README.md) |
-| `base/` | Biblioteca, loja, janelas e comandos |
+| `store/` | A loja: páginas, produtos, preços e promoções: [guia](store/README.md) |
+| `task-board/` | O Task Board: regras, entregas e loja de pontos: [guia](task-board/README.md) |
+| `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações: [guia](cyclopedia-map/README.md) |
+| `daily-reward/` | O prêmio diário: [guia](daily-reward/README.md) |
+| `events/` | Os eventos do ano, com datas e bônus: [guia](events/README.md) |
+| `anniversary-calendar/` | O calendário de aniversário e a montaria: [guia](anniversary-calendar/README.md) |
+| `base/` | Biblioteca, janelas e comandos que ainda não passaram para `scripts/` |
 | `global/` | Missões, alavancas, chefes e acontecimentos do mundo |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
 | `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.xml`, o que cada poção faz, em `potions.xml`, e onde a corda e a pá funcionam, em `digging.xml` |
@@ -44,6 +50,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - os itens de uso e os objetos do mapa são os de `scripts/items` e `scripts/objects`; os antigos saíram;
 - os pisos, as armas com efeito especial e as rotinas de jogadores e do servidor são os de `scripts/`; os antigos saíram;
 - os comandos dos jogadores e da equipe são os de `scripts/commands` e `scripts/staff`; os antigos saíram, menos os que esperam os seus sistemas;
-- os preparados, os charms, o Tibiadrome e as lutas por etapas são os de `scripts/`; os antigos saíram.
+- os preparados, os charms, o Tibiadrome e as lutas por etapas são os de `scripts/`; os antigos saíram;
+- a loja, o Task Board, o mapa da Cyclopedia, o prêmio diário e os calendários são do servidor, com os valores nas pastas deles; os scripts antigos saíram.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

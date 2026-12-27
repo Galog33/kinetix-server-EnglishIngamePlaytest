@@ -4,7 +4,9 @@
 //! World state and game rules. Knows nothing about sockets, SQL or Lua.
 
 mod agenda;
+mod anniversary;
 mod area;
+mod atlas;
 mod barter;
 mod bestiary;
 mod blame;
@@ -20,6 +22,7 @@ mod coins;
 mod combat;
 mod condition;
 mod creature;
+mod daily;
 mod daylight;
 mod death;
 mod decay;
@@ -94,7 +97,9 @@ mod staff;
 mod stance;
 mod stash;
 mod store;
+mod storefront;
 mod swing;
+mod tasks;
 mod team;
 mod think;
 mod tier;
@@ -109,7 +114,9 @@ mod wheel;
 mod windows;
 mod world;
 
+pub use anniversary::{CalendarDay, DayState, MountState};
 pub use area::Area;
+pub use atlas::{MapNews, MapRaid, Occurrence, PartView};
 pub use bestiary::{Beast, CharmOrder, Funds, Hunts, OwnCharm, Tally};
 pub use blame::Murder;
 pub use boost::{Boosts, Favor};
@@ -126,6 +133,7 @@ pub use coins::{Order, Reply, Wanted};
 pub use combat::{Aim, Blow, Strike, Struck};
 pub use condition::{Affliction, Ailment, Condition, Dose, Strength, Work};
 pub use creature::{Creature, CreatureId, CreatureKind};
+pub use daily::{RewardNews, RewardTaken, RewardWall};
 pub use daylight::Period;
 pub use depot::locker;
 pub use describe::{RuneNeeds, Sheet};
@@ -135,7 +143,6 @@ pub use exchange::Overflow;
 pub use exiva::{ExivaRules, MOST_NAMED};
 pub use faction::Allegiance;
 pub use feat::{Feat, Moment};
-pub use festival::Festivity;
 pub use forge::{
     Forge, ForgeOrder, ForgeStock, Forging, Luck, TierCost, Work as ForgeWork, forge_costs,
 };
@@ -159,6 +166,7 @@ pub use hunt::{HuntView, HunterView, Impact, MOST_HUNTERS, Slain};
 pub use imbuing::{BLANK_SCROLL, Imbuing};
 pub use inventory::slot;
 pub use item::{Container, ContainerId, Item, ItemRef, Look, Place};
+pub use kinetix_data::festivals::Changes as Festivity;
 pub use loyalty::{BADGES, Badge, Standing};
 pub use mail::Posted;
 pub use market::{CoinSale, MarketDay, MarketOrder, MarketSum, Step, market_fee};
@@ -174,7 +182,9 @@ pub use player::{
 };
 pub use podium::{Display, PodiumKind, Shown, podium_name, podium_outfit};
 pub use poise::Poise;
-pub use prey::{ANY_CARDS, BONUS_CARDS, PREYS, Prey, PreyBonus, PreyOrder, PreyRenewal, Preys};
+pub use prey::{
+    ANY_CARDS, BONUS_CARDS, MOST_CARDS, PREYS, Prey, PreyBonus, PreyOrder, PreyRenewal, Preys,
+};
 pub use proficiency::{
     MOST_SHAPED, Masteries, Mastery, Offer as PerkOffer, Shape, ShapeAct, ShapeOrder,
 };
@@ -189,13 +199,17 @@ pub use reward::Odds;
 pub use search::Findings;
 pub use shop::{Bought, Deal, Shop};
 pub use soul::Might;
-pub use spawn::Ground;
 pub use spell::SpellRules;
 pub use staff::{Demand, Gate, Silence, StaffDeed, Verdict};
 pub use stance::{Frame, Stance};
 pub use stash::Stow;
 pub use store::{Changes, Store};
+pub use storefront::{Choice, hireling_name_problem, tidy_name};
 pub use swing::{SpecialAttack, WeaponFacts, most_melee_damage};
+pub use tasks::{
+    BountyTask, DeliveryTask, EliteOffer, KillTask, OfferState, Place as TaskPlace, Reroll, Stage,
+    TaskBoard, TaskDone, TaskFund, TaskOrder, TaskStall, TaskWindow, Week,
+};
 pub use team::{Team, TeamGoal, TeamMember, TeamOrder, TeamStatus};
 pub use tier::TierPower;
 pub use toll::Toll;

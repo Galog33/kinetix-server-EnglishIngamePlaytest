@@ -255,6 +255,13 @@ impl Context {
                 let (race, points) = fallen.unzip();
                 self.fire::<()>(lua, "echo", (Who(id), race, points));
             }
+            Trigger::Rewarded { id, day, streak } => {
+                self.fire::<()>(lua, "daily_reward", (Who(id), day, streak));
+            }
+            Trigger::Explored { id, part, areas } => {
+                let (part, found) = part.unzip();
+                self.fire::<()>(lua, "explored", (Who(id), part, found, areas));
+            }
             Trigger::Region {
                 id,
                 region,

@@ -1,10 +1,9 @@
--- Anniversary Calendar (Winter Update 2026): opens the calendar and, from January 7 to 15, hands out the Anniversary Mounts.
--- He is created by scripts/world_changes/anniversary_calendar.lua only during the event.
--- ASSUMED(15.40): the outfit and the texts, which no source shows; the place (depot of Thais) is from the official news
-local KIND_TOPIC = { horse = 1, spider = 2 }
-local TOPIC_KIND = { "horse", "spider" }
-local COLORS = { "red", "blue", "green", "pink", "yellow" }
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
 
+-- Anniversary Calendar: opens the calendar and, in its last days, hands out the Anniversary Mounts. What they are and
+-- when comes from data/anniversary-calendar. global/scripts/world_changes/anniversary_calendar.lua brings him.
+-- ASSUMED(15.40): the outfit and the texts, which no source shows; the place (depot of Thais) is from the official news
 local npcHandler = npc("Desmond Cheers", {
 	outfit = { look = 128, head = 77, body = 94, legs = 87, feet = 114 },
 	walks = { squares = 1 },
@@ -15,29 +14,36 @@ local npcHandler = npc("Desmond Cheers", {
 	},
 })
 
-local function sayMount(npc, creature, player, calendar)
-	local window = calendar.mountWindow()
-	local state, claims = calendar.mountState(player)
-	if state == "chosen" then
-		npcHandler:say("You already have your party animal. One for each adventurer!", npc, creature)
-	elseif window == "over" then
-		npcHandler:say("I am sorry, the party animals are gone for this year.", npc, creature)
+local function choices(names, last)
+	return "{" .. table.concat(names, "}" .. last .. "{") .. "}"
+end
+
+local function day(time)
+	return (os.date("%B %d", time):gsub(" 0", " "))
+end
+
+-- What he says of the mounts, before anyone chooses.
+local function about(player, mounts)
+	local state, claims = player:getCalendarMount()
+	if not mounts or state == "over" then
+		return "I am sorry, the party animals are gone for this year."
+	elseif state == "chosen" then
+		return "You already have your party animal. One for each adventurer!"
 	elseif state == "claims" then
-		npcHandler:say(string.format("You have claimed %d of the %d rewards of the {calendar} you need for a party animal.", claims, calendar.config.requiredClaims), npc, creature)
-	elseif window == "soon" then
-		npcHandler:say("You have claimed enough rewards! Come back between January 7 and January 15 to choose your party animal.", npc, creature)
-	else
-		npcHandler:say("You have earned a true party animal! Would you like a {horse} or a {spider}?", npc, creature)
+		return ("You have claimed %d of the %d rewards of the {calendar} you need for a party animal."):format(claims, mounts.claims)
+	elseif state == "waits" then
+		return ("You have claimed enough rewards! Come back between %s and %s to choose your party animal."):format(day(mounts.from), day(mounts["until"]))
 	end
+	local names = {}
+	for index, kind in ipairs(mounts.kinds) do
+		names[index] = kind.name
+	end
+	return "You have earned a true party animal! Would you like a " .. choices(names, " or a ") .. "?"
 end
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	if not player or not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-	local calendar = rawget(_G, "AnniversaryCalendar")
-	if not calendar then
 		return false
 	end
 	local playerId = player:getId()
@@ -46,41 +52,39 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "calendar") then
 		npcHandler:setTopic(playerId, 0)
 		npcHandler:say("Here it is! One little present for each day.", npc, creature)
-		calendar.send(player, true)
+		player:openCalendar()
 		return true
 	end
 
-	local ready = calendar.mountWindow() == "open" and calendar.mountState(player) == "ready"
-	for kind, topic in pairs(KIND_TOPIC) do
-		if MsgContains(message, kind) then
-			if ready then
+	local mounts = Game.getCalendarMounts()
+	for topic, kind in ipairs(mounts and mounts.kinds or {}) do
+		if MsgContains(message, kind.name) then
+			if player:getCalendarMount() == "ready" then
 				npcHandler:setTopic(playerId, topic)
-				npcHandler:say("A fine choice! Which colour should its party hat have: {" .. table.concat(COLORS, "}, {") .. "}?", npc, creature)
+				npcHandler:say("A fine choice! Which colour should its party hat have: " .. choices(kind.colors, ", ") .. "?", npc, creature)
 			else
-				sayMount(npc, creature, player, calendar)
+				npcHandler:say(about(player, mounts), npc, creature)
 			end
 			return true
 		end
 	end
 
-	local kind = TOPIC_KIND[npcHandler:getTopic(playerId)]
-	if kind then
-		for _, color in ipairs(COLORS) do
-			if MsgContains(message, color) then
-				npcHandler:setTopic(playerId, 0)
-				if calendar.giveMount(player, kind, color) then
-					npcHandler:say("There you go. Let's get this party started!", npc, creature)
-				else
-					npcHandler:say("Something went wrong. Please ask me again for your {mount}.", npc, creature)
-				end
-				return true
+	local chosen = mounts and mounts.kinds[npcHandler:getTopic(playerId)]
+	for _, color in ipairs(chosen and chosen.colors or {}) do
+		if MsgContains(message, color) then
+			npcHandler:setTopic(playerId, 0)
+			if player:chooseCalendarMount(chosen.name, color) then
+				npcHandler:say("There you go. Let's get this party started!", npc, creature)
+			else
+				npcHandler:say("Something went wrong. Please ask me again for your {mount}.", npc, creature)
 			end
+			return true
 		end
 	end
 
 	if MsgContains(message, "mount") or MsgContains(message, "animal") then
 		npcHandler:setTopic(playerId, 0)
-		sayMount(npc, creature, player, calendar)
+		npcHandler:say(about(player, mounts), npc, creature)
 	end
 	return true
 end

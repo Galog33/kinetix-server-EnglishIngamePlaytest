@@ -9,10 +9,10 @@
     dead_code
 )]
 
-use std::{cell::RefCell, fs, fs::File, path::PathBuf, rc::Rc};
+use std::{cell::RefCell, fs, fs::File, path::PathBuf, rc::Rc, sync::Arc};
 
 use kinetix_core::{Position, Spot};
-use kinetix_data::{digging::Digging, items::ItemTypes, map::BaseMap};
+use kinetix_data::{atlas::Atlas, digging::Digging, items::ItemTypes, map::BaseMap};
 use kinetix_game::{Creature, CreatureId, CreatureKind, GameEvent, Player, UseOn, UseOrder, World};
 use kinetix_lua::{Audience, Engine, Folders, Report, SharedWorld};
 
@@ -65,6 +65,13 @@ pub fn content() -> PathBuf {
 pub fn digging() -> Digging {
     let list = fs::read_to_string(own_scripts().join("items/digging.xml"));
     Digging::read(&list.unwrap()).unwrap()
+}
+
+/// The map of the Cyclopedia, as the server has it.
+pub fn atlas() -> Arc<Atlas> {
+    let folder = own_scripts().join("cyclopedia-map");
+    let file = |name: &str| fs::read_to_string(folder.join(name));
+    Arc::new(Atlas::read(|name| file(name).map_err(|error| error.to_string())).unwrap())
 }
 
 impl Game {
@@ -301,7 +308,6 @@ impl Game {
         let folders = Folders {
             own: own_scripts(),
             ported: Some(content),
-            festivals: false,
         };
         let report = game.engine.load(&folders).unwrap();
         game.engine.startup(game.now);

@@ -1,131 +1,85 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- The events of the year. What they change begins and ends at their hour; their
--- scripts are only read when the server starts, as those of Canary expect.
+-- The events of the year (data/events) and the Anniversary Calendar
+-- (data/anniversary-calendar), as scripts see them.
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
+local Player, world = kinetix.members.creature, kinetix.members.world
 
-local festivals = {}
-local year = {}
-local CHECK_EVERY = 60 * 1000
-
-local function usual()
-	return {
-		experience = 100, skill = 100, loot = 100, boss_loot = 100, births = 100, forge = 100, boss_wait = 100,
-		double_bestiary = false, double_bosstiary = false, fast_exercise = false,
-	}
-end
-local today = usual()
-
--- Those that last at a moment.
-local function lasting(now)
-	local found = {}
-	for _, festival in ipairs(year) do
-		if now >= os.time(festival.from) and now <= os.time(festival.till) then
-			found[#found + 1] = festival
-		end
-	end
-	return found
+-- Whether an event takes place now, by its name in events.toml.
+function world.has_event(name)
+	return native.has_festival(name)
 end
 
--- Different changes to the same thing go together; the same one counts once.
-local function together(found)
-	local all, seen = usual(), {}
-	for _, festival in ipairs(found) do
-		for name, value in pairs(festival.changes) do
-			local key = name .. tostring(value)
-			if type(value) == "boolean" then
-				all[name] = all[name] or value
-			elseif value ~= 100 and not seen[key] then
-				seen[key] = true
-				all[name] = math.min(math.floor(all[name] * value / 100), 0xFFFF)
-			end
-		end
+-- What the events of now change: "experience", "skill", "loot", "boss_loot",
+-- "births" or "boss_wait", where 100 is as usual, "forge", or whether there is
+-- "double_bestiary", "double_bosstiary" or "fast_exercise".
+function world.event_bonus(name)
+	local bonus = native.festivity()[name]
+	if bonus == nil then
+		error(("events do not change '%s'"):format(tostring(name)), 2)
 	end
-	return all
+	return bonus
 end
 
-local function apply(all)
-	-- A party of the anniversary may have changed it meanwhile.
-	SCHEDULE_EXP_RATE = math.floor((SCHEDULE_EXP_RATE or 100) * all.experience / math.max(1, today.experience) + 0.5)
-	SCHEDULE_SKILL_RATE, SCHEDULE_LOOT_RATE = all.skill, all.loot
-	SCHEDULE_BOSS_LOOT_RATE, SCHEDULE_SPAWN_RATE = all.boss_loot, all.births
-	today = all
-	native.set_event_experience(math.min(SCHEDULE_EXP_RATE, 0xFFFF))
-	native.celebrate(
-		{ all.skill, all.loot, all.boss_loot, all.births, all.forge },
-		all.double_bestiary,
-		all.double_bosstiary
-	)
-	-- Scripts ask here.
-	local known = KV.scoped("eventscheduler")
-	known:set("fast-exercise", all.fast_exercise or nil)
-	known:set("double-bestiary", all.double_bestiary or nil)
-	known:set("double-bosstiary", all.double_bosstiary or nil)
-	known:set("boss-cooldown", all.boss_wait ~= 100 and all.boss_wait or nil)
-	known:set("forge-chance", all.forge ~= 100 and all.forge or nil)
+-- What everyone learns on top of the events, where 100 is as usual. It stays
+-- until it is changed again or the server closes.
+function world.set_extra_experience(percent)
+	if type(percent) ~= "number" or percent ~= math.floor(percent) or percent < 0 or percent > 10000 then
+		error("the experience has to be a whole number from 0 to 10000", 2)
+	end
+	native.set_extra_experience(percent)
 end
 
-local names = ""
-
--- Looks at which ones last now.
-function festivals.look(now)
-	local found = lasting(now or os.time())
-	local told = {}
-	for index, festival in ipairs(found) do
-		told[index] = festival.name
-	end
-	local line = table.concat(told, ", ")
-	if line ~= names then
-		names = line
-		apply(together(found))
-		logger.info("events of today: {}", line == "" and "none" or line)
-	end
-	return found
+-- Whether the Anniversary Calendar is open, until its last mounts are gone.
+function world.calendar_is_on()
+	return native.calendar_is_on()
 end
 
--- Reads the file and runs the scripts of those that last now.
-function festivals.open(core, run)
-	local folder = core .. "/json/eventscheduler"
-	local source = native.read(folder .. "/events.json")
-	if not source then
-		return
-	end
-	local refused
-	year, refused = native.festivals(source)
-	for _, reason in ipairs(refused) do
-		logger.warn("events.json: {}", reason)
-	end
-	local ran = {}
-	for _, festival in ipairs(festivals.look()) do
-		local script = festival.script
-		if script and not ran[script] then
-			ran[script] = true
-			run(folder .. "/scripts/" .. script)
-		end
-	end
-	-- What the world remembers from before is only there now.
-	kinetix.listen("startup", function()
-		names = nil
-		festivals.look()
-	end, festivals.look)
-	kinetix.every(CHECK_EVERY, function()
-		festivals.look()
-	end, festivals.look)
+-- The mounts of the calendar: how many `claims` they take, `from` and `until`
+-- when, in Unix time, and the `kinds`, each with a `name` and its `colors`.
+function world.calendar_mounts()
+	return native.calendar_mounts()
 end
 
-EventsScheduler = {
-	getEventSExp = function() return today.experience end,
-	getEventSSkill = function() return today.skill end,
-	getEventSLoot = function() return today.loot end,
-	getEventSBossLoot = function() return today.boss_loot end,
-	getSpawnMonsterSchedule = function() return today.births end,
-	-- Puts the events of a moment to work, until the next look at the clock.
-	look = festivals.look,
-}
-for _, run in pairs(EventsScheduler) do
+-- How far the player is from its mount: "claims" and how many rewards it took,
+-- "waits" until the day comes, "ready", "chosen" or "over".
+function Player:calendar_mount()
+	return native.calendar_mount(self)
+end
+
+-- Gives the mount the player chose. False if it may not have it now.
+function Player:choose_calendar_mount(kind, color)
+	return native.choose_calendar_mount(self, kind, color)
+end
+
+---------------------------------------- the same for scripts yet to convert
+
+local Old = _G.Player
+
+Game.hasEvent = world.has_event
+Game.getEventBonus = world.event_bonus
+Game.setExtraExperience = world.set_extra_experience
+Game.isCalendarOpen = world.calendar_is_on
+Game.getCalendarMounts = world.calendar_mounts
+
+function Old:openCalendar()
+	native.open_calendar(self)
+	return true
+end
+function Old:getCalendarMount()
+	return native.calendar_mount(self)
+end
+function Old:chooseCalendarMount(kind, color)
+	return native.choose_calendar_mount(self, kind, color)
+end
+
+for _, run in ipairs({
+	Game.hasEvent, Game.getEventBonus, Game.setExtraExperience, Game.isCalendarOpen, Game.getCalendarMounts,
+	Old.openCalendar, Old.getCalendarMount, Old.chooseCalendarMount,
+}) do
 	classes.own(run)
 end
 
-return festivals
+return {}

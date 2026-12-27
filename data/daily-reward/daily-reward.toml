@@ -1,0 +1,57 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The reward each character may take once a day. README.md tells more.
+
+# How many jokers a character keeps at most. One comes with each month, and
+# each pays for a day without a reward, so that the streak goes on.
+most_jokers = 3
+
+# How near, in tiles, one has to stay to a reward shrine for the reward to be
+# free, and for how many minutes after using it. Elsewhere it costs a token.
+shrine_distance = 2
+shrine_minutes = 15
+
+# The chance, in a hundred, of weapons learning twice as much, for each day of
+# the streak. The last one goes on for longer streaks.
+double_mastery = [1, 2, 3, 4, 5, 6, 7]
+
+# What premium accounts get back while in a resting area: a minute of stamina
+# each so many minutes, the second number once it is over the 39 hours after
+# which it gives more experience, and whether soul points come back too.
+[resting]
+stamina_minutes = 3
+bonus_stamina_minutes = 6
+soul = true
+
+# The seven days, which begin again after the last one. Each number is for free
+# accounts and for premium ones. A day has one of these:
+#
+#   cosmetic_tokens = [free, premium]
+#   prey_wildcards = [free, premium]
+#   item = type, amount = [free, premium]
+#   experience = [free, premium], minutes = how long, only while hunting
+[[day]]
+cosmetic_tokens = [2, 4]
+
+[[day]]
+prey_wildcards = [1, 2]
+
+# A temple teleport scroll.
+[[day]]
+item = 25718
+amount = [1, 1]
+
+[[day]]
+experience = [10, 25]
+minutes = 30
+
+[[day]]
+cosmetic_tokens = [3, 6]
+
+[[day]]
+prey_wildcards = [1, 2]
+
+[[day]]
+experience = [20, 50]
+minutes = 30

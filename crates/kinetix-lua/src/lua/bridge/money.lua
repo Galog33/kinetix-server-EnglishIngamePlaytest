@@ -188,46 +188,20 @@ end
 
 ---------------------------------------------------------- points of the tasks
 
-local POINTS, INVESTED = "task.points", "task.invested"
--- ASSUMED(15.40): the client knows them by this number, as Canary sends it.
-local POINTS_RESOURCE = 0x32
-
 function Player:getTaskHuntingPoints()
-	return native.data(self, POINTS) or 0
-end
-
-local function set_points(player, points)
-	native.set_data(player, POINTS, points)
-	local message = NetworkMessage()
-	message:addByte(0xEE)
-	message:addByte(POINTS_RESOURCE)
-	message:addU64(points)
-	message:sendToPlayer(player)
+	return (native.task_funds(self)) or 0
 end
 
 function Player:addTaskHuntingPoints(amount, refund)
 	amount = amount_of(amount)
-	set_points(self, self:getTaskHuntingPoints() + amount)
-	if refund then
-		native.set_data(self, INVESTED, math.max(0, (native.data(self, INVESTED) or 0) - amount))
-	end
+	native.give_task_points(self, amount, refund == true)
 	return amount
 end
 
 -- What an administrator takes does not count as invested.
 function Player:removeTaskHuntingPoints(amount, invested)
-	amount = amount_of(amount)
-	local left = self:getTaskHuntingPoints() - amount
-	if left < 0 then
-		return false
-	end
-	set_points(self, left)
-	if invested ~= false then
-		native.set_data(self, INVESTED, (native.data(self, INVESTED) or 0) + amount)
-	end
-	return true
+	return native.take_task_points(self, amount_of(amount), invested ~= false)
 end
-
 
 -- The library of Canary takes from the purse and from the bank in two steps;
 -- here it is one.

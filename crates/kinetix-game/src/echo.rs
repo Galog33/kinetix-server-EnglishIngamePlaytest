@@ -120,8 +120,6 @@ pub(crate) struct Echoes {
     is_on: bool,
     waiting: HashMap<Position, Echo>,
     parts: BTreeMap<u16, Part>,
-    /// Corners of where there are none, on any floor.
-    barred: Vec<(Position, Position)>,
     /// When each raid ends and who came with it.
     raids: Vec<(u64, Vec<CreatureId>)>,
     wardens: Vec<CreatureId>,
@@ -150,16 +148,13 @@ impl Creature {
 }
 
 impl World {
-    /// Tells which part of the map each birthplace of
-    /// [`birthplaces`](Self::birthplaces) is in, from the one numbered
-    /// `first` on. Zero is for none.
-    pub fn note_echo_parts(&mut self, first: usize, parts: &[u16]) {
+    /// Sees which part of the map each monster of the bestiary is born in.
+    fn note_echo_parts(&mut self) {
         let births = (0_u32..).zip(&self.cradles);
-        let births = births.filter(|(_, cradle)| cradle.kind.beast.is_some());
-        for ((number, cradle), &part) in births.skip(first).zip(parts) {
-            if part == 0 {
+        for (number, cradle) in births.filter(|(_, cradle)| cradle.kind.beast.is_some()) {
+            let Some(part) = self.atlas.part_at(cradle.position) else {
                 continue;
-            }
+            };
             let part = self.echoes.parts.entry(part).or_default();
             part.births += 1;
             if cradle.kind.has_echoes() {
@@ -168,17 +163,13 @@ impl World {
         }
     }
 
-    /// Lets no echo come between two corners, whatever the floor.
-    pub fn bar_echoes(&mut self, low: Position, high: Position) {
-        self.echoes.barred.push((low, high));
-    }
-
     /// Puts an echo in each part of the map and, from now on, others in the
     /// place of those that are used. Tells how many there are.
     pub fn start_echoes(&mut self) -> usize {
         if std::mem::replace(&mut self.echoes.is_on, true) {
             return self.echoes.waiting.len();
         }
+        self.note_echo_parts();
         self.echoes
             .parts
             .retain(|_, part| part.births >= FEWEST_PLACES && !part.cradles.is_empty());
@@ -278,10 +269,9 @@ impl World {
 
     /// Whether an echo could be on a tile.
     fn may_echo(&self, at: Position) -> bool {
-        let is_barred = self.echoes.barred.iter().any(|(low, high)| {
-            (low.x..=high.x).contains(&at.x) && (low.y..=high.y).contains(&at.y)
-        });
-        !is_barred
+        let part = self.atlas.part_at(at);
+        let part = part.and_then(|part| self.atlas.parts.get(&part));
+        part.is_none_or(|part| part.has_echoes)
             && self.is_echo_ground(at)
             && !self.echoes.waiting.contains_key(&at)
             && !self.regions_at(at).any(|region| {

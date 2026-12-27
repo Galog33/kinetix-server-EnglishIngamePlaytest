@@ -1,7 +1,9 @@
 -- Flower Month: from the server save of June 1 to the one of July 1, Rosemarie stays in Port Hope and dryads come back to five forests.
--- FlowerMonthActive comes from the script of the event (data/json/eventscheduler/scripts).
+--
 -- From the fansites: a raid is announced, lasts one hour and has five waves, one every 15 minutes. There is no fixed hour.
 -- ASSUMED(15.40): the exact place of Rosemarie and of each raid, the dryads of a wave and how often a raid starts.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Flower Month")
 FlowerMonth = FlowerMonth or {}
 local Event = FlowerMonth
 
@@ -61,7 +63,7 @@ function Event.check(now)
 	local name = "Dryads " .. raid.place.name
 	if raid.wave >= config.waves then
 		removeDryads()
-		CyclopediaMap.eventRaids[name] = nil
+		Game.showRaid(name, nil)
 		Event.raid = nil
 		return
 	end
@@ -71,12 +73,12 @@ function Event.check(now)
 	for _, id in ipairs(WorldQuest.placeMonsters(config.monster, raid.place.position, config.perWave, config.radius)) do
 		Event.monsters[#Event.monsters + 1] = id
 	end
-	CyclopediaMap.eventRaids[name] = { position = raid.place.position, monsters = { config.monster }, running = true }
+	Game.showRaid(name, { position = raid.place.position, monsters = { config.monster }, running = true })
 end
 
 local startup = GlobalEvent("FlowerMonthStartup")
 function startup.onStartup()
-	if FlowerMonthActive then
+	if is_on then
 		WorldQuest.placeNpc(config.npc.name, config.npc.position)
 	end
 	return true
@@ -85,7 +87,7 @@ startup:register()
 
 local clock = GlobalEvent("FlowerMonthClock")
 function clock.onThink()
-	if FlowerMonthActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

@@ -209,14 +209,17 @@ local windows = {
 	training = function(player, at)
 		native.offer_training(player, at.x, at.y, at.z)
 	end,
-	-- Defined by the modules of Canary. The shrine makes the claim free.
+	-- The shrine makes the reward free.
 	["daily reward"] = function(player, at)
-		return DailyReward.loadDailyReward(old(player), 0, Position(at.x, at.y, at.z))
+		native.open_rewards(player, at.x, at.y, at.z)
+	end,
+	calendar = function(player)
+		native.open_calendar(player)
 	end,
 }
 
--- Opens a window of the game: "market", "stash", "forge", "training" or "daily
--- reward". `at` is where the object that opens it is.
+-- Opens a window of the game: "market", "stash", "forge", "training",
+-- "calendar" or "daily reward". `at` is where the object that opens it is.
 function Player:open(window, at)
 	local run = windows[window] or error(("there is no window '%s'"):format(tostring(window)), 2)
 	run(self, at)
@@ -304,11 +307,6 @@ function world.announce(text, except)
 		end
 	end
 	native.log("info", "announcement: " .. text)
-end
-
--- Whether an event of today does something, by the name Canary gives it.
-function world.has_event(name)
-	return native.data(nil, "eventscheduler." .. name) ~= nil
 end
 
 -- A choice of the owner of the server, in settings.lua. They are read after

@@ -31,7 +31,6 @@ fn start() -> Game {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     game.engine.load(&folders).unwrap();
     game.engine.startup(game.now);
@@ -226,7 +225,7 @@ fn a_fight_ends_by_itself() {
 #[test]
 #[ignore = "needs the content and the map"]
 fn scripts_give_and_take_masteries() {
-    let game = start();
+    let mut game = start();
     game.old(
         r#"
         local player = Player("Tester")
@@ -234,10 +233,15 @@ fn scripts_give_and_take_masteries() {
         assert(not player:addAnimusMastery("Rat"), "only once")
         assert(not player:addAnimusMastery("Nobody At All"))
         assert(player:removeAnimusMastery("Rat") and not player:hasAnimusMastery("Rat"))
-        assert(SoulPit.canOpenWindow(player))
-        assert(not SoulPit.startSoloFight(player, "Nobody At All"))
     "#,
     );
+    let refused = game.engine.start_pit(game.player, 60_000, game.now);
+    assert!(refused.unwrap_err().contains("not available"));
+    game.engine.start_pit(game.player, RAT, game.now).unwrap();
+    game.next_wave();
+    assert_eq!(game.souls().len(), 7);
+    let again = game.engine.start_pit(game.player, RAT, game.now);
+    assert!(again.is_err(), "it is far from the obelisk now");
 }
 
 /// Uses a thing of the floor on a core beside it. Gives the difficulty of what

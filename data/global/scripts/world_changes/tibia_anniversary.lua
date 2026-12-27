@@ -1,9 +1,11 @@
--- Tibia Anniversary. TibiaAnniversaryActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- Tibia Anniversary.
 -- From the wiki: during the event Cyclopes, Wolves, Trolls and Bears drop old rags. When 30 of them have been used on the sewing
 -- table of the sorcerer guild of Thais, pinata dragons appear in many places around Thais for one hour, and everybody gets 15% more
 -- experience in that hour.
 -- ASSUMED(15.40): the chance of the old rag, that a killed dragon comes back after some minutes, and that the rags used during a
 -- party count for the next one.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Tibia Anniversary")
 TibiaAnniversary = TibiaAnniversary or {}
 local Event = TibiaAnniversary
 
@@ -106,15 +108,6 @@ function Event.getRags()
 	return tonumber(storage():get("rags")) or 0
 end
 
-local function setExperience(factor)
-	SCHEDULE_EXP_RATE = math.floor(SCHEDULE_EXP_RATE * factor + 0.5)
-	if configManager.getBoolean(configKeys.XP_DISPLAY_MODE) then
-		for _, player in ipairs(Game.getPlayers()) do
-			player:setBaseXpGain(math.floor(player:getBaseXpGain() * factor + 0.5))
-		end
-	end
-end
-
 -- Puts a dragon in every place that has none
 ---@return number how many appeared
 function Event.fill()
@@ -144,7 +137,7 @@ function Event.stopParty()
 		end
 	end
 	Event.dragons = nil
-	setExperience(100 / config.experience)
+	Game.setExtraExperience(100)
 	Event.checkRags()
 end
 
@@ -155,7 +148,7 @@ function Event.startParty()
 	Event.dragons = {}
 	Game.broadcastMessage(config.message, MESSAGE_EVENT_ADVANCE)
 	Event.fill()
-	setExperience(config.experience / 100)
+	Game.setExtraExperience(config.experience)
 	for time = config.refill, config.partyTime - 1, config.refill do
 		addEvent(function()
 			if Event.dragons then
@@ -181,7 +174,7 @@ end
 
 local rag = Action()
 function rag.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not TibiaAnniversaryActive or not target or not target:isItem() or target:getId() ~= config.table.item then
+	if not is_on or not target or not target:isItem() or target:getId() ~= config.table.item then
 		return false
 	end
 	item:remove(1)
@@ -202,7 +195,7 @@ end
 
 local startup = GlobalEvent("TibiaAnniversaryStartup")
 function startup.onStartup()
-	if TibiaAnniversaryActive then
+	if is_on then
 		Event.prepare()
 	end
 	return true

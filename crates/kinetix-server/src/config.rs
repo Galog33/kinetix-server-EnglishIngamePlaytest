@@ -37,6 +37,9 @@ pub struct World {
     /// Whether the events of the year take place.
     #[serde(default = "yes")]
     pub festivals: bool,
+    /// Where to write them for the website, which shows them in the calendar
+    /// of the client.
+    pub festivals_for_website: Option<PathBuf>,
 }
 
 /// The kind of world, by the names of the official game.

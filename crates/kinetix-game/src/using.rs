@@ -105,6 +105,20 @@ pub enum Trigger {
         id: CreatureId,
         fallen: Option<(u16, u32)>,
     },
+    /// A player took its daily reward: which of the seven, from one, and how
+    /// many days in a row it did.
+    Rewarded {
+        id: CreatureId,
+        day: usize,
+        streak: u32,
+    },
+    /// A player discovered more of the map: the part and how many of its
+    /// points were found, and how many areas it knows completely.
+    Explored {
+        id: CreatureId,
+        part: Option<(u16, usize)>,
+        areas: usize,
+    },
     /// A creature got into a region, or out of it.
     Region {
         id: CreatureId,

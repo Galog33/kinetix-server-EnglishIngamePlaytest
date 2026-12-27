@@ -88,7 +88,6 @@ fn start() -> Game {
     let folders = Folders {
         own: common::own_scripts(),
         ported: Some(content),
-        festivals: false,
     };
     let report = game.engine.load(&folders).unwrap();
     assert_eq!(report.broken, Vec::<String>::new());

@@ -55,6 +55,10 @@ pub struct World {
     pub digging: kinetix_data::digging::Digging,
     /// Sand where something was found, and until when it rests.
     pub(crate) dug: rustc_hash::FxHashMap<Position, u64>,
+    /// What the store sells.
+    pub catalog: Arc<kinetix_data::catalog::Catalog>,
+    /// What the task board asks for and gives.
+    pub task_rules: Arc<kinetix_data::tasks::TaskRules>,
     /// How players know it.
     pub name: Box<str>,
     /// Whether players may only fight each other in a war of guilds.
@@ -106,7 +110,8 @@ pub struct World {
     pub(crate) chance: Chance,
     pub rates: Rates,
     /// What everyone learns during an event, in hundredths of the usual.
-    pub(crate) event_experience: Option<u16>,
+    /// What scripts add to what everyone learns, in hundredths.
+    pub(crate) extra_experience: Option<u16>,
     pub(crate) festivity: crate::Festivity,
     /// Percent more experience every party shares, for what the world did.
     pub party_favor: u16,
@@ -142,6 +147,12 @@ pub struct World {
     /// Monsters the forge made stronger.
     pub(crate) touched: crate::influence::Touched,
     pub(crate) echoes: crate::echo::Echoes,
+    pub rewards: Arc<kinetix_data::rewards::RewardRules>,
+    pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
+    pub calendar: Arc<kinetix_data::calendar::CalendarRules>,
+    /// The map of the Cyclopedia.
+    pub atlas: Arc<kinetix_data::atlas::Atlas>,
+    pub(crate) survey: crate::atlas::Survey,
     /// Players to be sent away, and to be saved soon.
     pub(crate) leavers: Vec<CreatureId>,
     pub(crate) to_save: Vec<CreatureId>,
@@ -233,6 +244,7 @@ impl World {
         let is_player = creature.player().is_some();
         let id = self.place(creature);
         if is_player {
+            self.open_board(id);
             self.refresh_wheel(id);
             self.refresh_perks(id);
             self.refresh_speed(id);
@@ -504,6 +516,7 @@ impl World {
         self.mind_talks(id);
         self.stir(id);
         self.tread(id, to);
+        self.explore(id, to);
     }
 
     /// Tells something that only matters once however many times it happens.

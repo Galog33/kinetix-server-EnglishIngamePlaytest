@@ -1,0 +1,42 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The rules of the map of the Cyclopedia. README.md tells more.
+
+# How many points of interest finish a part of the map, and how many each
+# character gets there, so that not all of them have to be found.
+points_to_find = 7
+points_placed = 10
+
+# How near, in tiles, a point has to be to be found.
+find_range = 3
+
+# What who discovers areas walks faster by, inside those areas: for the first
+# one, for each one more, and at most.
+[speed]
+first_area = 100
+each_area = 5
+most = 195
+
+# Told to who has just discovered this many areas.
+[[message]]
+areas = 10
+text = "Awesome! You have already discovered 10 areas completely! Go and find Charos. He might have a little reward for such an ambitious discoverer like you."
+
+# Monsters return twice as fast in the area that got the most gold, from
+# 'price' on, until the next server save. With this chance in a hundred, so do
+# they in another area, whatever it got.
+[respawn]
+price = 10_000_000
+other_area_chance = 33
+
+# Who gave this much gold in all, to any areas, gets the achievement.
+donor_gold = 1_000_000
+donor_achievement = "Areas of Effect"
+
+# Minutes before a raid when who discovered its area is told about the area,
+# and about the part. A raid stays on the map for some minutes after it came.
+[raids]
+area_notice = 60
+part_notice = 15
+stays = 30

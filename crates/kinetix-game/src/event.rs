@@ -144,6 +144,23 @@ pub enum GameEvent {
         id: CreatureId,
         race: u16,
     },
+    /// A window of the task board changed, or was asked for.
+    TasksShown {
+        id: CreatureId,
+        window: crate::TaskWindow,
+    },
+    TaskDone {
+        id: CreatureId,
+        done: crate::TaskDone,
+    },
+    /// Only what the task board is paid with.
+    TaskFundsChanged {
+        id: CreatureId,
+    },
+    /// The soulpit asks who to fight.
+    PitShown {
+        id: CreatureId,
+    },
     /// The preys of a player or what they are paid with.
     PreysChanged {
         id: CreatureId,
@@ -321,6 +338,28 @@ pub enum GameEvent {
         position: Position,
         effect: u16,
         only: Option<CreatureId>,
+    },
+    /// One that has no end of its own goes away.
+    EffectEnded {
+        position: Position,
+        effect: u16,
+        only: CreatureId,
+    },
+    /// The daily reward of a player.
+    RewardNews {
+        id: CreatureId,
+        news: crate::RewardNews,
+    },
+    /// The Anniversary Calendar opens, or changes.
+    CalendarShown {
+        id: CreatureId,
+    },
+    /// Other events of the year take place now.
+    FestivalsChanged,
+    /// The map of the Cyclopedia of a player.
+    MapNews {
+        id: CreatureId,
+        news: crate::MapNews,
     },
     /// Something flies from one tile to another.
     Missile {
@@ -516,6 +555,8 @@ pub enum GameEvent {
         experience: u64,
         /// What animus mastery added, in thousandths.
         mastery: u16,
+        /// What gave it, when that is told.
+        source: &'static str,
         color: u8,
     },
     HealthChanged {
@@ -543,6 +584,12 @@ pub enum GameEvent {
     },
     OutfitChanged {
         id: CreatureId,
+    },
+    /// It has to choose another name: the store opens where that is done, or
+    /// asks for the name.
+    NameAsked {
+        id: CreatureId,
+        opens: bool,
     },
     LightChanged {
         id: CreatureId,

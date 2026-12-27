@@ -1,5 +1,5 @@
 -- Bewitched: from the server save of June 21 to the one of June 25 the witches of the Green Claw Swamp brew against the banebringers.
--- BewitchedActive comes from the script of the event (data/json/eventscheduler/scripts). From the news of tibia.com and the fansites:
+-- From the news of tibia.com and the fansites:
 -- * the ingredient changes every 8 hours and the first one is always the lump of dirt; the cauldron needs 200 of each. They are laid
 --   on the counters around it. Dry pieces of wood go on the slide of the cauldron
 -- * everything gives favour points, which Minzy trades for potions and, once a year, for a raven. They stay for the next years
@@ -7,6 +7,8 @@
 -- * if no ingredient was missing, the world has 50% more experience for 10 days
 -- ASSUMED(15.40): the hours and size of the waves, the chance of the Bane Lord, that wood is not needed for the success, and the
 -- place of Minzy on the raft.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("Bewitched")
 Bewitched = Bewitched or {}
 local Event = Bewitched
 
@@ -116,7 +118,7 @@ end
 
 ---@return number how many the cauldron took
 function Event.brew(player, itemId, count, now)
-	local phase = BewitchedActive and Event.phase(now)
+	local phase = is_on and Event.phase(now)
 	if not phase then
 		return 0
 	end
@@ -175,7 +177,7 @@ end
 
 -- Ingredients laid on the counters
 WorldQuest.onItemMoved(function(player, item, count, position)
-	if not BewitchedActive or not position:isInRange(config.raft.from, config.raft.to) then
+	if not is_on or not position:isInRange(config.raft.from, config.raft.to) then
 		return false
 	end
 	local tile, counter = Tile(position), false
@@ -246,7 +248,7 @@ end
 local startup = GlobalEvent("BewitchedStartup")
 function startup.onStartup()
 	WorldQuest.placeNpc("Minzy", config.minzy)
-	if BewitchedActive then
+	if is_on then
 		Event.start(os.time())
 	else
 		quest:updateReward(os.time())
@@ -257,7 +259,7 @@ startup:register()
 
 local clock = GlobalEvent("BewitchedClock")
 function clock.onThink()
-	if BewitchedActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

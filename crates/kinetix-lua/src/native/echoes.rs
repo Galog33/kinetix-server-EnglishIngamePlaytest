@@ -11,15 +11,6 @@ use crate::object::Who;
 use super::Natives;
 
 pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
-    natives.change("echo_parts", |world, (first, parts): (usize, Vec<u16>)| {
-        world.note_echo_parts(first, &parts)
-    })?;
-    natives.change(
-        "bar_echoes",
-        |world, (x, y, to_x, to_y): (u16, u16, u16, u16)| {
-            world.bar_echoes(Position::new(x, y, 0), Position::new(to_x, to_y, 0));
-        },
-    )?;
     natives.change("start_echoes", |world, ()| world.start_echoes())?;
     natives.change(
         "place_echo",

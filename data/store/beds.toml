@@ -1,0 +1,100 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Beds"
+icon = "Category_Beds.png"
+takes_tokens = true
+description = """
+<i>Sleep in a bed to restore soul, mana and hit points and to train your skills!</i>
+
+{house}
+{boxicon}comes in 2 boxes which can only be unwrapped by purchasing character, put the 2 parts together to get a functional bed
+{storeinbox}
+{usablebyallicon}if not already occupied, it can be used by every Premium character that has access to the house
+{useicon}use it to sleep in it
+{backtoinbox}
+"""
+
+[[product]]
+name = "Flower Bed"
+kit = [39788, 39789]
+price = 150
+picture = "Flower_Bed.png"
+
+[[product]]
+name = "Grandiose Bed"
+kit = [35936, 35937]
+price = 150
+picture = "Grandiose_Bed.png"
+
+[[product]]
+name = "Homely Bed"
+kit = [34320, 34321]
+price = 120
+picture = "Homely_Bed.png"
+
+[[product]]
+name = "Knightly Bed"
+kit = [39437, 39438]
+price = 180
+picture = "Knightly_Bed.png"
+
+[[product]]
+name = "Kraken Bed"
+kit = [37201, 37202]
+price = 150
+picture = "Kraken_Bed.png"
+
+[[product]]
+name = "Log Bed"
+kit = [37031, 37032]
+price = 150
+picture = "Log_Bed.png"
+
+[[product]]
+name = "Magnificent Bed"
+kit = [35859, 35860]
+price = 180
+picture = "Magnificent_Bed.png"
+
+[[product]]
+name = "Opulent Kline"
+kit = [42359, 42360]
+price = 120
+picture = "Opulent_Kline.png"
+
+[[product]]
+name = "Ornate Bed"
+kit = [35871, 35872]
+price = 180
+picture = "Ornate_Bed.png"
+
+[[product]]
+name = "Seafarer Bed"
+kit = [42287, 42288]
+price = 180
+picture = "Seafarer_Bed.png"
+
+[[product]]
+name = "Sleeping Mat"
+kit = [37793, 37794]
+price = 120
+picture = "Sleeping_Mat.png"
+
+[[product]]
+name = "Vengothic Bed"
+kit = [35883, 35884]
+price = 180
+picture = "Vengothic_Bed.png"
+
+[[product]]
+name = "Verdant Bed"
+kit = [26096, 26097]
+price = 150
+picture = "Verdant_Bed.png"
+
+[[product]]
+name = "Wrought-Iron Bed"
+kit = [35206, 35207]
+price = 150
+picture = "Wrought-Iron_Bed.png"

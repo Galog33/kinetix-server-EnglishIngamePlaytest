@@ -1,7 +1,9 @@
--- April's Fools. AprilFoolsActive comes from the script of the event (data/json/eventscheduler/scripts).
+-- April's Fools.
 -- From the wiki: from the server save of April 1 to the one of April 15 the undead jesters raid almost every city once a day, in
 -- waves for about 5 minutes. The cities, their streets and the daily order are the ones of the Christmas invasions.
 -- ASSUMED(15.40): the hours of the raids, the number of jesters in each wave and how long they stay.
+-- An event begins, and ends, as the server starts.
+local is_on = Game.hasEvent("April's Fools")
 AprilFools = AprilFools or {}
 local Event = AprilFools
 
@@ -58,12 +60,12 @@ function Event.check(now)
 		local city, late = raid.city, now - raid.time
 		if not config.skip[city.name] then
 			-- the Cyclopedia map tells about the raids of the next hour
-			CyclopediaMap.eventRaids[config.monster .. " " .. city.name] = {
+			Game.showRaid(config.monster .. " " .. city.name, {
 				position = city.center,
 				monsters = { config.monster },
 				running = Event.raids[city.name] ~= nil,
 				startsAt = late < 0 and raid.time or nil,
-			}
+			})
 			if late >= 0 and late < 5 * 60 and lastRaid[city.name] ~= raid.time then
 				lastRaid[city.name] = raid.time
 				Event.raid(city)
@@ -93,7 +95,7 @@ end
 
 local raids = GlobalEvent("AprilFoolsRaids")
 function raids.onThink()
-	if AprilFoolsActive then
+	if is_on then
 		Event.check(os.time())
 	end
 	return true

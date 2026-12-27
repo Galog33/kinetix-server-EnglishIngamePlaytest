@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "period", "heard", "party", "parted", "buying", "sold", "packet", "store", "named", "attacked", "struck" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)
@@ -471,6 +471,50 @@ end
 -- Seconds left until it may speak again.
 function Player:silent_for()
 	return native.silent_for(self, "everywhere")
+end
+
+-- { which one of what the engine tells }
+local FUNDS = { task = 1, bounty = 2, elite = 3, soulseals = 4 }
+
+local function fund_of(name)
+	return FUNDS[name] or fail("there are no '%s' points: there are task, bounty, elite and soulseals", tostring(name))
+end
+
+-- What the player has of the task board: its "task", "bounty" or "elite"
+-- points, or its "soulseals".
+function Player:points(name)
+	return (select(fund_of(name), native.task_funds(self))) or 0
+end
+
+function Player:give_points(name, amount)
+	fund_of(name)
+	amount = whole(amount, "amount", 1, 2 ^ 32 - 1)
+	if name == "task" then
+		native.give_task_points(self, amount, false)
+	else
+		native.change_task_fund(self, name, amount)
+	end
+end
+
+-- Takes all of them or none, and tells which.
+function Player:take_points(name, amount)
+	fund_of(name)
+	amount = whole(amount, "amount", 1, 2 ^ 32 - 1)
+	if name == "task" then
+		return native.take_task_points(self, amount, false)
+	end
+	return native.change_task_fund(self, name, -amount)
+end
+
+-- Gives more weekly tasks, or takes them.
+function Player:expand_tasks(expanded)
+	native.expand_tasks(self, expanded ~= false)
+end
+
+-- Puts what the open deliveries ask for in the stash, and tells how many
+-- items it was.
+function Player:stock_deliveries()
+	return native.stock_deliveries(self)
 end
 
 -- What scripts keep about the player. It is saved together with the items.
@@ -819,6 +863,22 @@ function before.advance(player, skill, from, to)
 	end
 end
 
+local rewards = {}
+
+-- Runs once a player has taken its daily reward: which of the seven it was,
+-- from one, and how many days in a row it has taken one, as in
+-- `run(player, day, streak)`.
+function on.daily_reward(run)
+	if type(run) ~= "function" then
+		fail("on.daily_reward needs a function")
+	end
+	rewards[#rewards + 1] = kinetix.keep(run)
+end
+
+function before.daily_reward(player, day, streak)
+	each_of(rewards, "daily_reward", player, day, streak)
+end
+
 -- Runs as monsters with a name, or with one of several, die: { creature,
 -- corpse, killer, worst, position }. The killer gave the last blow, and `worst`
 -- hurt it the most; either may be a summon, or nobody.
@@ -845,6 +905,41 @@ function before.death(creature, corpse, killer, worst)
 		})
 	end
 end
+
+-- What products of the store with a `script` do, by its name: `refuses(player)`
+-- answers why the player cannot have it, or nothing, and `run(player, count)`
+-- gives it once it is paid. If that answers with a text, or fails, the coins go
+-- back; so it must look at everything that could go wrong before it gives
+-- anything.
+local products = {}
+
+function on.purchase(given)
+	options(given, { name = 1, refuses = 1, run = 1 }, "on.purchase")
+	local name, refuses = given.name, given.refuses
+	if type(name) ~= "string" or (refuses ~= nil and type(refuses) ~= "function") then
+		fail("on.purchase needs a 'name', and a function if there is 'refuses'")
+	elseif products[name] then
+		fail("on.purchase: another script sells '%s'", name)
+	end
+	products[name] = given
+end
+
+local function reason(answer)
+	return type(answer) == "string" and answer or nil
+end
+
+kinetix.events.sells = kinetix.keep(function(name)
+	return products[name] ~= nil
+end)
+
+kinetix.events.wanted = kinetix.keep(function(player, name)
+	local refuses = products[name].refuses
+	return refuses and reason(refuses(player))
+end)
+
+kinetix.events.purchase = kinetix.keep(function(player, name, count)
+	return reason(products[name].run(player, count))
+end)
 
 local kept = {}
 

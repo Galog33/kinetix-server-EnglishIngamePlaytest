@@ -101,7 +101,6 @@ fn game(door: u16, action_id: u16) -> Game {
     let report = game.load(&Folders {
         own: own_scripts(),
         ported: None,
-        festivals: false,
     });
     assert!(report.ready > 5 && report.waiting.is_empty());
     game

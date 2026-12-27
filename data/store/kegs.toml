@@ -1,0 +1,127 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Kegs"
+icon = "Category_Kegs.png"
+description = """
+<i>Fill up potions to restore your hit points no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Great Health Keg"
+charged = 25905
+count = 500
+price = 103
+
+[[product]]
+name = "Great Mana Keg"
+charged = 25910
+count = 500
+price = 66
+description = """
+<i>Fill up potions to refill your mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Great Spirit Keg"
+charged = 25913
+count = 500
+price = 105
+description = """
+<i>Fill up potions to restore your hit points and mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Health Keg"
+charged = 25903
+count = 500
+price = 26
+
+[[product]]
+name = "Mana Keg"
+charged = 25908
+count = 500
+price = 26
+description = """
+<i>Fill up potions to refill your mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Strong Health Keg"
+charged = 25904
+count = 500
+price = 53
+
+[[product]]
+name = "Strong Mana Keg"
+charged = 25909
+count = 500
+price = 43
+description = """
+<i>Fill up potions to refill your mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Supreme Health Keg"
+charged = 25907
+count = 500
+price = 288
+
+[[product]]
+name = "Ultimate Health Keg"
+charged = 25906
+count = 500
+price = 175
+
+[[product]]
+name = "Ultimate Mana Keg"
+charged = 25911
+count = 500
+price = 202
+description = """
+<i>Fill up potions to refill your mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""
+
+[[product]]
+name = "Ultimate Spirit Keg"
+charged = 25914
+count = 500
+price = 202
+description = """
+<i>Fill up potions to restore your hit points and mana no matter where you are!</i>
+
+{character}
+{vocationlevelcheck}
+{storeinboxicon} potions created from this keg will be sent to your Store inbox and can only be stored there and in depot box
+{info} usable 500 times a piece
+{info} saves capacity because it's constant weight equals only 250 potions"""

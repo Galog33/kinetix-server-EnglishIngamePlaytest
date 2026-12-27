@@ -123,7 +123,16 @@ impl World {
                 let hunter = self.leader(by);
                 self.savor_kill(hunter);
             }
-            self.reward(id, worst)
+            let corpse = self.reward(id, worst);
+            // ASSUMED(15.40): for who gave the last blow and who did the most
+            // damage, as in Canary.
+            for hunter in [killer, worst.filter(|_| worst != killer)]
+                .into_iter()
+                .flatten()
+            {
+                self.count_task_kill(hunter, id);
+            }
+            corpse
         };
         self.triggers.push_back(Trigger::Death {
             id,
@@ -286,13 +295,19 @@ impl World {
             let gut = owner.map_or(0, |(owner, _, _)| {
                 self.charms_between(owner, id).strength(crate::Charm::Gut)
             });
+            let bonuses = owner.map(|(owner, _, _)| self.hunter_luck(owner, id));
+            let bonuses = bonuses.unwrap_or_default();
+            let luck = bonuses
+                .iter()
+                .map(|(more, _)| 1.0 + f64::from(*more) / 10_000.0)
+                .product::<f64>();
             self.fill(
                 container,
                 &kind.loot,
                 0,
                 Draw {
                     gut,
-                    factor: self.festivity.loot(),
+                    factor: self.festivity.loot() * luck,
                     ..Draw::usual()
                 },
             );
@@ -304,7 +319,9 @@ impl World {
             self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
             if let Some((owner, _, _)) = owner {
                 let is_common = kind.boss.is_none();
-                let reasons = self.fill_again(owner, (race, is_common), &kind.loot, container);
+                let again = (race, is_common, luck);
+                let mut reasons = self.fill_again(owner, again, &kind.loot, container);
+                reasons.extend(bonuses.into_iter().map(|(_, text)| text));
                 if !reasons.is_empty() {
                     let text = Attribute::Text(reasons.join(", ").into());
                     let _ = self.set_attribute(corpse, SUFFIX, Some(text));
@@ -514,7 +531,7 @@ impl World {
     fn fill_again(
         &mut self,
         owner: CreatureId,
-        (race, is_common): (u16, bool),
+        (race, is_common, factor): (u16, bool, f64),
         loot: &[Drop],
         container: crate::ContainerId,
     ) -> Vec<String> {
@@ -536,7 +553,7 @@ impl World {
         reasons.dedup();
         for _ in 0..times {
             let draw = Draw {
-                factor: self.festivity.loot(),
+                factor: self.festivity.loot() * factor,
                 ..Draw::usual()
             };
             self.fill(container, loot, 0, draw);

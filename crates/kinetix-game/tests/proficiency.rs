@@ -333,6 +333,10 @@ fn days_in_a_row_with_rewards_sometimes_teach_twice_as_much() {
     player
         .data
         .set("daily-reward.streak", Some(Data::Whole(400)));
+    let rules = include_str!("../../../data/daily-reward/daily-reward.toml");
+    world.rewards = kinetix_data::rewards::RewardRules::read(rules)
+        .unwrap()
+        .into();
     let beast = Beast {
         race: 500,
         stars: 3,

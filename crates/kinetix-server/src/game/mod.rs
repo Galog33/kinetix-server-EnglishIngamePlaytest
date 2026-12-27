@@ -3,8 +3,10 @@
 
 //! The game thread: the only owner of the world.
 
+mod atlas;
 mod bestiary;
 mod bosstiary;
+mod calendar;
 mod character;
 mod chat;
 mod clients;
@@ -27,10 +29,13 @@ mod proficiency;
 mod profile;
 mod rankings;
 mod report;
+mod rewards;
 mod session;
 mod social;
 mod status;
 mod store;
+mod storefront;
+mod tasks;
 mod team;
 mod trade;
 mod view;
@@ -187,6 +192,7 @@ struct Game {
     reports: JoinSet<report::Reported>,
     reporting: HashSet<CreatureId>,
     desks: desk::Desks,
+    visits: storefront::Visits,
     court: justice::Court,
     socials: social::Socials,
     /// Mail for characters who were read and are about to arrive.
@@ -230,6 +236,7 @@ impl Game {
             reports: JoinSet::new(),
             reporting: HashSet::new(),
             desks: desk::Desks::default(),
+            visits: storefront::Visits::default(),
             court: justice::Court::default(),
             socials: social::Socials::default(),
             held_mail: Vec::new(),
@@ -259,6 +266,9 @@ impl Game {
         );
         for reason in &broken {
             warn!("script with an error: {reason}");
+        }
+        for problem in self.unscripted_products() {
+            warn!("the store cannot sell {problem}");
         }
         if !waiting.is_empty() {
             let most: Vec<_> = missing
@@ -318,7 +328,12 @@ impl Game {
 
     async fn run(mut self, mut commands: mpsc::Receiver<Command>) {
         const IDLE: Duration = Duration::from_secs(1);
+        self.world.borrow_mut().open_festivals();
         self.scripts.startup(self.now());
+        for problem in self.world.borrow().atlas_problems() {
+            warn!("cyclopedia-map: {problem}");
+        }
+        self.world.borrow_mut().open_atlas();
         // What became of the houses, before anyone comes in.
         self.save_world();
         let mut pace = Pace::new();
@@ -917,11 +932,22 @@ impl Game {
             }
             ClientMessage::Dialog(answer) => {
                 if !self.act_at_desk(id, answer)
+                    && !self.act_at_counter(id, answer)
                     && !self.scripts.receive(id, 0xF9, &answer.bytes(), now)
                 {
                     debug!("nobody waits for the answer to window {}", answer.number);
                 }
             }
+            ClientMessage::Store(request) => self.act_in_store(id, request),
+            ClientMessage::OpenRewards => self.world.borrow_mut().open_rewards(id, None),
+            ClientMessage::OpenRewardHistory => self.world.borrow_mut().open_reward_history(id),
+            ClientMessage::TakeReward => self.world.borrow_mut().take_reward(id),
+            ClientMessage::TakeCalendarReward(day) => {
+                self.world.borrow_mut().take_calendar_reward(id, day);
+            }
+            ClientMessage::Map(request) => self.act_on_map(id, request),
+            ClientMessage::Tasks(request) => self.act_on_tasks(id, request),
+            ClientMessage::FightSoul(race) => self.fight_soul(id, race),
             ClientMessage::Other { opcode, rest } => {
                 if !self.scripts.receive(id, opcode, &rest, now) {
                     debug!("message {opcode:#04x} is not handled yet");
@@ -998,6 +1024,7 @@ impl Game {
         self.stranded.remove(&id);
         self.seeking.remove(&id);
         self.desks.forget(id);
+        self.visits.forget(id);
         self.socials.forget(id);
         let session = self.clients.get().by_player.remove(&id)?;
         self.players.remove(&session.id);
@@ -1132,7 +1159,8 @@ impl Game {
                 old.end();
             }
             self.stranded.remove(&id);
-            return self.show_world(id, session, address, outbox);
+            self.show_world(id, session, address, outbox);
+            return self.world.borrow_mut().show_atlas(id);
         }
         let account = pass.account;
         let arrival = Arrival {
@@ -1245,6 +1273,11 @@ impl Game {
             self.world.borrow_mut().welcome_back(id, number);
         }
         self.count_reports(id);
+        self.greet_in_store(id);
+        self.world.borrow_mut().greet_hunter(id);
+        self.world.borrow_mut().greet_explorer(id);
+        self.world.borrow_mut().greet_with_reward(id);
+        self.world.borrow_mut().greet_with_calendar(id);
     }
 
     /// Gives a client control of a player.

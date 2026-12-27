@@ -550,27 +550,6 @@ impl World {
         )
     }
 
-    /// How much more everyone learns while an event lasts.
-    fn feast(&self) -> f64 {
-        f64::from(self.event_experience.unwrap_or(100)) / 100.0
-    }
-
-    /// Changes what everyone learns, in hundredths of the usual.
-    pub fn set_event_experience(&mut self, percent: u16) {
-        let event = Some(percent).filter(|&percent| percent != 100);
-        if event != self.event_experience {
-            self.event_experience = event;
-            let players = self
-                .creatures
-                .iter()
-                .filter(|(_, it)| it.player().is_some());
-            let players: Vec<_> = players.map(|(id, _)| id).collect();
-            for id in players {
-                self.tell_once(GameEvent::StatsChanged { id });
-            }
-        }
-    }
-
     /// What a player learns more for being of a low level, in a hundred.
     #[must_use]
     pub fn head_start(&self, id: CreatureId) -> u16 {
@@ -583,8 +562,17 @@ impl World {
         self.gain_experience(id, amount, 0);
     }
 
+    /// The same, telling what it was for.
+    pub(crate) fn reward_experience(&mut self, id: CreatureId, amount: u64, source: &'static str) {
+        self.gain_from(id, amount, 0, source);
+    }
+
     /// Experience with what a mastery added to it, in thousandths.
     pub(crate) fn gain_experience(&mut self, id: CreatureId, amount: u64, mastery: u16) {
+        self.gain_from(id, amount, mastery, "");
+    }
+
+    fn gain_from(&mut self, id: CreatureId, amount: u64, mastery: u16, source: &'static str) {
         self.set_experience(id, |experience| experience.saturating_add(amount));
         if amount == 0 {
             return;
@@ -598,6 +586,7 @@ impl World {
                 position,
                 experience: amount,
                 mastery,
+                source,
                 color: COLOR,
             });
         }
@@ -975,6 +964,8 @@ impl World {
             }
         }
         self.review_fight(id);
+        self.recover_at_rest(id);
+        self.wear_favors(id);
     }
 
     /// Seconds for which what was eaten still gives strength.
