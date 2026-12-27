@@ -45,7 +45,7 @@ spell("Ignite", {
 	vocations = { "sorcerer" }, level = 26, mana = 30, premium = true,
 	cooldown = 30,
 	aim = "target", range = 3,
-	element = "fire", missile = "fire",
+	element = "fire", effect = "burning", missile = "fire",
 	over_time = { condition = "fire", every = 3, times = 25, each = 45 },
 })
 
@@ -101,7 +101,7 @@ spell("Curse", {
 	vocations = { "sorcerer" }, level = 75, mana = 30, premium = true,
 	cooldown = 40,
 	aim = "target", range = 3,
-	element = "death", effect = "small clouds", missile = "death",
+	element = "death", effect = "death area", missile = "death",
 	over_time = {
 		condition = "curse", every = 3,
 		hits = {

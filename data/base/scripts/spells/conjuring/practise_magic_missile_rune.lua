@@ -1,10 +1,11 @@
 local spell = Spell("instant")
 
 function spell.onCastSpell(creature, variant)
-	return creature:conjureItem(3147, 3174, 10, CONST_ME_MAGIC_BLUE)
+	return creature:conjureItem(3147, 17512, 10, CONST_ME_MAGIC_BLUE)
 end
 
-spell:name("Lightest Magic Missile")
+spell:id(168)
+spell:name("Practise Magic Missile Rune")
 spell:words("adori dis min vis")
 spell:group("support")
 spell:vocation("none")

@@ -11,7 +11,6 @@ local JUMP_RANGE = 3 -- spells.json radius 3
 local combat = Combat()
 combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_ENERGYDAMAGE)
 combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_ENERGYAREA)
-combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ENERGY)
 combat:setParameter(COMBAT_PARAM_CHAIN_EFFECT, CONST_ME_CHAIN_LIGHTNING_ENERGY) -- 303
 
 function onGetFormulaValues(player, level, maglevel)

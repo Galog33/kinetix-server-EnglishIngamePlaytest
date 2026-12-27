@@ -20,7 +20,7 @@ end
 spell:name("Aura of Exposed Weakness")
 spell:words("exori moe tempo")
 spell:group("support", "crippling")
-spell:vocation("sorcerer;true", "master sorcerer;true")
+spell:vocation("master sorcerer;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_OR_RUNE)
 spell:id(312)
 spell:cooldown(30 * 1000)

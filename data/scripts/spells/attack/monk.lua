@@ -28,7 +28,7 @@ spell("Lesser Mystic Repulse", {
 	vocations = { "monk" }, level = 6, mana = 30,
 	cooldown = 20, harmony = "gathers",
 	aim = "target", range = 7,
-	element = "physical", effect = "white blow",
+	element = "physical", effect = "white pulse",
 	damage = { power = 25 },
 })
 
@@ -56,7 +56,7 @@ spell("Mystic Repulse", {
 	vocations = { "monk" }, level = 30, mana = 150, premium = true, learned = true,
 	cooldown = 8, harmony = "gathers",
 	aim = "target", range = 7,
-	element = "physical", effect = "white blow",
+	element = "physical", effect = "white pulse",
 	damage = { power = 85 },
 })
 

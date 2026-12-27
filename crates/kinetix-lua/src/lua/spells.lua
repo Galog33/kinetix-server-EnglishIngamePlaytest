@@ -20,7 +20,7 @@ local effects = {
 	groundshaker = 35, ["fire attack"] = 37, ["energy area"] = 38, ["small clouds"] = 39, holy = 40,
 	["big clouds"] = 41, ["ice area"] = 42, ["ice tornado"] = 43, ["ice attack"] = 44, stones = 45,
 	["small plants"] = 46, ["biting plant"] = 47, ["holy area"] = 50, ["white whirlwind"] = 276,
-	["white claw"] = 282, ["white blow"] = 285,
+	["white pulse"] = 279, ["white claw"] = 282, ["white blow"] = 285,
 }
 local missiles = {
 	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,

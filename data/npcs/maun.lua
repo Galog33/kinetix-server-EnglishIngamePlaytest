@@ -71,7 +71,7 @@ npcConfig.shop = {
 	{ itemName = "mana potion", clientId = 268, buy = 56 },
 	{ itemName = "net", clientId = 31489, buy = 50 },
 	{ itemName = "onyx arrow", clientId = 7365, buy = 7 },
-	{ itemName = "paralyze rune", clientId = 3165, buy = 700 },
+	{ itemName = "paralyse rune", clientId = 3165, buy = 700 },
 	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
 	{ itemName = "piercing bolt", clientId = 7363, buy = 5 },
 	{ itemName = "poison bomb rune", clientId = 3173, buy = 85 },

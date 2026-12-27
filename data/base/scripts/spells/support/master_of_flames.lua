@@ -4,7 +4,7 @@
 local STANCE_NAME = "Master of Flames"
 
 local combat = Combat()
-combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_BLOW_PINK)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_EXPLOSIONAREA)
 combat:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 local spell = Spell("instant")
@@ -20,7 +20,7 @@ end
 spell:name("Master of Flames")
 spell:words("uteta flam")
 spell:group("support", "virtue") -- 11 is SPELLGROUP_STANCE in the official client (spells.json)
-spell:vocation("sorcerer;true", "master sorcerer;true")
+spell:vocation("master sorcerer;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_OR_RUNE)
 spell:id(304)
 spell:cooldown(30 * 1000)

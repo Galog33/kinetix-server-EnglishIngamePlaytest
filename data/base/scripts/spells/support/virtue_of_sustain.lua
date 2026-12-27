@@ -1,5 +1,5 @@
 local combat = Combat()
-combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_MAGIC_GREEN)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_BLOW_GREEN)
 combat:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 local spell = Spell("instant")
@@ -17,7 +17,7 @@ end
 spell:name("Virtue of Sustain")
 spell:words("utura tio")
 spell:group("support", "virtue")
-spell:vocation("monk;true", "exalted monk;true")
+spell:vocation("exalted monk;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_PROTECTOR)
 spell:id(276)
 spell:cooldown(10 * 1000)

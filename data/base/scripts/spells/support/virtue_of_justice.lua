@@ -11,7 +11,7 @@ conditionSereneBoost:setParameter(CONDITION_PARAM_SKILL_FISTPERCENT, 130)
 conditionSereneBoost:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
 
 local combat = Combat()
-combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_MAGIC_GREEN)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_EXPLOSIONAREA)
 combat:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 local spell = Spell("instant")
@@ -39,7 +39,7 @@ end
 spell:name("Virtue of Justice")
 spell:words("utito virtu")
 spell:group("support", "virtue")
-spell:vocation("monk;true", "exalted monk;true")
+spell:vocation("exalted monk;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_PROTECTOR)
 spell:id(275)
 spell:cooldown(10 * 1000)

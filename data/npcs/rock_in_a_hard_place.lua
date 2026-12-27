@@ -59,7 +59,7 @@ local itemsTable = {
 		{ itemName = "light magic missile rune", clientId = 3174, buy = 4 },
 		{ itemName = "magic wall rune", clientId = 3180, buy = 116 },
 		{ itemName = "mana potion", clientId = 268, buy = 56 },
-		{ itemName = "paralyze rune", clientId = 3165, buy = 700 },
+		{ itemName = "paralyse rune", clientId = 3165, buy = 700 },
 		{ itemName = "poison bomb rune", clientId = 3173, buy = 85 },
 		{ itemName = "poison field rune", clientId = 3172, buy = 21 },
 		{ itemName = "poison wall rune", clientId = 3176, buy = 52 },

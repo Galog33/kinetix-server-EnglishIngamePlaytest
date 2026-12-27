@@ -531,6 +531,10 @@ fn the_wheel_teaches_spells_of_canary() {
             let mana = game.mana();
             game.say(words);
             assert!(game.mana() < mana, "{words}: {:?}", game.told());
+            if spell == 258 {
+                // The script gives it the wait of its stage in the wheel.
+                assert!(waits(&game).contains(&(258, 14_000)));
+            }
             game.live(3_500);
             let left = game.health(ox).unwrap_or(0);
             let world = &game.world;
@@ -555,6 +559,78 @@ fn the_wheel_teaches_spells_of_canary() {
         game.change(|player| {
             player.wheel = kinetix_game::Wheel::default();
         });
+    }
+}
+
+/// The spells that began to wait, and how long.
+fn waits(game: &Game) -> Vec<(u16, u32)> {
+    let events = game.events();
+    let waits = events.into_iter().filter_map(|event| match event {
+        GameEvent::SpellWaits { spell, time, .. } => Some((spell, time)),
+        _ => None,
+    });
+    waits.collect()
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn runes_are_made_as_the_official_client_says() {
+    const BLANK: u16 = 3147;
+    const BACKPACK: u16 = 2854;
+    let mut game = start();
+    for (vocation, words, number, rune, count) in [
+        (0, "adori dis min vis", 168, 17_512, 10),
+        (5, "adori gran mort", 21, 3155, 3),
+        (6, "adevo grav vita", 94, 3156, 2),
+        (6, "adana ani", 54, 3165, 1),
+    ] {
+        game.become_hunter(vocation, 200);
+        let item = |id, slot, type_id| kinetix_core::StoredItem {
+            id,
+            place: kinetix_core::ItemPlace::Body(slot),
+            type_id,
+            count: 1,
+            attributes: None,
+        };
+        let id = 900 + u64::from(number);
+        let mut gear = vec![item(id, 10, BLANK)];
+        if game.world.borrow().worn_handle(game.player, 3).is_none() {
+            gear.push(item(899, 3, BACKPACK));
+        }
+        game.world.borrow_mut().equip(game.player, gear);
+        let known = game.world.borrow().known_spells(game.player);
+        assert!(known.contains(&number), "{words} is not in the spell list");
+        game.now += 60_000;
+        game.world.borrow_mut().set_time(game.now);
+        game.events();
+        assert!(game.say(words));
+        assert_eq!(waits(&game), [(number, 2_000)], "{words}");
+        let world = game.world.borrow();
+        assert_eq!(world.count_carried(game.player, rune, None), count);
+        assert_eq!(world.count_carried(game.player, BLANK, None), 0);
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn some_spells_are_only_for_those_promoted() {
+    let mut game = start();
+    for (vocation, promoted, words) in [
+        (4, 8, "utito tempo"),
+        (3, 7, "utori con"),
+        (2, 6, "utito dru"),
+        (1, 5, "uteta flam"),
+        (9, 10, "utori virtu"),
+    ] {
+        game.become_hunter(vocation, 200);
+        game.now += 60_000;
+        game.told();
+        assert!(game.say(words));
+        assert_eq!(game.told(), ["Your vocation cannot use this spell."]);
+        game.become_hunter(promoted, 200);
+        let mana = game.mana();
+        assert!(game.say(words));
+        assert!(game.mana() < mana, "{words}: {:?}", game.told());
     }
 }
 

@@ -4,10 +4,11 @@ function spell.onCastSpell(creature, variant)
 	return creature:conjureItem(3147, 3156, 2)
 end
 
+spell:id(94)
 spell:name("Wild Growth Rune")
 spell:words("adevo grav vita")
 spell:group("support")
-spell:vocation("druid;true", "elder druid;true")
+spell:vocation("elder druid;true")
 spell:cooldown(2 * 1000)
 spell:groupCooldown(2 * 1000)
 spell:level(27)

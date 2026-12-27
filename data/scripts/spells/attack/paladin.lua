@@ -47,7 +47,7 @@ spell("Holy Flash", {
 	vocations = { "paladin" }, level = 70, mana = 30, premium = true,
 	cooldown = 40,
 	aim = "target", range = 3,
-	element = "holy", missile = "small holy",
+	element = "holy", effect = "holy", missile = "small holy",
 	over_time = { condition = "dazzle", every = 3, times = math.random(7, 11), each = 20 },
 })
 

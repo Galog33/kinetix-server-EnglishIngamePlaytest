@@ -63,7 +63,7 @@ spell("Envenom", {
 	vocations = { "druid" }, level = 50, mana = 30, premium = true,
 	cooldown = 40,
 	aim = "target", range = 3,
-	element = "earth", effect = "small plants", missile = "earth",
+	element = "earth", effect = "biting plant", missile = "small earth",
 	over_time = { condition = "poison", every = 3, times = 25, each = 45 },
 })
 

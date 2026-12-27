@@ -21,7 +21,7 @@ rune("Lightest Missile Rune", {
 	vocations = { "druid", "monk", "paladin", "sorcerer" }, level = 1, magic_level = 0,
 	cooldown = 2,
 	aim = "target",
-	element = "energy", effect = "energy area", missile = "energy",
+	element = "energy", effect = "energy hit", missile = "energy",
 	damage = { magic = { 0.4, 0.8 }, plus = { 3, 5 } },
 })
 
@@ -30,7 +30,7 @@ rune("Practise Magic Missile Rune", {
 	level = 1, magic_level = 0,
 	cooldown = 2,
 	aim = "target",
-	element = "energy", effect = "energy area", missile = "energy",
+	element = "energy", effect = "energy hit", missile = "energy",
 	damage = function()
 		return 3, 5
 	end,
@@ -65,7 +65,7 @@ rune("Light Magic Missile Rune", {
 	level = 15, magic_level = 0,
 	cooldown = 2,
 	aim = "target",
-	element = "energy", effect = "energy area", missile = "energy",
+	element = "energy", effect = "energy hit", missile = "energy",
 	damage = { magic = { 0.4, 0.81 }, plus = { 2, 4 } },
 })
 
@@ -74,7 +74,7 @@ rune("Energy Field Rune", {
 	level = 18, magic_level = 3,
 	cooldown = 2,
 	aim = "tile",
-	element = "energy", effect = "energy hit", missile = "energy ball", leaves = "energy field",
+	element = "energy", effect = "energy hit", missile = "energy", leaves = "energy field",
 })
 
 rune("Stalagmite Rune", {
@@ -82,7 +82,7 @@ rune("Stalagmite Rune", {
 	level = 24, magic_level = 3,
 	cooldown = 2,
 	aim = "target",
-	element = "earth", effect = "stones", missile = "earth",
+	element = "earth", effect = "stones", missile = "small earth",
 	damage = { magic = { 0.4, 1.59 }, plus = { 2, 10 } },
 })
 
@@ -91,7 +91,7 @@ rune("Heavy Magic Missile Rune", {
 	level = 25, magic_level = 3,
 	cooldown = 2,
 	aim = "target",
-	element = "energy", effect = "energy area", missile = "energy",
+	element = "energy", effect = "energy hit", missile = "energy",
 	damage = { magic = { 0.4, 1.59 }, plus = { 2, 10 } },
 })
 
@@ -125,7 +125,7 @@ rune("Holy Missile Rune", {
 	vocations = { "paladin" }, level = 27, magic_level = 4,
 	cooldown = 2,
 	aim = "target",
-	element = "holy", effect = "holy area", missile = "holy",
+	element = "holy", effect = "holy area", missile = "small holy",
 	damage = { magic = { 1.79, 3.75 }, plus = { 11, 24 } },
 })
 
@@ -143,7 +143,7 @@ rune("Icicle Rune", {
 	level = 28, magic_level = 4,
 	cooldown = 2,
 	aim = "target",
-	element = "ice", effect = "ice area", missile = "ice",
+	element = "ice", effect = "ice attack", missile = "small ice",
 	damage = { magic = { 1.81, 3 }, plus = { 10, 18 } },
 })
 
@@ -217,7 +217,7 @@ rune("Energy Bomb Rune", {
 	level = 37, magic_level = 10,
 	cooldown = 2,
 	aim = "tile", area = areas.square1,
-	element = "energy", effect = "energy hit", missile = "energy ball", leaves = "energy field",
+	element = "energy", effect = "energy hit", missile = "energy", leaves = "energy field",
 })
 
 rune("Energy Wall Rune", {
@@ -225,7 +225,7 @@ rune("Energy Wall Rune", {
 	level = 41, magic_level = 9,
 	cooldown = 2,
 	aim = "tile", area = areas.wall7,
-	element = "energy", effect = "energy hit", missile = "energy ball", leaves = "energy field",
+	element = "energy", effect = "energy hit", missile = "energy", leaves = "energy field",
 })
 
 rune("Sudden Death Rune", {

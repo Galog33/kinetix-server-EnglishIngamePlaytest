@@ -4,7 +4,7 @@
 local STANCE_NAME = "Divine Defiance"
 
 local combat = Combat()
-combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_DIVINE_DEFIANCE)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_BLOW_GREEN)
 combat:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 local spell = Spell("instant")
@@ -20,7 +20,7 @@ end
 spell:name("Divine Defiance")
 spell:words("utori hur")
 spell:group("support", "virtue") -- 11 is SPELLGROUP_STANCE in the official client (spells.json)
-spell:vocation("paladin;true", "royal paladin;true")
+spell:vocation("royal paladin;true")
 spell:castSound(SOUND_EFFECT_TYPE_SPELL_OR_RUNE)
 spell:id(314)
 spell:cooldown(10 * 1000)

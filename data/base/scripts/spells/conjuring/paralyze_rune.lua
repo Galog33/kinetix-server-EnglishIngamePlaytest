@@ -4,7 +4,8 @@ function spell.onCastSpell(creature, variant)
 	return creature:conjureItem(3147, 3165, 1)
 end
 
-spell:name("Paralyze Rune")
+spell:id(54)
+spell:name("Paralyse Rune")
 spell:words("adana ani")
 spell:group("support")
 spell:vocation("druid;true", "elder druid;true")
