@@ -609,6 +609,12 @@ fn runes_are_made_as_the_official_client_says() {
         assert_eq!(world.count_carried(game.player, rune, None), count);
         assert_eq!(world.count_carried(game.player, BLANK, None), 0);
     }
+    // Blank ones are bought: the official client knows no spell for them.
+    assert!(!game.say("adori blank"));
+    assert_eq!(
+        game.world.borrow().count_carried(game.player, BLANK, None),
+        0
+    );
 }
 
 #[test]
