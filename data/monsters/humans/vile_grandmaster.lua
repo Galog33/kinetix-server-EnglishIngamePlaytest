@@ -1,141 +1,61 @@
-local mType = Game.createMonsterType("Vile Grandmaster")
-local monster = {}
+monster("Vile Grandmaster", {
+	health = 1700, experience = 1500, speed = 140,
+	outfit = { look = 268, head = 59, body = 19, legs = 95, feet = 94, addons = 1 },
+	corpse = 22023,
+	pushes_creatures = false,
 
-monster.description = "a vile grandmaster"
-monster.experience = 1500
-monster.outfit = {
-	lookType = 268,
-	lookHead = 59,
-	lookBody = 19,
-	lookLegs = 95,
-	lookFeet = 94,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1147, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Old Fortress (north of Edron), Old Masonry, Forbidden Temple (Carlin).",
+	},
 
-monster.raceId = 1147
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Old Fortress (north of Edron), Old Masonry, Forbidden Temple (Carlin).",
-}
+	retarget = { every = 4, chance = 20 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 1700
-monster.maxHealth = 1700
-monster.race = "blood"
-monster.corpse = 22023
-monster.speed = 140
-monster.manaCost = 0
+	says = {
+		"Is that the best, you can throw at me?",
+		"I've seen orcs tougher than you!",
+		"I will end this now!",
+		"Your gods won't help you!",
+		"You'll make a fine trophy!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	loot = {
+		{ 7364, chance = 1.21, count = 4 }, -- sniper arrow
+		{ 3031, chance = 75.41, count = 30 }, -- gold coin
+		{ 3035, chance = 75.41, count = 2 }, -- platinum coin
+		{ 3592, chance = 1.21 }, -- grapes
+		{ 3577, chance = 1.21, count = 2 }, -- meat
+		{ 239, chance = 1.21 }, -- great health potion
+		{ 3269, chance = 1.61 }, -- halberd
+		{ 3658, chance = 0.51 }, -- red rose
+		{ 3003, chance = 1.51 }, -- rope
+		{ 11510, chance = 0.91 }, -- scroll of heroic deeds
+		{ 11450, chance = 0.91 }, -- small notebook
+		{ 3030, chance = 0.81, count = 2 }, -- small ruby
+		{ 3029, chance = 0.81, count = 2 }, -- small sapphire
+		{ 3004, chance = 0.51 }, -- wedding ring
+		{ 5911, chance = 0.21 }, -- red piece of cloth
+		{ 3279, chance = 0.21 }, -- war hammer
+		{ 3381, chance = 0.31 }, -- crown armor
+		{ 3280, chance = 0.21 }, -- fire sword
+		{ 3385, chance = 0.31 }, -- crown helmet
+		{ 3419, chance = 0.21 }, -- crown shield
+		{ 3382, chance = 0.11 }, -- crown legs
+		{ 3055, chance = 0.21 }, -- platinum amulet
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 20, energy = 25, earth = 25, fire = 25, ice = 10, holy = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 10, 260 } },
+		-- bleed
+		{ over_time = { condition = "bleeding", total = { 150, 225 }, every = 2 }, chance = 20, radius = 4, effect = "blood", missile = "throwing knife", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Is that the best, you can throw at me?", yell = false },
-	{ text = "I've seen orcs tougher than you!", yell = false },
-	{ text = "I will end this now!", yell = false },
-	{ text = "Your gods won't help you!", yell = false },
-	{ text = "You'll make a fine trophy!", yell = false },
-}
-
-monster.loot = {
-	{ id = 7364, chance = 1210, maxCount = 4 }, -- sniper arrow
-	{ id = 3031, chance = 75410, maxCount = 30 }, -- gold coin
-	{ id = 3035, chance = 75410, maxCount = 2 }, -- platinum coin
-	{ id = 3592, chance = 1210 }, -- grapes
-	{ id = 3577, chance = 1210, maxCount = 2 }, -- meat
-	{ id = 239, chance = 1210 }, -- great health potion
-	{ id = 3269, chance = 1610 }, -- halberd
-	{ id = 3658, chance = 510 }, -- red rose
-	{ id = 3003, chance = 1510 }, -- rope
-	{ id = 11510, chance = 910 }, -- scroll of heroic deeds
-	{ id = 11450, chance = 910 }, -- small notebook
-	{ id = 3030, chance = 810, maxCount = 2 }, -- small ruby
-	{ id = 3029, chance = 810, maxCount = 2 }, -- small sapphire
-	{ id = 3004, chance = 510 }, -- wedding ring
-	{ id = 5911, chance = 210 }, -- red piece of cloth
-	{ id = 3279, chance = 210 }, -- war hammer
-	{ id = 3381, chance = 310 }, -- crown armor
-	{ id = 3280, chance = 210 }, -- fire sword
-	{ id = 3385, chance = 310 }, -- crown helmet
-	{ id = 3419, chance = 210 }, -- crown shield
-	{ id = 3382, chance = 110 }, -- crown legs
-	{ id = 3055, chance = 210 }, -- platinum amulet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 10, maxDamage = -260 },
-	-- bleed
-	{ name = "condition", type = CONDITION_BLEEDING, interval = 2000, chance = 20, minDamage = -150, maxDamage = -225, radius = 4, shootEffect = CONST_ANI_THROWINGKNIFE, effect = CONST_ME_DRAWBLOOD, target = true },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 40,
-	mitigation = 1.48,
-	{ name = "combat", interval = 4000, chance = 15, type = COMBAT_HEALING, minDamage = 220, maxDamage = 280, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 25 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 50, mitigation = 1.48,
+	defenses = {
+		{ heals = { 220, 280 }, every = 4, chance = 15, effect = "blue magic" },
+	},
+})

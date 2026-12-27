@@ -1,31 +1,9 @@
-local internalNpcName = "Gnomewart"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 41,
-	lookBody = 100,
-	lookLegs = 100,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Gnomewart", {
+	outfit = { look = 493, head = 41, body = 100, legs = 100, feet = 95 },
+	messages = {
+		greet = "Oh! Hi there! I guess you are here for the {endurance} test!",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -57,8 +35,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Oh! Hi there! I guess you are here for the {endurance} test!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

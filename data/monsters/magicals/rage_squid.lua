@@ -1,141 +1,59 @@
-local mType = Game.createMonsterType("Rage Squid")
-local monster = {}
+monster("Rage Squid", {
+	health = 17000, experience = 16300, speed = 215,
+	outfit = { look = 1059, head = 94, body = 78, legs = 79, feet = 57 },
+	race = "undead",
+	corpse = 28782,
 
-monster.description = "a rage squid"
-monster.experience = 16300
-monster.outfit = {
-	lookType = 1059,
-	lookHead = 94,
-	lookBody = 78,
-	lookLegs = 79,
-	lookFeet = 57,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1668, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Secret Library (fire section).",
+	},
 
-monster.raceId = 1668
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Secret Library (fire section).",
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
 
-monster.health = 17000
-monster.maxHealth = 17000
-monster.race = "undead"
-monster.corpse = 28782
-monster.speed = 215
-monster.manaCost = 0
+	loot = {
+		{ 28570, chance = 10 }, -- glowing rune
+		{ "great spirit potion", chance = 10, count = 3 },
+		{ "fire mushroom", chance = 10, count = 6 },
+		{ "small amethyst", chance = 90, count = 5 },
+		{ "slime heart", chance = 3 },
+		{ "piece of dead brain", chance = 4.9 },
+		{ "platinum coin", count = 6 },
+		{ "ultimate health potion", chance = 10, count = 3 },
+		{ "small topaz", chance = 90, count = 5 },
+		{ "small emerald", chance = 90, count = 5 },
+		{ 3039, chance = 9.8, count = 5 }, -- red gem
+		{ "orb", chance = 66, count = 5 },
+		{ "purple tome", chance = 6.333 },
+		{ "great mana potion", chance = 10, count = 3 },
+		{ "demonic essence", chance = 4.3 },
+		{ 28568, chance = 10 }, -- inkwell
+		{ "small ruby", chance = 90, count = 5 },
+		{ "talon", chance = 8.99 },
+		{ "might ring", chance = 4.99 },
+		{ "devil helmet", chance = 6.99 },
+		{ "demonrage sword", chance = 0.4 },
+		{ 7393, chance = 0.39 }, -- demon trophy
+		{ "giant sword", chance = 0.25 },
+		{ "demon shield", chance = 0.25 },
+		{ "magic plate armor", chance = 0.15 },
+		{ "platinum amulet", chance = 0.35 },
+		{ "wand of everblazing", chance = 0.3 },
+		{ "fire axe", chance = 0.5 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { fire = 100, ice = -15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "fire", damage = { 200, 280 }, every = 1, chance = 15, range = 7, effect = "burning", missile = "flaming arrow" },
+		{ element = "fire", damage = { 200, 380 }, chance = 10, range = 7, missile = "fire" },
+		{ element = "life drain", damage = { 175, 200 }, chance = 10, length = 5, effect = "red magic" },
+		{ element = "fire", damage = { 200, 475 }, chance = 12, radius = 3, effect = "burning" },
+		{ element = "fire", damage = { 200, 475 }, chance = 10, radius = 2, effect = "fire area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 28570, chance = 10000 }, -- glowing rune
-	{ name = "great spirit potion", chance = 10000, maxCount = 3 },
-	{ name = "fire mushroom", chance = 10000, maxCount = 6 },
-	{ name = "small amethyst", chance = 90000, maxCount = 5 },
-	{ name = "slime heart", chance = 3000 },
-	{ name = "piece of dead brain", chance = 4900 },
-	{ name = "platinum coin", chance = 100000, maxCount = 6 },
-	{ name = "ultimate health potion", chance = 10000, maxCount = 3 },
-	{ name = "small topaz", chance = 90000, maxCount = 5 },
-	{ name = "small emerald", chance = 90000, maxCount = 5 },
-	{ id = 3039, chance = 9800, maxCount = 5 }, -- red gem
-	{ name = "orb", chance = 66000, maxCount = 5 },
-	{ name = "purple tome", chance = 6333 },
-	{ name = "great mana potion", chance = 10000, maxCount = 3 },
-	{ name = "demonic essence", chance = 4300 },
-	{ id = 28568, chance = 10000 }, -- inkwell
-	{ name = "small ruby", chance = 90000, maxCount = 5 },
-	{ name = "talon", chance = 8990 },
-	{ name = "might ring", chance = 4990 },
-	{ name = "devil helmet", chance = 6990 },
-	{ name = "demonrage sword", chance = 400 },
-	{ id = 7393, chance = 390 }, -- demon trophy
-	{ name = "giant sword", chance = 250 },
-	{ name = "demon shield", chance = 250 },
-	{ name = "magic plate armor", chance = 150 },
-	{ name = "platinum amulet", chance = 350 },
-	{ name = "wand of everblazing", chance = 300 },
-	{ name = "fire axe", chance = 500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -280, range = 7, shootEffect = CONST_ANI_FLAMMINGARROW, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -380, range = 7, shootEffect = CONST_ANI_FIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -175, maxDamage = -200, length = 5, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -475, radius = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -475, radius = 2, effect = CONST_ME_FIREAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 78,
-	armor = 78,
-	mitigation = 2.16,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 78, defense = 78, mitigation = 2.16,
+})

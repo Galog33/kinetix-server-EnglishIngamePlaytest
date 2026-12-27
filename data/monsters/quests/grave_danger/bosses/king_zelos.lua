@@ -1,127 +1,65 @@
-local mType = Game.createMonsterType("King Zelos")
-local monster = {}
+monster("King Zelos", {
+	description = "King Zelos",
+	health = 480000, experience = 75000, speed = 212,
+	outfit = { look = 1224 },
+	race = "venom",
+	corpse = 31611,
+	reward_boss = true, shy = true,
 
-monster.description = "King Zelos"
-monster.experience = 75000
-monster.outfit = {
-	lookType = 1224,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1784, rank = "archfoe" },
 
-monster.health = 480000
-monster.maxHealth = 480000
-monster.race = "venom"
-monster.corpse = 31611
-monster.speed = 212
+	prefers = {},
+	events = { "zelos_damage", "zelos_init", "grave_danger_death" },
 
-monster.events = {
-	"zelos_damage",
-	"zelos_init",
-	"grave_danger_death",
-}
+	says = {
+		"Feel the power of death unleashed!",
+		"I will rule again and my realm of death will span the world!",
+		"My lich-knights will conquer this world for me!",
+	},
 
-monster.bosstiary = {
-	bossRaceId = 1784,
-	bossRace = RARITY_ARCHFOE,
-}
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "crystal coin", chance = 50, count = 5 },
+		{ "supreme health potion", chance = 45, count = 20 },
+		{ "ultimate mana potion", chance = 42, count = 6 },
+		{ "ultimate spirit potion", chance = 42, count = 14 },
+		{ "bullseye potion", chance = 22, count = 10 },
+		{ "berserk potion", chance = 22, count = 10 },
+		{ "gold token", chance = 18, count = 3 },
+		{ "silver token", chance = 25, count = 3 },
+		{ "green gem", chance = 19 },
+		{ 3039, chance = 18.5 }, -- red gem
+		{ "yellow gem", chance = 18.5 },
+		{ "giant sapphire", chance = 16.8 },
+		{ 23543, chance = 15.2 }, -- collar of green plasma
+		{ "magma coat", chance = 15.2 },
+		{ "gold ingot", chance = 18 },
+		{ "red tome", chance = 18.2 },
+		{ 23529, chance = 12 }, -- ring of blue plasma
+		{ 23533, chance = 12 }, -- ring of red plasma
+		{ "young lich worm", chance = 5.5 },
+		{ "mortal mace", chance = 1.3 },
+		{ "golden hyaena pendant", chance = 1.1 },
+		{ "bow of cataclysm", chance = 0.6 },
+		{ "galea mortis", chance = 0.55 },
+		{ "shadow cowl", chance = 0.53 },
+		{ "toga mortis", chance = 0.5 },
+		{ "death oyoroi", chance = 0.5 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 10, energy = 3, fire = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 900, 2700 } },
+		{ element = "fire", damage = { 1200, 3200 }, chance = 15, length = 8, effect = "burning" },
+		{ element = "life drain", damage = { 600, 1600 }, chance = 10, length = 8, effect = "small clouds" },
+		{ element = "death", damage = { 1200, 1500 }, chance = 30, radius = 6, effect = "death area" },
+		{ "king zelos hex beam", damage = { 1700, 2000 }, chance = 20 },
+	},
 
-monster.loot = {
-	{ name = "platinum coin", minCount = 1, maxCount = 5, chance = 100000 },
-	{ name = "crystal coin", minCount = 0, maxCount = 5, chance = 50000 },
-	{ name = "supreme health potion", minCount = 0, maxCount = 20, chance = 45000 },
-	{ name = "ultimate mana potion", minCount = 0, maxCount = 6, chance = 42000 },
-	{ name = "ultimate spirit potion", minCount = 0, maxCount = 14, chance = 42000 },
-	{ name = "bullseye potion", minCount = 0, maxCount = 10, chance = 22000 },
-	{ name = "berserk potion", minCount = 0, maxCount = 10, chance = 22000 },
-	{ name = "gold token", minCount = 0, maxCount = 3, chance = 18000 },
-	{ name = "silver token", minCount = 0, maxCount = 3, chance = 25000 },
-	{ name = "green gem", chance = 19000 },
-	{ id = 3039, chance = 18500 }, -- red gem
-	{ name = "yellow gem", chance = 18500 },
-	{ name = "giant sapphire", chance = 16800 },
-	{ id = 23543, chance = 15200 }, -- collar of green plasma
-	{ name = "magma coat", chance = 15200 },
-	{ name = "gold ingot", minCount = 0, maxCount = 1, chance = 18000 },
-	{ name = "red tome", chance = 18200 },
-	{ id = 23529, chance = 12000 }, -- ring of blue plasma
-	{ id = 23533, chance = 12000 }, -- ring of red plasma
-	{ name = "young lich worm", chance = 5500 },
-	{ name = "mortal mace", chance = 1300 },
-	{ name = "golden hyaena pendant", chance = 1100 },
-	{ name = "bow of cataclysm", chance = 600 },
-	{ name = "galea mortis", chance = 550 },
-	{ name = "shadow cowl", chance = 530 },
-	{ name = "toga mortis", chance = 500 },
-	{ name = "death oyoroi", chance = 500 },
-}
-
-monster.attacks = {
-	{ name = "melee", type = COMBAT_PHYSICALDAMAGE, interval = 2000, minDamage = -900, maxDamage = -2700 },
-	{ name = "combat", type = COMBAT_FIREDAMAGE, interval = 2000, chance = 15, length = 8, spread = 0, minDamage = -1200, maxDamage = -3200, effect = CONST_ME_HITBYFIRE },
-	{ name = "combat", type = COMBAT_LIFEDRAIN, interval = 2000, chance = 10, length = 8, spread = 0, minDamage = -600, maxDamage = -1600, effect = CONST_ME_SMALLCLOUDS },
-	{ name = "combat", type = COMBAT_DEATHDAMAGE, interval = 2000, chance = 30, radius = 6, minDamage = -1200, maxDamage = -1500, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "king zelos hex beam", interval = 2000, chance = 20, minDamage = -1700, maxDamage = -2000 },
-}
-
-monster.defenses = {
-	defense = 130,
-	armor = 130,
-	{ name = "combat", type = COMBAT_HEALING, chance = 15, interval = 2000, minDamage = 1450, maxDamage = 5350, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 3 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "invisible", condition = true },
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Feel the power of death unleashed!", yell = false },
-	{ text = "I will rule again and my realm of death will span the world!", yell = false },
-	{ text = "My lich-knights will conquer this world for me!", yell = false },
-}
-
-mType:register(monster)
+	armor = 130, defense = 130,
+	defenses = {
+		{ heals = { 1450, 5350 }, chance = 15, effect = "blue magic" },
+	},
+})

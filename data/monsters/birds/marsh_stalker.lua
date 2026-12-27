@@ -1,119 +1,38 @@
-local mType = Game.createMonsterType("Marsh Stalker")
-local monster = {}
+monster("Marsh Stalker", {
+	health = 100, experience = 50, speed = 75,
+	outfit = { look = 530 },
+	corpse = 17428,
 
-monster.description = "a marsh stalker"
-monster.experience = 50
-monster.outfit = {
-	lookType = 530,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 914, class = "bird", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Venore swamp surface, Venore Salamander Cave, Dryad Gardens.",
+	},
 
-monster.raceId = 914
-monster.Bestiary = {
-	class = "Bird",
-	race = BESTY_RACE_BIRD,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Venore swamp surface, Venore Salamander Cave, Dryad Gardens.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 10,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 100
-monster.maxHealth = 100
-monster.race = "blood"
-monster.corpse = 17428
-monster.speed = 75
-monster.manaCost = 0
+	says = { "Rrrawk! Rrrrawk!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 64.09, count = 23 },
+		{ "meat", chance = 19.95, count = 2 },
+		{ 3578, chance = 20.32, count = 2 }, -- fish
+		{ "worm", chance = 14.73, count = 2 },
+		{ "marsh stalker feather", chance = 8.65 },
+		{ "longsword", chance = 7.56 },
+		{ "marsh stalker beak", chance = 6.08 },
+		{ 3003, chance = 4.83 }, -- rope
+		{ "seeds", chance = 0.11 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { earth = -5, ice = 5 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 10 } },
+		{ element = "physical", damage = { 0, 8 }, chance = 20, range = 7, radius = 1, effect = "explosion", missile = "explosion", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Rrrawk! Rrrrawk!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 64090, maxCount = 23 },
-	{ name = "meat", chance = 19950, maxCount = 2 },
-	{ id = 3578, chance = 20320, maxCount = 2 }, -- fish
-	{ name = "worm", chance = 14730, maxCount = 2 },
-	{ name = "marsh stalker feather", chance = 8650 },
-	{ name = "longsword", chance = 7560 },
-	{ name = "marsh stalker beak", chance = 6080 },
-	{ id = 3003, chance = 4830 }, -- rope
-	{ name = "seeds", chance = 110 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -10 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -8, range = 7, radius = 1, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_EXPLOSIONAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 3,
-	armor = 3,
-	mitigation = 0.23,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 3, defense = 3, mitigation = 0.23,
+})

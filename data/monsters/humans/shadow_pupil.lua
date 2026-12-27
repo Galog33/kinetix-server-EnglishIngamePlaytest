@@ -1,133 +1,51 @@
-local mType = Game.createMonsterType("Shadow Pupil")
-local monster = {}
+monster("Shadow Pupil", {
+	health = 450, experience = 410, speed = 85,
+	outfit = { look = 551 },
+	corpse = 18937,
 
-monster.description = "a shadow pupil"
-monster.experience = 410
-monster.outfit = {
-	lookType = 551,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 960
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Drefia.",
-}
-
-monster.health = 450
-monster.maxHealth = 450
-monster.race = "blood"
-monster.corpse = 18937
-monster.speed = 85
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Skeleton", chance = 10, interval = 2000, count = 4 },
-		{ name = "Ghost", chance = 5, interval = 2000, count = 4 },
+	bestiary = {
+		number = 960, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Drefia.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "When I'm finished with you, you'll be a shadow of your former self.", yell = false },
-	{ text = "Come forth from the shadows, my minions...", yell = false },
-	{ text = "The shadows follow your every step...", yell = false },
-	{ text = "The shadows will swallow you...", yell = false },
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 64 },
-	{ name = "boots of haste", chance = 60 },
-	{ name = "clerical mace", chance = 290 },
-	{ name = "mystic turban", chance = 580 },
-	{ name = "brown mushroom", chance = 5170 },
-	{ name = "strong mana potion", chance = 470 },
-	{ name = "spellbook of enlightenment", chance = 290 },
-	{ name = "book of necromantic rituals", chance = 6920 },
-	{ name = "horoscope", chance = 15000 },
-	{ name = "incantation notes", chance = 9130 },
-	{ name = "pieces of magic chalk", chance = 4300 },
-}
+	says = {
+		"When I'm finished with you, you'll be a shadow of your former self.",
+		"Come forth from the shadows, my minions...",
+		"The shadows follow your every step...",
+		"The shadows will swallow you...",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -70, condition = { type = CONDITION_POISON, totalDamage = 90, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -60, maxDamage = -80, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_DEATHDAMAGE, minDamage = -30, maxDamage = -60, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-}
+	loot = {
+		{ "gold coin", count = 64 },
+		{ "boots of haste", chance = 0.06 },
+		{ "clerical mace", chance = 0.29 },
+		{ "mystic turban", chance = 0.58 },
+		{ "brown mushroom", chance = 5.17 },
+		{ "strong mana potion", chance = 0.47 },
+		{ "spellbook of enlightenment", chance = 0.29 },
+		{ "book of necromantic rituals", chance = 6.92 },
+		{ "horoscope", chance = 15 },
+		{ "incantation notes", chance = 9.13 },
+		{ "pieces of magic chalk", chance = 4.3 },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 32,
-	mitigation = 1.04,
-}
+	resists = { physical = -5, energy = 10, earth = 100, fire = -5, drown = 100, ice = 20, holy = -5, death = 50 },
+	immune = { "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 70 }, over_time = { condition = "poison", total = 90, every = 4 } },
+		{ element = "death", damage = { 60, 80 }, chance = 20, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "death", damage = { 30, 60 }, chance = 15, radius = 3, effect = "death area" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 32, defense = 25, mitigation = 1.04,
 
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Skeleton", chance = 10 },
+		{ "Ghost", chance = 5 },
+	},
+})

@@ -1,108 +1,27 @@
-local mType = Game.createMonsterType("Agrestic Chicken")
-local monster = {}
+monster("Agrestic Chicken", {
+	health = 15, experience = 0, speed = 64,
+	outfit = { look = 111 },
+	corpse = 6042,
+	illusionable = true, hostile = false, pushes_creatures = false,
 
-monster.description = "an agrestic chicken"
-monster.experience = 0
-monster.outfit = {
-	lookType = 111,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1979, class = "bird", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "Bounac, the Order of the Lion settlement.",
+	},
 
-monster.raceId = 1979
-monster.Bestiary = {
-	class = "Bird",
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 15,
+	avoids = { "fire", "energy", "poison" },
 
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "Bounac, the Order of the Lion settlement.",
-}
+	loot = {
+		{ "meat", chance = 2.12, count = 2 },
+		{ 3606, chance = 0.98, count = 2 }, -- egg
+		{ "worm", chance = 11, count = 3 },
+		{ "chicken feather", chance = 19, count = 2 },
+	},
 
-monster.health = 15
-monster.maxHealth = 15
-monster.race = "blood"
-monster.corpse = 6042
-monster.speed = 64
-monster.manaCost = 0
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = false,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "meat", chance = 2120, maxCount = 2 },
-	{ id = 3606, chance = 980, maxCount = 2 }, -- egg
-	{ name = "worm", chance = 11000, maxCount = 3 },
-	{ name = "chicken feather", chance = 19000, maxCount = 2 },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 1,
-	mitigation = 0.05,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 1, defense = 5, mitigation = 0.05,
+})

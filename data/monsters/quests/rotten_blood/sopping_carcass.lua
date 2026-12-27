@@ -1,123 +1,43 @@
-local mType = Game.createMonsterType("Sopping Carcass")
-local monster = {}
+monster("Sopping Carcass", {
+	health = 32700, experience = 23425, speed = 210,
+	outfit = { look = 1658 },
+	race = "undead",
+	corpse = 43832,
+	pushes_creatures = false,
 
-monster.description = "a sopping carcass"
-monster.experience = 23425
-monster.outfit = {
-	lookType = 1658,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2396, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Putrefactory.",
+	},
 
-monster.raceId = 2396
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Putrefactory.",
-}
+	retarget = false,
 
-monster.health = 32700
-monster.maxHealth = 32700
-monster.race = "undead"
-monster.corpse = 43832
-monster.speed = 210
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 47.049 },
+		{ "soul orb", chance = 14.861, count = 3 },
+		{ "decayed finger bone", chance = 7.979 },
+		{ "lichen gobbler", chance = 7.7 },
+		{ "yellow gem", chance = 4.957 },
+		{ "rotten roots", chance = 4.929 },
+		{ 3039, chance = 4.399 }, -- red gem
+		{ "ultimate mana potion", chance = 3.813, count = 3 },
+		{ "underworld rod", chance = 2.79 },
+		{ "skull helmet", chance = 2.232 },
+		{ "ripper lance", chance = 1.953 },
+		{ "stone skin amulet", chance = 0.465 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { energy = 35, earth = -15, fire = -5, ice = 50, holy = -20, death = 60 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1100 } },
+		{ element = "death", damage = { 1400, 1500 }, chance = 24, radius = 5, effect = "death area" },
+		{ element = "ice", damage = { 1200, 1400 }, every = 2.5, chance = 15, radius = 5, effect = "ghostly bite" },
+		{ element = "earth", damage = { 900, 1400 }, chance = 25, radius = 5, effect = "big plants" },
+		{ element = "death", damage = { 1100, 1550 }, chance = 25, length = 8, spread = 5, effect = "black smoke" },
+		{ "ice chain", damage = { 1200, 1500 }, every = 3, chance = 15 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 0,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 47049 },
-	{ name = "soul orb", chance = 14861, maxCount = 3 },
-	{ name = "decayed finger bone", chance = 7979 },
-	{ name = "lichen gobbler", chance = 7700 },
-	{ name = "yellow gem", chance = 4957 },
-	{ name = "rotten roots", chance = 4929 },
-	{ id = 3039, chance = 4399 }, -- red gem
-	{ name = "ultimate mana potion", chance = 3813, maxCount = 3 },
-	{ name = "underworld rod", chance = 2790 },
-	{ name = "skull helmet", chance = 2232 },
-	{ name = "ripper lance", chance = 1953 },
-	{ name = "stone skin amulet", chance = 465 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100 },
-	{ name = "combat", interval = 2000, chance = 24, type = COMBAT_DEATHDAMAGE, minDamage = -1400, maxDamage = -1500, radius = 5, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2500, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -1200, maxDamage = -1400, radius = 5, effect = CONST_ME_GHOSTLY_BITE, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -900, maxDamage = -1400, radius = 5, effect = CONST_ME_BIGPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_DEATHDAMAGE, minDamage = -1100, maxDamage = -1550, length = 8, spread = 5, effect = CONST_ME_BLACKSMOKE, target = false },
-	{ name = "ice chain", interval = 3000, chance = 15, minDamage = -1200, maxDamage = -1500, target = false },
-}
-
-monster.defenses = {
-	defense = 109,
-	armor = 109,
-	mitigation = 3.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 35 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -15 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 60 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 109, defense = 109, mitigation = 3.28,
+})

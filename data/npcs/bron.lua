@@ -1,31 +1,27 @@
-local internalNpcName = "Bron"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 143,
-	lookHead = 95,
-	lookBody = 94,
-	lookLegs = 132,
-	lookFeet = 86,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Bron", {
+	job = "trader",
+	outfit = { look = 143, head = 95, body = 94, legs = 132, feet = 86, addons = 2 },
+	messages = {
+		greet = "Welcome to my humble hut, |PLAYERNAME|.",
+		farewell = "Take care, |PLAYERNAME|!",
+		walkaway = "Take care!",
+	},
+	answers = {
+		{ "gelagos", text = "This... person... makes me want to... say something bad... must... control myself. <sweats>" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "name", text = "My name is Bron. Pleased to meet you, |PLAYERNAME|." },
+		{ "job", text = "I am a barbarian. Me and my brother are the only ones in this region, as far as I know." },
+		{ "hut", text = "I am a barbarian. Me and my brother are the only ones in this region, as far as I know." },
+		{ "cyclops", text = "Ajax simply won't understand the advantages of a well-regulated lifestyle. We have actually tried to live together, but we start to fight after a few minutes." },
+		{ "ajax", text = "Ah, sigh. It is hard to believe that this illiterate savage is my one and only brother." },
+		{ "savage", text = "Ajax simply won't understand the advantages of a well-regulated lifestyle. We have actually tried to live together, but we start to fight after a few minutes." },
+		{ "blood", text = "Where? Where? I hope my carpet is not ruined. Last time Ajax was here he left a horrible mess." },
+		{ "mess", text = "I really don't want to think about it anymore." },
+		{ "opinion", text = "We always have different opinions on all sorts of matters. Such as interior decoration. Or violence." },
+		{ "decoration", text = "Nice furniture, isn't it?" },
+		{ "warrior's sweat", text = "Were you able to get hold of a flask with pure warrior's sweat?" },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -37,8 +33,6 @@ local function greetCallback(npc, creature)
 
 	return true
 end
-
-keywordHandler:addKeyword({ "gelagos" }, StdModule.say, { npcHandler = npcHandler, text = "This... person... makes me want to... say something bad... must... control myself. <sweats>" })
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -162,24 +156,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to my humble hut, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care!")
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Bron. Pleased to meet you, |PLAYERNAME|." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a barbarian. Me and my brother are the only ones in this region, as far as I know." })
-keywordHandler:addKeyword({ "hut" }, StdModule.say, { npcHandler = npcHandler, text = "I am a barbarian. Me and my brother are the only ones in this region, as far as I know." })
-keywordHandler:addKeyword({ "cyclops" }, StdModule.say, { npcHandler = npcHandler, text = "Ajax simply won't understand the advantages of a well-regulated lifestyle. We have actually tried to live together, but we start to fight after a few minutes." })
-keywordHandler:addKeyword({ "ajax" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, sigh. It is hard to believe that this illiterate savage is my one and only brother." })
-keywordHandler:addKeyword({ "savage" }, StdModule.say, { npcHandler = npcHandler, text = "Ajax simply won't understand the advantages of a well-regulated lifestyle. We have actually tried to live together, but we start to fight after a few minutes." })
-keywordHandler:addKeyword({ "blood" }, StdModule.say, { npcHandler = npcHandler, text = "Where? Where? I hope my carpet is not ruined. Last time Ajax was here he left a horrible mess." })
-keywordHandler:addKeyword({ "mess" }, StdModule.say, { npcHandler = npcHandler, text = "I really don't want to think about it anymore." })
-keywordHandler:addKeyword({ "opinion" }, StdModule.say, { npcHandler = npcHandler, text = "We always have different opinions on all sorts of matters. Such as interior decoration. Or violence." })
-keywordHandler:addKeyword({ "decoration" }, StdModule.say, { npcHandler = npcHandler, text = "Nice furniture, isn't it?" })
-keywordHandler:addKeyword({ "warrior's sweat" }, StdModule.say, { npcHandler = npcHandler, text = "Were you able to get hold of a flask with pure warrior's sweat?" })
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

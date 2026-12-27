@@ -1,44 +1,5 @@
-local internalNpcName = "Gnomally"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 507,
-	lookHead = 52,
-	lookBody = 90,
-	lookLegs = 90,
-	lookFeet = 90,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.shop = {
-	{ itemName = "bell", clientId = 15832, buy = 50 },
-	{ itemName = "gnomish crystal package", clientId = 15802, buy = 1000 },
-	{ itemName = "gnomish extraction crystal", clientId = 15696, buy = 50 },
-	{ itemName = "gnomish repair crystal", clientId = 15703, buy = 50 },
-	{ itemName = "gnomish spore gatherer", clientId = 15821, buy = 50 },
-	{ itemName = "little pig", clientId = 15828, buy = 150 },
-}
-
-local npcHandler = npcType:converse()
-
 local topic = {}
 local renown = {}
-
 local config = {
 	["supply"] = { itemid = 15698, token = { type = "minor", id = 16128, count = 2 } },
 	["muck"] = { itemid = 16101, token = { type = "minor", id = 16128, count = 8 } },
@@ -61,6 +22,26 @@ local config = {
 	["iron loadstone"] = { itemid = 16153, token = { type = "major", id = 16129, count = 20 } },
 	["glow wine"] = { itemid = 16154, token = { type = "major", id = 16129, count = 20 } },
 }
+
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	topic[playerId], renown[playerId] = nil, nil
+end
+
+local npcHandler = npc("Gnomally", {
+	outfit = { look = 507, head = 52, body = 90, legs = 90, feet = 90 },
+	shop = {
+		{ "bell", buy = 50 },
+		{ "gnomish crystal package", buy = 1000 },
+		{ "gnomish extraction crystal", buy = 50 },
+		{ "gnomish repair crystal", buy = 50 },
+		{ "gnomish spore gatherer", id = 15821, buy = 50 },
+		{ "little pig", buy = 150 },
+	},
+	messages = {
+		greet = "Oh, hello! I'm the gnome-human relations assistant. I am here for you to trade your tokens for {equipment}, resupply you with mission {items} and talk to you about your {relations} to us gnomes! ...",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -160,14 +141,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	topic[playerId], renown[playerId] = nil, nil
-end
-
-npcHandler:setMessage(MESSAGE_GREET, "Oh, hello! I'm the gnome-human relations assistant. I am here for you to trade your tokens for {equipment}, resupply you with mission {items} and talk to you about your {relations} to us gnomes! ...")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)

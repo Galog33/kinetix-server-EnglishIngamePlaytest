@@ -1,121 +1,39 @@
-local mType = Game.createMonsterType("Quara Constrictor Scout")
-local monster = {}
+monster("Quara Constrictor Scout", {
+	health = 450, experience = 200, speed = 75,
+	outfit = { look = 46 },
+	corpse = 6065,
+	light = { level = 2, color = 35 },
+	mana = 600, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a quara constrictor scout"
-monster.experience = 200
-monster.outfit = {
-	lookType = 46,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 240, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Malada, Arena Quarter, Treasure Island Eastern Caves, Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
+	},
 
-monster.raceId = 240
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Malada, Arena Quarter, Treasure Island Eastern Caves, \z
-		Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
-}
+	retarget = { every = 4, chance = 5 },
+	prefers = { nearest = 100 },
+	flees_below = 45,
+	avoids = { "energy", "poison" },
 
-monster.health = 450
-monster.maxHealth = 450
-monster.race = "blood"
-monster.corpse = 6065
-monster.speed = 75
-monster.manaCost = 600
+	says = { "Tssss!", "Gaaahhh!", "Gluh! Gluh!", "Boohaa!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ "gold coin", chance = 87.62, count = 100 },
+		{ "quara tentacle", chance = 14.62 },
+		{ "longsword", chance = 6.91 },
+		{ "shrimp", chance = 5.14, count = 3 },
+		{ "brass armor", chance = 4.81 },
+		{ "small amethyst", chance = 3.06 },
+		{ "fish fin", chance = 0.49 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -10, earth = -10, fire = 100, ["life drain"] = 100, drown = 100, ice = 100 },
+	immune = { "paralysis" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 45,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 135 }, effect = "blood" },
+		{ element = "life drain", damage = { 0, 80 }, chance = 15, radius = 3, effect = "hit area" },
+	},
 
-monster.light = {
-	level = 2,
-	color = 35,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Tssss!", yell = false },
-	{ text = "Gaaahhh!", yell = false },
-	{ text = "Gluh! Gluh!", yell = false },
-	{ text = "Boohaa!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 87620, maxCount = 100 },
-	{ name = "quara tentacle", chance = 14620 },
-	{ name = "longsword", chance = 6910 },
-	{ name = "shrimp", chance = 5140, maxCount = 3 },
-	{ name = "brass armor", chance = 4810 },
-	{ name = "small amethyst", chance = 3060 },
-	{ name = "fish fin", chance = 490 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -135, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -80, radius = 3, effect = CONST_ME_HITAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 14,
-	mitigation = 0.86,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 14, defense = 15, mitigation = 0.86,
+})

@@ -1,37 +1,45 @@
-local internalNpcName = "Sarina"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 41,
-	lookBody = 72,
-	lookLegs = 95,
-	lookFeet = 96,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "General equipment and all sorts of goods. Visit my store!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Sarina", {
+	job = "banker",
+	outfit = { look = 136, head = 41, body = 72, legs = 95, feet = 96 },
+	says = { "General equipment and all sorts of goods. Visit my store!" },
+	shop = {
+		{ "basket", buy = 6 },
+		{ "bottle", buy = 3 },
+		{ "bucket", buy = 4 },
+		{ "candelaburm", id = 2911, buy = 8 },
+		{ "candlestick", buy = 2 },
+		{ "closed trap", buy = 280, sell = 75 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "crusher", buy = 500 },
+		{ "cup", buy = 3 },
+		{ "document", id = 2818, buy = 12 },
+		{ "fishing rod", buy = 150, sell = 40 },
+		{ "hand auger", buy = 25 },
+		{ "machete", buy = 35, sell = 6 },
+		{ "net", id = 31489, buy = 50 },
+		{ "parchment", id = 2817, buy = 8 },
+		{ "pick", buy = 50, sell = 15 },
+		{ "plate", buy = 6 },
+		{ "present", id = 3218, buy = 10 },
+		{ "purple backpack", buy = 20 },
+		{ "purple bag", buy = 5 },
+		{ "rope", buy = 50, sell = 15 },
+		{ "scroll", id = 2815, buy = 5 },
+		{ "scythe", buy = 50, sell = 10 },
+		{ "shovel", buy = 50, sell = 8 },
+		{ "torch", buy = 2 },
+		{ "vial of oil", id = 2874, buy = 20, count = 7 },
+		{ "watch", buy = 20, sell = 6 },
+		{ "wooden hammer", sell = 15 },
+		{ "worm", buy = 1 },
+	},
+	messages = {
+		greet = "Oh, please come in, |PLAYERNAME|. What can I do for you? If you need adventure equipment, ask me for a {trade}.",
+		farewell = "Good bye, |PLAYERNAME|.",
+		walkaway = "Good bye, |PLAYERNAME|.",
+		trade = "Of course, just browse through my wares. {Footballs} have to be purchased separately.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -60,42 +68,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Oh, please come in, |PLAYERNAME|. What can I do for you? If you need adventure equipment, ask me for a {trade}.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. {Footballs} have to be purchased separately.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "basket", clientId = 2855, buy = 6 },
-	{ itemName = "bottle", clientId = 2875, buy = 3 },
-	{ itemName = "bucket", clientId = 2873, buy = 4 },
-	{ itemName = "candelaburm", clientId = 2911, buy = 8 },
-	{ itemName = "candlestick", clientId = 2917, buy = 2 },
-	{ itemName = "closed trap", clientId = 3481, buy = 280, sell = 75 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "crusher", clientId = 46627, buy = 500 },
-	{ itemName = "cup", clientId = 2881, buy = 3 },
-	{ itemName = "document", clientId = 2818, buy = 12 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40 },
-	{ itemName = "hand auger", clientId = 31334, buy = 25 },
-	{ itemName = "machete", clientId = 3308, buy = 35, sell = 6 },
-	{ itemName = "net", clientId = 31489, buy = 50 },
-	{ itemName = "parchment", clientId = 2817, buy = 8 },
-	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
-	{ itemName = "plate", clientId = 2905, buy = 6 },
-	{ itemName = "present", clientId = 3218, buy = 10 },
-	{ itemName = "purple backpack", clientId = 2868, buy = 20 },
-	{ itemName = "purple bag", clientId = 2860, buy = 5 },
-	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
-	{ itemName = "scroll", clientId = 2815, buy = 5 },
-	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
-	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8 },
-	{ itemName = "torch", clientId = 2920, buy = 2 },
-	{ itemName = "vial of oil", clientId = 2874, buy = 20, count = 7 },
-	{ itemName = "watch", clientId = 2906, buy = 20, sell = 6 },
-	{ itemName = "wooden hammer", clientId = 3459, sell = 15 },
-	{ itemName = "worm", clientId = 3492, buy = 1 },
-}
-
-npcType:register(npcConfig)

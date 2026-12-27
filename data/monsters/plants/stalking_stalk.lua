@@ -1,124 +1,43 @@
-local mType = Game.createMonsterType("Stalking Stalk")
-local monster = {}
+local beast = {
+	health = 17100, experience = 11569, speed = 190,
+	outfit = { look = 1554, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	corpse = 39307,
 
-monster.description = "a stalking stalk"
-monster.experience = 11569
-monster.outfit = {
-	lookType = 1554,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
+	bestiary = {
+		number = 2272, class = "plant", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Monster Graveyard",
+	},
+
+	prefers = { nearest = 100 },
+	distance = 2,
+
+	says = { "Sizzzle..." },
+
+	loot = {
+		{ "Stalking Seeds", chance = 21.52 },
+		{ "Crystal Coin", chance = 16.57, count = 3 },
+		{ "Small Diamond", chance = 7.14, count = 3 },
+		{ "Green Crystal Fragment", chance = 5.03 },
+		{ "Dragon Necklace", chance = 4.54 },
+		{ "Opal", chance = 3.96, count = 2 },
+		{ "Magma Coat", chance = 2.16 },
+		{ "Bow", chance = 2 },
+		{ "Green Gem", chance = 1.78 },
+		{ "Warrior's Axe", chance = 1.7 },
+		{ "Muck Rod", chance = 1.31 },
+	},
+
+	resists = { physical = -25, earth = 25, fire = 25, ice = -10, death = 10 },
+	immune = { "paralysis", "invisibility" },
+
+	attacks = {
+		{ "melee", damage = { 0, 400 }, effect = "biting plant" },
+		{ element = "fire", damage = { 800, 1050 }, every = 4, chance = 40, range = 7, effect = "burning", missile = "fire" },
+		{ element = "earth", damage = { 850, 1130 }, every = 2.9, chance = 25, radius = 4, effect = "plant attack" },
+	},
+
+	armor = 76, defense = 110, mitigation = 2.11,
 }
 
-monster.raceId = 2272
-monster.Bestiary = {
-	class = "Plant",
-	race = BESTY_RACE_PLANT,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Monster Graveyard",
-}
-
-monster.health = 17100
-monster.maxHealth = 17100
-monster.race = "blood"
-monster.corpse = 39307
-monster.speed = 190
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 2,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Sizzzle...", yell = false },
-}
-
-monster.loot = {
-	{ name = "Stalking Seeds", chance = 21520 },
-	{ name = "Crystal Coin", chance = 16570, minCount = 1, maxCount = 3 },
-	{ name = "Small Diamond", chance = 7140, minCount = 1, maxCount = 3 },
-	{ name = "Green Crystal Fragment", chance = 5030 },
-	{ name = "Dragon Necklace", chance = 4540 },
-	{ name = "Opal", chance = 3960, minCount = 1, maxCount = 2 },
-	{ name = "Magma Coat", chance = 2160 },
-	{ name = "Bow", chance = 2000 },
-	{ name = "Green Gem", chance = 1780 },
-	{ name = "Warrior's Axe", chance = 1700 },
-	{ name = "Muck Rod", chance = 1310 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400, effect = CONST_ME_CARNIPHILA },
-	{ name = "combat", interval = 4000, chance = 40, type = COMBAT_FIREDAMAGE, minDamage = -800, maxDamage = -1050, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = true },
-	{ name = "combat", interval = 2900, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -850, maxDamage = -1130, radius = 4, effect = CONST_ME_PLANTATTACK, target = false },
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 76,
-	mitigation = 2.11,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -25 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 25 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
-
-RegisterPrimalPackBeast(monster)
+monster("Stalking Stalk", beast)
+RegisterPrimalPackBeast("Stalking Stalk", beast)

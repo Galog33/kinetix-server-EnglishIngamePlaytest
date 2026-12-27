@@ -1,37 +1,10 @@
-local internalNpcName = "Jamesfrancis"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 574,
-	lookHead = 96,
-	lookBody = 57,
-	lookLegs = 38,
-	lookFeet = 76,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Don't enter this area if you are an inexperienced fighter! It would be your end!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Jamesfrancis", {
+	outfit = { look = 574, head = 96, body = 57, legs = 38, feet = 76, addons = 3 },
+	says = { "Don't enter this area if you are an inexperienced fighter! It would be your end!" },
+	messages = {
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -90,13 +63,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

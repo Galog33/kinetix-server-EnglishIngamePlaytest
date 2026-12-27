@@ -1,31 +1,10 @@
-local internalNpcName = "Rottin Wood"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 114,
-	lookBody = 118,
-	lookLegs = 116,
-	lookFeet = 97,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Rottin Wood", {
+	job = "trader",
+	outfit = { look = 129, head = 114, body = 118, legs = 116, feet = 97, addons = 3 },
+	messages = {
+		greet = "Hunter's greeting! I assume you want something from me since you came all the way out here on your own. This is a dangerous place to be, I doubt that all my men will accept strangers like I do. You don't seem to have any problems with that, though.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -189,9 +168,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hunter's greeting! I assume you want something from me since you came all the way out here on your own. This is a dangerous place to be, I doubt that all my men will accept strangers like I do. You don't seem to have any problems with that, though.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

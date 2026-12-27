@@ -1,130 +1,46 @@
-local mType = Game.createMonsterType("Pooka")
-local monster = {}
+monster("Pooka", {
+	health = 500, experience = 500, speed = 115,
+	outfit = { look = 977 },
+	corpse = 25823,
+	pushes_creatures = false,
 
-monster.description = "a pooka"
-monster.experience = 500
-monster.outfit = {
-	lookType = 977,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1435, class = "fey", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Feyrist (daytime).",
+	},
 
-monster.raceId = 1435
-monster.Bestiary = {
-	class = "Fey",
-	race = BESTY_RACE_FEY,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Feyrist (daytime).",
-}
+	flees_below = 20,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 500
-monster.maxHealth = 500
-monster.race = "blood"
-monster.corpse = 25823
-monster.speed = 115
-monster.manaCost = 0
+	says = { "This was the initial trick, but the second follows quick!", "Hoppel-di-hopp!", "Jinx!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "carrot on a stick", chance = 0.02 },
+		{ "dream blossom staff", chance = 0.02 },
+		{ "small stone", chance = 0.2, count = 5 },
+		{ "gold coin", chance = 30, count = 100 },
+		{ 3049, chance = 0.492 }, -- stealth ring
+		{ 3595, chance = 55, count = 3 }, -- carrot
+		{ "strong health potion", chance = 0.719 },
+		{ "orange mushroom", chance = 10 },
+		{ "fern", chance = 30.1 },
+		{ "opal", chance = 5.155 },
+		{ "shimmering beetles", chance = 0.591 },
+		{ "rainbow quartz", chance = 5.8 },
+		{ "small enchanted ruby", chance = 3.4, count = 2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = -10, earth = 70, fire = 20, ice = 20, holy = 20, death = 10 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 120 } },
+		{ element = "earth", damage = { 0, 50 }, chance = 15, range = 4, effect = "stones", missile = "small stone" },
+		{ drunk = 5, chance = 11, length = 4, spread = 2, effect = "stun" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "This was the initial trick, but the second follows quick!", yell = false },
-	{ text = "Hoppel-di-hopp!", yell = false },
-	{ text = "Jinx!", yell = false },
-}
-
-monster.loot = {
-	{ name = "carrot on a stick", chance = 20 },
-	{ name = "dream blossom staff", chance = 20 },
-	{ name = "small stone", chance = 200, maxCount = 5 },
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ id = 3049, chance = 492 }, -- stealth ring
-	{ id = 3595, chance = 55000, maxCount = 3 }, -- carrot
-	{ name = "strong health potion", chance = 719 },
-	{ name = "orange mushroom", chance = 10000 },
-	{ name = "fern", chance = 30100 },
-	{ name = "opal", chance = 5155 },
-	{ name = "shimmering beetles", chance = 591 },
-	{ name = "rainbow quartz", chance = 5800 },
-	{ name = "small enchanted ruby", chance = 3400, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -120 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -50, range = 4, shootEffect = CONST_ANI_SMALLSTONE, effect = CONST_ME_STONES, target = true },
-	{ name = "drunk", interval = 2000, chance = 11, length = 4, spread = 2, effect = CONST_ME_STUN, target = false, duration = 5000 },
-}
-
-monster.defenses = {
-	defense = 38,
-	armor = 38,
-	mitigation = 0.99,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 40, maxDamage = 60, effect = CONST_ME_MAGIC_GREEN, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 70 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 38, mitigation = 0.99,
+	defenses = {
+		{ heals = { 40, 60 }, chance = 25, effect = "green magic" },
+	},
+})

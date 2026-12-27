@@ -1,131 +1,48 @@
-local mType = Game.createMonsterType("Outburst")
-local monster = {}
+monster("Outburst", {
+	description = "Outburst",
+	health = 290000, experience = 50000, speed = 250,
+	outfit = { look = 876, head = 79, body = 3, legs = 94, feet = 3, addons = 3 },
+	race = "venom",
+	corpse = 23564,
+	reward_boss = true,
 
-monster.description = "Outburst"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 876,
-	lookHead = 79,
-	lookBody = 3,
-	lookLegs = 94,
-	lookFeet = 3,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 1227, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1227,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = { every = 2, chance = 25 },
+	events = { "HeartBossDeath", "OutburstCharge" },
 
-monster.health = 290000
-monster.maxHealth = 290000
-monster.race = "venom"
-monster.corpse = 23564
-monster.speed = 250
-monster.manaCost = 0
+	loot = {
+		{ 3031, count = 200 }, -- gold coin
+		{ 3035, count = 10 }, -- platinum coin
+		{ 16119, chance = 8, count = 3 }, -- blue crystal shard
+		{ 238, chance = 8, count = 10 }, -- great mana potion
+		{ 16121, chance = 8, count = 3 }, -- green crystal shard
+		{ 3033, chance = 8, count = 10 }, -- small amethyst
+		{ 3029, chance = 8, count = 5 }, -- small sapphire
+		{ 7643, chance = 8, count = 5 }, -- ultimate health potion
+		{ 16120, chance = 8, count = 3 }, -- violet crystal shard
+		{ 22721 }, -- gold token
+		{ 23509 }, -- mysterious remains
+		{ 3038, chance = 8 }, -- green gem
+		{ 7427, chance = 6 }, -- chaos mace
+		{ 23533, chance = 5 }, -- ring of red plasma
+		{ 23474, chance = 2, unique = true }, -- tiara of power
+		{ 23477, chance = 2, unique = true }, -- void boots
+		{ 16160, chance = 2, unique = true }, -- crystalline sword
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
+	resists = { energy = -10, fire = -10, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 300, 1800 } },
+		{ "big energy purple wave", damage = { 700, 1300 }, chance = 25 },
+		{ element = "death", damage = { 300, 600 }, chance = 25, radius = 4, effect = "energy area", missile = "energy", aim = "target" },
+		{ element = "physical", damage = { 800, 1300 }, chance = 25, length = 8, effect = "hit area" },
+		{ element = "life drain", damage = { 600, 900 }, chance = 25, length = 8, effect = "blue magic" },
+		{ "big skill reducer", chance = 25 },
+		{ "anomaly break", chance = 40 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.events = {
-	"HeartBossDeath",
-	"OutburstCharge",
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 10 }, -- platinum coin
-	{ id = 16119, chance = 8000, maxCount = 3 }, -- blue crystal shard
-	{ id = 238, chance = 8000, maxCount = 10 }, -- great mana potion
-	{ id = 16121, chance = 8000, maxCount = 3 }, -- green crystal shard
-	{ id = 3033, chance = 8000, maxCount = 10 }, -- small amethyst
-	{ id = 3029, chance = 8000, maxCount = 5 }, -- small sapphire
-	{ id = 7643, chance = 8000, maxCount = 5 }, -- ultimate health potion
-	{ id = 16120, chance = 8000, maxCount = 3 }, -- violet crystal shard
-	{ id = 22721, chance = 100000 }, -- gold token
-	{ id = 23509, chance = 100000 }, -- mysterious remains
-	{ id = 3038, chance = 8000 }, -- green gem
-	{ id = 7427, chance = 6000 }, -- chaos mace
-	{ id = 23533, chance = 5000 }, -- ring of red plasma
-	{ id = 23474, chance = 2000, unique = true }, -- tiara of power
-	{ id = 23477, chance = 2000, unique = true }, -- void boots
-	{ id = 16160, chance = 2000, unique = true }, -- crystalline sword
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -300, maxDamage = -1800 },
-	{ name = "big energy purple wave", interval = 2000, chance = 25, minDamage = -700, maxDamage = -1300, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -600, radius = 4, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_PHYSICALDAMAGE, minDamage = -800, maxDamage = -1300, length = 8, spread = 0, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -600, maxDamage = -900, length = 8, spread = 0, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "big skill reducer", interval = 2000, chance = 25, target = false },
-	{ name = "anomaly break", interval = 2000, chance = 40, target = false },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100,
+})

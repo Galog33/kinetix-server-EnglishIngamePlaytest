@@ -1,31 +1,12 @@
-local internalNpcName = "Freezhild"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 149,
-	lookHead = 0,
-	lookBody = 47,
-	lookLegs = 105,
-	lookFeet = 105,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Freezhild", {
+	job = "trader",
+	outfit = { look = 149, body = 47, legs = 105, feet = 105 },
+	messages = {
+		walkaway = "I hope you have a cold day, friend.",
+		farewell = "I hope you have a cold day, friend.",
+		greet = "Welcome, to my cool home.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -54,10 +35,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "I hope you have a cold day, friend.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "I hope you have a cold day, friend.")
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, to my cool home.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,133 +1,53 @@
-local mType = Game.createMonsterType("Betrayed Wraith")
-local monster = {}
+monster("Betrayed Wraith", {
+	health = 4200, experience = 3500, speed = 173,
+	outfit = { look = 233 },
+	race = "undead",
+	corpse = 6315,
 
-monster.description = "a betrayed wraith"
-monster.experience = 3500
-monster.outfit = {
-	lookType = 233,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 284, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Pits of Inferno, Helheim, The Inquisition Quest, Roshamuul Prison, Oramond Fury Dungeon",
+	},
 
-monster.raceId = 284
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Pits of Inferno, Helheim, The Inquisition Quest, Roshamuul Prison, Oramond Fury Dungeon",
-}
+	retarget = { every = 4, chance = 15 },
+	prefers = { nearest = 100 },
+	flees_below = 300,
 
-monster.health = 4200
-monster.maxHealth = 4200
-monster.race = "undead"
-monster.corpse = 6315
-monster.speed = 173
-monster.manaCost = 0
+	says = { "Rrrah!", "Gnarr!", "Tcharrr!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 15,
-}
+	loot = {
+		{ "small diamond", chance = 11.8, count = 4 },
+		{ "gold coin", count = 200 },
+		{ "platinum coin", count = 8 },
+		{ "power bolt", chance = 50, count = 5 },
+		{ "orichalcum pearl", chance = 8, count = 2 },
+		{ "skull helmet", chance = 0.39 },
+		{ "golden figurine", chance = 0.16 },
+		{ "soul orb", chance = 10 },
+		{ 6299, chance = 0.39 }, -- death ring
+		{ "demonic essence", chance = 19.43 },
+		{ "flask of demonic blood", chance = 65.25 },
+		{ "assassin star", chance = 10.78, count = 5 },
+		{ "mercenary sword", chance = 1.89 },
+		{ "bloody edge", chance = 0.08 },
+		{ "great mana potion", chance = 15, count = 3 },
+		{ "ultimate health potion", chance = 15.41 },
+		{ "unholy bone", chance = 18.41 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 10, earth = 100, fire = 100, ["life drain"] = 100, ice = 50, holy = -20, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 300,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 450 } },
+		{ "betrayed wraith skill reducer", chance = 10 },
+		{ slows = { by = 0.6, lasts = 3 }, chance = 20, range = 7, effect = "small clouds", missile = "sudden death" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Rrrah!", yell = false },
-	{ text = "Gnarr!", yell = false },
-	{ text = "Tcharrr!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small diamond", chance = 11800, maxCount = 4 },
-	{ name = "gold coin", chance = 100000, maxCount = 200 },
-	{ name = "platinum coin", chance = 100000, maxCount = 8 },
-	{ name = "power bolt", chance = 50000, maxCount = 5 },
-	{ name = "orichalcum pearl", chance = 8000, maxCount = 2 },
-	{ name = "skull helmet", chance = 390 },
-	{ name = "golden figurine", chance = 160 },
-	{ name = "soul orb", chance = 10000 },
-	{ id = 6299, chance = 390 }, -- death ring
-	{ name = "demonic essence", chance = 19430 },
-	{ name = "flask of demonic blood", chance = 65250 },
-	{ name = "assassin star", chance = 10780, maxCount = 5 },
-	{ name = "mercenary sword", chance = 1890 },
-	{ name = "bloody edge", chance = 80 },
-	{ name = "great mana potion", chance = 15000, maxCount = 3 },
-	{ name = "ultimate health potion", chance = 15410 },
-	{ name = "unholy bone", chance = 18410 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -450 },
-	{ name = "betrayed wraith skill reducer", interval = 2000, chance = 10, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = true, duration = 3000 },
-}
-
-monster.defenses = {
-	defense = 55,
-	armor = 42,
-	mitigation = 1.46,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 350, maxDamage = 600, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 10 },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 460, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 42, defense = 55, mitigation = 1.46,
+	defenses = {
+		{ heals = { 350, 600 }, chance = 30, effect = "blue magic" },
+		{ invisible = 10, chance = 10 },
+		{ hastens = { by = 0.46, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

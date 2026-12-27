@@ -1,125 +1,44 @@
-local mType = Game.createMonsterType("Gorerilla")
-local monster = {}
+local beast = {
+	health = 16850, experience = 13172, speed = 215,
+	outfit = { look = 1559, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	corpse = 39327,
 
-monster.description = "a gorerilla"
-monster.experience = 13172
-monster.outfit = {
-	lookType = 1559,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
+	bestiary = {
+		number = 2277, class = "mammal", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Sparkling Pools",
+	},
+
+	prefers = { nearest = 100 },
+	distance = 3,
+
+	says = { "Shwooosh!" },
+
+	loot = {
+		{ "Crystal Coin", chance = 20.7, count = 2 },
+		{ "Gorerilla Mane", chance = 19.89 },
+		{ "Gorerilla Tail", chance = 17.06 },
+		{ "Ultimate Mana Potion", chance = 11.21, count = 3 },
+		{ "Doublet", chance = 5.88 },
+		{ "Magma Coat", chance = 2.44 },
+		{ "Black Pearl", chance = 0.5, count = 2 },
+		{ "Crystal Crossbow", chance = 0.11 },
+		{ "Composite Hornbow", chance = 0.03 },
+		{ "Ornate Crossbow", chance = 0.03 },
+	},
+
+	resists = { physical = 30, fire = 20, ice = -5, holy = -5 },
+	immune = { "paralysis", "invisibility" },
+
+	attacks = {
+		{ "melee", damage = { 0, 950 } },
+		{ element = "physical", damage = { 300, 750 }, every = 2.2, chance = 60, range = 7, missile = "large rock" },
+		{ element = "fire", damage = { 650, 850 }, every = 3.1, chance = 35, range = 7, radius = 3, effect = "fire attack", missile = "fire", aim = "target" },
+		{ "gorerilla large ring", damage = { 600, 1000 }, every = 3.5, chance = 35 },
+		{ "gorerilla small ring", damage = { 600, 1000 }, every = 3.8, chance = 20 },
+	},
+
+	armor = 76, defense = 76, mitigation = 1.99,
 }
 
-monster.raceId = 2277
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Sparkling Pools",
-}
-
-monster.health = 16850
-monster.maxHealth = 16850
-monster.race = "blood"
-monster.corpse = 39327
-monster.speed = 215
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Shwooosh!", yell = false },
-}
-
-monster.loot = {
-	{ name = "Crystal Coin", chance = 20700, minCount = 1, maxCount = 2 },
-	{ name = "Gorerilla Mane", chance = 19890 },
-	{ name = "Gorerilla Tail", chance = 17060 },
-	{ name = "Ultimate Mana Potion", chance = 11210, minCount = 1, maxCount = 3 },
-	{ name = "Doublet", chance = 5880 },
-	{ name = "Magma Coat", chance = 2440 },
-	{ name = "Black Pearl", chance = 500, minCount = 1, maxCount = 2 },
-	{ name = "Crystal Crossbow", chance = 110 },
-	{ name = "Composite Hornbow", chance = 30 },
-	{ name = "Ornate Crossbow", chance = 30 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -950 },
-	{ name = "combat", interval = 2200, chance = 60, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -750, range = 7, shootEffect = CONST_ANI_LARGEROCK, target = true },
-	{ name = "combat", interval = 3100, chance = 35, type = COMBAT_FIREDAMAGE, minDamage = -650, maxDamage = -850, range = 7, radius = 3, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREATTACK, target = true },
-	{ name = "gorerilla large ring", interval = 3500, chance = 35, minDamage = -600, maxDamage = -1000 },
-	{ name = "gorerilla small ring", interval = 3800, chance = 20, minDamage = -600, maxDamage = -1000 },
-}
-
-monster.defenses = {
-	defense = 76,
-	armor = 76,
-	mitigation = 1.99,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
-
-RegisterPrimalPackBeast(monster)
+monster("Gorerilla", beast)
+RegisterPrimalPackBeast("Gorerilla", beast)

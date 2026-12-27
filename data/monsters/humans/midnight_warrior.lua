@@ -1,111 +1,28 @@
 -- ASSUMED(15.40): the attacks, the defenses and the loot besides the midnight shard
-local mType = Game.createMonsterType("Midnight Warrior")
-local monster = {}
+monster("Midnight Warrior", {
+	health = 1000, experience = 750, speed = 130,
+	outfit = { look = 268, head = 95, body = 95, legs = 95, feet = 95 },
+	corpse = 18174,
+	pushes_items = false, prey = false,
 
-monster.description = "a midnight warrior"
-monster.experience = 750
-monster.outfit = {
-	lookType = 268,
-	lookHead = 95,
-	lookBody = 95,
-	lookLegs = 95,
-	lookFeet = 95,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 585, class = "human", kills = { 2, 3, 5 }, points = 50, stars = 3, occurrence = "very rare",
+		places = "Plains of Havoc around the Lightbringers basin.",
+	},
 
-monster.raceId = 585
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 5,
-	FirstUnlock = 2,
-	SecondUnlock = 3,
-	CharmsPoints = 50,
-	Stars = 3,
-	Occurrence = 3,
-	Locations = "Plains of Havoc around the Lightbringers basin.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.health = 1000
-monster.maxHealth = 1000
-monster.race = "blood"
-monster.corpse = 18174
-monster.speed = 130
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 80, count = 100 },
+		{ "midnight shard", chance = 6.62 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { holy = -10, death = 20 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 80000, maxCount = 100 },
-	{ name = "midnight shard", chance = 6620 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250 },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 35,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 35,
+})

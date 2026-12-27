@@ -1,33 +1,12 @@
-local internalNpcName = "Llathriel"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 63,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Greeting message
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Goodbye, |PLAYERNAME|." })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Llathriel", {
+	outfit = { look = 63 },
+	messages = {
+		farewell = "Good bye!",
+	},
+	answers = {
+		-- Greeting message
+		{ "ashari", text = "Greetings, |PLAYERNAME|.", greets = true },
+		--Farewell message
+		{ "asgha thrazi", text = "Goodbye, |PLAYERNAME|.", parts = true },
+	},
+})

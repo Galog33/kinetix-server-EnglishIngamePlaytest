@@ -1,41 +1,3 @@
-local internalNpcName = "Bozo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 273,
-	lookHead = 0,
-	lookBody = 77,
-	lookLegs = 80,
-	lookFeet = 79,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Come chat with ol' Bozo!" },
-	{ text = "Do you know the one with the dragon? Where - and then ... hahahaha! Oh no, I guess I ruined it." },
-	{ text = "The fools' guild? Are you serious? No, of course not! Hahaha!" },
-	{ text = "Welcome, welcome, step closer!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local config = {
 	[1] = {
 		text = {
@@ -579,6 +541,216 @@ local jesterOutfit = {
 
 local value = {}
 
+local npcHandler = npc("Bozo", {
+	outfit = { look = 273, body = 77, legs = 80, feet = 79, addons = 3 },
+	says = {
+		"Come chat with ol' Bozo!",
+		"Do you know the one with the dragon? Where - and then ... hahahaha! Oh no, I guess I ruined it.",
+		"The fools' guild? Are you serious? No, of course not! Hahaha!",
+		"Welcome, welcome, step closer!",
+	},
+	messages = {
+		farewell = "Remember: A joke a day keeps the ghouls away!",
+		walkaway = "Hey! Fools have feelings too.",
+	},
+	answers = {
+		{
+			"sorcerer",
+			text = "I wanted to become a sorcerer, too, but I was overqualified!",
+			when = function(player)
+				return player:isSorcerer()
+			end,
+		},
+		{
+			"druid",
+			text = "I wanted to become a druid, too, but I was overqualified!",
+			when = function(player)
+				return player:isDruid()
+			end,
+		},
+		{
+			"paladin",
+			text = "I wanted to become a paladin, too, but I was overqualified!",
+			when = function(player)
+				return player:isPaladin()
+			end,
+		},
+		{
+			"knight",
+			text = "I wanted to become a knight, too, but I was overqualified!",
+			when = function(player)
+				return player:isKnight()
+			end,
+		},
+		{ "sorcerer", text = "The good thing about them is that they can't be at two places at the same time." },
+		{ "druid", text = "I wonder if they love my water squirt flowers as much as all other plants." },
+		{ "paladin", text = "They are the king's favourites, because they know how to 'bow'." },
+		{ "knight", text = "Did you notice that old knights have their scars just on their backs?" },
+		{ "here", text = "A fitting place for a {jester}. I guess there are worse {jobs} around." },
+		{ "king", text = "Bozo: Nah, no jests about His Royal Highness." },
+		{ "tibia", text = "I rarely leave the castle. It's really stressful to be as popular as me." },
+		{ "castle", text = "This castle is my home. A fitting place for a jester and all other fools. Feel welcome." },
+		{ "help", text = "I'm a jester, not a doctor!" },
+		{ "name", text = "My name is Bozo. But it's more than a name, it's a lifestyle for me!" },
+		{ "bozo", text = "That's me: Bozo, the jester!" },
+		{ "guild", text = "Ever since the first guild was created, there is a great demand of jesters and fools to join them." },
+		{ "sell", text = "Sell? Hmm, I know a little about magic and by chance I can sell you a truly unusual {weapon}." },
+		{ "joke", text = "I know some 'monstrous' jokes!" },
+		{ "news", text = "I know the newest jokes in tibia." },
+		{ "how", "are", "you", text = "Thank you, I'm fine, the gods are with me." },
+		{ "necromant", "nectar", text = "Pheeew! That sounds disgusting! Are you a cook at Frodo's?" },
+		{ "necromant", text = "Don't feed the necromants." },
+		{ "dog", text = "Are we talking about Noodles?" },
+		{ "poodle", text = "Are we talking about Noodles?" },
+		{ "noodles", text = "Hey, the little one is almost as funny as me!" },
+		{ "muriel", text = "Better don't mess with sorcerers!" },
+		{ "elane", text = "She's pretty but too serious for my taste." },
+		{ "marvik", text = "Humourless old guy! Once, he turned me into a frog for painting his distasteful cave in pink." },
+		{ "gregor", text = "A man of steel with a stomach of wax. Never offer him a beer!" },
+		{ "quentin", text = "He's my baby brother. If you tell him I sent you, he will grant you an extra spell or two." },
+		{ "gorn", text = "He sells spell scrolls each day at midnight, but you have to address him that very second." },
+		{ "god", text = "I better make no jokes about THIS matter." },
+		{ "sam", text = "Did you know that he sells a 'power axe of doom' now? Run and buy it, he only has got three in store." },
+		{ "benjamin", text = "He would make a fine jester, too." },
+		{ "monster", text = "I know a lot of monster jokes. Just tell me a monster's name, come on." },
+		{ "demon", text = "Why are the experienced heroes quicker than others? ... The demons love fast food!" },
+		{ "ghoul", text = "Where do ghouls buy their robes? ... In a boooohtique!" },
+		{ "dragon", text = "Why do dragons breathe fire? ... They ate too many sorcerers in chilli sauce!" },
+		{ "orc", text = "Why do orcs have green skin? ... They ate at Frodo's!" },
+		{ "cyclops", text = "How many eyes does a cyclops have? ... One for each IQ point they have!" },
+		{ "oswald", text = "If you believe half the rumours he's spreading, you will get in a lot of trouble." },
+		{ "dungeon", text = "If you are a bad jester, you get a chance to visit them now and then." },
+		{ "mino", text = "What do all little minotaurs want to become when they are grown-ups? ... Cowboys, of course!" },
+		{ "troll", text = "Why do trolls live underground? ... Because there are so many pks on the surface!" },
+		{ "bonelord", text = "Why are bonelords so ugly? ... Because their mom and dad were bonelords, too!" },
+		{ "rat", text = "Why does the rat have a wooden leg? ... Because it is a former pirate!" },
+		{ "spider", text = "Why did the spider cross the road? ... Because it ... oh you already know this one!?" },
+		{ "hugo", text = "I had a cousin named like that." },
+		{ "cousin", text = "He died some years ago." },
+		{ "durin", text = "Isn't he the author of the book 'Fun with Demons'?" },
+		{ "stephan", text = "He is kind of a father figure to me. Of course he denies all kinship to me." },
+		{ "steve", text = "He's a smart one. I heared he hid in a foreign country as the first bugs showed up." },
+		{ "excalibug", text = "I am not foolish enough to believe in the existence of this weapon." },
+		{ "wall", "carving", text = "Oh, I saw some demon carvings in the dungeons as I hid there after a little joke on old Stutch." },
+		{ "demon", "carving", text = "Yes, they showed demons, seven actually, dancing around a sword! In something like a flaming pit." },
+		{ "flaming", "pit", text = "Ah, don't ask me! Usually mages and mystics know more about such stuff." },
+		{
+			"job",
+			text = "I'm the royal jes ... uhm ... the royal tax-collector! Do you want to pay your taxes?",
+			answers = {
+				{
+					"yes",
+					text = "Come back, when you have enough money.",
+					reset = true,
+					when = function(player)
+						return player:getMoney() < 50
+					end,
+				},
+				{
+					"yes",
+					text = "Thank you very much. I will have a drink or two on your health!",
+					reset = true,
+					action = function(player)
+						if player:removeMoneyBank(50) then
+						end
+					end,
+				},
+				{ "", text = "Well, perhaps later.", reset = true },
+			},
+		},
+		{
+			"magic",
+			also = { "spell" },
+			text = "I actually know some spells! Do you want to learn how to 'lessen your load' for 200 gold?",
+			answers = {
+				{
+					"yes",
+					text = "Come back, when you have enough money.",
+					reset = true,
+					when = function(player)
+						return player:getMoney() < 200
+					end,
+				},
+				{
+					"yes",
+					text = "Here you are, I already lessened your load.",
+					reset = true,
+					action = function(player)
+						if player:removeMoneyBank(200) then
+						end
+					end,
+				},
+				{ "", text = "You don't know what offer you are missing!", reset = true },
+			},
+		},
+		{
+			"weapon",
+			text = "Do you want to buy a 'mace of the fury' for 250 gold?",
+			answers = {
+				{
+					"yes",
+					text = "Come back, when you have enough money.",
+					reset = true,
+					when = function(player)
+						return player:getMoney() < 250
+					end,
+				},
+				{
+					"yes",
+					text = "And here it is, it suits you well!",
+					reset = true,
+					action = function(player)
+						if player:removeMoneyBank(250) then
+							player:addItem(3473, 1)
+						end
+					end,
+				},
+				{ "", text = "You dont know what offer you have passed!", reset = true },
+			},
+		},
+		{
+			"kiss",
+			text = "Uh, go away!",
+			goodbye = true,
+			when = function(player)
+				return player:getSex() == PLAYERSEX_MALE
+			end,
+		},
+		{
+			"kiss",
+			text = "Do you want to kiss me?",
+			yes = {
+				text = "Uh, oh! ... I am seeing stars!",
+				reset = true,
+				action = function(player)
+					player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+				end,
+			},
+			otherwise = "Pah, I didn't want to kiss you anyway!",
+		},
+		{
+			"lady",
+			text = "Well, women don't behave necessarily in a ladylike way just because they dress like one!",
+			when = function(player)
+				return player:getSex() == PLAYERSEX_MALE
+			end,
+		},
+		{
+			"lady",
+			text = "Has any man said to you that you're not only beautiful but also intelligent?",
+			yes = "This is a world of fantasy and full of surprises!",
+			otherwise = "Well, think about it!",
+		},
+		-- Dialogue keywords the NPC answers on the official server
+		{ "necromancer", text = "Don't feed the necromancers." },
+		{ "eclesius", text = "Mwehehehe I like that guys humour. Although his gags and puns are most likely not intended. I wonder how he's doing, haven't seen him for a while." },
+		{ "ghost", text = "Why do ghosts flee if wounded? ... They are so spineless!" },
+		{ "lynda", text = "Most men in town are mad about her but she is some kind of an iron maiden, you know?" },
+		{ "fool", text = "Wow, your stupidity would be pride and joy for every fool. You've already applied as a member. Let's rather talk about your current mission." },
+		{ "time", text = "Since you met me it is happy hour for you." },
+	},
+})
+
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	if Player(creature):getSex() == PLAYERSEX_MALE then
@@ -779,134 +951,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "I wanted to become a sorcerer, too, but I was overqualified!" }, function(player)
-	return player:isSorcerer()
-end)
-keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "I wanted to become a druid, too, but I was overqualified!" }, function(player)
-	return player:isDruid()
-end)
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "I wanted to become a paladin, too, but I was overqualified!" }, function(player)
-	return player:isPaladin()
-end)
-keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "I wanted to become a knight, too, but I was overqualified!" }, function(player)
-	return player:isKnight()
-end)
-keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, { npcHandler = npcHandler, text = "The good thing about them is that they can't be at two places at the same time." })
-keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "I wonder if they love my water squirt flowers as much as all other plants." })
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, { npcHandler = npcHandler, text = "They are the king's favourites, because they know how to 'bow'." })
-keywordHandler:addKeyword({ "knight" }, StdModule.say, { npcHandler = npcHandler, text = "Did you notice that old knights have their scars just on their backs?" })
-
-keywordHandler:addKeyword({ "here" }, StdModule.say, { npcHandler = npcHandler, text = "A fitting place for a {jester}. I guess there are worse {jobs} around." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Bozo: Nah, no jests about His Royal Highness." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "I rarely leave the castle. It's really stressful to be as popular as me." })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "This castle is my home. A fitting place for a jester and all other fools. Feel welcome." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a jester, not a doctor!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Bozo. But it's more than a name, it's a lifestyle for me!" })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "That's me: Bozo, the jester!" })
-keywordHandler:addKeyword({ "guild" }, StdModule.say, { npcHandler = npcHandler, text = "Ever since the first guild was created, there is a great demand of jesters and fools to join them." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Sell? Hmm, I know a little about magic and by chance I can sell you a truly unusual {weapon}." })
-keywordHandler:addKeyword({ "joke" }, StdModule.say, { npcHandler = npcHandler, text = "I know some 'monstrous' jokes!" })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I know the newest jokes in tibia." })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you, I'm fine, the gods are with me." })
-keywordHandler:addKeyword({ "necromant", "nectar" }, StdModule.say, { npcHandler = npcHandler, text = "Pheeew! That sounds disgusting! Are you a cook at Frodo's?" })
-keywordHandler:addKeyword({ "necromant" }, StdModule.say, { npcHandler = npcHandler, text = "Don't feed the necromants." })
-keywordHandler:addKeyword({ "dog" }, StdModule.say, { npcHandler = npcHandler, text = "Are we talking about Noodles?" })
-keywordHandler:addKeyword({ "poodle" }, StdModule.say, { npcHandler = npcHandler, text = "Are we talking about Noodles?" })
-keywordHandler:addKeyword({ "noodles" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, the little one is almost as funny as me!" })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "Better don't mess with sorcerers!" })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "She's pretty but too serious for my taste." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Humourless old guy! Once, he turned me into a frog for painting his distasteful cave in pink." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "A man of steel with a stomach of wax. Never offer him a beer!" })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "He's my baby brother. If you tell him I sent you, he will grant you an extra spell or two." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "He sells spell scrolls each day at midnight, but you have to address him that very second." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "I better make no jokes about THIS matter." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "Did you know that he sells a 'power axe of doom' now? Run and buy it, he only has got three in store." })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He would make a fine jester, too." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "I know a lot of monster jokes. Just tell me a monster's name, come on." })
-keywordHandler:addKeyword({ "demon" }, StdModule.say, { npcHandler = npcHandler, text = "Why are the experienced heroes quicker than others? ... The demons love fast food!" })
-keywordHandler:addKeyword({ "ghoul" }, StdModule.say, { npcHandler = npcHandler, text = "Where do ghouls buy their robes? ... In a boooohtique!" })
-keywordHandler:addKeyword({ "dragon" }, StdModule.say, { npcHandler = npcHandler, text = "Why do dragons breathe fire? ... They ate too many sorcerers in chilli sauce!" })
-keywordHandler:addKeyword({ "orc" }, StdModule.say, { npcHandler = npcHandler, text = "Why do orcs have green skin? ... They ate at Frodo's!" })
-keywordHandler:addKeyword({ "cyclops" }, StdModule.say, { npcHandler = npcHandler, text = "How many eyes does a cyclops have? ... One for each IQ point they have!" })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "If you believe half the rumours he's spreading, you will get in a lot of trouble." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "If you are a bad jester, you get a chance to visit them now and then." })
-keywordHandler:addKeyword({ "mino" }, StdModule.say, { npcHandler = npcHandler, text = "What do all little minotaurs want to become when they are grown-ups? ... Cowboys, of course!" })
-keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler, text = "Why do trolls live underground? ... Because there are so many pks on the surface!" })
-keywordHandler:addKeyword({ "bonelord" }, StdModule.say, { npcHandler = npcHandler, text = "Why are bonelords so ugly? ... Because their mom and dad were bonelords, too!" })
-keywordHandler:addKeyword({ "rat" }, StdModule.say, { npcHandler = npcHandler, text = "Why does the rat have a wooden leg? ... Because it is a former pirate!" })
-keywordHandler:addKeyword({ "spider" }, StdModule.say, { npcHandler = npcHandler, text = "Why did the spider cross the road? ... Because it ... oh you already know this one!?" })
-keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, text = "I had a cousin named like that." })
-keywordHandler:addKeyword({ "cousin" }, StdModule.say, { npcHandler = npcHandler, text = "He died some years ago." })
-keywordHandler:addKeyword({ "durin" }, StdModule.say, { npcHandler = npcHandler, text = "Isn't he the author of the book 'Fun with Demons'?" })
-keywordHandler:addKeyword({ "stephan" }, StdModule.say, { npcHandler = npcHandler, text = "He is kind of a father figure to me. Of course he denies all kinship to me." })
-keywordHandler:addKeyword({ "steve" }, StdModule.say, { npcHandler = npcHandler, text = "He's a smart one. I heared he hid in a foreign country as the first bugs showed up." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I am not foolish enough to believe in the existence of this weapon." })
-keywordHandler:addKeyword({ "wall", "carving" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I saw some demon carvings in the dungeons as I hid there after a little joke on old Stutch." })
-keywordHandler:addKeyword({ "demon", "carving" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, they showed demons, seven actually, dancing around a sword! In something like a flaming pit." })
-keywordHandler:addKeyword({ "flaming", "pit" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, don't ask me! Usually mages and mystics know more about such stuff." })
-
-local jobKeyword = keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the royal jes ... uhm ... the royal tax-collector! Do you want to pay your taxes?" })
-jobKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Come back, when you have enough money.", reset = true }, function(player)
-	return player:getMoney() < 50
-end)
-jobKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you very much. I will have a drink or two on your health!", reset = true }, nil, function(player)
-	if player:removeMoneyBank(50) then
-	end
-end)
-jobKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Well, perhaps later.", reset = true })
-
-local magicKeyword = keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "I actually know some spells! Do you want to learn how to 'lessen your load' for 200 gold?" })
-magicKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Come back, when you have enough money.", reset = true }, function(player)
-	return player:getMoney() < 200
-end)
-magicKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Here you are, I already lessened your load.", reset = true }, nil, function(player)
-	if player:removeMoneyBank(200) then
-	end
-end)
-magicKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "You don't know what offer you are missing!", reset = true })
-keywordHandler:addAliasKeyword({ "spell" })
-
-local weaponKeyword = keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a 'mace of the fury' for 250 gold?" })
-weaponKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Come back, when you have enough money.", reset = true }, function(player)
-	return player:getMoney() < 250
-end)
-weaponKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "And here it is, it suits you well!", reset = true }, nil, function(player)
-	if player:removeMoneyBank(250) then
-		player:addItem(3473, 1)
-	end
-end)
-weaponKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "You dont know what offer you have passed!", reset = true })
-
-keywordHandler:addKeyword({ "kiss" }, StdModule.say, { npcHandler = npcHandler, text = "Uh, go away!", ungreet = true }, function(player)
-	return player:getSex() == PLAYERSEX_MALE
-end)
-
-local kissKeyword = keywordHandler:addKeyword({ "kiss" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to kiss me?" })
-kissKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Uh, oh! ... I am seeing stars!", reset = true }, nil, function(player)
-	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-end)
-kissKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Pah, I didn't want to kiss you anyway!", reset = true })
-
-keywordHandler:addKeyword({ "lady" }, StdModule.say, { npcHandler = npcHandler, text = "Well, women don't behave necessarily in a ladylike way just because they dress like one!" }, function(player)
-	return player:getSex() == PLAYERSEX_MALE
-end)
-
-local ladyKeyword = keywordHandler:addKeyword({ "lady" }, StdModule.say, { npcHandler = npcHandler, text = "Has any man said to you that you're not only beautiful but also intelligent?" })
-ladyKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "This is a world of fantasy and full of surprises!", reset = true })
-ladyKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Well, think about it!", reset = true })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Remember: A joke a day keeps the ghouls away!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Hey! Fools have feelings too.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "necromancer" }, StdModule.say, { npcHandler = npcHandler, text = "Don't feed the necromancers." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Mwehehehe I like that guys humour. Although his gags and puns are most likely not intended. I wonder how he's doing, haven't seen him for a while." })
-keywordHandler:addKeyword({ "ghost" }, StdModule.say, { npcHandler = npcHandler, text = "Why do ghosts flee if wounded? ... They are so spineless!" })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Most men in town are mad about her but she is some kind of an iron maiden, you know?" })
-keywordHandler:addKeyword({ "fool" }, StdModule.say, { npcHandler = npcHandler, text = "Wow, your stupidity would be pride and joy for every fool. You've already applied as a member. Let's rather talk about your current mission." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Since you met me it is happy hour for you." })
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

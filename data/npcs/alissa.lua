@@ -1,50 +1,22 @@
-local internalNpcName = "Alissa"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 114,
-	lookBody = 3,
-	lookLegs = 72,
-	lookFeet = 16,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 3 },
-	{ itemName = "blueberry", clientId = 3588, buy = 1 },
-	{ itemName = "carrot", clientId = 3595, buy = 3 },
-	{ itemName = "cherry", clientId = 3590, buy = 1 },
-	{ itemName = "cucumber", clientId = 8014, buy = 5 },
-	{ itemName = "grapes", clientId = 3592, buy = 3 },
-	{ itemName = "mango", clientId = 5096, buy = 8 },
-	{ itemName = "melon", clientId = 3593, buy = 8 },
-	{ itemName = "orange", clientId = 3586, buy = 6 },
-	{ itemName = "pear", clientId = 3584, buy = 5 },
-	{ itemName = "plum", clientId = 8011, buy = 3 },
-	{ itemName = "potato", clientId = 8010, buy = 5 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "raspberry", clientId = 8012, buy = 1 },
-	{ itemName = "red apple", clientId = 3585, buy = 3 },
-	{ itemName = "strawberry", clientId = 3591, buy = 1 },
-	{ itemName = "tomato", clientId = 3596, buy = 4 },
-}
-
-npcType:register(npcConfig)
+npc("Alissa", {
+	outfit = { look = 140, head = 114, body = 3, legs = 72, feet = 16 },
+	shop = {
+		{ "banana", buy = 3 },
+		{ "blueberry", buy = 1 },
+		{ "carrot", buy = 3 },
+		{ "cherry", buy = 1 },
+		{ "cucumber", buy = 5 },
+		{ "grapes", buy = 3 },
+		{ "mango", buy = 8 },
+		{ "melon", buy = 8 },
+		{ "orange", buy = 6 },
+		{ "pear", buy = 5 },
+		{ "plum", buy = 3 },
+		{ "potato", buy = 5 },
+		{ "pumpkin", buy = 10 },
+		{ "raspberry", buy = 1 },
+		{ "red apple", buy = 3 },
+		{ "strawberry", buy = 1 },
+		{ "tomato", buy = 4 },
+	},
+})

@@ -1,39 +1,16 @@
-local internalNpcName = "Moe"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 118,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "The menu of the day sounds delicious!" },
-	{ text = "The last visit to the theatre was quite rewarding." },
-	{ text = "Such a beautiful and wealthy city - with so many opportunities ..." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Moe", {
+	job = "trader",
+	outfit = { look = 118 },
+	says = {
+		"The menu of the day sounds delicious!",
+		"The last visit to the theatre was quite rewarding.",
+		"Such a beautiful and wealthy city - with so many opportunities ...",
+	},
+	messages = {
+		greet = "Greetings, traveller. It seems, you're a {guest} here, just like me.",
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -89,12 +66,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller. It seems, you're a {guest} here, just like me.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

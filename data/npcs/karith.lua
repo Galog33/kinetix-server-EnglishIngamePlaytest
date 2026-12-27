@@ -1,37 +1,24 @@
-local internalNpcName = "Karith"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 79,
-	lookBody = 3,
-	lookLegs = 93,
-	lookFeet = 12,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "This weather is killing me. If I only had enough money to retire." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Karith", {
+	job = "banker",
+	outfit = { look = 159, head = 79, body = 3, legs = 93, feet = 12 },
+	says = { "This weather is killing me. If I only had enough money to retire." },
+	messages = {
+		farewell = "Good bye.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		-- Kick
+		{ "kick", kicks = { Position(32811, 31267, 6), Position(32811, 31270, 6), Position(32811, 31273, 6) } },
+		{ "job", text = "I am the captain of this ship." },
+		{ "captain", text = "I am the captain of this ship." },
+		{ "name", text = "I'm Karith. I don't belong to a caste any longer, and only serve the Yalahari." },
+		{ "yalahar", text = "The city was a marvel to behold. It is certain that it have been the many foreigners that ruined it." },
+		-- Greeting message
+		{ "ashari", text = "Hello! Tell me what's on your mind. Time is money.", greets = true },
+		--Farewell message
+		{ "asgha thrazi", text = "Goodbye, |PLAYERNAME|.", parts = true },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -312,25 +299,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(32811, 31267, 6), Position(32811, 31270, 6), Position(32811, 31273, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Karith. I don't belong to a caste any longer, and only serve the Yalahari." })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "The city was a marvel to behold. It is certain that it have been the many foreigners that ruined it." })
-
--- Greeting message
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Hello! Tell me what's on your mind. Time is money." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Goodbye, |PLAYERNAME|." })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

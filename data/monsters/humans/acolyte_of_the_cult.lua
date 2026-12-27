@@ -1,137 +1,51 @@
-local mType = Game.createMonsterType("Acolyte of the Cult")
-local monster = {}
+monster("Acolyte of the Cult", {
+	health = 390, experience = 300, speed = 100,
+	outfit = { look = 194, head = 95, body = 100, legs = 100, feet = 19 },
+	corpse = 18038,
+	pushes_creatures = false,
 
-monster.description = "an acolyte of the cult"
-monster.experience = 300
-monster.outfit = {
-	lookType = 194,
-	lookHead = 95,
-	lookBody = 100,
-	lookLegs = 100,
-	lookFeet = 19,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 253
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Goroma, Deeper Cult Cave, Formorgar Mines, Magician Quarter, Forbidden Temple.",
-}
-
-monster.health = 390
-monster.maxHealth = 390
-monster.race = "blood"
-monster.corpse = 18038
-monster.speed = 100
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "Skeleton", chance = 10, interval = 2000, count = 1 },
+	bestiary = {
+		number = 253, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Goroma, Deeper Cult Cave, Formorgar Mines, Magician Quarter, Forbidden Temple.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Praise the voodoo!", yell = false },
-	{ text = "Power to the cult!", yell = false },
-	{ text = "Feel the power of the cult!", yell = false },
-}
+	distance = 4,
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ id = 2828, chance = 730 }, -- book
-	{ name = "gold coin", chance = 66940, maxCount = 40 },
-	{ name = "small emerald", chance = 550 },
-	{ id = 3052, chance = 560 }, -- life ring
-	{ name = "terra rod", chance = 250 },
-	{ name = "dragon necklace", chance = 1050 },
-	{ name = "morning star", chance = 4990 },
-	{ name = "pirate voodoo doll", chance = 1060 },
-	{ id = 6088, chance = 480 }, -- music sheet
-	{ name = "cultish robe", chance = 8070 },
-	{ name = "cultish symbol", chance = 40 },
-	{ name = "rope belt", chance = 10420 },
-	{ name = "broken key ring", chance = 60 },
-}
+	says = { "Praise the voodoo!", "Power to the cult!", "Feel the power of the cult!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -100, condition = { type = CONDITION_POISON, totalDamage = 2, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -60, maxDamage = -120, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, effect = CONST_ME_MAGIC_RED, target = true },
-	{ name = "drunk", interval = 2000, chance = 5, range = 7, radius = 1, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYDAMAGE, target = true, duration = 3000 },
-}
+	loot = {
+		{ 2828, chance = 0.73 }, -- book
+		{ "gold coin", chance = 66.94, count = 40 },
+		{ "small emerald", chance = 0.55 },
+		{ 3052, chance = 0.56 }, -- life ring
+		{ "terra rod", chance = 0.25 },
+		{ "dragon necklace", chance = 1.05 },
+		{ "morning star", chance = 4.99 },
+		{ "pirate voodoo doll", chance = 1.06 },
+		{ 6088, chance = 0.48 }, -- music sheet
+		{ "cultish robe", chance = 8.07 },
+		{ "cultish symbol", chance = 0.04 },
+		{ "rope belt", chance = 10.42 },
+		{ "broken key ring", chance = 0.06 },
+	},
 
-monster.defenses = {
-	defense = 15,
-	armor = 30,
-	mitigation = 1.13,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 40, maxDamage = 60, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { physical = -10, energy = -10, earth = 20, ice = 20, holy = 20, death = -5 },
+	immune = { "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 100 }, over_time = { condition = "poison", total = 2, every = 4 } },
+		{ element = "life drain", damage = { 60, 120 }, chance = 20, range = 7, radius = 1, effect = "red magic", missile = "poison", aim = "target" },
+		{ drunk = 3, chance = 5, range = 7, radius = 1, effect = "holy", missile = "holy", aim = "target" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 30, defense = 15, mitigation = 1.13,
+	defenses = {
+		{ heals = { 40, 60 }, chance = 15, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "Skeleton", chance = 10 },
+	},
+})

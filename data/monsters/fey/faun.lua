@@ -1,137 +1,53 @@
-local mType = Game.createMonsterType("Faun")
-local monster = {}
+monster("Faun", {
+	health = 900, experience = 800, speed = 105,
+	outfit = { look = 980, head = 61, body = 96, legs = 95, feet = 62 },
+	corpse = 25815,
+	pushes_creatures = false,
 
-monster.description = "a faun"
-monster.experience = 800
-monster.outfit = {
-	lookType = 980,
-	lookHead = 61,
-	lookBody = 96,
-	lookLegs = 95,
-	lookFeet = 62,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1434, class = "fey", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Feyrist (daytime).",
+	},
 
-monster.raceId = 1434
-monster.Bestiary = {
-	class = "Fey",
-	race = BESTY_RACE_FEY,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Feyrist (daytime).",
-}
+	flees_below = 20,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 900
-monster.maxHealth = 900
-monster.race = "blood"
-monster.corpse = 25815
-monster.speed = 105
-monster.manaCost = 0
+	says = { "In vino veritas! Hahaha!", "Wine, women and song!", "Are you posing a threat to this realm? I suppose so." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 30, count = 136 },
+		{ "goat grass", chance = 5.155 },
+		{ "leaf star", chance = 10, count = 7 },
+		{ "grapes", chance = 30.1, count = 2 },
+		{ "small enchanted sapphire", chance = 0.492, count = 2 },
+		{ "leaf legs", chance = 0.492 },
+		{ "dandelion seeds", chance = 5.8 },
+		{ "shimmering beetles", chance = 0.492 },
+		{ "panpipes", chance = 0.172 },
+		{ "cookie", chance = 55, count = 5 },
+		{ "great health potion", chance = 6.4, count = 2 },
+		{ "wooden spellbook", chance = 0.092 },
+		{ "strong health potion", chance = 6.8, count = 2 },
+		{ "fresh fruit", chance = 3.4, count = 3 },
+		{ "rainbow quartz", chance = 1.086, count = 4 },
+		{ "small stone", chance = 0.492, count = 3 },
+		{ "wood cape", chance = 0.492 },
+		{ 5792, chance = 0.08 }, -- die
+		{ "mandrake", chance = 0.05 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 10, energy = -10, earth = 70, fire = -15, holy = 30, death = 20 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 370 } },
+		{ element = "earth", damage = { 60, 115 }, chance = 15, range = 7, effect = "poison area", missile = "poison" },
+		{ drunk = 25, chance = 11, length = 4, spread = 2, effect = "purple sound" },
+		{ element = "physical", damage = { 0, 100 }, chance = 30, range = 7, missile = "leafstar" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "In vino veritas! Hahaha!", yell = false },
-	{ text = "Wine, women and song!", yell = false },
-	{ text = "Are you posing a threat to this realm? I suppose so.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 30000, maxCount = 136 },
-	{ name = "goat grass", chance = 5155 },
-	{ name = "leaf star", chance = 10000, maxCount = 7 },
-	{ name = "grapes", chance = 30100, maxCount = 2 },
-	{ name = "small enchanted sapphire", chance = 492, maxCount = 2 },
-	{ name = "leaf legs", chance = 492 },
-	{ name = "dandelion seeds", chance = 5800 },
-	{ name = "shimmering beetles", chance = 492 },
-	{ name = "panpipes", chance = 172 },
-	{ name = "cookie", chance = 55000, maxCount = 5 },
-	{ name = "great health potion", chance = 6400, maxCount = 2 },
-	{ name = "wooden spellbook", chance = 92 },
-	{ name = "strong health potion", chance = 6800, maxCount = 2 },
-	{ name = "fresh fruit", chance = 3400, maxCount = 3 },
-	{ name = "rainbow quartz", chance = 1086, maxCount = 4 },
-	{ name = "small stone", chance = 492, maxCount = 3 },
-	{ name = "wood cape", chance = 492 },
-	{ id = 5792, chance = 80 }, -- die
-	{ name = "mandrake", chance = 50 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -370 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -60, maxDamage = -115, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "drunk", interval = 2000, chance = 11, length = 4, spread = 2, effect = CONST_ME_SOUND_PURPLE, target = false, duration = 25000 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -100, range = 7, shootEffect = CONST_ANI_LEAFSTAR, target = false },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 45,
-	mitigation = 1.10,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 75, maxDamage = 90, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 70 },
-	{ type = COMBAT_FIREDAMAGE, percent = -15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 45, defense = 45, mitigation = 1.1,
+	defenses = {
+		{ heals = { 75, 90 }, chance = 15, effect = "blue magic" },
+	},
+})

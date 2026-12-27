@@ -1,145 +1,69 @@
-local mType = Game.createMonsterType("Phantasm")
-local monster = {}
+monster("Phantasm", {
+	description = "a Phantasm",
+	health = 3950, experience = 4400, speed = 170,
+	outfit = { look = 241 },
+	race = "undead",
+	corpse = 6343,
+	light = { level = 3, color = 203 },
 
-monster.description = "a Phantasm"
-monster.experience = 4400
-monster.outfit = {
-	lookType = 241,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 292
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Pits of Inferno, The Inquisition Quest, Deeper Banuta.",
-}
-
-monster.health = 3950
-monster.maxHealth = 3950
-monster.race = "undead"
-monster.corpse = 6343
-monster.speed = 170
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 350,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 3,
-	color = 203,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Phantasm Summon", chance = 35, interval = 2000, count = 4 },
+	bestiary = {
+		number = 292, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Pits of Inferno, The Inquisition Quest, Deeper Banuta.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Oh my, you forgot to put your pants on!", yell = false },
-	{ text = "Weeheeheeheehee!", yell = false },
-	{ text = "Its nothing but a dream.", yell = false },
-	{ text = "Dream a little dream with me!", yell = false },
-	{ text = "Give in.", yell = false },
-}
+	prefers = { nearest = 100 },
+	flees_below = 350,
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ name = "small ruby", chance = 12160, maxCount = 3 },
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ name = "gold coin", chance = 28000, maxCount = 33 },
-	{ name = "small emerald", chance = 10190, maxCount = 3 },
-	{ name = "small amethyst", chance = 14570, maxCount = 3 },
-	{ name = "platinum coin", chance = 87730, maxCount = 4 },
-	{ id = 3049, chance = 550 }, -- stealth ring
-	{ name = "blank rune", chance = 22500, maxCount = 2 },
-	{ name = "crown armor", chance = 660 },
-	{ name = "shadow herb", chance = 26930, maxCount = 2 },
-	{ id = 6299, chance = 330 }, -- death ring
-	{ name = "demonic essence", chance = 16320 },
-	{ name = "abyss hammer", chance = 110 },
-	{ name = "shadow sceptre", chance = 550 },
-	{ name = "great mana potion", chance = 32750, maxCount = 2 },
-	{ name = "ultimate health potion", chance = 14680 },
-	{ name = "small topaz", chance = 12810, maxCount = 3 },
-}
+	says = {
+		"Oh my, you forgot to put your pants on!",
+		"Weeheeheeheehee!",
+		"Its nothing but a dream.",
+		"Dream a little dream with me!",
+		"Give in.",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -475 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -250, maxDamage = -610, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_MANADRAIN, minDamage = -5, maxDamage = -80, radius = 3, effect = CONST_ME_YELLOW_RINGS, target = false },
-	{ name = "phantasm drown", interval = 2000, chance = 15, target = false },
-	{ name = "drunk", interval = 2000, chance = 15, radius = 5, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-}
+	loot = {
+		{ "small ruby", chance = 12.16, count = 3 },
+		{ "gold coin", chance = 30, count = 100 },
+		{ "gold coin", chance = 30, count = 100 },
+		{ "gold coin", chance = 28, count = 33 },
+		{ "small emerald", chance = 10.19, count = 3 },
+		{ "small amethyst", chance = 14.57, count = 3 },
+		{ "platinum coin", chance = 87.73, count = 4 },
+		{ 3049, chance = 0.55 }, -- stealth ring
+		{ "blank rune", chance = 22.5, count = 2 },
+		{ "crown armor", chance = 0.66 },
+		{ "shadow herb", chance = 26.93, count = 2 },
+		{ 6299, chance = 0.33 }, -- death ring
+		{ "demonic essence", chance = 16.32 },
+		{ "abyss hammer", chance = 0.11 },
+		{ "shadow sceptre", chance = 0.55 },
+		{ "great mana potion", chance = 32.75, count = 2 },
+		{ "ultimate health potion", chance = 14.68 },
+		{ "small topaz", chance = 12.81, count = 3 },
+	},
 
-monster.defenses = {
-	defense = 0,
-	armor = 80,
-	mitigation = 1.10,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 228, maxDamage = 449, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = 500, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-	{ name = "invisible", interval = 2000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-}
+	resists = { physical = 100, energy = -10, earth = 20, fire = -10, ["life drain"] = 100, ice = 20, holy = -10, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 475 } },
+		{ element = "death", damage = { 250, 610 }, chance = 10, range = 7, effect = "small clouds", missile = "sudden death" },
+		{ element = "mana drain", damage = { 5, 80 }, chance = 20, radius = 3, effect = "yellow rings" },
+		{ "phantasm drown", chance = 15 },
+		{ drunk = 6, chance = 15, radius = 5, effect = "red magic" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 80, mitigation = 1.1,
+	defenses = {
+		{ heals = { 228, 449 }, chance = 30, effect = "blue magic" },
+		{ hastens = { by = 0.5, lasts = 6 }, chance = 10, effect = "red magic" },
+		{ invisible = 10, chance = 25, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Phantasm Summon", chance = 35 },
+	},
+})

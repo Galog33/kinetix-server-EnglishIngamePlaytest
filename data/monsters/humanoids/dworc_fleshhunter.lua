@@ -1,121 +1,39 @@
-local mType = Game.createMonsterType("Dworc Fleshhunter")
-local monster = {}
+monster("Dworc Fleshhunter", {
+	health = 85, experience = 40, speed = 74,
+	outfit = { look = 215 },
+	corpse = 6058,
+	illusionable = true, pushable = true, pushes_creatures = false,
 
-monster.description = "a dworc fleshhunter"
-monster.experience = 40
-monster.outfit = {
-	lookType = 215,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 215, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "South of Port Hope (Trapwood) on ground level and underground.",
+	},
 
-monster.raceId = 215
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "South of Port Hope (Trapwood) on ground level and underground.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 8,
+	avoids = { "fire", "energy" },
 
-monster.health = 85
-monster.maxHealth = 85
-monster.race = "blood"
-monster.corpse = 6058
-monster.speed = 74
-monster.manaCost = 0
+	says = { "Grow truk grrrrr.", "Brak brrretz!", "Prek tars, dekklep zurk." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ 2920, chance = 4.75 }, -- torch
+		{ "gold coin", chance = 69, count = 13 },
+		{ 3114, chance = 3.3, count = 3 }, -- skull
+		{ "poison dagger", chance = 2.25 },
+		{ "bone shield", chance = 1 },
+		{ "cleaver", chance = 9.75 },
+		{ "ripper lance", chance = 0.09 },
+		{ "hunting spear", chance = 2 },
+		{ "tribal mask", chance = 0.5 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { earth = 100, fire = -8, ice = -10, death = -13 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 8,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 25 }, over_time = { condition = "poison", total = 20, every = 4 } },
+		{ element = "physical", damage = { 0, 15 }, chance = 10, range = 7, missile = "throwing knife" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grow truk grrrrr.", yell = false },
-	{ text = "Brak brrretz!", yell = false },
-	{ text = "Prek tars, dekklep zurk.", yell = false },
-}
-
-monster.loot = {
-	{ id = 2920, chance = 4750 }, -- torch
-	{ name = "gold coin", chance = 69000, maxCount = 13 },
-	{ id = 3114, chance = 3300, maxCount = 3 }, -- skull
-	{ name = "poison dagger", chance = 2250 },
-	{ name = "bone shield", chance = 1000 },
-	{ name = "cleaver", chance = 9750 },
-	{ name = "ripper lance", chance = 90 },
-	{ name = "hunting spear", chance = 2000 },
-	{ name = "tribal mask", chance = 500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -25, condition = { type = CONDITION_POISON, totalDamage = 20, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -15, range = 7, shootEffect = CONST_ANI_THROWINGKNIFE, target = false },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 3,
-	mitigation = 0.20,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -8 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -13 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 3, defense = 10, mitigation = 0.2,
+})

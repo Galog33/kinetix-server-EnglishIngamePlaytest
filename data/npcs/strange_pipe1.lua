@@ -1,44 +1,22 @@
-local internalNpcName = "Strange Pipe"
-local npcType = Game.createNpcType("Strange Pipe (1)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 668,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
-keywordHandler:addKeyword({ "importance" }, StdModule.say, { npcHandler = npcHandler, text = "I can't reveal much to you right now as time is of the essence. I can tell you though that the glooth plant and the whole town are in danger and we have to act to stop a {madman} and his schemes." })
-keywordHandler:addKeyword({ "laboratory" }, StdModule.say, { npcHandler = npcHandler, text = "I defeated him there in the past. It has been abandoned for many {years}, but I suspected him to return from the dead eventually, as he has done so often before." })
-keywordHandler:addKeyword({ "plan" }, StdModule.say, { npcHandler = npcHandler, text = "The creature is powerful but not very clever. It seems it can be easily {enraged} and then it would likely let slip all caution and would relentlessly attack without regard for its safety." })
-keywordHandler:addKeyword({ "years" }, StdModule.say, { npcHandler = npcHandler, text = "I used the time to prepare. You'll find my talking tubes all the {way} to his lair, and I can provide you with vital information about the things ahead." })
-
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	local player = Player(creature)
 	player:setStorageValue(Storage.HeroRathleton.AccessTeleport1, 1)
 	return true
 end
+
+local npcHandler = npc("Strange Pipe (1)", {
+	name = "Strange Pipe",
+	outfit = { look = 668 },
+	still = true,
+	answers = {
+		-- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
+		{ "importance", text = "I can't reveal much to you right now as time is of the essence. I can tell you though that the glooth plant and the whole town are in danger and we have to act to stop a {madman} and his schemes." },
+		{ "laboratory", text = "I defeated him there in the past. It has been abandoned for many {years}, but I suspected him to return from the dead eventually, as he has done so often before." },
+		{ "plan", text = "The creature is powerful but not very clever. It seems it can be easily {enraged} and then it would likely let slip all caution and would relentlessly attack without regard for its safety." },
+		{ "years", text = "I used the time to prepare. You'll find my talking tubes all the {way} to his lair, and I can provide you with vital information about the things ahead." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -84,7 +62,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

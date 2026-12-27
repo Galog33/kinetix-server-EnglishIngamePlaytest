@@ -1,32 +1,3 @@
-local internalNpcName = "Charos"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 60,
-	lookBody = 94,
-	lookLegs = 114,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local config = {
 	towns = {
 		["venore"] = TOWNS_LIST.VENORE,
@@ -41,6 +12,66 @@ local config = {
 		["edron"] = TOWNS_LIST.EDRON,
 	},
 }
+
+-- Discoverer outfit (Measuring Tibia Quest): dialogue of the official transcript (TibiaWiki)
+local TOPIC_OUTFIT, TOPIC_EXPLANATION, TOPIC_AREAS = 10, 11, 12
+local DISCOVERER_FEMALE, DISCOVERER_MALE = 1095, 1094
+-- answer to "How many areas": fully discovered areas needed and addon given (0 = the outfit)
+local rewards = {
+	["ten"] = { areas = 10, addon = 0, text = "Very good! You gained the Discoverer outfit." },
+	["fifteen"] = { areas = 15, addon = 1, text = "Very good! You gained the first addon to the Discoverer outfit." },
+	["twenty"] = { areas = 20, addon = 2, text = "Very good! You gained the second addon to the Discoverer outfit.", achievement = "Measuring the World" },
+}
+
+rewards["10"], rewards["15"], rewards["20"] = rewards["ten"], rewards["fifteen"], rewards["twenty"]
+-- the outfits as saved for the character: hasOutfit is also true for who can wear everything
+local function ownsReward(player, addon)
+	return player:kv():scoped("discoverer-outfit"):get(tostring(addon)) == true
+end
+
+local function giveReward(player, reward)
+	for _, lookType in ipairs({ DISCOVERER_FEMALE, DISCOVERER_MALE }) do
+		player:addOutfit(lookType)
+		if reward.addon > 0 then
+			player:addOutfitAddon(lookType, reward.addon)
+		end
+	end
+	local owned = player:kv():scoped("discoverer-outfit")
+	owned:set("0", true)
+	owned:set(tostring(reward.addon), true)
+	player:addAchievement("Widely Travelled")
+	if reward.achievement then
+		player:addAchievement(reward.achievement)
+	end
+end
+
+local npcHandler = npc("Charos", {
+	outfit = { look = 133, head = 60, body = 94, legs = 114, feet = 115 },
+	still = true,
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "anything else", text = "Sorry, I don't know about this place." },
+		{ "first dragon", text = "I heard he now lives at the dragon cemetery." },
+		{
+			"discovering",
+			text = {
+				"We are currently working on a huge and very ambitious project: We try to chart the world of Tibia! I know what you might think: Are there so many undiscovered places on this world? And the answer is: Yes! ...",
+				"There are many secret, hidden or hardly accessible places and sites. We want to create a detailed and accurate map of our world - and we are searching for assistance concerning this project. ...",
+				"So, if you want to discover Tibia's secrets, go out and discover our world, step by step and area by area. If you contribute to this project to a certain extent, you can gain the right to wear our Discoverer outfit.",
+			},
+		},
+		{ "service", text = "I can attune you to a city of your choice. If you step to the teleporter here you will not appear in the city you came from as usual, but the city of your choice. Is it what you wish?" },
+		{ "area", text = "As an area we regard larger regions surrounding - for example - the big cities of Tibia. The Kazordoon mountains would be such an area as well as the Venorean swamps or the island of Oramond." },
+		{
+			"map",
+			text = {
+				"We are currently working on a huge and very ambitious project: We try to chart the world of Tibia! I know what you might think: Are there so many undiscovered places on this world? And the answer is: Yes! ...",
+				"There are many secret, hidden or hardly accessible places and sites. We want to create a detailed and accurate map of our world - and we are searching for assistance concerning this project. ...",
+				"So, if you want to discover Tibia's secrets, go out and discover our world, step by step and area by area. If you contribute to this project to a certain extent, you can gain the right to wear our Discoverer outfit.",
+			},
+		},
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -62,39 +93,6 @@ local function greetCallback(npc, creature)
 		)
 	end
 	return true
-end
-
--- Discoverer outfit (Measuring Tibia Quest): dialogue of the official transcript (TibiaWiki)
-local TOPIC_OUTFIT, TOPIC_EXPLANATION, TOPIC_AREAS = 10, 11, 12
-local DISCOVERER_FEMALE, DISCOVERER_MALE = 1095, 1094
-
--- answer to "How many areas": fully discovered areas needed and addon given (0 = the outfit)
-local rewards = {
-	["ten"] = { areas = 10, addon = 0, text = "Very good! You gained the Discoverer outfit." },
-	["fifteen"] = { areas = 15, addon = 1, text = "Very good! You gained the first addon to the Discoverer outfit." },
-	["twenty"] = { areas = 20, addon = 2, text = "Very good! You gained the second addon to the Discoverer outfit.", achievement = "Measuring the World" },
-}
-rewards["10"], rewards["15"], rewards["20"] = rewards["ten"], rewards["fifteen"], rewards["twenty"]
-
--- the outfits as saved for the character: hasOutfit is also true for who can wear everything
-local function ownsReward(player, addon)
-	return player:kv():scoped("discoverer-outfit"):get(tostring(addon)) == true
-end
-
-local function giveReward(player, reward)
-	for _, lookType in ipairs({ DISCOVERER_FEMALE, DISCOVERER_MALE }) do
-		player:addOutfit(lookType)
-		if reward.addon > 0 then
-			player:addOutfitAddon(lookType, reward.addon)
-		end
-	end
-	local owned = player:kv():scoped("discoverer-outfit")
-	owned:set("0", true)
-	owned:set(tostring(reward.addon), true)
-	player:addAchievement("Widely Travelled")
-	if reward.achievement then
-		player:addAchievement(reward.achievement)
-	end
 end
 
 local function outfitTalk(npc, player, message)
@@ -177,30 +175,9 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "anything else" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't know about this place." })
-keywordHandler:addKeyword({ "first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he now lives at the dragon cemetery." })
-keywordHandler:addKeyword({ "discovering" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"We are currently working on a huge and very ambitious project: We try to chart the world of Tibia! I know what you might think: Are there so many undiscovered places on this world? And the answer is: Yes! ...",
-		"There are many secret, hidden or hardly accessible places and sites. We want to create a detailed and accurate map of our world - and we are searching for assistance concerning this project. ...",
-		"So, if you want to discover Tibia's secrets, go out and discover our world, step by step and area by area. If you contribute to this project to a certain extent, you can gain the right to wear our Discoverer outfit.",
-	},
-})
-keywordHandler:addKeyword({ "service" }, StdModule.say, { npcHandler = npcHandler, text = "I can attune you to a city of your choice. If you step to the teleporter here you will not appear in the city you came from as usual, but the city of your choice. Is it what you wish?" })
-keywordHandler:addKeyword({ "area" }, StdModule.say, { npcHandler = npcHandler, text = "As an area we regard larger regions surrounding - for example - the big cities of Tibia. The Kazordoon mountains would be such an area as well as the Venorean swamps or the island of Oramond." })
-keywordHandler:addKeyword({ "map" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"We are currently working on a huge and very ambitious project: We try to chart the world of Tibia! I know what you might think: Are there so many undiscovered places on this world? And the answer is: Yes! ...",
-		"There are many secret, hidden or hardly accessible places and sites. We want to create a detailed and accurate map of our world - and we are searching for assistance concerning this project. ...",
-		"So, if you want to discover Tibia's secrets, go out and discover our world, step by step and area by area. If you contribute to this project to a certain extent, you can gain the right to wear our Discoverer outfit.",
-	},
-})
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,93 +1,23 @@
 -- Moonstone Miner, luta de Mimar Haffar (Make Believe Quest, 15.30). Deixa os cristais que carregam os canhoes.
 -- Aparencia conferida com imagem da luta (caixa de cristais e picareta = addon 1).
 -- ASSUMED(15.30): vida, dano, experiencia, corpo e um cristal em cada corpo.
-local mType = Game.createMonsterType("Moonstone Miner")
-local monster = {}
+monster("Moonstone Miner", {
+	health = 6500, experience = 4000, speed = 120,
+	outfit = { look = 1952, addons = 1 },
+	corpse = 4240,
+	pushes_creatures = false,
 
-monster.description = "a moonstone miner"
-monster.experience = 4000
-monster.outfit = {
-	lookType = 1952,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
 
-monster.health = 6500
-monster.maxHealth = 6500
-monster.race = "blood"
-monster.corpse = 4240
-monster.speed = 120
-monster.manaCost = 0
+	loot = {
+		{ 54267 }, -- moonsilver crystals
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 100, 450 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.loot = {
-	{ id = 54267, chance = 100000 }, -- moonsilver crystals
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -100, maxDamage = -450 },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 60,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, defense = 60,
+})

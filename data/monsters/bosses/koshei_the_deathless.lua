@@ -1,119 +1,45 @@
-local mType = Game.createMonsterType("Koshei the Deathless")
-local monster = {}
+monster("Koshei the Deathless", {
+	description = "Koshei the Deathless",
+	health = 3000, experience = 0, speed = 195,
+	outfit = { look = 99 },
+	race = "undead",
+	corpse = 7538,
+	reward_boss = true,
 
-monster.description = "Koshei the Deathless"
-monster.experience = 0
-monster.outfit = {
-	lookType = 99,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	avoids = { "energy", "poison" },
 
-monster.health = 3000
-monster.maxHealth = 3000
-monster.race = "undead"
-monster.corpse = 7538
-monster.speed = 195
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "bonebeast", chance = 21, interval = 1000, count = 1 },
+	says = {
+		"Your pain will be beyond imagination!",
+		"You can't defeat me! I will resurrect and take your soul!",
+		"Death is my ally!",
+		"Welcome to my domain visitor!",
+		"You will be my toy on the other side!",
+		"What a disgusting smell of life!",
+		"You will endure agony beyond thy death!",
+		"Ahhh, your life energy tastes so delicious!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Your pain will be beyond imagination!", yell = false },
-	{ text = "You can't defeat me! I will resurrect and take your soul!", yell = false },
-	{ text = "Death is my ally!", yell = false },
-	{ text = "Welcome to my domain visitor!", yell = false },
-	{ text = "You will be my toy on the other side!", yell = false },
-	{ text = "What a disgusting smell of life!", yell = false },
-	{ text = "You will endure agony beyond thy death!", yell = false },
-	{ text = "Ahhh, your life energy tastes so delicious!", yell = false },
-}
+	resists = { physical = 20, energy = 90, earth = 100, fire = -10, ["life drain"] = 100, ice = 20, holy = -15, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {}
+	attacks = {
+		{ "melee", damage = { 0, 170 }, over_time = { condition = "poison", total = 300, every = 4 } },
+		{ element = "life drain", damage = { 60, 250 }, every = 3, chance = 9, range = 1, effect = "blue magic" },
+		{ element = "life drain", damage = { 70, 135 }, every = 1, chance = 11, radius = 3, effect = "red magic" },
+		{ element = "death", damage = { 50, 140 }, chance = 9, length = 8, effect = "death area" },
+		-- curse
+		{ over_time = { condition = "curse", total = 54, every = 3 }, every = 3, chance = 15, range = 1 },
+		{ slows = { by = 0.9, lasts = 30 }, chance = 15, range = 7, effect = "red magic" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -170, condition = { type = CONDITION_POISON, totalDamage = 300, interval = 4000 } },
-	{ name = "combat", interval = 3000, chance = 9, type = COMBAT_LIFEDRAIN, minDamage = -60, maxDamage = -250, range = 1, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "combat", interval = 1000, chance = 11, type = COMBAT_LIFEDRAIN, minDamage = -70, maxDamage = -135, radius = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_DEATHDAMAGE, minDamage = -50, maxDamage = -140, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	-- curse
-	{ name = "condition", type = CONDITION_CURSED, interval = 3000, chance = 15, minDamage = -54, maxDamage = -54, range = 1, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -900, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 30000 },
-}
+	armor = 20, defense = 20,
+	defenses = {
+		{ heals = { 150, 300 }, every = 1, chance = 30, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 20,
-	armor = 20,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 30, type = COMBAT_HEALING, minDamage = 150, maxDamage = 300, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "bonebeast", every = 1, chance = 21 },
+	},
+})

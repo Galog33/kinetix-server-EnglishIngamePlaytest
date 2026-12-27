@@ -1,34 +1,4 @@
-local internalNpcName = "Miraia"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 150,
-	lookHead = 114,
-	lookBody = 0,
-	lookLegs = 7,
-	lookFeet = 132,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local topic = {}
-
 local config = {
 	["ape fur"] = {
 		itemId = 5883,
@@ -71,6 +41,35 @@ local config = {
 		},
 	},
 }
+
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	topic[playerId] = nil
+end
+
+local npcHandler = npc("Miraia", {
+	job = "banker",
+	outfit = { look = 150, head = 114, legs = 7, feet = 132, addons = 3 },
+	shop = {
+		{ "bread", buy = 4 },
+		{ "cheese", buy = 6 },
+		{ "ham", buy = 8 },
+		{ "ice cube", sell = 250 },
+		{ "meat", buy = 5 },
+		{ "mug of lemonade", id = 2880, buy = 3, count = 12 },
+		{ "mug of milk", id = 2880, buy = 5, count = 9 },
+		{ "mug of water", id = 2880, buy = 2, count = 1 },
+		{ "scarab cheese", buy = 100 },
+	},
+	messages = {
+		greet = "Daraman's blessings, |PLAYERNAME|. Welcome to the Enlightened Oasis. Sit down, have a {drink} or some {food}!",
+		farewell = "Daraman's blessings. Come back soon.",
+	},
+	answers = {
+		{ "drink", text = "I can offer you lemonade, camel milk, and water. If you'd like to see my offers, ask me for a {trade}." },
+		{ "food", text = "Are you looking for food? I have bread, cheese, ham, and meat. If you'd like to see my offers, ask me for a {trade}." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -152,30 +151,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	topic[playerId] = nil
-end
-
-keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you lemonade, camel milk, and water. If you'd like to see my offers, ask me for a {trade}." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat. If you'd like to see my offers, ask me for a {trade}." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Daraman's blessings, |PLAYERNAME|. Welcome to the Enlightened Oasis. Sit down, have a {drink} or some {food}!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Daraman's blessings. Come back soon.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 4 },
-	{ itemName = "cheese", clientId = 3607, buy = 6 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "ice cube", clientId = 7441, sell = 250 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "mug of lemonade", clientId = 2880, buy = 3, count = 12 },
-	{ itemName = "mug of milk", clientId = 2880, buy = 5, count = 9 },
-	{ itemName = "mug of water", clientId = 2880, buy = 2, count = 1 },
-	{ itemName = "scarab cheese", clientId = 169, buy = 100 },
-}
-
-npcType:register(npcConfig)

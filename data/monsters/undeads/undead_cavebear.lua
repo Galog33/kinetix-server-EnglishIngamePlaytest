@@ -1,115 +1,34 @@
-local mType = Game.createMonsterType("Undead Cavebear")
-local monster = {}
+monster("Undead Cavebear", {
+	health = 450, experience = 600, speed = 109,
+	outfit = { look = 384 },
+	race = "undead",
+	corpse = 12336,
+	prey = false,
 
-monster.description = "an undead cavebear"
-monster.experience = 600
-monster.outfit = {
-	lookType = 384,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 696, class = "undead", kills = { 2, 3, 5 }, points = 50, stars = 3, occurrence = "very rare",
+		places = "Lich Hell.",
+	},
 
-monster.raceId = 696
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5,
-	FirstUnlock = 2,
-	SecondUnlock = 3,
-	CharmsPoints = 50,
-	Stars = 3,
-	Occurrence = 3,
-	Locations = "Lich Hell.",
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.health = 450
-monster.maxHealth = 450
-monster.race = "undead"
-monster.corpse = 12336
-monster.speed = 109
-monster.manaCost = 0
+	says = { "Grrrrrrrrrrrr", "Groooowl" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "gold coin", chance = 31.82, count = 80 },
+		{ "maxilla", chance = 13.64 },
+		{ "cavebear skull", chance = 2.6 },
+		{ "health potion", chance = 1.3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { earth = 100, holy = -25, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grrrrrrrrrrrr", yell = false },
-	{ text = "Groooowl", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 31820, maxCount = 80 },
-	{ name = "maxilla", chance = 13640 },
-	{ name = "cavebear skull", chance = 2600 },
-	{ name = "health potion", chance = 1300 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-}
-
-monster.defenses = {
-	defense = 27,
-	armor = 28,
-	mitigation = 0.72,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 28, defense = 27, mitigation = 0.72,
+})

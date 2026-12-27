@@ -1,36 +1,25 @@
-local internalNpcName = "Maryza"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 41,
-	lookBody = 51,
-	lookLegs = 70,
-	lookFeet = 95,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Maryza", {
+	job = "banker",
+	outfit = { look = 160, head = 41, body = 51, legs = 70, feet = 95 },
+	shop = {
+		{ "bread", buy = 4 },
+		{ "brown bread", buy = 3 },
+		{ "cheese", buy = 6 },
+		{ "cookie", buy = 2 },
+		{ "ham", buy = 8 },
+		{ "meat", buy = 5 },
+		{ "roll", buy = 2 },
+	},
+	messages = {
+		farewell = "Good bye!",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -79,22 +68,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Greeting
-keywordHandler:addCustomGreetKeyword({ "hi maryza" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 4 },
-	{ itemName = "brown bread", clientId = 3602, buy = 3 },
-	{ itemName = "cheese", clientId = 3607, buy = 6 },
-	{ itemName = "cookie", clientId = 3598, buy = 2 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "roll", clientId = 3601, buy = 2 },
-}
-
-npcType:register(npcConfig)
+npcHandler:answers({
+	-- Greeting
+	{ "hi maryza", run = greetCallback },
+})

@@ -1,121 +1,48 @@
-local mType = Game.createMonsterType("Apprentice Sheng")
-local monster = {}
+monster("Apprentice Sheng", {
+	description = "Apprentice Sheng",
+	health = 95, experience = 150, speed = 85,
+	outfit = { look = 23 },
+	corpse = 5981,
+	reward_boss = true,
 
-monster.description = "Apprentice Sheng"
-monster.experience = 150
-monster.outfit = {
-	lookType = 23,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	distance = 4, flees_below = 20,
 
-monster.health = 95
-monster.maxHealth = 95
-monster.race = "blood"
-monster.corpse = 5981
-monster.speed = 85
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Hyaena", chance = 30, interval = 5000, count = 2 },
+	says = {
+		"I will protect the secrets of my master!",
+		"Kaplar!",
+		"This isle will become ours alone",
+		"You already know too much.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I will protect the secrets of my master!", yell = false },
-	{ text = "Kaplar!", yell = false },
-	{ text = "This isle will become ours alone", yell = false },
-	{ text = "You already know too much.", yell = false },
-}
+	loot = {
+		{ "minotaur leather" },
+		{ 3046, chance = 76 }, -- magic light wand
+		{ "gold coin", chance = 38, count = 10 },
+		{ 2920, chance = 30, count = 2 }, -- torch
+		{ "leather legs", chance = 23 },
+		{ 3595, chance = 7.69 }, -- carrot
+		{ "leather helmet", chance = 7.69 },
+		{ "knife", chance = 7.69 },
+	},
 
-monster.loot = {
-	{ name = "minotaur leather", chance = 100000 },
-	{ id = 3046, chance = 76000 }, -- magic light wand
-	{ name = "gold coin", chance = 38000, maxCount = 10 },
-	{ id = 2920, chance = 30000, maxCount = 2 }, -- torch
-	{ name = "leather legs", chance = 23000 },
-	{ id = 3595, chance = 7690 }, -- carrot
-	{ name = "leather helmet", chance = 7690 },
-	{ name = "knife", chance = 7690 },
-}
+	resists = { energy = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -10 },
-	{ name = "energyfield", interval = 1000, chance = 8, range = 7, radius = 1, shootEffect = CONST_ANI_ENERGY, target = true },
-	{ name = "combat", interval = 1000, chance = 14, type = COMBAT_ENERGYDAMAGE, minDamage = 0, maxDamage = -25, range = 7, shootEffect = CONST_ANI_ENERGYBALL, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = 0, maxDamage = -45, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 10 } },
+		{ leaves = "energy field", every = 1, chance = 8, range = 7, radius = 1, missile = "energy", aim = "target" },
+		{ element = "energy", damage = { 0, 25 }, every = 1, chance = 14, range = 7, effect = "energy area", missile = "energy ball" },
+		{ element = "fire", damage = { 0, 45 }, chance = 10, range = 7, effect = "fire area", missile = "fire" },
+	},
 
-monster.defenses = {
-	defense = 13,
-	armor = 12,
-	--	mitigation = ???,
-	{ name = "combat", interval = 4000, chance = 15, type = COMBAT_HEALING, minDamage = 10, maxDamage = 20, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	armor = 12, defense = 13,
+	defenses = {
+		{ heals = { 10, 20 }, every = 4, chance = 15, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Hyaena", every = 5, chance = 30 },
+	},
+})

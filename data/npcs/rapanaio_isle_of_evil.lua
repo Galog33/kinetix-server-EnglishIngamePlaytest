@@ -1,52 +1,23 @@
-local internalNpcName = "Rapanaio"
-local npcType = Game.createNpcType("Rapanaio (Isle of Evil)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 0,
-	lookBody = 21,
-	lookLegs = 20,
-	lookFeet = 39,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passage to {Kazordoon}." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, action)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("kazordoon", 0, Position(32699, 31993, 14))
--- Basic
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Rapanaio from the Royal Tibia Line." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this sailing-ship." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. I can travel you to {kazordoon}.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Rapanaio (Isle of Evil)", {
+	name = "Rapanaio",
+	job = "sailor",
+	outfit = { look = 160, body = 21, legs = 20, feet = 39 },
+	says = { "Passage to {Kazordoon}." },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. I can travel you to {kazordoon}.",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"kazordoon",
+			text = "Do you seek a passage to Kazordoon for |TRAVELCOST|?",
+			cost = 0,
+			discount = "postman",
+			yes = { travel = Position(32699, 31993, 14) },
+			no = "We would like to serve you some time.",
+		},
+		{ "name", text = "My name is Rapanaio from the Royal Tibia Line." },
+		{ "job", text = "I am the captain of this sailing-ship." },
+	},
+})

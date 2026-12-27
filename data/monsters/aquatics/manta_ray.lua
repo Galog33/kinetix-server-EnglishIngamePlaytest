@@ -1,113 +1,31 @@
-local mType = Game.createMonsterType("Manta Ray")
-local monster = {}
+monster("Manta Ray", {
+	health = 680, experience = 125, speed = 84,
+	outfit = { look = 449 },
+	corpse = 13849,
+	illusionable = true, pushes_items = false, prey = false,
 
-monster.description = "a manta ray"
-monster.experience = 125
-monster.outfit = {
-	lookType = 449,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 779, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
+		places = "Fiehonja only in stage 3 in a large room.",
+	},
 
-monster.raceId = 779
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 2,
-	Locations = "Fiehonja only in stage 3 in a large room.",
-}
+	prefers = { nearest = 100 },
+	steady = 95,
 
-monster.health = 680
-monster.maxHealth = 680
-monster.race = "blood"
-monster.corpse = 13849
-monster.speed = 84
-monster.manaCost = 0
+	says = { "Flap flap flap!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 63, count = 39 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 5, energy = -5, earth = 100, fire = 100, drown = 100, ice = 25 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 }, over_time = { condition = "poison", total = 120, every = 4 }, effect = "blood" },
+		{ element = "energy", damage = { 75, 90 }, chance = 10, range = 7, effect = "energy hit", missile = "energy" },
+		{ element = "energy", damage = { 50, 110 }, chance = 10, length = 4, effect = "energy hit" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Flap flap flap!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 63000, maxCount = 39 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110, effect = CONST_ME_DRAWBLOOD, condition = { type = CONDITION_POISON, totalDamage = 120, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -75, maxDamage = -90, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -50, maxDamage = -110, length = 4, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 42,
-	mitigation = 1.37,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 25 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 42, defense = 15, mitigation = 1.37,
+})

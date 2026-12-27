@@ -1,132 +1,56 @@
-local mType = Game.createMonsterType("Fernfang")
-local monster = {}
+monster("Fernfang", {
+	description = "Fernfang",
+	health = 400, experience = 600, speed = 120,
+	outfit = { look = 206 },
+	corpse = 18285,
+	reward_boss = true,
 
-monster.description = "Fernfang"
-monster.experience = 600
-monster.outfit = {
-	lookType = 206,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 70, weakest = 10, most_harmful = 50 },
+	distance = 4,
 
-monster.health = 400
-monster.maxHealth = 400
-monster.race = "blood"
-monster.corpse = 18285
-monster.speed = 120
-monster.manaCost = 0
+	says = { "You desecrated this place!", "Yoooohuuuu!", "I will cleanse this isle!", "Grrrrrrr" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 50,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "War Wolf", chance = 13, interval = 1000, count = 3 },
+	loot = {
+		{ 9646 }, -- book of prayers
+		{ 3031, count = 95 }, -- gold coin
+		{ 3035, chance = 93, count = 3 }, -- platinum coin
+		{ 3736, chance = 86 }, -- star herb
+		{ 11492, chance = 53 }, -- rope belt
+		{ 3050, chance = 40 }, -- power ring
+		{ 11493, chance = 40 }, -- safety pin
+		{ 3037, chance = 33 }, -- yellow gem
+		{ 2885, chance = 20 }, -- brown flask
+		{ 237, chance = 20 }, -- strong mana potion
+		{ 2914, chance = 13 }, -- lamp
+		{ 3289, chance = 13 }, -- staff
+		{ 5786, chance = 13 }, -- wooden whistle
+		{ 3147, chance = 7 }, -- blank rune
+		{ 3600, chance = 7 }, -- bread
+		{ 3563, chance = 7 }, -- green tunic
+		{ 3061, chance = 7 }, -- life crystal
+		{ 3738, chance = 7 }, -- sling herb
+		{ 3012, chance = 7 }, -- wolf tooth chain
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You desecrated this place!", yell = false },
-	{ text = "Yoooohuuuu!", yell = false },
-	{ text = "I will cleanse this isle!", yell = false },
-	{ text = "Grrrrrrr", yell = false },
-}
+	resists = { earth = 50, ice = 70 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 9646, chance = 100000 }, -- book of prayers
-	{ id = 3031, chance = 100000, maxCount = 95 }, -- gold coin
-	{ id = 3035, chance = 93000, maxCount = 3 }, -- platinum coin
-	{ id = 3736, chance = 86000 }, -- star herb
-	{ id = 11492, chance = 53000 }, -- rope belt
-	{ id = 3050, chance = 40000 }, -- power ring
-	{ id = 11493, chance = 40000 }, -- safety pin
-	{ id = 3037, chance = 33000 }, -- yellow gem
-	{ id = 2885, chance = 20000 }, -- brown flask
-	{ id = 237, chance = 20000 }, -- strong mana potion
-	{ id = 2914, chance = 13000 }, -- lamp
-	{ id = 3289, chance = 13000 }, -- staff
-	{ id = 5786, chance = 13000 }, -- wooden whistle
-	{ id = 3147, chance = 7000 }, -- blank rune
-	{ id = 3600, chance = 7000 }, -- bread
-	{ id = 3563, chance = 7000 }, -- green tunic
-	{ id = 3061, chance = 7000 }, -- life crystal
-	{ id = 3738, chance = 7000 }, -- sling herb
-	{ id = 3012, chance = 7000 }, -- wolf tooth chain
-}
+	attacks = {
+		{ "melee", damage = { 0, 50 } },
+		{ element = "holy", damage = { 65, 180 }, every = 1, chance = 13, range = 7, effect = "holy", missile = "small holy" },
+		{ element = "mana drain", damage = { 20, 45 }, every = 1, chance = 25, range = 7, effect = "red magic" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -50 },
-	{ name = "combat", interval = 1000, chance = 13, type = COMBAT_HOLYDAMAGE, minDamage = -65, maxDamage = -180, range = 7, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYDAMAGE, target = false },
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_MANADRAIN, minDamage = -20, maxDamage = -45, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-}
+	armor = 15, defense = 10,
+	defenses = {
+		{ heals = { 10, 200 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.28, lasts = 10 }, every = 1, chance = 7, effect = "red magic" },
+		{ becomes = { monster = "War Wolf", lasts = 14 }, every = 1, chance = 5, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 10,
-	armor = 15,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 10, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 1000, chance = 7, speedChange = 280, effect = CONST_ME_MAGIC_RED, target = false, duration = 10000 },
-	{ name = "outfit", interval = 1000, chance = 5, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 14000, outfitMonster = "War Wolf" },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 70 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "War Wolf", every = 1, chance = 13 },
+	},
+})

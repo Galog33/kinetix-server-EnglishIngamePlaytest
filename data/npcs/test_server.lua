@@ -1,6 +1,3 @@
-local internalNpcName = "Test Server"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
 local testConfig = {
 	amountMoney = 100,
 	amountTibiaCoin = 100000,
@@ -13,32 +10,6 @@ local testConfig = {
 	resetMana = 185,
 	defaultSkillLevel = 10,
 }
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1875,
-	lookHead = 58,
-	lookBody = 68,
-	lookLegs = 109,
-	lookFeet = 115,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-}
-
-local npcHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Please come back from time to time.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Please come back from time to time.")
 
 local function buildEquipmentShopFromItemsXml()
 	local xmlPath = "items/items.xml"
@@ -215,7 +186,6 @@ end
 
 local outfitIds = buildOutfitIdsFromXml()
 local mountIds = buildMountIdsFromXml()
-
 local function messageHasKeyword(message, keyword)
 	return message:lower():find(keyword:lower(), 1, true) ~= nil
 end
@@ -266,6 +236,18 @@ local function setSkillsByVocation(player)
 		player:setSkillLevel(SKILL_SHIELD, 100)
 	end
 end
+
+local npcHandler = npc("Test Server", {
+	job = "normal",
+	outfit = { look = 1875, head = 58, body = 68, legs = 109, feet = 115, addons = 3 },
+	shop = buildEquipmentShopFromItemsXml(),
+	messages = {
+		farewell = "Please come back from time to time.",
+		walkaway = "Please come back from time to time.",
+		greet = "Welcome to Test Server. I can give {outfit}, {mount}, {bless}, {promotion}, {money}, {tibia coins}, {remove tibia coins}, {skill}, {reset}, and {exp}. Use {level X} from 1 to 3000 (example: {level 500}).",
+		trade = "Trade is open. You can also ask for {outfit}, {mount}, {bless}, {promotion}, {money}, {tibia coins}, {remove tibia coins}, {skill}, {reset}, and {exp}. Use {level X} from 1 to 3000.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -483,9 +465,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcConfig.shop = buildEquipmentShopFromItemsXml()
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to Test Server. I can give {outfit}, {mount}, {bless}, {promotion}, {money}, {tibia coins}, {remove tibia coins}, {skill}, {reset}, and {exp}. Use {level X} from 1 to 3000 (example: {level 500}).")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Trade is open. You can also ask for {outfit}, {mount}, {bless}, {promotion}, {money}, {tibia coins}, {remove tibia coins}, {skill}, {reset}, and {exp}. Use {level X} from 1 to 3000.")
-
-npcType:register(npcConfig)

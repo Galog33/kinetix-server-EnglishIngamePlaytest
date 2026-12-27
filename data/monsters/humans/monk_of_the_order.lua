@@ -1,96 +1,22 @@
-local mType = Game.createMonsterType("Monk of the Order")
-local monster = {}
-
-monster.description = "a monk of the order"
-monster.experience = 200
-monster.outfit = {
-	lookType = 57,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.health = 240
-monster.maxHealth = 240
-monster.race = "blood"
-monster.corpse = 18090
-monster.speed = 120
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 20,
-	damage = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Monk of the Order", {
+	health = 240, experience = 200, speed = 120,
+	outfit = { look = 57 },
+	corpse = 18090,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	prefers = { nearest = 70, weakest = 20, most_harmful = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { physical = -1, holy = 1, death = 1 },
+	immune = { "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -130 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 130 } },
+	},
 
-monster.defenses = {
 	defense = 30,
-	armor = 0,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 30, maxDamage = 50, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 300, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 1 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 1 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	defenses = {
+		{ heals = { 30, 50 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

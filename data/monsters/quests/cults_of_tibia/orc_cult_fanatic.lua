@@ -1,127 +1,40 @@
-local mType = Game.createMonsterType("Orc Cult Fanatic")
-local monster = {}
+monster("Orc Cult Fanatic", {
+	health = 1300, experience = 1100, speed = 115,
+	outfit = { look = 59 },
+	corpse = 6001,
 
-monster.description = "an orc cult fanatic"
-monster.experience = 1100
-monster.outfit = {
-	lookType = 59,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1506, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "uncommon",
+		places = "Edron Orc Cave.",
+	},
 
-monster.raceId = 1506
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 1,
-	Locations = "Edron Orc Cave.",
-}
+	steady = 95,
 
-monster.health = 1300
-monster.maxHealth = 1300
-monster.race = "blood"
-monster.corpse = 6001
-monster.speed = 115
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 135 },
+		{ 3091, chance = 7.77 }, -- sword ring
+		{ "plate shield", chance = 16.35 },
+		{ "plate armor", chance = 5.9 },
+		{ "brass legs", chance = 2.95 },
+		{ "plate legs", chance = 4.83 },
+		{ 3578, chance = 29.76 }, -- fish
+		{ "great health potion", chance = 10.19 },
+		{ "orc tooth", chance = 1.34 },
+		{ "warrior helmet", chance = 10.19 },
+		{ "orc leather", chance = 22.25 },
+		{ "skull belt", chance = 13.94 },
+		{ "small ruby", chance = 10.99, count = 3 },
+		{ "brown mushroom", chance = 15.82, count = 4 },
+		{ "cultish robe", chance = 10.46 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = -10, energy = 20, earth = -10, fire = 100, holy = 20, death = -10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 300 } },
+		{ element = "physical", damage = { 250, 330 }, chance = 20, range = 7, missile = "throwing knife" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 135 },
-	{ id = 3091, chance = 7770 }, -- sword ring
-	{ name = "plate shield", chance = 16350 },
-	{ name = "plate armor", chance = 5900 },
-	{ name = "brass legs", chance = 2950 },
-	{ name = "plate legs", chance = 4830 },
-	{ id = 3578, chance = 29760 }, -- fish
-	{ name = "great health potion", chance = 10190 },
-	{ name = "orc tooth", chance = 1340 },
-	{ name = "warrior helmet", chance = 10190 },
-	{ name = "orc leather", chance = 22250 },
-	{ name = "skull belt", chance = 13940 },
-	{ name = "small ruby", chance = 10990, maxCount = 3 },
-	{ name = "brown mushroom", chance = 15820, maxCount = 4 },
-	{ name = "cultish robe", chance = 10460 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -300 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -330, range = 7, shootEffect = CONST_ANI_THROWINGKNIFE, target = false },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 22,
-	mitigation = 0.99,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 22, defense = 35, mitigation = 0.99,
+})

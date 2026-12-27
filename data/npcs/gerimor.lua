@@ -1,233 +1,3 @@
-local internalNpcName = "Gerimor"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 144,
-	lookHead = 60,
-	lookBody = 22,
-	lookLegs = 24,
-	lookFeet = 32,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
-
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player then
-		npcHandler:setMessage(MESSAGE_GREET, "Greeting, |PLAYERNAME|! I welcome you to this sacred {place}. If you are interested in {missions} just ask.")
-	end
-
-	return true
-end
-
--- Keywords
-keywordHandler:addKeyword({ "place" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "This place is a sanctuary of Crunor and provides me with a opportunity of spiritual contemplation.",
-})
-
-keywordHandler:addKeyword({ "me" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"I'm a member of a circle of persons, that joined wisdom and resources for a common purpose. Let's say, we have an eye on the greater picture in the matters of our world. ...",
-		"We are watching and evaluating what is happening in our world.	Trying to avert the worst and offering a helping hand where we deem it needed. ...",
-		"We usually avoid to interfere directly in the affairs of the world and vain politics are not our concern at all.",
-	},
-})
-
-keywordHandler:addKeyword({ "circle" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "We focus our interest on this we see as threatening for live and the laws of nature itself.",
-})
-
-keywordHandler:addKeyword({ "persons" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Well, while I focus more on the matters of life, some of my peers have different approaches and emphasize other aspects of the world more in their observations. ...",
-		"Regardless we share a common goal of balance and harmony.",
-	},
-})
-
-keywordHandler:addKeyword({ "approaches" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "We might not be many but we are diverse. Our rather informal order came together in the dawn of time, when the wars of the gods ravaged the world.",
-})
-
-keywordHandler:addKeyword({ "dawn" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Even we know the individual that was somewhat of our funder, only as the wise man. ...",
-		"He was the first to bring bright and dedicated minds together, to bring at least a little order and guidance into troubled and chaotic times. ...",
-		"The order predates mankind and never bothered to give itself a name. Such assumptions of pretence and vanity have no place in our mindset.",
-	},
-})
-
-keywordHandler:addKeyword({ "guidance" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Most times we are silent watchers and keeper of knowledge that share what they have learned with each other. We are more concerned about knowledge and wisdom and power means little to us. ...",
-		"To solve problems we usually try to convince the right people to do the right thing. We usually even lack the means for a more direct interference.",
-	},
-})
-
-keywordHandler:addKeyword({ "direct" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Sometimes it's necessary to do something about a situation that became threatening to the world itself. ...",
-		"It is gladly a rare occurrence and usually it is sufficient to somewhat offer a guiding hand to avert a course that would lead to more dire consequences. Nonetheless sometimes we have to interfere.",
-	},
-})
-
-keywordHandler:addKeyword({ "interfere" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Interference comes in different forms. In this particular case there is sadly little time for subtlety and a more direct approach is necessary.",
-})
-
-keywordHandler:addKeyword({ "feyrist" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The fae granted me permission to enter their hidden realm. As a druid I'm in close touch with nature so I could gain their trust. The nature spirits are inhabiting this peninsula for ages.",
-})
-
-keywordHandler:addKeyword({ "fae" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The fae vary greatly in size and appearance. There are different kinds of fae like fauns, pixies, pookas, swan maidens, nymphs and boogies. Those mystical creatures are wielding power in magic and elementals. ...",
-		"Most of them are rather reclusive and live peaceful lives in their secret realm. Sometimes they are called the 'children of dreams' or 'the dream born' because the fae are born from the mortals' dreams.",
-	},
-})
-
-keywordHandler:addKeyword({ "fauns" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Fauns are half-human, half-beast nature spirits inhabiting the woods and mountains of Feyrist. They are a slightly roguish but cheerful folk, lovers of wine and dancing. ...",
-		"Fauns show a youthful and graceful aspect but they are also brave and fearless when it comes to defend themselves. As Maelyrra told me, they emerge from mortals' dreams about celebrations, music and dancing. ...",
-		"Lately, some fauns on Feyrist are tainted by the mysterious, sinister force that is threatening Feyrist as well as the rest of Tibia.",
-	},
-})
-
-keywordHandler:addKeyword({ "pixies" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Pixies are small nature spirits and mythical creatures inhabiting the forests and plains of Feyrist. They are generally benign, but at times, they may also display mischievous traits. ...",
-		"Like most of the fae, pixies love dancing and are often gathering in larger groups to dance on secluded glades. Pixies love flowers, butterflies, shimmering beetles, gems and other colourful things. ...",
-		"They also love the taste of honey, sweetened oat and ripe grapes. As Maelyrra told me, pixies emerge from mortals' dreams about friends and family.",
-	},
-})
-
-keywordHandler:addKeyword({ "pookas" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Pookas are nature spirits in animal form, looking like big hares with a faintly glittering fur. They are benign but mischievous, for sure with good reason regarded as the tricksters among the fae. ...",
-		"Pookas love to play pranks on others, snitching and hiding things or telling made-up stories. They are capricious and fickle creatures. Pookas emerge from mortals' dreams about gems, treasures and gold. ...",
-		"Lately, some pookas on Feyrist are tainted by a mysterious, sinister force that is threatening Feyrist as well as the rest of Tibia.",
-	},
-})
-
-keywordHandler:addKeyword({ "swan maidens" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Swan maidens are fae who can shapeshift from human form to swan form. The magical item allowing this transformation is a swan feather cloak, a garment with swan feathers attached. ...",
-		"Here on Feyrist it is always hard to tell whether a swan swimming on a lake is an ordinary animal or a swan maiden in her bird shape. ...",
-		"They protect the wilds of their secret realm from every intruder and live in small flocks along secluded lakeshores. As Maelyrra told me, swan maidens emerge from mortals' dreams about flying.",
-	},
-})
-
-keywordHandler:addKeyword({ "nymphs" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Nymphs are female nature spirits and usually take the form of beautiful, young maidens who love to dance and sing. They dwell in the hills and forests of Feyrist, often near lakes and streams and they can't die of old age nor illness. ...",
-		"They have a special, strong bond to the plants and animals of their domain and are very protective of Feyrist's flora and fauna. As Maelyrra told me, nymphs emerge from mortals' dreams about love.",
-	},
-})
-
-keywordHandler:addKeyword({ "boogies" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Boogies are a rather twisted kind of fae. Other than pixies, nymphs or fauns they favour underground caves and tunnels over forests or lush meadows. ...",
-		"Only at night, they are roaming the surface, chasing other fae and visitors to Feyrist alike. They were once clumsy yet peaceful fae, but they are now twisted and tainted by a mysterious, sinister force.",
-	},
-})
-
-keywordHandler:addKeyword({ "maelyrra" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"She's the queen of a fae court. You can find her on a glade in the deep forest. It was queen Maelyrra who granted me permission to stay here in Feyrist. ...",
-		"I promised to inform her about anything I find out about the abominable force that threatens this world.",
-	},
-})
-
-keywordHandler:addKeyword({ "fae court" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The fae vary greatly in size and appearance. There are different kinds of fae like fauns, pixies, pookas, swan maidens, nymphs and boogies. Those mystical creatures are wielding power in magic and elementals. ...",
-		"Most of them are rather reclusive and live peaceful lives in their secret realm. Sometimes they are called the ,children of dreams' or ,the dream born' because the fae are born from the mortals' dreams.",
-	},
-})
-
-keywordHandler:addKeyword({ "cults" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"It doesn't seem that the cults share a common theme or object of reverence but there has to be some connection beyond being at the centre of culminations of disruptive power from beyond. ...",
-		"The connection is of second thought though. Connected or not, they further the death of our world. That alone makes it imperative to dig those cults out and destroy their cores. ...",
-		"We won't be able to rout our each and any movement but if we manage to neutralize the worst, we gain some time and deny the enemy much of its leverage on the future of our world.",
-	},
-})
-
-keywordHandler:addKeyword({ "worst" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"We have located some of the worst culminations of otherworldly presence and our sources returned information about them with different results of success. ...",
-		"Some information I can provide you will be rather sparse and much is left to speculation but you should have at least some lead where to go and investigate.",
-	},
-})
-
-keywordHandler:addKeyword({ "investigate" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Those cults have to be stopped by any means possible. These are desperate times and they demand desperate actions.",
-})
-keywordHandler:addKeyword({ "actions" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Spare lives where you see it fit but the cults may not be allowed to exist and disrupt the fabric of the world even more.",
-})
-keywordHandler:addKeyword({ "fabric" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The weakened fabric of our reality still repels the unnatural intruder. The cults provide the thing a hold and supply it with more power, even if we couldn't figure out yet, how this works at all.",
-})
-
-keywordHandler:addKeyword({ "works" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"We haven't completely figured out what our enemy exactly is. For one, this thing defies all laws of nature and comprehension, ...",
-		"that understanding it is either impossible or twist a mind in ways that are not meant to be. Also the Yalahari who figured out way too much about the thing, became tainted and changed by this knowledge ...",
-		"And ultimately not only fell and became his, they also provided the thing with something of their own, be it knowledge, understanding or even direction, purpose. ...",
-		"In some way their tainted knowledge brought the unthinkable into a resemblance of existence. ...",
-		"That is why we cant dabble too much in figuring this out and rather concentrate on our fight to severe its ties to our world.",
-	},
-})
-
-keywordHandler:addKeyword({ "ties" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I have several missions available that deal with servering the ties of the corrupting influence on our world.",
-})
-
 local config = {
 	missions = {
 		["minotaurs"] = {
@@ -321,6 +91,166 @@ local config = {
 local storage = {}
 local value = {}
 local rewardExperience = {}
+
+local npcHandler = npc("Gerimor", {
+	job = "banker",
+	outfit = { look = 144, head = 60, body = 22, legs = 24, feet = 32, addons = 2 },
+	messages = {
+		walkaway = "Farewell, |PLAYERNAME|.",
+	},
+	answers = {
+		-- Keywords
+		{ "place", text = "This place is a sanctuary of Crunor and provides me with a opportunity of spiritual contemplation." },
+		{
+			"me",
+			text = {
+				"I'm a member of a circle of persons, that joined wisdom and resources for a common purpose. Let's say, we have an eye on the greater picture in the matters of our world. ...",
+				"We are watching and evaluating what is happening in our world.\tTrying to avert the worst and offering a helping hand where we deem it needed. ...",
+				"We usually avoid to interfere directly in the affairs of the world and vain politics are not our concern at all.",
+			},
+		},
+		{ "circle", text = "We focus our interest on this we see as threatening for live and the laws of nature itself." },
+		{
+			"persons",
+			text = {
+				"Well, while I focus more on the matters of life, some of my peers have different approaches and emphasize other aspects of the world more in their observations. ...",
+				"Regardless we share a common goal of balance and harmony.",
+			},
+		},
+		{ "approaches", text = "We might not be many but we are diverse. Our rather informal order came together in the dawn of time, when the wars of the gods ravaged the world." },
+		{
+			"dawn",
+			text = {
+				"Even we know the individual that was somewhat of our funder, only as the wise man. ...",
+				"He was the first to bring bright and dedicated minds together, to bring at least a little order and guidance into troubled and chaotic times. ...",
+				"The order predates mankind and never bothered to give itself a name. Such assumptions of pretence and vanity have no place in our mindset.",
+			},
+		},
+		{
+			"guidance",
+			text = {
+				"Most times we are silent watchers and keeper of knowledge that share what they have learned with each other. We are more concerned about knowledge and wisdom and power means little to us. ...",
+				"To solve problems we usually try to convince the right people to do the right thing. We usually even lack the means for a more direct interference.",
+			},
+		},
+		{
+			"direct",
+			text = {
+				"Sometimes it's necessary to do something about a situation that became threatening to the world itself. ...",
+				"It is gladly a rare occurrence and usually it is sufficient to somewhat offer a guiding hand to avert a course that would lead to more dire consequences. Nonetheless sometimes we have to interfere.",
+			},
+		},
+		{ "interfere", text = "Interference comes in different forms. In this particular case there is sadly little time for subtlety and a more direct approach is necessary." },
+		{ "feyrist", text = "The fae granted me permission to enter their hidden realm. As a druid I'm in close touch with nature so I could gain their trust. The nature spirits are inhabiting this peninsula for ages." },
+		{
+			"fae",
+			text = {
+				"The fae vary greatly in size and appearance. There are different kinds of fae like fauns, pixies, pookas, swan maidens, nymphs and boogies. Those mystical creatures are wielding power in magic and elementals. ...",
+				"Most of them are rather reclusive and live peaceful lives in their secret realm. Sometimes they are called the 'children of dreams' or 'the dream born' because the fae are born from the mortals' dreams.",
+			},
+		},
+		{
+			"fauns",
+			text = {
+				"Fauns are half-human, half-beast nature spirits inhabiting the woods and mountains of Feyrist. They are a slightly roguish but cheerful folk, lovers of wine and dancing. ...",
+				"Fauns show a youthful and graceful aspect but they are also brave and fearless when it comes to defend themselves. As Maelyrra told me, they emerge from mortals' dreams about celebrations, music and dancing. ...",
+				"Lately, some fauns on Feyrist are tainted by the mysterious, sinister force that is threatening Feyrist as well as the rest of Tibia.",
+			},
+		},
+		{
+			"pixies",
+			text = {
+				"Pixies are small nature spirits and mythical creatures inhabiting the forests and plains of Feyrist. They are generally benign, but at times, they may also display mischievous traits. ...",
+				"Like most of the fae, pixies love dancing and are often gathering in larger groups to dance on secluded glades. Pixies love flowers, butterflies, shimmering beetles, gems and other colourful things. ...",
+				"They also love the taste of honey, sweetened oat and ripe grapes. As Maelyrra told me, pixies emerge from mortals' dreams about friends and family.",
+			},
+		},
+		{
+			"pookas",
+			text = {
+				"Pookas are nature spirits in animal form, looking like big hares with a faintly glittering fur. They are benign but mischievous, for sure with good reason regarded as the tricksters among the fae. ...",
+				"Pookas love to play pranks on others, snitching and hiding things or telling made-up stories. They are capricious and fickle creatures. Pookas emerge from mortals' dreams about gems, treasures and gold. ...",
+				"Lately, some pookas on Feyrist are tainted by a mysterious, sinister force that is threatening Feyrist as well as the rest of Tibia.",
+			},
+		},
+		{
+			"swan maidens",
+			text = {
+				"Swan maidens are fae who can shapeshift from human form to swan form. The magical item allowing this transformation is a swan feather cloak, a garment with swan feathers attached. ...",
+				"Here on Feyrist it is always hard to tell whether a swan swimming on a lake is an ordinary animal or a swan maiden in her bird shape. ...",
+				"They protect the wilds of their secret realm from every intruder and live in small flocks along secluded lakeshores. As Maelyrra told me, swan maidens emerge from mortals' dreams about flying.",
+			},
+		},
+		{
+			"nymphs",
+			text = {
+				"Nymphs are female nature spirits and usually take the form of beautiful, young maidens who love to dance and sing. They dwell in the hills and forests of Feyrist, often near lakes and streams and they can't die of old age nor illness. ...",
+				"They have a special, strong bond to the plants and animals of their domain and are very protective of Feyrist's flora and fauna. As Maelyrra told me, nymphs emerge from mortals' dreams about love.",
+			},
+		},
+		{
+			"boogies",
+			text = {
+				"Boogies are a rather twisted kind of fae. Other than pixies, nymphs or fauns they favour underground caves and tunnels over forests or lush meadows. ...",
+				"Only at night, they are roaming the surface, chasing other fae and visitors to Feyrist alike. They were once clumsy yet peaceful fae, but they are now twisted and tainted by a mysterious, sinister force.",
+			},
+		},
+		{
+			"maelyrra",
+			text = {
+				"She's the queen of a fae court. You can find her on a glade in the deep forest. It was queen Maelyrra who granted me permission to stay here in Feyrist. ...",
+				"I promised to inform her about anything I find out about the abominable force that threatens this world.",
+			},
+		},
+		{
+			"fae court",
+			text = {
+				"The fae vary greatly in size and appearance. There are different kinds of fae like fauns, pixies, pookas, swan maidens, nymphs and boogies. Those mystical creatures are wielding power in magic and elementals. ...",
+				"Most of them are rather reclusive and live peaceful lives in their secret realm. Sometimes they are called the ,children of dreams' or ,the dream born' because the fae are born from the mortals' dreams.",
+			},
+		},
+		{
+			"cults",
+			text = {
+				"It doesn't seem that the cults share a common theme or object of reverence but there has to be some connection beyond being at the centre of culminations of disruptive power from beyond. ...",
+				"The connection is of second thought though. Connected or not, they further the death of our world. That alone makes it imperative to dig those cults out and destroy their cores. ...",
+				"We won't be able to rout our each and any movement but if we manage to neutralize the worst, we gain some time and deny the enemy much of its leverage on the future of our world.",
+			},
+		},
+		{
+			"worst",
+			text = {
+				"We have located some of the worst culminations of otherworldly presence and our sources returned information about them with different results of success. ...",
+				"Some information I can provide you will be rather sparse and much is left to speculation but you should have at least some lead where to go and investigate.",
+			},
+		},
+		{ "investigate", text = "Those cults have to be stopped by any means possible. These are desperate times and they demand desperate actions." },
+		{ "actions", text = "Spare lives where you see it fit but the cults may not be allowed to exist and disrupt the fabric of the world even more." },
+		{ "fabric", text = "The weakened fabric of our reality still repels the unnatural intruder. The cults provide the thing a hold and supply it with more power, even if we couldn't figure out yet, how this works at all." },
+		{
+			"works",
+			text = {
+				"We haven't completely figured out what our enemy exactly is. For one, this thing defies all laws of nature and comprehension, ...",
+				"that understanding it is either impossible or twist a mind in ways that are not meant to be. Also the Yalahari who figured out way too much about the thing, became tainted and changed by this knowledge ...",
+				"And ultimately not only fell and became his, they also provided the thing with something of their own, be it knowledge, understanding or even direction, purpose. ...",
+				"In some way their tainted knowledge brought the unthinkable into a resemblance of existence. ...",
+				"That is why we cant dabble too much in figuring this out and rather concentrate on our fight to severe its ties to our world.",
+			},
+		},
+		{ "ties", text = "I have several missions available that deal with servering the ties of the corrupting influence on our world." },
+	},
+})
+
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if player then
+		npcHandler:setMessage(MESSAGE_GREET, "Greeting, |PLAYERNAME|! I welcome you to this sacred {place}. If you are interested in {missions} just ask.")
+	end
+
+	return true
+end
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -429,12 +359,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,42 +1,24 @@
-local internalNpcName = "Santiago"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 38,
-	lookBody = 115,
-	lookLegs = 87,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Evil little beasts... I hope someone helps me fight them." },
-	{ text = "Nasty creepy crawlies!" },
-	{ text = "Hey! You over there, could you help me with a little quest? Just say 'hi' or 'hello' to talk to me!" },
-	{ text = "Don't be shy, can't hurt to greet me with 'hello' or 'hi'!" },
-}
-
-local npcHandler = npcType:converse()
-
 local storeTalkCid = {}
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	storeTalkCid[playerId] = nil
+end
+
+local npcHandler = npc("Santiago", {
+	job = "trader",
+	outfit = { look = 151, head = 38, body = 115, legs = 87, feet = 114 },
+	says = {
+		"Evil little beasts... I hope someone helps me fight them.",
+		"Nasty creepy crawlies!",
+		"Hey! You over there, could you help me with a little quest? Just say 'hi' or 'hello' to talk to me!",
+		"Don't be shy, can't hurt to greet me with 'hello' or 'hi'!",
+	},
+	messages = {
+		farewell = "Take care, |PLAYERNAME|!.",
+		walkaway = "Good bye traveller, and enjoy your stay on Rookgaard.",
+	},
+})
+
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -211,18 +193,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	storeTalkCid[playerId] = nil
-end
-
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, |PLAYERNAME|!.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye traveller, and enjoy your stay on Rookgaard.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

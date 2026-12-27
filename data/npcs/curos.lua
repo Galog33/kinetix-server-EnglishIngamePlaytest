@@ -1,29 +1,14 @@
-local internalNpcName = "Curos"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 29,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
 local AnUneasyAlliance = Storage.Quest.U8_54.AnUneasyAlliance
+
+local npcHandler = npc("Curos", {
+	job = "trader",
+	outfit = { look = 29 },
+	messages = {
+		greet = "Be greeted blank skin.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -92,7 +77,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted blank skin.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,30 +1,18 @@
-local internalNpcName = "Bolfona"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 37,
-	lookBody = 16,
-	lookLegs = 54,
-	lookFeet = 114,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Bolfona", {
+	outfit = { look = 160, head = 37, body = 16, legs = 54, feet = 114 },
+	shop = {
+		{ "bread", buy = 4 },
+		{ "cheese", buy = 4 },
+		{ "ham", buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug of beer", id = 2880, buy = 2, count = 3 },
+	},
+	messages = {
+		walkaway = "See you my friend.",
+		farewell = "See you my friend.",
+		greet = "Are you talking to me? Well, go on chatting but don't expect an answer.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -65,19 +53,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "See you my friend.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you my friend.")
-
-npcHandler:setMessage(MESSAGE_GREET, "Are you talking to me? Well, go on chatting but don't expect an answer.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 4 },
-	{ itemName = "cheese", clientId = 3607, buy = 4 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 2, count = 3 },
-}
-
-npcType:register(npcConfig)

@@ -1,55 +1,30 @@
-local internalNpcName = "Cornell"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 114,
-	lookBody = 99,
-	lookLegs = 40,
-	lookFeet = 115,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passage to Grimvale and Edron." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, action)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("grimvale", 100, Position(33341, 31691, 7))
-addTravelKeyword("edron", 100, Position(33304, 31719, 7))
-
--- Kick
-
--- Basic
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {Grimvale} or {Edron}." })
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today, to {Grimvale} or {Edron}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Cornell", {
+	job = "sailor",
+	outfit = { look = 129, head = 114, body = 99, legs = 40, feet = 115, addons = 2 },
+	says = { "Passage to Grimvale and Edron." },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. Where can I {sail} you today, to {Grimvale} or {Edron}?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"grimvale",
+			text = "Do you seek a passage to Grimvale for |TRAVELCOST|?",
+			cost = 100,
+			discount = "postman",
+			yes = { travel = Position(33341, 31691, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 100,
+			discount = "postman",
+			yes = { travel = Position(33304, 31719, 7) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "sail", text = "I can travel you to {Grimvale} or {Edron}." },
+	},
+})

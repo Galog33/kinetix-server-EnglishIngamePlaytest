@@ -1,103 +1,30 @@
-local mType = Game.createMonsterType("Blazing Fire Elemental")
-local monster = {}
+monster("Blazing Fire Elemental", {
+	health = 650, experience = 450, speed = 110,
+	outfit = { look = 49 },
+	race = "fire",
+	corpse = 8136,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a blazing fire elemental"
-monster.experience = 450
-monster.outfit = {
-	lookType = 49,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 80, random = 20 },
+	avoids = { "energy", "poison" },
 
-monster.health = 650
-monster.maxHealth = 650
-monster.race = "fire"
-monster.corpse = 8136
-monster.speed = 110
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 10, count = 40 },
+		{ "flaming arrow", chance = 5, count = 4 },
+		{ "glimmering soil", chance = 2.5 },
+		{ "fiery heart", chance = 5.475 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { energy = 20, fire = 100, ice = -25, death = 30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 80,
-	random = 20,
-}
+	attacks = {
+		{ "melee", damage = { 0, 100 } },
+		{ element = "fire", damage = { 65, 205 }, every = 1, chance = 13, radius = 5, effect = "fire area" },
+		{ element = "fire", damage = { 110, 150 }, every = 1, chance = 12, range = 7, radius = 5, effect = "fire area", missile = "fire", aim = "target" },
+		{ leaves = "fire field", every = 1, chance = 15, range = 7, radius = 1, missile = "fire", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 10000, maxCount = 40 },
-	{ name = "flaming arrow", chance = 5000, maxCount = 4 },
-	{ name = "glimmering soil", chance = 2500 },
-	{ name = "fiery heart", chance = 5475 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -100 },
-	{ name = "combat", interval = 1000, chance = 13, type = COMBAT_FIREDAMAGE, minDamage = -65, maxDamage = -205, radius = 5, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_FIREDAMAGE, minDamage = -110, maxDamage = -150, range = 7, radius = 5, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "firefield", interval = 1000, chance = 15, range = 7, radius = 1, shootEffect = CONST_ANI_FIRE, target = true },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 20,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -25 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 30 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 20, defense = 20,
+})

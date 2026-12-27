@@ -1,126 +1,50 @@
-local mType = Game.createMonsterType("Diblis the Fair")
-local monster = {}
+monster("Diblis the Fair", {
+	description = "Diblis The Fair",
+	health = 1500, experience = 1800, speed = 140,
+	outfit = { look = 287 },
+	race = "undead",
+	corpse = 8109,
+	reward_boss = true,
 
-monster.description = "Diblis The Fair"
-monster.experience = 1800
-monster.outfit = {
-	lookType = 287,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 477, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 477,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 1500
-monster.maxHealth = 1500
-monster.race = "undead"
-monster.corpse = 8109
-monster.speed = 140
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Banshee", chance = 50, interval = 4500, count = 3 },
+	says = {
+		"Not in my face you barbarian!",
+		"I envy you to be slain by someone as beautiful as me.",
+		"I will drain your ugly corpses of the last drop of blood.",
+		"My brides will feast on your souls!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Not in my face you barbarian!", yell = false },
-	{ text = "I envy you to be slain by someone as beautiful as me.", yell = false },
-	{ text = "I will drain your ugly corpses of the last drop of blood.", yell = false },
-	{ text = "My brides will feast on your souls!", yell = false },
-}
+	loot = {
+		{ "gold coin" },
+		{ "vampire lord token" },
+		{ "blood preservation", chance = 94 },
+		{ "vampire shield", chance = 22 },
+		{ "strong health potion", chance = 18 },
+		{ "platinum coin", chance = 12, count = 5 },
+		{ 3098, chance = 12 }, -- ring of healing
+		{ 3114, chance = 12 }, -- skull
+		{ "spellbook of lost souls", chance = 2 },
+	},
 
-monster.loot = {
-	{ name = "gold coin", chance = 100000 },
-	{ name = "vampire lord token", chance = 100000 },
-	{ name = "blood preservation", chance = 94000 },
-	{ name = "vampire shield", chance = 22000 },
-	{ name = "strong health potion", chance = 18000 },
-	{ name = "platinum coin", chance = 12000, maxCount = 5 },
-	{ id = 3098, chance = 12000 }, -- ring of healing
-	{ id = 3114, chance = 12000 }, -- skull
-	{ name = "spellbook of lost souls", chance = 2000 },
-}
+	resists = { physical = 40, earth = 100, ["life drain"] = 100, holy = -5, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 70, attack = 95 },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = 0, maxDamage = -155, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
+	attacks = {
+		{ "melee", skill = 70, attack = 95 },
+		{ element = "death", damage = { 0, 155 }, every = 1, chance = 12, effect = "death area", missile = "sudden death" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_HEALING, minDamage = 100, maxDamage = 235, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 3000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-}
+	armor = 30, defense = 30,
+	defenses = {
+		{ heals = { 100, 235 }, every = 1, chance = 12, effect = "blue magic" },
+		{ invisible = 10, every = 3, chance = 25, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 40 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Banshee", every = 4.5, chance = 50 },
+	},
+})

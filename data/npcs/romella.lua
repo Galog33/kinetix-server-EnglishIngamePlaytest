@@ -1,100 +1,67 @@
-local internalNpcName = "Romella"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 139,
-	lookHead = 79,
-	lookBody = 39,
-	lookLegs = 77,
-	lookFeet = 115,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Check out my good and sturdy weapons!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
-	{ itemName = "small axe", clientId = 3462, sell = 5 },
-	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
-	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 120 },
-	{ itemName = "bone club", clientId = 3337, sell = 5 },
-	{ itemName = "swampling club", clientId = 17824, sell = 40 },
-	{ itemName = "studded club", clientId = 3336, sell = 10 },
-	{ itemName = "bone sword", clientId = 3338, buy = 75, sell = 20 },
-	{ itemName = "carlin sword", clientId = 3283, buy = 473, sell = 118 },
-	{ itemName = "club", clientId = 3270, buy = 5, sell = 1 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
-	{ itemName = "double axe", clientId = 3275, sell = 260 },
-	{ itemName = "durable exercise axe", clientId = 35280, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise bow", clientId = 35282, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise club", clientId = 35281, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise shield", clientId = 44066, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise sword", clientId = 35279, buy = 1562500, count = 1800 },
-	{ itemName = "exercise axe", clientId = 28553, buy = 434028, count = 500 },
-	{ itemName = "exercise bow", clientId = 28555, buy = 434028, count = 500 },
-	{ itemName = "exercise club", clientId = 28554, buy = 434028, count = 500 },
-	{ itemName = "exercise shield", clientId = 44065, buy = 434028, count = 500 },
-	{ itemName = "exercise sword", clientId = 28552, buy = 434028, count = 500 },
-	{ itemName = "fire sword", clientId = 3280, sell = 1000 },
-	{ itemName = "halberd", clientId = 3269, sell = 400 },
-	{ itemName = "hand axe", clientId = 3268, buy = 8, sell = 4 },
-	{ itemName = "hatchet", clientId = 3276, sell = 25 },
-	{ itemName = "katana", clientId = 3300, sell = 35 },
-	{ itemName = "lasting exercise axe", clientId = 35286, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise bow", clientId = 35288, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise club", clientId = 35287, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise shield", clientId = 44067, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise sword", clientId = 35285, buy = 12500000, count = 14400 },
-	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
-	{ itemName = "mace", clientId = 3286, buy = 90, sell = 30 },
-	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
-	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
-	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 5 },
-	{ itemName = "sabre", clientId = 3273, buy = 35, sell = 12 },
-	{ itemName = "short sword", clientId = 3294, buy = 26, sell = 10 },
-	{ itemName = "sickle", clientId = 3293, buy = 7, sell = 3 },
-	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 240 },
-	{ itemName = "sword", clientId = 3264, buy = 85, sell = 25 },
-	{ itemName = "throwing knife", clientId = 3298, buy = 25, sell = 2 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950, sell = 450 },
-	{ itemName = "war hammer", clientId = 3279, buy = 10000, sell = 470 },
-}
--- Basic
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Romella and I will be serving you today." })
-keywordHandler:addAliasKeyword({ "job" })
-
-keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "I have many weapons to offer. If you'd like to see my offers, ask me for a {trade}." })
-keywordHandler:addKeyword({ "ware" }, StdModule.say, { npcHandler = npcHandler, text = "I sell and buy weapons. If you'd like to see my offers, ask me for a {trade}." })
-
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our warehouse is the main supplier of the local garrison." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "It says the amazons are looking for a certain magical weapon in this area." })
-keywordHandler:addKeyword({ "amazons" }, StdModule.say, { npcHandler = npcHandler, text = "I wonder how they finance themselves. I bet they are secretly trading in some strange stuff." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Make sure to buy some extra weapons before facing that one." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I heard the amazons are after it." })
-keywordHandler:addKeyword({ "swamps" }, StdModule.say, { npcHandler = npcHandler, text = "Don't go exploring without weapons. Especially you'll need a machete." })
-npcHandler:setMessage(MESSAGE_GREET, "I welcome thee, |PLAYERNAME|! I suppose you are looking for a trade in fine weapons!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye and please bring more gold next time <chuckles>. I mean, it would be nice to see you again.")
-
-npcType:register(npcConfig)
+npc("Romella", {
+	outfit = { look = 139, head = 79, body = 39, legs = 77, feet = 115, addons = 1 },
+	says = { "Check out my good and sturdy weapons!" },
+	shop = {
+		{ "axe", buy = 20, sell = 7 },
+		{ "small axe", sell = 5 },
+		{ "battle axe", buy = 235, sell = 80 },
+		{ "battle hammer", buy = 350, sell = 120 },
+		{ "bone club", sell = 5 },
+		{ "swampling club", sell = 40 },
+		{ "studded club", sell = 10 },
+		{ "bone sword", buy = 75, sell = 20 },
+		{ "carlin sword", buy = 473, sell = 118 },
+		{ "club", buy = 5, sell = 1 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "dagger", buy = 5, sell = 2 },
+		{ "double axe", sell = 260 },
+		{ "durable exercise axe", buy = 1562500, count = 1800 },
+		{ "durable exercise bow", buy = 1562500, count = 1800 },
+		{ "durable exercise club", buy = 1562500, count = 1800 },
+		{ "durable exercise shield", buy = 1562500, count = 1800 },
+		{ "durable exercise sword", buy = 1562500, count = 1800 },
+		{ "exercise axe", buy = 434028, count = 500 },
+		{ "exercise bow", buy = 434028, count = 500 },
+		{ "exercise club", buy = 434028, count = 500 },
+		{ "exercise shield", buy = 434028, count = 500 },
+		{ "exercise sword", buy = 434028, count = 500 },
+		{ "fire sword", sell = 1000 },
+		{ "halberd", sell = 400 },
+		{ "hand axe", buy = 8, sell = 4 },
+		{ "hatchet", sell = 25 },
+		{ "katana", sell = 35 },
+		{ "lasting exercise axe", buy = 12500000, count = 14400 },
+		{ "lasting exercise bow", buy = 12500000, count = 14400 },
+		{ "lasting exercise club", buy = 12500000, count = 14400 },
+		{ "lasting exercise shield", buy = 12500000, count = 14400 },
+		{ "lasting exercise sword", buy = 12500000, count = 14400 },
+		{ "longsword", buy = 160, sell = 51 },
+		{ "mace", buy = 90, sell = 30 },
+		{ "morning star", buy = 430, sell = 100 },
+		{ "orcish axe", sell = 350 },
+		{ "rapier", buy = 15, sell = 5 },
+		{ "sabre", buy = 35, sell = 12 },
+		{ "short sword", buy = 26, sell = 10 },
+		{ "sickle", buy = 7, sell = 3 },
+		{ "spike sword", buy = 8000, sell = 240 },
+		{ "sword", buy = 85, sell = 25 },
+		{ "throwing knife", buy = 25, sell = 2 },
+		{ "two handed sword", buy = 950, sell = 450 },
+		{ "war hammer", buy = 10000, sell = 470 },
+	},
+	messages = {
+		greet = "I welcome thee, |PLAYERNAME|! I suppose you are looking for a trade in fine weapons!",
+		farewell = "Goodbye and please bring more gold next time <chuckles>. I mean, it would be nice to see you again.",
+	},
+	answers = {
+		{ "name", also = { "job" }, text = "I am Romella and I will be serving you today." },
+		{ "weapons", text = "I have many weapons to offer. If you'd like to see my offers, ask me for a {trade}." },
+		{ "ware", text = "I sell and buy weapons. If you'd like to see my offers, ask me for a {trade}." },
+		{ "army", text = "Our warehouse is the main supplier of the local garrison." },
+		{ "news", text = "It says the amazons are looking for a certain magical weapon in this area." },
+		{ "amazons", text = "I wonder how they finance themselves. I bet they are secretly trading in some strange stuff." },
+		{ "ferumbras", text = "Make sure to buy some extra weapons before facing that one." },
+		{ "excalibug", text = "I heard the amazons are after it." },
+		{ "swamps", text = "Don't go exploring without weapons. Especially you'll need a machete." },
+	},
+})

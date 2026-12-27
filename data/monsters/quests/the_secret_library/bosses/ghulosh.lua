@@ -1,140 +1,62 @@
-local mType = Game.createMonsterType("Ghulosh")
-local monster = {}
+monster("Ghulosh", {
+	description = "Ghulosh",
+	health = 300000, experience = 45000, speed = 50,
+	outfit = { look = 1062, head = 78, body = 113, legs = 94, feet = 18, addons = 3 },
+	corpse = 26133,
+	reward_boss = true,
 
-monster.description = "Ghulosh"
-monster.experience = 45000
-monster.outfit = {
-	lookType = 1062,
-	lookHead = 78,
-	lookBody = 113,
-	lookLegs = 94,
-	lookFeet = 18,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 1608, rank = "archfoe" },
 
-monster.events = {
-	"ghuloshThink",
-}
+	retarget = { every = 2, chance = 4 },
+	prefers = { nearest = 100 },
+	steady = 98,
+	events = { "ghuloshThink" },
 
-monster.bosstiary = {
-	bossRaceId = 1608,
-	bossRace = RARITY_ARCHFOE,
-}
+	loot = {
+		{ "platinum coin", chance = 90, count = 53 },
+		{ "crystal coin", chance = 90, count = 12 },
+		{ "great spirit potion", chance = 90, count = 8 },
+		{ "supreme health potion", chance = 90, count = 8 },
+		{ "ultimate mana potion", chance = 90, count = 10 },
+		{ "ultimate spirit potion", chance = 90, count = 8 },
+		{ "silver token", chance = 90, count = 6 },
+		{ "bullseye potion", chance = 90 },
+		{ "demon horn", chance = 90 },
+		{ "magic sulphur", chance = 90 },
+		{ 3039, chance = 90 }, -- red gem
+		{ "stone skin amulet", chance = 90 },
+		{ "yellow gem", chance = 90 },
+		{ "wand of voodoo", chance = 90 },
+		{ "mastermind potion", chance = 30, count = 2 },
+		{ 49271, chance = 30, count = 2 }, -- transcendence potion
+		{ "onyx chip", chance = 30, count = 12 },
+		{ "small diamond", chance = 30, count = 12 },
+		{ "small emerald", chance = 30, count = 12 },
+		{ "small ruby", chance = 30, count = 12 },
+		{ "small topaz", chance = 30, count = 12 },
+		{ "blue gem", chance = 30 },
+		{ "solid rage", chance = 30 },
+		{ "gold token", chance = 1 },
+		{ "butcher's axe", chance = 1 },
+		{ "dreaded cleaver", chance = 1 },
+		{ "mercenary sword", chance = 1 },
+		{ "slightly rusted shield", chance = 5.88 },
+		{ "slightly rusted helmet", chance = 35.29 },
+		{ "epaulette", chance = 0.5 },
+		{ "giant emerald", chance = 0.5 },
+		{ "unliving demonbone", chance = 0.5 },
+	},
 
-monster.health = 300000
-monster.maxHealth = 300000
-monster.race = "blood"
-monster.corpse = 26133
-monster.speed = 50
-monster.manaCost = 0
+	resists = { energy = 5, earth = -5, ice = 20, holy = -5, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 4,
-}
+	attacks = {
+		{ "melee", skill = 150, attack = 280, every = 1 },
+		{ element = "death", damage = { 900, 1500 }, chance = 12, length = 8, effect = "death area" },
+		{ element = "death", damage = { 210, 600 }, chance = 12, length = 8, effect = "death area" },
+		{ element = "death", damage = { 210, 600 }, chance = 12, range = 7, radius = 3, effect = "death area" },
+		{ element = "life drain", damage = { 1500, 2000 }, chance = 12, range = 7, radius = 3, effect = "blood" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 90000, maxCount = 53 },
-	{ name = "crystal coin", chance = 90000, maxCount = 12 },
-	{ name = "great spirit potion", chance = 90000, maxCount = 8 },
-	{ name = "supreme health potion", chance = 90000, maxCount = 8 },
-	{ name = "ultimate mana potion", chance = 90000, maxCount = 10 },
-	{ name = "ultimate spirit potion", chance = 90000, maxCount = 8 },
-	{ name = "silver token", chance = 90000, maxCount = 6 },
-	{ name = "bullseye potion", chance = 90000 },
-	{ name = "demon horn", chance = 90000 },
-	{ name = "magic sulphur", chance = 90000 },
-	{ id = 3039, chance = 90000 }, -- red gem
-	{ name = "stone skin amulet", chance = 90000 },
-	{ name = "yellow gem", chance = 90000 },
-	{ name = "wand of voodoo", chance = 90000 },
-	{ name = "mastermind potion", chance = 30000, maxCount = 2 },
-	{ id = 49271, chance = 30000, maxCount = 2 }, -- transcendence potion
-	{ name = "onyx chip", chance = 30000, maxCount = 12 },
-	{ name = "small diamond", chance = 30000, maxCount = 12 },
-	{ name = "small emerald", chance = 30000, maxCount = 12 },
-	{ name = "small ruby", chance = 30000, maxCount = 12 },
-	{ name = "small topaz", chance = 30000, maxCount = 12 },
-	{ name = "blue gem", chance = 30000 },
-	{ name = "solid rage", chance = 30000 },
-	{ name = "gold token", chance = 1000 },
-	{ name = "butcher's axe", chance = 1000 },
-	{ name = "dreaded cleaver", chance = 1000 },
-	{ name = "mercenary sword", chance = 1000 },
-	{ name = "slightly rusted shield", chance = 5880 },
-	{ name = "slightly rusted helmet", chance = 35290 },
-	{ name = "epaulette", chance = 500 },
-	{ name = "giant emerald", chance = 500 },
-	{ name = "unliving demonbone", chance = 500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1000, chance = 100, skill = 150, attack = 280 },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = -900, maxDamage = -1500, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = -210, maxDamage = -600, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = -210, maxDamage = -600, range = 7, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_LIFEDRAIN, minDamage = -1500, maxDamage = -2000, range = 7, radius = 3, effect = CONST_ME_DRAWBLOOD, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+})

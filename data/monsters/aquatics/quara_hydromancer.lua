@@ -1,132 +1,48 @@
-local mType = Game.createMonsterType("Quara Hydromancer")
-local monster = {}
+monster("Quara Hydromancer", {
+	health = 1100, experience = 950, speed = 245,
+	outfit = { look = 47 },
+	corpse = 6066,
+	light = { level = 2, color = 35 },
 
-monster.description = "a quara hydromancer"
-monster.experience = 950
-monster.outfit = {
-	lookType = 47,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 243, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Calassa, Frozen Trench, Yalahar (Sunken Quarter).",
+	},
 
-monster.raceId = 243
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Calassa, Frozen Trench, Yalahar (Sunken Quarter).",
-}
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.health = 1100
-monster.maxHealth = 1100
-monster.race = "blood"
-monster.corpse = 6066
-monster.speed = 245
-monster.manaCost = 0
+	says = { "Qua hah tsh!", "Teech tsha tshul!", "Quara tsha Fach!", "Tssssha Quara!", "Blubber.", "Blup." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 50, count = 60 },
+		{ "gold coin", chance = 40, count = 50 },
+		{ "quara eye", chance = 15.93 },
+		{ "white pearl", chance = 5.25 },
+		{ "small emerald", chance = 5.111, count = 2 },
+		{ "shrimp", chance = 4.545, count = 5 },
+		{ "black pearl", chance = 3.15 },
+		{ "great mana potion", chance = 2.88 },
+		{ "fish fin", chance = 1.41 },
+		{ 3098, chance = 1.218 }, -- ring of healing
+		{ "wand of cosmic energy", chance = 0.98 },
+		{ "knight armor", chance = 0.23 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -25, earth = -10, fire = 100, ["life drain"] = 100, drown = 100, ice = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 }, over_time = { condition = "poison", total = 100, every = 4 }, effect = "blood" },
+		{ element = "ice", damage = { 100, 180 }, chance = 10, length = 8, effect = "bubbles" },
+		{ element = "ice", damage = { 90, 150 }, chance = 10, radius = 3, effect = "bubbles" },
+		{ element = "life drain", damage = { 170, 240 }, chance = 10, length = 8, effect = "poison hit" },
+		{ element = "life drain", damage = { 0, 170 }, chance = 15, range = 7, effect = "red magic" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 15, range = 7, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 2,
-	color = 35,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Qua hah tsh!", yell = false },
-	{ text = "Teech tsha tshul!", yell = false },
-	{ text = "Quara tsha Fach!", yell = false },
-	{ text = "Tssssha Quara!", yell = false },
-	{ text = "Blubber.", yell = false },
-	{ text = "Blup.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 50000, maxCount = 60 },
-	{ name = "gold coin", chance = 40000, maxCount = 50 },
-	{ name = "quara eye", chance = 15930 },
-	{ name = "white pearl", chance = 5250 },
-	{ name = "small emerald", chance = 5111, maxCount = 2 },
-	{ name = "shrimp", chance = 4545, maxCount = 5 },
-	{ name = "black pearl", chance = 3150 },
-	{ name = "great mana potion", chance = 2880 },
-	{ name = "fish fin", chance = 1410 },
-	{ id = 3098, chance = 1218 }, -- ring of healing
-	{ name = "wand of cosmic energy", chance = 980 },
-	{ name = "knight armor", chance = 230 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80, effect = CONST_ME_DRAWBLOOD, condition = { type = CONDITION_POISON, totalDamage = 100, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -100, maxDamage = -180, length = 8, spread = 0, effect = CONST_ME_BUBBLES, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -90, maxDamage = -150, radius = 3, effect = CONST_ME_BUBBLES, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -170, maxDamage = -240, length = 8, spread = 0, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -170, range = 7, effect = CONST_ME_MAGIC_RED, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -600, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 15000 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 30,
-	mitigation = 1.04,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 100, maxDamage = 120, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 15, mitigation = 1.04,
+	defenses = {
+		{ heals = { 100, 120 }, chance = 15, effect = "blue magic" },
+	},
+})

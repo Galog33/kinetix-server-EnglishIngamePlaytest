@@ -1,31 +1,3 @@
-local internalNpcName = "Santa Claus"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 0,
-	lookBody = 112,
-	lookLegs = 93,
-	lookFeet = 95,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local normalItems = {
 	{ 7439, 7440, 7443 },
 	{ 3599, 6507 },
@@ -78,6 +50,11 @@ local function getReward()
 	return rewardTable[math.random(#rewardTable)]
 end
 
+local npcHandler = npc("Santa Claus", {
+	job = "trader",
+	outfit = { look = 160, body = 112, legs = 93, feet = 95 },
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	if not player or not npcHandler:checkInteraction(npc, creature) then
@@ -121,6 +98,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,144 +1,58 @@
-local mType = Game.createMonsterType("Lost Berserker")
-local monster = {}
+monster("Lost Berserker", {
+	health = 5900, experience = 4800, speed = 150,
+	outfit = { look = 496 },
+	corpse = 16071,
 
-monster.description = "a lost berserker"
-monster.experience = 4800
-monster.outfit = {
-	lookType = 496,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 888, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Warzones 2 and 3.",
+	},
 
-monster.raceId = 888
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Warzones 2 and 3.",
-}
+	retarget = { every = 4, chance = 15 },
+	avoids = { "fire", "energy" },
 
-monster.health = 5900
-monster.maxHealth = 5900
-monster.race = "blood"
-monster.corpse = 16071
-monster.speed = 150
-monster.manaCost = 0
+	says = { "Kill! Kiill! Kill!", "Death! Death! Death!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 15,
-}
+	loot = {
+		{ "piggy bank", chance = 3.92 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "platinum coin", count = 9 },
+		{ 3097, chance = 2.28 }, -- dwarven ring
+		{ "knight axe", chance = 2.07 },
+		{ "fire axe", chance = 0.38 },
+		{ "royal helmet", chance = 0.15 },
+		{ "guardian shield", chance = 1.4 },
+		{ "tower shield", chance = 1.002 },
+		{ "black shield", chance = 0.64 },
+		{ "brown mushroom", chance = 15.19, count = 2 },
+		{ "iron ore", chance = 8.49 },
+		{ "magic sulphur", chance = 0.72 },
+		{ "chaos mace", chance = 0.55 },
+		{ "spiked squelcher", chance = 0.81 },
+		{ "great mana potion", chance = 13.65 },
+		{ "great health potion", chance = 13.65 },
+		{ "terra boots", chance = 0.64 },
+		{ "small topaz", chance = 7.97, count = 2 },
+		{ "clay lump", chance = 0.93 },
+		{ 12600, chance = 2.05 }, -- coal
+		{ "violet crystal shard", chance = 3.5 },
+		{ "brown crystal splinter", chance = 7.54, count = 2 },
+		{ "blue crystal splinter", chance = 4.61 },
+		{ "green crystal fragment", chance = 6.87 },
+		{ "drill bolt", chance = 8.21, count = 10 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 20, energy = 100, earth = 100, fire = 10, ice = 10, death = 15 },
+	immune = { "paralysis" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 501 } },
+		{ element = "physical", damage = { 0, 300 }, chance = 15, range = 7, missile = "whirling axe" },
+		{ element = "physical", damage = { 0, 250 }, chance = 15, range = 7, radius = 3, effect = "explosion", missile = "explosion", aim = "target" },
+		{ element = "mana drain", damage = { 50, 100 }, chance = 10, radius = 5, effect = "red magic" },
+		{ slows = { by = 0.8, lasts = 20 }, chance = 10, radius = 2, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Kill! Kiill! Kill!", yell = false },
-	{ text = "Death! Death! Death!", yell = false },
-}
-
-monster.loot = {
-	{ name = "piggy bank", chance = 3920 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "platinum coin", chance = 100000, maxCount = 9 },
-	{ id = 3097, chance = 2280 }, -- dwarven ring
-	{ name = "knight axe", chance = 2070 },
-	{ name = "fire axe", chance = 380 },
-	{ name = "royal helmet", chance = 150 },
-	{ name = "guardian shield", chance = 1400 },
-	{ name = "tower shield", chance = 1002 },
-	{ name = "black shield", chance = 640 },
-	{ name = "brown mushroom", chance = 15190, maxCount = 2 },
-	{ name = "iron ore", chance = 8490 },
-	{ name = "magic sulphur", chance = 720 },
-	{ name = "chaos mace", chance = 550 },
-	{ name = "spiked squelcher", chance = 810 },
-	{ name = "great mana potion", chance = 13650 },
-	{ name = "great health potion", chance = 13650 },
-	{ name = "terra boots", chance = 640 },
-	{ name = "small topaz", chance = 7970, maxCount = 2 },
-	{ name = "clay lump", chance = 930 },
-	{ id = 12600, chance = 2050 }, -- coal
-	{ name = "violet crystal shard", chance = 3500 },
-	{ name = "brown crystal splinter", chance = 7540, maxCount = 2 },
-	{ name = "blue crystal splinter", chance = 4610 },
-	{ name = "green crystal fragment", chance = 6870 },
-	{ name = "drill bolt", chance = 8210, maxCount = 10 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -501 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -300, range = 7, shootEffect = CONST_ANI_WHIRLWINDAXE, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -250, range = 7, radius = 3, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_EXPLOSIONAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -50, maxDamage = -100, radius = 5, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -800, radius = 2, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 80,
-	mitigation = 2.40,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 80, defense = 40, mitigation = 2.4,
+})

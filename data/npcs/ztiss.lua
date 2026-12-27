@@ -1,28 +1,12 @@
-local internalNpcName = "Ztiss"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 340,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Ztiss", {
+	outfit = { look = 340 },
+	messages = {
+		greet = "Be greeted my .. {guezt}.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -72,8 +56,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted my .. {guezt}.")
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

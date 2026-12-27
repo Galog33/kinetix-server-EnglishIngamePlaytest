@@ -1,149 +1,63 @@
-local mType = Game.createMonsterType("Plaguesmith")
-local monster = {}
+monster("Plaguesmith", {
+	health = 8250, experience = 3800, speed = 160,
+	outfit = { look = 247 },
+	race = "venom",
+	corpse = 6515,
 
-monster.description = "a plaguesmith"
-monster.experience = 3800
-monster.outfit = {
-	lookType = 247,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 314, class = "demon", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Pits of Inferno, Formorgar Mines, Edron Demon Forge (The Vats, The Foundry), Magician Quarter, Alchemist Quarter, Roshamuul Prison, Grounds of Plague and Halls of Ascension.",
+	},
 
-monster.raceId = 314
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Pits of Inferno, Formorgar Mines, Edron Demon Forge (The Vats, The Foundry), \z
-	Magician Quarter, Alchemist Quarter, Roshamuul Prison, Grounds of Plague and Halls of Ascension.",
-}
+	flees_below = 500, steady = 70,
+	avoids = { "energy" },
 
-monster.health = 8250
-monster.maxHealth = 8250
-monster.race = "venom"
-monster.corpse = 6515
-monster.speed = 160
-monster.manaCost = 0
+	says = { "You are looking a bit feverish!", "You don't look that good!", "Hachoo!", "Cough Cough" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "emerald bangle", chance = 0.341 },
+		{ "silver brooch", chance = 2 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 40, count = 100 },
+		{ "gold coin", chance = 50, count = 65 },
+		{ "small amethyst", chance = 5, count = 3 },
+		{ "platinum coin", chance = 7.142, count = 2 },
+		{ 3092, chance = 4.347 }, -- axe ring
+		{ 3093, chance = 4.761 }, -- club ring
+		{ "piece of iron", chance = 20 },
+		{ "mouldy cheese", chance = 50 },
+		{ 3122, chance = 60 }, -- dirty cape
+		{ "two handed sword", chance = 20 },
+		{ "war hammer", chance = 2.127 },
+		{ "morning star", chance = 29 },
+		{ "battle hammer", chance = 20 },
+		{ "hammer of wrath", chance = 0.952 },
+		{ "knight legs", chance = 6.25 },
+		{ "steel shield", chance = 20 },
+		{ "steel boots", chance = 1.123 },
+		{ "piece of royal steel", chance = 1.234 },
+		{ "piece of hell steel", chance = 1.01 },
+		{ "piece of draconian steel", chance = 1.03 },
+		{ "soul orb", chance = 11.111 },
+		{ "demonic essence", chance = 9.033 },
+		{ "onyx arrow", chance = 7.692, count = 4 },
+		{ "great health potion", chance = 10 },
+		{ 8896, chance = 0.54 }, -- slightly rusted armor
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = -10, earth = 100, fire = 30, ice = 20, holy = -10, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 500,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 539 }, every = 1.5, over_time = { condition = "poison", total = 200, every = 4 } },
+		{ element = "earth", damage = { 60, 114 }, chance = 15, radius = 4, effect = "poison area" },
+		{ "plaguesmith wave", damage = { 100, 350 }, chance = 10 },
+		{ slows = { by = 0.8, lasts = 30 }, chance = 15, radius = 4, effect = "poison area" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You are looking a bit feverish!", yell = false },
-	{ text = "You don't look that good!", yell = false },
-	{ text = "Hachoo!", yell = false },
-	{ text = "Cough Cough", yell = false },
-}
-
-monster.loot = {
-	{ name = "emerald bangle", chance = 341 },
-	{ name = "silver brooch", chance = 2000 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 40000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 65 },
-	{ name = "small amethyst", chance = 5000, maxCount = 3 },
-	{ name = "platinum coin", chance = 7142, maxCount = 2 },
-	{ id = 3092, chance = 4347 }, -- axe ring
-	{ id = 3093, chance = 4761 }, -- club ring
-	{ name = "piece of iron", chance = 20000 },
-	{ name = "mouldy cheese", chance = 50000 },
-	{ id = 3122, chance = 60000 }, -- dirty cape
-	{ name = "two handed sword", chance = 20000 },
-	{ name = "war hammer", chance = 2127 },
-	{ name = "morning star", chance = 29000 },
-	{ name = "battle hammer", chance = 20000 },
-	{ name = "hammer of wrath", chance = 952 },
-	{ name = "knight legs", chance = 6250 },
-	{ name = "steel shield", chance = 20000 },
-	{ name = "steel boots", chance = 1123 },
-	{ name = "piece of royal steel", chance = 1234 },
-	{ name = "piece of hell steel", chance = 1010 },
-	{ name = "piece of draconian steel", chance = 1030 },
-	{ name = "soul orb", chance = 11111 },
-	{ name = "demonic essence", chance = 9033 },
-	{ name = "onyx arrow", chance = 7692, maxCount = 4 },
-	{ name = "great health potion", chance = 10000 },
-	{ id = 8896, chance = 540 }, -- slightly rusted armor
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1500, chance = 100, minDamage = 0, maxDamage = -539, condition = { type = CONDITION_POISON, totalDamage = 200, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -60, maxDamage = -114, radius = 4, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "plaguesmith wave", interval = 2000, chance = 10, minDamage = -100, maxDamage = -350, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -800, radius = 4, effect = CONST_ME_POISONAREA, target = false, duration = 30000 },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 30,
-	mitigation = 1.32,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 200, maxDamage = 280, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 440, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 30 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 40, mitigation = 1.32,
+	defenses = {
+		{ heals = { 200, 280 }, chance = 10, effect = "blue magic" },
+		{ hastens = { by = 0.44, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

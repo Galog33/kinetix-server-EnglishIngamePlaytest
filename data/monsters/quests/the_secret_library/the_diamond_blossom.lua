@@ -1,105 +1,25 @@
-local mType = Game.createMonsterType("The Diamond Blossom")
-local monster = {}
+monster("The Diamond Blossom", {
+	description = "The Diamond Blossom",
+	health = 20000, experience = 10000, speed = 175,
+	outfit = { look = 1068, head = 9, legs = 86, feet = 79, addons = 3 },
+	race = "undead",
+	corpse = 28802,
+	reward_boss = true,
 
-monster.description = "The Diamond Blossom"
-monster.experience = 10000
-monster.outfit = {
-	lookType = 1068,
-	lookHead = 9,
-	lookBody = 0,
-	lookLegs = 86,
-	lookFeet = 79,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 1598, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1598,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	events = { "AsurasMechanic" },
 
-monster.health = 20000
-monster.maxHealth = 20000
-monster.race = "undead"
-monster.corpse = 28802
-monster.speed = 175
-monster.manaCost = 0
+	resists = { death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.events = {
-	"AsurasMechanic",
-}
+	attacks = {
+		{ "melee", damage = { 0, 200 } },
+		{ element = "physical", damage = { 0, 180 }, every = 1, chance = 15, range = 7, effect = "poff", missile = "snowball" },
+		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -200 },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -180, range = 7, shootEffect = CONST_ANI_SNOWBALL, effect = CONST_ME_POFF, target = false },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_ENERGYDAMAGE, minDamage = 0, maxDamage = -175, length = 3, spread = 0, effect = CONST_ME_POFF, target = false },
-}
-
-monster.defenses = {
-	defense = 33,
-	armor = 28,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 28, defense = 33,
+})

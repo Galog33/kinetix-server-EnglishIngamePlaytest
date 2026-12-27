@@ -1,108 +1,31 @@
-local mType = Game.createMonsterType("Zomba")
-local monster = {}
+monster("Zomba", {
+	description = "Zomba",
+	health = 300, experience = 300, speed = 90,
+	outfit = { look = 570 },
+	corpse = 19103,
+	illusionable = true, reward_boss = true, pushes_creatures = false,
 
-monster.description = "Zomba"
-monster.experience = 300
-monster.outfit = {
-	lookType = 570,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 956, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 956,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 10,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 19103
-monster.speed = 90
-monster.manaCost = 0
+	says = { "Groarrrr! Rwarrrr!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ 3031, count = 25 }, -- gold coin
+		{ 9691, count = 2 }, -- lion's mane
+		{ 3035, chance = 25 }, -- platinum coin
+		{ 3052, chance = 12.5 }, -- life ring
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { earth = 40, ice = -15, holy = 20, death = -8 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", skill = 30, attack = 20 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Groarrrr! Rwarrrr!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 25 }, -- gold coin
-	{ id = 9691, chance = 100000, maxCount = 2 }, -- lion's mane
-	{ id = 3035, chance = 25000 }, -- platinum coin
-	{ id = 3052, chance = 12500 }, -- life ring
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 30, attack = 20 },
-}
-
-monster.defenses = {
-	defense = 13,
-	armor = 6,
-	mitigation = 0.40,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -8 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 6, defense = 13, mitigation = 0.4,
+})

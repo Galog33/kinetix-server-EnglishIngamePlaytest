@@ -1,35 +1,16 @@
-local internalNpcName = "Minzy"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 1
-
--- ASSUMED(15.40): the sources do not show the clothes
-npcConfig.outfit = {
-	lookType = 54,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 -- Only her prices are known. ASSUMED(15.40): her words
 local offer = {}
+
+local npcHandler = npc("Minzy", {
+	-- ASSUMED(15.40): the sources do not show the clothes
+	outfit = { look = 54 },
+	walks = { squares = 1 },
+	messages = {
+		greet = "Hello dear! Do you want to {help} us with the cauldron, or to trade your {favour}?",
+		farewell = "Take care, dear.",
+		walkaway = "Take care, dear.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -89,10 +70,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hello dear! Do you want to {help} us with the cauldron, or to trade your {favour}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, dear.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Take care, dear.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

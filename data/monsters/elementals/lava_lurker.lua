@@ -1,118 +1,31 @@
-local mType = Game.createMonsterType("Lava Lurker")
-local monster = {}
+monster("Lava Lurker", {
+	health = 5900, experience = 4000, speed = 58,
+	outfit = { look = 1041 },
+	race = "fire",
+	corpse = 27586,
+	light = { level = 5, color = 192 },
 
-monster.description = "a lava lurker"
-monster.experience = 4000
-monster.outfit = {
-	lookType = 1041,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1563, class = "elemental", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Gnome Deep Hub",
+	},
 
-monster.raceId = 1563
-monster.Bestiary = {
-	class = "Elemental",
-	race = BESTY_RACE_ELEMENTAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Gnome Deep Hub",
-}
+	retarget = { every = 5, chance = 8 },
+	avoids = { "energy", "poison" },
 
-monster.health = 5900
-monster.maxHealth = 5900
-monster.race = "fire"
-monster.corpse = 27586
-monster.speed = 58
-monster.manaCost = 0
+	loot = {
+		{ 676, chance = 14.62, count = 2 }, -- small enchanted ruby
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { fire = 100 },
+	absorbs = { fire = 100 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 200 } },
+		{ element = "fire", damage = { 70, 300 }, every = 1, chance = 15, range = 7, length = 3, effect = "burning" },
+		{ element = "fire", damage = { 0, 100 }, every = 1, chance = 12, range = 7, length = 6, effect = "burning" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 5,
-	color = 192,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 676, chance = 14620, maxCount = 2 }, -- small enchanted ruby
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -200 },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -70, maxDamage = -300, range = 7, length = 3, spread = 0, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_FIREDAMAGE, minDamage = 0, maxDamage = -100, range = 7, length = 6, spread = 0, effect = CONST_ME_HITBYFIRE, target = false },
-}
-
-monster.defenses = {
-	defense = 33,
-	armor = 82,
-	mitigation = 2.16,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-monster.heals = {
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-}
-
-mType:register(monster)
+	armor = 82, defense = 33, mitigation = 2.16,
+})

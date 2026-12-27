@@ -1,39 +1,15 @@
-local internalNpcName = "Paulie"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 78,
-	lookBody = 86,
-	lookLegs = 114,
-	lookFeet = 116,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Don't forget to deposit your money here in the Global Bank before you head out for adventure.", yell = false },
-}
-
-local npcHandler = npcType:converse()
-
 local count = {}
+
+local npcHandler = npc("Paulie", {
+	job = "banker",
+	outfit = { look = 128, head = 78, body = 86, legs = 114, feet = 116 },
+	still = true,
+	says = { "Don't forget to deposit your money here in the Global Bank before you head out for adventure." },
+	messages = {
+		farewell = "Have a nice day.",
+		walkaway = "Have a nice day.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -319,9 +295,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Have a nice day.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Have a nice day.")
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

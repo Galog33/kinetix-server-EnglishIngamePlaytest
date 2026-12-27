@@ -1,159 +1,75 @@
-local mType = Game.createMonsterType("Hellhound")
-local monster = {}
+monster("Hellhound", {
+	health = 7500, experience = 5440, speed = 180,
+	outfit = { look = 240 },
+	corpse = 6331,
+	light = { level = 3, color = 206 },
 
-monster.description = "a hellhound"
-monster.experience = 5440
-monster.outfit = {
-	lookType = 240,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 294, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Pits of Inferno (Infernatil's Throneroom), The Inquisition Quest Area, Hellgorge, Roshamuul Prison, Chyllfroest, Oramond Dungeon, The Extension Site and Asura Vaults.",
+	},
 
-monster.raceId = 294
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Pits of Inferno (Infernatil's Throneroom), The Inquisition Quest Area, Hellgorge, \z
-	Roshamuul Prison, Chyllfroest, Oramond Dungeon, The Extension Site and Asura Vaults.",
-}
+	steady = 70,
 
-monster.health = 7500
-monster.maxHealth = 7500
-monster.race = "blood"
-monster.corpse = 6331
-monster.speed = 180
-monster.manaCost = 0
+	shouts = { "GROOOOWL!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 7426, chance = 1.76 }, -- amber staff
+		{ 7368, chance = 22, count = 10 }, -- assassin star
+		{ 3116, chance = 0.792 }, -- big bone
+		{ 3027, chance = 8.096, count = 4 }, -- black pearl
+		{ 16131, chance = 11 }, -- blazing bone
+		{ 6558, chance = 17.6, count = 2 }, -- flask of demonic blood
+		{ 6499, chance = 17.6 }, -- demonic essence
+		{ 4871, chance = 0.352 }, -- explorer brooch
+		{ 9636, chance = 8.8 }, -- fiery heart
+		{ 3280, chance = 6.16 }, -- fire sword
+		{ 3281, chance = 0.88 }, -- giant sword
+		{ 9058, chance = 1.32 }, -- gold ingot
+		{ 238, chance = 26.4, count = 3 }, -- great mana potion
+		{ 7642, chance = 17.6 }, -- great spirit potion
+		{ 3038, chance = 0.88 }, -- green gem
+		{ 3582, chance = 26.4, count = 14 }, -- ham
+		{ 5925, chance = 8.8 }, -- hardened bone
+		{ 9637, chance = 17.6 }, -- hellhound slobber
+		{ 3318, chance = 6.6 }, -- knight axe
+		{ 817, chance = 2.64 }, -- magma amulet
+		{ 818, chance = 1.32 }, -- magma boots
+		{ 826, chance = 0.704 }, -- magma coat
+		{ 821, chance = 0.88 }, -- magma legs
+		{ 827, chance = 0.792 }, -- magma monocle
+		{ 7421, chance = 0.88 }, -- onyx flail
+		{ 3035, chance = 88, count = 7 }, -- platinum coin
+		{ 3039, chance = 3.96 }, -- red gem
+		{ 6553, chance = 0.88 }, -- ruthless axe
+		{ 3032, chance = 8.8, count = 3 }, -- small emerald
+		{ 3030, chance = 8.8, count = 3 }, -- small ruby
+		{ 9057, chance = 8.8, count = 3 }, -- small topaz
+		{ 5944, chance = 17.6 }, -- soul orb
+		{ 7643, chance = 14.08 }, -- ultimate health potion
+		{ 3071, chance = 6.16 }, -- wand of inferno
+		{ 3037, chance = 3.96 }, -- yellow gem
+		{ 5911, chance = 2.64 }, -- red piece of cloth
+		{ 5910, chance = 4.4 }, -- green piece of cloth
+		{ 5914, chance = 5.28 }, -- yellow piece of cloth
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 10, earth = 20, fire = 100, ice = -5, holy = -5 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 520 }, over_time = { condition = "poison", total = 800, every = 4 } },
+		{ element = "earth", damage = { 300, 700 }, chance = 5, length = 8, spread = 3, effect = "biting plant" },
+		{ element = "death", damage = { 395, 498 }, chance = 10, range = 7, effect = "small clouds", missile = "sudden death" },
+		{ element = "fire", damage = { 350, 660 }, chance = 10, length = 8, spread = 3, effect = "fire area" },
+		{ element = "life drain", damage = { 350, 976 }, chance = 10, length = 8, spread = 3, effect = "red magic" },
+		{ element = "fire", damage = { 200, 403 }, chance = 10, radius = 1, effect = "burning", aim = "target" },
+		{ element = "earth", damage = { 300, 549 }, chance = 5, range = 7, effect = "poison area", missile = "poison" },
+	},
 
-monster.light = {
-	level = 3,
-	color = 206,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "GROOOOWL!", yell = true },
-}
-
-monster.loot = {
-	{ id = 7426, chance = 1760 }, -- amber staff
-	{ id = 7368, chance = 22000, maxCount = 10 }, -- assassin star
-	{ id = 3116, chance = 792 }, -- big bone
-	{ id = 3027, chance = 8096, maxCount = 4 }, -- black pearl
-	{ id = 16131, chance = 11000 }, -- blazing bone
-	{ id = 6558, chance = 17600, maxCount = 2 }, -- flask of demonic blood
-	{ id = 6499, chance = 17600 }, -- demonic essence
-	{ id = 4871, chance = 352 }, -- explorer brooch
-	{ id = 9636, chance = 8800 }, -- fiery heart
-	{ id = 3280, chance = 6160 }, -- fire sword
-	{ id = 3281, chance = 880 }, -- giant sword
-	{ id = 9058, chance = 1320 }, -- gold ingot
-	{ id = 238, chance = 26400, maxCount = 3 }, -- great mana potion
-	{ id = 7642, chance = 17600 }, -- great spirit potion
-	{ id = 3038, chance = 880 }, -- green gem
-	{ id = 3582, chance = 26400, maxCount = 14 }, -- ham
-	{ id = 5925, chance = 8800 }, -- hardened bone
-	{ id = 9637, chance = 17600 }, -- hellhound slobber
-	{ id = 3318, chance = 6600 }, -- knight axe
-	{ id = 817, chance = 2640 }, -- magma amulet
-	{ id = 818, chance = 1320 }, -- magma boots
-	{ id = 826, chance = 704 }, -- magma coat
-	{ id = 821, chance = 880 }, -- magma legs
-	{ id = 827, chance = 792 }, -- magma monocle
-	{ id = 7421, chance = 880 }, -- onyx flail
-	{ id = 3035, chance = 88000, maxCount = 7 }, -- platinum coin
-	{ id = 3039, chance = 3960 }, -- red gem
-	{ id = 6553, chance = 880 }, -- ruthless axe
-	{ id = 3032, chance = 8800, maxCount = 3 }, -- small emerald
-	{ id = 3030, chance = 8800, maxCount = 3 }, -- small ruby
-	{ id = 9057, chance = 8800, maxCount = 3 }, -- small topaz
-	{ id = 5944, chance = 17600 }, -- soul orb
-	{ id = 7643, chance = 14080 }, -- ultimate health potion
-	{ id = 3071, chance = 6160 }, -- wand of inferno
-	{ id = 3037, chance = 3960 }, -- yellow gem
-	{ id = 5911, chance = 2640 }, -- red piece of cloth
-	{ id = 5910, chance = 4400 }, -- green piece of cloth
-	{ id = 5914, chance = 5280 }, -- yellow piece of cloth
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -520, condition = { type = CONDITION_POISON, totalDamage = 800, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -700, length = 8, spread = 3, effect = CONST_ME_CARNIPHILA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -395, maxDamage = -498, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -350, maxDamage = -660, length = 8, spread = 3, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -350, maxDamage = -976, length = 8, spread = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -403, radius = 1, effect = CONST_ME_HITBYFIRE, target = true },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -549, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 60,
-	mitigation = 2.75,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 320, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 220, maxDamage = 425, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, defense = 40, mitigation = 2.75,
+	defenses = {
+		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },
+		{ heals = { 220, 425 }, chance = 20, effect = "blue magic" },
+	},
+})

@@ -1,43 +1,11 @@
-local internalNpcName = "Eruaran"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 63,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local storage = Storage.DreamOutfit
-
 local action = {}
 local weapon = {}
 local weapon_sub = {}
-
 -- Messages
 local newAddon = "Here you are, enjoy your brand new addon!"
 local noItems = "You do not have all the required items."
 local alreadyHaveAddon = "It seems you already have this addon, don't you try to mock me son!"
-
 local Config = {
 	Create = {
 		Clusters = 20,
@@ -160,6 +128,17 @@ local ACTION = {
 	TRANSFORM = 3,
 }
 
+local npcHandler = npc("Eruaran", {
+	job = "trader",
+	outfit = { look = 63 },
+	messages = {
+		farewell = "Good bye!",
+	},
+	answers = {
+		{ "outfit", text = "What addon you are looking? I need for first addon: {dream warden mask} and for second {dream warden claw}." },
+	},
+})
+
 -- dream START --
 local function dreamFirst(npc, creature, message, keywords, parameters, node)
 	local player = Player(creature)
@@ -210,8 +189,8 @@ local function dreamSecond(npc, creature, message, keywords, parameters, node)
 		end
 	end
 end
--- dream END --
 
+-- dream END --
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	if not player then
@@ -477,23 +456,23 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-keywordHandler:addKeyword({ "outfit" }, StdModule.say, { npcHandler = npcHandler, text = "What addon you are looking? I need for first addon: {dream warden mask} and for second {dream warden claw}." })
-local node1 = keywordHandler:addKeyword({ "dream warden mask" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the first dream addon you need to give me 1 dream warden mask. Do you have them with you?" })
-node1:addChildKeyword({ "yes" }, dreamFirst, {})
-node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you got all neccessary items.", reset = true })
-
-local node2 = keywordHandler:addKeyword({ "dream warden claw" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the second dream addon you need to give me 1 dream warden claw. Do you have them with you?" })
-node2:addChildKeyword({ "yes" }, dreamSecond, {})
-node2:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you got all neccessary items.", reset = true })
-
--- Greeting message
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Goodbye, |PLAYERNAME|." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	{
+		"dream warden mask",
+		text = "To achieve the first dream addon you need to give me 1 dream warden mask. Do you have them with you?",
+		yes = { run = dreamFirst },
+		no = "Alright then. Come back when you got all neccessary items.",
+	},
+	{
+		"dream warden claw",
+		text = "To achieve the second dream addon you need to give me 1 dream warden claw. Do you have them with you?",
+		yes = { run = dreamSecond },
+		no = "Alright then. Come back when you got all neccessary items.",
+	},
+	-- Greeting message
+	{ "ashari", text = "Greetings, |PLAYERNAME|.", greets = true },
+	--Farewell message
+	{ "asgha thrazi", text = "Goodbye, |PLAYERNAME|.", parts = true },
+})

@@ -1,37 +1,18 @@
-local internalNpcName = "Marlene"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 75,
-	lookBody = 56,
-	lookLegs = 54,
-	lookFeet = 37,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Marlene." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Bruno's wife. Besides: Have you already heard the latest news about the seamonster, Aneus, or the rumours in this area?" })
-keywordHandler:addKeyword({ "bruno" }, StdModule.say, { npcHandler = npcHandler, text = "Bruno is a wonderful husband. But he is seldom at home. *looks a little bit sad*" })
-keywordHandler:addKeyword({ "graubart" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, old Graubart. A very nice person. But he is strange. He always is busy when I want to talk to him. *lost in thoughts*" })
-keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "My pleasure, I always enjoy sharing interesting stories." })
+local npcHandler = npc("Marlene", {
+	job = "sailor",
+	outfit = { look = 136, head = 75, body = 56, legs = 54, feet = 37 },
+	messages = {
+		greet = "Ahhh, welcome |PLAYERNAME|! Say, have you already heard the latest news about the {seamonster}, {Aneus}, or the {rumours} in this area?",
+		farewell = "Good bye and come again for another small talk! *waves*",
+	},
+	answers = {
+		{ "name", text = "My name is Marlene." },
+		{ "job", text = "I'm Bruno's wife. Besides: Have you already heard the latest news about the seamonster, Aneus, or the rumours in this area?" },
+		{ "bruno", text = "Bruno is a wonderful husband. But he is seldom at home. *looks a little bit sad*" },
+		{ "graubart", text = "Ah, old Graubart. A very nice person. But he is strange. He always is busy when I want to talk to him. *lost in thoughts*" },
+		{ "thank you", text = "My pleasure, I always enjoy sharing interesting stories." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -74,8 +55,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Ahhh, welcome |PLAYERNAME|! Say, have you already heard the latest news about the {seamonster}, {Aneus}, or the {rumours} in this area?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again for another small talk! *waves*")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

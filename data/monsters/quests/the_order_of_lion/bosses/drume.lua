@@ -1,166 +1,90 @@
-local mType = Game.createMonsterType("Drume")
-local monster = {}
+monster("Drume", {
+	description = "Drume",
+	health = 80000, experience = 25000, speed = 130,
+	outfit = { look = 1317, head = 38, body = 76, legs = 57, feet = 114, addons = 2 },
+	corpse = 33973,
+	reward_boss = true,
 
-monster.description = "Drume"
-monster.experience = 25000
-monster.outfit = {
-	lookType = 1317,
-	lookHead = 38,
-	lookBody = 76,
-	lookLegs = 57,
-	lookFeet = 114,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	boss = { number = 1957, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1957,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = { every = 4, chance = 25 },
+	prefers = { nearest = 50, weakest = 20, most_harmful = 20, random = 10 },
+	steady = 70,
+	avoids = { "energy" },
+	side = "lion usurper", fights = { "lion", "player" },
 
-monster.health = 80000
-monster.maxHealth = 80000
-monster.race = "blood"
-monster.corpse = 33973
-monster.speed = 130
-monster.manaCost = 0
-
-monster.faction = FACTION_LIONUSURPERS
-monster.enemyFactions = { FACTION_LION, FACTION_PLAYER }
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "preceptor lazare", chance = 10, interval = 8000, count = 1 },
-		{ name = "grand commander soeren", chance = 10, interval = 8000, count = 1 },
-		{ name = "grand chaplain gaunder", chance = 10, interval = 8000, count = 1 },
+	says = {
+		"I've studied the Cobras - I wield the secrets of the snake!",
+		"I am a true knight of the lion, you will never defeat the true order!",
+		"The Falcons will come to my aid in need!",
 	},
-}
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 25,
-}
+	loot = {
+		{ "energy bar" },
+		{ "platinum coin", count = 5 },
+		{ "supreme health potion", chance = 57.831, count = 20 },
+		{ "ultimate mana potion", chance = 55.723, count = 20 },
+		{ "yellow gem", chance = 35.843, count = 2 },
+		{ 3039, chance = 35.542, count = 2 }, -- red gem
+		{ "ultimate spirit potion", chance = 31.627, count = 6 },
+		{ "royal star", chance = 31.325, count = 100 },
+		{ "bullseye potion", chance = 22.59, count = 10 },
+		{ "berserk potion", chance = 21.988, count = 10 },
+		{ 49271, chance = 21.988, count = 10 }, -- transcendence potion
+		{ "blue gem", chance = 21.687, count = 2 },
+		{ "mastermind potion", chance = 17.771, count = 10 },
+		{ "green gem", chance = 17.47, count = 2 },
+		{ 281, chance = 15.06 }, -- giant shimmering pearl (green)
+		{ "gold ingot", chance = 13.253 },
+		{ "terra rod", chance = 11.145 },
+		{ "crystal coin", chance = 10.241 },
+		{ "stone skin amulet", chance = 10.241 },
+		{ "silver token", chance = 8.735, count = 3 },
+		{ "terra legs", chance = 8.735 },
+		{ "terra mantle", chance = 7.831 },
+		{ "raw watermelon tourmaline", chance = 7.229 },
+		{ "wand of voodoo", chance = 6.024 },
+		{ "violet gem", chance = 5.723 },
+		{ "terra hood", chance = 4.819 },
+		{ "terra amulet", chance = 4.518 },
+		{ "giant sapphire", chance = 4.217 },
+		{ "giant ruby", chance = 3.012 },
+		{ "underworld rod", chance = 2.41 },
+		{ "lion spangenhelm", chance = 0.3 },
+		{ "lion plate", chance = 0.3 },
+		{ "lion shield", chance = 0.3 },
+		{ "lion longsword", chance = 0.35 },
+		{ "lion hammer", chance = 0.3 },
+		{ "lion axe", chance = 0.3 },
+		{ "lion longbow", chance = 0.3 },
+		{ "lion spellbook", chance = 0.35 },
+		{ "lion wand", chance = 0.3 },
+		{ "lion amulet", chance = 0.3 },
+		{ "lion rod", chance = 0.3 },
+		{ "lion claws", chance = 0.3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 50,
-	health = 20,
-	damage = 20,
-	random = 10,
-}
+	resists = { physical = 35, energy = -20, earth = 100, holy = -20, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1100 }, effect = "blood" },
+		{ element = "holy", damage = { 850, 1150 }, every = 2.7, chance = 25, length = 8, effect = "holy area" },
+		{ element = "death", damage = { 800, 1200 }, every = 3.1, chance = 20, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "death", damage = { 800, 1000 }, every = 3.3, chance = 22, radius = 3, effect = "death area" },
+		{ element = "ice", damage = { 700, 900 }, every = 3.7, chance = 24, length = 4, effect = "ice attack" },
+		{ "singlecloudchain", damage = { 600, 1100 }, every = 2.1, chance = 34, range = 4 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	armor = 82, defense = 60,
+	defenses = {
+		{ heals = { 300, 800 }, every = 4, chance = 40, effect = "blue magic" },
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I've studied the Cobras - I wield the secrets of the snake!", yell = false },
-	{ text = "I am a true knight of the lion, you will never defeat the true order!", yell = false },
-	{ text = "The Falcons will come to my aid in need!", yell = false },
-}
-
-monster.loot = {
-	{ name = "energy bar", chance = 100000 },
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "supreme health potion", chance = 57831, maxCount = 20 },
-	{ name = "ultimate mana potion", chance = 55723, maxCount = 20 },
-	{ name = "yellow gem", chance = 35843, maxCount = 2 },
-	{ id = 3039, chance = 35542, maxCount = 2 }, -- red gem
-	{ name = "ultimate spirit potion", chance = 31627, maxCount = 6 },
-	{ name = "royal star", chance = 31325, maxCount = 100 },
-	{ name = "bullseye potion", chance = 22590, maxCount = 10 },
-	{ name = "berserk potion", chance = 21988, maxCount = 10 },
-	{ id = 49271, chance = 21988, maxCount = 10 }, -- transcendence potion
-	{ name = "blue gem", chance = 21687, maxCount = 2 },
-	{ name = "mastermind potion", chance = 17771, maxCount = 10 },
-	{ name = "green gem", chance = 17470, maxCount = 2 },
-	{ id = 281, chance = 15060 }, -- giant shimmering pearl (green)
-	{ name = "gold ingot", chance = 13253 },
-	{ name = "terra rod", chance = 11145 },
-	{ name = "crystal coin", chance = 10241 },
-	{ name = "stone skin amulet", chance = 10241 },
-	{ name = "silver token", chance = 8735, maxCount = 3 },
-	{ name = "terra legs", chance = 8735 },
-	{ name = "terra mantle", chance = 7831 },
-	{ name = "raw watermelon tourmaline", chance = 7229 },
-	{ name = "wand of voodoo", chance = 6024 },
-	{ name = "violet gem", chance = 5723 },
-	{ name = "terra hood", chance = 4819 },
-	{ name = "terra amulet", chance = 4518 },
-	{ name = "giant sapphire", chance = 4217 },
-	{ name = "giant ruby", chance = 3012 },
-	{ name = "underworld rod", chance = 2410 },
-	{ name = "lion spangenhelm", chance = 300 },
-	{ name = "lion plate", chance = 300 },
-	{ name = "lion shield", chance = 300 },
-	{ name = "lion longsword", chance = 350 },
-	{ name = "lion hammer", chance = 300 },
-	{ name = "lion axe", chance = 300 },
-	{ name = "lion longbow", chance = 300 },
-	{ name = "lion spellbook", chance = 350 },
-	{ name = "lion wand", chance = 300 },
-	{ name = "lion amulet", chance = 300 },
-	{ name = "lion rod", chance = 300 },
-	{ name = "lion claws", chance = 300 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2700, chance = 25, type = COMBAT_HOLYDAMAGE, minDamage = -850, maxDamage = -1150, length = 8, spread = 0, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 3100, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -800, maxDamage = -1200, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 3300, chance = 22, type = COMBAT_DEATHDAMAGE, minDamage = -800, maxDamage = -1000, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 3700, chance = 24, type = COMBAT_ICEDAMAGE, minDamage = -700, maxDamage = -900, length = 4, spread = 0, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "singlecloudchain", interval = 2100, chance = 34, minDamage = -600, maxDamage = -1100, range = 4, effect = CONST_ME_ENERGYHIT, target = true },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 82,
-	--	mitigation = ???,
-	{ name = "combat", interval = 4000, chance = 40, type = COMBAT_HEALING, minDamage = 300, maxDamage = 800, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 35 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "preceptor lazare", every = 8, chance = 10 },
+		{ "grand commander soeren", every = 8, chance = 10 },
+		{ "grand chaplain gaunder", every = 8, chance = 10 },
+	},
+})

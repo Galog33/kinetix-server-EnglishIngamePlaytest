@@ -368,8 +368,7 @@ end
 -- Topics of the fan of a wizard. The topics are the ones of the transcript of Nathaniel; ASSUMED(15.40): the wording, and that the
 -- other two answer in the same way.
 ---@param fan table { colour, name, element, others }
-function ColoursOfMagic.setupFan(npcType, npcConfig, fan)
-	local npcHandler, keywordHandler = npcType:converse()
+function ColoursOfMagic.setupFan(npcHandler, keywordHandler, fan)
 	local wizard = config.wizards[fan.colour]
 	local talk = {}
 

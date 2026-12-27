@@ -1,33 +1,26 @@
-local internalNpcName = "Angus"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 57,
-	lookBody = 132,
-	lookLegs = 114,
-	lookFeet = 113,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Angus", {
+	job = "sailor",
+	outfit = { look = 133, head = 57, body = 132, legs = 114, feet = 113 },
+	shop = {
+		{ "atlas", buy = 150 },
+		{ "botanist s container", id = 4867, buy = 500 },
+		{ "butterfly conservation kit", buy = 250 },
+		{ "crown backpack", buy = 800, needs = { Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals, 56 } },
+		{ "ectoplasm container", id = 4852, buy = 750 },
+		{ "explorer brooch", sell = 50 },
+		{ "giant smithhammer", id = 12510, sell = 250 },
+		{ "hydra egg", sell = 500 },
+		{ "old parchment", id = 5956, sell = 500 },
+		{ "orichalcum pearl", buy = 80 },
+		{ "skull of ratha", id = 3207, sell = 250 },
+	},
+	messages = {
+		greet = "Greetings, what can I do for you?",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -607,68 +600,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, what can I do for you?")
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{
-		itemName = "atlas",
-		clientId = 6108,
-		buy = 150,
-	},
-	{
-		itemName = "botanist s container",
-		clientId = 4867,
-		buy = 500,
-	},
-	{
-		itemName = "butterfly conservation kit",
-		clientId = 4863,
-		buy = 250,
-	},
-	{
-		itemName = "crown backpack",
-		clientId = 9605,
-		buy = 800,
-		storageKey = Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals,
-		storageValue = 56,
-	},
-	{
-		itemName = "ectoplasm container",
-		clientId = 4852,
-		buy = 750,
-	},
-	{
-		itemName = "explorer brooch",
-		clientId = 4871,
-		sell = 50,
-	},
-	{
-		itemName = "giant smithhammer",
-		clientId = 12510,
-		sell = 250,
-	},
-	{
-		itemName = "hydra egg",
-		clientId = 4839,
-		sell = 500,
-	},
-	{
-		itemName = "old parchment",
-		clientId = 5956,
-		sell = 500,
-	},
-	{
-		itemName = "orichalcum pearl",
-		clientId = 5021,
-		buy = 80,
-	},
-	{
-		itemName = "skull of ratha",
-		clientId = 3207,
-		sell = 250,
-	},
-}
-
-npcType:register(npcConfig)

@@ -1,30 +1,3 @@
-local internalNpcName = "Jack The Worker"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 114,
-	lookBody = 60,
-	lookLegs = 67,
-	lookFeet = 96,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcType:converse()
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Jack The Worker", {
+	outfit = { look = 128, head = 114, body = 60, legs = 67, feet = 96 },
+})

@@ -1,130 +1,46 @@
-local mType = Game.createMonsterType("Omnivora")
-local monster = {}
+monster("Omnivora", {
+	health = 1200, experience = 750, speed = 105,
+	outfit = { look = 717 },
+	corpse = 21995,
+	prey = false,
 
-monster.description = "an omnivora"
-monster.experience = 750
-monster.outfit = {
-	lookType = 717,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1141, class = "plant", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Tiquanda Medusa Tower.",
+	},
 
-monster.raceId = 1141
-monster.Bestiary = {
-	class = "Plant",
-	race = BESTY_RACE_PLANT,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Tiquanda Medusa Tower.",
-}
+	steady = 80,
+	avoids = { "fire", "energy" },
 
-monster.health = 1200
-monster.maxHealth = 1200
-monster.race = "blood"
-monster.corpse = 21995
-monster.speed = 105
-monster.manaCost = 0
+	loot = {
+		{ 3031, chance = 97, count = 242 }, -- gold coin
+		{ 3578, chance = 18.2, count = 2 }, -- fish
+		{ 16124, chance = 2 }, -- blue crystal splinter
+		{ 16123, chance = 2 }, -- brown crystal splinter
+		{ 16122, chance = 2.21 }, -- green crystal splinter
+		{ 3582, chance = 1.2 }, -- ham
+		{ 3723, chance = 1.9 }, -- white mushroom
+		{ 3052, chance = 0.95 }, -- life ring
+		{ 3297, chance = 0.78 }, -- serpent sword
+		{ 814, chance = 0.7 }, -- terra amulet
+		{ 813, chance = 0.56 }, -- terra boots
+		{ 3069, chance = 0.43 }, -- necrotic rod
+		{ 8072, chance = 0.32 }, -- spellbook of enlightenment
+		{ 12311, chance = 0.1 }, -- carrot on a stick
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = 10, earth = 100, fire = -10, ice = 20, death = 20 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 150 } },
+		{ slows = { by = 0.35, lasts = 12 }, every = 4, chance = 20, range = 7, missile = "poison" },
+		{ element = "earth", damage = { 80, 100 }, chance = 20, range = 7, missile = "poison" },
+		{ element = "earth", damage = { 50, 100 }, chance = 10, length = 8, effect = "poison area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 97000, maxCount = 242 }, -- gold coin
-	{ id = 3578, chance = 18200, maxCount = 2 }, -- fish
-	{ id = 16124, chance = 2000 }, -- blue crystal splinter
-	{ id = 16123, chance = 2000 }, -- brown crystal splinter
-	{ id = 16122, chance = 2210 }, -- green crystal splinter
-	{ id = 3582, chance = 1200 }, -- ham
-	{ id = 3723, chance = 1900 }, -- white mushroom
-	{ id = 3052, chance = 950 }, -- life ring
-	{ id = 3297, chance = 780 }, -- serpent sword
-	{ id = 814, chance = 700 }, -- terra amulet
-	{ id = 813, chance = 560 }, -- terra boots
-	{ id = 3069, chance = 430 }, -- necrotic rod
-	{ id = 8072, chance = 320 }, -- spellbook of enlightenment
-	{ id = 12311, chance = 100 }, -- carrot on a stick
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -150 },
-	{ name = "speed", interval = 4000, chance = 20, speedChange = -350, range = 7, shootEffect = CONST_ANI_POISON, target = true, duration = 12000 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -80, maxDamage = -100, range = 7, shootEffect = CONST_ANI_POISON, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -50, maxDamage = -100, length = 8, spread = 0, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 38,
-	mitigation = 0.99,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 250, maxDamage = 400, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 35, mitigation = 0.99,
+	defenses = {
+		{ heals = { 250, 400 }, chance = 15, effect = "blue magic" },
+	},
+})

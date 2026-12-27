@@ -1,45 +1,20 @@
-local internalNpcName = "Bruno"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 94,
-	lookBody = 66,
-	lookLegs = 114,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." })
-keywordHandler:addKeyword({ "buy" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." })
-keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Bruno." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My job is to catch fish and to sell them here." })
-keywordHandler:addKeyword({ "marlene" }, StdModule.say, { npcHandler = npcHandler, text = "Ah yes, my lovely wife. God forgive her, but she can't stop talking. So my work is a great rest for my poor ears. *laughs loudly*" })
-keywordHandler:addKeyword({ "graubart" }, StdModule.say, { npcHandler = npcHandler, text = "I like this old salt. I learned much from him. Whatever. You like some fish? *grin*" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Ahoi, |PLAYERNAME|. You want to buy some fresh fish?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again!")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Buy all the fish you want. It's fresh and healthy, promised.")
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "aneus" }, StdModule.say, { npcHandler = npcHandler, text = "Hmm, I don't know him very well. But he has a very nice story to tell." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Bruno", {
+	job = "trader",
+	outfit = { look = 128, head = 94, body = 66, legs = 114, feet = 95 },
+	messages = {
+		greet = "Ahoi, |PLAYERNAME|. You want to buy some fresh fish?",
+		farewell = "Good bye and come again!",
+		trade = "Buy all the fish you want. It's fresh and healthy, promised.",
+	},
+	answers = {
+		{ "offer", text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." },
+		{ "buy", text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." },
+		{ "fish", text = "Well, I sell freshly caught fish. You like some? Of course, you can buy more than one at once. *grin* Just ask me for a {trade}." },
+		{ "name", text = "My name is Bruno." },
+		{ "job", text = "My job is to catch fish and to sell them here." },
+		{ "marlene", text = "Ah yes, my lovely wife. God forgive her, but she can't stop talking. So my work is a great rest for my poor ears. *laughs loudly*" },
+		{ "graubart", text = "I like this old salt. I learned much from him. Whatever. You like some fish? *grin*" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "aneus", text = "Hmm, I don't know him very well. But he has a very nice story to tell." },
+	},
+})

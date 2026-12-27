@@ -1,153 +1,74 @@
-local mType = Game.createMonsterType("The Time Guardian")
-local monster = {}
+monster("The Time Guardian", {
+	description = "The Time Guardian",
+	health = 150000, experience = 50000, speed = 170,
+	outfit = { look = 945 },
+	race = "undead",
+	corpse = 25085,
+	reward_boss = true,
 
-monster.description = "The Time Guardian"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 945,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1290, rank = "archfoe" },
 
-monster.events = {
-	"ForgottenKnowledgeBossDeath",
-}
+	retarget = { every = 2, chance = 5 },
+	events = { "ForgottenKnowledgeBossDeath" },
 
-monster.health = 150000
-monster.maxHealth = 150000
-monster.race = "undead"
-monster.corpse = 25085
-monster.speed = 170
-monster.manaCost = 0
+	says = { "This place is sacred!" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 5,
-}
+	loot = {
+		{ 3031, count = 100 }, -- gold coin
+		{ 3031, count = 100 }, -- gold coin
+		{ 3035, count = 25 }, -- platinum coin
+		{ 3033, count = 10 }, -- small amethyst
+		{ 3028, count = 10 }, -- small diamond
+		{ 3032, count = 10 }, -- small emerald
+		{ 3030, count = 10 }, -- small ruby
+		{ 9057, count = 10 }, -- small topaz
+		{ 238, count = 5 }, -- great mana potion
+		{ 7642, count = 10 }, -- great spirit potion
+		{ 7643, count = 10 }, -- ultimate health potion
+		{ 16119, count = 3 }, -- blue crystal shard
+		{ 16121, count = 3 }, -- green crystal shard
+		{ 16120, count = 3 }, -- violet crystal shard
+		{ 7439 }, -- berserk potion
+		{ 3041 }, -- blue gem
+		{ 3038 }, -- green gem
+		{ 12306, chance = 2 }, -- leather whip
+		{ 11454, chance = 2 }, -- luminous orb
+		{ 5904, chance = 2 }, -- magic sulphur
+		{ 821, chance = 1 }, -- magma legs
+		{ 7440, chance = 2 }, -- mastermind potion
+		{ 3098, chance = 2 }, -- ring of healing
+		{ 3036, chance = 2 }, -- violet gem
+		{ 3037, chance = 2 }, -- yellow gem
+		{ 10323, chance = 1 }, -- guardian boots
+		{ 3324, chance = 1 }, -- skull staff
+		{ 3081, chance = 1 }, -- stone skin amulet
+		{ 10323, chance = 1 }, -- guardian boots
+		{ 24956, chance = 0.5, unique = true }, -- part of a rune
+		{ 8076, chance = 1 }, -- spellscroll of prophecies
+		{ 5809, chance = 0.1, unique = true }, -- soul stone
+		{ 3439, chance = 0.1 }, -- phoenix shield
+		{ 7417, chance = 0.1 }, -- runed sword
+		{ 22721 }, -- gold token
+		{ 22516 }, -- silver token
+	},
 
-monster.bosstiary = {
-	bossRaceId = 1290,
-	bossRace = RARITY_ARCHFOE,
-}
+	resists = { energy = 80, earth = 80, fire = 80, ["life drain"] = 80, ["mana drain"] = 80, drown = 80, ice = 80, holy = 80, death = 80 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 190, attack = 300 },
+		{ element = "death", damage = { 600, 780 }, chance = 15, range = 7, radius = 4, effect = "energy hit", missile = "energy", aim = "target" },
+		{ element = "energy", damage = { 600, 780 }, chance = 15, length = 9, effect = "energy hit" },
+		{ element = "energy", damage = { 600, 780 }, chance = 15, length = 9, effect = "energy area" },
+		-- energy damage
+		{ over_time = { condition = "energy", total = 2000, every = 2 }, chance = 20, radius = 7, effect = "blocked hit" },
+		-- bleed
+		{ over_time = { condition = "bleeding", total = 2000, every = 2 }, chance = 20, length = 9, effect = "blocked hit" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "This place is sacred!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 100 }, -- gold coin
-	{ id = 3031, chance = 100000, maxCount = 100 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 25 }, -- platinum coin
-	{ id = 3033, chance = 100000, maxCount = 10 }, -- small amethyst
-	{ id = 3028, chance = 100000, maxCount = 10 }, -- small diamond
-	{ id = 3032, chance = 100000, maxCount = 10 }, -- small emerald
-	{ id = 3030, chance = 100000, maxCount = 10 }, -- small ruby
-	{ id = 9057, chance = 100000, maxCount = 10 }, -- small topaz
-	{ id = 238, chance = 100000, maxCount = 5 }, -- great mana potion
-	{ id = 7642, chance = 100000, maxCount = 10 }, -- great spirit potion
-	{ id = 7643, chance = 100000, maxCount = 10 }, -- ultimate health potion
-	{ id = 16119, chance = 100000, maxCount = 3 }, -- blue crystal shard
-	{ id = 16121, chance = 100000, maxCount = 3 }, -- green crystal shard
-	{ id = 16120, chance = 100000, maxCount = 3 }, -- violet crystal shard
-	{ id = 7439, chance = 100000 }, -- berserk potion
-	{ id = 3041, chance = 100000 }, -- blue gem
-	{ id = 3038, chance = 100000 }, -- green gem
-	{ id = 12306, chance = 2000 }, -- leather whip
-	{ id = 11454, chance = 2000 }, -- luminous orb
-	{ id = 5904, chance = 2000 }, -- magic sulphur
-	{ id = 821, chance = 1000 }, -- magma legs
-	{ id = 7440, chance = 2000 }, -- mastermind potion
-	{ id = 3098, chance = 2000 }, -- ring of healing
-	{ id = 3036, chance = 2000 }, -- violet gem
-	{ id = 3037, chance = 2000 }, -- yellow gem
-	{ id = 10323, chance = 1000 }, -- guardian boots
-	{ id = 3324, chance = 1000 }, -- skull staff
-	{ id = 3081, chance = 1000 }, -- stone skin amulet
-	{ id = 10323, chance = 1000 }, -- guardian boots
-	{ id = 24956, chance = 500, unique = true }, -- part of a rune
-	{ id = 8076, chance = 1000 }, -- spellscroll of prophecies
-	{ id = 5809, chance = 100, unique = true }, -- soul stone
-	{ id = 3439, chance = 100 }, -- phoenix shield
-	{ id = 7417, chance = 100 }, -- runed sword
-	{ id = 22721, chance = 100000 }, -- gold token
-	{ id = 22516, chance = 100000 }, -- silver token
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 190, attack = 300 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_DEATHDAMAGE, minDamage = -600, maxDamage = -780, range = 7, radius = 4, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -600, maxDamage = -780, length = 9, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -600, maxDamage = -780, length = 9, spread = 0, effect = CONST_ME_ENERGYAREA, target = false },
-	-- energy damage
-	{ name = "condition", type = CONDITION_ENERGY, interval = 2000, chance = 20, minDamage = -2000, maxDamage = -2000, radius = 7, effect = CONST_ME_BLOCKHIT, target = false },
-	-- bleed
-	{ name = "condition", type = CONDITION_BLEEDING, interval = 2000, chance = 20, minDamage = -2000, maxDamage = -2000, length = 9, spread = 0, effect = CONST_ME_BLOCKHIT, target = false },
-}
-
-monster.defenses = {
-	defense = 70,
-	armor = 70,
-	--	mitigation = ???,
-	{ name = "time guardian", interval = 2000, chance = 10, target = false },
-	{ name = "time guardiann", interval = 2000, chance = 10, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 80 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 80 },
-	{ type = COMBAT_FIREDAMAGE, percent = 80 },
-	{ type = COMBAT_LIFEDRAIN, percent = 80 },
-	{ type = COMBAT_MANADRAIN, percent = 80 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 80 },
-	{ type = COMBAT_ICEDAMAGE, percent = 80 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 80 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 80 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 70, defense = 70,
+	defenses = {
+		{ "time guardian", chance = 10 },
+		{ "time guardiann", chance = 10 },
+	},
+})

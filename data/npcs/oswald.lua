@@ -1,64 +1,61 @@
-local internalNpcName = "Oswald"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 115,
-	lookBody = 0,
-	lookLegs = 67,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "I think the gods are too busy to care about us mortals, hmm... that makes me feel godlike, too." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am honored to be the assistant of the great, the illustrious, the magnificent {Durin}!" })
-keywordHandler:addKeyword({ "important" }, StdModule.say, { npcHandler = npcHandler, text = "I am honored to be the assistant of the great, the illustrious, the magnificent {Durin}!" })
-keywordHandler:addKeyword({ "assistant" }, StdModule.say, { npcHandler = npcHandler, text = "I have a job of great responsibility, mostly I keep annoying persons away from my boss." })
-keywordHandler:addKeyword({ "annoying" }, StdModule.say, { npcHandler = npcHandler, text = "You better don't ask, you wouldn't like the answer." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, yes, yes, hail to King {Tibianus}! Long live the king and so on..." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "I overheard a conversation of officials, that magic will be forbidden soon." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Oswald, but let's proceed, I am a very busy man." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "Hey, I am not a shopkeeper, I am an important man!" })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is nearly tea time, so please hurry!" })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "It's rumoured that Sam does not forge all weapons himself, but buys them from his cousin, who is married to a cyclops." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = " If you want to see dungeons just don't pay your taxes." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It's beyond all doubt that certain sinister elements in our city have certain knowledge about this myth." })
-keywordHandler:addKeyword({ "necromants nectar" }, StdModule.say, { npcHandler = npcHandler, text = "You are not the first one to ask about that. Am I the only one that preferes wine to such disgusting stuff?" })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "What do you expect from ex-soldiers? He is nuts! Hacked on the head far too often." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "Isn't he the artist formerly known as the prince?" })
-keywordHandler:addKeyword({ "Chester Kahs" }, StdModule.say, { npcHandler = npcHandler, text = "I never found any rumour concerning him, isn't that odd?" })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "They say she killed over a dozen husbands already." })
-keywordHandler:addKeyword({ "gamel" }, StdModule.say, { npcHandler = npcHandler, text = "This man lives in the darkness like a rat and is also as handsome as one of them. He surely is up to no good and often consorts with sinister strangers." })
-keywordHandler:addKeyword({ "sinister strangers" }, StdModule.say, { npcHandler = npcHandler, text = "Just last week a one eyed man, who had a room at Frodo's, met him in the middle of the night." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "He sells his scrolls far too expensive." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "I was told he lost a body part or two in duels... if you know what I mean." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "He is rumoured to summon kinky demons to... well you know." })
-keywordHandler:addKeyword({ "rumours" }, StdModule.say, { npcHandler = npcHandler, text = "You know a rumour? TELL ME! TELL ME! TELL ME!" })
-keywordHandler:addKeyword({ "anything" }, StdModule.say, { npcHandler = npcHandler, text = "Fascinating! Absolutely fascinating!" })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he was a ladies' man in younger days. In our days he is rumoured to wear women clothes now and then." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "A simple shopkeeper with minor intelligence." })
-keywordHandler:addKeyword({ "goshnar" }, StdModule.say, { npcHandler = npcHandler, text = "They say he isn't truly dead. He was... or is a necromant after all." })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = " Some say he is Ferumbras in disguise." })
-keywordHandler:addKeyword({ "partos" }, StdModule.say, { npcHandler = npcHandler, text = "What a shame. He claimed to be the king of thiefs and was caught stealing some fruit." })
-keywordHandler:addKeyword({ "durin" }, StdModule.say, { npcHandler = npcHandler, text = "Just between you and me, he can be quite a tyrant." })
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "AHHHH!!! WHERE??? WHERE???" })
+local npcHandler = npc("Oswald", {
+	job = "banker",
+	outfit = { look = 128, head = 115, legs = 67, feet = 114 },
+	messages = {
+		greet = "Oh, hello |PLAYERNAME|. What is it?",
+		farewell = "Finally!",
+		walkaway = "Good bye, and don't come back too soon.",
+	},
+	answers = {
+		{ "gods", text = "I think the gods are too busy to care about us mortals, hmm... that makes me feel godlike, too." },
+		{ "job", text = "I am honored to be the assistant of the great, the illustrious, the magnificent {Durin}!" },
+		{ "important", text = "I am honored to be the assistant of the great, the illustrious, the magnificent {Durin}!" },
+		{ "assistant", text = "I have a job of great responsibility, mostly I keep annoying persons away from my boss." },
+		{ "annoying", text = "You better don't ask, you wouldn't like the answer." },
+		{ "king", text = "Ah, yes, yes, hail to King {Tibianus}! Long live the king and so on..." },
+		{ "magic", text = "I overheard a conversation of officials, that magic will be forbidden soon." },
+		{ "name", text = "My name is Oswald, but let's proceed, I am a very busy man." },
+		{ "sell", text = "Hey, I am not a shopkeeper, I am an important man!" },
+		{ "time", text = "It is nearly tea time, so please hurry!" },
+		{ "weapon", text = "It's rumoured that Sam does not forge all weapons himself, but buys them from his cousin, who is married to a cyclops." },
+		{ "dungeon", text = " If you want to see dungeons just don't pay your taxes." },
+		{ "excalibug", text = "It's beyond all doubt that certain sinister elements in our city have certain knowledge about this myth." },
+		{ "necromants nectar", text = "You are not the first one to ask about that. Am I the only one that preferes wine to such disgusting stuff?" },
+		{ "benjamin", text = "What do you expect from ex-soldiers? He is nuts! Hacked on the head far too often." },
+		{ "bozo", text = "Isn't he the artist formerly known as the prince?" },
+		{ "chester kahs", text = "I never found any rumour concerning him, isn't that odd?" },
+		{ "elane", text = "They say she killed over a dozen husbands already." },
+		{ "gamel", text = "This man lives in the darkness like a rat and is also as handsome as one of them. He surely is up to no good and often consorts with sinister strangers." },
+		{ "sinister strangers", text = "Just last week a one eyed man, who had a room at Frodo's, met him in the middle of the night." },
+		{ "gorn", text = "He sells his scrolls far too expensive." },
+		{ "gregor", text = "I was told he lost a body part or two in duels... if you know what I mean." },
+		{ "muriel", text = "He is rumoured to summon kinky demons to... well you know." },
+		{ "rumours", text = "You know a rumour? TELL ME! TELL ME! TELL ME!" },
+		{ "anything", text = "Fascinating! Absolutely fascinating!" },
+		{ "quentin", text = "I heard he was a ladies' man in younger days. In our days he is rumoured to wear women clothes now and then." },
+		{ "sam", text = "A simple shopkeeper with minor intelligence." },
+		{ "goshnar", text = "They say he isn't truly dead. He was... or is a necromant after all." },
+		{ "lugri", text = " Some say he is Ferumbras in disguise." },
+		{ "partos", text = "What a shame. He claimed to be the king of thiefs and was caught stealing some fruit." },
+		{ "durin", text = "Just between you and me, he can be quite a tyrant." },
+		{ "monsters", text = "AHHHH!!! WHERE??? WHERE???" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "how are you", text = "If there weren't so many people harassing me, life would be great." },
+		{ "harassing", text = "You don't need not ask me about that, you are perfect in it." },
+		{ "rebellion", text = "There are people who talk about a rebellion against King Tibianus." },
+		{ "eclesius", text = "Eclesius... Eclesius... I think they say about him that he accidentally turned his assistant into a frog. So you better pay attention!" },
+		{ "tyrant", text = "If there weren't so many people harassing me, life would be great." },
+		{ "gossip", text = "You know a rumour? TELL ME! TELL ME! TELL ME!" },
+		{ "marvik", text = "Who knows what this old man is up to in his hideout when no one is watching?" },
+		{ "sewer", text = "Our sewer system is very modern, but crowded with rats and wannabe heroes." },
+		{ "power", text = "There are people who talk about a rebellion against King Tibianus." },
+		{ "spell", text = "I heard about a sorcerer who was toasted by a misfired spell of himself." },
+		{ "aruda", text = "She's a little witch, trust me. She used to be the girlfriend of this evil Partos some time ago." },
+		{ "lynda", text = "Sweet as honey, but cold as a fish. The only thing that can soften her heart is this awfully expensive Venorean ice cream." },
+		{ "news", text = "You know a rumour? TELL ME! TELL ME! TELL ME!" },
+		{ "mud", text = "I heard Sam dated a female mud-wrestler once." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -96,26 +93,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Oh, hello |PLAYERNAME|. What is it?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Finally!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, and don't come back too soon.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "If there weren't so many people harassing me, life would be great." })
-keywordHandler:addKeyword({ "harassing" }, StdModule.say, { npcHandler = npcHandler, text = "You don't need not ask me about that, you are perfect in it." })
-keywordHandler:addKeyword({ "rebellion" }, StdModule.say, { npcHandler = npcHandler, text = "There are people who talk about a rebellion against King Tibianus." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Eclesius... Eclesius... I think they say about him that he accidentally turned his assistant into a frog. So you better pay attention!" })
-keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "If there weren't so many people harassing me, life would be great." })
-keywordHandler:addKeyword({ "gossip" }, StdModule.say, { npcHandler = npcHandler, text = "You know a rumour? TELL ME! TELL ME! TELL ME!" })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Who knows what this old man is up to in his hideout when no one is watching?" })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Our sewer system is very modern, but crowded with rats and wannabe heroes." })
-keywordHandler:addKeyword({ "power" }, StdModule.say, { npcHandler = npcHandler, text = "There are people who talk about a rebellion against King Tibianus." })
-keywordHandler:addKeyword({ "spell" }, StdModule.say, { npcHandler = npcHandler, text = "I heard about a sorcerer who was toasted by a misfired spell of himself." })
-keywordHandler:addKeyword({ "aruda" }, StdModule.say, { npcHandler = npcHandler, text = "She's a little witch, trust me. She used to be the girlfriend of this evil Partos some time ago." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Sweet as honey, but cold as a fish. The only thing that can soften her heart is this awfully expensive Venorean ice cream." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You know a rumour? TELL ME! TELL ME! TELL ME!" })
-keywordHandler:addKeyword({ "mud" }, StdModule.say, { npcHandler = npcHandler, text = "I heard Sam dated a female mud-wrestler once." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

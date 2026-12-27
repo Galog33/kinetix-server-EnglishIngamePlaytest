@@ -1,140 +1,57 @@
-local mType = Game.createMonsterType("Fury")
-local monster = {}
+monster("Fury", {
+	health = 4100, experience = 3600, speed = 200,
+	outfit = { look = 149, head = 94, body = 77, legs = 78, feet = 79, addons = 1 },
+	corpse = 18118,
 
-monster.description = "a fury"
-monster.experience = 3600
-monster.outfit = {
-	lookType = 149,
-	lookHead = 94,
-	lookBody = 77,
-	lookLegs = 78,
-	lookFeet = 79,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 291, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Pits of Inferno (Apocalypse's Throne Room), The Inquisition Quest (The Shadow Nexus, Battlefield), Vengoth, Fury Dungeon, Oramond Fury Dungeon, The Extension Site, Grounds of Destruction and Halls of Ascension.",
+	},
 
-monster.raceId = 291
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Pits of Inferno (Apocalypse's Throne Room), The Inquisition Quest (The Shadow Nexus, Battlefield), \z
-	Vengoth, Fury Dungeon, Oramond Fury Dungeon, The Extension Site, Grounds of Destruction and Halls of Ascension.",
-}
+	prefers = { nearest = 100 },
+	steady = 70,
+	avoids = { "energy", "poison" },
 
-monster.health = 4100
-monster.maxHealth = 4100
-monster.race = "blood"
-monster.corpse = 18118
-monster.speed = 200
-monster.manaCost = 0
+	says = { "Ahhhhrrrr!", "Waaaaah!", "Caaarnaaage!", "Dieee!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 3007, chance = 0.41 }, -- crystal ring
+		{ "gold coin", chance = 30, count = 100 },
+		{ "gold coin", chance = 30, count = 100 },
+		{ "gold coin", chance = 38, count = 69 },
+		{ "platinum coin", chance = 2.8, count = 4 },
+		{ "terra rod", chance = 20 },
+		{ "golden legs", chance = 0.13 },
+		{ "steel boots", chance = 0.79 },
+		{ "orichalcum pearl", chance = 1.5, count = 4 },
+		{ "red piece of cloth", chance = 4 },
+		{ "soul orb", chance = 21.5 },
+		{ "soul orb", chance = 0.05 },
+		{ 6300, chance = 0.06 }, -- death ring
+		{ "demonic essence", chance = 22.5 },
+		{ "flask of demonic blood", chance = 35, count = 3 },
+		{ "assassin dagger", chance = 0.66 },
+		{ "noble axe", chance = 2 },
+		{ "great health potion", chance = 10.5 },
+		{ "jalapeno pepper", chance = 29.28, count = 4 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -10, energy = -10, earth = -10, fire = 100, ice = 30, holy = 30, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 510 } },
+		{ element = "fire", damage = { 200, 300 }, chance = 10, length = 8, spread = 3, effect = "explosion" },
+		{ element = "death", damage = { 120, 700 }, chance = 5, length = 8, spread = 3, effect = "blood" },
+		{ element = "death", damage = { 120, 300 }, chance = 10, radius = 4, effect = "blood" },
+		{ "fury skill reducer", chance = 5 },
+		{ element = "life drain", damage = { 120, 300 }, chance = 10, radius = 3, effect = "hit area" },
+		{ element = "death", damage = { 125, 250 }, chance = 10, range = 7, effect = "small clouds", missile = "sudden death" },
+		{ slows = { by = 0.8, lasts = 30 }, chance = 15, range = 7, effect = "small clouds", missile = "sudden death" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Ahhhhrrrr!", yell = false },
-	{ text = "Waaaaah!", yell = false },
-	{ text = "Caaarnaaage!", yell = false },
-	{ text = "Dieee!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3007, chance = 410 }, -- crystal ring
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ name = "gold coin", chance = 38000, maxCount = 69 },
-	{ name = "platinum coin", chance = 2800, maxCount = 4 },
-	{ name = "terra rod", chance = 20000 },
-	{ name = "golden legs", chance = 130 },
-	{ name = "steel boots", chance = 790 },
-	{ name = "orichalcum pearl", chance = 1500, maxCount = 4 },
-	{ name = "red piece of cloth", chance = 4000 },
-	{ name = "soul orb", chance = 21500 },
-	{ name = "soul orb", chance = 50 },
-	{ id = 6300, chance = 60 }, -- death ring
-	{ name = "demonic essence", chance = 22500 },
-	{ name = "flask of demonic blood", chance = 35000, maxCount = 3 },
-	{ name = "assassin dagger", chance = 660 },
-	{ name = "noble axe", chance = 2000 },
-	{ name = "great health potion", chance = 10500 },
-	{ name = "jalapeno pepper", chance = 29280, maxCount = 4 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -510 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -300, length = 8, spread = 3, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_DEATHDAMAGE, minDamage = -120, maxDamage = -700, length = 8, spread = 3, effect = CONST_ME_DRAWBLOOD, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -120, maxDamage = -300, radius = 4, effect = CONST_ME_DRAWBLOOD, target = false },
-	{ name = "fury skill reducer", interval = 2000, chance = 5, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -120, maxDamage = -300, radius = 3, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -125, maxDamage = -250, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -800, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false, duration = 30000 },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 35,
-	mitigation = 1.32,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 800, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 20, mitigation = 1.32,
+	defenses = {
+		{ hastens = { by = 0.8, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

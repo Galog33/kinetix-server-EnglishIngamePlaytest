@@ -1,32 +1,3 @@
-local internalNpcName = "Trisha"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 142,
-	lookHead = 94,
-	lookBody = 67,
-	lookLegs = 38,
-	lookFeet = 95,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local config = {
 	["hardened bones"] = {
 		value = 1,
@@ -75,6 +46,39 @@ local config = {
 }
 
 local topic = {}
+
+local npcHandler = npc("Trisha", {
+	job = "trader",
+	outfit = { look = 142, head = 94, body = 67, legs = 38, feet = 95, addons = 1 },
+	messages = {
+		walkaway = "Be careful on your journeys.",
+		farewell = "Don't hurt yourself with that weapon, little one.",
+	},
+	answers = {
+		{ teaches = "lesser front sweep", cost = 0 },
+		{ teaches = "great light", cost = 500 },
+		{ teaches = "wound cleansing", cost = 0 },
+		{ teaches = "bruise bane", cost = 0 },
+		{ teaches = "cure poison", cost = 150 },
+		{ teaches = "find fiend", cost = 1000 },
+		{ teaches = "find person", cost = 80 },
+		{ teaches = "light", cost = 0 },
+		{ "spells", text = "I can teach you {healing} spells and {support} spells. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}." },
+		{ "healing", text = "My healing spells are: {Bruise Bane}, {Cure Poison} and {Wound Cleansing}." },
+		{ "support", text = "My support spells are: {Find Fiend}, {Find Person}, {Great Light}, {Lesser Front Sweep} and {Light}." },
+		{
+			"level",
+			text = "I have spells for level {1}, {8}, {10}, {13} and {25}.",
+			answers = {
+				{ "25", text = "For level 25 I have {Find Fiend} for 1000 gold." },
+				{ "13", text = "For level 13 I have {Great Light} for 500 gold." },
+				{ "10", text = "For level 10 I have {Cure Poison} for 150 gold." },
+				{ "8", text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Wound Cleansing} for free." },
+				{ "1", text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." },
+			},
+		},
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -160,64 +164,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local node1 = keywordHandler:addKeyword({ "lesser front sweep" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {lesser front sweep} magic spell for free?" })
-node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "lesser front sweep", vocation = { 4, 8 }, price = 0, level = 1 })
-
-local node2 = keywordHandler:addKeyword({ "great light" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {great light} magic spell for 500 gold?" })
-node2:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "great light", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 500, level = 13 })
-
-local node3 = keywordHandler:addKeyword({ "wound cleansing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {wound cleansing} magic spell for free?" })
-node3:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "wound cleansing", vocation = { 4, 8 }, price = 0, level = 8 })
-
-local node4 = keywordHandler:addKeyword({ "bruise bane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {bruise bane} magic spell for free?" })
-node4:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "bruise bane", vocation = { 4, 8 }, price = 0, level = 1 })
-
-local node5 = keywordHandler:addKeyword({ "cure poison" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {cure poison} magic spell for 150 gold?" })
-node5:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "cure poison", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 150, level = 10 })
-
-local node6 = keywordHandler:addKeyword({ "find fiend" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {find fiend} magic spell for 1000 gold?" })
-node6:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "find fiend", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 1000, level = 25 })
-
-local node7 = keywordHandler:addKeyword({ "find person" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {find person} magic spell for 80 gold?" })
-node7:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "find person", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 80, level = 8 })
-
-local node8 = keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {light} magic spell for free?" })
-node8:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "light", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 0, level = 8 })
-
-keywordHandler:addKeyword({ "spells" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I can teach you {healing} spells and {support} spells. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
-})
-
-keywordHandler:addKeyword({ "healing" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "My healing spells are: {Bruise Bane}, {Cure Poison} and {Wound Cleansing}.",
-})
-
-keywordHandler:addKeyword({ "support" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "My support spells are: {Find Fiend}, {Find Person}, {Great Light}, {Lesser Front Sweep} and {Light}.",
-})
-
-local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "I have spells for level {1}, {8}, {10}, {13} and {25}.",
-})
-
-nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 25 I have {Find Fiend} for 1000 gold." })
-nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 13 I have {Great Light} for 500 gold." })
-nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 10 I have {Cure Poison} for 150 gold." })
-nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Wound Cleansing} for free." })
-nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Be careful on your journeys.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Don't hurt yourself with that weapon, little one.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

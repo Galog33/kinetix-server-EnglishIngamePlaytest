@@ -1,32 +1,3 @@
-local internalNpcName = "Kevin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 76,
-	lookBody = 43,
-	lookLegs = 38,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
-
 local function getPlayerBones(creature)
 	local player = Player(creature)
 	return player:getItemCount(3115) + player:getItemCount(3116)
@@ -36,6 +7,11 @@ local function doPlayerRemoveBones(creature)
 	local player = Player(creature)
 	return player:removeItem(3115, player:getItemCount(3115)) and player:removeItem(3116, player:getItemCount(3116))
 end
+
+local npcHandler = npc("Kevin", {
+	job = "sailor",
+	outfit = { look = 128, head = 76, body = 43, legs = 38, feet = 76 },
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -280,6 +256,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

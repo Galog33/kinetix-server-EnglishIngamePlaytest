@@ -1,145 +1,60 @@
-local mType = Game.createMonsterType("Hand of Cursed Fate")
-local monster = {}
+monster("Hand of Cursed Fate", {
+	health = 6600, experience = 5000, speed = 130,
+	outfit = { look = 230 },
+	corpse = 6311,
 
-monster.description = "a hand of cursed fate"
-monster.experience = 5000
-monster.outfit = {
-	lookType = 230,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 281, class = "undead", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Pits of Inferno, The Battlefield, The Arcanum, The Blood Halls and The Crystal Caves.",
+	},
 
-monster.raceId = 281
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Pits of Inferno, The Battlefield, The Arcanum, The Blood Halls and The Crystal Caves.",
-}
+	flees_below = 3500, steady = 20,
 
-monster.health = 6600
-monster.maxHealth = 6600
-monster.race = "blood"
-monster.corpse = 6311
-monster.speed = 130
-monster.manaCost = 0
+	loot = {
+		{ "emerald bangle", chance = 3.185 },
+		{ "small sapphire", chance = 10.01, count = 4 },
+		{ "gold coin", chance = 54.6, count = 100 },
+		{ "gold coin", chance = 54.6, count = 100 },
+		{ "gold coin", chance = 45.5, count = 67 },
+		{ "platinum coin", chance = 91, count = 7 },
+		{ "violet gem", chance = 0.637 },
+		{ "yellow gem", chance = 5.405 },
+		{ 3051, chance = 2.866 }, -- energy ring
+		{ "platinum amulet", chance = 0.915 },
+		{ "mind stone", chance = 8.272 },
+		{ "wand of inferno", chance = 5.087 },
+		{ "boots of haste", chance = 0.491 },
+		{ "protection amulet", chance = 7.953 },
+		{ "sudden death rune", chance = 3.822, count = 8 },
+		{ "skull staff", chance = 0.637 },
+		{ "knight armor", chance = 4.14 },
+		{ "crown armor", chance = 1.274 },
+		{ "mysterious voodoo skull", chance = 0.225 },
+		{ "soul orb", chance = 28.311 },
+		{ 6299, chance = 1.592 }, -- death ring
+		{ "demonic essence", chance = 10.92 },
+		{ "flask of demonic blood", chance = 27.3, count = 4 },
+		{ "assassin star", chance = 7, count = 5 },
+		{ "abyss hammer", chance = 0.45 },
+		{ "great mana potion", chance = 18.191, count = 2 },
+		{ "ultimate health potion", chance = 16.38 },
+		{ "gold ingot", chance = 0.637 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = 5, earth = 100, fire = 100, ice = -10, holy = -25, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 520 }, over_time = { condition = "poison", total = 380, every = 4 } },
+		{ element = "mana drain", damage = { 0, 620 }, chance = 15, range = 1 },
+		{ drunk = 3, chance = 10, radius = 4, effect = "small clouds" },
+		{ element = "life drain", damage = { 220, 880 }, chance = 15, range = 1, effect = "small clouds" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 20,
-	targetDistance = 1,
-	runHealth = 3500,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "emerald bangle", chance = 3185 },
-	{ name = "small sapphire", chance = 10010, maxCount = 4 },
-	{ name = "gold coin", chance = 54600, maxCount = 100 },
-	{ name = "gold coin", chance = 54600, maxCount = 100 },
-	{ name = "gold coin", chance = 45500, maxCount = 67 },
-	{ name = "platinum coin", chance = 91000, maxCount = 7 },
-	{ name = "violet gem", chance = 637 },
-	{ name = "yellow gem", chance = 5405 },
-	{ id = 3051, chance = 2866 }, -- energy ring
-	{ name = "platinum amulet", chance = 915 },
-	{ name = "mind stone", chance = 8272 },
-	{ name = "wand of inferno", chance = 5087 },
-	{ name = "boots of haste", chance = 491 },
-	{ name = "protection amulet", chance = 7953 },
-	{ name = "sudden death rune", chance = 3822, maxCount = 8 },
-	{ name = "skull staff", chance = 637 },
-	{ name = "knight armor", chance = 4140 },
-	{ name = "crown armor", chance = 1274 },
-	{ name = "mysterious voodoo skull", chance = 225 },
-	{ name = "soul orb", chance = 28311 },
-	{ id = 6299, chance = 1592 }, -- death ring
-	{ name = "demonic essence", chance = 10920 },
-	{ name = "flask of demonic blood", chance = 27300, maxCount = 4 },
-	{ name = "assassin star", chance = 7000, maxCount = 5 },
-	{ name = "abyss hammer", chance = 450 },
-	{ name = "great mana potion", chance = 18191, maxCount = 2 },
-	{ name = "ultimate health potion", chance = 16380 },
-	{ name = "gold ingot", chance = 637 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -520, condition = { type = CONDITION_POISON, totalDamage = 380, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_MANADRAIN, minDamage = 0, maxDamage = -620, range = 1, target = false },
-	{ name = "drunk", interval = 2000, chance = 10, radius = 4, effect = CONST_ME_SMALLCLOUDS, target = false, duration = 3000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -220, maxDamage = -880, range = 1, effect = CONST_ME_SMALLCLOUDS, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 53,
-	mitigation = 1.88,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 1000, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 100, maxDamage = 250, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 53, defense = 25, mitigation = 1.88,
+	defenses = {
+		{ hastens = { by = 1, lasts = 5 }, chance = 15, effect = "red magic" },
+		{ invisible = 10, chance = 10, effect = "blue magic" },
+		{ heals = { 100, 250 }, chance = 20, effect = "blue magic" },
+	},
+})

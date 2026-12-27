@@ -1,33 +1,27 @@
-local internalNpcName = "Swolt"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 77,
-	lookBody = 80,
-	lookLegs = 79,
-	lookFeet = 97,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local tomes = Storage.Quest.U8_54.TheNewFrontier.TomeofKnowledge
+
+local npcHandler = npc("Swolt", {
+	outfit = { look = 160, head = 77, body = 80, legs = 79, feet = 97 },
+	shop = {
+		{ "bread", buy = 4 },
+		{ "bunch of ripe rice", sell = 75 },
+		{ "cheese", buy = 6 },
+		{ "ectoplasmic sushi", sell = 300 },
+		{ "ham", buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug of beer", id = 2880, buy = 2, count = 3 },
+		{ "mug of water", id = 2880, buy = 1, count = 1 },
+		{ "terramite eggs", sell = 50 },
+	},
+	messages = {
+		trade = "Take a look, but not a sip before you've paid. And I hope it stays like this and you don't get any strange ideas about {rice}.",
+	},
+	answers = {
+		{ "job", text = "Well, you see me standing behind a bar. Selling drinks. Food. And stuff. Now try figuring out what I could be making a living of down here." },
+		{ "food", also = { "offer%f[%A]", "drinks", "buy", "sell", "equipment", "goods", "stuff", "ware" }, text = "I can offer you bread, cheese, ham, or meat. And as drinks we serve beer and water. If you'd like to see what we have to offer, just ask me for a trade." },
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -51,30 +45,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 4 },
-	{ itemName = "bunch of ripe rice", clientId = 10328, sell = 75 },
-	{ itemName = "cheese", clientId = 3607, buy = 6 },
-	{ itemName = "ectoplasmic sushi", clientId = 11681, sell = 300 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 2, count = 3 },
-	{ itemName = "mug of water", clientId = 2880, buy = 1, count = 1 },
-	{ itemName = "terramite eggs", clientId = 10453, sell = 50 },
-}
--- Basic
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, you see me standing behind a bar. Selling drinks. Food. And stuff. Now try figuring out what I could be making a living of down here." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you bread, cheese, ham, or meat. And as drinks we serve beer and water. If you'd like to see what we have to offer, just ask me for a trade." })
--- Only the whole word: "offers" opens the shop.
-keywordHandler:addAliasKeyword({ "offer%f[%A]" })
-keywordHandler:addAliasKeyword({ "drinks" })
-keywordHandler:addAliasKeyword({ "buy" })
-keywordHandler:addAliasKeyword({ "sell" })
-keywordHandler:addAliasKeyword({ "equipment" })
-keywordHandler:addAliasKeyword({ "goods" })
-keywordHandler:addAliasKeyword({ "stuff" })
-keywordHandler:addAliasKeyword({ "ware" })
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Take a look, but not a sip before you've paid. And I hope it stays like this and you don't get any strange ideas about {rice}.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

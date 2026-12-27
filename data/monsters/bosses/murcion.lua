@@ -1,141 +1,50 @@
-local mType = Game.createMonsterType("Murcion")
-local monster = {}
+monster("Murcion", {
+	description = "Murcion",
+	health = 350000, experience = 3250000, speed = 250,
+	outfit = { look = 1664 },
+	race = "undead",
+	corpse = 44015,
+	reward_boss = true,
 
-monster.description = "Murcion"
-monster.experience = 3250000
-monster.outfit = {
-	lookType = 1664,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 2362, rank = "nemesis" },
 
-monster.events = {
-	"RottenBloodBossDeath",
-}
+	retarget = { every = 10, chance = 20 },
+	steady = 98,
+	events = { "RottenBloodBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 2362,
-	bossRace = RARITY_NEMESIS,
-}
-
-monster.health = 350000
-monster.maxHealth = 350000
-monster.race = "undead"
-monster.corpse = 44015
-monster.speed = 250
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 10000,
-	chance = 20,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 8,
-	summons = {
-		{ name = "Mushroom", chance = 30, interval = 5000, count = 8 },
+	loot = {
+		{ "crystal coin", chance = 10.223, count = 91 },
+		{ 3039, chance = 9.044, count = 2 }, -- red gem
+		{ "amber with a bug", chance = 12.11 },
+		{ "amber with a dragonfly", chance = 4.486 },
+		{ "bullseye potion", chance = 8.981, count = 44 },
+		{ "green gem", chance = 6.443, count = 4 },
+		{ "mastermind potion", chance = 7.913, count = 15 },
+		{ "supreme health potion", chance = 5.156, count = 102 },
+		{ "ultimate mana potion", chance = 7.292, count = 29 },
+		{ "ultimate spirit potion", chance = 7.29, count = 161 },
+		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
-}
 
-monster.voices = {}
+	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ name = "crystal coin", chance = 10223, maxCount = 91 },
-	{ id = 3039, chance = 9044, maxCount = 2 }, -- red gem
-	{ name = "amber with a bug", chance = 12110, maxCount = 1 },
-	{ name = "amber with a dragonfly", chance = 4486, maxCount = 1 },
-	{ name = "bullseye potion", chance = 8981, maxCount = 44 },
-	{ name = "green gem", chance = 6443, maxCount = 4 },
-	{ name = "mastermind potion", chance = 7913, maxCount = 15 },
-	{ name = "supreme health potion", chance = 5156, maxCount = 102 },
-	{ name = "ultimate mana potion", chance = 7292, maxCount = 29 },
-	{ name = "ultimate spirit potion", chance = 7290, maxCount = 161 },
-	{ id = 43895, chance = 299 }, -- Bag you covet
-}
+	attacks = {
+		{ "melee", damage = { 1400, 2300 } },
+		{ element = "death", damage = { 500, 900 }, chance = 20, radius = 4, effect = "small clouds" },
+		{ element = "holy", damage = { 500, 900 }, chance = 20, range = 4, radius = 4, effect = 248, missile = "holy", aim = "target" },
+		{ element = "ice", damage = { 1000, 1200 }, chance = 20, length = 10, effect = "giant ice" },
+		{ element = "physical", damage = { 1500, 1900 }, chance = 20, length = 10, effect = "black smoke" },
+		{ slows = { by = 0.6, lasts = 20 }, chance = 20, radius = 7, effect = "poff" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -1400, maxDamage = -2300 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -900, radius = 4, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HOLYDAMAGE, minDamage = -500, maxDamage = -900, range = 4, radius = 4, shootEffect = 31, effect = 248, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -1000, maxDamage = -1200, length = 10, spread = 0, effect = 53, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -1500, maxDamage = -1900, length = 10, spread = 0, effect = 158, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, radius = 7, effect = CONST_ME_POFF, target = false, duration = 20000 },
-}
+	armor = 105, defense = 105,
+	defenses = {
+		{ heals = { 800, 1500 }, every = 3, chance = 10, effect = 236 },
+	},
 
-monster.defenses = {
-	defense = 105,
-	armor = 105,
-	{ name = "combat", interval = 3000, chance = 10, type = COMBAT_HEALING, minDamage = 800, maxDamage = 1500, effect = 236, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onThink = function(monster, interval) end
-
-mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
-	end
-end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
-
-mType:register(monster)
+	summons = {
+		most = 8,
+		{ "Mushroom", every = 5, chance = 30 },
+	},
+})

@@ -1,105 +1,24 @@
-local mType = Game.createMonsterType("Fish")
-local monster = {}
+monster("Fish", {
+	health = 25, experience = 0, speed = 70,
+	outfit = { look = 455 },
+	race = "undead",
+	corpse = 3578,
+	mana = 305, convinceable = true, illusionable = true, pushes_items = false,
 
-monster.description = "a fish"
-monster.experience = 0
-monster.outfit = {
-	lookType = 455,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 784, class = "aquatic", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "Fiehonja.",
+	},
 
-monster.raceId = 784
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "Fiehonja.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 25, steady = 95,
+	avoids = { "energy" },
 
-monster.health = 25
-monster.maxHealth = 25
-monster.race = "undead"
-monster.corpse = 3578
-monster.speed = 70
-monster.manaCost = 305
+	says = { "Blib!", "Blub!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { physical = -5, energy = -5, earth = 100, fire = 100, drown = 100 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 25,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Blib!", yell = false },
-	{ text = "Blub!", yell = false },
-}
-
-monster.loot = {}
-
-monster.defenses = {
-	defense = 5,
-	armor = 9,
-	mitigation = 0.10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 9, defense = 5, mitigation = 0.1,
+})

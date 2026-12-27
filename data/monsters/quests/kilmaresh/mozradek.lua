@@ -1,114 +1,33 @@
-local mType = Game.createMonsterType("Mozradek")
-local monster = {}
+monster("Mozradek", {
+	description = "Mozradek",
+	health = 28000, experience = 21000, speed = 105,
+	outfit = { look = 240 },
+	race = "fire",
+	corpse = 12838,
+	light = { level = 3, color = 206 },
+	reward_boss = true,
 
-monster.description = "Mozradek"
-monster.experience = 21000
-monster.outfit = {
-	lookType = 240,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1829, rank = "bane" },
 
-monster.events = {
-	"MozradekDeath",
-}
+	flees_below = 10, steady = 100,
+	events = { "MozradekDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1829,
-	bossRace = RARITY_BANE,
-}
+	loot = {
+		{ 3039, chance = 60 }, -- red gem
+		{ 31369, chance = 9 }, -- gryphon mask
+		{ "sea horse figurine", chance = 6 },
+		{ 31557, chance = 3.5 }, -- blister ring
+	},
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "fire"
-monster.corpse = 12838
-monster.speed = 105
-monster.manaCost = 0
+	resists = { energy = 10, fire = 100, ice = -30, death = 25 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 600 } },
+		{ element = "fire", damage = { 400, 550 }, chance = 20, radius = 4, effect = "fire area" },
+		{ element = "death", damage = { 450, 666 }, chance = 16, range = 7, radius = 3, effect = "death area", missile = "sudden death", aim = "target" },
+		{ element = "fire", damage = { 450, 600 }, chance = 14, range = 7, radius = 1, effect = "explosion hit", missile = "fire", aim = "target" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 100,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 3,
-	color = 206,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3039, chance = 60000 }, -- red gem
-	{ id = 31369, chance = 9000 }, -- gryphon mask
-	{ name = "sea horse figurine", chance = 6000 },
-	{ id = 31557, chance = 3500 }, -- blister ring
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -600 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -400, maxDamage = -550, radius = 4, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 16, type = COMBAT_DEATHDAMAGE, minDamage = -450, maxDamage = -666, range = 7, radius = 3, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_FIREDAMAGE, minDamage = -450, maxDamage = 600, range = 7, radius = 1, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_EXPLOSIONHIT, target = true },
-}
-
-monster.defenses = {
-	defense = 84,
-	armor = 84,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 25 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 84, defense = 84,
+})

@@ -1,170 +1,96 @@
-local mType = Game.createMonsterType("Orshabaal")
-local monster = {}
+monster("Orshabaal", {
+	description = "Orshabaal",
+	health = 22500, experience = 10000, speed = 270,
+	outfit = { look = 201 },
+	race = "fire",
+	corpse = 5995,
+	reward_boss = true,
 
-monster.description = "Orshabaal"
-monster.experience = 10000
-monster.outfit = {
-	lookType = 201,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 201, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 201,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 2, chance = 10 },
+	flees_below = 2500, steady = 95,
+	avoids = { "poison" },
 
-monster.health = 22500
-monster.maxHealth = 22500
-monster.race = "fire"
-monster.corpse = 5995
-monster.speed = 270
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 2000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 2500,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "demon", chance = 10, interval = 1000, count = 4 },
+	says = { "Be prepared for the day my masters will come for you!" },
+	shouts = {
+		"PRAISED BE MY MASTERS, THE RUTHLESS SEVEN!",
+		"YOU ARE DOOMED!",
+		"ORSHABAAL IS BACK!",
+		"SOULS FOR ORSHABAAL!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "PRAISED BE MY MASTERS, THE RUTHLESS SEVEN!", yell = true },
-	{ text = "YOU ARE DOOMED!", yell = true },
-	{ text = "ORSHABAAL IS BACK!", yell = true },
-	{ text = "Be prepared for the day my masters will come for you!", yell = false },
-	{ text = "SOULS FOR ORSHABAAL!", yell = true },
-}
+	loot = {
+		{ "purple tome", chance = 20 },
+		{ "golden mug", chance = 12.5 },
+		{ "crystal necklace", chance = 20 },
+		{ "white pearl", chance = 33.333, count = 15 },
+		{ "black pearl", chance = 25, count = 8 },
+		{ "small diamond", chance = 20, count = 5 },
+		{ "small sapphire", chance = 33.333, count = 8 },
+		{ "small emerald", chance = 25, count = 7 },
+		{ "small amethyst", chance = 20, count = 17 },
+		{ "talon", chance = 20, count = 3 },
+		{ "platinum coin", count = 69 },
+		{ "green gem", chance = 6.666 },
+		{ "blue gem", chance = 20 },
+		{ 3046, chance = 6.666 }, -- magic light wand
+		{ "might ring", chance = 6.666 },
+		{ "silver amulet", chance = 20 },
+		{ "platinum amulet", chance = 12.5 },
+		{ "strange symbol", chance = 20 },
+		{ "orb", chance = 6.666 },
+		{ "life crystal", chance = 12.5 },
+		{ "mind stone", chance = 20 },
+		{ "boots of haste", chance = 12.5 },
+		{ "protection amulet", chance = 20 },
+		{ 3098, chance = 33.333 }, -- ring of healing
+		{ "two handed sword", chance = 12.5 },
+		{ "giant sword", chance = 25 },
+		{ "silver dagger", chance = 6.666 },
+		{ "golden sickle", chance = 6.666 },
+		{ "fire axe", chance = 12.5 },
+		{ "dragon hammer", chance = 6.666 },
+		{ "devil helmet", chance = 33.333 },
+		{ "golden legs", chance = 12.5 },
+		{ "magic plate armor", chance = 6.666 },
+		{ "mastermind shield", chance = 6.666 },
+		{ "demon shield", chance = 25 },
+		{ "Orshabaal's brain", chance = 6.666 },
+		{ "thunder hammer", chance = 6.666 },
+		{ "demon horn", chance = 50 },
+		{ 6299, chance = 50 }, -- death ring
+		{ "demonic essence" },
+		{ "assassin star", chance = 12.5, count = 42 },
+		{ "great mana potion", chance = 33.333 },
+		{ "great health potion", chance = 20 },
+		{ "great spirit potion", chance = 12.5 },
+		{ "ultimate health potion", chance = 33.333 },
+		{ "gold ingot", chance = 6.666 },
+	},
 
-monster.loot = {
-	{ name = "purple tome", chance = 20000 },
-	{ name = "golden mug", chance = 12500 },
-	{ name = "crystal necklace", chance = 20000 },
-	{ name = "white pearl", chance = 33333, maxCount = 15 },
-	{ name = "black pearl", chance = 25000, maxCount = 8 },
-	{ name = "small diamond", chance = 20000, maxCount = 5 },
-	{ name = "small sapphire", chance = 33333, maxCount = 8 },
-	{ name = "small emerald", chance = 25000, maxCount = 7 },
-	{ name = "small amethyst", chance = 20000, maxCount = 17 },
-	{ name = "talon", chance = 20000, maxCount = 3 },
-	{ name = "platinum coin", chance = 100000, maxCount = 69 },
-	{ name = "green gem", chance = 6666 },
-	{ name = "blue gem", chance = 20000 },
-	{ id = 3046, chance = 6666 }, -- magic light wand
-	{ name = "might ring", chance = 6666 },
-	{ name = "silver amulet", chance = 20000 },
-	{ name = "platinum amulet", chance = 12500 },
-	{ name = "strange symbol", chance = 20000 },
-	{ name = "orb", chance = 6666 },
-	{ name = "life crystal", chance = 12500 },
-	{ name = "mind stone", chance = 20000 },
-	{ name = "boots of haste", chance = 12500 },
-	{ name = "protection amulet", chance = 20000 },
-	{ id = 3098, chance = 33333 }, -- ring of healing
-	{ name = "two handed sword", chance = 12500 },
-	{ name = "giant sword", chance = 25000 },
-	{ name = "silver dagger", chance = 6666 },
-	{ name = "golden sickle", chance = 6666 },
-	{ name = "fire axe", chance = 12500 },
-	{ name = "dragon hammer", chance = 6666 },
-	{ name = "devil helmet", chance = 33333 },
-	{ name = "golden legs", chance = 12500 },
-	{ name = "magic plate armor", chance = 6666 },
-	{ name = "mastermind shield", chance = 6666 },
-	{ name = "demon shield", chance = 25000 },
-	{ name = "Orshabaal's brain", chance = 6666 },
-	{ name = "thunder hammer", chance = 6666 },
-	{ name = "demon horn", chance = 50000 },
-	{ id = 6299, chance = 50000 }, -- death ring
-	{ name = "demonic essence", chance = 100000 },
-	{ name = "assassin star", chance = 12500, maxCount = 42 },
-	{ name = "great mana potion", chance = 33333 },
-	{ name = "great health potion", chance = 20000 },
-	{ name = "great spirit potion", chance = 12500 },
-	{ name = "ultimate health potion", chance = 33333 },
-	{ name = "gold ingot", chance = 6666 },
-}
+	resists = { physical = 20, energy = 80, earth = 100, fire = 100, ["life drain"] = 100, ice = -1, holy = -1, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1990 },
-	{ name = "combat", interval = 1000, chance = 13, type = COMBAT_MANADRAIN, minDamage = -300, maxDamage = -600, range = 7, target = false },
-	{ name = "combat", interval = 1000, chance = 6, type = COMBAT_MANADRAIN, minDamage = -150, maxDamage = -350, radius = 5, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "effect", interval = 1000, chance = 6, radius = 5, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 1000, chance = 34, type = COMBAT_FIREDAMAGE, minDamage = -310, maxDamage = -600, range = 7, radius = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "firefield", interval = 1000, chance = 10, range = 7, radius = 4, shootEffect = CONST_ANI_FIRE, target = true },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -850, length = 8, spread = 3, effect = CONST_ME_ENERGYHIT, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 1990 } },
+		{ element = "mana drain", damage = { 300, 600 }, every = 1, chance = 13, range = 7 },
+		{ element = "mana drain", damage = { 150, 350 }, every = 1, chance = 6, radius = 5, effect = "poison area" },
+		{ every = 1, chance = 6, radius = 5, effect = "hit area" },
+		{ element = "fire", damage = { 310, 600 }, every = 1, chance = 34, range = 7, radius = 7, effect = "fire area", missile = "fire", aim = "target" },
+		{ leaves = "fire field", every = 1, chance = 10, range = 7, radius = 4, missile = "fire", aim = "target" },
+		{ element = "energy", damage = { 500, 850 }, every = 1, chance = 15, length = 8, spread = 3, effect = "energy hit" },
+	},
 
-monster.defenses = {
-	defense = 111,
-	armor = 90,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 9, type = COMBAT_HEALING, minDamage = 1500, maxDamage = 2500, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "combat", interval = 1000, chance = 17, type = COMBAT_HEALING, minDamage = 600, maxDamage = 1000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 1000, chance = 5, speedChange = 1901, effect = CONST_ME_MAGIC_RED, target = false, duration = 7000 },
-}
+	armor = 90, defense = 111,
+	defenses = {
+		{ heals = { 1500, 2500 }, every = 1, chance = 9, effect = "blue magic" },
+		{ heals = { 600, 1000 }, every = 1, chance = 17, effect = "blue magic" },
+		{ hastens = { by = 1.901, lasts = 7 }, every = 1, chance = 5, effect = "red magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 80 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -1 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -1 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "demon", every = 1, chance = 10 },
+	},
+})

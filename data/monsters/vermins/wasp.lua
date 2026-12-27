@@ -1,113 +1,29 @@
-local mType = Game.createMonsterType("Wasp")
-local monster = {}
+monster("Wasp", {
+	health = 35, experience = 24, speed = 160,
+	outfit = { look = 44 },
+	race = "venom",
+	corpse = 5989,
+	mana = 280, summonable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a wasp"
-monster.experience = 24
-monster.outfit = {
-	lookType = 44,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 44, class = "vermin", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "South of Thais, west of Ab'Dendriel, northeastern Cormaya, Green Claw Swamp between Kazordoon and Venore, Wasp Tower in Rookgaard, Wasp Towers in Darashia, all over Tiquanda, and all over Vandura, roaming around Marapur.",
+	},
 
-monster.raceId = 44
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "South of Thais, west of Ab'Dendriel, northeastern Cormaya, \z
-		Green Claw Swamp between Kazordoon and Venore, Wasp Tower in Rookgaard, \z
-		Wasp Towers in Darashia, all over Tiquanda, and all over Vandura, roaming around Marapur.",
-}
+	prefers = { nearest = 60, random = 40 },
+	avoids = { "fire", "energy" },
 
-monster.health = 35
-monster.maxHealth = 35
-monster.race = "venom"
-monster.corpse = 5989
-monster.speed = 160
-monster.manaCost = 280
+	says = { "Bssssss" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "honeycomb", chance = 3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 60,
-	random = 40,
-}
+	resists = { earth = 100, fire = -10 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 }, every = 1.5, over_time = { condition = "poison", total = 20, every = 4 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Bssssss", yell = false },
-}
-
-monster.loot = {
-	{ name = "honeycomb", chance = 3000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1500, chance = 100, minDamage = 0, maxDamage = -20, condition = { type = CONDITION_POISON, totalDamage = 20, interval = 4000 } },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 4,
-	mitigation = 0.20,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 4, defense = 10, mitigation = 0.2,
+})

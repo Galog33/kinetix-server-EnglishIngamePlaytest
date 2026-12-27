@@ -1,142 +1,57 @@
-local mType = Game.createMonsterType("Frost Dragon")
-local monster = {}
+monster("Frost Dragon", {
+	health = 1800, experience = 2100, speed = 106,
+	outfit = { look = 248 },
+	race = "undead",
+	corpse = 7091,
 
-monster.description = "a frost dragon"
-monster.experience = 2100
-monster.outfit = {
-	lookType = 248,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 317, class = "dragon", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Okolnir, Razachai, Ice Witch Temple, Frost Dragon Tunnel, Yakchal Crypt (only during Yakchals awakening ritual), Dragonblaze Peaks, Deeper Banuta, Chyllfroest.",
+	},
 
-monster.raceId = 317
-monster.Bestiary = {
-	class = "Dragon",
-	race = BESTY_RACE_DRAGON,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Okolnir, Razachai, Ice Witch Temple, Frost Dragon Tunnel, \z
-	Yakchal Crypt (only during Yakchals awakening ritual), Dragonblaze Peaks, Deeper Banuta, Chyllfroest.",
-}
+	flees_below = 250, steady = 70,
+	avoids = { "energy" },
 
-monster.health = 1800
-monster.maxHealth = 1800
-monster.race = "undead"
-monster.corpse = 7091
-monster.speed = 106
-monster.manaCost = 0
+	says = { "I am so cool.", "Chill out!" },
+	shouts = { "YOU WILL FREEZE!", "ZCHHHHH!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 99.11, count = 207 },
+		{ "dragon ham", chance = 83.04, count = 2 },
+		{ "green mushroom", chance = 10.71 },
+		{ 7441, chance = 6.25 }, -- ice cube
+		{ 2842, chance = 8.5 }, -- book
+		{ "power bolt", chance = 5.36, count = 6 },
+		{ "golden mug", chance = 5.36 },
+		{ 3051, chance = 2.68 }, -- energy ring
+		{ "small sapphire", chance = 1.79 },
+		{ "strange helmet", chance = 0.89 },
+		{ "life crystal", chance = 0.89 },
+		{ "shard", chance = 0.52 },
+		{ "ice rapier", chance = 0.31 },
+		{ "tower shield", chance = 0.29 },
+		{ "royal helmet", chance = 0.23 },
+		{ "dragon scale mail", chance = 0.1 },
+		{ "dragon slayer", chance = 0.1 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 5, earth = 100, fire = 100, ["life drain"] = 100, ice = 100, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 250,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 225 } },
+		{ element = "life drain", damage = { 175, 380 }, chance = 10, length = 8, spread = 3, effect = "poff" },
+		{ slows = { by = 0.7, lasts = 12 }, chance = 5, radius = 3, effect = "poff" },
+		{ slows = { by = 0.85, lasts = 18 }, chance = 15, length = 7, spread = 3, effect = "ice attack" },
+		{ element = "ice", damage = { 60, 120 }, chance = 5, radius = 3, effect = "ice tornado" },
+		{ element = "ice", damage = { 100, 240 }, chance = 10, radius = 4, effect = "ice area", aim = "target" },
+		{ element = "physical", damage = { 0, 220 }, chance = 5, length = 1, spread = 3, effect = "poff" },
+		{ slows = { by = 0.6, lasts = 12 }, chance = 20, radius = 4, effect = "ice area", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "YOU WILL FREEZE!", yell = true },
-	{ text = "ZCHHHHH!", yell = true },
-	{ text = "I am so cool.", yell = false },
-	{ text = "Chill out!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 99110, maxCount = 207 },
-	{ name = "dragon ham", chance = 83040, maxCount = 2 },
-	{ name = "green mushroom", chance = 10710 },
-	{ id = 7441, chance = 6250 }, -- ice cube
-	{ id = 2842, chance = 8500 }, -- book
-	{ name = "power bolt", chance = 5360, maxCount = 6 },
-	{ name = "golden mug", chance = 5360 },
-	{ id = 3051, chance = 2680 }, -- energy ring
-	{ name = "small sapphire", chance = 1790 },
-	{ name = "strange helmet", chance = 890 },
-	{ name = "life crystal", chance = 890 },
-	{ name = "shard", chance = 520 },
-	{ name = "ice rapier", chance = 310 },
-	{ name = "tower shield", chance = 290 },
-	{ name = "royal helmet", chance = 230 },
-	{ name = "dragon scale mail", chance = 100 },
-	{ name = "dragon slayer", chance = 100 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -225 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -175, maxDamage = -380, length = 8, spread = 3, effect = CONST_ME_POFF, target = false },
-	{ name = "speed", interval = 2000, chance = 5, speedChange = -700, radius = 3, effect = CONST_ME_POFF, target = false, duration = 12000 },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -850, length = 7, spread = 3, effect = CONST_ME_ICEATTACK, target = false, duration = 18000 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_ICEDAMAGE, minDamage = -60, maxDamage = -120, radius = 3, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -100, maxDamage = -240, radius = 4, effect = CONST_ME_ICEAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -220, length = 1, spread = 3, effect = CONST_ME_POFF, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, radius = 4, effect = CONST_ME_ICEAREA, target = true, duration = 12000 },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 38,
-	mitigation = 1.07,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 150, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 290, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 45, mitigation = 1.07,
+	defenses = {
+		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
+		{ hastens = { by = 0.29, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

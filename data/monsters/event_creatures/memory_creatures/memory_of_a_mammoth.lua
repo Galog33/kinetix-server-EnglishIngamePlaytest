@@ -1,105 +1,29 @@
-local mType = Game.createMonsterType("Memory of a Mammoth")
-local monster = {}
+monster("Memory of a Mammoth", {
+	health = 3850, experience = 1830, speed = 95,
+	outfit = { look = 199 },
+	corpse = 6074,
+	pushes_creatures = false,
 
-monster.description = "a memory of a mammoth"
-monster.experience = 1830
-monster.outfit = {
-	lookType = 199,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
 
-monster.health = 3850
-monster.maxHealth = 3850
-monster.race = "blood"
-monster.corpse = 6074
-monster.speed = 95
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 90, count = 40 },
+		{ "meat", chance = 39 },
+		{ "ham", chance = 30, count = 3 },
+		{ "tusk shield", chance = 0.5 },
+		{ "mammoth whopper", chance = 2.8 },
+		{ "furry club", chance = 0.5 },
+		{ "thick fur", chance = 7.28 },
+		{ 37531, chance = 5.155 }, -- candy floss
+		{ "bottle of champagne", chance = 7.28 },
+		{ "mammoth tusk", chance = 7.5, count = 2 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 90000, maxCount = 40 },
-	{ name = "meat", chance = 39000 },
-	{ name = "ham", chance = 30000, maxCount = 3 },
-	{ name = "tusk shield", chance = 500 },
-	{ name = "mammoth whopper", chance = 2800 },
-	{ name = "furry club", chance = 500 },
-	{ name = "thick fur", chance = 7280 },
-	{ id = 37531, chance = 5155 }, -- candy floss
-	{ name = "bottle of champagne", chance = 7280 },
-	{ name = "mammoth tusk", chance = 7500, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	mitigation = 1.60,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 25, mitigation = 1.6,
+})

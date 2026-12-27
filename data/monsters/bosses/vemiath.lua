@@ -1,152 +1,56 @@
-local mType = Game.createMonsterType("Vemiath")
-local monster = {}
+monster("Vemiath", {
+	description = "Vemiath",
+	health = 350000, experience = 3250000, speed = 250,
+	outfit = { look = 1668 },
+	race = "undead",
+	corpse = 44021,
+	reward_boss = true,
 
-monster.description = "Vemiath"
-monster.experience = 3250000
-monster.outfit = {
-	lookType = 1668,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 2365, rank = "archfoe" },
 
-monster.events = {
-	"RottenBloodBossDeath",
-}
+	retarget = { every = 10, chance = 20 },
+	steady = 98,
+	events = { "RottenBloodBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 2365,
-	bossRace = RARITY_ARCHFOE,
-}
+	says = { "The light... that... drains!", "RAAAR!", "WILL ... PUNISH ... YOU!", "Darkness ... devours!" },
 
-monster.health = 350000
-monster.maxHealth = 350000
-monster.race = "undead"
-monster.corpse = 44021
-monster.speed = 250
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 7.347, count = 125 },
+		{ "ultimate mana potion", chance = 9.41, count = 211 },
+		{ "giant emerald", chance = 5.331 },
+		{ "supreme health potion", chance = 6.96, count = 179 },
+		{ "yellow gem", chance = 7.141, count = 5 },
+		{ "berserk potion", chance = 7.798, count = 45 },
+		{ "blue gem", chance = 11.74, count = 5 },
+		{ "green gem", chance = 5.163, count = 4 },
+		{ "bullseye potion", chance = 5.42, count = 26 },
+		{ "mastermind potion", chance = 4.731, count = 44 },
+		{ "ultimate spirit potion", chance = 7.649, count = 25 },
+		{ "giant topaz", chance = 9.289 },
+		{ "giant amethyst", chance = 7.077 },
+		{ "gold ingot", chance = 9.019 },
+		{ 3039, chance = 7.424 }, -- red gem
+		{ "dragon figurine", chance = 9.547 },
+		{ "raw watermelon tourmaline", chance = 7.721 },
+		{ "vemiath's infused basalt", chance = 6.569 },
+		{ "violet gem", chance = 5.984 },
+		{ 43895, chance = 0.299 }, -- Bag you covet
+	},
 
-monster.changeTarget = {
-	interval = 10000,
-	chance = 20,
-}
+	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 1500, 2500 } },
+		{ element = "fire", damage = { 500, 1000 }, every = 3, chance = 20, length = 10, spread = 3, effect = "avatar" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 25, radius = 7, effect = "red magic" },
+		{ element = "ice", damage = { 300, 700 }, chance = 15, radius = 5, effect = "water drop" },
+		{ element = "death", damage = { 500, 800 }, chance = 20, length = 10, spread = 3, effect = "explosion hit" },
+		{ element = "fire", damage = { 500, 800 }, chance = 20, length = 8, spread = 3, effect = "fire attack" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "The light... that... drains!", yell = false },
-	{ text = "RAAAR!", yell = false },
-	{ text = "WILL ... PUNISH ... YOU!", yell = false },
-	{ text = "Darkness ... devours!", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 7347, maxCount = 125 },
-	{ name = "ultimate mana potion", chance = 9410, maxCount = 211 },
-	{ name = "giant emerald", chance = 5331, maxCount = 1 },
-	{ name = "supreme health potion", chance = 6960, maxCount = 179 },
-	{ name = "yellow gem", chance = 7141, maxCount = 5 },
-	{ name = "berserk potion", chance = 7798, maxCount = 45 },
-	{ name = "blue gem", chance = 11740, maxCount = 5 },
-	{ name = "green gem", chance = 5163, maxCount = 4 },
-	{ name = "bullseye potion", chance = 5420, maxCount = 26 },
-	{ name = "mastermind potion", chance = 4731, maxCount = 44 },
-	{ name = "ultimate spirit potion", chance = 7649, maxCount = 25 },
-	{ name = "giant topaz", chance = 9289, maxCount = 1 },
-	{ name = "giant amethyst", chance = 7077, maxCount = 1 },
-	{ name = "gold ingot", chance = 9019, maxCount = 1 },
-	{ id = 3039, chance = 7424, maxCount = 1 }, -- red gem
-	{ name = "dragon figurine", chance = 9547, maxCount = 1 },
-	{ name = "raw watermelon tourmaline", chance = 7721, maxCount = 1 },
-	{ name = "vemiath's infused basalt", chance = 6569, maxCount = 1 },
-	{ name = "violet gem", chance = 5984, maxCount = 1 },
-	{ id = 43895, chance = 299 }, -- Bag you covet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -1500, maxDamage = -2500 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -500, maxDamage = -1000, length = 10, spread = 3, effect = 244, target = false },
-	{ name = "speed", interval = 2000, chance = 25, speedChange = -600, radius = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 15000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -300, maxDamage = -700, radius = 5, effect = 243, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -800, length = 10, spread = 3, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -500, maxDamage = -800, length = 8, spread = 3, effect = CONST_ME_FIREATTACK, target = false },
-}
-
-monster.defenses = {
-	defense = 105,
-	armor = 105,
-	{ name = "combat", interval = 3000, chance = 10, type = COMBAT_HEALING, minDamage = 800, maxDamage = 1500, effect = 236, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onThink = function(monster, interval) end
-
-mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
-	end
-end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
-
-mType:register(monster)
+	armor = 105, defense = 105,
+	defenses = {
+		{ heals = { 800, 1500 }, every = 3, chance = 10, effect = 236 },
+	},
+})

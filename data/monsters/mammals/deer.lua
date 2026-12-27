@@ -1,113 +1,28 @@
-local mType = Game.createMonsterType("Deer")
-local monster = {}
+monster("Deer", {
+	health = 25, experience = 0, speed = 98,
+	outfit = { look = 31 },
+	corpse = 5970,
+	mana = 260, summonable = true, convinceable = true, illusionable = true, pushable = true, hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a deer"
-monster.experience = 0
-monster.outfit = {
-	lookType = 31,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 31, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "Darama (Devourer, Kha'labal), in most grassy areas of Tibia, also found in Rookgaard and on Tutorial Island. There are also 2 unreachable Deer found near Fiehonja's protection zone.",
+	},
 
-monster.raceId = 31
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "Darama (Devourer, Kha'labal), in most grassy areas of Tibia, also found in \z
-		Rookgaard and on Tutorial Island. There are also 2 unreachable Deer found near Fiehonja's protection zone.",
-}
+	retarget = { every = 4, chance = 20 },
+	prefers = { nearest = 100 },
+	flees_below = 25,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 25
-monster.maxHealth = 25
-monster.race = "blood"
-monster.corpse = 5970
-monster.speed = 98
-monster.manaCost = 260
+	loot = {
+		{ "meat", chance = 80, count = 4 },
+		{ "ham", chance = 50, count = 2 },
+		{ 10297, chance = 0.87 }, -- antlers
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1 } },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = false,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 25,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "meat", chance = 80000, maxCount = 4 },
-	{ name = "ham", chance = 50000, maxCount = 2 },
-	{ id = 10297, chance = 870 }, -- antlers
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1 },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 2,
-	mitigation = 0.05,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 2, defense = 5, mitigation = 0.05,
+})

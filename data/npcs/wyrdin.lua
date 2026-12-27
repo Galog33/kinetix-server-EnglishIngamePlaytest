@@ -1,50 +1,20 @@
-local internalNpcName = "Wyrdin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 76,
-	lookBody = 77,
-	lookLegs = 79,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{
-		text = "<mumbles> So where was I again?",
-	},
-	{
-		text = "<mumbles> Typical - you can never find a hero when you need one!",
-	},
-	{
-		text = "<mumbles> Could the bonelord language be the invention of some madman?",
-	},
-	{
-		text = "<mumbles> The curse algorithm of triplex shadowing has to be two times higher than an overcharged nanoquorx on the peripheral...",
-	},
-}
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Wyrdin", {
+	job = "sailor",
+	outfit = { look = 130, head = 76, body = 77, legs = 79, feet = 115 },
+	says = {
+		"<mumbles> So where was I again?",
+		"<mumbles> Typical - you can never find a hero when you need one!",
+		"<mumbles> Could the bonelord language be the invention of some madman?",
+		"<mumbles> The curse algorithm of triplex shadowing has to be two times higher than an overcharged nanoquorx on the peripheral...",
+	},
+	messages = {
+		greet = "Hello, what brings you here?",
+		farewell = "Good luck for your travels, |PLAYERNAME|.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -131,10 +101,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello, what brings you here?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good luck for your travels, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

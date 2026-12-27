@@ -1,38 +1,3 @@
-local internalNpcName = "Jeronimo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 150
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 57,
-	lookBody = 59,
-	lookLegs = 3,
-	lookFeet = 1,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Change your Bar of Gold's for Items here!" },
-}
-
-local npcHandler = npcType:converse()
-
 -- ID, Count, Price
 local eventShopItems = {
 	["small stamina refill"] = { 22473, 1, 100 },
@@ -43,6 +8,13 @@ local eventShopItems = {
 	["draken doll"] = { 12044, 1, 70 },
 	["bear doll"] = { 3001, 1, 70 },
 }
+
+local npcHandler = npc("Jeronimo", {
+	health = 150,
+	job = "trader",
+	outfit = { look = 132, head = 57, body = 59, legs = 3, feet = 1, addons = 3 },
+	says = { "Change your Bar of Gold's for Items here!" },
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -88,6 +60,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

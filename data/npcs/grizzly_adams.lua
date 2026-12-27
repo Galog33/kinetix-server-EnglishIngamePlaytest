@@ -1,119 +1,3 @@
-local internalNpcName = "Grizzly Adams"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 144,
-	lookHead = 116,
-	lookBody = 78,
-	lookLegs = 94,
-	lookFeet = 78,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.shop = {
-	-- HuntsMan rank
-	-- Sell offers
-	{ clientId = 10297, sell = 50, itemName = "antlers", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 9633, sell = 100, itemName = "bloody pincers", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10272, sell = 35, itemName = "crab pincers", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 9657, sell = 55, itemName = "cyclops toe", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12316, sell = 550, itemName = "cavebear skull", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 17818, sell = 150, itemName = "cheesy figurine", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11514, sell = 110, itemName = "colourful feather", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 7398, sell = 500, itemName = "cyclops trophy", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10398, sell = 15000, itemName = "draken trophy", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12309, sell = 800, itemName = "draptor scales", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 18994, sell = 115, itemName = "elven hoof", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 9648, sell = 30, itemName = "frosty ear of a troll", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12317, sell = 950, itemName = "giant crab pincer", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11539, sell = 20, itemName = "goblin ear", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12314, sell = 400, itemName = "hollow stampor hoof", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10282, sell = 600, itemName = "hydra head", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10455, sell = 80, itemName = "lancer beetle shell", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10419, sell = 8000, itemName = "lizard trophy", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11489, sell = 280, itemName = "mantassin tail", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 17461, sell = 65, itemName = "marsh stalker beak", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 17462, sell = 50, itemName = "marsh stalker feather", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12315, sell = 250, itemName = "maxilla", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 7401, sell = 500, itemName = "minotaur trophy", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 9662, sell = 420, itemName = "mutated bat ear", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12039, sell = 750, itemName = "panther head", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12040, sell = 300, itemName = "panther paw", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11491, sell = 500, itemName = "quara bone", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11491, sell = 350, itemName = "quara eye", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11490, sell = 410, itemName = "quara pincers", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 11487, sell = 140, itemName = "quara tentacle", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12172, sell = 50, itemName = "rabbit's foot", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 18993, sell = 70, itemName = "rorc feather", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10311, sell = 400, itemName = "sabretooth", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10456, sell = 20, itemName = "sandcrawler shell", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 9631, sell = 280, itemName = "scarab pincers", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12312, sell = 280, itemName = "stampor horn", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 12313, sell = 150, itemName = "stampor talons", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10454, sell = 60, itemName = "terramite legs", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10452, sell = 170, itemName = "terramite shell", storageKey = POINTSSTORAGE, storageValue = 10 },
-	{ clientId = 10273, sell = 95, itemName = "terrorbird beak", storageKey = POINTSSTORAGE, storageValue = 10 },
-	-- Buy offers
-	{ clientId = 5907, buy = 35000, itemName = "slingshot", storageKey = POINTSSTORAGE, storageValue = 20 },
-
-	-- BigGameHunter rank
-	{ clientId = 10244, sell = 6000, itemName = "bonebeast trophy", storageKey = POINTSSTORAGE, storageValue = 40 },
-	{ clientId = 7397, sell = 3000, itemName = "deer trophy", storageKey = POINTSSTORAGE, storageValue = 40 },
-	{ clientId = 7400, sell = 3000, itemName = "lion trophy", storageKey = POINTSSTORAGE, storageValue = 40 },
-	{ clientId = 7395, sell = 1000, itemName = "orc trophy", storageKey = POINTSSTORAGE, storageValue = 40 },
-	{ clientId = 7394, sell = 3000, itemName = "wolf trophy", storageKey = POINTSSTORAGE, storageValue = 40 },
-
-	-- TrophyHunter rank
-	-- Sell offers
-	{ clientId = 7396, sell = 20000, itemName = "behemoth trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 7393, sell = 40000, itemName = "demon trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 7399, sell = 10000, itemName = "dragon lord trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 10421, sell = 3000, itemName = "disgusting trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 22101, sell = 9000, itemName = "werebadger trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 22102, sell = 10000, itemName = "wereboar trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 22103, sell = 11000, itemName = "werebear trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 27706, sell = 9000, itemName = "werefox trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	{ clientId = 34219, sell = 12000, itemName = "werehyaena trophy", storageKey = POINTSSTORAGE, storageValue = 70 },
-	-- Buy offers
-	{ clientId = 9601, buy = 1000, itemName = "demon backpack", storageKey = POINTSSTORAGE, storageValue = 70 },
-}
-
-local npcHandler = npcType:converse()
-
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.QuestLogEntry) ~= 0 then
-		npcHandler:setMessage(MESSAGE_GREET, "Hi there, do you want to to {join} the 'Paw and Fur - Hunting Elite'?")
-	elseif
-		player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) < 0 and player:getStorageValue(POINTSSTORAGE) >= 10 and player:getLevel() >= 6 -- to Huntsman Rank
-		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 0 and player:getStorageValue(POINTSSTORAGE) >= 20 and player:getLevel() >= 6 -- to Ranger Rank
-		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 2 and player:getStorageValue(POINTSSTORAGE) >= 40 and player:getLevel() >= 50 -- to Big Game Hunter Rank
-		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 4 and player:getStorageValue(POINTSSTORAGE) >= 70 and player:getLevel() >= 80 -- to Trophy Hunter Rank
-		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 6 and player:getStorageValue(POINTSSTORAGE) >= 100 and player:getLevel() >= 130
-	then -- to Elite Hunter Rank
-		npcHandler:setMessage(MESSAGE_GREET, "Good to see you again |PLAYERNAME|. You gained " .. player:getStorageValue(POINTSSTORAGE) .. " points for our society. Ask me for {promotion} to advance your rank!")
-	else
-		npcHandler:setMessage(MESSAGE_GREET, "Welcome to the 'Paw and Fur - Hunting Elite' |PLAYERNAME|. Feel free to do {tasks} for us.")
-	end
-	return true
-end
 local choose = {}
 local cancel = {}
 local KillCounter = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.KillCount
@@ -129,12 +13,14 @@ local messageYes = {
 	[9] = "Good choice, pal! Speak to me again when you are done hunting.",
 	[10] = "Good choice, old chap! Speak to me again when you are done hunting.",
 }
+
 local messageTask = {
 	[1] = "Nice work, old chap. If you're up for another hunting mission, just ask me for a {task}.",
 	[2] = "Jolly good job you did there, old chap. If you're up for another hunting mission, just ask me for a {task}.",
 	[3] = "Well done! If you're up for another hunting mission, just ask me for a {task}.",
 	[4] = "That took some time, huh? Good hunting though. If you're up for another hunting mission, just ask me for a {task}.",
 }
+
 local messageBoss = {
 	{
 		"Spiffing work, old chap. Now I have a special task for you. Recently several citizens of Port Hope vanished. It is rumoured that they were killed by a crocodile. The people call it 'Snapper'. Hunt down and kill that evil man-eating beast. ...",
@@ -176,6 +62,7 @@ local messageBoss = {
 	"If you're up for another hunting mission, just ask me for a {task}. Be aware that you can only have one 'Bretzecutioner' task active at the same time!",
 	"If you're up for another hunting mission, just ask me for a {task}. Be aware that you can only have one 'Zanakeph' task active at the same time!",
 }
+
 local messageBossStart = {
 	"Okay. Go forth and kill him.", -- Snapper
 	"Okay. Go forth and kill him.", -- Hide
@@ -206,6 +93,7 @@ local messageBossStart = {
 	"Okay. Go forth and kill him.",
 	"Okay. Go forth and kill him.",
 }
+
 local tier = {
 	{
 		allName = { "crocodiles", "badgers", "tarantulas", "carniphilas", "stone golems", "mammoths", "gnarlhounds", "terramites", "apes", "thornback tortoises", "gargoyles", "crocodile", "badger", "tarantula", "carniphila", "stone golem", "mammoth", "gnarlhound", "terramite", "ape", "thornback tortoise", "gargoyle" },
@@ -224,6 +112,7 @@ local tier = {
 		withsName = { "hydras", "serpent spawns", "medusae", "behemoths", "sea serpents", "hellhounds", "ghastly dragons", "undead dragons", "drakens", "destroyers" },
 	},
 }
+
 local messageStartTask = {
 	["crocodiles"] = "They are a nuisance! You'll find them here in the jungle near the river. Hunt 300 crocodiles and you'll get a nice reward. Interested?",
 	["badgers"] = "You'll find them in the surrounding of Svargrond. Hunt 300 badgers and you'll get a reward. Interested?",
@@ -269,6 +158,7 @@ local messageStartTask = {
 	["drakens"] = "Go to the Zaoan landmass and reduce their number! Kill 900 drakens, I'll accept: draken abomination, draken elite, draken spellweaver and draken warmaster. Are you in?",
 	["destroyers"] = "You can find those dark creatures on several places all over Tibia. For this task I want you to kill 650 destroyers. Are you in?",
 }
+
 local messageStartTaskAlt = {
 	["crocodile"] = messageStartTask["crocodiles"],
 	["badger"] = messageStartTask["badgers"],
@@ -310,6 +200,100 @@ local messageStartTaskAlt = {
 	["draken"] = messageStartTask["drakens"],
 	["destroyer"] = messageStartTask["destroyers"],
 }
+
+local npcHandler = npc("Grizzly Adams", {
+	job = "sailor",
+	outfit = { look = 144, head = 116, body = 78, legs = 94, feet = 78, addons = 3 },
+	shop = {
+		-- HuntsMan rank
+		-- Sell offers
+		{ "antlers", sell = 50, needs = { POINTSSTORAGE, 10 } },
+		{ "bloody pincers", sell = 100, needs = { POINTSSTORAGE, 10 } },
+		{ "crab pincers", sell = 35, needs = { POINTSSTORAGE, 10 } },
+		{ "cyclops toe", sell = 55, needs = { POINTSSTORAGE, 10 } },
+		{ "cavebear skull", sell = 550, needs = { POINTSSTORAGE, 10 } },
+		{ "cheesy figurine", sell = 150, needs = { POINTSSTORAGE, 10 } },
+		{ "colourful feather", sell = 110, needs = { POINTSSTORAGE, 10 } },
+		{ "cyclops trophy", id = 7398, sell = 500, needs = { POINTSSTORAGE, 10 } },
+		{ "draken trophy", sell = 15000, needs = { POINTSSTORAGE, 10 } },
+		{ "draptor scales", sell = 800, needs = { POINTSSTORAGE, 10 } },
+		{ "elven hoof", sell = 115, needs = { POINTSSTORAGE, 10 } },
+		{ "frosty ear of a troll", sell = 30, needs = { POINTSSTORAGE, 10 } },
+		{ "giant crab pincer", sell = 950, needs = { POINTSSTORAGE, 10 } },
+		{ "goblin ear", sell = 20, needs = { POINTSSTORAGE, 10 } },
+		{ "hollow stampor hoof", sell = 400, needs = { POINTSSTORAGE, 10 } },
+		{ "hydra head", sell = 600, needs = { POINTSSTORAGE, 10 } },
+		{ "lancer beetle shell", sell = 80, needs = { POINTSSTORAGE, 10 } },
+		{ "lizard trophy", sell = 8000, needs = { POINTSSTORAGE, 10 } },
+		{ "mantassin tail", sell = 280, needs = { POINTSSTORAGE, 10 } },
+		{ "marsh stalker beak", sell = 65, needs = { POINTSSTORAGE, 10 } },
+		{ "marsh stalker feather", sell = 50, needs = { POINTSSTORAGE, 10 } },
+		{ "maxilla", sell = 250, needs = { POINTSSTORAGE, 10 } },
+		{ "minotaur trophy", id = 7401, sell = 500, needs = { POINTSSTORAGE, 10 } },
+		{ "mutated bat ear", sell = 420, needs = { POINTSSTORAGE, 10 } },
+		{ "panther head", sell = 750, needs = { POINTSSTORAGE, 10 } },
+		{ "panther paw", sell = 300, needs = { POINTSSTORAGE, 10 } },
+		{ "quara bone", sell = 500, needs = { POINTSSTORAGE, 10 } },
+		{ "quara eye", id = 11491, sell = 350, needs = { POINTSSTORAGE, 10 } },
+		{ "quara pincers", sell = 410, needs = { POINTSSTORAGE, 10 } },
+		{ "quara tentacle", sell = 140, needs = { POINTSSTORAGE, 10 } },
+		{ "rabbit's foot", sell = 50, needs = { POINTSSTORAGE, 10 } },
+		{ "rorc feather", sell = 70, needs = { POINTSSTORAGE, 10 } },
+		{ "sabretooth", sell = 400, needs = { POINTSSTORAGE, 10 } },
+		{ "sandcrawler shell", sell = 20, needs = { POINTSSTORAGE, 10 } },
+		{ "scarab pincers", sell = 280, needs = { POINTSSTORAGE, 10 } },
+		{ "stampor horn", sell = 280, needs = { POINTSSTORAGE, 10 } },
+		{ "stampor talons", sell = 150, needs = { POINTSSTORAGE, 10 } },
+		{ "terramite legs", sell = 60, needs = { POINTSSTORAGE, 10 } },
+		{ "terramite shell", sell = 170, needs = { POINTSSTORAGE, 10 } },
+		{ "terrorbird beak", sell = 95, needs = { POINTSSTORAGE, 10 } },
+		-- Buy offers
+		{ "slingshot", buy = 35000, needs = { POINTSSTORAGE, 20 } },
+		-- BigGameHunter rank
+		{ "bonebeast trophy", sell = 6000, needs = { POINTSSTORAGE, 40 } },
+		{ "deer trophy", id = 7397, sell = 3000, needs = { POINTSSTORAGE, 40 } },
+		{ "lion trophy", id = 7400, sell = 3000, needs = { POINTSSTORAGE, 40 } },
+		{ "orc trophy", sell = 1000, needs = { POINTSSTORAGE, 40 } },
+		{ "wolf trophy", id = 7394, sell = 3000, needs = { POINTSSTORAGE, 40 } },
+		-- TrophyHunter rank
+		-- Sell offers
+		{ "behemoth trophy", id = 7396, sell = 20000, needs = { POINTSSTORAGE, 70 } },
+		{ "demon trophy", id = 7393, sell = 40000, needs = { POINTSSTORAGE, 70 } },
+		{ "dragon lord trophy", sell = 10000, needs = { POINTSSTORAGE, 70 } },
+		{ "disgusting trophy", sell = 3000, needs = { POINTSSTORAGE, 70 } },
+		{ "werebadger trophy", id = 22101, sell = 9000, needs = { POINTSSTORAGE, 70 } },
+		{ "wereboar trophy", id = 22102, sell = 10000, needs = { POINTSSTORAGE, 70 } },
+		{ "werebear trophy", id = 22103, sell = 11000, needs = { POINTSSTORAGE, 70 } },
+		{ "werefox trophy", id = 27706, sell = 9000, needs = { POINTSSTORAGE, 70 } },
+		{ "werehyaena trophy", sell = 12000, needs = { POINTSSTORAGE, 70 } },
+		-- Buy offers
+		{ "demon backpack", buy = 1000, needs = { POINTSSTORAGE, 70 } },
+	},
+	messages = {
+		farewell = "Happy hunting, old chap!",
+	},
+})
+
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.QuestLogEntry) ~= 0 then
+		npcHandler:setMessage(MESSAGE_GREET, "Hi there, do you want to to {join} the 'Paw and Fur - Hunting Elite'?")
+	elseif
+		player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) < 0 and player:getStorageValue(POINTSSTORAGE) >= 10 and player:getLevel() >= 6 -- to Huntsman Rank
+		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 0 and player:getStorageValue(POINTSSTORAGE) >= 20 and player:getLevel() >= 6 -- to Ranger Rank
+		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 2 and player:getStorageValue(POINTSSTORAGE) >= 40 and player:getLevel() >= 50 -- to Big Game Hunter Rank
+		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 4 and player:getStorageValue(POINTSSTORAGE) >= 70 and player:getLevel() >= 80 -- to Trophy Hunter Rank
+		or player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PawAndFurRank) == 6 and player:getStorageValue(POINTSSTORAGE) >= 100 and player:getLevel() >= 130
+	then -- to Elite Hunter Rank
+		npcHandler:setMessage(MESSAGE_GREET, "Good to see you again |PLAYERNAME|. You gained " .. player:getStorageValue(POINTSSTORAGE) .. " points for our society. Ask me for {promotion} to advance your rank!")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome to the 'Paw and Fur - Hunting Elite' |PLAYERNAME|. Feel free to do {tasks} for us.")
+	end
+	return true
+end
+
 local function checkX(npc, player, d, message)
 	for m = 1, #tasks.GrizzlyAdams do
 		if tasks.GrizzlyAdams[m].bossName then
@@ -336,6 +320,7 @@ local function checkX(npc, player, d, message)
 		end
 	end
 end
+
 local function checkY(npc, player, message)
 	for a = 1, #tasks.GrizzlyAdams do
 		if message:lower() == tasks.GrizzlyAdams[a].raceName:lower() then
@@ -346,6 +331,7 @@ local function checkY(npc, player, message)
 		end
 	end
 end
+
 local function checkZ(npc, player, message)
 	for k = 1, #tasks.GrizzlyAdams do
 		for o = 1, #tasks.GrizzlyAdams[k].rewards do
@@ -364,6 +350,7 @@ local function checkZ(npc, player, message)
 		end
 	end
 end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -912,9 +899,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Happy hunting, old chap!")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

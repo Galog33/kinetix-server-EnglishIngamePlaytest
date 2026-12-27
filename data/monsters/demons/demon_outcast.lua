@@ -1,152 +1,68 @@
-local mType = Game.createMonsterType("Demon Outcast")
-local monster = {}
+monster("Demon Outcast", {
+	health = 6900, experience = 6200, speed = 148,
+	outfit = { look = 590 },
+	corpse = 20215,
 
-monster.description = "a demon outcast"
-monster.experience = 6200
-monster.outfit = {
-	lookType = 590,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 1019
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Roshamuul Prison.",
-}
-
-monster.health = 6900
-monster.maxHealth = 6900
-monster.race = "blood"
-monster.corpse = 20215
-monster.speed = 148
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "energy elemental", chance = 10, interval = 2000, count = 2 },
+	bestiary = {
+		number = 1019, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Roshamuul Prison.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Back in the evil business!", yell = false },
-	{ text = "This prison break will have casualties!", yell = false },
-	{ text = "At last someone to hurt", yell = false },
-	{ text = "No one will imprison me again!", yell = false },
-}
+	avoids = { "energy" },
 
-monster.loot = {
-	{ name = "small diamond", chance = 10000, maxCount = 5 },
-	{ name = "small sapphire", chance = 10000, maxCount = 5 },
-	{ name = "small ruby", chance = 12000, maxCount = 5 },
-	{ name = "gold coin", chance = 100000, maxCount = 100 },
-	{ name = "small emerald", chance = 10000, maxCount = 5 },
-	{ name = "platinum coin", chance = 100000, maxCount = 6 },
-	{ name = "might ring", chance = 910 },
-	{ id = 3049, chance = 1300 }, -- stealth ring
-	{ name = "platinum amulet", chance = 1000 },
-	{ id = 3098, chance = 3000 }, -- ring of healing
-	{ name = "giant sword", chance = 2000 },
-	{ name = "ice rapier", chance = 660 },
-	{ name = "devil helmet", chance = 910 },
-	{ name = "crusader helmet", chance = 740 },
-	{ name = "crown shield", chance = 740 },
-	{ name = "demon shield", chance = 170 },
-	{ name = "fire mushroom", chance = 20600, maxCount = 6 },
-	{ id = 5906, chance = 1000 }, -- demon dust
-	{ name = "assassin star", chance = 8340, maxCount = 10 },
-	{ name = "demonrage sword", chance = 350 },
-	{ name = "great mana potion", chance = 18000, maxCount = 2 },
-	{ name = "ultimate health potion", chance = 20500, maxCount = 3 },
-	{ name = "small topaz", chance = 9300, maxCount = 5 },
-	{ name = "cluster of solace", chance = 4550 },
-}
+	says = {
+		"Back in the evil business!",
+		"This prison break will have casualties!",
+		"At last someone to hurt",
+		"No one will imprison me again!",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -250, maxDamage = -450, length = 6, spread = 0, effect = CONST_ME_PURPLEENERGY, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -350, maxDamage = -550, length = 8, spread = 0, effect = CONST_ME_YELLOWENERGY, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -100, maxDamage = -250, radius = 3, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "demon outcast skill reducer", interval = 2000, chance = 10, range = 5, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -80, maxDamage = -150, radius = 4, effect = CONST_ME_MAGIC_GREEN, target = false },
-}
+	loot = {
+		{ "small diamond", chance = 10, count = 5 },
+		{ "small sapphire", chance = 10, count = 5 },
+		{ "small ruby", chance = 12, count = 5 },
+		{ "gold coin", count = 100 },
+		{ "small emerald", chance = 10, count = 5 },
+		{ "platinum coin", count = 6 },
+		{ "might ring", chance = 0.91 },
+		{ 3049, chance = 1.3 }, -- stealth ring
+		{ "platinum amulet", chance = 1 },
+		{ 3098, chance = 3 }, -- ring of healing
+		{ "giant sword", chance = 2 },
+		{ "ice rapier", chance = 0.66 },
+		{ "devil helmet", chance = 0.91 },
+		{ "crusader helmet", chance = 0.74 },
+		{ "crown shield", chance = 0.74 },
+		{ "demon shield", chance = 0.17 },
+		{ "fire mushroom", chance = 20.6, count = 6 },
+		{ 5906, chance = 1 }, -- demon dust
+		{ "assassin star", chance = 8.34, count = 10 },
+		{ "demonrage sword", chance = 0.35 },
+		{ "great mana potion", chance = 18, count = 2 },
+		{ "ultimate health potion", chance = 20.5, count = 3 },
+		{ "small topaz", chance = 9.3, count = 5 },
+		{ "cluster of solace", chance = 4.55 },
+	},
 
-monster.defenses = {
-	defense = 40,
-	armor = 49,
-	mitigation = 1.60,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 250, maxDamage = 425, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { physical = 15, energy = -8, earth = 40, fire = 100, ice = 5, holy = -6, death = 30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -8 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -6 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 30 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "energy", damage = { 250, 450 }, chance = 10, length = 6, effect = "purple energy" },
+		{ element = "energy", damage = { 350, 550 }, chance = 10, length = 8, effect = "yellow energy" },
+		{ element = "energy", damage = { 100, 250 }, chance = 20, radius = 3, effect = "energy hit", aim = "target" },
+		{ "demon outcast skill reducer", chance = 10, range = 5 },
+		{ element = "mana drain", damage = { 80, 150 }, chance = 10, radius = 4, effect = "green magic" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 49, defense = 40, mitigation = 1.6,
+	defenses = {
+		{ heals = { 250, 425 }, chance = 15, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "energy elemental", chance = 10 },
+	},
+})

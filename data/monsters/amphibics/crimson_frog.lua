@@ -1,113 +1,30 @@
-local mType = Game.createMonsterType("Crimson Frog")
-local monster = {}
+monster("Crimson Frog", {
+	health = 60, experience = 20, speed = 160,
+	outfit = { look = 226, head = 94, body = 78, legs = 77, feet = 112 },
+	corpse = 6079,
+	mana = 305, convinceable = true, pushes_creatures = false, prey = false,
 
-monster.description = "a crimson frog"
-monster.experience = 20
-monster.outfit = {
-	lookType = 226,
-	lookHead = 94,
-	lookBody = 78,
-	lookLegs = 77,
-	lookFeet = 112,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 270, class = "amphibic", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Meriana, Laguna Islands, and other Shattered Isles.",
+	},
 
-monster.raceId = 270
-monster.Bestiary = {
-	class = "Amphibic",
-	race = BESTY_RACE_AMPHIBIC,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Meriana, Laguna Islands, and other Shattered Isles.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 60
-monster.maxHealth = 60
-monster.race = "blood"
-monster.corpse = 6079
-monster.speed = 160
-monster.manaCost = 305
+	says = { "Ribbit!", "Ribbit! Ribbit!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 76, count = 11 },
+		{ "worm", chance = 10 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { fire = -10, ice = 10 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 24 }, effect = "blood" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Ribbit!", yell = false },
-	{ text = "Ribbit! Ribbit!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 76000, maxCount = 11 },
-	{ name = "worm", chance = 10000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -24, effect = CONST_ME_DRAWBLOOD },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 8,
-	mitigation = 0.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 5, mitigation = 0.28,
+})

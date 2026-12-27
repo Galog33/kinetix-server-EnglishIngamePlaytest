@@ -1,31 +1,10 @@
-local internalNpcName = "The Beggar King"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 153,
-	lookHead = 0,
-	lookBody = 114,
-	lookLegs = 94,
-	lookFeet = 78,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("The Beggar King", {
+	outfit = { look = 153, body = 114, legs = 94, feet = 78, addons = 3 },
+	messages = {
+		greet = "Hi! You look like someone on a {mission}.",
+		farewell = "Good bye!",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -77,10 +56,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi! You look like someone on a {mission}.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!") -- Need revision
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

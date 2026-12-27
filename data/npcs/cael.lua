@@ -1,45 +1,25 @@
-local internalNpcName = "Cael"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 66,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "I wish I could learn more about this strange world." },
-	{ text = "Those different cultures are amazing." },
-	{ text = "What an interesting continent." },
-}
-
 local tomes = Storage.Quest.U8_54.TheNewFrontier.TomeofKnowledge
--- Npc shop
-npcConfig.shop = {
-	{ itemName = "didgeridoo", clientId = 2965, buy = 5000, storageKey = tomes, storageValue = 6 },
-	{ itemName = "war drum", clientId = 2966, buy = 1000, storageKey = tomes, storageValue = 6 },
-	{ itemName = "Dragon Statue Kit", clientId = 10212, buy = 2500, storageKey = tomes, storageValue = 11 },
-	{ itemName = "Dragon Throne Kit", clientId = 10286, buy = 5000, storageKey = tomes, storageValue = 12 },
-}
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Cael", {
+	outfit = { look = 66 },
+	says = {
+		"I wish I could learn more about this strange world.",
+		"Those different cultures are amazing.",
+		"What an interesting continent.",
+	},
+	shop = {
+		{ "didgeridoo", buy = 5000, needs = { tomes, 6 } },
+		{ "war drum", buy = 1000, needs = { tomes, 6 } },
+		{ "Dragon Statue Kit", id = 10212, buy = 2500, needs = { tomes, 11 } },
+		{ "Dragon Throne Kit", id = 10286, buy = 5000, needs = { tomes, 12 } },
+	},
+	messages = {
+		greet = "Greetings, |PLAYERNAME|! You must have come around quite a bit. I'm always interested in learning new things about Zao.",
+		trade = "Keep in mind you won't find better offers here. Just browse through my wares.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -356,11 +336,6 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|! You must have come around quite a bit. I'm always interested in learning new things about Zao.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Keep in mind you won't find better offers here. Just browse through my wares.")
-
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

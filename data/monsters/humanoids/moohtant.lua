@@ -1,131 +1,51 @@
-local mType = Game.createMonsterType("Moohtant")
-local monster = {}
+monster("Moohtant", {
+	health = 3200, experience = 2600, speed = 130,
+	outfit = { look = 607 },
+	corpse = 20996,
 
-monster.description = "a moohtant"
-monster.experience = 2600
-monster.outfit = {
-	lookType = 607,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1044, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Oramond Mountain Hideout, Oramond Minotaur Camp (northern camp), Underground Glooth Factory, Oramond Dungeon.",
+	},
 
-monster.raceId = 1044
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Oramond Mountain Hideout, Oramond Minotaur Camp (northern camp), \z
-		Underground Glooth Factory, Oramond Dungeon.",
-}
+	retarget = { every = 2, chance = 3 },
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.health = 3200
-monster.maxHealth = 3200
-monster.race = "blood"
-monster.corpse = 20996
-monster.speed = 130
-monster.manaCost = 0
+	loot = {
+		{ 3031, count = 195 }, -- gold coin
+		{ 3035, chance = 58.16, count = 2 }, -- platinum coin
+		{ 21200, chance = 2.74, count = 2 }, -- moohtant horn
+		{ 21199, chance = 1.77 }, -- giant pacifier
+		{ 239, chance = 7.38, count = 3 }, -- great health potion
+		{ 238, chance = 7.23, count = 3 }, -- great mana potion
+		{ 3577, chance = 6.52 }, -- meat
+		{ 3030, chance = 4.68, count = 2 }, -- small ruby
+		{ 5878, chance = 4.11 }, -- minotaur leather
+		{ 3028, chance = 4.4, count = 2 }, -- small diamond
+		{ 3098, chance = 2.41 }, -- ring of healing
+		{ 5911, chance = 0.9 }, -- red piece of cloth
+		{ 21173, chance = 0.86 }, -- moohtant cudgel
+		{ 3037, chance = 0.71 }, -- yellow gem
+		{ 7452, chance = 0.43 }, -- spiked squelcher
+		{ 7427, chance = 0.28 }, -- chaos mace
+		{ 9058, chance = 0.28 }, -- gold ingot
+		{ 7401, chance = 0.28 }, -- minotaur trophy
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 3,
-}
+	resists = { energy = 15, earth = 100, fire = 5, ice = 15, death = 10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", skill = 110, attack = 50 },
+		{ element = "physical", damage = { 100, 230 }, chance = 13, length = 3, effect = "groundshaker" },
+		{ element = "physical", damage = { 100, 200 }, chance = 12, radius = 3, effect = "groundshaker" },
+		{ element = "life drain", damage = { 50, 225 }, chance = 19, radius = 5, effect = "red magic" },
+		{ element = "life drain", damage = { 150, 235 }, chance = 10, range = 7, radius = 4, effect = "explosion", missile = "large rock", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 195 }, -- gold coin
-	{ id = 3035, chance = 58160, maxCount = 2 }, -- platinum coin
-	{ id = 21200, chance = 2740, maxCount = 2 }, -- moohtant horn
-	{ id = 21199, chance = 1770 }, -- giant pacifier
-	{ id = 239, chance = 7380, maxCount = 3 }, -- great health potion
-	{ id = 238, chance = 7230, maxCount = 3 }, -- great mana potion
-	{ id = 3577, chance = 6520 }, -- meat
-	{ id = 3030, chance = 4680, maxCount = 2 }, -- small ruby
-	{ id = 5878, chance = 4110 }, -- minotaur leather
-	{ id = 3028, chance = 4400, maxCount = 2 }, -- small diamond
-	{ id = 3098, chance = 2410 }, -- ring of healing
-	{ id = 5911, chance = 900 }, -- red piece of cloth
-	{ id = 21173, chance = 860 }, -- moohtant cudgel
-	{ id = 3037, chance = 710 }, -- yellow gem
-	{ id = 7452, chance = 430 }, -- spiked squelcher
-	{ id = 7427, chance = 280 }, -- chaos mace
-	{ id = 9058, chance = 280 }, -- gold ingot
-	{ id = 7401, chance = 280 }, -- minotaur trophy
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 110, attack = 50 },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -230, length = 3, spread = 0, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -200, radius = 3, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 19, type = COMBAT_LIFEDRAIN, minDamage = -50, maxDamage = -225, radius = 5, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -150, maxDamage = -235, range = 7, radius = 4, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_EXPLOSIONAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 40,
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_HEALING, minDamage = 50, maxDamage = 150, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 45,
+	defenses = {
+		{ heals = { 50, 150 }, chance = 9, effect = "blue magic" },
+	},
+})

@@ -1,31 +1,14 @@
-local internalNpcName = "Berenice"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 5,
-	lookBody = 87,
-	lookLegs = 104,
-	lookFeet = 106,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Berenice", {
+	outfit = { look = 140, head = 5, body = 87, legs = 104, feet = 106 },
+	shop = {
+		{ "atlas", buy = 150 },
+		{ "first verse of the hymn", id = 6087, sell = 100 },
+		{ "fourth verse of the hymn", id = 6090, sell = 800 },
+		{ "orichalcum pearl", buy = 80 },
+		{ "second verse of the hymn", id = 6088, sell = 250 },
+		{ "third verse of the hymn", id = 6089, sell = 400 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -84,14 +67,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "atlas", clientId = 6108, buy = 150 },
-	{ itemName = "first verse of the hymn", clientId = 6087, sell = 100 },
-	{ itemName = "fourth verse of the hymn", clientId = 6090, sell = 800 },
-	{ itemName = "orichalcum pearl", clientId = 5021, buy = 80 },
-	{ itemName = "second verse of the hymn", clientId = 6088, sell = 250 },
-	{ itemName = "third verse of the hymn", clientId = 6089, sell = 400 },
-}
-
-npcType:register(npcConfig)

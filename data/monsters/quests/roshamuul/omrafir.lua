@@ -1,151 +1,77 @@
-local mType = Game.createMonsterType("Omrafir")
-local monster = {}
+monster("Omrafir", {
+	description = "Omrafir",
+	health = 322000, experience = 50000, speed = 240,
+	outfit = { look = 12, head = 78, body = 3, legs = 79, feet = 79 },
+	race = "fire",
+	corpse = 6068,
+	reward_boss = true,
 
-monster.description = "Omrafir"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 12,
-	lookHead = 78,
-	lookBody = 3,
-	lookLegs = 79,
-	lookFeet = 79,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1011, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 1011,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 2, chance = 25 },
 
-monster.health = 322000
-monster.maxHealth = 322000
-monster.race = "fire"
-monster.corpse = 6068
-monster.speed = 240
-monster.manaCost = 0
+	shouts = {
+		"FIRST I'LL OBLITERATE YOU THEN I BURN THIS PRISON DOWN!!",
+		"I'M TOO HOT FOR YOU TO HANDLE!",
+		"FREEDOM FOR THE PRINCES!",
+		"OMRAFIR INHALES DEEPLY!",
+		"OMRAFIR BREATHES INFERNAL FIRE",
+		"THE POWER OF HIS INTERNAL FIRE RENEWS OMRAFIR!",
+		"I WILL RULE WHEN THE NEW ORDER IS ESTABLISHED!",
+		"INFERNATIL! COME HERE AND FIGHT ME YOU COWARD!",
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
+	loot = {
+		{ 16119, chance = 37.5, count = 5 }, -- blue crystal shard
+		{ 20062, chance = 62.5, count = 4 }, -- cluster of solace
+		{ 16125, chance = 43.75, count = 3 }, -- cyan crystal fragment
+		{ 5954 }, -- demon horn
+		{ 6499, chance = 812.5, count = 4 }, -- demonic essence
+		{ 20278, chance = 6.25 }, -- demonic tapestry
+		{ 20063, chance = 81.25, count = 2 }, -- dream matter
+		{ 20276, chance = 3.25, unique = true }, -- dream warden mask
+		{ 20279, chance = 2.5 }, -- eye pod
+		{ 281, chance = 43.75 }, -- giant shimmering pearl (green)
+		{ 282, chance = 43.75 }, -- giant shimmering pearl (brown)
+		{ 3031, chance = 18.75, count = 100 }, -- gold coin
+		{ 238, chance = 6.25, count = 8 }, -- great mana potion
+		{ 7642, chance = 56.25, count = 8 }, -- great spirit potion
+		{ 16127, chance = 37.5, count = 3 }, -- green crystal fragment
+		{ 16121, chance = 18.75, count = 5 }, -- green crystal shard
+		{ 3038, chance = 18.75 }, -- green gem
+		{ 820, chance = 12.5 }, -- lightning boots
+		{ 825, chance = 18.75 }, -- lightning robe
+		{ 20282, chance = 12.5 }, -- nightmare hook
+		{ 20274, unique = true }, -- nightmare horn
+		{ 3035, chance = 93.75, count = 20 }, -- platinum coin
+		{ 20277, chance = 6.25 }, -- psychedelic tapestry
+		{ 16126, chance = 6.25, count = 3 }, -- red crystal fragment
+		{ 3098, chance = 6.25 }, -- ring of healing
+		{ 5741, chance = 6.25 }, -- skull helmet
+		{ 3554, chance = 6.25 }, -- steel boots
+		{ 7643, chance = 31.25, count = 8 }, -- ultimate health potion
+		{ 20264, chance = 81.25, count = 3 }, -- unrealized dream
+		{ 16120, chance = 18.75, count = 5 }, -- violet crystal shard
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 50, energy = 50, earth = 50, fire = 100, ice = 50, holy = 50, death = 50 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 392, attack = 500 },
+		{ "omrafir wave", damage = { 500, 1000 }, chance = 17 },
+		{ "omrafir beam", damage = { 7000, 10000 }, chance = 15 },
+		{ element = "fire", damage = { 1000, 3000 }, chance = 15, length = 10, spread = 3, effect = "fire attack" },
+		{ element = "fire", damage = { 200, 400 }, chance = 20, radius = 3, effect = "red magic" },
+		{ element = "fire", damage = { 150, 300 }, chance = 19, radius = 4, effect = "explosion hit" },
+		{ element = "fire", damage = 0, chance = 15, radius = 1, effect = "burning", missile = "fire", aim = "target" },
+		{ leaves = "fire field", chance = 12, radius = 3, effect = "fire attack", missile = "fire", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "FIRST I'LL OBLITERATE YOU THEN I BURN THIS PRISON DOWN!!", yell = true },
-	{ text = "I'M TOO HOT FOR YOU TO HANDLE!", yell = true },
-	{ text = "FREEDOM FOR THE PRINCES!", yell = true },
-	{ text = "OMRAFIR INHALES DEEPLY!", yell = true },
-	{ text = "OMRAFIR BREATHES INFERNAL FIRE", yell = true },
-	{ text = "THE POWER OF HIS INTERNAL FIRE RENEWS OMRAFIR!", yell = true },
-	{ text = "I WILL RULE WHEN THE NEW ORDER IS ESTABLISHED!", yell = true },
-	{ text = "INFERNATIL! COME HERE AND FIGHT ME YOU COWARD!", yell = true },
-}
-
-monster.loot = {
-	{ id = 16119, chance = 37500, maxCount = 5 }, -- blue crystal shard
-	{ id = 20062, chance = 62500, maxCount = 4 }, -- cluster of solace
-	{ id = 16125, chance = 43750, maxCount = 3 }, -- cyan crystal fragment
-	{ id = 5954, chance = 100000 }, -- demon horn
-	{ id = 6499, chance = 812500, maxCount = 4 }, -- demonic essence
-	{ id = 20278, chance = 6250 }, -- demonic tapestry
-	{ id = 20063, chance = 81250, maxCount = 2 }, -- dream matter
-	{ id = 20276, chance = 3250, unique = true }, -- dream warden mask
-	{ id = 20279, chance = 2500 }, -- eye pod
-	{ id = 281, chance = 43750 }, -- giant shimmering pearl (green)
-	{ id = 282, chance = 43750 }, -- giant shimmering pearl (brown)
-	{ id = 3031, chance = 18750, maxCount = 100 }, -- gold coin
-	{ id = 238, chance = 6250, maxCount = 8 }, -- great mana potion
-	{ id = 7642, chance = 56250, maxCount = 8 }, -- great spirit potion
-	{ id = 16127, chance = 37500, maxCount = 3 }, -- green crystal fragment
-	{ id = 16121, chance = 18750, maxCount = 5 }, -- green crystal shard
-	{ id = 3038, chance = 18750 }, -- green gem
-	{ id = 820, chance = 12500 }, -- lightning boots
-	{ id = 825, chance = 18750 }, -- lightning robe
-	{ id = 20282, chance = 12500 }, -- nightmare hook
-	{ id = 20274, chance = 100000, unique = true }, -- nightmare horn
-	{ id = 3035, chance = 93750, maxCount = 20 }, -- platinum coin
-	{ id = 20277, chance = 6250 }, -- psychedelic tapestry
-	{ id = 16126, chance = 6250, maxCount = 3 }, -- red crystal fragment
-	{ id = 3098, chance = 6250 }, -- ring of healing
-	{ id = 5741, chance = 6250 }, -- skull helmet
-	{ id = 3554, chance = 6250 }, -- steel boots
-	{ id = 7643, chance = 31250, maxCount = 8 }, -- ultimate health potion
-	{ id = 20264, chance = 81250, maxCount = 3 }, -- unrealized dream
-	{ id = 16120, chance = 18750, maxCount = 5 }, -- violet crystal shard
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 392, attack = 500 },
-	{ name = "omrafir wave", interval = 2000, chance = 17, minDamage = -500, maxDamage = -1000, target = false },
-	{ name = "omrafir beam", interval = 2000, chance = 15, minDamage = -7000, maxDamage = -10000, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -1000, maxDamage = -3000, length = 10, spread = 3, effect = CONST_ME_FIREATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -400, radius = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 19, type = COMBAT_FIREDAMAGE, minDamage = -150, maxDamage = -300, radius = 4, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, radius = 1, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = true },
-	{ name = "firefield", interval = 2000, chance = 12, radius = 3, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREATTACK, target = true },
-}
-
-monster.defenses = {
-	defense = 165,
-	armor = 155,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 22, type = COMBAT_HEALING, minDamage = 440, maxDamage = 800, target = false },
-	{ name = "omrafir summon", interval = 2000, chance = 50, target = false },
-	{ name = "omrafir healing 2", interval = 2000, chance = 20, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 50 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 155, defense = 165,
+	defenses = {
+		{ heals = { 440, 800 }, chance = 22 },
+		{ "omrafir summon", chance = 50 },
+		{ "omrafir healing 2", chance = 20 },
+	},
+})

@@ -1,139 +1,67 @@
-local mType = Game.createMonsterType("Terofar")
-local monster = {}
+monster("Terofar", {
+	description = "Terofar",
+	health = 40000, experience = 24000, speed = 220,
+	outfit = { look = 12, head = 19, legs = 77, feet = 79 },
+	corpse = 6068,
+	reward_boss = true,
 
-monster.description = "Terofar"
-monster.experience = 24000
-monster.outfit = {
-	lookType = 12,
-	lookHead = 19,
-	lookBody = 0,
-	lookLegs = 77,
-	lookFeet = 79,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 2, chance = 25 },
 
-monster.health = 40000
-monster.maxHealth = 40000
-monster.race = "blood"
-monster.corpse = 6068
-monster.speed = 220
-monster.manaCost = 0
+	says = { "Terofar cast a greater death curse on you!" },
+	shouts = {
+		"IT TOOK AN ARMY OF YOUR KIND TO DEFEAT THE WARDEN. NOW YOU ARE ALONE!",
+		"THE WARDS ARE FAILING! MY ESCAPE IS ONLY A MATTER OF TIME!!",
+		"FEELS GOOD TO BE BACK IN ACTION!",
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
+	loot = {
+		{ 20062 }, -- cluster of solace
+		{ 20264 }, -- unrealized dream
+		{ 20063 }, -- dream matter
+		{ 6499 }, -- demonic essence
+		{ 5954 }, -- demon horn
+		{ 20276, chance = 3.56 }, -- dream warden mask
+		{ 3031, count = 200 }, -- gold coin
+		{ 3035, count = 50 }, -- platinum coin
+		{ 238, chance = 33.33, count = 10 }, -- great mana potion
+		{ 7643, chance = 3.89, count = 10 }, -- ultimate health potion
+		{ 7642, chance = 2.78, count = 5 }, -- great spirit potion
+		{ 16119, chance = 22.22, count = 8 }, -- blue crystal shard
+		{ 16120, chance = 33.33, count = 8 }, -- violet crystal shard
+		{ 16121, chance = 44.44, count = 8 }, -- green crystal shard
+		{ 9058, chance = 16.67 }, -- gold ingot
+		{ 281, chance = 38.89 }, -- giant shimmering pearl (green)
+		{ 282, chance = 38.89 }, -- giant shimmering pearl (brown)
+		{ 3420, chance = 11.11 }, -- demon shield
+		{ 3415, chance = 22.22 }, -- guardian shield
+		{ 3419, chance = 11.11 }, -- crown shield
+		{ 3414, chance = 0.96 }, -- mastermind shield
+		{ 8063, chance = 5.56 }, -- paladin armor
+		{ 8051, chance = 11.11 }, -- voltage armor
+		{ 8049, chance = 6.11 }, -- lavos armor
+		{ 3038, chance = 16.67 }, -- green gem
+		{ 3041, chance = 11.11 }, -- blue gem
+		{ 8054, chance = 0.41 }, -- earthborn titan armor
+		{ 3366, chance = 0.61 }, -- magic plate armor
+		{ 3554, chance = 0.91 }, -- steel boots
+		{ 3392, chance = 0.91 }, -- royal helmet
+		{ 813, chance = 2.91 }, -- terra boots
+		{ 3079, chance = 1.91 }, -- boots of haste
+		{ 5741, chance = 1.91 }, -- skull helmet
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 50, earth = 50, fire = 50, ice = 50, holy = 50, death = 50 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 180, attack = 100 },
+		{ element = "death", damage = { 700, 1500 }, chance = 30, length = 8, effect = "small clouds" },
+		{ element = "physical", damage = { 0, 750 }, chance = 18, range = 7, radius = 1, missile = "whirling axe", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Terofar cast a greater death curse on you!", yell = false },
-	{ text = "IT TOOK AN ARMY OF YOUR KIND TO DEFEAT THE WARDEN. NOW YOU ARE ALONE!", yell = true },
-	{ text = "THE WARDS ARE FAILING! MY ESCAPE IS ONLY A MATTER OF TIME!!", yell = true },
-	{ text = "FEELS GOOD TO BE BACK IN ACTION!", yell = true },
-}
-
-monster.loot = {
-	{ id = 20062, chance = 100000 }, -- cluster of solace
-	{ id = 20264, chance = 100000 }, -- unrealized dream
-	{ id = 20063, chance = 100000 }, -- dream matter
-	{ id = 6499, chance = 100000 }, -- demonic essence
-	{ id = 5954, chance = 100000 }, -- demon horn
-	{ id = 20276, chance = 3560 }, -- dream warden mask
-	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 50 }, -- platinum coin
-	{ id = 238, chance = 33330, maxCount = 10 }, -- great mana potion
-	{ id = 7643, chance = 3890, maxCount = 10 }, -- ultimate health potion
-	{ id = 7642, chance = 2780, maxCount = 5 }, -- great spirit potion
-	{ id = 16119, chance = 22220, maxCount = 8 }, -- blue crystal shard
-	{ id = 16120, chance = 33330, maxCount = 8 }, -- violet crystal shard
-	{ id = 16121, chance = 44440, maxCount = 8 }, -- green crystal shard
-	{ id = 9058, chance = 16670 }, -- gold ingot
-	{ id = 281, chance = 38890 }, -- giant shimmering pearl (green)
-	{ id = 282, chance = 38890 }, -- giant shimmering pearl (brown)
-	{ id = 3420, chance = 11110 }, -- demon shield
-	{ id = 3415, chance = 22220 }, -- guardian shield
-	{ id = 3419, chance = 11110 }, -- crown shield
-	{ id = 3414, chance = 960 }, -- mastermind shield
-	{ id = 8063, chance = 5560 }, -- paladin armor
-	{ id = 8051, chance = 11110 }, -- voltage armor
-	{ id = 8049, chance = 6110 }, -- lavos armor
-	{ id = 3038, chance = 16670 }, -- green gem
-	{ id = 3041, chance = 11110 }, -- blue gem
-	{ id = 8054, chance = 410 }, -- earthborn titan armor
-	{ id = 3366, chance = 610 }, -- magic plate armor
-	{ id = 3554, chance = 910 }, -- steel boots
-	{ id = 3392, chance = 910 }, -- royal helmet
-	{ id = 813, chance = 2910 }, -- terra boots
-	{ id = 3079, chance = 1910 }, -- boots of haste
-	{ id = 5741, chance = 1910 }, -- skull helmet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 180, attack = 100 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_DEATHDAMAGE, minDamage = -700, maxDamage = -1500, length = 8, spread = 0, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -750, range = 7, radius = 1, shootEffect = CONST_ANI_WHIRLWINDAXE, target = true },
-}
-
-monster.defenses = {
-	defense = 65,
-	armor = 55,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 300, maxDamage = 500, radius = 8, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 18, speedChange = 784, effect = CONST_ME_MAGIC_GREEN, target = false, duration = 7000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 50 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 50 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 55, defense = 65,
+	defenses = {
+		{ heals = { 300, 500 }, chance = 30, radius = 8, effect = "blue magic" },
+		{ hastens = { by = 0.784, lasts = 7 }, chance = 18, effect = "green magic" },
+	},
+})

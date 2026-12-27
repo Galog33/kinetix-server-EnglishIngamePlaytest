@@ -1,6 +1,3 @@
-local mType = Game.createMonsterType("The Primal Menace")
-local monster = {}
-
 local thePrimalMenaceConfig = {
 	Storage = {
 		Initialized = 1,
@@ -51,103 +48,6 @@ local thePrimalMenaceConfig = {
 	},
 }
 
-monster.description = "The Primal Menace"
-monster.experience = 0
-monster.outfit = {
-	lookType = 1566,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.events = {
-	"ThePrimalMenaceDeath",
-	"ThePrimeOrdealBossDeath",
-}
-
-monster.health = 400000
-monster.maxHealth = 400000
-monster.race = "blood"
-monster.corpse = 39530
-monster.speed = 180
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 2000,
-	chance = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -0, maxDamage = -763 },
-	{ name = "combat", interval = 4000, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -1500, maxDamage = -2200, length = 10, spread = 3, effect = CONST_ME_CARNIPHILA, target = false },
-	{ name = "combat", interval = 2500, chance = 35, type = COMBAT_FIREDAMAGE, minDamage = -700, maxDamage = -1000, length = 10, spread = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "big death wave", interval = 3500, chance = 25, minDamage = -250, maxDamage = -300, target = false },
-	{ name = "combat", interval = 5000, chance = 25, type = COMBAT_ENERGYDAMAGE, effect = CONST_ME_ENERGYHIT, minDamage = -1200, maxDamage = -1300, range = 4, target = false },
-	{ name = "combat", interval = 2700, chance = 35, type = COMBAT_EARTHDAMAGE, shootEffect = CONST_ANI_POISON, effect = CONST_ANI_EARTH, minDamage = -600, maxDamage = -1800, range = 4, target = true },
-}
-
-monster.defenses = {
-	defense = 80,
-	armor = 100,
-	mitigation = 3.72,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "drunk", condition = true },
-	{ type = "bleed", condition = false },
-}
-
 local function initialize(monster)
 	if monster:getStorageValue(thePrimalMenaceConfig.Storage.Initialized) == true then
 		return
@@ -159,11 +59,6 @@ local function initialize(monster)
 	monster:setStorageValue(thePrimalMenaceConfig.Storage.PrimalBeasts, {})
 
 	monster:setStorageValue(thePrimalMenaceConfig.Storage.Initialized, true)
-end
-
--- Functions for the fight
-mType.onSpawn = function(monster, spawnPosition)
-	initialize(monster)
 end
 
 local function getHazardPoints(monster)
@@ -334,15 +229,45 @@ local function handlePrimalBeasts(monster)
 	monster:setStorageValue(thePrimalMenaceConfig.Storage.PrimalBeasts, primalBeasts)
 end
 
-mType.onThink = function(monster, interval)
-	if monster:getStorageValue(thePrimalMenaceConfig.Storage.Initialized) == -1 then
+monster("The Primal Menace", {
+	description = "The Primal Menace",
+	health = 400000, experience = 0, speed = 180,
+	outfit = { look = 1566 },
+	corpse = 39530,
+	reward_boss = true,
+
+	retarget = { every = 2, chance = 10 },
+	prefers = {},
+	steady = 95,
+	events = { "ThePrimalMenaceDeath", "ThePrimeOrdealBossDeath" },
+
+	resists = { energy = -5, earth = 100, fire = 5, ice = 50, holy = 40 },
+	immune = { "paralysis", "invisibility", "drunkenness" },
+
+	attacks = {
+		{ "melee", damage = { 0, 763 } },
+		{ element = "earth", damage = { 1500, 2200 }, every = 4, chance = 25, length = 10, spread = 3, effect = "biting plant" },
+		{ element = "fire", damage = { 700, 1000 }, every = 2.5, chance = 35, length = 10, spread = 3, effect = "burning" },
+		{ "big death wave", damage = { 250, 300 }, every = 3.5, chance = 25 },
+		{ element = "energy", damage = { 1200, 1300 }, every = 5, chance = 25, range = 4, effect = "energy hit" },
+		{ element = "earth", damage = { 600, 1800 }, every = 2.7, chance = 35, range = 4, effect = "red fireworks", missile = "poison" },
+	},
+
+	armor = 100, defense = 80, mitigation = 3.72,
+
+	-- Functions for the fight
+	on_spawn = function(monster, spawnPosition)
 		initialize(monster)
-	end
+	end,
 
-	local hazardPoints = getHazardPoints(monster)
-	handleMonsterSpawn(monster, hazardPoints)
-	handlePodSpawn(monster, hazardPoints)
-	handlePrimalBeasts(monster)
-end
+	on_think = function(monster, interval)
+		if monster:getStorageValue(thePrimalMenaceConfig.Storage.Initialized) == -1 then
+			initialize(monster)
+		end
 
-mType:register(monster)
+		local hazardPoints = getHazardPoints(monster)
+		handleMonsterSpawn(monster, hazardPoints)
+		handlePodSpawn(monster, hazardPoints)
+		handlePrimalBeasts(monster)
+	end,
+})

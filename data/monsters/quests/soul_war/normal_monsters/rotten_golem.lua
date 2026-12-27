@@ -1,136 +1,48 @@
-local mType = Game.createMonsterType("Rotten Golem")
-local monster = {}
+monster("Rotten Golem", {
+	health = 28000, experience = 17860, speed = 200,
+	outfit = { look = 1312 },
+	race = "venom",
+	corpse = 33897,
+	pushes_creatures = false,
 
-monster.description = "a rotten golem"
-monster.experience = 17860
-monster.outfit = {
-	lookType = 1312,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1939, class = "construct", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Rotten Wasteland.",
+	},
 
-monster.raceId = 1939
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Rotten Wasteland.",
-}
+	retarget = false,
+	events = { "FourthTaintBossesPrepareDeath" },
 
-monster.events = {
-	"FourthTaintBossesPrepareDeath",
-}
+	loot = {
+		{ "crystal coin", chance = 60.59 },
+		{ "great spirit potion", chance = 31.18, count = 5 },
+		{ "sacred tree amulet", chance = 3.59 },
+		{ "underworld rod", chance = 3.03 },
+		{ 281, chance = 2.69 }, -- giant shimmering pearl
+		{ "titan axe", chance = 2.5 },
+		{ "terra amulet", chance = 1.9 },
+		{ "mercenary sword", chance = 1.9 },
+		{ "war axe", chance = 1.56 },
+		{ "giant sword", chance = 1.54 },
+		{ "fur armor", chance = 0.99 },
+		{ "wood cape", chance = 0.92 },
+		{ "stone skin amulet", chance = 0.74 },
+		{ "terra mantle", chance = 0.51 },
+		{ "rubber cap", chance = 0.43 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "venom"
-monster.corpse = 33897
-monster.speed = 200
-monster.manaCost = 0
+	resists = { physical = 20, energy = -15, earth = 40, fire = -25, holy = 50, death = -20 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	attacks = {
+		{ "melee", damage = { 0, 950 } },
+		{ element = "holy", damage = { 1200, 1450 }, chance = 15, range = 7, effect = "holy area", missile = "small holy" },
+		{ element = "earth", damage = { 900, 1400 }, chance = 20, radius = 5, effect = "big plants" },
+		{ element = "earth", damage = { 1100, 1300 }, chance = 20, radius = 7, effect = "big plants" },
+		{ "poison chain", damage = { 1050, 1200 }, chance = 20 },
+		{ "root", chance = 1 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 60590 },
-	{ name = "great spirit potion", chance = 31180, maxCount = 5 },
-	{ name = "sacred tree amulet", chance = 3590 },
-	{ name = "underworld rod", chance = 3030 },
-	{ id = 281, chance = 2690 }, -- giant shimmering pearl
-	{ name = "titan axe", chance = 2500 },
-	{ name = "terra amulet", chance = 1900 },
-	{ name = "mercenary sword", chance = 1900 },
-	{ name = "war axe", chance = 1560 },
-	{ name = "giant sword", chance = 1540 },
-	{ name = "fur armor", chance = 990 },
-	{ name = "wood cape", chance = 920 },
-	{ name = "stone skin amulet", chance = 740 },
-	{ name = "terra mantle", chance = 510 },
-	{ name = "rubber cap", chance = 430 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -950 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HOLYDAMAGE, minDamage = -1200, maxDamage = -1450, range = 7, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -900, maxDamage = -1400, radius = 5, effect = CONST_ME_BIGPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1100, maxDamage = -1300, radius = 7, effect = CONST_ME_BIGPLANTS, target = false },
-	{ name = "poison chain", interval = 2000, chance = 20, minDamage = -1050, maxDamage = -1200, radius = 7, effect = CONST_ME_BIGPLANTS, target = false },
-	{ name = "root", interval = 2000, chance = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 108,
-	armor = 108,
-	mitigation = 3.04,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = -25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 108, defense = 108, mitigation = 3.04,
+})

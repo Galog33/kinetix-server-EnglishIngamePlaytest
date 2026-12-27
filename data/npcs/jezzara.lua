@@ -1,59 +1,28 @@
-local internalNpcName = "Jezzara"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 138,
-	lookHead = 3,
-	lookBody = 44,
-	lookLegs = 91,
-	lookFeet = 97,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Food of various kinds, have a look." },
-}
-
-local npcHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_GREET, "Be mourned pilgrim in flesh. Talking of flesh, maybe you'd enjoy some {food}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May enlightenment be your path.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, take a look at my offers.")
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 5 },
-	{ itemName = "bulb of garlic", clientId = 8197, buy = 3 },
-	{ itemName = "carrot", clientId = 3595, buy = 8 },
-	{ itemName = "dragon ham", clientId = 3583, buy = 25 },
-	{ itemName = "fish", clientId = 3578, buy = 6 },
-	{ itemName = "grapes", clientId = 3592, buy = 8 },
-	{ itemName = "ham", clientId = 3582, buy = 15 },
-	{ itemName = "jalapeno pepper", clientId = 8016, buy = 2 },
-	{ itemName = "meat", clientId = 3577, buy = 10 },
-	{ itemName = "melon", clientId = 3593, buy = 13 },
-	{ itemName = "onion", clientId = 8015, buy = 2 },
-	{ itemName = "orange", clientId = 3586, buy = 9 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "salmon", clientId = 3579, buy = 7 },
-	{ itemName = "tomato", clientId = 3596, buy = 10 },
-}
-
-npcType:register(npcConfig)
+npc("Jezzara", {
+	outfit = { look = 138, head = 3, body = 44, legs = 91, feet = 97 },
+	still = true,
+	says = { "Food of various kinds, have a look." },
+	shop = {
+		{ "banana", buy = 5 },
+		{ "bulb of garlic", buy = 3 },
+		{ "carrot", buy = 8 },
+		{ "dragon ham", buy = 25 },
+		{ "fish", buy = 6 },
+		{ "grapes", buy = 8 },
+		{ "ham", buy = 15 },
+		{ "jalapeno pepper", buy = 2 },
+		{ "meat", buy = 10 },
+		{ "melon", buy = 13 },
+		{ "onion", buy = 2 },
+		{ "orange", buy = 9 },
+		{ "pumpkin", buy = 10 },
+		{ "salmon", buy = 7 },
+		{ "tomato", buy = 10 },
+	},
+	messages = {
+		greet = "Be mourned pilgrim in flesh. Talking of flesh, maybe you'd enjoy some {food}?",
+		farewell = "May enlightenment be your path.",
+		walkaway = "May enlightenment be your path.",
+		trade = "Sure, take a look at my offers.",
+	},
+})

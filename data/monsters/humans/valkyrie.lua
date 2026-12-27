@@ -1,129 +1,43 @@
-local mType = Game.createMonsterType("Valkyrie")
-local monster = {}
+monster("Valkyrie", {
+	health = 190, experience = 85, speed = 88,
+	outfit = { look = 139, head = 113, body = 38, legs = 76, feet = 96 },
+	corpse = 18242,
+	mana = 450, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a valkyrie"
-monster.experience = 85
-monster.outfit = {
-	lookType = 139,
-	lookHead = 113,
-	lookBody = 38,
-	lookLegs = 76,
-	lookFeet = 96,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 12, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Amazon Camp (Venore), Amazon Camp (Carlin), Amazonia, single respawn to the north west of Thais, Foreigner Quarter in Yalahar.",
+	},
 
-monster.raceId = 12
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Amazon Camp (Venore), Amazon Camp (Carlin), Amazonia, \z
-		single respawn to the north west of Thais, Foreigner Quarter in Yalahar.",
-}
+	prefers = { nearest = 100 },
+	flees_below = 10,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 190
-monster.maxHealth = 190
-monster.race = "blood"
-monster.corpse = 18242
-monster.speed = 88
-monster.manaCost = 450
+	says = { "Another head for me!", "Head off!", "Your head will be mine!", "Stand still!", "One more head for me!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "spear", chance = 55, count = 3 },
+		{ "gold coin", chance = 32, count = 12 },
+		{ "meat", chance = 30 },
+		{ "chain armor", chance = 10 },
+		{ "red apple", chance = 7.5, count = 2 },
+		{ "girlish hair decoration", chance = 5.9 },
+		{ "hunting spear", chance = 5.155 },
+		{ "protective charm", chance = 3.2 },
+		{ "protection amulet", chance = 1.1 },
+		{ "plate armor", chance = 0.83 },
+		{ 3114, chance = 0.76 }, -- skull
+		{ "health potion", chance = 0.5 },
+		{ "double axe", chance = 0.43 },
+		{ "small diamond", chance = 0.13 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -10, fire = 10, ice = 10, holy = 5, death = -5 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 70 } },
+		{ element = "physical", damage = { 0, 50 }, chance = 15, range = 5, missile = "spear" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Another head for me!", yell = false },
-	{ text = "Head off!", yell = false },
-	{ text = "Your head will be mine!", yell = false },
-	{ text = "Stand still!", yell = false },
-	{ text = "One more head for me!", yell = false },
-}
-
-monster.loot = {
-	{ name = "spear", chance = 55000, maxCount = 3 },
-	{ name = "gold coin", chance = 32000, maxCount = 12 },
-	{ name = "meat", chance = 30000 },
-	{ name = "chain armor", chance = 10000 },
-	{ name = "red apple", chance = 7500, maxCount = 2 },
-	{ name = "girlish hair decoration", chance = 5900 },
-	{ name = "hunting spear", chance = 5155 },
-	{ name = "protective charm", chance = 3200 },
-	{ name = "protection amulet", chance = 1100 },
-	{ name = "plate armor", chance = 830 },
-	{ id = 3114, chance = 760 }, -- skull
-	{ name = "health potion", chance = 500 },
-	{ name = "double axe", chance = 430 },
-	{ name = "small diamond", chance = 130 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -70 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -50, range = 5, shootEffect = CONST_ANI_SPEAR, target = false },
-}
-
-monster.defenses = {
-	defense = 12,
-	armor = 12,
-	mitigation = 0.36,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 12, defense = 12, mitigation = 0.36,
+})

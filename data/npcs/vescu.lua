@@ -1,34 +1,4 @@
-local internalNpcName = "Vescu"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 152,
-	lookHead = 119,
-	lookBody = 120,
-	lookLegs = 119,
-	lookFeet = 101,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local topic = {}
-
 local config = {
 	["30 bonelord eyes"] = { storageValue = 1, text = { "Have you really managed to bring me 30 bonelord eyes? <hicks>", "Do bonelord eyes continue blinking when they are seperated from the bonelord? That is a scary thought.", "Aw-awsome! <hicks> Squishy! Now, please bring me 10 {red dragon scales}." }, itemId = 5898, count = 30 },
 	["bonelord eyes"] = { storageValue = 1, text = { "Have you really managed to bring me 30 bonelord eyes? <hicks>", "Do bonelord eyes continue blinking when they are seperated from the bonelord? That is a scary thought.", "Aw-awsome! <hicks> Squishy! Now, please bring me 10 {red dragon scales}." }, itemId = 5898, count = 30 },
@@ -73,6 +43,20 @@ local function endConversationWithDelay(npcHandler, npc, creature)
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	topic[playerId] = nil
+end
+
+local npcHandler = npc("Vescu", {
+	job = "trader",
+	outfit = { look = 152, head = 119, body = 120, legs = 119, feet = 101, addons = 3 },
+	messages = {
+		farewell = "T-time for another b-beer. <hicks>",
+		walkaway = "Oh, two t-trolls. Hellooo, wittle twolls. <hicks>",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -173,17 +157,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	topic[playerId] = nil
-end
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "T-time for another b-beer. <hicks>")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh, two t-trolls. Hellooo, wittle twolls. <hicks>")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)

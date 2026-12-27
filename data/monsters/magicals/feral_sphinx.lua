@@ -1,132 +1,51 @@
-local mType = Game.createMonsterType("Feral Sphinx")
-local monster = {}
+monster("Feral Sphinx", {
+	health = 9800, experience = 8800, speed = 160,
+	outfit = { look = 1188, head = 76, body = 75, legs = 57, addons = 2 },
+	corpse = 31658,
 
-monster.description = "a feral sphinx"
-monster.experience = 8800
-monster.outfit = {
-	lookType = 1188,
-	lookHead = 76,
-	lookBody = 75,
-	lookLegs = 57,
-	lookFeet = 0,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1807, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Kilmaresh, south of Issavi.",
+	},
 
-monster.raceId = 1807
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Kilmaresh, south of Issavi.",
-}
+	prefers = { nearest = 100 },
 
-monster.health = 9800
-monster.maxHealth = 9800
-monster.race = "blood"
-monster.corpse = 31658
-monster.speed = 160
-monster.manaCost = 0
+	says = { "I am not as kind as my sisters!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "platinum coin", count = 3 },
+		{ "green crystal shard", chance = 8.74 },
+		{ "cyan crystal fragment", chance = 8.62 },
+		{ 3039, chance = 8.39 }, -- red gem
+		{ "magma amulet", chance = 6.06 },
+		{ "wand of inferno", chance = 5.71 },
+		{ "small sapphire", chance = 5.59, count = 2 },
+		{ "dragon necklace", chance = 5.59 },
+		{ "blue gem", chance = 5.48 },
+		{ "sphinx feather", chance = 5.48 },
+		{ "sphinx tiara", chance = 5.24 },
+		{ "fire axe", chance = 4.2 },
+		{ "wand of draconia", chance = 2.91 },
+		{ "green gem", chance = 2.68 },
+		{ "magma monocle", chance = 1.4 },
+		{ "magma boots", chance = 1.28 },
+		{ "small enchanted emerald", chance = 1.05, count = 2 },
+		{ "magma legs", chance = 0.93 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { fire = 20, ice = -15, holy = 20, death = -15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 450 } },
+		{ "fire wave", damage = { 350, 500 }, chance = 15 },
+		{ element = "energy", damage = { 300, 500 }, chance = 25, radius = 4, effect = "energy area" },
+		{ element = "fire", damage = { 350, 550 }, chance = 20, range = 1, missile = "fire" },
+		{ element = "holy", damage = { 400, 580 }, chance = 18, length = 6, spread = 3, effect = "holy area" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I am not as kind as my sisters!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 3 },
-	{ name = "green crystal shard", chance = 8740 },
-	{ name = "cyan crystal fragment", chance = 8620 },
-	{ id = 3039, chance = 8390 }, -- red gem
-	{ name = "magma amulet", chance = 6060 },
-	{ name = "wand of inferno", chance = 5710 },
-	{ name = "small sapphire", chance = 5590, maxCount = 2 },
-	{ name = "dragon necklace", chance = 5590 },
-	{ name = "blue gem", chance = 5480 },
-	{ name = "sphinx feather", chance = 5480 },
-	{ name = "sphinx tiara", chance = 5240 },
-	{ name = "fire axe", chance = 4200 },
-	{ name = "wand of draconia", chance = 2910 },
-	{ name = "green gem", chance = 2680 },
-	{ name = "magma monocle", chance = 1400 },
-	{ name = "magma boots", chance = 1280 },
-	{ name = "small enchanted emerald", chance = 1050, maxCount = 2 },
-	{ name = "magma legs", chance = 930 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -450 },
-	{ name = "fire wave", interval = 2000, chance = 15, minDamage = -350, maxDamage = -500, length = 1, spread = 0, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -300, maxDamage = -500, radius = 4, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -350, maxDamage = -550, range = 1, shootEffect = CONST_ANI_FIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_HOLYDAMAGE, minDamage = -400, maxDamage = -580, length = 6, spread = 3, effect = CONST_ME_HOLYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 90,
-	armor = 90,
-	mitigation = 2.69,
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 200, maxDamage = 425, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 90, defense = 90, mitigation = 2.69,
+	defenses = {
+		{ heals = { 200, 425 }, chance = 20, effect = "blue magic" },
+	},
+})

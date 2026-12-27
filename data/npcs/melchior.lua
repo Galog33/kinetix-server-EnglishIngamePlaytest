@@ -1,31 +1,10 @@
-local internalNpcName = "Melchior"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 0,
-	lookBody = 25,
-	lookLegs = 59,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Melchior", {
+	outfit = { look = 130, body = 25, legs = 59, feet = 115 },
+	messages = {
+		farewell = "Farewell, stranger. May Uman the Wise guide your steps in this treacherous land.",
+		walkaway = "Farewell, stranger. May Uman the Wise guide your steps in this treacherous land.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -60,11 +39,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, stranger. May Uman the Wise guide your steps in this treacherous land.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, stranger. May Uman the Wise guide your steps in this treacherous land.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

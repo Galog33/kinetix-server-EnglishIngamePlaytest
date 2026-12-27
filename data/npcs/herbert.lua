@@ -1,31 +1,12 @@
-local internalNpcName = "Herbert"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 97,
-	lookBody = 93,
-	lookLegs = 36,
-	lookFeet = 93,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Herbert", {
+	job = "banker",
+	outfit = { look = 132, head = 97, body = 93, legs = 36, feet = 93 },
+	shop = {
+		{ "label", buy = 1 },
+		{ "letter", buy = 8 },
+		{ "parcel", id = 3503, buy = 15 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -58,11 +39,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "label", clientId = 3507, buy = 1 },
-	{ itemName = "letter", clientId = 3505, buy = 8 },
-	{ itemName = "parcel", clientId = 3503, buy = 15 },
-}
-
-npcType:register(npcConfig)

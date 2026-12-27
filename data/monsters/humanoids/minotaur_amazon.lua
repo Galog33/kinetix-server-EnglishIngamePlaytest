@@ -1,141 +1,59 @@
-local mType = Game.createMonsterType("Minotaur Amazon")
-local monster = {}
-
-monster.description = "a minotaur amazon"
-monster.experience = 2200
-monster.outfit = {
-	lookType = 608,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 1045
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Underground Glooth Factory, Oramond Minotaur Camp, Oramond Dungeon",
-}
-
-monster.health = 2600
-monster.maxHealth = 2600
-monster.race = "blood"
-monster.corpse = 21000
-monster.speed = 125
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 2000,
-	chance = 11,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Minotaur Amazon", {
+	health = 2600, experience = 2200, speed = 125,
+	outfit = { look = 608 },
+	corpse = 21000,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 240,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 1045, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Underground Glooth Factory, Oramond Minotaur Camp, Oramond Dungeon",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I'll protect the herd!", yell = false },
-	{ text = "Never surrender!", yell = false },
-	{ text = "You won't hurt us!", yell = false },
-}
+	retarget = { every = 2, chance = 11 },
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 240,
 
-monster.loot = {
-	{ id = 7368, chance = 3040, maxCount = 5 }, -- assassin star
-	{ id = 21204, chance = 19830 }, -- cowbell
-	{ id = 3031, chance = 100000, maxCount = 196 }, -- gold coin
-	{ id = 3582, chance = 60780 }, -- ham
-	{ id = 3577, chance = 4920 }, -- meat
-	{ id = 3035, chance = 62080, maxCount = 3 }, -- platinum coin
-	{ id = 9058, chance = 290 }, -- gold ingot
-	{ id = 5878, chance = 17950 }, -- minotaur leather
-	{ id = 239, chance = 7670 }, -- great health potion
-	{ id = 238, chance = 7380 }, -- great mana potion
-	{ id = 11472, chance = 6800, maxCount = 2 }, -- minotaur horn
-	{ id = 3098, chance = 3040 }, -- ring of healing
-	{ id = 3030, chance = 5500, maxCount = 2 }, -- small ruby
-	{ id = 9057, chance = 900, maxCount = 2 }, -- small topaz
-	{ id = 3033, chance = 970, maxCount = 2 }, -- small amethyst
-	{ id = 3032, chance = 4050, maxCount = 2 }, -- small emerald
-	{ id = 21175, chance = 3040 }, -- mino shield
-	{ id = 21174, chance = 1740 }, -- mino lance
-	{ id = 5911, chance = 710 }, -- red piece of cloth
-	{ id = 3039, chance = 430 }, -- red gem
-	{ id = 3081, chance = 850 }, -- stone skin amulet
-	{ id = 3037, chance = 870 }, -- yellow gem
-	{ id = 3369, chance = 1160 }, -- warrior helmet
-	{ id = 7443, chance = 720 }, -- bullseye potion
-}
+	says = { "I'll protect the herd!", "Never surrender!", "You won't hurt us!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 50, attack = 50 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -50, maxDamage = -305, length = 8, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 16, type = COMBAT_LIFEDRAIN, minDamage = -50, maxDamage = -150, radius = 4, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 22, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -150, range = 7, shootEffect = CONST_ANI_HUNTINGSPEAR, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	-- bleed
-	{ name = "condition", type = CONDITION_BLEEDING, interval = 2000, chance = 40, minDamage = -300, maxDamage = -400, radius = 4, effect = CONST_ME_DRAWBLOOD, shootEffect = CONST_ANI_THROWINGKNIFE, target = true },
-	{ name = "minotaur amazon paralyze", interval = 2000, chance = 15, target = false },
-}
+	loot = {
+		{ 7368, chance = 3.04, count = 5 }, -- assassin star
+		{ 21204, chance = 19.83 }, -- cowbell
+		{ 3031, count = 196 }, -- gold coin
+		{ 3582, chance = 60.78 }, -- ham
+		{ 3577, chance = 4.92 }, -- meat
+		{ 3035, chance = 62.08, count = 3 }, -- platinum coin
+		{ 9058, chance = 0.29 }, -- gold ingot
+		{ 5878, chance = 17.95 }, -- minotaur leather
+		{ 239, chance = 7.67 }, -- great health potion
+		{ 238, chance = 7.38 }, -- great mana potion
+		{ 11472, chance = 6.8, count = 2 }, -- minotaur horn
+		{ 3098, chance = 3.04 }, -- ring of healing
+		{ 3030, chance = 5.5, count = 2 }, -- small ruby
+		{ 9057, chance = 0.9, count = 2 }, -- small topaz
+		{ 3033, chance = 0.97, count = 2 }, -- small amethyst
+		{ 3032, chance = 4.05, count = 2 }, -- small emerald
+		{ 21175, chance = 3.04 }, -- mino shield
+		{ 21174, chance = 1.74 }, -- mino lance
+		{ 5911, chance = 0.71 }, -- red piece of cloth
+		{ 3039, chance = 0.43 }, -- red gem
+		{ 3081, chance = 0.85 }, -- stone skin amulet
+		{ 3037, chance = 0.87 }, -- yellow gem
+		{ 3369, chance = 1.16 }, -- warrior helmet
+		{ 7443, chance = 0.72 }, -- bullseye potion
+	},
 
-monster.defenses = {
-	defense = 35,
-	armor = 37,
-	mitigation = 1.18,
-}
+	resists = { energy = -10, fire = -5, ice = 5, holy = 10, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
+	attacks = {
+		{ "melee", skill = 50, attack = 50 },
+		{ element = "mana drain", damage = { 50, 305 }, chance = 10, length = 8, effect = "red magic" },
+		{ element = "life drain", damage = { 50, 150 }, chance = 16, radius = 4, effect = "red magic" },
+		{ element = "physical", damage = { 0, 150 }, chance = 22, range = 7, effect = "explosion", missile = "hunting spear" },
+		-- bleed
+		{ over_time = { condition = "bleeding", total = { 300, 400 }, every = 2 }, chance = 40, radius = 4, effect = "blood", missile = "throwing knife", aim = "target" },
+		{ "minotaur amazon paralyze", chance = 15 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 37, defense = 35, mitigation = 1.18,
+})

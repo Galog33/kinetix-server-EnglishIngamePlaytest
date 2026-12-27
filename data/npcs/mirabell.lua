@@ -1,37 +1,28 @@
-local internalNpcName = "Mirabell"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 96,
-	lookBody = 12,
-	lookLegs = 87,
-	lookFeet = 77,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "The Horn of Plenty is always open for tired adventurers." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Mirabell", {
+	job = "banker",
+	outfit = { look = 136, head = 96, body = 12, legs = 87, feet = 77 },
+	says = { "The Horn of Plenty is always open for tired adventurers." },
+	shop = {
+		{ "bread", buy = 4 },
+		{ "cheese", buy = 6 },
+		{ "ham", buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug of beer", id = 2880, buy = 2, count = 3 },
+		{ "mug of lemonade", id = 2880, buy = 2, count = 12 },
+		{ "mug of water", id = 2880, buy = 1, count = 1 },
+		{ "mug of wine", id = 2880, buy = 3, count = 2 },
+	},
+	messages = {
+		greet = "Welcome to the Horn of Plenty, |PLAYERNAME|. Sit down, have a {drink} or some {food}!",
+		farewell = "Come back soon, traveller.",
+		walkaway = "Come back soon, traveller.",
+		trade = "Of course, take a look at my tasty offers.",
+	},
+	answers = {
+		{ "drink", text = "I can offer you beer, wine, lemonade and water. If you'd like to see my offers, ask me for a {trade}." },
+		{ "food", text = "Are you looking for food? I have bread, cheese, ham, and meat. If you'd like to see my offers, ask me for a {trade}." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -91,25 +82,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you beer, wine, lemonade and water. If you'd like to see my offers, ask me for a {trade}." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "Are you looking for food? I have bread, cheese, ham, and meat. If you'd like to see my offers, ask me for a {trade}." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Horn of Plenty, |PLAYERNAME|. Sit down, have a {drink} or some {food}!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Come back soon, traveller.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Come back soon, traveller.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, take a look at my tasty offers.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 4 },
-	{ itemName = "cheese", clientId = 3607, buy = 6 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 2, count = 3 },
-	{ itemName = "mug of lemonade", clientId = 2880, buy = 2, count = 12 },
-	{ itemName = "mug of water", clientId = 2880, buy = 1, count = 1 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 3, count = 2 },
-}
-
-npcType:register(npcConfig)

@@ -1,106 +1,29 @@
-local mType = Game.createMonsterType("Foreman Kneebiter")
-local monster = {}
+monster("Foreman Kneebiter", {
+	description = "Foreman Kneebiter",
+	health = 570, experience = 445, speed = 100,
+	outfit = { look = 70 },
+	corpse = 6013,
+	pushes_creatures = false,
 
-monster.description = "Foreman Kneebiter"
-monster.experience = 445
-monster.outfit = {
-	lookType = 70,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 424, rank = "nemesis" },
 
-monster.health = 570
-monster.maxHealth = 570
-monster.race = "blood"
-monster.corpse = 6013
-monster.speed = 100
-monster.manaCost = 0
+	retarget = { every = 5, chance = 8 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	shouts = { "By Durin's beard!" },
 
-monster.bosstiary = {
-	bossRaceId = 424,
-	bossRace = RARITY_NEMESIS,
-}
+	loot = {
+		{ 5880, chance = 2.5, count = 2 }, -- iron ore
+		{ 3031, chance = 90, count = 100 }, -- gold coin
+		{ 3413, chance = 6.666 }, -- battle shield
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 20, earth = 90, fire = -5, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 60, 200 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "By Durin's beard!", yell = true },
-}
-
-monster.loot = {
-	{ id = 5880, chance = 2500, maxCount = 2 }, -- iron ore
-	{ id = 3031, chance = 90000, maxCount = 100 }, -- gold coin
-	{ id = 3413, chance = 6666 }, -- battle shield
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -60, maxDamage = -200 },
-}
-
-monster.defenses = {
-	defense = 22,
-	armor = 15,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 90 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 22,
+})

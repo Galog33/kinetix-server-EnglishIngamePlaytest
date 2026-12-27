@@ -1,161 +1,79 @@
-local mType = Game.createMonsterType("Razzagorn")
-local monster = {}
+monster("Razzagorn", {
+	description = "Razzagorn",
+	health = 290000, experience = 500000, speed = 170,
+	outfit = { look = 842, head = 78, body = 94, legs = 13, feet = 126 },
+	race = "fire",
+	corpse = 22495,
+	reward_boss = true,
 
-monster.description = "Razzagorn"
-monster.experience = 500000
-monster.outfit = {
-	lookType = 842,
-	lookHead = 78,
-	lookBody = 94,
-	lookLegs = 13,
-	lookFeet = 126,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1177, rank = "archfoe" },
 
-monster.events = {
-	"AscendantBossesDeath",
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 1,
+	events = { "AscendantBossesDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1177,
-	bossRace = RARITY_ARCHFOE,
-}
+	says = { "YOUR FUTILE ATTACKS ONLY FEED MY RAGE!", "YOU-ARE-WEAK!!", "DEEESTRUCTIOOON!!" },
 
-monster.health = 290000
-monster.maxHealth = 290000
-monster.race = "fire"
-monster.corpse = 22495
-monster.speed = 170
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Eruption of Destruction", chance = 15, interval = 2000, count = 2 },
+	loot = {
+		{ 22516, chance = 1000 }, -- silver token
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 3031, chance = 98, count = 200 }, -- gold coin
+		{ 3026, chance = 12, count = 8 }, -- white pearl
+		{ 3029, chance = 12, count = 9 }, -- small sapphire
+		{ 3033, chance = 10, count = 5 }, -- small amethyst
+		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ 3036, chance = 1 }, -- violet gem
+		{ 3037, chance = 1 }, -- yellow gem
+		{ 3039, chance = 1 }, -- red gem
+		{ 3041, chance = 1 }, -- blue gem
+		{ 3065, chance = 13 }, -- terra rod
+		{ 3356, chance = 8 }, -- devil helmet
+		{ 22193, chance = 46.1, count = 5 }, -- onyx chip
+		{ 22194, chance = 46.1, count = 5 }, -- opal
+		{ 22754, chance = 0.5 }, -- visage of the end days
+		{ 22762, chance = 0.5, unique = true }, -- maimer
+		{ 5021, chance = 46.1, count = 5 }, -- orichalcum pearl
+		{ 6499, chance = 11 }, -- demonic essence
+		{ 7439, chance = 8 }, -- berserk potion
+		{ 7440, chance = 4 }, -- mastermind potion
+		{ 7443, chance = 4 }, -- bullseye potion
+		{ 238, chance = 23, count = 5 }, -- great mana potion
+		{ 239, chance = 46.1, count = 5 }, -- great health potion
+		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
+		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
+		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
+		{ 3422, chance = 0.1, unique = true }, -- great shield
+		{ 7643, chance = 23, count = 5 }, -- ultimate health potion
+		{ 9057, chance = 10, count = 8 }, -- small topaz
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "YOUR FUTILE ATTACKS ONLY FEED MY RAGE!", yell = false },
-	{ text = "YOU-ARE-WEAK!!", yell = false },
-	{ text = "DEEESTRUCTIOOON!!", yell = false },
-}
+	resists = { fire = 40, holy = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 22516, chance = 1000000 }, -- silver token
-	{ id = 6558, chance = 10000 }, -- flask of demonic blood
-	{ id = 6558, chance = 10000 }, -- flask of demonic blood
-	{ id = 6558, chance = 10000 }, -- flask of demonic blood
-	{ id = 6558, chance = 10000 }, -- flask of demonic blood
-	{ id = 6558, chance = 10000 }, -- flask of demonic blood
-	{ id = 3031, chance = 98000, maxCount = 200 }, -- gold coin
-	{ id = 3026, chance = 12000, maxCount = 8 }, -- white pearl
-	{ id = 3029, chance = 12000, maxCount = 9 }, -- small sapphire
-	{ id = 3033, chance = 10000, maxCount = 5 }, -- small amethyst
-	{ id = 3035, chance = 8000, maxCount = 58 }, -- platinum coin
-	{ id = 3036, chance = 1000 }, -- violet gem
-	{ id = 3037, chance = 1000 }, -- yellow gem
-	{ id = 3039, chance = 1000 }, -- red gem
-	{ id = 3041, chance = 1000 }, -- blue gem
-	{ id = 3065, chance = 13000 }, -- terra rod
-	{ id = 3356, chance = 8000 }, -- devil helmet
-	{ id = 22193, chance = 46100, maxCount = 5 }, -- onyx chip
-	{ id = 22194, chance = 46100, maxCount = 5 }, -- opal
-	{ id = 22754, chance = 500 }, -- visage of the end days
-	{ id = 22762, chance = 500, unique = true }, -- maimer
-	{ id = 5021, chance = 46100, maxCount = 5 }, -- orichalcum pearl
-	{ id = 6499, chance = 11000 }, -- demonic essence
-	{ id = 7439, chance = 8000 }, -- berserk potion
-	{ id = 7440, chance = 4000 }, -- mastermind potion
-	{ id = 7443, chance = 4000 }, -- bullseye potion
-	{ id = 238, chance = 23000, maxCount = 5 }, -- great mana potion
-	{ id = 239, chance = 46100, maxCount = 5 }, -- great health potion
-	{ id = 281, chance = 14000, maxCount = 5 }, -- giant shimmering pearl (green)
-	{ id = 282, chance = 14000, maxCount = 5 }, -- giant shimmering pearl (brown)
-	{ id = 7642, chance = 46100, maxCount = 10 }, -- great spirit potion
-	{ id = 3422, chance = 100, unique = true }, -- great shield
-	{ id = 7643, chance = 23000, maxCount = 5 }, -- ultimate health potion
-	{ id = 9057, chance = 10000, maxCount = 8 }, -- small topaz
-}
+	attacks = {
+		{ "melee", damage = { 1000, 2000 } },
+		{ element = "fire", damage = { 500, 1000 }, every = 3, chance = 20, length = 10, spread = 3, effect = "burning" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 25, radius = 7, effect = "green rings" },
+		{ element = "death", damage = { 500, 700 }, chance = 20, radius = 7, effect = "energy loss" },
+		{ element = "fire", damage = { 300, 700 }, chance = 15, radius = 5, effect = "explosion hit" },
+		{ element = "death", damage = { 1500, 1800 }, chance = 20, length = 12, spread = 3, effect = "death area" },
+		{ element = "fire", damage = { 500, 800 }, chance = 20, length = 10, spread = 3, effect = "burning" },
+		{ element = "energy", damage = { 500, 800 }, chance = 20, length = 10, spread = 3, effect = "energy hit" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -1000, maxDamage = -2000 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -500, maxDamage = -1000, length = 10, spread = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "speed", interval = 2000, chance = 25, speedChange = -600, radius = 7, effect = CONST_ME_GREEN_RINGS, target = false, duration = 15000 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -700, radius = 7, effect = CONST_ME_LOSEENERGY, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -300, maxDamage = -700, radius = 5, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -1500, maxDamage = -1800, length = 12, spread = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -500, maxDamage = -800, length = 10, spread = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -800, length = 10, spread = 3, effect = CONST_ME_ENERGYHIT, target = false },
-}
+	armor = 188, defense = 145,
+	defenses = {
+		{ heals = { 1000, 3000 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.48, lasts = 6 }, chance = 8, effect = "red magic" },
+		{ "razzagorn summon", chance = 3 },
+	},
 
-monster.defenses = {
-	defense = 145,
-	armor = 188,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 1000, maxDamage = 3000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 8, speedChange = 480, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-	{ name = "razzagorn summon", interval = 2000, chance = 3, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 40 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Eruption of Destruction", chance = 15 },
+	},
+})

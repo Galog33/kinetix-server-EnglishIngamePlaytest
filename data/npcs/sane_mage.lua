@@ -1,41 +1,24 @@
-local internalNpcName = "Sane Mage"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 394,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hm? What is the meaning of all this?" },
-	{ text = "What have I become? What is slime if it's not for everyone?" },
-	{ text = "Slime! Everywhere! SLIME TIME! Or... not?" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I AM THE... I mean... I am - what is a mage, if he is not {mad}? If he isn't... raging? I am... I am just sane. A sane mage." })
-keywordHandler:addKeyword({ "mad" }, StdModule.say, { npcHandler = npcHandler, text = "I am not mad... I- YES, that's the whole problem, isn't it? What's going on, what's happening to me? I don't even know anymore." })
-keywordHandler:addKeyword({ "vacation" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, well... I'm taking a break. It will take some time. I don't know how long I just... I want to get away from all this for some time, that's it." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Slime is my mission. Is there anything more important? There isn't. To me. Right now at least." })
-keywordHandler:addKeyword({ "quest" }, StdModule.say, { npcHandler = npcHandler, text = "Slime is my mission. Is there anything more important? There isn't. To me. Right now at least." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You want to help me? HELP me? You? Who... who are you anyway? Ah nevermind." })
+local npcHandler = npc("Sane Mage", {
+	outfit = { look = 394 },
+	says = {
+		"Hm? What is the meaning of all this?",
+		"What have I become? What is slime if it's not for everyone?",
+		"Slime! Everywhere! SLIME TIME! Or... not?",
+	},
+	messages = {
+		greet = "...er... hello? Yes...? Well, if... if you have any questions - I am not even here.",
+		farewell = "Yes... then, goodbye.",
+		walkaway = "Yes... then, goodbye.",
+	},
+	answers = {
+		{ "name", text = "I AM THE... I mean... I am - what is a mage, if he is not {mad}? If he isn't... raging? I am... I am just sane. A sane mage." },
+		{ "mad", text = "I am not mad... I- YES, that's the whole problem, isn't it? What's going on, what's happening to me? I don't even know anymore." },
+		{ "vacation", text = "Yes, well... I'm taking a break. It will take some time. I don't know how long I just... I want to get away from all this for some time, that's it." },
+		{ "mission", text = "Slime is my mission. Is there anything more important? There isn't. To me. Right now at least." },
+		{ "quest", text = "Slime is my mission. Is there anything more important? There isn't. To me. Right now at least." },
+		{ "help", text = "You want to help me? HELP me? You? Who... who are you anyway? Ah nevermind." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -63,11 +46,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "...er... hello? Yes...? Well, if... if you have any questions - I am not even here.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Yes... then, goodbye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes... then, goodbye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

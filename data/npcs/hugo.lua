@@ -1,32 +1,3 @@
-local internalNpcName = "Hugo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 14,
-	lookBody = 81,
-	lookLegs = 80,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local config = {
 	["20 brown pieces of cloth"] = {
 		itemId = 5913,
@@ -76,12 +47,16 @@ local config = {
 }
 
 local topic = {}
-
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	topic[playerId] = nil
 	return true
 end
+
+local npcHandler = npc("Hugo", {
+	job = "trader",
+	outfit = { look = 130, head = 14, body = 81, legs = 80 },
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -195,7 +170,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

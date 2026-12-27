@@ -1,128 +1,44 @@
-local mType = Game.createMonsterType("Darklight Matter")
-local monster = {}
+monster("Darklight Matter", {
+	health = 30150, experience = 20680, speed = 230,
+	outfit = { look = 1624 },
+	race = "venom",
+	corpse = 43571,
+	pushes_creatures = false,
 
-monster.description = "a darklight matter"
-monster.experience = 20680
-monster.outfit = {
-	lookType = 1624,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2380, class = "slime", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Darklight Core.",
+	},
 
-monster.raceId = 2380
-monster.Bestiary = {
-	class = "Slime",
-	race = BESTY_RACE_SLIME,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Darklight Core.",
-}
+	retarget = false,
+	steady = 85,
+	avoids = { "fire", "energy" },
 
-monster.health = 30150
-monster.maxHealth = 30150
-monster.race = "venom"
-monster.corpse = 43571
-monster.speed = 230
-monster.manaCost = 0
+	says = { "*twiggle*", "SSSSHRRR..." },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "crystal coin", chance = 10.58 },
+		{ "unstable darklight matter", chance = 8.154 },
+		{ "darklight core", chance = 11.598 },
+		{ "ultimate health potion", chance = 5.898, count = 6 },
+		{ 3039, chance = 1.287 }, -- red gem
+		{ "darklight matter", chance = 7.964 },
+		{ "rubber cap", chance = 6.462 },
+		{ 23544, chance = 3.15 }, -- collar of red plasma
+		{ "green gem", chance = 3.15 },
+		{ "shadow sceptre", chance = 3.15 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -10, energy = 40, earth = -10, fire = -20, ice = 20 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1100 } },
+		{ element = "energy", damage = { 1400, 1800 }, every = 2.5, chance = 15, radius = 5, effect = "purple smoke", aim = "target" },
+		{ element = "physical", damage = { 1500, 1600 }, every = 2.5, chance = 20, radius = 5, effect = "ghostly bite", aim = "target" },
+		{ element = "energy", damage = { 1400, 1650 }, chance = 20, length = 8, spread = 3, effect = "electric spark" },
+		{ "largeredring", damage = { 800, 1500 }, chance = 15 },
+		{ "darkfield", chance = 10, range = 7 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "*twiggle*", yell = false },
-	{ text = "SSSSHRRR...", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 10580, maxCount = 1 },
-	{ name = "unstable darklight matter", chance = 8154, maxCount = 1 },
-	{ name = "darklight core", chance = 11598, maxCount = 1 },
-	{ name = "ultimate health potion", chance = 5898, maxCount = 6 },
-	{ id = 3039, chance = 1287 }, -- red gem
-	{ name = "darklight matter", chance = 7964, maxCount = 1 },
-	{ name = "rubber cap", chance = 6462, maxCount = 1 },
-	{ id = 23544, chance = 3150, maxCount = 1 }, -- collar of red plasma
-	{ name = "green gem", chance = 3150, maxCount = 1 },
-	{ name = "shadow sceptre", chance = 3150, maxCount = 1 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100 },
-	{ name = "combat", interval = 2500, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -1400, maxDamage = -1800, radius = 5, effect = CONST_ME_PURPLESMOKE, target = true },
-	{ name = "combat", interval = 2500, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -1500, maxDamage = -1600, radius = 5, effect = CONST_ME_GHOSTLY_BITE, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -1400, maxDamage = -1650, length = 8, spread = 3, effect = CONST_ME_ELECTRICALSPARK, target = false },
-	{ name = "largeredring", interval = 2000, chance = 15, minDamage = -800, maxDamage = -1500, target = false },
-	{ name = "darkfield", interval = 2000, chance = 10, range = 7, target = true },
-}
-
-monster.defenses = {
-	defense = 98,
-	armor = 98,
-	mitigation = 3.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 40 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 98, defense = 98, mitigation = 3.28,
+})

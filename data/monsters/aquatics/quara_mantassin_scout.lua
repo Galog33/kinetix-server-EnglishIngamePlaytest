@@ -1,118 +1,36 @@
-local mType = Game.createMonsterType("Quara Mantassin Scout")
-local monster = {}
+monster("Quara Mantassin Scout", {
+	health = 220, experience = 100, speed = 70,
+	outfit = { look = 72 },
+	corpse = 6064,
+	light = { level = 2, color = 35 },
+	mana = 480, convinceable = true, pushes_creatures = false,
 
-monster.description = "a quara mantassin scout"
-monster.experience = 100
-monster.outfit = {
-	lookType = 72,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 242, class = "aquatic", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Malada, Water Elemental Cave near Port Hope, Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
+	},
 
-monster.raceId = 242
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Malada, Water Elemental Cave near Port Hope, Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.health = 220
-monster.maxHealth = 220
-monster.race = "blood"
-monster.corpse = 6064
-monster.speed = 70
-monster.manaCost = 480
+	says = { "Shrrrr", "Zuerk Pachak!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 94, count = 30 },
+		{ "mantassin tail", chance = 7.78 },
+		{ "chain armor", chance = 5.061 },
+		{ 3114, chance = 0.99 }, -- skull
+		{ "small sapphire", chance = 0.99 },
+		{ "two handed sword", chance = 0.81 },
+		{ 3049, chance = 0.71 }, -- stealth ring
+		{ "fish fin", chance = 0.36 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -10, earth = -10, fire = 100, ["life drain"] = 100, drown = 100, ice = 100 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 }, effect = "blood" },
+	},
 
-monster.light = {
-	level = 2,
-	color = 35,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Shrrrr", yell = false },
-	{ text = "Zuerk Pachak!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 94000, maxCount = 30 },
-	{ name = "mantassin tail", chance = 7780 },
-	{ name = "chain armor", chance = 5061 },
-	{ id = 3114, chance = 990 }, -- skull
-	{ name = "small sapphire", chance = 990 },
-	{ name = "two handed sword", chance = 810 },
-	{ id = 3049, chance = 710 }, -- stealth ring
-	{ name = "fish fin", chance = 360 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110, effect = CONST_ME_DRAWBLOOD },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 7,
-	mitigation = 0.56,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 7, defense = 15, mitigation = 0.56,
+})

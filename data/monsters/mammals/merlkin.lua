@@ -1,125 +1,45 @@
-local mType = Game.createMonsterType("Merlkin")
-local monster = {}
+monster("Merlkin", {
+	health = 235, experience = 145, speed = 97,
+	outfit = { look = 117 },
+	corpse = 6044,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a merlkin"
-monster.experience = 145
-monster.outfit = {
-	lookType = 117,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 117, class = "mammal", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Banuta, north-east of Port Hope.",
+	},
 
-monster.raceId = 117
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Banuta, north-east of Port Hope.",
-}
+	prefers = { nearest = 100 },
+	distance = 4, steady = 70,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 235
-monster.maxHealth = 235
-monster.race = "blood"
-monster.corpse = 6044
-monster.speed = 97
-monster.manaCost = 0
+	says = { "Ugh! Ugh! Ugh!", "Holy banana!", "Chakka! Chakka!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 69.5, count = 45 },
+		{ "small amethyst", chance = 0.26 },
+		{ 3046, chance = 3 }, -- magic light wand
+		{ "wand of decay", chance = 1.05 },
+		{ "orange", chance = 1, count = 5 },
+		{ "banana", chance = 30.35, count = 12 },
+		{ "banana staff", chance = 0.1 },
+		{ "ape fur", chance = 1 },
+		{ "mana potion", chance = 0.66 },
+		{ "banana sash", chance = 1.8 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 10, fire = 20, ice = -15, holy = 10, death = -5 },
+	immune = { "outfit", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 70,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 30 } },
+		{ element = "fire", damage = { 60, 90 }, chance = 15, range = 7, effect = "burning", missile = "fire" },
+		{ element = "energy", damage = { 15, 45 }, chance = 20, range = 7, effect = "energy hit", missile = "energy" },
+		{ leaves = "poison field", chance = 15, range = 7, radius = 1, missile = "poison", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Ugh! Ugh! Ugh!", yell = false },
-	{ text = "Holy banana!", yell = false },
-	{ text = "Chakka! Chakka!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 69500, maxCount = 45 },
-	{ name = "small amethyst", chance = 260 },
-	{ id = 3046, chance = 3000 }, -- magic light wand
-	{ name = "wand of decay", chance = 1050 },
-	{ name = "orange", chance = 1000, maxCount = 5 },
-	{ name = "banana", chance = 30350, maxCount = 12 },
-	{ name = "banana staff", chance = 100 },
-	{ name = "ape fur", chance = 1000 },
-	{ name = "mana potion", chance = 660 },
-	{ name = "banana sash", chance = 1800 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -30 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -60, maxDamage = -90, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -15, maxDamage = -45, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "poisonfield", interval = 2000, chance = 15, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, target = true },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 16,
-	mitigation = 1.04,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 30, maxDamage = 40, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 16, defense = 15, mitigation = 1.04,
+	defenses = {
+		{ heals = { 30, 40 }, chance = 25, effect = "blue magic" },
+	},
+})

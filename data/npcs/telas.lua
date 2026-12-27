@@ -1,33 +1,40 @@
-local internalNpcName = "Telas"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 39,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 76,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Telas", {
+	job = "banker",
+	outfit = { look = 133, head = 39, feet = 76, addons = 1 },
+	shop = {
+		{ "ancient stone", sell = 200 },
+		{ "battle stone", sell = 290 },
+		{ "broken gladiator shield", sell = 190 },
+		{ "coal", sell = 20 },
+		{ "crystal of balance", sell = 1000 },
+		{ "crystal of focus", sell = 2000 },
+		{ "crystal of power", sell = 3000 },
+		{ "crystal pedestal", sell = 500 },
+		{ "crystalline spikes", sell = 440 },
+		{ "flintstone", sell = 800 },
+		{ "gear crystal", sell = 200 },
+		{ "gear wheel", sell = 500 },
+		{ "huge chunk of crude iron", sell = 15000 },
+		{ "magma clump", sell = 570 },
+		{ "metal spike", sell = 320 },
+		{ "piece of draconian steel", sell = 3000 },
+		{ "piece of hell steel", sell = 500 },
+		{ "piece of hellfire armor", sell = 550 },
+		{ "piece of royal steel", sell = 10000 },
+		{ "pulverized ore", sell = 400 },
+		{ "shiny stone", sell = 500 },
+		{ "stone nose", sell = 590 },
+		{ "sulphurous stone", sell = 100 },
+		{ "vein of ore", sell = 330 },
+		{ "war crystal", sell = 460 },
+	},
+	messages = {
+		greet = "Hello!",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -77,35 +84,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "ancient stone", clientId = 9632, sell = 200 },
-	{ itemName = "battle stone", clientId = 11447, sell = 290 },
-	{ itemName = "broken gladiator shield", clientId = 9656, sell = 190 },
-	{ itemName = "coal", clientId = 12600, sell = 20 },
-	{ itemName = "crystal of balance", clientId = 9028, sell = 1000 },
-	{ itemName = "crystal of focus", clientId = 9027, sell = 2000 },
-	{ itemName = "crystal of power", clientId = 9067, sell = 3000 },
-	{ itemName = "crystal pedestal", clientId = 9063, sell = 500 },
-	{ itemName = "crystalline spikes", clientId = 16138, sell = 440 },
-	{ itemName = "flintstone", clientId = 12806, sell = 800 },
-	{ itemName = "gear crystal", clientId = 9655, sell = 200 },
-	{ itemName = "gear wheel", clientId = 8775, sell = 500 },
-	{ itemName = "huge chunk of crude iron", clientId = 5892, sell = 15000 },
-	{ itemName = "magma clump", clientId = 16130, sell = 570 },
-	{ itemName = "metal spike", clientId = 10298, sell = 320 },
-	{ itemName = "piece of draconian steel", clientId = 5889, sell = 3000 },
-	{ itemName = "piece of hell steel", clientId = 5888, sell = 500 },
-	{ itemName = "piece of hellfire armor", clientId = 9664, sell = 550 },
-	{ itemName = "piece of royal steel", clientId = 5887, sell = 10000 },
-	{ itemName = "pulverized ore", clientId = 16133, sell = 400 },
-	{ itemName = "shiny stone", clientId = 10310, sell = 500 },
-	{ itemName = "stone nose", clientId = 16137, sell = 590 },
-	{ itemName = "sulphurous stone", clientId = 10315, sell = 100 },
-	{ itemName = "vein of ore", clientId = 16135, sell = 330 },
-	{ itemName = "war crystal", clientId = 9654, sell = 460 },
-}
-
-npcType:register(npcConfig)

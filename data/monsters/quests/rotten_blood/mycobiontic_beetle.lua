@@ -1,129 +1,43 @@
-local mType = Game.createMonsterType("Mycobiontic Beetle")
-local monster = {}
+monster("Mycobiontic Beetle", {
+	health = 30200, experience = 21175, speed = 230,
+	outfit = { look = 1620 },
+	race = "undead",
+	corpse = 43555,
 
-monster.description = "a mycobiontic beetle"
-monster.experience = 21175
-monster.outfit = {
-	lookType = 1620,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2375, class = "vermin", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Jaded roots",
+	},
 
-monster.raceId = 2375
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Jaded roots",
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 30200
-monster.maxHealth = 30200
-monster.race = "undead"
-monster.corpse = 43555
-monster.speed = 230
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 11.761 },
+		{ "ultimate health potion", chance = 32.734, count = 5 },
+		{ "serpent sword", chance = 24.409 },
+		{ "glacier mask", chance = 16.589 },
+		{ "small sapphire", chance = 26.155, count = 3 },
+		{ "organic acid", chance = 8.838 },
+		{ "rotten roots", chance = 19.616 },
+		{ "scarab coin", chance = 17.346, count = 3 },
+		{ "buckle", chance = 17.346 },
+		{ "rotten vermin ichor", chance = 17.346 },
+		{ "violet gem", chance = 14.319 },
+		{ "blue gem", chance = 12.048 },
+		{ "small ruby", chance = 18.587, count = 3 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { physical = 25, energy = -10, earth = 60, fire = 35, ice = -25, holy = -5 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1600 } },
+		{ element = "earth", damage = { 1100, 1400 }, every = 2.5, chance = 20, radius = 5, effect = "green rings", aim = "target" },
+		{ element = "earth", damage = { 1200, 1600 }, chance = 15, length = 8, spread = 3, effect = "green rings" },
+		{ element = "physical", damage = { 1400, 1700 }, chance = 20, radius = 5, effect = "explosion" },
+		{ element = "earth", damage = { 1200, 1400 }, chance = 20, radius = 5, effect = "groundshaker" },
+		{ "largepoisonring", damage = { 900, 1300 }, chance = 10 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 0,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 11761 },
-	{ name = "ultimate health potion", chance = 32734, maxCount = 5 },
-	{ name = "serpent sword", chance = 24409 },
-	{ name = "glacier mask", chance = 16589 },
-	{ name = "small sapphire", chance = 26155, maxCount = 3 },
-	{ name = "organic acid", chance = 8838, maxCount = 1 },
-	{ name = "rotten roots", chance = 19616, maxCount = 1 },
-	{ name = "scarab coin", chance = 17346, maxCount = 3 },
-	{ name = "buckle", chance = 17346, maxCount = 1 },
-	{ name = "rotten vermin ichor", chance = 17346, maxCount = 1 },
-	{ name = "violet gem", chance = 14319 },
-	{ name = "blue gem", chance = 12048 },
-	{ name = "small ruby", chance = 18587, maxCount = 3 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1600 },
-	{ name = "combat", interval = 2500, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1100, maxDamage = -1400, radius = 5, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", intervall = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -1200, maxDamage = -1600, length = 8, spread = 3, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -1400, maxDamage = -1700, radius = 5, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1200, maxDamage = -1400, radius = 5, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "largepoisonring", interval = 2000, chance = 10, minDamage = -900, maxDamage = -1300 },
-}
-
-monster.defenses = {
-	defense = 116,
-	armor = 116,
-	mitigation = 2.92,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 25 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 60 },
-	{ type = COMBAT_FIREDAMAGE, percent = 35 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -25 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 116, defense = 116, mitigation = 2.92,
+})

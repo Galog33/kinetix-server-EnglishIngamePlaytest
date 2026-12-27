@@ -1,127 +1,45 @@
-local mType = Game.createMonsterType("Rhindeer")
-local monster = {}
-
-monster.description = "a rhindeer"
-monster.experience = 5600
-monster.outfit = {
-	lookType = 1606,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 2342
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Ingol",
-}
-
-monster.health = 8650
-monster.maxHealth = 8650
-monster.race = "blood"
-monster.corpse = 42230
-monster.speed = 160
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Rhindeer", {
+	health = 8650, experience = 5600, speed = 160,
+	outfit = { look = 1606 },
+	corpse = 42230,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 200,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 2342, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Ingol",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Harrumph!!", yell = false },
-	{ text = "Destroy!", yell = false },
-	{ text = "Snort!", yell = false },
-}
+	prefers = { nearest = 100 },
+	flees_below = 200,
 
-monster.loot = {
-	{ name = "platinum coin", chance = 60698, maxCount = 30 },
-	{ name = "brown crystal splinter", chance = 9702, maxCount = 4 },
-	{ name = "rhindeer antlers", chance = 5057 },
-	{ name = "rainbow quartz", chance = 4150, maxCount = 2 },
-	{ name = "great mana potion", chance = 2243, maxCount = 4 },
-	{ name = "titan axe", chance = 2075 },
-	{ name = "yellow gem", chance = 1579 },
-	{ name = "knight armor", chance = 1159 },
-	{ name = "violet gem", chance = 1008 },
-	{ id = 23543, chance = 748 }, -- collar of green plasma
-	{ name = "heavy mace", chance = 252 },
-	{ name = "mastermind shield", chance = 336 },
-	{ id = 3053, chance = 580 }, -- time ring
-}
+	says = { "Harrumph!!", "Destroy!", "Snort!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -471 },
-	{ name = "combat", interval = 2000, chance = 20, minDamage = -265, maxDamage = -415, range = 3, radius = 4, effect = CONST_ME_EXPLOSIONHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_EARTHDAMAGE, minDamage = -325, maxDamage = -400, range = 7, shootEffect = CONST_ANI_POISONARROW, target = true },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = -265, maxDamage = -411, range = 1, radius = 4, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -300, range = 2, effect = CONST_ME_GROUNDSHAKER, target = true },
-}
+	loot = {
+		{ "platinum coin", chance = 60.698, count = 30 },
+		{ "brown crystal splinter", chance = 9.702, count = 4 },
+		{ "rhindeer antlers", chance = 5.057 },
+		{ "rainbow quartz", chance = 4.15, count = 2 },
+		{ "great mana potion", chance = 2.243, count = 4 },
+		{ "titan axe", chance = 2.075 },
+		{ "yellow gem", chance = 1.579 },
+		{ "knight armor", chance = 1.159 },
+		{ "violet gem", chance = 1.008 },
+		{ 23543, chance = 0.748 }, -- collar of green plasma
+		{ "heavy mace", chance = 0.252 },
+		{ "mastermind shield", chance = 0.336 },
+		{ 3053, chance = 0.58 }, -- time ring
+	},
 
-monster.defenses = {
-	defense = 50,
-	armor = 68,
-}
+	resists = { energy = 5, earth = 20, fire = -10, holy = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 471 } },
+		{ element = "physical", damage = { 265, 415 }, chance = 20, range = 3, radius = 4, effect = "explosion hit", aim = "target" },
+		{ element = "earth", damage = { 325, 400 }, chance = 30, range = 7, missile = "poison arrow" },
+		{ element = "physical", damage = { 265, 411 }, chance = 30, range = 1, radius = 4, effect = "explosion" },
+		{ element = "physical", damage = { 200, 300 }, chance = 20, range = 2, effect = "groundshaker" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 68, defense = 50,
+})

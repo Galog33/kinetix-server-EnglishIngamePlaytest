@@ -1,123 +1,44 @@
-local mType = Game.createMonsterType("Oozing Carcass")
-local monster = {}
+monster("Oozing Carcass", {
+	health = 27500, experience = 20980, speed = 215,
+	outfit = { look = 1626 },
+	race = "undead",
+	corpse = 43579,
+	light = { level = 4, color = 143 },
+	pushes_creatures = false,
 
-monster.description = "an oozing carcass"
-monster.experience = 20980
-monster.outfit = {
-	lookType = 1626,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2377, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Putrefactory.",
+	},
 
-monster.raceId = 2377
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Putrefactory.",
-}
+	retarget = false,
 
-monster.health = 27500
-monster.maxHealth = 27500
-monster.race = "undead"
-monster.corpse = 43579
-monster.speed = 215
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 8.37 },
+		{ "lichen gobbler", chance = 11.503 },
+		{ "small emerald", chance = 11.959 },
+		{ 3039, chance = 9.121 }, -- red gem
+		{ "skull staff", chance = 11.454 },
+		{ "bone shield", chance = 6.279 },
+		{ "yellow gem", chance = 8.03 },
+		{ "rotten roots", chance = 12.214 },
+		{ "decayed finger bone", chance = 6.477 },
+		{ "ultimate health potion", chance = 9.565, count = 2 },
+		{ "bloody edge", chance = 11.411 },
+		{ "spellbook of warding", chance = 4.728 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { energy = 25, earth = -20, fire = -10, ice = 35, holy = -25, death = 40 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 600 } },
+		{ element = "death", damage = { 1500, 1600 }, chance = 15, radius = 5, effect = "black smoke" },
+		{ element = "ice", damage = { 1400, 1500 }, chance = 20, radius = 5, effect = "ice area" },
+		{ element = "ice", damage = { 1400, 1550 }, chance = 25, length = 8, spread = 5, effect = "ice area" },
+		{ "largedeathring", damage = { 850, 1400 }, chance = 20 },
+		{ "energy chain", damage = { 1050, 1400 }, every = 3, chance = 20 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 4,
-	color = 143,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 8370, maxCount = 1 },
-	{ name = "lichen gobbler", chance = 11503, maxCount = 1 },
-	{ name = "small emerald", chance = 11959, maxCount = 1 },
-	{ id = 3039, chance = 9121, maxCount = 1 }, -- red gem
-	{ name = "skull staff", chance = 11454, maxCount = 1 },
-	{ name = "bone shield", chance = 6279, maxCount = 1 },
-	{ name = "yellow gem", chance = 8030, maxCount = 1 },
-	{ name = "rotten roots", chance = 12214, maxCount = 1 },
-	{ name = "decayed finger bone", chance = 6477, maxCount = 1 },
-	{ name = "ultimate health potion", chance = 9565, maxCount = 2 },
-	{ name = "bloody edge", chance = 11411, maxCount = 1 },
-	{ name = "spellbook of warding", chance = 4728, maxCount = 1 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -600 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_DEATHDAMAGE, minDamage = -1500, maxDamage = -1600, radius = 5, effect = CONST_ME_BLACKSMOKE, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -1400, maxDamage = -1500, radius = 5, effect = CONST_ME_ICEAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ICEDAMAGE, minDamage = -1400, maxDamage = -1550, length = 8, spread = 5, effect = CONST_ME_ICEAREA, target = false },
-	{ name = "largedeathring", interval = 2000, chance = 20, minDamage = -850, maxDamage = -1400, target = false },
-	{ name = "energy chain", interval = 3000, chance = 20, minDamage = -1050, maxDamage = -1400, target = false },
-}
-
-monster.defenses = {
-	defense = 102,
-	armor = 102,
-	mitigation = 3.10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 35 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 102, defense = 102, mitigation = 3.1,
+})

@@ -1,44 +1,4 @@
-local internalNpcName = "Captain Dreadnought"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 155,
-	lookHead = 96,
-	lookBody = 0,
-	lookLegs = 78,
-	lookFeet = 96,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "No smuggling aboard this ship! Only 20 pieces of any creature product allowed!" },
-	{ text = "No fear! The Sea Cat will ship you safely to the mainland!" },
-	{ text = "All aboard! Prepare to sail!" },
-	{ text = "Come hell or high water, we'll reach any port I sail you to!" },
-	{ text = "This island is too small. I need sea water around me." },
-}
-
-npcConfig.moneyToNeedDonation = 500 --value in gold coins (ex: 500 = 500gp, 10000 = 10k)
-
-local npcHandler, keywordHandler = npcType:converse()
-
+local moneyToNeedDonation = 500 --value in gold coins (ex: 500 = 500gp, 10000 = 10k)
 -- List of all towns to ask about and to sail to
 local towns = {
 	[TOWNS_LIST.AB_DENDRIEL] = {
@@ -166,8 +126,6 @@ local towns = {
 
 local defaultTown = TOWNS_LIST.THAIS
 local townNames = { all = "", free = "", premium = "" }
-
--- Function to build town names strings and adds additional data to sailable/premium towns about
 local function buildStrings()
 	local townsList = { all = {}, free = {}, premium = {} }
 	for id, town in pairs(towns) do
@@ -198,17 +156,31 @@ end
 
 buildStrings()
 
--- Function to handle donations and its messages
+local npcHandler, keywordHandler = npc("Captain Dreadnought", {
+	job = "sailor",
+	outfit = { look = 155, head = 96, legs = 78, feet = 96, addons = 1 },
+	says = {
+		"No smuggling aboard this ship! Only 20 pieces of any creature product allowed!",
+		"No fear! The Sea Cat will ship you safely to the mainland!",
+		"All aboard! Prepare to sail!",
+		"Come hell or high water, we'll reach any port I sail you to!",
+		"This island is too small. I need sea water around me.",
+	},
+	messages = {
+		farewell = "You sure you want to spend time on this piece of rock? I can show you the world! Huh.",
+	},
+})
+
 local function donationHandler(npc, creature, message, keywords, parameters, node)
 	local player = Player(creature)
 	local playerId = player:getId()
 
 	if (parameters.confirm ~= true) and (parameters.decline ~= true) then
-		npcHandler:say("So you want to donate " .. (player:getMoney() - npcConfig.moneyToNeedDonation) .. " gold coins? \z
+		npcHandler:say("So you want to donate " .. (player:getMoney() - moneyToNeedDonation) .. " gold coins? \z
 			The little kiddies are going to appreciate it.", npc, creature)
 	elseif parameters.confirm == true then
-		if player:getMoney() > npcConfig.moneyToNeedDonation then
-			player:removeMoney((player:getMoney() - npcConfig.moneyToNeedDonation))
+		if player:getMoney() > moneyToNeedDonation then
+			player:removeMoney((player:getMoney() - moneyToNeedDonation))
 			npcHandler:say(
 				"Well, that's really generous of you. That'll feed a lot of hungry mouths for a while. \z
 				Right, now which {city} did you say you wanted to go to?",
@@ -220,16 +192,15 @@ local function donationHandler(npc, creature, message, keywords, parameters, nod
 			npcHandler:say("Well, har har. Very funny. Come on, pick up the gold you just dropped.", npc, creature)
 		end
 	elseif parameters.decline == true then
-		if player:getMoney() > npcConfig.moneyToNeedDonation then
+		if player:getMoney() > moneyToNeedDonation then
 			npcHandler:say("By tempest! What's all this gold weighing us down? Don't you think that's a little risky with all \z
-				these pirates around? You can take " .. npcConfig.moneyToNeedDonation .. " with you, but that's it. Drop the rest or {donate} it to the \z
+				these pirates around? You can take " .. moneyToNeedDonation .. " with you, but that's it. Drop the rest or {donate} it to the \z
 				Adventurers' Orphans Fund, really.", npc, creature)
 		end
 	end
 	return true
 end
 
--- Function to handle town travel and its messages
 local function townTravelHandler(npc, creature, message, keywords, parameters, node)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -254,9 +225,9 @@ local function townTravelHandler(npc, creature, message, keywords, parameters, n
 		end
 	elseif parameters.confirm == true then
 		-- Handle money excess at confirm or it may be dropped and picked up in previous steps
-		if player:getMoney() > npcConfig.moneyToNeedDonation then
+		if player:getMoney() > moneyToNeedDonation then
 			npcHandler:say("By tempest! What's all this gold weighing us down? Don't you think that's a little risky with all \z
-				these pirates around? You can take " .. npcConfig.moneyToNeedDonation .. " with you, but that's it. Drop the rest or {donate} it to the \z
+				these pirates around? You can take " .. moneyToNeedDonation .. " with you, but that's it. Drop the rest or {donate} it to the \z
 				Adventurers' Orphans Fund, really.", npc, creature)
 			return true
 		end
@@ -293,29 +264,35 @@ local function townTravelHandler(npc, creature, message, keywords, parameters, n
 	end
 	return true
 end
+
 -- Other topics
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Ruby Dreadnought. But it's Captain Dreadnought to you!",
 })
+
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I'm captain of this little sloop here, the Sea Cat.",
 })
+
 keywordHandler:addKeyword({ "ship" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "She's pretty, isn't she? Will ship you safely to any port. Though a young landlubber such as you should \z
 	consider to travel to Thais first. The travel is for free. Just once though! You have to ask for a {passage}.",
 })
+
 keywordHandler:addKeyword({ "mainland" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "You chose a peaceful world. Not much danger from other adventurers. Just beware the monsters. \z
 	Want go there, ask for a {passage}.",
 })
+
 keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "That old place? Sorry, I don't sail there, no loot to be had.",
 })
+
 keywordHandler:addKeyword({ "adventurers guild" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = {
@@ -324,24 +301,29 @@ keywordHandler:addKeyword({ "adventurers guild" }, StdModule.say, {
 		"I recommend you travel there as soon as possible.",
 	},
 })
+
 keywordHandler:addKeyword({ "premium" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Some regions in the world can't be accessed by everyone. Gotta pay, you know? \z
 	If you spend some real cash for premium time, I can bring you to much more challenging locations.",
 })
+
 keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "That's what the whole place is called.",
 })
+
 -- Main topic nodes
 local readyNode = keywordHandler:addKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Good. Got all you want to take to the mainland, {yes}? Gear, limbs, loot?",
 })
+
 local notReadyNode = keywordHandler:addKeyword({ "no" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "What? Then what DO you want? Learn about the main Tibian {cities}?",
 })
+
 -- Main subtopic nodes
 -- hi, yes, ...
 local defaultTownNode = readyNode:addChildKeyword({ "yes" }, StdModule.say, {
@@ -353,42 +335,55 @@ local defaultTownNode = readyNode:addChildKeyword({ "yes" }, StdModule.say, {
 		So, ready to set sail for {" .. towns[defaultTown].name .. "}?",
 	},
 })
+
 readyNode:addChildKeyword({ "no" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "While you take time to ponder, I will just stroll over there and pretend not to listen to you thinking.",
 	ungreet = true,
 })
+
 -- hi, no, ...
 local aboutTownsNode = notReadyNode:addChildKeyword({ "yes" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Well, I can tell you stuff about " .. townNames.all .. ".",
 })
+
 local aboutSailNode = notReadyNode:addChildKeyword({ "no" }, townTravelHandler, {
 	sailableTowns = true,
 	text = "So you know it all, huh? Where do you want me to bring you to, kid? |TOWNS|?",
 })
+
 -- hi, yes, yes, ...
 defaultTownNode:addChildKeyword({ "yes" }, townTravelHandler, { confirm = true, townId = defaultTown })
+
 defaultTownNode:addAliasKeyword({ towns[defaultTown].name:lower() })
+
 defaultTownNode:addChildKeyword({ "no" }, townTravelHandler, { decline = true })
+
 -- Towns topic nodes
 local townsNode = keywordHandler:addKeyword({ "cities" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Do you want to know about " .. townNames.all .. "?",
 })
+
 for id, town in pairs(towns) do
 	local townNode = KeywordNode:new({ town.name:lower() }, StdModule.say, { npcHandler = npcHandler, text = town.about })
 	townsNode:addChildKeywordNode(townNode)
 	aboutTownsNode:addChildKeywordNode(townNode)
 end
+
 keywordHandler:addAliasKeyword({ "city" })
+
 -- Sail topic nodes
 local sailNode = keywordHandler:addKeyword({ "sail" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "So, you've decided on your new home city? Which one will it be?",
 })
+
 local confirmNode = KeywordNode:new({ "yes" }, townTravelHandler, { confirm = true })
+
 local declineNode = KeywordNode:new({ "no" }, townTravelHandler, { decline = true })
+
 for id, town in pairs(towns) do
 	local townSailNode = KeywordNode:new({ town.name:lower() }, townTravelHandler, { townId = id })
 	townSailNode:addChildKeywordNode(confirmNode)
@@ -396,13 +391,18 @@ for id, town in pairs(towns) do
 	sailNode:addChildKeywordNode(townSailNode)
 	aboutSailNode:addChildKeywordNode(townSailNode)
 end
+
 keywordHandler:addAliasKeyword({ "passage" })
+
 keywordHandler:addAliasKeyword({ "travel" })
+
 -- Donate topic nodes
 local donateNode = keywordHandler:addKeyword({ "donate" }, donationHandler, {}, function(player)
-	return player:getMoney() > npcConfig.moneyToNeedDonation
+	return player:getMoney() > moneyToNeedDonation
 end)
+
 donateNode:addChildKeywordNode(KeywordNode:new({ "yes" }, donationHandler, { confirm = true }))
+
 donateNode:addChildKeywordNode(KeywordNode:new({ "no" }, donationHandler, { decline = true }))
 
 local function greetCallback(npc, creature)
@@ -439,8 +439,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "You sure you want to spend time on this piece of rock? I can show you the world! Huh.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

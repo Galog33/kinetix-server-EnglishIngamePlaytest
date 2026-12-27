@@ -1,39 +1,21 @@
-local internalNpcName = "Ninos"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1200,
-	lookHead = 95,
-	lookBody = 86,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Welcome to the post office!" },
-	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
-	{ text = "Hey, send a letter to your friend now and then. Keep in touch, you know." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Ninos", {
+	outfit = { look = 1200, head = 95, body = 86 },
+	still = true,
+	says = {
+		"Welcome to the post office!",
+		"If you need help with letters or parcels, just ask me. I can explain everything.",
+		"Hey, send a letter to your friend now and then. Keep in touch, you know.",
+	},
+	shop = {
+		{ "label", buy = 1 },
+		{ "letter", buy = 8 },
+		{ "parcel", id = 3503, buy = 15 },
+	},
+	messages = {
+		greet = "Hello. How may I help you |PLAYERNAME|? Ask me for a {trade} if you want to buy something. I can also explain the {mail} system.",
+		farewell = "It was a pleasure to help you, |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -58,15 +40,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello. How may I help you |PLAYERNAME|? Ask me for a {trade} if you want to buy something. I can also explain the {mail} system.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "label", clientId = 3507, buy = 1 },
-	{ itemName = "letter", clientId = 3505, buy = 8 },
-	{ itemName = "parcel", clientId = 3503, buy = 15 },
-}
-
-npcType:register(npcConfig)

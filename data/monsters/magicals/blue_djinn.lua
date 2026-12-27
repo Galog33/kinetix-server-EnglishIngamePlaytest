@@ -1,133 +1,52 @@
-local mType = Game.createMonsterType("Blue Djinn")
-local monster = {}
+monster("Blue Djinn", {
+	health = 330, experience = 215, speed = 110,
+	outfit = { look = 80 },
+	corpse = 6020,
+	pushes_creatures = false,
 
-monster.description = "a blue djinn"
-monster.experience = 215
-monster.outfit = {
-	lookType = 80,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 80, class = "magical", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Kha'zeel, Magician Quarter, Forgotten Tomb.",
+	},
 
-monster.raceId = 80
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Kha'zeel, Magician Quarter, Forgotten Tomb.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
+	side = "marid", fights = { "player", "efreet" },
 
-monster.health = 330
-monster.maxHealth = 330
-monster.race = "blood"
-monster.corpse = 6020
-monster.speed = 110
-monster.manaCost = 0
+	says = {
+		"Simsalabim",
+		"Wishes can come true.",
+		"Feel the power of my magic, tiny mortal!",
+		"Be careful what you wish for.",
+	},
 
-monster.faction = FACTION_MARID
-monster.enemyFactions = { FACTION_PLAYER, FACTION_EFREET }
+	loot = {
+		{ 2829, chance = 2.35 }, -- book
+		{ "small oil lamp", chance = 0.69 },
+		{ "small sapphire", chance = 2.56, count = 4 },
+		{ "gold coin", chance = 60, count = 70 },
+		{ "gold coin", chance = 70, count = 45 },
+		{ "mystic turban", chance = 0.07 },
+		{ 3595, chance = 23.48 }, -- carrot
+		{ "blue rose", chance = 0.44 },
+		{ "blue piece of cloth", chance = 1.92 },
+		{ "royal spear", chance = 4.5, count = 2 },
+		{ "mana potion", chance = 0.86 },
+		{ "dirty turban", chance = 1.89 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = 50, fire = 80, ice = -10, holy = 20, death = -13 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+		{ element = "fire", damage = { 45, 80 }, chance = 15, range = 7, missile = "fire" },
+		{ element = "death", damage = { 60, 105 }, chance = 10, range = 7, radius = 1, effect = "small clouds", missile = "sudden death", aim = "target" },
+		{ drunk = 5, chance = 10, range = 7, missile = "energy" },
+		{ becomes = { monster = "rabbit", lasts = 4 }, chance = 1, range = 7, effect = "blue magic" },
+		{ "djinn electrify", chance = 15, range = 5 },
+		{ "djinn cancel invisibility", chance = 10 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Simsalabim", yell = false },
-	{ text = "Wishes can come true.", yell = false },
-	{ text = "Feel the power of my magic, tiny mortal!", yell = false },
-	{ text = "Be careful what you wish for.", yell = false },
-}
-
-monster.loot = {
-	{ id = 2829, chance = 2350 }, -- book
-	{ name = "small oil lamp", chance = 690 },
-	{ name = "small sapphire", chance = 2560, maxCount = 4 },
-	{ name = "gold coin", chance = 60000, maxCount = 70 },
-	{ name = "gold coin", chance = 70000, maxCount = 45 },
-	{ name = "mystic turban", chance = 70 },
-	{ id = 3595, chance = 23480 }, -- carrot
-	{ name = "blue rose", chance = 440 },
-	{ name = "blue piece of cloth", chance = 1920 },
-	{ name = "royal spear", chance = 4500, maxCount = 2 },
-	{ name = "mana potion", chance = 860 },
-	{ name = "dirty turban", chance = 1890 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -45, maxDamage = -80, range = 7, shootEffect = CONST_ANI_FIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -60, maxDamage = -105, range = 7, radius = 1, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = true },
-	{ name = "drunk", interval = 2000, chance = 10, range = 7, shootEffect = CONST_ANI_ENERGY, target = false, duration = 5000 },
-	{ name = "outfit", interval = 2000, chance = 1, range = 7, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 4000, outfitMonster = "rabbit" },
-	{ name = "djinn electrify", interval = 2000, chance = 15, range = 5, target = false },
-	{ name = "djinn cancel invisibility", interval = 2000, chance = 10, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 20,
-	mitigation = 0.78,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 50 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 80 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -13 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 20, defense = 15, mitigation = 0.78,
+})

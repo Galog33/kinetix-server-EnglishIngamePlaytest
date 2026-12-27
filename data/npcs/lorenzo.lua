@@ -1,45 +1,9 @@
 -- Lorenzo, assistente do Tibiadrome de Thais (TibiaWiki "Lorenzo" e "Emilio/Transcripts", lidas em 2026-12-08).
 -- Informa drome level, nivel de inicio (baixa 5 a pedido) e drome points, e troca pontos pelos premios.
 -- Criado no boot por data/scripts/systems/tibiadrome.lua; regras em data/libs/systems/tibiadrome.lua.
-local internalNpcName = "Lorenzo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 0
-
--- ASSUMED(12.70): roupa do NPC nao conferida no oficial.
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 78,
-	lookBody = 76,
-	lookLegs = 58,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-}
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Drome fighters! You can trade your hard earned drome points here!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local TOPIC_LOWER = 1
 local TOPIC_ITEM = 2
-
 local pendingReward = {}
-
 local function rewardList()
 	local names = {}
 	for _, reward in ipairs(Tibiadrome.SHOP) do
@@ -91,6 +55,21 @@ local function deliver(player, reward)
 	end
 	return false
 end
+
+local npcHandler = npc("Lorenzo", {
+	-- ASSUMED(12.70): roupa do NPC nao conferida no oficial.
+	outfit = { look = 128, head = 78, body = 76, legs = 58, feet = 95 },
+	still = true,
+	says = { "Drome fighters! You can trade your hard earned drome points here!" },
+	messages = {
+		greet = "Hello, brave fighter! What can I do for you? Do you want {information}, to {trade} drome points or take a look at our famous {Phants} and {attires}?",
+		farewell = "Good luck in the arena!",
+	},
+	answers = {
+		{ "name", text = "Name's Lorenzo!" },
+		{ "job", text = "I keep the register of the Tibiadrome fighters and trade drome points." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -170,11 +149,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Name's Lorenzo!" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I keep the register of the Tibiadrome fighters and trade drome points." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello, brave fighter! What can I do for you? Do you want {information}, to {trade} drome points or take a look at our famous {Phants} and {attires}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good luck in the arena!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

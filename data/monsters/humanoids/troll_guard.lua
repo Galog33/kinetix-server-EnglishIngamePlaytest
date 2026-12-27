@@ -1,113 +1,31 @@
-local mType = Game.createMonsterType("Troll Guard")
-local monster = {}
+monster("Troll Guard", {
+	health = 60, experience = 25, speed = 63,
+	outfit = { look = 281 },
+	corpse = 861,
+	pushable = true, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a troll guard"
-monster.experience = 25
-monster.outfit = {
-	lookType = 281,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 745, class = "humanoid", kills = { 1, 3, 5 }, points = 30, stars = 2, occurrence = "very rare",
+		places = "Rookgaard and in Thais during raids",
+	},
 
-monster.raceId = 745
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 5,
-	FirstUnlock = 1,
-	SecondUnlock = 3,
-	CharmsPoints = 30,
-	Stars = 2,
-	Occurrence = 3,
-	Locations = "Rookgaard and in Thais during raids",
-}
+	retarget = { every = 5, chance = 20 },
+	prefers = { nearest = 100 },
+	flees_below = 17,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 60
-monster.maxHealth = 60
-monster.race = "blood"
-monster.corpse = 861
-monster.speed = 63
-monster.manaCost = 0
+	loot = {
+		{ 3003, chance = 10 }, -- rope
+		{ "gold coin", chance = 58, count = 12 },
+		{ "studded club", chance = 3 },
+		{ "meat", chance = 14, count = 2 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 20,
-}
+	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 9 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 17,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3003, chance = 10000 }, -- rope
-	{ name = "gold coin", chance = 58000, maxCount = 12 },
-	{ name = "studded club", chance = 3000 },
-	{ name = "meat", chance = 14000, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -9 },
-}
-
-monster.defenses = {
-	defense = 2,
-	armor = 4,
-	mitigation = 0.15,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 4, defense = 2, mitigation = 0.15,
+})

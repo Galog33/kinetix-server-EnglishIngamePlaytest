@@ -1,43 +1,12 @@
-local internalNpcName = "Bodh The Kan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1816,
-	lookHead = 117,
-	lookBody = 119,
-	lookLegs = 0,
-	lookFeet = 25,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 0,
-	{
-		text = "",
+local npcHandler = npc("Bodh The Kan", {
+	outfit = { look = 1816, head = 117, body = 119, feet = 25 },
+	messages = {
+		farewell = "Careful around the gardens! I do not want to repeat myself.",
+		walkaway = "Hmh.",
 	},
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "blue valley", "Blue Valley" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The valley is rich in vegetation. Bursting of fragrance and colour in the spring and summer, it truly is a sight to behold. You need an eye and a nose for things like this, of course.",
+	answers = {
+		{ "blue valley", "blue valley", text = "The valley is rich in vegetation. Bursting of fragrance and colour in the spring and summer, it truly is a sight to behold. You need an eye and a nose for things like this, of course." },
+	},
 })
 
 local function greetCallback(npc, creature)
@@ -49,9 +18,3 @@ local function greetCallback(npc, creature)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Careful around the gardens! I do not want to repeat myself.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Hmh.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

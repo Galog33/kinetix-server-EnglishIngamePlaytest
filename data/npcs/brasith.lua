@@ -1,63 +1,38 @@
-local internalNpcName = "Brasith"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 41,
-	lookBody = 94,
-	lookLegs = 97,
-	lookFeet = 76,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "You may buy all the things we grow or gather at this place." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "We abandoned the gods a long time ago. A short time after they abandoned us." })
-keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "They are lost, and if they still exist they are alone in the cold and the darkness." })
-keywordHandler:addKeyword({ "kuridai" }, StdModule.say, { npcHandler = npcHandler, text = "The Kuridai left the true path and can't see their error. Their way of living may have been suitable in the past, but if they don't come back to us, their path will lead into darkness." })
-keywordHandler:addKeyword({ "deraisim" }, StdModule.say, { npcHandler = npcHandler, text = "We have still much to learn but we are on the correct path at least." })
-keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "The Cenath forgot as many as they learned. I doubt they find the wisdom they are looking for without the things they neglected in their pursuit of knowledge." })
-keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler, text = "I don't claim to understand this creatures but sometimes they are more close to the roots than we are." })
-keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, text = "They are so many, so planless, so divided. They choose a path I do not want for my own race." })
-keywordHandler:addKeyword({ "plants" }, StdModule.say, { npcHandler = npcHandler, text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." })
-keywordHandler:addKeyword({ "tree" }, StdModule.say, { npcHandler = npcHandler, text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Ashari, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi.")
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 2 },
-	{ itemName = "bottle of bug milk", clientId = 8758, buy = 200 },
-	{ itemName = "bottle of milk", clientId = 2875, buy = 15, count = 9 },
-	{ itemName = "broccoli", clientId = 11461, buy = 3 },
-	{ itemName = "bulb of garlic", clientId = 8197, buy = 4 },
-	{ itemName = "carrot", clientId = 3595, buy = 3 },
-	{ itemName = "cauliflower", clientId = 11462, buy = 4 },
-	{ itemName = "cherry", clientId = 3590, buy = 1 },
-	{ itemName = "corncob", clientId = 3597, buy = 3 },
-	{ itemName = "grapes", clientId = 3592, buy = 3 },
-	{ itemName = "juice squeezer", clientId = 5865, buy = 100 },
-	{ itemName = "melon", clientId = 3593, buy = 8 },
-	{ itemName = "potato", clientId = 8010, buy = 4 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "strawberry", clientId = 3591, buy = 1 },
-	{ itemName = "vial of milk", clientId = 2874, buy = 15, count = 1, subType = 9 },
-}
-
-npcType:register(npcConfig)
+npc("Brasith", {
+	outfit = { look = 159, head = 41, body = 94, legs = 97, feet = 76 },
+	shop = {
+		{ "banana", buy = 2 },
+		{ "bottle of bug milk", buy = 200 },
+		{ "bottle of milk", id = 2875, buy = 15, count = 9 },
+		{ "broccoli", buy = 3 },
+		{ "bulb of garlic", buy = 4 },
+		{ "carrot", buy = 3 },
+		{ "cauliflower", buy = 4 },
+		{ "cherry", buy = 1 },
+		{ "corncob", buy = 3 },
+		{ "grapes", buy = 3 },
+		{ "juice squeezer", buy = 100 },
+		{ "melon", buy = 8 },
+		{ "potato", buy = 4 },
+		{ "pumpkin", buy = 10 },
+		{ "strawberry", buy = 1 },
+		{ "vial of milk", id = 2874, buy = 15, count = 9 },
+	},
+	messages = {
+		greet = "Ashari, |PLAYERNAME|.",
+		farewell = "Asha Thrazi.",
+		walkaway = "Asha Thrazi.",
+	},
+	answers = {
+		{ "job", text = "You may buy all the things we grow or gather at this place." },
+		{ "crunor", text = "We abandoned the gods a long time ago. A short time after they abandoned us." },
+		{ "teshial", text = "They are lost, and if they still exist they are alone in the cold and the darkness." },
+		{ "kuridai", text = "The Kuridai left the true path and can't see their error. Their way of living may have been suitable in the past, but if they don't come back to us, their path will lead into darkness." },
+		{ "deraisim", text = "We have still much to learn but we are on the correct path at least." },
+		{ "cenath", text = "The Cenath forgot as many as they learned. I doubt they find the wisdom they are looking for without the things they neglected in their pursuit of knowledge." },
+		{ "troll", text = "I don't claim to understand this creatures but sometimes they are more close to the roots than we are." },
+		{ "human", text = "They are so many, so planless, so divided. They choose a path I do not want for my own race." },
+		{ "plants", text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." },
+		{ "tree", text = "Life takes many forms. Plants are a very basic form of life. Its simplicity makes them close to the core of nature." },
+	},
+})

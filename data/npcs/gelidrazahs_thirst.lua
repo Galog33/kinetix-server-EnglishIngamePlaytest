@@ -1,26 +1,12 @@
-local internalNpcName = "Gelidrazah'S Thirst"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 100000
-npcConfig.walkRadius = 0
-
-npcConfig.outfit = {
-	lookTypeEx = 10031,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Gelidrazah'S Thirst", {
+	outfit = { item = 10031 },
+	still = true,
+	messages = {
+		greet = "Have you come to answer Gelidrazah's questions?",
+		farewell = "See you, |PLAYERNAME|.",
+		walkaway = "See you, |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -56,9 +42,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Have you come to answer Gelidrazah's questions?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "See you, |PLAYERNAME|.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

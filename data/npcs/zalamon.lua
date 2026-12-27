@@ -1,27 +1,3 @@
-local internalNpcName = "Zalamon"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 115,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
-
 local marks = {
 	ChildrenOfTheRevolution = {
 		{ position = Position(33235, 31177, 7), type = 4, description = "entrance of the camp" },
@@ -34,6 +10,14 @@ local marks = {
 		{ position = Position(33173, 31076, 7), description = "the rebel hideout" },
 	},
 }
+
+local npcHandler = npc("Zalamon", {
+	job = "sailor",
+	outfit = { look = 115 },
+	messages = {
+		greet = "Not many travellerzz zzezze dayzz. I hope you bring good newzz.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -395,9 +379,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Not many travellerzz zzezze dayzz. I hope you bring good newzz.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

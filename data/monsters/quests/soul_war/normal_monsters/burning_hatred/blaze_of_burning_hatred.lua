@@ -1,88 +1,20 @@
-local mType = Game.createMonsterType("Blaze of Burning Hatred")
-local monster = {}
+monster("Blaze of Burning Hatred", {
+	health = 15000, experience = 0, speed = 0,
+	outfit = { item = 34013 },
+	race = "undead",
+	corpse = 5993,
+	mana = 100,
 
-monster.description = "a blaze of burning hatred"
-monster.experience = 0
-monster.outfit = {
-	lookTypeEx = 34013,
-}
+	retarget = { every = 2, chance = 40 },
+	prefers = { random = 100 },
+	events = { "BurningChangeForm" },
 
-monster.health = 15000
-monster.maxHealth = 15000
-monster.race = "undead"
-monster.corpse = 5993
-monster.speed = 0
-monster.manaCost = 100
-monster.maxSummons = 0
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 40,
-}
+	attacks = {
+		{ element = "fire", damage = { 555, 703 }, chance = 25, range = 9, missile = "fire" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 0,
-	health = 0,
-	damage = 0,
-	random = 100,
-}
-
-monster.events = {
-	"BurningChangeForm",
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.attacks = {
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_FIREDAMAGE, minDamage = -555, maxDamage = -703, range = 9, shootEffect = CONST_ANI_FIRE, target = true },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 5,
+})

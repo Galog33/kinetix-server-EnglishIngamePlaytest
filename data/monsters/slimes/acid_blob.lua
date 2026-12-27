@@ -1,124 +1,38 @@
-local mType = Game.createMonsterType("Acid Blob")
-local monster = {}
+monster("Acid Blob", {
+	health = 250, experience = 250, speed = 60,
+	outfit = { look = 314 },
+	race = "venom",
+	corpse = 9049,
+	pushes_creatures = false, prey = false,
 
-monster.description = "an acid blob"
-monster.experience = 250
-monster.outfit = {
-	lookType = 314,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 513
-monster.Bestiary = {
-	class = "Slime",
-	race = BESTY_RACE_SLIME,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Alchemist Quarter, Deeper Banuta.",
-}
-
-monster.health = 250
-monster.maxHealth = 250
-monster.race = "venom"
-monster.corpse = 9049
-monster.speed = 60
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Acid Blob", chance = 10, interval = 2000, count = 3 },
+	bestiary = {
+		number = 513, class = "slime", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Alchemist Quarter, Deeper Banuta.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Kzzchhhh", yell = false },
-}
+	retarget = false,
+	steady = 85,
+	avoids = { "fire", "energy" },
 
-monster.loot = {
-	{ name = "glob of acid slime", chance = 18520 },
-}
+	says = { "Kzzchhhh" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_EARTHDAMAGE, minDamage = -10, maxDamage = -20, radius = 4, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -40, maxDamage = -60, length = 5, spread = 3, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, range = 7, shootEffect = CONST_ANI_POISON, target = true },
-}
+	loot = {
+		{ "glob of acid slime", chance = 18.52 },
+	},
 
-monster.defenses = {
-	defense = 1,
-	armor = 3,
-	mitigation = 0.25,
-}
+	resists = { energy = -10, earth = 100, fire = -10, ice = 20, death = 100 },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 } },
+		{ element = "earth", damage = { 10, 20 }, chance = 30, radius = 4, effect = "poison hit" },
+		{ element = "earth", damage = { 40, 60 }, chance = 15, length = 5, spread = 3, effect = "green rings" },
+		{ element = "earth", damage = 0, chance = 10, range = 7, missile = "poison" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
+	armor = 3, defense = 1, mitigation = 0.25,
 
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Acid Blob", chance = 10 },
+	},
+})

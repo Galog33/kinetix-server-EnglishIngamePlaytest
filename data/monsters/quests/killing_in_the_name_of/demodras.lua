@@ -1,127 +1,51 @@
-local mType = Game.createMonsterType("Demodras")
-local monster = {}
+monster("Demodras", {
+	description = "Demodras",
+	health = 4500, experience = 6000, speed = 197,
+	outfit = { look = 204 },
+	corpse = 5984,
+	reward_boss = true,
 
-monster.description = "Demodras"
-monster.experience = 6000
-monster.outfit = {
-	lookType = 204,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 300,
 
-monster.health = 4500
-monster.maxHealth = 4500
-monster.race = "blood"
-monster.corpse = 5984
-monster.speed = 197
-monster.manaCost = 0
+	shouts = { "I WILL SET THE WORLD ON FIRE!", "I WILL PROTECT MY BROOD!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 300,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Dragon", chance = 17, interval = 1000, count = 2 },
+	loot = {
+		{ 3035, chance = 99.15, count = 10 }, -- platinum coin
+		{ 5919 }, -- dragon claw
+		{ 3732, chance = 25.65, count = 7 }, -- green mushroom
+		{ 3029, chance = 12 }, -- small sapphire
+		{ 238, chance = 9.5 }, -- great mana potion
+		{ 7365, chance = 4.25, count = 5 }, -- onyx arrow
+		{ 3061, chance = 0.85 }, -- life crystal
+		{ 3450, chance = 19.65, count = 10 }, -- power bolt
+		{ 3051, chance = 10.25 }, -- energy ring
+		{ 239, chance = 9.5 }, -- great health potion
+		{ 3386, chance = 1.7 }, -- dragon scale mail
+		{ 3583, chance = 75.2, count = 10 }, -- dragon ham
+		{ 5948, chance = 13.7 }, -- red dragon leather
+		{ 2842, chance = 10.25 }, -- book (gemmed)
+		{ 2903, chance = 6 }, -- golden mug
+		{ 3280, chance = 1.7 }, -- fire sword
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I WILL SET THE WORLD ON FIRE!", yell = true },
-	{ text = "I WILL PROTECT MY BROOD!", yell = true },
-}
+	resists = { fire = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 3035, chance = 99150, maxCount = 10 }, -- platinum coin
-	{ id = 5919, chance = 100000 }, -- dragon claw
-	{ id = 3732, chance = 25650, maxCount = 7 }, -- green mushroom
-	{ id = 3029, chance = 12000 }, -- small sapphire
-	{ id = 238, chance = 9500 }, -- great mana potion
-	{ id = 7365, chance = 4250, maxCount = 5 }, -- onyx arrow
-	{ id = 3061, chance = 850 }, -- life crystal
-	{ id = 3450, chance = 19650, maxCount = 10 }, -- power bolt
-	{ id = 3051, chance = 10250 }, -- energy ring
-	{ id = 239, chance = 9500 }, -- great health potion
-	{ id = 3386, chance = 1700 }, -- dragon scale mail
-	{ id = 3583, chance = 75200, maxCount = 10 }, -- dragon ham
-	{ id = 5948, chance = 13700 }, -- red dragon leather
-	{ id = 2842, chance = 10250 }, -- book (gemmed)
-	{ id = 2903, chance = 6000 }, -- golden mug
-	{ id = 3280, chance = 1700 }, -- fire sword
-}
+	attacks = {
+		{ "melee", damage = { 160, 600 } },
+		{ element = "fire", damage = { 250, 350 }, every = 3, chance = 20, range = 7, radius = 4, effect = "fire area", missile = "fire", aim = "target" },
+		{ leaves = "fire field", every = 1, chance = 10, range = 7, radius = 6, missile = "fire", aim = "target" },
+		{ element = "fire", damage = { 250, 550 }, every = 4, chance = 20, length = 8, spread = 3, effect = "fire area" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -160, maxDamage = -600 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -250, maxDamage = -350, range = 7, radius = 4, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "firefield", interval = 1000, chance = 10, range = 7, radius = 6, shootEffect = CONST_ANI_FIRE, target = true },
-	{ name = "combat", interval = 4000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -250, maxDamage = -550, length = 8, spread = 3, effect = CONST_ME_FIREAREA, target = false },
-}
+	armor = 45, defense = 25, mitigation = 1.99,
+	defenses = {
+		{ heals = { 400, 700 }, every = 1, chance = 25, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 45,
-	mitigation = 1.99,
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_HEALING, minDamage = 400, maxDamage = 700, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Dragon", every = 1, chance = 17 },
+	},
+})

@@ -1,75 +1,44 @@
-local internalNpcName = "Sherry McRonald"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 78,
-	lookBody = 94,
-	lookLegs = 19,
-	lookFeet = 97,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Isn't this a beautiful day? Perfect for farming." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! Welcome to our humble farm.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Grace our home with another visit soon, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "What a strange person.")
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "harkath bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "He is an impressive warrior as far as I can tell." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus granted us this farm to earn a living." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, he's a nice old man. He often comes and buys our goods. I haven't seen him since a while though." })
-keywordHandler:addKeyword({ "husband" }, StdModule.say, { npcHandler = npcHandler, text = "My husband Donald is busy on the fields almost all night and day." })
-keywordHandler:addKeyword({ "weather" }, StdModule.say, { npcHandler = npcHandler, text = "The weather is the best friend and the worst enemy of a farmer." })
-keywordHandler:addKeyword({ "spooked" }, StdModule.say, { npcHandler = npcHandler, text = "I don't know for sure. The miller claims that his mill is threatened by some monsters sometimes." })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "What a nice person he is." })
-keywordHandler:addKeyword({ "fields" }, StdModule.say, { npcHandler = npcHandler, text = "The druids helped us by placing a blessing on our fields." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "We a mere peasants and don't know much about the guild leaders." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "We a mere peasants and don't know much about the guild leaders." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "We a mere peasants and don't know much about the guild leaders." })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "This lazy fellow has nothing better to do than to spread rumours." })
-keywordHandler:addKeyword({ "crops" }, StdModule.say, { npcHandler = npcHandler, text = "It's hard to harvest it, carry it to the mill in the north and make flour. If you can bake some bread I will buy it for 2 gold." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "We a mere peasants and don't know much about the guild leaders." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "He is a friend of my husband." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "She is sooo charming. I can't believe she is not married yet! Have you met her?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Sherry McRonald." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't have a watch." })
-keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It is a hard work, but the city needs us." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "The city needs our crops." })
-keywordHandler:addKeyword({ "mill" }, StdModule.say, { npcHandler = npcHandler, text = "The miller is a lazy fellow and afraid of his own mill, because he thinks it is spooked." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus granted us this farm to earn a living." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "He doesn't talk much to us." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I and my husband run this farm." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "He is too busy to care much about farmers like us." })
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, sell = 2 },
-	{ itemName = "cheese", clientId = 3607, buy = 5 },
-	{ itemName = "cherry", clientId = 3590, buy = 1 },
-	{ itemName = "melon", clientId = 3593, buy = 8 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-}
-
-npcType:register(npcConfig)
+npc("Sherry McRonald", {
+	outfit = { look = 136, head = 78, body = 94, legs = 19, feet = 97 },
+	says = { "Isn't this a beautiful day? Perfect for farming." },
+	shop = {
+		{ "bread", sell = 2 },
+		{ "cheese", buy = 5 },
+		{ "cherry", buy = 1 },
+		{ "melon", buy = 8 },
+		{ "pumpkin", buy = 10 },
+	},
+	messages = {
+		greet = "Hello |PLAYERNAME|! Welcome to our humble farm.",
+		farewell = "Grace our home with another visit soon, |PLAYERNAME|.",
+		walkaway = "What a strange person.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "harkath bloodblade", text = "He is an impressive warrior as far as I can tell." },
+		{ "tibianus", text = "King Tibianus granted us this farm to earn a living." },
+		{ "eclesius", text = "Oh, he's a nice old man. He often comes and buys our goods. I haven't seen him since a while though." },
+		{ "husband", text = "My husband Donald is busy on the fields almost all night and day." },
+		{ "weather", text = "The weather is the best friend and the worst enemy of a farmer." },
+		{ "spooked", text = "I don't know for sure. The miller claims that his mill is threatened by some monsters sometimes." },
+		{ "quentin", text = "What a nice person he is." },
+		{ "fields", text = "The druids helped us by placing a blessing on our fields." },
+		{ "gregor", text = "We a mere peasants and don't know much about the guild leaders." },
+		{ "marvik", text = "We a mere peasants and don't know much about the guild leaders." },
+		{ "muriel", text = "We a mere peasants and don't know much about the guild leaders." },
+		{ "oswald", text = "This lazy fellow has nothing better to do than to spread rumours." },
+		{ "crops", text = "It's hard to harvest it, carry it to the mill in the north and make flour. If you can bake some bread I will buy it for 2 gold." },
+		{ "elane", text = "We a mere peasants and don't know much about the guild leaders." },
+		{ "frodo", text = "He is a friend of my husband." },
+		{ "lynda", text = "She is sooo charming. I can't believe she is not married yet! Have you met her?" },
+		{ "name", text = "I am Sherry McRonald." },
+		{ "time", text = "Sorry, I don't have a watch." },
+		{ "farm", text = "It is a hard work, but the city needs us." },
+		{ "city", text = "The city needs our crops." },
+		{ "mill", text = "The miller is a lazy fellow and afraid of his own mill, because he thinks it is spooked." },
+		{ "king", text = "King Tibianus granted us this farm to earn a living." },
+		{ "gorn", text = "He doesn't talk much to us." },
+		{ "job", text = "I and my husband run this farm." },
+		{ "sam", text = "He is too busy to care much about farmers like us." },
+	},
+})

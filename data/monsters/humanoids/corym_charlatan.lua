@@ -1,126 +1,39 @@
-local mType = Game.createMonsterType("Corym Charlatan")
-local monster = {}
+monster("Corym Charlatan", {
+	health = 250, experience = 150, speed = 95,
+	outfit = { look = 532, body = 78, legs = 59 },
+	corpse = 17445,
+	mana = 490, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a corym charlatan"
-monster.experience = 150
-monster.outfit = {
-	lookType = 532,
-	lookHead = 0,
-	lookBody = 78,
-	lookLegs = 59,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 916, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Venore Corym Cave, Tiquanda Corym Cave, Corym Black Market, Carlin Corym Cave/Dwarf Mines Diggers Depths Mine, Upper Spike.",
+	},
 
-monster.raceId = 916
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Venore Corym Cave, Tiquanda Corym Cave, Corym Black Market, \z
-		Carlin Corym Cave/Dwarf Mines Diggers Depths Mine, Upper Spike.",
-}
+	retarget = false,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 250
-monster.maxHealth = 250
-monster.race = "blood"
-monster.corpse = 17445
-monster.speed = 95
-monster.manaCost = 490
+	says = { "Mehehe!", "Beware! Me hexing you!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 50, count = 35 },
+		{ 3607, chance = 10 }, -- cheese
+		{ "bola", chance = 7.692 },
+		{ "spike shield", chance = 0.492 },
+		{ "ratana", chance = 0.909 },
+		{ "life preserver", chance = 0.854 },
+		{ "cheese cutter", chance = 5.882 },
+		{ "cheesy figurine", chance = 0.518 },
+		{ "earflap", chance = 7.142 },
+		{ "soft cheese", chance = 12.5 },
+		{ "rat cheese", chance = 14.285 },
+		{ "leather harness", chance = 0.537 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 25, earth = 25, holy = -5, death = 15 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 105 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Mehehe!", yell = false },
-	{ text = "Beware! Me hexing you!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 50000, maxCount = 35 },
-	{ id = 3607, chance = 10000 }, -- cheese
-	{ name = "bola", chance = 7692 },
-	{ name = "spike shield", chance = 492 },
-	{ name = "ratana", chance = 909 },
-	{ name = "life preserver", chance = 854 },
-	{ name = "cheese cutter", chance = 5882 },
-	{ name = "cheesy figurine", chance = 518 },
-	{ name = "earflap", chance = 7142 },
-	{ name = "soft cheese", chance = 12500 },
-	{ name = "rat cheese", chance = 14285 },
-	{ name = "leather harness", chance = 537 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -105 },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 17,
-	mitigation = 0.62,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 25 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 17, defense = 10, mitigation = 0.62,
+})

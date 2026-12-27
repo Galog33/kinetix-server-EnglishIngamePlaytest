@@ -1,35 +1,16 @@
-local internalNpcName = "Omrabas"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 3114,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Typical. Easy come, easy go." },
-	{ text = "He will PAY for this... They will ALL pay!" },
-	{ text = "<groan>" },
-	{ text = "If I ever lay hands on him again..." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Omrabas", {
+	job = "trader",
+	outfit = { item = 3114 },
+	says = {
+		"Typical. Easy come, easy go.",
+		"He will PAY for this... They will ALL pay!",
+		"<groan>",
+		"If I ever lay hands on him again...",
+	},
+	messages = {
+		greet = "At last, a visitor! Welcome to my... humble abode. {Scroll} or {mission}?",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -520,7 +501,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "At last, a visitor! Welcome to my... humble abode. {Scroll} or {mission}?")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

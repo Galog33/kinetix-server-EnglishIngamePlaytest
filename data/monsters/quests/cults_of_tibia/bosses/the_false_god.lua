@@ -1,142 +1,61 @@
-local mType = Game.createMonsterType("The False God")
-local monster = {}
+monster("The False God", {
+	description = "The False God",
+	health = 300000, experience = 50000, speed = 115,
+	outfit = { look = 984 },
+	corpse = 22495,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "The False God"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 984,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1409, rank = "archfoe" },
 
-monster.events = {
-	"CultsOfTibiaBossDeath",
-}
+	retarget = { every = 5, chance = 30 },
+	steady = 95,
+	events = { "CultsOfTibiaBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1409,
-	bossRace = RARITY_ARCHFOE,
-}
+	shouts = { "CREEEAK!" },
 
-monster.health = 300000
-monster.maxHealth = 300000
-monster.race = "blood"
-monster.corpse = 22495
-monster.speed = 115
-monster.manaCost = 0
+	loot = {
+		{ 282, chance = 26.9 }, -- giant shimmering pearl (brown)
+		{ "magic sulphur", chance = 18.92 },
+		{ "mino shield", chance = 17.62 },
+		{ "silver token", chance = 1.732 },
+		{ "gold token", chance = 1.532 },
+		{ "gold coin", count = 200 },
+		{ "platinum coin", chance = 29.84, count = 30 },
+		{ "piece of hell steel", chance = 12.37, count = 9 },
+		{ "red piece of cloth", chance = 16.37, count = 6 },
+		{ "yellow gem", chance = 29.46 },
+		{ "blue gem", chance = 21.892 },
+		{ "underworld rod", chance = 117.27 },
+		{ "war axe", chance = 127.27 },
+		{ "pair of iron fists", chance = 9.51 },
+		{ "mysterious remains" },
+		{ "small diamond", chance = 12.76, count = 10 },
+		{ "small amethyst", chance = 14.7, count = 10 },
+		{ "small topaz", chance = 11.52, count = 10 },
+		{ "small sapphire", chance = 13.79, count = 10 },
+		{ "small emerald", chance = 14.7, count = 10 },
+		{ "small amethyst", chance = 12.259, count = 10 },
+		{ "energy bar", chance = 16.872, count = 3 },
+		{ "ultimate health potion", chance = 27.652, count = 10 },
+		{ "great mana potion", chance = 33.721, count = 10 },
+		{ "great spirit potion", chance = 25.69, count = 5 },
+		{ "piece of royal steel", chance = 15.89 },
+		{ "execowtioner axe", chance = 7.89 },
+		{ "maimer", chance = 1.89 },
+		{ "ornate mace", chance = 7.89 },
+		{ "velvet mantle", chance = 1.89 },
+		{ "iron ore", chance = 14.542 },
+		{ "giant sword", chance = 16.892 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 30,
-}
+	resists = { physical = 10, energy = 10, fire = 10, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "earth", damage = { 0, 500 }, chance = 20, range = 4, radius = 4, effect = "stones", aim = "target" },
+		{ slows = { by = 0.65, lasts = 5 }, chance = 20, radius = 5, effect = "red magic" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "CREEEAK!", yell = true },
-}
-
-monster.loot = {
-	{ id = 282, chance = 26900 }, -- giant shimmering pearl (brown)
-	{ name = "magic sulphur", chance = 18920 },
-	{ name = "mino shield", chance = 17620 },
-	{ name = "silver token", chance = 1732 },
-	{ name = "gold token", chance = 1532 },
-	{ name = "gold coin", chance = 100000, maxCount = 200 },
-	{ name = "platinum coin", chance = 29840, maxCount = 30 },
-	{ name = "piece of hell steel", chance = 12370, maxCount = 9 },
-	{ name = "red piece of cloth", chance = 16370, maxCount = 6 },
-	{ name = "yellow gem", chance = 29460 },
-	{ name = "blue gem", chance = 21892 },
-	{ name = "underworld rod", chance = 117270 },
-	{ name = "war axe", chance = 127270 },
-	{ name = "pair of iron fists", chance = 9510 },
-	{ name = "mysterious remains", chance = 100000 },
-	{ name = "small diamond", chance = 12760, maxCount = 10 },
-	{ name = "small amethyst", chance = 14700, maxCount = 10 },
-	{ name = "small topaz", chance = 11520, maxCount = 10 },
-	{ name = "small sapphire", chance = 13790, maxCount = 10 },
-	{ name = "small emerald", chance = 14700, maxCount = 10 },
-	{ name = "small amethyst", chance = 12259, maxCount = 10 },
-	{ name = "energy bar", chance = 16872, maxCount = 3 },
-	{ name = "ultimate health potion", chance = 27652, maxCount = 10 },
-	{ name = "great mana potion", chance = 33721, maxCount = 10 },
-	{ name = "great spirit potion", chance = 25690, maxCount = 5 },
-	{ name = "piece of royal steel", chance = 15890 },
-	{ name = "execowtioner axe", chance = 7890 },
-	{ name = "maimer", chance = 1890 },
-	{ name = "ornate mace", chance = 7890 },
-	{ name = "velvet mantle", chance = 1890 },
-	{ name = "iron ore", chance = 14542 },
-	{ name = "giant sword", chance = 16892 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -500, range = 4, radius = 4, effect = CONST_ME_STONES, target = true },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -650, radius = 5, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30,
+})

@@ -1,102 +1,31 @@
-local mType = Game.createMonsterType("Salamander Trainer")
-local monster = {}
+monster("Salamander Trainer", {
+	health = 220, experience = 70, speed = 145,
+	outfit = { look = 15 },
+	corpse = 5960,
+	pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a salamander trainer"
-monster.experience = 70
-monster.outfit = {
-	lookType = 15,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 220
-monster.maxHealth = 220
-monster.race = "blood"
-monster.corpse = 5960
-monster.speed = 145
-monster.manaCost = 0
+	loot = {
+		{ 9689, chance = 1.05 }, -- bunch of troll hair
+		{ 3031, chance = 65.3, count = 12 }, -- gold coin
+		{ 3577, chance = 15.2 }, -- meat
+		{ 3003, chance = 7.96 }, -- rope
+		{ 3277, chance = 12.97, count = 3 }, -- spear
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 0,
-}
+	resists = { energy = 15, earth = 15, fire = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", skill = 10, attack = 25 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 9689, chance = 1050 }, -- bunch of troll hair
-	{ id = 3031, chance = 65300, maxCount = 12 }, -- gold coin
-	{ id = 3577, chance = 15200 }, -- meat
-	{ id = 3003, chance = 7960 }, -- rope
-	{ id = 3277, chance = 12970, maxCount = 3 }, -- spear
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 10, attack = 25 },
-}
-
-monster.defenses = {
-	defense = 13,
-	armor = 7,
-	mitigation = 0.38,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 10, maxDamage = 25, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "salamander trainer summon", interval = 2000, chance = 30, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 7, defense = 13, mitigation = 0.38,
+	defenses = {
+		{ heals = { 10, 25 }, chance = 25, effect = "green magic" },
+		{ "salamander trainer summon", chance = 30 },
+	},
+})

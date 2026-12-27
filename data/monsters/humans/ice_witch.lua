@@ -1,128 +1,47 @@
-local mType = Game.createMonsterType("Ice Witch")
-local monster = {}
+monster("Ice Witch", {
+	health = 650, experience = 580, speed = 114,
+	outfit = { look = 149, body = 9, legs = 86, feet = 86 },
+	corpse = 18142,
+	pushes_creatures = false,
 
-monster.description = "an ice witch"
-monster.experience = 580
-monster.outfit = {
-	lookType = 149,
-	lookHead = 0,
-	lookBody = 9,
-	lookLegs = 86,
-	lookFeet = 86,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 331, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Ice Witch Temple, tower in Krimhorn, caves around Hrodmir ('camps' area), Formorgar Glacier deepest mines, Magician Quarter in Yalahar (Level 60 Requirement Door).",
+	},
 
-monster.raceId = 331
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Ice Witch Temple, tower in Krimhorn, caves around Hrodmir ('camps' area), \z
-		Formorgar Glacier deepest mines, Magician Quarter in Yalahar (Level 60 Requirement Door).",
-}
+	prefers = { nearest = 100 },
+	distance = 4, steady = 70,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 650
-monster.maxHealth = 650
-monster.race = "blood"
-monster.corpse = 18142
-monster.speed = 114
-monster.manaCost = 0
+	says = { "So you think you are cool?", "I hope it is not too cold for you! HeHeHe.", "Freeze!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 29.63, count = 90 },
+		{ "clerical mace", chance = 0.92 },
+		{ "mystic turban", chance = 0.43 },
+		{ "green mushroom", chance = 1.31 },
+		{ "shard", chance = 0.53 },
+		{ "diamond sceptre", chance = 0.33 },
+		{ 7441, chance = 10 }, -- ice cube
+		{ "crystal sword", chance = 0.4 },
+		{ "pair of earmuffs", chance = 0.09 },
+		{ "strong mana potion", chance = 0.82 },
+		{ "glacier shoes", chance = 0.28 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -10, earth = 40, fire = 50, ice = 100, holy = 30, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 70,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 60 } },
+		{ becomes = { item = 7172, lasts = 4 }, chance = 1, range = 7, effect = "blue magic", missile = "snowball" },
+		{ element = "ice", damage = { 60, 130 }, chance = 10, length = 5, spread = 2, effect = "ice tornado" },
+		{ element = "ice", damage = { 55, 115 }, chance = 20, range = 7, effect = "ice attack", missile = "small ice" },
+		{ slows = { by = 0.6, lasts = 20 }, chance = 15, range = 7, effect = "ice tornado", missile = "small ice" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "So you think you are cool?", yell = false },
-	{ text = "I hope it is not too cold for you! HeHeHe.", yell = false },
-	{ text = "Freeze!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 29630, maxCount = 90 },
-	{ name = "clerical mace", chance = 920 },
-	{ name = "mystic turban", chance = 430 },
-	{ name = "green mushroom", chance = 1310 },
-	{ name = "shard", chance = 530 },
-	{ name = "diamond sceptre", chance = 330 },
-	{ id = 7441, chance = 10000 }, -- ice cube
-	{ name = "crystal sword", chance = 400 },
-	{ name = "pair of earmuffs", chance = 90 },
-	{ name = "strong mana potion", chance = 820 },
-	{ name = "glacier shoes", chance = 280 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -60 },
-	{ name = "outfit", interval = 2000, chance = 1, range = 7, shootEffect = CONST_ANI_SNOWBALL, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 4000, outfitItem = 7172 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -60, maxDamage = -130, length = 5, spread = 2, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -55, maxDamage = -115, range = 7, shootEffect = CONST_ANI_SMALLICE, effect = CONST_ME_ICEATTACK, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -600, range = 7, shootEffect = CONST_ANI_SMALLICE, effect = CONST_ME_ICETORNADO, target = false, duration = 20000 },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 70,
-	mitigation = 0.91,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 90, maxDamage = 120, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = 50 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 70, defense = 20, mitigation = 0.91,
+	defenses = {
+		{ heals = { 90, 120 }, chance = 25, effect = "blue magic" },
+	},
+})

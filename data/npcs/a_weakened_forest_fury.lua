@@ -1,31 +1,18 @@
-local internalNpcName = "A Weakened Forest Fury"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 569,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("A Weakened Forest Fury", {
+	job = "trader",
+	outfit = { look = 569 },
+	messages = {
+		greet = "I greet you, human. This is a time of distress, more than ever are we in need of guardians to protect us and our world.",
+	},
+	answers = {
+		-- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
+		{ "name", text = "My name is now known only to the wind and it shall remain like this until I will return to my kin." },
+		{ "job", text = "I was a guardian of this glade. I am the last one... everyone had to leave." },
+		{ "time", text = "This glade's time is growing short if nothing will be done soon." },
+		{ "forest fury", text = "Take care, guardian." },
+		{ "orclops", text = "Cruel beings. Large and monstrous, with a single eye, staring at their prey. " },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -96,16 +83,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "I greet you, human. This is a time of distress, more than ever are we in need of guardians to protect us and our world.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is now known only to the wind and it shall remain like this until I will return to my kin." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I was a guardian of this glade. I am the last one... everyone had to leave." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "This glade's time is growing short if nothing will be done soon." })
-keywordHandler:addKeyword({ "forest fury" }, StdModule.say, { npcHandler = npcHandler, text = "Take care, guardian." })
-keywordHandler:addKeyword({ "orclops" }, StdModule.say, { npcHandler = npcHandler, text = "Cruel beings. Large and monstrous, with a single eye, staring at their prey. " })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

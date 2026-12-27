@@ -1,40 +1,3 @@
-local internalNpcName = "Maeryn"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 683,
-	lookHead = 94,
-	lookBody = 101,
-	lookLegs = 97,
-	lookFeet = 116,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Not enough purple nightshade ... not enough liquid silver. *sigh*" },
-	{ text = "You think the full moon is a romantic affair? Think again!" },
-	{ text = "This place isn't safe. You should leave this island." },
-}
-
-local npcHandler = npcType:converse()
-
 local vocations = {
 	["sorcerer"] = 0,
 	["druid"] = 1,
@@ -47,12 +10,24 @@ local vocations = {
 }
 
 local knightChoice = {}
-
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	knightChoice[playerId] = nil
 	return true
 end
+
+local npcHandler = npc("Maeryn", {
+	job = "trader",
+	outfit = { look = 683, head = 94, body = 101, legs = 97, feet = 116 },
+	says = {
+		"Not enough purple nightshade ... not enough liquid silver. *sigh*",
+		"You think the full moon is a romantic affair? Think again!",
+		"This place isn't safe. You should leave this island.",
+	},
+	messages = {
+		greet = "Greetings, visitor. I wonder what may lead you to this {dangerous} place.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -152,8 +127,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, visitor. I wonder what may lead you to this {dangerous} place.")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

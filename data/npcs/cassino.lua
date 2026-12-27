@@ -1,30 +1,3 @@
-local internalNpcName = "Cassino"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 60,
-	lookBody = 22,
-	lookLegs = 24,
-	lookFeet = 32,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
 local config = {
 	bet = {
 		min = 10000, -- gold coins // 30k
@@ -36,8 +9,6 @@ local config = {
 	dicerCounter = Position(32352, 32225, 7), --	NpcPos(x-1, y-1) 	counter position
 	diePos = Position(32354, 32225, 7), --NpcPos(y-1)
 }
-
-local npcHandler = npcType:converse()
 
 local function getCoinValue(id)
 	if id == 3043 then
@@ -99,6 +70,16 @@ local function createMoney(money)
 	end
 	return table
 end
+
+local npcHandler = npc("Cassino", {
+	outfit = { look = 132, head = 60, body = 22, legs = 24, feet = 32, addons = 2 },
+	still = true,
+	messages = {
+		greet = "Welcome to the Cassino! Here we play with: \n [PAYOUT 180%] {HIGH / LOW}: High for 4, 5, 6 and Low for 1, 2, and 3 - {ODD / EVEN }: Odd for 1, 3, 5 and Even for 2, 4 and 6 \n [PAYOUT 500%] {NUMBERS}: You choose the number, and if you get it right ... {$$$$$}",
+		farewell = "Good bye.",
+		walkaway = "Good bye.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -224,13 +205,8 @@ local function creatureMoveCallback(npc, player, fromPosition, toPosition)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the Cassino! Here we play with: \n [PAYOUT 180%] {HIGH / LOW}: High for 4, 5, 6 and Low for 1, 2, and 3 - {ODD / EVEN }: Odd for 1, 3, 5 and Even for 2, 4 and 6 \n [PAYOUT 500%] {NUMBERS}: You choose the number, and if you get it right ... {$$$$$}")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setCallback(CALLBACK_ON_MOVE, creatureMoveCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+npcHandler:setCallback(CALLBACK_ON_MOVE, creatureMoveCallback)

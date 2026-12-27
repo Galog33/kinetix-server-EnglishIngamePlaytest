@@ -1,34 +1,18 @@
-local internalNpcName = "Stutch"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 79,
-	lookBody = 79,
-	lookLegs = 79,
-	lookFeet = 79,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "hi" }, StdModule.say, { npcHandler = npcHandler, onlyUnfocus = true, text = "MIND YOUR MANNERS COMMONER! To address the king greet with his title!" })
-keywordHandler:addKeyword({ "hello" }, StdModule.say, { npcHandler = npcHandler, onlyUnfocus = true, text = "MIND YOUR MANNERS COMMONER! To address the king greet with his title!" })
+local npcHandler = npc("Stutch", {
+	outfit = { look = 131, head = 79, body = 79, legs = 79, feet = 79 },
+	still = true,
+	messages = {
+		walkaway = "LONG LIVE THE KING!",
+		farewell = "LONG LIVE THE KING! You may leave now!",
+	},
+	answers = {
+		{ "hi", text = "MIND YOUR MANNERS COMMONER! To address the king greet with his title!", before_hello = true },
+		{ "hello", text = "MIND YOUR MANNERS COMMONER! To address the king greet with his title!", before_hello = true },
+		-- Greeting
+		{ "hail king", text = "HAIL TO THE KING!", greets = true },
+		{ "salutations king", text = "HAIL TO THE KING!", greets = true },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -54,15 +38,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Greeting
-keywordHandler:addGreetKeyword({ "hail king" }, { npcHandler = npcHandler, text = "HAIL TO THE KING!" })
-keywordHandler:addGreetKeyword({ "salutations king" }, { npcHandler = npcHandler, text = "HAIL TO THE KING!" })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING! You may leave now!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

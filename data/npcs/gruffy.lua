@@ -1,35 +1,15 @@
-local internalNpcName = "Gruffy"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 1
-
--- ASSUMED(15.40): the sources do not show the clothes
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 96,
-	lookBody = 97,
-	lookLegs = 115,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Gruffy", {
+	-- ASSUMED(15.40): the sources do not show the clothes
+	outfit = { look = 160, head = 96, body = 97, legs = 115, feet = 115 },
+	walks = { squares = 1 },
+	messages = {
+		greet = "What? Oh, hello. Need {help} with the {vat}, or do you want to go back to {Thais}?",
+		farewell = "Hmpf.",
+		walkaway = "Hmpf.",
+	},
+})
 
 -- ASSUMED(15.40): his words
-
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	if not player or not npcHandler:checkInteraction(npc, creature) then
@@ -52,10 +32,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "What? Oh, hello. Need {help} with the {vat}, or do you want to go back to {Thais}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Hmpf.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Hmpf.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

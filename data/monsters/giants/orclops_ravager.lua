@@ -1,136 +1,54 @@
-local mType = Game.createMonsterType("Orclops Ravager")
-local monster = {}
+monster("Orclops Ravager", {
+	health = 1200, experience = 1100, speed = 130,
+	outfit = { look = 935, head = 94, body = 1, legs = 80, feet = 94 },
+	corpse = 25074,
+	pushes_creatures = false,
 
-monster.description = "an orclops ravager"
-monster.experience = 1100
-monster.outfit = {
-	lookType = 935,
-	lookHead = 94,
-	lookBody = 1,
-	lookLegs = 80,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1320, class = "giant", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Desecrated Glade",
+	},
 
-monster.raceId = 1320
-monster.Bestiary = {
-	class = "Giant",
-	race = BESTY_RACE_GIANT,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Desecrated Glade",
-}
+	retarget = false,
+	flees_below = 15,
+	avoids = { "fire", "energy" },
 
-monster.health = 1200
-monster.maxHealth = 1200
-monster.race = "blood"
-monster.corpse = 25074
-monster.speed = 130
-monster.manaCost = 0
+	says = { "Crushing! Smashing! Ripping! Yeah!!", "It's clobberin time!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ 3031, chance = 50.32, count = 120 }, -- gold coin
+		{ 3035, chance = 50.32 }, -- platinum coin
+		{ 236, chance = 50.32 }, -- strong health potion
+		{ 3078, chance = 50.32 }, -- mysterious fetish
+		{ 3316, chance = 20 }, -- orcish axe
+		{ 3724, chance = 50.32, count = 3 }, -- red mushroom
+		{ 23811, chance = 6 }, -- reinvigorating seeds
+		{ 24380, chance = 4.9 }, -- bone toothpick
+		{ 24381, chance = 1.8 }, -- beetle carapace
+		{ 24382, chance = 12.75 }, -- bug meat
+		{ 3027, chance = 2.51, count = 2 }, -- black pearl
+		{ 3030, chance = 1.94, count = 2 }, -- small ruby
+		{ 7452, chance = 1 }, -- spiked squelcher
+		{ 8015, chance = 8.87 }, -- onion
+		{ 9057, chance = 9.7 }, -- small topaz
+		{ 16123, chance = 15.29, count = 3 }, -- brown crystal splinter
+		{ 17828, chance = 0.91 }, -- pair of iron fists
+		{ 2966, chance = 0.91 }, -- war drum
+		{ 7439, chance = 0.91 }, -- berserk potion
+		{ 7419, chance = 0.3 }, -- dreaded cleaver
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = -10, earth = 100, fire = 20, ice = 20, holy = 50, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 240 } },
+		{ element = "physical", damage = { 180, 220 }, chance = 35, range = 7, missile = "large rock" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Crushing! Smashing! Ripping! Yeah!!", yell = false },
-	{ text = "It's clobberin time!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 50320, maxCount = 120 }, -- gold coin
-	{ id = 3035, chance = 50320 }, -- platinum coin
-	{ id = 236, chance = 50320 }, -- strong health potion
-	{ id = 3078, chance = 50320 }, -- mysterious fetish
-	{ id = 3316, chance = 20000 }, -- orcish axe
-	{ id = 3724, chance = 50320, maxCount = 3 }, -- red mushroom
-	{ id = 23811, chance = 6000 }, -- reinvigorating seeds
-	{ id = 24380, chance = 4900 }, -- bone toothpick
-	{ id = 24381, chance = 1800 }, -- beetle carapace
-	{ id = 24382, chance = 12750 }, -- bug meat
-	{ id = 3027, chance = 2510, maxCount = 2 }, -- black pearl
-	{ id = 3030, chance = 1940, maxCount = 2 }, -- small ruby
-	{ id = 7452, chance = 1000 }, -- spiked squelcher
-	{ id = 8015, chance = 8870 }, -- onion
-	{ id = 9057, chance = 9700 }, -- small topaz
-	{ id = 16123, chance = 15290, maxCount = 3 }, -- brown crystal splinter
-	{ id = 17828, chance = 910 }, -- pair of iron fists
-	{ id = 2966, chance = 910 }, -- war drum
-	{ id = 7439, chance = 910 }, -- berserk potion
-	{ id = 7419, chance = 300 }, -- dreaded cleaver
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -240 },
-	{ name = "combat", interval = 2000, chance = 35, type = COMBAT_PHYSICALDAMAGE, minDamage = -180, maxDamage = -220, range = 7, shootEffect = CONST_ANI_LARGEROCK, target = true },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 35,
-	mitigation = 1.24,
-	{ name = "speed", interval = 2000, chance = 10, speedChange = 336, effect = CONST_ME_MAGIC_RED, target = false, duration = 2000 },
-	{ name = "combat", interval = 2000, chance = 17, type = COMBAT_HEALING, minDamage = 80, maxDamage = 150, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 25, mitigation = 1.24,
+	defenses = {
+		{ hastens = { by = 0.336, lasts = 2 }, chance = 10, effect = "red magic" },
+		{ heals = { 80, 150 }, chance = 17, effect = "blue magic" },
+	},
+})

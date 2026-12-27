@@ -17,7 +17,7 @@ The file of the monster, in `data/monsters`, says by this name when it is cast
 and how much it hurts:
 
 ```lua
-{ name = "big death wave", interval = 2000, chance = 15, minDamage = -300, maxDamage = -500 },
+{ "big death wave", every = 2, chance = 15, damage = { 300, 500 } },
 ```
 
 Capital letters do not matter in the name, and no two spells share one. Two

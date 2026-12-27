@@ -1,132 +1,44 @@
-local mType = Game.createMonsterType("Demon Skeleton")
-local monster = {}
+monster("Demon Skeleton", {
+	health = 400, experience = 240, speed = 90,
+	outfit = { look = 37 },
+	race = "undead",
+	corpse = 5963,
+	mana = 620, summonable = true, convinceable = true, illusionable = true,
 
-monster.description = "a demon skeleton"
-monster.experience = 240
-monster.outfit = {
-	lookType = 37,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 37, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Triangle Tower, Hellgate, Draconia, Plains of Havoc, Pits of Inferno, Thais Ancient Temple, Fibula Dungeon, Mintwallin, Mount Sternum hidden cave, Drefia, Ghost Ship, Edron Hero Cave, Shadowthorn, Elvenbane, Ghostlands, Femor Hills, White Flower Temple, Isle of the Kings, Dark Cathedral, Ankrahmun Tombs, Ramoa, Helheim, Vengoth, Upper Spike, Lion's Rock.",
+	},
 
-monster.events = {
-	"UpperSpikeDeath",
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	avoids = { "energy" },
+	events = { "UpperSpikeDeath" },
 
-monster.raceId = 37
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Triangle Tower, Hellgate, Draconia, Plains of Havoc, Pits of Inferno, Thais Ancient Temple, \z
-		Fibula Dungeon, Mintwallin, Mount Sternum hidden cave, Drefia, Ghost Ship, Edron Hero Cave, Shadowthorn, \z
-		Elvenbane, Ghostlands, Femor Hills, White Flower Temple, Isle of the Kings, Dark Cathedral, Ankrahmun Tombs, \z
-		Ramoa, Helheim, Vengoth, Upper Spike, Lion's Rock.",
-}
+	loot = {
+		{ 2920, chance = 5.27 }, -- torch
+		{ "black pearl", chance = 2.9 },
+		{ "small ruby", chance = 1.4 },
+		{ "gold coin", chance = 97, count = 75 },
+		{ "mind stone", chance = 0.52 },
+		{ "mysterious fetish", chance = 0.69 },
+		{ "throwing star", chance = 10, count = 3 },
+		{ "battle hammer", chance = 4 },
+		{ "iron helmet", chance = 3.45 },
+		{ "battle shield", chance = 5 },
+		{ "guardian shield", chance = 0.1 },
+		{ "health potion", chance = 10.12, count = 2 },
+		{ "health potion", chance = 10, count = 2 },
+		{ "mana potion", chance = 5.3 },
+		{ "demonic skeletal hand", chance = 12.6 },
+	},
 
-monster.health = 400
-monster.maxHealth = 400
-monster.race = "undead"
-monster.corpse = 5963
-monster.speed = 90
-monster.manaCost = 620
+	resists = { earth = 100, fire = 100, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
+	immune = { "paralysis" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 185 } },
+		{ element = "death", damage = { 30, 50 }, chance = 10, range = 1, radius = 1, effect = "small clouds", aim = "target" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
-
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 2920, chance = 5270 }, -- torch
-	{ name = "black pearl", chance = 2900 },
-	{ name = "small ruby", chance = 1400 },
-	{ name = "gold coin", chance = 97000, maxCount = 75 },
-	{ name = "mind stone", chance = 520 },
-	{ name = "mysterious fetish", chance = 690 },
-	{ name = "throwing star", chance = 10000, maxCount = 3 },
-	{ name = "battle hammer", chance = 4000 },
-	{ name = "iron helmet", chance = 3450 },
-	{ name = "battle shield", chance = 5000 },
-	{ name = "guardian shield", chance = 100 },
-	{ name = "health potion", chance = 10120, maxCount = 2 },
-	{ name = "health potion", chance = 10000, maxCount = 2 },
-	{ name = "mana potion", chance = 5300 },
-	{ name = "demonic skeletal hand", chance = 12600 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -185 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -30, maxDamage = -50, range = 1, radius = 1, effect = CONST_ME_SMALLCLOUDS, target = true },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 25,
-	mitigation = 0.91,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 30, mitigation = 0.91,
+})

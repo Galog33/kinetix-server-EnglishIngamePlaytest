@@ -1,134 +1,57 @@
-local mType = Game.createMonsterType("Undead Gladiator")
-local monster = {}
+monster("Undead Gladiator", {
+	health = 1000, experience = 800, speed = 110,
+	outfit = { look = 306 },
+	race = "undead",
+	corpse = 8909,
 
-monster.description = "an undead gladiator"
-monster.experience = 800
-monster.outfit = {
-	lookType = 306,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 508, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Arena and Zoo Quarter, Krailos.",
+	},
 
-monster.raceId = 508
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Arena and Zoo Quarter, Krailos.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.health = 1000
-monster.maxHealth = 1000
-monster.race = "undead"
-monster.corpse = 8909
-monster.speed = 110
-monster.manaCost = 0
+	says = {
+		"Let's battle it out in a duel!",
+		"Bring it!",
+		"I'll fight here in eternity and beyond.",
+		"I will not give up!",
+		"Another foolish adventurer who tries to beat me.",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 44, count = 100 },
+		{ "gold coin", chance = 50.5, count = 48 },
+		{ 3049, chance = 0.03 }, -- stealth ring
+		{ "protection amulet", chance = 2.2 },
+		{ "two handed sword", chance = 1.9 },
+		{ "throwing star", chance = 15.7, count = 18 },
+		{ 3307, chance = 11.28 }, -- scimitar
+		{ "knight axe", chance = 0.28 },
+		{ "plate armor", chance = 1.7 },
+		{ "brass armor", chance = 4.7 },
+		{ "brass legs", chance = 5.5 },
+		{ "dark helmet", chance = 1.46 },
+		{ "crusader helmet", chance = 0.1 },
+		{ "plate legs", chance = 2.444 },
+		{ "hunting spear", chance = 4.2 },
+		{ "flask of warrior's sweat", chance = 0.21 },
+		{ "health potion", chance = 0.35 },
+		{ "belted cape", chance = 5 },
+		{ "broken gladiator shield", chance = 5.2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 20, earth = -10, fire = 80, holy = 10, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 } },
+		{ element = "physical", damage = { 0, 135 }, chance = 20, range = 7, missile = "whirling sword" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Let's battle it out in a duel!", yell = false },
-	{ text = "Bring it!", yell = false },
-	{ text = "I'll fight here in eternity and beyond.", yell = false },
-	{ text = "I will not give up!", yell = false },
-	{ text = "Another foolish adventurer who tries to beat me.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 44000, maxCount = 100 },
-	{ name = "gold coin", chance = 50500, maxCount = 48 },
-	{ id = 3049, chance = 30 }, -- stealth ring
-	{ name = "protection amulet", chance = 2200 },
-	{ name = "two handed sword", chance = 1900 },
-	{ name = "throwing star", chance = 15700, maxCount = 18 },
-	{ id = 3307, chance = 11280 }, -- scimitar
-	{ name = "knight axe", chance = 280 },
-	{ name = "plate armor", chance = 1700 },
-	{ name = "brass armor", chance = 4700 },
-	{ name = "brass legs", chance = 5500 },
-	{ name = "dark helmet", chance = 1460 },
-	{ name = "crusader helmet", chance = 100 },
-	{ name = "plate legs", chance = 2444 },
-	{ name = "hunting spear", chance = 4200 },
-	{ name = "flask of warrior's sweat", chance = 210 },
-	{ name = "health potion", chance = 350 },
-	{ name = "belted cape", chance = 5000 },
-	{ name = "broken gladiator shield", chance = 5200 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -135, range = 7, shootEffect = CONST_ANI_WHIRLWINDSWORD, target = false },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 35,
-	mitigation = 1.54,
-	{ name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 80 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 45, mitigation = 1.54,
+	defenses = {
+		{ invisible = 10, chance = 15, effect = "blue magic" },
+	},
+})

@@ -1,123 +1,40 @@
-local mType = Game.createMonsterType("Sabretooth")
-local monster = {}
+local beast = {
+	health = 17300, experience = 11931, speed = 225,
+	outfit = { look = 1549, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	corpse = 39287,
 
-monster.description = "a sabretooth"
-monster.experience = 11931
-monster.outfit = {
-	lookType = 1549,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
+	bestiary = {
+		number = 2267, class = "mammal", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Sparkling Pools",
+	},
+
+	prefers = { nearest = 100 },
+
+	loot = {
+		{ "Sabretooth Fur", chance = 23.64 },
+		{ "Crystal Coin", chance = 23.35, count = 2 },
+		{ "Elven Amulet", chance = 5.01 },
+		{ "Wand of Inferno", chance = 4.72 },
+		{ "Dragon Necklace", chance = 3.85 },
+		{ "Magma Coat", chance = 3.82 },
+		{ "Sacred Tree Amulet", chance = 2.73 },
+		{ "Fire Sword", chance = 2.65 },
+		{ "Wand of Dragonbreath", chance = 2.33 },
+		{ "Metal Spats", chance = 2.26 },
+	},
+
+	resists = { physical = -10, energy = 10, earth = -10, fire = -10, ice = -10 },
+	immune = { "paralysis", "invisibility" },
+
+	attacks = {
+		{ "melee", damage = { 0, 1100 } },
+		{ "sabretooth wave", damage = { 600, 1000 }, every = 5, chance = 35 },
+		{ element = "physical", damage = { 800, 1500 }, every = 3.5, chance = 30, range = 1, effect = "big scratch" },
+		{ element = "fire", damage = { 900, 1350 }, every = 2.7, chance = 35, range = 1 },
+	},
+
+	armor = 63, defense = 110, mitigation = 1.62,
 }
 
-monster.raceId = 2267
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Sparkling Pools",
-}
-
-monster.health = 17300
-monster.maxHealth = 17300
-monster.race = "blood"
-monster.corpse = 39287
-monster.speed = 225
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "Sabretooth Fur", chance = 23640 },
-	{ name = "Crystal Coin", chance = 23350, minCount = 1, maxCount = 2 },
-	{ name = "Elven Amulet", chance = 5010 },
-	{ name = "Wand of Inferno", chance = 4720 },
-	{ name = "Dragon Necklace", chance = 3850 },
-	{ name = "Magma Coat", chance = 3820 },
-	{ name = "Sacred Tree Amulet", chance = 2730 },
-	{ name = "Fire Sword", chance = 2650 },
-	{ name = "Wand of Dragonbreath", chance = 2330 },
-	{ name = "Metal Spats", chance = 2260 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100 },
-	{ name = "sabretooth wave", interval = 5000, chance = 35, minDamage = -600, maxDamage = -1000 },
-	{ name = "combat", interval = 3500, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = -800, maxDamage = -1500, range = 1, effect = CONST_ME_BIG_SCRATCH, target = true },
-	{ name = "combat", interval = 2700, chance = 35, type = COMBAT_FIREDAMAGE, minDamage = -900, maxDamage = -1350, range = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 63,
-	mitigation = 1.62,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
-
-RegisterPrimalPackBeast(monster)
+monster("Sabretooth", beast)
+RegisterPrimalPackBeast("Sabretooth", beast)

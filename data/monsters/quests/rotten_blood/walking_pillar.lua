@@ -1,131 +1,48 @@
-local mType = Game.createMonsterType("Walking Pillar")
-local monster = {}
-
-monster.description = "a walking pillar"
-monster.experience = 22600
-monster.outfit = {
-	lookType = 1656,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 2394
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Darklight Core",
-}
-
-monster.health = 38000
-monster.maxHealth = 38000
-monster.race = "undead"
-monster.corpse = 43824
-monster.speed = 190
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Walking Pillar", {
+	health = 38000, experience = 22600, speed = 190,
+	outfit = { look = 1656 },
+	race = "undead",
+	corpse = 43824,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 50,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 2394, class = "construct", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Darklight Core",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "TREEMBLE", yell = false },
-}
+	flees_below = 50,
+	avoids = { "fire" },
 
-monster.loot = {
-	{ name = "crystal coin", chance = 10967, maxCount = 1 },
-	{ name = "yellow darklight matter", chance = 4819, maxCount = 1 },
-	{ name = "magma clump", chance = 10296, maxCount = 1 },
-	{ name = "darklight core", chance = 9248, maxCount = 1 },
-	{ id = 12600, chance = 7640, maxCount = 4 }, -- coal
-	{ name = "darklight basalt chunk", chance = 11570, maxCount = 1 },
-	{ name = "onyx chip", chance = 11548, maxCount = 2 },
-	{ name = "strange helmet", chance = 9901, maxCount = 1 },
-	{ name = "fire sword", chance = 7512, maxCount = 1 },
-	{ name = "ultimate mana potion", chance = 8718, maxCount = 3 },
-	{ name = "blue gem", chance = 5281, maxCount = 1 },
-	{ name = "magma legs", chance = 13047, maxCount = 1 },
-	{ name = "white gem", chance = 8942, maxCount = 1 },
-}
+	says = { "TREEMBLE" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1500 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -1400, maxDamage = -1650, length = 8, spread = 3, effect = CONST_ME_BLUE_ENERGY_SPARK, target = false },
-	{ name = "combat", intervall = 2000, chance = 20, type = COMBAT_HOLYDAMAGE, minDamage = -1500, maxDamage = -1800, radius = 5, effect = CONST_ME_PURPLESMOKE, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HOLYDAMAGE, minDamage = -1200, maxDamage = -1200, radius = 5, effect = CONST_ME_GHOSTLY_BITE, target = true },
-	{ name = "extended energy chain", interval = 2000, chance = 5, minDamage = -800, maxDamage = 1200, target = true },
-	{ name = "largepinkring", interval = 3500, chance = 10, minDamage = -1100, maxDamage = -1600, target = false },
-	{ name = "darkfield", interval = 2000, chance = 10, range = 7, target = true },
-}
+	loot = {
+		{ "crystal coin", chance = 10.967 },
+		{ "yellow darklight matter", chance = 4.819 },
+		{ "magma clump", chance = 10.296 },
+		{ "darklight core", chance = 9.248 },
+		{ 12600, chance = 7.64, count = 4 }, -- coal
+		{ "darklight basalt chunk", chance = 11.57 },
+		{ "onyx chip", chance = 11.548, count = 2 },
+		{ "strange helmet", chance = 9.901 },
+		{ "fire sword", chance = 7.512 },
+		{ "ultimate mana potion", chance = 8.718, count = 3 },
+		{ "blue gem", chance = 5.281 },
+		{ "magma legs", chance = 13.047 },
+		{ "white gem", chance = 8.942 },
+	},
 
-monster.defenses = {
-	defense = 120,
-	armor = 120,
-	mitigation = 2.75,
-}
+	resists = { physical = -10, energy = 60, earth = -15, fire = -15, ice = 45, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 60 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -15 },
-	{ type = COMBAT_FIREDAMAGE, percent = -15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 45 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 1500 } },
+		{ element = "energy", damage = { 1400, 1650 }, chance = 10, length = 8, spread = 3, effect = "blue spark" },
+		{ element = "holy", damage = { 1500, 1800 }, chance = 20, radius = 5, effect = "purple smoke", aim = "target" },
+		{ element = "holy", damage = 1200, chance = 10, radius = 5, effect = "ghostly bite", aim = "target" },
+		{ "extended energy chain", damage = { 800, 1200 }, chance = 5 },
+		{ "largepinkring", damage = { 1100, 1600 }, every = 3.5, chance = 10 },
+		{ "darkfield", chance = 10, range = 7 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 120, defense = 120, mitigation = 2.75,
+})

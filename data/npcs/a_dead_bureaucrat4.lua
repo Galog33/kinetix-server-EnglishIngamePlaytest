@@ -1,40 +1,22 @@
-local internalNpcName = "A Dead Bureaucrat"
-local npcType = Game.createNpcType("A Dead Bureaucrat (4)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 33,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Now where did I put that form?" },
-	{ text = "Hail Pumin. Yes, hail." },
-}
-
-local npcHandler = npcType:converse()
-
 local config = {
 	[VOCATION.BASE_ID.SORCERER] = "S O R C E R E R",
 	[VOCATION.BASE_ID.DRUID] = "D R U I D",
 	[VOCATION.BASE_ID.PALADIN] = "P A L A D I N",
 	[VOCATION.BASE_ID.KNIGHT] = "K N I G H T",
 }
+
+local npcHandler = npc("A Dead Bureaucrat (4)", {
+	name = "A Dead Bureaucrat",
+	outfit = { look = 33 },
+	says = {
+		"Now where did I put that form?",
+		"Hail Pumin. Yes, hail.",
+	},
+	messages = {
+		walkaway = "Good bye and don't forget me!",
+		farewell = "Good bye and don't forget me!",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -82,11 +64,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and don't forget me!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and don't forget me!")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

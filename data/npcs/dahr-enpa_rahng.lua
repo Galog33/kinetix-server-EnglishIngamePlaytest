@@ -1,43 +1,11 @@
-local internalNpcName = "Dahr-Enpa Rahng"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1820,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 0,
-	{
-		text = "",
+local npcHandler = npc("Dahr-Enpa Rahng", {
+	outfit = { look = 1820 },
+	messages = {
+		farewell = "Harmony, enlightenment, power.",
 	},
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "blue valley", "Blue Valley" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The valley is rich in vegetation. Bursting of fragrance and colour in the spring and summer, it truly is a sight to behold. You need an eye and a nose for things like this, of course.",
+	answers = {
+		{ "blue valley", "blue valley", text = "The valley is rich in vegetation. Bursting of fragrance and colour in the spring and summer, it truly is a sight to behold. You need an eye and a nose for things like this, of course." },
+	},
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -83,8 +51,3 @@ end
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Harmony, enlightenment, power.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

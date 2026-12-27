@@ -1,124 +1,46 @@
-local mType = Game.createMonsterType("The Plasmother")
-local monster = {}
+monster("The Plasmother", {
+	description = "The Plasmother",
+	health = 7500, experience = 12000, speed = 155,
+	outfit = { look = 238 },
+	race = "venom",
+	corpse = 6532,
+	light = { level = 3, color = 30 },
+	reward_boss = true,
 
-monster.description = "The Plasmother"
-monster.experience = 12000
-monster.outfit = {
-	lookType = 238,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 300, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 300,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5.5, chance = 10 },
+	flees_below = 250,
 
-monster.health = 7500
-monster.maxHealth = 7500
-monster.race = "venom"
-monster.corpse = 6532
-monster.speed = 155
-monster.manaCost = 0
+	says = { "Blubb", "Blubb Blubb", "Blubberdiblubb" },
 
-monster.changeTarget = {
-	interval = 5500,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 250,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 3,
-	color = 30,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Defiler", chance = 20, interval = 4000, count = 2 },
+	loot = {
+		{ 3031, chance = 20, count = 177 }, -- gold coin
+		{ 3035, chance = 25, count = 13 }, -- platinum coin
+		{ 6499, chance = 45 }, -- demonic essence
+		{ 3027, chance = 5, count = 3 }, -- black pearl
+		{ 3029, chance = 5, count = 3 }, -- small sapphire
+		{ 5944, chance = 35 }, -- soul orb
+		{ 6535 }, -- plasmother's remains
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Blubb", yell = false },
-	{ text = "Blubb Blubb", yell = false },
-	{ text = "Blubberdiblubb", yell = false },
-}
+	resists = { physical = 10, energy = 10, earth = 100, holy = -15, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 3031, chance = 20000, maxCount = 177 }, -- gold coin
-	{ id = 3035, chance = 25000, maxCount = 13 }, -- platinum coin
-	{ id = 6499, chance = 45000 }, -- demonic essence
-	{ id = 3027, chance = 5000, maxCount = 3 }, -- black pearl
-	{ id = 3029, chance = 5000, maxCount = 3 }, -- small sapphire
-	{ id = 5944, chance = 35000 }, -- soul orb
-	{ id = 6535, chance = 100000 }, -- plasmother's remains
-}
+	attacks = {
+		{ "melee", skill = 30, attack = 50 },
+		{ slows = { by = 0.8, lasts = 10 }, every = 1, chance = 8, radius = 6, effect = "poison area" },
+		{ element = "earth", damage = { 200, 350 }, chance = 15, radius = 4, effect = "poison area" },
+		{ element = "earth", damage = { 200, 530 }, every = 3, chance = 15, radius = 4, effect = "poison hit", missile = "poison", aim = "target" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 30, attack = 50 },
-	{ name = "speed", interval = 1000, chance = 8, speedChange = -800, radius = 6, effect = CONST_ME_POISONAREA, target = false, duration = 10000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -350, radius = 4, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 3000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -530, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = true },
-}
+	armor = 30, defense = 30,
+	defenses = {
+		{ heals = { 505, 605 }, every = 1, chance = 75, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 75, type = COMBAT_HEALING, minDamage = 505, maxDamage = 605, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Defiler", every = 4, chance = 20 },
+	},
+})

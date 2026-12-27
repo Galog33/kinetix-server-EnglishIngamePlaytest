@@ -1,61 +1,36 @@
-local internalNpcName = "Phillip"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 116,
-	lookBody = 54,
-	lookLegs = 68,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I am fine, thank you very much." })
-keywordHandler:addKeyword({ "sell" }, StdModule.say, { npcHandler = npcHandler, text = "My business is knowlegde and it is for free." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am honored to be teacher in this school." })
-keywordHandler:addKeyword({ "teacher" }, StdModule.say, { npcHandler = npcHandler, text = "I run this school, there are other travelling teachers who we call Loremasters." })
-keywordHandler:addKeyword({ "loremaster" }, StdModule.say, { npcHandler = npcHandler, text = "If you are lucky you'll meet one in your journeys." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Phillip." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is |TIME|." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I will provide you with all knowledge I have." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Monsters come in different shape and power. It's said there is a zoo in the dwarfs' town." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Dungeons are places of danger and puzzles. In some of them a bright mind will serve you more then a blade." })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "An interesting place you should consider to visit." })
-keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have to thank me, it's only my duty." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "To learn about gods, visit the temples and talk to the priests." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The southern king is called Tibianus. He and our queen Eloise are in a constant struggle." })
-keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, text = "The southern king is called Tibianus. He and our queen Eloise are in a constant struggle." })
-keywordHandler:addKeyword({ "rumour" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like rumours." })
-keywordHandler:addKeyword({ "gossip" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like rumours." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like rumours." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "To learn about weapons read appropriate books or talk to the smiths." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "To learn about magic talk to the guild leaders." })
-keywordHandler:addKeyword({ "rebellion" }, StdModule.say, { npcHandler = npcHandler, text = "Rebellion? What for? We are contend with our situation." })
-keywordHandler:addKeyword({ "in tod we trust" }, StdModule.say, { npcHandler = npcHandler, text = "Tod will come and save us all. He will bring freedom and beer to the men of Carlin." })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "This servant of evil is protected by the dark gods and can't be harmed." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is a follower of evil. His powers were boosted by a sinister force and he is beyond human restrictions now." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "This weapon is said to be very powerful and unique. It was hidden in ancient times and now is thought to be lost." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Go and be careful. Remember what you have learned!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Did the bell ring?")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Phillip", {
+	job = "trader",
+	outfit = { look = 128, head = 116, body = 54, legs = 68, feet = 76 },
+	messages = {
+		greet = "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?",
+		farewell = "Go and be careful. Remember what you have learned!",
+		walkaway = "Did the bell ring?",
+	},
+	answers = {
+		{ "how", "are", "you", text = "I am fine, thank you very much." },
+		{ "sell", text = "My business is knowlegde and it is for free." },
+		{ "job", text = "I am honored to be teacher in this school." },
+		{ "teacher", text = "I run this school, there are other travelling teachers who we call Loremasters." },
+		{ "loremaster", text = "If you are lucky you'll meet one in your journeys." },
+		{ "name", text = "My name is Phillip." },
+		{ "time", text = "It is |TIME|." },
+		{ "help", text = "I will provide you with all knowledge I have." },
+		{ "monster", text = "Monsters come in different shape and power. It's said there is a zoo in the dwarfs' town." },
+		{ "dungeon", text = "Dungeons are places of danger and puzzles. In some of them a bright mind will serve you more then a blade." },
+		{ "sewer", text = "An interesting place you should consider to visit." },
+		{ "thank you", text = "You don't have to thank me, it's only my duty." },
+		{ "god", text = "To learn about gods, visit the temples and talk to the priests." },
+		{ "king", text = "The southern king is called Tibianus. He and our queen Eloise are in a constant struggle." },
+		{ "queen", text = "The southern king is called Tibianus. He and our queen Eloise are in a constant struggle." },
+		{ "rumour", text = "I don't like rumours." },
+		{ "gossip", text = "I don't like rumours." },
+		{ "news", text = "I don't like rumours." },
+		{ "weapon", text = "To learn about weapons read appropriate books or talk to the smiths." },
+		{ "magic", text = "To learn about magic talk to the guild leaders." },
+		{ "rebellion", text = "Rebellion? What for? We are contend with our situation." },
+		{ "in tod we trust", text = "Tod will come and save us all. He will bring freedom and beer to the men of Carlin." },
+		{ "lugri", text = "This servant of evil is protected by the dark gods and can't be harmed." },
+		{ "ferumbras", text = "He is a follower of evil. His powers were boosted by a sinister force and he is beyond human restrictions now." },
+		{ "excalibug", text = "This weapon is said to be very powerful and unique. It was hidden in ancient times and now is thought to be lost." },
+	},
+})

@@ -1,130 +1,52 @@
-local mType = Game.createMonsterType("Crazed Beggar")
-local monster = {}
+monster("Crazed Beggar", {
+	health = 100, experience = 35, speed = 77,
+	outfit = { look = 153, head = 40, body = 19, legs = 21, feet = 97, addons = 3 },
+	corpse = 18070,
+	mana = 300, summonable = true, convinceable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a crazed beggar"
-monster.experience = 35
-monster.outfit = {
-	lookType = 153,
-	lookHead = 40,
-	lookBody = 19,
-	lookLegs = 21,
-	lookFeet = 97,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 525, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Factory, Foreigner, and Trade Quarters in Yalahar.",
+	},
 
-monster.raceId = 525
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Factory, Foreigner, and Trade Quarters in Yalahar.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 10, steady = 80,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 100
-monster.maxHealth = 100
-monster.race = "blood"
-monster.corpse = 18070
-monster.speed = 77
-monster.manaCost = 300
+	says = {
+		"Hehehe!",
+		"Raahhh!",
+		"You are one of THEM! Die!",
+		"Wanna buy roses??",
+		"Make it stop!",
+		"They're coming! They're coming!",
+		"Gimme money!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "small blue pillow", chance = 0.42 },
+		{ 2950, chance = 0.36 }, -- lute
+		{ "gold coin", chance = 99, count = 9 },
+		{ 3097, chance = 0.12 }, -- dwarven ring
+		{ 3122, chance = 55 }, -- dirty cape
+		{ "wooden hammer", chance = 6.5 },
+		{ "wooden spoon", chance = 9.75 },
+		{ 3473, chance = 5.65 }, -- rolling pin
+		{ "meat", chance = 9.5 },
+		{ "roll", chance = 22.5 },
+		{ "red rose", chance = 4.7 },
+		{ "sling herb", chance = 0.42 },
+		{ "rum flask", chance = 0.42 },
+		{ 6091, chance = 0.3 }, -- very noble-looking watch
+		{ 8894, chance = 0.08 }, -- heavily rusted armor
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 5, energy = 20, earth = -10, holy = 10, death = -10 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 25 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Hehehe!", yell = false },
-	{ text = "Raahhh!", yell = false },
-	{ text = "You are one of THEM! Die!", yell = false },
-	{ text = "Wanna buy roses??", yell = false },
-	{ text = "Make it stop!", yell = false },
-	{ text = "They're coming! They're coming!", yell = false },
-	{ text = "Gimme money!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small blue pillow", chance = 420 },
-	{ id = 2950, chance = 360 }, -- lute
-	{ name = "gold coin", chance = 99000, maxCount = 9 },
-	{ id = 3097, chance = 120 }, -- dwarven ring
-	{ id = 3122, chance = 55000 }, -- dirty cape
-	{ name = "wooden hammer", chance = 6500 },
-	{ name = "wooden spoon", chance = 9750 },
-	{ id = 3473, chance = 5650 }, -- rolling pin
-	{ name = "meat", chance = 9500 },
-	{ name = "roll", chance = 22500 },
-	{ name = "red rose", chance = 4700 },
-	{ name = "sling herb", chance = 420 },
-	{ name = "rum flask", chance = 420 },
-	{ id = 6091, chance = 300 }, -- very noble-looking watch
-	{ id = 8894, chance = 80 }, -- heavily rusted armor
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -25 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 4,
-	mitigation = 0.20,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 4, defense = 15, mitigation = 0.2,
+})

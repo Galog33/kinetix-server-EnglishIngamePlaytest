@@ -1,145 +1,60 @@
-local mType = Game.createMonsterType("Choking Fear")
-local monster = {}
+monster("Choking Fear", {
+	health = 5800, experience = 4700, speed = 190,
+	outfit = { look = 586 },
+	race = "undead",
+	corpse = 20159,
 
-monster.description = "a choking fear"
-monster.experience = 4700
-monster.outfit = {
-	lookType = 586,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1015, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "All over the surface of Upper Roshamuul and Nightmare Isles.",
+	},
 
-monster.raceId = 1015
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "All over the surface of Upper Roshamuul and Nightmare Isles.",
-}
+	retarget = { every = 4, chance = 5 },
+	avoids = { "energy" },
 
-monster.health = 5800
-monster.maxHealth = 5800
-monster.race = "undead"
-monster.corpse = 20159
-monster.speed = 190
-monster.manaCost = 0
+	says = { "Ah, sweet air... don't you miss it?", "Murr tat muuza!", "kchh", "hsssss" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ "gold coin", chance = 92.5, count = 100 },
+		{ "platinum coin", chance = 92.5, count = 8 },
+		{ 3051, chance = 2.775 }, -- energy ring
+		{ 3052, chance = 3.885 }, -- life ring
+		{ 3098, chance = 2.775 }, -- ring of healing
+		{ "guardian shield", chance = 1.424 },
+		{ "beastslayer axe", chance = 3.043 },
+		{ "brown piece of cloth", chance = 5.55 },
+		{ "yellow piece of cloth", chance = 3.238 },
+		{ "great mana potion", chance = 18.5, count = 3 },
+		{ "terra boots", chance = 0.666 },
+		{ "great spirit potion", chance = 18.5, count = 3 },
+		{ "ultimate health potion", chance = 17.575, count = 3 },
+		{ "spellbook of mind control", chance = 0.666 },
+		{ "underworld rod", chance = 0.666 },
+		{ "springsprout rod", chance = 0.472 },
+		{ "green crystal shard", chance = 1.424 },
+		{ "brown crystal splinter", chance = 48.562, count = 2 },
+		{ "blue crystal splinter", chance = 9.25, count = 3 },
+		{ "cluster of solace", chance = 4.274 },
+		{ "dead weight", chance = 13.116 },
+		{ "hemp rope", chance = 13.116 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 10, energy = 2, earth = 100, fire = 100, ice = 10, death = 55 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 499 }, over_time = { condition = "poison", total = 600, every = 4 } },
+		-- poison
+		{ over_time = { condition = "poison", total = { 700, 900 }, every = 2 }, chance = 10, length = 5, effect = "poison hit" },
+		{ element = "physical", damage = { 0, 300 }, chance = 10, radius = 1, effect = "sleep", missile = "explosion", aim = "target" },
+		{ slows = { by = 0.8, lasts = 15 }, chance = 20, radius = 1, effect = "sleep", missile = "explosion", aim = "target" },
+		{ element = "mana drain", damage = { 130, 300 }, chance = 10, radius = 4, effect = "red sound" },
+		{ "choking fear drown", chance = 20 },
+		{ element = "death", damage = { 250, 500 }, chance = 20, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Ah, sweet air... don't you miss it?", yell = false },
-	{ text = "Murr tat muuza!", yell = false },
-	{ text = "kchh", yell = false },
-	{ text = "hsssss", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 92500, maxCount = 100 },
-	{ name = "platinum coin", chance = 92500, maxCount = 8 },
-	{ id = 3051, chance = 2775 }, -- energy ring
-	{ id = 3052, chance = 3885 }, -- life ring
-	{ id = 3098, chance = 2775 }, -- ring of healing
-	{ name = "guardian shield", chance = 1424 },
-	{ name = "beastslayer axe", chance = 3043 },
-	{ name = "brown piece of cloth", chance = 5550 },
-	{ name = "yellow piece of cloth", chance = 3238 },
-	{ name = "great mana potion", chance = 18500, maxCount = 3 },
-	{ name = "terra boots", chance = 666 },
-	{ name = "great spirit potion", chance = 18500, maxCount = 3 },
-	{ name = "ultimate health potion", chance = 17575, maxCount = 3 },
-	{ name = "spellbook of mind control", chance = 666 },
-	{ name = "underworld rod", chance = 666 },
-	{ name = "springsprout rod", chance = 472 },
-	{ name = "green crystal shard", chance = 1424 },
-	{ name = "brown crystal splinter", chance = 48562, maxCount = 2 },
-	{ name = "blue crystal splinter", chance = 9250, maxCount = 3 },
-	{ name = "cluster of solace", chance = 4274 },
-	{ name = "dead weight", chance = 13116 },
-	{ name = "hemp rope", chance = 13116 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -499, condition = { type = CONDITION_POISON, totalDamage = 600, interval = 4000 } },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -700, maxDamage = -900, length = 5, spread = 0, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -300, radius = 1, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_SLEEP, target = true },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -800, radius = 1, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_SLEEP, target = true, duration = 15000 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -130, maxDamage = -300, radius = 4, effect = CONST_ME_SOUND_RED, target = false },
-	{ name = "choking fear drown", interval = 2000, chance = 20, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -250, maxDamage = -500, radius = 4, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 65,
-	mitigation = 1.94,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 80, maxDamage = 150, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 2 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 55 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 65, defense = 35, mitigation = 1.94,
+	defenses = {
+		{ heals = { 80, 150 }, chance = 10, effect = "blue magic" },
+	},
+})

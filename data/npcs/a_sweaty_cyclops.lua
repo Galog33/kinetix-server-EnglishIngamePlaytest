@@ -1,33 +1,42 @@
-local internalNpcName = "A Sweaty Cyclops"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 22,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hum hum, huhum" },
-	{ text = "Silly lil' human" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("A Sweaty Cyclops", {
+	job = "trader",
+	outfit = { look = 22 },
+	says = {
+		"Hum hum, huhum",
+		"Silly lil' human",
+	},
+	messages = {
+		greet = "Hum Humm! Welcume lil' |PLAYERNAME|.",
+		farewell = "Good bye lil' one.",
+	},
+	answers = {
+		{ "job", text = "I am smith." },
+		{ "smith", text = "Working steel is my profession." },
+		{ "steel", text = "Manny kinds of. Like {Mesh Kaha Rogh'}, {Za'Kalortith}, {Uth'Byth}, {Uth'Morc}, {Uth'Amon}, {Uth'Maer}, {Uth'Doon}, and {Zatragil}." },
+		{ "zatragil", text = "Most ancients use dream silver for different stuff. Now ancients most gone. Most not know about." },
+		{ "uth'doon", text = "It's high steel called. Only lil' lil' ones know how make." },
+		{ "za'kalortith", text = "It's evil. Demon iron is. No good cyclops goes where you can find and need evil flame to melt." },
+		{ "mesh kaha rogh", text = "Steel that is singing when forged. No one knows where find today." },
+		{ "uth'byth", text = "Not good to make stuff off. Bad steel it is. But eating magic, so useful is." },
+		{ "uth'maer", text = "Brightsteel is. Much art made with it. Sorcerers too lazy and afraid to enchant much." },
+		{ "uth'amon", text = "Heartiron from heart of big old mountain, found very deep. Lil' lil ones fiercely defend. Not wanting to have it used for stuff but holy stuff." },
+		{ "ab'dendriel", text = "Me parents live here before town was. Me not care about lil' ones." },
+		{ "lil' lil'", text = "Lil' lil' ones are so fun. We often chat." },
+		{ "tibia", text = "One day I'll go and look." },
+		{ "teshial", text = "Is one of elven family or such thing. Me not understand lil' ones and their business." },
+		{ "cenath", text = "Is one of elven family or such thing. Me not understand lil' ones and their business." },
+		{ "name", text = "I called Bencthyclthrtrprr by me people. Lil' ones me call Big Ben." },
+		{ "god", text = "You shut up. Me not want to hear." },
+		{ "fire sword", text = "Do lil' one want to trade a fire sword?" },
+		{ "dragon shield", text = "Do lil' one want to trade a dragon shield?" },
+		{ "sword of valor", text = "Do lil' one want to trade a sword of valor?" },
+		{ "warlord sword", text = "Do lil' one want to trade a warlord sword?" },
+		{ "minotaurs", text = "They were friend with me parents. Long before elves here, they often made visit. No longer come here." },
+		{ "elves", text = "Me not fight them, they not fight me." },
+		{ "excalibug", text = "Me wish I could make weapon like it." },
+		{ "cyclops", text = "Me people not live here much. Most are far away." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -316,36 +325,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am smith." })
-keywordHandler:addKeyword({ "smith" }, StdModule.say, { npcHandler = npcHandler, text = "Working steel is my profession." })
-keywordHandler:addKeyword({ "steel" }, StdModule.say, { npcHandler = npcHandler, text = "Manny kinds of. Like {Mesh Kaha Rogh'}, {Za'Kalortith}, {Uth'Byth}, {Uth'Morc}, {Uth'Amon}, {Uth'Maer}, {Uth'Doon}, and {Zatragil}." })
-keywordHandler:addKeyword({ "zatragil" }, StdModule.say, { npcHandler = npcHandler, text = "Most ancients use dream silver for different stuff. Now ancients most gone. Most not know about." })
-keywordHandler:addKeyword({ "uth'doon" }, StdModule.say, { npcHandler = npcHandler, text = "It's high steel called. Only lil' lil' ones know how make." })
-keywordHandler:addKeyword({ "za'kalortith" }, StdModule.say, { npcHandler = npcHandler, text = "It's evil. Demon iron is. No good cyclops goes where you can find and need evil flame to melt." })
-keywordHandler:addKeyword({ "mesh kaha rogh" }, StdModule.say, { npcHandler = npcHandler, text = "Steel that is singing when forged. No one knows where find today." })
-keywordHandler:addKeyword({ "uth'byth" }, StdModule.say, { npcHandler = npcHandler, text = "Not good to make stuff off. Bad steel it is. But eating magic, so useful is." })
-keywordHandler:addKeyword({ "uth'maer" }, StdModule.say, { npcHandler = npcHandler, text = "Brightsteel is. Much art made with it. Sorcerers too lazy and afraid to enchant much." })
-keywordHandler:addKeyword({ "uth'amon" }, StdModule.say, { npcHandler = npcHandler, text = "Heartiron from heart of big old mountain, found very deep. Lil' lil ones fiercely defend. Not wanting to have it used for stuff but holy stuff." })
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "Me parents live here before town was. Me not care about lil' ones." })
-keywordHandler:addKeyword({ "lil' lil'" }, StdModule.say, { npcHandler = npcHandler, text = "Lil' lil' ones are so fun. We often chat." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "One day I'll go and look." })
-keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "Is one of elven family or such thing. Me not understand lil' ones and their business." })
-keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "Is one of elven family or such thing. Me not understand lil' ones and their business." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I called Bencthyclthrtrprr by me people. Lil' ones me call Big Ben." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "You shut up. Me not want to hear." })
-keywordHandler:addKeyword({ "fire sword" }, StdModule.say, { npcHandler = npcHandler, text = "Do lil' one want to trade a fire sword?" })
-keywordHandler:addKeyword({ "dragon shield" }, StdModule.say, { npcHandler = npcHandler, text = "Do lil' one want to trade a dragon shield?" })
-keywordHandler:addKeyword({ "sword of valor" }, StdModule.say, { npcHandler = npcHandler, text = "Do lil' one want to trade a sword of valor?" })
-keywordHandler:addKeyword({ "warlord sword" }, StdModule.say, { npcHandler = npcHandler, text = "Do lil' one want to trade a warlord sword?" })
-keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "They were friend with me parents. Long before elves here, they often made visit. No longer come here." })
-keywordHandler:addKeyword({ "elves" }, StdModule.say, { npcHandler = npcHandler, text = "Me not fight them, they not fight me." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Me wish I could make weapon like it." })
-keywordHandler:addKeyword({ "cyclops" }, StdModule.say, { npcHandler = npcHandler, text = "Me people not live here much. Most are far away." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setMessage(MESSAGE_GREET, "Hum Humm! Welcume lil' |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye lil' one.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

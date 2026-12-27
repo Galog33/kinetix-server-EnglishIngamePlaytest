@@ -1,128 +1,43 @@
-local mType = Game.createMonsterType("Misguided Thief")
-local monster = {}
+monster("Misguided Thief", {
+	health = 1800, experience = 1200, speed = 130,
+	outfit = { look = 684, head = 58, body = 40, legs = 60, feet = 116 },
+	corpse = 26125,
+	mana = 390, pushes_creatures = false,
 
-monster.description = "a misguided thief"
-monster.experience = 1200
-monster.outfit = {
-	lookType = 684,
-	lookHead = 58,
-	lookBody = 40,
-	lookLegs = 60,
-	lookFeet = 116,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1413, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Misguided Camp accessible via Outlaw Camp's portal.",
+	},
 
-monster.raceId = 1413
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Misguided Camp accessible via Outlaw Camp's portal.",
-}
+	retarget = { every = 4, chance = 20 },
+	steady = 95,
+	avoids = { "fire", "energy" },
+	events = { "GlowingRubbishAmuletDeath" },
 
-monster.health = 1800
-monster.maxHealth = 1800
-monster.race = "blood"
-monster.corpse = 26125
-monster.speed = 130
-monster.manaCost = 390
+	says = { "I spotted you!", "Let me show you your destiny!", "There is no escape now, friend." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	loot = {
+		{ 3031, count = 80 }, -- gold coin
+		{ 237, chance = 9.66 }, -- strong mana potion
+		{ 3039, chance = 5.68 }, -- red gem
+		{ 3582, chance = 58.52 }, -- ham
+		{ 236, chance = 5.68 }, -- strong health potion
+		{ 3577, chance = 47.16 }, -- meat
+		{ 3037, chance = 6.25 }, -- yellow gem
+		{ 25296, chance = 6.25 }, -- rubbish amulet
+		{ 16124, chance = 0.57 }, -- blue crystal splinter
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -1, earth = -1, ice = -1, holy = 1 },
+	immune = { "invisibility" },
 
-monster.events = {
-	"GlowingRubbishAmuletDeath",
-}
+	attacks = {
+		{ "melee", damage = { 0, 225 } },
+		{ element = "fire", damage = { 100, 150 }, chance = 20, range = 7, missile = "fire" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I spotted you!", yell = false },
-	{ text = "Let me show you your destiny!", yell = false },
-	{ text = "There is no escape now, friend.", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 80 }, -- gold coin
-	{ id = 237, chance = 9660 }, -- strong mana potion
-	{ id = 3039, chance = 5680 }, -- red gem
-	{ id = 3582, chance = 58520 }, -- ham
-	{ id = 236, chance = 5680 }, -- strong health potion
-	{ id = 3577, chance = 47160 }, -- meat
-	{ id = 3037, chance = 6250 }, -- yellow gem
-	{ id = 25296, chance = 6250 }, -- rubbish amulet
-	{ id = 16124, chance = 570 }, -- blue crystal splinter
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -225 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -100, maxDamage = -150, range = 7, shootEffect = CONST_ANI_FIRE, target = true },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 35,
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_HEALING, minDamage = 200, maxDamage = 450, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -1 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -1 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 1 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 35,
+	defenses = {
+		{ heals = { 200, 450 }, every = 1, chance = 20, effect = "blue magic" },
+	},
+})

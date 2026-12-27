@@ -1,34 +1,18 @@
-local internalNpcName = "Barbara"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 139,
-	lookHead = 78,
-	lookBody = 71,
-	lookLegs = 100,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "hi" }, StdModule.say, { npcHandler = npcHandler, onlyUnfocus = true, text = "MIND YOUR MANNERS COMMONER! To address the queen greet with her title!" })
-keywordHandler:addKeyword({ "hello" }, StdModule.say, { npcHandler = npcHandler, onlyUnfocus = true, text = "MIND YOUR MANNERS COMMONER! To address the queen greet with her title!" })
+local npcHandler = npc("Barbara", {
+	outfit = { look = 139, head = 78, body = 71, legs = 100, feet = 115 },
+	still = true,
+	messages = {
+		walkaway = "LONG LIVE THE QUEEN!",
+		farewell = "LONG LIVE THE QUEEN! You may leave now!",
+	},
+	answers = {
+		{ "hi", text = "MIND YOUR MANNERS COMMONER! To address the queen greet with her title!", before_hello = true },
+		{ "hello", text = "MIND YOUR MANNERS COMMONER! To address the queen greet with her title!", before_hello = true },
+		-- Greeting
+		{ "hail queen", text = "HAIL TO THE QUEEN!", greets = true },
+		{ "salutations queen", text = "HAIL TO THE QUEEN!", greets = true },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -54,15 +38,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Greeting
-keywordHandler:addGreetKeyword({ "hail queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
-keywordHandler:addGreetKeyword({ "salutations queen" }, { npcHandler = npcHandler, text = "HAIL TO THE QUEEN!" })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE QUEEN!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN! You may leave now!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

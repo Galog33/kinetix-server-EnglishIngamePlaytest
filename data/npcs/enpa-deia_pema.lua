@@ -1,54 +1,26 @@
-local internalNpcName = "Enpa-Deia Pema"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1817,
-	lookHead = 40,
-	lookBody = 9,
-	lookLegs = 63,
-	lookFeet = 63,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 0,
-	{
-		text = "",
-	},
-}
-
-npcConfig.shop = { -- Sellable items
-	{ itemName = "boots of enlightenment", clientId = 50267, buy = 8000, sell = 80 },
-	{ itemName = "coned hat of enlightenment", clientId = 50274, buy = 70000, sell = 700 },
-	{ itemName = "fists of enlightenment", clientId = 50271, buy = 20000, sell = 200 },
-	{ itemName = "harmony amulet", clientId = 50195, buy = 1000 },
-	{ itemName = "jo staff", clientId = 50171, buy = 500 },
-	{ itemName = "legs of enlightenment", clientId = 50269, buy = 40000, sell = 400 },
-	{ itemName = "nunchaku of enlightenment", clientId = 50273, buy = 50000, sell = 500 },
-	{ itemName = "plain monk robe", clientId = 50257, buy = 450 },
-	{ itemName = "simple jo staff", clientId = 50166, buy = 10 },
-	{ itemName = "robe of enlightenment", clientId = 50268, buy = 150000, sell = 150 },
-	{ itemName = "sais of enlightenment", clientId = 50272, buy = 100000, sell = 100 },
-}
-
-local npcHandler = npcType:converse()
 local monkQuestTotalShrines = math.max(1, configManager.getNumber(configKeys.MONK_QUEST_TOTAL_SHRINES))
+
+local npcHandler = npc("Enpa-Deia Pema", {
+	job = "banker",
+	outfit = { look = 1817, head = 40, body = 9, legs = 63, feet = 63, addons = 1 },
+	shop = {
+		{ "boots of enlightenment", buy = 8000, sell = 80 },
+		{ "coned hat of enlightenment", buy = 70000, sell = 700 },
+		{ "fists of enlightenment", buy = 20000, sell = 200 },
+		{ "harmony amulet", buy = 1000 },
+		{ "jo staff", buy = 500 },
+		{ "legs of enlightenment", buy = 40000, sell = 400 },
+		{ "nunchaku of enlightenment", buy = 50000, sell = 500 },
+		{ "plain monk robe", buy = 450 },
+		{ "simple jo staff", id = 50166, buy = 10 },
+		{ "robe of enlightenment", buy = 150000, sell = 150 },
+		{ "sais of enlightenment", id = 50272, buy = 100000, sell = 100 },
+	},
+	messages = {
+		farewell = "Harmony and balance on your travels, friend.",
+		walkaway = "Safe and insightful travels, friend.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -98,10 +70,4 @@ end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Harmony and balance on your travels, friend.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Safe and insightful travels, friend.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

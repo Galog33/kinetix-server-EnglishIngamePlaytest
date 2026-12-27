@@ -1,31 +1,4 @@
-local internalNpcName = "Captain Kurt"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 60,
-	lookBody = 24,
-	lookLegs = 38,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcType:converse()
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Kurt", {
+	job = "sailor",
+	outfit = { look = 140, head = 60, body = 24, legs = 38 },
+})

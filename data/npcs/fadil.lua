@@ -1,64 +1,36 @@
-local internalNpcName = "Fadil"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 146,
-	lookHead = 114,
-	lookBody = 94,
-	lookLegs = 0,
-	lookFeet = 94,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "collar of blue plasma", clientId = 23542, sell = 6000 },
-	{ itemName = "collar of green plasma", clientId = 23543, sell = 6000 },
-	{ itemName = "collar of red plasma", clientId = 23544, sell = 6000 },
-	{ itemName = "condensed energy", clientId = 23501, sell = 260 },
-	{ itemName = "crystal bone", clientId = 23521, sell = 250 },
-	{ itemName = "crystallized anger", clientId = 23507, sell = 400 },
-	{ itemName = "curious matter", clientId = 23511, sell = 430 },
-	{ itemName = "dangerous proto matter", clientId = 23515, sell = 300 },
-	{ itemName = "energy ball", clientId = 23523, sell = 300 },
-	{ itemName = "energy vein", clientId = 23508, sell = 270 },
-	{ itemName = "frozen lightning", clientId = 23519, sell = 270 },
-	{ itemName = "glistening bone", clientId = 23522, sell = 250 },
-	{ itemName = "green bandage", clientId = 25697, sell = 180 },
-	{ itemName = "instable proto matter", clientId = 23516, sell = 300 },
-	{ itemName = "little bowl of myrrh", clientId = 25702, sell = 500 },
-	{ itemName = "odd organ", clientId = 23510, sell = 410 },
-	{ itemName = "plasma pearls", clientId = 23506, sell = 250 },
-	{ itemName = "plasmatic lightning", clientId = 23520, sell = 270 },
-	{ itemName = "ring of blue plasma", clientId = 23529, sell = 8000 },
-	{ itemName = "ring of green plasma", clientId = 23531, sell = 8000 },
-	{ itemName = "ring of red plasma", clientId = 23533, sell = 8000 },
-	{ itemName = "single human eye", clientId = 25701, sell = 1000 },
-	{ itemName = "small energy ball", clientId = 23524, sell = 250 },
-	{ itemName = "solid rage", clientId = 23517, sell = 310 },
-	{ itemName = "spark sphere", clientId = 23518, sell = 350 },
-	{ itemName = "sparkion claw", clientId = 23502, sell = 290 },
-	{ itemName = "sparkion legs", clientId = 23504, sell = 310 },
-	{ itemName = "sparkion stings", clientId = 23505, sell = 280 },
-	{ itemName = "sparkion tail", clientId = 23503, sell = 300 },
-	{ itemName = "strange proto matter", clientId = 23513, sell = 300 },
-	{ itemName = "volatile proto matter", clientId = 23514, sell = 300 },
-}
-
-npcType:register(npcConfig)
+npc("Fadil", {
+	outfit = { look = 146, head = 114, body = 94, feet = 94, addons = 1 },
+	shop = {
+		{ "collar of blue plasma", id = 23542, sell = 6000 },
+		{ "collar of green plasma", id = 23543, sell = 6000 },
+		{ "collar of red plasma", id = 23544, sell = 6000 },
+		{ "condensed energy", sell = 260 },
+		{ "crystal bone", sell = 250 },
+		{ "crystallized anger", sell = 400 },
+		{ "curious matter", sell = 430 },
+		{ "dangerous proto matter", sell = 300 },
+		{ "energy ball", sell = 300 },
+		{ "energy vein", sell = 270 },
+		{ "frozen lightning", sell = 270 },
+		{ "glistening bone", sell = 250 },
+		{ "green bandage", sell = 180 },
+		{ "instable proto matter", sell = 300 },
+		{ "little bowl of myrrh", sell = 500 },
+		{ "odd organ", sell = 410 },
+		{ "plasma pearls", sell = 250 },
+		{ "plasmatic lightning", sell = 270 },
+		{ "ring of blue plasma", sell = 8000 },
+		{ "ring of green plasma", sell = 8000 },
+		{ "ring of red plasma", sell = 8000 },
+		{ "single human eye", sell = 1000 },
+		{ "small energy ball", sell = 250 },
+		{ "solid rage", sell = 310 },
+		{ "spark sphere", sell = 350 },
+		{ "sparkion claw", sell = 290 },
+		{ "sparkion legs", sell = 310 },
+		{ "sparkion stings", sell = 280 },
+		{ "sparkion tail", sell = 300 },
+		{ "strange proto matter", sell = 300 },
+		{ "volatile proto matter", sell = 300 },
+	},
+})

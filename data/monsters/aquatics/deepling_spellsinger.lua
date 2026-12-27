@@ -1,134 +1,47 @@
-local mType = Game.createMonsterType("Deepling Spellsinger")
-local monster = {}
+monster("Deepling Spellsinger", {
+	health = 850, experience = 1000, speed = 95,
+	outfit = { look = 443 },
+	corpse = 13771,
+	pushes_items = false,
 
-monster.description = "a deepling spellsinger"
-monster.experience = 1000
-monster.outfit = {
-	lookType = 443,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 772, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Fiehonja.",
+	},
 
-monster.raceId = 772
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Fiehonja.",
-}
+	flees_below = 60, steady = 60,
+	avoids = { "energy", "poison" },
+	side = "deepling", fights = { "player", "deathling" },
 
-monster.health = 850
-monster.maxHealth = 850
-monster.race = "blood"
-monster.corpse = 13771
-monster.speed = 95
-monster.manaCost = 0
+	says = { "Jey Obu giotja!!", "Mmmmmoooaaaaaahaaa!!" },
 
-monster.faction = FACTION_DEEPLING
-monster.enemyFactions = { FACTION_PLAYER, FACTION_DEATHLING }
+	loot = {
+		{ "platinum coin", chance = 80.12 },
+		{ "gold coin", chance = 75.11, count = 60 },
+		{ "spellsinger's seal", chance = 15.185 },
+		{ "deepling filet", chance = 14.995 },
+		{ "key to the drowned library", chance = 10.74 },
+		{ 3578, chance = 3.448 }, -- fish
+		{ "small sapphire", chance = 2.934 },
+		{ "eye of a deepling", chance = 2.54 },
+		{ 3052, chance = 2.459 }, -- life ring
+		{ "deepling staff", chance = 2.02 },
+		{ "necklace of the deep", chance = 0.79 },
+		{ "fish fin", chance = 0.52 },
+		{ "ornate crossbow", chance = 0.22 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = -10, earth = -10, fire = 100, drown = 100, ice = 100, death = 50 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 152 }, effect = "blood" },
+		{ element = "ice", damage = { 180, 350 }, chance = 10, length = 10, spread = 3, effect = "ice tornado" },
+		{ element = "drown", damage = { 90, 130 }, chance = 20, radius = 4, effect = "bubbles", aim = "target" },
+		{ element = "life drain", damage = { 60, 140 }, chance = 15, range = 7, effect = "small plants" },
+		{ element = "mana drain", damage = { 60, 140 }, chance = 10, range = 7, effect = "small plants" },
+		{ "deepling spellsinger skill reducer", chance = 5, range = 5 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 60,
-	targetDistance = 1,
-	runHealth = 60,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Jey Obu giotja!!", yell = false },
-	{ text = "Mmmmmoooaaaaaahaaa!!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 80120 },
-	{ name = "gold coin", chance = 75110, maxCount = 60 },
-	{ name = "spellsinger's seal", chance = 15185 },
-	{ name = "deepling filet", chance = 14995 },
-	{ name = "key to the drowned library", chance = 10740 },
-	{ id = 3578, chance = 3448 }, -- fish
-	{ name = "small sapphire", chance = 2934 },
-	{ name = "eye of a deepling", chance = 2540 },
-	{ id = 3052, chance = 2459 }, -- life ring
-	{ name = "deepling staff", chance = 2020 },
-	{ name = "necklace of the deep", chance = 790 },
-	{ name = "fish fin", chance = 520 },
-	{ name = "ornate crossbow", chance = 220 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -152, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -180, maxDamage = -350, length = 10, spread = 3, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DROWNDAMAGE, minDamage = -90, maxDamage = -130, radius = 4, effect = CONST_ME_BUBBLES, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -60, maxDamage = -140, range = 7, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -60, maxDamage = -140, range = 7, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "deepling spellsinger skill reducer", interval = 2000, chance = 5, range = 5, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 42,
-	mitigation = 1.29,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 42, defense = 25, mitigation = 1.29,
+})

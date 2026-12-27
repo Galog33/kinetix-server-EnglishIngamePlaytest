@@ -1,120 +1,45 @@
-local mType = Game.createMonsterType("White Lion")
-local monster = {}
+monster("White Lion", {
+	health = 2700, experience = 2300, speed = 110,
+	outfit = { look = 1290 },
+	corpse = 34245,
+	pushes_creatures = false,
 
-monster.description = "a white lion"
-monster.experience = 2300
-monster.outfit = {
-	lookType = 1290,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1967, class = "mammal", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Lion Sanctum.",
+	},
 
-monster.raceId = 1967
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Lion Sanctum.",
-}
+	retarget = { every = 2, chance = 15 },
+	prefers = {},
+	flees_below = 5,
 
-monster.health = 2700
-monster.maxHealth = 2700
-monster.race = "blood"
-monster.corpse = 34245
-monster.speed = 110
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "great spirit potion", chance = 5, count = 2 },
+		{ "lion's mane", chance = 5 },
+		{ "green crystal shard", chance = 5, count = 2 },
+		{ "cyan crystal fragment", chance = 1.5 },
+		{ "green crystal fragment", chance = 1.5 },
+		{ "terra boots", chance = 5 },
+		{ "axe", chance = 5 },
+		{ "leather boots", chance = 5 },
+		{ "twin hooks", chance = 5 },
+		{ "war hammer", chance = 1.5 },
+		{ "combat knife", chance = 1.5 },
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 15,
-}
+	resists = { earth = 30, fire = 25, ice = -20, death = 40 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 5,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 300 }, chance = 0 },
+		{ element = "holy", damage = { 300, 400 }, chance = 0, range = 1, effect = "holy area" },
+		{ element = "holy", damage = { 250, 350 }, chance = 0, range = 1, radius = 2, effect = "holy area" },
+		{ element = "physical", damage = { 250, 350 }, range = 1, radius = 2, effect = "explosion" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "great spirit potion", chance = 5000, maxCount = 2 },
-	{ name = "lion's mane", chance = 5000 },
-	{ name = "green crystal shard", chance = 5000, maxCount = 2 },
-	{ name = "cyan crystal fragment", chance = 1500 },
-	{ name = "green crystal fragment", chance = 1500 },
-	{ name = "terra boots", chance = 5000 },
-	{ name = "axe", chance = 5000 },
-	{ name = "leather boots", chance = 5000 },
-	{ name = "twin hooks", chance = 5000 },
-	{ name = "war hammer", chance = 1500 },
-	{ name = "combat knife", chance = 1500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 0, minDamage = 0, maxDamage = -300 },
-	{ name = "combat", interval = 2000, chance = 0, type = COMBAT_HOLYDAMAGE, minDamage = -300, maxDamage = -400, range = 1, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 0, type = COMBAT_HOLYDAMAGE, minDamage = -250, maxDamage = -350, range = 1, radius = 2, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 100, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -350, range = 1, radius = 2, effect = CONST_ME_EXPLOSIONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 38,
-	mitigation = 0.91,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 100, maxDamage = 150, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 30 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 40, mitigation = 0.91,
+	defenses = {
+		{ heals = { 100, 150 }, chance = 15, effect = "blue magic" },
+	},
+})

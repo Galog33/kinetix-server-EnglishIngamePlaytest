@@ -1,130 +1,48 @@
-local mType = Game.createMonsterType("Assassin")
-local monster = {}
+monster("Assassin", {
+	health = 175, experience = 105, speed = 112,
+	outfit = { look = 152, head = 95, body = 95, legs = 95, feet = 95, addons = 3 },
+	corpse = 18046,
+	mana = 450, convinceable = true, illusionable = true,
 
-monster.description = "an assassin"
-monster.experience = 105
-monster.outfit = {
-	lookType = 152,
-	lookHead = 95,
-	lookBody = 95,
-	lookLegs = 95,
-	lookFeet = 95,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 224, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Dark Cathedral, Trade Quarter, Factory Quarter, Foreigner Quarter.",
+	},
 
-monster.raceId = 224
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Dark Cathedral, Trade Quarter, Factory Quarter, Foreigner Quarter.",
-}
+	retarget = false,
+	prefers = { nearest = 70, weakest = 20, most_harmful = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 175
-monster.maxHealth = 175
-monster.race = "blood"
-monster.corpse = 18046
-monster.speed = 112
-monster.manaCost = 450
+	says = { "You are on my deathlist!", "Die!", "Feel the hand of death!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ 2920, chance = 29.98, count = 2 }, -- torch
+		{ "small diamond", chance = 0.22 },
+		{ "gold coin", chance = 83.21, count = 50 },
+		{ "gold coin", chance = 7.25, count = 14 },
+		{ "knife", chance = 9.5 },
+		{ "combat knife", chance = 4 },
+		{ "steel helmet", chance = 3.23 },
+		{ "steel shield", chance = 0.97 },
+		{ "plate shield", chance = 1.9 },
+		{ "battle shield", chance = 1.6 },
+		{ "leopard armor", chance = 0.48 },
+		{ "horseman helmet", chance = 0.23 },
+		{ "viper star", chance = 4.2, count = 7 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 20,
-	damage = 10,
-}
+	resists = { physical = -10, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 120 } },
+		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 7, missile = "throwing star" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 120, 160 }, every = 2 }, chance = 10, range = 7, effect = "poison area", missile = "poison" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You are on my deathlist!", yell = false },
-	{ text = "Die!", yell = false },
-	{ text = "Feel the hand of death!", yell = false },
-}
-
-monster.loot = {
-	{ id = 2920, chance = 29980, maxCount = 2 }, -- torch
-	{ name = "small diamond", chance = 220 },
-	{ name = "gold coin", chance = 83210, maxCount = 50 },
-	{ name = "gold coin", chance = 7250, maxCount = 14 },
-	{ name = "knife", chance = 9500 },
-	{ name = "combat knife", chance = 4000 },
-	{ name = "steel helmet", chance = 3230 },
-	{ name = "steel shield", chance = 970 },
-	{ name = "plate shield", chance = 1900 },
-	{ name = "battle shield", chance = 1600 },
-	{ name = "leopard armor", chance = 480 },
-	{ name = "horseman helmet", chance = 230 },
-	{ name = "viper star", chance = 4200, maxCount = 7 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -120 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -40, range = 7, shootEffect = CONST_ANI_THROWINGSTAR, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -120, maxDamage = -160, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 17,
-	mitigation = 1.04,
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 17, defense = 15, mitigation = 1.04,
+	defenses = {
+		{ invisible = 10, chance = 10, effect = "blue magic" },
+	},
+})

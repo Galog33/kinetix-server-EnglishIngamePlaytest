@@ -1,130 +1,46 @@
-local mType = Game.createMonsterType("Sopping Corpus")
-local monster = {}
+monster("Sopping Corpus", {
+	health = 33400, experience = 22465, speed = 210,
+	outfit = { look = 1659 },
+	race = "undead",
+	corpse = 43836,
+	pushes_creatures = false,
 
-monster.description = "a sopping corpus"
-monster.experience = 22465
-monster.outfit = {
-	lookType = 1659,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2397, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Jaded Roots.",
+	},
 
-monster.raceId = 2397
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Jaded Roots.",
-}
+	retarget = false,
 
-monster.health = 33400
-monster.maxHealth = 33400
-monster.race = "undead"
-monster.corpse = 43836
-monster.speed = 210
-monster.manaCost = 0
+	says = { "*Lessshhh!*" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "crystal coin", chance = 32.436 },
+		{ "ultimate mana potion", chance = 32.436, count = { 2, 3 } },
+		{ 7385, chance = 10.815 }, -- crimson sword
+		{ "ultimate health potion", chance = 10.815, count = 2 },
+		{ "organic acid", chance = 5.811 },
+		{ "rotten roots", chance = 9.939 },
+		{ "emerald bangle", chance = 6.477 },
+		{ "underworld rod", chance = 6.342 },
+		{ "violet gem", chance = 3.848 },
+		{ "blue gem", chance = 7.423 },
+		{ "relic sword", chance = 5.27 },
+		{ "skullcracker armor", chance = 5.502 },
+		{ 23531, chance = 2.326 }, -- ring of green plasma
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 40, energy = -20, earth = 50, fire = 30, ice = -10, holy = 5, death = 10 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 0,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1600 } },
+		{ element = "physical", damage = { 1300, 1600 }, chance = 15, length = 8, spread = 3, effect = "groundshaker" },
+		{ element = "physical", damage = { 1200, 1500 }, chance = 20, effect = "big scratch" },
+		{ element = "physical", damage = { 1400, 1600 }, chance = 15, radius = 5, effect = "groundshaker", aim = "target" },
+		{ element = "earth", damage = { 1200, 1500 }, chance = 20, length = 8, spread = 3, effect = "green rings" },
+		{ "largepoisonring", damage = { 1000, 1200 }, chance = 10 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "*Lessshhh!*", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 32436 },
-	{ name = "ultimate mana potion", chance = 32436, minCount = 2, maxCount = 3 },
-	{ id = 7385, chance = 10815 }, -- crimson sword
-	{ name = "ultimate health potion", chance = 10815, maxCount = 2 },
-	{ name = "organic acid", chance = 5811, maxCount = 1 },
-	{ name = "rotten roots", chance = 9939, maxCount = 1 },
-	{ name = "emerald bangle", chance = 6477, maxCount = 1 },
-	{ name = "underworld rod", chance = 6342, maxCount = 1 },
-	{ name = "violet gem", chance = 3848, maxCount = 1 },
-	{ name = "blue gem", chance = 7423, maxCount = 1 },
-	{ name = "relic sword", chance = 5270, maxCount = 1 },
-	{ name = "skullcracker armor", chance = 5502, maxCount = 1 },
-	{ id = 23531, chance = 2326, maxCount = 1 }, -- ring of green plasma
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1600 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -1300, maxDamage = -1600, length = 8, spread = 3, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -1200, maxDamage = -1500, effect = CONST_ME_BIG_SCRATCH, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -1400, maxDamage = -1600, radius = 5, effect = CONST_ME_GROUNDSHAKER, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1200, maxDamage = -1500, length = 8, spread = 3, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "largepoisonring", interval = 2000, chance = 10, minDamage = -1000, maxDamage = -1200, target = false },
-}
-
-monster.defenses = {
-	defense = 112,
-	armor = 112,
-	mitigation = 3.25,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 40 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 30 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 112, defense = 112, mitigation = 3.25,
+})

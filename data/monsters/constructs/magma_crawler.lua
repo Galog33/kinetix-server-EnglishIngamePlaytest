@@ -1,144 +1,67 @@
-local mType = Game.createMonsterType("Magma Crawler")
-local monster = {}
+monster("Magma Crawler", {
+	health = 4800, experience = 3900, speed = 230,
+	outfit = { look = 492 },
+	race = "fire",
+	corpse = 15991,
+	light = { level = 5, color = 200 },
 
-monster.description = "a magma crawler"
-monster.experience = 3900
-monster.outfit = {
-	lookType = 492,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 885, class = "construct", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Warzone 2.",
+	},
 
-monster.raceId = 885
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Warzone 2.",
-}
+	retarget = { every = 4, chance = 5 },
+	prefers = { nearest = 80, random = 20 },
+	distance = 4, flees_below = 300,
+	avoids = { "energy" },
 
-monster.health = 4800
-monster.maxHealth = 4800
-monster.race = "fire"
-monster.corpse = 15991
-monster.speed = 230
-monster.manaCost = 0
+	says = { "Crrroak!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ "small diamond", chance = 8.8, count = 3 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 99 },
+		{ "platinum coin", count = 5 },
+		{ "yellow gem", chance = 1.03 },
+		{ 3051, chance = 1.65 }, -- energy ring
+		{ "fire sword", chance = 1.68 },
+		{ "black shield", chance = 1.55 },
+		{ "iron ore", chance = 4.28 },
+		{ "white piece of cloth", chance = 2.31 },
+		{ "red piece of cloth", chance = 0.93 },
+		{ "yellow piece of cloth", chance = 2.98 },
+		{ "great mana potion", chance = 6.5 },
+		{ "great health potion", chance = 7.27 },
+		{ "magma amulet", chance = 3.12 },
+		{ "magma boots", chance = 1.82 },
+		{ "wand of draconia", chance = 4.28 },
+		{ "fiery heart", chance = 7.81 },
+		{ 12600, chance = 1.675 }, -- coal
+		{ "crystalline arrow", chance = 5.95, count = 10 },
+		{ "wand of everblazing", chance = 0.69 },
+		{ "blue crystal shard", chance = 3.93, count = 2 },
+		{ "brown crystal splinter", chance = 8.5, count = 2 },
+		{ "green crystal fragment", chance = 7 },
+		{ "magma clump", chance = 11.6 },
+		{ "blazing bone", chance = 11.5 },
+		{ "blazing bone", chance = 12.22 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 80,
-	random = 20,
-}
+	resists = { physical = 5, energy = 10, earth = 100, fire = 100, death = 25 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 300,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 203 } },
+		{ element = "death", damage = { 300, 1100 }, chance = 10, length = 8, effect = "death area" },
+		{ "magma crawler wave", damage = { 290, 800 }, chance = 15 },
+		{ "magma crawler soulfire", chance = 20 },
+		{ "soulfire rune", chance = 10 },
+		{ element = "fire", damage = { 140, 180 }, chance = 15, radius = 3, effect = "burning" },
+		{ slows = { by = 0.8, lasts = 20 }, chance = 10, radius = 2, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 5,
-	color = 200,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Crrroak!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small diamond", chance = 8800, maxCount = 3 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 99 },
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "yellow gem", chance = 1030 },
-	{ id = 3051, chance = 1650 }, -- energy ring
-	{ name = "fire sword", chance = 1680 },
-	{ name = "black shield", chance = 1550 },
-	{ name = "iron ore", chance = 4280 },
-	{ name = "white piece of cloth", chance = 2310 },
-	{ name = "red piece of cloth", chance = 930 },
-	{ name = "yellow piece of cloth", chance = 2980 },
-	{ name = "great mana potion", chance = 6500 },
-	{ name = "great health potion", chance = 7270 },
-	{ name = "magma amulet", chance = 3120 },
-	{ name = "magma boots", chance = 1820 },
-	{ name = "wand of draconia", chance = 4280 },
-	{ name = "fiery heart", chance = 7810 },
-	{ id = 12600, chance = 1675 }, -- coal
-	{ name = "crystalline arrow", chance = 5950, maxCount = 10 },
-	{ name = "wand of everblazing", chance = 690 },
-	{ name = "blue crystal shard", chance = 3930, maxCount = 2 },
-	{ name = "brown crystal splinter", chance = 8500, maxCount = 2 },
-	{ name = "green crystal fragment", chance = 7000 },
-	{ name = "magma clump", chance = 11600 },
-	{ name = "blazing bone", chance = 11500 },
-	{ name = "blazing bone", chance = 12220 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -203 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -1100, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "magma crawler wave", interval = 2000, chance = 15, minDamage = -290, maxDamage = -800, target = false },
-	{ name = "magma crawler soulfire", interval = 2000, chance = 20, target = false },
-	{ name = "soulfire rune", interval = 2000, chance = 10, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -140, maxDamage = -180, radius = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -800, radius = 2, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 84,
-	mitigation = 2.51,
-	{ name = "invisible", interval = 2000, chance = 5, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 25 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 84, defense = 45, mitigation = 2.51,
+	defenses = {
+		{ invisible = 10, chance = 5, effect = "blue magic" },
+	},
+})

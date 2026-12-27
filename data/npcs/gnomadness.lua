@@ -1,39 +1,23 @@
-local internalNpcName = "Gnomadness"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 110,
-	lookBody = 65,
-	lookLegs = 110,
-	lookFeet = 110,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = " I'll have to write that idea down." },
-	{ text = "So many ideas, so little time" },
-	{ text = "Muhahaha!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Gnomadness", {
+	job = "trader",
+	outfit = { look = 493, head = 110, body = 65, legs = 110, feet = 110 },
+	says = {
+		" I'll have to write that idea down.",
+		"So many ideas, so little time",
+		"Muhahaha!",
+	},
+	messages = {
+		greet = "Hello and welcome in the Gnomprona Gardens",
+	},
+	answers = {
+		{
+			"hi",
+			also = { "hello" },
+			text = "Hello and welcome in the Gnomprona Gardens. If you want to change your {hazard} level, I 'm who you're looking for.",
+			greets = true,
+		},
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -76,11 +60,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addGreetKeyword({ "hi" }, { npcHandler = npcHandler, text = "Hello and welcome in the Gnomprona Gardens. If you want to change your {hazard} level, I 'm who you're looking for." })
-keywordHandler:addAliasKeyword({ "hello" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello and welcome in the Gnomprona Gardens")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

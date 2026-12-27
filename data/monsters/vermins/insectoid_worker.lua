@@ -1,114 +1,33 @@
-local mType = Game.createMonsterType("Insectoid Worker")
-local monster = {}
+monster("Insectoid Worker", {
+	health = 950, experience = 650, speed = 120,
+	outfit = { look = 403 },
+	race = "venom",
+	corpse = 12525,
+	pushes_creatures = false,
 
-monster.description = "an insectoid worker"
-monster.experience = 650
-monster.outfit = {
-	lookType = 403,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 796, class = "vermin", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Hive, Hive Outpost.",
+	},
 
-monster.raceId = 796
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Hive, Hive Outpost.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.health = 950
-monster.maxHealth = 950
-monster.race = "venom"
-monster.corpse = 12525
-monster.speed = 120
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 90 },
+		{ "small emerald", chance = 2.88 },
+		{ "epee", chance = 0.56 },
+		{ "health potion", chance = 5.09 },
+		{ "compound eye", chance = 15.38 },
+		{ 14225, chance = 14.99 }, -- dung ball
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 5, energy = -5, earth = 100, fire = -10, ice = -10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 163 }, over_time = { condition = "poison", total = 160, every = 4 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 90 },
-	{ name = "small emerald", chance = 2880 },
-	{ name = "epee", chance = 560 },
-	{ name = "health potion", chance = 5090 },
-	{ name = "compound eye", chance = 15380 },
-	{ id = 14225, chance = 14990 }, -- dung ball
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -163, condition = { type = CONDITION_POISON, totalDamage = 160, interval = 4000 } },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 30,
-	mitigation = 0.91,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 15, mitigation = 0.91,
+})

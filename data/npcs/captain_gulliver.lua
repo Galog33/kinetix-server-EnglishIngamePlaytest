@@ -1,73 +1,52 @@
-local internalNpcName = "Captain Gulliver"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 472,
-	lookHead = 0,
-	lookBody = 57,
-	lookLegs = 20,
-	lookFeet = 39,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passages to Thais and Krailos! Visit the strange lands!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, action)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("thais", 150, Position(32311, 32210, 6))
-addTravelKeyword("krailos", 180, Position(33493, 31712, 6))
-addTravelKeyword("issavi", 130, Position(33902, 31462, 6))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33487, 31986, 7), Position(33486, 31984, 7) } })
-
--- Basic
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, you may not have heard of me. I am Captain Gulliver, the first Oramondian for a hundred years to have sailed through the mist to your strange lands." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of the 'Sea Goddess', the splendid and beautiful ship you see over there." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of the 'Sea Goddess', the splendid and beautiful ship you see over there." })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "The 'Sea Goddess' is the most beautiful in Oramond, a whole new model of ship, elegant, sure and swift. There's no weather she can't take!" })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, your lands are quite a sight! I have only visited Thais so far, but I think of navigating to more cities, when the time - and public demand - comes." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "I will gladly take on board everything you wish to transport. No pets, though." })
-keywordHandler:addKeyword({ "passenger" }, StdModule.say, { npcHandler = npcHandler, text = "<bows> I would be delighted to have you on board." })
-
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "You would like to book a passage for {Thais} or {Krailos}?" })
-
-keywordHandler:addKeyword({ "oramond" }, StdModule.say, { npcHandler = npcHandler, text = "This is the only safe landing place on Oramond. The cliffs surrounding the isle are too dangerous, you see." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, Sir |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Gulliver", {
+	job = "sailor",
+	outfit = { look = 472, body = 57, legs = 20, feet = 39 },
+	says = { "Passages to Thais and Krailos! Visit the strange lands!" },
+	messages = {
+		greet = "Welcome on board, Sir |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+	},
+	answers = {
+		{
+			"thais",
+			text = "Do you seek a passage to Thais for |TRAVELCOST|?",
+			cost = 150,
+			discount = "postman",
+			yes = { travel = Position(32311, 32210, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"krailos",
+			text = "Do you seek a passage to Krailos for |TRAVELCOST|?",
+			cost = 180,
+			discount = "postman",
+			yes = { travel = Position(33493, 31712, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"issavi",
+			text = "Do you seek a passage to Issavi for |TRAVELCOST|?",
+			cost = 130,
+			discount = "postman",
+			yes = { travel = Position(33902, 31462, 6) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33487, 31986, 7), Position(33486, 31984, 7) } },
+		{ "name", text = "Ah, you may not have heard of me. I am Captain Gulliver, the first Oramondian for a hundred years to have sailed through the mist to your strange lands." },
+		{ "job", text = "I am the captain of the 'Sea Goddess', the splendid and beautiful ship you see over there." },
+		{ "captain", text = "I am the captain of the 'Sea Goddess', the splendid and beautiful ship you see over there." },
+		{ "ship", text = "The 'Sea Goddess' is the most beautiful in Oramond, a whole new model of ship, elegant, sure and swift. There's no weather she can't take!" },
+		{ "tibia", text = "Ah, your lands are quite a sight! I have only visited Thais so far, but I think of navigating to more cities, when the time - and public demand - comes." },
+		{ "good", text = "I will gladly take on board everything you wish to transport. No pets, though." },
+		{ "passenger", text = "<bows> I would be delighted to have you on board." },
+		{ "sail", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "route", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "trip", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "passage", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "town", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "destination", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "go", text = "You would like to book a passage for {Thais} or {Krailos}?" },
+		{ "oramond", text = "This is the only safe landing place on Oramond. The cliffs surrounding the isle are too dangerous, you see." },
+	},
+})

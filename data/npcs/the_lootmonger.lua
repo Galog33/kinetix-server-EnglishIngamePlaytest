@@ -1,33 +1,11 @@
-local internalNpcName = "The Lootmonger"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1575,
-	lookHead = 96,
-	lookBody = 101,
-	lookLegs = 120,
-	lookFeet = 120,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
-npcConfig.shop = LootShopConfig
+local npcHandler = npc("The Lootmonger", {
+	outfit = { look = 1575, head = 96, body = 101, legs = 120, feet = 120, addons = 2 },
+	shop = LootShopConfig,
+	messages = {
+		greet = "Ah, a customer! Be greeted, |PLAYERNAME|! I buy all kinds of loot, would you like a {trade}? I can also show you my {shop options}.",
+		trade = "Ah, a customer! Be greeted, |PLAYERNAME|! I buy all kinds of loot, would you look at " .. GetFormattedShopCategoryNames(LootShopConfigTable) .. ".",
+	},
+})
 
 local function creatureSayCallback(npc, player, type, message)
 	if not npcHandler:checkInteraction(npc, player) then
@@ -44,7 +22,3 @@ local function creatureSayCallback(npc, player, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Ah, a customer! Be greeted, |PLAYERNAME|! I buy all kinds of loot, would you like a {trade}? I can also show you my {shop options}.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Ah, a customer! Be greeted, |PLAYERNAME|! I buy all kinds of loot, would you look at " .. GetFormattedShopCategoryNames(LootShopConfigTable) .. ".")
-
-npcType:register(npcConfig)

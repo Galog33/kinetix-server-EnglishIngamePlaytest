@@ -1,105 +1,51 @@
-local mType = Game.createMonsterType("Brain Head")
-local monster = {}
+monster("Brain Head", {
+	description = "Brain Head",
+	health = 75000, experience = 0, speed = 0,
+	outfit = { item = 32418 },
+	race = "undead",
+	corpse = 32272,
+	reward_boss = true, shy = true,
 
-monster.description = "Brain Head"
-monster.experience = 0
-monster.outfit = {
-	lookTypeEx = 32418,
-}
+	boss = { number = 1862, rank = "archfoe" },
 
-monster.health = 75000
-monster.maxHealth = monster.health
-monster.race = "undead"
-monster.corpse = 32272
-monster.speed = 0
+	prefers = {},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	says = {
+		"Feel the power of death unleashed!",
+		"I will rule again and my realm of death will span the world!",
+		"My lich-knights will conquer this world for me!",
+	},
 
-monster.bosstiary = {
-	bossRaceId = 1862,
-	bossRace = RARITY_ARCHFOE,
-}
+	loot = {
+		{ "crystal coin", chance = 96.3, count = 3 },
+		{ "diamond", chance = 55.56, count = 2 },
+		{ "ultimate mana potion", chance = 51.85, count = 6 },
+		{ "white gem", chance = 51.85, count = 2 },
+		{ "supreme health potion", chance = 29.63 },
+		{ "mastermind potion", chance = 22.22 },
+		{ "cursed bone", chance = 22.22 },
+		{ "berserk potion", chance = 18.52 },
+		{ "death toll", chance = 18.52, count = 2 },
+		{ "ivory comb", chance = 18.52 },
+		{ "bullseye potion", chance = 14.81, count = 10 },
+		{ "ultimate spirit potion", chance = 14.81, count = 6 },
+		{ "moonstone", chance = 14.81 },
+		{ "spooky hood", chance = 8.52 },
+		{ "silver hand mirror", chance = 7.41 },
+		{ "amber with a dragonfly", chance = 7.41 },
+		{ "phantasmal axe", chance = 3.7 },
+		{ "ghost claw", chance = 3.7 },
+		{ "giant amethyst", chance = 3.7 },
+		{ 32621, chance = 3.2 }, -- ring of souls
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	resists = { ice = -30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ name = "crystal coin", chance = 96300, maxCount = 3 },
-	{ name = "diamond", chance = 55560, maxCount = 2 },
-	{ name = "ultimate mana potion", chance = 51850, maxCount = 6 },
-	{ name = "white gem", chance = 51850, maxCount = 2 },
-	{ name = "supreme health potion", chance = 29630 },
-	{ name = "mastermind potion", chance = 22220 },
-	{ name = "cursed bone", chance = 22220 },
-	{ name = "berserk potion", chance = 18520 },
-	{ name = "death toll", chance = 18520, maxCount = 2 },
-	{ name = "ivory comb", chance = 18520 },
-	{ name = "bullseye potion", chance = 14810, maxCount = 10 },
-	{ name = "ultimate spirit potion", chance = 14810, maxCount = 6 },
-	{ name = "moonstone", chance = 14810 },
-	{ name = "spooky hood", chance = 8520 },
-	{ name = "silver hand mirror", chance = 7410 },
-	{ name = "amber with a dragonfly", chance = 7410 },
-	{ name = "phantasmal axe", chance = 3700 },
-	{ name = "ghost claw", chance = 3700 },
-	{ name = "giant amethyst", chance = 3700 },
-	{ id = 32621, chance = 3200 }, -- ring of souls
-}
+	attacks = {
+		{ element = "death", damage = { 700, 1200 }, chance = 80, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "life drain", damage = { 900, 1300 }, chance = 20, length = 8, effect = "electric spark" },
+	},
 
-monster.attacks = {
-	{ name = "combat", type = COMBAT_DEATHDAMAGE, interval = 2000, chance = 80, minDamage = -700, maxDamage = -1200, effect = CONST_ME_MORTAREA, shootEffect = CONST_ANI_SUDDENDEATH, target = true, range = 7 },
-	{ name = "combat", type = COMBAT_LIFEDRAIN, interval = 2000, chance = 20, length = 8, spread = 0, minDamage = -900, maxDamage = -1300, effect = CONST_ME_ELECTRICALSPARK },
-}
-
-monster.defenses = {
-	defense = 78,
-	armor = 78,
-	mitigation = 3.27,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "invisible", condition = true },
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Feel the power of death unleashed!", yell = false },
-	{ text = "I will rule again and my realm of death will span the world!", yell = false },
-	{ text = "My lich-knights will conquer this world for me!", yell = false },
-}
-
-mType:register(monster)
+	armor = 78, defense = 78, mitigation = 3.27,
+})

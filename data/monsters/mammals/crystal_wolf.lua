@@ -1,121 +1,43 @@
-local mType = Game.createMonsterType("Crystal Wolf")
-local monster = {}
+monster("Crystal Wolf", {
+	health = 750, experience = 275, speed = 160,
+	outfit = { look = 391 },
+	race = "undead",
+	corpse = 12058,
+	light = { level = 5, color = 179 },
+	illusionable = true, prey = false,
 
-monster.description = "a crystal wolf"
-monster.experience = 275
-monster.outfit = {
-	lookType = 391,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 740, class = "magical", kills = { 2, 3, 5 }, points = 50, stars = 3, occurrence = "very rare",
+		places = "Shadowthorn",
+	},
 
-monster.raceId = 740
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 5,
-	FirstUnlock = 2,
-	SecondUnlock = 3,
-	CharmsPoints = 50,
-	Stars = 3,
-	Occurrence = 3,
-	Locations = "Shadowthorn",
-}
+	prefers = { nearest = 100 },
+	flees_below = 20,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 750
-monster.maxHealth = 750
-monster.race = "undead"
-monster.corpse = 12058
-monster.speed = 160
-monster.manaCost = 0
+	says = { "Aaaauuuuuooooooo!!", "Raaarrr!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 56, count = 52 },
+		{ "hailstorm rod", chance = 7.4 },
+		{ "meat", chance = 52, count = 4 },
+		{ "wolf paw", chance = 3.7 },
+		{ "shiver arrow", chance = 11, count = 10 },
+		{ "crystalline armor", chance = 3.7 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -5, energy = -5, earth = 5, fire = 10, ice = 50, holy = 10, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 } },
+		{ "crystal wolf wave", damage = { 60, 130 }, chance = 15 },
+		{ element = "ice", damage = { 80, 150 }, chance = 15, range = 6, radius = 3, effect = "giant ice", missile = "small ice", aim = "target" },
+		{ element = "mana drain", damage = { 25, 80 }, chance = 10, range = 7 },
+	},
 
-monster.light = {
-	level = 5,
-	color = 179,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Aaaauuuuuooooooo!!", yell = false },
-	{ text = "Raaarrr!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 56000, maxCount = 52 },
-	{ name = "hailstorm rod", chance = 7400 },
-	{ name = "meat", chance = 52000, maxCount = 4 },
-	{ name = "wolf paw", chance = 3700 },
-	{ name = "shiver arrow", chance = 11000, maxCount = 10 },
-	{ name = "crystalline armor", chance = 3700 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80 },
-	{ name = "crystal wolf wave", interval = 2000, chance = 15, minDamage = -60, maxDamage = -130, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -80, maxDamage = -150, range = 6, radius = 3, shootEffect = CONST_ANI_SMALLICE, effect = CONST_ME_GIANTICE, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -25, maxDamage = -80, range = 7, target = false },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 19,
-	mitigation = 0.67,
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 15, maxDamage = 55, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 19, defense = 20, mitigation = 0.67,
+	defenses = {
+		{ heals = { 15, 55 }, chance = 5, effect = "blue magic" },
+	},
+})

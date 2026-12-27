@@ -1,31 +1,15 @@
-local internalNpcName = "Snake Eye"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 73,
-	lookHead = 20,
-	lookBody = 30,
-	lookLegs = 40,
-	lookFeet = 50,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Snake Eye", {
+	outfit = { look = 73, head = 20, body = 30, legs = 40, feet = 50, addons = 1 },
+	shop = {
+		{ "brown bread", buy = 4 },
+		{ "fish", buy = 5 },
+		{ "meat", buy = 6 },
+		{ "mug of beer", id = 2880, buy = 5, count = 3 },
+		{ "mug of wine", id = 2880, buy = 6, count = 2 },
+		{ "vial of beer", id = 2874, buy = 5, count = 3 },
+		{ "vial of wine", id = 2874, buy = 6, count = 2 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -51,15 +35,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "brown bread", clientId = 3602, buy = 4 },
-	{ itemName = "fish", clientId = 3578, buy = 5 },
-	{ itemName = "meat", clientId = 3577, buy = 6 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 5, count = 3 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 6, count = 2 },
-	{ itemName = "vial of beer", clientId = 2874, buy = 5, count = 1, subType = 3 },
-	{ itemName = "vial of wine", clientId = 2874, buy = 6, count = 1, subType = 2 },
-}
-
-npcType:register(npcConfig)

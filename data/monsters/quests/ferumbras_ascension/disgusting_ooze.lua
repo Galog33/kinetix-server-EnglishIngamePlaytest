@@ -1,127 +1,49 @@
-local mType = Game.createMonsterType("Disgusting Ooze")
-local monster = {}
+monster("Disgusting Ooze", {
+	health = 3650, experience = 3700, speed = 130,
+	outfit = { look = 238 },
+	race = "venom",
+	corpse = 6532,
 
-monster.description = "a disgusting ooze"
-monster.experience = 3700
-monster.outfit = {
-	lookType = 238,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 85,
+	events = { "DisgustingOozeDeath" },
 
-monster.health = 3650
-monster.maxHealth = 3650
-monster.race = "venom"
-monster.corpse = 6532
-monster.speed = 130
-monster.manaCost = 0
+	loot = {
+		{ 3031, count = 272 }, -- gold coin
+		{ 3035, chance = 95.66, count = 6 }, -- platinum coin
+		{ 6499, chance = 20.34 }, -- demonic essence
+		{ 5944, chance = 20.13 }, -- soul orb
+		{ 9054, chance = 14.19 }, -- glob of acid slime
+		{ 9055, chance = 11.55 }, -- glob of tar
+		{ 3034, chance = 5.93 }, -- talon
+		{ 3032, chance = 5.4, count = 3 }, -- small emerald
+		{ 3030, chance = 2.75, count = 2 }, -- small ruby
+		{ 3028, chance = 2.65, count = 2 }, -- small diamond
+		{ 6299, chance = 2.44 }, -- death ring
+		{ 3039, chance = 1.59 }, -- red gem
+		{ 3037, chance = 1.38 }, -- yellow gem
+		{ 3038, chance = 0.64 }, -- green gem
+		{ 3041, chance = 0.32 }, -- blue gem
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { fire = 15, ice = 30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 50, attack = 80, over_time = { condition = "poison", total = 300, every = 4 } },
+		{ element = "life drain", damage = { 160, 295 }, chance = 13, range = 7, effect = "poison hit", missile = "poison" },
+		{ "defiler paralyze 3", chance = 9 },
+		{ "defiler paralyze 1", chance = 6 },
+		{ "defiler paralyze 2", chance = 8 },
+		-- poison
+		{ over_time = { condition = "poison", total = { 300, 500 }, every = 2 }, chance = 10, radius = 8, effect = "poison hit" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 400, 725 }, every = 2 }, chance = 10, length = 8, effect = "small plants" },
+		{ element = "earth", damage = { 120, 170 }, chance = 14, radius = 3, effect = "poison area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 85,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.events = {
-	"DisgustingOozeDeath",
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 272 }, -- gold coin
-	{ id = 3035, chance = 95660, maxCount = 6 }, -- platinum coin
-	{ id = 6499, chance = 20340 }, -- demonic essence
-	{ id = 5944, chance = 20130 }, -- soul orb
-	{ id = 9054, chance = 14190 }, -- glob of acid slime
-	{ id = 9055, chance = 11550 }, -- glob of tar
-	{ id = 3034, chance = 5930 }, -- talon
-	{ id = 3032, chance = 5400, maxCount = 3 }, -- small emerald
-	{ id = 3030, chance = 2750, maxCount = 2 }, -- small ruby
-	{ id = 3028, chance = 2650, maxCount = 2 }, -- small diamond
-	{ id = 6299, chance = 2440 }, -- death ring
-	{ id = 3039, chance = 1590 }, -- red gem
-	{ id = 3037, chance = 1380 }, -- yellow gem
-	{ id = 3038, chance = 640 }, -- green gem
-	{ id = 3041, chance = 320 }, -- blue gem
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 50, attack = 80, condition = { type = CONDITION_POISON, totalDamage = 300, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_LIFEDRAIN, minDamage = -160, maxDamage = -295, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = true },
-	{ name = "defiler paralyze 3", interval = 2000, chance = 9, target = false },
-	{ name = "defiler paralyze 1", interval = 2000, chance = 6, target = false },
-	{ name = "defiler paralyze 2", interval = 2000, chance = 8, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -300, maxDamage = -500, radius = 8, effect = CONST_ME_HITBYPOISON, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -400, maxDamage = -725, length = 8, spread = 0, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_EARTHDAMAGE, minDamage = -120, maxDamage = -170, radius = 3, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 250, maxDamage = 450, effect = CONST_ME_MAGIC_GREEN, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 15,
+	defenses = {
+		{ heals = { 250, 450 }, chance = 15, effect = "green magic" },
+	},
+})

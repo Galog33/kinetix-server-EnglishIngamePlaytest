@@ -1,123 +1,46 @@
-local mType = Game.createMonsterType("Yaga the Crone")
-local monster = {}
+monster("Yaga the Crone", {
+	description = "Yaga the Crone",
+	health = 620, experience = 375, speed = 120,
+	outfit = { look = 54 },
+	corpse = 18306,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Yaga the Crone"
-monster.experience = 375
-monster.outfit = {
-	lookType = 54,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 427, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 427,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
+	distance = 4,
+	avoids = { "fire", "poison" },
 
-monster.health = 620
-monster.maxHealth = 620
-monster.race = "blood"
-monster.corpse = 18306
-monster.speed = 120
-monster.manaCost = 0
+	says = { "Where did I park my hut?", "You will taste so sweet!", "Hexipooh, bewitched are you!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "cape", chance = 66 },
+		{ "broom", chance = 62.5 },
+		{ "cookie", chance = 62.5, count = 8 },
+		{ "gold coin", chance = 29.17, count = 55 },
+		{ "star herb", chance = 20.833 },
+		{ 3012, chance = 20.833 }, -- wolf tooth chain
+		{ "garlic necklace", chance = 8.333 },
+		{ "spellbook of mind control", chance = 8.333 },
+		{ "coat", chance = 4.17 },
+		{ "necrotic rod", chance = 4.17 },
+		{ "silver dagger", chance = 4.17 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -1, energy = 100, earth = 1, death = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 50 } },
+		{ element = "fire", damage = { 30, 50 }, every = 2.5, chance = 50, range = 5, effect = "burning", missile = "fire" },
+		-- poison
+		{ over_time = { condition = "poison", total = 10, every = 3 }, every = 3, chance = 13, range = 5, missile = "poison" },
+		{ leaves = "fire field", chance = 13, range = 5, missile = "fire" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Where did I park my hut?", yell = false },
-	{ text = "You will taste so sweet!", yell = false },
-	{ text = "Hexipooh, bewitched are you!", yell = false },
-}
-
-monster.loot = {
-	{ name = "cape", chance = 66000 },
-	{ name = "broom", chance = 62500 },
-	{ name = "cookie", chance = 62500, maxCount = 8 },
-	{ name = "gold coin", chance = 29170, maxCount = 55 },
-	{ name = "star herb", chance = 20833 },
-	{ id = 3012, chance = 20833 }, -- wolf tooth chain
-	{ name = "garlic necklace", chance = 8333 },
-	{ name = "spellbook of mind control", chance = 8333 },
-	{ name = "coat", chance = 4170 },
-	{ name = "necrotic rod", chance = 4170 },
-	{ name = "silver dagger", chance = 4170 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -50 },
-	{ name = "combat", interval = 2500, chance = 50, type = COMBAT_FIREDAMAGE, minDamage = -30, maxDamage = -50, range = 5, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 3000, chance = 13, minDamage = -10, maxDamage = -10, range = 5, shootEffect = CONST_ANI_POISON, target = false },
-	{ name = "firefield", interval = 2000, chance = 13, range = 5, shootEffect = CONST_ANI_FIRE, target = false },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 15,
-	--	mitigation = ???,
-	{ name = "invisible", interval = 2000, chance = 18, effect = CONST_ME_MAGIC_RED },
-	{ name = "outfit", interval = 4000, chance = 9, effect = CONST_ME_MAGIC_RED, target = false, duration = 4000, outfitMonster = "green frog" },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 1 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 20,
+	defenses = {
+		{ invisible = 10, chance = 18, effect = "red magic" },
+		{ becomes = { monster = "green frog", lasts = 4 }, every = 4, chance = 9, effect = "red magic" },
+	},
+})

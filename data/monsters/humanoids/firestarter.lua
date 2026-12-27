@@ -1,128 +1,48 @@
-local mType = Game.createMonsterType("Firestarter")
-local monster = {}
+monster("Firestarter", {
+	health = 180, experience = 80, speed = 100,
+	outfit = { look = 159, head = 94, body = 77, legs = 78, feet = 79 },
+	corpse = 18318,
+	illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a firestarter"
-monster.experience = 80
-monster.outfit = {
-	lookType = 159,
-	lookHead = 94,
-	lookBody = 77,
-	lookLegs = 78,
-	lookFeet = 79,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 737, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "rare",
+		places = "Shadowthorn, during the Thornfire World Change.",
+	},
 
-monster.raceId = 737
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 2,
-	Locations = "Shadowthorn, during the Thornfire World Change.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.health = 180
-monster.maxHealth = 180
-monster.race = "blood"
-monster.corpse = 18318
-monster.speed = 100
-monster.manaCost = 0
+	says = {
+		"DEATH to the FALSE GOD!!",
+		"You shall burn in the thornfires!!",
+		"DOWN with the followers of the bog!!",
+		"Hey, what's that burnt stench... isn't that... YOU?",
+		"Set everything on fire!!",
+	},
+	shouts = { "FIRE!", "BURN!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 79, count = 35 },
+		{ "longsword", chance = 6 },
+		{ "bow", chance = 4 },
+		{ "grapes", chance = 20 },
+		{ 5921, chance = 0.93 }, -- heaven blossom
+		{ "elvish bow", chance = 0.1 },
+		{ "flaming arrow", chance = 30, count = 12 },
+		{ "elvish talisman", chance = 5 },
+		{ 12600, chance = 15.28 }, -- coal
+		{ "flintstone", chance = 0.34 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 20, earth = 5, fire = 100, ice = -10, holy = 20, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 15 } },
+		{ element = "fire", damage = { 0, 21 }, chance = 15, radius = 1, effect = "explosion hit", missile = "burst arrow", aim = "target" },
+		{ leaves = "fire field", chance = 10, radius = 1, missile = "fire", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "FIRE!", yell = true },
-	{ text = "BURN!", yell = true },
-	{ text = "DEATH to the FALSE GOD!!", yell = false },
-	{ text = "You shall burn in the thornfires!!", yell = false },
-	{ text = "DOWN with the followers of the bog!!", yell = false },
-	{ text = "Hey, what's that burnt stench... isn't that... YOU?", yell = false },
-	{ text = "Set everything on fire!!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 79000, maxCount = 35 },
-	{ name = "longsword", chance = 6000 },
-	{ name = "bow", chance = 4000 },
-	{ name = "grapes", chance = 20000 },
-	{ id = 5921, chance = 930 }, -- heaven blossom
-	{ name = "elvish bow", chance = 100 },
-	{ name = "flaming arrow", chance = 30000, maxCount = 12 },
-	{ name = "elvish talisman", chance = 5000 },
-	{ id = 12600, chance = 15280 }, -- coal
-	{ name = "flintstone", chance = 340 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -15 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = 0, maxDamage = -21, radius = 1, shootEffect = CONST_ANI_BURSTARROW, effect = CONST_ME_EXPLOSIONHIT, target = true },
-	{ name = "firefield", interval = 2000, chance = 10, radius = 1, shootEffect = CONST_ANI_FIRE, target = true },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-	mitigation = 0.51,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 15, mitigation = 0.51,
+})

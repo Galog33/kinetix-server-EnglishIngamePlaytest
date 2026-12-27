@@ -1,130 +1,44 @@
-local mType = Game.createMonsterType("The Ravager")
-local monster = {}
+monster("The Ravager", {
+	description = "The Ravager",
+	health = 53500, experience = 14980, speed = 170,
+	outfit = { look = 91 },
+	race = "undead",
+	corpse = 6031,
+	reward_boss = true,
 
-monster.description = "The Ravager"
-monster.experience = 14980
-monster.outfit = {
-	lookType = 91,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1035, rank = "bane" },
 
-monster.events = {
-	"TheRavagerDeath",
-}
+	retarget = { every = 5, chance = 8 },
+	events = { "TheRavagerDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1035,
-	bossRace = RARITY_BANE,
-}
-
-monster.health = 53500
-monster.maxHealth = 53500
-monster.race = "undead"
-monster.corpse = 6031
-monster.speed = 170
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.events = {
-	"TheRavagerDeath",
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 16,
-	summons = {
-		{ name = "Elder Mummy", chance = 9, interval = 2000, count = 4 },
-		{ name = "Canopic Jar", chance = 9, interval = 2000, count = 4 },
-		{ name = "Greater Canopic Jar", chance = 9, interval = 2000, count = 8 },
+	loot = {
+		{ 3031, chance = 95, count = 243 }, -- gold coin
+		{ 238, chance = 10, count = 5 }, -- great mana potion
+		{ 239, chance = 5, count = 5 }, -- great health potion
+		{ 3035, chance = 37.5, count = 5 }, -- platinum coin
+		{ 3042, chance = 15, count = 5 }, -- scarab coin
+		{ 3328, chance = 5 }, -- daramian waraxe
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { energy = 10, earth = 1, ice = 50, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 3031, chance = 95000, maxCount = 243 }, -- gold coin
-	{ id = 238, chance = 10000, maxCount = 5 }, -- great mana potion
-	{ id = 239, chance = 5000, maxCount = 5 }, -- great health potion
-	{ id = 3035, chance = 37500, maxCount = 5 }, -- platinum coin
-	{ id = 3042, chance = 15000, maxCount = 5 }, -- scarab coin
-	{ id = 3328, chance = 5000 }, -- daramian waraxe
-}
+	attacks = {
+		{ "melee", skill = 82, attack = 70, over_time = { condition = "poison", total = 320, every = 4 } },
+		{ element = "death", damage = { 200, 750 }, chance = 12, range = 7, effect = "death area", missile = "death" },
+		{ element = "death", damage = { 700, 880 }, chance = 9, length = 8, spread = 3, effect = "small clouds" },
+		{ element = "life drain", damage = { 400, 500 }, chance = 18, length = 7, spread = 3, effect = "smoke" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 82, attack = 70, condition = { type = CONDITION_POISON, totalDamage = 320, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -750, range = 7, shootEffect = CONST_ANI_DEATH, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_DEATHDAMAGE, minDamage = -700, maxDamage = -880, length = 8, spread = 3, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_LIFEDRAIN, minDamage = -400, maxDamage = -500, length = 7, spread = 3, effect = CONST_ME_SMOKE, target = false },
-}
+	armor = 25, defense = 30,
+	defenses = {
+		{ heals = { 200, 400 }, chance = 20, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 25,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 200, maxDamage = 400, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 1 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 16,
+		{ "Elder Mummy", chance = 9, most = 4 },
+		{ "Canopic Jar", chance = 9, most = 4 },
+		{ "Greater Canopic Jar", chance = 9, most = 8 },
+	},
+})

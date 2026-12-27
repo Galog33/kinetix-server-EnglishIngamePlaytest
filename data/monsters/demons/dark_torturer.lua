@@ -1,140 +1,53 @@
-local mType = Game.createMonsterType("Dark Torturer")
-local monster = {}
+monster("Dark Torturer", {
+	health = 7350, experience = 4650, speed = 185,
+	outfit = { look = 234 },
+	race = "undead",
+	corpse = 6327,
 
-monster.description = "a dark torturer"
-monster.experience = 4650
-monster.outfit = {
-	lookType = 234,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 285, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Pits of Inferno, Vengoth, The Inquisition Quest's Blood Halls, Oramond Dungeon, Oramond Fury Dungeon, Roshamuul Prison, Grounds of Damnation and Halls of Ascension.",
+	},
 
-monster.raceId = 285
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Pits of Inferno, Vengoth, The Inquisition Quest's Blood Halls, Oramond Dungeon, \z
-	Oramond Fury Dungeon, Roshamuul Prison, Grounds of Damnation and Halls of Ascension.",
-}
+	steady = 80,
+	avoids = { "energy" },
 
-monster.health = 7350
-monster.maxHealth = 7350
-monster.race = "undead"
-monster.corpse = 6327
-monster.speed = 185
-monster.manaCost = 0
+	says = { "You like it, don't you?", "IahaEhheAie!", "It's party time!", "Harrr, Harrr!", "The torturer is in!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 43.5, count = 100 },
+		{ "gold coin", chance = 34.8, count = 99 },
+		{ "platinum coin", chance = 47.85, count = 8 },
+		{ "golden legs", chance = 0.026 },
+		{ 3461, chance = 4.568 }, -- saw
+		{ "steel boots", chance = 4.394 },
+		{ "ham", chance = 52.2, count = 2 },
+		{ "orichalcum pearl", chance = 2.401, count = 2 },
+		{ "cat's paw", chance = 1.933 },
+		{ "jewelled backpack", chance = 1.037 },
+		{ "soul orb", chance = 20.01 },
+		{ 6299, chance = 1.747 }, -- death ring
+		{ "demonic essence", chance = 7.412 },
+		{ "flask of demonic blood", chance = 29, count = 3 },
+		{ "assassin star", chance = 1.933, count = 5 },
+		{ "vile axe", chance = 0.418 },
+		{ "butcher's axe", chance = 0.74 },
+		{ "great mana potion", chance = 12.902, count = 2 },
+		{ "great health potion", chance = 8.7, count = 2 },
+		{ "gold ingot", chance = 2.732 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 30, earth = 90, fire = 100, ice = -10, holy = -10, death = 10 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "physical", damage = { 0, 781 }, chance = 10, range = 7, missile = "throwing knife" },
+		{ "dark torturer skill reducer", chance = 5 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You like it, don't you?", yell = false },
-	{ text = "IahaEhheAie!", yell = false },
-	{ text = "It's party time!", yell = false },
-	{ text = "Harrr, Harrr!", yell = false },
-	{ text = "The torturer is in!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 43500, maxCount = 100 },
-	{ name = "gold coin", chance = 34800, maxCount = 99 },
-	{ name = "platinum coin", chance = 47850, maxCount = 8 },
-	{ name = "golden legs", chance = 26 },
-	{ id = 3461, chance = 4568 }, -- saw
-	{ name = "steel boots", chance = 4394 },
-	{ name = "ham", chance = 52200, maxCount = 2 },
-	{ name = "orichalcum pearl", chance = 2401, maxCount = 2 },
-	{ name = "cat's paw", chance = 1933 },
-	{ name = "jewelled backpack", chance = 1037 },
-	{ name = "soul orb", chance = 20010 },
-	{ id = 6299, chance = 1747 }, -- death ring
-	{ name = "demonic essence", chance = 7412 },
-	{ name = "flask of demonic blood", chance = 29000, maxCount = 3 },
-	{ name = "assassin star", chance = 1933, maxCount = 5 },
-	{ name = "vile axe", chance = 418 },
-	{ name = "butcher's axe", chance = 740 },
-	{ name = "great mana potion", chance = 12902, maxCount = 2 },
-	{ name = "great health potion", chance = 8700, maxCount = 2 },
-	{ name = "gold ingot", chance = 2732 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -781, range = 7, shootEffect = CONST_ANI_THROWINGKNIFE, target = false },
-	{ name = "dark torturer skill reducer", interval = 2000, chance = 5, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 45,
-	mitigation = 1.74,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 200, maxDamage = 250, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 90 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 45, defense = 40, mitigation = 1.74,
+	defenses = {
+		{ heals = { 200, 250 }, chance = 10, effect = "blue magic" },
+	},
+})

@@ -1,30 +1,3 @@
-local internalNpcName = "Inigo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 472,
-	lookHead = 59,
-	lookBody = 114,
-	lookLegs = 0,
-	lookFeet = 94,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
 local hints = {
 	[1] = "If you don't know the meaning of an icon on the minimap, move the mouse cursor on it and wait a moment.",
 	[2] = "If you seek more information, look at or click on objects near you, like wall signs, \z
@@ -93,122 +66,51 @@ local hints = {
 		'Message to ....'. You can also open a 'private message channel' and type in the name of the player.",
 	[35] = "There is nothing more I can tell you. If you are still in need of some {hints}, I can repeat them for you.",
 }
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "I know the ways and lays of Dawnport. Talk to me if you want to know more!" },
-	{ text = "Troll hair, wolf fur, lumps of dirt - bring them to me!" },
-	{ text = "Come to me if you need help!" },
-	{ text = "Hey there, young adventurer! Need a hint?" },
-	{ text = "You came through the portal? Talk to me!" },
-	{ text = "You're going out? Make sure you have a rope with you!" },
-	{ text = "Buying all sorts of creature products!" },
-	{ text = "You're looking thoughtful. Maybe I can help you?" },
-}
 
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Inigo", {
+	job = "sailor",
+	outfit = { look = 472, head = 59, body = 114, feet = 94, addons = 1 },
+	says = {
+		"I know the ways and lays of Dawnport. Talk to me if you want to know more!",
+		"Troll hair, wolf fur, lumps of dirt - bring them to me!",
+		"Come to me if you need help!",
+		"Hey there, young adventurer! Need a hint?",
+		"You came through the portal? Talk to me!",
+		"You're going out? Make sure you have a rope with you!",
+		"Buying all sorts of creature products!",
+		"You're looking thoughtful. Maybe I can help you?",
+	},
+	messages = {
+		farewell = "Good hunting!",
+		walkaway = "Good bye!",
+	},
+	answers = {
+		{ "name", text = "Ah, back in the old days, I was called Inigo Verasquiriz, but I doubt my family would acknowledge me. Those that are still alive, that is." },
+		{ "job", text = "I used to be a hunter and trapper, but these bones have grown weary. I now tan furs and hides and {trade} in creature products. And I can help you find your way if you need directions." },
+		{ "tibia", text = "That's where we are - the world of Tibia. We're on a small island called {Dawnport}, not far from the coast of the Tibian {Mainland}, to be precise." },
+		{ "questing", text = "Oh, I can handle my tasks myself, thank you. If you are looking for something to do, you should go to Morris and ask him for quests. You can also help us fight {monsters}." },
+		{ "people", text = "Well, the other fellows you see here, selling stuff and so forth. Say a name and I'll tell you what I know of him or her." },
+		{ "monsters", text = "Marvellous specimen we have here on {Dawnport}! Just be careful when you go hunting them, {dying} hurts in {Tibia}! I will happily buy any creature products you may find." },
+		{ "garamond", text = "Used to be a professor at the magic academy in Edron, I believe. Likes to see different places, so he joined our illustrous little group. Sells {sorcerer} and {druid} {spells} to our trainees." },
+		{ "tybald", text = "I'm not sure that's his actual name, but I guess he has good reasons to stay incognito here. In any case, he's a formidable fighter and knows usefull {spells} for knights and paladins." },
+		{ "richard", text = "Richard came here as a shipwrecked carpenter, and now sells {tools} and {food} to all adventurers. If you need a {rope} or {shovel}, {fishing rod} or some provisions for a hunt, you should trade with him!" },
+		{ "menesto", text = "Hasn't been with us for very long. Very interested in all things mystical." },
+		{ "knight", text = "Knights are close combat fighters, the toughest vocation of all. They usually wield melee weapons such as swords, axes or clubs." },
+		{ "druid", text = "Druids are nature magicians. Their speciality is casting ice and earth magic, as well as providing healing for others." },
+		{ "paladin", text = "Paladins are well-trained distance fighters and can cast holy magic. You will usually see them wearing bows or crossbows." },
+		{ "sorcerer", text = "Sorcerers are elemental magicians. They have mastered fire, energy and death magic." },
+		{ "tools", text = "In {Tibia}, you can use different tools with your environment, or for quests. The most important tools are {rope} and {shovel}. A {fishing rod}'s also good when you need to eat, and are near a river or the sea." },
+		{ "food", text = "Food is very important for your health and mana. If you are hurt in a fight with a monster, select 'USE' on food such as cheese, ham or meat to eat it. This will slowly refill your health and mana. Here at the outpost, you can buy food from {Richard}." },
+		{ "fishing rod", text = "Use a fishing rod on a patch of water to see if you can catch fish! Eating is essential in {Tibia} - if you don't eat when you're hungry, you won't regenerate health or mana. So you should aways have some {food} with you." },
+		{ "key", text = "I've seen that goblin Woblin sneaking around the place, and more than once he was eyeing the key suspiciously. ... Woblin sometimes visits the outpost for a trade. Something of a loner, not like your usual goblin. ... He lives in a cave somewhere to the west of the isle. On a map, that would be on the left-hand side." },
+	},
+})
 
 npcHandler:setMessage(
 	MESSAGE_GREET,
 	"You came through the {portal}! \z
 	Though it must be different from where you came from, I'm sure you can help us. But first, I can {help} YOU."
 )
-
-keywordHandler:addKeyword({ "name" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Ah, back in the old days, I was called Inigo Verasquiriz, but I doubt my family would acknowledge me. \z
-		Those that are still alive, that is.",
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I used to be a hunter and trapper, but these bones have grown weary. \z
-		I now tan furs and hides and {trade} in creature products. And I can help you find your way if you need directions.",
-})
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "That's where we are - the world of Tibia. \z
-		We're on a small island called {Dawnport}, not far from the coast of the Tibian {Mainland}, to be precise.",
-})
-keywordHandler:addKeyword({ "questing" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Oh, I can handle my tasks myself, thank you. \z
-		If you are looking for something to do, you should go to Morris and ask him for quests. \z
-		You can also help us fight {monsters}.",
-})
-keywordHandler:addKeyword({ "people" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Well, the other fellows you see here, selling stuff and so forth. \z
-		Say a name and I'll tell you what I know of him or her.",
-})
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Marvellous specimen we have here on {Dawnport}! \z
-		Just be careful when you go hunting them, {dying} hurts in {Tibia}! \z
-		I will happily buy any creature products you may find.",
-})
-keywordHandler:addKeyword({ "garamond" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Used to be a professor at the magic academy in Edron, I believe. \z
-		Likes to see different places, so he joined our illustrous little group. \z
-		Sells {sorcerer} and {druid} {spells} to our trainees.",
-})
-keywordHandler:addKeyword({ "tybald" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I'm not sure that's his actual name, but I guess he has good reasons to stay incognito here. \z
-		In any case, he's a formidable fighter and knows usefull {spells} for knights and paladins.",
-})
-keywordHandler:addKeyword({ "richard" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Richard came here as a shipwrecked carpenter, and now sells {tools} and {food} to all adventurers. \z
-		If you need a {rope} or {shovel}, {fishing rod} or some provisions for a hunt, you should trade with him!",
-})
-keywordHandler:addKeyword({ "menesto" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Hasn't been with us for very long. Very interested in all things mystical.",
-})
-keywordHandler:addKeyword({ "knight" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Knights are close combat fighters, the toughest vocation of all. \z
-		They usually wield melee weapons such as swords, axes or clubs.",
-})
-keywordHandler:addKeyword({ "druid" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Druids are nature magicians. \z
-		Their speciality is casting ice and earth magic, as well as providing healing for others.",
-})
-keywordHandler:addKeyword({ "paladin" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Paladins are well-trained distance fighters and can cast holy magic. \z
-		You will usually see them wearing bows or crossbows.",
-})
-keywordHandler:addKeyword({ "sorcerer" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Sorcerers are elemental magicians. They have mastered fire, energy and death magic.",
-})
-keywordHandler:addKeyword({ "tools" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "In {Tibia}, you can use different tools with your environment, or for quests. \z
-		The most important tools are {rope} and {shovel}. \z
-		A {fishing rod}'s also good when you need to eat, and are near a river or the sea.",
-})
-keywordHandler:addKeyword({ "food" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Food is very important for your health and mana. \z
-		If you are hurt in a fight with a monster, select 'USE' on food such as cheese, ham or meat to eat it. \z
-		This will slowly refill your health and mana. Here at the outpost, you can buy food from {Richard}.",
-})
-keywordHandler:addKeyword({ "fishing rod" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Use a fishing rod on a patch of water to see if you can catch fish! \z
-		Eating is essential in {Tibia} - if you don't eat when you're hungry, you won't regenerate health or mana. \z
-		So you should aways have some {food} with you.",
-})
-keywordHandler:addKeyword({ "key" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I've seen that goblin Woblin sneaking around the place, and more than once he was eyeing the key suspiciously. ... \z
-		Woblin sometimes visits the outpost for a trade. Something of a loner, not like your usual goblin. ... \z
-		He lives in a cave somewhere to the west of the isle. On a map, that would be on the left-hand side.",
-})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -602,8 +504,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good hunting!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

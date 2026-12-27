@@ -1,120 +1,35 @@
-local mType = Game.createMonsterType("Orc Cultist")
-local monster = {}
+monster("Orc Cultist", {
+	health = 1350, experience = 950, speed = 95,
+	outfit = { look = 7 },
+	corpse = 5979,
+	pushes_creatures = false,
 
-monster.description = "an orc cultist"
-monster.experience = 950
-monster.outfit = {
-	lookType = 7,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1503, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "uncommon",
+		places = "Edron Orc Cave.",
+	},
 
-monster.raceId = 1503
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 1,
-	Locations = "Edron Orc Cave.",
-}
+	retarget = false,
+	steady = 95,
 
-monster.health = 1350
-monster.maxHealth = 1350
-monster.race = "blood"
-monster.corpse = 5979
-monster.speed = 95
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 166 },
+		{ "strong health potion", chance = 19.83 },
+		{ "small topaz", chance = 6.002, count = 3 },
+		{ "orcish axe", chance = 9.005 },
+		{ "cultish robe", chance = 4.96 },
+		{ "ham", chance = 7.02, count = 3 },
+		{ "orc tusk", chance = 8.26, count = 2 },
+		{ "green piece of cloth", chance = 4.96 },
+		{ "brown crystal splinter", chance = 4.96 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { energy = 30, earth = -10, holy = 10, death = -10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 300 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 166 },
-	{ name = "strong health potion", chance = 19830 },
-	{ name = "small topaz", chance = 6002, maxCount = 3 },
-	{ name = "orcish axe", chance = 9005 },
-	{ name = "cultish robe", chance = 4960 },
-	{ name = "ham", chance = 7020, maxCount = 3 },
-	{ name = "orc tusk", chance = 8260, maxCount = 2 },
-	{ name = "green piece of cloth", chance = 4960 },
-	{ name = "brown crystal splinter", chance = 4960 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -300 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 1.26,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 1.26,
+})

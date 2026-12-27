@@ -1,34 +1,11 @@
-local internalNpcName = "Friedolin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
+local npcHandler, keywordHandler = npc("Friedolin", {
+	-- ASSUMED(15.40): the sources do not show the clothes
+	outfit = { look = 128, head = 78, body = 77, legs = 96, feet = 115 },
+})
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
--- ASSUMED(15.40): the sources do not show the clothes
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 78,
-	lookBody = 77,
-	lookLegs = 96,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-}
-
-ColoursOfMagic.setupFan(npcType, npcConfig, {
+ColoursOfMagic.setupFan(npcHandler, keywordHandler, {
 	colour = "orange",
-	name = internalNpcName,
+	name = "Friedolin",
 	element = "fun",
 	others = "There are two other fans, a green one in Venore and a violet one in Thais.",
 })
-
-npcType:register(npcConfig)

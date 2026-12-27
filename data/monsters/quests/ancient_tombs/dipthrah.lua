@@ -1,128 +1,56 @@
-local mType = Game.createMonsterType("Dipthrah")
-local monster = {}
+monster("Dipthrah", {
+	description = "Dipthrah",
+	health = 4200, experience = 2900, speed = 240,
+	outfit = { look = 87 },
+	race = "undead",
+	corpse = 6031,
 
-monster.description = "Dipthrah"
-monster.experience = 2900
-monster.outfit = {
-	lookType = 87,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 87, rank = "bane" },
 
-monster.health = 4200
-monster.maxHealth = 4200
-monster.race = "undead"
-monster.corpse = 6031
-monster.speed = 240
-monster.manaCost = 0
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 70, most_harmful = 30 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.bosstiary = {
-	bossRaceId = 87,
-	bossRace = RARITY_BANE,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Priestess", chance = 15, interval = 2000, count = 4 },
+	says = {
+		"You can't escape death forever",
+		"Come closer to learn the final lesson",
+		"Undeath will shatter my shackles.",
+		"You don't need this magic anymore.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You can't escape death forever", yell = false },
-	{ text = "Come closer to learn the final lesson", yell = false },
-	{ text = "Undeath will shatter my shackles.", yell = false },
-	{ text = "You don't need this magic anymore.", yell = false },
-}
+	loot = {
+		{ "small sapphire", chance = 7, count = 3 },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "blue gem", chance = 1.5 },
+		{ 3051, chance = 7 }, -- energy ring
+		{ "mind stone", chance = 1.5 },
+		{ "ankh", chance = 0.5 },
+		{ "ornamented ankh" },
+		{ "skull staff", chance = 0.5 },
+		{ "pharaoh sword", chance = 0.3 },
+		{ "great mana potion", chance = 7 },
+	},
 
-monster.loot = {
-	{ name = "small sapphire", chance = 7000, maxCount = 3 },
-	{ name = "gold coin", chance = 50000, maxCount = 80 },
-	{ name = "gold coin", chance = 50000, maxCount = 80 },
-	{ name = "blue gem", chance = 1500 },
-	{ id = 3051, chance = 7000 }, -- energy ring
-	{ name = "mind stone", chance = 1500 },
-	{ name = "ankh", chance = 500 },
-	{ name = "ornamented ankh", chance = 100000 },
-	{ name = "skull staff", chance = 500 },
-	{ name = "pharaoh sword", chance = 300 },
-	{ name = "great mana potion", chance = 7000 },
-}
+	resists = { physical = 100, ice = 30, death = 100 },
+	immune = { "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -200, condition = { type = CONDITION_POISON, totalDamage = 65, interval = 4000 } },
-	{ name = "combat", interval = 4000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -800, range = 1, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_MANADRAIN, minDamage = -100, maxDamage = -500, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "speed", interval = 1000, chance = 15, speedChange = -650, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 50000 },
-	{ name = "drunk", interval = 1000, chance = 12, radius = 7, effect = CONST_ME_LOSEENERGY, target = false },
-	{ name = "melee", interval = 3000, chance = 34, minDamage = -50, maxDamage = -600 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 200 }, over_time = { condition = "poison", total = 65, every = 4 } },
+		{ element = "life drain", damage = { 100, 800 }, every = 4, chance = 20, range = 1 },
+		{ element = "mana drain", damage = { 100, 500 }, chance = 15, range = 7, effect = "red magic" },
+		{ slows = { by = 0.65, lasts = 50 }, every = 1, chance = 15, range = 7, effect = "red magic" },
+		{ drunk = 10, every = 1, chance = 12, radius = 7, effect = "energy loss" },
+		{ "melee", damage = { 50, 600 }, every = 3, chance = 34 },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_HEALING, minDamage = 100, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	armor = 25, defense = 25,
+	defenses = {
+		{ heals = { 100, 200 }, every = 1, chance = 25, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Priestess", chance = 15 },
+	},
+})

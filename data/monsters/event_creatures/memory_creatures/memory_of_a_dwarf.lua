@@ -1,107 +1,28 @@
-local mType = Game.createMonsterType("Memory of a Dwarf")
-local monster = {}
+monster("Memory of a Dwarf", {
+	health = 3730, experience = 1460, speed = 103,
+	outfit = { look = 70 },
+	corpse = 6013,
 
-monster.description = "a memory of a dwarf"
-monster.experience = 1460
-monster.outfit = {
-	lookType = 70,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 70, most_harmful = 20, random = 10 },
 
-monster.health = 3730
-monster.maxHealth = 3730
-monster.race = "blood"
-monster.corpse = 6013
-monster.speed = 103
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 40, count = 30 },
+		{ "small amethyst", chance = 0.14 },
+		{ 3092, chance = 0.19 }, -- axe ring
+		{ "battle hammer", chance = 4 },
+		{ "steel helmet", chance = 1.6 },
+		{ "scale armor", chance = 9.2 },
+		{ "battle shield", chance = 6 },
+		{ "white mushroom", chance = 55, count = 2 },
+		{ "health potion", chance = 0.38 },
+		{ 12600, chance = 0.28 }, -- coal
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 20,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 140 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 40000, maxCount = 30 },
-	{ name = "small amethyst", chance = 140 },
-	{ id = 3092, chance = 190 }, -- axe ring
-	{ name = "battle hammer", chance = 4000 },
-	{ name = "steel helmet", chance = 1600 },
-	{ name = "scale armor", chance = 9200 },
-	{ name = "battle shield", chance = 6000 },
-	{ name = "white mushroom", chance = 55000, maxCount = 2 },
-	{ name = "health potion", chance = 380 },
-	{ id = 12600, chance = 280 }, -- coal
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -140 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 1.10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 1.1,
+})

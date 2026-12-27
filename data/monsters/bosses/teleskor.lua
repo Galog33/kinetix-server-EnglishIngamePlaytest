@@ -1,107 +1,32 @@
-local mType = Game.createMonsterType("Teleskor")
-local monster = {}
+monster("Teleskor", {
+	description = "Teleskor",
+	health = 80, experience = 70, speed = 75,
+	outfit = { look = 298 },
+	race = "undead",
+	corpse = 5972,
+	reward_boss = true,
 
-monster.description = "Teleskor"
-monster.experience = 70
-monster.outfit = {
-	lookType = 298,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 4, chance = 5 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 80
-monster.maxHealth = 80
-monster.race = "undead"
-monster.corpse = 5972
-monster.speed = 75
-monster.manaCost = 0
+	says = { "Who Disturbs my slumber?", "Mourn the dead, do not hunt them!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ 11481 }, -- pelvis bone
+		{ 3031, chance = 81, count = 79 }, -- gold coin
+		{ 3286, chance = 72 }, -- mace
+		{ 3367, chance = 72 }, -- viking helmet
+		{ 3411, chance = 45 }, -- brass shield
+		{ 2920, chance = 36 }, -- torch
+		{ 3276, chance = 27 }, -- hatchet
+		{ 3264, chance = 27 }, -- sword
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { holy = -5 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 30 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Who Disturbs my slumber?", yell = false },
-	{ text = "Mourn the dead, do not hunt them!", yell = false },
-}
-
-monster.loot = {
-	{ id = 11481, chance = 100000 }, -- pelvis bone
-	{ id = 3031, chance = 81000, maxCount = 79 }, -- gold coin
-	{ id = 3286, chance = 72000 }, -- mace
-	{ id = 3367, chance = 72000 }, -- viking helmet
-	{ id = 3411, chance = 45000 }, -- brass shield
-	{ id = 2920, chance = 36000 }, -- torch
-	{ id = 3276, chance = 27000 }, -- hatchet
-	{ id = 3264, chance = 27000 }, -- sword
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -30 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 15,
+})

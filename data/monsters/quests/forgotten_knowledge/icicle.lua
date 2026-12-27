@@ -1,96 +1,23 @@
-local mType = Game.createMonsterType("Icicle")
-local monster = {}
+monster("Icicle", {
+	health = 8200, experience = 0, speed = 0,
+	outfit = { look = 904 },
+	race = "undead",
+	corpse = 3138,
+	pushes_items = false,
 
-monster.description = "an icicle"
-monster.experience = 0
-monster.outfit = {
-	lookType = 904,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	prefers = { nearest = 100 },
 
-monster.health = 8200
-monster.maxHealth = 8200
-monster.race = "undead"
-monster.corpse = 3138
-monster.speed = 0
-monster.manaCost = 0
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 0,
-}
+	attacks = {
+		{ "melee", damage = { 0, 219 } },
+		{ element = "physical", damage = 0, chance = 20, radius = 4, effect = "blue magic", aim = "target" }, --[[Blue Sparkles Effect|Large Blue Sparkles area spell]]
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -0, maxDamage = -219 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -0, maxDamage = -0, radius = 4, effect = CONST_ME_MAGIC_BLUE, target = true }, --[[Blue Sparkles Effect|Large Blue Sparkles area spell]]
-}
-
-monster.defenses = {
-	defense = 199,
-	armor = 199,
-	mitigation = 0.50,
-	{ name = "icicle heal", interval = 2000, chance = 60, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 199, defense = 199, mitigation = 0.5,
+	defenses = {
+		{ "icicle heal", chance = 60 },
+	},
+})

@@ -1,144 +1,76 @@
-local mType = Game.createMonsterType("The Percht Queen")
-local monster = {}
+monster("The Percht Queen", {
+	description = "The Percht Queen",
+	health = 2300, experience = 500, speed = 0,
+	outfit = { item = 30340 }, -- (frozen) // lookTypeEx = 30341 (thawed)
+	race = "undead",
+	corpse = 30272,
+	reward_boss = true, pushes_items = false,
 
-monster.description = "The Percht Queen"
-monster.experience = 500
-monster.outfit = {
-	lookTypeEx = 30340, -- (frozen) // lookTypeEx = 30341 (thawed)
-}
+	boss = { number = 1744, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 1744,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 2300
-monster.maxHealth = 2300
-monster.race = "undead"
-monster.corpse = 30272
-monster.speed = 0
-monster.manaCost = 0
+	loot = {
+		{ "piggy bank", chance = 80 },
+		{ "royal star", chance = 80, count = 100 },
+		{ "platinum coin", chance = 80, count = 5 },
+		{ "energy bar", chance = 75 },
+		{ "supreme health potion", chance = 65, count = 20 },
+		{ "huge chunk of crude iron", chance = 64 },
+		{ "mysterious remains", chance = 63 },
+		{ "ultimate spirit potion", chance = 62, count = 20 },
+		{ "ultimate mana potion", chance = 61, count = 20 },
+		{ "bullseye potion", chance = 25.5, count = 10 },
+		{ "chaos mace", chance = 25 },
+		{ 30279, chance = 24.5 }, -- frozen claw
+		{ "berserk potion", chance = 23, count = 10 },
+		{ 3039, chance = 22.5 }, -- red gem
+		{ "soul stone", chance = 224 },
+		{ 30275, chance = 25 }, -- crown of the percht queen
+		{ "flames of the percht queen", chance = 18 },
+		{ "small ladybug", chance = 24.98 },
+		{ "gold ingot", chance = 22.48 },
+		{ "crystal coin", chance = 24.89, count = 2 },
+		{ 281, chance = 21.58 }, -- giant shimmering pearl (green)
+		{ "skull staff", chance = 19.85 },
+		{ "magic sulphur", chance = 25.48 },
+		{ "percht queen's frozen heart", chance = 26.8 },
+		{ "percht skull", chance = 25.842 },
+		{ 30277, chance = 25.84 }, -- icicle
+		{ "silver token", chance = 5.48, count = 5 },
+		{ "percht handkerchief", chance = 5.808 },
+		{ "ring of the sky", chance = 5.1 },
+		{ 23529, chance = 8.486 }, -- ring of blue plasma
+		{ 30321, chance = 4.848 }, -- fly agaric
+		{ "percht broom", chance = 6.485 },
+		{ "ice hatchet", chance = 5.485 },
+		{ 23533, chance = 4.858 }, -- ring of red plasma
+		{ 23531, chance = 3.485 }, -- ring of green plasma
+		{ "yellow gem", chance = 5.485 },
+		{ "violet gem", chance = 6.485 },
+		{ 23544, chance = 7.848 }, -- collar of red plasma
+		{ 23543, chance = 5.485 }, -- collar of green plasma
+		{ "green gem", chance = 5.485 },
+		{ "blue gem", chance = 5.845 },
+		{ "frozen chain", chance = 5.485 },
+		{ 23542, chance = 5.158 }, -- collar of blue plasma
+		{ "horseshoe", chance = 1.25 },
+		{ "golden horseshoe", chance = 2.51 },
+		{ "abyss hammer", chance = 1.48 },
+		{ "golden bell", chance = 2.548 },
+		{ "golden cotton reel", chance = 1.254 },
+		{ "lucky pig", chance = 2.54 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { physical = 90, energy = 80, earth = 80, fire = 70, holy = 80, death = 90 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 100, 200 } },
+		{ element = "ice", damage = { 100, 200 }, every = 1, chance = 15, range = 7, missile = "ice" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "piggy bank", chance = 80000 },
-	{ name = "royal star", chance = 80000, maxCount = 100 },
-	{ name = "platinum coin", chance = 80000, maxCount = 5 },
-	{ name = "energy bar", chance = 75000 },
-	{ name = "supreme health potion", chance = 65000, maxCount = 20 },
-	{ name = "huge chunk of crude iron", chance = 64000 },
-	{ name = "mysterious remains", chance = 63000 },
-	{ name = "ultimate spirit potion", chance = 62000, maxCount = 20 },
-	{ name = "ultimate mana potion", chance = 61000, maxCount = 20 },
-	{ name = "bullseye potion", chance = 25500, maxCount = 10 },
-	{ name = "chaos mace", chance = 25000 },
-	{ id = 30279, chance = 24500 }, -- frozen claw
-	{ name = "berserk potion", chance = 23000, maxCount = 10 },
-	{ id = 3039, chance = 22500 }, -- red gem
-	{ name = "soul stone", chance = 224000 },
-	{ id = 30275, chance = 25000 }, -- crown of the percht queen
-	{ name = "flames of the percht queen", chance = 18000 },
-	{ name = "small ladybug", chance = 24980 },
-	{ name = "gold ingot", chance = 22480 },
-	{ name = "crystal coin", chance = 24890, maxCount = 2 },
-	{ id = 281, chance = 21580 }, -- giant shimmering pearl (green)
-	{ name = "skull staff", chance = 19850 },
-	{ name = "magic sulphur", chance = 25480 },
-	{ name = "percht queen's frozen heart", chance = 26800 },
-	{ name = "percht skull", chance = 25842 },
-	{ id = 30277, chance = 25840 }, -- icicle
-	{ name = "silver token", chance = 5480, maxCount = 5 },
-	{ name = "percht handkerchief", chance = 5808 },
-	{ name = "ring of the sky", chance = 5100 },
-	{ id = 23529, chance = 8486 }, -- ring of blue plasma
-	{ id = 30321, chance = 4848 }, -- fly agaric
-	{ name = "percht broom", chance = 6485 },
-	{ name = "ice hatchet", chance = 5485 },
-	{ id = 23533, chance = 4858 }, -- ring of red plasma
-	{ id = 23531, chance = 3485 }, -- ring of green plasma
-	{ name = "yellow gem", chance = 5485 },
-	{ name = "violet gem", chance = 6485 },
-	{ id = 23544, chance = 7848 }, -- collar of red plasma
-	{ id = 23543, chance = 5485 }, -- collar of green plasma
-	{ name = "green gem", chance = 5485 },
-	{ name = "blue gem", chance = 5845 },
-	{ name = "frozen chain", chance = 5485 },
-	{ id = 23542, chance = 5158 }, -- collar of blue plasma
-	{ name = "horseshoe", chance = 1250 },
-	{ name = "golden horseshoe", chance = 2510 },
-	{ name = "abyss hammer", chance = 1480 },
-	{ name = "golden bell", chance = 2548 },
-	{ name = "golden cotton reel", chance = 1254 },
-	{ name = "lucky pig", chance = 2540 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -100, maxDamage = -200 },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -100, maxDamage = -200, range = 7, shootEffect = CONST_ANI_ICE, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 79,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 90 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 80 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 80 },
-	{ type = COMBAT_FIREDAMAGE, percent = 70 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 80 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 90 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 79, defense = 40,
+})

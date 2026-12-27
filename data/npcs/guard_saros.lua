@@ -1,39 +1,14 @@
-local internalNpcName = "Guard Saros"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 25,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Praised be Suon, the Benevolent King!" },
-}
-
-local npcHandler = npcType:converse()
-
 local price = {}
+
+local npcHandler = npc("Guard Saros", {
+	job = "banker",
+	outfit = { look = 25 },
+	says = { "Praised be Suon, the Benevolent King!" },
+	messages = {
+		walkaway = "I hope to see you soon.",
+		farewell = "Good bye, |PLAYERNAME|. I really hope we'll talk again soon.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -230,11 +205,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "I hope to see you soon.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. I really hope we'll talk again soon.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

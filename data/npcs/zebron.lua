@@ -1,37 +1,13 @@
-local internalNpcName = "Zebron"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 114,
-	lookBody = 18,
-	lookLegs = 71,
-	lookFeet = 128,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hey mate, up for a game of dice?" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Zebron", {
+	job = "banker",
+	outfit = { look = 128, head = 114, body = 18, legs = 71, feet = 128 },
+	says = { "Hey mate, up for a game of dice?" },
+	messages = {
+		greet = "Greetings, high roller. So you care for a game, |PLAYERNAME|?",
+		walkaway = "Hey, you can't leave. Luck is smiling on you. I can feel it!",
+		farewell = "Hey, you can't leave, |PLAYERNAME|. Luck is smiling on you. I can feel it!",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -108,11 +84,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, high roller. So you care for a game, |PLAYERNAME|?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Hey, you can't leave. Luck is smiling on you. I can feel it!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Hey, you can't leave, |PLAYERNAME|. Luck is smiling on you. I can feel it!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

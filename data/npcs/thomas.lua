@@ -1,48 +1,20 @@
-local internalNpcName = "Thomas"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 116,
-	lookBody = 11,
-	lookLegs = 100,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "black book", clientId = 2838, buy = 15 },
-	{ itemName = "blue book", clientId = 2844, sell = 20 },
-	{ itemName = "brown book", clientId = 2837, buy = 15 },
-	{ itemName = "document", clientId = 2818, buy = 12 },
-	{ itemName = "gemmed book", clientId = 2842, sell = 100 },
-	{ itemName = "green book", clientId = 2846, sell = 15 },
-	{ itemName = "greeting card", clientId = 6386, buy = 30 },
-	{ itemName = "grey small book", clientId = 2839, buy = 15 },
-	{ itemName = "inkwell", clientId = 3509, buy = 10, sell = 8 },
-	{ itemName = "orange book", clientId = 2843, sell = 30 },
-	{ itemName = "parchment", clientId = 2814, buy = 8, sell = 5 },
-	{ itemName = "parchment", clientId = 2817, buy = 8 },
-	{ itemName = "scroll", clientId = 2815, buy = 5 },
-	{ itemName = "spellbook", clientId = 3059, buy = 150 },
-	{ itemName = "valentines card", clientId = 6538, buy = 30 },
-}
-
-npcType:register(npcConfig)
+npc("Thomas", {
+	outfit = { look = 128, head = 116, body = 11, legs = 100, feet = 76 },
+	shop = {
+		{ "black book", id = 2838, buy = 15 },
+		{ "blue book", id = 2844, sell = 20 },
+		{ "brown book", id = 2837, buy = 15 },
+		{ "document", id = 2818, buy = 12 },
+		{ "gemmed book", id = 2842, sell = 100 },
+		{ "green book", id = 2846, sell = 15 },
+		{ "greeting card", buy = 30 },
+		{ "grey small book", id = 2839, buy = 15 },
+		{ "inkwell", buy = 10, sell = 8 },
+		{ "orange book", id = 2843, sell = 30 },
+		{ "parchment", id = 2814, buy = 8, sell = 5 },
+		{ "parchment", id = 2817, buy = 8 },
+		{ "scroll", id = 2815, buy = 5 },
+		{ "spellbook", buy = 150 },
+		{ "valentines card", id = 6538, buy = 30 },
+	},
+})

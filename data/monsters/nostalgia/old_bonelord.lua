@@ -1,120 +1,45 @@
-local mType = Game.createMonsterType("Old Beholder")
-local monster = {}
+monster("Old Beholder", {
+	name = "Beholder",
+	health = 260, experience = 170, speed = 85,
+	outfit = { look = 924 },
+	race = "venom",
+	corpse = 5992,
+	pushes_creatures = false,
 
-monster.name = "Beholder"
-monster.description = "a beholder"
-monster.experience = 170
-monster.outfit = {
-	lookType = 924,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
+	distance = 4,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 260
-monster.maxHealth = 260
-monster.race = "venom"
-monster.corpse = 5992
-monster.speed = 85
-monster.manaCost = 0
+	says = { "Olho por Olho!", "Estou olhando para voce!", "Deixe-me dar uma olhada em voce!", "Voce tem o olhar!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 6,
-	summons = {
-		{ name = "Skeleton", chance = 20, interval = 2000, count = 6 },
+	loot = {
+		{ "gold coin", chance = 65, count = 82 },
+		{ 3059, chance = 4.65 }, -- spellbook
+		{ "two handed sword", chance = 3.84 },
+		{ "morning star", chance = 6.95 },
+		{ "longsword", chance = 8.98 },
+		{ "steel shield", chance = 4.001 },
+		{ "bonelord eye", chance = 0.94 },
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Olho por Olho!", yell = false },
-	{ text = "Estou olhando para voce!", yell = false },
-	{ text = "Deixe-me dar uma olhada em voce!", yell = false },
-	{ text = "Voce tem o olhar!", yell = false },
-}
+	resists = { earth = 100, fire = -10, ["life drain"] = 100, ice = 20 },
+	immune = { "invisibility" },
 
-monster.loot = {
-	{ name = "gold coin", chance = 65000, maxCount = 82 },
-	{ id = 3059, chance = 4650 }, -- spellbook
-	{ name = "two handed sword", chance = 3840 },
-	{ name = "morning star", chance = 6950 },
-	{ name = "longsword", chance = 8980 },
-	{ name = "steel shield", chance = 4001 },
-	{ name = "bonelord eye", chance = 940 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 5 } },
+		{ element = "energy", damage = { 15, 45 }, chance = 5, range = 7, missile = "energy" },
+		{ element = "fire", damage = { 25, 45 }, chance = 5, range = 7, missile = "fire" },
+		{ element = "death", damage = { 30, 50 }, chance = 5, range = 7, effect = "small clouds", missile = "sudden death" },
+		{ element = "earth", damage = { 5, 45 }, chance = 5, range = 7, missile = "poison" },
+		{ element = "death", damage = { 5, 50 }, chance = 5, range = 7, missile = "death" },
+		{ element = "life drain", damage = { 0, 45 }, chance = 5, range = 7, effect = "red magic" },
+		{ element = "mana drain", damage = { 5, 35 }, chance = 5, range = 7 },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -5 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_ENERGYDAMAGE, minDamage = -15, maxDamage = -45, range = 7, shootEffect = CONST_ANI_ENERGY, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_FIREDAMAGE, minDamage = -25, maxDamage = -45, range = 7, shootEffect = CONST_ANI_FIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_DEATHDAMAGE, minDamage = -30, maxDamage = -50, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_EARTHDAMAGE, minDamage = -5, maxDamage = -45, range = 7, shootEffect = CONST_ANI_POISON, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_DEATHDAMAGE, minDamage = -5, maxDamage = -50, range = 7, shootEffect = CONST_ANI_DEATH, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -45, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_MANADRAIN, minDamage = -5, maxDamage = -35, range = 7, target = false },
-}
+	armor = 10, defense = 10,
 
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 6,
+		{ "Skeleton", chance = 20 },
+	},
+})

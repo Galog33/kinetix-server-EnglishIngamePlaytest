@@ -1,149 +1,69 @@
-local mType = Game.createMonsterType("Lloyd")
-local monster = {}
+monster("Lloyd", {
+	description = "Lloyd",
+	health = 64000, experience = 50000, speed = 200,
+	outfit = { look = 940 },
+	race = "venom",
+	corpse = 24927,
+	reward_boss = true,
 
-monster.description = "Lloyd"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 940,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1329, rank = "archfoe" },
 
-monster.events = {
-	"ForgottenKnowledgeBossDeath",
-	"LloydPrepareDeath",
-}
+	retarget = { every = 4, chance = 20 },
+	flees_below = 1,
+	events = { "ForgottenKnowledgeBossDeath", "LloydPrepareDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1329,
-	bossRace = RARITY_ARCHFOE,
-}
+	loot = {
+		{ "gold coin", count = 329 },
+		{ "platinum coin", count = 35 },
+		{ 3100 }, -- ring of healing
+		{ "wand of starstorm" },
+		{ "mastermind potion" },
+		{ "violet crystal shard", chance = 71.79, count = 5 },
+		{ "blue crystal shard", chance = 69.23, count = 5 },
+		{ "great spirit potion", chance = 61.54, count = 10 },
+		{ "ultimate health potion", chance = 56.41, count = 10 },
+		{ "green crystal shard", chance = 56.41, count = 5 },
+		{ "great mana potion", chance = 46.15, count = 10 },
+		{ "luminous orb", chance = 41.03 },
+		{ 23542, chance = 38.46 }, -- collar of blue plasma
+		{ "gold token", chance = 30.77 },
+		{ 282, chance = 30.77 }, -- giant shimmering pearl
+		{ "rusted armor", chance = 28.21 },
+		{ 3039, chance = 28.21 }, -- red gem
+		{ "small emerald", chance = 25.64, count = 10 },
+		{ "small amethyst", chance = 25.64, count = 12 },
+		{ "silver token", chance = 25.64 },
+		{ "small topaz", chance = 20.51, count = 10 },
+		{ "small ruby", chance = 17.95, count = 18 },
+		{ "spellbook of warding", chance = 15.38 },
+		{ "yellow gem", chance = 12.82 },
+		{ "small diamond", chance = 10.26, count = 10 },
+		{ "white piece of cloth", chance = 10.26, count = 3 },
+		{ "piece of hell steel", chance = 10.26, count = 3 },
+		{ "blue gem", chance = 10.26 },
+		{ "green gem", chance = 10.26 },
+		{ "lightning legs", chance = 7.69 },
+		{ "violet gem", chance = 7.69 },
+		{ "spellweaver's robe", chance = 5.13 },
+		{ "demon helmet", chance = 5.13 },
+		{ "boots of haste", chance = 2.56 },
+		{ 24959, chance = 0.5, unique = true }, -- part of a rune
+		{ "pillow backpack", chance = 0.256 },
+	},
 
-monster.health = 64000
-monster.maxHealth = 64000
-monster.race = "venom"
-monster.corpse = 24927
-monster.speed = 200
-monster.manaCost = 0
+	resists = { fire = 5, holy = 10, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	attacks = {
+		{ "melee", damage = { 200, 1400 } },
+		{ element = "energy", damage = { 330, 660 }, chance = 12, length = 6, effect = "purple energy" },
+		{ "lloyd wave", damage = { 430, 560 }, chance = 12 },
+		{ "lloyd wave2", damage = { 230, 460 }, chance = 12 },
+		{ "lloyd wave3", damage = { 430, 660 }, chance = 12 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 329 },
-	{ name = "platinum coin", chance = 100000, maxCount = 35 },
-	{ id = 3100, chance = 100000 }, -- ring of healing
-	{ name = "wand of starstorm", chance = 100000 },
-	{ name = "mastermind potion", chance = 100000 },
-	{ name = "violet crystal shard", chance = 71790, maxCount = 5 },
-	{ name = "blue crystal shard", chance = 69230, maxCount = 5 },
-	{ name = "great spirit potion", chance = 61540, maxCount = 10 },
-	{ name = "ultimate health potion", chance = 56410, maxCount = 10 },
-	{ name = "green crystal shard", chance = 56410, maxCount = 5 },
-	{ name = "great mana potion", chance = 46150, maxCount = 10 },
-	{ name = "luminous orb", chance = 41030 },
-	{ id = 23542, chance = 38460 }, -- collar of blue plasma
-	{ name = "gold token", chance = 30770 },
-	{ id = 282, chance = 30770 }, -- giant shimmering pearl
-	{ name = "rusted armor", chance = 28210 },
-	{ id = 3039, chance = 28210 }, -- red gem
-	{ name = "small emerald", chance = 25640, maxCount = 10 },
-	{ name = "small amethyst", chance = 25640, maxCount = 12 },
-	{ name = "silver token", chance = 25640 },
-	{ name = "small topaz", chance = 20510, maxCount = 10 },
-	{ name = "small ruby", chance = 17950, maxCount = 18 },
-	{ name = "spellbook of warding", chance = 15380 },
-	{ name = "yellow gem", chance = 12820 },
-	{ name = "small diamond", chance = 10260, maxCount = 10 },
-	{ name = "white piece of cloth", chance = 10260, maxCount = 3 },
-	{ name = "piece of hell steel", chance = 10260, maxCount = 3 },
-	{ name = "blue gem", chance = 10260 },
-	{ name = "green gem", chance = 10260 },
-	{ name = "lightning legs", chance = 7690 },
-	{ name = "violet gem", chance = 7690 },
-	{ name = "spellweaver's robe", chance = 5130 },
-	{ name = "demon helmet", chance = 5130 },
-	{ name = "boots of haste", chance = 2560 },
-	{ id = 24959, chance = 500, unique = true }, -- part of a rune
-	{ name = "pillow backpack", chance = 256 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -200, maxDamage = -1400 },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_ENERGYDAMAGE, minDamage = -330, maxDamage = -660, length = 6, spread = 0, effect = CONST_ME_PURPLEENERGY, target = false },
-	{ name = "lloyd wave", interval = 2000, chance = 12, minDamage = -430, maxDamage = -560, target = false },
-	{ name = "lloyd wave2", interval = 2000, chance = 12, minDamage = -230, maxDamage = -460, target = false },
-	{ name = "lloyd wave3", interval = 2000, chance = 12, minDamage = -430, maxDamage = -660, target = false },
-}
-
-monster.defenses = {
-	defense = 55,
-	armor = 55,
-	mitigation = 2.35,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 180, maxDamage = 250, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 55, defense = 55, mitigation = 2.35,
+	defenses = {
+		{ heals = { 180, 250 }, chance = 15 },
+	},
+})

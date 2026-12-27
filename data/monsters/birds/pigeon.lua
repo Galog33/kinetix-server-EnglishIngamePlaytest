@@ -1,107 +1,22 @@
-local mType = Game.createMonsterType("Pigeon")
-local monster = {}
+monster("Pigeon", {
+	health = 30, experience = 0, speed = 65,
+	outfit = { look = 531 },
+	corpse = 17429,
+	hostile = false, prey = false,
 
-monster.description = "a pigeon"
-monster.experience = 0
-monster.outfit = {
-	lookType = 531,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 915, class = "bird", kills = { 5, 10, 25 }, points = 1, stars = 0, occurrence = "uncommon",
+		places = "Streets of Venore, Gardens of Night.",
+	},
 
-monster.raceId = 915
-monster.Bestiary = {
-	class = "Bird",
-	race = BESTY_RACE_BIRD,
-	toKill = 25,
-	FirstUnlock = 5,
-	SecondUnlock = 10,
-	CharmsPoints = 1,
-	Stars = 0,
-	Occurrence = 1,
-	Locations = "Streets of Venore, Gardens of Night.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 30,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 30
-monster.maxHealth = 30
-monster.race = "blood"
-monster.corpse = 17429
-monster.speed = 65
-monster.manaCost = 0
+	says = { "Coooo! Cooo!", "Coo! Coooo! Coo! Cooo!", "Coo! Coo! Coooo!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { earth = -10, death = -10 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = false,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Coooo! Cooo!", yell = false },
-	{ text = "Coo! Coooo! Coo! Cooo!", yell = false },
-	{ text = "Coo! Coo! Coooo!", yell = false },
-}
-
-monster.loot = {}
-
-monster.defenses = {
-	defense = 5,
-	armor = 1,
-	mitigation = 0.05,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 1, defense = 5, mitigation = 0.05,
+})

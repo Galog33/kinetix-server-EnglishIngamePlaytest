@@ -1,40 +1,15 @@
-local internalNpcName = "Sister Of Jack"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 77,
-	lookBody = 128,
-	lookLegs = 110,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Where did I put my broom? Mother?" },
-	{ text = "Mother?! Oh no, now I have to do this all over again" },
-	{ text = "Mhmhmhmhm." },
-	{ text = "Lalala..." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Sister Of Jack", {
+	outfit = { look = 136, head = 77, body = 128, legs = 110, feet = 115 },
+	says = {
+		"Where did I put my broom? Mother?",
+		"Mother?! Oh no, now I have to do this all over again",
+		"Mhmhmhmhm.",
+		"Lalala...",
+	},
+	messages = {
+		greet = "Mh hello there. What can I do for you?",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -80,7 +55,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Mh hello there. What can I do for you?")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

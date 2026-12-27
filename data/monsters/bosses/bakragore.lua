@@ -1,154 +1,63 @@
-local mType = Game.createMonsterType("Bakragore")
-local monster = {}
+monster("Bakragore", {
+	description = "Bakragore",
+	health = 660000, experience = 15000000, speed = 250,
+	outfit = { look = 1671 },
+	race = "undead",
+	corpse = 44012,
+	reward_boss = true,
 
-monster.description = "Bakragore"
-monster.experience = 15000000
-monster.outfit = {
-	lookType = 1671,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 2367, rank = "nemesis" },
 
-monster.events = {
-	"RottenBloodBakragoreDeath",
-}
+	retarget = { every = 10, chance = 20 },
+	steady = 98,
+	events = { "RottenBloodBakragoreDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 2367,
-	bossRace = RARITY_NEMESIS,
-}
-
-monster.health = 660000
-monster.maxHealth = 660000
-monster.race = "undead"
-monster.corpse = 44012
-monster.speed = 250
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 10000,
-	chance = 20,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Elder Bloodjaw", chance = 20, interval = 2000, count = 2 },
+	says = {
+		"Light ... darkens!",
+		"Light .. the ... darkness!",
+		"Darkness ... is ... light!",
+		"WILL ... PUNISH ... YOU!",
+		"RAAAR!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Light ... darkens!", yell = false },
-	{ text = "Light .. the ... darkness!", yell = false },
-	{ text = "Darkness ... is ... light!", yell = false },
-	{ text = "WILL ... PUNISH ... YOU!", yell = false },
-	{ text = "RAAAR!", yell = false },
-}
+	loot = {
+		{ "crystal coin", chance = 8.938, count = 165 },
+		{ "ultimate mana potion", chance = 11.433, count = 198 },
+		{ "giant amethyst", chance = 10.57, count = 4 },
+		{ "giant topaz", chance = 10.57, count = 6 },
+		{ "ultimate spirit potion", chance = 11.433, count = 45 },
+		{ "giant ruby", chance = 10.57 },
+		{ "giant sapphire", chance = 10.57 },
+		{ "mastermind potion", chance = 10.938, count = 23 },
+		{ 3039, chance = 10.57, count = 3 }, -- red gem
+		{ "violet gem", chance = 10.97, count = 8 },
+		{ "yellow gem", chance = 10.97, count = 9 },
+		-- { name = "figurine of bakragore", chance = 10970 },
+		-- { name = "bakragore's amalgamation", chance = 570 },
+		{ "spiritual horseshoe", chance = 0.47 },
+		{ 43895, chance = 0.36 }, -- Bag you covet
+	},
 
-monster.loot = {
-	{ name = "crystal coin", chance = 8938, maxCount = 165 },
-	{ name = "ultimate mana potion", chance = 11433, maxCount = 198 },
-	{ name = "giant amethyst", chance = 10570, maxCount = 4 },
-	{ name = "giant topaz", chance = 10570, maxCount = 6 },
-	{ name = "ultimate spirit potion", chance = 11433, maxCount = 45 },
-	{ name = "giant ruby", chance = 10570, maxCount = 1 },
-	{ name = "giant sapphire", chance = 10570, maxCount = 1 },
-	{ name = "mastermind potion", chance = 10938, maxCount = 23 },
-	{ id = 3039, chance = 10570, maxCount = 3 }, -- red gem
-	{ name = "violet gem", chance = 10970, maxCount = 8 },
-	{ name = "yellow gem", chance = 10970, maxCount = 9 },
-	-- { name = "figurine of bakragore", chance = 10970 },
-	-- { name = "bakragore's amalgamation", chance = 570 },
-	{ name = "spiritual horseshoe", chance = 470 },
-	{ id = 43895, chance = 360 }, -- Bag you covet
-}
+	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -3000 },
-	{ name = "combat", interval = 3000, chance = 35, type = COMBAT_ICEDAMAGE, minDamage = -900, maxDamage = -1100, range = 7, radius = 7, shootEffect = CONST_ANI_ICE, effect = 243, target = true },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_DEATHDAMAGE, minDamage = -100, maxDamage = -1000, length = 8, spread = 0, effect = 252, target = false },
-	{ name = "combat", interval = 3000, chance = 30, type = COMBAT_FIREDAMAGE, minDamage = -1000, maxDamage = -2000, length = 8, spread = 0, effect = 249, target = false },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_ICEDAMAGE, minDamage = -950, maxDamage = -2400, range = 7, radius = 3, shootEffect = 37, effect = 240, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -1000, maxDamage = -2500, length = 8, spread = 0, effect = 244, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 3000 } },
+		{ element = "ice", damage = { 900, 1100 }, every = 3, chance = 35, range = 7, radius = 7, effect = "water drop", missile = "ice", aim = "target" },
+		{ element = "death", damage = { 100, 1000 }, chance = 13, length = 8, effect = 252 },
+		{ element = "fire", damage = { 1000, 2000 }, every = 3, chance = 30, length = 8, effect = "agony" },
+		{ element = "ice", damage = { 950, 2400 }, chance = 30, range = 7, radius = 3, effect = 240, missile = "small ice", aim = "target" },
+		{ element = "death", damage = { 1000, 2500 }, chance = 10, length = 8, effect = "avatar" },
+	},
 
-monster.defenses = {
-	defense = 135,
-	armor = 135,
-	{ name = "combat", interval = 3000, chance = 15, type = COMBAT_HEALING, minDamage = 2500, maxDamage = 3500, effect = 236, target = false },
-	{ name = "speed", interval = 4000, chance = 80, speedChange = 700, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-}
+	armor = 135, defense = 135,
+	defenses = {
+		{ heals = { 2500, 3500 }, every = 3, chance = 15, effect = 236 },
+		{ hastens = { by = 0.7, lasts = 6 }, every = 4, chance = 80, effect = "red magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onThink = function(monster, interval) end
-
-mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
-	end
-end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Elder Bloodjaw", chance = 20 },
+	},
+})

@@ -1,124 +1,42 @@
-local mType = Game.createMonsterType("Sulphur Spouter")
-local monster = {}
+monster("Sulphur Spouter", {
+	health = 19000, experience = 11517, speed = 180,
+	outfit = { look = 1547, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	corpse = 39279,
 
-monster.description = "a sulphur spouter"
-monster.experience = 11517
-monster.outfit = {
-	lookType = 1547,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2265, class = "elemental", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Monster Graveyard",
+	},
 
-monster.raceId = 2265
-monster.Bestiary = {
-	class = "Elemental",
-	race = BESTY_RACE_ELEMENTAL,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Monster Graveyard",
-}
+	prefers = { nearest = 100 },
+	distance = 2,
 
-monster.health = 19000
-monster.maxHealth = 19000
-monster.race = "blood"
-monster.corpse = 39279
-monster.speed = 180
-monster.manaCost = 0
+	says = { "Gruugl..." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "Sulphur Powder", chance = 39.44 },
+		{ "Crystal Coin", chance = 22.31, count = 2 },
+		{ "Ultimate Mana Potion", chance = 12.89, count = 2 },
+		{ "Yellow Gem", chance = 2.82 },
+		{ 282, chance = 2.45 }, -- Giant Shimmering Pearl (Green)
+		{ "Slightly Rusted Legs", chance = 2.42 },
+		{ "Knight Legs", chance = 2.36 },
+		{ 3039, chance = 2.19 }, -- Red Gem
+		{ "Warrior's Shield", chance = 1.76 },
+		{ 23533, chance = 1.11 }, -- Ring of Red Plasma
+		{ "Fire Sword", chance = 0.77 },
+		{ "Crystal Crossbow", chance = 0.51 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { fire = 25, holy = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 2,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 801 } },
+		{ element = "physical", damage = { 800, 1200 }, every = 3.5, chance = 35, range = 4, effect = "yellow rings", missile = "holy" },
+		{ element = "fire", damage = { 800, 1200 }, every = 4, chance = 20, radius = 4, effect = "yellow smoke", aim = "target" },
+		{ "sulphur spouter wave", damage = { 650, 900 }, every = 4.5, chance = 30 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Gruugl...", yell = false },
-}
-
-monster.loot = {
-	{ name = "Sulphur Powder", chance = 39440 },
-	{ name = "Crystal Coin", chance = 22310, minCount = 1, maxCount = 2 },
-	{ name = "Ultimate Mana Potion", chance = 12890, minCount = 1, maxCount = 2 },
-	{ name = "Yellow Gem", chance = 2820 },
-	{ id = 282, chance = 2450 }, -- Giant Shimmering Pearl (Green)
-	{ name = "Slightly Rusted Legs", chance = 2420 },
-	{ name = "Knight Legs", chance = 2360 },
-	{ id = 3039, chance = 2190 }, -- Red Gem
-	{ name = "Warrior's Shield", chance = 1760 },
-	{ id = 23533, chance = 1110 }, -- Ring of Red Plasma
-	{ name = "Fire Sword", chance = 770 },
-	{ name = "Crystal Crossbow", chance = 510 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -801 },
-	{ name = "combat", interval = 3500, chance = 35, type = COMBAT_PHYSICALDAMAGE, minDamage = -800, maxDamage = -1200, range = 4, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_YELLOW_RINGS, target = true },
-	{ name = "combat", interval = 4000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -800, maxDamage = -1200, radius = 4, effect = CONST_ME_YELLOWSMOKE, target = true },
-	{ name = "sulphur spouter wave", interval = 4500, chance = 30, minDamage = -650, maxDamage = -900 },
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 84,
-	mitigation = 2.05,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 84, defense = 110, mitigation = 2.05,
+})

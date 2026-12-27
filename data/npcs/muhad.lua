@@ -1,41 +1,24 @@
-local internalNpcName = "Muhad"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 146,
-	lookHead = 116,
-	lookBody = 116,
-	lookLegs = 78,
-	lookFeet = 114,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "here" }, StdModule.say, { npcHandler = npcHandler, text = "I am the leader of the true sons of {Daraman}." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the leader of the true sons of {Daraman}." })
-keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "This is our home - the land of the desert." })
-keywordHandler:addKeyword({ "{Ankrahmun}" }, StdModule.say, { npcHandler = npcHandler, text = "We will fight that city until we get back what belongs to us." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "We avoid these places you call cities." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "I would go crazy living in a cage like that." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "We have nothing that would be of value for you." })
-keywordHandler:addKeyword({ "undead" }, StdModule.say, { npcHandler = npcHandler, text = "That is the curse for not following the rules of the desert. No son of the desert has ever come back from the dead." })
-keywordHandler:addKeyword({ "daraman" }, StdModule.say, { npcHandler = npcHandler, text = "We have nothing that would be of value for you." })
+local npcHandler = npc("Muhad", {
+	job = "sailor",
+	outfit = { look = 146, head = 116, body = 116, legs = 78, feet = 114, addons = 2 },
+	still = true,
+	messages = {
+		greet = "Be greeted, foreigner under the sun of Darama. What brings you {here}?",
+		farewell = "May Daraman be with you on your travels.",
+		walkaway = "May Daraman be with you on your travels.",
+	},
+	answers = {
+		{ "here", text = "I am the leader of the true sons of {Daraman}." },
+		{ "job", text = "I am the leader of the true sons of {Daraman}." },
+		{ "daraman", text = "This is our home - the land of the desert." },
+		{ "ankrahmun", text = "We will fight that city until we get back what belongs to us." },
+		{ "darashia", text = "We avoid these places you call cities." },
+		{ "city", text = "I would go crazy living in a cage like that." },
+		{ "offer", text = "We have nothing that would be of value for you." },
+		{ "undead", text = "That is the curse for not following the rules of the desert. No son of the desert has ever come back from the dead." },
+		{ "daraman", text = "We have nothing that would be of value for you." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -82,11 +65,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted, foreigner under the sun of Darama. What brings you {here}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May Daraman be with you on your travels.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May Daraman be with you on your travels.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

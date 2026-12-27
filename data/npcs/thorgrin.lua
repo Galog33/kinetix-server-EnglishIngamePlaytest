@@ -1,49 +1,37 @@
-local internalNpcName = "Thorgrin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 66,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Ask me for a passage..." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, text, action, discount)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = text or "Do you seek a ride to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = discount or "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = discount or "postman", destination = destination, text = "Full steam ahead!" }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Then not", reset = true })
-end
-
-addTravelKeyword("kazordoon", 210, Position(32659, 31957, 15))
-addTravelKeyword("cormaya", 110, Position(33310, 31988, 15))
-addTravelKeyword("gnomprona", 200, Position(33516, 32856, 14), "Would you like to travel to Gnomprona for |TRAVELCOST|?", nil, "postman")
-
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want me take you to {Cormaya}, {Kazordoon} or {Gnomprona}?" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|! May earth protect you on the rocky grounds. If you need a {passage} back, I can help you.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Thorgrin", {
+	job = "sailor",
+	outfit = { look = 66 },
+	says = { "Ask me for a passage..." },
+	messages = {
+		greet = "Welcome, |PLAYERNAME|! May earth protect you on the rocky grounds. If you need a {passage} back, I can help you.",
+		farewell = "Good bye.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"kazordoon",
+			text = "Do you seek a ride to Kazordoon for |TRAVELCOST|?",
+			cost = 210,
+			discount = "postman",
+			yes = { text = "Full steam ahead!", travel = Position(32659, 31957, 15) },
+			no = "Then not",
+		},
+		{
+			"cormaya",
+			text = "Do you seek a ride to Cormaya for |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = { text = "Full steam ahead!", travel = Position(33310, 31988, 15) },
+			no = "Then not",
+		},
+		{
+			"gnomprona",
+			text = "Would you like to travel to Gnomprona for |TRAVELCOST|?",
+			cost = 200,
+			discount = "postman",
+			yes = { text = "Full steam ahead!", travel = Position(33516, 32856, 14) },
+			no = "Then not",
+		},
+		{ "passage", text = "Do you want me take you to {Cormaya}, {Kazordoon} or {Gnomprona}?" },
+	},
+})

@@ -1,106 +1,33 @@
-local mType = Game.createMonsterType("Troll Marauder")
-local monster = {}
+monster("Troll Marauder", {
+	health = 70, experience = 40, speed = 60,
+	outfit = { look = 281 },
+	corpse = 861,
+	mana = 350, summonable = true, convinceable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a troll marauder"
-monster.experience = 40
-monster.outfit = {
-	lookType = 281,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 15, steady = 95,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 70
-monster.maxHealth = 70
-monster.race = "blood"
-monster.corpse = 861
-monster.speed = 60
-monster.manaCost = 350
+	loot = {
+		{ 21470, chance = 5.19, count = 3 }, -- simple arrow
+		{ 9689, chance = 2.6 }, -- bunch of troll hair
+		{ 3031, count = 8 }, -- gold coin
+		{ 3552, chance = 5.19 }, -- leather boots
+		{ 3577, chance = 24.68 }, -- meat
+		{ 3054, chance = 1.3 }, -- silver amulet
+		{ 3277, chance = 25.97 }, -- spear
+		{ 3336, chance = 10.39 }, -- studded club
+		{ 3378, chance = 9.09 }, -- studded armor
+		{ 11515, chance = 5.19 }, -- trollroot
+		{ 3412, chance = 11.69 }, -- wooden shield
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 0,
-}
+	resists = { physical = -15, energy = 10, fire = 10, ice = 10, holy = 10, death = -10 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", skill = 10, attack = 25 },
+	},
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 21470, chance = 5190, maxCount = 3 }, -- simple arrow
-	{ id = 9689, chance = 2600 }, -- bunch of troll hair
-	{ id = 3031, chance = 100000, maxCount = 8 }, -- gold coin
-	{ id = 3552, chance = 5190 }, -- leather boots
-	{ id = 3577, chance = 24680 }, -- meat
-	{ id = 3054, chance = 1300 }, -- silver amulet
-	{ id = 3277, chance = 25970 }, -- spear
-	{ id = 3336, chance = 10390 }, -- studded club
-	{ id = 3378, chance = 9090 }, -- studded armor
-	{ id = 11515, chance = 5190 }, -- trollroot
-	{ id = 3412, chance = 11690 }, -- wooden shield
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 10, attack = 25 },
-}
-
-monster.defenses = {
-	defense = 4,
-	armor = 8,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 4,
+})

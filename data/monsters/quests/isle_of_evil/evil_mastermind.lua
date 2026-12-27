@@ -1,124 +1,51 @@
-local mType = Game.createMonsterType("Evil Mastermind")
-local monster = {}
+monster("Evil Mastermind", {
+	description = "Evil Mastermind",
+	health = 1295, experience = 675, speed = 175,
+	outfit = { look = 256 },
+	race = "undead",
+	corpse = 7256,
+	light = { level = 3, color = 180 },
+	reward_boss = true,
 
-monster.description = "Evil Mastermind"
-monster.experience = 675
-monster.outfit = {
-	lookType = 256,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 569, rank = "bane" },
 
-monster.bosstiary = {
-	bossRaceId = 569,
-	bossRace = RARITY_BANE,
-}
+	retarget = { every = 5, chance = 8 },
+	distance = 3,
+	avoids = { "fire", "energy" },
 
-monster.health = 1295
-monster.maxHealth = 1295
-monster.race = "undead"
-monster.corpse = 7256
-monster.speed = 175
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 3,
-	color = 180,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "vampire", chance = 40, interval = 2000, count = 3 },
+	says = {
+		"You won't stop my masterplan to flood the world market with fake Bonelord language dictionaries!",
+		"My calculations tell me you'll die!",
+		"You can't stop me!",
+		"Beware! My evil monolog is coming!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You won't stop my masterplan to flood the world market with fake Bonelord language dictionaries!", yell = false },
-	{ text = "My calculations tell me you'll die!", yell = false },
-	{ text = "You can't stop me!", yell = false },
-	{ text = "Beware! My evil monolog is coming!", yell = false },
-}
+	loot = {
+		{ 9391, chance = 10 }, -- fan club membership card
+		{ 3031, count = 95 }, -- gold coin
+		{ 3035, chance = 93, count = 3 }, -- platinum coin
+	},
 
-monster.loot = {
-	{ id = 9391, chance = 10000 }, -- fan club membership card
-	{ id = 3031, chance = 100000, maxCount = 95 }, -- gold coin
-	{ id = 3035, chance = 93000, maxCount = 3 }, -- platinum coin
-}
+	resists = { physical = 5, energy = 90, earth = 100, ice = 20, holy = -5, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 1200, chance = 100, minDamage = 0, maxDamage = -77 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = -50, maxDamage = -78, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_FIREDAMAGE, minDamage = -66, maxDamage = -72, range = 7, radius = 4, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_ENERGYDAMAGE, minDamage = -36, maxDamage = -57, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_LIFEDRAIN, minDamage = -70, maxDamage = -73, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_MANADRAIN, minDamage = -59, maxDamage = -75, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -600, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 77 }, every = 1.2 },
+		{ element = "physical", damage = { 50, 78 }, chance = 30, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "fire", damage = { 66, 72 }, chance = 30, range = 7, radius = 4, effect = "fire area", missile = "fire", aim = "target" },
+		{ element = "energy", damage = { 36, 57 }, chance = 30, range = 7, effect = "energy area", missile = "energy" },
+		{ element = "life drain", damage = { 70, 73 }, chance = 30, range = 7, effect = "red magic" },
+		{ element = "mana drain", damage = { 59, 75 }, chance = 30, range = 7, effect = "red magic" },
+		{ slows = { by = 0.6, lasts = 20 }, chance = 15, range = 7, effect = "red magic" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 0.40,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 50, maxDamage = 110, effect = CONST_ME_ENERGYHIT, target = false },
-}
+	armor = 30, defense = 30, mitigation = 0.4,
+	defenses = {
+		{ heals = { 50, 110 }, chance = 30, effect = "energy hit" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "vampire", chance = 40 },
+	},
+})

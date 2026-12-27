@@ -1,135 +1,54 @@
-local mType = Game.createMonsterType("Sea Serpent")
-local monster = {}
+monster("Sea Serpent", {
+	health = 1950, experience = 2300, speed = 240,
+	outfit = { look = 275 },
+	corpse = 949,
 
-monster.description = "a sea serpent"
-monster.experience = 2300
-monster.outfit = {
-	lookType = 275,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 438, class = "reptile", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Sea Serpent Area and Seacrest Grounds.",
+	},
 
-monster.raceId = 438
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Sea Serpent Area and Seacrest Grounds.",
-}
+	prefers = { nearest = 100 },
+	steady = 70,
 
-monster.health = 1950
-monster.maxHealth = 1950
-monster.race = "blood"
-monster.corpse = 949
-monster.speed = 240
-monster.manaCost = 0
+	shouts = { "CHHHRRRR", "HISSSS" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small sapphire", chance = 5.6, count = 3 },
+		{ "gold coin", chance = 38, count = 100 },
+		{ "gold coin", chance = 30, count = 100 },
+		{ "gold coin", chance = 30, count = 36 },
+		{ "platinum coin", chance = 25, count = 3 },
+		{ 3049, chance = 0.4 }, -- stealth ring
+		{ 3098, chance = 1.1 }, -- ring of healing
+		{ "serpent sword", chance = 4.2 },
+		{ "plate legs", chance = 7.15 },
+		{ "dragon ham", chance = 60, count = 2 },
+		{ "strong health potion", chance = 5.5 },
+		{ "strong mana potion", chance = 3.85 },
+		{ "great mana potion", chance = 0.92 },
+		{ "glacier amulet", chance = 0.88 },
+		{ "glacier kilt", chance = 0.43 },
+		{ "spirit cloak", chance = 2.9 },
+		{ "focus cape", chance = 0.37 },
+		{ "crystalline armor", chance = 0.09 },
+		{ "northwind rod", chance = 0.93 },
+		{ "sea serpent scale", chance = 10.2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -10, energy = -5, fire = 30, drown = 100, ice = 100, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 } },
+		{ element = "earth", damage = { 60, 300 }, chance = 15, length = 7, spread = 2, effect = "small plants" },
+		{ element = "ice", damage = { 101, 300 }, chance = 15, length = 7, spread = 2, effect = "ice attack" },
+		{ "sea serpent drown", chance = 15, range = 5 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "CHHHRRRR", yell = true },
-	{ text = "HISSSS", yell = true },
-}
-
-monster.loot = {
-	{ name = "small sapphire", chance = 5600, maxCount = 3 },
-	{ name = "gold coin", chance = 38000, maxCount = 100 },
-	{ name = "gold coin", chance = 30000, maxCount = 100 },
-	{ name = "gold coin", chance = 30000, maxCount = 36 },
-	{ name = "platinum coin", chance = 25000, maxCount = 3 },
-	{ id = 3049, chance = 400 }, -- stealth ring
-	{ id = 3098, chance = 1100 }, -- ring of healing
-	{ name = "serpent sword", chance = 4200 },
-	{ name = "plate legs", chance = 7150 },
-	{ name = "dragon ham", chance = 60000, maxCount = 2 },
-	{ name = "strong health potion", chance = 5500 },
-	{ name = "strong mana potion", chance = 3850 },
-	{ name = "great mana potion", chance = 920 },
-	{ name = "glacier amulet", chance = 880 },
-	{ name = "glacier kilt", chance = 430 },
-	{ name = "spirit cloak", chance = 2900 },
-	{ name = "focus cape", chance = 370 },
-	{ name = "crystalline armor", chance = 90 },
-	{ name = "northwind rod", chance = 930 },
-	{ name = "sea serpent scale", chance = 10200 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -60, maxDamage = -300, length = 7, spread = 2, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -101, maxDamage = -300, length = 7, spread = 2, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "sea serpent drown", interval = 2000, chance = 15, range = 5, target = false },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 25,
-	mitigation = 1.04,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 70, maxDamage = 273, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 400, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 30 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 45, mitigation = 1.04,
+	defenses = {
+		{ heals = { 70, 273 }, chance = 30, effect = "blue magic" },
+		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

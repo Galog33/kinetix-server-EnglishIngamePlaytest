@@ -1,31 +1,10 @@
-local internalNpcName = "The Empress"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1188,
-	lookHead = 79,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 3,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("The Empress", {
+	job = "trader",
+	outfit = { look = 1188, head = 79, feet = 3, addons = 3 },
+	messages = {
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -58,11 +37,8 @@ local function greetCallback(npc, creature)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)

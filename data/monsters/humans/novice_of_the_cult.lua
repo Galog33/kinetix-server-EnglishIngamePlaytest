@@ -1,135 +1,47 @@
-local mType = Game.createMonsterType("Novice of the Cult")
-local monster = {}
+monster("Novice of the Cult", {
+	health = 285, experience = 100, speed = 100,
+	outfit = { look = 133, head = 114, body = 114, legs = 76, feet = 114 },
+	corpse = 18186,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a novice of the cult"
-monster.experience = 100
-monster.outfit = {
-	lookType = 133,
-	lookHead = 114,
-	lookBody = 114,
-	lookLegs = 76,
-	lookFeet = 114,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 255
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Liberty Bay Cult Cave, Formorgar Mines, Yalahar Magician Quarter, \z
-		in the caves on top of the Hrodmir mountains.",
-}
-
-monster.health = 285
-monster.maxHealth = 285
-monster.race = "blood"
-monster.corpse = 18186
-monster.speed = 100
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 40,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "Chicken", chance = 10, interval = 2000, count = 1 },
+	bestiary = {
+		number = 255, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Liberty Bay Cult Cave, Formorgar Mines, Yalahar Magician Quarter, in the caves on top of the Hrodmir mountains.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Fear us!", yell = false },
-	{ text = "You will not tell anyone what you have seen!", yell = false },
-	{ text = "Your curiosity will be punished!", yell = false },
-}
+	flees_below = 40,
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ id = 2828, chance = 700 }, -- book
-	{ name = "small diamond", chance = 210 },
-	{ name = "gold coin", chance = 43380, maxCount = 40 },
-	{ name = "wand of vortex", chance = 450 },
-	{ name = "garlic necklace", chance = 420 },
-	{ id = 3097, chance = 500 }, -- dwarven ring
-	{ name = "scarf", chance = 2900 },
-	{ name = "pirate voodoo doll", chance = 520 },
-	{ id = 6087, chance = 970 }, -- music sheet
-	{ name = "cultish robe", chance = 1030 },
-	{ name = "rope belt", chance = 5910 },
-}
+	says = { "Fear us!", "You will not tell anyone what you have seen!", "Your curiosity will be punished!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -65, condition = { type = CONDITION_POISON, totalDamage = 1, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -20, maxDamage = -80, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, effect = CONST_ME_MAGIC_RED, target = true },
-}
+	loot = {
+		{ 2828, chance = 0.7 }, -- book
+		{ "small diamond", chance = 0.21 },
+		{ "gold coin", chance = 43.38, count = 40 },
+		{ "wand of vortex", chance = 0.45 },
+		{ "garlic necklace", chance = 0.42 },
+		{ 3097, chance = 0.5 }, -- dwarven ring
+		{ "scarf", chance = 2.9 },
+		{ "pirate voodoo doll", chance = 0.52 },
+		{ 6087, chance = 0.97 }, -- music sheet
+		{ "cultish robe", chance = 1.03 },
+		{ "rope belt", chance = 5.91 },
+	},
 
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-	mitigation = 0.62,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 20, maxDamage = 40, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { physical = -10, energy = -8, earth = 10, fire = -5, ice = 10, holy = 10, death = -8 },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -8 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -8 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 65 }, over_time = { condition = "poison", total = 1, every = 4 } },
+		{ element = "life drain", damage = { 20, 80 }, chance = 15, range = 7, radius = 1, effect = "red magic", missile = "poison", aim = "target" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
+	armor = 15, defense = 15, mitigation = 0.62,
+	defenses = {
+		{ heals = { 20, 40 }, chance = 15, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "Chicken", chance = 10 },
+	},
+})

@@ -1,39 +1,17 @@
-local internalNpcName = "Ongulf"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 70,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{
-		text = "Great, another supply ship is due. How is a dwarf supposed to work under these conditions?",
-	},
-	{
-		text = "Ah, there's nothing like the sound of hammers in the morning.",
-	},
-}
-
-local npcHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Ongulf", {
+	job = "sailor",
+	outfit = { look = 70 },
+	says = {
+		"Great, another supply ship is due. How is a dwarf supposed to work under these conditions?",
+		"Ah, there's nothing like the sound of hammers in the morning.",
+	},
+	messages = {
+		greet = "Hello, |PLAYERNAME|. You've come at a good time for our {project}.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -228,8 +206,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello, |PLAYERNAME|. You've come at a good time for our {project}.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

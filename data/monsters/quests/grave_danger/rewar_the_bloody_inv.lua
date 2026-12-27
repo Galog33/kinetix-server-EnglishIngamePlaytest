@@ -1,120 +1,25 @@
-local mType = Game.createMonsterType("Rewar The Bloody Inv")
-local monster = {}
+monster("Rewar The Bloody Inv", {
+	name = "Rewar The Bloody",
+	health = 250000, experience = 0, speed = 250,
+	outfit = { look = 633, head = 79, body = 94, legs = 57, addons = 3 },
+	race = "venom",
 
-monster.name = "Rewar The Bloody"
-monster.description = "a rewar the bloody"
-monster.experience = 0
-monster.outfit = {
-	lookType = 633,
-	lookHead = 79,
-	lookBody = 94,
-	lookLegs = 57,
-	lookFeet = 0,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
+	events = { "rewar_the_bloody" },
 
-monster.health = 250000
-monster.maxHealth = 250000
-monster.race = "venom"
-monster.corpse = 0
-monster.speed = 250
-monster.manaCost = 0
-monster.maxSummons = 0
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	absorbs = { earth = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.events = {
-	"rewar_the_bloody",
-}
+	attacks = {
+		{ "melee", damage = { 800, 1200 } },
+		{ element = "drown", damage = { 700, 800 }, every = 3, chance = 46, length = 7, spread = 5, effect = "bubbles" },
+		{ element = "life drain", damage = { 700, 900 }, every = 5, chance = 70, length = 7, effect = "red magic" },
+		{ element = "earth", damage = { 700, 800 }, every = 6, chance = 46, length = 7, spread = 5, effect = "poison area" },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	pet = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -800, maxDamage = -1200 },
-	{ name = "combat", interval = 3000, chance = 46, type = COMBAT_DROWNDAMAGE, minDamage = -700, maxDamage = -800, length = 7, spread = 5, effect = CONST_ME_BUBBLES, target = false },
-	{ name = "combat", interval = 5000, chance = 70, type = COMBAT_LIFEDRAIN, minDamage = -700, maxDamage = -900, length = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 6000, chance = 46, type = COMBAT_EARTHDAMAGE, minDamage = -700, maxDamage = -800, length = 7, spread = 5, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 78,
-	{ name = "combat", interval = 2000, chance = 54, type = COMBAT_HEALING, minDamage = 900, maxDamage = 1000, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-monster.heals = {
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-}
-
-mType.onThink = function(monster, interval) end
-
-mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
-	end
-end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
-
-mType:register(monster)
+	armor = 78, defense = 25,
+	defenses = {
+		{ heals = { 900, 1000 }, chance = 54, effect = "blue magic" },
+	},
+})

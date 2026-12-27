@@ -1,126 +1,41 @@
-local mType = Game.createMonsterType("Crypt Shambler")
-local monster = {}
+monster("Crypt Shambler", {
+	health = 330, experience = 195, speed = 70,
+	outfit = { look = 100 },
+	race = "undead",
+	corpse = 6029,
+	mana = 580, convinceable = true, illusionable = true,
 
-monster.description = "a crypt shambler"
-monster.experience = 195
-monster.outfit = {
-	lookType = 100,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 100, class = "undead", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Ankrahmun Tombs, Trapwood, Ramoa, Hellgate, Helheim, Mount Sternum Undead Cave, Deeper Catacombs, Cemetery Quarter, Treasure Island, Upper Spike, Lion's Rock.",
+	},
 
-monster.raceId = 100
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Ankrahmun Tombs, Trapwood, Ramoa, Hellgate, Helheim, Mount Sternum Undead Cave, Deeper Catacombs, \z
-		Cemetery Quarter, Treasure Island, Upper Spike, Lion's Rock.",
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	avoids = { "fire", "energy" },
 
-monster.health = 330
-monster.maxHealth = 330
-monster.race = "undead"
-monster.corpse = 6029
-monster.speed = 70
-monster.manaCost = 580
+	says = { "Aaaaahhhh!", "Hoooohhh!", "Uhhhhhhh!", "Chhhhhhh!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small diamond", chance = 0.51 },
+		{ "gold coin", chance = 57, count = 55 },
+		{ "rotten meat", chance = 1.85 },
+		{ 3115, chance = 5 }, -- bone
+		{ "throwing star", chance = 0.91, count = 3 },
+		{ "bone sword", chance = 1 },
+		{ "iron helmet", chance = 2.13 },
+		{ "iron helmet", chance = 2 },
+		{ "bone shield", chance = 1 },
+		{ "worm", chance = 9, count = 10 },
+		{ "half-digested piece of meat", chance = 5 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	resists = { earth = 100, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
+	immune = { "paralysis" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 140 } },
+		{ element = "life drain", damage = { 28, 55 }, chance = 15, range = 1 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Aaaaahhhh!", yell = false },
-	{ text = "Hoooohhh!", yell = false },
-	{ text = "Uhhhhhhh!", yell = false },
-	{ text = "Chhhhhhh!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small diamond", chance = 510 },
-	{ name = "gold coin", chance = 57000, maxCount = 55 },
-	{ name = "rotten meat", chance = 1850 },
-	{ id = 3115, chance = 5000 }, -- bone
-	{ name = "throwing star", chance = 910, maxCount = 3 },
-	{ name = "bone sword", chance = 1000 },
-	{ name = "iron helmet", chance = 2130 },
-	{ name = "iron helmet", chance = 2000 },
-	{ name = "bone shield", chance = 1000 },
-	{ name = "worm", chance = 9000, maxCount = 10 },
-	{ name = "half-digested piece of meat", chance = 5000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -140 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -28, maxDamage = -55, range = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 30,
-	mitigation = 0.64,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 25, mitigation = 0.64,
+})

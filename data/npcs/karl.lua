@@ -1,31 +1,46 @@
-local internalNpcName = "Karl"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 58,
-	lookBody = 49,
-	lookLegs = 70,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Karl", {
+	job = "banker",
+	outfit = { look = 128, head = 58, body = 49, legs = 70, feet = 115 },
+	shop = {
+		{ "bottle of whisper beer", buy = 80 },
+		{ "mug of beer", id = 2880, buy = 20, count = 3 },
+		{ "vial of beer", id = 2874, buy = 20, count = 3 },
+	},
+	messages = {
+		walkaway = "Please come back, but don't tell others.",
+		farewell = "Please come back, but don't tell others.",
+		greet = "Pshhhht! Not that loud ... but welcome.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "army", text = "Their army is the tool of opression. Hunting down every alcohol smuggler they can get." },
+		{ "women", text = "Their army is the tool of opression. Hunting down every alcohol smuggler they can get." },
+		{ "hard stuff", text = "Todd took all the money we could gather to buy us the best stuff on the whole continent." },
+		{ "headquarters", text = "Well it's more a hidden tavern, so to say." },
+		{ "hugo", text = "I think Todd mentioned a Hugo once." },
+		{ "job", text = "I am the responsible for our ... uhm ... resistance." },
+		{ "saloon", text = "I am the responsible for our ... uhm ... resistance." },
+		{ "welcome", text = "I am the responsible for our ... uhm ... resistance." },
+		{ "karl", text = "Who told you that???" },
+		{ "king", text = "I'm sure if the king learns about our tragedy, he will support us with alcohol." },
+		{ "thais", text = "I'm sure if the king learns about our tragedy, he will support us with alcohol." },
+		{ "alcohol", text = "Those crazy women forbid us alcohol in the city! Imagine that!" },
+		{ "laws", text = "Those crazy women forbid us alcohol in the city! Imagine that!" },
+		{ "needs", text = "Those crazy women forbid us alcohol in the city! Imagine that!" },
+		{ "opression", text = "Those crazy women forbid us alcohol in the city! Imagine that!" },
+		{ "name", text = "I won't tell you my name." },
+		{ "news", text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." },
+		{ "rumors", text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." },
+		{ "eloise", text = "Well, shes not that bad ... but some of her laws are." },
+		{ "queen", text = "Well, shes not that bad ... but some of her laws are." },
+		{ "resistance", text = "We fight the opression of the males and male needs by the women. This is our secret headquarters." },
+		{ "smuggler", text = "We collected money and hired one of the best smuggler in the whole land. His name is Todd." },
+		{ "special", text = "Carlin is known for its evergreen plants which the local druids have grown." },
+		{ "tavern", text = "Our offers are limited but here a man can buy what a man needs." },
+		{ "tim", text = "Ah, Tim was such a ladies' man in his youth. He has broken many hearts and the women fainted on account of his kisses. Today they faint on account of his breath." },
+		{ "todd", text = "A true fighter for malehood. He will bring us all the hard stuff from Thais and even contact the king there to support us." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -70,42 +85,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Please come back, but don't tell others.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Please come back, but don't tell others.")
-npcHandler:setMessage(MESSAGE_GREET, "Pshhhht! Not that loud ... but welcome.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Their army is the tool of opression. Hunting down every alcohol smuggler they can get." })
-keywordHandler:addKeyword({ "women" }, StdModule.say, { npcHandler = npcHandler, text = "Their army is the tool of opression. Hunting down every alcohol smuggler they can get." })
-keywordHandler:addKeyword({ "hard stuff" }, StdModule.say, { npcHandler = npcHandler, text = "Todd took all the money we could gather to buy us the best stuff on the whole continent." })
-keywordHandler:addKeyword({ "headquarters" }, StdModule.say, { npcHandler = npcHandler, text = "Well it's more a hidden tavern, so to say." })
-keywordHandler:addKeyword({ "hugo" }, StdModule.say, { npcHandler = npcHandler, text = "I think Todd mentioned a Hugo once." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the responsible for our ... uhm ... resistance." })
-keywordHandler:addKeyword({ "saloon" }, StdModule.say, { npcHandler = npcHandler, text = "I am the responsible for our ... uhm ... resistance." })
-keywordHandler:addKeyword({ "welcome" }, StdModule.say, { npcHandler = npcHandler, text = "I am the responsible for our ... uhm ... resistance." })
-keywordHandler:addKeyword({ "karl" }, StdModule.say, { npcHandler = npcHandler, text = "Who told you that???" })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sure if the king learns about our tragedy, he will support us with alcohol." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sure if the king learns about our tragedy, he will support us with alcohol." })
-keywordHandler:addKeyword({ "alcohol" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
-keywordHandler:addKeyword({ "laws" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
-keywordHandler:addKeyword({ "needs" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
-keywordHandler:addKeyword({ "opression" }, StdModule.say, { npcHandler = npcHandler, text = "Those crazy women forbid us alcohol in the city! Imagine that!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I won't tell you my name." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
-keywordHandler:addKeyword({ "rumors" }, StdModule.say, { npcHandler = npcHandler, text = "Some travelers from Edron told about a great treasure guarded by cruel demons in the dungeons there." })
-keywordHandler:addKeyword({ "eloise" }, StdModule.say, { npcHandler = npcHandler, text = "Well, shes not that bad ... but some of her laws are." })
-keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, text = "Well, shes not that bad ... but some of her laws are." })
-keywordHandler:addKeyword({ "resistance" }, StdModule.say, { npcHandler = npcHandler, text = "We fight the opression of the males and male needs by the women. This is our secret headquarters." })
-keywordHandler:addKeyword({ "smuggler" }, StdModule.say, { npcHandler = npcHandler, text = "We collected money and hired one of the best smuggler in the whole land. His name is Todd." })
-keywordHandler:addKeyword({ "special" }, StdModule.say, { npcHandler = npcHandler, text = "Carlin is known for its evergreen plants which the local druids have grown." })
-keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "Our offers are limited but here a man can buy what a man needs." })
-keywordHandler:addKeyword({ "tim" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, Tim was such a ladies' man in his youth. He has broken many hearts and the women fainted on account of his kisses. Today they faint on account of his breath." })
-keywordHandler:addKeyword({ "todd" }, StdModule.say, { npcHandler = npcHandler, text = "A true fighter for malehood. He will bring us all the hard stuff from Thais and even contact the king there to support us." })
-
-npcConfig.shop = {
-	{ itemName = "bottle of whisper beer", clientId = 6106, buy = 80 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 20, count = 3 },
-	{ itemName = "vial of beer", clientId = 2874, buy = 20, count = 1, subType = 3 },
-}
-
-npcType:register(npcConfig)

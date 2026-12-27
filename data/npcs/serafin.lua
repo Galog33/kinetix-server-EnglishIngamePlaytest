@@ -1,33 +1,39 @@
-local internalNpcName = "Serafin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 96,
-	lookBody = 123,
-	lookLegs = 86,
-	lookFeet = 98,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
+
+local npcHandler = npc("Serafin", {
+	outfit = { look = 129, head = 96, body = 123, legs = 86, feet = 98 },
+	shop = {
+		{ "aubergine", buy = 8 },
+		{ "banana", buy = 5 },
+		{ "blueberry", buy = 1 },
+		{ "carrot", buy = 3 },
+		{ "cherry", buy = 1 },
+		{ "corncob", buy = 3 },
+		{ "grapes", buy = 3 },
+		{ "juice squeezer", buy = 100 },
+		{ "lemon", buy = 3 },
+		{ "mango", buy = 10 },
+		{ "melon", buy = 10 },
+		{ "orange", buy = 10 },
+		{ "potato", buy = 4 },
+		{ "pumpkin", buy = 10 },
+		{ "strawberry", buy = 2 },
+		{ "white mushroom", buy = 10 },
+	},
+	messages = {
+		greet = "Welcome to my fruit and vegetable store, |PLAYERNAME|! Ask me for a {trade} if you'd like to see my wares.",
+	},
+	answers = {
+		{
+			"alori mort",
+			text = "There's something about these words which makes me feel awkward. Or maybe it's you who causes that feeling. You better get lost.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
+			end,
+		},
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -47,31 +53,5 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	end
 end
---Basic
-keywordHandler:addKeyword({ "alori mort" }, StdModule.say, { npcHandler = npcHandler, text = "There's something about these words which makes me feel awkward. Or maybe it's you who causes that feeling. You better get lost." }, function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
-end)
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to my fruit and vegetable store, |PLAYERNAME|! Ask me for a {trade} if you'd like to see my wares.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "aubergine", clientId = 11460, buy = 8 },
-	{ itemName = "banana", clientId = 3587, buy = 5 },
-	{ itemName = "blueberry", clientId = 3588, buy = 1 },
-	{ itemName = "carrot", clientId = 3595, buy = 3 },
-	{ itemName = "cherry", clientId = 3590, buy = 1 },
-	{ itemName = "corncob", clientId = 3597, buy = 3 },
-	{ itemName = "grapes", clientId = 3592, buy = 3 },
-	{ itemName = "juice squeezer", clientId = 5865, buy = 100 },
-	{ itemName = "lemon", clientId = 8013, buy = 3 },
-	{ itemName = "mango", clientId = 5096, buy = 10 },
-	{ itemName = "melon", clientId = 3593, buy = 10 },
-	{ itemName = "orange", clientId = 3586, buy = 10 },
-	{ itemName = "potato", clientId = 8010, buy = 4 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "strawberry", clientId = 3591, buy = 2 },
-	{ itemName = "white mushroom", clientId = 3723, buy = 10 },
-}
-
-npcType:register(npcConfig)

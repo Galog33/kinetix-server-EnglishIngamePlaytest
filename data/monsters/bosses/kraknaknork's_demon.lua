@@ -1,100 +1,23 @@
-local mType = Game.createMonsterType("Kraknaknork's Demon")
-local monster = {}
+monster("Kraknaknork's Demon", {
+	description = "Kraknaknork's Demon",
+	health = 120, experience = 0, speed = 200,
+	outfit = { look = 12, head = 117, body = 58, legs = 117 },
+	race = "fire",
+	corpse = 6068,
+	reward_boss = true,
 
-monster.description = "Kraknaknork's Demon"
-monster.experience = 0
-monster.outfit = {
-	lookType = 12,
-	lookHead = 117,
-	lookBody = 58,
-	lookLegs = 117,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 15 },
+	steady = 85,
 
-monster.health = 120
-monster.maxHealth = 120
-monster.race = "fire"
-monster.corpse = 6068
-monster.speed = 200
-monster.manaCost = 0
+	shouts = { "STEP A BIT CLOSER, RIGHT THERE, HAHAHA!", "COME AND DIE!", "ROOKIE FOR BREAKFAST" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 15,
-}
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 499 } },
+		{ element = "fire", damage = { 10, 40 }, every = 3, chance = 20, radius = 4, effect = "explosion hit", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "STEP A BIT CLOSER, RIGHT THERE, HAHAHA!", yell = true },
-	{ text = "COME AND DIE!", yell = true },
-	{ text = "ROOKIE FOR BREAKFAST", yell = true },
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -499 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -10, maxDamage = -40, radius = 4, effect = CONST_ME_EXPLOSIONHIT, target = true },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 5,
+})

@@ -1,34 +1,14 @@
-local internalNpcName = "Rosemarie"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 137,
-	lookHead = 63,
-	lookBody = 119,
-	lookLegs = 102,
-	lookFeet = 82,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 -- Five seeds and an empty flower pot for a planted one, as often as somebody wants. ASSUMED(15.40): her words
 local SEEDS, EMPTY_POT = 647, 306
+
+local npcHandler = npc("Rosemarie", {
+	outfit = { look = 137, head = 63, body = 119, legs = 102, feet = 82, addons = 3 },
+	messages = {
+		greet = "Hello, |PLAYERNAME|. June is the month of the {flowers}!",
+		farewell = "May your flowers bloom.",
+		walkaway = "May your flowers bloom.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -54,10 +34,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hello, |PLAYERNAME|. June is the month of the {flowers}!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May your flowers bloom.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May your flowers bloom.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

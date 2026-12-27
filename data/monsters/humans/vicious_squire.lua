@@ -1,134 +1,54 @@
-local mType = Game.createMonsterType("Vicious Squire")
-local monster = {}
+monster("Vicious Squire", {
+	health = 1000, experience = 900, speed = 130,
+	outfit = { look = 131, head = 97, body = 24, legs = 73, feet = 116, addons = 1 },
+	corpse = 22017,
+	pushes_creatures = false,
 
-monster.description = "a vicious squire"
-monster.experience = 900
-monster.outfit = {
-	lookType = 131,
-	lookHead = 97,
-	lookBody = 24,
-	lookLegs = 73,
-	lookFeet = 116,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1145, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Old Fortress (north of Edron), Old Masonry, Forbidden Temple (Carlin).",
+	},
 
-monster.raceId = 1145
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Old Fortress (north of Edron), Old Masonry, Forbidden Temple (Carlin).",
-}
+	retarget = { every = 4, chance = 20 },
+	avoids = { "fire" },
 
-monster.health = 1000
-monster.maxHealth = 1000
-monster.race = "blood"
-monster.corpse = 22017
-monster.speed = 130
-monster.manaCost = 0
+	says = {
+		"Your stuff will be mine soon!",
+		"I'll cut you a bloody grin!",
+		"For hurting me, my sire will kill you!",
+		"You shouldn't have come here!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	loot = {
+		{ 3446, chance = 90.45, count = 10 }, -- bolt
+		{ 3031, chance = 75.41, count = 30 }, -- gold coin
+		{ 3592, chance = 15.4 }, -- grapes
+		{ 239, chance = 12.34, count = 2 }, -- great health potion
+		{ 3577, chance = 5 }, -- meat
+		{ 3349, chance = 0.83 }, -- crossbow
+		{ 3563, chance = 0.76 }, -- green tunic
+		{ 3048, chance = 0.7, count = 2 }, -- might ring
+		{ 3003, chance = 1 }, -- rope
+		{ 3572, chance = 1 }, -- scarf
+		{ 2815, chance = 0.83 }, -- scroll
+		{ 3028, chance = 0.83 }, -- small diamond
+		{ 3279, chance = 0.13 }, -- war hammer
+		{ 3269, chance = 0.83 }, -- halberd
+		{ 3415, chance = 0.33 }, -- guardian shield
+		{ 3371, chance = 0.23 }, -- knight legs
+		{ 3369, chance = 0.2 }, -- warrior helmet
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 10, energy = 40, earth = 50, fire = 30, ice = 10, holy = 50, death = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 10, 175 } },
+		{ element = "physical", damage = { 10, 100 }, chance = 40, range = 7, missile = "bolt" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Your stuff will be mine soon!", yell = false },
-	{ text = "I'll cut you a bloody grin!", yell = false },
-	{ text = "For hurting me, my sire will kill you!", yell = false },
-	{ text = "You shouldn't have come here!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3446, chance = 90450, maxCount = 10 }, -- bolt
-	{ id = 3031, chance = 75410, maxCount = 30 }, -- gold coin
-	{ id = 3592, chance = 15400 }, -- grapes
-	{ id = 239, chance = 12340, maxCount = 2 }, -- great health potion
-	{ id = 3577, chance = 5000 }, -- meat
-	{ id = 3349, chance = 830 }, -- crossbow
-	{ id = 3563, chance = 760 }, -- green tunic
-	{ id = 3048, chance = 700, maxCount = 2 }, -- might ring
-	{ id = 3003, chance = 1000 }, -- rope
-	{ id = 3572, chance = 1000 }, -- scarf
-	{ id = 2815, chance = 830 }, -- scroll
-	{ id = 3028, chance = 830 }, -- small diamond
-	{ id = 3279, chance = 130 }, -- war hammer
-	{ id = 3269, chance = 830 }, -- halberd
-	{ id = 3415, chance = 330 }, -- guardian shield
-	{ id = 3371, chance = 230 }, -- knight legs
-	{ id = 3369, chance = 200 }, -- warrior helmet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 10, maxDamage = -175 },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = 10, maxDamage = -100, range = 7, shootEffect = CONST_ANI_BOLT, target = false },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 30,
-	mitigation = 1.24,
-	{ name = "combat", interval = 4000, chance = 25, type = COMBAT_HEALING, minDamage = 20, maxDamage = 80, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 40 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 30 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 50, mitigation = 1.24,
+	defenses = {
+		{ heals = { 20, 80 }, every = 4, chance = 25, effect = "blue magic" },
+	},
+})

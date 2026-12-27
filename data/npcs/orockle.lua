@@ -1,26 +1,15 @@
-local internalNpcName = "Orockle"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 13418,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Orockle", {
+	outfit = { item = 13418 },
+	still = true,
+	shop = {
+		{ "blob bomb", buy = 150 },
+		{ "flask of chitin dissolver", buy = 150 },
+		{ "gooey substance", buy = 150 },
+		{ "reagent flask", buy = 200 },
+		{ "strange powder", id = 13974, buy = 150 },
+		{ "swarmer drum", id = 14255, buy = 200 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -49,14 +38,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "blob bomb", clientId = 13976, buy = 150 },
-	{ itemName = "flask of chitin dissolver", clientId = 14052, buy = 150 },
-	{ itemName = "gooey substance", clientId = 14051, buy = 150 },
-	{ itemName = "reagent flask", clientId = 14054, buy = 200 },
-	{ itemName = "strange powder", clientId = 13974, buy = 150 },
-	{ itemName = "swarmer drum", clientId = 14255, buy = 200 },
-}
-
-npcType:register(npcConfig)

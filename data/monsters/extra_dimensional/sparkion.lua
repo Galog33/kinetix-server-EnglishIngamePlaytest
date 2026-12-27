@@ -1,142 +1,58 @@
-local mType = Game.createMonsterType("Sparkion")
-local monster = {}
+monster("Sparkion", {
+	health = 2700, experience = 1520, speed = 151,
+	outfit = { look = 877 },
+	race = "venom",
+	corpse = 23388,
 
-monster.description = "a sparkion"
-monster.experience = 1520
-monster.outfit = {
-	lookType = 877,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1234, class = "extra dimensional", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Otherworld",
+	},
 
-monster.raceId = 1234
-monster.Bestiary = {
-	class = "Extra Dimensional",
-	race = BESTY_RACE_EXTRA_DIMENSIONAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Otherworld",
-}
+	retarget = { every = 2, chance = 15 },
 
-monster.health = 2700
-monster.maxHealth = 2700
-monster.race = "venom"
-monster.corpse = 23388
-monster.speed = 151
-monster.manaCost = 0
+	says = { "Zzing!", "Frizzle!" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 15,
-}
+	loot = {
+		{ 3031, count = 100 }, -- gold coin
+		{ 3035, chance = 20, count = 3 }, -- platinum coin
+		{ 23502, chance = 15 }, -- sparkion claw
+		{ 23545, chance = 15 }, -- energy drink
+		{ 23535, chance = 14.6 }, -- energy bar
+		{ 23505, chance = 14.1 }, -- sparkion stings
+		{ 23504, chance = 11.1 }, -- sparkion legs
+		{ 238, chance = 10.1, count = 2 }, -- great mana potion
+		{ 7642, chance = 9.7, count = 2 }, -- great spirit potion
+		{ 239, chance = 9.5, count = 2 }, -- great health potion
+		{ 23503, chance = 9.1 }, -- sparkion tail
+		{ 16124, chance = 8.6 }, -- blue crystal splinter
+		{ 16125, chance = 6 }, -- cyan crystal fragment
+		{ 3029, chance = 4.9, count = 2 }, -- small sapphire
+		{ 16119, chance = 4.2 }, -- blue crystal shard
+		{ 3041, chance = 1 }, -- blue gem
+		{ 3073, chance = 0.92 }, -- wand of cosmic energy
+		{ 23531, chance = 0.37 }, -- ring of green plasma
+		{ 23533, chance = 0.37 }, -- ring of red plasma
+		{ 23529, chance = 0.24 }, -- ring of blue plasma
+		{ 23543, chance = 0.24 }, -- collar of green plasma
+		{ 23542, chance = 0.24 }, -- collar of blue plasma
+		{ 23544, chance = 0.2 }, -- collar of red plasma
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 5, energy = 90, earth = -15, fire = 15, ice = 70, holy = 5, death = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "physical", damage = { 250, 400 }, chance = 20, length = 6, effect = "groundshaker" },
+		{ element = "energy", damage = { 200, 400 }, chance = 25, range = 5, effect = "energy hit", missile = "energy ball" },
+		-- energy damage
+		{ over_time = { condition = "energy", total = { 300, 600 }, every = 2 }, chance = 20, range = 6, radius = 4, effect = "purple energy", missile = "energy", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Zzing!", yell = false },
-	{ text = "Frizzle!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 100 }, -- gold coin
-	{ id = 3035, chance = 20000, maxCount = 3 }, -- platinum coin
-	{ id = 23502, chance = 15000 }, -- sparkion claw
-	{ id = 23545, chance = 15000 }, -- energy drink
-	{ id = 23535, chance = 14600 }, -- energy bar
-	{ id = 23505, chance = 14100 }, -- sparkion stings
-	{ id = 23504, chance = 11100 }, -- sparkion legs
-	{ id = 238, chance = 10100, maxCount = 2 }, -- great mana potion
-	{ id = 7642, chance = 9700, maxCount = 2 }, -- great spirit potion
-	{ id = 239, chance = 9500, maxCount = 2 }, -- great health potion
-	{ id = 23503, chance = 9100 }, -- sparkion tail
-	{ id = 16124, chance = 8600 }, -- blue crystal splinter
-	{ id = 16125, chance = 6000 }, -- cyan crystal fragment
-	{ id = 3029, chance = 4900, maxCount = 2 }, -- small sapphire
-	{ id = 16119, chance = 4200 }, -- blue crystal shard
-	{ id = 3041, chance = 1000 }, -- blue gem
-	{ id = 3073, chance = 920 }, -- wand of cosmic energy
-	{ id = 23531, chance = 370 }, -- ring of green plasma
-	{ id = 23533, chance = 370 }, -- ring of red plasma
-	{ id = 23529, chance = 240 }, -- ring of blue plasma
-	{ id = 23543, chance = 240 }, -- collar of green plasma
-	{ id = 23542, chance = 240 }, -- collar of blue plasma
-	{ id = 23544, chance = 200 }, -- collar of red plasma
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -400, length = 6, spread = 0, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -400, range = 5, shootEffect = CONST_ANI_ENERGYBALL, effect = CONST_ME_ENERGYHIT, target = true },
-	-- energy damage
-	{ name = "condition", type = CONDITION_ENERGY, interval = 2000, chance = 20, minDamage = -300, maxDamage = -600, range = 6, radius = 4, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_PURPLEENERGY, target = true },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	mitigation = 1.32,
-	{ name = "speed", interval = 2000, chance = 10, speedChange = 400, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 50, maxDamage = 180, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 70 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40, mitigation = 1.32,
+	defenses = {
+		{ hastens = { by = 0.4, lasts = 6 }, chance = 10, effect = "red magic" },
+		{ heals = { 50, 180 }, chance = 5, effect = "blue magic" },
+	},
+})

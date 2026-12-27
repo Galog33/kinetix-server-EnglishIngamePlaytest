@@ -1,111 +1,30 @@
-local mType = Game.createMonsterType("Winter Wolf")
-local monster = {}
+monster("Winter Wolf", {
+	health = 30, experience = 20, speed = 85,
+	outfit = { look = 52 },
+	corpse = 5997,
+	mana = 260, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a winter wolf"
-monster.experience = 20
-monster.outfit = {
-	lookType = 52,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 52, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "Ice Islands.",
+	},
 
-monster.raceId = 52
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "Ice Islands.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 30
-monster.maxHealth = 30
-monster.race = "blood"
-monster.corpse = 5997
-monster.speed = 85
-monster.manaCost = 260
+	says = { "Yoooohhuuuu!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "meat", chance = 30, count = 2 },
+		{ "winter wolf fur", chance = 10 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -5, fire = 10, ice = 20, holy = 10, death = -10 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Yoooohhuuuu!", yell = false },
-}
-
-monster.loot = {
-	{ name = "meat", chance = 30000, maxCount = 2 },
-	{ name = "winter wolf fur", chance = 10000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -20 },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 2,
-	mitigation = 0.15,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 2, defense = 5, mitigation = 0.15,
+})

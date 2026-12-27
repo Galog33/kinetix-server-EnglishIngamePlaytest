@@ -1,31 +1,16 @@
-local internalNpcName = "Percybald"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 3,
-	lookBody = 21,
-	lookLegs = 21,
-	lookFeet = 38,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Percybald", {
+	job = "trader",
+	outfit = { look = 131, head = 3, body = 21, legs = 21, feet = 38 },
+	messages = {
+		greet = "Be greeted |PLAYERNAME|!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "interrupt", text = "Can't you see? I am the greatest actor in the world!" },
+		{ "job", text = "Can't you see? I am the greatest actor in the world!" },
+		{ "name", text = "Haven't you heard of me? I'm Percybald, the Magnificent!" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -206,12 +191,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "interrupt" }, StdModule.say, { npcHandler = npcHandler, text = "Can't you see? I am the greatest actor in the world!" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Can't you see? I am the greatest actor in the world!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Haven't you heard of me? I'm Percybald, the Magnificent!" })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

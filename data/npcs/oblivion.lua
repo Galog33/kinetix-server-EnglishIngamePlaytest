@@ -1,35 +1,15 @@
-local internalNpcName = "Oblivion"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 552,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hm." },
-	{ text = "Yes. I listen, master." },
-	{ text = "I understand." },
-	{ text = "Not yet, my brothers. Wait." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Oblivion", {
+	outfit = { look = 552 },
+	says = {
+		"Hm.",
+		"Yes. I listen, master.",
+		"I understand.",
+		"Not yet, my brothers. Wait.",
+	},
+	messages = {
+		greet = "A shadow preceded you. You wish?",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -76,7 +56,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "A shadow preceded you. You wish?")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

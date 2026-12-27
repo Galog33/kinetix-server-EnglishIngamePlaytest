@@ -1,186 +1,98 @@
-local mType = Game.createMonsterType("The Scourge of Oblivion")
-local monster = {}
+monster("The Scourge of Oblivion", {
+	description = "The Scourge Of Oblivion",
+	health = 800000, experience = 75000, speed = 225,
+	outfit = { look = 875, head = 79, body = 3, legs = 4, feet = 2, addons = 3 },
+	race = "venom",
+	corpse = 23561,
+	reward_boss = true,
 
-monster.description = "The Scourge Of Oblivion"
-monster.experience = 75000
-monster.outfit = {
-	lookType = 875,
-	lookHead = 79,
-	lookBody = 3,
-	lookLegs = 4,
-	lookFeet = 2,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 1642, rank = "archfoe" },
 
-monster.events = {
-	"SecretLibraryBossDeath",
-}
+	retarget = { every = 2, chance = 25 },
+	prefers = { nearest = 100 },
+	events = { "SecretLibraryBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1642,
-	bossRace = RARITY_ARCHFOE,
-}
-
-monster.health = 800000
-monster.maxHealth = 800000
-monster.race = "venom"
-monster.corpse = 23561
-monster.speed = 225
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 8,
-	summons = {
-		{ name = "Charger", chance = 15, interval = 1000, count = 3 },
-		{ name = "Spark of Destruction", chance = 15, interval = 1000, count = 5 },
+	says = {
+		"The Scourge Of Oblivion prepares a devestating attack!",
+		"The Scourge Of Oblivion activates its reflective shields!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "The Scourge Of Oblivion prepares a devestating attack!", yell = false },
-	{ text = "The Scourge Of Oblivion activates its reflective shields!", yell = false },
-}
+	loot = {
+		{ "platinum coin", count = 15 },
+		{ "crystal coin", count = 7 },
+		{ "green crystal shard", count = 3 },
+		{ "violet crystal shard", count = 3 },
+		{ 23516 }, -- instable proto matter
+		{ "plasmatic lightning" },
+		{ "emerald bangle" },
+		{ "royal star", chance = 66.666, count = 100 },
+		{ "small amethyst", chance = 66.666, count = 12 },
+		{ "silver token", chance = 66.666, count = 12 },
+		{ "mastermind potion", chance = 66.666, count = 10 },
+		{ "ultimate mana potion", chance = 66.666, count = 6 },
+		{ "giant emerald", chance = 66.666 },
+		{ 3039, chance = 66.666 }, -- red gem
+		{ "small ruby", chance = 33.333, count = 12 },
+		{ "bullseye potion", chance = 33.333, count = 10 },
+		{ "gold token", chance = 33.333, count = 8 },
+		{ "supreme health potion", chance = 33.333, count = 6 },
+		{ "blue crystal shard", chance = 33.333, count = 3 },
+		{ "giant sapphire", chance = 33.333 },
+		{ "green gem", chance = 33.333 },
+		{ 23542, chance = 33.333 }, -- collar of blue plasma
+		{ "huge chunk of crude iron", chance = 33.333 },
+		{ "magic sulphur", chance = 33.333 },
+		{ "ring of the sky", chance = 33.333 },
+		{ "ultimate spirit potion", chance = 15, count = 20 },
+		{ "small diamond", chance = 15, count = 12 },
+		{ "small emerald", chance = 15, count = 12 },
+		{ "rift shield", chance = 5 },
+		{ 281, chance = 5 }, -- giant shimmering pearl (green)
+		{ 3341, chance = 5 }, -- arcane staff
+		{ "skullcracker armor", chance = 5 },
+		{ "chaos mace", chance = 5 },
+		{ "cat's paw", chance = 5 },
+		{ "piggy bank", chance = 5 },
+		{ "mysterious remains", chance = 5 },
+		{ "energy bar", chance = 5 },
+		{ "library ticket", chance = 0.5, unique = true },
+		{ 8104, chance = 0.5, unique = true }, -- calamity
+		{ "spark sphere" },
+	},
 
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 15 },
-	{ name = "crystal coin", chance = 100000, maxCount = 7 },
-	{ name = "green crystal shard", chance = 100000, maxCount = 3 },
-	{ name = "violet crystal shard", chance = 100000, maxCount = 3 },
-	{ id = 23516, chance = 100000 }, -- instable proto matter
-	{ name = "plasmatic lightning", chance = 100000 },
-	{ name = "emerald bangle", chance = 100000 },
-	{ name = "royal star", chance = 66666, maxCount = 100 },
-	{ name = "small amethyst", chance = 66666, maxCount = 12 },
-	{ name = "silver token", chance = 66666, maxCount = 12 },
-	{ name = "mastermind potion", chance = 66666, maxCount = 10 },
-	{ name = "ultimate mana potion", chance = 66666, maxCount = 6 },
-	{ name = "giant emerald", chance = 66666 },
-	{ id = 3039, chance = 66666 }, -- red gem
-	{ name = "small ruby", chance = 33333, maxCount = 12 },
-	{ name = "bullseye potion", chance = 33333, maxCount = 10 },
-	{ name = "gold token", chance = 33333, maxCount = 8 },
-	{ name = "supreme health potion", chance = 33333, maxCount = 6 },
-	{ name = "blue crystal shard", chance = 33333, maxCount = 3 },
-	{ name = "giant sapphire", chance = 33333 },
-	{ name = "green gem", chance = 33333 },
-	{ id = 23542, chance = 33333 }, -- collar of blue plasma
-	{ name = "huge chunk of crude iron", chance = 33333 },
-	{ name = "magic sulphur", chance = 33333 },
-	{ name = "ring of the sky", chance = 33333 },
-	{ name = "ultimate spirit potion", chance = 15000, maxCount = 20 },
-	{ name = "small diamond", chance = 15000, maxCount = 12 },
-	{ name = "small emerald", chance = 15000, maxCount = 12 },
-	{ name = "rift shield", chance = 5000 },
-	{ id = 281, chance = 5000 }, -- giant shimmering pearl (green)
-	{ id = 3341, chance = 5000 }, -- arcane staff
-	{ name = "skullcracker armor", chance = 5000 },
-	{ name = "chaos mace", chance = 5000 },
-	{ name = "cat's paw", chance = 5000 },
-	{ name = "piggy bank", chance = 5000 },
-	{ name = "mysterious remains", chance = 5000 },
-	{ name = "energy bar", chance = 5000 },
-	{ name = "library ticket", chance = 500, unique = true },
-	{ name = "calamity", chance = 500, unique = true },
-	{ name = "spark sphere", chance = 100000 },
-}
+	reflects = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 250, attack = 350 },
-	{ name = "combat", interval = 1000, chance = 7, type = COMBAT_MANADRAIN, minDamage = -900, maxDamage = -1500, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_POFF, target = false },
-	{ name = "drunk", interval = 2000, chance = 20, radius = 5, effect = CONST_ME_SMALLCLOUDS, target = false, duration = 9000 },
-	{ name = "strength", interval = 1000, chance = 9, range = 7, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "energy strike", interval = 2000, chance = 30, minDamage = -2000, maxDamage = -2700, range = 1, target = false },
-	{ name = "combat", interval = 2000, chance = 8, type = COMBAT_FIREDAMAGE, minDamage = -1550, maxDamage = -2550, range = 7, radius = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -1075, maxDamage = -2405, range = 7, shootEffect = CONST_ANI_ENERGYBALL, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -600, maxDamage = -1500, radius = 8, effect = CONST_ME_LOSEENERGY, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -750, maxDamage = -1200, length = 8, spread = 0, effect = CONST_ME_PURPLEENERGY, target = false },
-	{ name = "choking fear drown", interval = 2000, chance = 20, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -450, maxDamage = -1400, radius = 4, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 1000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -800, maxDamage = -2300, radius = 8, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "speed", interval = 1000, chance = 12, speedChange = -800, radius = 6, effect = CONST_ME_POISONAREA, target = false, duration = 60000 },
-	{ name = "strength", interval = 1000, chance = 8, radius = 5, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 1000, chance = 34, type = COMBAT_FIREDAMAGE, minDamage = -100, maxDamage = -700, range = 7, radius = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 1000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -300, maxDamage = -950, length = 8, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-}
+	attacks = {
+		{ "melee", skill = 250, attack = 350 },
+		{ element = "mana drain", damage = { 900, 1500 }, every = 1, chance = 7, range = 7, effect = "poff", missile = "energy" },
+		{ drunk = 9, chance = 20, radius = 5, effect = "small clouds" },
+		{ every = 1, chance = 9, range = 7, effect = "energy area", missile = "large rock" }, -- it only shows; the file of Canary says "strength"
+		{ "energy strike", damage = { 2000, 2700 }, chance = 30, range = 1 },
+		{ element = "fire", damage = { 1550, 2550 }, chance = 8, range = 7, radius = 7, effect = "fire area", missile = "fire", aim = "target" },
+		{ element = "energy", damage = { 1075, 2405 }, chance = 15, range = 7, effect = "energy hit", missile = "energy ball" },
+		{ element = "life drain", damage = { 600, 1500 }, every = 1, chance = 20, radius = 8, effect = "energy loss" },
+		{ element = "life drain", damage = { 750, 1200 }, chance = 10, length = 8, effect = "purple energy" },
+		{ "choking fear drown", chance = 20 },
+		{ element = "death", damage = { 450, 1400 }, chance = 20, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
+		{ element = "mana drain", damage = { 800, 2300 }, every = 1, chance = 10, radius = 8, effect = "green magic" },
+		{ slows = { by = 0.8, lasts = 60 }, every = 1, chance = 12, radius = 6, effect = "poison area" },
+		{ every = 1, chance = 8, radius = 5, effect = "hit area" }, -- it only shows; the file of Canary says "strength"
+		{ element = "fire", damage = { 100, 700 }, every = 1, chance = 34, range = 7, radius = 7, effect = "fire area", missile = "fire", aim = "target" },
+		{ element = "life drain", damage = { 300, 950 }, every = 1, chance = 15, length = 8, effect = "red magic" },
+	},
 
-monster.defenses = {
-	defense = 160,
-	armor = 160,
-	--	mitigation = ???,
-	{ name = "combat", interval = 6000, chance = 25, type = COMBAT_HEALING, minDamage = 2000, maxDamage = 5000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 1000, chance = 8, speedChange = 1901, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "invisible", interval = 1000, chance = 4, effect = CONST_ME_MAGIC_BLUE },
-	{ name = "invisible", interval = 1000, chance = 17, effect = CONST_ME_MAGIC_BLUE },
-}
+	armor = 160, defense = 160,
+	defenses = {
+		{ heals = { 2000, 5000 }, every = 6, chance = 25, effect = "blue magic" },
+		{ hastens = { by = 1.901, lasts = 5 }, every = 1, chance = 8, effect = "red magic" },
+		{ invisible = 10, every = 1, chance = 4, effect = "blue magic" },
+		{ invisible = 10, every = 1, chance = 17, effect = "blue magic" },
+	},
 
-monster.reflects = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 8,
+		{ "Charger", every = 1, chance = 15, most = 3 },
+		{ "Spark of Destruction", every = 1, chance = 15, most = 5 },
+	},
+})

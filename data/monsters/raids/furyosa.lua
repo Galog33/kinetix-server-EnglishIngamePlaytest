@@ -1,136 +1,54 @@
-local mType = Game.createMonsterType("Furyosa")
-local monster = {}
+monster("Furyosa", {
+	description = "Furyosa",
+	health = 25000, experience = 11500, speed = 135,
+	outfit = { look = 149, head = 94, body = 79, legs = 77, feet = 3, addons = 3 },
+	corpse = 18118,
+	reward_boss = true,
 
-monster.description = "Furyosa"
-monster.experience = 11500
-monster.outfit = {
-	lookType = 149,
-	lookHead = 94,
-	lookBody = 79,
-	lookLegs = 77,
-	lookFeet = 3,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 987, rank = "nemesis" },
 
-monster.health = 25000
-monster.maxHealth = 25000
-monster.race = "blood"
-monster.corpse = 18118
-monster.speed = 135
-monster.manaCost = 0
+	steady = 70,
+	avoids = { "fire", "energy", "poison" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	says = { "MUHAHA!", "Back in black!", "Die!", "Dieeee!", "Caaarnaaage!", "Ahhhhrrrr!" },
 
-monster.bosstiary = {
-	bossRaceId = 987,
-	bossRace = RARITY_NEMESIS,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Fury", chance = 10, interval = 2000, count = 4 },
+	loot = {
+		{ 3031, count = 200 }, -- gold coin
+		{ 8016, count = 5 }, -- jalapeno pepper
+		{ 19083, chance = 45 }, -- silver raid token
+		{ 3035, chance = 85, count = 25 }, -- platinum coin
+		{ 6558, chance = 35, count = 3 }, -- flask of demonic blood
+		{ 6499, chance = 22.5 }, -- demonic essence
+		{ 5911, chance = 4 }, -- red piece of cloth
+		{ 5944, chance = 21.5 }, -- soul orb
+		{ 5944, chance = 0.05 }, -- soul orb
+		{ 3007, chance = 0.41 }, -- crystal ring
+		{ 6300, chance = 0.06 }, -- death ring
+		{ 3439, chance = 0.1 }, -- phoenix shield
+		{ 19391, chance = 0.1 }, -- furious frock
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "MUHAHA!", yell = false },
-	{ text = "Back in black!", yell = false },
-	{ text = "Die!", yell = false },
-	{ text = "Dieeee!", yell = false },
-	{ text = "Caaarnaaage!", yell = false },
-	{ text = "Ahhhhrrrr!", yell = false },
-}
+	resists = { physical = 10, energy = 10, fire = 100, ice = 40, holy = 40, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
-	{ id = 8016, chance = 100000, maxCount = 5 }, -- jalapeno pepper
-	{ id = 19083, chance = 45000 }, -- silver raid token
-	{ id = 3035, chance = 85000, maxCount = 25 }, -- platinum coin
-	{ id = 6558, chance = 35000, maxCount = 3 }, -- flask of demonic blood
-	{ id = 6499, chance = 22500 }, -- demonic essence
-	{ id = 5911, chance = 4000 }, -- red piece of cloth
-	{ id = 5944, chance = 21500 }, -- soul orb
-	{ id = 5944, chance = 50 }, -- soul orb
-	{ id = 3007, chance = 410 }, -- crystal ring
-	{ id = 6300, chance = 60 }, -- death ring
-	{ id = 3439, chance = 100 }, -- phoenix shield
-	{ id = 19391, chance = 100 }, -- furious frock
-}
+	attacks = {
+		{ "melee", damage = { 0, 625 } },
+		{ element = "death", damage = { 260, 310 }, chance = 20, radius = 6, effect = "death area" },
+		{ element = "mana drain", damage = { 50, 210 }, chance = 10, length = 8, effect = "blocked hit" },
+		{ element = "fire", damage = { 200, 300 }, chance = 10, length = 8, effect = "explosion" },
+		{ element = "death", damage = { 300, 800 }, chance = 5, length = 8, effect = "death area" },
+		{ element = "physical", damage = { 0, 150 }, every = 3, chance = 18, radius = 5, effect = "groundshaker", aim = "target" },
+		{ "fury skill reducer", chance = 5 },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -625 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -260, maxDamage = -310, radius = 6, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -50, maxDamage = -210, length = 8, spread = 0, effect = CONST_ME_BLOCKHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -300, length = 8, spread = 0, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -800, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 3000, chance = 18, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -150, radius = 5, effect = CONST_ME_GROUNDSHAKER, target = true },
-	{ name = "fury skill reducer", interval = 2000, chance = 5, target = false },
-}
+	armor = 20, defense = 20,
+	defenses = {
+		{ invisible = 10, chance = 10, effect = "blue magic" },
+		{ heals = { 500, 700 }, every = 7, chance = 20, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 20,
-	armor = 20,
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE },
-	{ name = "combat", interval = 7000, chance = 20, type = COMBAT_HEALING, minDamage = 500, maxDamage = 700, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 40 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Fury", chance = 10 },
+	},
+})

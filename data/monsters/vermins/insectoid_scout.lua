@@ -1,115 +1,33 @@
-local mType = Game.createMonsterType("Insectoid Scout")
-local monster = {}
+monster("Insectoid Scout", {
+	health = 230, experience = 150, speed = 101,
+	outfit = { look = 403 },
+	race = "venom",
+	corpse = 12525,
+	pushes_creatures = false, prey = false,
 
-monster.description = "an insectoid scout"
-monster.experience = 150
-monster.outfit = {
-	lookType = 403,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 732, class = "vermin", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "rare",
+		places = "West and south of Greenshore.",
+	},
 
-monster.raceId = 732
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 2,
-	Locations = "West and south of Greenshore.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
 
-monster.health = 230
-monster.maxHealth = 230
-monster.race = "venom"
-monster.corpse = 12525
-monster.speed = 101
-monster.manaCost = 0
+	says = { "Klk! Klk!", "Chrrr! Chrr!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 80, count = 80 },
+		{ 3093, chance = 0.1 }, -- club ring
+		{ "ripper lance", chance = 0.85 },
+		{ "health potion", chance = 0.28 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 5, energy = -5, earth = 20, fire = -10, ice = -10 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 74 }, over_time = { condition = "poison", total = 60, every = 4 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Klk! Klk!", yell = false },
-	{ text = "Chrrr! Chrr!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 80000, maxCount = 80 },
-	{ id = 3093, chance = 100 }, -- club ring
-	{ name = "ripper lance", chance = 850 },
-	{ name = "health potion", chance = 280 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -74, condition = { type = CONDITION_POISON, totalDamage = 60, interval = 4000 } },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 27,
-	mitigation = 0.56,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 27, defense = 15, mitigation = 0.56,
+})

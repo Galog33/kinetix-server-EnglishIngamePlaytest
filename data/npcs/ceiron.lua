@@ -1,31 +1,12 @@
-local internalNpcName = "Ceiron"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 144,
-	lookHead = 78,
-	lookBody = 100,
-	lookLegs = 119,
-	lookFeet = 116,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Ceiron", {
+	job = "banker",
+	outfit = { look = 144, head = 78, body = 100, legs = 119, feet = 116, addons = 3 },
+	messages = {
+		greet = "Always nice to meet a fellow druid, |PLAYERNAME|.",
+		farewell = "May Crunor bless and guide you, |PLAYERNAME|.",
+		walkaway = "May Crunor bless and guide you, |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -174,9 +155,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Always nice to meet a fellow druid, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May Crunor bless and guide you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May Crunor bless and guide you, |PLAYERNAME|.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

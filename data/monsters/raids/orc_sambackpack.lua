@@ -1,109 +1,36 @@
-local mType = Game.createMonsterType("Orc Sambackpack")
-local monster = {}
+monster("Orc Sambackpack", {
+	name = "Orc",
+	health = 70, experience = 25, speed = 75,
+	outfit = { look = 5 },
+	corpse = 5966,
+	mana = 300, pushes_items = false, pushes_creatures = false,
 
-monster.name = "Orc"
-monster.description = "an orc"
-monster.experience = 25
-monster.outfit = {
-	lookType = 5,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 15,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 70
-monster.maxHealth = 70
-monster.race = "blood"
-monster.corpse = 5966
-monster.speed = 75
-monster.manaCost = 300
+	says = { "Grak brrretz!", "Grow truk grrrrr.", "Prek tars, dekklep zurk." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 84.81, count = 14 },
+		{ "old and used backpack" },
+		{ "sabre", chance = 5.85 },
+		{ "axe", chance = 4.96 },
+		{ "studded helmet", chance = 2.95 },
+		{ "studded armor", chance = 7.86 },
+		{ "studded shield", chance = 7.3 },
+		{ "meat", chance = 10.16 },
+		{ "orc tooth", chance = 0.21 },
+		{ "orc leather", chance = 0.59 },
+		{ 23986, chance = 1 }, -- heavy old tome
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 20, earth = -10, holy = 10, death = -5 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 35 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grak brrretz!", yell = false },
-	{ text = "Grow truk grrrrr.", yell = false },
-	{ text = "Prek tars, dekklep zurk.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 84810, maxCount = 14 },
-	{ name = "old and used backpack", chance = 100000 },
-	{ name = "sabre", chance = 5850 },
-	{ name = "axe", chance = 4960 },
-	{ name = "studded helmet", chance = 2950 },
-	{ name = "studded armor", chance = 7860 },
-	{ name = "studded shield", chance = 7300 },
-	{ name = "meat", chance = 10160 },
-	{ name = "orc tooth", chance = 210 },
-	{ name = "orc leather", chance = 590 },
-	{ id = 23986, chance = 1000 }, -- heavy old tome
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -35 },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 10,
+})

@@ -1,125 +1,43 @@
-local mType = Game.createMonsterType("Percht")
-local monster = {}
+monster("Percht", {
+	health = 620, experience = 600, speed = 135,
+	outfit = { look = 1161, head = 95, body = 42, legs = 21, feet = 20, addons = 1 },
+	corpse = 30296,
+	prey = false,
 
-monster.description = "a percht"
-monster.experience = 600
-monster.outfit = {
-	lookType = 1161,
-	lookHead = 95,
-	lookBody = 42,
-	lookLegs = 21,
-	lookFeet = 20,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1740, class = "fey", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
+		places = "Percht Island",
+	},
 
-monster.raceId = 1740
-monster.Bestiary = {
-	class = "Fey",
-	race = BESTY_RACE_FEY,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 2,
-	Locations = "Percht Island",
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	flees_below = 50,
 
-monster.health = 620
-monster.maxHealth = 620
-monster.race = "blood"
-monster.corpse = 30296
-monster.speed = 135
-monster.manaCost = 0
+	says = { "Krikik krikik!", "Shzzzp shzzzp shzzp!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "gold coin", count = 60 },
+		{ "fireworks capsule", chance = 12.36 },
+		{ "percht horns", chance = 9.79 },
+		{ "broken bell", chance = 5.39 },
+		{ 30325, chance = 3.19 }, -- dark bell
+		{ "magma amulet", chance = 1.32 },
+		{ "magma coat", chance = 1.32 },
+		{ "magma monocle", chance = 0.95 },
+		{ "magma legs", chance = 0.51 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { fire = 10, ice = -20, holy = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 50,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 100, 200 } },
+		{ element = "ice", damage = { 100, 125 }, chance = 70, range = 7, missile = "snowball" },
+		{ element = "ice", damage = { 90, 250 }, chance = 50, length = 3, effect = "giant ice" },
+		{ element = "fire", damage = { 100, 250 }, chance = 50, radius = 3, effect = "fire area", aim = "target" },
+		{ element = "fire", damage = { 100, 250 }, chance = 50, radius = 4, effect = "explosion hit" },
+		{ element = "fire", damage = { 100, 250 }, chance = 50, length = 3, effect = "fire attack" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Krikik krikik!", yell = false },
-	{ text = "Shzzzp shzzzp shzzp!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 60 },
-	{ name = "fireworks capsule", chance = 12360 },
-	{ name = "percht horns", chance = 9790 },
-	{ name = "broken bell", chance = 5390 },
-	{ id = 30325, chance = 3190 }, -- dark bell
-	{ name = "magma amulet", chance = 1320 },
-	{ name = "magma coat", chance = 1320 },
-	{ name = "magma monocle", chance = 950 },
-	{ name = "magma legs", chance = 510 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -100, maxDamage = -200 },
-	{ name = "combat", interval = 2000, chance = 70, type = COMBAT_ICEDAMAGE, minDamage = -100, maxDamage = -125, range = 7, shootEffect = CONST_ANI_SNOWBALL, target = false },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_ICEDAMAGE, minDamage = -90, maxDamage = -250, length = 3, spread = 0, effect = CONST_ME_GIANTICE, target = false },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_FIREDAMAGE, minDamage = -100, maxDamage = -250, radius = 3, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_FIREDAMAGE, minDamage = -100, maxDamage = -250, radius = 4, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_FIREDAMAGE, minDamage = -100, maxDamage = -250, length = 3, spread = 0, effect = CONST_ME_FIREATTACK, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	mitigation = 0.83,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40, mitigation = 0.83,
+})

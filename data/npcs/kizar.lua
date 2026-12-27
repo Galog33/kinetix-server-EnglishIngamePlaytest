@@ -1,31 +1,3 @@
-local internalNpcName = "Kizar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 114,
-	lookBody = 68,
-	lookLegs = 19,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcType:converse()
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Kizar", {
+	outfit = { look = 132, head = 114, body = 68, legs = 19, feet = 115 },
+})

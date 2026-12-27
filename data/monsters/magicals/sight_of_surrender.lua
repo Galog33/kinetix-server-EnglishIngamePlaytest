@@ -1,146 +1,65 @@
-local mType = Game.createMonsterType("Sight of Surrender")
-local monster = {}
+monster("Sight of Surrender", {
+	health = 28000, experience = 17000, speed = 170,
+	outfit = { look = 583 },
+	race = "undead",
+	corpse = 20144,
+	prey = false,
 
-monster.description = "a sight of surrender"
-monster.experience = 17000
-monster.outfit = {
-	lookType = 583,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1012, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Dark Grounds, Guzzlemaw Valley (if less than 100 Blowing Horns tasks have been done the day before) and the Silencer Plateau (when Silencer Resonating Chambers are used there).",
+	},
 
-monster.raceId = 1012
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Dark Grounds, Guzzlemaw Valley (if less than 100 Blowing Horns tasks \z
-		have been done the day before) and the Silencer Plateau (when Silencer Resonating Chambers are used there).",
-}
+	retarget = { every = 4, chance = 20 },
+	steady = 80,
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "undead"
-monster.corpse = 20144
-monster.speed = 170
-monster.manaCost = 0
+	shouts = {
+		"BOW LOW!",
+		"FEEL THE TRUE MEANING OF VANQUISH!",
+		"HAHAHAHA DO YOU WANT TO AMUSE YOUR MASTER?",
+		"NOW YOU WILL SURRENDER!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	loot = {
+		{ "platinum coin", count = 15 },
+		{ "might ring", chance = 8 },
+		{ "stone skin amulet", chance = 18 },
+		{ "hammer of wrath", chance = 1.38 },
+		{ "crystal mace", chance = 5.5 },
+		{ "magic plate armor", chance = 1.38 },
+		{ "crown legs", chance = 0.92 },
+		{ "crusader helmet", chance = 0.92 },
+		{ "tower shield", chance = 1.38 },
+		{ "steel boots", chance = 0.92 },
+		{ "onyx flail", chance = 0.92 },
+		{ "jade hammer", chance = 0.92 },
+		{ "great mana potion", chance = 78, count = 5 },
+		{ "great spirit potion", chance = 72, count = 5 },
+		{ "ultimate health potion", chance = 30, count = 5 },
+		{ "blue crystal shard", chance = 23, count = 3 },
+		{ "violet crystal shard", chance = 32, count = 3 },
+		{ "green crystal shard", chance = 21.6, count = 3 },
+		{ "green crystal splinter", chance = 30, count = 5 },
+		{ "brown crystal splinter", chance = 30.41, count = 5 },
+		{ "blue crystal splinter", chance = 40, count = 5 },
+		{ "cluster of solace", chance = 11.8 },
+		{ "sight of surrender's eye" },
+		{ "broken visor" },
+		{ 20208, chance = 0.46 }, -- string of mending
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 30, energy = 10, earth = 20, fire = 35, ice = 40, holy = -5, death = 20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1100 } },
+		{ element = "energy", damage = { 500, 800 }, chance = 15, length = 8, effect = "yellow energy" },
+		{ element = "physical", damage = { 0, 500 }, chance = 20, radius = 1, missile = "large rock", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "BOW LOW!", yell = true },
-	{ text = "FEEL THE TRUE MEANING OF VANQUISH!", yell = true },
-	{ text = "HAHAHAHA DO YOU WANT TO AMUSE YOUR MASTER?", yell = true },
-	{ text = "NOW YOU WILL SURRENDER!", yell = true },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 15 },
-	{ name = "might ring", chance = 8000 },
-	{ name = "stone skin amulet", chance = 18000 },
-	{ name = "hammer of wrath", chance = 1380 },
-	{ name = "crystal mace", chance = 5500 },
-	{ name = "magic plate armor", chance = 1380 },
-	{ name = "crown legs", chance = 920 },
-	{ name = "crusader helmet", chance = 920 },
-	{ name = "tower shield", chance = 1380 },
-	{ name = "steel boots", chance = 920 },
-	{ name = "onyx flail", chance = 920 },
-	{ name = "jade hammer", chance = 920 },
-	{ name = "great mana potion", chance = 78000, maxCount = 5 },
-	{ name = "great spirit potion", chance = 72000, maxCount = 5 },
-	{ name = "ultimate health potion", chance = 30000, maxCount = 5 },
-	{ name = "blue crystal shard", chance = 23000, maxCount = 3 },
-	{ name = "violet crystal shard", chance = 32000, maxCount = 3 },
-	{ name = "green crystal shard", chance = 21600, maxCount = 3 },
-	{ name = "green crystal splinter", chance = 30000, maxCount = 5 },
-	{ name = "brown crystal splinter", chance = 30410, maxCount = 5 },
-	{ name = "blue crystal splinter", chance = 40000, maxCount = 5 },
-	{ name = "cluster of solace", chance = 11800 },
-	{ name = "sight of surrender's eye", chance = 100000 },
-	{ name = "broken visor", chance = 100000 },
-	{ id = 20208, chance = 460 }, -- string of mending
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -800, length = 8, spread = 0, effect = CONST_ME_YELLOWENERGY, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -500, radius = 1, shootEffect = CONST_ANI_LARGEROCK, target = true },
-}
-
-monster.defenses = {
-	defense = 70,
-	armor = 92,
-	mitigation = 2.31,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 550, maxDamage = 1100, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 520, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 35 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 40 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 92, defense = 70, mitigation = 2.31,
+	defenses = {
+		{ heals = { 550, 1100 }, chance = 30, effect = "blue magic" },
+		{ hastens = { by = 0.52, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

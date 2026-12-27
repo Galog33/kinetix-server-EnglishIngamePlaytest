@@ -1,114 +1,39 @@
-local mType = Game.createMonsterType("Vok the Freakish")
-local monster = {}
+monster("Vok the Freakish", {
+	description = "Vok the Freakish",
+	health = 32000, experience = 27000, speed = 142,
+	outfit = { look = 1268, body = 98, feet = 94 },
+	race = "undead",
+	corpse = 32610,
+	illusionable = true, reward_boss = true,
 
-monster.description = "Vok the Freakish"
-monster.experience = 27000
-monster.outfit = {
-	lookType = 1268,
-	lookHead = 0,
-	lookBody = 98,
-	lookLegs = 0,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1892, rank = "archfoe" },
 
-monster.health = 32000
-monster.maxHealth = 32000
-monster.race = "undead"
-monster.corpse = 32610
-monster.speed = 142
-monster.manaCost = 0
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "platinum coin", count = 10 },
+		{ "cursed bone", chance = 40, count = 10 },
+		{ "skull coin", chance = 40 },
+		{ "white gem", chance = 40, count = 2 },
+		{ "moonstone", chance = 30 },
+		{ "gemmed figurine", chance = 20 },
+		{ "ornate crossbow", chance = 10 },
+		{ "silver hand mirror", chance = 0.15 },
+		{ "death toll", chance = 0.15 },
+		{ "pair of nightmare boots", chance = 0.15 },
+	},
 
-monster.bosstiary = {
-	bossRaceId = 1892,
-	bossRace = RARITY_ARCHFOE,
-}
+	resists = { physical = 50, energy = 100, ice = -10, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 100, 500 } },
+		{ element = "earth", damage = { 300, 500 }, every = 1.5, chance = 15, radius = 3, effect = "poison hit", missile = "envenomed arrow", aim = "target" },
+		{ element = "energy", damage = { 300, 650 }, every = 1.5, chance = 25, length = 4, effect = "energy hit" },
+		{ element = "death", damage = { 300, 650 }, every = 1.5, chance = 35, radius = 4, effect = "death area", aim = "target" },
+		{ element = "earth", damage = { 300, 650 }, every = 1.5, chance = 20, radius = 4, effect = "green rings", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 10 },
-	{ name = "cursed bone", chance = 40000, maxCount = 10 },
-	{ name = "skull coin", chance = 40000 },
-	{ name = "white gem", chance = 40000, maxCount = 2 },
-	{ name = "moonstone", chance = 30000 },
-	{ name = "gemmed figurine", chance = 20000 },
-	{ name = "ornate crossbow", chance = 10000 },
-	{ name = "silver hand mirror", chance = 150 },
-	{ name = "death toll", chance = 150 },
-	{ name = "pair of nightmare boots", chance = 150 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -100, maxDamage = -500 },
-	{ name = "combat", interval = 1500, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -500, radius = 3, shootEffect = CONST_ANI_ENVENOMEDARROW, effect = CONST_ME_HITBYPOISON, target = true },
-	{ name = "combat", interval = 1500, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -300, maxDamage = -650, length = 4, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 1500, chance = 35, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -650, radius = 4, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 1500, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -650, radius = 4, effect = CONST_ME_GREEN_RINGS, target = true },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 82,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 40,
+})

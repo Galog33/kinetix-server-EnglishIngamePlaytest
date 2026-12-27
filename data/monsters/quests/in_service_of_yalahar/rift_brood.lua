@@ -1,99 +1,23 @@
-local mType = Game.createMonsterType("Rift Brood")
-local monster = {}
+monster("Rift Brood", {
+	health = 2950, experience = 1600, speed = 150,
+	outfit = { look = 290 },
+	race = "venom",
+	corpse = 2126,
+	pushes_creatures = false,
 
-monster.description = "a rift brood"
-monster.experience = 1600
-monster.outfit = {
-	lookType = 290,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 20, chance = 15 },
+	flees_below = 1, steady = 85,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 2950
-monster.maxHealth = 2950
-monster.race = "venom"
-monster.corpse = 2126
-monster.speed = 150
-monster.manaCost = 0
+	resists = { physical = 1, fire = 100, ice = 100, holy = 15, death = -20 },
 
-monster.changeTarget = {
-	interval = 20000,
-	chance = 15,
-}
+	attacks = {
+		{ "melee", damage = { 0, 255 } },
+		{ element = "mana drain", damage = { 0, 179 }, every = 1, chance = 90, range = 3, radius = 2, effect = "purple energy", aim = "target" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -255 },
-	{ name = "combat", interval = 1000, chance = 90, type = COMBAT_MANADRAIN, minDamage = -0, maxDamage = -179, range = 3, radius = 2, effect = CONST_ME_PURPLEENERGY, target = true },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 0.51,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 70, maxDamage = 100, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 0.51,
+	defenses = {
+		{ heals = { 70, 100 }, chance = 15, effect = "blue magic" },
+	},
+})

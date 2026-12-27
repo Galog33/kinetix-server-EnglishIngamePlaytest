@@ -1,27 +1,3 @@
-local internalNpcName = "Baa'Leal"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 51,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
@@ -31,6 +7,14 @@ end
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
 condition:addDamage(150, 2000, -10)
+
+local npcHandler = npc("Baa'Leal", {
+	job = "sailor",
+	outfit = { look = 51 },
+	messages = {
+		farewell = "Stand down, soldier!",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -130,12 +114,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Stand down, soldier!")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	{ "djanni'hah", run = greetCallback },
+})

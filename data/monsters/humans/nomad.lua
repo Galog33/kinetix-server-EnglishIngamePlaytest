@@ -1,127 +1,45 @@
-local mType = Game.createMonsterType("Nomad")
-local monster = {}
+monster("Nomad", {
+	health = 160, experience = 60, speed = 95,
+	outfit = { look = 146, head = 97, body = 39, legs = 40, feet = 3, addons = 3 },
+	corpse = 18185,
+	mana = 420, summonable = true, convinceable = true, pushable = true, pushes_creatures = false,
 
-monster.description = "a nomad"
-monster.experience = 60
-monster.outfit = {
-	lookType = 146,
-	lookHead = 97,
-	lookBody = 39,
-	lookLegs = 40,
-	lookFeet = 3,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 310, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "uncommon",
+		places = "Ankrahmun Pharaoh Tombs, Deeper Drefia, Kha'zeel Mountains, Northern Darama Desert, Southern Darama Desert, Yalahar Foreigner Quarter, Yalahar Trade Quarter.",
+	},
 
-monster.events = {
-	"NomadDeath",
-}
+	prefers = { nearest = 100 },
+	flees_below = 15,
+	avoids = { "fire", "energy", "poison" },
+	events = { "NomadDeath" },
 
-monster.raceId = 310
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 1,
-	Locations = "Ankrahmun Pharaoh Tombs, Deeper Drefia, Kha'zeel Mountains, Northern Darama Desert, \z
-		Southern Darama Desert, Yalahar Foreigner Quarter, Yalahar Trade Quarter.",
-}
+	says = {
+		"We are the true sons of the desert!",
+		"I will leave your remains to the vultures!",
+		"Your riches will be mine!",
+		"We are swift as the wind of the desert!",
+	},
 
-monster.health = 160
-monster.maxHealth = 160
-monster.race = "blood"
-monster.corpse = 18185
-monster.speed = 95
-monster.manaCost = 420
+	loot = {
+		{ "gold coin", chance = 56.25, count = 40 },
+		{ "axe", chance = 2.73 },
+		{ "mace", chance = 2.12 },
+		{ "iron helmet", chance = 0.65 },
+		{ "brass armor", chance = 2.35 },
+		{ "steel shield", chance = 0.92 },
+		{ "nomad parchment", chance = 0.2 },
+		{ "potato", chance = 4.84, count = 3 },
+		{ "dirty turban", chance = 2.16 },
+		{ "rope belt", chance = 6.42 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = -10, fire = 20, ice = -10, holy = 20, death = -10 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 } },
+		{ element = "physical", damage = 0, chance = 10, radius = 1, effect = "white sound" },
+	},
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "We are the true sons of the desert!", yell = false },
-	{ text = "I will leave your remains to the vultures!", yell = false },
-	{ text = "Your riches will be mine!", yell = false },
-	{ text = "We are swift as the wind of the desert!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 56250, maxCount = 40 },
-	{ name = "axe", chance = 2730 },
-	{ name = "mace", chance = 2120 },
-	{ name = "iron helmet", chance = 650 },
-	{ name = "brass armor", chance = 2350 },
-	{ name = "steel shield", chance = 920 },
-	{ name = "nomad parchment", chance = 200 },
-	{ name = "potato", chance = 4840, maxCount = 3 },
-	{ name = "dirty turban", chance = 2160 },
-	{ name = "rope belt", chance = 6420 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, radius = 1, effect = CONST_ME_SOUND_WHITE, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 15,
+})

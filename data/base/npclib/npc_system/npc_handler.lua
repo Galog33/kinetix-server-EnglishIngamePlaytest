@@ -391,34 +391,23 @@ if NpcHandler == nil then
 		end
 	end
 
-	-- Translates all message tags found in msg using parseInfo
+	-- Translates all message tags found in msg using parseInfo. A list is left as
+	-- it was, for the next player to be told their own name.
 	function NpcHandler:parseMessage(msg, parseInfo, player, message)
-		local ret = msg
-		if type(ret) == "string" then
-			for search, replace in pairs(parseInfo) do
-				if type(replace) == "string" then
-					ret = string.gsub(ret, search, replace)
-				elseif type(replace) == "function" then
-					ret = string.gsub(ret, search, replace(player, message))
-				else
-					ret = string.gsub(ret, search, replace)
-				end
+		if type(msg) ~= "string" then
+			local ret = {}
+			for i = 1, #msg do
+				ret[i] = self:parseMessage(msg[i], parseInfo, player, message)
 			end
-		else
-			for i = 1, #ret do
-				for search, replace in pairs(parseInfo) do
-					ret[i] = string.gsub(ret[i], search, replace)
-					if type(replace) == "string" then
-						ret[i] = string.gsub(ret[i], search, replace)
-					elseif type(replace) == "function" then
-						ret = string.gsub(ret, search, replace(player, message))
-					else
-						ret[i] = string.gsub(ret[i], search, replace)
-					end
-				end
-			end
+			return ret
 		end
-		return ret
+		for search, replace in pairs(parseInfo) do
+			if type(replace) == "function" then
+				replace = replace(player, message)
+			end
+			msg = string.gsub(msg, search, replace)
+		end
+		return msg
 	end
 
 	-- Undoes the action of talking to the player, thus resetting the direct interaction with the npc and the player

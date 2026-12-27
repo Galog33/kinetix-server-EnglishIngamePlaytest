@@ -1,30 +1,33 @@
-local internalNpcName = "Budrik"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 94,
-	lookBody = 95,
-	lookLegs = 58,
-	lookFeet = 114,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Budrik", {
+	job = "trader",
+	outfit = { look = 160, head = 94, body = 95, legs = 58, feet = 114 },
+	messages = {
+		walkaway = "Bye, bye.",
+		farewell = "Bye, bye.",
+		greet = "Hiho, hiho |PLAYERNAME|. Why do you {disturb} me?",
+	},
+	answers = {
+		{ "disturb", also = { "job", "shop" }, text = "I'm the foreman of this {mine}." },
+		{ "dwarfs", text = "We understand the ways of the earth like nobody else." },
+		{ "help", text = "I'm a miner, not your mother. Go ask someone else." },
+		{ "hideout", text = "The hideout of the Horned Fox is probably a dangerous if not lethal place for inexperienced adventurers. It is the source of all the {trouble} around here." },
+		{ "horned fox", text = "He is a minotaur who was kicked out of Mintwallin. He must have some kind of {hideout} nearby." },
+		{ "mine", also = { "dungeon" }, text = "This is not an amusement park! Leave the miners and their drilling-worms alone and get out! We've already got enough {trouble} without you." },
+		{ "monster", text = "We occasionally come across nasty beasts in the deepest mines." },
+		{ "name", text = "My name is Budrik Deepdigger, Son of Earth, from the Molten Rock." },
+		{ "time", text = "Precisely " .. getFormattedWorldTime() .. ", young one." },
+		{ "trouble", text = "The {Horned Fox} is leading his bandits in sneak attacks and raids on us." },
+		{
+			"shearton softbeard",
+			text = {
+				"Yes, I remember him well. It was a tragedy. An earthquake led to a cave-in and many of our brave miners died. ...",
+				"Their ghosts still haunt the Grothmok tunnel in which they died, so we had to seal it off.",
+			},
+		},
+		{ "grothmok", text = "You may enter the tunnel." },
+		{ "deeper mines", text = "This is no funhouse. Leave the miners and their drilling-worms alone and get out! We have already enough trouble without you." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -103,33 +106,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Basic
-keywordHandler:addKeyword({ "disturb" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the foreman of this {mine}." })
-keywordHandler:addAliasKeyword({ "job" })
-keywordHandler:addAliasKeyword({ "shop" })
-keywordHandler:addKeyword({ "dwarfs" }, StdModule.say, { npcHandler = npcHandler, text = "We understand the ways of the earth like nobody else." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a miner, not your mother. Go ask someone else." })
-keywordHandler:addKeyword({ "hideout" }, StdModule.say, { npcHandler = npcHandler, text = "The hideout of the Horned Fox is probably a dangerous if not lethal place for inexperienced adventurers. It is the source of all the {trouble} around here." })
-keywordHandler:addKeyword({ "horned fox" }, StdModule.say, { npcHandler = npcHandler, text = "He is a minotaur who was kicked out of Mintwallin. He must have some kind of {hideout} nearby." })
-keywordHandler:addKeyword({ "mine" }, StdModule.say, { npcHandler = npcHandler, text = "This is not an amusement park! Leave the miners and their drilling-worms alone and get out! We've already got enough {trouble} without you." })
-keywordHandler:addAliasKeyword({ "dungeon" })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "We occasionally come across nasty beasts in the deepest mines." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Budrik Deepdigger, Son of Earth, from the Molten Rock." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = { "Precisely " .. getFormattedWorldTime() .. ", young one." } })
-keywordHandler:addKeyword({ "trouble" }, StdModule.say, { npcHandler = npcHandler, text = "The {Horned Fox} is leading his bandits in sneak attacks and raids on us." })
-keywordHandler:addKeyword({ "shearton softbeard" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"Yes, I remember him well. It was a tragedy. An earthquake led to a cave-in and many of our brave miners died. ...",
-		"Their ghosts still haunt the Grothmok tunnel in which they died, so we had to seal it off.",
-	},
-})
-keywordHandler:addKeyword({ "grothmok" }, StdModule.say, { npcHandler = npcHandler, text = "You may enter the tunnel." })
-keywordHandler:addKeyword({ "deeper mines" }, StdModule.say, { npcHandler = npcHandler, text = "This is no funhouse. Leave the miners and their drilling-worms alone and get out! We have already enough trouble without you." })
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, bye.")
-npcHandler:setMessage(MESSAGE_GREET, "Hiho, hiho |PLAYERNAME|. Why do you {disturb} me?")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

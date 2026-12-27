@@ -1,36 +1,19 @@
 -- Anniversary Calendar (Winter Update 2026): opens the calendar and, from January 7 to 15, hands out the Anniversary Mounts.
 -- He is created by scripts/world_changes/anniversary_calendar.lua only during the event.
 -- ASSUMED(15.40): the outfit and the texts, which no source shows; the place (depot of Thais) is from the official news
-local internalNpcName = "Desmond Cheers"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 1
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 77,
-	lookBody = 94,
-	lookLegs = 87,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-}
-
-local npcHandler = npcType:converse()
-
 local KIND_TOPIC = { horse = 1, spider = 2 }
 local TOPIC_KIND = { "horse", "spider" }
 local COLORS = { "red", "blue", "green", "pink", "yellow" }
+
+local npcHandler = npc("Desmond Cheers", {
+	outfit = { look = 128, head = 77, body = 94, legs = 87, feet = 114 },
+	walks = { squares = 1 },
+	messages = {
+		greet = "Cheers, |PLAYERNAME|! Are you here for the {calendar} or for your {mount}?",
+		farewell = "Cheers!",
+		walkaway = "Cheers!",
+	},
+})
 
 local function sayMount(npc, creature, player, calendar)
 	local window = calendar.mountWindow()
@@ -102,10 +85,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Cheers, |PLAYERNAME|! Are you here for the {calendar} or for your {mount}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Cheers!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Cheers!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

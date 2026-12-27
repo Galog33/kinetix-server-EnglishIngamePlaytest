@@ -1,81 +1,87 @@
-local internalNpcName = "Captain Pelagia"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 155,
-	lookHead = 94,
-	lookBody = 0,
-	lookLegs = 114,
-	lookFeet = 85,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passages to Edron, Darashia, Oramond, Thais and Venore." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("venore", 120, Position(32954, 32022, 6)) -- {x = 32954, y = 32022, z = 6}
-addTravelKeyword("edron", 110, Position(33176, 31765, 6)) -- {x = 33176, y = 31765, z = 6}
-addTravelKeyword("oramond", 70, Position(33479, 31985, 7)) -- {x = 33479, y = 31985, z = 7}
-addTravelKeyword("darashia", 120, Position(33289, 32481, 6)) -- {x = 33289, y = 32481, z = 6}
-addTravelKeyword("thais", 130, Position(32310, 32210, 6)) --
-addTravelKeyword("issavi", 130, Position(33902, 31464, 6))
-
--- Darashia
-local travelNode = keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to Darashia for |TRAVELCOST|?", cost = 0, discount = "postman" })
-local childTravelNode = travelNode:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "I warn you! This route is haunted by a ghostship. Do you really want to go there?" })
-childTravelNode:addChildKeyword({ "yes" }, StdModule.travel, {
-	npcHandler = npcHandler,
-	premium = false,
-	cost = 0,
-	discount = "postman",
-	destination = function(player)
-		return math.random(10) == 1 and Position(33324, 32173, 6) or Position(33289, 32481, 6)
-	end,
+npc("Captain Pelagia", {
+	job = "sailor",
+	outfit = { look = 155, head = 94, legs = 114, feet = 85, addons = 3 },
+	says = { "Passages to Edron, Darashia, Oramond, Thais and Venore." },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"venore",
+			text = "Do you seek a passage to Venore for |TRAVELCOST|?",
+			cost = 120,
+			discount = "postman",
+			yes = { travel = Position(32954, 32022, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = { travel = Position(33176, 31765, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"oramond",
+			text = "Do you seek a passage to Oramond for |TRAVELCOST|?",
+			cost = 70,
+			discount = "postman",
+			yes = { travel = Position(33479, 31985, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"darashia",
+			text = "Do you seek a passage to Darashia for |TRAVELCOST|?",
+			cost = 120,
+			discount = "postman",
+			yes = { travel = Position(33289, 32481, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"thais",
+			text = "Do you seek a passage to Thais for |TRAVELCOST|?",
+			cost = 130,
+			discount = "postman",
+			yes = { travel = Position(32310, 32210, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"issavi",
+			text = "Do you seek a passage to Issavi for |TRAVELCOST|?",
+			cost = 130,
+			discount = "postman",
+			yes = { travel = Position(33902, 31464, 6) },
+			no = "We would like to serve you some time.",
+		},
+		-- Darashia
+		{
+			"darashia",
+			text = "Do you seek a passage to Darashia for |TRAVELCOST|?",
+			cost = 0,
+			discount = "postman",
+			yes = {
+				text = "I warn you! This route is haunted by a ghostship. Do you really want to go there?",
+				yes = {
+					travel = function(player)
+						return math.random(10) == 1 and Position(33324, 32173, 6) or Position(33289, 32481, 6)
+					end,
+					cost = 0,
+					discount = "postman",
+				},
+				no = "We would like to serve you some time.",
+			},
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33498, 31711, 6) } },
+		{ "sail", text = "Where do you want to go? To {Edron}, {Darashia}, {Oramond} or {Venore}?" },
+		{ "passage", text = "Where do you want to go? To {Edron}, {Darashia}, {Oramond} or {Venore}?" },
+		{ "job", text = "I am the captain of this ship." },
+		{ "captain", text = "I am the captain of this ship." },
+		{ "venore", text = "This is Venore. Where do you want to go?" },
+		{ "name", text = "My name is Captain Pelagia from the Royal Tibia Line." },
+	},
 })
-childTravelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "We would like to serve you some time." })
-travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "We would like to serve you some time." })
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33498, 31711, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Edron}, {Darashia}, {Oramond} or {Venore}?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Edron}, {Darashia}, {Oramond} or {Venore}?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "This is Venore. Where do you want to go?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Captain Pelagia from the Royal Tibia Line." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

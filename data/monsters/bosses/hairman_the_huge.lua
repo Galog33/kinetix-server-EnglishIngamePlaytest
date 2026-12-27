@@ -1,110 +1,30 @@
-local mType = Game.createMonsterType("Hairman the Huge")
-local monster = {}
+monster("Hairman the Huge", {
+	description = "Hairman the Huge",
+	health = 600, experience = 335, speed = 115,
+	outfit = { look = 116 },
+	corpse = 6043,
+	reward_boss = true,
 
-monster.description = "Hairman the Huge"
-monster.experience = 335
-monster.outfit = {
-	lookType = 116,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 425, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 425,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 14 },
 
-monster.health = 600
-monster.maxHealth = 600
-monster.race = "blood"
-monster.corpse = 6043
-monster.speed = 115
-monster.manaCost = 0
+	says = { "Hugah!", "Huaauaauaauaa!", "Ungh! Ungh!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 14,
-}
+	loot = {
+		{ "gold coin", count = 60 },
+		{ 3093, chance = 25 }, -- club ring
+		{ "banana", chance = 25 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 1, energy = 20, earth = 20, fire = 25, ice = -1, death = -1 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 45, attack = 40 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Hugah!", yell = false },
-	{ text = "Huaauaauaauaa!", yell = false },
-	{ text = "Ungh! Ungh!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 60 },
-	{ id = 3093, chance = 25000 }, -- club ring
-	{ name = "banana", chance = 25000, maxCount = 1 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 45, attack = 40 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 20,
-	--	mitigation = ???,
-	{ name = "speed", interval = 1000, chance = 7, speedChange = 260, effect = CONST_ME_MAGIC_RED, target = false, duration = 3000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -1 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -1 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 20, defense = 25,
+	defenses = {
+		{ hastens = { by = 0.26, lasts = 3 }, every = 1, chance = 7, effect = "red magic" },
+	},
+})

@@ -1,33 +1,45 @@
-local internalNpcName = "Mortimer"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 0,
-	lookBody = 115,
-	lookLegs = 102,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+local function onTradeRequest(npc, creature)
+	if Player(creature):getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals) ~= 56 then
+		return false
+	end
+
+	return true
+end
+
+local npcHandler = npc("Mortimer", {
+	job = "sailor",
+	outfit = { look = 133, body = 115, legs = 102, feet = 95 },
+	shop = {
+		{ "atlas", buy = 150 },
+		{ "botanist's container", buy = 500 },
+		{ "butterfly conservation kit", buy = 250 },
+		{ "crown backpack", buy = 800 },
+		{ "ectoplasm container", id = 4852, buy = 750 },
+		{ "explorer brooch", sell = 50 },
+		{ "giant smithhammer", id = 12510, sell = 250 },
+		{ "hydra egg", sell = 500 },
+		{ "old parchment", sell = 500 },
+		{ "orichalcum pearl", buy = 80 },
+		{ "skull of Ratha", sell = 250 },
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "job", text = "I am the local representative of the explorer society." },
+		{ "explorer society", text = "Our noble society is dedicated to exploring the unknown. No location is too remote for our members to travel there ... No beast is too wild to be hunted. No treasure buried too deep to be unearthed ... Only the most dedicated and fearless adventurers may join our ranks." },
+		{ "base", text = "Currently we maintain public bases in Port Hope and Northport." },
+		{ "portals", text = "The portals should be ready to be used now. If you have an orichalcum pearl with you, enter the portal." },
+		{ "orichalcum", text = "Do you want to buy an orichalcum pearl for 80 gold?" },
+		{ "parchment", text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" },
+		{ "scroll lizard", text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" },
+		{ "atlas", text = "Do you want to buy an atlas for 150 gold?" },
+		{ "botanists container", text = "Do you want to buy a botanist container for 500 gold?" },
+		{ "preparation kit", text = "Do you want to buy a preparation kit for 250 gold?" },
+		{ "crown backpack", text = "Do you want to buy a crown backpack for 800 gold?" },
+		{ "ectoplasm container", text = "Do you want to buy an ectoplasm container for 750 gold?" },
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -645,42 +657,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onTradeRequest(npc, creature)
-	if Player(creature):getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals) ~= 56 then
-		return false
-	end
-
-	return true
-end
-
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the local representative of the explorer society." })
-keywordHandler:addKeyword({ "explorer society" }, StdModule.say, { npcHandler = npcHandler, text = "Our noble society is dedicated to exploring the unknown. No location is too remote for our members to travel there ... No beast is too wild to be hunted. No treasure buried too deep to be unearthed ... Only the most dedicated and fearless adventurers may join our ranks." })
-keywordHandler:addKeyword({ "base" }, StdModule.say, { npcHandler = npcHandler, text = "Currently we maintain public bases in Port Hope and Northport." })
-keywordHandler:addKeyword({ "portals" }, StdModule.say, { npcHandler = npcHandler, text = "The portals should be ready to be used now. If you have an orichalcum pearl with you, enter the portal." })
-keywordHandler:addKeyword({ "orichalcum" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy an orichalcum pearl for 80 gold?" })
-keywordHandler:addKeyword({ "parchment" }, StdModule.say, { npcHandler = npcHandler, text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" })
-keywordHandler:addKeyword({ "scroll lizard" }, StdModule.say, { npcHandler = npcHandler, text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" })
-keywordHandler:addKeyword({ "atlas" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy an atlas for 150 gold?" })
-keywordHandler:addKeyword({ "botanists container" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a botanist container for 500 gold?" })
-keywordHandler:addKeyword({ "preparation kit" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a preparation kit for 250 gold?" })
-keywordHandler:addKeyword({ "crown backpack" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy a crown backpack for 800 gold?" })
-keywordHandler:addKeyword({ "ectoplasm container" }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to buy an ectoplasm container for 750 gold?" })
-
-npcConfig.shop = {
-	{ itemName = "atlas", clientId = 6108, buy = 150 },
-	{ itemName = "botanist's container", clientId = 4867, buy = 500 },
-	{ itemName = "butterfly conservation kit", clientId = 4863, buy = 250 },
-	{ itemName = "crown backpack", clientId = 9605, buy = 800 },
-	{ itemName = "ectoplasm container", clientId = 4852, buy = 750 },
-	{ itemName = "explorer brooch", clientId = 4871, sell = 50 },
-	{ itemName = "giant smithhammer", clientId = 12510, sell = 250 },
-	{ itemName = "hydra egg", clientId = 4839, sell = 500 },
-	{ itemName = "old parchment", clientId = 4831, sell = 500 },
-	{ itemName = "orichalcum pearl", clientId = 5021, buy = 80 },
-	{ itemName = "skull of Ratha", clientId = 3207, sell = 250 },
-}
-
-npcType:register(npcConfig)

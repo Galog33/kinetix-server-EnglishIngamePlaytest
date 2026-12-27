@@ -1,143 +1,62 @@
-local mType = Game.createMonsterType("Werewolf")
-local monster = {}
+monster("Werewolf", {
+	health = 1955, experience = 1900, speed = 140,
+	outfit = { look = 308 },
+	corpse = 18099,
+	pushes_creatures = false,
 
-monster.description = "a werewolf"
-monster.experience = 1900
-monster.outfit = {
-	lookType = 308,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 510
-monster.Bestiary = {
-	class = "Lycanthrope",
-	race = BESTY_RACE_LYCANTHROPE,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Vengoth Castle, Vengoth Werewolf Cave, Grimvale, were-beasts cave south-west of Edron.",
-}
-
-monster.health = 1955
-monster.maxHealth = 1955
-monster.race = "blood"
-monster.corpse = 18099
-monster.speed = 140
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 300,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "war wolf", chance = 40, interval = 2000, count = 2 },
+	bestiary = {
+		number = 510, class = "lycanthrope", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Vengoth Castle, Vengoth Werewolf Cave, Grimvale, were-beasts cave south-west of Edron.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "GRRR", yell = true },
-	{ text = "GRROARR", yell = true },
-}
+	prefers = { nearest = 100 },
+	flees_below = 300, steady = 80,
+	avoids = { "fire" },
 
-monster.loot = {
-	{ id = 3031, chance = 98000, maxCount = 230 }, -- gold coin
-	{ id = 3053, chance = 800 }, -- time ring
-	{ name = "platinum amulet", chance = 870 },
-	{ name = "stone skin amulet", chance = 1000 },
-	{ name = "halberd", chance = 3000 },
-	{ name = "epee", chance = 560 },
-	{ name = "plate shield", chance = 10340 },
-	{ name = "brown mushroom", chance = 6940 },
-	{ name = "troll green", chance = 1900 },
-	{ name = "wolf paw", chance = 5200 },
-	{ name = "relic sword", chance = 480 },
-	{ name = "dreaded cleaver", chance = 160 },
-	{ name = "bonebreaker", chance = 400 },
-	{ name = "berserk potion", chance = 1200 },
-	{ name = "strong health potion", chance = 5000 },
-	{ name = "ultimate health potion", chance = 2400 },
-	{ id = 8895, chance = 210 }, -- rusted armor
-	{ id = 22052, chance = 15000 }, -- werewolf fangs
-	{ name = "werewolf fur", chance = 10650 },
-}
+	shouts = { "GRRR", "GRROARR" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -350 },
-	{ name = "outfit", interval = 2000, chance = 1, radius = 1, effect = CONST_ME_SOUND_BLUE, target = true, duration = 2000, outfitMonster = "werewolf" },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -80, maxDamage = -200, length = 4, spread = 2, effect = CONST_ME_SOUND_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_PHYSICALDAMAGE, radius = 3, effect = CONST_ME_SOUND_WHITE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, radius = 1, effect = CONST_ME_SOUND_GREEN, target = false },
-	{ name = "werewolf skill reducer", interval = 2000, chance = 15, range = 1, target = false },
-}
+	loot = {
+		{ 3031, chance = 98, count = 230 }, -- gold coin
+		{ 3053, chance = 0.8 }, -- time ring
+		{ "platinum amulet", chance = 0.87 },
+		{ "stone skin amulet", chance = 1 },
+		{ "halberd", chance = 3 },
+		{ "epee", chance = 0.56 },
+		{ "plate shield", chance = 10.34 },
+		{ "brown mushroom", chance = 6.94 },
+		{ "troll green", chance = 1.9 },
+		{ "wolf paw", chance = 5.2 },
+		{ "relic sword", chance = 0.48 },
+		{ "dreaded cleaver", chance = 0.16 },
+		{ "bonebreaker", chance = 0.4 },
+		{ "berserk potion", chance = 1.2 },
+		{ "strong health potion", chance = 5 },
+		{ "ultimate health potion", chance = 2.4 },
+		{ 8895, chance = 0.21 }, -- rusted armor
+		{ 22052, chance = 15 }, -- werewolf fangs
+		{ "werewolf fur", chance = 10.65 },
+	},
 
-monster.defenses = {
-	defense = 40,
-	armor = 36,
-	mitigation = 0.83,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 120, maxDamage = 225, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 400, range = 7, effect = CONST_ME_SOUND_PURPLE, target = false, duration = 5000 },
-}
+	resists = { energy = 15, earth = 75, fire = -5, ice = -5, holy = -5, death = 55 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 75 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 55 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 350 } },
+		{ becomes = { monster = "werewolf", lasts = 2 }, chance = 1, radius = 1, effect = "blue sound", aim = "target" },
+		{ element = "life drain", damage = { 80, 200 }, chance = 10, length = 4, spread = 2, effect = "red sound" },
+		{ element = "physical", damage = 0, chance = 40, radius = 3, effect = "white sound" },
+		{ element = "physical", damage = 0, chance = 10, radius = 1, effect = "green sound" },
+		{ "werewolf skill reducer", chance = 15, range = 1 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 36, defense = 40, mitigation = 0.83,
+	defenses = {
+		{ heals = { 120, 225 }, chance = 15, effect = "green magic" },
+		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, range = 7, effect = "purple sound" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "war wolf", chance = 40 },
+	},
+})

@@ -1,124 +1,48 @@
-local mType = Game.createMonsterType("Man in the Cave")
-local monster = {}
+monster("Man in the Cave", {
+	description = "man in the cave",
+	health = 485, experience = 777, speed = 105,
+	outfit = { look = 128, head = 77, body = 59, legs = 20, feet = 76, addons = 1 },
+	corpse = 18165,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "man in the cave"
-monster.experience = 777
-monster.outfit = {
-	lookType = 128,
-	lookHead = 77,
-	lookBody = 59,
-	lookLegs = 20,
-	lookFeet = 76,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 338, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 338,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 50,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 485
-monster.maxHealth = 485
-monster.race = "blood"
-monster.corpse = 18165
-monster.speed = 105
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 50,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 5,
-	summons = {
-		{ name = "Monk", chance = 20, interval = 2000, count = 2 },
+	says = {
+		"I will rope you up! All of you!",
+		"Have you seen my old pal Frack?",
+		"A MIC to rule them all!",
+		"Let me put my rope around your neck!",
 	},
-}
+	shouts = { "THE MONKS ARE MINE!" },
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "THE MONKS ARE MINE!", yell = true },
-	{ text = "I will rope you up! All of you!", yell = false },
-	{ text = "Have you seen my old pal Frack?", yell = false },
-	{ text = "A MIC to rule them all!", yell = false },
-	{ text = "Let me put my rope around your neck!", yell = false },
-}
+	loot = {
+		{ 3003, count = 3 }, -- rope
+		{ 7386, chance = 38 }, -- mercenary sword
+		{ 5913, chance = 30 }, -- brown piece of cloth
+		{ 3031, chance = 30, count = 39 }, -- gold coin
+		{ 7458, chance = 15 }, -- fur cap
+		{ 7290, chance = 8 }, -- shard
+	},
 
-monster.loot = {
-	{ id = 3003, chance = 100000, maxCount = 3 }, -- rope
-	{ id = 7386, chance = 38000 }, -- mercenary sword
-	{ id = 5913, chance = 30000 }, -- brown piece of cloth
-	{ id = 3031, chance = 30000, maxCount = 39 }, -- gold coin
-	{ id = 7458, chance = 15000 }, -- fur cap
-	{ id = 7290, chance = 8000 }, -- shard
-}
+	immune = { "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -62 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -95, range = 7, shootEffect = CONST_ANI_SMALLSTONE, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 62 } },
+		{ element = "physical", damage = { 0, 95 }, chance = 20, range = 7, missile = "small stone" },
+	},
 
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-	mitigation = 1.00,
-	{ name = "speed", interval = 2000, chance = 12, speedChange = 250, effect = CONST_ME_MAGIC_RED, target = false, duration = 4000 },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 10, maxDamage = 50, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	armor = 15, defense = 15, mitigation = 1,
+	defenses = {
+		{ hastens = { by = 0.25, lasts = 4 }, chance = 12, effect = "red magic" },
+		{ heals = { 10, 50 }, chance = 25, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 5,
+		{ "Monk", chance = 20, most = 2 },
+	},
+})

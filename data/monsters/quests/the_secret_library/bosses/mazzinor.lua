@@ -1,132 +1,53 @@
-local mType = Game.createMonsterType("Mazzinor")
-local monster = {}
+monster("Mazzinor", {
+	description = "Mazzinor",
+	health = 300000, experience = 100000, speed = 115,
+	outfit = { look = 1062, head = 85, body = 7, legs = 3, feet = 15, addons = 2 },
+	corpse = 22495,
+	reward_boss = true,
 
-monster.description = "Mazzinor"
-monster.experience = 100000
-monster.outfit = {
-	lookType = 1062,
-	lookHead = 85,
-	lookBody = 7,
-	lookLegs = 3,
-	lookFeet = 15,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	boss = { number = 1605, rank = "archfoe" },
 
-monster.events = {
-	"mazzinorDeath",
-	"mazzinorHealth",
-}
+	retarget = { every = 2, chance = 4 },
+	prefers = { nearest = 100 },
+	steady = 98,
+	events = { "mazzinorDeath", "mazzinorHealth" },
 
-monster.bosstiary = {
-	bossRaceId = 1605,
-	bossRace = RARITY_ARCHFOE,
-}
+	loot = {
+		{ "platinum coin", chance = 90, count = 38 },
+		{ "crystal coin", chance = 70, count = 5 },
+		{ "ultimate mana potion", chance = 70, count = 8 },
+		{ "ultimate spirit potion", chance = 70, count = 4 },
+		{ "supreme health potion", chance = 70, count = 4 },
+		{ "berserk potion", chance = 70, count = 2 },
+		{ "mastermind potion", chance = 70, count = 2 },
+		{ "onyx chip", chance = 70, count = 12 },
+		{ "small emerald", chance = 70, count = 12 },
+		{ "demon horn", chance = 70 },
+		{ "lightning boots", chance = 70 },
+		{ 3039, chance = 70 }, -- red gem
+		{ "violet gem", chance = 70 },
+		{ "stone skin amulet", chance = 70 },
+		{ "wand of starstorm", chance = 70 },
+		{ "gold token", chance = 30, count = 4 },
+		{ "assassin dagger", chance = 30 },
+		{ "crystalline armor", chance = 30 },
+		{ "dreaded cleaver", chance = 30 },
+		{ "frozen lightning", chance = 30 },
+		{ "sinister book", chance = 1 },
+		{ "wand of dimensions", chance = 0.01 },
+	},
 
-monster.health = 300000
-monster.maxHealth = 300000
-monster.race = "blood"
-monster.corpse = 22495
-monster.speed = 115
-monster.manaCost = 0
+	resists = { energy = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 4,
-}
+	attacks = {
+		{ "melee", skill = 90, attack = 80 },
+		{ "divine missile", damage = { 135, 700 }, chance = 10 },
+		{ "berserk", damage = { 90, 500 }, chance = 20, range = 7 },
+		{ element = "life drain", damage = { 135, 280 }, chance = 10, range = 7, radius = 5, effect = "blue magic", aim = "target" },
+		{ element = "energy", damage = { 210, 600 }, chance = 10, length = 8, effect = "energy area" },
+		{ element = "holy", damage = { 210, 700 }, chance = 10, length = 8, effect = "holy area" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 90000, maxCount = 38 },
-	{ name = "crystal coin", chance = 70000, maxCount = 5 },
-	{ name = "ultimate mana potion", chance = 70000, maxCount = 8 },
-	{ name = "ultimate spirit potion", chance = 70000, maxCount = 4 },
-	{ name = "supreme health potion", chance = 70000, maxCount = 4 },
-	{ name = "berserk potion", chance = 70000, maxCount = 2 },
-	{ name = "mastermind potion", chance = 70000, maxCount = 2 },
-	{ name = "onyx chip", chance = 70000, maxCount = 12 },
-	{ name = "small emerald", chance = 70000, maxCount = 12 },
-	{ name = "demon horn", chance = 70000 },
-	{ name = "lightning boots", chance = 70000 },
-	{ id = 3039, chance = 70000 }, -- red gem
-	{ name = "violet gem", chance = 70000 },
-	{ name = "stone skin amulet", chance = 70000 },
-	{ name = "wand of starstorm", chance = 70000 },
-	{ name = "gold token", chance = 30000, maxCount = 4 },
-	{ name = "assassin dagger", chance = 30000 },
-	{ name = "crystalline armor", chance = 30000 },
-	{ name = "dreaded cleaver", chance = 30000 },
-	{ name = "frozen lightning", chance = 30000 },
-	{ name = "sinister book", chance = 1000 },
-	{ name = "wand of dimensions", chance = 10 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 90, attack = 80 },
-	{ name = "divine missile", interval = 2000, chance = 10, minDamage = -135, maxDamage = -700, target = true },
-	{ name = "berserk", interval = 2000, chance = 20, minDamage = -90, maxDamage = -500, range = 7, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -135, maxDamage = -280, range = 7, radius = 5, effect = CONST_ME_MAGIC_BLUE, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -210, maxDamage = -600, length = 8, spread = 0, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HOLYDAMAGE, minDamage = -210, maxDamage = -700, length = 8, spread = 0, effect = CONST_ME_HOLYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+})

@@ -1,121 +1,38 @@
-local mType = Game.createMonsterType("Grave Robber")
-local monster = {}
+monster("Grave Robber", {
+	health = 165, experience = 65, speed = 95,
+	outfit = { look = 146, head = 57, body = 95, legs = 57, feet = 19, addons = 3 },
+	corpse = 18130,
+	mana = 435, convinceable = true, pushable = true, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a grave robber"
-monster.experience = 65
-monster.outfit = {
-	lookType = 146,
-	lookHead = 57,
-	lookBody = 95,
-	lookLegs = 57,
-	lookFeet = 19,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 867, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "rare",
+		places = "Horestis Tomb.",
+	},
 
-monster.raceId = 867
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 2,
-	Locations = "Horestis Tomb.",
-}
+	prefers = { nearest = 100 },
+	flees_below = 15,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 165
-monster.maxHealth = 165
-monster.race = "blood"
-monster.corpse = 18130
-monster.speed = 95
-monster.manaCost = 435
+	loot = {
+		{ "gold coin", chance = 54.26, count = 38 },
+		{ "axe", chance = 2.5 },
+		{ "mace", chance = 1.7 },
+		{ "iron helmet", chance = 0.5 },
+		{ "brass armor", chance = 1.7 },
+		{ "steel shield", chance = 0.5 },
+		{ "nomad parchment", chance = 0.17 },
+		{ "potato", chance = 5.68, count = 3 },
+		{ "dirty turban", chance = 1.7 },
+		{ "rope belt", chance = 7.51 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = -10, fire = 20, ice = -10, holy = 20, death = -10 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 90 } },
+		-- poison
+		{ over_time = { condition = "poison", total = { 100, 160 }, every = 2 }, chance = 15, range = 7, radius = 1, missile = "poison", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 54260, maxCount = 38 },
-	{ name = "axe", chance = 2500 },
-	{ name = "mace", chance = 1700 },
-	{ name = "iron helmet", chance = 500 },
-	{ name = "brass armor", chance = 1700 },
-	{ name = "steel shield", chance = 500 },
-	{ name = "nomad parchment", chance = 170 },
-	{ name = "potato", chance = 5680, maxCount = 3 },
-	{ name = "dirty turban", chance = 1700 },
-	{ name = "rope belt", chance = 7510 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -90 },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 15, minDamage = -100, maxDamage = -160, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, target = true },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 7,
-	mitigation = 0.38,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 7, defense = 15, mitigation = 0.38,
+})

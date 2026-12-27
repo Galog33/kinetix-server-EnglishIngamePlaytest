@@ -1,133 +1,57 @@
-local mType = Game.createMonsterType("Amenef the Burning")
-local monster = {}
+monster("Amenef the Burning", {
+	description = "Amenef the Burning",
+	health = 26000, experience = 21500, speed = 115,
+	outfit = { look = 541, head = 113, body = 114, legs = 113, feet = 113, addons = 1 },
+	corpse = 31646,
+	reward_boss = true,
 
-monster.description = "Amenef the Burning"
-monster.experience = 21500
-monster.outfit = {
-	lookType = 541,
-	lookHead = 113,
-	lookBody = 114,
-	lookLegs = 113,
-	lookFeet = 113,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 2103, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 2103,
-	bossRace = RARITY_ARCHFOE,
-}
+	prefers = { nearest = 100 },
+	steady = 70,
 
-monster.health = 26000
-monster.maxHealth = 26000
-monster.race = "blood"
-monster.corpse = 31646
-monster.speed = 115
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 4.494 },
+		{ "slightly rusted legs", chance = 1.392 },
+		{ "slightly rusted armor", chance = 1.203 },
+		{ "guardian halberd", chance = 1.139 },
+		{ 3097, chance = 0.886 }, -- dwarven ring
+		{ "mastermind potion", chance = 0.823 },
+		{ "doublet", chance = 0.633 },
+		{ "knight armor", chance = 0.57 },
+		{ 23529, chance = 0.506 }, -- ring of blue plasma
+		{ "epee", chance = 0.443 },
+		{ "underworld rod", chance = 0.443 },
+		{ "knight axe", chance = 0.38 },
+		{ "springsprout rod", chance = 0.38 },
+		{ "wand of cosmic energy", chance = 0.316 },
+		{ "wand of inferno", chance = 0.316 },
+		{ 281, chance = 0.253 }, -- giant shimmering pearl (green)
+		{ "spellbook of warding", chance = 0.253 },
+		{ "violet gem", chance = 0.253 },
+		{ "wand of starstorm", chance = 0.253 },
+		{ "amber staff", chance = 0.19 },
+		{ "assassin dagger", chance = 0.19 },
+		{ "blue gem", chance = 0.19 },
+		{ "eye-embroidered veil", chance = 0.19 },
+		{ "warrior's axe", chance = 0.19 },
+		{ "focus cape", chance = 0.127 },
+		{ "noble axe", chance = 0.127 },
+		{ "sacred tree amulet", chance = 0.127 },
+		{ "golden mask", chance = 0.063 },
+		{ "mercenary sword", chance = 0.063 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = 10, fire = 15, ice = -20 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 150, 510 } },
+		{ "firering", damage = { 300, 600 }, chance = 10 },
+		{ "firex", damage = { 450, 750 }, chance = 15 },
+		{ element = "fire", damage = { 300, 600 }, chance = 17, radius = 2, effect = "fire attack" },
+		{ element = "energy", damage = { 500, 750 }, chance = 10, length = 3, effect = "energy hit" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 4494, maxCount = 1 },
-	{ name = "slightly rusted legs", chance = 1392 },
-	{ name = "slightly rusted armor", chance = 1203 },
-	{ name = "guardian halberd", chance = 1139 },
-	{ id = 3097, chance = 886 }, -- dwarven ring
-	{ name = "mastermind potion", chance = 823 },
-	{ name = "doublet", chance = 633 },
-	{ name = "knight armor", chance = 570 },
-	{ id = 23529, chance = 506 }, -- ring of blue plasma
-	{ name = "epee", chance = 443 },
-	{ name = "underworld rod", chance = 443 },
-	{ name = "knight axe", chance = 380 },
-	{ name = "springsprout rod", chance = 380 },
-	{ name = "wand of cosmic energy", chance = 316 },
-	{ name = "wand of inferno", chance = 316 },
-	{ id = 281, chance = 253 }, -- giant shimmering pearl (green)
-	{ name = "spellbook of warding", chance = 253 },
-	{ name = "violet gem", chance = 253 },
-	{ name = "wand of starstorm", chance = 253 },
-	{ name = "amber staff", chance = 190 },
-	{ name = "assassin dagger", chance = 190 },
-	{ name = "blue gem", chance = 190 },
-	{ name = "eye-embroidered veil", chance = 190 },
-	{ name = "warrior's axe", chance = 190 },
-	{ name = "focus cape", chance = 127 },
-	{ name = "noble axe", chance = 127 },
-	{ name = "sacred tree amulet", chance = 127 },
-	{ name = "golden mask", chance = 63 },
-	{ name = "mercenary sword", chance = 63 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -150, maxDamage = -510 },
-	{ name = "firering", interval = 2000, chance = 10, minDamage = -300, maxDamage = -600, target = false },
-	{ name = "firex", interval = 2000, chance = 15, minDamage = -450, maxDamage = -750, target = false },
-	{ name = "combat", interval = 2000, chance = 17, type = COMBAT_FIREDAMAGE, minDamage = -300, maxDamage = -600, radius = 2, effect = CONST_ME_FIREATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -750, length = 3, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 82,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 60,
+})

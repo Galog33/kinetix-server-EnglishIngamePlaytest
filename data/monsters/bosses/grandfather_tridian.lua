@@ -1,127 +1,50 @@
-local mType = Game.createMonsterType("Grandfather Tridian")
-local monster = {}
+monster("Grandfather Tridian", {
+	description = "Grandfather Tridian",
+	health = 1800, experience = 1400, speed = 105,
+	outfit = { look = 193 },
+	corpse = 18110,
+	reward_boss = true,
 
-monster.description = "Grandfather Tridian"
-monster.experience = 1400
-monster.outfit = {
-	lookType = 193,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 431, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 431,
-	bossRace = RARITY_NEMESIS,
-}
+	distance = 4, steady = 50,
 
-monster.health = 1800
-monster.maxHealth = 1800
-monster.race = "blood"
-monster.corpse = 18110
-monster.speed = 105
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 50,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Crypt Shambler", chance = 10, interval = 2000, count = 1 },
-		{ name = "Ghost", chance = 10, interval = 2000, count = 1 },
+	says = {
+		"I will bring peace to your misguided soul!",
+		"Your intrusion can't be tolerated!",
+		"You should have joined us when there was time!",
+		"Rejoice! You will die in the name of the triangle!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I will bring peace to your misguided soul!", yell = false },
-	{ text = "Your intrusion can't be tolerated!", yell = false },
-	{ text = "You should have joined us when there was time!", yell = false },
-	{ text = "Rejoice! You will die in the name of the triangle!", yell = false },
-}
+	loot = {
+		{ "gold coin", count = 80 },
+		{ "jewelled backpack" },
+		{ "strong mana potion", chance = 5 },
+		{ "brown mushroom", chance = 5, count = 3 },
+		{ 6087, chance = 3 }, -- music sheet (first verse)
+		{ 6088, chance = 3 }, -- music sheet (second verse)
+		{ 6089, chance = 3 }, -- music sheet (third verse)
+		{ 6090, chance = 3 }, -- music sheet (fourth verse)
+	},
 
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 80 },
-	{ name = "jewelled backpack", chance = 100000 },
-	{ name = "strong mana potion", chance = 5000 },
-	{ name = "brown mushroom", chance = 5000, maxCount = 3 },
-	{ id = 6087, chance = 3000 }, -- music sheet (first verse)
-	{ id = 6088, chance = 3000 }, -- music sheet (second verse)
-	{ id = 6089, chance = 3000 }, -- music sheet (third verse)
-	{ id = 6090, chance = 3000 }, -- music sheet (fourth verse)
-}
+	resists = { physical = 35, energy = 5, earth = 20, fire = 25 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -100, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -138, maxDamage = -362, range = 1, radius = 1, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -50, range = 1, radius = 1, effect = CONST_ME_MAGIC_RED, target = true },
-}
+	attacks = {
+		{ "melee", damage = { 0, 100 }, effect = "blood" },
+		{ element = "life drain", damage = { 138, 362 }, chance = 25, range = 1, radius = 1, effect = "holy area", missile = "holy", aim = "target" },
+		{ element = "life drain", damage = { 0, 50 }, chance = 15, range = 1, radius = 1, effect = "red magic", aim = "target" },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 60, maxDamage = 90, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_YELLOW_RINGS },
-}
+	armor = 25, defense = 25,
+	defenses = {
+		{ heals = { 60, 90 }, chance = 25, effect = "blue magic" },
+		{ invisible = 10, chance = 15, effect = "yellow rings" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 35 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Crypt Shambler", chance = 10, most = 1 },
+		{ "Ghost", chance = 10, most = 1 },
+	},
+})

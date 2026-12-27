@@ -1,139 +1,56 @@
-local mType = Game.createMonsterType("Seacrest Serpent")
-local monster = {}
+monster("Seacrest Serpent", {
+	health = 3000, experience = 2900, speed = 250,
+	outfit = { look = 675 },
+	race = "venom",
+	corpse = 21893,
+	light = { level = 3, color = 212 },
 
-monster.description = "a seacrest serpent"
-monster.experience = 2900
-monster.outfit = {
-	lookType = 675,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1096, class = "reptile", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "rare",
+		places = "Seacrest Grounds when Quara Renegades are not spawning.",
+	},
 
-monster.raceId = 1096
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 2,
-	Locations = "Seacrest Grounds when Quara Renegades are not spawning.",
-}
+	retarget = { every = 2, chance = 9 },
 
-monster.health = 3000
-monster.maxHealth = 3000
-monster.race = "venom"
-monster.corpse = 21893
-monster.speed = 250
-monster.manaCost = 0
+	shouts = { "LEAVE THESE GROUNDS...", "THE DARK TIDE WILL SWALLOW YOU..." },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 9,
-}
+	loot = {
+		{ 3583, chance = 13.04 }, -- dragon ham
+		{ 21801, chance = 12.04 }, -- seacrest hair
+		{ 762, chance = 7.02, count = 17 }, -- shiver arrow
+		{ 829, chance = 2.68 }, -- glacier mask
+		{ 21892, chance = 0.4 }, -- crest of the deep seas
+		{ 3035, count = 5 }, -- platinum coin
+		{ 236, chance = 7.02, count = 2 }, -- strong health potion
+		{ 237, chance = 10.37, count = 2 }, -- strong mana potion
+		{ 21747, chance = 10.03 }, -- seacrest pearl
+		{ 3026, chance = 3.68, count = 2 }, -- white pearl
+		{ 3027, chance = 2.34, count = 3 }, -- black pearl
+		{ 281, chance = 1 }, -- giant shimmering pearl (green)
+		{ 5944, chance = 3.34 }, -- soul orb
+		{ 3028, chance = 5.02, count = 3 }, -- small diamond
+		{ 21800, chance = 17.39 }, -- seacrest scale
+		{ 815, chance = 0.67 }, -- glacier amulet
+		{ 823, chance = 3.68 }, -- glacier kilt
+		{ 819, chance = 3.01 }, -- glacier shoes
+		{ 16096, chance = 0.67 }, -- wand of defiance
+		{ 8093, chance = 0.67 }, -- wand of draconia
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 10, energy = 10, earth = 10, fire = 20, drown = 100, ice = 100, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 120, attack = 82 },
+		{ element = "death", damage = { 200, 260 }, chance = 7, range = 7, effect = "red sound", missile = "earth" },
+		{ element = "life drain", damage = { 200, 285 }, chance = 11, radius = 3, effect = "red magic" },
+		{ "seacrest serpent wave", damage = { 0, 284 }, chance = 30 },
+		{ element = "physical", damage = { 200, 300 }, chance = 10, length = 4, spread = 3, effect = "blue magic" },
+	},
 
-monster.light = {
-	level = 3,
-	color = 212,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "LEAVE THESE GROUNDS...", yell = true },
-	{ text = "THE DARK TIDE WILL SWALLOW YOU...", yell = true },
-}
-
-monster.loot = {
-	{ id = 3583, chance = 13040 }, -- dragon ham
-	{ id = 21801, chance = 12040 }, -- seacrest hair
-	{ id = 762, chance = 7020, maxCount = 17 }, -- shiver arrow
-	{ id = 829, chance = 2680 }, -- glacier mask
-	{ id = 21892, chance = 400 }, -- crest of the deep seas
-	{ id = 3035, chance = 100000, maxCount = 5 }, -- platinum coin
-	{ id = 236, chance = 7020, maxCount = 2 }, -- strong health potion
-	{ id = 237, chance = 10370, maxCount = 2 }, -- strong mana potion
-	{ id = 21747, chance = 10030 }, -- seacrest pearl
-	{ id = 3026, chance = 3680, maxCount = 2 }, -- white pearl
-	{ id = 3027, chance = 2340, maxCount = 3 }, -- black pearl
-	{ id = 281, chance = 1000 }, -- giant shimmering pearl (green)
-	{ id = 5944, chance = 3340 }, -- soul orb
-	{ id = 3028, chance = 5020, maxCount = 3 }, -- small diamond
-	{ id = 21800, chance = 17390 }, -- seacrest scale
-	{ id = 815, chance = 670 }, -- glacier amulet
-	{ id = 823, chance = 3680 }, -- glacier kilt
-	{ id = 819, chance = 3010 }, -- glacier shoes
-	{ id = 16096, chance = 670 }, -- wand of defiance
-	{ id = 8093, chance = 670 }, -- wand of draconia
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 120, attack = 82 },
-	{ name = "combat", interval = 2000, chance = 7, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -260, range = 7, shootEffect = CONST_ANI_EARTH, effect = CONST_ME_SOUND_RED, target = true },
-	{ name = "combat", interval = 2000, chance = 11, type = COMBAT_LIFEDRAIN, minDamage = -200, maxDamage = -285, radius = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "seacrest serpent wave", interval = 2000, chance = 30, minDamage = 0, maxDamage = -284, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -300, length = 4, spread = 3, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.defenses = {
-	defense = 31,
-	armor = 51,
-	mitigation = 1.21,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 145, maxDamage = 200, effect = CONST_ME_SOUND_BLUE, target = false },
-	{ name = "melee", interval = 2000, chance = 10, minDamage = 0, maxDamage = 0 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 51, defense = 31, mitigation = 1.21,
+	defenses = {
+		{ heals = { 145, 200 }, chance = 15, effect = "blue sound" },
+		{ "melee", damage = 0, chance = 10 },
+	},
+})

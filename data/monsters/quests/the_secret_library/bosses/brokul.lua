@@ -1,132 +1,51 @@
-local mType = Game.createMonsterType("Brokul")
-local monster = {}
+monster("Brokul", {
+	description = "Brokul",
+	health = 50000, experience = 23000, speed = 105,
+	outfit = { look = 1076 },
+	corpse = 28635,
+	light = { level = 4, color = 215 },
+	reward_boss = true,
 
-monster.description = "Brokul"
-monster.experience = 23000
-monster.outfit = {
-	lookType = 1076,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1645, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1645,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = { every = 1, chance = 10 },
+	flees_below = 60, steady = 60,
+	events = { "killingLibrary" },
 
-monster.health = 50000
-monster.maxHealth = 50000
-monster.race = "blood"
-monster.corpse = 28635
-monster.speed = 105
-monster.manaCost = 0
-
-monster.events = {
-	"killingLibrary",
-}
-
-monster.changeTarget = {
-	interval = 1000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 60,
-	targetDistance = 1,
-	runHealth = 60,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 4,
-	color = 215,
-}
-
-monster.summon = {
-	maxSummons = 5,
-	summons = {
-		{ name = "neutral deepling warrior", chance = 70, interval = 1000, count = 5 },
+	loot = {
+		{ "small sapphire", chance = 2.854, count = 10 },
+		{ "gold coin", chance = 70, count = 60 },
+		{ "platinum coin", chance = 80, count = 10 },
+		{ "gold ingot", chance = 3.448, count = 10 },
+		{ "broccoli", chance = 2.439, count = 10 },
+		{ "small diamond", chance = 0.498, count = 10 },
+		{ "blue gem", chance = 2.5 },
+		{ 3039, chance = 2 }, -- red gem
+		{ "deepling ceremonial dagger", chance = 0.2 },
+		{ "deepling fork", chance = 0.2 },
+		{ 28702, chance = 70 }, -- true book of death
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { energy = -15, earth = 100, fire = 100, ice = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ name = "small sapphire", chance = 2854, maxCount = 10 },
-	{ name = "gold coin", chance = 70000, maxCount = 60 },
-	{ name = "platinum coin", chance = 80000, maxCount = 10 },
-	{ name = "gold ingot", chance = 3448, maxCount = 10 },
-	{ name = "broccoli", chance = 2439, maxCount = 10 },
-	{ name = "small diamond", chance = 498, maxCount = 10 },
-	{ name = "blue gem", chance = 2500 },
-	{ id = 3039, chance = 2000 }, -- red gem
-	{ name = "deepling ceremonial dagger", chance = 200 },
-	{ name = "deepling fork", chance = 200 },
-	{ name = "true book of death", chance = 70000 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "holy", damage = { 100, 700 }, chance = 14, length = 8, spread = 3, effect = "death area" },
+		{ element = "physical", damage = { 300, 700 }, chance = 18, radius = 4, effect = "explosion" },
+		{ element = "fire", damage = { 300, 840 }, chance = 14, length = 8, spread = 3, effect = "burning" },
+		{ element = "holy", damage = { 300, 700 }, chance = 14, length = 8, spread = 3, effect = "holy area" },
+		{ element = "ice", damage = { 300, 840 }, chance = 29, range = 7, radius = 4, effect = "fire area", aim = "target" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_HOLYDAMAGE, minDamage = -100, maxDamage = -700, length = 8, spread = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -700, radius = 4, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_FIREDAMAGE, minDamage = -300, maxDamage = -840, length = 8, spread = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_HOLYDAMAGE, minDamage = -300, maxDamage = -700, length = 8, spread = 3, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 29, type = COMBAT_ICEDAMAGE, minDamage = -300, maxDamage = -840, range = 7, radius = 4, effect = CONST_ME_FIREAREA, target = true },
-}
+	armor = 86, defense = 60,
+	defenses = {
+		{ heals = { 200, 500 }, every = 1, chance = 20, effect = "blue magic" },
+		{ heals = { 500, 1000 }, every = 3, chance = 20, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 60,
-	armor = 86,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_HEALING, minDamage = 200, maxDamage = 500, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_HEALING, minDamage = 500, maxDamage = 1000, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 5,
+		{ "neutral deepling warrior", every = 1, chance = 70 },
+	},
+})

@@ -1,31 +1,31 @@
-local internalNpcName = "Peter"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 58,
-	lookBody = 43,
-	lookLegs = 38,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse({ trades = false })
+local npcHandler = npc("Peter", {
+	job = "sailor",
+	outfit = { look = 131, head = 58, body = 43, legs = 38, feet = 76 },
+	trades = false,
+	messages = {
+		farewell = "Goodbye citizen!",
+		greet = "Hello. Unless you have official business here or want to pass the gate, please move on.",
+	},
+	answers = {
+		-- Travel without the need to say "pass", remove or comment this two lines if you want to keep the rpg
+		{ "factory", travel = Position(32859, 31302, 7) },
+		{ "trade", travel = Position(32854, 31302, 7) },
+		{ "alchemist quarter", text = "There it's even more smelly than in the factory quarter. Smells a bit like rotten eggs." },
+		{ "arena quarter", text = "You don't look as if you would last one second there." },
+		{ "augur", text = "One day I will walk into the office of my superior and announce my resignment. Probably not long from now." },
+		{ "cemetery quarter", text = "Good idea. Go for a walk there. Preferably six feet down." },
+		{ "factory quarter", text = "It's too noisy and smelly." },
+		{ "foreign quarter", text = "Go there if you wanna get beaten up." },
+		{ "job", also = { "official" }, text = "Sergeant first class of the Yalaharian Guard Force. But I don't care about ranks and titles." },
+		{ "magician quarter", text = "I can't stand those arrogant fools." },
+		{ "mission", text = "Leave me alone with your 'mission' unless you have precise orders from my superiors." },
+		{ "name", text = "Peter." },
+		{ "sunken quarter", text = "That quara brood should be extinguished." },
+		{ "trade quarter", text = "The leader of their pack is the biggest criminal among them all." },
+		{ "quarter", text = "Count them yourself." },
+		{ "yalahar", text = "You're here. So what?" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -58,10 +58,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Travel without the need to say "pass", remove or comment this two lines if you want to keep the rpg
-keywordHandler:addKeyword({ "factory" }, StdModule.travel, { npcHandler = npcHandler, destination = Position(32859, 31302, 7) })
-keywordHandler:addKeyword({ "trade" }, StdModule.travel, { npcHandler = npcHandler, destination = Position(32854, 31302, 7) })
-
 local function onTradeRequest(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -74,27 +70,7 @@ local function onTradeRequest(npc, creature)
 	end
 	return true
 end
---Basic
-keywordHandler:addKeyword({ "alchemist quarter" }, StdModule.say, { npcHandler = npcHandler, text = "There it's even more smelly than in the factory quarter. Smells a bit like rotten eggs." })
-keywordHandler:addKeyword({ "arena quarter" }, StdModule.say, { npcHandler = npcHandler, text = "You don't look as if you would last one second there." })
-keywordHandler:addKeyword({ "augur" }, StdModule.say, { npcHandler = npcHandler, text = "One day I will walk into the office of my superior and announce my resignment. Probably not long from now." })
-keywordHandler:addKeyword({ "cemetery quarter" }, StdModule.say, { npcHandler = npcHandler, text = "Good idea. Go for a walk there. Preferably six feet down." })
-keywordHandler:addKeyword({ "factory quarter" }, StdModule.say, { npcHandler = npcHandler, text = "It's too noisy and smelly." })
-keywordHandler:addKeyword({ "foreign quarter" }, StdModule.say, { npcHandler = npcHandler, text = "Go there if you wanna get beaten up." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Sergeant first class of the Yalaharian Guard Force. But I don't care about ranks and titles." })
-keywordHandler:addAliasKeyword({ "official" })
-keywordHandler:addKeyword({ "magician quarter" }, StdModule.say, { npcHandler = npcHandler, text = "I can't stand those arrogant fools." })
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Leave me alone with your 'mission' unless you have precise orders from my superiors." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Peter." })
-keywordHandler:addKeyword({ "sunken quarter" }, StdModule.say, { npcHandler = npcHandler, text = "That quara brood should be extinguished." })
-keywordHandler:addKeyword({ "trade quarter" }, StdModule.say, { npcHandler = npcHandler, text = "The leader of their pack is the biggest criminal among them all." })
-keywordHandler:addKeyword({ "quarter" }, StdModule.say, { npcHandler = npcHandler, text = "Count them yourself." })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "You're here. So what?" })
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye citizen!")
-npcHandler:setMessage(MESSAGE_GREET, "Hello. Unless you have official business here or want to pass the gate, please move on.")
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

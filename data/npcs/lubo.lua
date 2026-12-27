@@ -1,37 +1,54 @@
-local internalNpcName = "Lubo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 115,
-	lookBody = 39,
-	lookLegs = 96,
-	lookFeet = 118,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Stop by and rest a while, tired adventurer! Have a look at my wares!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Lubo", {
+	outfit = { look = 128, head = 115, body = 39, legs = 96, feet = 118, addons = 3 },
+	says = { "Stop by and rest a while, tired adventurer! Have a look at my wares!" },
+	shop = {
+		{ "backpack", buy = 25 },
+		{ "basket", buy = 6 },
+		{ "bottle", buy = 3 },
+		{ "bucket", buy = 4 },
+		{ "candelabrum", id = 2927, buy = 8 },
+		{ "candlestick", buy = 2 },
+		{ "closed trap", buy = 280, sell = 75 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "crusher", buy = 500 },
+		{ "fishing rod", buy = 150, sell = 40 },
+		{ "hand auger", buy = 25 },
+		{ "machete", buy = 35, sell = 6 },
+		{ "net", id = 31489, buy = 50 },
+		{ "pick", buy = 50, sell = 15 },
+		{ "present", id = 2856, buy = 10 },
+		{ "red apple", buy = 3 },
+		{ "rope", buy = 50, sell = 15 },
+		{ "scythe", buy = 50, sell = 10 },
+		{ "shovel", buy = 50, sell = 8 },
+		{ "watch", buy = 20, sell = 6 },
+		{ "waterskin of water", id = 2901, buy = 10, count = 1 },
+		{ "wooden hammer", sell = 15 },
+		{ "worm", buy = 1 },
+	},
+	messages = {
+		greet = "Welcome to my adventurer shop, |PLAYERNAME|! What do you need? Ask me for a {trade} to look at my wares.",
+		farewell = "Good bye, |PLAYERNAME|.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		{ "job", text = "I am selling equipment for adventurers. If you need anything, let me know." },
+		{ "dog", text = "This is Ruffy my dog, please don't do him any harm." },
+		{ "offer", text = "I sell torches, fishing rods, worms, ropes, water hoses, backpacks, apples, and maps." },
+		{ "name", text = "I am Lubo, the owner of this shop." },
+		{ "maps", text = "Oh! I'm sorry, I sold the last one just five minutes ago." },
+		{ "hat", text = "My hat? Hanna made this one for me." },
+		{ "finger", text = "Oh, you sure mean this old story about the mage Dago, who lost two fingers when he conjured a dragon." },
+		{ "pet", text = "There are some strange stories about a magicians pet names. Ask Hoggle about it." },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "mountain", text = "It is said that once there lived a great magician on the top of this mountain." },
+		{ "magician", text = "I don't remember his name, but it's said that his banner was the black eye." },
+		{ "weapon", text = "If you want to buy weapons, you'll have to go to a town or city." },
+		{ "magic", text = "There's a lot of magic flowing in the mountain to the north." },
+		{ "food", text = "I sell the best apples in Tibia." },
+		{ "inn", text = "Frodo runs a nice inn in the near town Thais." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -121,52 +138,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling equipment for adventurers. If you need anything, let me know." })
-keywordHandler:addKeyword({ "dog" }, StdModule.say, { npcHandler = npcHandler, text = "This is Ruffy my dog, please don't do him any harm." })
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I sell torches, fishing rods, worms, ropes, water hoses, backpacks, apples, and maps." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Lubo, the owner of this shop." })
-keywordHandler:addKeyword({ "maps" }, StdModule.say, { npcHandler = npcHandler, text = "Oh! I'm sorry, I sold the last one just five minutes ago." })
-keywordHandler:addKeyword({ "hat" }, StdModule.say, { npcHandler = npcHandler, text = "My hat? Hanna made this one for me." })
-keywordHandler:addKeyword({ "finger" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you sure mean this old story about the mage Dago, who lost two fingers when he conjured a dragon." })
-keywordHandler:addKeyword({ "pet" }, StdModule.say, { npcHandler = npcHandler, text = "There are some strange stories about a magicians pet names. Ask Hoggle about it." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to my adventurer shop, |PLAYERNAME|! What do you need? Ask me for a {trade} to look at my wares.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "mountain" }, StdModule.say, { npcHandler = npcHandler, text = "It is said that once there lived a great magician on the top of this mountain." })
-keywordHandler:addKeyword({ "magician" }, StdModule.say, { npcHandler = npcHandler, text = "I don't remember his name, but it's said that his banner was the black eye." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy weapons, you'll have to go to a town or city." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "There's a lot of magic flowing in the mountain to the north." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "I sell the best apples in Tibia." })
-keywordHandler:addKeyword({ "inn" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs a nice inn in the near town Thais." })
-
-npcConfig.shop = {
-	{ itemName = "backpack", clientId = 2854, buy = 25 },
-	{ itemName = "basket", clientId = 2855, buy = 6 },
-	{ itemName = "bottle", clientId = 2875, buy = 3 },
-	{ itemName = "bucket", clientId = 2873, buy = 4 },
-	{ itemName = "candelabrum", clientId = 2927, buy = 8 },
-	{ itemName = "candlestick", clientId = 2917, buy = 2 },
-	{ itemName = "closed trap", clientId = 3481, buy = 280, sell = 75 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "crusher", clientId = 46627, buy = 500 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40 },
-	{ itemName = "hand auger", clientId = 31334, buy = 25 },
-	{ itemName = "machete", clientId = 3308, buy = 35, sell = 6 },
-	{ itemName = "net", clientId = 31489, buy = 50 },
-	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
-	{ itemName = "present", clientId = 2856, buy = 10 },
-	{ itemName = "red apple", clientId = 3585, buy = 3 },
-	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
-	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
-	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8 },
-	{ itemName = "watch", clientId = 2906, buy = 20, sell = 6 },
-	{ itemName = "waterskin of water", clientId = 2901, buy = 10, count = 1 },
-	{ itemName = "wooden hammer", clientId = 3459, sell = 15 },
-	{ itemName = "worm", clientId = 3492, buy = 1 },
-}
-
-npcType:register(npcConfig)

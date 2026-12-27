@@ -1,128 +1,46 @@
-local mType = Game.createMonsterType("Harpy")
-local monster = {}
-
-monster.description = "a harpy"
-monster.experience = 5720
-monster.outfit = {
-	lookType = 1604,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 2340
-monster.Bestiary = {
-	class = "Bird",
-	race = BESTY_RACE_BIRD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Ingol",
-}
-
-monster.health = 7700
-monster.maxHealth = 7700
-monster.race = "blood"
-monster.corpse = 42222
-monster.speed = 175
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Harpy", {
+	health = 7700, experience = 5720, speed = 175,
+	outfit = { look = 1604 },
+	corpse = 42222,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 2340, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Ingol",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Blood will flow!", yell = false },
-	{ text = "Shriek!", yell = false },
-	{ text = "Screech!", yell = false },
-}
+	prefers = { nearest = 100 },
+	distance = 3,
 
-monster.loot = {
-	{ name = "platinum coin", chance = 67645, maxCount = 25 },
-	{ name = "harpy feathers", chance = 6216 },
-	{ name = "violet crystal shard", chance = 4338 },
-	{ name = "blue crystal shard", chance = 4190 },
-	{ name = "great spirit potion", chance = 2747, maxCount = 3 },
-	{ name = "gold ring", chance = 1591 },
-	{ name = "wand of defiance", chance = 1591 },
-	{ name = "focus cape", chance = 1443 },
-	{ name = "violet gem", chance = 1110 },
-	{ name = "ornate crossbow", chance = 462 },
-	{ name = "shockwave amulet", chance = 435 },
-	{ name = "magic plate armor", chance = 407 },
-}
+	says = { "Blood will flow!", "Shriek!", "Screech!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -345 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = -296, maxDamage = -350, range = 3, effect = CONST_ME_BIG_SCRATCH, target = true },
-	{ name = "energy ring", interval = 2000, chance = 20, minDamage = -280, maxDamage = -350 },
-	{ name = "energy chain", interval = 2000, chance = 20, minDamage = -155, maxDamage = -249, range = 3, target = true },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -310, maxDamage = -405, length = 5, spread = 3, effect = CONST_ME_SOUND_BLUE, target = false },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_ENERGYDAMAGE, minDamage = -320, maxDamage = -420, range = 7, radius = 4, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -425, maxDamage = -545, effect = CONST_ME_POISON, target = true },
-}
+	loot = {
+		{ "platinum coin", chance = 67.645, count = 25 },
+		{ "harpy feathers", chance = 6.216 },
+		{ "violet crystal shard", chance = 4.338 },
+		{ "blue crystal shard", chance = 4.19 },
+		{ "great spirit potion", chance = 2.747, count = 3 },
+		{ "gold ring", chance = 1.591 },
+		{ "wand of defiance", chance = 1.591 },
+		{ "focus cape", chance = 1.443 },
+		{ "violet gem", chance = 1.11 },
+		{ "ornate crossbow", chance = 0.462 },
+		{ "shockwave amulet", chance = 0.435 },
+		{ "magic plate armor", chance = 0.407 },
+	},
 
-monster.defenses = {
-	defense = 50,
-	armor = 58,
-}
+	resists = { physical = -5, energy = 25, earth = 10, fire = -5, ice = -10, death = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 345 } },
+		{ element = "physical", damage = { 296, 350 }, chance = 30, range = 3, effect = "big scratch" },
+		{ "energy ring", damage = { 280, 350 }, chance = 20 },
+		{ "energy chain", damage = { 155, 249 }, chance = 20, range = 3 },
+		{ element = "energy", damage = { 310, 405 }, chance = 25, length = 5, spread = 3, effect = "blue sound" },
+		{ element = "energy", damage = { 320, 420 }, chance = 30, range = 7, radius = 4, effect = "energy hit", aim = "target" },
+		{ element = "earth", damage = { 425, 545 }, chance = 20 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 58, defense = 50,
+})

@@ -1,110 +1,31 @@
-local mType = Game.createMonsterType("Mutated Zalamon")
-local monster = {}
+monster("Mutated Zalamon", {
+	description = "Mutated Zalamon",
+	health = 155000, experience = 10980, speed = 119,
+	outfit = { look = 357 },
+	race = "venom",
+	corpse = 11429,
+	reward_boss = true,
 
-monster.description = "Mutated Zalamon"
-monster.experience = 10980
-monster.outfit = {
-	lookType = 357,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 2, chance = 10 },
+	events = { "ZalamonDeath" },
 
-monster.events = {
-	"ZalamonDeath",
-}
+	resists = { physical = 5, energy = -10, earth = 100, fire = -10, ice = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.health = 155000
-monster.maxHealth = 155000
-monster.race = "venom"
-monster.corpse = 11429
-monster.speed = 119
-monster.manaCost = 0
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "earth", damage = { 0, 815 }, chance = 15, range = 7, effect = "poison area", missile = "poison" },
+		{ element = "earth", damage = { 100, 300 }, chance = 10, radius = 4, effect = "poison area", missile = "poison", aim = "target" },
+		{ slows = { by = 0.35, lasts = 12 }, every = 4, chance = 20, range = 7, missile = "poison" },
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -815, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -100, maxDamage = -300, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "speed", interval = 4000, chance = 20, speedChange = -350, range = 7, shootEffect = CONST_ANI_POISON, target = true, duration = 12000 },
-}
-
-monster.defenses = {
-	defense = 65,
-	armor = 70,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_HEALING, minDamage = 20, maxDamage = 560, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "outfit", interval = 2000, chance = 10, effect = CONST_ME_ENERGYHIT, target = false, duration = 10000, outfitMonster = "Lizard Snakecharmer" },
-	{ name = "outfit", interval = 2000, chance = 10, effect = CONST_ME_ENERGYHIT, target = false, duration = 10000, outfitMonster = "Lizard Abomination" },
-	{ name = "outfit", interval = 2000, chance = 10, effect = CONST_ME_ENERGYHIT, target = false, duration = 10000, outfitMonster = "Serpent Spawn" },
-	{ name = "outfit", interval = 2000, chance = 10, effect = CONST_ME_ENERGYHIT, target = false, duration = 10000, outfitMonster = "Draken Abomination" },
-	{ name = "outfit", interval = 2000, chance = 10, effect = CONST_ME_ENERGYHIT, target = false, duration = 10000, outfitMonster = "Mutated Zalamon" },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 70, defense = 65,
+	defenses = {
+		{ heals = { 20, 560 }, chance = 9, effect = "blue magic" },
+		{ becomes = { monster = "Lizard Snakecharmer", lasts = 10 }, chance = 10, effect = "energy hit" },
+		{ becomes = { monster = "Lizard Abomination", lasts = 10 }, chance = 10, effect = "energy hit" },
+		{ becomes = { monster = "Serpent Spawn", lasts = 10 }, chance = 10, effect = "energy hit" },
+		{ becomes = { monster = "Draken Abomination", lasts = 10 }, chance = 10, effect = "energy hit" },
+		{ becomes = { monster = "Mutated Zalamon", lasts = 10 }, chance = 10, effect = "energy hit" },
+	},
+})

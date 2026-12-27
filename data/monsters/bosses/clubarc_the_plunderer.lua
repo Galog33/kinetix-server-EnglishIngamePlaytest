@@ -1,111 +1,39 @@
-local mType = Game.createMonsterType("Clubarc The Plunderer")
-local monster = {}
+monster("Clubarc The Plunderer", {
+	description = "Clubarc The Plunderer",
+	health = 400, experience = 400, speed = 105,
+	outfit = { look = 342 },
+	corpse = 10337,
+	reward_boss = true,
 
-monster.description = "Clubarc The Plunderer"
-monster.experience = 400
-monster.outfit = {
-	lookType = 342,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	distance = 4,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 400
-monster.maxHealth = 400
-monster.race = "blood"
-monster.corpse = 10337
-monster.speed = 105
-monster.manaCost = 0
+	says = { "Orc arga Huummmak!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 53.5, count = 78 },
+		{ "meat", chance = 23.39 },
+		{ "orcish axe", chance = 19.35 },
+		{ "shaggy tail", chance = 13.7 },
+		{ "disgusting trophy", chance = 4.84 },
+		{ "bow", chance = 3.23 },
+		{ "orc tooth", chance = 2.42 },
+		{ "silkweaver bow", chance = 2.42 },
+		{ "crossbow", chance = 1.61 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -30, energy = 5, earth = -5, holy = 10, death = -10 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 130 } },
+		{ element = "physical", damage = { 0, 85 }, chance = 50, range = 7, missile = "onyx arrow" },
+		-- poison
+		{ over_time = { condition = "poison", total = 8, every = 2 }, chance = 11, effect = "poison area" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Orc arga Huummmak!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 53500, maxCount = 78 },
-	{ name = "meat", chance = 23390 },
-	{ name = "orcish axe", chance = 19350 },
-	{ name = "shaggy tail", chance = 13700 },
-	{ name = "disgusting trophy", chance = 4840 },
-	{ name = "bow", chance = 3230 },
-	{ name = "orc tooth", chance = 2420 },
-	{ name = "silkweaver bow", chance = 2420 },
-	{ name = "crossbow", chance = 1610 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -130 },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -85, range = 7, shootEffect = CONST_ANI_ONYXARROW, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 11, minDamage = -8, maxDamage = -8, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 350, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 25,
+	defenses = {
+		{ hastens = { by = 0.35, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

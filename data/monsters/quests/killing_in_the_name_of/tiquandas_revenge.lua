@@ -1,108 +1,38 @@
-local mType = Game.createMonsterType("Tiquandas Revenge")
-local monster = {}
+monster("Tiquandas Revenge", {
+	description = "Tiquandas Revenge",
+	health = 1800, experience = 2635, speed = 220,
+	outfit = { look = 120 },
+	race = "venom",
+	corpse = 6047,
+	reward_boss = true,
 
-monster.description = "Tiquandas Revenge"
-monster.experience = 2635
-monster.outfit = {
-	lookType = 120,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 70, most_harmful = 30 },
+	flees_below = 400,
 
-monster.health = 1800
-monster.maxHealth = 1800
-monster.race = "venom"
-monster.corpse = 6047
-monster.speed = 220
-monster.manaCost = 0
+	loot = {
+		{ 3031, chance = 87.25, count = 110 }, -- gold coin
+		{ 3577, chance = 70.25, count = 50 }, -- meat
+		{ 3582, chance = 38.25, count = 8 }, -- ham
+		{ 3728, chance = 21.25, count = 6 }, -- dark mushroom
+		{ 3028, chance = 0.1 }, -- small diamond
+		{ 647, count = 3 }, -- seeds
+		{ 12311, chance = 12.75 }, -- carrot on a stick
+		{ 5014 }, -- mandrake
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { physical = 1, earth = 100, fire = -1, ice = 1, death = 1 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	attacks = {
+		{ "melee", skill = 70, attack = 40, over_time = { condition = "poison", total = 95, every = 4 } },
+		{ element = "earth", damage = { 60, 200 }, every = 1, chance = 25, range = 7, effect = "poison hit", missile = "poison" },
+		{ slows = { by = 0.85, lasts = 30 }, every = 1, chance = 34, range = 7, effect = "poison hit", missile = "poison" },
+		{ element = "earth", damage = { 40, 130 }, every = 1, chance = 12, radius = 3, effect = "poison area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 400,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 87250, maxCount = 110 }, -- gold coin
-	{ id = 3577, chance = 70250, maxCount = 50 }, -- meat
-	{ id = 3582, chance = 38250, maxCount = 8 }, -- ham
-	{ id = 3728, chance = 21250, maxCount = 6 }, -- dark mushroom
-	{ id = 3028, chance = 100 }, -- small diamond
-	{ id = 647, chance = 100000, maxCount = 3 }, -- seeds
-	{ id = 12311, chance = 12750 }, -- carrot on a stick
-	{ id = 5014, chance = 100000 }, -- mandrake
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 70, attack = 40, condition = { type = CONDITION_POISON, totalDamage = 95, interval = 4000 } },
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -60, maxDamage = -200, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "speed", interval = 1000, chance = 34, speedChange = -850, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = false, duration = 30000 },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_EARTHDAMAGE, minDamage = -40, maxDamage = -130, radius = 3, effect = CONST_ME_POISONAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 31,
-	armor = 30,
-	mitigation = 1.58,
-	{ name = "ultimate healing", interval = 1200, chance = 35, minDamage = 600, maxDamage = 800, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -1 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 1 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 1 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 31, mitigation = 1.58,
+	defenses = {
+		{ "ultimate healing", damage = { 600, 800 }, every = 1.2, chance = 35 },
+	},
+})

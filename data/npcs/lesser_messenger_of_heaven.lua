@@ -1,31 +1,5 @@
-local internalNpcName = "Messenger of Heaven"
-local npcType = Game.createNpcType("Lesser Messenger of Heaven")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 714,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcType:converse()
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Lesser Messenger of Heaven", {
+	name = "Messenger of Heaven",
+	outfit = { look = 714 },
+	still = true,
+})

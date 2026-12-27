@@ -1,39 +1,61 @@
-local internalNpcName = "Benjamin"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 116,
-	lookBody = 79,
-	lookLegs = 117,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Welcome to the post office!" },
-	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
-	{ text = "Hey, send a letter to your friend now and then. Keep in touch, you know." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Benjamin", {
+	outfit = { look = 128, head = 116, body = 79, legs = 117, feet = 76 },
+	says = {
+		"Welcome to the post office!",
+		"If you need help with letters or parcels, just ask me. I can explain everything.",
+		"Hey, send a letter to your friend now and then. Keep in touch, you know.",
+	},
+	shop = {
+		{ "label", buy = 1 },
+		{ "letter", buy = 8 },
+		{ "parcel", id = 3503, buy = 15 },
+	},
+	messages = {
+		greet = "Hello. How may I help you |PLAYERNAME|? Ask me for a {trade} if you want to buy something. I can also explain the {mail} system.",
+		farewell = "It was a pleasure to help you.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "ferumbras", text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" },
+		{ "excalibug", text = "I don't remember that someone named like that is living here." },
+		{ "receiver", text = "Well, the receiver - or addressee - is the person you want to send mail to. Always make sure to enter his or her name correctly." },
+		{ "eclesius", text = "I know him because he always forgets to write the name of the recipient on his parcels and letters. The hardest part is to find out who he actually wanted to send it to." },
+		{ "tibianus", text = "Ah, King Tibianus, our wise ruler. He has been sick for some time, hasn't he?" },
+		{ "letters", text = "If you want to buy a letter, ask me for a trade. Or do you want me to explain how letters work?" },
+		{ "explain", text = "With a letter you can send a message to another Tibian's depot. If you want to send it to 'Ben' in Thais, use the letter - so that a form opens - and write 'Ben' in the first line. Write your message below that. ... Then drag your letter on one of the blue mailboxes here to send it." },
+		{ "parcels", text = "If you want to buy a parcel, ask me for a trade. Or do you want me to explain how parcels work?" },
+		{ "general", text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" },
+		{ "harkath", text = "Oh, young Harkath will be a fine warrior some day." },
+		{ "quentin", text = "Ooooh, nice man, visits me often... I think." },
+		{ "office", text = "I'm always in my office. You are welcome to visit me here at any time." },
+		{ "carlin", text = "You can send letters and parcels to Carlin." },
+		{ "baxter", text = "This naughty child, always stealing apples!" },
+		{ "gregor", text = "Never heard of him." },
+		{ "marvik", text = "He's always talking about healing me even though I'm fine... I believe he is a bit nuts, poor man." },
+		{ "muriel", text = "This Muriel has a lot of correspondence." },
+		{ "sherry", text = "I don't drink alcohol while I'm on duty." },
+		{ "depot", text = "Each major city has at least one depot. Just step in front of one of the lockers and you can store items inside. Your mail will also arrive there. It doesn't matter which depot you stored it in - you can retrieve all your items from any depot in any city!" },
+		{ "label", text = "If you want to buy a label, ask me for a trade. Or do you want me to explain how labels work?" },
+		{ "thais", text = "This is the town you are currently in." },
+		{ "elane", text = "Oh, she lives next door." },
+		{ "frodo", text = "Frodo... Frodo... ? Uhm... isn't that the guy that brings me food at lunchtime?" },
+		{ "kevin", text = "That name sounds familiar... who might that be..." },
+		{ "lugri", text = "NO! NO! NO! GO AWAY!." },
+		{ "lynda", text = "She's SO pretty!" },
+		{ "quero", text = "I love his music! He's my best friend and I visit him as often as I can." },
+		{ "xodet", text = "The young sorcerer is a good businessman." },
+		{ "send", text = "Drag and drop a letter or a parcel on the blue mailbox to send it. However, you need to include the name of the receiver. If the sending fails, you most likely made a mistake." },
+		{ "name", text = "My name is Benjamin." },
+		{ "join", text = "Uh... oh... Uhm... Join what?" },
+		{ "army", text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" },
+		{ "news", text = "Sorry, I don't read the letters we deliver." },
+		{ "bozo", text = "He hangs around here quite often. He says that I inspire him." },
+		{ "gorn", text = "He sells equipment." },
+		{ "king", text = "The king? Oops, I... can't remember his name..." },
+		{ "job", text = "I'm working here at the post office. If you have questions about the Royal Tibia Mail System or the depots, ask me." },
+		{ "sam", text = "Ham? No thanks, I already ate fish." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -58,55 +80,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello. How may I help you |PLAYERNAME|? Ask me for a {trade} if you want to buy something. I can also explain the {mail} system.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I don't remember that someone named like that is living here." })
-keywordHandler:addKeyword({ "receiver" }, StdModule.say, { npcHandler = npcHandler, text = "Well, the receiver - or addressee - is the person you want to send mail to. Always make sure to enter his or her name correctly." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "I know him because he always forgets to write the name of the recipient on his parcels and letters. The hardest part is to find out who he actually wanted to send it to." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, King Tibianus, our wise ruler. He has been sick for some time, hasn't he?" })
-keywordHandler:addKeyword({ "letters" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy a letter, ask me for a trade. Or do you want me to explain how letters work?" })
-keywordHandler:addKeyword({ "explain" }, StdModule.say, { npcHandler = npcHandler, text = "With a letter you can send a message to another Tibian's depot. If you want to send it to 'Ben' in Thais, use the letter - so that a form opens - and write 'Ben' in the first line. Write your message below that. ... Then drag your letter on one of the blue mailboxes here to send it." })
-keywordHandler:addKeyword({ "parcels" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy a parcel, ask me for a trade. Or do you want me to explain how parcels work?" })
-keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" })
-keywordHandler:addKeyword({ "harkath" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, young Harkath will be a fine warrior some day." })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "Ooooh, nice man, visits me often... I think." })
-keywordHandler:addKeyword({ "office" }, StdModule.say, { npcHandler = npcHandler, text = "I'm always in my office. You are welcome to visit me here at any time." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "You can send letters and parcels to Carlin." })
-keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, text = "This naughty child, always stealing apples!" })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "Never heard of him." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "He's always talking about healing me even though I'm fine... I believe he is a bit nuts, poor man." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "This Muriel has a lot of correspondence." })
-keywordHandler:addKeyword({ "sherry" }, StdModule.say, { npcHandler = npcHandler, text = "I don't drink alcohol while I'm on duty." })
-keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "Each major city has at least one depot. Just step in front of one of the lockers and you can store items inside. Your mail will also arrive there. It doesn't matter which depot you stored it in - you can retrieve all your items from any depot in any city!" })
-keywordHandler:addKeyword({ "label" }, StdModule.say, { npcHandler = npcHandler, text = "If you want to buy a label, ask me for a trade. Or do you want me to explain how labels work?" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "This is the town you are currently in." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, she lives next door." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo... Frodo... ? Uhm... isn't that the guy that brings me food at lunchtime?" })
-keywordHandler:addKeyword({ "kevin" }, StdModule.say, { npcHandler = npcHandler, text = "That name sounds familiar... who might that be..." })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "NO! NO! NO! GO AWAY!." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "She's SO pretty!" })
-keywordHandler:addKeyword({ "quero" }, StdModule.say, { npcHandler = npcHandler, text = "I love his music! He's my best friend and I visit him as often as I can." })
-keywordHandler:addKeyword({ "xodet" }, StdModule.say, { npcHandler = npcHandler, text = "The young sorcerer is a good businessman." })
-keywordHandler:addKeyword({ "send" }, StdModule.say, { npcHandler = npcHandler, text = "Drag and drop a letter or a parcel on the blue mailbox to send it. However, you need to include the name of the receiver. If the sending fails, you most likely made a mistake." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Benjamin." })
-keywordHandler:addKeyword({ "join" }, StdModule.say, { npcHandler = npcHandler, text = "Uh... oh... Uhm... Join what?" })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "TO THE ARMS! MAN THE WALLS! FERUMBRAS IS NEAR!" })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't read the letters we deliver." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "He hangs around here quite often. He says that I inspire him." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "He sells equipment." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The king? Oops, I... can't remember his name..." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm working here at the post office. If you have questions about the Royal Tibia Mail System or the depots, ask me." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "Ham? No thanks, I already ate fish." })
-
-npcConfig.shop = {
-	{ itemName = "label", clientId = 3507, buy = 1 },
-	{ itemName = "letter", clientId = 3505, buy = 8 },
-	{ itemName = "parcel", clientId = 3503, buy = 15 },
-}
-
-npcType:register(npcConfig)

@@ -1,124 +1,45 @@
-local mType = Game.createMonsterType("Sir Valorcrest")
-local monster = {}
+monster("Sir Valorcrest", {
+	description = "Sir Valorcrest",
+	health = 1600, experience = 1800, speed = 135,
+	outfit = { look = 287 },
+	race = "undead",
+	corpse = 8109,
+	reward_boss = true,
 
-monster.description = "Sir Valorcrest"
-monster.experience = 1800
-monster.outfit = {
-	lookType = 287,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 476, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 476,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 1600
-monster.maxHealth = 1600
-monster.race = "undead"
-monster.corpse = 8109
-monster.speed = 135
-monster.manaCost = 0
+	says = { "I challenge you!", "A battle makes the blood so hot and sweet." },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Vampire", chance = 30, interval = 2000, count = 4 },
+	loot = {
+		{ 7427, chance = 0.25 }, -- chaos mace
+		{ 8192 }, -- vampire lord token
+		{ 236, chance = 1.5 }, -- strong health potion
+		{ 3091, chance = 1.4 }, -- sword ring
+		{ 3114, chance = 15 }, -- skull
+		{ 8192 }, -- vampire lord token
+		{ 3035, chance = 50, count = 5 }, -- platinum coin
+		{ 3031, count = 93 }, -- gold coin
+		{ 3434, chance = 6.3 }, -- vampire shield
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I challenge you!", yell = false },
-	{ text = "A battle makes the blood so hot and sweet.", yell = false },
-}
+	resists = { physical = 55, energy = -5, earth = 100, fire = -5, holy = -5, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 7427, chance = 250 }, -- chaos mace
-	{ id = 8192, chance = 100000 }, -- vampire lord token
-	{ id = 236, chance = 1500 }, -- strong health potion
-	{ id = 3091, chance = 1400 }, -- sword ring
-	{ id = 3114, chance = 15000 }, -- skull
-	{ id = 8192, chance = 100000 }, -- vampire lord token
-	{ id = 3035, chance = 50000, maxCount = 5 }, -- platinum coin
-	{ id = 3031, chance = 100000, maxCount = 93 }, -- gold coin
-	{ id = 3434, chance = 6300 }, -- vampire shield
-}
+	attacks = {
+		{ "melee", skill = 70, attack = 95 },
+		{ element = "death", damage = { 0, 190 }, every = 1, chance = 12, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 70, attack = 95 },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = 0, maxDamage = -190, radius = 4, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
+	armor = 38, defense = 35, mitigation = 1.04,
+	defenses = {
+		{ heals = { 100, 235 }, every = 1, chance = 12, effect = "blue magic" },
+		{ invisible = 10, every = 3, chance = 25, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 35,
-	armor = 38,
-	mitigation = 1.04,
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_HEALING, minDamage = 100, maxDamage = 235, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 3000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 55 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Vampire", chance = 30 },
+	},
+})

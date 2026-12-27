@@ -1,133 +1,60 @@
-local mType = Game.createMonsterType("Mahrdis")
-local monster = {}
+monster("Mahrdis", {
+	description = "Mahrdis",
+	health = 3900, experience = 3050, speed = 170,
+	outfit = { look = 86 },
+	race = "undead",
+	corpse = 6025,
 
-monster.description = "Mahrdis"
-monster.experience = 3050
-monster.outfit = {
-	lookType = 86,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 86, rank = "bane" },
 
-monster.health = 3900
-monster.maxHealth = 3900
-monster.race = "undead"
-monster.corpse = 6025
-monster.speed = 170
-monster.manaCost = 0
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.bosstiary = {
-	bossRaceId = 86,
-	bossRace = RARITY_BANE,
-}
-
-monster.strategiesTarget = {
-	nearest = 80,
-	health = 10,
-	damage = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Fire Elemental", chance = 30, interval = 2000, count = 4 },
+	says = {
+		"Ashes to ashes!",
+		"Fire, Fire!",
+		"The eternal flame demands its due!",
+		"This is why I'm hot.",
+		"May my flames engulf you!",
+		"Burnnnnnnnnn!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Ashes to ashes!", yell = false },
-	{ text = "Fire, Fire!", yell = false },
-	{ text = "The eternal flame demands its due!", yell = false },
-	{ text = "This is why I'm hot.", yell = false },
-	{ text = "May my flames engulf you!", yell = false },
-	{ text = "Burnnnnnnnnn!", yell = false },
-}
+	loot = {
+		{ "holy falcon", chance = 0.5 },
+		{ "small ruby", chance = 7, count = 3 },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "gold coin", chance = 50, count = 70 },
+		{ "gold coin", chance = 50, count = 64 },
+		{ 3039, chance = 1.5 }, -- red gem
+		{ 3052, chance = 1.5 }, -- life ring
+		{ "burning heart" },
+		{ "fire axe", chance = 0.75 },
+		{ "phoenix shield", chance = 0.3 },
+		{ "great health potion", chance = 1.5 },
+	},
 
-monster.loot = {
-	{ name = "holy falcon", chance = 500 },
-	{ name = "small ruby", chance = 7000, maxCount = 3 },
-	{ name = "gold coin", chance = 50000, maxCount = 80 },
-	{ name = "gold coin", chance = 50000, maxCount = 70 },
-	{ name = "gold coin", chance = 50000, maxCount = 64 },
-	{ id = 3039, chance = 1500 }, -- red gem
-	{ id = 3052, chance = 1500 }, -- life ring
-	{ name = "burning heart", chance = 100000 },
-	{ name = "fire axe", chance = 750 },
-	{ name = "phoenix shield", chance = 300 },
-	{ name = "great health potion", chance = 1500 },
-}
+	resists = { energy = 45, fire = 100, ice = -25, holy = -22, death = 100 },
+	immune = { "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400, condition = { type = CONDITION_POISON, totalDamage = 65, interval = 4000 } },
-	{ name = "combat", interval = 1600, chance = 7, type = COMBAT_PHYSICALDAMAGE, minDamage = -60, maxDamage = -600, range = 1, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 1000, chance = 7, type = COMBAT_FIREDAMAGE, minDamage = -60, maxDamage = -600, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "speed", interval = 2000, chance = 13, speedChange = -850, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 50000 },
-	{ name = "combat", interval = 2000, chance = 34, type = COMBAT_FIREDAMAGE, minDamage = -80, maxDamage = -800, radius = 3, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "firefield", interval = 1000, chance = 12, radius = 4, effect = CONST_ME_BLOCKHIT, target = false },
-	-- fire
-	{ name = "condition", type = CONDITION_FIRE, interval = 2000, chance = 13, minDamage = -50, maxDamage = -500, length = 8, spread = 3, effect = CONST_ME_EXPLOSIONHIT, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 }, over_time = { condition = "poison", total = 65, every = 4 } },
+		{ element = "physical", damage = { 60, 600 }, every = 1.6, chance = 7, range = 1, effect = "red magic" },
+		{ element = "fire", damage = { 60, 600 }, every = 1, chance = 7, range = 7, effect = "fire area", missile = "fire" },
+		{ slows = { by = 0.85, lasts = 50 }, chance = 13, range = 7, effect = "red magic" },
+		{ element = "fire", damage = { 80, 800 }, chance = 34, radius = 3, effect = "explosion" },
+		{ leaves = "fire field", every = 1, chance = 12, radius = 4, effect = "blocked hit" },
+		-- fire
+		{ over_time = { condition = "fire", total = { 50, 500 }, every = 2 }, chance = 13, length = 8, spread = 3, effect = "explosion hit" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 20,
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_HEALING, minDamage = 20, maxDamage = 800, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	armor = 20, defense = 30,
+	defenses = {
+		{ heals = { 20, 800 }, every = 1, chance = 20, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 45 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -25 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -22 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Fire Elemental", chance = 30 },
+	},
+})

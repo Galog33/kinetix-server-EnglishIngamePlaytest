@@ -1,168 +1,93 @@
-local mType = Game.createMonsterType("Ghazbaran")
-local monster = {}
+monster("Ghazbaran", {
+	description = "Ghazbaran",
+	health = 77000, experience = 15000, speed = 200,
+	outfit = { look = 12, body = 85, legs = 78, feet = 94 },
+	race = "undead",
+	corpse = 6068,
+	reward_boss = true,
 
-monster.description = "Ghazbaran"
-monster.experience = 15000
-monster.outfit = {
-	lookType = 12,
-	lookHead = 0,
-	lookBody = 85,
-	lookLegs = 78,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 312, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 312,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 10, chance = 20 },
+	flees_below = 3500, steady = 98,
 
-monster.health = 77000
-monster.maxHealth = 77000
-monster.race = "undead"
-monster.corpse = 6068
-monster.speed = 200
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 10000,
-	chance = 20,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 3500,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Deathslicer", chance = 20, interval = 4000, count = 4 },
+	shouts = {
+		"COME AND GIVE ME SOME AMUSEMENT",
+		"IS THAT THE BEST YOU HAVE TO OFFER, TIBIANS?",
+		"I AM GHAZBARAN OF THE TRIANGLE... AND I AM HERE TO CHALLENGE YOU ALL.",
+		"FLAWLESS VICTORY!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "COME AND GIVE ME SOME AMUSEMENT", yell = true },
-	{ text = "IS THAT THE BEST YOU HAVE TO OFFER, TIBIANS?", yell = true },
-	{ text = "I AM GHAZBARAN OF THE TRIANGLE... AND I AM HERE TO CHALLENGE YOU ALL.", yell = true },
-	{ text = "FLAWLESS VICTORY!", yell = true },
-}
+	loot = {
+		{ "blue tome", chance = 20 },
+		{ "teddy bear", chance = 12.5 },
+		{ 3007, chance = 8.333 }, -- crystal ring
+		{ "white pearl", chance = 25, count = 15 },
+		{ "black pearl", chance = 11.111, count = 14 },
+		{ "small diamond", chance = 25, count = 5 },
+		{ "small sapphire", chance = 25, count = 10 },
+		{ "small emerald", chance = 25, count = 10 },
+		{ "small amethyst", chance = 25, count = 17 },
+		{ "talon", chance = 12.5, count = 7 },
+		{ "platinum coin", count = 69 },
+		{ "green gem", chance = 20 },
+		{ "blue gem", chance = 14.285 },
+		{ "might ring", chance = 12.5 },
+		{ 3049, chance = 12.5 }, -- stealth ring
+		{ "strange symbol", chance = 11.111 },
+		{ "life crystal", chance = 12.5 },
+		{ "mind stone", chance = 20 },
+		{ "gold ring", chance = 20 },
+		{ 3098, chance = 20 }, -- ring of healing
+		{ "twin axe", chance = 11.111 },
+		{ "golden armor", chance = 8.333 },
+		{ "magic plate armor", chance = 8.333 },
+		{ "demon shield", chance = 12.5 },
+		{ "golden boots", chance = 8.333 },
+		{ "demon horn", chance = 33.333, count = 2 },
+		{ 6299, chance = 25 }, -- death ring
+		{ "demonic essence" },
+		{ "ruthless axe", chance = 14.285 },
+		{ "assassin star", chance = 12.5, count = 44 },
+		{ "havoc blade", chance = 16.666 },
+		{ "ravenwing", chance = 14.285 },
+		{ "great mana potion", chance = 20 },
+		{ "great health potion", chance = 20 },
+		{ "glacier kilt", chance = 8.333 },
+		{ "great spirit potion", chance = 25 },
+		{ "ultimate health potion", chance = 25 },
+		{ "oceanborn leviathan armor", chance = 16.666 },
+		{ "frozen plate", chance = 8.333 },
+		{ "spellbook of warding", chance = 20 },
+		{ "spellbook of mind control", chance = 11.111 },
+		{ "spellbook of lost souls", chance = 16.666 },
+		{ "spellscroll of prophecies", chance = 25 },
+		{ "spellbook of dark mysteries", chance = 20 },
+		{ "ghazbaran oyoroi", chance = 8.333 },
+	},
 
-monster.loot = {
-	{ name = "blue tome", chance = 20000 },
-	{ name = "teddy bear", chance = 12500 },
-	{ id = 3007, chance = 8333 }, -- crystal ring
-	{ name = "white pearl", chance = 25000, maxCount = 15 },
-	{ name = "black pearl", chance = 11111, maxCount = 14 },
-	{ name = "small diamond", chance = 25000, maxCount = 5 },
-	{ name = "small sapphire", chance = 25000, maxCount = 10 },
-	{ name = "small emerald", chance = 25000, maxCount = 10 },
-	{ name = "small amethyst", chance = 25000, maxCount = 17 },
-	{ name = "talon", chance = 12500, maxCount = 7 },
-	{ name = "platinum coin", chance = 100000, maxCount = 69 },
-	{ name = "green gem", chance = 20000 },
-	{ name = "blue gem", chance = 14285 },
-	{ name = "might ring", chance = 12500 },
-	{ id = 3049, chance = 12500 }, -- stealth ring
-	{ name = "strange symbol", chance = 11111 },
-	{ name = "life crystal", chance = 12500 },
-	{ name = "mind stone", chance = 20000 },
-	{ name = "gold ring", chance = 20000 },
-	{ id = 3098, chance = 20000 }, -- ring of healing
-	{ name = "twin axe", chance = 11111 },
-	{ name = "golden armor", chance = 8333 },
-	{ name = "magic plate armor", chance = 8333 },
-	{ name = "demon shield", chance = 12500 },
-	{ name = "golden boots", chance = 8333 },
-	{ name = "demon horn", chance = 33333, maxCount = 2 },
-	{ id = 6299, chance = 25000 }, -- death ring
-	{ name = "demonic essence", chance = 100000 },
-	{ name = "ruthless axe", chance = 14285 },
-	{ name = "assassin star", chance = 12500, maxCount = 44 },
-	{ name = "havoc blade", chance = 16666 },
-	{ name = "ravenwing", chance = 14285 },
-	{ name = "great mana potion", chance = 20000 },
-	{ name = "great health potion", chance = 20000 },
-	{ name = "glacier kilt", chance = 8333 },
-	{ name = "great spirit potion", chance = 25000 },
-	{ name = "ultimate health potion", chance = 25000 },
-	{ name = "oceanborn leviathan armor", chance = 16666 },
-	{ name = "frozen plate", chance = 8333 },
-	{ name = "spellbook of warding", chance = 20000 },
-	{ name = "spellbook of mind control", chance = 11111 },
-	{ name = "spellbook of lost souls", chance = 16666 },
-	{ name = "spellscroll of prophecies", chance = 25000 },
-	{ name = "spellbook of dark mysteries", chance = 20000 },
-	{ name = "ghazbaran oyoroi", chance = 8333 },
-}
+	resists = { physical = 30, earth = 100, fire = 100, ice = 100, holy = -5, death = 1 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -2191 },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -500, range = 7, radius = 6, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 3000, chance = 34, type = COMBAT_PHYSICALDAMAGE, minDamage = -120, maxDamage = -500, range = 7, radius = 1, shootEffect = CONST_ANI_WHIRLWINDSWORD, target = true },
-	{ name = "combat", interval = 4000, chance = 30, type = COMBAT_ENERGYDAMAGE, minDamage = -100, maxDamage = -800, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -480, range = 14, radius = 5, effect = CONST_ME_POFF, target = false },
-	{ name = "combat", interval = 4000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -650, range = 7, radius = 13, effect = CONST_ME_BLOCKHIT, target = false },
-	{ name = "combat", interval = 4000, chance = 18, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -600, radius = 14, effect = CONST_ME_LOSEENERGY, target = false },
-	{ name = "combat", interval = 3000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -750, range = 7, radius = 4, effect = CONST_ME_ENERGYAREA, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 2191 } },
+		{ element = "physical", damage = { 250, 500 }, chance = 40, range = 7, radius = 6, effect = "hit area" },
+		{ element = "physical", damage = { 120, 500 }, every = 3, chance = 34, range = 7, radius = 1, missile = "whirling sword", aim = "target" },
+		{ element = "energy", damage = { 100, 800 }, every = 4, chance = 30, length = 8, effect = "death area" },
+		{ element = "physical", damage = { 200, 480 }, every = 3, chance = 20, range = 14, radius = 5, effect = "poff" },
+		{ element = "physical", damage = { 100, 650 }, every = 4, chance = 15, range = 7, radius = 13, effect = "blocked hit" },
+		{ element = "physical", damage = { 200, 600 }, every = 4, chance = 18, radius = 14, effect = "energy loss" },
+		{ element = "physical", damage = { 200, 750 }, every = 3, chance = 15, range = 7, radius = 4, effect = "energy area" },
+	},
 
-monster.defenses = {
-	defense = 65,
-	armor = 55,
-	--	mitigation = ???,
-	{ name = "combat", interval = 3000, chance = 35, type = COMBAT_HEALING, minDamage = 300, maxDamage = 800, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 4000, chance = 80, speedChange = 440, effect = CONST_ME_MAGIC_RED, target = false, duration = 6000 },
-}
+	armor = 55, defense = 65,
+	defenses = {
+		{ heals = { 300, 800 }, every = 3, chance = 35, effect = "blue magic" },
+		{ hastens = { by = 0.44, lasts = 6 }, every = 4, chance = 80, effect = "red magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 1 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Deathslicer", every = 4, chance = 20 },
+	},
+})

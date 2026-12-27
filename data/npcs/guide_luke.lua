@@ -1,46 +1,46 @@
-local internalNpcName = "Guide Luke"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 132,
-	lookBody = 39,
-	lookLegs = 38,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Free escort to the depot for newcomers!" },
-	{ text = "Hello, is this your first visit to Thais? I can show you around a little." },
-	{ text = "Need some help finding your way through Thais? Let me assist you." },
-	{ text = "Talk to me if you need directions." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local configMarks = {
 	{ mark = "shops", position = Position(32367, 32197, 7), markId = MAPMARK_BAG, description = "Shops" },
 	{ mark = "depot", position = Position(32321, 32212, 7), markId = MAPMARK_LOCK, description = "Depot" },
 	{ mark = "temple", position = Position(32369, 32241, 7), markId = MAPMARK_TEMPLE, description = "Temple" },
 }
+
+local npcHandler = npc("Guide Luke", {
+	job = "banker",
+	outfit = { look = 131, head = 132, body = 39, legs = 38, feet = 114 },
+	says = {
+		"Free escort to the depot for newcomers!",
+		"Hello, is this your first visit to Thais? I can show you around a little.",
+		"Need some help finding your way through Thais? Let me assist you.",
+		"Talk to me if you need directions.",
+	},
+	messages = {
+		greet = "Hello there, |PLAYERNAME| and welcome to Thais! Would you like some {information} and a {map} guide?",
+		walkaway = "Good bye.",
+		farewell = "Good bye and enjoy your stay in Thais, |PLAYERNAME|.",
+	},
+	answers = {
+		{ "information", text = "I can tell you all about the {town}, its {temple}, the {bank}, {shops}, {spell trainers} and the {depot}, as well as about the {world status}." },
+		{ "temple", text = "The temple is in the centre of Thais. Walk east from the harbour and pass by the {depot} until you reach the infamous crossroads, then turn south." },
+		{ "bank", text = "We have two bankers, Suzy and Naji. Naji is right in the depot. For Suzi, exit the {depot} to the west and walk south-west. Don't forget that I can {mark} important locations on your map." },
+		{ "shops", text = "You can buy {weapons}, {armor}, {tools}, {gems}, {magical} equipment, {furniture} and {food} here." },
+		{ "depot", text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I {escort} newcomers there." },
+		{ "job", text = "I'm a guide, overworked and underpaid. I can mark important locations on your map and give you some information about the town and the world status." },
+		{ "thais", text = "Thais is the oldest settlement in Tibia. You can hear its history whisper when walking through the streets. Beware of criminals, but else it's a fine city." },
+		{ "name", text = "I'm Luke. No jokes, please, I heard them all!" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "spell trainers", text = "Gregor, your trainer, can be found upstairs the knight arena. Walk east from this harbour, pass by the depot, crossroads and shops until you see a muddy arena. There go upstairs. I can mark it for you." },
+		{ "world status", text = "If you'd like to know the status of this world just say the keyword for a world change." },
+		{ "furniture", text = "Gamon is our furniture trader. His shop is in the north-eastern part of town." },
+		{ "weapons", text = "You can buy weapons and armors at Sam's. Walk east from the harbour and pass by the depot until you reach the infamous crossroads, then turn north. Or go to Turvy in the north-eastern part of town." },
+		{ "keyword", text = "Valid keywords are: Horestis, Mage Tower, Master's Voice, Swamp Fever, Thornfire, Twisted Waters, Awash, Steamship, Horses, Overhunting, Demon War, Sea Serpent, Deepling or Hive." },
+		{ "change", text = "Valid keywords are: Horestis, Mage Tower, Master's Voice, Swamp Fever, Thornfire, Twisted Waters, Awash, Steamship, Horses, Overhunting, Demon War, Sea Serpent, Deepling or Hive." },
+		{ "escort", text = "This service is only for newcomers below level 10. I think you can manage the way on your own! If you need marks on your map, let me know." },
+		{ "tools", text = "General goods like ropes and shovels can be bought in Gorn's shop north of the temple." },
+		{ "magic", text = "Magical equipment like runes and potions can be bought at Xodet's. Walk to the east from this harbour, pass by the depot and crossroads and you will eventually pass his shop. Or go to Topsy in the north-eastern part of town." },
+		{ "gems", text = "Hanna buys and sells gems. Her shop is just to the right of the magic shop. Walk east from here and you can't miss it." },
+		{ "food", text = "You could buy food at the McRonald's farm in the eastern part of town or at Frodo's tavern, north of the temple." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -68,32 +68,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "I can tell you all about the {town}, its {temple}, the {bank}, {shops}, {spell trainers} and the {depot}, as well as about the {world status}." })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is in the centre of Thais. Walk east from the harbour and pass by the {depot} until you reach the infamous crossroads, then turn south." })
-keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "We have two bankers, Suzy and Naji. Naji is right in the depot. For Suzi, exit the {depot} to the west and walk south-west. Don't forget that I can {mark} important locations on your map." })
-keywordHandler:addKeyword({ "shops" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy {weapons}, {armor}, {tools}, {gems}, {magical} equipment, {furniture} and {food} here." })
-keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I {escort} newcomers there." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a guide, overworked and underpaid. I can mark important locations on your map and give you some information about the town and the world status." })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Thais is the oldest settlement in Tibia. You can hear its history whisper when walking through the streets. Beware of criminals, but else it's a fine city." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Luke. No jokes, please, I heard them all!" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello there, |PLAYERNAME| and welcome to Thais! Would you like some {information} and a {map} guide?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Thais, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "spell trainers" }, StdModule.say, { npcHandler = npcHandler, text = "Gregor, your trainer, can be found upstairs the knight arena. Walk east from this harbour, pass by the depot, crossroads and shops until you see a muddy arena. There go upstairs. I can mark it for you." })
-keywordHandler:addKeyword({ "world status" }, StdModule.say, { npcHandler = npcHandler, text = "If you'd like to know the status of this world just say the keyword for a world change." })
-keywordHandler:addKeyword({ "furniture" }, StdModule.say, { npcHandler = npcHandler, text = "Gamon is our furniture trader. His shop is in the north-eastern part of town." })
-keywordHandler:addKeyword({ "weapons" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy weapons and armors at Sam's. Walk east from the harbour and pass by the depot until you reach the infamous crossroads, then turn north. Or go to Turvy in the north-eastern part of town." })
-keywordHandler:addKeyword({ "keyword" }, StdModule.say, { npcHandler = npcHandler, text = "Valid keywords are: Horestis, Mage Tower, Master's Voice, Swamp Fever, Thornfire, Twisted Waters, Awash, Steamship, Horses, Overhunting, Demon War, Sea Serpent, Deepling or Hive." })
-keywordHandler:addKeyword({ "change" }, StdModule.say, { npcHandler = npcHandler, text = "Valid keywords are: Horestis, Mage Tower, Master's Voice, Swamp Fever, Thornfire, Twisted Waters, Awash, Steamship, Horses, Overhunting, Demon War, Sea Serpent, Deepling or Hive." })
-keywordHandler:addKeyword({ "escort" }, StdModule.say, { npcHandler = npcHandler, text = "This service is only for newcomers below level 10. I think you can manage the way on your own! If you need marks on your map, let me know." })
-keywordHandler:addKeyword({ "tools" }, StdModule.say, { npcHandler = npcHandler, text = "General goods like ropes and shovels can be bought in Gorn's shop north of the temple." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "Magical equipment like runes and potions can be bought at Xodet's. Walk to the east from this harbour, pass by the depot and crossroads and you will eventually pass his shop. Or go to Topsy in the north-eastern part of town." })
-keywordHandler:addKeyword({ "gems" }, StdModule.say, { npcHandler = npcHandler, text = "Hanna buys and sells gems. Her shop is just to the right of the magic shop. Walk east from here and you can't miss it." })
-keywordHandler:addKeyword({ "food" }, StdModule.say, { npcHandler = npcHandler, text = "You could buy food at the McRonald's farm in the eastern part of town or at Frodo's tavern, north of the temple." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

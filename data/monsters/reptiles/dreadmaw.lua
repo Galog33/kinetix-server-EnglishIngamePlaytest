@@ -1,104 +1,28 @@
-local mType = Game.createMonsterType("Dreadmaw")
-local monster = {}
+monster("Dreadmaw", {
+	health = 2000, experience = 1500, speed = 95,
+	outfit = { look = 358 },
+	corpse = 10221,
+	reward_boss = true,
 
-monster.description = "a dreadmaw"
-monster.experience = 1500
-monster.outfit = {
-	lookType = 358,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 639, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 639,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 10,
 
-monster.health = 2000
-monster.maxHealth = 2000
-monster.race = "blood"
-monster.corpse = 10221
-monster.speed = 95
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 99.99, count = 10 },
+		{ "gold ingot", chance = 99.99 },
+		{ "ham", chance = 50 },
+		{ "piece of crocodile leather", chance = 99.99 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	resists = { energy = -5, earth = 20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 200 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 99990, maxCount = 10 },
-	{ name = "gold ingot", chance = 99990 },
-	{ name = "ham", chance = 50000 },
-	{ name = "piece of crocodile leather", chance = 99990 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -200 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 15,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 15,
+})

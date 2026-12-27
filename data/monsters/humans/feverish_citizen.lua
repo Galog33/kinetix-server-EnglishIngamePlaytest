@@ -1,130 +1,52 @@
-local mType = Game.createMonsterType("Feverish Citizen")
-local monster = {}
+monster("Feverish Citizen", {
+	health = 125, experience = 30, speed = 73,
+	outfit = { look = 425 },
+	corpse = 18114,
+	pushable = true, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a feverish citizen"
-monster.experience = 30
-monster.outfit = {
-	lookType = 425,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 719, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "rare",
+		places = "Venore.",
+	},
 
-monster.raceId = 719
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 2,
-	Locations = "Venore.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 125
-monster.maxHealth = 125
-monster.race = "blood"
-monster.corpse = 18114
-monster.speed = 73
-monster.manaCost = 0
+	says = {
+		"Arrrgh!",
+		"I am the king of the world!",
+		"Die Ferumbras!",
+		"Tigerblood is running through my veins!",
+		"You! It's you again!",
+		"Stand still you tasty morsel!",
+		"<giggle>",
+		"Burn heretic! Burn!",
+		"Harrr!",
+		"This is Venore!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 30.3, count = 35 },
+		{ 3115, chance = 4.92 }, -- bone
+		{ "worm", chance = 25.73, count = 3 },
+		{ "ominous piece of cloth", chance = 1.66 },
+		{ "dubious piece of cloth", chance = 1.72 },
+		{ "voluminous piece of cloth", chance = 2.29 },
+		{ "obvious piece of cloth", chance = 2.006 },
+		{ "ludicrous piece of cloth", chance = 2.06 },
+		{ "luminous piece of cloth", chance = 2.29 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -15, energy = -10, earth = 10, fire = -15, ice = 10, holy = 75, death = 10 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 18 } },
+		{ drunk = 3, chance = 15, length = 3, spread = 2, effect = "poison area" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Arrrgh!", yell = false },
-	{ text = "I am the king of the world!", yell = false },
-	{ text = "Die Ferumbras!", yell = false },
-	{ text = "Tigerblood is running through my veins!", yell = false },
-	{ text = "You! It's you again!", yell = false },
-	{ text = "Stand still you tasty morsel!", yell = false },
-	{ text = "<giggle>", yell = false },
-	{ text = "Burn heretic! Burn!", yell = false },
-	{ text = "Harrr!", yell = false },
-	{ text = "This is Venore!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 30300, maxCount = 35 },
-	{ id = 3115, chance = 4920 }, -- bone
-	{ name = "worm", chance = 25730, maxCount = 3 },
-	{ name = "ominous piece of cloth", chance = 1660 },
-	{ name = "dubious piece of cloth", chance = 1720 },
-	{ name = "voluminous piece of cloth", chance = 2290 },
-	{ name = "obvious piece of cloth", chance = 2006 },
-	{ name = "ludicrous piece of cloth", chance = 2060 },
-	{ name = "luminous piece of cloth", chance = 2290 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -18 },
-	{ name = "drunk", interval = 2000, chance = 15, length = 3, spread = 2, effect = CONST_ME_POISONAREA, target = false, duration = 3000 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 14,
-	mitigation = 0.25,
-	{ name = "outfit", interval = 2000, chance = 1, radius = 3, effect = CONST_ME_GREEN_RINGS, target = false, duration = 5000, outfitMonster = "bog raider" },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 75 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 14, defense = 15, mitigation = 0.25,
+	defenses = {
+		{ becomes = { monster = "bog raider", lasts = 5 }, chance = 1, radius = 3, effect = "green rings" },
+	},
+})

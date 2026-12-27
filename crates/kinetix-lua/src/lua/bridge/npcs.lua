@@ -48,7 +48,10 @@ local function register(self, mask)
 	self.mask, self.shown = mask, mask.name
 	local handler = rawget(self, "handler")
 	if handler then
-		handler:complete()
+		-- Ours are complete only when their whole file has run.
+		if not self.ours then
+			handler:complete()
+		end
 		-- One function of the library answers for all of them, but only if
 		-- what this file wrote can run.
 		self.talking = kinetix.keep(NpcHandler.onSay, nil, true)
@@ -60,6 +63,42 @@ local function register(self, mask)
 		NpcDialogProfessionByName[self:getName():lower()] = mask.flags.profession:lower()
 	end
 	return true
+end
+
+-- Makes a kind from one of our tables. See `data/npcs/README.md`.
+local function npc(name, given)
+	if type(name) ~= "string" or not name:match("%S") then
+		error("an NPC needs a name", 2)
+	end
+	local mask, reason, told = kinetix.read_npc(name, given)
+	if mask and kinds[name:lower()] then
+		reason = "another NPC already has this name"
+	end
+	if reason then
+		error(("NPC '%s': %s"):format(name, reason), 2)
+	end
+	local kind = Game.createNpcType(name)
+	kind.ours = true
+	if told.talks == false then
+		register(kind, mask)
+		return nil, nil, kind
+	end
+	local options = (told.greets == false or told.trades == false) and { greets = told.greets, trades = told.trades } or nil
+	local handler, words = kind:converse(options)
+	parts.answers.messages(handler, told.messages, told.shop and told.shop.parts)
+	parts.answers.add(handler, told.answers)
+	handler.shops = told.shop and told.shop.parts
+	register(kind, mask)
+	return handler, words, kind
+end
+
+-- Files of NPCs call it by this name, which scripts may use for something else
+-- before and after.
+function npcs.reading(run)
+	local before = rawget(_G, "npc")
+	rawset(_G, "npc", npc)
+	run()
+	rawset(_G, "npc", before)
 end
 
 -- The library of Canary has its own; this one is put in its place.
@@ -88,6 +127,10 @@ function npcs.finish()
 	for name, kind in pairs(kinds) do
 		-- Few have something to do every second; the others are left alone.
 		local think, handler = kind.calls and kind.calls.onThink, rawget(kind, "handler")
+		if kind.ours and handler then
+			parts.answers.shops(handler)
+			handler:complete()
+		end
 		if think then
 			kind.mask.thinks = kinetix.can_run(think.number)
 		else
@@ -96,7 +139,7 @@ function npcs.finish()
 		local ok, notes = pcall(native.define_npc, name, kind.mask)
 		if ok then
 			for _, note in ipairs(notes) do
-				native.log("debug", name .. ": " .. note)
+				native.log(kind.ours and "warn" or "debug", name .. ": " .. note)
 			end
 		else
 			native.log("warn", ("the NPC %s could not be read: %s"):format(name, tostring(notes)))

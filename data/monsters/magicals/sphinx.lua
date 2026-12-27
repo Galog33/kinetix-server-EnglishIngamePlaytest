@@ -1,124 +1,40 @@
-local mType = Game.createMonsterType("Sphinx")
-local monster = {}
+monster("Sphinx", {
+	health = 8500, experience = 7500, speed = 145,
+	outfit = { look = 1188, body = 39, feet = 3, addons = 1 },
+	corpse = 31386,
 
-monster.description = "a sphinx"
-monster.experience = 7500
-monster.outfit = {
-	lookType = 1188,
-	lookHead = 0,
-	lookBody = 39,
-	lookLegs = 0,
-	lookFeet = 3,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1808, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Nykri Delta, Kilmaresh Central Steppe, Kilmaresh Southern Steppe, Kilmaresh Catacombs.",
+	},
 
-monster.raceId = 1808
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Nykri Delta, Kilmaresh Central Steppe, Kilmaresh Southern Steppe, Kilmaresh Catacombs.",
-}
+	prefers = { nearest = 100 },
+	flees_below = 10,
+	side = "anuma", fights = { "player", "fafnar" },
 
-monster.health = 8500
-monster.maxHealth = 8500
-monster.race = "blood"
-monster.corpse = 31386
-monster.speed = 145
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", count = 3 },
+		{ "sphinx feather", chance = 9.3 },
+		{ "magma amulet", chance = 7 },
+		{ 31438, chance = 5.5 }, -- sphinx tiara
+		{ "magma boots", chance = 3.6 },
+		{ "lightning pendant", chance = 3.5 },
+		{ "lightning headband", chance = 3.1 },
+		{ "wand of starstorm", chance = 2.9 },
+		{ "wand of defiance", chance = 1.8 },
+		{ "magma monocle", chance = 1.4 },
+		{ "magma legs", chance = 1.3 },
+	},
 
-monster.faction = FACTION_ANUMA
-monster.enemyFactions = { FACTION_PLAYER, FACTION_FAFNAR }
+	resists = { fire = 10, ice = -15, holy = 15, death = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "fire", damage = { 200, 500 }, chance = 30, length = 6, effect = "fire area" },
+		{ element = "holy", damage = { 100, 350 }, chance = 35, range = 5, radius = 3, effect = "holy area", missile = "small holy", aim = "target" },
+		{ element = "energy", damage = { 200, 400 }, chance = 25, radius = 3, effect = "energy area" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 3 },
-	{ name = "sphinx feather", chance = 9300 },
-	{ name = "magma amulet", chance = 7000 },
-	{ id = 31438, chance = 5500 }, -- sphinx tiara
-	{ name = "magma boots", chance = 3600 },
-	{ name = "lightning pendant", chance = 3500 },
-	{ name = "lightning headband", chance = 3100 },
-	{ name = "wand of starstorm", chance = 2900 },
-	{ name = "wand of defiance", chance = 1800 },
-	{ name = "magma monocle", chance = 1400 },
-	{ name = "magma legs", chance = 1300 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_FIREDAMAGE, minDamage = -200, maxDamage = -500, length = 6, spread = 0, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 35, type = COMBAT_HOLYDAMAGE, minDamage = -100, maxDamage = -350, range = 5, radius = 3, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -400, radius = 3, effect = CONST_ME_ENERGYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 82,
-	armor = 82,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 82,
+})

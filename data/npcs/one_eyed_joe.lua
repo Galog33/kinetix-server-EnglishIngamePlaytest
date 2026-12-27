@@ -1,37 +1,8 @@
-local internalNpcName = "One-Eyed Joe"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 155,
-	lookHead = 94,
-	lookBody = 114,
-	lookLegs = 105,
-	lookFeet = 97,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Did you hear that, too?" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("One-Eyed Joe", {
+	job = "trader",
+	outfit = { look = 155, head = 94, body = 114, legs = 105, feet = 97, addons = 1 },
+	says = { "Did you hear that, too?" },
+})
 
 local function greetCallback(npc, creature)
 	local player = creature:getPlayer()
@@ -144,6 +115,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

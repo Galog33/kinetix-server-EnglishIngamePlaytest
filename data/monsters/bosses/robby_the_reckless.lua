@@ -1,109 +1,31 @@
-local mType = Game.createMonsterType("Robby the Reckless")
-local monster = {}
+monster("Robby the Reckless", {
+	description = "Robby the Reckless",
+	health = 155, experience = 110, speed = 110,
+	outfit = { look = 129, head = 96, body = 132, legs = 118, feet = 114, addons = 1 },
+	corpse = 18217,
+	pushes_creatures = false,
 
-monster.description = "Robby the Reckless"
-monster.experience = 110
-monster.outfit = {
-	lookType = 129,
-	lookHead = 96,
-	lookBody = 132,
-	lookLegs = 118,
-	lookFeet = 114,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 764, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 764,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 4, chance = 5 },
 
-monster.health = 155
-monster.maxHealth = 155
-monster.race = "blood"
-monster.corpse = 18217
-monster.speed = 110
-monster.manaCost = 0
+	says = {
+		"Banks are meant to be robbed. It's my job!",
+		"That bank chick was trembling in fear. I love it!",
+		"You won't get this gold!",
+		"This is MY gold now!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ 3035, count = 85 }, -- platinum coin
+		{ 13429 }, -- bag with stolen gold
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Banks are meant to be robbed. It's my job!", yell = false },
-	{ text = "That bank chick was trembling in fear. I love it!", yell = false },
-	{ text = "You won't get this gold!", yell = false },
-	{ text = "This is MY gold now!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3035, chance = 100000, maxCount = 85 }, -- platinum coin
-	{ id = 13429, chance = 100000 }, -- bag with stolen gold
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 25,
+})

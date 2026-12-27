@@ -1,134 +1,53 @@
-local mType = Game.createMonsterType("Afflicted Strider")
-local monster = {}
+monster("Afflicted Strider", {
+	health = 10000, experience = 5700, speed = 135,
+	outfit = { look = 1403 },
+	corpse = 36719,
 
-monster.description = "an afflicted strider"
-monster.experience = 5700
-monster.outfit = {
-	lookType = 1403,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2094, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Antrum of the Fallen.",
+	},
 
-monster.raceId = 2094
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Antrum of the Fallen.",
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	steady = 70,
+	avoids = { "fire" },
 
-monster.health = 10000
-monster.maxHealth = 10000
-monster.race = "blood"
-monster.corpse = 36719
-monster.speed = 135
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 66.5, count = 16 },
+		{ "afflicted strider worms", chance = 10.393, count = 3 },
+		{ "guardian halberd", chance = 8.94 },
+		{ "crystal sword", chance = 8.493 },
+		{ "violet gem", chance = 6.593 },
+		{ "violet crystal shard", chance = 5.14 },
+		{ "doublet", chance = 4.807 },
+		{ "green crystal shard", chance = 6.479 },
+		{ "belted cape", chance = 3.572 },
+		{ "afflicted strider head", chance = 4.579 },
+		{ "knight armor", chance = 4.36 },
+		{ "spirit cloak", chance = 2.907 },
+		{ "magma coat", chance = 2.346 },
+		{ "serpent sword", chance = 2.128 },
+		{ "machete", chance = 3.572 },
+		{ "broadsword", chance = 1.007 },
+		{ "focus cape", chance = 2.128 },
+		{ "ice rapier", chance = 2.128 },
+		{ "titan axe", chance = 1.786 },
+		{ "haunted blade", chance = 1.34 },
+		{ "mercenary sword", chance = 1.454 },
+		{ "knight axe", chance = 1.226 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 5, earth = 10, fire = -10, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	attacks = {
+		{ "melee", damage = { 0, 600 } },
+		{ element = "earth", damage = { 550, 650 }, chance = 30, range = 3, missile = "poison" },
+		{ element = "death", damage = { 650, 800 }, chance = 40, radius = 5, effect = "groundshaker" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 66500, maxCount = 16 },
-	{ name = "afflicted strider worms", chance = 10393, maxCount = 3 },
-	{ name = "guardian halberd", chance = 8940 },
-	{ name = "crystal sword", chance = 8493 },
-	{ name = "violet gem", chance = 6593, maxCount = 1 },
-	{ name = "violet crystal shard", chance = 5140 },
-	{ name = "doublet", chance = 4807 },
-	{ name = "green crystal shard", chance = 6479 },
-	{ name = "belted cape", chance = 3572 },
-	{ name = "afflicted strider head", chance = 4579 },
-	{ name = "knight armor", chance = 4360 },
-	{ name = "spirit cloak", chance = 2907 },
-	{ name = "magma coat", chance = 2346 },
-	{ name = "serpent sword", chance = 2128 },
-	{ name = "machete", chance = 3572 },
-	{ name = "broadsword", chance = 1007 },
-	{ name = "focus cape", chance = 2128 },
-	{ name = "ice rapier", chance = 2128 },
-	{ name = "titan axe", chance = 1786 },
-	{ name = "haunted blade", chance = 1340 },
-	{ name = "mercenary sword", chance = 1454 },
-	{ name = "knight axe", chance = 1226 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -600 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_EARTHDAMAGE, minDamage = -550, maxDamage = -650, range = 3, shootEffect = CONST_ANI_POISON, target = true },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_DEATHDAMAGE, minDamage = -650, maxDamage = -800, radius = 5, effect = CONST_ME_GROUNDSHAKER, target = false },
-}
-
-monster.defenses = {
-	defense = 68,
-	armor = 68,
-	mitigation = 1.88,
-	{ name = "speed", interval = 2000, chance = 25, speedChange = 450, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 68, defense = 68, mitigation = 1.88,
+	defenses = {
+		{ hastens = { by = 0.45, lasts = 5 }, chance = 25, effect = "red magic" },
+	},
+})

@@ -1,47 +1,40 @@
-local internalNpcName = "Elvith"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 76,
-	lookBody = 3,
-	lookLegs = 0,
-	lookFeet = 76,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I sell musical instruments of many kinds." })
-keywordHandler:addKeyword({ "instruments" }, StdModule.say, { npcHandler = npcHandler, text = "I sell lyres, lutes, drums, and simple fanfares." })
-keywordHandler:addKeyword({ "music" }, StdModule.say, { npcHandler = npcHandler, text = "Music is an attempt to condensate emotions in harmonies and save them for the times to come." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time has its own song. Close your eyes and listen to the symphony of the seasons." })
-keywordHandler:addKeyword({ "song" }, StdModule.say, { npcHandler = npcHandler, text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." })
-keywordHandler:addKeyword({ "melody" }, StdModule.say, { npcHandler = npcHandler, text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." })
-keywordHandler:addKeyword({ "elf" }, StdModule.say, { npcHandler = npcHandler, text = "We are the most graceful of all races. We feel the music of the universe in our hearts and souls." })
-keywordHandler:addKeyword({ "kuridai" }, StdModule.say, { npcHandler = npcHandler, text = "They could dig some halls for a big musical event, but they won't listen to me about that matter." })
-keywordHandler:addKeyword({ "teshial" }, StdModule.say, { npcHandler = npcHandler, text = "I bet they were great musicians." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "That is some god the humans worship. Our pople are not interested in this gods anymore." })
-keywordHandler:addKeyword({ "human" }, StdModule.say, { npcHandler = npcHandler, text = "They are too loud and don't even understand the concept of a melody." })
-keywordHandler:addKeyword({ "deraisim" }, StdModule.say, { npcHandler = npcHandler, text = "The other deraisim are too much concerned with mastering the nature so they don't listen to its music anymore." })
-keywordHandler:addKeyword({ "cenath" }, StdModule.say, { npcHandler = npcHandler, text = "The Cenath think they know the 'art' but the only true art is the music." })
-keywordHandler:addKeyword({ "troll" }, StdModule.say, { npcHandler = npcHandler, text = "I went down to the mines and tried to lighten up their spirit, the foolish creatures did not listen to my songs, though." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't feel like teaching magic today." })
-keywordHandler:addKeyword({ "hellgate" }, StdModule.say, { npcHandler = npcHandler, text = "For the worst of crimes, criminals are cast into hellgate. It is said no one can return from there. Since it is not actually forbidden to enter hellgate, you might convince Elathriel to grant you entrance." })
+local npcHandler = npc("Elvith", {
+	job = "banker",
+	outfit = { look = 159, head = 76, body = 3, feet = 76 },
+	shop = {
+		{ "drum", id = 14253, buy = 140 },
+		{ "lute", buy = 195 },
+		{ "lyre", buy = 120 },
+		{ "simple fanfare", buy = 150 },
+	},
+	messages = {
+		greet = "Ashari |PLAYERNAME|.",
+		walkaway = "Asha Thrazi, |PLAYERNAME|!",
+		farewell = "Asha Thrazi, |PLAYERNAME|!",
+	},
+	answers = {
+		{ "job", text = "I sell musical instruments of many kinds." },
+		{ "instruments", text = "I sell lyres, lutes, drums, and simple fanfares." },
+		{ "music", text = "Music is an attempt to condensate emotions in harmonies and save them for the times to come." },
+		{ "time", text = "Time has its own song. Close your eyes and listen to the symphony of the seasons." },
+		{ "song", text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." },
+		{ "melody", text = "Everything is a song. Life, death, history ... everything. To listen to the song of something is the first step to understand it." },
+		{ "elf", text = "We are the most graceful of all races. We feel the music of the universe in our hearts and souls." },
+		{ "kuridai", text = "They could dig some halls for a big musical event, but they won't listen to me about that matter." },
+		{ "teshial", text = "I bet they were great musicians." },
+		{ "crunor", text = "That is some god the humans worship. Our pople are not interested in this gods anymore." },
+		{ "human", text = "They are too loud and don't even understand the concept of a melody." },
+		{ "deraisim", text = "The other deraisim are too much concerned with mastering the nature so they don't listen to its music anymore." },
+		{ "cenath", text = "The Cenath think they know the 'art' but the only true art is the music." },
+		{ "troll", text = "I went down to the mines and tried to lighten up their spirit, the foolish creatures did not listen to my songs, though." },
+		{ "magic", text = "Sorry, I don't feel like teaching magic today." },
+		{ "hellgate", text = "For the worst of crimes, criminals are cast into hellgate. It is said no one can return from there. Since it is not actually forbidden to enter hellgate, you might convince Elathriel to grant you entrance." },
+		-- Greeting message
+		{ "ashari", text = "Ashari, |PLAYERNAME|.", greets = true },
+		--Farewell message
+		{ "asgha thrazi", text = "Asha Thrazi, |PLAYERNAME|.", parts = true },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -75,22 +68,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Greeting message
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Ashari, |PLAYERNAME|." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Asha Thrazi, |PLAYERNAME|." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setMessage(MESSAGE_GREET, "Ashari |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Asha Thrazi, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Asha Thrazi, |PLAYERNAME|!")
-
-npcConfig.shop = {
-	{ itemName = "drum", clientId = 14253, buy = 140 },
-	{ itemName = "lute", clientId = 2950, buy = 195 },
-	{ itemName = "lyre", clientId = 2949, buy = 120 },
-	{ itemName = "simple fanfare", clientId = 2954, buy = 150 },
-}
-
-npcType:register(npcConfig)

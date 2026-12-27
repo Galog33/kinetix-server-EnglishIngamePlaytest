@@ -1,125 +1,49 @@
-local mType = Game.createMonsterType("Neferi the Spy")
-local monster = {}
+monster("Neferi the Spy", {
+	description = "Neferi the Spy",
+	health = 28000, experience = 19650, speed = 115,
+	outfit = { look = 149, head = 95, body = 121, legs = 94, feet = 1 },
+	corpse = 36982,
 
-monster.description = "Neferi the Spy"
-monster.experience = 19650
-monster.outfit = {
-	lookType = 149,
-	lookHead = 95,
-	lookBody = 121,
-	lookLegs = 94,
-	lookFeet = 1,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 2105, rank = "archfoe" },
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "blood"
-monster.corpse = 36982
-monster.speed = 115
-monster.manaCost = 0
+	prefers = { nearest = 100 },
+	steady = 70,
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "crystal coin", chance = 4.366 },
+		{ "terra rod", chance = 2.276 },
+		{ "dagger", chance = 1.791 },
+		{ "ultimate health potion", chance = 1.119, count = 4 },
+		{ "gold ingot", chance = 1.045 },
+		{ "great spirit potion", chance = 0.784, count = 2 },
+		{ "fire sword", chance = 0.746 },
+		{ "terra boots", chance = 0.522 },
+		{ "hailstorm rod", chance = 0.485 },
+		{ "lightning headband", chance = 0.41 },
+		{ "terra hood", chance = 0.373 },
+		{ "knight axe", chance = 0.336 },
+		{ "lightning legs", chance = 0.336 },
+		{ 23533, chance = 0.299 }, -- ring of red plasma
+		{ "spellbook of warding", chance = 0.261 },
+		{ "glacier shoes", chance = 0.224 },
+		{ "knight armor", chance = 0.224 },
+		{ "eye-embroidered veil", chance = 0.187 },
+		{ "violet crystal shard", chance = 0.187 },
+		{ "glacier mask", chance = 0.149 },
+		{ "sea horse figurine", chance = 0.149 },
+		{ 3049, chance = 0.149 }, -- stealth ring
+		{ "violet gem", chance = 0.149 },
+		{ "golden mask", chance = 0.075 },
+	},
 
-monster.bosstiary = {
-	bossRaceId = 2105,
-	bossRace = RARITY_ARCHFOE,
-}
+	resists = { ice = -10, death = 20 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 150, 350 } },
+		{ element = "earth", damage = { 700, 1100 }, chance = 60, radius = 3, effect = "small plants" },
+		{ element = "death", damage = { 650, 800 }, chance = 20, range = 5, radius = 3, effect = "death area", missile = "sudden death", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 4366, maxCount = 1 },
-	{ name = "terra rod", chance = 2276 },
-	{ name = "dagger", chance = 1791 },
-	{ name = "ultimate health potion", chance = 1119, maxCount = 4 },
-	{ name = "gold ingot", chance = 1045, maxCount = 1 },
-	{ name = "great spirit potion", chance = 784, maxCount = 2 },
-	{ name = "fire sword", chance = 746 },
-	{ name = "terra boots", chance = 522 },
-	{ name = "hailstorm rod", chance = 485 },
-	{ name = "lightning headband", chance = 410 },
-	{ name = "terra hood", chance = 373 },
-	{ name = "knight axe", chance = 336 },
-	{ name = "lightning legs", chance = 336 },
-	{ id = 23533, chance = 299 }, -- ring of red plasma
-	{ name = "spellbook of warding", chance = 261 },
-	{ name = "glacier shoes", chance = 224 },
-	{ name = "knight armor", chance = 224 },
-	{ name = "eye-embroidered veil", chance = 187 },
-	{ name = "violet crystal shard", chance = 187 },
-	{ name = "glacier mask", chance = 149 },
-	{ name = "sea horse figurine", chance = 149 },
-	{ id = 3049, chance = 149 }, -- stealth ring
-	{ name = "violet gem", chance = 149 },
-	{ name = "golden mask", chance = 75 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -150, maxDamage = -350 },
-	{ name = "combat", interval = 2000, chance = 60, type = COMBAT_EARTHDAMAGE, minDamage = -700, maxDamage = -1100, radius = 3, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -650, maxDamage = -800, range = 5, radius = 3, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 82,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 60,
+})

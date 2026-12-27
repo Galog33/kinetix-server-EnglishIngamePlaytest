@@ -1,120 +1,36 @@
-local mType = Game.createMonsterType("Custodian")
-local monster = {}
+monster("Custodian", {
+	description = "Custodian",
+	health = 47000, experience = 27500, speed = 105,
+	outfit = { look = 1217, head = 1, body = 1, addons = 1 },
+	corpse = 31923,
+	reward_boss = true,
 
-monster.description = "Custodian"
-monster.experience = 27500
-monster.outfit = {
-	lookType = 1217,
-	lookHead = 1,
-	lookBody = 1,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 1770, rank = "bane" },
 
-monster.bosstiary = {
-	bossRaceId = 1770,
-	bossRace = RARITY_BANE,
-}
+	events = { "grave_danger_death" },
 
-monster.health = 47000
-monster.maxHealth = 47000
-monster.race = "blood"
-monster.corpse = 31923
-monster.speed = 105
-monster.manaCost = 0
+	loot = {
+		{ "throwing star", chance = 65, count = 6 },
+		{ "hunting spear", chance = 62 },
+		{ "gold ingot", chance = 48 },
+		{ "blue gem", chance = 31 },
+		{ "yellow gem", chance = 31 },
+		{ "green crystal shard", chance = 8.6 },
+		{ 281, chance = 28 }, -- giant shimmering pearl (green)
+		{ "cobra crest", chance = 11 },
+		{ "skull helmet", chance = 7.5 },
+		{ "cobra club", chance = 0.1 },
+	},
 
-monster.events = {
-	"grave_danger_death",
-}
+	resists = { physical = 70, earth = 100, fire = 20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 550 } },
+		{ "explosion wave", damage = { 450, 600 }, chance = 14 },
+		{ element = "physical", damage = { 400, 610 }, chance = 10, radius = 5, effect = "explosion hit" },
+		{ element = "fire", damage = { 500, 730 }, chance = 12, radius = 4, effect = "fire attack" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "throwing star", chance = 65000, maxCount = 6 },
-	{ name = "hunting spear", chance = 62000 },
-	{ name = "gold ingot", chance = 48000 },
-	{ name = "blue gem", chance = 31000 },
-	{ name = "yellow gem", chance = 31000 },
-	{ name = "green crystal shard", chance = 8600 },
-	{ id = 281, chance = 28000 }, -- giant shimmering pearl (green)
-	{ name = "cobra crest", chance = 11000 },
-	{ name = "skull helmet", chance = 7500 },
-	{ name = "cobra club", chance = 100 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -550 },
-	{ name = "explosion wave", interval = 2000, chance = 14, minDamage = -450, maxDamage = -600, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -400, maxDamage = -610, radius = 5, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_FIREDAMAGE, minDamage = -500, maxDamage = -730, radius = 4, effect = CONST_ME_FIREATTACK, target = false },
-}
-
-monster.defenses = {
-	defense = 86,
-	armor = 86,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 70 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 86, defense = 86,
+})

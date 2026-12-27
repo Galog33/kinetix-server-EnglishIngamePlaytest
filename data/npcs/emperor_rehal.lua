@@ -1,37 +1,13 @@
-local internalNpcName = "Emperor Rehal"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 66,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Emperor Rehal", {
+	job = "trader",
+	outfit = { look = 66 },
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -98,15 +74,16 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addCustomGreetKeyword({ "hail emperor" }, greetCallback, { npcHandler = npcHandler })
-
-local node1 = keywordHandler:addKeyword({ "promot" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can promote you for 20000 gold coins. Do you want me to promote you?" })
-node1:addChildKeyword({ "yes" }, StdModule.promotePlayer, { npcHandler = npcHandler, monk = true, cost = 20000, level = 20, promotion = 1, text = "Congratulations! You are now promoted." })
-node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then, come back when you are ready.", reset = true })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	{ "hail emperor", run = greetCallback },
+	{
+		"promot",
+		text = "I can promote you for 20000 gold coins. Do you want me to promote you?",
+		yes = { run = StdModule.promotePlayer, with = { monk = true, cost = 20000, level = 20, text = "Congratulations! You are now promoted." } },
+		no = "Alright then, come back when you are ready.",
+	},
+})

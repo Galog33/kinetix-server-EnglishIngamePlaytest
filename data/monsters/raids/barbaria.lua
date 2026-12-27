@@ -1,123 +1,46 @@
-local mType = Game.createMonsterType("Barbaria")
-local monster = {}
+monster("Barbaria", {
+	description = "Barbaria",
+	health = 345, experience = 355, speed = 140,
+	outfit = { look = 264, head = 78, body = 97, legs = 95, feet = 121 },
+	corpse = 18058,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Barbaria"
-monster.experience = 355
-monster.outfit = {
-	lookType = 264,
-	lookHead = 78,
-	lookBody = 97,
-	lookLegs = 95,
-	lookFeet = 121,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 440, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 440,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = false,
+	distance = 4,
 
-monster.health = 345
-monster.maxHealth = 345
-monster.race = "blood"
-monster.corpse = 18058
-monster.speed = 140
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 60000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "War Wolf", chance = 40, interval = 2000, count = 1 },
+	says = {
+		"To me, creatures of the wild!",
+		"My instincts tell me about your cowardice.",
+		"Mine is the power of rage!",
+		"I'll be triumphant!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "To me, creatures of the wild!", yell = false },
-	{ text = "My instincts tell me about your cowardice.", yell = false },
-	{ text = "Mine is the power of rage!", yell = false },
-	{ text = "I'll be triumphant!", yell = false },
-}
+	loot = {
+		{ 3031, chance = 48, count = 35 }, -- gold coin
+		{ 3358, chance = 11 }, -- chain armor
+		{ 3347, chance = 12.5 }, -- hunting spear
+		{ 7343, chance = 1 }, -- fur bag
+		{ 2920, chance = 25 }, -- torch
+		{ 2824, chance = 15 }, -- book
+	},
 
-monster.loot = {
-	{ id = 3031, chance = 48000, maxCount = 35 }, -- gold coin
-	{ id = 3358, chance = 11000 }, -- chain armor
-	{ id = 3347, chance = 12500 }, -- hunting spear
-	{ id = 7343, chance = 1000 }, -- fur bag
-	{ id = 2920, chance = 25000 }, -- torch
-	{ id = 2824, chance = 15000 }, -- book
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 60, attack = 20 },
-	{ name = "combat", interval = 2000, chance = 34, type = COMBAT_PHYSICALDAMAGE, minDamage = -30, maxDamage = -80, range = 7, radius = 1, shootEffect = CONST_ANI_SNOWBALL, target = true },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -35, maxDamage = -70, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_ENERGYHIT, target = false },
-}
+	attacks = {
+		{ "melee", skill = 60, attack = 20 },
+		{ element = "physical", damage = { 30, 80 }, chance = 34, range = 7, radius = 1, missile = "snowball", aim = "target" },
+		{ element = "energy", damage = { 35, 70 }, every = 3, chance = 20, range = 7, effect = "energy hit", missile = "fire" },
+	},
 
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-	mitigation = 0.70,
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_HEALING, minDamage = 50, maxDamage = 80, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	armor = 10, defense = 10, mitigation = 0.7,
+	defenses = {
+		{ heals = { 50, 80 }, every = 1, chance = 25, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "War Wolf", chance = 40 },
+	},
+})

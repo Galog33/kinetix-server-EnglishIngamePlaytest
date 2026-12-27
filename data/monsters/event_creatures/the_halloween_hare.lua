@@ -1,105 +1,28 @@
-local mType = Game.createMonsterType("The Halloween Hare")
-local monster = {}
+monster("The Halloween Hare", {
+	description = "The Halloween Hare",
+	health = 2000, experience = 0, speed = 75,
+	outfit = { look = 74 },
+	pushes_creatures = false,
 
-monster.description = "The Halloween Hare"
-monster.experience = 0
-monster.outfit = {
-	lookType = 74,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 2, chance = 95 },
+	distance = 2, steady = 10,
 
-monster.health = 2000
-monster.maxHealth = 2000
-monster.race = "blood"
-monster.corpse = 0
-monster.speed = 75
-monster.manaCost = 0
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 95,
-}
+	attacks = {
+		{ "melee", damage = 0 },
+		-- 100 minutes, counted only while the player is online
+		{ becomes = { monster = "vampire", lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" },
+		{ becomes = { monster = "skeleton", lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" },
+		{ becomes = { monster = "ghost", lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" },
+		{ becomes = { monster = "witch", lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" },
+		{ becomes = { monster = "mummy", lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" },
+		{ becomes = { item = 2977, lasts = 6000 }, chance = 15, radius = 3, effect = "blocked hit" }, -- pumpkinhead
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 10,
-	targetDistance = 2,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = 0 },
-	-- 100 minutes, counted only while the player is online
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitMonster = "vampire" },
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitMonster = "skeleton" },
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitMonster = "ghost" },
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitMonster = "witch" },
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitMonster = "mummy" },
-	{ name = "outfit", interval = 2000, chance = 15, radius = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 100 * 60 * 1000, outfitItem = 2977 }, -- pumpkinhead
-}
-
-monster.defenses = {
-	defense = 1244,
-	armor = 1244,
-	mitigation = 0.00,
-	{ name = "combat", interval = 1000, chance = 50, type = COMBAT_HEALING, minDamage = 1500, maxDamage = 2000, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 1244, defense = 1244,
+	defenses = {
+		{ heals = { 1500, 2000 }, every = 1, chance = 50, effect = "blue magic" },
+	},
+})

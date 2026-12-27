@@ -155,6 +155,10 @@ local calls = {
 	onThink = "think", onSpawn = "born", onAppear = "born", onSay = "hears",
 	onPlayerAttack = "attacked", onDisappear = false,
 }
+-- The same, as our tables call them.
+local own_calls = {
+	on_think = "onThink", on_spawn = "onSpawn", on_say = "onSay", on_attacked = "onPlayerAttack", on_remove = "onDisappear",
+}
 
 local function assign(self, key, value)
 	if calls[key] ~= nil then
@@ -167,10 +171,10 @@ local function assign(self, key, value)
 	end
 end
 
-local function register(self, mask)
+local function register(self, mask, level)
 	local key = self.key:lower()
 	for _, note in ipairs(native.define_monster(self.key, mask)) do
-		native.log("debug", self.key .. ": " .. note)
+		native.log(type(level) == "string" and level or "debug", self.key .. ": " .. note)
 	end
 	local flags, boss, beasts = mask.flags or {}, mask.bosstiary, mask.Bestiary
 	self.race_id = mask.raceId or boss and boss.bossRaceId
@@ -209,6 +213,50 @@ local function create_loot(self, loot)
 	for _, note in ipairs(native.add_loot(self.key, loot)) do
 		native.log("warn", self.key .. ": " .. note)
 	end
+end
+
+-- The spells it casts have to exist by now.
+local function unknown_spell(told)
+	for _, rows in ipairs({ told.attacks or {}, told.defenses or {} }) do
+		for _, row in ipairs(rows) do
+			if row.spell and not parts.has_spell(row.spell) then
+				return row.spell
+			end
+		end
+	end
+end
+
+-- Makes a kind from one of our tables. See `data/monsters/README.md`.
+local function monster(name, given)
+	if type(name) ~= "string" or not name:match("%S") then
+		error("a monster needs a name", 2)
+	end
+	local mask, reason, told = kinetix.read_monster(name, given)
+	local kind = mask and Game.createMonsterType(name, told.variant)
+	local spell = mask and unknown_spell(told)
+	if spell then
+		reason = ("there is no spell '%s'"):format(spell)
+	elseif kind and kinds[kind.key:lower()] then
+		reason = "another monster already has this name"
+	end
+	if reason then
+		error(("monster '%s': %s"):format(name, reason), 2)
+	end
+	for call, known in pairs(own_calls) do
+		if told[call] then
+			assign(kind, known, told[call])
+		end
+	end
+	register(kind, mask, "warn")
+end
+
+-- Files of monsters call it by this name, which scripts may use for something
+-- else before and after.
+function monsters.reading(run)
+	local before = rawget(_G, "monster")
+	rawset(_G, "monster", monster)
+	run()
+	rawset(_G, "monster", before)
 end
 
 -- The library of Canary has its own; this one is put in its place.

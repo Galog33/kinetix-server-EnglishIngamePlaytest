@@ -1,136 +1,51 @@
-local mType = Game.createMonsterType("Usurper Archer")
-local monster = {}
+monster("Usurper Archer", {
+	health = 7300, experience = 6800, speed = 125,
+	outfit = { look = 1316, head = 76, body = 57, legs = 76, feet = 95, addons = 2 },
+	corpse = 33981,
 
-monster.description = "an usurper archer"
-monster.experience = 6800
-monster.outfit = {
-	lookType = 1316,
-	lookHead = 76,
-	lookBody = 57,
-	lookLegs = 76,
-	lookFeet = 95,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1973, class = "human", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Bounac, the Order of the Lion settlement.",
+	},
 
-monster.raceId = 1973
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Bounac, the Order of the Lion settlement.",
-}
+	prefers = { nearest = 100 },
+	distance = 4,
+	side = "lion usurper", fights = { "player", "lion" },
 
-monster.health = 7300
-monster.maxHealth = 7300
-monster.race = "blood"
-monster.corpse = 33981
-monster.speed = 125
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "ultimate health potion", chance = 75.135, count = 3 },
+		{ "meat", chance = 47.703 },
+		{ "broken longbow", chance = 14.595 },
+		{ "lion cloak patch", chance = 10.135 },
+		{ "black pearl", chance = 8.784 },
+		{ "warrior helmet", chance = 8.784 },
+		{ "mino shield", chance = 8.514 },
+		{ "silver brooch", chance = 7.838 },
+		{ "knife", chance = 7.703 },
+		{ "lion crest", chance = 6.892 },
+		{ 281, chance = 5.676 }, -- giant shimmering pearl (green)
+		{ "gemmed figurine", chance = 4.189 },
+		{ "white pearl", chance = 3.514 },
+		{ "glacier shoes", chance = 2.432 },
+		{ "knight armor", chance = 1.892 },
+		{ "coral brooch", chance = 1.757 },
+		{ "assassin dagger", chance = 1.622 },
+		{ "ornate crossbow", chance = 0.946 },
+		{ "emerald bangle", chance = 0.811 },
+		{ "wood cape", chance = 0.405 },
+		{ "elvish bow", chance = 0.27 },
+	},
 
-monster.faction = FACTION_LIONUSURPERS
-monster.enemyFactions = { FACTION_PLAYER, FACTION_LION }
+	resists = { physical = 10, fire = 10, ice = 20, holy = 10, death = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ element = "physical", damage = { 0, 430 }, range = 7, missile = "burst arrow" },
+		{ element = "death", damage = { 160, 485 }, every = 6, chance = 12, range = 7, missile = "small holy" },
+		{ element = "death", damage = { 160, 545 }, every = 4, chance = 10, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "ice", damage = { 150, 425 }, every = 4, chance = 10, radius = 3, effect = "ice area", aim = "target" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "ultimate health potion", chance = 75135, maxCount = 3 },
-	{ name = "meat", chance = 47703 },
-	{ name = "broken longbow", chance = 14595 },
-	{ name = "lion cloak patch", chance = 10135 },
-	{ name = "black pearl", chance = 8784 },
-	{ name = "warrior helmet", chance = 8784 },
-	{ name = "mino shield", chance = 8514 },
-	{ name = "silver brooch", chance = 7838 },
-	{ name = "knife", chance = 7703 },
-	{ name = "lion crest", chance = 6892 },
-	{ id = 281, chance = 5676 }, -- giant shimmering pearl (green)
-	{ name = "gemmed figurine", chance = 4189 },
-	{ name = "white pearl", chance = 3514 },
-	{ name = "glacier shoes", chance = 2432 },
-	{ name = "knight armor", chance = 1892 },
-	{ name = "coral brooch", chance = 1757 },
-	{ name = "assassin dagger", chance = 1622 },
-	{ name = "ornate crossbow", chance = 946 },
-	{ name = "emerald bangle", chance = 811 },
-	{ name = "wood cape", chance = 405 },
-	{ name = "elvish bow", chance = 270 },
-}
-
-monster.attacks = {
-	{ name = "combat", interval = 2000, chance = 100, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -430, range = 7, shootEffect = CONST_ANI_BURSTARROW, target = true },
-	{ name = "combat", interval = 6000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = -160, maxDamage = -485, range = 7, shootEffect = CONST_ANI_SMALLHOLY, target = true },
-	{ name = "combat", interval = 4000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -160, maxDamage = -545, range = 7, effect = CONST_ME_MORTAREA, shootEffect = CONST_ANI_SUDDENDEATH, target = true },
-	{ name = "combat", interval = 4000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -150, maxDamage = -425, radius = 3, effect = CONST_ME_ICEAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 82,
-	mitigation = 2.31,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 50, mitigation = 2.31,
+})

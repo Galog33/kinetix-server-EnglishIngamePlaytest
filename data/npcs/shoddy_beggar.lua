@@ -1,40 +1,18 @@
-local internalNpcName = "Shoddy Beggar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 153,
-	lookHead = 20,
-	lookBody = 39,
-	lookLegs = 39,
-	lookFeet = 116,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "*mumbles*" },
-	{ text = "That astronomer of the academy simply has no idea what he is dealing with..." },
-	{ text = "Some secrets should better be left uncovered." },
-	{ text = "Ha, ha... *mumbles* Hmm." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Shoddy Beggar", {
+	job = "banker",
+	outfit = { look = 153, head = 20, body = 39, legs = 39, feet = 116, addons = 3 },
+	says = {
+		"*mumbles*",
+		"That astronomer of the academy simply has no idea what he is dealing with...",
+		"Some secrets should better be left uncovered.",
+		"Ha, ha... *mumbles* Hmm.",
+	},
+	messages = {
+		greet = "What do you want? Listen to the old madman? If you have nothing to spare, leave me alone.",
+		farewell = "Yes, whatever.",
+		walkaway = "Yes, whatever.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -146,11 +124,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "What do you want? Listen to the old madman? If you have nothing to spare, leave me alone.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Yes, whatever.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes, whatever.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

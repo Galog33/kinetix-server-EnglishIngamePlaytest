@@ -1,129 +1,46 @@
-local mType = Game.createMonsterType("Lamassu")
-local monster = {}
+monster("Lamassu", {
+	health = 8700, experience = 9000, speed = 160,
+	outfit = { look = 1190, head = 50, body = 2, feet = 76 },
+	corpse = 31394,
 
-monster.description = "a lamassu"
-monster.experience = 9000
-monster.outfit = {
-	lookType = 1190,
-	lookHead = 50,
-	lookBody = 2,
-	lookLegs = 0,
-	lookFeet = 76,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1806, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Kilmaresh.",
+	},
 
-monster.raceId = 1806
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Kilmaresh.",
-}
+	prefers = { nearest = 100 },
+	side = "anuma", fights = { "player", "fafnar" },
 
-monster.health = 8700
-monster.maxHealth = 8700
-monster.race = "blood"
-monster.corpse = 31394
-monster.speed = 160
-monster.manaCost = 0
+	says = {
+		"Be gone, mortal! This is not your place!",
+		"I won't tolerate any sacrilege!",
+		"I guard this site in Suon's name!",
+	},
 
-monster.faction = FACTION_ANUMA
-monster.enemyFactions = { FACTION_PLAYER, FACTION_FAFNAR }
+	loot = {
+		{ "platinum coin" },
+		{ "lamassu horn", chance = 13.4, count = 5 },
+		{ "red crystal fragment", chance = 10.5 },
+		{ "terra amulet", chance = 10 },
+		{ "lamassu hoof", chance = 7.7 },
+		{ "violet crystal shard", chance = 6.8 },
+		{ "blue crystal shard", chance = 6.5 },
+		{ 3039, chance = 6.2 }, -- red gem
+		{ "terra hood", chance = 5.9 },
+		{ "sacred tree amulet", chance = 2.3 },
+		{ "elven amulet", chance = 2 },
+		{ "violet gem", chance = 1.7 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { earth = 20, holy = 20, death = -30 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "holy", damage = { 400, 500 }, chance = 20, radius = 1, effect = "holy area" },
+		{ element = "holy", damage = { 300, 500 }, chance = 20, radius = 3, effect = "holy area" },
+		{ element = "earth", damage = { 300, 405 }, chance = 20, range = 5, radius = 2, effect = "small plants", missile = "small earth", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Be gone, mortal! This is not your place!", yell = false },
-	{ text = "I won't tolerate any sacrilege!", yell = false },
-	{ text = "I guard this site in Suon's name!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000 },
-	{ name = "lamassu horn", chance = 13400, maxCount = 5 },
-	{ name = "red crystal fragment", chance = 10500 },
-	{ name = "terra amulet", chance = 10000 },
-	{ name = "lamassu hoof", chance = 7700 },
-	{ name = "violet crystal shard", chance = 6800 },
-	{ name = "blue crystal shard", chance = 6500 },
-	{ id = 3039, chance = 6200 }, -- red gem
-	{ name = "terra hood", chance = 5900 },
-	{ name = "sacred tree amulet", chance = 2300 },
-	{ name = "elven amulet", chance = 2000 },
-	{ name = "violet gem", chance = 1700 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HOLYDAMAGE, minDamage = -400, maxDamage = -500, radius = 1, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HOLYDAMAGE, minDamage = -300, maxDamage = -500, radius = 3, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -405, range = 5, radius = 2, shootEffect = CONST_ANI_SMALLEARTH, effect = CONST_ME_SMALLPLANTS, target = true },
-}
-
-monster.defenses = {
-	defense = 82,
-	armor = 82,
-	mitigation = 2.16,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -30 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 82, mitigation = 2.16,
+})

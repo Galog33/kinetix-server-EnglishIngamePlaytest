@@ -1,155 +1,69 @@
-local mType = Game.createMonsterType("Maxxenius")
-local monster = {}
+monster("Maxxenius", {
+	description = "Maxxenius",
+	health = 320000, experience = 55000, speed = 125,
+	outfit = { look = 1142 },
+	corpse = 30151,
+	reward_boss = true,
 
-monster.description = "Maxxenius"
-monster.experience = 55000
-monster.outfit = {
-	lookType = 1142,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1697, rank = "nemesis" },
 
-monster.health = 320000
-monster.maxHealth = 320000
-monster.race = "blood"
-monster.corpse = 30151
-monster.speed = 125
-monster.manaCost = 0
+	events = { "dreamCourtsDeath" },
 
-monster.events = {
-	"dreamCourtsDeath",
-}
+	loot = {
+		{ 23529, chance = 14.29 }, -- ring of blue plasma
+		{ 23529, chance = 3.57 }, -- ring of blue plasma
+		{ 23531, chance = 10.71 }, -- ring of green plasma
+		{ 23533, chance = 14.29 }, -- ring of red plasma
+		{ 23533, chance = 7.14 }, -- ring of red plasma
+		{ 23542, chance = 14.29 }, -- collar of blue plasma
+		{ 23542, chance = 3.57 }, -- collar of blue plasma
+		{ 23543, chance = 10.71 }, -- collar of green plasma
+		{ 23544, chance = 17.86 }, -- collar of red plasma
+		{ 3039, chance = 28.57 }, -- red gem
+		{ "abyss hammer", chance = 3.57 },
+		{ "berserk potion", chance = 28.57, count = 19 },
+		{ "blue gem", chance = 10.71 },
+		{ "bullseye potion", chance = 10.71 },
+		{ "chaos mace", chance = 7.14 },
+		{ "crystal coin", chance = 14.29, count = 3 },
+		{ "energized limb", chance = 3.57 },
+		{ "energy bar", chance = 82.14 },
+		{ "giant ruby", chance = 17.86 },
+		{ 282, chance = 21.43 }, -- giant shimmering pearl
+		{ "gold ingot", chance = 14.29 },
+		{ "gold token", chance = 60.71 },
+		{ "green gem", chance = 28.57 },
+		{ "huge chunk of crude iron", chance = 42.86 },
+		{ "magic sulphur", chance = 3.57 },
+		{ "mastermind potion", chance = 42.86, count = 6 },
+		{ 49271, chance = 42.86, count = 6 }, -- transcendence potion
+		{ "maxxenius head", chance = 7.14 },
+		{ "mysterious remains", chance = 85.71 },
+		{ "ornate locket", chance = 14.29 },
+		{ "piggy bank", chance = 89.29 },
+		{ "platinum coin", count = 6 },
+		{ "pomegranate", chance = 21.43 },
+		{ "ring of the sky", chance = 7.14 },
+		{ "royal star", chance = 57.14, count = 194 },
+		{ "silver token", chance = 96.43, count = 3 },
+		{ "skull staff", chance = 21.43 },
+		{ "soul stone", chance = 14.29 },
+		{ "supreme health potion", chance = 85.71, count = 32 },
+		{ "ultimate mana potion", chance = 42.86, count = 14 },
+		{ "ultimate spirit potion", chance = 64.29, count = 20 },
+		{ "violet gem", chance = 3.57 },
+		{ "yellow gem", chance = 50, count = 2 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 5, energy = 100, ice = 15, death = 20 },
+	absorbs = { energy = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.bosstiary = {
-	bossRaceId = 1697,
-	bossRace = RARITY_NEMESIS,
-}
+	attacks = {
+		{ "melee", damage = { 500, 1000 } },
+		{ "energy beam", damage = { 500, 1200 }, chance = 10 },
+		{ "energy wave", damage = { 500, 1200 }, chance = 10 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 23529, chance = 14290 }, -- ring of blue plasma
-	{ id = 23529, chance = 3570 }, -- ring of blue plasma
-	{ id = 23531, chance = 10710 }, -- ring of green plasma
-	{ id = 23533, chance = 14290 }, -- ring of red plasma
-	{ id = 23533, chance = 7140 }, -- ring of red plasma
-	{ id = 23542, chance = 14290 }, -- collar of blue plasma
-	{ id = 23542, chance = 3570 }, -- collar of blue plasma
-	{ id = 23543, chance = 10710 }, -- collar of green plasma
-	{ id = 23544, chance = 17860 }, -- collar of red plasma
-	{ id = 3039, chance = 28570 }, -- red gem
-	{ name = "abyss hammer", chance = 3570 },
-	{ name = "berserk potion", chance = 28570, maxCount = 19 },
-	{ name = "blue gem", chance = 10710 },
-	{ name = "bullseye potion", chance = 10710 },
-	{ name = "chaos mace", chance = 7140 },
-	{ name = "crystal coin", chance = 14290, maxCount = 3 },
-	{ name = "energized limb", chance = 3570 },
-	{ name = "energy bar", chance = 82140 },
-	{ name = "giant ruby", chance = 17860 },
-	{ id = 282, chance = 21430 }, -- giant shimmering pearl
-	{ name = "gold ingot", chance = 14290 },
-	{ name = "gold token", chance = 60710 },
-	{ name = "green gem", chance = 28570 },
-	{ name = "huge chunk of crude iron", chance = 42860 },
-	{ name = "magic sulphur", chance = 3570 },
-	{ name = "mastermind potion", chance = 42860, maxCount = 6 },
-	{ id = 49271, chance = 42860, maxCount = 6 }, -- transcendence potion
-	{ name = "maxxenius head", chance = 7140 },
-	{ name = "mysterious remains", chance = 85710 },
-	{ name = "ornate locket", chance = 14290 },
-	{ name = "piggy bank", chance = 89290 },
-	{ name = "platinum coin", chance = 100000, maxCount = 6 },
-	{ name = "pomegranate", chance = 21430 },
-	{ name = "ring of the sky", chance = 7140 },
-	{ name = "royal star", chance = 57140, maxCount = 194 },
-	{ name = "silver token", chance = 96430, maxCount = 3 },
-	{ name = "skull staff", chance = 21430 },
-	{ name = "soul stone", chance = 14290 },
-	{ name = "supreme health potion", chance = 85710, maxCount = 32 },
-	{ name = "ultimate mana potion", chance = 42860, maxCount = 14 },
-	{ name = "ultimate spirit potion", chance = 64290, maxCount = 20 },
-	{ name = "violet gem", chance = 3570 },
-	{ name = "yellow gem", chance = 50000, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -500, maxDamage = -1000 },
-	{ name = "energy beam", interval = 2000, chance = 10, minDamage = -500, maxDamage = -1200, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "energy wave", interval = 2000, chance = 10, minDamage = -500, maxDamage = -1200, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 60,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 600 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.heals = {
-	{ type = COMBAT_ENERGYDAMAGE, percent = 500 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, defense = 60,
+})

@@ -1,125 +1,46 @@
-local mType = Game.createMonsterType("Brimstone Bug")
-local monster = {}
+monster("Brimstone Bug", {
+	health = 1300, experience = 900, speed = 120,
+	outfit = { look = 352 },
+	race = "venom",
+	corpse = 11571,
+	light = { level = 2, color = 66 },
+	pushes_creatures = false,
 
-monster.description = "a brimstone bug"
-monster.experience = 900
-monster.outfit = {
-	lookType = 352,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 674, class = "vermin", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Beneath Razachai, Northern Zao Plantations, Brimstone Bug Cave, Chyllfroest, Krailos Spider Lair",
+	},
 
-monster.raceId = 674
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Beneath Razachai, Northern Zao Plantations, Brimstone Bug Cave, Chyllfroest, Krailos Spider Lair",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.health = 1300
-monster.maxHealth = 1300
-monster.race = "venom"
-monster.corpse = 11571
-monster.speed = 120
-monster.manaCost = 0
+	says = { "Chrrr!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", count = 200 },
+		{ "small emerald", chance = 2.702, count = 4 },
+		{ 3049, chance = 0.892 }, -- stealth ring
+		{ "platinum amulet", chance = 0.11 },
+		{ "magic sulphur", chance = 1.639 },
+		{ "strong health potion", chance = 9.003 },
+		{ "strong mana potion", chance = 9.025 },
+		{ "poisonous slime", chance = 50 },
+		{ "lump of earth", chance = 20 },
+		{ "sulphurous stone", chance = 14.97 },
+		{ "brimstone fangs", chance = 5.71 },
+		{ "brimstone shell", chance = 10 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -10, energy = -10, earth = 100, fire = -10, ["life drain"] = 100, ice = -10, holy = -10, death = 100 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 213 }, over_time = { condition = "poison", total = 400, every = 4 } },
+		{ slows = { by = 0.6, lasts = 10 }, chance = 20, range = 7, effect = "death area", missile = "death" },
+		{ element = "earth", damage = { 140, 310 }, chance = 5, radius = 6, effect = "small plants" },
+		{ element = "mana drain", damage = { 130, 200 }, chance = 10, length = 6, spread = 3, effect = "poison hit" },
+		{ "brimstone bug wave", damage = { 80, 120 }, chance = 15 },
+	},
 
-monster.light = {
-	level = 2,
-	color = 66,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Chrrr!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 200 },
-	{ name = "small emerald", chance = 2702, maxCount = 4 },
-	{ id = 3049, chance = 892 }, -- stealth ring
-	{ name = "platinum amulet", chance = 110 },
-	{ name = "magic sulphur", chance = 1639 },
-	{ name = "strong health potion", chance = 9003 },
-	{ name = "strong mana potion", chance = 9025 },
-	{ name = "poisonous slime", chance = 50000 },
-	{ name = "lump of earth", chance = 20000 },
-	{ name = "sulphurous stone", chance = 14970 },
-	{ name = "brimstone fangs", chance = 5710 },
-	{ name = "brimstone shell", chance = 10000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -213, condition = { type = CONDITION_POISON, totalDamage = 400, interval = 4000 } },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, range = 7, shootEffect = CONST_ANI_DEATH, effect = CONST_ME_MORTAREA, target = false, duration = 10000 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_EARTHDAMAGE, minDamage = -140, maxDamage = -310, radius = 6, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -130, maxDamage = -200, length = 6, spread = 3, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "brimstone bug wave", interval = 2000, chance = 15, minDamage = -80, maxDamage = -120, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 38,
-	mitigation = 1.18,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 25, mitigation = 1.18,
+})

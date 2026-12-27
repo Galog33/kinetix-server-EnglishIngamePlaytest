@@ -1,114 +1,31 @@
-local mType = Game.createMonsterType("Abyssal Calamary")
-local monster = {}
+monster("Abyssal Calamary", {
+	health = 300, experience = 200, speed = 140,
+	outfit = { look = 451 },
+	corpse = 13853,
+	illusionable = true, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "an abyssal calamary"
-monster.experience = 200
-monster.outfit = {
-	lookType = 451,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1105, class = "aquatic", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Seacrest Grounds.",
+	},
 
-monster.raceId = 1105
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Seacrest Grounds.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 89,
+	avoids = { "energy" },
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 13853
-monster.speed = 140
-monster.manaCost = 0
+	loot = {
+		{ 3581, chance = 9.68 }, -- shrimp
+		{ 3578, chance = 10.77 }, -- fish
+		{ "black pearl", chance = 1.5 },
+		{ "white pearl", chance = 0.83 },
+		{ "small sapphire", chance = 0.25, count = 3 },
+		{ "small ruby", chance = 0.5, count = 3 },
+		{ "small amethyst", chance = 0.75, count = 3 },
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 0,
-}
+	resists = { physical = -5, energy = -5, earth = 100, fire = 100, drown = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 89,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3581, chance = 9680 }, -- shrimp
-	{ id = 3578, chance = 10770 }, -- fish
-	{ name = "black pearl", chance = 1500, maxCount = 1 },
-	{ name = "white pearl", chance = 830, maxCount = 1 },
-	{ name = "small sapphire", chance = 250, maxCount = 3 },
-	{ name = "small ruby", chance = 500, maxCount = 3 },
-	{ name = "small amethyst", chance = 750, maxCount = 3 },
-}
-
-monster.attacks = {}
-
-monster.defenses = {
-	defense = 13,
-	armor = 12,
-	mitigation = 0.36,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 12, defense = 13, mitigation = 0.36,
+})

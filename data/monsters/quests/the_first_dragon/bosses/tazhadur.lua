@@ -1,119 +1,41 @@
-local mType = Game.createMonsterType("Tazhadur")
-local monster = {}
+monster("Tazhadur", {
+	description = "Tazhadur",
+	health = 10000, experience = 9000, speed = 175,
+	outfit = { look = 947, head = 24, body = 119, legs = 19, feet = 95, addons = 3 },
+	corpse = 25065,
+	reward_boss = true,
 
-monster.description = "Tazhadur"
-monster.experience = 9000
-monster.outfit = {
-	lookType = 947,
-	lookHead = 24,
-	lookBody = 119,
-	lookLegs = 19,
-	lookFeet = 95,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	boss = { number = 1390, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1390,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = false,
 
-monster.health = 10000
-monster.maxHealth = 10000
-monster.race = "blood"
-monster.corpse = 25065
-monster.speed = 175
-monster.manaCost = 0
+	loot = {
+		{ 3031, chance = 97, count = 51 }, -- gold coin
+		{ 5920, chance = 50 }, -- green dragon scale
+		{ 24938 }, -- dragon tongue
+		{ 3386, chance = 25 }, -- dragon scale mail
+		{ 3322, chance = 25 }, -- dragon hammer
+		{ 3416, chance = 25 }, -- dragon shield
+		{ 3085, chance = 25 }, -- dragon necklace
+		{ 3583, chance = 25 }, -- dragon ham
+		{ 5877, chance = 25 }, -- green dragon leather
+		{ 24937, chance = 80, count = 2 }, -- dragon blood
+		{ 3275, chance = 25 }, -- double axe
+		{ 24940 }, -- tooth of tazhadur
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	resists = { energy = 20, earth = 50, fire = 100, ice = -10, holy = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 112, attack = 85 },
+		{ element = "fire", damage = { 110, 495 }, chance = 20, range = 7, radius = 5, effect = "fire area", missile = "fire", aim = "target" },
+		{ element = "fire", damage = { 310, 495 }, chance = 15, length = 9, spread = 4, effect = "fire area" },
+		{ element = "fire", damage = { 710, 895 }, chance = 15, length = 9, spread = 3, effect = "fire area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 97000, maxCount = 51 }, -- gold coin
-	{ id = 5920, chance = 50000 }, -- green dragon scale
-	{ id = 24938, chance = 100000 }, -- dragon tongue
-	{ id = 3386, chance = 25000 }, -- dragon scale mail
-	{ id = 3322, chance = 25000 }, -- dragon hammer
-	{ id = 3416, chance = 25000 }, -- dragon shield
-	{ id = 3085, chance = 25000 }, -- dragon necklace
-	{ id = 3583, chance = 25000 }, -- dragon ham
-	{ id = 5877, chance = 25000 }, -- green dragon leather
-	{ id = 24937, chance = 80000, maxCount = 2 }, -- dragon blood
-	{ id = 3275, chance = 25000 }, -- double axe
-	{ id = 24940, chance = 100000 }, -- tooth of tazhadur
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 112, attack = 85 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -110, maxDamage = -495, range = 7, radius = 5, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -310, maxDamage = -495, length = 9, spread = 4, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -710, maxDamage = -895, length = 9, spread = 3, effect = CONST_ME_FIREAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 64,
-	armor = 52,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 150, maxDamage = 450, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 52, defense = 64,
+	defenses = {
+		{ heals = { 150, 450 }, chance = 15, effect = "blue magic" },
+	},
+})

@@ -104,6 +104,7 @@ impl Creature {
         creature.outfit = kind.outfit;
         creature.speed = kind.speed;
         creature.heeds = kind.heeds;
+        creature.health = kind.max_health.saturating_sub(kind.missing).max(1);
         creature.kind = CreatureKind::Monster(Box::new(Monster::new(kind, position)));
         creature
     }

@@ -1,31 +1,7 @@
-local internalNpcName = "Doctor Gnomedix"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 85,
-	lookBody = 85,
-	lookLegs = 85,
-	lookFeet = 85,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler, _, npcType = npc("Doctor Gnomedix", {
+	outfit = { look = 493, head = 85, body = 85, legs = 85, feet = 85 },
+	still = true,
+})
 
 npcType.onSay = function(npc, creature, type, message)
 	local player = Player(creature)
@@ -37,19 +13,3 @@ npcType.onSay = function(npc, creature, type, message)
 	end
 	npcHandler:onSay(npc, creature, type, message)
 end
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

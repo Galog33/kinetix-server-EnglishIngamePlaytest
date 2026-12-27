@@ -1,35 +1,3 @@
-local internalNpcName = "Melfar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 69,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-npcConfig.shop = {
-	{ itemName = "broken crossbow", clientId = 11451, sell = 30 },
-	{ itemName = "flask with beaver bait", clientId = 9843, sell = 100 },
-	{ itemName = "minotaur horn", clientId = 11472, sell = 75 },
-	{ itemName = "piece of archer armor", clientId = 11483, sell = 20 },
-	{ itemName = "piece of warrior armor", clientId = 11482, sell = 50 },
-	{ itemName = "purple robe", clientId = 11473, sell = 110 },
-}
-
-local npcHandler = npcType:converse()
-
 local config = {
 	{ position = Position(32474, 31947, 7), type = 2, description = "Tree 1" },
 	{ position = Position(32515, 31927, 7), type = 2, description = "Tree 2" },
@@ -37,6 +5,23 @@ local config = {
 }
 
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+
+local npcHandler = npc("Melfar", {
+	job = "banker",
+	outfit = { look = 69 },
+	shop = {
+		{ "broken crossbow", sell = 30 },
+		{ "flask with beaver bait", sell = 100 },
+		{ "minotaur horn", sell = 75 },
+		{ "piece of archer armor", sell = 20 },
+		{ "piece of warrior armor", sell = 50 },
+		{ "purple robe", sell = 110 },
+	},
+	messages = {
+		greet = "Just great, another disturbance. Just what I need.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -98,9 +83,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Just great, another disturbance. Just what I need.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

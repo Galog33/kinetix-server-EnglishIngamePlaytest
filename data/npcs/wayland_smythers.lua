@@ -2,38 +2,6 @@
 -- which this map does not have, so he stands in the Thais temple. For one Stellar weapon he takes one Auric Moon Sigil and three
 -- weapons of the same type, one of the Soul set, one of the Sanguine set and one of the Moonsilver set (the game asks for items
 -- without tier; here the tier is not checked).
-local internalNpcName = "Wayland Smythers"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 78,
-	lookBody = 39,
-	lookLegs = 95,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-}
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Moonsilver needs a steady hand and a hot forge. Ask me to {craft} a Stellar weapon." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
 
 local AURIC_MOON_SIGIL = 54480
 
@@ -52,53 +20,51 @@ local recipes = {
 	{ key = "crossbow", name = "crossbow", moonsilver = 53227, stellar = 53228, soul = 34089, sanguine = 43879, soulName = "soulpiercer", sanguineName = "sanguine crossbow" },
 }
 
-local function hasIngredients(player, recipe)
+local function has_ingredients(player, recipe)
 	return player:getItemCount(AURIC_MOON_SIGIL) >= 1 and player:getItemCount(recipe.soul) >= 1 and player:getItemCount(recipe.sanguine) >= 1 and player:getItemCount(recipe.moonsilver) >= 1
 end
 
-local weaponList = {}
-for _, recipe in ipairs(recipes) do
-	weaponList[#weaponList + 1] = "{" .. recipe.key .. "}"
+-- What Wayland answers to the name of each weapon.
+local weapons, names = {}, {}
+for index, recipe in ipairs(recipes) do
+	names[index] = "{" .. recipe.key .. "}"
+	weapons[index] = {
+		recipe.key,
+		text = ("For a Stellar Moonsilver %s I need one auric moon sigil, one %s, one %s and one moonsilver %s. Shall I craft it?"):format(recipe.name, recipe.soulName, recipe.sanguineName, recipe.name),
+		answers = {
+			{
+				"yes",
+				text = ("There it is, a Stellar Moonsilver %s. Wield it well!"):format(recipe.name),
+				reset = true,
+				when = function(player)
+					return has_ingredients(player, recipe) and player:getFreeCapacity() >= ItemType(recipe.stellar):getWeight()
+				end,
+				action = function(player)
+					player:removeItem(AURIC_MOON_SIGIL, 1)
+					player:removeItem(recipe.soul, 1)
+					player:removeItem(recipe.sanguine, 1)
+					player:removeItem(recipe.moonsilver, 1)
+					player:addItem(recipe.stellar, 1)
+				end,
+			},
+			{ "yes", text = "You do not have everything with you, or you cannot carry the result. Bring the sigil and the three weapons, and make room.", reset = true },
+		},
+		otherwise = "Then come back when you are ready.",
+	}
 end
 
-local craftKeyword = keywordHandler:addKeyword({ "craft" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I can craft a Stellar Moonsilver weapon for you. Tell me which one: " .. table.concat(weaponList, ", ") .. ".",
+npc("Wayland Smythers", {
+	outfit = { look = 133, head = 78, body = 39, legs = 95, feet = 114 },
+	says = { "Moonsilver needs a steady hand and a hot forge. Ask me to {craft} a Stellar weapon." },
+	messages = {
+		greet = "Greetings, |PLAYERNAME|. Looking for a Stellar Moonsilver weapon? I can {craft} one for you.",
+		farewell = "Farewell, |PLAYERNAME|.",
+		walkaway = "Farewell.",
+	},
+	answers = {
+		{ "craft", text = "I can craft a Stellar Moonsilver weapon for you. Tell me which one: " .. table.concat(names, ", ") .. ".", answers = weapons },
+		{ "sigil", text = "The auric moon sigil is needed for every Stellar weapon. They say it only falls from the last form of Phosphorus." },
+		{ "job", text = "I am a smith of moonsilver. I can {craft} Stellar weapons." },
+		{ "name", text = "I am Wayland Smythers." },
+	},
 })
-
-for _, recipe in ipairs(recipes) do
-	local node = craftKeyword:addChildKeyword({ recipe.key }, StdModule.say, {
-		npcHandler = npcHandler,
-		text = string.format("For a Stellar Moonsilver %s I need one auric moon sigil, one %s, one %s and one moonsilver %s. Shall I craft it?", recipe.name, recipe.soulName, recipe.sanguineName, recipe.name),
-	})
-	node:addChildKeyword({ "yes" }, StdModule.say, {
-		npcHandler = npcHandler,
-		text = string.format("There it is, a Stellar Moonsilver %s. Wield it well!", recipe.name),
-		reset = true,
-	}, function(player)
-		local stellarWeight = ItemType(recipe.stellar):getWeight()
-		return hasIngredients(player, recipe) and player:getFreeCapacity() >= stellarWeight
-	end, function(player)
-		player:removeItem(AURIC_MOON_SIGIL, 1)
-		player:removeItem(recipe.soul, 1)
-		player:removeItem(recipe.sanguine, 1)
-		player:removeItem(recipe.moonsilver, 1)
-		player:addItem(recipe.stellar, 1)
-	end)
-	node:addChildKeyword({ "yes" }, StdModule.say, {
-		npcHandler = npcHandler,
-		text = "You do not have everything with you, or you cannot carry the result. Bring the sigil and the three weapons, and make room.",
-		reset = true,
-	})
-	node:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Then come back when you are ready.", reset = true })
-end
-
-keywordHandler:addKeyword({ "sigil" }, StdModule.say, { npcHandler = npcHandler, text = "The auric moon sigil is needed for every Stellar weapon. They say it only falls from the last form of Phosphorus." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a smith of moonsilver. I can {craft} Stellar weapons." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Wayland Smythers." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. Looking for a Stellar Moonsilver weapon? I can {craft} one for you.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
-
-npcType:register(npcConfig)

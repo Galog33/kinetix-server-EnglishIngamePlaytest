@@ -1,31 +1,10 @@
-local internalNpcName = "Flora"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 148,
-	lookHead = 114,
-	lookBody = 81,
-	lookLegs = 20,
-	lookFeet = 3,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Flora", {
+	outfit = { look = 148, head = 114, body = 81, legs = 20, feet = 3 },
+	messages = {
+		farewell = "Come back soon.",
+		walkaway = "",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -67,10 +46,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Come back soon.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

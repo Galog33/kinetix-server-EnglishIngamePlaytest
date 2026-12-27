@@ -1,63 +1,31 @@
-local internalNpcName = "Mehkesh"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 19,
-	lookBody = 92,
-	lookLegs = 113,
-	lookFeet = 20,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Potions brewed by the leading alchemists of the land!" },
-}
-
-local npcHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_GREET, "Be mourned, |PLAYERNAME|, pilgrim in flesh. If you are looking for potions, seek no further.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May enlightenment be your path, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May enlightenment be your path, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure.")
-
-npcConfig.shop = {
-	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-	{ itemName = "great health potion", clientId = 239, buy = 225 },
-	{ itemName = "great mana potion", clientId = 238, buy = 158 },
-	{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-	{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
-	{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
-	{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-	{ itemName = "health potion", clientId = 266, buy = 50 },
-	{ itemName = "jug of embalming fluid", clientId = 8761, buy = 200 },
-	{ itemName = "mana potion", clientId = 268, buy = 56 },
-	{ itemName = "strong health potion", clientId = 236, buy = 115 },
-	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-	{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
-	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
-	{ itemName = "vial", clientId = 2874, sell = 5 },
-}
-
-npcType:register(npcConfig)
+npc("Mehkesh", {
+	outfit = { look = 130, head = 19, body = 92, legs = 113, feet = 20 },
+	says = { "Potions brewed by the leading alchemists of the land!" },
+	shop = {
+		{ "empty potion flask", sell = 5 },
+		{ "empty potion flask", id = 284, sell = 5 },
+		{ "empty potion flask", id = 285, sell = 5 },
+		{ "great health potion", buy = 225 },
+		{ "great mana potion", buy = 158 },
+		{ "superior mana potion", buy = 254 },
+		{ "distilled superior mana potion", buy = 381 },
+		{ "distilled ultimate mana potion", buy = 732 },
+		{ "great spirit potion", buy = 254 },
+		{ "health potion", buy = 50 },
+		{ "jug of embalming fluid", buy = 200 },
+		{ "mana potion", buy = 56 },
+		{ "strong health potion", buy = 115 },
+		{ "strong mana potion", buy = 108 },
+		{ "supreme health potion", buy = 650 },
+		{ "ultimate health potion", buy = 379 },
+		{ "ultimate mana potion", buy = 488 },
+		{ "ultimate spirit potion", buy = 488 },
+		{ "vial", sell = 5 },
+	},
+	messages = {
+		greet = "Be mourned, |PLAYERNAME|, pilgrim in flesh. If you are looking for potions, seek no further.",
+		farewell = "May enlightenment be your path, |PLAYERNAME|.",
+		walkaway = "May enlightenment be your path, |PLAYERNAME|.",
+		trade = "Sure.",
+	},
+})

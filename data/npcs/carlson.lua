@@ -1,58 +1,40 @@
-local internalNpcName = "Carlson"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 38,
-	lookBody = 113,
-	lookLegs = 105,
-	lookFeet = 86,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to sail " .. text, cost = cost })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("tibia", "back to Tibia?", 0, Position(32235, 31674, 7))
-addTravelKeyword("senja", "Senja for |TRAVELCOST|?", 20, Position(32128, 31664, 7))
-addTravelKeyword("folda", "Folda for |TRAVELCOST|?", 20, Position(32046, 31578, 7))
-
--- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Folda}, {Senja} or {Tibia}?" })
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "ferries" }, StdModule.say, { npcHandler = npcHandler, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
-keywordHandler:addKeyword({ "ferry" }, StdModule.say, { npcHandler = npcHandler, text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." })
-keywordHandler:addKeyword({ "ice islands" }, StdModule.say, { npcHandler = npcHandler, text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." })
-keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, text = "This island is Vega." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Carlson from the Nordic Tibia Ferries." })
-keywordHandler:addKeyword({ "anderson" }, StdModule.say, { npcHandler = npcHandler, text = "The four of us are the captains of the Nordic Tibia Ferries." })
-keywordHandler:addKeyword({ "carlson" }, StdModule.say, { npcHandler = npcHandler, text = "The four of us are the captains of the Nordic Tibia Ferries." })
-keywordHandler:addKeyword({ "nielson" }, StdModule.say, { npcHandler = npcHandler, text = "The four of us are the captains of the Nordic Tibia Ferries." })
-keywordHandler:addKeyword({ "svenson" }, StdModule.say, { npcHandler = npcHandler, text = "The four of us are the captains of the Nordic Tibia Ferries." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "We are ferrymen. We transport goods and passengers to the Ice Islands." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "We are ferrymen. We transport goods and passengers to the Ice Islands." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Carlson", {
+	job = "sailor",
+	outfit = { look = 129, head = 38, body = 113, legs = 105, feet = 86 },
+	answers = {
+		{
+			"tibia",
+			text = "Do you want to sail back to Tibia?",
+			cost = 0,
+			yes = { travel = Position(32235, 31674, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"senja",
+			text = "Do you want to sail Senja for |TRAVELCOST|?",
+			cost = 20,
+			yes = { travel = Position(32128, 31664, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"folda",
+			text = "Do you want to sail Folda for |TRAVELCOST|?",
+			cost = 20,
+			yes = { travel = Position(32046, 31578, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{ "passage", text = "Where do you want to go? To {Folda}, {Senja} or {Tibia}?" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "ferries", text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." },
+		{ "ferry", text = "Our ferries are strong enough to stand the high waves of the Nordic Ocean." },
+		{ "ice islands", text = "We serve the routes to Senja, Folda, and Vega, and back to Tibia." },
+		{ "vega", text = "This island is Vega." },
+		{ "name", text = "My name is Carlson from the Nordic Tibia Ferries." },
+		{ "anderson", text = "The four of us are the captains of the Nordic Tibia Ferries." },
+		{ "carlson", text = "The four of us are the captains of the Nordic Tibia Ferries." },
+		{ "nielson", text = "The four of us are the captains of the Nordic Tibia Ferries." },
+		{ "svenson", text = "The four of us are the captains of the Nordic Tibia Ferries." },
+		{ "captain", text = "We are ferrymen. We transport goods and passengers to the Ice Islands." },
+		{ "job", text = "We are ferrymen. We transport goods and passengers to the Ice Islands." },
+	},
+})

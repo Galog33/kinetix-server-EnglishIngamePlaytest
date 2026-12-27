@@ -1,121 +1,34 @@
-local mType = Game.createMonsterType("Clomp")
-local monster = {}
+monster("Clomp", {
+	health = 900, experience = 475, speed = 215,
+	outfit = { look = 860 },
+	corpse = 22742,
 
-monster.description = "a clomp"
-monster.experience = 475
-monster.outfit = {
-	lookType = 860,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1174, class = "mammal", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Krailos Steppe.",
+	},
 
-monster.raceId = 1174
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Krailos Steppe.",
-}
+	flees_below = 300,
 
-monster.health = 900
-monster.maxHealth = 900
-monster.race = "blood"
-monster.corpse = 22742
-monster.speed = 215
-monster.manaCost = 0
+	says = { "Snort!", "Grunt!", "Snarl!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 3031, chance = 92, count = 130 }, -- gold coin
+		{ 22186, chance = 2.2 }, -- raw meat
+		{ 5925, chance = 1.2, count = 2 }, -- hardened bone
+		{ 10307, chance = 0.9 }, -- thick fur
+		{ 3443, chance = 0.4 }, -- tusk shield
+		{ 7432, chance = 0.2 }, -- furry club
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 300,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 40, 289 }, over_time = { condition = "fire", total = 6, every = 9 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Snort!", yell = false },
-	{ text = "Grunt!", yell = false },
-	{ text = "Snarl!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 92000, maxCount = 130 }, -- gold coin
-	{ id = 22186, chance = 2200 }, -- raw meat
-	{ id = 5925, chance = 1200, maxCount = 2 }, -- hardened bone
-	{ id = 10307, chance = 900 }, -- thick fur
-	{ id = 3443, chance = 400 }, -- tusk shield
-	{ id = 7432, chance = 200 }, -- furry club
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 40, maxDamage = -289, condition = { type = CONDITION_FIRE, totalDamage = 6, interval = 9000 } },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 45,
-	mitigation = 1.88,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 80, maxDamage = 95, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 45, defense = 20, mitigation = 1.88,
+	defenses = {
+		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
+	},
+})

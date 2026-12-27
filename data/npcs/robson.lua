@@ -1,33 +1,25 @@
-local internalNpcName = "Robson"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 66,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "<mumbles>" },
-	{ text = "Just great. Getting stranded on a remote underground isle was not that bad but now I'm becoming a tourist attraction!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Robson", {
+	job = "banker",
+	outfit = { look = 66 },
+	says = {
+		"<mumbles>",
+		"Just great. Getting stranded on a remote underground isle was not that bad but now I'm becoming a tourist attraction!",
+	},
+	messages = {
+		greet = "Hrmpf, I'd say welcome if I felt like lying.",
+		farewell = "See you next time!",
+		walkaway = "No patience at all!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "steamboat", text = "What an irony. I was stranded here for years and now my isle becomes part of an regular shipping route. But so I have the best of both worlds. My solitude and provisions. That's enough for me." },
+		{ "goblin", text = "You mean the little guy over there? I call him Lunch. He is my ... uhm friend ... I guess." },
+		{ "lunch", text = "You won't believe it, but I found him in a giant fish that I captured. When I cut the beast in pieces, I saw a little goblin cowering inside. ... He did not seem to be a threat and I kind of adopted him. Since I captured the fish for lunch and it was lunchtime I named him Lunch. ... He learnt our language quite fast. Well at least the basics. He never bothered to improve his grammar but I'm no teacher anyway." },
+		{ "name", text = "I'm Robson Stonespitter, Son of Earth of the Dragoneater fellowship." },
+		{ "isle", text = "It seems there was once a building in the centre of the isle. The ruins are still there. Some of the pillars outside remind me of what I've seen in a bonelord hideout that we've raided when I was younger. ... The rest of the ruins here, though, does not fit into that. Either the isle has been populated by different inhabitants, or by some race that I don't know at all. ... Be it as it may, there has to be something about this isle that attracted inhabitants before me and I wonder what that might be. ... I could not figure it out in all those years though. So I doubt anyone can do that during my lifetime." },
+		{ "job", text = "I was once a trader but after some years stranded on this remote isle, I felt that I liked that kind of life better and just stayed here even after steamships found that isle." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -75,24 +67,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hrmpf, I'd say welcome if I felt like lying.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you next time!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "No patience at all!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "steamboat" }, StdModule.say, { npcHandler = npcHandler, text = "What an irony. I was stranded here for years and now my isle becomes part of an regular shipping route. But so I have the best of both worlds. My solitude and provisions. That's enough for me." })
-keywordHandler:addKeyword({ "goblin" }, StdModule.say, { npcHandler = npcHandler, text = "You mean the little guy over there? I call him Lunch. He is my ... uhm friend ... I guess." })
-keywordHandler:addKeyword({ "lunch" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "You won't believe it, but I found him in a giant fish that I captured. When I cut the beast in pieces, I saw a little goblin cowering inside. ... He did not seem to be a threat and I kind of adopted him. Since I captured the fish for lunch and it was lunchtime I named him Lunch. ... He learnt our language quite fast. Well at least the basics. He never bothered to improve his grammar but I'm no teacher anyway.",
-})
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Robson Stonespitter, Son of Earth of the Dragoneater fellowship." })
-keywordHandler:addKeyword({ "isle" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "It seems there was once a building in the centre of the isle. The ruins are still there. Some of the pillars outside remind me of what I've seen in a bonelord hideout that we've raided when I was younger. ... The rest of the ruins here, though, does not fit into that. Either the isle has been populated by different inhabitants, or by some race that I don't know at all. ... Be it as it may, there has to be something about this isle that attracted inhabitants before me and I wonder what that might be. ... I could not figure it out in all those years though. So I doubt anyone can do that during my lifetime.",
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I was once a trader but after some years stranded on this remote isle, I felt that I liked that kind of life better and just stayed here even after steamships found that isle." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

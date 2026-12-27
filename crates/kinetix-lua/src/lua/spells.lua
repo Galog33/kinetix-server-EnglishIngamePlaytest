@@ -27,9 +27,14 @@ local effects = {
 	["red sound"] = 20, ["poison area"] = 21, ["yellow sound"] = 22, ["purple sound"] = 23, ["white sound"] = 25, bubbles = 26,
 	stun = 32, sleep = 33, ["water creature"] = 34, ["purple energy"] = 48, ["yellow energy"] = 49, ["giant ice"] = 53,
 	["water splash"] = 54, ["plant attack"] = 55, bats = 67, smoke = 68, ["black smoke"] = 158, ["ghost smoke"] = 206, ["orange teleport"] = 224, agony = 249, ["critical hit"] = 173,
-	["white spark"] = 180, storm = 188, ["red smoke"] = 167,
-	["yellow smoke"] = 168, ["purple smoke"] = 170, ["blue spark"] = 176, ["orange spark"] = 177, ["green spark"] = 178,
+	storm = 188, ["red smoke"] = 167,
+	["yellow smoke"] = 168, ["green smoke"] = 169, ["purple smoke"] = 170, ["blue spark"] = 176, ["orange spark"] = 177, ["green spark"] = 178,
 	["pink spark"] = 179, ["stone storm"] = 189, ["blue ghost"] = 191, roots = 210,
+	["blue sound"] = 24, dung = 27, gift = 28, ["yellow fireworks"] = 29, ["red fireworks"] = 30, ["blue fireworks"] = 31,
+	hearts = 36, ["big plants"] = 51, cake = 52, ["yalahari ghost"] = 66, insects = 69, thunder = 73, ["yellow spark"] = 181,
+	["pixie explosion"] = 184, ["pink vortex"] = 193, ["pink beam"] = 195, ["black blood"] = 202, ["ghostly bite"] = 214,
+	["big scratch"] = 215, slash = 216, bite = 217, ["electric spark"] = 221, ["grey teleport"] = 225, ["white smoke"] = 241,
+	["water drop"] = 243, reaper = 264, ["powerful hearts"] = 265, cream = 266, starburst = 268, syrup = 269, cacao = 270,
 	["divine barrage"] = 319, ["ethereal barrage"] = 320, ["death echo"] = 321, ["forked glacier"] = 324,
 	["forked thorns"] = 325, ["thousand fists"] = 326,
 }
@@ -37,6 +42,11 @@ local missiles = {
 	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,
 	["sudden death"] = 32, ["energy ball"] = 36, ["small ice"] = 37, ["small holy"] = 38, ["small earth"] = 39,
 	explosion = 41, ["burst arrow"] = 7, ["large rock"] = 12, snowball = 13, ["flash arrow"] = 33, leafstar = 56,
+	spear = 1, bolt = 2, arrow = 3, ["poison arrow"] = 6, ["throwing star"] = 8, ["throwing knife"] = 9, ["small stone"] = 10,
+	["power bolt"] = 14, ["infernal bolt"] = 16, ["hunting spear"] = 17, ["enchanted spear"] = 18, ["green star"] = 20,
+	["royal spear"] = 21, ["sniper arrow"] = 22, ["onyx arrow"] = 23, ["piercing bolt"] = 24, ["whirling sword"] = 25,
+	["whirling axe"] = 26, ["whirling club"] = 27, ["flaming arrow"] = 34, ["shiver arrow"] = 35, ["earth arrow"] = 40, cake = 42,
+	["envenomed arrow"] = 51, ["glooth spear"] = 53, ["spectral bolt"] = 58, ["cherry bomb"] = 62,
 	weapon = 254, -- what the weapon in hand looks like
 }
 local fields = {

@@ -1,131 +1,50 @@
-local mType = Game.createMonsterType("Souleater")
-local monster = {}
+monster("Souleater", {
+	health = 1100, experience = 1300, speed = 105,
+	outfit = { look = 355 },
+	race = "undead",
+	corpse = 11675,
+	light = { level = 3, color = 137 },
 
-monster.description = "a souleater"
-monster.experience = 1300
-monster.outfit = {
-	lookType = 355,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 675, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Razzachai, Northern Zao Plantations, Souleater Mountains, Deeper Banuta.",
+	},
 
-monster.raceId = 675
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Razzachai, Northern Zao Plantations, Souleater Mountains, Deeper Banuta.",
-}
+	prefers = { nearest = 100 },
+	steady = 80,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 1100
-monster.maxHealth = 1100
-monster.race = "undead"
-monster.corpse = 11675
-monster.speed = 105
-monster.manaCost = 0
+	says = { "Life is such a fickle thing!", "I will devour your soul.", "Souuuls!", "I will feed on you.", "Aaaahh" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 33.4, count = 100 },
+		{ "gold coin", chance = 33.4, count = 100 },
+		{ "platinum coin", chance = 49.61, count = 6 },
+		{ "necrotic rod", chance = 0.98 },
+		{ "wand of cosmic energy", chance = 0.91 },
+		{ 5884, chance = 0.14 }, -- spirit container
+		{ 6299, chance = 0.3 }, -- death ring
+		{ "great mana potion", chance = 8 },
+		{ "ultimate health potion", chance = 9.4 },
+		{ "souleater trophy", chance = 0.02 },
+		{ "lizard essence", chance = 15.25 },
+		{ "ectoplasmic sushi", chance = 2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 60, energy = -10, fire = -10, ice = 50, holy = -10, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 210 } },
+		{ element = "ice", damage = { 50, 100 }, range = 7, missile = "small ice" },
+		{ "souleater drown", chance = 10 },
+		{ "souleater wave", damage = { 100, 200 }, chance = 10 },
+		{ element = "life drain", damage = { 30, 60 }, chance = 25, radius = 4, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 3,
-	color = 137,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Life is such a fickle thing!", yell = false },
-	{ text = "I will devour your soul.", yell = false },
-	{ text = "Souuuls!", yell = false },
-	{ text = "I will feed on you.", yell = false },
-	{ text = "Aaaahh", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 33400, maxCount = 100 },
-	{ name = "gold coin", chance = 33400, maxCount = 100 },
-	{ name = "platinum coin", chance = 49610, maxCount = 6 },
-	{ name = "necrotic rod", chance = 980 },
-	{ name = "wand of cosmic energy", chance = 910 },
-	{ id = 5884, chance = 140 }, -- spirit container
-	{ id = 6299, chance = 300 }, -- death ring
-	{ name = "great mana potion", chance = 8000 },
-	{ name = "ultimate health potion", chance = 9400 },
-	{ name = "souleater trophy", chance = 20 },
-	{ name = "lizard essence", chance = 15250 },
-	{ name = "ectoplasmic sushi", chance = 2000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -210 },
-	{ name = "combat", interval = 2000, chance = 100, type = COMBAT_ICEDAMAGE, minDamage = -50, maxDamage = -100, range = 7, shootEffect = CONST_ANI_SMALLICE, target = true },
-	{ name = "souleater drown", interval = 2000, chance = 10, target = false },
-	{ name = "souleater wave", interval = 2000, chance = 10, minDamage = -100, maxDamage = -200, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -30, maxDamage = -60, radius = 4, effect = CONST_ME_MAGIC_RED, target = false },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 0.51,
-	{ name = "invisible", interval = 2000, chance = 5, effect = CONST_ME_MAGIC_BLUE },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 120, maxDamage = 125, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 60 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 0.51,
+	defenses = {
+		{ invisible = 10, chance = 5, effect = "blue magic" },
+		{ heals = { 120, 125 }, chance = 15, effect = "blue magic" },
+	},
+})

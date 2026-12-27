@@ -1,124 +1,40 @@
-local mType = Game.createMonsterType("Orc Warrior")
-local monster = {}
+monster("Orc Warrior", {
+	health = 125, experience = 50, speed = 95,
+	outfit = { look = 7 },
+	corpse = 5979,
+	mana = 360, summonable = true, convinceable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "an orc warrior"
-monster.experience = 50
-monster.outfit = {
-	lookType = 7,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 7, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Ancient Temple in Thais, Orc Fort, below Point of No Return in Outlaw Camp and inside a mountain north of it, Orc Peninsula, Folda, Edron Orc cave, Maze of Lost Souls, Elvenbane Castle, Foreigner Quarter, Zao Orc Land.",
+	},
 
-monster.raceId = 7
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Ancient Temple in Thais, Orc Fort, below Point of No Return in Outlaw Camp and inside a \z
-		mountain north of it, Orc Peninsula, Folda, Edron Orc cave, Maze of Lost Souls, Elvenbane Castle, \z
-		Foreigner Quarter, Zao Orc Land.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 11,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 125
-monster.maxHealth = 125
-monster.race = "blood"
-monster.corpse = 5979
-monster.speed = 95
-monster.manaCost = 360
+	says = { "Alk!", "Trak grrrr brik.", "Grow truk grrrr." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 65, count = 15 },
+		{ "poison dagger", chance = 0.12 },
+		{ "chain armor", chance = 7.36 },
+		{ "copper shield", chance = 0.56 },
+		{ "meat", chance = 15 },
+		{ "orc tooth", chance = 0.7 },
+		{ "broken helmet", chance = 10.8 },
+		{ "orc leather", chance = 4 },
+		{ "light bandana", chance = 0.95 },
+		{ "skull belt", chance = 0.98 },
+		{ 23986, chance = 1 }, -- heavy old tome
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 30, earth = -10, holy = 10, death = -10 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 11,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 60 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Alk!", yell = false },
-	{ text = "Trak grrrr brik.", yell = false },
-	{ text = "Grow truk grrrr.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 65000, maxCount = 15 },
-	{ name = "poison dagger", chance = 120 },
-	{ name = "chain armor", chance = 7360 },
-	{ name = "copper shield", chance = 560 },
-	{ name = "meat", chance = 15000 },
-	{ name = "orc tooth", chance = 700 },
-	{ name = "broken helmet", chance = 10800 },
-	{ name = "orc leather", chance = 4000 },
-	{ name = "light bandana", chance = 950 },
-	{ name = "skull belt", chance = 980 },
-	{ id = 23986, chance = 1000 }, -- heavy old tome
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -60 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 8,
-	mitigation = 0.36,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 15, mitigation = 0.36,
+})

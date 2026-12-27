@@ -1,31 +1,13 @@
-local internalNpcName = "Lurik"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 38,
-	lookBody = 94,
-	lookLegs = 96,
-	lookFeet = 116,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Lurik", {
+	job = "sailor",
+	outfit = { look = 133, head = 38, body = 94, legs = 96, feet = 116, addons = 3 },
+	shop = {
+		{ "orichalcum pearl", buy = 80 },
+	},
+	messages = {
+		greet = "Welcome to the {explorer society} headquarter of Svargrond, |PLAYERNAME|!",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -127,11 +109,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the {explorer society} headquarter of Svargrond, |PLAYERNAME|!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "orichalcum pearl", clientId = 5021, buy = 80 },
-}
-
-npcType:register(npcConfig)

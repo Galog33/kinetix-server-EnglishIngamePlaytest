@@ -1,37 +1,71 @@
-local internalNpcName = "Gregor"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 38,
-	lookBody = 38,
-	lookLegs = 38,
-	lookFeet = 38,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Gather around me, young knights! I'm going to teach you some spells!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Gregor", {
+	job = "trader",
+	outfit = { look = 131, head = 38, body = 38, legs = 38, feet = 38, addons = 3 },
+	says = { "Gather around me, young knights! I'm going to teach you some spells!" },
+	messages = {
+		greet = "Greetings, |PLAYERNAME|. What do you want?",
+		farewell = "Be careful on your journeys.",
+		walkaway = "Be careful on your journeys.",
+	},
+	answers = {
+		{ teaches = "lesser front sweep", cost = 0 },
+		{ teaches = "great light", cost = 500 },
+		{ teaches = "bruise bane", cost = 0 },
+		{ teaches = "wound cleansing", cost = 0 },
+		{ teaches = "cure poison", cost = 150 },
+		{ teaches = "find fiend", cost = 1000 },
+		{ teaches = "find person", cost = 80 },
+		{ teaches = "light", cost = 0 },
+		{ "spells", text = "I can teach you {healing} spells and {support} spells. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}." },
+		{ "healing", text = "My healing spells are: {Bruise Bane}, {Cure Poison} and {Wound Cleansing}." },
+		{ "support", text = "My support spells are: {Find Fiend}, {Find Person}, {Great Light}, {Lesser Front Sweep} and {Light}." },
+		{
+			"level",
+			text = "I have spells for level {1}, {8}, {10}, {13} and {25}.",
+			answers = {
+				{ "25", text = "For level 25 I have {Find Fiend} for 1000 gold." },
+				{ "13", text = "For level 13 I have {Great Light} for 500 gold." },
+				{ "10", text = "For level 10 I have {Cure Poison} for 150 gold." },
+				{ "8", text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Wound Cleansing} for free." },
+				{ "1", text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." },
+			},
+		},
+		{ "job", text = "I am the first knight. I trained some of the greatest heroes of Tibia." },
+		{ "heroes", text = "Of course, you heard of them. Knights are the best fighters in Tibia." },
+		{ "king", text = "Hail to our King!" },
+		{ "name", text = "You are joking, eh? Of course, you know me. I am Gregor, the first knight." },
+		{ "gregor", text = "A great name, isn't it?" },
+		{ "tibia", text = "Beautiful Tibia. And with our help everyone is save." },
+		{ "time", text = "It is time to join the Knights!" },
+		{ "knights", text = "Knights are the warriors of Tibia. Without us, no one would be safe. Every brave and strong man or woman can join us." },
+		{ "bozo", text = "Some day someone will make something happen to him..." },
+		{ "elane", text = "A bow might be a fine weapon for someone not strong enough to wield a REAL weapon." },
+		{ "frodo", text = "I and my students often share a cask of beer or wine at Frodo's hut." },
+		{ "gorn", text = "Always concerned with his profit. What a loss! He was adventuring with baxter in the old days." },
+		{ "baxter", text = "He was an adventurer once." },
+		{ "lynda", text = "Before she became a priest she won the Miss Tibia contest three times in a row." },
+		{ "mcronald", text = "Peaceful farmers." },
+		{ "ferumbras", text = "A fine game to hunt. But be careful, he cheats!" },
+		{ "muriel", text = "Bah, go away with these sorcerer tricks. Only cowards use tricks." },
+		{ "oswald", text = "What an idiot." },
+		{ "quentin", text = "I will never understand this peaceful monks and priests." },
+		{ "sam", text = "He has the muscles, but lacks the guts." },
+		{ "tibianus", text = "Hail to our King!" },
+		{ "outfit", text = "Only the bravest warriors may wear adorned helmets. They are traditionally awarded after having completed a difficult task for our guild." },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "harkath bloodblade", text = "One of Tibia's greatest warriors and strategists." },
+		{ "the first dragon", text = "I heard he moved to a dungeon." },
+		{ "spellbook", text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. If you want to buy one, visit Muriel, the sorcerer." },
+		{ "excalibug", text = "Many brave warriors died on the quest to find that fabled weapon." },
+		{ "vocation", text = "Your vocation is your profession. There are four vocations in Tibia: Knights, paladins, sorcerers, and druids." },
+		{ "eclesius", text = "Now what would I have to do with a sorcerer? I have no need to talk to sorcerers." },
+		{ "general", text = "General Harkath Bloodblade, a rolemodel." },
+		{ "marvik", text = "Old Marvik saved life and limb of many of my boys and girls." },
+		{ "lugri", text = "If he had some guts he would fight for what he's talking about." },
+		{ "news", text = "Times of war are at hand." },
+		{ "army", text = "I personally taught many of the guards." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -183,100 +217,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local node1 = keywordHandler:addKeyword({ "lesser front sweep" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {lesser front sweep} magic spell for free?" })
-node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "lesser front sweep", vocation = { 4, 8 }, price = 0, level = 1 })
-
-local node2 = keywordHandler:addKeyword({ "great light" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {great light} magic spell for 500 gold?" })
-node2:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "great light", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 500, level = 13 })
-
-local node3 = keywordHandler:addKeyword({ "bruise bane" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {bruise bane} magic spell for free?" })
-node3:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "bruise bane", vocation = { 4, 8 }, price = 0, level = 1 })
-
-local node4 = keywordHandler:addKeyword({ "wound cleansing" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {wound cleansing} magic spell for free?" })
-node4:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "wound cleansing", vocation = { 4, 8 }, price = 0, level = 8 })
-
-local node5 = keywordHandler:addKeyword({ "cure poison" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {cure poison} magic spell for 150 gold?" })
-node5:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "cure poison", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 150, level = 10 })
-
-local node6 = keywordHandler:addKeyword({ "find fiend" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {find fiend} magic spell for 1000 gold?" })
-node6:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "find fiend", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 1000, level = 25 })
-
-local node7 = keywordHandler:addKeyword({ "find person" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {find person} magic spell for 80 gold?" })
-node7:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "find person", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 80, level = 8 })
-
-local node8 = keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {light} magic spell for free?" })
-node8:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "light", vocation = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, price = 0, level = 8 })
-
-keywordHandler:addKeyword({ "spells" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I can teach you {healing} spells and {support} spells. What kind of spell do you wish to learn? I can also tell you which spells are available at your {level}.",
-})
-
-keywordHandler:addKeyword({ "healing" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "My healing spells are: {Bruise Bane}, {Cure Poison} and {Wound Cleansing}.",
-})
-
-keywordHandler:addKeyword({ "support" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "My support spells are: {Find Fiend}, {Find Person}, {Great Light}, {Lesser Front Sweep} and {Light}.",
-})
-
-local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, {
-	npcHandler = npcHandler,
-	onlyFocus = true,
-	text = "I have spells for level {1}, {8}, {10}, {13} and {25}.",
-})
-
-nodeLevels:addChildKeyword({ "25" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 25 I have {Find Fiend} for 1000 gold." })
-nodeLevels:addChildKeyword({ "13" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 13 I have {Great Light} for 500 gold." })
-nodeLevels:addChildKeyword({ "10" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 10 I have {Cure Poison} for 150 gold." })
-nodeLevels:addChildKeyword({ "8" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 8 I have {Find Person} for 80 gold, {Light} for free and {Wound Cleansing} for free." })
-nodeLevels:addChildKeyword({ "1" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 1 I have {Bruise Bane} for free and {Lesser Front Sweep} for free." })
-
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the first knight. I trained some of the greatest heroes of Tibia." })
-keywordHandler:addKeyword({ "heroes" }, StdModule.say, { npcHandler = npcHandler, text = "Of course, you heard of them. Knights are the best fighters in Tibia." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Hail to our King!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "You are joking, eh? Of course, you know me. I am Gregor, the first knight." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "A great name, isn't it?" })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Beautiful Tibia. And with our help everyone is save." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It is time to join the Knights!" })
-keywordHandler:addKeyword({ "knights" }, StdModule.say, { npcHandler = npcHandler, text = "Knights are the warriors of Tibia. Without us, no one would be safe. Every brave and strong man or woman can join us." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "Some day someone will make something happen to him..." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "A bow might be a fine weapon for someone not strong enough to wield a REAL weapon." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "I and my students often share a cask of beer or wine at Frodo's hut." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "Always concerned with his profit. What a loss! He was adventuring with baxter in the old days." })
-keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, text = "He was an adventurer once." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Before she became a priest she won the Miss Tibia contest three times in a row." })
-keywordHandler:addKeyword({ "mcronald" }, StdModule.say, { npcHandler = npcHandler, text = "Peaceful farmers." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "A fine game to hunt. But be careful, he cheats!" })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "Bah, go away with these sorcerer tricks. Only cowards use tricks." })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "What an idiot." })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "I will never understand this peaceful monks and priests." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "He has the muscles, but lacks the guts." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Hail to our King!" })
-keywordHandler:addKeyword({ "outfit" }, StdModule.say, { npcHandler = npcHandler, text = "Only the bravest warriors may wear adorned helmets. They are traditionally awarded after having completed a difficult task for our guild." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. What do you want?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Be careful on your journeys.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Be careful on your journeys.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "harkath bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "One of Tibia's greatest warriors and strategists." })
-keywordHandler:addKeyword({ "the first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he moved to a dungeon." })
-keywordHandler:addKeyword({ "spellbook" }, StdModule.say, { npcHandler = npcHandler, text = "In a spellbook, your spells are listed. There you will find the pronunciation of each spell. If you want to buy one, visit Muriel, the sorcerer." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Many brave warriors died on the quest to find that fabled weapon." })
-keywordHandler:addKeyword({ "vocation" }, StdModule.say, { npcHandler = npcHandler, text = "Your vocation is your profession. There are four vocations in Tibia: Knights, paladins, sorcerers, and druids." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Now what would I have to do with a sorcerer? I have no need to talk to sorcerers." })
-keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "General Harkath Bloodblade, a rolemodel." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Old Marvik saved life and limb of many of my boys and girls." })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "If he had some guts he would fight for what he's talking about." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Times of war are at hand." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I personally taught many of the guards." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

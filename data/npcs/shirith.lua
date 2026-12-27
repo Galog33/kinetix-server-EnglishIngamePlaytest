@@ -1,30 +1,17 @@
-local internalNpcName = "Shirith"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 59,
-	lookBody = 39,
-	lookLegs = 58,
-	lookFeet = 76,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Shirith", {
+	job = "banker",
+	outfit = { look = 159, head = 59, body = 39, legs = 58, feet = 76 },
+	messages = {
+		greet = "Ashari |PLAYERNAME|.",
+		walkaway = "Good bye!",
+		farewell = "Good bye!",
+	},
+	answers = {
+		{ "ashari", text = "Greetings, |PLAYERNAME|.", greets = true },
+		--Farewell message
+		{ "asgha thrazi", text = "Good bye!.", parts = true },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -56,14 +43,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Good bye!." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Ashari |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

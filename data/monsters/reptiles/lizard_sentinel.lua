@@ -1,122 +1,42 @@
-local mType = Game.createMonsterType("Lizard Sentinel")
-local monster = {}
+monster("Lizard Sentinel", {
+	health = 265, experience = 110, speed = 90,
+	outfit = { look = 114 },
+	corpse = 6040,
+	mana = 560, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a lizard sentinel"
-monster.experience = 110
-monster.outfit = {
-	lookType = 114,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 114, class = "reptile", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Chor, Zzaion and Foreigner Quarter.",
+	},
 
-monster.raceId = 114
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Chor, Zzaion and Foreigner Quarter.",
-}
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 10,
+	avoids = { "fire", "energy" },
 
-monster.health = 265
-monster.maxHealth = 265
-monster.race = "blood"
-monster.corpse = 6040
-monster.speed = 90
-monster.manaCost = 560
+	says = { "Tssss!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small diamond", chance = 0.19 },
+		{ "gold coin", chance = 89, count = 80 },
+		{ "halberd", chance = 0.51 },
+		{ "spear", chance = 8.75, count = 3 },
+		{ "obsidian lance", chance = 1.12 },
+		{ "chain armor", chance = 8.56 },
+		{ "scale armor", chance = 7.73 },
+		{ "hunting spear", chance = 4.7 },
+		{ "sentinel shield", chance = 0.32 },
+		{ "lizard leather", chance = 0.99 },
+		{ "lizard scale", chance = 0.96 },
+		{ "health potion", chance = 0.59 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 10, earth = 100, fire = -10, ice = 20 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 45 } },
+		{ element = "physical", damage = { 0, 70 }, chance = 30, range = 7, missile = "spear" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Tssss!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small diamond", chance = 190 },
-	{ name = "gold coin", chance = 89000, maxCount = 80 },
-	{ name = "halberd", chance = 510 },
-	{ name = "spear", chance = 8750, maxCount = 3 },
-	{ name = "obsidian lance", chance = 1120 },
-	{ name = "chain armor", chance = 8560 },
-	{ name = "scale armor", chance = 7730 },
-	{ name = "hunting spear", chance = 4700 },
-	{ name = "sentinel shield", chance = 320 },
-	{ name = "lizard leather", chance = 990 },
-	{ name = "lizard scale", chance = 960 },
-	{ name = "health potion", chance = 590 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -45 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -70, range = 7, shootEffect = CONST_ANI_SPEAR, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 17,
-	mitigation = 0.62,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 17, defense = 15, mitigation = 0.62,
+})

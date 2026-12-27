@@ -1,141 +1,57 @@
-local mType = Game.createMonsterType("Minotaur Cult Follower")
-local monster = {}
+monster("Minotaur Cult Follower", {
+	health = 1600, experience = 950, speed = 115,
+	outfit = { look = 25 },
+	corpse = 5969,
+	pushes_creatures = false,
 
-monster.description = "a minotaur cult follower"
-monster.experience = 950
-monster.outfit = {
-	lookType = 25,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1508, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Minotaurs Cult Cave",
+	},
 
-monster.events = {
-	"MinotaurCultTaskDeath",
-}
+	retarget = false,
+	steady = 95,
+	avoids = { "fire", "energy", "poison" },
+	events = { "MinotaurCultTaskDeath" },
 
-monster.raceId = 1508
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Minotaurs Cult Cave",
-}
+	says = { "We will rule!" },
 
-monster.health = 1600
-monster.maxHealth = 1600
-monster.race = "blood"
-monster.corpse = 5969
-monster.speed = 115
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 150 },
+		{ "cowbell", chance = 22.48 },
+		{ "cultish robe", chance = 14.72 },
+		{ "plate shield", chance = 20.02 },
+		{ "great health potion", chance = 11.84 },
+		{ "small ruby", chance = 3.69, count = 2 },
+		{ "small topaz", chance = 3.17, count = 2 },
+		{ "yellow gem", chance = 0.28 },
+		{ "platinum coin", chance = 65.25, count = 3 },
+		{ "plate shield", chance = 20.71 },
+		{ "small emerald", chance = 3.41, count = 2 },
+		{ "small amethyst", chance = 2.95, count = 2 },
+		{ "red piece of cloth", chance = 0.81 },
+		{ "ham", chance = 59.41 },
+		{ "bronze amulet", chance = 15.14 },
+		{ "mino shield", chance = 12.67 },
+		{ 3098, chance = 3.19 }, -- ring of healing
+		{ "mino lance", chance = 1.81 },
+		{ "warrior helmet", chance = 0.57 },
+		{ 3039, chance = 0.17 }, -- red gem
+		{ "meat", chance = 8.02 },
+		{ "minotaur leather", chance = 11.53 },
+		{ "minotaur horn", chance = 14.55, count = 2 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { fire = 20, ice = -10, holy = 10, death = -10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 240 } },
+		{ element = "physical", damage = { 110, 210 }, chance = 20, radius = 3, effect = "groundshaker" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "We will rule!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 150 },
-	{ name = "cowbell", chance = 22480 },
-	{ name = "cultish robe", chance = 14720 },
-	{ name = "plate shield", chance = 20020 },
-	{ name = "great health potion", chance = 11840 },
-	{ name = "small ruby", chance = 3690, maxCount = 2 },
-	{ name = "small topaz", chance = 3170, maxCount = 2 },
-	{ name = "yellow gem", chance = 280 },
-	{ name = "platinum coin", chance = 65250, maxCount = 3 },
-	{ name = "plate shield", chance = 20710 },
-	{ name = "small emerald", chance = 3410, maxCount = 2 },
-	{ name = "small amethyst", chance = 2950, maxCount = 2 },
-	{ name = "red piece of cloth", chance = 810 },
-	{ name = "ham", chance = 59410 },
-	{ name = "bronze amulet", chance = 15140 },
-	{ name = "mino shield", chance = 12670 },
-	{ id = 3098, chance = 3190 }, -- ring of healing
-	{ name = "mino lance", chance = 1810 },
-	{ name = "warrior helmet", chance = 570 },
-	{ id = 3039, chance = 170 }, -- red gem
-	{ name = "meat", chance = 8020 },
-	{ name = "minotaur leather", chance = 11530 },
-	{ name = "minotaur horn", chance = 14550, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -240 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -110, maxDamage = -210, radius = 3, effect = CONST_ME_GROUNDSHAKER, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 32,
-	mitigation = 1.24,
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_HEALING, minDamage = 100, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 32, defense = 25, mitigation = 1.24,
+	defenses = {
+		{ heals = { 100, 200 }, every = 1, chance = 20, effect = "blue magic" },
+	},
+})

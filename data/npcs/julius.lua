@@ -1,33 +1,26 @@
-local internalNpcName = "Julius"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 289,
-	lookHead = 114,
-	lookBody = 114,
-	lookLegs = 114,
-	lookFeet = 113,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
+
+local npcHandler = npc("Julius", {
+	outfit = { look = 289, head = 114, body = 114, legs = 114, feet = 113, addons = 3 },
+	shop = {
+		{ "blood preservation", sell = 320 },
+		{ "vampire teeth", sell = 275 },
+	},
+	messages = {
+		farewell = "Good bye, |PLAYERNAME|. Never trust anyone.",
+		trade = "I'll reward you for every pair of vampire teeth you bring me.",
+	},
+	answers = {
+		{ "distracted", also = { "job" }, text = "I come from a family of {vampire} hunters, but to be honest, I'm more into the theoretic part and strategic planning." },
+		{ "yalahar", text = "A better name would be Gomorrah, if you ask me." },
+		{ "name", text = "My name is Julius." },
+		{ "storkus", text = "Storkus? Oh yes, I know him. A long time ago we used to hunt together... sometimes." },
+		{ "time", text = "It's about time you showed the vampires that they should never bother the citizens again." },
+		{ "news", text = "Another vampire raid last night. But then again, that's nothing new." },
+		{ "thank", text = "Well, I should be the one to thank you I guess." },
+	},
+})
+
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 
@@ -219,24 +212,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	end
 end
---Basic
-keywordHandler:addKeyword({ "distracted" }, StdModule.say, { npcHandler = npcHandler, text = "I come from a family of {vampire} hunters, but to be honest, I'm more into the theoretic part and strategic planning." })
-keywordHandler:addAliasKeyword({ "job" })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "A better name would be Gomorrah, if you ask me." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Julius." })
-keywordHandler:addKeyword({ "storkus" }, StdModule.say, { npcHandler = npcHandler, text = "Storkus? Oh yes, I know him. A long time ago we used to hunt together... sometimes." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about time you showed the vampires that they should never bother the citizens again." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Another vampire raid last night. But then again, that's nothing new." })
-keywordHandler:addKeyword({ "thank" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I should be the one to thank you I guess." })
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. Never trust anyone.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "I'll reward you for every pair of vampire teeth you bring me.")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "blood preservation", clientId = 11449, sell = 320 },
-	{ itemName = "vampire teeth", clientId = 9685, sell = 275 },
-}
-
-npcType:register(npcConfig)

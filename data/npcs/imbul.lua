@@ -1,44 +1,21 @@
-local internalNpcName = "Imbul"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 95,
-	lookBody = 2,
-	lookLegs = 63,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to the " .. text .. " for |TRAVELCOST|?", cost = cost })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another time.", reset = true })
-end
-
-addTravelKeyword("east", "east end", 7, Position(32679, 32777, 7))
-addTravelKeyword("centre", "centre", 7, Position(32628, 32771, 7))
-
--- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the {east} end of Port Hope or to the {centre} of the town, where would you like to go?" })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Imbul", {
+	job = "sailor",
+	outfit = { look = 128, head = 95, body = 2, legs = 63, feet = 115 },
+	answers = {
+		{
+			"east",
+			text = "Do you seek a passage to the east end for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32679, 32777, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"centre",
+			text = "Do you seek a passage to the centre for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32628, 32771, 7) },
+			no = "Maybe another time.",
+		},
+		{ "passage", text = "I can bring you either to the {east} end of Port Hope or to the {centre} of the town, where would you like to go?" },
+	},
+})

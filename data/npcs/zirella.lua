@@ -1,41 +1,22 @@
-local internalNpcName = "Zirella"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 157,
-	lookHead = 57,
-	lookBody = 111,
-	lookLegs = 67,
-	lookFeet = 95,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "I wish someone could spare a minute and help me..." },
-	{ text = "This is too hard for an old woman like me." },
-	{ text = "Hello, young adventurer, you look strong enough to help me!" },
-}
-
-local npcHandler = npcType:converse()
-
 local storeTalkCid = {}
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	storeTalkCid[playerId] = nil
+end
+
+local npcHandler = npc("Zirella", {
+	outfit = { look = 157, head = 57, body = 111, legs = 67, feet = 95, addons = 2 },
+	says = {
+		"I wish someone could spare a minute and help me...",
+		"This is too hard for an old woman like me.",
+		"Hello, young adventurer, you look strong enough to help me!",
+	},
+	messages = {
+		farewell = "Good bye |PLAYERNAME|, may Uman bless you!.",
+		walkaway = "Good bye traveller, take care.",
+	},
+})
+
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -146,18 +127,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	storeTalkCid[playerId] = nil
-end
-
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye |PLAYERNAME|, may Uman bless you!.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye traveller, take care.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

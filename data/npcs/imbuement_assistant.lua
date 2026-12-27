@@ -1,86 +1,4 @@
-local internalNpcName = "Imbuement Assistant"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 141,
-	lookHead = 41,
-	lookBody = 72,
-	lookLegs = 39,
-	lookFeet = 96,
-	lookAddons = 3,
-	lookMount = 688,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hello adventurer, looking for Imbuement items? Just ask me!" },
-}
-
 local playerImbuementData = {}
-
-local npcHandler = npcType:converse()
-
-npcType.onCloseChannel = function(npc, creature)
-	npcHandler:onCloseChannel(npc, creature)
-	playerImbuementData[creature:getId()] = nil
-end
-
-function addItemsToShoppingBag(npc, player)
-	local playerId = player:getId()
-	local playerData = playerImbuementData[playerId]
-
-	if playerData then
-		local moneyRequired = playerData.moneyRequired
-		local itemList = playerData.itemList
-		if player:getMoney() + player:getBankBalance() < moneyRequired then
-			npcHandler:say("Sorry, you don't have enough money", npc, player)
-			npcHandler:setTopic(player:getId(), 0)
-			return false, "You don't have enough money."
-		end
-
-		local totalWeight = 0
-		for _, item in pairs(itemList) do
-			local itemType = ItemType(item.itemId)
-			totalWeight = totalWeight + (itemType:getWeight() * item.count)
-		end
-
-		if player:getFreeCapacity() < totalWeight then
-			return false, "You don't have enough weight."
-		end
-
-		if player:getFreeBackpackSlots() == 0 then
-			return false, "You don't have enough room."
-		end
-
-		local shoppingBag = player:addItem(2856, 1) -- present box
-		for _, item in pairs(itemList) do
-			shoppingBag:addItem(item.itemId, item.count)
-		end
-
-		player:removeMoneyBank(moneyRequired)
-
-		return true
-	end
-
-	return false
-end
-
 local imbuementPackagesData = {
 	-- Skill increase packages
 	["bash"] = {
@@ -295,6 +213,133 @@ local imbuementPackagesData = {
 	},
 }
 
+local npcHandler, _, npcType = npc("Imbuement Assistant", {
+	job = "banker",
+	outfit = { look = 141, head = 41, body = 72, legs = 39, feet = 96, addons = 3, mount = 688 },
+	says = { "Hello adventurer, looking for Imbuement items? Just ask me!" },
+	shop = {
+		{ "battle stone", buy = 290 },
+		{ "blazing bone", buy = 610 },
+		{ "bloody pincers", buy = 100 },
+		{ "brimstone fangs", buy = 380 },
+		{ "brimstone shell", buy = 210 },
+		{ "broken shamanic staff", buy = 35 },
+		{ "compass", buy = 45 },
+		{ "crawler head plating", buy = 210 },
+		{ "crystallized anger", buy = 400 },
+		{ "cultish mask", buy = 280 },
+		{ "cultish robe", buy = 150 },
+		{ "cyclops toe", buy = 55 },
+		{ "damselfly wing", buy = 20 },
+		{ "deepling warts", buy = 180 },
+		{ "demon horn", buy = 1000 },
+		{ "demonic skeletal hand", buy = 80 },
+		{ "draken sulphur", buy = 550 },
+		{ "elven hoof", buy = 115 },
+		{ "elven scouting glass", buy = 50 },
+		{ "elvish talisman", buy = 45 },
+		{ "energy vein", buy = 270 },
+		{ "fairy wings", buy = 200 },
+		{ "fiery heart", buy = 375 },
+		{ "flask of embalming fluid", buy = 30 },
+		{ "frazzle skin", buy = 400 },
+		{ "frosty heart", buy = 280 },
+		{ "gloom wolf fur", buy = 70 },
+		{ "goosebump leather", buy = 650 },
+		{ "green dragon leather", buy = 100 },
+		{ "green dragon scale", buy = 100 },
+		{ "hellspawn tail", buy = 475 },
+		{ "lion's mane", buy = 60 },
+		{ "little bowl of myrrh", buy = 500 },
+		{ "metal spike", buy = 320 },
+		{ "mooh'tah shell", buy = 110 },
+		{ "moohtant horn", buy = 140 },
+		{ "mystical hourglass", buy = 700 },
+		{ "ogre nose ring", buy = 210 },
+		{ "orc tooth", buy = 150 },
+		{ "peacock feather fan", buy = 350 },
+		{ "petrified scream", buy = 250 },
+		{ "piece of dead brain", buy = 420 },
+		{ "piece of scarab shell", buy = 45 },
+		{ "piece of swampling wood", buy = 30 },
+		{ "pile of grave earth", buy = 25 },
+		{ "poisonous slime", buy = 50 },
+		{ "polar bear paw", buy = 30 },
+		{ "protective charm", buy = 60 },
+		{ "quill", buy = 1100 },
+		{ "rope belt", buy = 66 },
+		{ "rorc feather", buy = 70 },
+		{ "sabretooth", buy = 400 },
+		{ "seacrest hair", buy = 260 },
+		{ "silencer claws", buy = 390 },
+		{ "slime heart", buy = 160 },
+		{ "snake skin", buy = 400 },
+		{ "some grimeleech wings", buy = 1200 },
+		{ "strand of medusa hair", buy = 600 },
+		{ "swamp grass", buy = 20 },
+		{ "thick fur", buy = 150 },
+		{ "vampire teeth", buy = 275 },
+		{ "vexclaw talon", buy = 1100 },
+		{ "war crystal", buy = 460 },
+		{ "warmaster's wristguards", buy = 200 },
+		{ "waspoid wing", buy = 190 },
+		{ "wereboar hooves", buy = 175 },
+		{ "winter wolf fur", buy = 20 },
+		{ "wyrm scale", buy = 400 },
+		{ "wyvern talisman", buy = 265 },
+	},
+	messages = {
+		greet = "Hello |PLAYERNAME|, say {imbuement packages} or {trade} for buy imbuement items.",
+		walkaway = "See you later |PLAYERNAME| come back soon.",
+		farewell = "See you later |PLAYERNAME| come back soon.",
+	},
+})
+
+npcType.onCloseChannel = function(npc, creature)
+	npcHandler:onCloseChannel(npc, creature)
+	playerImbuementData[creature:getId()] = nil
+end
+
+function addItemsToShoppingBag(npc, player)
+	local playerId = player:getId()
+	local playerData = playerImbuementData[playerId]
+
+	if playerData then
+		local moneyRequired = playerData.moneyRequired
+		local itemList = playerData.itemList
+		if player:getMoney() + player:getBankBalance() < moneyRequired then
+			npcHandler:say("Sorry, you don't have enough money", npc, player)
+			npcHandler:setTopic(player:getId(), 0)
+			return false, "You don't have enough money."
+		end
+
+		local totalWeight = 0
+		for _, item in pairs(itemList) do
+			local itemType = ItemType(item.itemId)
+			totalWeight = totalWeight + (itemType:getWeight() * item.count)
+		end
+
+		if player:getFreeCapacity() < totalWeight then
+			return false, "You don't have enough weight."
+		end
+
+		if player:getFreeBackpackSlots() == 0 then
+			return false, "You don't have enough room."
+		end
+
+		local shoppingBag = player:addItem(2856, 1) -- present box
+		for _, item in pairs(itemList) do
+			shoppingBag:addItem(item.itemId, item.count)
+		end
+
+		player:removeMoneyBank(moneyRequired)
+
+		return true
+	end
+
+	return false
+end
+
 local function purchaseItems(npc, player, message)
 	local packageData = imbuementPackagesData[message]
 	if packageData and npcHandler:getTopic(player:getId()) == 1 then
@@ -337,82 +382,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|, say {imbuement packages} or {trade} for buy imbuement items.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "See you later |PLAYERNAME| come back soon.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you later |PLAYERNAME| come back soon.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "battle stone", clientId = 11447, buy = 290 },
-	{ itemName = "blazing bone", clientId = 16131, buy = 610 },
-	{ itemName = "bloody pincers", clientId = 9633, buy = 100 },
-	{ itemName = "brimstone fangs", clientId = 11702, buy = 380 },
-	{ itemName = "brimstone shell", clientId = 11703, buy = 210 },
-	{ itemName = "broken shamanic staff", clientId = 11452, buy = 35 },
-	{ itemName = "compass", clientId = 10302, buy = 45 },
-	{ itemName = "crawler head plating", clientId = 14079, buy = 210 },
-	{ itemName = "crystallized anger", clientId = 23507, buy = 400 },
-	{ itemName = "cultish mask", clientId = 9638, buy = 280 },
-	{ itemName = "cultish robe", clientId = 9639, buy = 150 },
-	{ itemName = "cyclops toe", clientId = 9657, buy = 55 },
-	{ itemName = "damselfly wing", clientId = 17458, buy = 20 },
-	{ itemName = "deepling warts", clientId = 14012, buy = 180 },
-	{ itemName = "demon horn", clientId = 5954, buy = 1000 },
-	{ itemName = "demonic skeletal hand", clientId = 9647, buy = 80 },
-	{ itemName = "draken sulphur", clientId = 11658, buy = 550 },
-	{ itemName = "elven hoof", clientId = 18994, buy = 115 },
-	{ itemName = "elven scouting glass", clientId = 11464, buy = 50 },
-	{ itemName = "elvish talisman", clientId = 9635, buy = 45 },
-	{ itemName = "energy vein", clientId = 23508, buy = 270 },
-	{ itemName = "fairy wings", clientId = 25694, buy = 200 },
-	{ itemName = "fiery heart", clientId = 9636, buy = 375 },
-	{ itemName = "flask of embalming fluid", clientId = 11466, buy = 30 },
-	{ itemName = "frazzle skin", clientId = 20199, buy = 400 },
-	{ itemName = "frosty heart", clientId = 9661, buy = 280 },
-	{ itemName = "gloom wolf fur", clientId = 22007, buy = 70 },
-	{ itemName = "goosebump leather", clientId = 20205, buy = 650 },
-	{ itemName = "green dragon leather", clientId = 5877, buy = 100 },
-	{ itemName = "green dragon scale", clientId = 5920, buy = 100 },
-	{ itemName = "hellspawn tail", clientId = 10304, buy = 475 },
-	{ itemName = "lion's mane", clientId = 9691, buy = 60 },
-	{ itemName = "little bowl of myrrh", clientId = 25702, buy = 500 },
-	{ itemName = "metal spike", clientId = 10298, buy = 320 },
-	{ itemName = "mooh'tah shell", clientId = 21202, buy = 110 },
-	{ itemName = "moohtant horn", clientId = 21200, buy = 140 },
-	{ itemName = "mystical hourglass", clientId = 9660, buy = 700 },
-	{ itemName = "ogre nose ring", clientId = 22189, buy = 210 },
-	{ itemName = "orc tooth", clientId = 10196, buy = 150 },
-	{ itemName = "peacock feather fan", clientId = 21975, buy = 350 },
-	{ itemName = "petrified scream", clientId = 10420, buy = 250 },
-	{ itemName = "piece of dead brain", clientId = 9663, buy = 420 },
-	{ itemName = "piece of scarab shell", clientId = 9641, buy = 45 },
-	{ itemName = "piece of swampling wood", clientId = 17823, buy = 30 },
-	{ itemName = "pile of grave earth", clientId = 11484, buy = 25 },
-	{ itemName = "poisonous slime", clientId = 9640, buy = 50 },
-	{ itemName = "polar bear paw", clientId = 9650, buy = 30 },
-	{ itemName = "protective charm", clientId = 11444, buy = 60 },
-	{ itemName = "quill", clientId = 28567, buy = 1100 },
-	{ itemName = "rope belt", clientId = 11492, buy = 66 },
-	{ itemName = "rorc feather", clientId = 18993, buy = 70 },
-	{ itemName = "sabretooth", clientId = 10311, buy = 400 },
-	{ itemName = "seacrest hair", clientId = 21801, buy = 260 },
-	{ itemName = "silencer claws", clientId = 20200, buy = 390 },
-	{ itemName = "slime heart", clientId = 21194, buy = 160 },
-	{ itemName = "snake skin", clientId = 9694, buy = 400 },
-	{ itemName = "some grimeleech wings", clientId = 22730, buy = 1200 },
-	{ itemName = "strand of medusa hair", clientId = 10309, buy = 600 },
-	{ itemName = "swamp grass", clientId = 9686, buy = 20 },
-	{ itemName = "thick fur", clientId = 10307, buy = 150 },
-	{ itemName = "vampire teeth", clientId = 9685, buy = 275 },
-	{ itemName = "vexclaw talon", clientId = 22728, buy = 1100 },
-	{ itemName = "war crystal", clientId = 9654, buy = 460 },
-	{ itemName = "warmaster's wristguards", clientId = 10405, buy = 200 },
-	{ itemName = "waspoid wing", clientId = 14081, buy = 190 },
-	{ itemName = "wereboar hooves", clientId = 22053, buy = 175 },
-	{ itemName = "winter wolf fur", clientId = 10295, buy = 20 },
-	{ itemName = "wyrm scale", clientId = 9665, buy = 400 },
-	{ itemName = "wyvern talisman", clientId = 9644, buy = 265 },
-}
-
-npcType:register(npcConfig)

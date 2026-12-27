@@ -1,116 +1,38 @@
-local mType = Game.createMonsterType("Tainted Soul")
-local monster = {}
+monster("Tainted Soul", {
+	health = 250, experience = 0, speed = 85,
+	outfit = { look = 712 },
+	race = "undead",
+	corpse = 21977,
+	illusionable = true, pushes_creatures = false, prey = false,
 
-monster.description = "a tainted soul"
-monster.experience = 0
-monster.outfit = {
-	lookType = 712,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1137, class = "magical", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Tainted Caves in the Green Claw Swamp.",
+	},
 
-monster.raceId = 1137
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_FEY,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Tainted Caves in the Green Claw Swamp.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	distance = 7, flees_below = 115, steady = 15,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 250
-monster.maxHealth = 250
-monster.race = "undead"
-monster.corpse = 21977
-monster.speed = 85
-monster.manaCost = 0
+	says = { "*Crinkle*", "*Sizzle*" },
 
-monster.changeTarget = {
-	interval = 60000,
-	chance = 0,
-}
+	loot = {
+		{ "small ruby", chance = 1 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 50, energy = 20, holy = -10, death = 100 },
+	immune = { "paralysis" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 15,
-	targetDistance = 7,
-	runHealth = 115,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 10 } },
+		{ element = "life drain", damage = { 15, 37 }, chance = 15, range = 1, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "*Crinkle*", yell = false },
-	{ text = "*Sizzle*", yell = false },
-}
-
-monster.loot = {
-	{ name = "small ruby", chance = 1000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -10 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -15, maxDamage = -37, range = 1, effect = CONST_ME_MAGIC_RED, target = true },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-	mitigation = 0.46,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 200, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 15, maxDamage = 25, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 3000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 10, mitigation = 0.46,
+	defenses = {
+		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
+		{ heals = { 15, 25 }, chance = 5, effect = "green magic" },
+		{ invisible = 3, chance = 10, effect = "blue magic" },
+	},
+})

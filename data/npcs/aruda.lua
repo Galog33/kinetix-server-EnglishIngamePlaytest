@@ -1,39 +1,21 @@
-local internalNpcName = "Aruda"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 96,
-	lookBody = 81,
-	lookLegs = 79,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hey there, up for a chat?" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local price = {}
+
+local npcHandler = npc("Aruda", {
+	job = "banker",
+	outfit = { look = 140, head = 96, body = 81, legs = 79, feet = 95 },
+	says = { "Hey there, up for a chat?" },
+	messages = {
+		walkaway = "I hope to see you soon.",
+		farewell = "Good bye, |PLAYERNAME|. I really hope we'll talk again soon.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "the first dragon", text = "If you'd ask me - what you just did - it's only a myth." },
+		{ "eclesius", text = "He often passes me on the way to Frodo's." },
+		{ "frodo", text = "Oh, a girl like me shouldn't go to this place." },
+		{ "news", text = "You should ask Oswald about news. He loves them." },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -230,16 +212,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "I hope to see you soon.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|. I really hope we'll talk again soon.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "the first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "If you'd ask me - what you just did - it's only a myth." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "He often passes me on the way to Frodo's." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, a girl like me shouldn't go to this place." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You should ask Oswald about news. He loves them." })
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,158 +1,75 @@
-local mType = Game.createMonsterType("The Souldespoiler")
-local monster = {}
+monster("The Souldespoiler", {
+	description = "The Souldespoiler",
+	health = 290000, experience = 50000, speed = 125,
+	outfit = { look = 875, body = 3, legs = 77, feet = 81 },
+	corpse = 23564,
+	reward_boss = true,
 
-monster.description = "The Souldespoiler"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 875,
-	lookHead = 0,
-	lookBody = 3,
-	lookLegs = 77,
-	lookFeet = 81,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1422, rank = "archfoe" },
 
-monster.events = {
-	"CultsOfTibiaBossDeath",
-}
+	retarget = { every = 6, chance = 30 },
+	steady = 95,
+	events = { "CultsOfTibiaBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 1422,
-	bossRace = RARITY_ARCHFOE,
-}
+	says = { "Stop freeing the souls! They are mine alone!", "The souls shall not escape me! ", " You will be mine!" },
 
-monster.health = 290000
-monster.maxHealth = 290000
-monster.race = "blood"
-monster.corpse = 23564
-monster.speed = 125
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 6000,
-	chance = 30,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 5,
-	summons = {
-		{ name = "Freed Soul", chance = 5, interval = 5000, count = 5 },
+	loot = {
+		{ "curious matter", chance = 8.92, count = 10 },
+		{ 23516, chance = 20 }, -- instable proto matter
+		{ 282, chance = 26.9 }, -- giant shimmering pearl (brown)
+		{ "wand of defiance", chance = 8.92 },
+		{ "rift lance", chance = 13.2 },
+		{ "rift crossbow", chance = 7.62 },
+		{ "haunted blade", chance = 9.7 },
+		{ "silver token", chance = 2.32 },
+		{ "gold token", chance = 1.532 },
+		{ "sapphire hammer", chance = 14 },
+		{ "gold coin", count = 200 },
+		{ "platinum coin", chance = 29.84, count = 35 },
+		{ "wand of defiance", chance = 8.723 },
+		{ "yellow gem", chance = 29.46 },
+		{ "blue gem", chance = 21.892 },
+		{ "medusa shield", chance = 7.27 },
+		{ "underworld rod", chance = 9.51 },
+		{ "mysterious remains" },
+		{ "prismatic quartz", chance = 13.39, count = 10 },
+		{ "small diamond", chance = 12.76, count = 10 },
+		{ "small amethyst", chance = 14.7, count = 10 },
+		{ "small topaz", chance = 11.52, count = 10 },
+		{ "small sapphire", chance = 13.79, count = 10 },
+		{ "small emerald", chance = 14.7, count = 10 },
+		{ "small amethyst", chance = 12.259, count = 10 },
+		{ "odd organ" },
+		{ "energy bar", chance = 16.872, count = 3 },
+		{ "ultimate health potion", chance = 27.652, count = 10 },
+		{ "great mana potion", chance = 33.721, count = 10 },
+		{ "great spirit potion", chance = 25.69, count = 10 },
+		{ "blade of corruption", chance = 3.775 },
+		{ "magma boots", chance = 15.89 },
+		{ "spark sphere", chance = 80 },
+		{ "spellbook of lost souls", chance = 7.89 },
+		{ "shield of corruption", chance = 0.15 },
+		{ "plasma pearls" },
+		{ "spiked squelcher", chance = 16.892, count = 2 },
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Stop freeing the souls! They are mine alone!", yell = false },
-	{ text = "The souls shall not escape me! ", yell = false },
-	{ text = " You will be mine!", yell = false },
-}
+	resists = { energy = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ name = "curious matter", chance = 8920, maxCount = 10 },
-	{ id = 23516, chance = 20000 }, -- instable proto matter
-	{ id = 282, chance = 26900 }, -- giant shimmering pearl (brown)
-	{ name = "wand of defiance", chance = 8920 },
-	{ name = "rift lance", chance = 13200 },
-	{ name = "rift crossbow", chance = 7620 },
-	{ name = "haunted blade", chance = 9700 },
-	{ name = "silver token", chance = 2320 },
-	{ name = "gold token", chance = 1532 },
-	{ name = "sapphire hammer", chance = 14000 },
-	{ name = "gold coin", chance = 100000, maxCount = 200 },
-	{ name = "platinum coin", chance = 29840, maxCount = 35 },
-	{ name = "wand of defiance", chance = 8723 },
-	{ name = "yellow gem", chance = 29460 },
-	{ name = "blue gem", chance = 21892 },
-	{ name = "medusa shield", chance = 7270 },
-	{ name = "underworld rod", chance = 9510 },
-	{ name = "mysterious remains", chance = 100000 },
-	{ name = "prismatic quartz", chance = 13390, maxCount = 10 },
-	{ name = "small diamond", chance = 12760, maxCount = 10 },
-	{ name = "small amethyst", chance = 14700, maxCount = 10 },
-	{ name = "small topaz", chance = 11520, maxCount = 10 },
-	{ name = "small sapphire", chance = 13790, maxCount = 10 },
-	{ name = "small emerald", chance = 14700, maxCount = 10 },
-	{ name = "small amethyst", chance = 12259, maxCount = 10 },
-	{ name = "odd organ", chance = 100000 },
-	{ name = "energy bar", chance = 16872, maxCount = 3 },
-	{ name = "ultimate health potion", chance = 27652, maxCount = 10 },
-	{ name = "great mana potion", chance = 33721, maxCount = 10 },
-	{ name = "great spirit potion", chance = 25690, maxCount = 10 },
-	{ name = "blade of corruption", chance = 3775 },
-	{ name = "magma boots", chance = 15890 },
-	{ name = "spark sphere", chance = 80000 },
-	{ name = "spellbook of lost souls", chance = 7890 },
-	{ name = "shield of corruption", chance = 150 },
-	{ name = "plasma pearls", chance = 100000 },
-	{ name = "spiked squelcher", chance = 16892, maxCount = 2 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 783 } },
+		{ element = "death", damage = { 30, 181 }, chance = 60, range = 7, radius = 3, effect = "small clouds", missile = "sudden death", aim = "target" },
+		{ element = "energy", damage = { 210, 538 }, chance = 50, length = 7, spread = 2, effect = "purple energy" },
+		{ element = "drown", damage = { 125, 640 }, every = 3, chance = 30, length = 9, effect = "energy loss" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -783 },
-	{ name = "combat", interval = 2000, chance = 60, type = COMBAT_DEATHDAMAGE, minDamage = -30, maxDamage = -181, range = 7, radius = 3, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = true },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_ENERGYDAMAGE, minDamage = -210, maxDamage = -538, length = 7, spread = 2, effect = CONST_ME_PURPLEENERGY, target = false },
-	{ name = "combat", interval = 3000, chance = 30, type = COMBAT_DROWNDAMAGE, minDamage = -125, maxDamage = -640, length = 9, spread = 0, effect = CONST_ME_LOSEENERGY, target = false },
-}
+	armor = 40, defense = 40,
+	defenses = {
+		{ heals = { 1000, 7000 }, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 100, type = COMBAT_HEALING, minDamage = 1000, maxDamage = 7000, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 5,
+		{ "Freed Soul", every = 5, chance = 5 },
+	},
+})

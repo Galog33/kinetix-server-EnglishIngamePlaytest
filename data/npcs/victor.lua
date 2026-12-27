@@ -1,37 +1,9 @@
-local internalNpcName = "Victor"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 134,
-	lookHead = 21,
-	lookBody = 78,
-	lookLegs = 38,
-	lookFeet = 95,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "great health potion", clientId = 239, buy = 300 },
-	{ itemName = "health potion", clientId = 266, buy = 75 },
-	{ itemName = "strong health potion", clientId = 236, buy = 150 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 500 },
-}
-
-npcType:register(npcConfig)
+npc("Victor", {
+	outfit = { look = 134, head = 21, body = 78, legs = 38, feet = 95, addons = 3 },
+	shop = {
+		{ "great health potion", buy = 300 },
+		{ "health potion", buy = 75 },
+		{ "strong health potion", buy = 150 },
+		{ "ultimate health potion", buy = 500 },
+	},
+})

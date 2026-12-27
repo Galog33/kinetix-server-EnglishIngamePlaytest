@@ -1,171 +1,95 @@
-local mType = Game.createMonsterType("Ferumbras")
-local monster = {}
+monster("Ferumbras", {
+	description = "Ferumbras",
+	health = 90000, experience = 12000, speed = 160,
+	outfit = { look = 229 },
+	race = "venom",
+	corpse = 6078,
+	reward_boss = true,
 
-monster.description = "Ferumbras"
-monster.experience = 12000
-monster.outfit = {
-	lookType = 229,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 231, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 231,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
+	distance = 2, flees_below = 2500,
 
-monster.health = 90000
-monster.maxHealth = 90000
-monster.race = "venom"
-monster.corpse = 6078
-monster.speed = 160
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 2,
-	runHealth = 2500,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Demon", chance = 12, interval = 3000, count = 4 },
+	says = {
+		"I returned from death and you dream about defeating me?",
+		"Witness the first seconds of my eternal world domination!",
+		"Even in my weakened state I will crush you all!",
 	},
-}
+	shouts = { "NO ONE WILL STOP ME THIS TIME!", "THE POWER IS MINE!" },
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "NO ONE WILL STOP ME THIS TIME!", yell = true },
-	{ text = "THE POWER IS MINE!", yell = true },
-	{ text = "I returned from death and you dream about defeating me?", yell = false },
-	{ text = "Witness the first seconds of my eternal world domination!", yell = false },
-	{ text = "Even in my weakened state I will crush you all!", yell = false },
-}
+	loot = {
+		{ 5903, unique = true }, -- ferumbras' hat
+		{ 3031, chance = 98, count = 184 }, -- gold coin
+		{ 9058, chance = 75, count = 2 }, -- gold ingot
+		{ 3422, chance = 26, unique = true }, -- great shield
+		{ 8075, chance = 26 }, -- spellbook of lost souls
+		{ 3360, chance = 24 }, -- golden armor
+		{ 3364, chance = 22 }, -- golden legs
+		{ 8074, chance = 22 }, -- spellbook of mind control
+		{ 8040, chance = 22 }, -- velvet mantle
+		{ 3420, chance = 20 }, -- demon shield
+		{ 8057, chance = 20 }, -- divine plate
+		{ 821, chance = 20 }, -- magma legs
+		{ 3442, chance = 20 }, -- tempest shield
+		{ 3010, chance = 18 }, -- emerald bangle
+		{ 823, chance = 18 }, -- glacier kilt
+		{ 822, chance = 18 }, -- lightning legs
+		{ 3439, chance = 18 }, -- phoenix shield
+		{ 8090, chance = 18 }, -- spellbook of dark mysteries
+		{ 812, chance = 18 }, -- terra legs
+		{ 8102, chance = 16 }, -- emerald sword
+		{ 7405, chance = 16 }, -- havoc blade
+		{ 7451, chance = 16 }, -- shadow sceptre
+		{ 3032, chance = 16, count = 100 }, -- small emerald
+		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
+		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
+		{ 3366, chance = 14 }, -- magic plate armor
+		{ 3414, chance = 14 }, -- mastermind shield
+		{ 7417, chance = 14 }, -- runed sword
+		{ 8076, chance = 14 }, -- spellscroll of prophecies
+		{ 7427, chance = 12 }, -- chaos mace
+		{ 8098, chance = 12 }, -- demonwing axe
+		{ 8041, chance = 12 }, -- greenwood coat
+		{ 3029, chance = 12, count = 98 }, -- small sapphire
+		{ 3026, chance = 12, count = 88 }, -- white pearl
+		{ 7407, chance = 10 }, -- haunted blade
+		{ 8096, chance = 10 }, -- hellforged axe
+		{ 7411, chance = 10 }, -- ornamented axe
+		{ 3033, chance = 10, count = 54 }, -- small amethyst
+		{ 9057, chance = 10, count = 87 }, -- small topaz
+		{ 7382, chance = 8 }, -- demonrage sword
+		{ 7422, chance = 8 }, -- jade hammer
+		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ 7423, chance = 8 }, -- skullcrusher
+		{ 5944, chance = 8, count = 9 }, -- soul orb
+	},
 
-monster.loot = {
-	{ id = 5903, chance = 100000, unique = true }, -- ferumbras' hat
-	{ id = 3031, chance = 98000, maxCount = 184 }, -- gold coin
-	{ id = 9058, chance = 75000, maxCount = 2 }, -- gold ingot
-	{ id = 3422, chance = 26000, unique = true }, -- great shield
-	{ id = 8075, chance = 26000 }, -- spellbook of lost souls
-	{ id = 3360, chance = 24000 }, -- golden armor
-	{ id = 3364, chance = 22000 }, -- golden legs
-	{ id = 8074, chance = 22000 }, -- spellbook of mind control
-	{ id = 8040, chance = 22000 }, -- velvet mantle
-	{ id = 3420, chance = 20000 }, -- demon shield
-	{ id = 8057, chance = 20000 }, -- divine plate
-	{ id = 821, chance = 20000 }, -- magma legs
-	{ id = 3442, chance = 20000 }, -- tempest shield
-	{ id = 3010, chance = 18000 }, -- emerald bangle
-	{ id = 823, chance = 18000 }, -- glacier kilt
-	{ id = 822, chance = 18000 }, -- lightning legs
-	{ id = 3439, chance = 18000 }, -- phoenix shield
-	{ id = 8090, chance = 18000 }, -- spellbook of dark mysteries
-	{ id = 812, chance = 18000 }, -- terra legs
-	{ id = 8102, chance = 16000 }, -- emerald sword
-	{ id = 7405, chance = 16000 }, -- havoc blade
-	{ id = 7451, chance = 16000 }, -- shadow sceptre
-	{ id = 3032, chance = 16000, maxCount = 100 }, -- small emerald
-	{ id = 281, chance = 14000, maxCount = 5 }, -- giant shimmering pearl (green)
-	{ id = 282, chance = 14000, maxCount = 5 }, -- giant shimmering pearl (brown)
-	{ id = 3366, chance = 14000 }, -- magic plate armor
-	{ id = 3414, chance = 14000 }, -- mastermind shield
-	{ id = 7417, chance = 14000 }, -- runed sword
-	{ id = 8076, chance = 14000 }, -- spellscroll of prophecies
-	{ id = 7427, chance = 12000 }, -- chaos mace
-	{ id = 8098, chance = 12000 }, -- demonwing axe
-	{ id = 8041, chance = 12000 }, -- greenwood coat
-	{ id = 3029, chance = 12000, maxCount = 98 }, -- small sapphire
-	{ id = 3026, chance = 12000, maxCount = 88 }, -- white pearl
-	{ id = 7407, chance = 10000 }, -- haunted blade
-	{ id = 8096, chance = 10000 }, -- hellforged axe
-	{ id = 7411, chance = 10000 }, -- ornamented axe
-	{ id = 3033, chance = 10000, maxCount = 54 }, -- small amethyst
-	{ id = 9057, chance = 10000, maxCount = 87 }, -- small topaz
-	{ id = 7382, chance = 8000 }, -- demonrage sword
-	{ id = 7422, chance = 8000 }, -- jade hammer
-	{ id = 3035, chance = 8000, maxCount = 58 }, -- platinum coin
-	{ id = 7423, chance = 8000 }, -- skullcrusher
-	{ id = 5944, chance = 8000, maxCount = 9 }, -- soul orb
-}
+	resists = { physical = 10, energy = 90, earth = 90, fire = 90, ["life drain"] = 100, ice = 20, holy = 20, death = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -350 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_MANADRAIN, minDamage = -500, maxDamage = -700, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -300, maxDamage = -450, length = 8, spread = 0, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 21, type = COMBAT_LIFEDRAIN, minDamage = -450, maxDamage = -500, radius = 6, effect = CONST_ME_POFF, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 15, minDamage = -20, maxDamage = -40, range = 7, shootEffect = CONST_ANI_POISON, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -900, maxDamage = -1000, range = 4, radius = 3, effect = CONST_ME_DRAWBLOOD, target = false },
-	-- energy damage
-	{ name = "condition", type = CONDITION_ENERGY, interval = 2000, chance = 18, minDamage = -300, maxDamage = -400, radius = 6, effect = CONST_ME_ENERGYHIT, target = false },
-	-- fire
-	{ name = "condition", type = CONDITION_FIRE, interval = 3000, chance = 20, minDamage = -500, maxDamage = -600, range = 7, radius = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-}
+	attacks = {
+		{ "melee", damage = { 0, 350 } },
+		{ element = "mana drain", damage = { 500, 700 }, chance = 20, range = 7, effect = "red magic" },
+		{ element = "life drain", damage = { 300, 450 }, chance = 25, length = 8, effect = "poison hit" },
+		{ element = "life drain", damage = { 450, 500 }, chance = 21, radius = 6, effect = "poff" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 20, 40 }, every = 2 }, chance = 15, range = 7, missile = "poison" },
+		{ element = "life drain", damage = { 900, 1000 }, chance = 15, range = 4, radius = 3, effect = "blood" },
+		-- energy damage
+		{ over_time = { condition = "energy", total = { 300, 400 }, every = 2 }, chance = 18, radius = 6, effect = "energy hit" },
+		-- fire
+		{ over_time = { condition = "fire", total = { 500, 600 }, every = 3 }, every = 3, chance = 20, range = 7, radius = 7, effect = "fire area", missile = "fire", aim = "target" },
+	},
 
-monster.defenses = {
-	defense = 120,
-	armor = 100,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 900, maxDamage = 1500, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "invisible", interval = 4000, chance = 20, effect = CONST_ME_MAGIC_BLUE },
-}
+	armor = 100, defense = 120,
+	defenses = {
+		{ heals = { 900, 1500 }, chance = 10, effect = "green magic" },
+		{ invisible = 10, every = 4, chance = 20, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 90 },
-	{ type = COMBAT_FIREDAMAGE, percent = 90 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Demon", every = 3, chance = 12 },
+	},
+})

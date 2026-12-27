@@ -1,31 +1,12 @@
-local internalNpcName = "Torkada"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 0
-
-npcConfig.outfit = {
-	lookType = 1243,
-	lookHead = 59,
-	lookBody = 78,
-	lookLegs = 78,
-	lookFeet = 57,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Torkada", {
+	outfit = { look = 1243, head = 59, body = 78, legs = 78, feet = 57 },
+	still = true,
+	messages = {
+		greet = "Greetings! This isn't the {time} to chitchat though.",
+		walkaway = "Bye.",
+		farewell = "Bye, |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -74,10 +55,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings! This isn't the {time} to chitchat though.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

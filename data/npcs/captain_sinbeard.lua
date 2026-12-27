@@ -1,80 +1,88 @@
-local internalNpcName = "Captain Sinbeard"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 134,
-	lookHead = 95,
-	lookBody = 10,
-	lookLegs = 56,
-	lookFeet = 77,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, condition)
-	if condition then
-		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." }, condition)
-	end
-
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("edron", 160, Position(33175, 31764, 6))
-addTravelKeyword("venore", 150, Position(32954, 32022, 6))
-addTravelKeyword("port hope", 80, Position(32527, 32784, 6))
-addTravelKeyword("liberty bay", 90, Position(32285, 32892, 6))
-addTravelKeyword("darashia", 100, Position(33289, 32480, 6))
-addTravelKeyword("yalahar", 230, Position(32816, 31272, 6), function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Ankrahmun) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
-end)
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33082, 32879, 6), Position(33085, 32879, 6), Position(33085, 32881, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm known all over the world as Captain Sinbeard" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this sailing ship" })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this sailing ship" })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "My ship is the fastest in the whole world." })
-keywordHandler:addKeyword({ "line" }, StdModule.say, { npcHandler = npcHandler, text = "My ship is the fastest in the whole world." })
-keywordHandler:addKeyword({ "company" }, StdModule.say, { npcHandler = npcHandler, text = "My ship is the fastest in the whole world." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "My ship is the fastest in the whole world." })
-keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "passanger" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to welcome you on board." })
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." })
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." })
-keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, Sir |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Sinbeard", {
+	job = "sailor",
+	outfit = { look = 134, head = 95, body = 10, legs = 56, feet = 77 },
+	messages = {
+		greet = "Welcome on board, Sir |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(33175, 31764, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"venore",
+			text = "Do you seek a passage to Venore for |TRAVELCOST|?",
+			cost = 150,
+			discount = "postman",
+			yes = { travel = Position(32954, 32022, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"port hope",
+			text = "Do you seek a passage to Port Hope for |TRAVELCOST|?",
+			cost = 80,
+			discount = "postman",
+			yes = { travel = Position(32527, 32784, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"liberty bay",
+			text = "Do you seek a passage to Liberty Bay for |TRAVELCOST|?",
+			cost = 90,
+			discount = "postman",
+			yes = { travel = Position(32285, 32892, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"darashia",
+			text = "Do you seek a passage to Darashia for |TRAVELCOST|?",
+			cost = 100,
+			discount = "postman",
+			yes = { travel = Position(33289, 32480, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"yalahar",
+			text = "I'm sorry but I don't sail there.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Ankrahmun) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
+			end,
+		},
+		{
+			"yalahar",
+			text = "Do you seek a passage to Yalahar for |TRAVELCOST|?",
+			cost = 230,
+			discount = "postman",
+			yes = { travel = Position(32816, 31272, 6) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33082, 32879, 6), Position(33085, 32879, 6), Position(33085, 32881, 6) } },
+		{ "name", text = "I'm known all over the world as Captain Sinbeard" },
+		{ "job", text = "I'm the captain of this sailing ship" },
+		{ "captain", text = "I'm the captain of this sailing ship" },
+		{ "ship", text = "My ship is the fastest in the whole world." },
+		{ "line", text = "My ship is the fastest in the whole world." },
+		{ "company", text = "My ship is the fastest in the whole world." },
+		{ "tibia", text = "My ship is the fastest in the whole world." },
+		{ "god", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "passanger", text = "We would like to welcome you on board." },
+		{ "trip", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "route", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "passage", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "town", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "destination", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "sail", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "go", text = "Where do you want to go? To {Darashia}, {Venore}, {Liberty Bay}, {Port Hope}, {Yalahar} or {Edron}? Or to {Travora} - the island between the worlds?" },
+		{ "thais", text = "I'm sorry but I don't sail there." },
+		{ "carlin", text = "I'm sorry but I don't sail there." },
+		{ "ab'dendriel", text = "I'm sorry but I don't sail there." },
+		{ "ankrahmun", text = "That's where we are." },
+	},
+})

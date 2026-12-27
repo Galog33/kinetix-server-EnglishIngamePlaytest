@@ -1,32 +1,13 @@
-local internalNpcName = "Mazarius"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 1500
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 78,
-	lookBody = 76,
-	lookLegs = 19,
-	lookFeet = 38,
-	lookAddons = 1,
-	lookMount = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Mazarius", {
+	job = "sailor",
+	outfit = { look = 130, head = 78, body = 76, legs = 19, feet = 38, addons = 1 },
+	walks = { every = 1.5 },
+	messages = {
+		greet = "Greetings, dear visitor. Please tell me what {brings} you here, to my humble adobe.",
+		farewell = "Good bye.",
+		walkaway = "Oh well.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -163,11 +144,5 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 0)
 	end
 end
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear visitor. Please tell me what {brings} you here, to my humble adobe.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh well.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

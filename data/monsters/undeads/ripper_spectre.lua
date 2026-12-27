@@ -1,134 +1,48 @@
-local mType = Game.createMonsterType("Ripper Spectre")
-local monster = {}
+monster("Ripper Spectre", {
+	health = 3800, experience = 3500, speed = 190,
+	outfit = { look = 1122, head = 81, body = 78, legs = 61, feet = 94 },
+	corpse = 30026,
 
-monster.description = "a ripper spectre"
-monster.experience = 3500
-monster.outfit = {
-	lookType = 1122,
-	lookHead = 81,
-	lookBody = 78,
-	lookLegs = 61,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1724, class = "undead", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Haunted Cellar, Buried Cathedral",
+	},
 
-monster.raceId = 1724
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Haunted Cellar, Buried Cathedral",
-}
+	retarget = false,
+	steady = 70,
+	avoids = { "fire", "energy" },
 
-monster.health = 3800
-monster.maxHealth = 3800
-monster.race = "blood"
-monster.corpse = 30026
-monster.speed = 190
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "great spirit potion", chance = 30.91, count = 2 },
+		{ "two handed sword", chance = 16.5 },
+		{ "terra rod", chance = 4.78 },
+		{ "silver brooch", chance = 15.19 },
+		{ "emerald bangle", chance = 14.74 },
+		{ "twin hooks", chance = 1.17 },
+		{ "springsprout rod", chance = 1.21 },
+		{ 30083, chance = 1.89 }, -- green ectoplasm
+		{ "coral brooch", chance = 1.33 },
+		{ "serpent sword", chance = 1.95 },
+		{ "hexagonal ruby", chance = 0.8 },
+		{ "assassin dagger", chance = 0.97 },
+		{ "spike sword", chance = 0.53 },
+		{ "wyvern fang", chance = 0.12 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { physical = 70, energy = -10, earth = 20, fire = -20 },
+	reflects = { earth = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 370 } },
+		{ element = "earth", damage = { 200, 425 }, chance = 18, radius = 4, effect = "green rings" },
+		{ element = "physical", damage = { 350, 450 }, every = 2.8, chance = 25, radius = 3, effect = "blood" },
+		{ element = "physical", damage = { 250, 375 }, every = 3.5, chance = 37, length = 3, spread = 2, effect = "groundshaker" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "great spirit potion", chance = 30910, maxCount = 2 },
-	{ name = "two handed sword", chance = 16500 },
-	{ name = "terra rod", chance = 4780 },
-	{ name = "silver brooch", chance = 15190 },
-	{ name = "emerald bangle", chance = 14740 },
-	{ name = "twin hooks", chance = 1170 },
-	{ name = "springsprout rod", chance = 1210 },
-	{ id = 30083, chance = 1890 }, -- green ectoplasm
-	{ name = "coral brooch", chance = 1330 },
-	{ name = "serpent sword", chance = 1950 },
-	{ name = "hexagonal ruby", chance = 800 },
-	{ name = "assassin dagger", chance = 970 },
-	{ name = "spike sword", chance = 530 },
-	{ name = "wyvern fang", chance = 120 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -370 },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -425, radius = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 2800, chance = 25, type = COMBAT_PHYSICALDAMAGE, minDamage = -350, maxDamage = -450, radius = 3, effect = CONST_ME_DRAWBLOOD, target = false },
-	{ name = "combat", interval = 3500, chance = 37, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -375, length = 3, spread = 2, effect = CONST_ME_GROUNDSHAKER, target = false },
-}
-
-monster.defenses = {
-	defense = 69,
-	armor = 69,
-	mitigation = 1.91,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 150, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.reflects = {
-	{ type = COMBAT_EARTHDAMAGE, percent = 133 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 70 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 69, defense = 69, mitigation = 1.91,
+	defenses = {
+		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
+	},
+})

@@ -1,98 +1,24 @@
-local mType = Game.createMonsterType("Unbound Blightwalker")
-local monster = {}
+monster("Unbound Blightwalker", {
+	health = 8900, experience = 5850, speed = 175,
+	outfit = { look = 246 },
+	race = "undead",
+	corpse = 6353,
 
-monster.description = "an unbound blightwalker"
-monster.experience = 5850
-monster.outfit = {
-	lookType = 246,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	flees_below = 800,
 
-monster.health = 8900
-monster.maxHealth = 8900
-monster.race = "undead"
-monster.corpse = 6353
-monster.speed = 175
-monster.manaCost = 0
+	resists = { physical = -10, energy = 20, earth = 100, fire = 50, ice = 50, holy = -30, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	attacks = {
+		{ "melee", damage = { 0, 490 } },
+		{ element = "earth", damage = { 220, 405 }, chance = 20, range = 7, radius = 1, missile = "poison", aim = "target" },
+		{ element = "life drain", damage = { 65, 135 }, chance = 15, radius = 4, effect = "green magic" },
+		{ drunk = 5, chance = 10, radius = 3, effect = "poison hit" },
+		{ "blightwalker curse", chance = 15 },
+		{ slows = { by = 0.3, lasts = 30 }, chance = 15, range = 7, missile = "poison" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 800,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -490 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -220, maxDamage = -405, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -65, maxDamage = -135, radius = 4, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "drunk", interval = 2000, chance = 10, radius = 3, effect = CONST_ME_HITBYPOISON, target = false, duration = 5000 },
-	{ name = "blightwalker curse", interval = 2000, chance = 15, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -300, range = 7, shootEffect = CONST_ANI_POISON, target = true, duration = 30000 },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 63,
-	mitigation = 1.18,
-}
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 50 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 63, defense = 50, mitigation = 1.18,
+})

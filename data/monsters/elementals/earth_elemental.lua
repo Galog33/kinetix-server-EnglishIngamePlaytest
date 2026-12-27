@@ -1,132 +1,50 @@
-local mType = Game.createMonsterType("Earth Elemental")
-local monster = {}
+monster("Earth Elemental", {
+	health = 650, experience = 550, speed = 115,
+	outfit = { look = 301 },
+	race = "undead",
+	corpse = 8105,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "an earth elemental"
-monster.experience = 550
-monster.outfit = {
-	lookType = 301,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 458, class = "elemental", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Edron Earth Elemental Cave, Vandura Mountain, Deeper Banuta, Vengoth Castle, Robson Isle, Drillworm Caves, Crystal Grounds, Middle Spike.",
+	},
 
-monster.raceId = 458
-monster.Bestiary = {
-	class = "Elemental",
-	race = BESTY_RACE_ELEMENTAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Edron Earth Elemental Cave, Vandura Mountain, Deeper Banuta, Vengoth Castle, Robson Isle, \z
-	Drillworm Caves, Crystal Grounds, Middle Spike.",
-}
+	flees_below = 80, steady = 80,
+	avoids = { "fire" },
 
-monster.health = 650
-monster.maxHealth = 650
-monster.race = "undead"
-monster.corpse = 8105
-monster.speed = 115
-monster.manaCost = 0
+	says = { "Stomp." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small stone", chance = 10, count = 10 },
+		{ "gold coin", chance = 43, count = 100 },
+		{ "gold coin", chance = 50, count = 30 },
+		{ "blank rune", chance = 10 },
+		{ "strong mana potion", chance = 1.91 },
+		{ "earth arrow", chance = 20.16, count = 30 },
+		{ 8894, chance = 0.35 }, -- heavily rusted armor
+		{ "small topaz", chance = 0.62 },
+		{ "lump of earth", chance = 20.46 },
+		{ "clay lump", chance = 0.57 },
+		{ 12600, chance = 0.47 }, -- coal
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 35, energy = 100, earth = 100, fire = -25, ice = 5, holy = 50, death = 40 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 80,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+		{ element = "earth", damage = { 72, 105 }, chance = 10, range = 7, effect = "green rings", missile = "small earth" },
+		{ element = "physical", damage = { 0, 100 }, chance = 10, range = 7, radius = 2, effect = "poff", missile = "large rock", aim = "target" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 200, 260 }, every = 2 }, chance = 20, length = 6, effect = "big plants" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 100, 140 }, every = 2 }, chance = 10, radius = 5, effect = "poison area", missile = "poison" },
+		{ slows = { by = 0.33, lasts = 5 }, chance = 10, range = 5, effect = "small plants" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Stomp.", yell = false },
-}
-
-monster.loot = {
-	{ name = "small stone", chance = 10000, maxCount = 10 },
-	{ name = "gold coin", chance = 43000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 30 },
-	{ name = "blank rune", chance = 10000 },
-	{ name = "strong mana potion", chance = 1910 },
-	{ name = "earth arrow", chance = 20160, maxCount = 30 },
-	{ id = 8894, chance = 350 }, -- heavily rusted armor
-	{ name = "small topaz", chance = 620 },
-	{ name = "lump of earth", chance = 20460 },
-	{ name = "clay lump", chance = 570 },
-	{ id = 12600, chance = 470 }, -- coal
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -72, maxDamage = -105, range = 7, shootEffect = CONST_ANI_SMALLEARTH, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -100, range = 7, radius = 2, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_POFF, target = true },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 20, minDamage = -200, maxDamage = -260, length = 6, spread = 0, effect = CONST_ME_BIGPLANTS, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -100, maxDamage = -140, radius = 5, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -330, range = 5, effect = CONST_ME_SMALLPLANTS, target = true, duration = 5000 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 45,
-	mitigation = 0.78,
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 60, maxDamage = 80, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 35 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 45, defense = 25, mitigation = 0.78,
+	defenses = {
+		{ heals = { 60, 80 }, chance = 5, effect = "blue magic" },
+	},
+})

@@ -1,31 +1,57 @@
-local internalNpcName = "Irmana"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
+local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 78,
-	lookBody = 90,
-	lookLegs = 13,
-	lookFeet = 14,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Irmana", {
+	outfit = { look = 140, head = 78, body = 90, legs = 13, feet = 14, addons = 3 },
+	shop = {
+		{ "ape fur", sell = 120 },
+		{ "badger fur", id = 10299, sell = 15 },
+		{ "black wool", sell = 300 },
+		{ "blue piece of cloth", sell = 200 },
+		{ "brown piece of cloth", sell = 100 },
+		{ "bunch of troll hair", sell = 30 },
+		{ "dirty turban", sell = 120 },
+		{ "downy feather", sell = 20 },
+		{ "earflap", sell = 40 },
+		{ "frost giant pelt", sell = 160 },
+		{ "geomancer's robe", sell = 80 },
+		{ "ghostly tissue", sell = 90 },
+		{ "gloom wolf fur", sell = 70 },
+		{ "green dragon leather", sell = 100 },
+		{ "green piece of cloth", sell = 200 },
+		{ "jewelled belt", sell = 180 },
+		{ "lion's mane", sell = 60 },
+		{ "lizard leather", sell = 150 },
+		{ "minotaur leather", sell = 80 },
+		{ "necromantic robe", sell = 250 },
+		{ "noble turban", sell = 430 },
+		{ "piece of crocodile leather", sell = 15 },
+		{ "purple robe", sell = 110 },
+		{ "red dragon leather", sell = 200 },
+		{ "red piece of cloth", sell = 300 },
+		{ "rope belt", sell = 66 },
+		{ "royal tapestry", sell = 1000 },
+		{ "safety pin", sell = 120 },
+		{ "shaggy tail", sell = 25 },
+		{ "silky fur", sell = 35 },
+		{ "simple dress", sell = 50 },
+		{ "skunk tail", sell = 50 },
+		{ "snake skin", sell = 400 },
+		{ "spool of yarn", sell = 1000 },
+		{ "striped fur", sell = 50 },
+		{ "tattered piece of robe", sell = 120 },
+		{ "thick fur", sell = 150 },
+		{ "velvet tapestry", id = 8923, sell = 800 },
+		{ "warwolf fur", sell = 30 },
+		{ "werewolf fur", sell = 380 },
+		{ "white piece of cloth", sell = 100 },
+		{ "winter wolf fur", sell = 20 },
+		{ "wool", sell = 15 },
+		{ "yellow piece of cloth", sell = 150 },
+	},
+	messages = {
+		greet = "Welcome to the house of fashion, |PLAYERNAME|!",
+	},
+})
 
 local function creatureSayCallbackFemale(npc, creature, type, message)
 	local player = Player(creature)
@@ -181,7 +207,6 @@ local function creatureSayCallbackMale(npc, creature, type, message)
 	return true
 end
 
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -253,54 +278,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the house of fashion, |PLAYERNAME|!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "ape fur", clientId = 5883, sell = 120 },
-	{ itemName = "badger fur", clientId = 10299, sell = 15 },
-	{ itemName = "black wool", clientId = 11448, sell = 300 },
-	{ itemName = "blue piece of cloth", clientId = 5912, sell = 200 },
-	{ itemName = "brown piece of cloth", clientId = 5913, sell = 100 },
-	{ itemName = "bunch of troll hair", clientId = 9689, sell = 30 },
-	{ itemName = "dirty turban", clientId = 11456, sell = 120 },
-	{ itemName = "downy feather", clientId = 11684, sell = 20 },
-	{ itemName = "earflap", clientId = 17819, sell = 40 },
-	{ itemName = "frost giant pelt", clientId = 9658, sell = 160 },
-	{ itemName = "geomancer's robe", clientId = 11458, sell = 80 },
-	{ itemName = "ghostly tissue", clientId = 9690, sell = 90 },
-	{ itemName = "gloom wolf fur", clientId = 22007, sell = 70 },
-	{ itemName = "green dragon leather", clientId = 5877, sell = 100 },
-	{ itemName = "green piece of cloth", clientId = 5910, sell = 200 },
-	{ itemName = "jewelled belt", clientId = 11470, sell = 180 },
-	{ itemName = "lion's mane", clientId = 9691, sell = 60 },
-	{ itemName = "lizard leather", clientId = 5876, sell = 150 },
-	{ itemName = "minotaur leather", clientId = 5878, sell = 80 },
-	{ itemName = "necromantic robe", clientId = 11475, sell = 250 },
-	{ itemName = "noble turban", clientId = 11486, sell = 430 },
-	{ itemName = "piece of crocodile leather", clientId = 10279, sell = 15 },
-	{ itemName = "purple robe", clientId = 11473, sell = 110 },
-	{ itemName = "red dragon leather", clientId = 5948, sell = 200 },
-	{ itemName = "red piece of cloth", clientId = 5911, sell = 300 },
-	{ itemName = "rope belt", clientId = 11492, sell = 66 },
-	{ itemName = "royal tapestry", clientId = 9045, sell = 1000 },
-	{ itemName = "safety pin", clientId = 11493, sell = 120 },
-	{ itemName = "shaggy tail", clientId = 10407, sell = 25 },
-	{ itemName = "silky fur", clientId = 10292, sell = 35 },
-	{ itemName = "simple dress", clientId = 3568, sell = 50 },
-	{ itemName = "skunk tail", clientId = 10274, sell = 50 },
-	{ itemName = "snake skin", clientId = 9694, sell = 400 },
-	{ itemName = "spool of yarn", clientId = 5886, sell = 1000 },
-	{ itemName = "striped fur", clientId = 10293, sell = 50 },
-	{ itemName = "tattered piece of robe", clientId = 9684, sell = 120 },
-	{ itemName = "thick fur", clientId = 10307, sell = 150 },
-	{ itemName = "velvet tapestry", clientId = 8923, sell = 800 },
-	{ itemName = "warwolf fur", clientId = 10318, sell = 30 },
-	{ itemName = "werewolf fur", clientId = 10317, sell = 380 },
-	{ itemName = "white piece of cloth", clientId = 5909, sell = 100 },
-	{ itemName = "winter wolf fur", clientId = 10295, sell = 20 },
-	{ itemName = "wool", clientId = 10319, sell = 15 },
-	{ itemName = "yellow piece of cloth", clientId = 5914, sell = 150 },
-}
-
-npcType:register(npcConfig)

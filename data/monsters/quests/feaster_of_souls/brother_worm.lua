@@ -1,104 +1,26 @@
-local mType = Game.createMonsterType("Brother Worm")
-local monster = {}
+monster("Brother Worm", {
+	description = "Brother Worm",
+	health = 300000, experience = 30000, speed = 250,
+	outfit = { look = 295 },
+	race = "undead",
+	corpse = 8119,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Brother Worm"
-monster.experience = 30000
-monster.outfit = {
-	lookType = 295,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	flees_below = 1, steady = 95,
+	events = { "BrotherWormDeath" },
 
-monster.events = {
-	"BrotherWormDeath",
-}
+	resists = { physical = 90, energy = 90, earth = 90, fire = 90, ["life drain"] = 90, ["mana drain"] = 90, drown = 90, ice = 90, holy = 90, death = 90 },
+	immune = { "paralysis", "invisibility" },
 
-monster.health = 300000
-monster.maxHealth = 300000
-monster.race = "undead"
-monster.corpse = 8119
-monster.speed = 250
-monster.manaCost = 0
+	attacks = {
+		{ "melee", damage = { 600, 800 }, over_time = { condition = "poison", total = 4, every = 4 } },
+		{ element = "earth", damage = { 1125, 2250 }, chance = 30, radius = 6, effect = "biting plant" },
+	},
 
-monster.changeTarget = {
-	interval = 60000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 600, maxDamage = -800, condition = { type = CONDITION_POISON, totalDamage = 4, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_EARTHDAMAGE, minDamage = -1125, maxDamage = -2250, radius = 6, effect = CONST_ME_CARNIPHILA, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 10,
-	--	mitigation = ???,
-	{ name = "speed", interval = 10000, chance = 40, speedChange = 510, effect = CONST_ME_MAGIC_GREEN, target = false, duration = 20000 },
-	{ name = "combat", interval = 2000, chance = 60, type = COMBAT_HEALING, minDamage = 350, maxDamage = 600, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 90 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 90 },
-	{ type = COMBAT_FIREDAMAGE, percent = 90 },
-	{ type = COMBAT_LIFEDRAIN, percent = 90 },
-	{ type = COMBAT_MANADRAIN, percent = 90 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 90 },
-	{ type = COMBAT_ICEDAMAGE, percent = 90 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 90 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 90 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 15,
+	defenses = {
+		{ hastens = { by = 0.51, lasts = 20 }, every = 10, chance = 40, effect = "green magic" },
+		{ heals = { 350, 600 }, chance = 60, effect = "blue magic" },
+	},
+})

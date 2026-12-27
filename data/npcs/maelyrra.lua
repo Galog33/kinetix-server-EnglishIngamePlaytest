@@ -1,33 +1,15 @@
-local internalNpcName = "Maelyrra"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 989,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
-
 local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+
+local npcHandler = npc("Maelyrra", {
+	job = "banker",
+	outfit = { look = 989 },
+	messages = {
+		greet = "Nature's blessings! Welcome to the land of dreams.",
+		farewell = "May your path always be even.",
+		walkaway = "May your path always be even.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -150,11 +132,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Nature's blessings! Welcome to the land of dreams.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May your path always be even.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May your path always be even.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,51 +1,25 @@
-local internalNpcName = "Aldo"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 40,
-	lookBody = 37,
-	lookLegs = 116,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.shop = {
-	{ itemName = "brass helmet", clientId = 3354, buy = 120, sell = 30 },
-	{ itemName = "brass legs", clientId = 3372, buy = 195, sell = 49 },
-	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 17 },
-	{ itemName = "chain legs", clientId = 3558, buy = 80, sell = 25 },
-	{ itemName = "iron helmet", clientId = 3353, buy = 390, sell = 150 },
-	{ itemName = "leather boots", clientId = 3552, buy = 10, sell = 2 },
-	{ itemName = "leather helmet", clientId = 3355, buy = 12, sell = 4 },
-	{ itemName = "leather legs", clientId = 3559, buy = 10, sell = 9 },
-	{ itemName = "legion helmet", clientId = 3374, sell = 22 },
-	{ itemName = "plate legs", clientId = 3557, sell = 115 },
-	{ itemName = "sandals", clientId = 3551, buy = 2 },
-	{ itemName = "small axe", clientId = 3462, sell = 5 },
-	{ itemName = "soldier helmet", clientId = 3375, buy = 110, sell = 16 },
-	{ itemName = "steel helmet", clientId = 3351, buy = 580, sell = 293 },
-	{ itemName = "studded helmet", clientId = 3376, buy = 63, sell = 20 },
-	{ itemName = "studded legs", clientId = 3362, buy = 50, sell = 15 },
-	{ itemName = "viking helmet", clientId = 3367, buy = 265, sell = 66 },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Aldo", {
+	outfit = { look = 128, head = 40, body = 37, legs = 116, feet = 95 },
+	shop = {
+		{ "brass helmet", buy = 120, sell = 30 },
+		{ "brass legs", buy = 195, sell = 49 },
+		{ "chain helmet", buy = 52, sell = 17 },
+		{ "chain legs", buy = 80, sell = 25 },
+		{ "iron helmet", buy = 390, sell = 150 },
+		{ "leather boots", buy = 10, sell = 2 },
+		{ "leather helmet", buy = 12, sell = 4 },
+		{ "leather legs", buy = 10, sell = 9 },
+		{ "legion helmet", sell = 22 },
+		{ "plate legs", sell = 115 },
+		{ "sandals", buy = 2 },
+		{ "small axe", sell = 5 },
+		{ "soldier helmet", buy = 110, sell = 16 },
+		{ "steel helmet", buy = 580, sell = 293 },
+		{ "studded helmet", buy = 63, sell = 20 },
+		{ "studded legs", buy = 50, sell = 15 },
+		{ "viking helmet", buy = 265, sell = 66 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -82,5 +56,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

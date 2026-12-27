@@ -1,143 +1,53 @@
-local mType = Game.createMonsterType("Branchy Crawler")
-local monster = {}
+monster("Branchy Crawler", {
+	health = 27000, experience = 17860, speed = 235,
+	outfit = { look = 1297 },
+	corpse = 33809,
+	pushes_creatures = false,
 
-monster.description = "a branchy crawler"
-monster.experience = 17860
-monster.outfit = {
-	lookType = 1297,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1931, class = "plant", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Rotten Wasteland.",
+	},
 
-monster.raceId = 1931
-monster.Bestiary = {
-	class = "Plant",
-	race = BESTY_RACE_PLANT,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Rotten Wasteland.",
-}
+	retarget = false,
+	events = { "FourthTaintBossesPrepareDeath" },
 
-monster.events = {
-	"FourthTaintBossesPrepareDeath",
-}
+	says = { "Bones are just sticks. They break easily.", "Decay!", "I'll make you crawl, too!" },
 
-monster.health = 27000
-monster.maxHealth = 27000
-monster.race = "blood"
-monster.corpse = 33809
-monster.speed = 235
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 55.48 },
+		{ "gold ingot", chance = 9.09 },
+		{ "ultimate health potion", chance = 8.81, count = 8 },
+		{ "roots", chance = 6 },
+		{ "blue gem", chance = 1.9 },
+		{ "crawler's essence", chance = 1.45 },
+		{ "terra legs", chance = 0.97 },
+		{ "green gem", chance = 0.8 },
+		{ "hammer of wrath", chance = 0.76 },
+		{ "violet gem", chance = 0.65 },
+		{ "crystal crossbow", chance = 0.63 },
+		{ "nightmare blade", chance = 0.54 },
+		{ "twiceslicer", chance = 0.42 },
+		{ "crystalline sword", chance = 0.39 },
+		{ "ruthless axe", chance = 0.33 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { energy = -5, earth = 50, fire = -9, holy = 40, death = -15 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 950 } },
+		{ element = "earth", damage = { 1100, 1300 }, chance = 15, range = 7, effect = "green rings", missile = "piercing bolt" },
+		{ element = "earth", damage = { 1000, 1280 }, chance = 22, radius = 4, effect = "small plants", aim = "target" },
+		{ element = "holy", damage = { 1100, 1250 }, chance = 22, radius = 4, effect = "holy" },
+		{ element = "holy", damage = { 1100, 1400 }, chance = 15, range = 7, effect = "holy area", missile = "small holy" },
+		{ "root", chance = 1 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	armor = 100, defense = 100, mitigation = 3.04,
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Bones are just sticks. They break easily.", yell = false },
-	{ text = "Decay!", yell = false },
-	{ text = "I'll make you crawl, too!", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 55480 },
-	{ name = "gold ingot", chance = 9090 },
-	{ name = "ultimate health potion", chance = 8810, maxCount = 8 },
-	{ name = "roots", chance = 6000 },
-	{ name = "blue gem", chance = 1900 },
-	{ name = "crawler's essence", chance = 1450 },
-	{ name = "terra legs", chance = 970 },
-	{ name = "green gem", chance = 800 },
-	{ name = "hammer of wrath", chance = 760 },
-	{ name = "violet gem", chance = 650 },
-	{ name = "crystal crossbow", chance = 630 },
-	{ name = "nightmare blade", chance = 540 },
-	{ name = "twiceslicer", chance = 420 },
-	{ name = "crystalline sword", chance = 390 },
-	{ name = "ruthless axe", chance = 330 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -950 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -1100, maxDamage = -1300, range = 7, shootEffect = CONST_ANI_PIERCINGBOLT, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 22, type = COMBAT_EARTHDAMAGE, minDamage = -1000, maxDamage = -1280, radius = 4, effect = CONST_ME_SMALLPLANTS, target = true },
-	{ name = "combat", interval = 2000, chance = 22, type = COMBAT_HOLYDAMAGE, minDamage = -1100, maxDamage = -1250, radius = 4, effect = CONST_ME_HOLYDAMAGE, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HOLYDAMAGE, minDamage = -1100, maxDamage = -1400, range = 7, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYAREA, target = true },
-	{ name = "root", interval = 2000, chance = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	mitigation = 3.04,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = -9 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onThink = function(monster, interval)
-	monster:tryTeleportToPlayer("My growth is your death!")
-end
-
-mType:register(monster)
+	on_think = function(monster, interval)
+		monster:tryTeleportToPlayer("My growth is your death!")
+	end,
+})

@@ -1,35 +1,16 @@
-local internalNpcName = "Testserver Assistant"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {
+local gifts = {
 	amountMoney = 100, --1kk
 	amountLevel = 100,
 	maxLevel = 800,
 }
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 60,
-	lookBody = 24,
-	lookLegs = 38,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Testserver Assistant", {
+	job = "trader",
+	outfit = { look = 140, head = 60, body = 24, legs = 38 },
+	messages = {
+		greet = "Hey |PLAYERNAME|. I'm Testserver Assistant and I can give {money}, {experience} and {blessing} which will be useful for testing on " .. configManager.getString(configKeys.SERVER_NAME) .. " server." .. " You can too to back to level 8 with {reset}.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -40,15 +21,15 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "money") or MsgContains(message, "gold") then
 		npcHandler:say("There you have", npc, creature)
-		player:addItem(3043, npcConfig.amountMoney)
+		player:addItem(3043, gifts.amountMoney)
 	end
 
 	if MsgContains(message, "exp") or MsgContains(message, "experience") then
-		if player:getLevel() > npcConfig.maxLevel then
+		if player:getLevel() > gifts.maxLevel then
 			npcHandler:say("You can not take it anymore", npc, creature)
 		else
 			npcHandler:say("Here you are |PLAYERNAME|.", npc, creature)
-			local level = player:getLevel() + npcConfig.amountLevel - 1
+			local level = player:getLevel() + gifts.amountLevel - 1
 			local experience = ((50 * level * level * level) - (150 * level * level) + (400 * level)) / 3
 			player:addExperience(experience - player:getExperience(), true, true)
 		end
@@ -90,7 +71,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hey |PLAYERNAME|. I'm Testserver Assistant and I can give {money}, {experience} and {blessing} which will be useful for testing on " .. configManager.getString(configKeys.SERVER_NAME) .. " server." .. " You can too to back to level 8 with {reset}.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

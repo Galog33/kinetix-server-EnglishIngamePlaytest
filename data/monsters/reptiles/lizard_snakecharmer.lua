@@ -1,134 +1,53 @@
-local mType = Game.createMonsterType("Lizard Snakecharmer")
-local monster = {}
+monster("Lizard Snakecharmer", {
+	health = 325, experience = 210, speed = 172,
+	outfit = { look = 115 },
+	corpse = 6041,
+	illusionable = true, pushable = true, pushes_creatures = false,
 
-monster.description = "a lizard snakecharmer"
-monster.experience = 210
-monster.outfit = {
-	lookType = 115,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 115
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Chor, Forbidden Temple.",
-}
-
-monster.health = 325
-monster.maxHealth = 325
-monster.race = "blood"
-monster.corpse = 6041
-monster.speed = 172
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 4,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 6,
-	summons = {
-		{ name = "cobra", chance = 20, interval = 2000, count = 6 },
+	bestiary = {
+		number = 115, class = "reptile", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Chor, Forbidden Temple.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I smeeeel warm blood!", yell = false },
-	{ text = "Shhhhhhh", yell = false },
-}
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 15, steady = 80,
+	avoids = { "fire", "energy" },
 
-monster.loot = {
-	{ name = "gold coin", chance = 83740, maxCount = 55 },
-	{ name = "small amethyst", chance = 520 },
-	{ name = "yellow gem", chance = 150 },
-	{ id = 3052, chance = 340 }, -- life ring
-	{ name = "life crystal", chance = 1430 },
-	{ name = "terra rod", chance = 920 },
-	{ name = "snakebite rod", chance = 230 },
-	{ name = "cape", chance = 8640 },
-	{ name = "charmer's tiara", chance = 230 },
-	{ name = "lizard leather", chance = 1320 },
-	{ name = "lizard scale", chance = 860 },
-	{ name = "mana potion", chance = 860 },
-}
+	says = { "I smeeeel warm blood!", "Shhhhhhh" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -30 },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 15, minDamage = -100, maxDamage = -200, range = 7, shootEffect = CONST_ANI_POISON, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -50, maxDamage = -110, range = 7, radius = 1, shootEffect = CONST_ANI_POISON, effect = CONST_ME_GREEN_RINGS, target = true },
-}
+	loot = {
+		{ "gold coin", chance = 83.74, count = 55 },
+		{ "small amethyst", chance = 0.52 },
+		{ "yellow gem", chance = 0.15 },
+		{ 3052, chance = 0.34 }, -- life ring
+		{ "life crystal", chance = 1.43 },
+		{ "terra rod", chance = 0.92 },
+		{ "snakebite rod", chance = 0.23 },
+		{ "cape", chance = 8.64 },
+		{ "charmer's tiara", chance = 0.23 },
+		{ "lizard leather", chance = 1.32 },
+		{ "lizard scale", chance = 0.86 },
+		{ "mana potion", chance = 0.86 },
+	},
 
-monster.defenses = {
-	defense = 15,
-	armor = 22,
-	mitigation = 0.38,
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_HEALING, minDamage = 50, maxDamage = 100, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE },
-}
+	resists = { physical = -10, energy = 20, earth = 100, fire = -10, ice = 20 },
+	immune = { "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 30 } },
+		-- poison
+		{ over_time = { condition = "poison", total = { 100, 200 }, every = 2 }, chance = 15, range = 7, missile = "poison" },
+		{ element = "earth", damage = { 50, 110 }, chance = 15, range = 7, radius = 1, effect = "green rings", missile = "poison", aim = "target" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 22, defense = 15, mitigation = 0.38,
+	defenses = {
+		{ heals = { 50, 100 }, chance = 50, effect = "blue magic" },
+		{ invisible = 10, chance = 10, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 6,
+		{ "cobra", chance = 20 },
+	},
+})

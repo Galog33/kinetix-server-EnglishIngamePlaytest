@@ -1,138 +1,57 @@
-local mType = Game.createMonsterType("Venerable Girtablilu")
-local monster = {}
+monster("Venerable Girtablilu", {
+	health = 8500, experience = 5300, speed = 180,
+	outfit = { look = 1407, head = 38, body = 58, legs = 114, feet = 2, addons = 3 },
+	corpse = 36963,
 
-monster.description = "a venerable girtablilu"
-monster.experience = 5300
-monster.outfit = {
-	lookType = 1407,
-	lookHead = 38,
-	lookBody = 58,
-	lookLegs = 114,
-	lookFeet = 2,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2098, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Ruins of Nuur",
+	},
 
-monster.raceId = 2098
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Ruins of Nuur",
-}
+	prefers = { nearest = 100 },
+	distance = 4, steady = 70,
 
-monster.health = 8500
-monster.maxHealth = 8500
-monster.race = "blood"
-monster.corpse = 36963
-monster.speed = 180
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 70, count = 19 },
+		{ "gold ingot", chance = 15.92, count = 2 },
+		{ "small diamond", chance = 5.36, count = 6 },
+		{ "cyan crystal fragment", chance = 5.21, count = 3 },
+		{ "scorpion charm", chance = 5.21 },
+		{ 3039, chance = 4.91 }, -- red gem
+		{ "old girtablilu carapace", chance = 4.76 },
+		{ "violet gem", chance = 4.17 },
+		{ "northwind rod", chance = 3.57 },
+		{ "wand of cosmic energy", chance = 2.68 },
+		{ "blue crystal shard", chance = 2.53 },
+		{ "red crystal fragment", chance = 2.53 },
+		{ "violet crystal shard", chance = 2.53 },
+		{ "yellow gem", chance = 2.53 },
+		{ "underworld rod", chance = 2.08 },
+		{ "wand of voodoo", chance = 2.08 },
+		{ "blue gem", chance = 1.93 },
+		{ 23529, chance = 1.93 }, -- ring of blue plasma
+		{ "green crystal fragment", chance = 1.64 },
+		{ "green crystal shard", chance = 1.64 },
+		{ "wand of defiance", chance = 1.34 },
+		{ "wood cape", chance = 1.34 },
+		{ "necrotic rod", chance = 1.04 },
+		{ "springsprout rod", chance = 1.04 },
+		{ "wand of decay", chance = 1.04 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = -10, earth = 20, holy = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 550 }, effect = "blood" },
+		{ element = "death", damage = { 200, 500 }, every = 2.75, chance = 30, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "earth", damage = { 200, 400 }, chance = 20, length = 4, effect = "poison hit" },
+		{ element = "earth", damage = { 200, 400 }, chance = 40, radius = 3, effect = "poison hit" },
+		{ "girtablilu poison wave", damage = { 200, 400 }, chance = 30 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 70000, maxCount = 19 },
-	{ name = "gold ingot", chance = 15920, maxCount = 2 },
-	{ name = "small diamond", chance = 5360, maxCount = 6 },
-	{ name = "cyan crystal fragment", chance = 5210, maxCount = 3 },
-	{ name = "scorpion charm", chance = 5210, maxCount = 1 },
-	{ id = 3039, chance = 4910, maxCount = 1 }, -- red gem
-	{ name = "old girtablilu carapace", chance = 4760, maxCount = 1 },
-	{ name = "violet gem", chance = 4170, maxCount = 1 },
-	{ name = "northwind rod", chance = 3570 },
-	{ name = "wand of cosmic energy", chance = 2680 },
-	{ name = "blue crystal shard", chance = 2530 },
-	{ name = "red crystal fragment", chance = 2530 },
-	{ name = "violet crystal shard", chance = 2530 },
-	{ name = "yellow gem", chance = 2530 },
-	{ name = "underworld rod", chance = 2080 },
-	{ name = "wand of voodoo", chance = 2080 },
-	{ name = "blue gem", chance = 1930 },
-	{ id = 23529, chance = 1930 }, -- ring of blue plasma
-	{ name = "green crystal fragment", chance = 1640 },
-	{ name = "green crystal shard", chance = 1640 },
-	{ name = "wand of defiance", chance = 1340 },
-	{ name = "wood cape", chance = 1340 },
-	{ name = "necrotic rod", chance = 1040 },
-	{ name = "springsprout rod", chance = 1040 },
-	{ name = "wand of decay", chance = 1040 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -550, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2750, chance = 30, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -500, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -400, length = 4, spread = 0, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -400, radius = 3, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "girtablilu poison wave", interval = 2000, chance = 30, minDamage = -200, maxDamage = -400 },
-}
-
-monster.defenses = {
-	defense = 80,
-	armor = 80,
-	mitigation = 2.16,
-	{ name = "speed", interval = 1000, chance = 10, speedChange = 160, effect = CONST_ME_POFF, target = false, duration = 4000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 80, defense = 80, mitigation = 2.16,
+	defenses = {
+		{ hastens = { by = 0.16, lasts = 4 }, every = 1, chance = 10, effect = "poff" },
+	},
+})

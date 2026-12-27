@@ -1,40 +1,23 @@
-local internalNpcName = "Liane"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 77,
-	lookBody = 98,
-	lookLegs = 79,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Welcome to the post office!" },
-	{ text = "Hey, send a letter to your friend now and then. Keep in touch, you know." },
-	{ text = "If you need help with letters or parcels, just ask me. I can explain everything." },
-	{ text = "No, no, no, there IS no parcel bug, I'm telling you!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Liane", {
+	outfit = { look = 136, head = 77, body = 98, legs = 79, feet = 114 },
+	says = {
+		"Welcome to the post office!",
+		"Hey, send a letter to your friend now and then. Keep in touch, you know.",
+		"If you need help with letters or parcels, just ask me. I can explain everything.",
+		"No, no, no, there IS no parcel bug, I'm telling you!",
+	},
+	shop = {
+		{ "label", buy = 1 },
+		{ "letter", buy = 8 },
+		{ "parcel", id = 3503, buy = 15 },
+	},
+	messages = {
+		greet = "Hello. How may I help you |PLAYERNAME|? Ask me for a trade if you want to buy something. I can also explain the {mail} system.",
+		farewell = "It was a pleasure to help you, |PLAYERNAME|.",
+		walkaway = "It was a pleasure to help you, |PLAYERNAME|.",
+		trade = "Here. Don't forget that you need to buy a label too if you want to send a parcel. Always write the name of the {receiver} in the first line.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -69,15 +52,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hello. How may I help you |PLAYERNAME|? Ask me for a trade if you want to buy something. I can also explain the {mail} system.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "It was a pleasure to help you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "It was a pleasure to help you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Here. Don't forget that you need to buy a label too if you want to send a parcel. Always write the name of the {receiver} in the first line.")
-
-npcConfig.shop = {
-	{ itemName = "label", clientId = 3507, buy = 1 },
-	{ itemName = "letter", clientId = 3505, buy = 8 },
-	{ itemName = "parcel", clientId = 3503, buy = 15 },
-}
-
-npcType:register(npcConfig)

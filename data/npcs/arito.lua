@@ -1,31 +1,24 @@
-local internalNpcName = "Arito"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 59,
-	lookBody = 111,
-	lookLegs = 99,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Arito", {
+	outfit = { look = 132, head = 59, body = 111, legs = 99, feet = 115 },
+	says = { "Come in, have a drink and something to eat." },
+	shop = {
+		{ "bread", buy = 8 },
+		{ "cheese", buy = 12 },
+		{ "fish", buy = 6 },
+		{ "ham", buy = 16 },
+		{ "ice cube", sell = 250 },
+		{ "meat", buy = 10 },
+		{ "mug of beer", id = 2880, buy = 2, count = 3 },
+		{ "mug of lemonade", id = 2880, buy = 2, count = 12 },
+		{ "mug of water", id = 2880, buy = 1, count = 1 },
+		{ "mug of wine", id = 2880, buy = 3, count = 2 },
+	},
+	messages = {
+		farewell = "Do visit us again.",
+		walkaway = "Do visit us again.",
+		trade = "Sure, browse through my offers.",
+	},
+})
 
 local function greetCallback(npc, player)
 	if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask) == 2 then
@@ -85,30 +78,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Come in, have a drink and something to eat." },
-}
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Do visit us again.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Do visit us again.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Sure, browse through my offers.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 8 },
-	{ itemName = "cheese", clientId = 3607, buy = 12 },
-	{ itemName = "fish", clientId = 3578, buy = 6 },
-	{ itemName = "ham", clientId = 3582, buy = 16 },
-	{ itemName = "ice cube", clientId = 7441, sell = 250 },
-	{ itemName = "meat", clientId = 3577, buy = 10 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 2, count = 3 },
-	{ itemName = "mug of lemonade", clientId = 2880, buy = 2, count = 12 },
-	{ itemName = "mug of water", clientId = 2880, buy = 1, count = 1 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 3, count = 2 },
-}
-
-npcType:register(npcConfig)

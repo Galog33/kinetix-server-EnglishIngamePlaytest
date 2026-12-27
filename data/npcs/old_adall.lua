@@ -1,44 +1,21 @@
-local internalNpcName = "Old Adall"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 95,
-	lookBody = 26,
-	lookLegs = 115,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to the " .. keyword .. " end for |TRAVELCOST|?", cost = cost })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another time.", reset = true })
-end
-
-addTravelKeyword("east", 7, Position(32679, 32777, 7))
-addTravelKeyword("west", 7, Position(32558, 32780, 7))
-
--- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the east end of Port Hope or to the west end of the town, where would you like to go?" })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Old Adall", {
+	job = "sailor",
+	outfit = { look = 130, head = 95, body = 26, legs = 115, feet = 76 },
+	answers = {
+		{
+			"east",
+			text = "Do you seek a passage to the east end for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32679, 32777, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"west",
+			text = "Do you seek a passage to the west end for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32558, 32780, 7) },
+			no = "Maybe another time.",
+		},
+		{ "passage", text = "I can bring you either to the east end of Port Hope or to the west end of the town, where would you like to go?" },
+	},
+})

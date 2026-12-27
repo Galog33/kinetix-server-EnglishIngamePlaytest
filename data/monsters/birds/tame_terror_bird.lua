@@ -1,101 +1,23 @@
-local mType = Game.createMonsterType("Tame Terror Bird")
-local monster = {}
+monster("Tame Terror Bird", {
+	health = 300, experience = 0, speed = 106,
+	outfit = { look = 218 },
+	corpse = 6057,
+	mana = 490, convinceable = true, hostile = false,
 
-monster.description = "a tame terror bird"
-monster.experience = 0
-monster.outfit = {
-	lookType = 218,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 6057
-monster.speed = 106
-monster.manaCost = 490
+	says = { "Carrah! Carrah!", "Gruuuh Gruuuh." },
+	shouts = { "CRAAAHHH!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "meat", chance = 48.55, count = 3 },
+		{ "worm", chance = 9.54, count = 3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	attacks = {
+		{ "melee", damage = { 0, 90 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = false,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Carrah! Carrah!", yell = false },
-	{ text = "Gruuuh Gruuuh.", yell = false },
-	{ text = "CRAAAHHH!", yell = true },
-}
-
-monster.loot = {
-	{ name = "meat", chance = 48550, maxCount = 3 },
-	{ name = "worm", chance = 9540, maxCount = 3 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -90 },
-}
-
-monster.defenses = {
-	defense = 13,
-	armor = 13,
-	mitigation = 0.54,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 13, defense = 13, mitigation = 0.54,
+})

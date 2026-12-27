@@ -1,126 +1,46 @@
-local mType = Game.createMonsterType("Herald of Gloom")
-local monster = {}
+monster("Herald of Gloom", {
+	health = 340, experience = 450, speed = 85,
+	outfit = { look = 320 },
+	race = "undead",
+	corpse = 9001,
+	prey = false,
 
-monster.description = "a herald of gloom"
-monster.experience = 450
-monster.outfit = {
-	lookType = 320,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 586, class = "demon", kills = { 2, 3, 5 }, points = 50, stars = 3, occurrence = "very rare",
+		places = "Edron Hero Cave around the Lightbringers basin.",
+	},
 
-monster.raceId = 586
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 5,
-	FirstUnlock = 2,
-	SecondUnlock = 3,
-	CharmsPoints = 50,
-	Stars = 3,
-	Occurrence = 3,
-	Locations = "Edron Hero Cave around the Lightbringers basin.",
-}
+	retarget = false,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 340
-monster.maxHealth = 340
-monster.race = "undead"
-monster.corpse = 9001
-monster.speed = 85
-monster.manaCost = 0
+	says = {
+		"The powers of light are waning.",
+		"You will join us in eternal night!",
+		"The shadows will engulf the world.",
+	},
 
-monster.changeTarget = {
-	interval = 0,
-	chance = 8,
-}
+	loot = {
+		{ "midnight shard", chance = 1.886 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -10, earth = 70, fire = 40, holy = -10, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 90 } },
+		{ slows = { by = 0.6, lasts = 30 }, every = 3, chance = 10, range = 7, effect = "red magic" },
+		{ element = "holy", damage = { 90, 170 }, chance = 24, range = 4, missile = "small holy" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "The powers of light are waning.", yell = false },
-	{ text = "You will join us in eternal night!", yell = false },
-	{ text = "The shadows will engulf the world.", yell = false },
-}
-
-monster.loot = {
-	{ name = "midnight shard", chance = 1886 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -90 },
-	{ name = "speed", interval = 3000, chance = 10, speedChange = -600, range = 7, effect = CONST_ME_MAGIC_RED, target = true, duration = 30000 },
-	{ name = "combat", interval = 2000, chance = 24, type = COMBAT_HOLYDAMAGE, minDamage = -90, maxDamage = -170, range = 4, shootEffect = CONST_ANI_SMALLHOLY, target = false },
-}
-
-monster.defenses = {
-	defense = 55,
-	armor = 25,
-	mitigation = 1.32,
-	{ name = "speed", interval = 1000, chance = 15, speedChange = 200, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-	{ name = "invisible", interval = 5000, chance = 20, effect = CONST_ME_MAGIC_RED },
-	{ name = "outfit", interval = 1500, chance = 20, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "nightstalker" },
-	{ name = "outfit", interval = 1500, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "werewolf" },
-	{ name = "outfit", interval = 1500, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "the count" },
-	{ name = "outfit", interval = 1500, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "grim reaper" },
-	{ name = "outfit", interval = 1500, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "tarantula" },
-	{ name = "outfit", interval = 1500, chance = 10, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 6000, outfitMonster = "ferumbras" },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 70 },
-	{ type = COMBAT_FIREDAMAGE, percent = 40 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 55, mitigation = 1.32,
+	defenses = {
+		{ hastens = { by = 0.2, lasts = 20 }, every = 1, chance = 15, effect = "red magic" },
+		{ invisible = 10, every = 5, chance = 20, effect = "red magic" },
+		{ becomes = { monster = "nightstalker", lasts = 6 }, every = 1.5, chance = 20, effect = "blue magic" },
+		{ becomes = { monster = "werewolf", lasts = 6 }, every = 1.5, chance = 10, effect = "blue magic" },
+		{ becomes = { monster = "the count", lasts = 6 }, every = 1.5, chance = 10, effect = "blue magic" },
+		{ becomes = { monster = "grim reaper", lasts = 6 }, every = 1.5, chance = 10, effect = "blue magic" },
+		{ becomes = { monster = "tarantula", lasts = 6 }, every = 1.5, chance = 10, effect = "blue magic" },
+		{ becomes = { monster = "ferumbras", lasts = 6 }, every = 1.5, chance = 10, effect = "blue magic" },
+	},
+})

@@ -1,52 +1,76 @@
-local internalNpcName = "Lorek"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 19,
-	lookBody = 10,
-	lookLegs = 38,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination, condition)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. (text or keyword:titleCase()) .. " for |TRAVELCOST|?", cost = cost }, condition and function(player)
-		return player:getPawAndFurRank() >= 3
-	end or nil)
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe another time.", reset = true })
-end
-
-addTravelKeyword("west", "the west end of Port Hope", 7, Position(32558, 32780, 7))
-addTravelKeyword("centre", "the centre of Port Hope", 7, Position(32628, 32771, 7))
-addTravelKeyword("darama", nil, 30, Position(32987, 32729, 7))
-addTravelKeyword("center", "the centre of Port Hope", 0, Position(32628, 32771, 7))
-addTravelKeyword("chor", nil, 30, Position(32968, 32799, 7), true)
-addTravelKeyword("banuta", nil, 30, Position(32826, 32631, 7), true)
-addTravelKeyword("mountain", nil, 30, Position(32987, 32729, 7), true)
-addTravelKeyword("mountain pass", nil, 30, Position(32987, 32729, 7), true)
--- Basic
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he is some scary magician or so." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to west, centre, darama, chor or banuta." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Lorek", {
+	job = "sailor",
+	outfit = { look = 132, head = 19, body = 10, legs = 38, feet = 95 },
+	answers = {
+		{
+			"west",
+			text = "Do you seek a passage to " .. ("the west end of Port Hope" or ("west"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32558, 32780, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"centre",
+			text = "Do you seek a passage to " .. ("the centre of Port Hope" or ("centre"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 7,
+			yes = { travel = Position(32628, 32771, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"darama",
+			text = "Do you seek a passage to " .. (nil or ("darama"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 30,
+			yes = { travel = Position(32987, 32729, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"center",
+			text = "Do you seek a passage to " .. ("the centre of Port Hope" or ("center"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 0,
+			yes = { travel = Position(32628, 32771, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"chor",
+			text = "Do you seek a passage to " .. (nil or ("chor"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 30,
+			when = function(player)
+				return player:getPawAndFurRank() >= 3
+			end,
+			yes = { travel = Position(32968, 32799, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"banuta",
+			text = "Do you seek a passage to " .. (nil or ("banuta"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 30,
+			when = function(player)
+				return player:getPawAndFurRank() >= 3
+			end,
+			yes = { travel = Position(32826, 32631, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"mountain",
+			text = "Do you seek a passage to " .. (nil or ("mountain"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 30,
+			when = function(player)
+				return player:getPawAndFurRank() >= 3
+			end,
+			yes = { travel = Position(32987, 32729, 7) },
+			no = "Maybe another time.",
+		},
+		{
+			"mountain pass",
+			text = "Do you seek a passage to " .. (nil or ("mountain pass"):titleCase()) .. " for |TRAVELCOST|?",
+			cost = 30,
+			when = function(player)
+				return player:getPawAndFurRank() >= 3
+			end,
+			yes = { travel = Position(32987, 32729, 7) },
+			no = "Maybe another time.",
+		},
+		{ "ferumbras", text = "I heard he is some scary magician or so." },
+		{ "passage", text = "I can travel you to west, centre, darama, chor or banuta." },
+	},
+})

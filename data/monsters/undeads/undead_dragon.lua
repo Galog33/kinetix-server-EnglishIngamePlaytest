@@ -1,148 +1,64 @@
-local mType = Game.createMonsterType("Undead Dragon")
-local monster = {}
+monster("Undead Dragon", {
+	health = 8350, experience = 7500, speed = 165,
+	outfit = { look = 231 },
+	race = "undead",
+	corpse = 6305,
 
-monster.description = "an undead dragon"
-monster.experience = 7500
-monster.outfit = {
-	lookType = 231,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 282, class = "undead", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Helheim (single, isolated spawn), Pits of Inferno (Ashfalor's throneroom), Demon Forge (The Shadow Nexus and The Arcanum), under Razachai (including the Inner Sanctum), Chyllfroest, Oramond Fury Dungeon.",
+	},
 
-monster.raceId = 282
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Helheim (single, isolated spawn), Pits of Inferno (Ashfalor's throneroom), \z
-		Demon Forge (The Shadow Nexus and The Arcanum), under Razachai (including the Inner Sanctum), \z
-		Chyllfroest, Oramond Fury Dungeon.",
-}
+	steady = 70,
+	avoids = { "energy" },
 
-monster.health = 8350
-monster.maxHealth = 8350
-monster.race = "undead"
-monster.corpse = 6305
-monster.speed = 165
-monster.manaCost = 0
+	shouts = { "FEEEED MY ETERNAL HUNGER!", "I SENSE LIFE" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "golden mug", chance = 5.402 },
+		{ "black pearl", chance = 20.502, count = 2 },
+		{ "small sapphire", chance = 25.533, count = 2 },
+		{ "gold coin", chance = 31.95, count = 100 },
+		{ "gold coin", chance = 49.95, count = 98 },
+		{ "platinum coin", chance = 46.8, count = 5 },
+		{ "life crystal", chance = 2.25 },
+		{ "war axe", chance = 1.161 },
+		{ "golden armor", chance = 0.774 },
+		{ "knight armor", chance = 4.95 },
+		{ "royal helmet", chance = 1.548 },
+		{ "power bolt", chance = 13.671, count = 15 },
+		{ "hardened bone", chance = 12.762 },
+		{ 6299, chance = 1.035 }, -- death ring
+		{ "demonic essence", chance = 11.214 },
+		{ "assassin star", chance = 23.985, count = 5 },
+		{ "dragon slayer", chance = 0.774 },
+		{ "dragonbone staff", chance = 3.6 },
+		{ "great mana potion", chance = 19.341 },
+		{ "great health potion", chance = 19.08 },
+		{ "divine plate", chance = 0.387 },
+		{ "skullcracker armor", chance = 0.261 },
+		{ "gold ingot", chance = 0.513 },
+		{ "unholy bone", chance = 30.042 },
+		{ "spellweaver's robe", chance = 0.774 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 5, earth = 100, fire = 100, drown = 100, ice = 90, holy = -25, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 480 } },
+		{ element = "physical", damage = { 300, 400 }, chance = 5, range = 7, radius = 4, effect = "hit area", aim = "target" },
+		{ element = "death", damage = { 125, 600 }, chance = 10, range = 7, effect = "small clouds", missile = "sudden death" },
+		{ element = "earth", damage = { 100, 390 }, chance = 5, range = 7, radius = 4, effect = "poison area", missile = "poison", aim = "target" },
+		{ element = "earth", damage = { 0, 180 }, chance = 15, range = 7, effect = "poison area", missile = "poison" },
+		{ element = "earth", damage = { 150, 690 }, chance = 10, length = 8, spread = 3, effect = "poison area" },
+		{ element = "life drain", damage = { 300, 700 }, chance = 10, length = 8, spread = 3, effect = "red magic" },
+		{ element = "life drain", damage = { 100, 200 }, chance = 10, radius = 3, effect = "red magic" },
+		{ "undead dragon curse", chance = 10 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "FEEEED MY ETERNAL HUNGER!", yell = true },
-	{ text = "I SENSE LIFE", yell = true },
-}
-
-monster.loot = {
-	{ name = "golden mug", chance = 5402 },
-	{ name = "black pearl", chance = 20502, maxCount = 2 },
-	{ name = "small sapphire", chance = 25533, maxCount = 2 },
-	{ name = "gold coin", chance = 31950, maxCount = 100 },
-	{ name = "gold coin", chance = 49950, maxCount = 98 },
-	{ name = "platinum coin", chance = 46800, maxCount = 5 },
-	{ name = "life crystal", chance = 2250 },
-	{ name = "war axe", chance = 1161 },
-	{ name = "golden armor", chance = 774 },
-	{ name = "knight armor", chance = 4950 },
-	{ name = "royal helmet", chance = 1548 },
-	{ name = "power bolt", chance = 13671, maxCount = 15 },
-	{ name = "hardened bone", chance = 12762 },
-	{ id = 6299, chance = 1035 }, -- death ring
-	{ name = "demonic essence", chance = 11214 },
-	{ name = "assassin star", chance = 23985, maxCount = 5 },
-	{ name = "dragon slayer", chance = 774 },
-	{ name = "dragonbone staff", chance = 3600 },
-	{ name = "great mana potion", chance = 19341 },
-	{ name = "great health potion", chance = 19080 },
-	{ name = "divine plate", chance = 387 },
-	{ name = "skullcracker armor", chance = 261 },
-	{ name = "gold ingot", chance = 513 },
-	{ name = "unholy bone", chance = 30042 },
-	{ name = "spellweaver's robe", chance = 774 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -480 },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -400, range = 7, radius = 4, effect = CONST_ME_HITAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -125, maxDamage = -600, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_EARTHDAMAGE, minDamage = -100, maxDamage = -390, range = 7, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -180, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -150, maxDamage = -690, length = 8, spread = 3, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -300, maxDamage = -700, length = 8, spread = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -200, radius = 3, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "undead dragon curse", interval = 2000, chance = 10, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 200, maxDamage = 250, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 90 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+	defenses = {
+		{ heals = { 200, 250 }, chance = 15, effect = "blue magic" },
+	},
+})

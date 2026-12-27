@@ -1,118 +1,42 @@
-local mType = Game.createMonsterType("Bones")
-local monster = {}
+monster("Bones", {
+	description = "Bones",
+	health = 9500, experience = 3750, speed = 150,
+	outfit = { look = 231 },
+	race = "undead",
+	corpse = 6305,
+	reward_boss = true,
 
-monster.description = "Bones"
-monster.experience = 3750
-monster.outfit = {
-	lookType = 231,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 1,
 
-monster.health = 9500
-monster.maxHealth = 9500
-monster.race = "undead"
-monster.corpse = 6305
-monster.speed = 150
-monster.manaCost = 0
+	says = { "Your new name is breakfast.", "Keep that dog away!", "Out Fluffy! Out! Bad dog!", "Ahh, my old bones ..." },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "gold coin", count = 100 },
+		{ "gold coin", chance = 50, count = 90 },
+		{ 3091, chance = 10 }, -- sword ring
+		{ "broadsword", chance = 4 },
+		{ "magic plate armor", chance = 2 },
+		{ "spectral stone", chance = 0.8 },
+		{ "skull helmet", chance = 50 },
+		{ "soul orb", chance = 10 },
+		{ 6299, chance = 4 }, -- death ring
+		{ "demonic essence", chance = 1.538 },
+		{ 6570, chance = 5.538, count = 3 }, -- surprise bag
+		{ 6571, chance = 1.538 }, -- surprise bag
+		{ "dragonbone staff", chance = 50 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 845 } },
+		{ element = "life drain", damage = { 400, 600 }, every = 1, chance = 13, radius = 1, aim = "target" },
+		{ element = "death", damage = { 180, 500 }, every = 3, chance = 34, range = 1, radius = 1, missile = "death", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Your new name is breakfast.", yell = false },
-	{ text = "Keep that dog away!", yell = false },
-	{ text = "Out Fluffy! Out! Bad dog!", yell = false },
-	{ text = "Ahh, my old bones ...", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 90 },
-	{ id = 3091, chance = 10000 }, -- sword ring
-	{ name = "broadsword", chance = 4000 },
-	{ name = "magic plate armor", chance = 2000 },
-	{ name = "spectral stone", chance = 800 },
-	{ name = "skull helmet", chance = 50000 },
-	{ name = "soul orb", chance = 10000 },
-	{ id = 6299, chance = 4000 }, -- death ring
-	{ name = "demonic essence", chance = 1538 },
-	{ id = 6570, chance = 5538, maxCount = 3 }, -- surprise bag
-	{ id = 6571, chance = 1538 }, -- surprise bag
-	{ name = "dragonbone staff", chance = 50000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -845 },
-	{ name = "combat", interval = 1000, chance = 13, type = COMBAT_LIFEDRAIN, minDamage = -400, maxDamage = -600, radius = 1, target = true },
-	{ name = "combat", interval = 3000, chance = 34, type = COMBAT_DEATHDAMAGE, minDamage = -180, maxDamage = -500, range = 1, radius = 1, shootEffect = CONST_ANI_DEATH, target = true },
-}
-
-monster.defenses = {
-	defense = 55,
-	armor = 50,
-	mitigation = 2.00,
-	{ name = "combat", interval = 5000, chance = 25, type = COMBAT_HEALING, minDamage = 60, maxDamage = 100, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 50, defense = 55, mitigation = 2,
+	defenses = {
+		{ heals = { 60, 100 }, every = 5, chance = 25, effect = "blue magic" },
+	},
+})

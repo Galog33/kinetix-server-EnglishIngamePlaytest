@@ -1,138 +1,49 @@
-local mType = Game.createMonsterType("Capricious Phantom")
-local monster = {}
+monster("Capricious Phantom", {
+	health = 30000, experience = 19360, speed = 240,
+	outfit = { look = 1298, head = 81, body = 114, legs = 85, feet = 83 },
+	race = "undead",
+	corpse = 34121,
+	pushes_creatures = false,
 
-monster.description = "a capricious phantom"
-monster.experience = 19360
-monster.outfit = {
-	lookType = 1298,
-	lookHead = 81,
-	lookBody = 114,
-	lookLegs = 85,
-	lookFeet = 83,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1932, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Ebb and Flow.",
+	},
 
-monster.raceId = 1932
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Ebb and Flow.",
-}
+	retarget = false,
+	distance = 4,
+	events = { "FourthTaintBossesPrepareDeath" },
 
-monster.events = {
-	"FourthTaintBossesPrepareDeath",
-}
+	says = { "I hope you can't swim.", "Troubled Water. Troubled you!", "You should shiver!", "You will leak blood." },
 
-monster.health = 30000
-monster.maxHealth = 30000
-monster.race = "undead"
-monster.corpse = 34121
-monster.speed = 240
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 88.521 },
+		{ "great spirit potion", chance = 70.007, count = 5 },
+		{ "blue gem", chance = 10.727 },
+		{ "gold ingot", chance = 10.727 },
+		{ "capricious heart", chance = 8.584 },
+		{ "violet gem", chance = 5.369 },
+		{ "capricious robe", chance = 2.679 },
+		{ 23529, chance = 2.143 }, -- ring of blue plasma
+		{ "fur armor", chance = 1.881 },
+		{ "wood cape", chance = 1.607 },
+		{ 23542, chance = 1.345 }, -- collar of blue plasma
+		{ "glacial rod", chance = 1.072 },
+		{ "ornate crossbow", chance = 1.072 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { physical = -10, earth = 50 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 900 } },
+		{ element = "earth", damage = { 850, 1200 }, every = 3, chance = 20, range = 7, radius = 3, effect = "green rings", missile = "poison arrow", aim = "target" },
+		{ element = "earth", damage = { 700, 1050 }, chance = 10, length = 6, spread = 4, effect = "green rings" },
+		{ element = "ice", damage = { 850, 900 }, every = 3, chance = 20, radius = 3, effect = "ice tornado" },
+		{ element = "ice", damage = { 850, 1100 }, every = 3, chance = 20, range = 7, radius = 4, effect = "ice attack", aim = "target" },
+		{ "ice chain", damage = { 1100, 1300 }, chance = 15, range = 7 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I hope you can't swim.", yell = false },
-	{ text = "Troubled Water. Troubled you!", yell = false },
-	{ text = "You should shiver!", yell = false },
-	{ text = "You will leak blood.", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 88521 },
-	{ name = "great spirit potion", chance = 70007, maxCount = 5 },
-	{ name = "blue gem", chance = 10727 },
-	{ name = "gold ingot", chance = 10727 },
-	{ name = "capricious heart", chance = 8584 },
-	{ name = "violet gem", chance = 5369 },
-	{ name = "capricious robe", chance = 2679 },
-	{ id = 23529, chance = 2143 }, -- ring of blue plasma
-	{ name = "fur armor", chance = 1881 },
-	{ name = "wood cape", chance = 1607 },
-	{ id = 23542, chance = 1345 }, -- collar of blue plasma
-	{ name = "glacial rod", chance = 1072 },
-	{ name = "ornate crossbow", chance = 1072 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -900 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -850, maxDamage = -1200, range = 7, radius = 3, shootEffect = CONST_ANI_POISONARROW, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -700, maxDamage = -1050, length = 6, spread = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -850, maxDamage = -900, radius = 3, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -850, maxDamage = -1100, range = 7, radius = 4, effect = CONST_ME_ICEATTACK, target = true },
-	{ name = "ice chain", interval = 2000, chance = 15, minDamage = -1100, maxDamage = -1300, range = 7 },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	mitigation = 2.45,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100, mitigation = 2.45,
+})

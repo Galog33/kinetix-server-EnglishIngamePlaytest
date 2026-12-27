@@ -1,47 +1,36 @@
-local internalNpcName = "Wentworth"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 97,
-	lookBody = 19,
-	lookLegs = 124,
-	lookFeet = 115,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Waste not, want not!" },
-	{ text = "Don't burden yourself with too much cash - store it here!" },
-	{ text = "Don't take the money and run - deposit it and walk instead!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local count = {}
-
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	count[playerId] = nil
 	return true
 end
+
+local npcHandler = npc("Wentworth", {
+	job = "banker",
+	outfit = { look = 151, head = 97, body = 19, legs = 124, feet = 115, addons = 1 },
+	still = true,
+	says = {
+		"Waste not, want not!",
+		"Don't burden yourself with too much cash - store it here!",
+		"Don't take the money and run - deposit it and walk instead!",
+	},
+	messages = {
+		greet = "Yes? What may I do for you, |PLAYERNAME|? Bank business, perhaps?",
+		farewell = "Have a nice day.",
+		walkaway = "Have a nice day.",
+	},
+	answers = {
+		{ "money", text = "We can {change} money for you. You can also access your {bank account}." },
+		{ "change", text = "There are three different coin types in Tibia: 100 gold coins equal 1 platinum coin, 100 platinum coins equal 1 crystal coin. So if you'd like to change 100 gold into 1 platinum, simply say '{change gold}' and then '1 platinum'." },
+		{ "bank", text = "We can {change} money for you. You can also access your {bank account}." },
+		{ "advanced", text = "Your bank account will be used automatically when you want to {rent} a house or place an offer on an item on the {market}. Let me know if you want to know about how either one works." },
+		{ "help", text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. You can also {transfer} money to other characters, provided that they have a vocation." },
+		{ "functions", text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. You can also {transfer} money to other characters, provided that they have a vocation." },
+		{ "basic", text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. You can also {transfer} money to other characters, provided that they have a vocation." },
+		{ "job", text = "I work in this bank. I can change money for you and help you with your bank account." },
+		{ "transfer", text = "I'm afraid this service is not available to you until you reach the World mainland." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -318,55 +307,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "money" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "We can {change} money for you. You can also access your {bank account}.",
-})
-keywordHandler:addKeyword({ "change" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "There are three different coin types in Tibia: 100 gold coins equal 1 platinum coin, \z
-			100 platinum coins equal 1 crystal coin. \z
-			So if you'd like to change 100 gold into 1 platinum, simply say '{change gold}' and then '1 platinum'.",
-})
-keywordHandler:addKeyword({ "bank" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "We can {change} money for you. You can also access your {bank account}.",
-})
-keywordHandler:addKeyword({ "advanced" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Your bank account will be used automatically when you want to {rent} a house or place an offer \z
-			on an item on the {market}. Let me know if you want to know about how either one works.",
-})
-keywordHandler:addKeyword({ "help" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. \z
-			You can also {transfer} money to other characters, provided that they have a vocation.",
-})
-keywordHandler:addKeyword({ "functions" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. \z
-			You can also {transfer} money to other characters, provided that they have a vocation.",
-})
-keywordHandler:addKeyword({ "basic" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "You can check the {balance} of your bank account, {deposit} money or {withdraw} it. \z
-			You can also {transfer} money to other characters, provided that they have a vocation.",
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I work in this bank. I can change money for you and help you with your bank account.",
-})
-keywordHandler:addKeyword({ "transfer" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I'm afraid this service is not available to you until you reach the World mainland.",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Yes? What may I do for you, |PLAYERNAME|? Bank business, perhaps?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Have a nice day.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Have a nice day.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,35 +1,15 @@
-local internalNpcName = "Demon Mother"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 1
-
--- ASSUMED(15.40): the sources do not show the clothes
-npcConfig.outfit = {
-	lookType = 35,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Demon Mother", {
+	-- ASSUMED(15.40): the sources do not show the clothes
+	outfit = { look = 35 },
+	walks = { squares = 1 },
+	messages = {
+		greet = "Shhh! My {babies} are crying already!",
+		farewell = "Quiet at last.",
+		walkaway = "Quiet at last.",
+	},
+})
 
 -- ASSUMED(15.40): her words
-
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	if not player or not npcHandler:checkInteraction(npc, creature) then
@@ -57,10 +37,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Shhh! My {babies} are crying already!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Quiet at last.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Quiet at last.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,128 +1,50 @@
-local mType = Game.createMonsterType("Gargoyle")
-local monster = {}
-
-monster.description = "a gargoyle"
-monster.experience = 150
-monster.outfit = {
-	lookType = 95,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 95
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Meriana Gargoyle Cave, Ankrahmun Tombs, Mal'ouquah, Goroma, Deeper Banuta, \z
-		Formorgar Mines, Vengoth, Farmine Mines, Upper Spike and Medusa Tower.",
-}
-
-monster.health = 250
-monster.maxHealth = 250
-monster.race = "undead"
-monster.corpse = 6027
-monster.speed = 100
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Gargoyle", {
+	health = 250, experience = 150, speed = 100,
+	outfit = { look = 95 },
+	race = "undead",
+	corpse = 6027,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 95, class = "magical", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Meriana Gargoyle Cave, Ankrahmun Tombs, Mal'ouquah, Goroma, Deeper Banuta, Formorgar Mines, Vengoth, Farmine Mines, Upper Spike and Medusa Tower.",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Feel my claws, softskin.", yell = false },
-	{ text = "There is a stone in your shoe!", yell = false },
-	{ text = "Stone sweet stone.", yell = false },
-	{ text = "Harrrr harrrr!", yell = false },
-	{ text = "Chhhhhrrrrk!", yell = false },
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	flees_below = 30, steady = 70,
+	avoids = { "fire", "energy" },
 
-monster.loot = {
-	{ id = 3012, chance = 1480 }, -- wolf tooth chain
-	{ name = "gold coin", chance = 88000, maxCount = 30 },
-	{ id = 3093, chance = 260 }, -- club ring
-	{ name = "morning star", chance = 2150 },
-	{ name = "steel helmet", chance = 850 },
-	{ name = "dark armor", chance = 300 },
-	{ name = "battle shield", chance = 1000 },
-	{ name = "strawberry", chance = 1810, maxCount = 5 },
-	{ name = "potato", chance = 9220, maxCount = 2 },
-	{ name = "stone wing", chance = 11730 },
-	{ name = "shiny stone", chance = 190 },
-	{ name = "piece of marble rock", chance = 630 },
-}
+	says = {
+		"Feel my claws, softskin.",
+		"There is a stone in your shoe!",
+		"Stone sweet stone.",
+		"Harrrr harrrr!",
+		"Chhhhhrrrrk!",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -65 },
-}
+	loot = {
+		{ 3012, chance = 1.48 }, -- wolf tooth chain
+		{ "gold coin", chance = 88, count = 30 },
+		{ 3093, chance = 0.26 }, -- club ring
+		{ "morning star", chance = 2.15 },
+		{ "steel helmet", chance = 0.85 },
+		{ "dark armor", chance = 0.3 },
+		{ "battle shield", chance = 1 },
+		{ "strawberry", chance = 1.81, count = 5 },
+		{ "potato", chance = 9.22, count = 2 },
+		{ "stone wing", chance = 11.73 },
+		{ "shiny stone", chance = 0.19 },
+		{ "piece of marble rock", chance = 0.63 },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 26,
-	mitigation = 0.78,
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 5, maxDamage = 15, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { physical = 20, earth = 100, fire = -10, ["life drain"] = 100, death = 40 },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 65 } },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 26, defense = 25, mitigation = 0.78,
+	defenses = {
+		{ heals = { 5, 15 }, chance = 20, effect = "blue magic" },
+	},
+})

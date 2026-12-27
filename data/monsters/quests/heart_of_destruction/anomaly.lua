@@ -1,148 +1,67 @@
-local mType = Game.createMonsterType("Anomaly")
-local monster = {}
+monster("Anomaly", {
+	description = "anomaly",
+	health = 290000, experience = 50000, speed = 200,
+	outfit = { look = 876, head = 38, body = 79, legs = 76, feet = 79, addons = 1 },
+	race = "venom",
+	corpse = 23564,
+	reward_boss = true,
 
-monster.description = "anomaly"
-monster.experience = 50000
-monster.outfit = {
-	lookType = 876,
-	lookHead = 38,
-	lookBody = 79,
-	lookLegs = 76,
-	lookFeet = 79,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 1219, rank = "archfoe" },
 
-monster.bosstiary = {
-	bossRaceId = 1219,
-	bossRace = RARITY_ARCHFOE,
-}
+	retarget = { every = 2, chance = 25 },
+	events = { "AnomalyTransform", "HeartBossDeath" },
 
-monster.health = 290000
-monster.maxHealth = 290000
-monster.race = "venom"
-monster.corpse = 23564
-monster.speed = 200
-monster.manaCost = 0
+	loot = {
+		{ 22721, count = 4 }, -- gold token
+		{ 23509 }, -- mysterious remains
+		{ 23510 }, -- odd organ
+		{ 3031, count = 200 }, -- gold coin
+		{ 3035, count = 30 }, -- platinum coin
+		{ 16119, chance = 8, count = 3 }, -- blue crystal shard
+		{ 16120, chance = 8, count = 3 }, -- violet crystal shard
+		{ 16121, chance = 8, count = 3 }, -- green crystal shard
+		{ 3033, chance = 8, count = 10 }, -- small amethyst
+		{ 3028, chance = 8, count = 10 }, -- small diamond
+		{ 9057, chance = 8, count = 10 }, -- small topaz
+		{ 238, chance = 8, count = 10 }, -- great mana potion
+		{ 7642, chance = 8, count = 5 }, -- great spirit potion
+		{ 7643, chance = 8, count = 5 }, -- ultimate health potion
+		{ 23545, chance = 8, count = 5 }, -- energy drink
+		{ 3037, chance = 8 }, -- yellow gem
+		{ 3041, chance = 6 }, -- blue gem
+		{ 3038, chance = 6 }, -- green gem
+		{ 23542, chance = 3.5 }, -- collar of blue plasma
+		{ 23529, chance = 3.5 }, -- ring of blue plasma
+		{ 23531, chance = 3.5 }, -- ring of green plasma
+		{ 23511, chance = 8 }, -- curious matter
+		{ 23519, chance = 8 }, -- frozen lightning
+		{ 16160, chance = 4, unique = true }, -- crystalline sword
+		{ 828, chance = 4 }, -- lightning headband
+		{ 7427, chance = 3 }, -- chaos mace
+		{ 7451, chance = 3 }, -- shadow sceptre
+		{ 8073, chance = 3 }, -- spellbook of warding
+		{ 822, chance = 2.5 }, -- lightning legs
+		{ 825, chance = 2.5 }, -- lightning robe
+		{ 23474, chance = 1.6, unique = true }, -- tiara of power
+		{ 23477, chance = 1.6, unique = true }, -- void boots
+		{ 6553, chance = 1.6, unique = true }, -- ruthless axe
+		{ 282, chance = 1.6, count = 3 }, -- giant shimmering pearl (brown)
+	},
 
-monster.events = {
-	"AnomalyTransform",
-	"HeartBossDeath",
-}
+	resists = { physical = -20, energy = -20, earth = 20, fire = -20, ["life drain"] = 100, drown = 100, holy = -20 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
+	attacks = {
+		{ "melee", damage = { 300, 1400 } },
+		{ element = "death", damage = { 300, 600 }, chance = 25, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
+		{ "anomaly wave", damage = { 500, 900 }, chance = 25 },
+		{ element = "physical", damage = { 600, 1000 }, chance = 25, length = 9, effect = "explosion hit" },
+		{ element = "life drain", damage = { 300, 600 }, chance = 25, length = 9, effect = "red magic" },
+		{ "anomaly break", chance = 40 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 22721, chance = 100000, maxCount = 4 }, -- gold token
-	{ id = 23509, chance = 100000 }, -- mysterious remains
-	{ id = 23510, chance = 100000 }, -- odd organ
-	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 30 }, -- platinum coin
-	{ id = 16119, chance = 8000, maxCount = 3 }, -- blue crystal shard
-	{ id = 16120, chance = 8000, maxCount = 3 }, -- violet crystal shard
-	{ id = 16121, chance = 8000, maxCount = 3 }, -- green crystal shard
-	{ id = 3033, chance = 8000, maxCount = 10 }, -- small amethyst
-	{ id = 3028, chance = 8000, maxCount = 10 }, -- small diamond
-	{ id = 9057, chance = 8000, maxCount = 10 }, -- small topaz
-	{ id = 238, chance = 8000, maxCount = 10 }, -- great mana potion
-	{ id = 7642, chance = 8000, maxCount = 5 }, -- great spirit potion
-	{ id = 7643, chance = 8000, maxCount = 5 }, -- ultimate health potion
-	{ id = 23545, chance = 8000, maxCount = 5 }, -- energy drink
-	{ id = 3037, chance = 8000 }, -- yellow gem
-	{ id = 3041, chance = 6000 }, -- blue gem
-	{ id = 3038, chance = 6000 }, -- green gem
-	{ id = 23542, chance = 3500 }, -- collar of blue plasma
-	{ id = 23529, chance = 3500 }, -- ring of blue plasma
-	{ id = 23531, chance = 3500 }, -- ring of green plasma
-	{ id = 23511, chance = 8000 }, -- curious matter
-	{ id = 23519, chance = 8000 }, -- frozen lightning
-	{ id = 16160, chance = 4000, unique = true }, -- crystalline sword
-	{ id = 828, chance = 4000 }, -- lightning headband
-	{ id = 7427, chance = 3000 }, -- chaos mace
-	{ id = 7451, chance = 3000 }, -- shadow sceptre
-	{ id = 8073, chance = 3000 }, -- spellbook of warding
-	{ id = 822, chance = 2500 }, -- lightning legs
-	{ id = 825, chance = 2500 }, -- lightning robe
-	{ id = 23474, chance = 1600, unique = true }, -- tiara of power
-	{ id = 23477, chance = 1600, unique = true }, -- void boots
-	{ id = 6553, chance = 1600, unique = true }, -- ruthless axe
-	{ id = 282, chance = 1600, maxCount = 3 }, -- giant shimmering pearl (brown)
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -300, maxDamage = -1400 },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -600, radius = 4, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "anomaly wave", interval = 2000, chance = 25, minDamage = -500, maxDamage = -900, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_PHYSICALDAMAGE, minDamage = -600, maxDamage = -1000, length = 9, spread = 0, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -300, maxDamage = -600, length = 9, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "anomaly break", interval = 2000, chance = 40, target = false },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HEALING, minDamage = 150, maxDamage = 400, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100,
+	defenses = {
+		{ heals = { 150, 400 }, chance = 30, effect = "blue magic" },
+	},
+})

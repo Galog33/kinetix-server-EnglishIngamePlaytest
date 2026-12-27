@@ -1,128 +1,47 @@
-local mType = Game.createMonsterType("Energetic Book")
-local monster = {}
+monster("Energetic Book", {
+	health = 18500, experience = 12034, speed = 220,
+	outfit = { look = 1061, head = 15, body = 91, legs = 85 },
+	race = "ink",
+	corpse = 28778,
 
-monster.description = "an energetic book"
-monster.experience = 12034
-monster.outfit = {
-	lookType = 1061,
-	lookHead = 15,
-	lookBody = 91,
-	lookLegs = 85,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1665, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Secret Library (energy section).",
+	},
 
-monster.raceId = 1665
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Secret Library (energy section).",
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
+	avoids = { "poison" },
 
-monster.health = 18500
-monster.maxHealth = 18500
-monster.race = "ink"
-monster.corpse = 28778
-monster.speed = 220
-monster.manaCost = 0
+	says = { "Flood the room with curious energy!", "zup zup zup zuuuuup!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "platinum coin", count = 28 },
+		{ 28569, chance = 0.9, count = 8 }, -- book page
+		{ 28570, chance = 0.9, count = 7 }, -- glowing rune
+		{ "ultimate health potion", chance = 10, count = 7 },
+		{ "ultimate mana potion", chance = 10, count = 7 },
+		{ "energy ball", chance = 0.9, count = 7 },
+		{ 28566, chance = 0.8, count = 7 }, -- silken bookmark
+		{ "lightning pendant", chance = 0.5 },
+		{ "lightning boots", chance = 0.5 },
+		{ "lightning headband", chance = 0.5 },
+		{ "might ring", chance = 0.5 },
+		{ "spellweaver's robe", chance = 0.35 },
+		{ "wand of defiance", chance = 0.35 },
+		{ "haunted blade", chance = 0.55 },
+		{ "lightning legs", chance = 0.35 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 100, earth = -10, holy = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 100, 200 } },
+		{ element = "energy", damage = { 200, 680 }, chance = 14, range = 7, missile = "energy" },
+		{ element = "energy", damage = { 200, 505 }, chance = 40, radius = 3, effect = "energy area" },
+		{ element = "physical", damage = { 200, 700 }, every = 1.5, chance = 30, length = 8, effect = "stun" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Flood the room with curious energy!", yell = false },
-	{ text = "zup zup zup zuuuuup!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 28 },
-	{ id = 28569, chance = 900, maxCount = 8 }, -- book page
-	{ id = 28570, chance = 900, maxCount = 7 }, -- glowing rune
-	{ name = "ultimate health potion", chance = 10000, maxCount = 7 },
-	{ name = "ultimate mana potion", chance = 10000, maxCount = 7 },
-	{ name = "energy ball", chance = 900, maxCount = 7 },
-	{ id = 28566, chance = 800, maxCount = 7 }, -- silken bookmark
-	{ name = "lightning pendant", chance = 500 },
-	{ name = "lightning boots", chance = 500 },
-	{ name = "lightning headband", chance = 500 },
-	{ name = "might ring", chance = 500 },
-	{ name = "spellweaver's robe", chance = 350 },
-	{ name = "wand of defiance", chance = 350 },
-	{ name = "haunted blade", chance = 550 },
-	{ name = "lightning legs", chance = 350 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -100, maxDamage = -200 },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -680, range = 7, shootEffect = CONST_ANI_ENERGY, target = false },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -505, radius = 3, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 1500, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -700, length = 8, spread = 0, effect = CONST_ME_STUN, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 82,
-	mitigation = 2.16,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 82, defense = 40, mitigation = 2.16,
+})

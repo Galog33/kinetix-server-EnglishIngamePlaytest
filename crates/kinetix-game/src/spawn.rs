@@ -219,6 +219,7 @@ impl World {
         if heal {
             creature.set_max_health(kind.max_health);
             creature.gain_health(u32::MAX);
+            creature.lose_health(kind.missing.min(kind.max_health.saturating_sub(1)));
         } else {
             creature.set_max_health(most);
             creature.gain_health(health);

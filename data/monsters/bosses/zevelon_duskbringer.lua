@@ -1,127 +1,51 @@
-local mType = Game.createMonsterType("Zevelon Duskbringer")
-local monster = {}
+monster("Zevelon Duskbringer", {
+	description = "Zevelon Duskbringer",
+	health = 1400, experience = 1800, speed = 155,
+	outfit = { look = 287 },
+	race = "undead",
+	corpse = 8109,
+	reward_boss = true,
 
-monster.description = "Zevelon Duskbringer"
-monster.experience = 1800
-monster.outfit = {
-	lookType = 287,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 475, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 475,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 1400
-monster.maxHealth = 1400
-monster.race = "undead"
-monster.corpse = 8109
-monster.speed = 155
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Vampire", chance = 40, interval = 3000, count = 3 },
+	says = {
+		"I want Your Blood",
+		"Come Here!",
+		"I will be still around when my 'noble' race is gone.",
+		"Human blood is not suitable for drinking!",
+		"Human blood is a hardly suitable drink.",
+		"Your short live is coming to an end.",
+		"Ashari Mortals. Come and stay forever!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I want Your Blood", yell = false },
-	{ text = "Come Here!", yell = false },
-	{ text = "I will be still around when my 'noble' race is gone.", yell = false },
-	{ text = "Human blood is not suitable for drinking!", yell = false },
-	{ text = "Human blood is a hardly suitable drink.", yell = false },
-	{ text = "Your short live is coming to an end.", yell = false },
-	{ text = "Ashari Mortals. Come and stay forever!", yell = false },
-}
+	loot = {
+		{ 236, chance = 4 }, -- strong health potion
+		{ 3027, chance = 8 }, -- black pearl
+		{ 8192 }, -- vampire lord token
+		{ 3035, chance = 50, count = 5 }, -- platinum coin
+		{ 3031, count = 75 }, -- gold coin
+		{ 3434, chance = 4.5 }, -- vampire shield
+	},
 
-monster.loot = {
-	{ id = 236, chance = 4000 }, -- strong health potion
-	{ id = 3027, chance = 8000 }, -- black pearl
-	{ id = 8192, chance = 100000 }, -- vampire lord token
-	{ id = 3035, chance = 50000, maxCount = 5 }, -- platinum coin
-	{ id = 3031, chance = 100000, maxCount = 75 }, -- gold coin
-	{ id = 3434, chance = 4500 }, -- vampire shield
-}
+	resists = { physical = 50, earth = 100, holy = -5, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 65, attack = 75 },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = 0, maxDamage = -200, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "speed", interval = 2000, chance = 15, target = true },
-}
+	attacks = {
+		{ "melee", skill = 65, attack = 75 },
+		{ element = "death", damage = { 0, 200 }, every = 1, chance = 12, effect = "death area", missile = "sudden death" },
+		{ hastens = { by = 0, lasts = 10 }, chance = 15, aim = "target" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_HEALING, minDamage = 100, maxDamage = 235, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 3000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-}
+	armor = 30, defense = 30,
+	defenses = {
+		{ heals = { 100, 235 }, every = 1, chance = 12, effect = "blue magic" },
+		{ invisible = 10, every = 3, chance = 25, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Vampire", every = 3, chance = 40 },
+	},
+})

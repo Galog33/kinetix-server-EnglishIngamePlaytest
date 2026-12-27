@@ -1,124 +1,37 @@
-local mType = Game.createMonsterType("Misguided Bully")
-local monster = {}
+monster("Misguided Bully", {
+	health = 2000, experience = 1200, speed = 90,
+	outfit = { look = 159, head = 58, body = 21, legs = 41, feet = 76 },
+	corpse = 26125,
+	pushes_creatures = false,
 
-monster.description = "a misguided bully"
-monster.experience = 1200
-monster.outfit = {
-	lookType = 159,
-	lookHead = 58,
-	lookBody = 21,
-	lookLegs = 41,
-	lookFeet = 76,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1412, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Misguided Camp accessible via Outlaw Camp's portal.",
+	},
 
-monster.raceId = 1412
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Misguided Camp accessible via Outlaw Camp's portal.",
-}
+	retarget = { every = 4, chance = 20 },
+	steady = 95,
+	events = { "GlowingRubbishAmuletDeath" },
 
-monster.health = 2000
-monster.maxHealth = 2000
-monster.race = "blood"
-monster.corpse = 26125
-monster.speed = 90
-monster.manaCost = 0
+	says = { "Found one!", "You shall be guided.", "Fortune brought you here, now let us lead you." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	loot = {
+		{ 3031, count = 153 }, -- gold coin
+		{ 25296, chance = 5.61 }, -- rubbish amulet
+		{ 9058, chance = 4.93 }, -- gold ingot
+		{ 3041, chance = 4.63 }, -- blue gem
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 20, earth = 30, ice = 10, holy = -30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.events = {
-	"GlowingRubbishAmuletDeath",
-}
+	attacks = {
+		{ "melee", damage = { 0, 320 } },
+		{ element = "physical", damage = { 180, 230 }, chance = 20, range = 7, missile = "spear" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Found one!", yell = false },
-	{ text = "You shall be guided.", yell = false },
-	{ text = "Fortune brought you here, now let us lead you.", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 153 }, -- gold coin
-	{ id = 25296, chance = 5610 }, -- rubbish amulet
-	{ id = 9058, chance = 4930 }, -- gold ingot
-	{ id = 3041, chance = 4630 }, -- blue gem
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -320 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -180, maxDamage = -230, range = 7, shootEffect = CONST_ANI_SPEAR, target = true },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 30,
-	mitigation = 1.32,
-	{ name = "heal monster", interval = 2000, chance = 20, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 30 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 35, mitigation = 1.32,
+	defenses = {
+		{ "heal monster", chance = 20 },
+	},
+})

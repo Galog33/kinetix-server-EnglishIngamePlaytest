@@ -1,110 +1,30 @@
-local mType = Game.createMonsterType("Larva")
-local monster = {}
+monster("Larva", {
+	health = 70, experience = 44, speed = 62,
+	outfit = { look = 82 },
+	race = "venom",
+	corpse = 6023,
+	mana = 355, summonable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a larva"
-monster.experience = 44
-monster.outfit = {
-	lookType = 82,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 82, class = "vermin", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Larva Caves, Ankrahmun Tombs, Lions Rock, Gardens of Night (unreachable)",
+	},
 
-monster.raceId = 82
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Larva Caves, Ankrahmun Tombs, Lions Rock, Gardens of Night (unreachable)",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy" },
 
-monster.health = 70
-monster.maxHealth = 70
-monster.race = "venom"
-monster.corpse = 6023
-monster.speed = 62
-monster.manaCost = 355
+	loot = {
+		{ "gold coin", chance = 63, count = 15 },
+		{ "meat", chance = 14.666 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	resists = { energy = 10, earth = 100, fire = -10, ice = -5 },
+	immune = { "paralysis" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 35 }, over_time = { condition = "poison", total = 15, every = 4 } },
+	},
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 63000, maxCount = 15 },
-	{ name = "meat", chance = 14666 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -35, condition = { type = CONDITION_POISON, totalDamage = 15, interval = 4000 } },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 5,
-	mitigation = 0.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 5, defense = 10, mitigation = 0.28,
+})

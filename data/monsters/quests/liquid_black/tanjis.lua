@@ -1,121 +1,42 @@
-local mType = Game.createMonsterType("Tanjis")
-local monster = {}
+monster("Tanjis", {
+	description = "Tanjis",
+	health = 30000, experience = 15000, speed = 280,
+	outfit = { look = 446 },
+	corpse = 13801,
+	reward_boss = true,
 
-monster.description = "Tanjis"
-monster.experience = 15000
-monster.outfit = {
-	lookType = 446,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 775, rank = "bane" },
 
-monster.events = {
-	"DeeplingBossDeath",
-}
+	retarget = { every = 2, chance = 50 },
+	flees_below = 60, steady = 95,
+	events = { "DeeplingBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 775,
-	bossRace = RARITY_BANE,
-}
+	shouts = { "JAU QJELL, JAKHN JEH KENH!!" },
 
-monster.health = 30000
-monster.maxHealth = 30000
-monster.race = "blood"
-monster.corpse = 13801
-monster.speed = 280
-monster.manaCost = 0
+	loot = {
+		{ "depth ocrea", chance = 1.2 },
+		{ "ornate mace", chance = 1.1, unique = true },
+		{ "ornate shield", chance = 1.1 },
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 50,
-}
+	resists = { physical = -1, energy = 10, earth = -5, fire = 100, ice = 100, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 600 } },
+		{ element = "mana drain", damage = { 200, 600 }, every = 2.5, chance = 20, range = 7, radius = 4, effect = "biting plant", missile = "poison", aim = "target" },
+		{ element = "ice", damage = { 200, 400 }, every = 3.5, chance = 27, range = 7, radius = 4, effect = "ice area", missile = "ice", aim = "target" },
+		{ element = "ice", damage = { 100, 400 }, every = 3.5, chance = 15, range = 1, radius = 1, aim = "target" },
+		{ element = "drown", damage = { 200, 500 }, every = 2.3, chance = 11, range = 7, radius = 4, effect = "water splash", missile = "ice", aim = "target" },
+		{ element = "mana drain", damage = { 200, 600 }, every = 2.3, chance = 14, range = 7, radius = 7, effect = "bubbles" },
+		{ element = "physical", damage = { 100, 400 }, chance = 10, range = 7, radius = 1, missile = "large rock", aim = "target" },
+		{ element = "death", damage = { 300, 800 }, every = 1.2, chance = 7, length = 8, spread = 3, effect = "small clouds" },
+		{ element = "energy", damage = { 200, 500 }, chance = 14, length = 8, spread = 3, effect = "purple energy" },
+		{ slows = { by = 0.6, lasts = 15 }, every = 2.15, chance = 16, range = 7, radius = 1, aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 60,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "JAU QJELL, JAKHN JEH KENH!!", yell = true },
-}
-
-monster.loot = {
-	{ name = "depth ocrea", chance = 1200 },
-	{ name = "ornate mace", chance = 1100, unique = true },
-	{ name = "ornate shield", chance = 1100 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -600 },
-	{ name = "combat", interval = 2500, chance = 20, type = COMBAT_MANADRAIN, minDamage = -200, maxDamage = -600, range = 7, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_CARNIPHILA, target = true },
-	{ name = "combat", interval = 3500, chance = 27, type = COMBAT_ICEDAMAGE, minDamage = -200, maxDamage = -400, range = 7, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_ICEAREA, target = true },
-	{ name = "combat", interval = 3500, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -100, maxDamage = -400, range = 1, radius = 1, target = true },
-	{ name = "combat", interval = 2300, chance = 11, type = COMBAT_DROWNDAMAGE, minDamage = -200, maxDamage = -500, range = 7, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_WATERSPLASH, target = true },
-	{ name = "combat", interval = 2300, chance = 14, type = COMBAT_MANADRAIN, minDamage = -200, maxDamage = -600, range = 7, radius = 7, effect = CONST_ME_BUBBLES, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -400, range = 7, radius = 1, shootEffect = CONST_ANI_LARGEROCK, target = true },
-	{ name = "combat", interval = 1200, chance = 7, type = COMBAT_DEATHDAMAGE, minDamage = -300, maxDamage = -800, length = 8, spread = 3, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -500, length = 8, spread = 3, effect = CONST_ME_PURPLEENERGY, target = false },
-	{ name = "speed", interval = 2150, chance = 16, speedChange = -600, range = 7, radius = 1, target = true, duration = 15000 },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	--	mitigation = ???,
-	{ name = "combat", interval = 3000, chance = 40, type = COMBAT_HEALING, minDamage = 800, maxDamage = 1100, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+	defenses = {
+		{ heals = { 800, 1100 }, every = 3, chance = 40, effect = "blue magic" },
+	},
+})

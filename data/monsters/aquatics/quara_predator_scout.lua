@@ -1,122 +1,39 @@
-local mType = Game.createMonsterType("Quara Predator Scout")
-local monster = {}
-
-monster.description = "a quara predator scout"
-monster.experience = 400
-monster.outfit = {
-	lookType = 20,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 238
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Malada, Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
-}
-
-monster.health = 890
-monster.maxHealth = 890
-monster.race = "blood"
-monster.corpse = 6067
-monster.speed = 85
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Quara Predator Scout", {
+	health = 890, experience = 400, speed = 85,
+	outfit = { look = 20 },
+	corpse = 6067,
+	light = { level = 2, color = 35 },
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
 
-monster.light = {
-	level = 2,
-	color = 35,
-}
+	bestiary = {
+		number = 238, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Malada, Hrodmir Quara Scout Caves, Quara Grotto, Oramond.",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Gnarrr!", yell = false },
-	{ text = "Tcharrr!", yell = false },
-	{ text = "Rrrah!", yell = false },
-	{ text = "Rraaar!", yell = false },
-}
+	prefers = { nearest = 100 },
+	avoids = { "energy", "poison" },
 
-monster.loot = {
-	{ name = "gold coin", chance = 50000, maxCount = 60 },
-	{ name = "gold coin", chance = 48000, maxCount = 72 },
-	{ name = "quara bone", chance = 10150 },
-	{ name = "scale armor", chance = 8960 },
-	{ name = "double axe", chance = 5770 },
-	{ name = "shrimp", chance = 5050, maxCount = 5 },
-	{ name = "small diamond", chance = 5020, maxCount = 2 },
-	{ name = "two handed sword", chance = 3010 },
-	{ name = "fish fin", chance = 1080 },
-	{ name = "northwind rod", chance = 960 },
-}
+	says = { "Gnarrr!", "Tcharrr!", "Rrrah!", "Rraaar!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -193, effect = CONST_ME_DRAWBLOOD },
-}
+	loot = {
+		{ "gold coin", chance = 50, count = 60 },
+		{ "gold coin", chance = 48, count = 72 },
+		{ "quara bone", chance = 10.15 },
+		{ "scale armor", chance = 8.96 },
+		{ "double axe", chance = 5.77 },
+		{ "shrimp", chance = 5.05, count = 5 },
+		{ "small diamond", chance = 5.02, count = 2 },
+		{ "two handed sword", chance = 3.01 },
+		{ "fish fin", chance = 1.08 },
+		{ "northwind rod", chance = 0.96 },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 1.04,
-}
+	resists = { energy = -10, earth = -10, fire = 100, ["life drain"] = 100, drown = 100, ice = 100 },
+	immune = { "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 193 }, effect = "blood" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 1.04,
+})

@@ -1,31 +1,12 @@
-local internalNpcName = "Lynda"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 138,
-	lookHead = 79,
-	lookBody = 81,
-	lookLegs = 67,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler, keywordHandler = npc("Lynda", {
+	job = "trader",
+	outfit = { look = 138, head = 79, body = 81, legs = 67, feet = 95 },
+	messages = {
+		greet = "Welcome in the name of the gods, pilgrim |PLAYERNAME|!",
+		farewell = "Be careful on your journeys.",
+		walkaway = "Be careful on your journeys.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -216,7 +197,6 @@ local function confirmWedding(npc, creature, message, keywords, parameters, node
 	end
 	return true
 end
--- END --
 
 local function confirmRemoveEngage(npc, creature, message, keywords, parameters, node)
 	local player = Player(creature)
@@ -269,61 +249,73 @@ local function confirmDivorce(npc, creature, message, keywords, parameters, node
 	return true
 end
 
-local node1 = keywordHandler:addKeyword({ "marry" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to get married? Make sure you have a wedding ring and the wedding outfit box with you." })
-node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 1, text = "That's fine." })
-local node2 = node1:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "And who would you like to marry?" })
-node2:addChildKeyword({ "[%w]" }, tryEngage, {})
-
-local node3 = keywordHandler:addKeyword({ "celebration" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Is your soulmate and friends here with you for the celebration?" })
-node3:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, moveup = 1, text = "Then go bring them here!" })
-local node4 = node3:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Good, let's {begin} then!" }) --, confirmWedding, {})
-node4:addChildKeyword({ "begin" }, confirmWedding, {})
-
-keywordHandler:addKeyword({ "remove" }, confirmRemoveEngage, {})
-
-keywordHandler:addKeyword({ "divorce" }, confirmDivorce, {})
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome in the name of the gods, pilgrim |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Be careful on your journeys.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Be careful on your journeys.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "the first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he moved to a dungeon." })
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you, I'm fine, and humble in the knowledge that the Gods are with me." })
-keywordHandler:addKeyword({ "ice cream" }, StdModule.say, { npcHandler = npcHandler, text = "Ice cream?? What ... ice cream you are talking about?" })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is a favourite of the Gods of Evil and one of their Champions. He will have his come uppance one day." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "This fabled weapon was lost in ancient times. The person who finds it will be all but invincible." })
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "They are creatures of the Gods of Evil!" })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "May the Gods protect him. And others around him. It's not easy living the way he does. Nor is it safe." })
-keywordHandler:addKeyword({ "elements" }, StdModule.say, { npcHandler = npcHandler, text = "Once, all elements were one. But when Tibiasula was murdered by Zathroth, fire, water, air and earth were birthed." })
-keywordHandler:addKeyword({ "kingsday" }, StdModule.say, { npcHandler = npcHandler, text = "I don't care about worldly celebrations." })
-keywordHandler:addKeyword({ "pilgrim" }, StdModule.say, { npcHandler = npcHandler, text = "I am a priest of the great pantheon." })
-keywordHandler:addKeyword({ "citizen" }, StdModule.say, { npcHandler = npcHandler, text = "The things I know about our citizens are confidential." })
-keywordHandler:addKeyword({ "bastesh" }, StdModule.say, { npcHandler = npcHandler, text = "Bastesh, the deep one, is the Goddess of the sea and its creatures." })
-keywordHandler:addKeyword({ "priest" }, StdModule.say, { npcHandler = npcHandler, text = "Well, as a priest I can tell you everything about blessings. I can also carry out a marriage ceremony to bind your and your beloved's soul together." })
-keywordHandler:addKeyword({ "fardos" }, StdModule.say, { npcHandler = npcHandler, text = "Fardos is the Creator, the Great Obsever. He is our caretaker." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "Crunor, the Great Tree, is the father of all plant life. His branches provide shade and his sturdiness provides wisdom. He is an important God for many druids." })
-keywordHandler:addKeyword({ "nornur" }, StdModule.say, { npcHandler = npcHandler, text = "Nornur is the mysterious God of Fate. Who knows if he is its creator or just a chronist?" })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The world of Tibia is the creation of the Gods." })
-keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, text = "It is MY mission to teach, it is YOUR mission to fight!" })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "He is a follower of evil. The Gods will punish him in due course." })
-keywordHandler:addKeyword({ "kirok" }, StdModule.say, { npcHandler = npcHandler, text = "Kirok, the Mad One, is the god of scientists and jesters." })
-keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "Banor, the Heavenly Warrior, is the patron of those who combat evil. He is the gift of the Gods who inspires humanity." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Lynda. And the spirits tell me that you are |PLAYERNAME|." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I have had no enlightening visions lately." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus is our benevolent sovereign." })
-keywordHandler:addKeyword({ "slay" }, StdModule.say, { npcHandler = npcHandler, text = "It is MY mission to teach, it is YOUR mission to fight!" })
-keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, text = "Life is a gift of the Gods. Therefore, you should honour life and don't destroy it." })
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "The Gods of Good guard us and guide us and value life, the Gods of evil want to destroy us and steal our souls!" })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "The Gods we call Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." })
-keywordHandler:addKeyword({ "uman" }, StdModule.say, { npcHandler = npcHandler, text = "Uman is the positive aspect of magic. He brings us the secrets of the arcane arts." })
-keywordHandler:addKeyword({ "suon" }, StdModule.say, { npcHandler = npcHandler, text = "Suon is the Life Bringing Sun. He observes the creation with love and blesses us with warmth and growth." })
-keywordHandler:addKeyword({ "toth" }, StdModule.say, { npcHandler = npcHandler, text = "Toth, the Lord of Death, is the keeper of the souls, the guardian of the afterlife." })
-keywordHandler:addKeyword({ "sula" }, StdModule.say, { npcHandler = npcHandler, text = "Sula is the essence of the elemental power of water." })
-keywordHandler:addKeyword({ "fire" }, StdModule.say, { npcHandler = npcHandler, text = "Fire is one of the primal elemental forces, sometimes worshipped by tribal shamans." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a priest of the great pantheon." })
-keywordHandler:addKeyword({ "air" }, StdModule.say, { npcHandler = npcHandler, text = "Air is one of the primal elemental forces, sometimes worshipped by tribal shamans." })
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	{
+		"marry",
+		text = "Would you like to get married? Make sure you have a wedding ring and the wedding outfit box with you.",
+		answers = {
+			{ "no", text = "That's fine." },
+			{
+				"yes",
+				text = "And who would you like to marry?",
+				answers = {
+					{ "[%w]", run = tryEngage },
+				},
+			},
+		},
+	},
+	{
+		"celebration",
+		text = "Is your soulmate and friends here with you for the celebration?",
+		answers = {
+			{ "no", text = "Then go bring them here!" },
+			{
+				"yes",
+				text = "Good, let's {begin} then!",
+				answers = {
+					{ "begin", run = confirmWedding },
+				},
+			},
+		},
+	},
+	{ "remove", run = confirmRemoveEngage },
+	{ "divorce", run = confirmDivorce },
+	-- Dialogue keywords the NPC answers on the official server
+	{ "the first dragon", text = "I heard he moved to a dungeon." },
+	{ "how are you", text = "Thank you, I'm fine, and humble in the knowledge that the Gods are with me." },
+	{ "ice cream", text = "Ice cream?? What ... ice cream you are talking about?" },
+	{ "ferumbras", text = "He is a favourite of the Gods of Evil and one of their Champions. He will have his come uppance one day." },
+	{ "excalibug", text = "This fabled weapon was lost in ancient times. The person who finds it will be all but invincible." },
+	{ "monsters", text = "They are creatures of the Gods of Evil!" },
+	{ "eclesius", text = "May the Gods protect him. And others around him. It's not easy living the way he does. Nor is it safe." },
+	{ "elements", text = "Once, all elements were one. But when Tibiasula was murdered by Zathroth, fire, water, air and earth were birthed." },
+	{ "kingsday", text = "I don't care about worldly celebrations." },
+	{ "pilgrim", text = "I am a priest of the great pantheon." },
+	{ "citizen", text = "The things I know about our citizens are confidential." },
+	{ "bastesh", text = "Bastesh, the deep one, is the Goddess of the sea and its creatures." },
+	{ "priest", text = "Well, as a priest I can tell you everything about blessings. I can also carry out a marriage ceremony to bind your and your beloved's soul together." },
+	{ "fardos", text = "Fardos is the Creator, the Great Obsever. He is our caretaker." },
+	{ "crunor", text = "Crunor, the Great Tree, is the father of all plant life. His branches provide shade and his sturdiness provides wisdom. He is an important God for many druids." },
+	{ "nornur", text = "Nornur is the mysterious God of Fate. Who knows if he is its creator or just a chronist?" },
+	{ "tibia", text = "The world of Tibia is the creation of the Gods." },
+	{ "fight", text = "It is MY mission to teach, it is YOUR mission to fight!" },
+	{ "lugri", text = "He is a follower of evil. The Gods will punish him in due course." },
+	{ "kirok", text = "Kirok, the Mad One, is the god of scientists and jesters." },
+	{ "banor", text = "Banor, the Heavenly Warrior, is the patron of those who combat evil. He is the gift of the Gods who inspires humanity." },
+	{ "name", text = "My name is Lynda. And the spirits tell me that you are |PLAYERNAME|." },
+	{ "news", text = "Sorry, I have had no enlightening visions lately." },
+	{ "king", text = "King Tibianus is our benevolent sovereign." },
+	{ "slay", text = "It is MY mission to teach, it is YOUR mission to fight!" },
+	{ "life", text = "Life is a gift of the Gods. Therefore, you should honour life and don't destroy it." },
+	{ "gods", text = "The Gods of Good guard us and guide us and value life, the Gods of evil want to destroy us and steal our souls!" },
+	{ "good", text = "The Gods we call Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." },
+	{ "uman", text = "Uman is the positive aspect of magic. He brings us the secrets of the arcane arts." },
+	{ "suon", text = "Suon is the Life Bringing Sun. He observes the creation with love and blesses us with warmth and growth." },
+	{ "toth", text = "Toth, the Lord of Death, is the keeper of the souls, the guardian of the afterlife." },
+	{ "sula", text = "Sula is the essence of the elemental power of water." },
+	{ "fire", text = "Fire is one of the primal elemental forces, sometimes worshipped by tribal shamans." },
+	{ "job", text = "I am a priest of the great pantheon." },
+	{ "air", text = "Air is one of the primal elemental forces, sometimes worshipped by tribal shamans." },
+})

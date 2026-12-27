@@ -1,41 +1,8 @@
-local internalNpcName = "Andrew Lyze"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 38,
-	lookBody = 43,
-	lookLegs = 75,
-	lookFeet = 58,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-npcConfig.shop = {
-	{ itemName = "broken compass", clientId = 25746, buy = 10000 },
-}
-
-local npcHandler = npcType:converse()
-
 local brokenCompass = 25746
 local chargeableCompass = 29291
 local chargedCompass = 29294
 local goldenAxe = 29286
 local CompassValue = 10000
-
 local buildCompass = {
 	[1] = { id = 29346, qnt = 15 },
 	[2] = { id = 29345, qnt = 50 },
@@ -58,6 +25,18 @@ local function removeBait(player)
 		player:setStorageValue(Storage.Quest.U12_00.TheDreamCourts.UnsafeRelease.HasBait, -1)
 	end
 end
+
+local npcHandler = npc("Andrew Lyze", {
+	job = "normal",
+	outfit = { look = 160, head = 38, body = 43, legs = 75, feet = 58 },
+	shop = {
+		{ "broken compass", buy = 10000 },
+	},
+	messages = {
+		walkaway = "Well, bye then.",
+		farewell = "Good bye.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -226,11 +205,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

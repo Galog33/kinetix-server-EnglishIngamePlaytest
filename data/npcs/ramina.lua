@@ -1,45 +1,17 @@
-local internalNpcName = "Ramina"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1199,
-	lookHead = 114,
-	lookBody = 0,
-	lookLegs = 15,
-	lookFeet = 79,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 7 },
-	{ itemName = "brown bread", clientId = 3602, buy = 6 },
-	{ itemName = "empty honey glass", clientId = 31331, sell = 270 },
-	{ itemName = "fish", clientId = 3578, buy = 10 },
-	{ itemName = "jar of honey", clientId = 31332, sell = 300 },
-	{ itemName = "lemon", clientId = 8013, buy = 5 },
-	{ itemName = "mango", clientId = 5096, buy = 12 },
-	{ itemName = "melon", clientId = 3593, buy = 14 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 15, count = 2 },
-	{ itemName = "orange", clientId = 3586, buy = 12 },
-	{ itemName = "peas", clientId = 11683, buy = 5 },
-	{ itemName = "vial of water", clientId = 2874, buy = 10, count = 1 },
-}
-
-npcType:register(npcConfig)
+npc("Ramina", {
+	outfit = { look = 1199, head = 114, legs = 15, feet = 79 },
+	shop = {
+		{ "banana", buy = 7 },
+		{ "brown bread", buy = 6 },
+		{ "empty honey glass", sell = 270 },
+		{ "fish", buy = 10 },
+		{ "jar of honey", sell = 300 },
+		{ "lemon", buy = 5 },
+		{ "mango", buy = 12 },
+		{ "melon", buy = 14 },
+		{ "mug of wine", id = 2880, buy = 15, count = 2 },
+		{ "orange", buy = 12 },
+		{ "peas", buy = 5 },
+		{ "vial of water", id = 2874, buy = 10, count = 1 },
+	},
+})

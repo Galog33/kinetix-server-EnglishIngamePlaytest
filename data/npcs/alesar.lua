@@ -1,62 +1,45 @@
 dofile("npcs/alesar_functions.lua")
-
-local internalNpcName = "Alesar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 80,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.shop = {
-	{ itemName = "ancient shield", clientId = 3432, buy = 5000, sell = 900 },
-	{ itemName = "black shield", clientId = 3429, sell = 800 },
-	{ itemName = "bonebreaker", clientId = 7428, sell = 10000 },
-	{ itemName = "dark armor", clientId = 3383, buy = 1500, sell = 400 },
-	{ itemName = "dark helmet", clientId = 3384, buy = 1000, sell = 250 },
-	{ itemName = "dragon hammer", clientId = 3322, sell = 2000 },
-	{ itemName = "dreaded cleaver", clientId = 7419, sell = 15000 },
-	{ itemName = "giant sword", clientId = 3281, sell = 17000 },
-	{ itemName = "haunted blade", clientId = 7407, sell = 8000 },
-	{ itemName = "ice rapier", clientId = 3284, buy = 5000 },
-	{ itemName = "knight armor", clientId = 3370, sell = 5000 },
-	{ itemName = "knight axe", clientId = 3318, sell = 2000 },
-	{ itemName = "knight legs", clientId = 3371, sell = 5000 },
-	{ itemName = "mystic turban", clientId = 3574, sell = 150 },
-	{ itemName = "onyx flail", clientId = 7421, sell = 22000 },
-	{ itemName = "ornamented axe", clientId = 7411, sell = 20000 },
-	{ itemName = "poison dagger", clientId = 3299, sell = 50 },
-	{ itemName = "scimitar", clientId = 3307, sell = 150 },
-	{ itemName = "serpent sword", clientId = 3297, buy = 6000, sell = 900 },
-	{ itemName = "skull staff", clientId = 3324, sell = 6000 },
-	{ itemName = "strange helmet", clientId = 3373, sell = 500 },
-	{ itemName = "titan axe", clientId = 7413, sell = 4000 },
-	{ itemName = "tower shield", clientId = 3428, sell = 8000 },
-	{ itemName = "vampire shield", clientId = 3434, sell = 15000 },
-	{ itemName = "warrior helmet", clientId = 3369, sell = 5000 },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Alesar", {
+	outfit = { look = 80 },
+	shop = {
+		{ "ancient shield", buy = 5000, sell = 900 },
+		{ "black shield", sell = 800 },
+		{ "bonebreaker", sell = 10000 },
+		{ "dark armor", buy = 1500, sell = 400 },
+		{ "dark helmet", buy = 1000, sell = 250 },
+		{ "dragon hammer", sell = 2000 },
+		{ "dreaded cleaver", sell = 15000 },
+		{ "giant sword", sell = 17000 },
+		{ "haunted blade", sell = 8000 },
+		{ "ice rapier", buy = 5000 },
+		{ "knight armor", sell = 5000 },
+		{ "knight axe", sell = 2000 },
+		{ "knight legs", sell = 5000 },
+		{ "mystic turban", sell = 150 },
+		{ "onyx flail", sell = 22000 },
+		{ "ornamented axe", sell = 20000 },
+		{ "poison dagger", sell = 50 },
+		{ "scimitar", sell = 150 },
+		{ "serpent sword", buy = 6000, sell = 900 },
+		{ "skull staff", sell = 6000 },
+		{ "strange helmet", sell = 500 },
+		{ "titan axe", sell = 4000 },
+		{ "tower shield", sell = 8000 },
+		{ "vampire shield", sell = 15000 },
+		{ "warrior helmet", sell = 5000 },
+	},
+	messages = {
+		farewell = "Finally.",
+		walkaway = "Finally.",
+		trade = "At your service, just browse through my wares.",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -168,14 +151,12 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Finally.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Finally.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "At your service, just browse through my wares.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
-npcType:register(npcConfig)
+npcHandler:answers({
+	{ "djanni'hah", run = greetCallback },
+})

@@ -1,39 +1,39 @@
-local internalNpcName = "The Librarian"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1065,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "I really have to find this scroll. Where did I put it?" },
-	{ text = "Too much dust here. I should tidy up on occasion." },
-	{ text = "Someone opened the Grimoire of Flames without permission. Egregious!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("The Librarian", {
+	outfit = { look = 1065 },
+	still = true,
+	says = {
+		"I really have to find this scroll. Where did I put it?",
+		"Too much dust here. I should tidy up on occasion.",
+		"Someone opened the Grimoire of Flames without permission. Egregious!",
+	},
+	shop = {
+		{ "Inkwell black", id = 28568, sell = 720 },
+		{ "atlas", buy = 150 },
+		{ "black book", id = 2838, buy = 20 },
+		{ "blue book", id = 2844, sell = 40 },
+		{ "book page", sell = 640 },
+		{ "brown book", id = 2837, buy = 20 },
+		{ "bunch of reed", sell = 25 },
+		{ "document", id = 2834, buy = 20 },
+		{ "gemmed book", id = 2842, sell = 150 },
+		{ "glowing rune", sell = 350 },
+		{ "green book", id = 2831, sell = 30 },
+		{ "greeting card", buy = 40 },
+		{ "grey small book", id = 2839, buy = 20 },
+		{ "inkwell", buy = 20, sell = 15 },
+		{ "orange book", id = 2843, sell = 60 },
+		{ "parchment", id = 2833, buy = 15, sell = 10 },
+		{ "parchment", id = 2835, buy = 15 },
+		{ "quill", sell = 1100 },
+		{ "scroll", id = 2815, buy = 10 },
+		{ "silken bookmark", sell = 1300 },
+		{ "valentine's card", buy = 40 },
+	},
+	messages = {
+		greet = "Greetings, dear guest. If you are interested in paperware such as books or scrolls, ask me for a trade.",
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -60,35 +60,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear guest. If you are interested in paperware such as books or scrolls, ask me for a trade.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "Inkwell black", clientId = 28568, sell = 720 },
-	{ itemName = "atlas", clientId = 6108, buy = 150 },
-	{ itemName = "black book", clientId = 2838, buy = 20 },
-	{ itemName = "blue book", clientId = 2844, sell = 40 },
-	{ itemName = "book page", clientId = 28569, sell = 640 },
-	{ itemName = "brown book", clientId = 2837, buy = 20 },
-	{ itemName = "bunch of reed", clientId = 30975, sell = 25 },
-	{ itemName = "document", clientId = 2834, buy = 20 },
-	{ itemName = "gemmed book", clientId = 2842, sell = 150 },
-	{ itemName = "glowing rune", clientId = 28570, sell = 350 },
-	{ itemName = "green book", clientId = 2831, sell = 30 },
-	{ itemName = "greeting card", clientId = 6386, buy = 40 },
-	{ itemName = "grey small book", clientId = 2839, buy = 20 },
-	{ itemName = "inkwell", clientId = 3509, buy = 20, sell = 15 },
-	{ itemName = "orange book", clientId = 2843, sell = 60 },
-	{ itemName = "parchment", clientId = 2833, buy = 15, sell = 10 },
-	{ itemName = "parchment", clientId = 2835, buy = 15 },
-	{ itemName = "quill", clientId = 28567, sell = 1100 },
-	{ itemName = "scroll", clientId = 2815, buy = 10 },
-	{ itemName = "silken bookmark", clientId = 28566, sell = 1300 },
-	{ itemName = "valentine's card", clientId = 6538, buy = 40 },
-}
-
-npcType:register(npcConfig)

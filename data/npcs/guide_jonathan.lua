@@ -1,46 +1,33 @@
-local internalNpcName = "Guide Jonathan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 134,
-	lookHead = 116,
-	lookBody = 3,
-	lookLegs = 0,
-	lookFeet = 117,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Free escort to the depot for newcomers!" },
-	{ text = "Hello, is this your first visit to Thais? I can show you around a little." },
-	{ text = "Need some help finding your way through Thais? Let me assist you." },
-	{ text = "Talk to me if you need directions." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local configMarks = {
 	{ mark = "shops", position = Position(33210, 31818, 7), markId = MAPMARK_BAG, description = "Shops" },
 	{ mark = "depot", position = Position(33173, 31812, 7), markId = MAPMARK_LOCK, description = "Depot" },
 	{ mark = "temple", position = Position(33210, 31814, 7), markId = MAPMARK_TEMPLE, description = "Temple" },
 }
+
+local npcHandler = npc("Guide Jonathan", {
+	job = "banker",
+	outfit = { look = 134, head = 116, body = 3, feet = 117 },
+	says = {
+		"Free escort to the depot for newcomers!",
+		"Hello, is this your first visit to Thais? I can show you around a little.",
+		"Need some help finding your way through Thais? Let me assist you.",
+		"Talk to me if you need directions.",
+	},
+	messages = {
+		greet = "Hello there, |PLAYERNAME| and welcome to Edron! Would you like some {information} and a {map} guide?",
+		walkaway = "Good bye.",
+		farewell = "Good bye and enjoy your stay in Edron, |PLAYERNAME|.",
+	},
+	answers = {
+		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
+		{ "temple", text = "The temple is near the shop area in the eastern part of the castle. Just go downstairs." },
+		{ "bank", text = "Our local bank clerk is called Ebenizer. You can find him north of the depot, near the food shop." },
+		{ "shops", text = "You can buy weapons, armor, tools, gems, magical equipment, furniture, spells and food here." },
+		{ "job", text = "I'm your guide to the beautiful town Edron. I can mark important locations on your map and give you some information about the town and the world status." },
+		{ "town", text = "The town of Edron with its shops and facilities is built inside strong castle walls. Another remarkable building is the magic academy." },
+		{ "name", text = "I'm Jonathan. Pleased to meet you." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -68,19 +55,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is near the shop area in the eastern part of the castle. Just go downstairs." })
-keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "Our local bank clerk is called Ebenizer. You can find him north of the depot, near the food shop." })
-keywordHandler:addKeyword({ "shops" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy weapons, armor, tools, gems, magical equipment, furniture, spells and food here." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm your guide to the beautiful town Edron. I can mark important locations on your map and give you some information about the town and the world status." })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "The town of Edron with its shops and facilities is built inside strong castle walls. Another remarkable building is the magic academy." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Jonathan. Pleased to meet you." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello there, |PLAYERNAME| and welcome to Edron! Would you like some {information} and a {map} guide?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Edron, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

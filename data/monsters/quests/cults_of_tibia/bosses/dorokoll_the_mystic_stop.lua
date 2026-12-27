@@ -1,98 +1,20 @@
-local mType = Game.createMonsterType("Dorokoll The Mystic Stop")
-local monster = {}
+monster("Dorokoll The Mystic Stop", {
+	name = "Dorokoll The Mystic",
+	description = "Dorokoll The Mystic",
+	health = 15000, experience = 0, speed = 0,
+	outfit = { look = 154, head = 115, body = 60, legs = 19, feet = 58, addons = 2 },
 
-monster.name = "Dorokoll The Mystic"
-monster.description = "Dorokoll The Mystic"
-monster.experience = 0
-monster.outfit = {
-	lookType = 154,
-	lookHead = 115,
-	lookBody = 60,
-	lookLegs = 19,
-	lookFeet = 58,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	retarget = { every = 4, chance = 20 },
+	steady = 95,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 15000
-monster.maxHealth = 15000
-monster.race = "blood"
-monster.corpse = 0
-monster.speed = 0
-monster.manaCost = 0
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ice = 100, holy = 100, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "mana drain", damage = { 0, 500 }, chance = 40, radius = 8, effect = "energy loss" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_MANADRAIN, minDamage = 0, maxDamage = -500, radius = 8, effect = CONST_ME_LOSEENERGY, target = false },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 35,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 50,
+})

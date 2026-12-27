@@ -1,127 +1,46 @@
-local mType = Game.createMonsterType("Shrieking Cry-Stal")
-local monster = {}
+monster("Shrieking Cry-Stal", {
+	health = 20650, experience = 13560, speed = 207,
+	outfit = { look = 1560, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	race = "energy",
+	corpse = 39331,
 
-monster.description = "a shrieking cry-stal"
-monster.experience = 13560
-monster.outfit = {
-	lookType = 1560,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2278, class = "construct", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Crystal Enigma",
+	},
 
-monster.raceId = 2278
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Crystal Enigma",
-}
+	prefers = { nearest = 100 },
+	distance = 3,
 
-monster.health = 20650
-monster.maxHealth = 20650
-monster.race = "energy"
-monster.corpse = 39331
-monster.speed = 207
-monster.manaCost = 0
+	says = { "La-la-la..AAAHHHH!!!" },
+	shouts = { "SCREEECH..." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "Crystal Coin", chance = 23.44, count = 2 },
+		{ "Great Spirit Potion", chance = 20.76 },
+		{ "Cry-Stal", chance = 12.56, count = 2 },
+		{ "Small Diamond", chance = 6.02, count = 3 },
+		{ "Rusted Armor", chance = 5.58 },
+		{ "Green Crystal Fragment", chance = 4.29 },
+		{ "Terra Boots", chance = 4.29 },
+		{ "Protection Amulet", chance = 2.27 },
+		{ "Violet Gem", chance = 1.25 },
+		{ "Gold Ring", chance = 0.6 },
+		{ "Green Gem", chance = 0.42 },
+		{ "Ring of the Sky", chance = 0.21 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 20, energy = 10, earth = -5, fire = 5, ice = 5, holy = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "energy", damage = { 650, 900 }, every = 5, chance = 47, range = 6, missile = "energy ball" },
+		{ element = "death", damage = { 500, 700 }, every = 3.5, chance = 30, radius = 6, effect = "death area" },
+		{ "energy chain", damage = { 425, 550 }, chance = 20, range = 3 },
+		{ element = "energy", damage = { 700, 1000 }, every = 3, chance = 30, length = 5, spread = 2, effect = "purple sound" },
+		{ frightens = 6, chance = 1 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "La-la-la..AAAHHHH!!!", yell = false },
-	{ text = "SCREEECH...", yell = true },
-}
-
-monster.loot = {
-	{ name = "Crystal Coin", chance = 23440, minCount = 1, maxCount = 2 },
-	{ name = "Great Spirit Potion", chance = 20760 },
-	{ name = "Cry-Stal", chance = 12560, minCount = 1, maxCount = 2 },
-	{ name = "Small Diamond", chance = 6020, minCount = 1, maxCount = 3 },
-	{ name = "Rusted Armor", chance = 5580 },
-	{ name = "Green Crystal Fragment", chance = 4290 },
-	{ name = "Terra Boots", chance = 4290 },
-	{ name = "Protection Amulet", chance = 2270 },
-	{ name = "Violet Gem", chance = 1250 },
-	{ name = "Gold Ring", chance = 600 },
-	{ name = "Green Gem", chance = 420 },
-	{ name = "Ring of the Sky", chance = 210 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 5000, chance = 47, type = COMBAT_ENERGYDAMAGE, minDamage = -650, maxDamage = -900, range = 6, shootEffect = CONST_ANI_ENERGYBALL },
-	{ name = "combat", interval = 3500, chance = 30, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -700, radius = 6, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "energy chain", interval = 2000, chance = 20, minDamage = -425, maxDamage = -550, range = 3, target = true },
-	{ name = "combat", interval = 3000, chance = 30, type = COMBAT_ENERGYDAMAGE, minDamage = -700, maxDamage = -1000, length = 5, spread = 2, effect = CONST_ME_SOUND_PURPLE, target = false },
-	{ name = "fear", interval = 2000, chance = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 95,
-	mitigation = 2.45,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 95, defense = 110, mitigation = 2.45,
+})

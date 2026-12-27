@@ -1,92 +1,63 @@
-local internalNpcName = "Baxter"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 77,
-	lookBody = 29,
-	lookLegs = 29,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "People of Thais, bring honour to your king by fighting in the orc war!" },
-	{ text = "The orcs are preparing for war!!!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE KING TIBIANUS!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Do you bring freshly killed rats for a bounty of 1 gold each? By the way, I also buy orc teeth and other stuff you ripped from their bloody corp... I mean... well, you know what I mean.")
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "bricklayer kit" }, StdModule.say, { npcHandler = npcHandler, text = "You need one kit for each wall. Ask me for a trade if you need some." })
-keywordHandler:addKeyword({ "secret police" }, StdModule.say, { npcHandler = npcHandler, text = "Ask a higher official about that." })
-keywordHandler:addKeyword({ "first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "My grandfather had seen it with his own eyes!" })
-keywordHandler:addKeyword({ "silver guard" }, StdModule.say, { npcHandler = npcHandler, text = "The best sorcerers, paladins, knights, or druids of our forces are chosen to serve as Silver Guards. They are the king's bodyguards." })
-keywordHandler:addKeyword({ "battlegroup" }, StdModule.say, { npcHandler = npcHandler, text = "There are the Dogs of War, the Red Guards, and the Silver Guards." })
-keywordHandler:addKeyword({ "dogs of war" }, StdModule.say, { npcHandler = npcHandler, text = "They are our main army." })
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I'm healthy and vigilant." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "Gorn and I searched for this weapon in the darkest corners of each dungeon, but we didn't find the slightest hint." })
-keywordHandler:addKeyword({ "red guard" }, StdModule.say, { npcHandler = npcHandler, text = "They are our special forces. Some serve as city guards, others as secret police." })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "He was one of the king's best generals, now he's a bit ...uhm... forgetful." })
-keywordHandler:addKeyword({ "criminal" }, StdModule.say, { npcHandler = npcHandler, text = "Too many criminals roam our streets nowadays, the Red Guards will take care of them." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "He's harmless. But I doubt he'd be much help in the war against the orcs." })
-keywordHandler:addKeyword({ "chester" }, StdModule.say, { npcHandler = npcHandler, text = "This man is paranoid, but I guess that's useful in his job." })
-keywordHandler:addKeyword({ "subject" }, StdModule.say, { npcHandler = npcHandler, text = "We all live under the benevolent guidance of our king." })
-keywordHandler:addKeyword({ "orc war" }, StdModule.say, { npcHandler = npcHandler, text = "I have already told you about your mission! Haven't you wrote down everything in your logbook? Look in there if you need to refresh your memory." })
-keywordHandler:addKeyword({ "lunatic" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "His Royal Highness ordered that the castle be open for all his subjects." })
-keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader!" })
-keywordHandler:addKeyword({ "harsky" }, StdModule.say, { npcHandler = npcHandler, text = "He's a soldier of the Silver Guards." })
-keywordHandler:addKeyword({ "stutch" }, StdModule.say, { npcHandler = npcHandler, text = "He's a soldier of the Silver Guards." })
-keywordHandler:addKeyword({ "partos" }, StdModule.say, { npcHandler = npcHandler, text = "He was wanted for a long time and was finally caught stealing some time ago." })
-keywordHandler:addKeyword({ "stupid" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave army, which protects our city, consists of three battle groups." })
-keywordHandler:addKeyword({ "fruit" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he stole some fruit he's obsessed with and got incautious." })
-keywordHandler:addKeyword({ "idiot" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Our brave army, which protects our city, consists of three battle groups." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "The royal jester. I don't think he's funny." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Now that the king returned, we will clean the city from all dubious persons." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "An old friend of mine. He was once a great warrior and adventurer. Now he's running a shop." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus III is our wise and just leader!" })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "It's rumoured that Ferumbras is planning a new attack on this town." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a proud member of the king's army. It's my duty to guard the castle. Sometimes I have to deal with less important work though." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "He's a fine blacksmith. Almost all of our weapons are made by him." })
-keywordHandler:addKeyword({ "tbi" }, StdModule.say, { npcHandler = npcHandler, text = "There is almost nothing known about that organisation." })
-keywordHandler:addKeyword({ "rat" }, StdModule.say, { npcHandler = npcHandler, text = "Do you bring freshly killed rats for a bounty of 1 gold each? Ask me for a trade if you want to sell them." })
-
-npcConfig.shop = {
-	{ itemName = "bricklayers kit", clientId = 7785, buy = 100 },
-	{ itemName = "broken helmet", clientId = 11453, sell = 20 },
-	{ itemName = "broken shamanic staff", clientId = 11452, sell = 35 },
-	{ itemName = "dead rat", clientId = 2418, sell = 1 },
-	{ itemName = "orc leather", clientId = 11479, sell = 30 },
-	{ itemName = "orc tooth", clientId = 10196, sell = 150 },
-	{ itemName = "orcish gear", clientId = 11477, sell = 85 },
-	{ itemName = "shamanic hood", clientId = 11478, sell = 45 },
-	{ itemName = "skull belt", clientId = 11480, sell = 80 },
-}
-
-npcType:register(npcConfig)
+npc("Baxter", {
+	outfit = { look = 131, head = 77, body = 29, legs = 29, feet = 115 },
+	says = {
+		"People of Thais, bring honour to your king by fighting in the orc war!",
+		"The orcs are preparing for war!!!",
+	},
+	shop = {
+		{ "bricklayers kit", id = 7785, buy = 100 },
+		{ "broken helmet", sell = 20 },
+		{ "broken shamanic staff", sell = 35 },
+		{ "dead rat", id = 2418, sell = 1 },
+		{ "orc leather", sell = 30 },
+		{ "orc tooth", sell = 150 },
+		{ "orcish gear", sell = 85 },
+		{ "shamanic hood", sell = 45 },
+		{ "skull belt", sell = 80 },
+	},
+	messages = {
+		greet = "LONG LIVE KING TIBIANUS!",
+		farewell = "LONG LIVE THE KING!",
+		walkaway = "LONG LIVE THE KING!",
+		trade = "Do you bring freshly killed rats for a bounty of 1 gold each? By the way, I also buy orc teeth and other stuff you ripped from their bloody corp... I mean... well, you know what I mean.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "bricklayer kit", text = "You need one kit for each wall. Ask me for a trade if you need some." },
+		{ "secret police", text = "Ask a higher official about that." },
+		{ "first dragon", text = "My grandfather had seen it with his own eyes!" },
+		{ "silver guard", text = "The best sorcerers, paladins, knights, or druids of our forces are chosen to serve as Silver Guards. They are the king's bodyguards." },
+		{ "battlegroup", text = "There are the Dogs of War, the Red Guards, and the Silver Guards." },
+		{ "dogs of war", text = "They are our main army." },
+		{ "how are you", text = "I'm healthy and vigilant." },
+		{ "excalibug", text = "Gorn and I searched for this weapon in the darkest corners of each dungeon, but we didn't find the slightest hint." },
+		{ "red guard", text = "They are our special forces. Some serve as city guards, others as secret police." },
+		{ "benjamin", text = "He was one of the king's best generals, now he's a bit ...uhm... forgetful." },
+		{ "criminal", text = "Too many criminals roam our streets nowadays, the Red Guards will take care of them." },
+		{ "eclesius", text = "He's harmless. But I doubt he'd be much help in the war against the orcs." },
+		{ "chester", text = "This man is paranoid, but I guess that's useful in his job." },
+		{ "subject", text = "We all live under the benevolent guidance of our king." },
+		{ "orc war", text = "I have already told you about your mission! Haven't you wrote down everything in your logbook? Look in there if you need to refresh your memory." },
+		{ "lunatic", text = "Take this!" },
+		{ "castle", text = "His Royal Highness ordered that the castle be open for all his subjects." },
+		{ "leader", text = "King Tibianus III is our wise and just leader!" },
+		{ "harsky", text = "He's a soldier of the Silver Guards." },
+		{ "stutch", text = "He's a soldier of the Silver Guards." },
+		{ "partos", text = "He was wanted for a long time and was finally caught stealing some time ago." },
+		{ "stupid", text = "Take this!" },
+		{ "tyrant", text = "Take this!" },
+		{ "guard", text = "Our brave army, which protects our city, consists of three battle groups." },
+		{ "fruit", text = "I heard he stole some fruit he's obsessed with and got incautious." },
+		{ "idiot", text = "Take this!" },
+		{ "army", text = "Our brave army, which protects our city, consists of three battle groups." },
+		{ "bozo", text = "The royal jester. I don't think he's funny." },
+		{ "city", text = "Now that the king returned, we will clean the city from all dubious persons." },
+		{ "gorn", text = "An old friend of mine. He was once a great warrior and adventurer. Now he's running a shop." },
+		{ "king", text = "King Tibianus III is our wise and just leader!" },
+		{ "news", text = "It's rumoured that Ferumbras is planning a new attack on this town." },
+		{ "job", text = "I'm a proud member of the king's army. It's my duty to guard the castle. Sometimes I have to deal with less important work though." },
+		{ "sam", text = "He's a fine blacksmith. Almost all of our weapons are made by him." },
+		{ "tbi", text = "There is almost nothing known about that organisation." },
+		{ "rat", text = "Do you bring freshly killed rats for a bounty of 1 gold each? Ask me for a trade if you want to sell them." },
+	},
+})

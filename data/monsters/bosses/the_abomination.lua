@@ -1,141 +1,67 @@
-local mType = Game.createMonsterType("The Abomination")
-local monster = {}
+monster("The Abomination", {
+	description = "The Abomination",
+	health = 750000, experience = 1500000, speed = 170,
+	outfit = { look = 1393 },
+	race = "venom",
+	corpse = 36612,
+	reward_boss = true,
 
-monster.description = "The Abomination"
-monster.experience = 1500000
-monster.outfit = {
-	lookType = 1393,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 373, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 373,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 8 },
 
-monster.health = 750000
-monster.maxHealth = 750000
-monster.race = "venom"
-monster.corpse = 36612
-monster.speed = 170
-monster.manaCost = 0
+	shouts = {
+		"I AM THE ESSENCE OF DEATH!",
+		"YOU CAN NOT ESCAPE ME!",
+		"DESTRUCTION!",
+		"DRUIDS! ... LIKE ... DRUID FLAVOUR!",
+		"WILL EAT DRUIDS!",
+		"KNIGHTS! ... DELICIOUS KNIGHTS!",
+		"WILL EAT KNIGHTS!",
+		"PALADINS!... TASTY!",
+		"WILL EAT PALADINS!",
+		"SORCERERS! ... MUST EAT SORCERERS!",
+		"WILL EAT SORCERERS!",
+		"HUNGER ... SO ... GREAT! YOU ALL .. WILL .... DIE!!!",
+		"DIIIIEEEEE!",
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ "gold coin", chance = 74.23, count = 10 },
+		{ "bullseye potion", chance = 74.23, count = 10 },
+		{ "mastermind potion", chance = 74.23, count = 10 },
+		{ "berserk potion", chance = 74.23, count = 17 },
+		{ "ultimate mana potion", chance = 74.23, count = 20 },
+		{ "ultimate spirit potion", chance = 74.23, count = 8 },
+		{ "supreme health potion", chance = 74.23, count = 8 },
+		{ "goblet of gloom", chance = 7 },
+		{ "violet gem", chance = 7 },
+		{ "gruesome fan", chance = 7 },
+		{ "crystal coin", chance = 7, count = 200 },
+		{ "amber with a dragonfly", chance = 7 },
+		{ "abomination's tongue", chance = 7 },
+		{ "abomination's eye", chance = 7 },
+		{ "abomination's tail", chance = 7 },
+		{ "brooch of embracement", chance = 7 },
+		{ "giant amethyst", chance = 7 },
+		{ "giant topaz", chance = 7 },
+		{ "raw watermelon tourmaline", chance = 7 },
+		{ "fiery horseshoe", chance = 5.99 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 50, energy = 50, earth = 50, fire = 50, ["life drain"] = 100, ice = 50, holy = 50, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 90, attack = 120 },
+		{ slows = { by = 0.8, lasts = 10 }, every = 1, chance = 12, radius = 6, effect = "poison area" },
+		{ element = "earth", damage = { 200, 650 }, every = 1, chance = 9, radius = 4, effect = "poison area" },
+		{ element = "life drain", damage = { 400, 900 }, every = 1, chance = 11, radius = 4, effect = "green sound", missile = "poison", aim = "target" },
+		{ element = "physical", damage = { 350, 850 }, chance = 19, length = 7, effect = "poison hit", missile = "poison" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I AM THE ESSENCE OF DEATH!", yell = true },
-	{ text = "YOU CAN NOT ESCAPE ME!", yell = true },
-	{ text = "DESTRUCTION!", yell = true },
-	{ text = "DRUIDS! ... LIKE ... DRUID FLAVOUR!", yell = true },
-	{ text = "WILL EAT DRUIDS!", yell = true },
-	{ text = "KNIGHTS! ... DELICIOUS KNIGHTS!", yell = true },
-	{ text = "WILL EAT KNIGHTS!", yell = true },
-	{ text = "PALADINS!... TASTY!", yell = true },
-	{ text = "WILL EAT PALADINS!", yell = true },
-	{ text = "SORCERERS! ... MUST EAT SORCERERS!", yell = true },
-	{ text = "WILL EAT SORCERERS!", yell = true },
-	{ text = "HUNGER ... SO ... GREAT! YOU ALL .. WILL .... DIE!!!", yell = true },
-	{ text = "DIIIIEEEEE!", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 74230, maxCount = 10 },
-	{ name = "bullseye potion", chance = 74230, maxCount = 10 },
-	{ name = "mastermind potion", chance = 74230, maxCount = 10 },
-	{ name = "berserk potion", chance = 74230, maxCount = 17 },
-	{ name = "ultimate mana potion", chance = 74230, maxCount = 20 },
-	{ name = "ultimate spirit potion", chance = 74230, maxCount = 8 },
-	{ name = "supreme health potion", chance = 74230, maxCount = 8 },
-	{ name = "goblet of gloom", chance = 7000, maxCount = 1 },
-	{ name = "violet gem", chance = 7000, maxCount = 1 },
-	{ name = "gruesome fan", chance = 7000, maxCount = 1 },
-	{ name = "crystal coin", chance = 7000, maxCount = 200 },
-	{ name = "amber with a dragonfly", chance = 7000, maxCount = 1 },
-	{ name = "abomination's tongue", chance = 7000, maxCount = 1 },
-	{ name = "abomination's eye", chance = 7000, maxCount = 1 },
-	{ name = "abomination's tail", chance = 7000, maxCount = 1 },
-	{ name = "brooch of embracement", chance = 7000, maxCount = 1 },
-	{ name = "giant amethyst", chance = 7000, maxCount = 1 },
-	{ name = "giant topaz", chance = 7000, maxCount = 1 },
-	{ name = "raw watermelon tourmaline", chance = 7000, maxCount = 1 },
-	{ name = "fiery horseshoe", chance = 5990, maxCount = 1 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 90, attack = 120 },
-	{ name = "speed", interval = 1000, chance = 12, speedChange = -800, radius = 6, effect = CONST_ME_POISONAREA, target = false, duration = 10000 },
-	{ name = "combat", interval = 1000, chance = 9, type = COMBAT_EARTHDAMAGE, minDamage = -200, maxDamage = -650, radius = 4, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 1000, chance = 11, type = COMBAT_LIFEDRAIN, minDamage = -400, maxDamage = -900, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_SOUND_GREEN, target = true },
-	{ name = "combat", interval = 2000, chance = 19, type = COMBAT_PHYSICALDAMAGE, minDamage = -350, maxDamage = -850, length = 7, spread = 0, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 75, type = COMBAT_HEALING, minDamage = 505, maxDamage = 605, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 50 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 50 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 25,
+	defenses = {
+		{ heals = { 505, 605 }, every = 1, chance = 75, effect = "blue magic" },
+	},
+})

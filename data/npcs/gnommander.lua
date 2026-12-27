@@ -1,32 +1,3 @@
-local internalNpcName = "Gnommander"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 59,
-	lookBody = 57,
-	lookLegs = 39,
-	lookFeet = 38,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local talkState = {}
 local speech = {
 	"I'm the operating commander of the Spike, the latest great accomplishment of the gnomish race.",
@@ -37,6 +8,15 @@ local speech = {
 	"This crystal can withstand extreme pressure and temperature, and it's growing deeper and deeper even as we speak.",
 	"The times of the fastest growth have come to an end, however, and we have to slow down in order not to risk the structural integrity of the Spike. But we are on our way and have to do everything possible to defend the Spike.",
 }
+
+local npcHandler = npc("Gnommander", {
+	job = "trader",
+	outfit = { look = 493, head = 59, body = 57, legs = 39, feet = 38 },
+	messages = {
+		greet = "Hi there! Welcome to the spike.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -152,8 +132,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi there! Welcome to the spike.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

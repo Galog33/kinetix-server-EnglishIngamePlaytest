@@ -1,40 +1,15 @@
-local internalNpcName = "Mother Of Jack"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 57,
-	lookBody = 60,
-	lookLegs = 117,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "JAAAAACK? EVERYTHING ALRIGHT DOWN THERE?" },
-	{ text = "Oh dear, I can't find anything in here!" },
-	{ text = "There is still some dust on the drawer over there. What where you thinking, Jane?" },
-	{ text = "Jane!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Mother Of Jack", {
+	outfit = { look = 140, head = 57, body = 60, legs = 117, feet = 115 },
+	says = {
+		"JAAAAACK? EVERYTHING ALRIGHT DOWN THERE?",
+		"Oh dear, I can't find anything in here!",
+		"There is still some dust on the drawer over there. What where you thinking, Jane?",
+		"Jane!",
+	},
+	messages = {
+		greet = "I demand an explanation of you entering our house without any invitation.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -74,7 +49,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "I demand an explanation of you entering our house without any invitation.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,31 +1,37 @@
-local internalNpcName = "Dalbrect"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 76,
-	lookBody = 97,
-	lookLegs = 67,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Dalbrect", {
+	job = "sailor",
+	outfit = { look = 129, head = 76, body = 97, legs = 67, feet = 76 },
+	messages = {
+		greet = "Be greeted, traveller |PLAYERNAME|. Welcome to my {hut}.",
+		farewell = "Good bye. You are welcome.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		{
+			"passage",
+			text = "I have only sailed to the isle of the kings once or twice. I dare not anger the monks by bringing travelers there without their permission.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage) ~= 1
+			end,
+		},
+		{
+			"passage",
+			text = "Do you seek a passage to the isle of the kings for 10 gold coins?",
+			yes = { text = "Have a nice trip!", travel = Position(32190, 31957, 6), cost = 10 },
+			no = "Well, I'll be here if you change your mind.",
+		},
+		{ "name", text = "My name is Dalbrect Windtrouser, of the once proud Windtrouser family." },
+		{ "hut", text = "I am merely a humble fisher now that nothing is left of my noble {legacy}." },
+		{ "legacy", text = "Once my family was once noble and wealthy, but {fate} turned against us and threw us into poverty." },
+		{ "poverty", text = "When Carlin tried to colonize the region now known as the ghostlands, my ancestors put their fortune in that {project}." },
+		{ "fate", text = "When Carlin tried to colonize the region now known as the ghostlands, my ancestors put their fortune in that {project}." },
+		{ "ghostlands", text = "Our family fortune was lost when the colonization of those cursed lands failed. Now nothing is left of our fame or our fortune. If I only had something as a reminder of those better times. <sigh>" },
+		{ "project", text = "Our family fortune was lost when the colonization of those cursed lands failed. Now nothing is left of our fame or our fortune. If I only had something as a reminder of those better times. <sigh>" },
+		{ "carlin", text = "To think my family used to belong to the local nobility! And now those arrogant women are in charge!" },
+		{ "need", text = "There is little I can offer you but a trip with my boat. Are you looking for a {passage} to the isle of kings perhaps?" },
+		{ "ship", text = "My ship is my only pride and joy." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -85,84 +91,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "passage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I have only sailed to the isle of the kings once or twice. \z
-				I dare not anger the monks by bringing travelers there without their permission.",
-}, function(player)
-	return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage) ~= 1
-end)
-
-local travelNode = keywordHandler:addKeyword({ "passage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Do you seek a passage to the isle of the kings for 10 gold coins?",
-})
-travelNode:addChildKeyword({ "yes" }, StdModule.travel, {
-	npcHandler = npcHandler,
-	premium = false,
-	text = "Have a nice trip!",
-	cost = 10,
-	destination = Position(32190, 31957, 6),
-})
-travelNode:addChildKeyword({ "no" }, StdModule.say, {
-	npcHandler = npcHandler,
-	reset = true,
-	text = "Well, I'll be here if you change your mind.",
-})
-
-keywordHandler:addKeyword({ "name" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "My name is Dalbrect Windtrouser, of the once proud Windtrouser family.",
-})
-keywordHandler:addKeyword({ "hut" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I am merely a humble fisher now that nothing is left of my noble {legacy}.",
-})
-keywordHandler:addKeyword({ "legacy" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Once my family was once noble and wealthy, but {fate} turned against us and threw us into poverty.",
-})
-keywordHandler:addKeyword({ "poverty" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "When Carlin tried to colonize the region now known as the ghostlands, \z
-				my ancestors put their fortune in that {project}.",
-})
-keywordHandler:addKeyword({ "fate" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "When Carlin tried to colonize the region now known as the ghostlands, \z
-				my ancestors put their fortune in that {project}.",
-})
-keywordHandler:addKeyword({ "ghostlands" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Our family fortune was lost when the colonization of those cursed lands failed. \z
-				Now nothing is left of our fame or our fortune. \z
-				If I only had something as a reminder of those better times. <sigh>",
-})
-keywordHandler:addKeyword({ "project" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Our family fortune was lost when the colonization of those cursed lands failed. \z
-				Now nothing is left of our fame or our fortune. \z
-				If I only had something as a reminder of those better times. <sigh>",
-})
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "To think my family used to belong to the local nobility! And now those arrogant women are in charge!",
-})
-keywordHandler:addKeyword({ "need" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "There is little I can offer you but a trip with my boat. \z
-				Are you looking for a {passage} to the isle of kings perhaps?",
-})
-keywordHandler:addKeyword({ "ship" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "My ship is my only pride and joy.",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted, traveller |PLAYERNAME|. Welcome to my {hut}.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. You are welcome.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

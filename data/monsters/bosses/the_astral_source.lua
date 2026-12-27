@@ -1,99 +1,22 @@
-local mType = Game.createMonsterType("The Astral Source")
-local monster = {}
+monster("The Astral Source", {
+	description = "the astral source",
+	health = 150000, experience = 3000, speed = 0,
+	outfit = { item = 24228 },
+	race = "venom",
+	reward_boss = true,
 
-monster.description = "the astral source"
-monster.experience = 3000
-monster.outfit = {
-	lookTypeEx = 24228,
-}
+	events = { "AstralSource" },
 
-monster.health = 150000
-monster.maxHealth = 150000
-monster.race = "venom"
-monster.corpse = 0
-monster.speed = 0
-monster.manaCost = 0
+	resists = { physical = 45, energy = -5, earth = 20, fire = 15, ice = 45, death = 25 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 330 } },
+		{ element = "energy", damage = { 0, 500 }, chance = 15, range = 7, radius = 6, effect = "purple energy", missile = "energy ball", aim = "target" },
+		{ element = "energy", damage = { 0, 500 }, chance = 15, range = 7, radius = 6, effect = "energy hit", missile = "energy", aim = "target" },
+		{ element = "energy", damage = { 0, 400 }, chance = 15, length = 5, effect = "energy hit" },
+		{ element = "mana drain", damage = { 200, 400 }, chance = 25, radius = 5, effect = "blue magic" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.events = {
-	"AstralSource",
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -330 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = 0, maxDamage = -500, range = 7, radius = 6, shootEffect = CONST_ANI_ENERGYBALL, effect = CONST_ME_PURPLEENERGY, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = 0, maxDamage = -500, range = 7, radius = 6, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = 0, maxDamage = -400, length = 5, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_MANADRAIN, minDamage = -200, maxDamage = -400, radius = 5, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 50,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 45 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 45 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 25 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 50, defense = 50,
+})

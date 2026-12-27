@@ -1,42 +1,20 @@
-local internalNpcName = "A Ghostly Sage"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 9,
-	lookBody = 85,
-	lookLegs = 9,
-	lookFeet = 85,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
-local travelNode = keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "You will now be travelled out of here. Are you sure that you want to face that teleport?" })
-travelNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, destination = Position(32834, 32275, 9) })
-travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "Then stay here in these ghostly halls." })
-
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can offer you a {teleport}." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Dont mind me." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Ah, I feel a mortal walks these ancient halls again. Pardon me, I barely notice you. I am so lost in my thoughts.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("A Ghostly Sage", {
+	job = "sailor",
+	outfit = { look = 130, head = 9, body = 85, legs = 9, feet = 85, addons = 1 },
+	still = true,
+	messages = {
+		greet = "Ah, I feel a mortal walks these ancient halls again. Pardon me, I barely notice you. I am so lost in my thoughts.",
+		farewell = "Good bye.",
+		walkaway = "Farewell then.",
+	},
+	answers = {
+		{
+			"help",
+			text = "You will now be travelled out of here. Are you sure that you want to face that teleport?",
+			yes = { travel = Position(32834, 32275, 9) },
+			no = "Then stay here in these ghostly halls.",
+		},
+		{ "passage", text = "I can offer you a {teleport}." },
+		{ "job", text = "Dont mind me." },
+	},
+})

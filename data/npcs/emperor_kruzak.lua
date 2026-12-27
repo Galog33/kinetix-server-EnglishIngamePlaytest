@@ -1,31 +1,22 @@
-local internalNpcName = "Emperor Kruzak"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 66,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Emperor Kruzak", {
+	job = "banker",
+	outfit = { look = 66 },
+	messages = {
+		walkaway = "Farewell, |PLAYERNAME|, my child!",
+	},
+	answers = {
+		-- Promotion
+		{
+			"promot",
+			text = "I can promote you for 20000 gold coins. Do you want me to promote you?",
+			yes = { run = StdModule.promotePlayer, with = { monk = true, cost = 20000, level = 20, text = "Congratulations! You are now promoted." } },
+			no = "Alright then, come back when you are ready.",
+		},
+		-- Greeting message
+		{ "hail emperor", text = "Hiho, may fire and earth bless you, my child. Are you looking for a promotion?", greets = true },
+		{ "salutations emperor", text = "Hiho, may fire and earth bless you, my child. Are you looking for a promotion?", greets = true },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -149,19 +140,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	-- fim das opções armor/helmet/boots
 end
 
--- Promotion
-local node1 = keywordHandler:addKeyword({ "promot" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can promote you for 20000 gold coins. Do you want me to promote you?" })
-node1:addChildKeyword({ "yes" }, StdModule.promotePlayer, { npcHandler = npcHandler, monk = true, cost = 20000, level = 20, text = "Congratulations! You are now promoted." })
-node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then, come back when you are ready.", reset = true })
-
--- Greeting message
-keywordHandler:addGreetKeyword({ "hail emperor" }, { npcHandler = npcHandler, text = "Hiho, may fire and earth bless you, my child. Are you looking for a promotion?" })
-keywordHandler:addGreetKeyword({ "salutations emperor" }, { npcHandler = npcHandler, text = "Hiho, may fire and earth bless you, my child. Are you looking for a promotion?" })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, |PLAYERNAME|, my child!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

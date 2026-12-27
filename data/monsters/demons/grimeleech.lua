@@ -1,152 +1,69 @@
-local mType = Game.createMonsterType("Grimeleech")
-local monster = {}
+monster("Grimeleech", {
+	health = 9500, experience = 7216, speed = 170,
+	outfit = { look = 855 },
+	race = "undead",
+	corpse = 22780,
 
-monster.description = "a grimeleech"
-monster.experience = 7216
-monster.outfit = {
-	lookType = 855,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1196, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Grounds of Damnation, Grounds of Deceit, Grounds of Despair, Grounds of Fire, Grounds of Plague, Halls of Ascension and Hell Hub.",
+	},
 
-monster.raceId = 1196
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Grounds of Damnation, Grounds of Deceit, Grounds of Despair, Grounds of Fire, Grounds of Plague, Halls of Ascension and Hell Hub.",
-}
+	retarget = { every = 3, chance = 20 },
+	avoids = { "fire", "energy" },
 
-monster.health = 9500
-monster.maxHealth = 9500
-monster.race = "undead"
-monster.corpse = 22780
-monster.speed = 170
-monster.manaCost = 0
+	says = { "Death... Taste!" },
 
-monster.changeTarget = {
-	interval = 3000,
-	chance = 20,
-}
+	loot = {
+		{ "gold coin", chance = 88, count = 197 },
+		{ "platinum coin", chance = 88, count = 8 },
+		{ "great mana potion", chance = 30.668, count = 3 },
+		{ "great health potion", chance = 30.175, count = 3 },
+		{ "great spirit potion", chance = 27.157, count = 3 },
+		{ "flask of demonic blood", chance = 20.592, count = 3 },
+		{ "demonic essence", chance = 16.931 },
+		{ "some grimeleech wings", chance = 16.79 },
+		{ "fire mushroom", chance = 13.517, count = 5 },
+		{ "green mushroom", chance = 13.024, count = 5 },
+		{ "small diamond", chance = 9.935, count = 5 },
+		{ "small ruby", chance = 9.46, count = 5 },
+		{ "small topaz", chance = 8.501, count = 5 },
+		{ "small amethyst", chance = 8.483, count = 5 },
+		{ "underworld rod", chance = 6.063 },
+		{ "wand of voodoo", chance = 4.233 },
+		{ 3039, chance = 3.458 }, -- red gem
+		{ "yellow gem", chance = 2.552 },
+		{ "devil helmet", chance = 1.197 },
+		{ "magma legs", chance = 1.012 },
+		{ "demon shield", chance = 0.889 },
+		{ "nightmare blade", chance = 0.818 },
+		{ "blue gem", chance = 0.686 },
+		{ "rift crossbow", chance = 0.634 },
+		{ "steel boots", chance = 0.563 },
+		{ "rift shield", chance = 0.546 },
+		{ "rift lance", chance = 0.51 },
+		{ "rift bow", chance = 0.326 },
+		{ "abyss hammer", chance = 0.185 },
+		{ "vile axe", chance = 0.158 },
+		{ "magic plate armor", chance = 0.053 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = -5, earth = 40, fire = 20, ["life drain"] = 100, drown = 100, death = 60 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 70, attack = 80 },
+		{ "melee", skill = 153, attack = 100, chance = 2 },
+		{ element = "life drain", damage = { 100, 565 }, chance = 14, range = 7, effect = "death area", missile = "death" },
+		{ element = "life drain", damage = { 150, 220 }, chance = 12, length = 8, effect = "green magic" },
+		{ element = "death", damage = { 225, 375 }, chance = 13, radius = 4, effect = "death area" },
+		{ element = "mana drain", damage = { 0, 300 }, chance = 9, length = 8, spread = 3, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Death... Taste!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 88000, maxCount = 197 },
-	{ name = "platinum coin", chance = 88000, maxCount = 8 },
-	{ name = "great mana potion", chance = 30668, maxCount = 3 },
-	{ name = "great health potion", chance = 30175, maxCount = 3 },
-	{ name = "great spirit potion", chance = 27157, maxCount = 3 },
-	{ name = "flask of demonic blood", chance = 20592, maxCount = 3 },
-	{ name = "demonic essence", chance = 16931 },
-	{ name = "some grimeleech wings", chance = 16790 },
-	{ name = "fire mushroom", chance = 13517, maxCount = 5 },
-	{ name = "green mushroom", chance = 13024, maxCount = 5 },
-	{ name = "small diamond", chance = 9935, maxCount = 5 },
-	{ name = "small ruby", chance = 9460, maxCount = 5 },
-	{ name = "small topaz", chance = 8501, maxCount = 5 },
-	{ name = "small amethyst", chance = 8483, maxCount = 5 },
-	{ name = "underworld rod", chance = 6063 },
-	{ name = "wand of voodoo", chance = 4233 },
-	{ id = 3039, chance = 3458 }, -- red gem
-	{ name = "yellow gem", chance = 2552 },
-	{ name = "devil helmet", chance = 1197 },
-	{ name = "magma legs", chance = 1012 },
-	{ name = "demon shield", chance = 889 },
-	{ name = "nightmare blade", chance = 818 },
-	{ name = "blue gem", chance = 686 },
-	{ name = "rift crossbow", chance = 634 },
-	{ name = "steel boots", chance = 563 },
-	{ name = "rift shield", chance = 546 },
-	{ name = "rift lance", chance = 510 },
-	{ name = "rift bow", chance = 326 },
-	{ name = "abyss hammer", chance = 185 },
-	{ name = "vile axe", chance = 158 },
-	{ name = "magic plate armor", chance = 53 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 70, attack = 80 },
-	{ name = "melee", interval = 2000, chance = 2, skill = 153, attack = 100 },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_LIFEDRAINDAMAGE, minDamage = 100, maxDamage = -565, range = 7, shootEffect = CONST_ANI_DEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_LIFEDRAINDAMAGE, minDamage = -150, maxDamage = -220, length = 8, spread = 0, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_DEATHDAMAGE, minDamage = -225, maxDamage = -375, radius = 4, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_MANADRAINDAMAGE, minDamage = 0, maxDamage = -300, length = 8, spread = 3, effect = CONST_ME_MAGIC_RED, target = false },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 65,
-	mitigation = 1.74,
-	{ name = "combat", interval = 2000, chance = 16, type = COMBAT_HEALING, minDamage = 130, maxDamage = 205, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "effect", interval = 2000, chance = 9, effect = CONST_ME_MAGIC_GREEN, target = false },
-	{ name = "effect", interval = 2000, chance = 10, target = false },
-	{ name = "speed", interval = 2000, chance = 12, speedChange = 532, effect = CONST_ME_MAGIC_RED, target = false, duration = 4000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 60 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 65, defense = 30, mitigation = 1.74,
+	defenses = {
+		{ heals = { 130, 205 }, chance = 16, effect = "red magic" },
+		{ chance = 9, effect = "green magic" },
+		{ hastens = { by = 0.532, lasts = 4 }, chance = 12, effect = "red magic" },
+	},
+})

@@ -1,135 +1,47 @@
-local mType = Game.createMonsterType("Askarak Demon")
-local monster = {}
+monster("Askarak Demon", {
+	health = 1500, experience = 900, speed = 115,
+	outfit = { look = 420 },
+	race = "venom",
+	corpse = 12659,
+	prey = false,
 
-monster.description = "an askarak demon"
-monster.experience = 900
-monster.outfit = {
-	lookType = 420,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 727, class = "demon", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Demonwar Crypt teleporter before vampire shield quest.",
+	},
 
-monster.raceId = 727
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Demonwar Crypt teleporter before vampire shield quest.",
-}
+	steady = 80,
+	avoids = { "fire" },
 
-monster.health = 1500
-monster.maxHealth = 1500
-monster.race = "venom"
-monster.corpse = 12659
-monster.speed = 115
-monster.manaCost = 0
+	shouts = { "DEATH TO THE SHABURAK!", "GREEN WILL RULE!", "ONLY WE ARE TRUE DEMONS!", "RED IS MAD!", "WE RULE!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "piggy bank", chance = 1.052 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 40, count = 35 },
+		{ "small emerald", chance = 6.25, count = 4 },
+		{ 3051, chance = 0.961 }, -- energy ring
+		{ "brown mushroom", chance = 3.846, count = 5 },
+		{ "magic sulphur", chance = 0.102 },
+		{ "assassin star", chance = 4.761, count = 5 },
+		{ "mastermind potion", chance = 0.431 },
+		{ "strong health potion", chance = 5.263 },
+		{ "strong mana potion", chance = 5.263 },
+		{ "terra legs", chance = 0.123 },
+		{ "springsprout rod", chance = 0.512 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 60, earth = 100, fire = -25, ice = 60, death = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 143 } },
+		{ element = "earth", damage = { 20, 60 }, chance = 20, range = 7, radius = 6, effect = "green rings", missile = "poison" },
+		{ "askarak wave", damage = { 75, 140 }, chance = 15 },
+		{ element = "earth", damage = { 130, 170 }, chance = 10, length = 4, effect = "green rings" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 10, radius = 1, effect = "red magic", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "DEATH TO THE SHABURAK!", yell = true },
-	{ text = "GREEN WILL RULE!", yell = true },
-	{ text = "ONLY WE ARE TRUE DEMONS!", yell = true },
-	{ text = "RED IS MAD!", yell = true },
-	{ text = "WE RULE!", yell = true },
-}
-
-monster.loot = {
-	{ name = "piggy bank", chance = 1052 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 40000, maxCount = 35 },
-	{ name = "small emerald", chance = 6250, maxCount = 4 },
-	{ id = 3051, chance = 961 }, -- energy ring
-	{ name = "brown mushroom", chance = 3846, maxCount = 5 },
-	{ name = "magic sulphur", chance = 102 },
-	{ name = "assassin star", chance = 4761, maxCount = 5 },
-	{ name = "mastermind potion", chance = 431 },
-	{ name = "strong health potion", chance = 5263 },
-	{ name = "strong mana potion", chance = 5263 },
-	{ name = "terra legs", chance = 123 },
-	{ name = "springsprout rod", chance = 512 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -143 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -20, maxDamage = -60, range = 7, radius = 6, shootEffect = CONST_ANI_POISON, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "askarak wave", interval = 2000, chance = 15, minDamage = -75, maxDamage = -140, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -130, maxDamage = -170, length = 4, spread = 0, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -600, radius = 1, effect = CONST_ME_MAGIC_RED, target = true, duration = 15000 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 35,
-	mitigation = 1.04,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 60 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 60 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 15, mitigation = 1.04,
+})

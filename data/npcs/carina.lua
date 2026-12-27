@@ -1,31 +1,17 @@
-local internalNpcName = "Carina"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 138,
-	lookHead = 97,
-	lookBody = 70,
-	lookLegs = 94,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Carina", {
+	job = "banker",
+	outfit = { look = 138, head = 97, body = 70, legs = 94, feet = 76 },
+	shop = {
+		{ "bounty talisman", buy = 5000 },
+		{ "golden amulet", buy = 6600 },
+		{ "precious necklace", buy = 5000 },
+		{ "ruby necklace", buy = 3560 },
+		{ "wedding ring", buy = 990, sell = 100 },
+	},
+	messages = {
+		greet = "Welcome, |PLAYERNAME|. I am looking forward to trade with you.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -71,16 +57,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|. I am looking forward to trade with you.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bounty talisman", clientId = 51978, buy = 5000 },
-	{ itemName = "golden amulet", clientId = 3013, buy = 6600 },
-	{ itemName = "precious necklace", clientId = 7939, buy = 5000 },
-	{ itemName = "ruby necklace", clientId = 3016, buy = 3560 },
-	{ itemName = "wedding ring", clientId = 3004, buy = 990, sell = 100 },
-}
-
-npcType:register(npcConfig)

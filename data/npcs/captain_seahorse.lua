@@ -1,68 +1,113 @@
-local internalNpcName = "Captain Seahorse"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 19,
-	lookBody = 113,
-	lookLegs = 95,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, action)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("venore", 40, Position(32954, 32022, 6), function(player)
-	if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 3 then
-		player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 4)
-	end
-end)
-addTravelKeyword("thais", 160, Position(32310, 32210, 6))
-addTravelKeyword("carlin", 110, Position(32387, 31820, 6))
-addTravelKeyword("krailos", 185, Position(33493, 31712, 6))
-addTravelKeyword("ab'dendriel", 70, Position(32734, 31668, 6))
-addTravelKeyword("gray island", 190, Position(33196, 31984, 7))
-addTravelKeyword("port hope", 150, Position(32527, 32784, 6))
-addTravelKeyword("liberty bay", 170, Position(32285, 32892, 6))
-addTravelKeyword("ankrahmun", 160, Position(33092, 32883, 6))
-addTravelKeyword("cormaya", 20, Position(33288, 31956, 6))
-addTravelKeyword("oramond", 200, Position(33479, 31985, 7))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33174, 31773, 6), Position(33175, 31771, 6), Position(33177, 31772, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Krailos}, {Thais}, {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Ankrahmun}, {Liberty Bay}, {Gray Island} or the isle {Cormaya}?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Krailos}, {Thais}, {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Ankrahmun}, {Liberty Bay}, {Gray Island} or the isle {Cormaya}?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Captain Seahorse from the Royal Tibia Line." })
-keywordHandler:addKeyword({ "edron" }, StdModule.say, { npcHandler = npcHandler, text = "This is Edron. Where do you want to go?" })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve this route. However, I heard that Wyrdin here in Edron is looking for adventurers to go on a trip to Yalahar for him." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where may I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Seahorse", {
+	job = "sailor",
+	outfit = { look = 129, head = 19, body = 113, legs = 95, feet = 115 },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. Where may I {sail} you today?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"venore",
+			text = "Do you seek a seek a passage to Venore for |TRAVELCOST|?",
+			cost = 40,
+			discount = "postman",
+			yes = {
+				travel = Position(32954, 32022, 6),
+				action = function(player)
+					if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 3 then
+						player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 4)
+					end
+				end,
+			},
+			no = "We would like to serve you some time.",
+		},
+		{
+			"thais",
+			text = "Do you seek a seek a passage to Thais for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(32310, 32210, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"carlin",
+			text = "Do you seek a seek a passage to Carlin for |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = { travel = Position(32387, 31820, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"krailos",
+			text = "Do you seek a seek a passage to Krailos for |TRAVELCOST|?",
+			cost = 185,
+			discount = "postman",
+			yes = { travel = Position(33493, 31712, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"ab'dendriel",
+			text = "Do you seek a seek a passage to Ab'dendriel for |TRAVELCOST|?",
+			cost = 70,
+			discount = "postman",
+			yes = { travel = Position(32734, 31668, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"gray island",
+			text = "Do you seek a seek a passage to Gray Island for |TRAVELCOST|?",
+			cost = 190,
+			discount = "postman",
+			yes = { travel = Position(33196, 31984, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"port hope",
+			text = "Do you seek a seek a passage to Port Hope for |TRAVELCOST|?",
+			cost = 150,
+			discount = "postman",
+			yes = { travel = Position(32527, 32784, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"liberty bay",
+			text = "Do you seek a seek a passage to Liberty Bay for |TRAVELCOST|?",
+			cost = 170,
+			discount = "postman",
+			yes = { travel = Position(32285, 32892, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"ankrahmun",
+			text = "Do you seek a seek a passage to Ankrahmun for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(33092, 32883, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"cormaya",
+			text = "Do you seek a seek a passage to Cormaya for |TRAVELCOST|?",
+			cost = 20,
+			discount = "postman",
+			yes = { travel = Position(33288, 31956, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"oramond",
+			text = "Do you seek a seek a passage to Oramond for |TRAVELCOST|?",
+			cost = 200,
+			discount = "postman",
+			yes = { travel = Position(33479, 31985, 7) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33174, 31773, 6), Position(33175, 31771, 6), Position(33177, 31772, 6) } },
+		{ "sail", text = "Where do you want to go? To {Krailos}, {Thais}, {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Ankrahmun}, {Liberty Bay}, {Gray Island} or the isle {Cormaya}?" },
+		{ "passage", text = "Where do you want to go? To {Krailos}, {Thais}, {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Ankrahmun}, {Liberty Bay}, {Gray Island} or the isle {Cormaya}?" },
+		{ "name", text = "My name is Captain Seahorse from the Royal Tibia Line." },
+		{ "edron", text = "This is Edron. Where do you want to go?" },
+		{ "yalahar", text = "I'm sorry, but we don't serve this route. However, I heard that Wyrdin here in Edron is looking for adventurers to go on a trip to Yalahar for him." },
+	},
+})

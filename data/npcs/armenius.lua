@@ -1,34 +1,23 @@
-local internalNpcName = "Armenius"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 114,
-	lookBody = 78,
-	lookLegs = 113,
-	lookFeet = 115,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
+
+local npcHandler = npc("Armenius", {
+	outfit = { look = 132, head = 114, body = 78, legs = 113, feet = 115 },
+	shop = {
+		{ "bread", buy = 3 },
+		{ "cheese", buy = 5 },
+		{ "egg", buy = 2 },
+		{ "ham", buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug of beer", id = 2880, buy = 3, count = 3 },
+		{ "mug of rum", id = 2880, buy = 10, count = 13 },
+		{ "mug of wine", id = 2880, buy = 4, count = 2 },
+		{ "tomato", buy = 3 },
+	},
+	messages = {
+		greet = "Ah, an adventurer. Be greeted and have a seat. How may I {serve} you?",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -58,21 +47,5 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	end
 end
--- Basic
 
-npcHandler:setMessage(MESSAGE_GREET, "Ah, an adventurer. Be greeted and have a seat. How may I {serve} you?")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 3 },
-	{ itemName = "cheese", clientId = 3607, buy = 5 },
-	{ itemName = "egg", clientId = 3606, buy = 2 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 3, count = 3 },
-	{ itemName = "mug of rum", clientId = 2880, buy = 10, count = 13 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 4, count = 2 },
-	{ itemName = "tomato", clientId = 3596, buy = 3 },
-}
-
-npcType:register(npcConfig)

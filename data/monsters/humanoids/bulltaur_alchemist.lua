@@ -1,132 +1,50 @@
-local mType = Game.createMonsterType("Bulltaur Alchemist")
-local monster = {}
+monster("Bulltaur Alchemist", {
+	description = "a Bulltaur Alchemist",
+	health = 5690, experience = 4500, speed = 160,
+	outfit = { look = 1718 },
+	corpse = 44713,
 
-monster.description = "a Bulltaur Alchemist"
-monster.experience = 4500
-monster.outfit = {
-	lookType = 1718,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2448, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Bulltaurs Lair",
+	},
 
-monster.health = 5690
-monster.maxHealth = 5690
-monster.race = "blood"
-monster.corpse = 44713
-monster.speed = 160
-monster.manaCost = 0
+	retarget = { every = 2, chance = 10 },
+	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
 
-monster.raceId = 2448
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Bulltaurs Lair",
-}
+	says = {
+		"Your misfortune is setteled!",
+		"Soon I will harvest you for ingredients!",
+		"I have just the solution for this problem!",
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 10,
-}
+	loot = {
+		{ 3035, chance = 46.375, count = 30 },
+		{ 44736, chance = 13.711 },
+		{ 44739, chance = 8.252 },
+		{ 44740, chance = 5.63 },
+		{ 239, chance = 4.986 },
+		{ 9058, chance = 3.181 },
+		{ 7643, chance = 2.45 },
+		{ 238, chance = 1.805 },
+		{ 3036, chance = 1.676 },
+		{ 23373, chance = 1.246 },
+		{ 3041, chance = 0.903 },
+		{ 3063, chance = 0.903 },
+		{ 21168, chance = 0.903 },
+		{ 32769, chance = 0.602 },
+		{ 10438, chance = 0.559 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 80,
-	health = 10,
-	damage = 10,
-}
+	resists = { physical = 30, earth = -20, ice = 15, holy = -5, death = -5 },
+	immune = { "paralysis", "invisibility", "drunkenness" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 120, 270 } },
+		{ element = "energy", damage = { 300, 420 }, chance = 20, radius = 3, effect = "red smoke", aim = "target" },
+		{ element = "energy", damage = { 280, 400 }, chance = 20, range = 4, radius = 4, effect = "purple smoke", missile = "energy ball", aim = "target" },
+		{ "bulltaur avalanche", damage = { 350, 450 }, chance = 20 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Your misfortune is setteled!", yell = false },
-	{ text = "Soon I will harvest you for ingredients!", yell = false },
-	{ text = "I have just the solution for this problem!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3035, chance = 46375, maxCount = 30 },
-	{ id = 44736, chance = 13711 },
-	{ id = 44739, chance = 8252 },
-	{ id = 44740, chance = 5630 },
-	{ id = 239, chance = 4986 },
-	{ id = 9058, chance = 3181 },
-	{ id = 7643, chance = 2450 },
-	{ id = 238, chance = 1805 },
-	{ id = 3036, chance = 1676 },
-	{ id = 23373, chance = 1246 },
-	{ id = 3041, chance = 903 },
-	{ id = 3063, chance = 903 },
-	{ id = 21168, chance = 903 },
-	{ id = 32769, chance = 602 },
-	{ id = 10438, chance = 559 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -120, maxDamage = -270 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -300, maxDamage = -420, radius = 3, effect = CONST_ME_REDSMOKE, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -280, maxDamage = -400, range = 4, radius = 4, shootEffect = CONST_ANI_ENERGYBALL, effect = CONST_ME_PURPLESMOKE, target = true },
-	{ name = "bulltaur avalanche", interval = 2000, chance = 20, minDamage = -350, maxDamage = -450 },
-}
-
-monster.defenses = {
-	defense = 67,
-	armor = 67,
-	mitigation = 2.11,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "drunk", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 67, defense = 67, mitigation = 2.11,
+})

@@ -1,108 +1,35 @@
-local mType = Game.createMonsterType("Lucifuga Aranea")
-local monster = {}
+monster("Lucifuga Aranea", {
+	health = 12000, experience = 10000, speed = 110,
+	outfit = { look = 263 },
+	race = "undead",
+	corpse = 7344,
+	light = { level = 5, color = 107 },
+	pushes_creatures = false,
 
-monster.description = "a lucifuga aranea"
-monster.experience = 10000
-monster.outfit = {
-	lookType = 263,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 4, chance = 15 },
+	steady = 80,
+	avoids = { "fire" },
 
-monster.health = 12000
-monster.maxHealth = 12000
-monster.race = "undead"
-monster.corpse = 7344
-monster.speed = 110
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin" },
+		{ "cyan crystal fragment", chance = 55 },
+		{ "poison gland", chance = 54.5 },
+		{ "great mana potion", chance = 80 },
+		{ "plate armor", chance = 64 },
+		{ "green gem", chance = 35 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 15,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 }, over_time = { condition = "poison", total = 160, every = 4 } },
+		{ slows = { by = 0.8, lasts = 15 }, chance = 15, range = 7, radius = 6, effect = "poff" },
+		{ element = "ice", damage = { 50, 100 }, chance = 15, range = 7, effect = "ice area", missile = "ice" },
+		{ slows = { by = 0.6, lasts = 10 }, chance = 20, range = 7, missile = "snowball" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 5,
-	color = 107,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000 },
-	{ name = "cyan crystal fragment", chance = 55000 },
-	{ name = "poison gland", chance = 54500 },
-	{ name = "great mana potion", chance = 80000 },
-	{ name = "plate armor", chance = 64000 },
-	{ name = "green gem", chance = 35000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250, condition = { type = CONDITION_POISON, totalDamage = 160, interval = 4000 } },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -800, range = 7, radius = 6, effect = CONST_ME_POFF, target = false, duration = 15000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -50, maxDamage = -100, range = 7, shootEffect = CONST_ANI_ICE, effect = CONST_ME_ICEAREA, target = true },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, range = 7, shootEffect = CONST_ANI_SNOWBALL, target = true, duration = 10000 },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	--	mitigation = ???,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 250, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+	defenses = {
+		{ hastens = { by = 0.25, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

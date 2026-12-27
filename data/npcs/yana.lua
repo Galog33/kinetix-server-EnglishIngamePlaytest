@@ -1,52 +1,3 @@
-local internalNpcName = "Yana"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 471,
-	lookHead = 0,
-	lookBody = 57,
-	lookLegs = 0,
-	lookFeet = 68,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Trading tokens! First-class equipment available!" },
-}
-
-npcConfig.currency = 22721
-
-npcConfig.shop = {
-	{ name = "axe of desctruction", clientId = 27451, buy = 50 },
-	{ name = "blade of desctruction", clientId = 27449, buy = 50 },
-	{ name = "bow of desctruction", clientId = 27455, buy = 50 },
-	{ name = "chopper of desctruction", clientId = 27452, buy = 50 },
-	{ name = "crossbow of desctruction", clientId = 27456, buy = 50 },
-	{ name = "hammer of desctruction", clientId = 27454, buy = 50 },
-	{ name = "mace of desctruction", clientId = 27453, buy = 50 },
-	{ name = "rod of desctruction", clientId = 27458, buy = 50 },
-	{ name = "slayer of desctruction", clientId = 27450, buy = 50 },
-	{ name = "wand of desctruction", clientId = 27457, buy = 50 },
-	{ name = "nunchaku of destruction", clientId = 50168, buy = 50 },
-}
-
 local products = {
 	["strike"] = {
 		["basic"] = {
@@ -131,7 +82,33 @@ local products = {
 local answerType = {}
 local answerLevel = {}
 
-local npcHandler, keywordHandler = npcType:converse({ trades = false })
+local npcHandler = npc("Yana", {
+	outfit = { look = 471, body = 57, feet = 68, addons = 2 },
+	currency = 22721,
+	says = { "Trading tokens! First-class equipment available!" },
+	shop = {
+		{ id = 27451, buy = 50 },
+		{ id = 27449, buy = 50 },
+		{ id = 27455, buy = 50 },
+		{ id = 27452, buy = 50 },
+		{ id = 27456, buy = 50 },
+		{ id = 27454, buy = 50 },
+		{ id = 27453, buy = 50 },
+		{ id = 27458, buy = 50 },
+		{ id = 27450, buy = 50 },
+		{ id = 27457, buy = 50 },
+		{ id = 50168, buy = 50 },
+	},
+	trades = false,
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "cledwyn", text = "Yes, he's my cousin. He also collects rare tokens, but unlike me he's interested in silver tokens. Call this passion something of a family trait." },
+		{ "family", text = "You might find my cousin Cledwyn downstairs on the main floor. We're all interested in rare tokens, always on the move to offer our services in exchange for these treasures. ... There's a kind of a competition on who's the most successful token hunter. If you should have any gold tokens with you, we could make a deal." },
+		{ "name", text = "I'm Yana O'Reilly, bespoke smith and a token trader. It's a pleasure to meet you." },
+		{ "yana", text = "Yes, that's my name. My mother chose it, it means prudence or cunningness in some old and almost forgotten Tibian language." },
+		{ "job", text = "I'm collecting rare tokens made of metal or gemstones. At the moment, I'm interested in gold tokens. If you should happen to have some with you, I could exchange them for special weapons of different types." },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -206,20 +183,9 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "cledwyn" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, he's my cousin. He also collects rare tokens, but unlike me he's interested in silver tokens. Call this passion something of a family trait." })
-keywordHandler:addKeyword(
-	{ "family" },
-	StdModule.say,
-	{ npcHandler = npcHandler, text = "You might find my cousin Cledwyn downstairs on the main floor. We're all interested in rare tokens, always on the move to offer our services in exchange for these treasures. ... There's a kind of a competition on who's the most successful token hunter. If you should have any gold tokens with you, we could make a deal." }
-)
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Yana O'Reilly, bespoke smith and a token trader. It's a pleasure to meet you." })
-keywordHandler:addKeyword({ "yana" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, that's my name. My mother chose it, it means prudence or cunningness in some old and almost forgotten Tibian language." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm collecting rare tokens made of metal or gemstones. At the moment, I'm interested in gold tokens. If you should happen to have some with you, I could exchange them for special weapons of different types." })
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

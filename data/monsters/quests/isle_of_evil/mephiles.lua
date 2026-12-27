@@ -1,117 +1,44 @@
-local mType = Game.createMonsterType("Mephiles")
-local monster = {}
+monster("Mephiles", {
+	description = "Mephiles",
+	health = 415, experience = 415, speed = 150,
+	outfit = { look = 237 },
+	corpse = 6363,
+	reward_boss = true,
 
-monster.description = "Mephiles"
-monster.experience = 415
-monster.outfit = {
-	lookType = 237,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 566, rank = "bane" },
 
-monster.bosstiary = {
-	bossRaceId = 566,
-	bossRace = RARITY_BANE,
-}
+	retarget = { every = 5, chance = 8 },
+	distance = 3,
+	avoids = { "energy", "poison" },
 
-monster.health = 415
-monster.maxHealth = 415
-monster.race = "blood"
-monster.corpse = 6363
-monster.speed = 150
-monster.manaCost = 0
+	says = {
+		"I have a contract here which you should sign!",
+		"I sence so much potential in you. It's almost a shame I have to kill you.",
+		"Yes, slay me for the loot I might have. Give in to your greed.",
+		"Wealth, Power, it is all at your fingertips. All you have to do is a bit blackmailing and bullying.",
+		"Come on. being a bit evil won't hurt you.",
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	loot = {
+		{ 3031, chance = 2, count = 95 }, -- gold coin
+		{ 3035, chance = 30, count = 9 }, -- platinum coin
+		{ 9376, chance = 1 }, -- stale bread of ancientness
+		{ 9387, chance = 1 }, -- poet's fencing quill
+		{ 9400, chance = 1 }, -- rain coat
+		{ 3537, chance = 1 }, -- white knight
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -10, earth = 50, fire = 100, ["life drain"] = 100, ice = -10, holy = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 35 }, every = 1.2 },
+		{ element = "fire", damage = { 15, 45 }, every = 1.5, chance = 70, range = 7, radius = 2, effect = "fire area", missile = "fire", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I have a contract here which you should sign!", yell = false },
-	{ text = "I sence so much potential in you. It's almost a shame I have to kill you.", yell = false },
-	{ text = "Yes, slay me for the loot I might have. Give in to your greed.", yell = false },
-	{ text = "Wealth, Power, it is all at your fingertips. All you have to do is a bit blackmailing and bullying.", yell = false },
-	{ text = "Come on. being a bit evil won't hurt you.", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 2000, maxCount = 95 }, -- gold coin
-	{ id = 3035, chance = 30000, maxCount = 9 }, -- platinum coin
-	{ id = 9376, chance = 1000 }, -- stale bread of ancientness
-	{ id = 9387, chance = 1000 }, -- poet's fencing quill
-	{ id = 9400, chance = 1000 }, -- rain coat
-	{ id = 3537, chance = 1000 }, -- white knight
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1200, chance = 100, minDamage = 0, maxDamage = -35 },
-	{ name = "combat", interval = 1500, chance = 70, type = COMBAT_FIREDAMAGE, minDamage = -15, maxDamage = -45, range = 7, radius = 2, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 30,
-	mitigation = 0.40,
-	{ name = "speed", interval = 1000, chance = 40, speedChange = 400, effect = CONST_ME_MAGIC_RED, target = false, duration = 40000 },
-	{ name = "invisible", interval = 4000, chance = 50, effect = CONST_ME_MAGIC_RED },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 35, mitigation = 0.4,
+	defenses = {
+		{ hastens = { by = 0.4, lasts = 40 }, every = 1, chance = 40, effect = "red magic" },
+		{ invisible = 10, every = 4, chance = 50, effect = "red magic" },
+	},
+})

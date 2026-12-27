@@ -1,122 +1,44 @@
-local mType = Game.createMonsterType("Orc Marauder")
-local monster = {}
+monster("Orc Marauder", {
+	health = 235, experience = 205, speed = 195,
+	outfit = { look = 342 },
+	corpse = 10334,
+	mana = 490, convinceable = true,
 
-monster.description = "an orc marauder"
-monster.experience = 205
-monster.outfit = {
-	lookType = 342,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 614, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Zao Orc Land.",
+	},
 
-monster.raceId = 614
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Zao Orc Land.",
-}
+	prefers = { nearest = 100 },
+	distance = 4,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 235
-monster.maxHealth = 235
-monster.race = "blood"
-monster.corpse = 10334
-monster.speed = 195
-monster.manaCost = 490
+	says = { "Grrrrrr" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 55, count = 90 },
+		{ "obsidian lance", chance = 1.11 },
+		{ "orcish axe", chance = 1.32 },
+		{ "crossbow", chance = 0.44 },
+		{ "bow", chance = 5.21 },
+		{ "meat", chance = 24.6 },
+		{ "silkweaver bow", chance = 0.07 },
+		{ "orc tooth", chance = 3.89 },
+		{ "shaggy tail", chance = 10.09 },
+		{ "broken crossbow", chance = 4.83 },
+		{ "orc leather", chance = 3.8 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 100 } },
+		{ element = "physical", damage = { 0, 100 }, chance = 50, range = 7, missile = "onyx arrow" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grrrrrr", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 55000, maxCount = 90 },
-	{ name = "obsidian lance", chance = 1110 },
-	{ name = "orcish axe", chance = 1320 },
-	{ name = "crossbow", chance = 440 },
-	{ name = "bow", chance = 5210 },
-	{ name = "meat", chance = 24600 },
-	{ name = "silkweaver bow", chance = 70 },
-	{ name = "orc tooth", chance = 3890 },
-	{ name = "shaggy tail", chance = 10090 },
-	{ name = "broken crossbow", chance = 4830 },
-	{ name = "orc leather", chance = 3800 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -100 },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -100, range = 7, shootEffect = CONST_ANI_ONYXARROW, target = false },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 16,
-	mitigation = 0.83,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 350, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 16, defense = 25, mitigation = 0.83,
+	defenses = {
+		{ hastens = { by = 0.35, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

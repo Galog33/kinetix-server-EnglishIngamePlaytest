@@ -1,42 +1,45 @@
-local internalNpcName = "Simon The Beggar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 153,
-	lookHead = 116,
-	lookBody = 123,
-	lookLegs = 123,
-	lookFeet = 40,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-npcConfig.shop = {
-	{ itemName = "shovel", clientId = 3457, buy = 50 },
-}
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Alms! Alms for the poor!" },
-	{ text = "Sir, Ma'am, have a gold coin to spare?" },
-	{ text = "I need help! Please help me!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Simon The Beggar", {
+	job = "banker",
+	outfit = { look = 153, head = 116, body = 123, legs = 123, feet = 40, addons = 3 },
+	says = {
+		"Alms! Alms for the poor!",
+		"Sir, Ma'am, have a gold coin to spare?",
+		"I need help! Please help me!",
+	},
+	shop = {
+		{ "shovel", buy = 50 },
+	},
+	messages = {
+		greet = "Hello |PLAYERNAME|. I am a poor man. Please help me.",
+		farewell = "Have a nice day.",
+		walkaway = "Have a nice day.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "giant spider", text = "I know that terrible monster. It killed the fishers on the isle to the north." },
+		{ "minotaurs", text = "Very rich monsters. But they are too strong for me. However, there are even stronger monsters." },
+		{ "treasure", text = "I know there are two rooms. And I know you can pass only the first door. The second door can't be opened." },
+		{ "dungeon", text = "I heard a lot about the Fibula Dungeon. But I never was there." },
+		{ "village", text = "To the north is the village Fibula. A very small village." },
+		{ "monster", text = "The strongest monster I know is the giant spider." },
+		{ "beggar", text = "I have no gold and no job, so I am a beggar." },
+		{ "dermot", text = "The magistrate of the village. I heard he is selling something for the Fibula Dungeon." },
+		{ "fibula", text = "I hate Fibula. Too many wolves are here." },
+		{ "shovel", text = "Hehe, don't you have a shovel? I can sell you a shovel if you want to return to Tibia, just ask me for a trade." },
+		{ "jetty", text = "I hate this jetty. I have never seen a ship here." },
+		{ "simon", text = "I am Simon. The poorest human all over the continent." },
+		{ "tibia", text = "Hehe, don't you have a shovel? I can sell you a shovel if you want to return to Tibia, just ask me for a trade." },
+		{ "timur", text = "I hate Timur. He is too expensive. But sometimes I find maces and hatchets. Timur is buying these items." },
+		{ "flute", text = "Har, har. The stupid Dermot lost his flute. I know that some minotaurs have it in their treasure room." },
+		{ "gold", text = "I need gold. I love gold. I need help." },
+		{ "poor", text = "I have no job. I am a beggar." },
+		{ "name", text = "My name is Simon. I am a very poor man." },
+		{ "ship", text = "There is a large sea-monster outside. I think there is no gritty captain to sail in this quarter." },
+		{ "wolf", text = "Please kill them ... ALL." },
+		{ "job", text = "I have no job. I am a beggar." },
+		{ "key", text = "Key? There are a lot of keys. Please change the topic." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -278,34 +281,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|. I am a poor man. Please help me.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Have a nice day.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Have a nice day.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "giant spider" }, StdModule.say, { npcHandler = npcHandler, text = "I know that terrible monster. It killed the fishers on the isle to the north." })
-keywordHandler:addKeyword({ "minotaurs" }, StdModule.say, { npcHandler = npcHandler, text = "Very rich monsters. But they are too strong for me. However, there are even stronger monsters." })
-keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandler, text = "I know there are two rooms. And I know you can pass only the first door. The second door can't be opened." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "I heard a lot about the Fibula Dungeon. But I never was there." })
-keywordHandler:addKeyword({ "village" }, StdModule.say, { npcHandler = npcHandler, text = "To the north is the village Fibula. A very small village." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "The strongest monster I know is the giant spider." })
-keywordHandler:addKeyword({ "beggar" }, StdModule.say, { npcHandler = npcHandler, text = "I have no gold and no job, so I am a beggar." })
-keywordHandler:addKeyword({ "dermot" }, StdModule.say, { npcHandler = npcHandler, text = "The magistrate of the village. I heard he is selling something for the Fibula Dungeon." })
-keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "I hate Fibula. Too many wolves are here." })
-keywordHandler:addKeyword({ "shovel" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, don't you have a shovel? I can sell you a shovel if you want to return to Tibia, just ask me for a trade." })
-keywordHandler:addKeyword({ "jetty" }, StdModule.say, { npcHandler = npcHandler, text = "I hate this jetty. I have never seen a ship here." })
-keywordHandler:addKeyword({ "simon" }, StdModule.say, { npcHandler = npcHandler, text = "I am Simon. The poorest human all over the continent." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, don't you have a shovel? I can sell you a shovel if you want to return to Tibia, just ask me for a trade." })
-keywordHandler:addKeyword({ "timur" }, StdModule.say, { npcHandler = npcHandler, text = "I hate Timur. He is too expensive. But sometimes I find maces and hatchets. Timur is buying these items." })
-keywordHandler:addKeyword({ "flute" }, StdModule.say, { npcHandler = npcHandler, text = "Har, har. The stupid Dermot lost his flute. I know that some minotaurs have it in their treasure room." })
-keywordHandler:addKeyword({ "gold" }, StdModule.say, { npcHandler = npcHandler, text = "I need gold. I love gold. I need help." })
-keywordHandler:addKeyword({ "poor" }, StdModule.say, { npcHandler = npcHandler, text = "I have no job. I am a beggar." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Simon. I am a very poor man." })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "There is a large sea-monster outside. I think there is no gritty captain to sail in this quarter." })
-keywordHandler:addKeyword({ "wolf" }, StdModule.say, { npcHandler = npcHandler, text = "Please kill them ... ALL." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I have no job. I am a beggar." })
-keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "Key? There are a lot of keys. Please change the topic." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

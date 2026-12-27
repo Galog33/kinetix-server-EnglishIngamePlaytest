@@ -1,122 +1,41 @@
-local mType = Game.createMonsterType("Death Priest")
-local monster = {}
+monster("Death Priest", {
+	health = 800, experience = 750, speed = 102,
+	outfit = { look = 99 },
+	race = "undead",
+	corpse = 12840,
+	prey = false,
 
-monster.description = "a death priest"
-monster.experience = 750
-monster.outfit = {
-	lookType = 99,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 710, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
+		places = "Horestis Tomb.",
+	},
 
-monster.raceId = 710
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 2,
-	Locations = "Horestis Tomb.",
-}
+	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
+	steady = 70,
+	avoids = { "fire" },
 
-monster.health = 800
-monster.maxHealth = 800
-monster.race = "undead"
-monster.corpse = 12840
-monster.speed = 102
-monster.manaCost = 0
+	loot = {
+		{ "white pearl", chance = 3 },
+		{ "gold coin", chance = 70, count = 144 },
+		{ "scarab coin", chance = 10, count = 3 },
+		{ 3059, chance = 6.8 }, -- spellbook
+		{ 3098, chance = 1 }, -- ring of healing
+		{ "orichalcum pearl", chance = 6, count = 4 },
+		{ "health potion", chance = 15 },
+		{ "mana potion", chance = 15 },
+		{ 12482, chance = 27 }, -- hieroglyph banner
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = 80, earth = 100, holy = -20, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 80,
-	health = 10,
-	damage = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 80 } },
+		{ element = "death", damage = { 120, 250 }, chance = 20, range = 7, effect = "death area", missile = "death" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "white pearl", chance = 3000 },
-	{ name = "gold coin", chance = 70000, maxCount = 144 },
-	{ name = "scarab coin", chance = 10000, maxCount = 3 },
-	{ id = 3059, chance = 6800 }, -- spellbook
-	{ id = 3098, chance = 1000 }, -- ring of healing
-	{ name = "orichalcum pearl", chance = 6000, maxCount = 4 },
-	{ name = "health potion", chance = 15000 },
-	{ name = "mana potion", chance = 15000 },
-	{ id = 12482, chance = 27000 }, -- hieroglyph banner
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -80 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -120, maxDamage = -250, range = 7, shootEffect = CONST_ANI_DEATH, effect = CONST_ME_MORTAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 38,
-	mitigation = 1.29,
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 80, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 80 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 38, defense = 20, mitigation = 1.29,
+	defenses = {
+		{ heals = { 80, 200 }, chance = 20, effect = "blue magic" },
+	},
+})

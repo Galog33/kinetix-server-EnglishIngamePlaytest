@@ -1,50 +1,5 @@
-local internalNpcName = "Hoaxette"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 6
-
--- ASSUMED(15.40): the sources do not show her clothes
-npcConfig.outfit = {
-	lookType = 270,
-	lookHead = 94,
-	lookBody = 77,
-	lookLegs = 79,
-	lookFeet = 80,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "It's the prank month! Yeehaw!" },
-	{ text = "Got all six parts of a jester doll? Bring them to me!" },
-	{ text = "Surprise your friends with my... funny stuff... Ehehe..." },
-}
-
-npcConfig.shop = {
-	{ itemName = "present", clientId = 906, buy = 199 },
-	{ itemName = "spellwand", clientId = 651, buy = 299 },
-	{ itemName = "yellow pillow", clientId = 2397, buy = 299 },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local DOLL = 8778
 local DOLL_PARTS = { 8779, 8780, 8781, 8782, 8783, 8784 }
-
 local function assembleDoll(player)
 	for _, part in ipairs(DOLL_PARTS) do
 		if player:getItemCount(part) == 0 then
@@ -57,6 +12,50 @@ local function assembleDoll(player)
 	player:addItem(DOLL, 1)
 	return true
 end
+
+local npcHandler = npc("Hoaxette", {
+	-- ASSUMED(15.40): the sources do not show her clothes
+	outfit = { look = 270, head = 94, body = 77, legs = 79, feet = 80, addons = 3 },
+	walks = { squares = 6 },
+	says = {
+		"It's the prank month! Yeehaw!",
+		"Got all six parts of a jester doll? Bring them to me!",
+		"Surprise your friends with my... funny stuff... Ehehe...",
+	},
+	shop = {
+		{ "present", buy = 199 },
+		{ "spellwand", buy = 299 },
+		{ "yellow pillow", id = 2397, buy = 299 },
+	},
+	messages = {
+		greet = "Hiddeliho, |PLAYERNAME|!",
+		trade = "Have fun with all my ... funny stuff.",
+		farewell = "Bye |PLAYERNAME|, have fun pranking your friends!",
+		walkaway = "Bye, have fun pranking your friends!",
+	},
+	answers = {
+		-- The topics are the ones of her transcript, with shorter lines
+		{ "name", text = "I'm Hoaxette, the lovely, the inimitable, the hilarious!" },
+		{ "job", text = "I enrich lives with small trinkets of fun and joy. Ask me about my {goods}." },
+		{ "friend", text = "I enrich lives with small trinkets of fun and joy. Ask me about my {goods}." },
+		{ "goods", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "stuff", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "offer", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "equipment", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "ware", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "prank", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "joke", text = "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}." },
+		{ "spellwand", text = "It casts minor magic spells on your target. Ask me for a {trade} to get one." },
+		{ "pillow", text = "Super soft! Whoever steps on it will find out. Ask me for a {trade} to get one." },
+		{ "present", text = "A present that cannot be returned once it was opened. Ask me for a {trade} to get one." },
+		{ "explo", text = "<laughs> Did you like it? Oh, were you the victim? Then prank someone else!" },
+		{ "frog", text = "A spellwand turned you into a frog? <giggles> I'm not sorry." },
+		{ "sheep", text = "That was not planned, but it is a funny side effect!" },
+		{ "king", text = "Oh, I would love to prank him if he showed up here." },
+		{ "fun", text = "If you ask me, it should be prank time the whole year." },
+		{ "news", text = "I'm in town for the whole month!" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -78,30 +77,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function answer(words, text)
-	for _, word in ipairs(words) do
-		keywordHandler:addKeyword({ word }, StdModule.say, { npcHandler = npcHandler, text = text })
-	end
-end
-
--- The topics are the ones of her transcript, with shorter lines
-answer({ "name" }, "I'm Hoaxette, the lovely, the inimitable, the hilarious!")
-answer({ "job", "friend" }, "I enrich lives with small trinkets of fun and joy. Ask me about my {goods}.")
-answer({ "goods", "stuff", "offer", "equipment", "ware", "prank", "joke" }, "I sell special {spellwands}, super soft {pillows} and {presents} with a funny effect. Just ask me for a {trade}.")
-answer({ "spellwand" }, "It casts minor magic spells on your target. Ask me for a {trade} to get one.")
-answer({ "pillow" }, "Super soft! Whoever steps on it will find out. Ask me for a {trade} to get one.")
-answer({ "present" }, "A present that cannot be returned once it was opened. Ask me for a {trade} to get one.")
-answer({ "explo" }, "<laughs> Did you like it? Oh, were you the victim? Then prank someone else!")
-answer({ "frog" }, "A spellwand turned you into a frog? <giggles> I'm not sorry.")
-answer({ "sheep" }, "That was not planned, but it is a funny side effect!")
-answer({ "king" }, "Oh, I would love to prank him if he showed up here.")
-answer({ "fun" }, "If you ask me, it should be prank time the whole year.")
-answer({ "news" }, "I'm in town for the whole month!")
-
-npcHandler:setMessage(MESSAGE_GREET, "Hiddeliho, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Have fun with all my ... funny stuff.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye |PLAYERNAME|, have fun pranking your friends!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, have fun pranking your friends!")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

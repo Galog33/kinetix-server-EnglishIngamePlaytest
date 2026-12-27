@@ -1,32 +1,17 @@
-local internalNpcName = "Gabel"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 80,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Gabel", {
+	job = "trader",
+	outfit = { look = 80 },
+	messages = {
+		farewell = "Farewell, stranger. May Uman open your minds and your hearts to Daraman's wisdom!",
+		walkaway = "Farewell, stranger. May Uman open your minds and your hearts to Daraman's wisdom!",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -153,14 +138,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Greeting
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, stranger. May Uman open your minds and your hearts to Daraman's wisdom!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, stranger. May Uman open your minds and your hearts to Daraman's wisdom!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	-- Greeting
+	{ "djanni'hah", run = greetCallback },
+})

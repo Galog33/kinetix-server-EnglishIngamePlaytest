@@ -1,31 +1,12 @@
-local internalNpcName = "Thanita"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 139,
-	lookHead = 77,
-	lookBody = 71,
-	lookLegs = 82,
-	lookFeet = 71,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Thanita", {
+	job = "trader",
+	outfit = { look = 139, head = 77, body = 71, legs = 82, feet = 71 },
+	messages = {
+		greet = "How could you sneak up on me like this? I thought you were one of THEM! Well, since you are not, what brings you to this wilderness?",
+		walkaway = "Take good care of yourself traveller. Would be a shame to lose such a courageous wanderer to those green monsters.",
+		farewell = "Take good care of yourself traveller. Would be a shame to lose such a courageous wanderer to those green monsters.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -59,10 +40,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setMessage(MESSAGE_GREET, "How could you sneak up on me like this? I thought you were one of THEM! Well, since you are not, what brings you to this wilderness?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Take good care of yourself traveller. Would be a shame to lose such a courageous wanderer to those green monsters.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take good care of yourself traveller. Would be a shame to lose such a courageous wanderer to those green monsters.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,33 +1,40 @@
-local internalNpcName = "Maris"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 78,
-	lookBody = 51,
-	lookLegs = 85,
-	lookFeet = 126,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
+
+local npcHandler = npc("Maris", {
+	job = "sailor",
+	outfit = { look = 151, head = 78, body = 51, legs = 85, feet = 126 },
+	messages = {
+		greet = "I hope you have a good reason to step near my {ship}, |PLAYERNAME|.",
+		farewell = "Yeah, bye or whatever.",
+		walkaway = "Bye.",
+	},
+	answers = {
+		{
+			"fenrock",
+			text = "Do you want go to the Fenrock for |TRAVELCOST|?",
+			cost = 100,
+			yes = { travel = Position(32563, 31313, 7) },
+			no = "Alright then!",
+		},
+		{
+			"mistrock",
+			text = "Do you want go to the Mistrock for |TRAVELCOST|?",
+			cost = 100,
+			yes = { travel = Position(32640, 31439, 7) },
+			no = "Alright then!",
+		},
+		{ "offer", also = { "passage" }, text = "I can take you to {Fenrock} and {Mistrock}!" },
+		{ "job", also = { "captain" }, text = "I am Maris, Captain of this ship." },
+		{
+			"alori mort",
+			text = "Stop mumbling and don't bug me.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
+			end,
+		},
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -46,30 +53,5 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	end
 end
--- Travel
-local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you want go to the " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Alright then!", reset = true })
-end
-
-addTravelKeyword("fenrock", 100, Position(32563, 31313, 7))
-addTravelKeyword("mistrock", 100, Position(32640, 31439, 7))
-
--- Basic
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Fenrock} and {Mistrock}!" })
-keywordHandler:addAliasKeyword({ "passage" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, Captain of this ship." })
-keywordHandler:addAliasKeyword({ "captain" })
-keywordHandler:addKeyword({ "alori mort" }, StdModule.say, { npcHandler = npcHandler, text = "Stop mumbling and don't bug me." }, function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
-end)
-
-npcHandler:setMessage(MESSAGE_GREET, "I hope you have a good reason to step near my {ship}, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye or whatever.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

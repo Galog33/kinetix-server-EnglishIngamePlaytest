@@ -1,30 +1,20 @@
-local internalNpcName = "Daniel Steelsoul"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 73,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
 condition:addDamage(14, 1000, -10)
+
+local npcHandler = npc("Daniel Steelsoul", {
+	job = "sailor",
+	outfit = { look = 73 },
+	messages = {
+		greet = "Greetings and {Banor} be with you, |PLAYERNAME|!",
+		farewell = "PRAISE TO BANOR!",
+		walkaway = "PRAISE TO BANOR!",
+	},
+	answers = {
+		{ "job", text = "I am the governor of this isle, Edron, and grandmaster of the Knights of Banor's Blood." },
+		{ "king", text = "LONG LIVE THE KING!" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -220,13 +210,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the governor of this isle, Edron, and grandmaster of the Knights of Banor's Blood." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "LONG LIVE THE KING!" })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings and {Banor} be with you, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "PRAISE TO BANOR!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "PRAISE TO BANOR!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,110 +1,34 @@
-local mType = Game.createMonsterType("Last Planegazer")
-local monster = {}
+monster("Last Planegazer", {
+	description = "Last Planegazer",
+	health = 50000, experience = 10000, speed = 125,
+	outfit = { look = 1044 },
+	corpse = 27613,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Last Planegazer"
-monster.experience = 10000
-monster.outfit = {
-	lookType = 1044,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	avoids = { "fire", "energy" },
 
-monster.health = 50000
-monster.maxHealth = 50000
-monster.race = "blood"
-monster.corpse = 27613
-monster.speed = 125
-monster.manaCost = 0
+	loot = {
+		{ 3031, chance = 65.7, count = 15 }, -- gold coin
+		{ 3410, chance = 20 }, -- plate shield
+		{ 3286, chance = 12.9 }, -- mace
+		{ 3358, chance = 10 }, -- chain armor
+		{ 3354, chance = 7.8 }, -- brass helmet
+		{ 3264, chance = 5 }, -- sword
+		{ 3577, chance = 5 }, -- meat
+		{ 3274, chance = 4 }, -- axe
+		{ 11472, chance = 2, count = 2 }, -- minotaur horn
+		{ 5878, chance = 0.98 }, -- minotaur leather
+		{ 3457, chance = 0.31 }, -- shovel
+		{ 3056, chance = 0.12 }, -- bronze amulet
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { energy = 45, earth = 100, fire = 35, ice = 40, death = 70 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 45 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 65700, maxCount = 15 }, -- gold coin
-	{ id = 3410, chance = 20000 }, -- plate shield
-	{ id = 3286, chance = 12900 }, -- mace
-	{ id = 3358, chance = 10000 }, -- chain armor
-	{ id = 3354, chance = 7800 }, -- brass helmet
-	{ id = 3264, chance = 5000 }, -- sword
-	{ id = 3577, chance = 5000 }, -- meat
-	{ id = 3274, chance = 4000 }, -- axe
-	{ id = 11472, chance = 2000, maxCount = 2 }, -- minotaur horn
-	{ id = 5878, chance = 980 }, -- minotaur leather
-	{ id = 3457, chance = 310 }, -- shovel
-	{ id = 3056, chance = 120 }, -- bronze amulet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -45 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 10,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 45 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 35 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 40 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 70 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 15,
+})

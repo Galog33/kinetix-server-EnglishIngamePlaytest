@@ -1,133 +1,51 @@
-local mType = Game.createMonsterType("Bashmu")
-local monster = {}
+monster("Bashmu", {
+	health = 8200, experience = 5000, speed = 200,
+	outfit = { look = 1408, body = 50, legs = 42, feet = 79, addons = 3 },
+	corpse = 36804,
 
-monster.description = "a bashmu"
-monster.experience = 5000
-monster.outfit = {
-	lookType = 1408,
-	lookHead = 0,
-	lookBody = 50,
-	lookLegs = 42,
-	lookFeet = 79,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2100, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Salt Caves.",
+	},
 
-monster.raceId = 2100
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Salt Caves.",
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	steady = 70,
 
-monster.health = 8200
-monster.maxHealth = 8200
-monster.race = "blood"
-monster.corpse = 36804
-monster.speed = 200
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 69.35, count = 24 },
+		{ "guardian halberd", chance = 9.16 },
+		{ "bashmu feather", chance = 5.32 },
+		{ "bashmu tongue", chance = 4.95 },
+		{ "sacred tree amulet", chance = 4.28 },
+		{ "great spirit potion", chance = 3.84, count = 4 },
+		{ "green crystal shard", chance = 3.47, count = 3 },
+		{ "blue crystal shard", chance = 2.95, count = 3 },
+		{ "small diamond", chance = 2.95, count = 6 },
+		{ "violet gem", chance = 2.73 },
+		{ "bashmu fang", chance = 2.07 },
+		{ "rainbow quartz", chance = 1.77 },
+		{ "terra amulet", chance = 1.77 },
+		{ "glacier amulet", chance = 0.96 },
+		{ "glorious axe", chance = 0.81 },
+		{ 23544, chance = 0.66 }, -- collar of red plasma
+		{ "haunted blade", chance = 0.59 },
+		{ "magma amulet", chance = 0.52 },
+		{ 23542, chance = 0.44 }, -- collar of blue plasma
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 5, energy = 5, earth = 20, ice = -5, holy = -10, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	attacks = {
+		{ "melee", damage = { 0, 600 } },
+		{ element = "energy", damage = { 400, 800 }, chance = 50, length = 4, effect = "energy area" },
+		{ element = "energy", damage = { 400, 500 }, chance = 40, range = 3, radius = 3, effect = "energy hit" },
+		{ element = "earth", damage = { 400, 800 }, chance = 20, range = 7, missile = "earth arrow" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 69350, maxCount = 24 },
-	{ name = "guardian halberd", chance = 9160 },
-	{ name = "bashmu feather", chance = 5320 },
-	{ name = "bashmu tongue", chance = 4950 },
-	{ name = "sacred tree amulet", chance = 4280 },
-	{ name = "great spirit potion", chance = 3840, maxCount = 4 },
-	{ name = "green crystal shard", chance = 3470, maxCount = 3 },
-	{ name = "blue crystal shard", chance = 2950, maxCount = 3 },
-	{ name = "small diamond", chance = 2950, maxCount = 6 },
-	{ name = "violet gem", chance = 2730 },
-	{ name = "bashmu fang", chance = 2070 },
-	{ name = "rainbow quartz", chance = 1770 },
-	{ name = "terra amulet", chance = 1770 },
-	{ name = "glacier amulet", chance = 960 },
-	{ name = "glorious axe", chance = 810 },
-	{ id = 23544, chance = 660 }, -- collar of red plasma
-	{ name = "haunted blade", chance = 590 },
-	{ name = "magma amulet", chance = 520 },
-	{ id = 23542, chance = 440 }, -- collar of blue plasma
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -600 },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_ENERGYDAMAGE, minDamage = -400, maxDamage = -800, length = 4, spread = 0, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_ENERGYDAMAGE, minDamage = -400, maxDamage = -500, range = 3, radius = 3, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -400, maxDamage = -800, range = 7, shootEffect = CONST_ANI_EARTHARROW, target = true },
-}
-
-monster.defenses = {
-	defense = 72,
-	armor = 72,
-	mitigation = 2.16,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 250, maxDamage = 500, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 340, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 72, defense = 72, mitigation = 2.16,
+	defenses = {
+		{ heals = { 250, 500 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.34, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

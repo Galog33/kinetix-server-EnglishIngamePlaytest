@@ -1,128 +1,46 @@
-local mType = Game.createMonsterType("Naga Archer")
-local monster = {}
+monster("Naga Archer", {
+	health = 4640, experience = 5150, speed = 182,
+	outfit = { look = 1537, head = 55, body = 6, feet = 78, addons = 3 },
+	corpse = 39225,
 
-monster.description = "a naga archer"
-monster.experience = 5150
-monster.outfit = {
-	lookType = 1537,
-	lookHead = 55,
-	lookBody = 6,
-	lookLegs = 0,
-	lookFeet = 78,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2260, class = "reptile", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Temple of the Moon Goddess.",
+	},
 
-monster.raceId = 2260
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_AMPHIBIC,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Temple of the Moon Goddess.",
-}
+	prefers = { nearest = 100 },
+	distance = 3,
 
-monster.health = 4640
-monster.maxHealth = 4640
-monster.race = "blood"
-monster.corpse = 39225
-monster.speed = 182
-monster.manaCost = 0
+	says = { "Intruder! Don't violate this sanctuary!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "platinum coin", count = 17 },
+		{ "naga archer scales", chance = 15.05, count = 3 },
+		{ "naga earring", chance = 12.85, count = 3 },
+		{ "naga armring", chance = 5.96, count = 3 },
+		{ 3007, chance = 5.33 }, -- crystal ring
+		{ "hunting spear", chance = 3.76 },
+		{ "crossbow", chance = 3.13 },
+		{ "blue crystal shard", chance = 1.88 },
+		{ "bow", chance = 1.57 },
+		{ "elvish bow", chance = 0.75 },
+		{ "ornate crossbow", chance = 0.63 },
+		{ "crystal crossbow", chance = 0.42 },
+		{ 7441, chance = 0.63 }, -- ice cube
+		{ "emerald bangle", chance = 0.93 },
+		{ "silver brooch", chance = 0.31 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -10, energy = -10, earth = -15, fire = 20, ice = 20, holy = -20, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ element = "physical", damage = { 95, 390 }, chance = 50, range = 6, effect = "purple energy", missile = "explosion" }, -- basic_attack
+		{ "nagadeathattack", damage = { 430, 505 }, every = 2.5, chance = 20, range = 6 }, -- death_strike
+		{ "nagadeath", damage = { 380, 470 }, every = 3, chance = 20 }, -- short_death_wave
+		{ "death chain", damage = { 460, 520 }, every = 3.5, chance = 20, range = 6 }, -- death_chain
+		{ element = "physical", damage = { 85, 190 }, every = 4, chance = 20, range = 6, effect = "purple energy", missile = "explosion" }, -- explosion_strike
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Intruder! Don't violate this sanctuary!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 17 },
-	{ name = "naga archer scales", chance = 15050, maxCount = 3 },
-	{ name = "naga earring", chance = 12850, maxCount = 3 },
-	{ name = "naga armring", chance = 5960, maxCount = 3 },
-	{ id = 3007, chance = 5330 }, -- crystal ring
-	{ name = "hunting spear", chance = 3760 },
-	{ name = "crossbow", chance = 3130 },
-	{ name = "blue crystal shard", chance = 1880 },
-	{ name = "bow", chance = 1570 },
-	{ name = "elvish bow", chance = 750 },
-	{ name = "ornate crossbow", chance = 630 },
-	{ name = "crystal crossbow", chance = 420 },
-	{ id = 7441, chance = 630 }, -- ice cube
-	{ name = "emerald bangle", chance = 930 },
-	{ name = "silver brooch", chance = 310 },
-}
-
-monster.attacks = {
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_PHYSICALDAMAGE, minDamage = -95, maxDamage = -390, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_PURPLEENERGY, range = 6, target = true }, -- basic_attack
-	{ name = "nagadeathattack", interval = 2500, chance = 20, minDamage = -430, maxDamage = -505, range = 6, target = true }, -- death_strike
-	{ name = "nagadeath", interval = 3000, chance = 20, minDamage = -380, maxDamage = -470, target = false }, -- short_death_wave
-	{ name = "death chain", interval = 3500, chance = 20, minDamage = -460, maxDamage = -520, range = 6, target = true }, -- death_chain
-	{ name = "combat", interval = 4000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -85, maxDamage = -190, shootEffect = CONST_ANI_EXPLOSION, effect = CONST_ME_PURPLEENERGY, range = 6, target = true }, -- explosion_strike
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 63,
-	mitigation = 1.74,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 63, defense = 110, mitigation = 1.74,
+})

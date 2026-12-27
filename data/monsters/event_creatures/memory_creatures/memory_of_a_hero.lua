@@ -1,113 +1,36 @@
-local mType = Game.createMonsterType("Memory of a Hero")
-local monster = {}
+monster("Memory of a Hero", {
+	health = 3850, experience = 1750, speed = 140,
+	outfit = { look = 73 },
+	corpse = 18134,
 
-monster.description = "a memory of a hero"
-monster.experience = 1750
-monster.outfit = {
-	lookType = 73,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
 
-monster.health = 3850
-monster.maxHealth = 3850
-monster.race = "blood"
-monster.corpse = 18134
-monster.speed = 140
-monster.manaCost = 0
+	loot = {
+		{ "piggy bank", chance = 0.08 },
+		{ 3003, chance = 2.19 }, -- rope
+		{ "wedding ring", chance = 4.91 },
+		{ "gold coin", chance = 59.5, count = 80 },
+		{ "two handed sword", chance = 1.5 },
+		{ "war hammer", chance = 0.87 },
+		{ "fire sword", chance = 0.55 },
+		{ "green tunic", chance = 8 },
+		{ "meat", chance = 8.2, count = 3 },
+		{ "grapes", chance = 19.85 },
+		{ "red rose", chance = 20.45 },
+		{ "bottle of champagne", chance = 2.006 },
+		{ "sniper arrow", chance = 11.4, count = 4 },
+		{ "great health potion", chance = 0.72 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 80,
-	health = 10,
-	damage = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 170 } },
+		{ element = "physical", damage = { 0, 120 }, chance = 20, range = 7, missile = "arrow" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "piggy bank", chance = 80 },
-	{ id = 3003, chance = 2190 }, -- rope
-	{ name = "wedding ring", chance = 4910 },
-	{ name = "gold coin", chance = 59500, maxCount = 80 },
-	{ name = "two handed sword", chance = 1500 },
-	{ name = "war hammer", chance = 870 },
-	{ name = "fire sword", chance = 550 },
-	{ name = "green tunic", chance = 8000 },
-	{ name = "meat", chance = 8200, maxCount = 3 },
-	{ name = "grapes", chance = 19850 },
-	{ name = "red rose", chance = 20450 },
-	{ name = "bottle of champagne", chance = 2006 },
-	{ name = "sniper arrow", chance = 11400, maxCount = 4 },
-	{ name = "great health potion", chance = 720 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -170 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -120, range = 7, shootEffect = CONST_ANI_ARROW, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-	mitigation = 1.50,
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_HEALING, minDamage = 200, maxDamage = 250, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40, mitigation = 1.5,
+	defenses = {
+		{ heals = { 200, 250 }, chance = 20, effect = "blue magic" },
+	},
+})

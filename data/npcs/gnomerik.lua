@@ -1,38 +1,22 @@
-local internalNpcName = "Gnomerik"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 3,
-	lookBody = 60,
-	lookLegs = 3,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addGreetKeyword({ "hi" }, { npcHandler = npcHandler, text = "Hello and welcome in the gnomish {recruitment} office." }, function(player)
-	if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 1 then
-		player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine, 3)
-	end
-end)
-keywordHandler:addAliasKeyword({ "hello" })
+local npcHandler = npc("Gnomerik", {
+	outfit = { look = 493, head = 3, body = 60, legs = 3, feet = 95 },
+	messages = {
+		greet = "Hello and welcome in the gnomish {recruitment} office.",
+	},
+	answers = {
+		{
+			"hi",
+			also = { "hello" },
+			text = "Hello and welcome in the gnomish {recruitment} office.",
+			greets = true,
+			when = function(player)
+				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 1 then
+					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine, 3)
+				end
+			end,
+		},
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -283,8 +267,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello and welcome in the gnomish {recruitment} office.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

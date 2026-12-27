@@ -1,37 +1,26 @@
-local internalNpcName = "Ariella"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 155,
-	lookHead = 115,
-	lookBody = 3,
-	lookLegs = 1,
-	lookFeet = 76,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Have a drink in Meriana's only tavern!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Ariella", {
+	outfit = { look = 155, head = 115, body = 3, legs = 1, feet = 76, addons = 2 },
+	says = { "Have a drink in Meriana's only tavern!" },
+	shop = {
+		{ "banana", buy = 5 },
+		{ "blueberry", buy = 1 },
+		{ "cheese", buy = 6 },
+		{ "ham", buy = 8 },
+		{ "juice squeezer", buy = 100 },
+		{ "mango", buy = 10 },
+		{ "meat", buy = 5 },
+		{ "melon", buy = 10 },
+		{ "orange", buy = 10 },
+		{ "pear", buy = 5 },
+		{ "pumpkin", buy = 10 },
+		{ "red apple", buy = 5 },
+		{ "strawberry", buy = 2 },
+		{ "valentine's cake", buy = 100 },
+	},
+	messages = {
+		greet = "Hi there.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -135,24 +124,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi there.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 5 },
-	{ itemName = "blueberry", clientId = 3588, buy = 1 },
-	{ itemName = "cheese", clientId = 3607, buy = 6 },
-	{ itemName = "ham", clientId = 3582, buy = 8 },
-	{ itemName = "juice squeezer", clientId = 5865, buy = 100 },
-	{ itemName = "mango", clientId = 5096, buy = 10 },
-	{ itemName = "meat", clientId = 3577, buy = 5 },
-	{ itemName = "melon", clientId = 3593, buy = 10 },
-	{ itemName = "orange", clientId = 3586, buy = 10 },
-	{ itemName = "pear", clientId = 3584, buy = 5 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "red apple", clientId = 3585, buy = 5 },
-	{ itemName = "strawberry", clientId = 3591, buy = 2 },
-	{ itemName = "valentine's cake", clientId = 6392, buy = 100 },
-}
-
-npcType:register(npcConfig)

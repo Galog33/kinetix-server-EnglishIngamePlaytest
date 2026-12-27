@@ -1,64 +1,41 @@
-local internalNpcName = "Maro"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 25,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "backpack", clientId = 2854, buy = 20 },
-	{ itemName = "baking tray", clientId = 3464, buy = 20 },
-	{ itemName = "basket", clientId = 2855, buy = 6 },
-	{ itemName = "bottle", clientId = 2875, buy = 3 },
-	{ itemName = "bucket", clientId = 2873, buy = 4 },
-	{ itemName = "candelabrum", clientId = 2911, buy = 8 },
-	{ itemName = "candlestick", clientId = 2917, buy = 2 },
-	{ itemName = "cleaver", clientId = 3471, buy = 15 },
-	{ itemName = "closed trap", clientId = 3481, buy = 280, sell = 75 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "crusher", clientId = 46627, buy = 500 },
-	{ itemName = "cup", clientId = 2881, buy = 2 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 150, sell = 40 },
-	{ itemName = "fork", clientId = 3467, buy = 10 },
-	{ itemName = "hand auger", clientId = 31334, buy = 25 },
-	{ itemName = "hoe", clientId = 3455, buy = 15 },
-	{ itemName = "jug", clientId = 7244, buy = 10 },
-	{ itemName = "kitchen knife", clientId = 3469, buy = 10 },
-	{ itemName = "machete", clientId = 3308, buy = 35, sell = 6 },
-	{ itemName = "mug", clientId = 2880, buy = 4 },
-	{ itemName = "net", clientId = 31489, buy = 50 },
-	{ itemName = "pan", clientId = 3466, buy = 20 },
-	{ itemName = "pick", clientId = 3456, buy = 50, sell = 15 },
-	{ itemName = "plate", clientId = 2905, buy = 6 },
-	{ itemName = "present", clientId = 2856, buy = 10 },
-	{ itemName = "rake", clientId = 3452, buy = 20 },
-	{ itemName = "rope", clientId = 3003, buy = 50, sell = 15 },
-	{ itemName = "scythe", clientId = 3453, buy = 50, sell = 10 },
-	{ itemName = "shovel", clientId = 3457, buy = 50, sell = 8 },
-	{ itemName = "spoon", clientId = 3468, buy = 10 },
-	{ itemName = "torch", clientId = 2920, buy = 2 },
-	{ itemName = "watch", clientId = 2906, buy = 20, sell = 6 },
-	{ itemName = "watering can", clientId = 650, buy = 50 },
-	{ itemName = "wooden hammer", clientId = 3459, sell = 15 },
-	{ itemName = "wooden spoon", clientId = 3470, buy = 5 },
-	{ itemName = "worm", clientId = 3492, buy = 1 },
-}
-
-npcType:register(npcConfig)
+npc("Maro", {
+	outfit = { look = 25 },
+	shop = {
+		{ "backpack", buy = 20 },
+		{ "baking tray", buy = 20 },
+		{ "basket", buy = 6 },
+		{ "bottle", buy = 3 },
+		{ "bucket", buy = 4 },
+		{ "candelabrum", buy = 8 },
+		{ "candlestick", buy = 2 },
+		{ "cleaver", buy = 15 },
+		{ "closed trap", buy = 280, sell = 75 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "crusher", buy = 500 },
+		{ "cup", buy = 2 },
+		{ "fishing rod", buy = 150, sell = 40 },
+		{ "fork", buy = 10 },
+		{ "hand auger", buy = 25 },
+		{ "hoe", buy = 15 },
+		{ "jug", id = 7244, buy = 10 },
+		{ "kitchen knife", buy = 10 },
+		{ "machete", buy = 35, sell = 6 },
+		{ "mug", buy = 4 },
+		{ "net", id = 31489, buy = 50 },
+		{ "pan", buy = 20 },
+		{ "pick", buy = 50, sell = 15 },
+		{ "plate", buy = 6 },
+		{ "present", id = 2856, buy = 10 },
+		{ "rake", buy = 20 },
+		{ "rope", buy = 50, sell = 15 },
+		{ "scythe", buy = 50, sell = 10 },
+		{ "shovel", buy = 50, sell = 8 },
+		{ "spoon", buy = 10 },
+		{ "torch", buy = 2 },
+		{ "watch", buy = 20, sell = 6 },
+		{ "watering can", buy = 50 },
+		{ "wooden hammer", sell = 15 },
+		{ "wooden spoon", buy = 5 },
+		{ "worm", buy = 1 },
+	},
+})

@@ -1,121 +1,39 @@
-local mType = Game.createMonsterType("Liodile")
-local monster = {}
-
-monster.description = "a liodile"
-monster.experience = 6860
-monster.outfit = {
-	lookType = 1602,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 2338
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Ingol",
-}
-
-monster.health = 8600
-monster.maxHealth = 8600
-monster.race = "blood"
-monster.corpse = 42214
-monster.speed = 165
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Liodile", {
+	health = 8600, experience = 6860, speed = 165,
+	outfit = { look = 1602 },
+	corpse = 42214,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 2338, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Ingol",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Growl!", yell = false },
-	{ text = "Meat!", yell = false },
-}
+	prefers = { nearest = 100 },
 
-monster.loot = {
-	{ name = "platinum coin", chance = 80540, maxCount = 23 },
-	{ name = "small sapphire", chance = 9790, maxCount = 4 },
-	{ name = "green crystal shard", chance = 5360 },
-	{ name = "liodile fang", chance = 4030, maxCount = 3 },
-	{ name = "yellow gem", chance = 3720 },
-	{ name = "assassin dagger", chance = 2600 },
-	{ name = "terra legs", chance = 2420 },
-	{ name = "springsprout rod", chance = 1610 },
-	{ name = "sacred tree amulet", chance = 830 },
-	{ name = "leviathan's amulet", chance = 720 },
-}
+	says = { "Growl!", "Meat!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_EARTHDAMAGE, minDamage = -325, maxDamage = -400, range = 7, shootEffect = CONST_ANI_POISONARROW, target = true },
-	{ name = "combat", interval = 2000, chance = 34, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -400, range = 2, effect = CONST_ME_GROUNDSHAKER, target = true },
-}
+	loot = {
+		{ "platinum coin", chance = 80.54, count = 23 },
+		{ "small sapphire", chance = 9.79, count = 4 },
+		{ "green crystal shard", chance = 5.36 },
+		{ "liodile fang", chance = 4.03, count = 3 },
+		{ "yellow gem", chance = 3.72 },
+		{ "assassin dagger", chance = 2.6 },
+		{ "terra legs", chance = 2.42 },
+		{ "springsprout rod", chance = 1.61 },
+		{ "sacred tree amulet", chance = 0.83 },
+		{ "leviathan's amulet", chance = 0.72 },
+	},
 
-monster.defenses = {
-	defense = 50,
-	armor = 71,
-}
+	resists = { physical = -10, energy = 15, fire = -10, ice = -10, holy = -20, death = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "earth", damage = { 325, 400 }, chance = 50, range = 7, missile = "poison arrow" },
+		{ element = "physical", damage = { 300, 400 }, chance = 34, range = 2, effect = "groundshaker" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 71, defense = 50,
+})

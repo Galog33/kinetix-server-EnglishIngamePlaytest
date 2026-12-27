@@ -1,76 +1,45 @@
-local internalNpcName = "Luna"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 137,
-	lookHead = 0,
-	lookBody = 100,
-	lookLegs = 100,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Selling herbs, mushrooms and flowers, all picked under the light of the full moon!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "offers" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling various herbs, mushrooms, and flowers. If you'd like to see my offers, ask me for a {trade}." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller. Maybe you'd like to take a look at my {offers}...")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, traveller.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye, traveller.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares.")
-
-npcConfig.shop = {
-	{ itemName = "bamboo stick", clientId = 11445, sell = 30 },
-	{ itemName = "brown mushroom", clientId = 3725, buy = 10 },
-	{ itemName = "bundle of cursed straw", clientId = 9688, sell = 800 },
-	{ itemName = "carniphila seeds", clientId = 10300, sell = 50 },
-	{ itemName = "dark mushroom", clientId = 3728, sell = 100 },
-	{ itemName = "dung ball", clientId = 14225, sell = 130 },
-	{ itemName = "fern", clientId = 3737, buy = 24 },
-	{ itemName = "fire mushroom", clientId = 3731, sell = 200 },
-	{ itemName = "goat grass", clientId = 3674, sell = 50 },
-	{ itemName = "grave flower", clientId = 3661, sell = 25 },
-	{ itemName = "green mushroom", clientId = 3732, sell = 100 },
-	{ itemName = "lump of dirt", clientId = 9692, sell = 10 },
-	{ itemName = "lump of earth", clientId = 10305, sell = 130 },
-	{ itemName = "nettle blossom", clientId = 10314, sell = 75 },
-	{ itemName = "nettle spit", clientId = 11476, sell = 25 },
-	{ itemName = "orange mushroom", clientId = 3726, sell = 150 },
-	{ itemName = "powder herb", clientId = 3739, sell = 10 },
-	{ itemName = "red mushroom", clientId = 3724, buy = 12 },
-	{ itemName = "red rose", clientId = 3658, buy = 11 },
-	{ itemName = "seeds", clientId = 647, sell = 150 },
-	{ itemName = "shadow herb", clientId = 3740, sell = 20 },
-	{ itemName = "sling herb", clientId = 3738, sell = 10 },
-	{ itemName = "star herb", clientId = 3736, buy = 21 },
-	{ itemName = "stone herb", clientId = 3735, buy = 28 },
-	{ itemName = "swamp grass", clientId = 9686, sell = 20 },
-	{ itemName = "troll green", clientId = 3741, sell = 25 },
-	{ itemName = "trollroot", clientId = 11515, sell = 50 },
-	{ itemName = "tulip", clientId = 3668, buy = 9 },
-	{ itemName = "white mushroom", clientId = 3723, buy = 6 },
-	{ itemName = "wood mushroom", clientId = 3727, sell = 15 },
-}
-
-npcType:register(npcConfig)
+npc("Luna", {
+	outfit = { look = 137, body = 100, legs = 100, feet = 115 },
+	says = { "Selling herbs, mushrooms and flowers, all picked under the light of the full moon!" },
+	shop = {
+		{ "bamboo stick", sell = 30 },
+		{ "brown mushroom", buy = 10 },
+		{ "bundle of cursed straw", sell = 800 },
+		{ "carniphila seeds", sell = 50 },
+		{ "dark mushroom", sell = 100 },
+		{ "dung ball", sell = 130 },
+		{ "fern", buy = 24 },
+		{ "fire mushroom", sell = 200 },
+		{ "goat grass", sell = 50 },
+		{ "grave flower", sell = 25 },
+		{ "green mushroom", sell = 100 },
+		{ "lump of dirt", sell = 10 },
+		{ "lump of earth", sell = 130 },
+		{ "nettle blossom", sell = 75 },
+		{ "nettle spit", sell = 25 },
+		{ "orange mushroom", sell = 150 },
+		{ "powder herb", sell = 10 },
+		{ "red mushroom", buy = 12 },
+		{ "red rose", buy = 11 },
+		{ "seeds", sell = 150 },
+		{ "shadow herb", sell = 20 },
+		{ "sling herb", sell = 10 },
+		{ "star herb", buy = 21 },
+		{ "stone herb", buy = 28 },
+		{ "swamp grass", sell = 20 },
+		{ "troll green", sell = 25 },
+		{ "trollroot", sell = 50 },
+		{ "tulip", buy = 9 },
+		{ "white mushroom", buy = 6 },
+		{ "wood mushroom", sell = 15 },
+	},
+	messages = {
+		greet = "Greetings, traveller. Maybe you'd like to take a look at my {offers}...",
+		farewell = "Goodbye, traveller.",
+		walkaway = "Goodbye, traveller.",
+		trade = "Of course, just browse through my wares.",
+	},
+	answers = {
+		{ "offers", text = "I'm selling various herbs, mushrooms, and flowers. If you'd like to see my offers, ask me for a {trade}." },
+	},
+})

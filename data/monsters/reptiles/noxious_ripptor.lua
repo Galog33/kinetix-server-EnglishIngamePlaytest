@@ -1,122 +1,40 @@
-local mType = Game.createMonsterType("Noxious Ripptor")
-local monster = {}
+local beast = {
+	health = 22700, experience = 13190, speed = 180,
+	outfit = { look = 1558, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	corpse = 39323,
 
-monster.description = "a noxious ripptor"
-monster.experience = 13190
-monster.outfit = {
-	lookType = 1558,
-	lookHead = 85,
-	lookBody = 1,
-	lookLegs = 85,
-	lookFeet = 105,
-	lookAddons = 3,
-	lookMount = 0,
+	bestiary = {
+		number = 2276, class = "reptile", kills = { 50, 500, 5000 }, points = 100, stars = 5, occurrence = "uncommon",
+		places = "Crystal Enigma",
+	},
+
+	prefers = { nearest = 100 },
+
+	says = { "Krccchht!" },
+
+	loot = {
+		{ "Crystal Coin", chance = 26.77, count = 2 },
+		{ "Ripptor Scales", chance = 12.85 },
+		{ "Ultimate Health Potion", chance = 10.57, count = 2 },
+		{ "Ripptor Claw", chance = 8.28, count = 2 },
+		{ "Serpent Sword", chance = 1.44 },
+		{ "Sacred Tree Amulet", chance = 1.36 },
+		{ "Muck Rod", chance = 1.29 },
+		{ "Terra Legs", chance = 0.75 },
+		{ "Wooden Spellbook", chance = 0.45 },
+	},
+
+	resists = { physical = 20, energy = 10, earth = 10, ice = -10, holy = -10, death = -10 },
+	immune = { "paralysis", "invisibility" },
+
+	attacks = {
+		{ "melee", damage = { 0, 1350 } },
+		{ element = "earth", damage = { 1100, 1700 }, every = 2.5, chance = 40, range = 1, radius = 1, effect = "poison area", missile = "poison", aim = "target" },
+		{ "noxious ripptor wave", damage = { 450, 750 }, every = 4.5, chance = 30 },
+	},
+
+	armor = 82, defense = 110,
 }
 
-monster.raceId = 2276
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 5000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 1,
-	Locations = "Crystal Enigma",
-}
-
-monster.health = 22700
-monster.maxHealth = 22700
-monster.race = "blood"
-monster.corpse = 39323
-monster.speed = 180
-monster.manaCost = 0
-monster.maxSummons = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Krccchht!", yell = false },
-}
-
-monster.loot = {
-	{ name = "Crystal Coin", chance = 26770, minCount = 1, maxCount = 2 },
-	{ name = "Ripptor Scales", chance = 12850 },
-	{ name = "Ultimate Health Potion", chance = 10570, minCount = 1, maxCount = 2 },
-	{ name = "Ripptor Claw", chance = 8280, minCount = 1, maxCount = 2 },
-	{ name = "Serpent Sword", chance = 1440 },
-	{ name = "Sacred Tree Amulet", chance = 1360 },
-	{ name = "Muck Rod", chance = 1290 },
-	{ name = "Terra Legs", chance = 750 },
-	{ name = "Wooden Spellbook", chance = 450 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1350 },
-	{ name = "combat", interval = 2500, chance = 40, type = COMBAT_EARTHDAMAGE, minDamage = -1100, maxDamage = -1700, range = 1, radius = 1, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "noxious ripptor wave", interval = 4500, chance = 30, minDamage = -450, maxDamage = -750 },
-}
-
-monster.defenses = {
-	defense = 110,
-	armor = 82,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
-
-RegisterPrimalPackBeast(monster)
+monster("Noxious Ripptor", beast)
+RegisterPrimalPackBeast("Noxious Ripptor", beast)

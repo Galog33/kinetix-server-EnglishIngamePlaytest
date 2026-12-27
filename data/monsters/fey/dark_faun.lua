@@ -1,136 +1,56 @@
-local mType = Game.createMonsterType("Dark Faun")
-local monster = {}
+monster("Dark Faun", {
+	health = 1100, experience = 900, speed = 108,
+	outfit = { look = 980, head = 94, body = 95, feet = 94 },
+	corpse = 25814,
+	pushes_creatures = false,
 
-monster.description = "a dark faun"
-monster.experience = 900
-monster.outfit = {
-	lookType = 980,
-	lookHead = 94,
-	lookBody = 95,
-	lookLegs = 0,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1496, class = "fey", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Feyrist (nighttime) and its underground (all day).",
+	},
 
-monster.raceId = 1496
-monster.Bestiary = {
-	class = "Fey",
-	race = BESTY_RACE_FEY,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Feyrist (nighttime) and its underground (all day).",
-}
+	flees_below = 20,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 1100
-monster.maxHealth = 1100
-monster.race = "blood"
-monster.corpse = 25814
-monster.speed = 108
-monster.manaCost = 0
+	says = {
+		"This will be your last dance!",
+		"This is a nightmare and you won't wake up!",
+		"Blood, fight and rage!",
+		"You're a threat to this realm! You have to die!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 30, count = 112 },
+		{ "wood cape", chance = 0.492 },
+		{ "wooden spellbook", chance = 0.092 },
+		{ "mandrake", chance = 0.05 },
+		{ "leaf legs", chance = 0.492 },
+		{ "small stone", chance = 0.492, count = 4 },
+		{ "small enchanted sapphire", chance = 0.492, count = 2 },
+		{ "shimmering beetles", chance = 0.492 },
+		{ "cave turnip", chance = 55, count = 4 },
+		{ "leaf legs", chance = 0.719 },
+		{ "dark mushroom", chance = 0.719 },
+		{ "panpipes", chance = 0.719 },
+		{ "prismatic quartz", chance = 0.719 },
+		{ "leaf star", chance = 10, count = 8 },
+		{ "strong health potion", chance = 6.8, count = 2 },
+		{ "goat grass", chance = 5.155 },
+		{ "great health potion", chance = 0.591 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 10, energy = -10, earth = 70, fire = -5, holy = -10, death = 40 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 515 } },
+		{ element = "earth", damage = { 60, 115 }, chance = 15, range = 7, effect = "poison area", missile = "poison" },
+		{ drunk = 25, chance = 11, length = 4, spread = 2, effect = "purple sound" },
+		{ element = "physical", damage = { 0, 100 }, chance = 30, range = 7, missile = "leafstar" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "This will be your last dance!", yell = false },
-	{ text = "This is a nightmare and you won't wake up!", yell = false },
-	{ text = "Blood, fight and rage!", yell = false },
-	{ text = "You're a threat to this realm! You have to die!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 30000, maxCount = 112 },
-	{ name = "wood cape", chance = 492 },
-	{ name = "wooden spellbook", chance = 92 },
-	{ name = "mandrake", chance = 50 },
-	{ name = "leaf legs", chance = 492 },
-	{ name = "small stone", chance = 492, maxCount = 4 },
-	{ name = "small enchanted sapphire", chance = 492, maxCount = 2 },
-	{ name = "shimmering beetles", chance = 492 },
-	{ name = "cave turnip", chance = 55000, maxCount = 4 },
-	{ name = "leaf legs", chance = 719 },
-	{ name = "dark mushroom", chance = 719 },
-	{ name = "panpipes", chance = 719 },
-	{ name = "prismatic quartz", chance = 719 },
-	{ name = "leaf star", chance = 10000, maxCount = 8 },
-	{ name = "strong health potion", chance = 6800, maxCount = 2 },
-	{ name = "goat grass", chance = 5155 },
-	{ name = "great health potion", chance = 591 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -515 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -60, maxDamage = -115, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = true },
-	{ name = "drunk", interval = 2000, chance = 11, length = 4, spread = 2, effect = CONST_ME_SOUND_PURPLE, target = false, duration = 25000 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -100, range = 7, shootEffect = CONST_ANI_LEAFSTAR, target = false },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 50,
-	mitigation = 1.21,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 85, maxDamage = 105, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 70 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 50, defense = 50, mitigation = 1.21,
+	defenses = {
+		{ heals = { 85, 105 }, chance = 15, effect = "blue magic" },
+	},
+})

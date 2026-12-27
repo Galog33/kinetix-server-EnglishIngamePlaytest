@@ -1,97 +1,25 @@
-local mType = Game.createMonsterType("Old Wasp")
-local monster = {}
+monster("Old Wasp", {
+	name = "Wasp",
+	health = 35, experience = 24, speed = 160,
+	outfit = { look = 923 },
+	race = "venom",
+	corpse = 5989,
+	pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.name = "Wasp"
-monster.description = "a wasp"
-monster.experience = 24
-monster.outfit = {
-	lookType = 923,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 35
-monster.maxHealth = 35
-monster.race = "venom"
-monster.corpse = 5989
-monster.speed = 160
-monster.manaCost = 0
+	says = { "Bssssss" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "honeycomb", chance = 3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { earth = 100, fire = -10 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 }, every = 1.5, over_time = { condition = "poison", total = 20, every = 4 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Bssssss", yell = false },
-}
-
-monster.loot = {
-	{ name = "honeycomb", chance = 3000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1500, chance = 100, minDamage = 0, maxDamage = -20, condition = { type = CONDITION_POISON, totalDamage = 20, interval = 4000 } },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 10,
+})

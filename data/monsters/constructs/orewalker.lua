@@ -1,144 +1,63 @@
-local mType = Game.createMonsterType("Orewalker")
-local monster = {}
+monster("Orewalker", {
+	health = 7200, experience = 5900, speed = 190,
+	outfit = { look = 490 },
+	race = "undead",
+	corpse = 15911,
 
-monster.description = "an orewalker"
-monster.experience = 5900
-monster.outfit = {
-	lookType = 490,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 883, class = "construct", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Warzone 3.",
+	},
 
-monster.raceId = 883
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Warzone 3.",
-}
+	prefers = { nearest = 80, random = 20 },
+	steady = 80,
+	avoids = { "fire", "energy" },
 
-monster.health = 7200
-monster.maxHealth = 7200
-monster.race = "undead"
-monster.corpse = 15911
-monster.speed = 190
-monster.manaCost = 0
+	shouts = { "CLONK!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 98 },
+		{ "platinum coin", count = 10 },
+		{ "yellow gem", chance = 1.03 },
+		{ 3097, chance = 4.66 }, -- dwarven ring
+		{ "knight legs", chance = 1.91 },
+		{ "crown armor", chance = 0.37 },
+		{ "crown helmet", chance = 0.89 },
+		{ "iron ore", chance = 15 },
+		{ "magic sulphur", chance = 3 },
+		{ "titan axe", chance = 2.6 },
+		{ "glorious axe", chance = 1.87 },
+		{ "strong health potion", chance = 15.6, count = 2 },
+		{ "strong mana potion", chance = 14, count = 2 },
+		{ "great mana potion", chance = 14, count = 2 },
+		{ "mana potion", chance = 14, count = 4 },
+		{ "ultimate health potion", chance = 9.5, count = 2 },
+		{ "crystalline armor", chance = 0.56 },
+		{ "small topaz", chance = 16.5, count = 3 },
+		{ "shiny stone", chance = 13.7 },
+		{ "sulphurous stone", chance = 20.7 },
+		{ "wand of defiance", chance = 1.3 },
+		{ "green crystal shard", chance = 8 },
+		{ "blue crystal splinter", chance = 16, count = 2 },
+		{ "cyan crystal fragment", chance = 13 },
+		{ "pulverized ore", chance = 20.5 },
+		{ "vein of ore", chance = 15 },
+		{ "prismatic bolt", chance = 15.5, count = 5 },
+		{ "crystal crossbow", chance = 0.3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 80,
-	random = 20,
-}
+	resists = { physical = 25, energy = -5, earth = 100, fire = 65, ice = 5, death = 25 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 300 } },
+		{ "orewalker wave", damage = { 296, 700 }, chance = 15 },
+		{ element = "physical", damage = { 0, 1500 }, chance = 10, length = 6, spread = 3, effect = "groundshaker" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 800, 1080 }, every = 2 }, chance = 10, radius = 3, effect = "small plants", missile = "small earth", aim = "target" },
+		{ slows = { by = 0.8, lasts = 20 }, chance = 15, radius = 2, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "CLONK!", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 98 },
-	{ name = "platinum coin", chance = 100000, maxCount = 10 },
-	{ name = "yellow gem", chance = 1030 },
-	{ id = 3097, chance = 4660 }, -- dwarven ring
-	{ name = "knight legs", chance = 1910 },
-	{ name = "crown armor", chance = 370 },
-	{ name = "crown helmet", chance = 890 },
-	{ name = "iron ore", chance = 15000 },
-	{ name = "magic sulphur", chance = 3000 },
-	{ name = "titan axe", chance = 2600 },
-	{ name = "glorious axe", chance = 1870 },
-	{ name = "strong health potion", chance = 15600, maxCount = 2 },
-	{ name = "strong mana potion", chance = 14000, maxCount = 2 },
-	{ name = "great mana potion", chance = 14000, maxCount = 2 },
-	{ name = "mana potion", chance = 14000, maxCount = 4 },
-	{ name = "ultimate health potion", chance = 9500, maxCount = 2 },
-	{ name = "crystalline armor", chance = 560 },
-	{ name = "small topaz", chance = 16500, maxCount = 3 },
-	{ name = "shiny stone", chance = 13700 },
-	{ name = "sulphurous stone", chance = 20700 },
-	{ name = "wand of defiance", chance = 1300 },
-	{ name = "green crystal shard", chance = 8000 },
-	{ name = "blue crystal splinter", chance = 16000, maxCount = 2 },
-	{ name = "cyan crystal fragment", chance = 13000 },
-	{ name = "pulverized ore", chance = 20500 },
-	{ name = "vein of ore", chance = 15000 },
-	{ name = "prismatic bolt", chance = 15500, maxCount = 5 },
-	{ name = "crystal crossbow", chance = 300 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -300 },
-	{ name = "orewalker wave", interval = 2000, chance = 15, minDamage = -296, maxDamage = -700, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -1500, length = 6, spread = 3, effect = CONST_ME_GROUNDSHAKER, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -800, maxDamage = -1080, radius = 3, shootEffect = CONST_ANI_SMALLEARTH, effect = CONST_ME_SMALLPLANTS, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -800, radius = 2, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-}
-
-monster.defenses = {
-	defense = 45,
-	armor = 79,
-	mitigation = 2.31,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 25 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 65 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 25 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 79, defense = 45, mitigation = 2.31,
+})

@@ -1,82 +1,127 @@
-local internalNpcName = "Tanyt"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1199,
-	lookHead = 76,
-	lookBody = 0,
-	lookLegs = 45,
-	lookFeet = 3,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Feel the wind in your hair during one of my carpet rides!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 -- Travel
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
-local function addTravelKeyword(keyword, text, cost, destination, condition, action)
-	if condition then
-		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Never heard about a place like this." }, condition)
-	end
 
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("farmine", "Do you seek a ride to Farmine for |TRAVELCOST|?", 60, Position(32983, 31539, 1), function(player)
-	return player:getStorageValue(TheNewFrontier.Mission10[1]) ~= 2
-end)
-addTravelKeyword("zao", "Do you seek a ride to Farmine for |TRAVELCOST|?", 60, Position(32983, 31539, 1), function(player)
-	return player:getStorageValue(TheNewFrontier.Mission10[1]) ~= 2
-end)
-addTravelKeyword("darashia", "Darashia on Darama", 40, Position(33270, 32441, 6))
-addTravelKeyword("darama", "Darashia on Darama", 40, Position(33270, 32441, 6))
-addTravelKeyword("kazordoon", "Kazordoon", 70, Position(32588, 31941, 0))
-addTravelKeyword("kazor", "Kazordoon", 70, Position(32588, 31941, 0))
-addTravelKeyword("femor hills", "the Femor Hills", 60, Position(32536, 31837, 4))
-addTravelKeyword("hills", "the Femor Hills", 60, Position(32536, 31837, 4))
-addTravelKeyword("svargrond", "Svargrond", 60, Position(32253, 31097, 4))
-addTravelKeyword("edron", "Edron", 60, Position(33193, 31784, 3))
-addTravelKeyword("marapur", "Marapur", 70, Position(33805, 32767, 2))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33958, 31512, 1), Position(33959, 31512, 1) } })
-
--- Basic
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "fly" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Zao} or to {Femor Hills} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Ah, the wind brings in another visitor. Welcome, dear guest. Are you looking for a {passage} with my carpet?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Tanyt", {
+	job = "sailor",
+	outfit = { look = 1199, head = 76, legs = 45, feet = 3 },
+	says = { "Feel the wind in your hair during one of my carpet rides!" },
+	messages = {
+		greet = "Ah, the wind brings in another visitor. Welcome, dear guest. Are you looking for a {passage} with my carpet?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"farmine",
+			text = "Never heard about a place like this.",
+			when = function(player)
+				return player:getStorageValue(TheNewFrontier.Mission10[1]) ~= 2
+			end,
+		},
+		{
+			"farmine",
+			text = "Do you seek a passage to Farmine for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(32983, 31539, 1) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"zao",
+			text = "Never heard about a place like this.",
+			when = function(player)
+				return player:getStorageValue(TheNewFrontier.Mission10[1]) ~= 2
+			end,
+		},
+		{
+			"zao",
+			text = "Do you seek a passage to Zao for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(32983, 31539, 1) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"darashia",
+			text = "Do you seek a passage to Darashia for |TRAVELCOST|?",
+			cost = 40,
+			discount = "postman",
+			yes = { travel = Position(33270, 32441, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"darama",
+			text = "Do you seek a passage to Darama for |TRAVELCOST|?",
+			cost = 40,
+			discount = "postman",
+			yes = { travel = Position(33270, 32441, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"kazordoon",
+			text = "Do you seek a passage to Kazordoon for |TRAVELCOST|?",
+			cost = 70,
+			discount = "postman",
+			yes = { travel = Position(32588, 31941, 0) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"kazor",
+			text = "Do you seek a passage to Kazor for |TRAVELCOST|?",
+			cost = 70,
+			discount = "postman",
+			yes = { travel = Position(32588, 31941, 0) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"femor hills",
+			text = "Do you seek a passage to Femor Hills for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(32536, 31837, 4) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"hills",
+			text = "Do you seek a passage to Hills for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(32536, 31837, 4) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"svargrond",
+			text = "Do you seek a passage to Svargrond for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(32253, 31097, 4) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 60,
+			discount = "postman",
+			yes = { travel = Position(33193, 31784, 3) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"marapur",
+			text = "Do you seek a passage to Marapur for |TRAVELCOST|?",
+			cost = 70,
+			discount = "postman",
+			yes = { travel = Position(33805, 32767, 2) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33958, 31512, 1), Position(33959, 31512, 1) } },
+		{ "trip", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "route", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "passage", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "fly", text = "I can fly you to {Darashia}, {Edron}, {Issavi}, {Svargrond}, {Kazordoon}, {Zao} or to {Femor Hills} if you like. Where do you want to go?" },
+		{ "town", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "destination", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "sail", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+		{ "go", text = "I can fly you to {Darashia}, to {Svargrond}, to {Kazordoon}, to {Zao}, to the {Femor Hills}, {Edron} or to {Marapur} if you like. Where do you want to go?" },
+	},
+})

@@ -1,41 +1,71 @@
-local internalNpcName = "Norma"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 78,
-	lookBody = 76,
-	lookLegs = 72,
-	lookFeet = 96,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Great drinks and snacks at fair prices!" },
-	{ text = "You know you want a party after all that tiring hunting!" },
-	{ text = "<sings> ... are a girl's best friieeend..." },
-	{ text = "Sing and dance at my bar! Yeah!" },
-	{ text = "Best place in town! Come to my bar!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Norma", {
+	outfit = { look = 136, head = 78, body = 76, legs = 72, feet = 96, addons = 2 },
+	says = {
+		"Great drinks and snacks at fair prices!",
+		"You know you want a party after all that tiring hunting!",
+		"<sings> ... are a girl's best friieeend...",
+		"Sing and dance at my bar! Yeah!",
+		"Best place in town! Come to my bar!",
+	},
+	shop = {
+		{ "bread", buy = 3 },
+		{ "cheese", buy = 5 },
+		{ "egg", buy = 2 },
+		{ "mug of beer", id = 2880, buy = 3, count = 3 },
+		{ "mug of lemonade", id = 2880, buy = 2, count = 12 },
+		{ "mug of milk", id = 2880, buy = 2, count = 6 },
+		{ "mug of wine", id = 2880, buy = 3, count = 2 },
+		{ "party cake", buy = 50 },
+	},
+	messages = {
+		walkaway = "Hey, where are you going? We've just started!",
+		farewell = "Come back soon!",
+		trade = "Take all the time you need to decide what you want!",
+		greet = "Welcome, welcome! Have a seat! If you like a drink or something to eat, just ask me for a {trade}!",
+	},
+	answers = {
+		{ "hint", run = StdModule.rookgaardHints },
+		{ "name", text = "Well, my name is {Norma}." },
+		{ "job", text = "I used to be a merchant, but being a barkeeper is so much more fun. It's been my dream since I was a little girl." },
+		{ "time", text = "It's about |TIME|. Time just flies, doesn't it?" },
+		{ "merchant", text = "To view the offers of a merchant, simply talk to him or her and ask for a {trade}. They will gladly show you their offers and also the things they buy from you." },
+		{ "how", "are", "you", text = "I've never been better! I love my new {job}!" },
+		{ "weapon", text = "No sorry, I'm out of that business. Please ask {Obi} or {Lee'Delle} if you need a weapon." },
+		{ "equipment", text = "As an adventurer, you should always have at least a {backpack}, a {rope}, a {shovel}, a {weapon}, an {armor} and a {shield}." },
+		{ "monster", text = "Ah, the monsters are far away. Let's party now!" },
+		{ "dungeon", text = "If you really want to talk about dungeons, visit Dallheim on the bridge near my bar." },
+		{ "sewer", text = "Ewww, I don't even want to think about the smell from the sewers right now!" },
+		{ "king", text = "Oooh, I wouldn't dare gossiping about the king. He might have his spies here somewhere, you know." },
+		{ "tibia", text = "This is the world we live in, oh-oh-oh, and these are the hands we're given, oh-oh... oh, I'm sorry, I got carried away!" },
+		{ "premium", text = "As a premium adventurer you have many advantages, you should check them out!" },
+		{ "drink", text = "I serve the best drinks in town! What's it gonna be, lemonade? Wine? Milk? Beer? Just ask me for a {trade}!" },
+		{ "temple", text = "The temple is a good place to visit if you're in urgent need for healing." },
+		{ "help", also = { "information" }, text = "Well, the only help I could give you are some general {hints}. And a delicious {drink} along with it." },
+		{ "backpack", also = { "rope", "shovel", "fishing" }, text = "No sorry, I'm out of that business. Please ask {Al Dee} or {Lee'Delle} if you need equipment." },
+		{ "armor", also = { "shield" }, text = "No sorry, I'm out of that business. Please ask {Dixi} or {Lee'Delle} if you need equipment." },
+		{ "offer", also = { "sell", "buy", "wares", "stuff" }, text = "Oh, would you like something to eat or drink? Ask me for a {trade} to see my offers!" },
+		-- Names
+		{ "mary", text = "<gets a dreamy look in her eyes>" },
+		{ "al", "dee", text = "Al Dee treats his customers friendly, but he's badmouthing them once he had a few beers." },
+		{ "amber", text = "I'm curious about her adventures. She really should come here more often!" },
+		{ "billy", text = "He got lucky when Willie and him played a game of dice about who gets to farm on which side of the river. Ever since, Willie holds a grudge against him." },
+		{ "willie", text = "Hehe, that guy doesn't pretend to be anyone that he isn't. He is what he is - rude, but honest." },
+		{ "tom", text = "Oh shush! It's kinda disgusting when he walks in here with animal blood on his hands!" },
+		{ "seymour", text = "What Seymour doesn't teach you is how much fun you can have here!" },
+		{ "zirella", text = "I invited her to my bar, but she refused. Oh well, it was worth a try!" },
+		{ "santiago", text = "I think that poor guy never gets a break from work. At least he never comes here." },
+		{ "paulie", text = "That guy seriously needs some partying and a girlfriend." },
+		{ "oracle", text = "The oracle is on the top floor of the academy. You should go there once you are level 8 to leave this island." },
+		{ "obi", text = "I think it's rather strange that he lives here with his granddaughter. No one's ever seen the parents of {Dixi}." },
+		{ "norma", text = "I hate that name, it sounds so boring. Almost like 'normal'. I think I should change my name to something more exciting. Like... Marylin! Oh, what a glamorous sound!" },
+		{ "dixi", text = "She told me that she dreams of leaving this island to go on a big adventure." },
+		{ "loui", text = "They tell me strange stories about him and some monsters in a hole. Weird!" },
+		{ "lee'delle", text = "That girl thinks that she is soooo special and 'high society'. We used to be friends, but well, things change." },
+		{ "hyacinth", text = "That's probably someone I'll never see in my bar." },
+		{ "cipfried", text = "<giggles> That monk with his holier-than-thou attitude hasn't anything against a good mug of wine now and then." },
+		{ "dallheim", also = { "zerbrus" }, text = "If you listen to him, you could get the impression my little bar is the devil himself. He says he has more work now keeping drunken adventurers in than monsters out of the city. Such an exaggeration!" },
+	},
+})
 
 --[[
 addon
@@ -45,7 +75,6 @@ hat
 yes
 13:44 Norma: Okay, here we go, listen closely! I need a few things... a basic hat of course, maybe a legion helmet would do. Then about 100 chicken feathers... and 50 honeycombs as glue. That's it, come back to me once you gathered it!!
 ]]
-
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -103,79 +132,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Basic keywords
-keywordHandler:addKeyword({ "hint" }, StdModule.rookgaardHints, { npcHandler = npcHandler })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Well, my name is {Norma}." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I used to be a merchant, but being a barkeeper is so much more fun. It's been my dream since I was a little girl." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "It's about |TIME|. Time just flies, doesn't it?" })
-keywordHandler:addKeyword({ "merchant" }, StdModule.say, { npcHandler = npcHandler, text = "To view the offers of a merchant, simply talk to him or her and ask for a {trade}. They will gladly show you their offers and also the things they buy from you." })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "I've never been better! I love my new {job}!" })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "No sorry, I'm out of that business. Please ask {Obi} or {Lee'Delle} if you need a weapon." })
-keywordHandler:addKeyword({ "equipment" }, StdModule.say, { npcHandler = npcHandler, text = "As an adventurer, you should always have at least a {backpack}, a {rope}, a {shovel}, a {weapon}, an {armor} and a {shield}." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, the monsters are far away. Let's party now!" })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "If you really want to talk about dungeons, visit Dallheim on the bridge near my bar." })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Ewww, I don't even want to think about the smell from the sewers right now!" })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Oooh, I wouldn't dare gossiping about the king. He might have his spies here somewhere, you know." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "This is the world we live in, oh-oh-oh, and these are the hands we're given, oh-oh... oh, I'm sorry, I got carried away!" })
-keywordHandler:addKeyword({ "premium" }, StdModule.say, { npcHandler = npcHandler, text = "As a premium adventurer you have many advantages, you should check them out!" })
-keywordHandler:addKeyword({ "drink" }, StdModule.say, { npcHandler = npcHandler, text = "I serve the best drinks in town! What's it gonna be, lemonade? Wine? Milk? Beer? Just ask me for a {trade}!" })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is a good place to visit if you're in urgent need for healing." })
-
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "Well, the only help I could give you are some general {hints}. And a delicious {drink} along with it." })
-keywordHandler:addAliasKeyword({ "information" })
-
-keywordHandler:addKeyword({ "backpack" }, StdModule.say, { npcHandler = npcHandler, text = "No sorry, I'm out of that business. Please ask {Al Dee} or {Lee'Delle} if you need equipment." })
-keywordHandler:addAliasKeyword({ "rope" })
-keywordHandler:addAliasKeyword({ "shovel" })
-keywordHandler:addAliasKeyword({ "fishing" })
-
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "No sorry, I'm out of that business. Please ask {Dixi} or {Lee'Delle} if you need equipment." })
-keywordHandler:addAliasKeyword({ "shield" })
-
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, would you like something to eat or drink? Ask me for a {trade} to see my offers!" })
-keywordHandler:addAliasKeyword({ "sell" })
-keywordHandler:addAliasKeyword({ "buy" })
-keywordHandler:addAliasKeyword({ "wares" })
-keywordHandler:addAliasKeyword({ "stuff" })
-
--- Names
-keywordHandler:addKeyword({ "mary" }, StdModule.say, { npcHandler = npcHandler, text = "<gets a dreamy look in her eyes>" })
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, { npcHandler = npcHandler, text = "Al Dee treats his customers friendly, but he's badmouthing them once he had a few beers." })
-keywordHandler:addKeyword({ "amber" }, StdModule.say, { npcHandler = npcHandler, text = "I'm curious about her adventures. She really should come here more often!" })
-keywordHandler:addKeyword({ "billy" }, StdModule.say, { npcHandler = npcHandler, text = "He got lucky when Willie and him played a game of dice about who gets to farm on which side of the river. Ever since, Willie holds a grudge against him." })
-keywordHandler:addKeyword({ "willie" }, StdModule.say, { npcHandler = npcHandler, text = "Hehe, that guy doesn't pretend to be anyone that he isn't. He is what he is - rude, but honest." })
-keywordHandler:addKeyword({ "tom" }, StdModule.say, { npcHandler = npcHandler, text = "Oh shush! It's kinda disgusting when he walks in here with animal blood on his hands!" })
-keywordHandler:addKeyword({ "seymour" }, StdModule.say, { npcHandler = npcHandler, text = "What Seymour doesn't teach you is how much fun you can have here!" })
-keywordHandler:addKeyword({ "zirella" }, StdModule.say, { npcHandler = npcHandler, text = "I invited her to my bar, but she refused. Oh well, it was worth a try!" })
-keywordHandler:addKeyword({ "santiago" }, StdModule.say, { npcHandler = npcHandler, text = "I think that poor guy never gets a break from work. At least he never comes here." })
-keywordHandler:addKeyword({ "paulie" }, StdModule.say, { npcHandler = npcHandler, text = "That guy seriously needs some partying and a girlfriend." })
-keywordHandler:addKeyword({ "oracle" }, StdModule.say, { npcHandler = npcHandler, text = "The oracle is on the top floor of the academy. You should go there once you are level 8 to leave this island." })
-keywordHandler:addKeyword({ "obi" }, StdModule.say, { npcHandler = npcHandler, text = "I think it's rather strange that he lives here with his granddaughter. No one's ever seen the parents of {Dixi}." })
-keywordHandler:addKeyword({ "norma" }, StdModule.say, { npcHandler = npcHandler, text = "I hate that name, it sounds so boring. Almost like 'normal'. I think I should change my name to something more exciting. Like... Marylin! Oh, what a glamorous sound!" })
-keywordHandler:addKeyword({ "dixi" }, StdModule.say, { npcHandler = npcHandler, text = "She told me that she dreams of leaving this island to go on a big adventure." })
-keywordHandler:addKeyword({ "loui" }, StdModule.say, { npcHandler = npcHandler, text = "They tell me strange stories about him and some monsters in a hole. Weird!" })
-keywordHandler:addKeyword({ "lee'delle" }, StdModule.say, { npcHandler = npcHandler, text = "That girl thinks that she is soooo special and 'high society'. We used to be friends, but well, things change." })
-keywordHandler:addKeyword({ "hyacinth" }, StdModule.say, { npcHandler = npcHandler, text = "That's probably someone I'll never see in my bar." })
-keywordHandler:addKeyword({ "cipfried" }, StdModule.say, { npcHandler = npcHandler, text = "<giggles> That monk with his holier-than-thou attitude hasn't anything against a good mug of wine now and then." })
-keywordHandler:addKeyword({ "dallheim" }, StdModule.say, { npcHandler = npcHandler, text = "If you listen to him, you could get the impression my little bar is the devil himself. He says he has more work now keeping drunken adventurers in than monsters out of the city. Such an exaggeration!" })
-keywordHandler:addAliasKeyword({ "zerbrus" })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Hey, where are you going? We've just started!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Come back soon!")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Take all the time you need to decide what you want!")
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, welcome! Have a seat! If you like a drink or something to eat, just ask me for a {trade}!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bread", clientId = 3600, buy = 3 },
-	{ itemName = "cheese", clientId = 3607, buy = 5 },
-	{ itemName = "egg", clientId = 3606, buy = 2 },
-	{ itemName = "mug of beer", clientId = 2880, buy = 3, count = 3 },
-	{ itemName = "mug of lemonade", clientId = 2880, buy = 2, count = 12 },
-	{ itemName = "mug of milk", clientId = 2880, buy = 2, count = 6 },
-	{ itemName = "mug of wine", clientId = 2880, buy = 3, count = 2 },
-	{ itemName = "party cake", clientId = 6279, buy = 50 },
-}
-
-npcType:register(npcConfig)

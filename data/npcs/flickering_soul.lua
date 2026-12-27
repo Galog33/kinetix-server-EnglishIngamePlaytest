@@ -1,32 +1,11 @@
-local internalNpcName = "Flickering Soul"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 0
-
-npcConfig.outfit = {
-	lookType = 1219,
-	lookHead = 6,
-	lookBody = 26,
-	lookLegs = 26,
-	lookFeet = 6,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Flickering Soul", {
+	job = "banker",
+	outfit = { look = 1219, head = 6, body = 26, legs = 26, feet = 6 },
+	still = true,
+	messages = {
+		greet = "Be greeted, living soul!",
+	},
+})
 
 local function playerSayCallback(npc, player, type, message)
 	if not npcHandler:checkInteraction(npc, player) then
@@ -171,8 +150,3 @@ local function playerSayCallback(npc, player, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, playerSayCallback)
-
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted, living soul!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

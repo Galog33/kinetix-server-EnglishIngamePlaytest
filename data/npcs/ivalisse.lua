@@ -1,31 +1,25 @@
-local internalNpcName = "Ivalisse"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 138,
-	lookHead = 2,
-	lookBody = 19,
-	lookLegs = 28,
-	lookFeet = 76,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Ivalisse", {
+	job = "sailor",
+	outfit = { look = 138, head = 2, body = 19, legs = 28, feet = 76 },
+	messages = {
+		greet = "Hello, worshiper of the Astral Shapers! Welcome to the temple! While you are here to pay tribute, you can also learn something about the ancient art of imbuing.",
+		walkaway = "Oh... farewell, child.",
+	},
+	answers = {
+		-- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
+		{ "silus", text = "My {father}, can you tell me if he's alright?" },
+		{ "thais", text = "Alright then, you are very welcome to explore the temple!" },
+		{ "name", text = "My name is Ivalisse." },
+		{ "time", text = "There is always time to make a change." },
+		{ "job", text = "Besides my various {duties} in the temple, I also take care of visitors. Well, I would but right now I can't get my mind of how my {father}'s doing. I am sorry." },
+		{ "duties", text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." },
+		{ "duties", text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "astral shapers", text = "As far as we know today, the Astral Shapers are an ancient, very advanced race of master artisans." },
+		{ "rumours", text = "I hope he's alright... ah, nevermind." },
+		{ "chalice", text = "I don't really know what you're talking about, sorry." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -98,24 +92,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello, worshiper of the Astral Shapers! Welcome to the temple! While you are here to pay tribute, you can also learn something about the ancient art of imbuing.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh... farewell, child.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
-keywordHandler:addKeyword({ "silus" }, StdModule.say, { npcHandler = npcHandler, text = "My {father}, can you tell me if he's alright?" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "Alright then, you are very welcome to explore the temple!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Ivalisse." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "There is always time to make a change." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Besides my various {duties} in the temple, I also take care of visitors. Well, I would but right now I can't get my mind of how my {father}'s doing. I am sorry." })
-keywordHandler:addKeyword({ "duties" }, StdModule.say, { npcHandler = npcHandler, text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." })
-keywordHandler:addKeyword({ "duties" }, StdModule.say, { npcHandler = npcHandler, text = " I help linking the portals of this temple to other ancient sites of the {Astral Shapers}." })
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "astral shapers" }, StdModule.say, { npcHandler = npcHandler, text = "As far as we know today, the Astral Shapers are an ancient, very advanced race of master artisans." })
-keywordHandler:addKeyword({ "rumours" }, StdModule.say, { npcHandler = npcHandler, text = "I hope he's alright... ah, nevermind." })
-keywordHandler:addKeyword({ "chalice" }, StdModule.say, { npcHandler = npcHandler, text = "I don't really know what you're talking about, sorry." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,39 +1,15 @@
-local internalNpcName = "Eshaya"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1200,
-	lookHead = 95,
-	lookBody = 86,
-	lookLegs = 79,
-	lookFeet = 0,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Praised be Suon and Bastesh." },
-	{ text = "I should talk to Kallimae soon." },
-	{ text = "Issavi's safety is my first concern." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Eshaya", {
+	outfit = { look = 1200, head = 95, body = 86, legs = 79, addons = 2 },
+	says = {
+		"Praised be Suon and Bastesh.",
+		"I should talk to Kallimae soon.",
+		"Issavi's safety is my first concern.",
+	},
+	messages = {
+		greet = "Suon's and Bastesh's blessing, dear guest!",
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -107,12 +83,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Suon's and Bastesh's blessing, dear guest!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -1,148 +1,52 @@
-local mType = Game.createMonsterType("Chagorz")
-local monster = {}
+monster("Chagorz", {
+	description = "Chagorz",
+	health = 350000, experience = 3250000, speed = 250,
+	outfit = { look = 1666 },
+	race = "undead",
+	corpse = 44024,
+	reward_boss = true,
 
-monster.description = "Chagorz"
-monster.experience = 3250000
-monster.outfit = {
-	lookType = 1666,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 2366, rank = "archfoe" },
 
-monster.events = {
-	"RottenBloodBossDeath",
-}
+	retarget = { every = 10, chance = 20 },
+	steady = 98,
+	events = { "RottenBloodBossDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 2366,
-	bossRace = RARITY_ARCHFOE,
-}
+	says = { "The light... that... drains!", "RAAAR!", "WILL ... PUNISH ... YOU!", "Darkness ... devours!" },
 
-monster.health = 350000
-monster.maxHealth = 350000
-monster.race = "undead"
-monster.corpse = 44024
-monster.speed = 250
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 4.516, count = 108 },
+		{ "mastermind potion", chance = 4.59, count = 28 },
+		{ "supreme health potion", chance = 4.187, count = 154 },
+		{ "giant sapphire", chance = 8.753 },
+		{ "ultimate mana potion", chance = 4.774, count = 107 },
+		{ "violet gem", chance = 10.97, count = 4 },
+		{ 3039, chance = 11.176 }, -- red gem
+		{ "yellow gem", chance = 11.679 },
+		{ "blue gem", chance = 9.259, count = 3 },
+		{ "bullseye potion", chance = 5.637, count = 21 },
+		{ "giant amethyst", chance = 9.63 },
+		{ "giant topaz", chance = 10.192 },
+		{ "green gem", chance = 6.929 },
+		{ "ultimate spirit potion", chance = 9.075, count = 18 },
+		{ "white gem", chance = 7.968, count = 3 },
+		{ 43895, chance = 0.299 }, -- Bag you covet
+	},
 
-monster.changeTarget = {
-	interval = 10000,
-	chance = 20,
-}
+	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 1300, 2250 } },
+		{ element = "earth", damage = { 500, 900 }, chance = 20, radius = 4, effect = "green rings" },
+		{ element = "death", damage = { 500, 900 }, chance = 20, range = 4, radius = 4, effect = "white smoke", aim = "target" },
+		{ element = "earth", damage = { 1000, 1200 }, chance = 20, length = 10, effect = "poff" },
+		{ element = "life drain", damage = { 1500, 1900 }, chance = 20, length = 10, effect = "grey teleport" },
+		{ slows = { by = 0.6, lasts = 20 }, chance = 20, radius = 7, effect = "green magic" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 98,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "The light... that... drains!", yell = false },
-	{ text = "RAAAR!", yell = false },
-	{ text = "WILL ... PUNISH ... YOU!", yell = false },
-	{ text = "Darkness ... devours!", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 4516, maxCount = 108 },
-	{ name = "mastermind potion", chance = 4590, maxCount = 28 },
-	{ name = "supreme health potion", chance = 4187, maxCount = 154 },
-	{ name = "giant sapphire", chance = 8753, maxCount = 1 },
-	{ name = "ultimate mana potion", chance = 4774, maxCount = 107 },
-	{ name = "violet gem", chance = 10970, maxCount = 4 },
-	{ id = 3039, chance = 11176, maxCount = 1 }, -- red gem
-	{ name = "yellow gem", chance = 11679, maxCount = 1 },
-	{ name = "blue gem", chance = 9259, maxCount = 3 },
-	{ name = "bullseye potion", chance = 5637, maxCount = 21 },
-	{ name = "giant amethyst", chance = 9630, maxCount = 1 },
-	{ name = "giant topaz", chance = 10192, maxCount = 1 },
-	{ name = "green gem", chance = 6929, maxCount = 1 },
-	{ name = "ultimate spirit potion", chance = 9075, maxCount = 18 },
-	{ name = "white gem", chance = 7968, maxCount = 3 },
-	{ id = 43895, chance = 299 }, -- Bag you covet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -1300, maxDamage = -2250 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -900, radius = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -900, range = 4, radius = 4, effect = 241, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1000, maxDamage = -1200, length = 10, spread = 0, effect = CONST_ME_POFF, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -1500, maxDamage = -1900, length = 10, spread = 0, effect = 225, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -600, radius = 7, effect = CONST_ME_MAGIC_GREEN, target = false, duration = 20000 },
-}
-
-monster.defenses = {
-	defense = 105,
-	armor = 105,
-	{ name = "combat", interval = 3000, chance = 10, type = COMBAT_HEALING, minDamage = 700, maxDamage = 1500, effect = 236, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onThink = function(monster, interval) end
-
-mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
-	end
-end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
-
-mType:register(monster)
+	armor = 105, defense = 105,
+	defenses = {
+		{ heals = { 700, 1500 }, every = 3, chance = 10, effect = 236 },
+	},
+})

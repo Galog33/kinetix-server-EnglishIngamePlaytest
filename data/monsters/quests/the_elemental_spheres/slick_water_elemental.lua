@@ -1,108 +1,35 @@
-local mType = Game.createMonsterType("Slick Water Elemental")
-local monster = {}
+monster("Slick Water Elemental", {
+	health = 550, experience = 450, speed = 140,
+	outfit = { look = 286 },
+	race = "undead",
+	corpse = 8137,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a slick water elemental"
-monster.experience = 450
-monster.outfit = {
-	lookType = 286,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 20, chance = 15 },
+	flees_below = 1, steady = 85,
+	avoids = { "energy" },
 
-monster.health = 550
-monster.maxHealth = 550
-monster.race = "undead"
-monster.corpse = 8137
-monster.speed = 140
-monster.manaCost = 0
+	shouts = { "BLUUUUB", "SPLISH SPLASH" },
 
-monster.changeTarget = {
-	interval = 20000,
-	chance = 15,
-}
+	loot = {
+		{ "gold coin", chance = 22.5, count = 70 },
+		{ "gold coin", chance = 22.5, count = 60 },
+		{ "shiver arrow", chance = 2.575, count = 3 },
+		{ "iced soil", chance = 6 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 45, earth = 100, fire = 100, drown = 100, ice = 100, holy = 40, death = 1 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 175 } },
+		{ element = "earth", damage = { 0, 130 }, chance = 20, range = 7, missile = "earth" },
+		{ element = "ice", damage = { 0, 220 }, every = 1, chance = 10, range = 6, missile = "snowball" },
+		{ element = "ice", damage = { 0, 103 }, chance = 18, range = 4, missile = "small ice" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "BLUUUUB", yell = true },
-	{ text = "SPLISH SPLASH", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 22500, maxCount = 70 },
-	{ name = "gold coin", chance = 22500, maxCount = 60 },
-	{ name = "shiver arrow", chance = 2575, maxCount = 3 },
-	{ name = "iced soil", chance = 6000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -175 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -130, range = 7, shootEffect = CONST_ANI_EARTH, target = true },
-	{ name = "combat", interval = 1000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = 0, maxDamage = -220, range = 6, shootEffect = CONST_ANI_SNOWBALL, target = true },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_ICEDAMAGE, minDamage = 0, maxDamage = -103, range = 4, shootEffect = CONST_ANI_SMALLICE, target = true },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 90, maxDamage = 150, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 45 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 1 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30,
+	defenses = {
+		{ heals = { 90, 150 }, chance = 15, effect = "blue magic" },
+	},
+})

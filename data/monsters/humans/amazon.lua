@@ -1,122 +1,39 @@
-local mType = Game.createMonsterType("Amazon")
-local monster = {}
+monster("Amazon", {
+	health = 110, experience = 60, speed = 86,
+	outfit = { look = 137, head = 113, body = 120, legs = 95, feet = 115 },
+	corpse = 18042,
+	mana = 390, summonable = true, convinceable = true, illusionable = true, pushable = true, pushes_creatures = false,
 
-monster.description = "an amazon"
-monster.experience = 60
-monster.outfit = {
-	lookType = 137,
-	lookHead = 113,
-	lookBody = 120,
-	lookLegs = 95,
-	lookFeet = 115,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 77, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Venore Amazon Camp, Carlin Amazon Camp, Amazon Tower, east of Carlin, underneath the Fields of Glory, west of Venore, Oasis Tomb, on the smallest of the Laguna Islands, Foreigner Quarter and Trade Quarter.",
+	},
 
-monster.raceId = 77
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Venore Amazon Camp, Carlin Amazon Camp, Amazon Tower, east of Carlin, underneath the Fields of Glory, west of Venore, Oasis Tomb, on the smallest of the Laguna Islands, Foreigner Quarter and Trade Quarter.",
-}
+	prefers = { nearest = 100 },
+	distance = 4,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 110
-monster.maxHealth = 110
-monster.race = "blood"
-monster.corpse = 18042
-monster.speed = 86
-monster.manaCost = 390
+	says = { "Your head shall be mine!", "Your head will be mine!", "Yeeee ha!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "dagger", chance = 80 },
+		{ 3114, chance = 80, count = 2 }, -- skull
+		{ "gold coin", chance = 40, count = 20 },
+		{ "brown bread", chance = 30 },
+		{ "sabre", chance = 23 },
+		{ "girlish hair decoration", chance = 10 },
+		{ "protective charm", chance = 5.2 },
+		{ 2920, chance = 1 }, -- torch
+		{ "crystal necklace", chance = 0.26 },
+		{ "small ruby", chance = 0.13 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -5, death = -5 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 45 } },
+		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 5, missile = "throwing knife" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Your head shall be mine!", yell = false },
-	{ text = "Your head will be mine!", yell = false },
-	{ text = "Yeeee ha!", yell = false },
-}
-
-monster.loot = {
-	{ name = "dagger", chance = 80000 },
-	{ id = 3114, chance = 80000, maxCount = 2 }, -- skull
-	{ name = "gold coin", chance = 40000, maxCount = 20 },
-	{ name = "brown bread", chance = 30000 },
-	{ name = "sabre", chance = 23000 },
-	{ name = "girlish hair decoration", chance = 10000 },
-	{ name = "protective charm", chance = 5200 },
-	{ id = 2920, chance = 1000 }, -- torch
-	{ name = "crystal necklace", chance = 260 },
-	{ name = "small ruby", chance = 130 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -45 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -40, range = 5, shootEffect = CONST_ANI_THROWINGKNIFE, target = false },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 10,
-	mitigation = 0.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 10, defense = 10, mitigation = 0.28,
+})

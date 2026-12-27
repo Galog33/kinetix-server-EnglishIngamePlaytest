@@ -1,119 +1,36 @@
-local mType = Game.createMonsterType("Iks Churrascan")
-local monster = {}
+monster("Iks Churrascan", {
+	health = 1520, experience = 0, speed = 105,
+	outfit = { look = 1587 },
+	corpse = 42061,
 
-monster.description = "an iks churrascan"
-monster.experience = 0
-monster.outfit = {
-	lookType = 1587,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2350, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
+		places = "Iksupan",
+	},
 
-monster.raceId = 2350
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 2,
-	Locations = "Iksupan",
-}
+	prefers = { nearest = 100 },
 
-monster.health = 1520
-monster.maxHealth = 1520
-monster.race = "blood"
-monster.corpse = 42061
-monster.speed = 105
-monster.manaCost = 0
+	says = { "Gnahrgh!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", count = 249 },
+		{ "brown crystal splinter", chance = 7.08 },
+		{ "small enchanted sapphire", chance = 6.99 },
+		{ "green crystal splinter", chance = 6.22 },
+		{ "small emerald", chance = 4.23 },
+		{ "onyx chip", chance = 3.89 },
+		{ "small ruby", chance = 3.54 },
+		{ "opal", chance = 3.37 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 5, energy = -5, fire = 5, ice = -5, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 }, effect = "purple energy" },
+		{ element = "physical", damage = { 75, 100 }, chance = 40, length = 7, effect = "slash" },
+		{ element = "physical", damage = { 100, 160 }, chance = 15, range = 1, effect = "explosion hit" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Gnahrgh!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 249 },
-	{ name = "brown crystal splinter", chance = 7080 },
-	{ name = "small enchanted sapphire", chance = 6990 },
-	{ name = "green crystal splinter", chance = 6220 },
-	{ name = "small emerald", chance = 4230 },
-	{ name = "onyx chip", chance = 3890 },
-	{ name = "small ruby", chance = 3540 },
-	{ name = "opal", chance = 3370 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250, effect = CONST_ME_PURPLEENERGY },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = -75, maxDamage = -100, length = 7, spread = 0, effect = 216, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -160, range = 1, radius = 0, effect = CONST_ME_EXPLOSIONHIT, target = true },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 36,
-	mitigation = 1.32,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 36, defense = 25, mitigation = 1.32,
+})

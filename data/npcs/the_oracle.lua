@@ -1,27 +1,3 @@
-local internalNpcName = "The Oracle"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 2031,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 local vocation = {}
 local town = {}
 local config = {
@@ -53,6 +29,27 @@ local config = {
 		},
 	},
 }
+
+local function onAddFocus(npc, player)
+	local playerId = player:getId()
+	town[playerId] = 0
+	vocation[playerId] = 0
+end
+
+local function onReleaseFocus(npc, player)
+	local playerId = player:getId()
+	town[playerId] = nil
+	vocation[playerId] = nil
+end
+
+local npcHandler = npc("The Oracle", {
+	outfit = { item = 2031 },
+	still = true,
+	messages = {
+		farewell = "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!",
+		walkaway = "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -126,25 +123,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onAddFocus(npc, player)
-	local playerId = player:getId()
-	town[playerId] = 0
-	vocation[playerId] = 0
-end
-
-local function onReleaseFocus(npc, player)
-	local playerId = player:getId()
-	town[playerId] = nil
-	vocation[playerId] = nil
-end
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "COME BACK WHEN YOU ARE PREPARED TO FACE YOUR DESTINY!")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

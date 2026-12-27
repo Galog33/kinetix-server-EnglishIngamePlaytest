@@ -1,26 +1,17 @@
-local internalNpcName = "Malor"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
+local function endConversationWithDelay(npcHandler, npc, creature)
+	addEvent(function()
+		npcHandler:unGreet(npc, creature)
+	end, 1000)
+end
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 103,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Malor", {
+	job = "trader",
+	outfit = { look = 103 },
+	messages = {
+		farewell = "Farewell, human. When I have taken my rightful place I shall remember those who served me well. Even if they are only humans.",
+		walkaway = "Farewell, human.",
+	},
+})
 
 local function releasePlayer(npc, creature)
 	if not Player(creature) then
@@ -29,12 +20,6 @@ local function releasePlayer(npc, creature)
 
 	npcHandler:removeInteraction(npc, creature)
 	npcHandler:resetNpc(npc, creature)
-end
-
-local function endConversationWithDelay(npcHandler, npc, creature)
-	addEvent(function()
-		npcHandler:unGreet(npc, creature)
-	end, 1000)
 end
 
 local function greetCallback(npc, creature, message)
@@ -165,13 +150,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, human. When I have taken my rightful place I shall remember those who served me well. Even if they are only humans.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, human.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:answers({
+	{ "djanni'hah", run = greetCallback },
+})

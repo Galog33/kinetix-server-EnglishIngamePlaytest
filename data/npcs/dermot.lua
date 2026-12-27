@@ -1,31 +1,21 @@
-local internalNpcName = "Dermot"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 57,
-	lookBody = 49,
-	lookLegs = 19,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Dermot", {
+	job = "banker",
+	outfit = { look = 129, head = 57, body = 49, legs = 19, feet = 95 },
+	messages = {
+		greet = "Hello, traveller |PLAYERNAME|. How can I help you?",
+		farewell = "See you again.",
+		walkaway = "See you again.",
+	},
+	answers = {
+		{ "job", text = "I am the magistrate of this isle." },
+		{ "magistrate", text = "Thats me." },
+		{ "name", text = "I am Dermot, the magistrate of this isle." },
+		{ "time", text = "Time is not important on Fibula." },
+		{ "fibula", text = "You are at Fibula. This isle is not very dangerous. Just the wolves bother outside the village." },
+		{ "dungeon", text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." },
+		{ "monsters", text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -66,19 +56,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the magistrate of this isle." })
-keywordHandler:addKeyword({ "magistrate" }, StdModule.say, { npcHandler = npcHandler, text = "Thats me." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Dermot, the magistrate of this isle." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is not important on Fibula." })
-keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "You are at Fibula. This isle is not very dangerous. Just the wolves bother outside the village." })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, my god. In the dungeon of Fibula are a lot of monsters. That's why we have sealed it with a solid door." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello, traveller |PLAYERNAME|. How can I help you?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you again.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "See you again.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

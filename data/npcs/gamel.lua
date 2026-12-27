@@ -1,37 +1,74 @@
-local internalNpcName = "Gamel"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 79,
-	lookBody = 115,
-	lookLegs = 115,
-	lookFeet = 116,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Pssst!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Gamel", {
+	outfit = { look = 129, head = 79, body = 115, legs = 115, feet = 116 },
+	says = { "Pssst!" },
+	shop = {
+		{ "axe", buy = 20, sell = 7 },
+		{ "battle axe", buy = 235, sell = 80 },
+		{ "battle hammer", buy = 350, sell = 120 },
+		{ "bone club", sell = 5 },
+		{ "bone sword", buy = 75, sell = 20 },
+		{ "brass helmet", buy = 120, sell = 30 },
+		{ "carlin sword", buy = 473, sell = 118 },
+		{ "chain helmet", buy = 52, sell = 17 },
+		{ "club", buy = 5, sell = 1 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "dagger", buy = 5, sell = 2 },
+		{ "double axe", sell = 260 },
+		{ "durable exercise axe", buy = 1562500, count = 1800 },
+		{ "durable exercise bow", buy = 1562500, count = 1800 },
+		{ "durable exercise club", buy = 1562500, count = 1800 },
+		{ "durable exercise shield", buy = 1562500, count = 1800 },
+		{ "durable exercise sword", buy = 1562500, count = 1800 },
+		{ "exercise axe", buy = 434028, count = 500 },
+		{ "exercise bow", buy = 434028, count = 500 },
+		{ "exercise club", buy = 434028, count = 500 },
+		{ "exercise shield", buy = 434028, count = 500 },
+		{ "exercise sword", buy = 434028, count = 500 },
+		{ "fire sword", sell = 1000 },
+		{ "halberd", sell = 400 },
+		{ "hand axe", buy = 8, sell = 4 },
+		{ "hatchet", sell = 25 },
+		{ "iron helmet", buy = 390, sell = 150 },
+		{ "katana", sell = 35 },
+		{ "lasting exercise axe", buy = 12500000, count = 14400 },
+		{ "lasting exercise bow", buy = 12500000, count = 14400 },
+		{ "lasting exercise club", buy = 12500000, count = 14400 },
+		{ "lasting exercise shield", buy = 12500000, count = 14400 },
+		{ "lasting exercise sword", buy = 12500000, count = 14400 },
+		{ "leather helmet", buy = 12, sell = 4 },
+		{ "legion helmet", sell = 22 },
+		{ "longsword", buy = 160, sell = 51 },
+		{ "mace", buy = 90, sell = 30 },
+		{ "morning star", buy = 430, sell = 100 },
+		{ "orcish axe", sell = 350 },
+		{ "rapier", buy = 15, sell = 5 },
+		{ "sabre", buy = 35, sell = 12 },
+		{ "short sword", buy = 26, sell = 10 },
+		{ "sickle", buy = 7, sell = 3 },
+		{ "soldier helmet", buy = 110 },
+		{ "spike sword", buy = 8000 },
+		{ "staff", buy = 40 },
+		{ "steel helmet", buy = 580 },
+		{ "studded helmet", buy = 63 },
+		{ "throwing knife", buy = 25 },
+		{ "two handed sword", buy = 950 },
+		{ "viking helmet", buy = 265 },
+		{ "war hammer", buy = 10000 },
+	},
+	messages = {
+		walkaway = "Bye. Tell others about... my little shop here.",
+		farewell = "Bye. Tell others about... my little shop here.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "first dragon", text = "My grandfather had seen it with his own eyes!" },
+		{ "berfasmur", text = "So, you are a new recruit in the ranks of the rebellion! To proof your worthyness, go and get us a magic crystal." },
+		{ "eclesius", text = "Shhh! That's of no concern to me." },
+		{ "gamel", text = "Oh, you know my name. Please don't tell it to the others." },
+		{ "name", text = "Names don't matter." },
+		{ "job", text = "I am selling some... things." },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -77,71 +114,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye. Tell others about... my little shop here.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye. Tell others about... my little shop here.")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "My grandfather had seen it with his own eyes!" })
-keywordHandler:addKeyword({ "berfasmur" }, StdModule.say, { npcHandler = npcHandler, text = "So, you are a new recruit in the ranks of the rebellion! To proof your worthyness, go and get us a magic crystal." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Shhh! That's of no concern to me." })
-keywordHandler:addKeyword({ "gamel" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, you know my name. Please don't tell it to the others." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Names don't matter." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am selling some... things." })
-
-npcConfig.shop = {
-	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
-	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
-	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 120 },
-	{ itemName = "bone club", clientId = 3337, sell = 5 },
-	{ itemName = "bone sword", clientId = 3338, buy = 75, sell = 20 },
-	{ itemName = "brass helmet", clientId = 3354, buy = 120, sell = 30 },
-	{ itemName = "carlin sword", clientId = 3283, buy = 473, sell = 118 },
-	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 17 },
-	{ itemName = "club", clientId = 3270, buy = 5, sell = 1 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
-	{ itemName = "double axe", clientId = 3275, sell = 260 },
-	{ itemName = "durable exercise axe", clientId = 35280, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise bow", clientId = 35282, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise club", clientId = 35281, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise shield", clientId = 44066, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise sword", clientId = 35279, buy = 1562500, count = 1800 },
-	{ itemName = "exercise axe", clientId = 28553, buy = 434028, count = 500 },
-	{ itemName = "exercise bow", clientId = 28555, buy = 434028, count = 500 },
-	{ itemName = "exercise club", clientId = 28554, buy = 434028, count = 500 },
-	{ itemName = "exercise shield", clientId = 44065, buy = 434028, count = 500 },
-	{ itemName = "exercise sword", clientId = 28552, buy = 434028, count = 500 },
-	{ itemName = "fire sword", clientId = 3280, sell = 1000 },
-	{ itemName = "halberd", clientId = 3269, sell = 400 },
-	{ itemName = "hand axe", clientId = 3268, buy = 8, sell = 4 },
-	{ itemName = "hatchet", clientId = 3276, sell = 25 },
-	{ itemName = "iron helmet", clientId = 3353, buy = 390, sell = 150 },
-	{ itemName = "katana", clientId = 3300, sell = 35 },
-	{ itemName = "lasting exercise axe", clientId = 35286, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise bow", clientId = 35288, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise club", clientId = 35287, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise shield", clientId = 44067, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise sword", clientId = 35285, buy = 12500000, count = 14400 },
-	{ itemName = "leather helmet", clientId = 3355, buy = 12, sell = 4 },
-	{ itemName = "legion helmet", clientId = 3374, sell = 22 },
-	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
-	{ itemName = "mace", clientId = 3286, buy = 90, sell = 30 },
-	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
-	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
-	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 5 },
-	{ itemName = "sabre", clientId = 3273, buy = 35, sell = 12 },
-	{ itemName = "short sword", clientId = 3294, buy = 26, sell = 10 },
-	{ itemName = "sickle", clientId = 3293, buy = 7, sell = 3 },
-	{ itemName = "soldier helmet", clientId = 3375, buy = 110 },
-	{ itemName = "spike sword", clientId = 3271, buy = 8000 },
-	{ itemName = "staff", clientId = 3289, buy = 40 },
-	{ itemName = "steel helmet", clientId = 3351, buy = 580 },
-	{ itemName = "studded helmet", clientId = 3376, buy = 63 },
-	{ itemName = "throwing knife", clientId = 3298, buy = 25 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950 },
-	{ itemName = "viking helmet", clientId = 3367, buy = 265 },
-	{ itemName = "war hammer", clientId = 3279, buy = 10000 },
-}
-
-npcType:register(npcConfig)

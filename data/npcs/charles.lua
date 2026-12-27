@@ -1,38 +1,3 @@
-local internalNpcName = "Charles"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 134,
-	lookHead = 57,
-	lookBody = 67,
-	lookLegs = 95,
-	lookFeet = 60,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passages to Thais, Darashia, Edron, Venore, Ankrahmun, Liberty Bay and Yalahar." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local shortcuts = {
 	["thais"] = { price = 100, position = Position(32310, 32210, 6) },
 	["edron"] = { price = 90, position = Position(33173, 31764, 6) },
@@ -46,6 +11,27 @@ local isles = {
 	[3] = { isMission = false, position = Position(32112, 31745, 7) },
 	[4] = { isMission = false, position = Position(32457, 32937, 7) },
 }
+
+local npcHandler, keywordHandler = npc("Charles", {
+	job = "sailor",
+	outfit = { look = 134, head = 57, body = 67, legs = 95, feet = 60 },
+	says = { "Passages to Thais, Darashia, Edron, Venore, Ankrahmun, Liberty Bay and Yalahar." },
+	messages = {
+		greet = "Ahoy. Where can I sail you today?",
+		farewell = "Bye.",
+		walkaway = "Bye.",
+	},
+	answers = {
+		{ "kick", kicks = { Position(32535, 32792, 6), Position(32536, 32778, 6) } },
+		{ "sail", text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" },
+		{ "passage", text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" },
+		{ "job", text = "Im the captain of the Poodle, the proudest ship on all oceans." },
+		{ "captain", text = "I am the captain of this ship." },
+		{ "port hope", text = "That's where we are." },
+		{ "name", text = "It's Charles." },
+		{ "svargrond", text = "I'm sorry, but we don't serve the routes to the Ice Islands." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -107,20 +93,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(32535, 32792, 6), Position(32536, 32778, 6) } })
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go - {Thais}, {Darashia}, {Venore}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Edron?}" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Im the captain of the Poodle, the proudest ship on all oceans." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "It's Charles." })
-keywordHandler:addKeyword({ "svargrond" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Ahoy. Where can I sail you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

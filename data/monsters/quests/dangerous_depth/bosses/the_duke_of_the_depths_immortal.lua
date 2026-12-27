@@ -1,125 +1,45 @@
-local mType = Game.createMonsterType("The Fire Empowered Duke")
-local monster = {}
+monster("The Fire Empowered Duke", {
+	description = "The Fire Empowered Duke",
+	health = 350000, experience = 40000, speed = 135,
+	outfit = { look = 1047 },
+	corpse = 27641,
 
-monster.description = "The Fire Empowered Duke"
-monster.experience = 40000
-monster.outfit = {
-	lookType = 1047,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 2, chance = 50 },
 
-monster.health = 350000
-monster.maxHealth = 350000
-monster.race = "blood"
-monster.corpse = 27641
-monster.speed = 135
-monster.manaCost = 0
+	says = { "Chhhhhhh!", "SzzzzSzzz! SzzzzSzzz!" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 50,
-}
+	loot = {
+		{ 3031, count = 198 }, -- gold coin
+		{ 3035, chance = 67.61, count = 3 }, -- platinum coin
+		{ 9058, chance = 0.39 }, -- gold ingot
+		{ 5911, chance = 3.23 }, -- red piece of cloth
+		{ 5878, chance = 14.71 }, -- minotaur leather
+		{ 11472, chance = 6.58, count = 2 }, -- minotaur horn
+		{ 21201, chance = 13.16 }, -- execowtioner mask
+		{ 239, chance = 11.48 }, -- great health potion
+		{ 238, chance = 10.06 }, -- great mana potion
+		{ 3577, chance = 7.23 }, -- meat
+		{ 9057, chance = 5.81, count = 2 }, -- small topaz
+		{ 3030, chance = 4.52, count = 2 }, -- small ruby
+		{ 7412, chance = 0.9 }, -- butcher's axe
+		{ 3381, chance = 0.77 }, -- crown armor
+		{ 21176, chance = 1.42 }, -- execowtioner axe
+		{ 3318, chance = 0.77 }, -- knight axe
+		{ 7413, chance = 0.39 }, -- titan axe
+		{ 7401, chance = 0.52 }, -- minotaur trophy
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
+	absorbs = { fire = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1300 } },
+		{ element = "fire", damage = { 0, 1500 }, chance = 15, range = 3, length = 6, spread = 8, effect = "fire area" },
+		{ element = "fire", damage = { 0, 1500 }, chance = 20, range = 3, length = 9, spread = 4, effect = "burning" },
+		{ element = "physical", damage = { 135, 1500 }, chance = 15, radius = 2, effect = "explosion" },
+		{ element = "physical", damage = { 0, 1500 }, chance = 15, radius = 8, effect = "hit area" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Chhhhhhh!", yell = false },
-	{ text = "SzzzzSzzz! SzzzzSzzz!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 198 }, -- gold coin
-	{ id = 3035, chance = 67610, maxCount = 3 }, -- platinum coin
-	{ id = 9058, chance = 390 }, -- gold ingot
-	{ id = 5911, chance = 3230 }, -- red piece of cloth
-	{ id = 5878, chance = 14710 }, -- minotaur leather
-	{ id = 11472, chance = 6580, maxCount = 2 }, -- minotaur horn
-	{ id = 21201, chance = 13160 }, -- execowtioner mask
-	{ id = 239, chance = 11480 }, -- great health potion
-	{ id = 238, chance = 10060 }, -- great mana potion
-	{ id = 3577, chance = 7230 }, -- meat
-	{ id = 9057, chance = 5810, maxCount = 2 }, -- small topaz
-	{ id = 3030, chance = 4520, maxCount = 2 }, -- small ruby
-	{ id = 7412, chance = 900 }, -- butcher's axe
-	{ id = 3381, chance = 770 }, -- crown armor
-	{ id = 21176, chance = 1420 }, -- execowtioner axe
-	{ id = 3318, chance = 770 }, -- knight axe
-	{ id = 7413, chance = 390 }, -- titan axe
-	{ id = 7401, chance = 520 }, -- minotaur trophy
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1300 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = 0, maxDamage = -1500, range = 3, length = 6, spread = 8, effect = CONST_ME_FIREAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = 0, maxDamage = -1500, range = 3, length = 9, spread = 4, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -135, maxDamage = -1500, radius = 2, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -1500, radius = 8, effect = CONST_ME_HITAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 100 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 100 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-monster.heals = {
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+})

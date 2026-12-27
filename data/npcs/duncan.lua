@@ -1,31 +1,14 @@
-local internalNpcName = "Duncan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 38,
-	lookBody = 23,
-	lookLegs = 0,
-	lookFeet = 116,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Duncan", {
+	job = "sailor",
+	outfit = { look = 151, head = 38, body = 23, feet = 116, addons = 1 },
+	shop = {
+		{ "pirate tapestry", buy = 40 },
+	},
+	messages = {
+		greet = "Hi, come closer. Have a look at my wares.",
+		farewell = "Good bye.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -158,13 +141,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi, come closer. Have a look at my wares.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "pirate tapestry", clientId = 5615, buy = 40 },
-}
-
-npcType:register(npcConfig)

@@ -1,139 +1,54 @@
-local mType = Game.createMonsterType("Yielothax")
-local monster = {}
+monster("Yielothax", {
+	health = 1500, experience = 1250, speed = 150,
+	outfit = { look = 408 },
+	race = "venom",
+	corpse = 12595,
 
-monster.description = "a yielothax"
-monster.experience = 1250
-monster.outfit = {
-	lookType = 408,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 717, class = "extra dimensional", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "In another dimension, through a portal in the Raging Mage tower, southern Zao.",
+	},
 
-monster.events = {
-	"YielothaxDeath",
-}
+	steady = 75,
+	avoids = { "energy" },
+	events = { "YielothaxDeath" },
 
-monster.raceId = 717
-monster.Bestiary = {
-	class = "Extra Dimensional",
-	race = BESTY_RACE_EXTRA_DIMENSIONAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "In another dimension, through a portal in the Raging Mage tower, southern Zao.",
-}
+	shouts = { "IIEEH!! Iiih iih ih iiih!!!", "Bsssssssm Bssssssm Bsssssssssssm!" },
 
-monster.health = 1500
-monster.maxHealth = 1500
-monster.race = "venom"
-monster.corpse = 12595
-monster.speed = 150
-monster.manaCost = 0
+	loot = {
+		{ "small diamond", chance = 4.761, count = 5 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 50, count = 27 },
+		{ "talon", chance = 0.917 },
+		{ "might ring", chance = 3.846 },
+		{ "wand of cosmic energy", chance = 0.523 },
+		{ "epee", chance = 0.564 },
+		{ "brown mushroom", chance = 9.09, count = 3 },
+		{ "mastermind potion", chance = 0.49 },
+		{ "strong health potion", chance = 20 },
+		{ "strong mana potion", chance = 20 },
+		{ "lightning pendant", chance = 0.862 },
+		{ "lightning legs", chance = 0.48 },
+		{ "shockwave amulet", chance = 0.571 },
+		{ "broken ring of ending", chance = 0.261 },
+		{ "yielowax", chance = 0.3 },
+		{ "yielocks", chance = 0.32 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = -10, energy = -5, earth = 100, fire = 25, ice = -5, death = 50 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 203 }, every = 1 },
+		{ element = "life drain", damage = { 100, 130 }, chance = 10, length = 4, effect = "energy area" },
+		{ element = "earth", damage = { 150, 250 }, chance = 15, radius = 3, effect = "poison hit" },
+		{ element = "earth", damage = { 70, 120 }, chance = 15, radius = 3, effect = "poison hit", aim = "target" },
+		{ element = "mana drain", damage = { 50, 150 }, chance = 10, length = 4, effect = "red magic" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 75,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "IIEEH!! Iiih iih ih iiih!!!", yell = true },
-	{ text = "Bsssssssm Bssssssm Bsssssssssssm!", yell = true },
-}
-
-monster.loot = {
-	{ name = "small diamond", chance = 4761, maxCount = 5 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 100 },
-	{ name = "gold coin", chance = 50000, maxCount = 27 },
-	{ name = "talon", chance = 917 },
-	{ name = "might ring", chance = 3846 },
-	{ name = "wand of cosmic energy", chance = 523 },
-	{ name = "epee", chance = 564 },
-	{ name = "brown mushroom", chance = 9090, maxCount = 3 },
-	{ name = "mastermind potion", chance = 490 },
-	{ name = "strong health potion", chance = 20000 },
-	{ name = "strong mana potion", chance = 20000 },
-	{ name = "lightning pendant", chance = 862 },
-	{ name = "lightning legs", chance = 480 },
-	{ name = "shockwave amulet", chance = 571 },
-	{ name = "broken ring of ending", chance = 261 },
-	{ name = "yielowax", chance = 300 },
-	{ name = "yielocks", chance = 320 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1000, chance = 100, minDamage = 0, maxDamage = -203 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -130, length = 4, spread = 0, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -150, maxDamage = -250, radius = 3, effect = CONST_ME_HITBYPOISON, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -70, maxDamage = -120, radius = 3, effect = CONST_ME_HITBYPOISON, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -50, maxDamage = -150, length = 4, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 100, maxDamage = 150, effect = CONST_ME_HITBYPOISON, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 25 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30,
+	defenses = {
+		{ heals = { 100, 150 }, chance = 15, effect = "poison hit" },
+	},
+})

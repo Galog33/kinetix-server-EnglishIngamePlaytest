@@ -1,26 +1,14 @@
-local npcType = Game.createNpcType("Bloodshade Sacrifice")
-local npcConfig = {}
-
-local npcName = "A Bloodshade"
-npcConfig.name = npcName
-npcConfig.description = npcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 0
-
-npcConfig.outfit = {
-	lookType = 1414,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Bloodshade Sacrifice", {
+	name = "A Bloodshade",
+	job = "banker",
+	outfit = { look = 1414 },
+	still = true,
+	messages = {
+		greet = "Mortal! If you are on a {quest} to serve the blood god, my master - be greeted!",
+		walkaway = "Bye.",
+		farewell = "Bye, |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -75,10 +63,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Mortal! If you are on a {quest} to serve the blood god, my master - be greeted!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

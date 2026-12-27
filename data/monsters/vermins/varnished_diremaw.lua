@@ -1,139 +1,53 @@
-local mType = Game.createMonsterType("Varnished Diremaw")
-local monster = {}
+monster("Varnished Diremaw", {
+	health = 9000, experience = 5900, speed = 120,
+	outfit = { look = 1397 },
+	corpse = 36688,
+	light = { level = 3, color = 71 },
 
-monster.description = "a varnished diremaw"
-monster.experience = 5900
-monster.outfit = {
-	lookType = 1397,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2090, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Dwelling of the Forgotten.",
+	},
 
-monster.raceId = 2090
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Dwelling of the Forgotten.",
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 9000
-monster.maxHealth = 9000
-monster.race = "blood"
-monster.corpse = 36688
-monster.speed = 120
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 61.25, count = 18 },
+		{ "terra rod", chance = 26.329 },
+		{ "emerald bangle", chance = 16.258 },
+		{ "brown crystal splinter", chance = 7.744, count = 3 },
+		{ 3039, chance = 9.292 }, -- red gem
+		{ "green crystal splinter", chance = 5.416, count = 3 },
+		{ "small diamond", chance = 8.514, count = 6 },
+		{ "varnished diremaw legs", chance = 11.611, count = 4 },
+		{ "violet crystal shard", chance = 8.514, count = 3 },
+		{ "cyan crystal fragment", chance = 4.646 },
+		{ "varnished diremaw brainpan", chance = 2.319 },
+		{ "green gem", chance = 5.416 },
+		{ "small emerald", chance = 8.514, count = 5 },
+		{ "green crystal shard", chance = 10.062, count = 3 },
+		{ "hailstorm rod", chance = 5.416 },
+		{ "diamond sceptre", chance = 2.319 },
+		{ "wand of starstorm", chance = 2.319 },
+		{ "springsprout rod", chance = 6.195 },
+		{ "glacier shoes", chance = 2.319 },
+		{ "spellbook of warding", chance = 1.549 },
+		{ "fur armor", chance = 1.435 },
+		{ "wood cape", chance = 2.319 },
+		{ "haunted blade", chance = 1.199 },
+		{ "glacier kilt", chance = 0.77 },
+		{ "crown shield", chance = 0.77 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { physical = -5, energy = 15, earth = -5, ice = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "ice", damage = { 700, 750 }, chance = 30, radius = 4, effect = "ice attack", missile = "ice", aim = "target" }, -- avalanche
+		{ element = "holy", damage = { 730, 750 }, chance = 50, radius = 3, effect = "holy area" },
+		{ element = "ice", damage = { 800, 850 }, chance = 40, range = 4, missile = "ice" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 3,
-	color = 71,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 61250, maxCount = 18 },
-	{ name = "terra rod", chance = 26329 },
-	{ name = "emerald bangle", chance = 16258, maxCount = 1 },
-	{ name = "brown crystal splinter", chance = 7744, maxCount = 3 },
-	{ id = 3039, chance = 9292, maxCount = 1 }, -- red gem
-	{ name = "green crystal splinter", chance = 5416, maxCount = 3 },
-	{ name = "small diamond", chance = 8514, maxCount = 6 },
-	{ name = "varnished diremaw legs", chance = 11611, maxCount = 4 },
-	{ name = "violet crystal shard", chance = 8514, maxCount = 3 },
-	{ name = "cyan crystal fragment", chance = 4646 },
-	{ name = "varnished diremaw brainpan", chance = 2319 },
-	{ name = "green gem", chance = 5416, maxCount = 1 },
-	{ name = "small emerald", chance = 8514, maxCount = 5 },
-	{ name = "green crystal shard", chance = 10062, maxCount = 3 },
-	{ name = "hailstorm rod", chance = 5416 },
-	{ name = "diamond sceptre", chance = 2319 },
-	{ name = "wand of starstorm", chance = 2319 },
-	{ name = "springsprout rod", chance = 6195 },
-	{ name = "glacier shoes", chance = 2319 },
-	{ name = "spellbook of warding", chance = 1549 },
-	{ name = "fur armor", chance = 1435 },
-	{ name = "wood cape", chance = 2319 },
-	{ name = "haunted blade", chance = 1199 },
-	{ name = "glacier kilt", chance = 770 },
-	{ name = "crown shield", chance = 770 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_ICEDAMAGE, minDamage = -700, maxDamage = -750, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_ICEATTACK, target = true }, -- avalanche
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_HOLYDAMAGE, minDamage = -730, maxDamage = -750, radius = 3, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_ICEDAMAGE, minDamage = -800, maxDamage = -850, range = 4, shootEffect = CONST_ANI_ICE, target = true },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 50,
-	mitigation = 1.60,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -5 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 50, defense = 5, mitigation = 1.6,
+})

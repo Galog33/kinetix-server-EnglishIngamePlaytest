@@ -1,137 +1,54 @@
-local mType = Game.createMonsterType("Falcon Knight")
-local monster = {}
+monster("Falcon Knight", {
+	health = 9000, experience = 6300, speed = 110,
+	outfit = { look = 1071, head = 57, body = 96, legs = 38, feet = 105, addons = 1 },
+	corpse = 28621,
 
-monster.description = "a falcon knight"
-monster.experience = 6300
-monster.outfit = {
-	lookType = 1071,
-	lookHead = 57,
-	lookBody = 96,
-	lookLegs = 38,
-	lookFeet = 105,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1646, class = "undead", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Falcon Bastion.",
+	},
 
-monster.raceId = 1646
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Falcon Bastion.",
-}
+	prefers = { nearest = 100 },
 
-monster.health = 9000
-monster.maxHealth = 9000
-monster.race = "blood"
-monster.corpse = 28621
-monster.speed = 110
-monster.manaCost = 0
+	says = { "Mmmhaarrrgh!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 3582, chance = 70.08, count = 8 }, -- ham
+		{ "soul orb", chance = 35 },
+		{ "great mana potion", chance = 33, count = 3 },
+		{ "great health potion", chance = 33, count = 3 },
+		{ "flask of demonic blood", chance = 30, count = 4 },
+		{ "small amethyst", chance = 24.95, count = 3 },
+		{ "assassin star", chance = 24.67, count = 10 },
+		{ "small diamond", chance = 15.7, count = 3 },
+		{ "small ruby", chance = 15.333, count = 3 },
+		{ "small emerald", chance = 15.11, count = 3 },
+		{ "onyx arrow", chance = 14.48, count = 15 },
+		{ "small topaz", chance = 4.58, count = 3 },
+		{ "titan axe", chance = 3 },
+		{ 282, chance = 3 }, -- giant shimmering pearl (brown)
+		{ "spiked squelcher", chance = 2.2 },
+		{ "knight armor", chance = 1.98 },
+		{ "falcon crest", chance = 1.25 },
+		{ "war axe", chance = 1.23 },
+		{ "violet gem", chance = 1.06 },
+		{ "damaged armor plates", chance = 0.99 },
+		{ "green gem", chance = 0.88 },
+		{ "golden armor", chance = 0.84 },
+		{ "mastermind shield", chance = 0.62 },
+		{ "heavy mace", chance = 0.46 },
+		{ 3481, chance = 0.37 }, -- closed trap
+		{ 3019, chance = 0.1 }, -- demonbone amulet
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 30, holy = -10, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "earth", damage = { 400, 500 }, chance = 18, radius = 2, effect = "groundshaker" },
+		{ element = "holy", damage = { 290, 360 }, chance = 14, length = 5, effect = "blocked hit" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Mmmhaarrrgh!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3582, chance = 70080, maxCount = 8 }, -- ham
-	{ name = "soul orb", chance = 35000 },
-	{ name = "great mana potion", chance = 33000, maxCount = 3 },
-	{ name = "great health potion", chance = 33000, maxCount = 3 },
-	{ name = "flask of demonic blood", chance = 30000, maxCount = 4 },
-	{ name = "small amethyst", chance = 24950, maxCount = 3 },
-	{ name = "assassin star", chance = 24670, maxCount = 10 },
-	{ name = "small diamond", chance = 15700, maxCount = 3 },
-	{ name = "small ruby", chance = 15333, maxCount = 3 },
-	{ name = "small emerald", chance = 15110, maxCount = 3 },
-	{ name = "onyx arrow", chance = 14480, maxCount = 15 },
-	{ name = "small topaz", chance = 4580, maxCount = 3 },
-	{ name = "titan axe", chance = 3000 },
-	{ id = 282, chance = 3000 }, -- giant shimmering pearl (brown)
-	{ name = "spiked squelcher", chance = 2200 },
-	{ name = "knight armor", chance = 1980 },
-	{ name = "falcon crest", chance = 1250 },
-	{ name = "war axe", chance = 1230 },
-	{ name = "violet gem", chance = 1060 },
-	{ name = "damaged armor plates", chance = 990 },
-	{ name = "green gem", chance = 880 },
-	{ name = "golden armor", chance = 840 },
-	{ name = "mastermind shield", chance = 620 },
-	{ name = "heavy mace", chance = 460 },
-	{ id = 3481, chance = 370 }, -- closed trap
-	{ id = 3019, chance = 100 }, -- demonbone amulet
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_EARTHDAMAGE, minDamage = -400, maxDamage = -500, radius = 2, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_HOLYDAMAGE, minDamage = -290, maxDamage = -360, length = 5, spread = 0, effect = CONST_ME_BLOCKHIT, target = false },
-}
-
-monster.defenses = {
-	defense = 86,
-	armor = 86,
-	mitigation = 2.37,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 86, defense = 86, mitigation = 2.37,
+})

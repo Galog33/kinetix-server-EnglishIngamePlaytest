@@ -1,132 +1,59 @@
-local mType = Game.createMonsterType("Morguthis")
-local monster = {}
+monster("Morguthis", {
+	description = "Morguthis",
+	health = 4800, experience = 3000, speed = 295,
+	outfit = { look = 84 },
+	race = "undead",
+	corpse = 6025,
 
-monster.description = "Morguthis"
-monster.experience = 3000
-monster.outfit = {
-	lookType = 84,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 84, rank = "bane" },
 
-monster.health = 4800
-monster.maxHealth = 4800
-monster.race = "undead"
-monster.corpse = 6025
-monster.speed = 295
-monster.manaCost = 0
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
-
-monster.bosstiary = {
-	bossRaceId = 84,
-	bossRace = RARITY_BANE,
-}
-
-monster.strategiesTarget = {
-	nearest = 80,
-	health = 10,
-	damage = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Hero", chance = 100, interval = 2000, count = 3 },
+	says = {
+		"Vengeance!",
+		"You will make a fine trophy.",
+		"Come and fight me, cowards!",
+		"I am the supreme warrior!",
+		"Let me hear the music of battle.",
+		"Another one to bite the dust!",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Vengeance!", yell = false },
-	{ text = "You will make a fine trophy.", yell = false },
-	{ text = "Come and fight me, cowards!", yell = false },
-	{ text = "I am the supreme warrior!", yell = false },
-	{ text = "Let me hear the music of battle.", yell = false },
-	{ text = "Another one to bite the dust!", yell = false },
-}
+	loot = {
+		{ 3019, chance = 0.5 }, -- demonbone amulet
+		{ "black pearl", chance = 7 },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "gold coin", chance = 50, count = 73 },
+		{ "stone skin amulet", chance = 7 },
+		{ "sword hilt" },
+		{ "knight axe", chance = 7 },
+		{ "ravager's axe", chance = 0.3 },
+		{ "steel boots", chance = 0.5 },
+		{ "assassin star", chance = 0.5, count = 3 },
+		{ "great health potion", chance = 1.5 },
+	},
 
-monster.loot = {
-	{ id = 3019, chance = 500 }, -- demonbone amulet
-	{ name = "black pearl", chance = 7000 },
-	{ name = "gold coin", chance = 50000, maxCount = 80 },
-	{ name = "gold coin", chance = 50000, maxCount = 73 },
-	{ name = "stone skin amulet", chance = 7000 },
-	{ name = "sword hilt", chance = 100000 },
-	{ name = "knight axe", chance = 7000 },
-	{ name = "ravager's axe", chance = 300 },
-	{ name = "steel boots", chance = 500 },
-	{ name = "assassin star", chance = 500, maxCount = 3 },
-	{ name = "great health potion", chance = 1500 },
-}
+	resists = { energy = 52, earth = -15, fire = 60, ice = 62, holy = -22, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1000, condition = { type = CONDITION_POISON, totalDamage = 65, interval = 4000 } },
-	{ name = "combat", interval = 3000, chance = 7, type = COMBAT_LIFEDRAIN, minDamage = -55, maxDamage = -550, range = 1, target = false },
-	{ name = "speed", interval = 1000, chance = 25, speedChange = -650, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 50000 },
-	{ name = "combat", interval = 1000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = -40, maxDamage = -400, radius = 3, effect = CONST_ME_HITAREA, target = false },
-	{ name = "combat", interval = 3000, chance = 7, type = COMBAT_PHYSICALDAMAGE, minDamage = -50, maxDamage = -500, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-}
+	attacks = {
+		{ "melee", damage = { 0, 1000 }, over_time = { condition = "poison", total = 65, every = 4 } },
+		{ element = "life drain", damage = { 55, 550 }, every = 3, chance = 7, range = 1 },
+		{ slows = { by = 0.65, lasts = 50 }, every = 1, chance = 25, range = 7, effect = "red magic" },
+		{ element = "physical", damage = { 40, 400 }, every = 1, chance = 20, radius = 3, effect = "hit area" },
+		{ element = "physical", damage = { 50, 500 }, every = 3, chance = 7, radius = 3, effect = "death area" },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 35,
-	{ name = "combat", interval = 1000, chance = 13, type = COMBAT_HEALING, minDamage = 200, maxDamage = 300, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 1000, chance = 7, speedChange = 1201, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MAGIC_BLUE },
-}
+	armor = 35, defense = 25,
+	defenses = {
+		{ heals = { 200, 300 }, every = 1, chance = 13, effect = "blue magic" },
+		{ hastens = { by = 1.201, lasts = 5 }, every = 1, chance = 7, effect = "red magic" },
+		{ invisible = 10, chance = 10, effect = "blue magic" },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 52 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 60 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 62 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -22 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Hero" },
+	},
+})

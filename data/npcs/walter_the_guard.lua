@@ -1,31 +1,62 @@
-local internalNpcName = "Walter, The Guard"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 19,
-	lookBody = 19,
-	lookLegs = 38,
-	lookFeet = 38,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Walter, The Guard", {
+	outfit = { look = 131, head = 19, body = 19, legs = 38, feet = 38 },
+	messages = {
+		greet = "LONG LIVE THE KING!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "battlegroups", text = "Ask higher officials about that, please." },
+		{ "first dragon", text = "He was slain long ago." },
+		{ "silver guard", text = "Only the best of the best serve as silver guards." },
+		{ "provisioner", text = "Gorn is our provisioner. You'll find him north of the main crossroads. His shop is to the right." },
+		{ "dogs of war", text = "Brave warriors, indeed." },
+		{ "how are you", text = "I am healthy and vigilant." },
+		{ "bloodblade", text = "The royal general. A warrior worth Banor's blessings." },
+		{ "sorcerers", text = "Muriel is the head of the local sorcerers' guild. You'll find it in the south-west of the city." },
+		{ "tibianus", text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." },
+		{ "paladins", text = "Elane is responsible for the local paladins' guild. It's in the west of the town, directly south of the post office." },
+		{ "eclesius", text = "I like that old man. He often passes my gate, but he never remembers my name." },
+		{ "benjamin", text = "Benjamin was a brave fighter. He runs the post office in the west of the city." },
+		{ "kingsday", text = "Yes, today is Kingsday. Us guards have to keep an extra eye open." },
+		{ "knights", text = "The high knight of the knights' guild. It is in north-east of the town." },
+		{ "lunatic", text = "Take this!" },
+		{ "general", text = "The royal general. A warrior worth Banor's blessings." },
+		{ "leader", text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." },
+		{ "weapon", text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." },
+		{ "tavern", text = "Frodo runs the local tavern. You'll find it at the main crossroads to the north-west." },
+		{ "gregor", text = "The high knight of the knights' guild. It is in north-east of the town." },
+		{ "druids", text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." },
+		{ "muriel", text = "Muriel is the head of the local sorcerers' guild. You'll find it in the south-west of the city." },
+		{ "marvik", text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." },
+		{ "stupid", text = "Take this!" },
+		{ "tyrant", text = "Take this!" },
+		{ "baxter", text = "He is a role model for us." },
+		{ "castle", text = "The castle is at the west of the city." },
+		{ "harsky", text = "He is a soldier in the silver guard." },
+		{ "stutch", text = "He is a soldier in the silver guard." },
+		{ "guild", text = "In the city you will find the guildhouses of the knights, paladins, druids, and sorcerers." },
+		{ "armor", text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." },
+		{ "smith", text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." },
+		{ "frodo", text = "Frodo runs the local tavern. You'll find it at the main crossroads to the north-west." },
+		{ "elane", text = "Elane is responsible for the local paladins' guild. It's in the west of the town, directly south of the post office." },
+		{ "guard", text = "I am a guard and proud of it." },
+		{ "druid", text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." },
+		{ "idiot", text = "Take this!" },
+		{ "banor", text = "Praise Banor! May the great warrior be with us!" },
+		{ "depot", text = "The depot is at the post office in the west of the city." },
+		{ "king", text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." },
+		{ "city", text = "Behave while in the city or we get you! Do you want to know where to find a shop or a guild?" },
+		{ "shop", text = "There's a smith, a provisioner, and a tavern." },
+		{ "gorn", text = "Gorn is our provisioner. You'll find him north of the main crossroads. His shop is to the right." },
+		{ "army", text = "Of course we guards are members of the army." },
+		{ "post", text = "Benjamin was a brave fighter. He runs the post office in the west of the city." },
+		{ "bozo", text = "The royal jester." },
+		{ "news", text = "I am busy. Please ask the citizens for news." },
+		{ "scum", text = "We will get rid of all scum." },
+		{ "sam", text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." },
+		{ "job", text = "It's my duty to protect the city." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -62,60 +93,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE THE KING!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "battlegroups" }, StdModule.say, { npcHandler = npcHandler, text = "Ask higher officials about that, please." })
-keywordHandler:addKeyword({ "first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "He was slain long ago." })
-keywordHandler:addKeyword({ "silver guard" }, StdModule.say, { npcHandler = npcHandler, text = "Only the best of the best serve as silver guards." })
-keywordHandler:addKeyword({ "provisioner" }, StdModule.say, { npcHandler = npcHandler, text = "Gorn is our provisioner. You'll find him north of the main crossroads. His shop is to the right." })
-keywordHandler:addKeyword({ "dogs of war" }, StdModule.say, { npcHandler = npcHandler, text = "Brave warriors, indeed." })
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "I am healthy and vigilant." })
-keywordHandler:addKeyword({ "bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "The royal general. A warrior worth Banor's blessings." })
-keywordHandler:addKeyword({ "sorcerers" }, StdModule.say, { npcHandler = npcHandler, text = "Muriel is the head of the local sorcerers' guild. You'll find it in the south-west of the city." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." })
-keywordHandler:addKeyword({ "paladins" }, StdModule.say, { npcHandler = npcHandler, text = "Elane is responsible for the local paladins' guild. It's in the west of the town, directly south of the post office." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "I like that old man. He often passes my gate, but he never remembers my name." })
-keywordHandler:addKeyword({ "benjamin" }, StdModule.say, { npcHandler = npcHandler, text = "Benjamin was a brave fighter. He runs the post office in the west of the city." })
-keywordHandler:addKeyword({ "kingsday" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, today is Kingsday. Us guards have to keep an extra eye open." })
-keywordHandler:addKeyword({ "knights" }, StdModule.say, { npcHandler = npcHandler, text = "The high knight of the knights' guild. It is in north-east of the town." })
-keywordHandler:addKeyword({ "lunatic" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "The royal general. A warrior worth Banor's blessings." })
-keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." })
-keywordHandler:addKeyword({ "tavern" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs the local tavern. You'll find it at the main crossroads to the north-west." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "The high knight of the knights' guild. It is in north-east of the town." })
-keywordHandler:addKeyword({ "druids" }, StdModule.say, { npcHandler = npcHandler, text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "Muriel is the head of the local sorcerers' guild. You'll find it in the south-west of the city." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." })
-keywordHandler:addKeyword({ "stupid" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "tyrant" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, text = "He is a role model for us." })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "The castle is at the west of the city." })
-keywordHandler:addKeyword({ "harsky" }, StdModule.say, { npcHandler = npcHandler, text = "He is a soldier in the silver guard." })
-keywordHandler:addKeyword({ "stutch" }, StdModule.say, { npcHandler = npcHandler, text = "He is a soldier in the silver guard." })
-keywordHandler:addKeyword({ "guild" }, StdModule.say, { npcHandler = npcHandler, text = "In the city you will find the guildhouses of the knights, paladins, druids, and sorcerers." })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." })
-keywordHandler:addKeyword({ "smith" }, StdModule.say, { npcHandler = npcHandler, text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo runs the local tavern. You'll find it at the main crossroads to the north-west." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Elane is responsible for the local paladins' guild. It's in the west of the town, directly south of the post office." })
-keywordHandler:addKeyword({ "guard" }, StdModule.say, { npcHandler = npcHandler, text = "I am a guard and proud of it." })
-keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "Marvik is the great druid of the local guild. You'll find him by climbing up the citywalls at the east." })
-keywordHandler:addKeyword({ "idiot" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "Praise Banor! May the great warrior be with us!" })
-keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The depot is at the post office in the west of the city." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Tibianus III is our beloved king! He resides in the castle in the north west of the city." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Behave while in the city or we get you! Do you want to know where to find a shop or a guild?" })
-keywordHandler:addKeyword({ "shop" }, StdModule.say, { npcHandler = npcHandler, text = "There's a smith, a provisioner, and a tavern." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "Gorn is our provisioner. You'll find him north of the main crossroads. His shop is to the right." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "Of course we guards are members of the army." })
-keywordHandler:addKeyword({ "post" }, StdModule.say, { npcHandler = npcHandler, text = "Benjamin was a brave fighter. He runs the post office in the west of the city." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "The royal jester." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I am busy. Please ask the citizens for news." })
-keywordHandler:addKeyword({ "scum" }, StdModule.say, { npcHandler = npcHandler, text = "We will get rid of all scum." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "Sam is our blacksmith. You'll find him north of the main crossroads. His shop is to the left." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It's my duty to protect the city." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

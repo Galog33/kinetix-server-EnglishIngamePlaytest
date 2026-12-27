@@ -1,141 +1,56 @@
-local mType = Game.createMonsterType("Terrorsleep")
-local monster = {}
+monster("Terrorsleep", {
+	health = 7200, experience = 6900, speed = 180,
+	outfit = { look = 587 },
+	corpse = 20163,
 
-monster.description = "a terrorsleep"
-monster.experience = 6900
-monster.outfit = {
-	lookType = 587,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1016, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Roshamuul Mines, Roshamuul Cistern.",
+	},
 
-monster.raceId = 1016
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Roshamuul Mines, Roshamuul Cistern.",
-}
+	avoids = { "fire", "energy" },
 
-monster.health = 7200
-monster.maxHealth = 7200
-monster.race = "blood"
-monster.corpse = 20163
-monster.speed = 180
-monster.manaCost = 0
+	says = { "Aktat Roshok! Marruk!", "I will eat you in your sleep.", "I am the darkness around you..." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small ruby", chance = 9.6, count = 3 },
+		{ "gold coin", count = 100 },
+		{ "small emerald", chance = 14 },
+		{ "small amethyst", chance = 17, count = 3 },
+		{ "platinum coin", count = 8 },
+		{ "giant sword", chance = 0.56 },
+		{ "warrior helmet", chance = 2.82 },
+		{ "knight armor", chance = 4 },
+		{ "white piece of cloth", chance = 4.52 },
+		{ "red piece of cloth", chance = 1.13 },
+		{ "great mana potion", chance = 36, count = 2 },
+		{ "ultimate health potion", chance = 26 },
+		{ "small topaz", chance = 17, count = 2 },
+		{ "blue crystal shard", chance = 6 },
+		{ "blue crystal splinter", chance = 13 },
+		{ "cyan crystal fragment", chance = 17 },
+		{ 20029, chance = 1.13 }, -- broken dream
+		{ "trapped bad dream monster", chance = 13 },
+		{ "bowl of terror sweat", chance = 18 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = 15, energy = -5, earth = 100, fire = 35, ice = 5, holy = -10, death = 55 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		-- poison
+		{ over_time = { condition = "poison", total = { 1000, 1500 }, every = 2 }, chance = 20, radius = 7, effect = "yellow rings" },
+		{ element = "mana drain", damage = { 100, 300 }, chance = 10, radius = 5, effect = "red magic" },
+		{ "feversleep skill reducer", chance = 7 },
+		{ element = "life drain", damage = { 350, 500 }, chance = 10, length = 6, effect = "yellow energy" },
+		{ element = "death", damage = { 200, 450 }, chance = 20, radius = 1, effect = "death area", missile = "sudden death", aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Aktat Roshok! Marruk!", yell = false },
-	{ text = "I will eat you in your sleep.", yell = false },
-	{ text = "I am the darkness around you...", yell = false },
-}
-
-monster.loot = {
-	{ name = "small ruby", chance = 9600, maxCount = 3 },
-	{ name = "gold coin", chance = 100000, maxCount = 100 },
-	{ name = "small emerald", chance = 14000 },
-	{ name = "small amethyst", chance = 17000, maxCount = 3 },
-	{ name = "platinum coin", chance = 100000, maxCount = 8 },
-	{ name = "giant sword", chance = 560 },
-	{ name = "warrior helmet", chance = 2820 },
-	{ name = "knight armor", chance = 4000 },
-	{ name = "white piece of cloth", chance = 4520 },
-	{ name = "red piece of cloth", chance = 1130 },
-	{ name = "great mana potion", chance = 36000, maxCount = 2 },
-	{ name = "ultimate health potion", chance = 26000 },
-	{ name = "small topaz", chance = 17000, maxCount = 2 },
-	{ name = "blue crystal shard", chance = 6000 },
-	{ name = "blue crystal splinter", chance = 13000 },
-	{ name = "cyan crystal fragment", chance = 17000 },
-	{ id = 20029, chance = 1130 }, -- broken dream
-	{ name = "trapped bad dream monster", chance = 13000 },
-	{ name = "bowl of terror sweat", chance = 18000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 20, minDamage = -1000, maxDamage = -1500, radius = 7, effect = CONST_ME_YELLOW_RINGS, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -100, maxDamage = -300, radius = 5, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "feversleep skill reducer", interval = 2000, chance = 7, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -350, maxDamage = -500, length = 6, spread = 0, effect = CONST_ME_YELLOWENERGY, target = true },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -450, radius = 1, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 50,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 300, maxDamage = 500, effect = CONST_ME_MAGIC_BLUE, target = false },
-	-- { name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_HITAREA },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 300, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 15 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 35 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 55 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 50, defense = 50,
+	defenses = {
+		{ heals = { 300, 500 }, chance = 15, effect = "blue magic" },
+		-- { name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_HITAREA },
+		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

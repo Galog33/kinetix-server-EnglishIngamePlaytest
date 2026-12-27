@@ -1,111 +1,35 @@
-local mType = Game.createMonsterType("Memory of a Shaper")
-local monster = {}
+monster("Memory of a Shaper", {
+	health = 3710, experience = 1750, speed = 140,
+	outfit = { look = 932, head = 68, feet = 94 },
+	corpse = 25068,
+	pushes_creatures = false,
 
-monster.description = "a memory of a shaper"
-monster.experience = 1750
-monster.outfit = {
-	lookType = 932,
-	lookHead = 68,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 94,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	flees_below = 15,
 
-monster.health = 3710
-monster.maxHealth = 3710
-monster.race = "blood"
-monster.corpse = 25068
-monster.speed = 140
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", chance = 30, count = 171 },
+		{ "vortex bolt", chance = 15, count = 3 },
+		{ "gemmed figurine", chance = 7 },
+		{ "great health potion", chance = 7 },
+		{ "brown mushroom", chance = 7 },
+		{ "meat", chance = 12 },
+		{ "platinum coin", chance = 22, count = 2 },
+		{ "small ruby", chance = 7, count = 2 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 200 } },
+		{ element = "physical", damage = { 50, 100 }, chance = 10, range = 7, effect = "energy hit", missile = "energy" },
+		{ element = "life drain", damage = { 0, 100 }, chance = 35, length = 5, effect = "red magic" },
+		{ element = "mana drain", damage = { 50, 100 }, chance = 10, radius = 7, effect = "blue magic" },
+		{ slows = { by = 0.44, lasts = 7 }, chance = 9, effect = "giant ice" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 15,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 30000, maxCount = 171 },
-	{ name = "vortex bolt", chance = 15000, maxCount = 3 },
-	{ name = "gemmed figurine", chance = 7000 },
-	{ name = "great health potion", chance = 7000 },
-	{ name = "brown mushroom", chance = 7000 },
-	{ name = "meat", chance = 12000 },
-	{ name = "platinum coin", chance = 22000, maxCount = 2 },
-	{ name = "small ruby", chance = 7000, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -200 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -50, maxDamage = -100, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 35, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -100, length = 5, spread = 0, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -50, maxDamage = -100, radius = 7, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 9, speedChange = -440, effect = CONST_ME_GIANTICE, target = true, duration = 7000 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 25,
-	mitigation = 1.30,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 400, maxDamage = 500, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 25, mitigation = 1.3,
+	defenses = {
+		{ heals = { 400, 500 }, chance = 15, effect = "blue magic" },
+	},
+})

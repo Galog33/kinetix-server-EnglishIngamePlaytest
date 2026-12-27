@@ -1,50 +1,31 @@
-local internalNpcName = "Sebastian"
-local npcType = Game.createNpcType("Sebastian (Nargor)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 57,
-	lookBody = 52,
-	lookLegs = 109,
-	lookFeet = 115,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you want to sail " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("liberty bay", 100, Position(32316, 32702, 7))
-addTravelKeyword("meriana", 50, Position(32346, 32625, 7))
-
--- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Liberty bay} or to {Meriana}?" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, daring adventurer. If you need a {passage}, let me know.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh well.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Sebastian (Nargor)", {
+	name = "Sebastian",
+	job = "sailor",
+	outfit = { look = 151, head = 57, body = 52, legs = 109, feet = 115, addons = 3 },
+	messages = {
+		greet = "Greetings, daring adventurer. If you need a {passage}, let me know.",
+		farewell = "Good bye.",
+		walkaway = "Oh well.",
+	},
+	answers = {
+		{
+			"liberty bay",
+			text = "Do you want to sail Liberty Bay for |TRAVELCOST|?",
+			cost = 100,
+			discount = "postman",
+			yes = { travel = Position(32316, 32702, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"meriana",
+			text = "Do you want to sail Meriana for |TRAVELCOST|?",
+			cost = 50,
+			discount = "postman",
+			yes = { travel = Position(32346, 32625, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{ "passage", text = "Where do you want to go? To {Liberty bay} or to {Meriana}?" },
+		{ "job", text = "I am the captain of this ship." },
+		{ "captain", text = "I am the captain of this ship." },
+	},
+})

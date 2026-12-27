@@ -1,146 +1,65 @@
-local mType = Game.createMonsterType("True Frost Flower Asura")
-local monster = {}
+monster("True Frost Flower Asura", {
+	health = 4000, experience = 7069, speed = 150,
+	outfit = { look = 1068, head = 9, legs = 86, feet = 9 },
+	corpse = 28667,
 
-monster.description = "a true frost flower asura"
-monster.experience = 7069
-monster.outfit = {
-	lookType = 1068,
-	lookHead = 9,
-	lookBody = 0,
-	lookLegs = 86,
-	lookFeet = 9,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1622, class = "demon", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Asura Palace, Asura Vaults",
+	},
 
-monster.raceId = 1622
-monster.Bestiary = {
-	class = "Demon",
-	race = BESTY_RACE_DEMON,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Asura Palace, Asura Vaults",
-}
+	prefers = { nearest = 100 },
+	distance = 3, steady = 80,
 
-monster.health = 4000
-monster.maxHealth = 4000
-monster.race = "blood"
-monster.corpse = 28667
-monster.speed = 150
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 6.642 },
+		{ 3035, chance = 90, count = 8 }, -- platinum coin
+		{ 6558, chance = 17.811 }, -- flask of demonic blood
+		{ 239, chance = 18.927, count = 2 }, -- great health potion
+		{ 3028, chance = 10.71, count = 2 }, -- small diamond
+		{ 3032, chance = 14.4, count = 2 }, -- small emerald
+		{ 3029, chance = 9.873, count = 2 }, -- small sapphire
+		{ 3030, chance = 7.2, count = 2 }, -- small ruby
+		{ 9057, chance = 7.659, count = 2 }, -- small topaz
+		{ 3041, chance = 1.044 }, -- blue gem
+		{ 6499, chance = 13.752 }, -- demonic essence
+		{ 21974, chance = 10.872 }, -- golden lotus brooch
+		{ 21981, chance = 0.828 }, -- oriental shoes
+		{ 21975, chance = 9.459 }, -- peacock feather fan
+		{ 3017, chance = 8.676 }, -- silver brooch
+		{ 5944, chance = 16.803 }, -- soul orb
+		{ 8074, chance = 0.846 }, -- spellbook of mind control
+		{ "small enchanted sapphire", chance = 8.676, count = 3 },
+		{ 3567, chance = 1.386 }, -- blue robe
+		{ "royal star", chance = 3.6, count = 3 },
+		{ 7368, chance = 8.676, count = 5 }, -- assassin star
+		{ 3403, chance = 3.231 }, -- tribal mask
+		{ 9058, chance = 2.142 }, -- gold ingot
+		{ 3027, chance = 9.324, count = 2 }, -- black pearl
+		{ 3037, chance = 4.059 }, -- yellow gem
+		{ 3026, chance = 7.758, count = 2 }, -- white pearl
+		{ "northwind rod", chance = 2.862 },
+		{ 3054, chance = 2.034 }, -- silver amulet
+		{ 7404, chance = 0.657 }, -- assassin dagger
+		{ 8061, chance = 0.657 }, -- skullcracker armor
+		{ 3067, chance = 0.927 }, -- hailstorm rod
+		{ 3007, chance = 0.738 }, -- crystal ring
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = -10, earth = -10, fire = -10, ice = 100, holy = 30, death = 20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 75, 550 }, over_time = { condition = "freezing", total = 400, every = 4 } },
+		{ element = "mana drain", damage = { 75, 300 }, chance = 10, range = 7 },
+		{ element = "ice", damage = { 600, 820 }, every = 1, chance = 10, length = 8, effect = "ice tornado" },
+		{ element = "life drain", damage = { 130, 330 }, chance = 10, length = 8, effect = "purple energy" },
+		{ slows = { by = 0.1, lasts = 30 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 6642, maxCount = 1 },
-	{ id = 3035, chance = 90000, maxCount = 8 }, -- platinum coin
-	{ id = 6558, chance = 17811 }, -- flask of demonic blood
-	{ id = 239, chance = 18927, maxCount = 2 }, -- great health potion
-	{ id = 3028, chance = 10710, maxCount = 2 }, -- small diamond
-	{ id = 3032, chance = 14400, maxCount = 2 }, -- small emerald
-	{ id = 3029, chance = 9873, maxCount = 2 }, -- small sapphire
-	{ id = 3030, chance = 7200, maxCount = 2 }, -- small ruby
-	{ id = 9057, chance = 7659, maxCount = 2 }, -- small topaz
-	{ id = 3041, chance = 1044 }, -- blue gem
-	{ id = 6499, chance = 13752 }, -- demonic essence
-	{ id = 21974, chance = 10872 }, -- golden lotus brooch
-	{ id = 21981, chance = 828 }, -- oriental shoes
-	{ id = 21975, chance = 9459 }, -- peacock feather fan
-	{ id = 3017, chance = 8676 }, -- silver brooch
-	{ id = 5944, chance = 16803 }, -- soul orb
-	{ id = 8074, chance = 846 }, -- spellbook of mind control
-	{ name = "small enchanted sapphire", chance = 8676, maxCount = 3 },
-	{ id = 3567, chance = 1386 }, -- blue robe
-	{ name = "royal star", chance = 3600, maxCount = 3 },
-	{ id = 7368, chance = 8676, maxCount = 5 }, -- assassin star
-	{ id = 3403, chance = 3231 }, -- tribal mask
-	{ id = 9058, chance = 2142 }, -- gold ingot
-	{ id = 3027, chance = 9324, maxCount = 2 }, -- black pearl
-	{ id = 3037, chance = 4059 }, -- yellow gem
-	{ id = 3026, chance = 7758, maxCount = 2 }, -- white pearl
-	{ name = "northwind rod", chance = 2862 },
-	{ id = 3054, chance = 2034 }, -- silver amulet
-	{ id = 7404, chance = 657 }, -- assassin dagger
-	{ id = 8061, chance = 657 }, -- skullcracker armor
-	{ id = 3067, chance = 927 }, -- hailstorm rod
-	{ id = 3007, chance = 738 }, -- crystal ring
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -75, maxDamage = -550, condition = { type = CONDITION_FREEZING, totalDamage = 400, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -75, maxDamage = -300, range = 7, target = false },
-	{ name = "combat", interval = 1000, chance = 10, type = COMBAT_ICEDAMAGE, minDamage = -600, maxDamage = -820, length = 8, spread = 0, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = -130, maxDamage = -330, length = 8, spread = 0, effect = CONST_ME_PURPLEENERGY, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -100, radius = 1, effect = CONST_ME_MAGIC_RED, target = true, duration = 30000 },
-}
-
-monster.defenses = {
-	defense = 55,
-	armor = 72,
-	mitigation = 2.11,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 50, maxDamage = 100, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 320, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 30 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 72, defense = 55, mitigation = 2.11,
+	defenses = {
+		{ heals = { 50, 100 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

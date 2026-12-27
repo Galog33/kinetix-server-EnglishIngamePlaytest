@@ -1,31 +1,10 @@
-local internalNpcName = "Gnominus"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 493,
-	lookHead = 0,
-	lookBody = 85,
-	lookLegs = 85,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Gnominus", {
+	job = "banker",
+	outfit = { look = 493, body = 85, legs = 85 },
+	messages = {
+		greet = "Hi there! Welcome to my little {tavern}.",
+	},
+})
 
 -- transcript for buying fresh mushroom beer is probably wrong except for the case where you buy it
 local function creatureSayCallback(npc, creature, type, message)
@@ -73,8 +52,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hi there! Welcome to my little {tavern}.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

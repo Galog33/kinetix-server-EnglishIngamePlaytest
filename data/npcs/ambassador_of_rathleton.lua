@@ -1,39 +1,16 @@
-local internalNpcName = "Ambassador Of Rathleton"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 472,
-	lookHead = 19,
-	lookBody = 53,
-	lookLegs = 61,
-	lookFeet = 3,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "What a beautiful palace. The Kilmareshians are highly skilful architects." },
-	{ text = "The new treaty of amity and commerce with Kilmaresh is of utmost importance." },
-	{ text = "The pending freight from the saffron coasts is overdue." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Ambassador Of Rathleton", {
+	job = "trader",
+	outfit = { look = 472, head = 19, body = 53, legs = 61, feet = 3 },
+	says = {
+		"What a beautiful palace. The Kilmareshians are highly skilful architects.",
+		"The new treaty of amity and commerce with Kilmaresh is of utmost importance.",
+		"The pending freight from the saffron coasts is overdue.",
+	},
+	messages = {
+		greet = "Greetings, friend.",
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -60,12 +37,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, friend.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

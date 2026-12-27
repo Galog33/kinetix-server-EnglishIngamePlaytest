@@ -1,107 +1,77 @@
-local internalNpcName = "Alexander"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 96,
-	lookBody = 71,
-	lookLegs = 63,
-	lookFeet = 97,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Selling all sorts of magic equipment. Come and have a look" },
-}
-
-local itemsTable = {
-	["exercise weapons"] = {
-		{ itemName = "durable exercise rod", clientId = 35283, buy = 1562500, count = 1800 },
-		{ itemName = "durable exercise wand", clientId = 35284, buy = 1562500, count = 1800 },
-		{ itemName = "exercise rod", clientId = 28556, buy = 434028, count = 500 },
-		{ itemName = "exercise wand", clientId = 28557, buy = 434028, count = 500 },
-		{ itemName = "lasting exercise rod", clientId = 35289, buy = 12500000, count = 14400 },
-		{ itemName = "lasting exercise wand", clientId = 35290, buy = 12500000, count = 14400 },
-	},
-	["creature products"] = {
-		{ itemName = "crystal ball", clientId = 3076, buy = 530, sell = 190 },
-		{ itemName = "life crystal", clientId = 3061, sell = 85 },
-		{ itemName = "mind stone", clientId = 3062, sell = 170 },
-	},
-	["shields"] = {
-		{ itemName = "spellbook of enlightenment", clientId = 8072, sell = 4000 },
-		{ itemName = "spellbook of warding", clientId = 8073, sell = 8000 },
-		{ itemName = "spellbook of mind control", clientId = 8074, sell = 13000 },
-		{ itemName = "spellbook of lost souls", clientId = 8075, sell = 19000 },
-	},
-	["others"] = {
-		{ itemName = "spellwand", clientId = 651, sell = 299 },
-	},
-	["runes"] = {
-		{ itemName = "animate dead rune", clientId = 3203, buy = 375 },
-		{ itemName = "blank rune", clientId = 3147, buy = 10 },
-		{ itemName = "desintegrate rune", clientId = 3197, buy = 26 },
-		{ itemName = "energy bomb rune", clientId = 3149, buy = 203 },
-		{ itemName = "fireball rune", clientId = 3189, buy = 30 },
-		{ itemName = "holy missile rune", clientId = 3182, buy = 16 },
-		{ itemName = "icicle rune", clientId = 3158, buy = 30 },
-		{ itemName = "magic wall rune", clientId = 3180, buy = 116 },
-		{ itemName = "paralyse rune", clientId = 3165, buy = 700 },
-		{ itemName = "poison bomb rune", clientId = 3173, buy = 85 },
-		{ itemName = "soulfire rune", clientId = 3195, buy = 46 },
-		{ itemName = "stone shower rune", clientId = 3175, buy = 41 },
-		{ itemName = "thunderstorm rune", clientId = 3202, buy = 52 },
-		{ itemName = "wild growth rune", clientId = 3156, buy = 160 },
-	},
-	["wands"] = {
-		{ itemName = "hailstorm rod", clientId = 3067, buy = 15000 },
-		{ itemName = "moonlight rod", clientId = 3070, buy = 1000 },
-		{ itemName = "necrotic rod", clientId = 3069, buy = 5000 },
-		{ itemName = "northwind rod", clientId = 8083, buy = 7500 },
-		{ itemName = "springsprout rod", clientId = 8084, buy = 18000 },
-		{ itemName = "terra rod", clientId = 3065, buy = 10000 },
-		{ itemName = "underworld rod", clientId = 8082, buy = 22000 },
-		{ itemName = "wand of cosmic energy", clientId = 3073, buy = 10000 },
-		{ itemName = "wand of decay", clientId = 3072, buy = 5000 },
-		{ itemName = "wand of draconia", clientId = 8093, buy = 7500 },
-		{ itemName = "wand of dragonbreath", clientId = 3075, buy = 1000 },
-		{ itemName = "wand of inferno", clientId = 3071, buy = 15000 },
-		{ itemName = "wand of starstorm", clientId = 8092, buy = 18000 },
-		{ itemName = "wand of voodoo", clientId = 8094, buy = 22000 },
-		{ itemName = "wand of vortex", clientId = 3074, buy = 500 },
-	},
-}
-
-npcConfig.shop = {}
-for _, categoryTable in pairs(itemsTable) do
-	for _, itemTable in ipairs(categoryTable) do
-		table.insert(npcConfig.shop, itemTable)
-	end
-end
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local items = {
 	[VOCATION.BASE_ID.SORCERER] = 3074,
 	[VOCATION.BASE_ID.DRUID] = 3066,
 }
+
+local npcHandler = npc("Alexander", {
+	outfit = { look = 130, head = 96, body = 71, legs = 63, feet = 97 },
+	says = { "Selling all sorts of magic equipment. Come and have a look" },
+	shop = {
+		["exercise weapons"] = {
+			{ "durable exercise rod", buy = 1562500, count = 1800 },
+			{ "durable exercise wand", buy = 1562500, count = 1800 },
+			{ "exercise rod", buy = 434028, count = 500 },
+			{ "exercise wand", buy = 434028, count = 500 },
+			{ "lasting exercise rod", buy = 12500000, count = 14400 },
+			{ "lasting exercise wand", buy = 12500000, count = 14400 },
+		},
+		["creature products"] = {
+			{ "crystal ball", buy = 530, sell = 190 },
+			{ "life crystal", sell = 85 },
+			{ "mind stone", sell = 170 },
+		},
+		shields = {
+			{ "spellbook of enlightenment", sell = 4000 },
+			{ "spellbook of warding", sell = 8000 },
+			{ "spellbook of mind control", sell = 13000 },
+			{ "spellbook of lost souls", sell = 19000 },
+		},
+		others = {
+			{ "spellwand", sell = 299 },
+		},
+		runes = {
+			{ "animate dead rune", buy = 375 },
+			{ "blank rune", buy = 10 },
+			{ "desintegrate rune", id = 3197, buy = 26 },
+			{ "energy bomb rune", buy = 203 },
+			{ "fireball rune", buy = 30 },
+			{ "holy missile rune", buy = 16 },
+			{ "icicle rune", buy = 30 },
+			{ "magic wall rune", buy = 116 },
+			{ "paralyse rune", buy = 700 },
+			{ "poison bomb rune", buy = 85 },
+			{ "soulfire rune", buy = 46 },
+			{ "stone shower rune", buy = 41 },
+			{ "thunderstorm rune", buy = 52 },
+			{ "wild growth rune", buy = 160 },
+		},
+		wands = {
+			{ "hailstorm rod", buy = 15000 },
+			{ "moonlight rod", buy = 1000 },
+			{ "necrotic rod", buy = 5000 },
+			{ "northwind rod", buy = 7500 },
+			{ "springsprout rod", buy = 18000 },
+			{ "terra rod", buy = 10000 },
+			{ "underworld rod", buy = 22000 },
+			{ "wand of cosmic energy", buy = 10000 },
+			{ "wand of decay", buy = 5000 },
+			{ "wand of draconia", buy = 7500 },
+			{ "wand of dragonbreath", buy = 1000 },
+			{ "wand of inferno", buy = 15000 },
+			{ "wand of starstorm", buy = 18000 },
+			{ "wand of voodoo", buy = 22000 },
+			{ "wand of vortex", buy = 500 },
+		},
+	},
+	messages = {
+		greet = "Hi there |PLAYERNAME|, and welcome to the {magic} store.",
+		farewell = "See you, |PLAYERNAME|.",
+		walkaway = "See you, |PLAYERNAME|.",
+	},
+	answers = {
+		{ "magic", text = "I'm selling runes, life rings, wands, rods and crystal balls. I also buy powerful spellbooks. If you like to see my offers, ask me for a {trade}." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -111,7 +81,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	local categoryTable = itemsTable[message:lower()]
 	local itemId = items[player:getVocation():getBaseId()]
 	if MsgContains(message, "first rod") or MsgContains(message, "first wand") then
 		if player:isMage() then
@@ -134,20 +103,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Ok then.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
-	elseif categoryTable then
-		local remainingCategories = npc:getRemainingShopCategories(message:lower(), itemsTable)
-		npcHandler:say("Of course, just browse through my wares. You can also look at " .. remainingCategories .. ".", npc, player)
-		npc:openShopWindowTable(player, categoryTable)
 	end
 	return true
 end
 
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "I'm selling runes, life rings, wands, rods and crystal balls. I also buy powerful spellbooks. If you like to see my offers, ask me for a {trade}." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Hi there |PLAYERNAME|, and welcome to the {magic} store.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "See you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "See you, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Or do you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")
-
-npcType:register(npcConfig)

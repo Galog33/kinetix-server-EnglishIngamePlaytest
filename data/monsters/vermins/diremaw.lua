@@ -1,133 +1,43 @@
-local mType = Game.createMonsterType("Diremaw")
-local monster = {}
+monster("Diremaw", {
+	health = 3600, experience = 2770, speed = 150,
+	outfit = { look = 1034 },
+	corpse = 27494,
 
-monster.description = "a diremaw"
-monster.experience = 2770
-monster.outfit = {
-	lookType = 1034,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1532, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Gnome Deep Hub north and south tasking areas, Warzone 6",
+	},
 
-monster.events = {
-	"WarzoneWormDeath",
-}
+	retarget = { every = 5, chance = 10 },
+	events = { "WarzoneWormDeath" },
 
-monster.raceId = 1532
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Gnome Deep Hub north and south tasking areas, Warzone 6",
-}
+	loot = {
+		{ "ham", chance = 40.08, count = 4 },
+		{ "diremaw brainpan", chance = 24.12 },
+		{ "poisonous slime", chance = 11.93, count = 5 },
+		{ "blue crystal shard", chance = 9.66 },
+		{ "violet crystal shard", chance = 8.18 },
+		{ "green crystal shard", chance = 8.03 },
+		{ "onyx chip", chance = 8.56, count = 4 },
+		{ "diremaw legs", chance = 9.65, count = 2 },
+		{ "small enchanted emerald", chance = 2.94, count = 2 },
+		{ "small emerald", chance = 5.08, count = 2 },
+		{ "gold ingot", chance = 2.97 },
+		{ 281, chance = 3.1 }, -- giant shimmering pearl (green)
+		{ "suspicious device", chance = 0.6 },
+		{ "mycological bow", chance = 0.2 },
+		{ "mushroom backpack", chance = 1.5 },
+	},
 
-monster.health = 3600
-monster.maxHealth = 3600
-monster.race = "blood"
-monster.corpse = 27494
-monster.speed = 150
-monster.manaCost = 0
+	resists = { earth = 20, ice = -20 },
+	immune = { "invisibility" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
+	attacks = {
+		{ element = "earth", damage = { 150, 200 }, chance = 25, range = 7, effect = "poison area", missile = "poison" },
+		{ element = "earth", damage = { 150, 250 }, chance = 25, range = 7, radius = 4, effect = "poff", missile = "poison", aim = "target" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 200, 310 }, every = 2 }, chance = 21, radius = 4, effect = "green rings" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "ham", chance = 40080, maxCount = 4 },
-	{ name = "diremaw brainpan", chance = 24120 },
-	{ name = "poisonous slime", chance = 11930, maxCount = 5 },
-	{ name = "blue crystal shard", chance = 9660 },
-	{ name = "violet crystal shard", chance = 8180 },
-	{ name = "green crystal shard", chance = 8030 },
-	{ name = "onyx chip", chance = 8560, maxCount = 4 },
-	{ name = "diremaw legs", chance = 9650, maxCount = 2 },
-	{ name = "small enchanted emerald", chance = 2940, maxCount = 2 },
-	{ name = "small emerald", chance = 5080, maxCount = 2 },
-	{ name = "gold ingot", chance = 2970 },
-	{ id = 281, chance = 3100 }, -- giant shimmering pearl (green)
-	{ name = "suspicious device", chance = 600 },
-	{ name = "mycological bow", chance = 200 },
-	{ name = "mushroom backpack", chance = 1500 },
-}
-
-monster.attacks = {
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -150, maxDamage = -200, range = 7, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_EARTHDAMAGE, minDamage = -150, maxDamage = -250, range = 7, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POFF, target = true },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 21, minDamage = -200, maxDamage = -310, radius = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 71,
-	mitigation = 1.94,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 71, defense = 5, mitigation = 1.94,
+})

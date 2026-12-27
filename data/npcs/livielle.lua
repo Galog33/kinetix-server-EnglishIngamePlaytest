@@ -1,50 +1,22 @@
-local internalNpcName = "Livielle"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 138,
-	lookHead = 114,
-	lookBody = 94,
-	lookLegs = 132,
-	lookFeet = 132,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 5 },
-	{ itemName = "blueberry", clientId = 3588, buy = 1 },
-	{ itemName = "bottle of milk", clientId = 2875, buy = 15, count = 9 },
-	{ itemName = "carrot", clientId = 3595, buy = 3 },
-	{ itemName = "cherry", clientId = 3590, buy = 1 },
-	{ itemName = "corncob", clientId = 3597, buy = 3 },
-	{ itemName = "grapes", clientId = 3592, buy = 3 },
-	{ itemName = "juice squeezer", clientId = 5865, buy = 100 },
-	{ itemName = "lemon", clientId = 8013, buy = 3 },
-	{ itemName = "mango", clientId = 5096, buy = 10 },
-	{ itemName = "melon", clientId = 3593, buy = 10 },
-	{ itemName = "orange", clientId = 3586, buy = 10 },
-	{ itemName = "potato", clientId = 8010, buy = 4 },
-	{ itemName = "pumpkin", clientId = 3594, buy = 10 },
-	{ itemName = "sample of venorean spice", clientId = 8759, buy = 200 },
-	{ itemName = "strawberry", clientId = 3591, buy = 2 },
-	{ itemName = "white mushroom", clientId = 3723, buy = 10 },
-}
-
-npcType:register(npcConfig)
+npc("Livielle", {
+	outfit = { look = 138, head = 114, body = 94, legs = 132, feet = 132 },
+	shop = {
+		{ "banana", buy = 5 },
+		{ "blueberry", buy = 1 },
+		{ "bottle of milk", id = 2875, buy = 15, count = 9 },
+		{ "carrot", buy = 3 },
+		{ "cherry", buy = 1 },
+		{ "corncob", buy = 3 },
+		{ "grapes", buy = 3 },
+		{ "juice squeezer", buy = 100 },
+		{ "lemon", buy = 3 },
+		{ "mango", buy = 10 },
+		{ "melon", buy = 10 },
+		{ "orange", buy = 10 },
+		{ "potato", buy = 4 },
+		{ "pumpkin", buy = 10 },
+		{ "sample of venorean spice", buy = 200 },
+		{ "strawberry", buy = 2 },
+		{ "white mushroom", buy = 10 },
+	},
+})

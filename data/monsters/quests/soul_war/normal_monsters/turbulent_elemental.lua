@@ -1,137 +1,48 @@
-local mType = Game.createMonsterType("Turbulent Elemental")
-local monster = {}
+monster("Turbulent Elemental", {
+	health = 28000, experience = 19360, speed = 180,
+	outfit = { look = 1314 },
+	corpse = 33905,
+	pushes_creatures = false,
 
-monster.description = "a turbulent elemental"
-monster.experience = 19360
-monster.outfit = {
-	lookType = 1314,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1940, class = "elemental", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Ebb and Flow.",
+	},
 
-monster.raceId = 1940
-monster.Bestiary = {
-	class = "Elemental",
-	race = BESTY_RACE_ELEMENTAL,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Ebb and Flow.",
-}
+	retarget = false,
+	events = { "FourthTaintBossesPrepareDeath" },
 
-monster.events = {
-	"FourthTaintBossesPrepareDeath",
-}
+	loot = {
+		{ "crystal coin", chance = 85.363 },
+		{ "gold ingot", chance = 25.388 },
+		{ "ultimate health potion", chance = 19.722, count = 4 },
+		{ "sacred tree amulet", chance = 7.022 },
+		{ "blue gem", chance = 5.677 },
+		{ "springsprout rod", chance = 4.868 },
+		{ "northwind rod", chance = 3.785 },
+		{ "violet gem", chance = 3.511 },
+		{ "glacier amulet", chance = 3.238 },
+		{ "glacier robe", chance = 2.166 },
+		{ "fur armor", chance = 1.619 },
+		{ "wood cape", chance = 1.083 },
+		{ "crystalline armor", chance = 0.809 },
+		{ "rubber cap", chance = 0.809 },
+		{ "stone skin amulet", chance = 0.536 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "blood"
-monster.corpse = 33905
-monster.speed = 180
-monster.manaCost = 0
+	resists = { physical = 10, energy = -10, earth = 40, fire = -20, ice = 30 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	attacks = {
+		{ "melee", damage = { 0, 900 } },
+		{ element = "ice", damage = { 900, 1350 }, chance = 15, range = 7, effect = "ice attack", missile = "snowball" },
+		{ element = "physical", damage = { 700, 1000 }, every = 3, chance = 15, range = 7, effect = "blood", missile = "hunting spear" },
+		{ element = "ice", damage = { 950, 1260 }, every = 4, chance = 24, radius = 4, effect = "ice tornado" },
+		{ element = "ice", damage = { 950, 1260 }, chance = 17, radius = 4, effect = "ice attack" },
+		{ element = "earth", damage = { 950, 1100 }, chance = 10, length = 5, effect = "green rings" },
+		{ frightens = 6, chance = 1 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 85363 },
-	{ name = "gold ingot", chance = 25388 },
-	{ name = "ultimate health potion", chance = 19722, maxCount = 4 },
-	{ name = "sacred tree amulet", chance = 7022 },
-	{ name = "blue gem", chance = 5677 },
-	{ name = "springsprout rod", chance = 4868 },
-	{ name = "northwind rod", chance = 3785 },
-	{ name = "violet gem", chance = 3511 },
-	{ name = "glacier amulet", chance = 3238 },
-	{ name = "glacier robe", chance = 2166 },
-	{ name = "fur armor", chance = 1619 },
-	{ name = "wood cape", chance = 1083 },
-	{ name = "crystalline armor", chance = 809 },
-	{ name = "rubber cap", chance = 809 },
-	{ name = "stone skin amulet", chance = 536 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -900 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ICEDAMAGE, minDamage = -900, maxDamage = -1350, range = 7, shootEffect = CONST_ANI_SNOWBALL, effect = CONST_ME_ICEATTACK, target = true },
-	{ name = "combat", interval = 3000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -700, maxDamage = -1000, range = 7, shootEffect = CONST_ANI_HUNTINGSPEAR, effect = CONST_ME_DRAWBLOOD, target = true },
-	{ name = "combat", interval = 4000, chance = 24, type = COMBAT_ICEDAMAGE, minDamage = -950, maxDamage = -1260, radius = 4, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 2000, chance = 17, type = COMBAT_ICEDAMAGE, minDamage = -950, maxDamage = -1260, radius = 4, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -950, maxDamage = -1100, length = 5, radius = 2, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "soulwars fear", interval = 2000, chance = 1, target = true },
-}
-
-monster.defenses = {
-	defense = 105,
-	armor = 105,
-	mitigation = 2.72,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = -20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 105, defense = 105, mitigation = 2.72,
+})

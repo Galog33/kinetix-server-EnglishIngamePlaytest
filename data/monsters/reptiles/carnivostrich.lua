@@ -1,127 +1,44 @@
-local mType = Game.createMonsterType("Carnivostrich")
-local monster = {}
-
-monster.description = "a carnivostrich"
-monster.experience = 7290
-monster.outfit = {
-	lookType = 1605,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 2341
-monster.Bestiary = {
-	class = "Bird",
-	race = BESTY_RACE_BIRD,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Ingol",
-}
-
-monster.health = 8250
-monster.maxHealth = 8250
-monster.race = "blood"
-monster.corpse = 42226
-monster.speed = 168
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Carnivostrich", {
+	health = 8250, experience = 7290, speed = 168,
+	outfit = { look = 1605 },
+	corpse = 42226,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 3,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 2341, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Ingol",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Yooohhouuu!", yell = false },
-	{ text = "GRROARR", yell = false },
-	{ text = "Grrrrrrrr!", yell = false },
-	{ text = "Yoooohhuuuu!!", yell = false },
-}
+	prefers = { nearest = 100 },
+	distance = 3,
 
-monster.loot = {
-	{ name = "platinum coin", chance = 80450, maxCount = 28 },
-	{ name = "small ruby", chance = 16390, maxCount = 8 },
-	{ name = "small emerald", chance = 8330, maxCount = 8 },
-	{ name = "strong mana potion", chance = 4910, maxCount = 4 },
-	{ name = "carnivostrich feather", chance = 3470, maxCount = 4 },
-	{ name = "underworld rod", chance = 2420 },
-	{ name = "wand of voodoo", chance = 2110 },
-	{ name = "blue gem", chance = 2090 },
-	{ name = "spellbook of mind control", chance = 810 },
-	{ name = "boots of haste", chance = 620 },
-}
+	says = { "Yooohhouuu!", "GRROARR", "Grrrrrrrr!", "Yoooohhuuuu!!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500, condition = { type = CONDITION_POISON, totalDamage = 480, interval = 4000 } },
-	{ name = "combat", interval = 2500, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = -386, maxDamage = -480, range = 7, shootEffect = CONST_ANI_LARGEROCK, target = true },
-	{ name = "combat", interval = 3000, chance = 40, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -135, range = 7, shootEffect = CONST_ANI_SMALLSTONE, target = true },
-	{ name = "combat", interval = 3500, chance = 30, type = COMBAT_DEATHDAMAGE, minDamage = -350, maxDamage = -495, length = 7, spread = 0, effect = CONST_ME_BLACKSMOKE, target = false },
-	{ name = "combat", interval = 4000, chance = 30, type = COMBAT_ENERGYDAMAGE, minDamage = -280, maxDamage = -320, length = 7, spread = 0, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "energy chain", interval = 4500, chance = 20, minDamage = -302, maxDamage = -309, range = 3, target = true },
-	{ name = "thunderstorm ring", interval = 5000, chance = 20, minDamage = -325, maxDamage = -415 },
-}
+	loot = {
+		{ "platinum coin", chance = 80.45, count = 28 },
+		{ "small ruby", chance = 16.39, count = 8 },
+		{ "small emerald", chance = 8.33, count = 8 },
+		{ "strong mana potion", chance = 4.91, count = 4 },
+		{ "carnivostrich feather", chance = 3.47, count = 4 },
+		{ "underworld rod", chance = 2.42 },
+		{ "wand of voodoo", chance = 2.11 },
+		{ "blue gem", chance = 2.09 },
+		{ "spellbook of mind control", chance = 0.81 },
+		{ "boots of haste", chance = 0.62 },
+	},
 
-monster.defenses = {
-	defense = 50,
-	armor = 63,
-}
+	resists = { physical = -10, energy = 15, fire = -10, ice = -10, holy = -20, death = 5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 }, over_time = { condition = "poison", total = 480, every = 4 } },
+		{ element = "physical", damage = { 386, 480 }, every = 2.5, chance = 40, range = 7, missile = "large rock" },
+		{ element = "physical", damage = { 100, 135 }, every = 3, chance = 40, range = 7, missile = "small stone" },
+		{ element = "death", damage = { 350, 495 }, every = 3.5, chance = 30, length = 7, effect = "black smoke" },
+		{ element = "energy", damage = { 280, 320 }, every = 4, chance = 30, length = 7, effect = "energy hit" },
+		{ "energy chain", damage = { 302, 309 }, every = 4.5, chance = 20, range = 3 },
+		{ "thunderstorm ring", damage = { 325, 415 }, every = 5, chance = 20 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 63, defense = 50,
+})

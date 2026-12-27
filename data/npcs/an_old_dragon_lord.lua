@@ -1,32 +1,8 @@
-local internalNpcName = "An Old Dragonlord"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 39,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "AHHHH THE PAIN OF AGESSS! THE PAIN!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler, _, npcType = npc("An Old Dragonlord", {
+	job = "trader",
+	outfit = { look = 39 },
+	says = { "AHHHH THE PAIN OF AGESSS! THE PAIN!" },
+})
 
 npcType.onSay = function(npc, creature, type, message)
 	if not (MsgContains(message, "hi") or MsgContains(message, "hello")) then
@@ -56,6 +32,3 @@ local function greetCallback(npc, creature)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

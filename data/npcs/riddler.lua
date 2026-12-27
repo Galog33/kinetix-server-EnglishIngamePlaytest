@@ -1,26 +1,19 @@
-local internalNpcName = "Riddler"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 48,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Riddler", {
+	outfit = { look = 48 },
+	messages = {
+		greet = "|PLAYERNAME| HEHEHEHE! Another fool visits the {tower}! Excellent!",
+		farewell = "HEHEHE! I knew you don't have the stomach.",
+		walkaway = "COWARD! CHICKEN! HEHEHEHE!",
+	},
+	answers = {
+		{ "paradox", also = { "tower" }, text = "This tower, of course, silly one. It holds my {master'}s {treasure}." },
+		{ "master", text = "His name is none of your business" },
+		{ "treasure", text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." },
+		{ "name", text = "I am known as the riddler. That is all you need to know." },
+		{ "job", text = "I am the guardian of the paradox tower." },
+		{ "key", also = { "door" }, text = "The key of this tower! You will never find it! A malicious plant spirit is guarding it!." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -134,21 +127,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "paradox" }, StdModule.say, { npcHandler = npcHandler, text = "This tower, of course, silly one. It holds my {master'}s {treasure}." })
-keywordHandler:addAliasKeyword({ "tower" })
-
-keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "His name is none of your business" })
-keywordHandler:addKeyword({ "treasure" }, StdModule.say, { npcHandler = npcHandler, text = "I am guarding the treasures of the tower. Only those who pass the {test} of the three sigils may pass." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as the riddler. That is all you need to know." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the guardian of the paradox tower." })
-keywordHandler:addKeyword({ "key" }, StdModule.say, { npcHandler = npcHandler, text = "The key of this tower! You will never find it! A malicious plant spirit is guarding it!." })
-keywordHandler:addAliasKeyword({ "door" })
-
-npcHandler:setMessage(MESSAGE_GREET, "|PLAYERNAME| HEHEHEHE! Another fool visits the {tower}! Excellent!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "HEHEHE! I knew you don't have the stomach.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "COWARD! CHICKEN! HEHEHEHE!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

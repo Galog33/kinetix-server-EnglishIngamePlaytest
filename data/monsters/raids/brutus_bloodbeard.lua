@@ -1,107 +1,30 @@
-local mType = Game.createMonsterType("Brutus Bloodbeard")
-local monster = {}
+monster("Brutus Bloodbeard", {
+	description = "Brutus Bloodbeard",
+	health = 1555, experience = 795, speed = 120,
+	outfit = { look = 98 },
+	corpse = 18197,
+	reward_boss = true,
 
-monster.description = "Brutus Bloodbeard"
-monster.experience = 795
-monster.outfit = {
-	lookType = 98,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
 
-monster.health = 1555
-monster.maxHealth = 1555
-monster.race = "blood"
-monster.corpse = 18197
-monster.speed = 120
-monster.manaCost = 0
+	loot = {
+		{ 6099 }, -- brutus bloodbeard's hat
+		{ 3031, count = 200 }, -- gold coin
+		{ 3114, chance = 75, count = 2 }, -- skull
+		{ 3267, chance = 25 }, -- dagger
+		{ 3370, chance = 25 }, -- knight armor
+		{ 3577, chance = 25 }, -- meat
+		{ 3357, chance = 25 }, -- plate armor
+	},
 
-monster.changeTarget = {
-	interval = 60000,
-	chance = 0,
-}
+	resists = { energy = -1, ice = -1, holy = 1 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 175 } },
+		{ element = "physical", damage = { 0, 175 }, chance = 20, range = 7, missile = "throwing star" },
+		{ drunk = 5, chance = 10, length = 3, spread = 2, effect = "poff" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 6099, chance = 100000 }, -- brutus bloodbeard's hat
-	{ id = 3031, chance = 100000, maxCount = 200 }, -- gold coin
-	{ id = 3114, chance = 75000, maxCount = 2 }, -- skull
-	{ id = 3267, chance = 25000 }, -- dagger
-	{ id = 3370, chance = 25000 }, -- knight armor
-	{ id = 3577, chance = 25000 }, -- meat
-	{ id = 3357, chance = 25000 }, -- plate armor
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -175 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -175, range = 7, shootEffect = CONST_ANI_THROWINGSTAR, target = false },
-	{ name = "drunk", interval = 2000, chance = 10, length = 3, spread = 2, effect = CONST_ME_POFF, target = false, duration = 5000 },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 35,
-	mitigation = 1.20,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -1 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -1 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 1 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 35, defense = 50, mitigation = 1.2,
+})

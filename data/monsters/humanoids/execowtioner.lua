@@ -1,134 +1,55 @@
-local mType = Game.createMonsterType("Execowtioner")
-local monster = {}
+monster("Execowtioner", {
+	health = 3500, experience = 2400, speed = 135,
+	outfit = { look = 609 },
+	corpse = 21004,
 
-monster.description = "an execowtioner"
-monster.experience = 2400
-monster.outfit = {
-	lookType = 609,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1046, class = "humanoid", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Oramond Mountain Hideout, Oramond Minotaur Camp (northern camp), Underground Glooth Factory, Oramond Dungeon.",
+	},
 
-monster.raceId = 1046
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Oramond Mountain Hideout, Oramond Minotaur Camp (northern camp), \z
-		Underground Glooth Factory, Oramond Dungeon.",
-}
+	retarget = { every = 2, chance = 4 },
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 3500
-monster.maxHealth = 3500
-monster.race = "blood"
-monster.corpse = 21004
-monster.speed = 135
-monster.manaCost = 0
+	says = {
+		"I'm the one who puts the cute into execute!",
+		"I'm here to punish!",
+		"Justice is swift and unavoidable!",
+		"I'll bring justice!",
+		"There is excellence in execution!",
+		"Your sentence is death!",
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 4,
-}
+	loot = {
+		{ 3031, count = 198 }, -- gold coin
+		{ 3035, chance = 67.61, count = 3 }, -- platinum coin
+		{ 9058, chance = 0.39 }, -- gold ingot
+		{ 5911, chance = 3.23 }, -- red piece of cloth
+		{ 5878, chance = 14.71 }, -- minotaur leather
+		{ 11472, chance = 6.58, count = 2 }, -- minotaur horn
+		{ 21201, chance = 13.16 }, -- execowtioner mask
+		{ 239, chance = 11.48 }, -- great health potion
+		{ 238, chance = 10.06 }, -- great mana potion
+		{ 3577, chance = 7.23 }, -- meat
+		{ 9057, chance = 5.81, count = 2 }, -- small topaz
+		{ 3030, chance = 4.52, count = 2 }, -- small ruby
+		{ 7412, chance = 0.9 }, -- butcher's axe
+		{ 3381, chance = 0.77 }, -- crown armor
+		{ 21176, chance = 1.42 }, -- execowtioner axe
+		{ 3318, chance = 0.77 }, -- knight axe
+		{ 7413, chance = 0.39 }, -- titan axe
+		{ 7401, chance = 0.52 }, -- minotaur trophy
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 10, energy = 10, earth = 15, ice = 10, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", skill = 90, attack = 80 },
+		{ element = "life drain", damage = { 135, 280 }, chance = 8, range = 7, radius = 5, effect = "blood", missile = "whirling axe", aim = "target" },
+		{ element = "physical", damage = { 90, 200 }, chance = 8, range = 7, effect = "explosion", missile = "whirling axe" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I'm the one who puts the cute into execute!", yell = false },
-	{ text = "I'm here to punish!", yell = false },
-	{ text = "Justice is swift and unavoidable!", yell = false },
-	{ text = "I'll bring justice!", yell = false },
-	{ text = "There is excellence in execution!", yell = false },
-	{ text = "Your sentence is death!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 198 }, -- gold coin
-	{ id = 3035, chance = 67610, maxCount = 3 }, -- platinum coin
-	{ id = 9058, chance = 390 }, -- gold ingot
-	{ id = 5911, chance = 3230 }, -- red piece of cloth
-	{ id = 5878, chance = 14710 }, -- minotaur leather
-	{ id = 11472, chance = 6580, maxCount = 2 }, -- minotaur horn
-	{ id = 21201, chance = 13160 }, -- execowtioner mask
-	{ id = 239, chance = 11480 }, -- great health potion
-	{ id = 238, chance = 10060 }, -- great mana potion
-	{ id = 3577, chance = 7230 }, -- meat
-	{ id = 9057, chance = 5810, maxCount = 2 }, -- small topaz
-	{ id = 3030, chance = 4520, maxCount = 2 }, -- small ruby
-	{ id = 7412, chance = 900 }, -- butcher's axe
-	{ id = 3381, chance = 770 }, -- crown armor
-	{ id = 21176, chance = 1420 }, -- execowtioner axe
-	{ id = 3318, chance = 770 }, -- knight axe
-	{ id = 7413, chance = 390 }, -- titan axe
-	{ id = 7401, chance = 520 }, -- minotaur trophy
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 90, attack = 80 },
-	{ name = "combat", interval = 2000, chance = 8, type = COMBAT_LIFEDRAIN, minDamage = -135, maxDamage = -280, range = 7, radius = 5, shootEffect = CONST_ANI_WHIRLWINDAXE, effect = CONST_ME_DRAWBLOOD, target = true },
-	{ name = "combat", interval = 2000, chance = 8, type = COMBAT_PHYSICALDAMAGE, minDamage = -90, maxDamage = -200, range = 7, shootEffect = CONST_ANI_WHIRLWINDAXE, effect = CONST_ME_EXPLOSIONAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 40,
-	armor = 40,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 40, defense = 40,
+})

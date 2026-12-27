@@ -1,122 +1,39 @@
-local mType = Game.createMonsterType("Skeleton")
-local monster = {}
+monster("Skeleton", {
+	health = 50, experience = 35, speed = 77,
+	outfit = { look = 33 },
+	race = "undead",
+	corpse = 5972,
+	mana = 300, summonable = true, convinceable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a skeleton"
-monster.experience = 35
-monster.outfit = {
-	lookType = 33,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 33, class = "undead", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "In many dungeons around Tibia, like the Ancient Temple and Ghostlands. Also found in Rookgaard tombs and north east of Port Hope, in the jungle of Tiquanda, beneath Fenrock and in the desert Tombs, Vengoth Castle.",
+	},
 
-monster.raceId = 33
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "In many dungeons around Tibia, like the Ancient Temple and Ghostlands. \z
-		Also found in Rookgaard tombs and north east of Port Hope, in the jungle of Tiquanda, \z
-		beneath Fenrock and in the desert Tombs, Vengoth Castle.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 50
-monster.maxHealth = 50
-monster.race = "undead"
-monster.corpse = 5972
-monster.speed = 77
-monster.manaCost = 300
+	loot = {
+		{ 2920, chance = 10 }, -- torch
+		{ 2920, chance = 9.88 }, -- torch
+		{ "gold coin", chance = 43.9, count = 10 },
+		{ 3115, chance = 49.1 }, -- bone
+		{ 3264, chance = 1.94 }, -- sword
+		{ "hatchet", chance = 4.85 },
+		{ "mace", chance = 4.85 },
+		{ "viking helmet", chance = 7.52 },
+		{ "brass shield", chance = 2.09 },
+		{ "pelvis bone", chance = 9.94 },
+		{ 23986, chance = 1 }, -- heavy old tome
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 } },
+		{ element = "life drain", damage = { 7, 13 }, chance = 15, range = 1 },
+	},
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 2920, chance = 10000 }, -- torch
-	{ id = 2920, chance = 9880 }, -- torch
-	{ name = "gold coin", chance = 43900, maxCount = 10 },
-	{ id = 3115, chance = 49100 }, -- bone
-	{ id = 3264, chance = 1940 }, -- sword
-	{ name = "hatchet", chance = 4850 },
-	{ name = "mace", chance = 4850 },
-	{ name = "viking helmet", chance = 7520 },
-	{ name = "brass shield", chance = 2090 },
-	{ name = "pelvis bone", chance = 9940 },
-	{ id = 23986, chance = 1000 }, -- heavy old tome
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -20 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -7, maxDamage = -13, range = 1, target = false },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 2,
-	mitigation = 0.23,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 2, defense = 10, mitigation = 0.23,
+})

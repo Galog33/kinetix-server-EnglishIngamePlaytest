@@ -1,137 +1,55 @@
-local mType = Game.createMonsterType("Blemished Spawn")
-local monster = {}
+monster("Blemished Spawn", {
+	health = 9000, experience = 5300, speed = 140,
+	outfit = { look = 1401 },
+	corpse = 36701,
+	light = { level = 3, color = 66 },
 
-monster.description = "a blemished spawn"
-monster.experience = 5300
-monster.outfit = {
-	lookType = 1401,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2093, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Antrum of the Fallen.",
+	},
 
-monster.raceId = 2093
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Antrum of the Fallen.",
-}
+	retarget = { every = 4, chance = 15 },
+	distance = 4, steady = 80,
+	avoids = { "fire" },
 
-monster.health = 9000
-monster.maxHealth = 9000
-monster.race = "blood"
-monster.corpse = 36701
-monster.speed = 140
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 63, count = 25 },
+		{ "terra rod", chance = 23.877 },
+		{ "blemished spawn abdomen", chance = 8.721 },
+		{ "cyan crystal fragment", chance = 7.578, count = 3 },
+		{ "violet crystal shard", chance = 6.642, count = 3 },
+		{ "hailstorm rod", chance = 4.995 },
+		{ "blue crystal shard", chance = 5.67, count = 3 },
+		{ "knight axe", chance = 4.275 },
+		{ "dragonbone staff", chance = 3.555 },
+		{ "violet gem", chance = 4.194 },
+		{ "yellow gem", chance = 4.104 },
+		{ "wand of starstorm", chance = 3.771 },
+		{ "northwind rod", chance = 4.788 },
+		{ "blemished spawn head", chance = 4.356 },
+		{ "sacred tree amulet", chance = 3.6 },
+		{ "springsprout rod", chance = 4.149 },
+		{ "diamond sceptre", chance = 3.555 },
+		{ 281, chance = 3.213 }, -- giant shimmering pearl (green)
+		{ "ice rapier", chance = 3.555 },
+		{ 3289, chance = 3.384 }, -- staff
+		{ "wand of cosmic energy", chance = 3.258 },
+		{ "blemished spawn tail", chance = 3.177 },
+		{ "fur armor", chance = 1.224 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 15,
-}
+	resists = { earth = 10, fire = -15, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 300 }, over_time = { condition = "poison", total = 340, every = 4 } },
+		{ element = "earth", damage = { 510, 610 }, chance = 30, range = 7, radius = 3, effect = "poison hit", missile = "poison", aim = "target" },
+		{ element = "earth", damage = { 700, 750 }, chance = 40, radius = 4, effect = "poison hit" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 3,
-	color = 66,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 63000, maxCount = 25 },
-	{ name = "terra rod", chance = 23877 },
-	{ name = "blemished spawn abdomen", chance = 8721, maxCount = 1 },
-	{ name = "cyan crystal fragment", chance = 7578, maxCount = 3 },
-	{ name = "violet crystal shard", chance = 6642, maxCount = 3 },
-	{ name = "hailstorm rod", chance = 4995 },
-	{ name = "blue crystal shard", chance = 5670, maxCount = 3 },
-	{ name = "knight axe", chance = 4275 },
-	{ name = "dragonbone staff", chance = 3555 },
-	{ name = "violet gem", chance = 4194 },
-	{ name = "yellow gem", chance = 4104 },
-	{ name = "wand of starstorm", chance = 3771 },
-	{ name = "northwind rod", chance = 4788 },
-	{ name = "blemished spawn head", chance = 4356 },
-	{ name = "sacred tree amulet", chance = 3600 },
-	{ name = "springsprout rod", chance = 4149 },
-	{ name = "diamond sceptre", chance = 3555 },
-	{ id = 281, chance = 3213 }, -- giant shimmering pearl (green)
-	{ name = "ice rapier", chance = 3555 },
-	{ id = 3289, chance = 3384 }, -- staff
-	{ name = "wand of cosmic energy", chance = 3258 },
-	{ name = "blemished spawn tail", chance = 3177 },
-	{ name = "fur armor", chance = 1224 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -300, condition = { type = CONDITION_POISON, totalDamage = 340, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_EARTHDAMAGE, minDamage = -510, maxDamage = -610, range = 7, radius = 3, shootEffect = CONST_ANI_POISON, effect = CONST_ME_HITBYPOISON, target = true },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_EARTHDAMAGE, minDamage = -700, maxDamage = -750, radius = 4, effect = CONST_ME_HITBYPOISON, target = false },
-}
-
-monster.defenses = {
-	defense = 61,
-	armor = 61,
-	mitigation = 1.60,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 225, maxDamage = 380, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 61, defense = 61, mitigation = 1.6,
+	defenses = {
+		{ heals = { 225, 380 }, chance = 10, effect = "blue magic" },
+	},
+})

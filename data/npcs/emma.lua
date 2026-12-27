@@ -1,35 +1,66 @@
-local internalNpcName = "Emma"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 139,
-	lookHead = 79,
-	lookBody = 90,
-	lookLegs = 52,
-	lookFeet = 15,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
 local fire = Condition(CONDITION_FIRE)
 fire:setParameter(CONDITION_PARAM_DELAYED, true)
 fire:setParameter(CONDITION_PARAM_FORCEUPDATE, true)
 fire:addDamage(25, 9000, -10)
+
+local npcHandler = npc("Emma", {
+	job = "sailor",
+	outfit = { look = 139, head = 79, body = 90, legs = 52, feet = 15 },
+	messages = {
+		greet = "HAIL TO THE QUEEN!",
+		farewell = "LONG LIVE THE QUEEN! You may leave now!",
+	},
+	answers = {
+		{ "queen", text = "I am privileged to be in service of our beloved queen!" },
+		{ "carlin", text = "We are proud people who fought hard for their freedom and won't allow others to oppress us again." },
+		{ "service", text = "I am the head of Carlin's Girls Brigade, also known as CGB." },
+		{
+			"cgb",
+			text = {
+				"The CGB is a patriotic organisation that fights our numerous enemies with means that guards or army do not have at their disposal. ...",
+				"We work secretly and covertly. We uncover secret plots and we are both the first line of defence of our city and the last. We are joined only by the best of the best.",
+			},
+		},
+		{
+			"avin",
+			text = {
+				"The AVIN is rather a crime syndicate than anything else. If there is something dirty and illegal, they are most likely involved. ...",
+				"They are unscrupulous and also do not back away from blackmailing and assassination.",
+			},
+		},
+		{
+			"tbi",
+			text = {
+				"The TBI is as old-fashioned, stubborn and inflexible as only males can be. What makes this bureaucracy somewhat dangerous, is the money they have at their disposal. ...",
+				"They buy spies and traitors - all of them weak-willed or greedy individuals.",
+			},
+		},
+		{ "job", text = "I am the head of Carlin's Girls Brigade, also known as CGB." },
+		{ "name", text = "I am known as Emma." },
+		{
+			"ab'dendriel",
+			text = {
+				"The elves of Ab'Dendriel are our allies. Our druids contribute most to keeping such a good relation. ...",
+				"They seem to understand the elves a bit better than we ordinary people do.",
+			},
+		},
+		{ "thais", text = "The Thaians never got over the fact that we gained our independence. They do everything they can to hinder the prospering of our city." },
+		{ "venore", text = "Venore is a hellhole of evil. The trade barons' greed lets them plot against all other cities and even against each other." },
+		{ "svargrond", text = "Svargrond is an important project for our city. It's not a colony but many of our people live there alongside those barbarians. If everything works out fine, Carlin and Svargrond will both prosper." },
+		{ "ankrahmun", text = "Strange people with strange customs live in this city. Luckily, we rarely have to deal with them." },
+		{ "darashia", text = "Darashia never bothers about the affairs of other cities." },
+		{
+			"liberty bay",
+			text = {
+				"The name of the city is a cruel joke. The people there are oppressed by Thais and Venore who slowly bleed the isle and its people white. ...",
+				"It shows what would have happened to us if our rebellion had failed.",
+			},
+		},
+		{ "port hope", text = "It's just another Thaian puppet. Still, it is distant enough to stand a fair chance to get rid of Thais's oppression one day." },
+		{ "kazordoon", text = "The dwarfs of Kazordoon usually mind their own business. I wish all other cities would do the same." },
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -222,55 +253,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- basic
-keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, text = "I am privileged to be in service of our beloved queen!" })
-keywordHandler:addKeyword({ "carlin" }, StdModule.say, { npcHandler = npcHandler, text = "We are proud people who fought hard for their freedom and won't allow others to oppress us again." })
-keywordHandler:addKeyword({ "service" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head of Carlin's Girls Brigade, also known as CGB." })
-keywordHandler:addKeyword({ "cgb" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The CGB is a patriotic organisation that fights our numerous enemies with means that guards or army do not have at their disposal. ...",
-		"We work secretly and covertly. We uncover secret plots and we are both the first line of defence of our city and the last. We are joined only by the best of the best.",
-	},
-})
-keywordHandler:addKeyword({ "avin" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The AVIN is rather a crime syndicate than anything else. If there is something dirty and illegal, they are most likely involved. ...",
-		"They are unscrupulous and also do not back away from blackmailing and assassination.",
-	},
-})
-keywordHandler:addKeyword({ "tbi" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The TBI is as old-fashioned, stubborn and inflexible as only males can be. What makes this bureaucracy somewhat dangerous, is the money they have at their disposal. ...",
-		"They buy spies and traitors - all of them weak-willed or greedy individuals.",
-	},
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the head of Carlin's Girls Brigade, also known as CGB." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am known as Emma." })
-keywordHandler:addKeyword({ "ab'dendriel" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The elves of Ab'Dendriel are our allies. Our druids contribute most to keeping such a good relation. ...",
-		"They seem to understand the elves a bit better than we ordinary people do.",
-	},
-})
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "The Thaians never got over the fact that we gained our independence. They do everything they can to hinder the prospering of our city." })
-keywordHandler:addKeyword({ "venore" }, StdModule.say, { npcHandler = npcHandler, text = "Venore is a hellhole of evil. The trade barons' greed lets them plot against all other cities and even against each other." })
-keywordHandler:addKeyword({ "svargrond" }, StdModule.say, { npcHandler = npcHandler, text = "Svargrond is an important project for our city. It's not a colony but many of our people live there alongside those barbarians. If everything works out fine, Carlin and Svargrond will both prosper." })
-keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "Strange people with strange customs live in this city. Luckily, we rarely have to deal with them." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "Darashia never bothers about the affairs of other cities." })
-keywordHandler:addKeyword({ "liberty bay" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The name of the city is a cruel joke. The people there are oppressed by Thais and Venore who slowly bleed the isle and its people white. ...",
-		"It shows what would have happened to us if our rebellion had failed.",
-	},
-})
-keywordHandler:addKeyword({ "port hope" }, StdModule.say, { npcHandler = npcHandler, text = "It's just another Thaian puppet. Still, it is distant enough to stand a fair chance to get rid of Thais's oppression one day." })
-keywordHandler:addKeyword({ "kazordoon" }, StdModule.say, { npcHandler = npcHandler, text = "The dwarfs of Kazordoon usually mind their own business. I wish all other cities would do the same." })
-npcHandler:setMessage(MESSAGE_GREET, "HAIL TO THE QUEEN!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN! You may leave now!")
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,26 +1,7 @@
-local internalNpcName = "Cobra"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 2054,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Cobra", {
+	outfit = { item = 2054 },
+	still = true,
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -44,6 +25,3 @@ local function greetCallback(npc, creature)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

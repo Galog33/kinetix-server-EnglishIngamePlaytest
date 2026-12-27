@@ -1,31 +1,57 @@
-local internalNpcName = "Bunny Bonecrusher"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 139,
-	lookHead = 96,
-	lookBody = 0,
-	lookLegs = 79,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Bunny Bonecrusher", {
+	job = "trader",
+	outfit = { look = 139, head = 96, legs = 79, feet = 115 },
+	messages = {
+		greet = "Address me properly |PLAYERNAME|!",
+		walkaway = "LONG LIVE THE QUEEN!",
+		farewell = "LONG LIVE THE QUEEN!",
+	},
+	answers = {
+		{ "hail general", text = "Salutations, commoner |PLAYERNAME|!" },
+		{ "how", "are", "you", text = "We are in constant training and in perfect health." },
+		{ "job", text = "I am the general of the queen's army. I don't have time to explain this concept to you." },
+		{ "bonecrusher", text = "Our family has been serving the Carlin army since countless generations!" },
+		{ "sister", text = "Our family has been serving the Carlin army since countless generations!" },
+		{ "family", text = "She is one of my beloved sisters and serves Carlin as a town guard." },
+		{ "queen", text = "HAIL TO QUEEN ELOISE, OUR NOBLE {LEADER}!" },
+		{ "leader", text = "Queen Eloise is a fine leader for our fair town, indeed!" },
+		{ "army", text = "The army protects the defenceless males of our {city}. Our elite forces are the {Green Ferrets}." },
+		{ "city", text = "Our city blends in with the nature surrounding it. Our {druids} take care of that." },
+		{ "druids", text = "They are our main magic support and play a major role in our battle {tactics}." },
+		{ "tactics", text = "Our tactic is to kiss." },
+		{ "kiss", text = "K.I.S.S.! Keep It Simple, Stupid! Complicated tactics are too easy to be crushed by a twist of fate." },
+		{ "green ferrets", text = "Our elite forces are trained by rangers and druids. In the woods they come a close second to elves." },
+		{ "join", text = "Join what?" },
+		{ "join army", text = "Sorry, we don't recruit foreigners. Maybe you can join if you prove yourself in a mission for the queen." },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "druid", text = "They are our main magic support and play a major role in our battle tactics." },
+		{ "dogs of war", text = "This is a men's club, mainly busy with bragging and drinking alcohol." },
+		{ "knights of noodles", text = "They are rumoured to be skilled fighters. Then again, in the land of the blind..." },
+		{ "reports", text = "Our reports are only for internal use." },
+		{ "commoner", text = "I am the general of the queen's army! You really should consider to join, sister." },
+		{ "subjects", text = "Our citizens are lucky to live under the wise rule of our beloved queen!" },
+		{ "thais", text = "It's just a rotten hideout for drunks and men too lazy to do some serious work." },
+		{ "cemetery", text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" },
+		{ "crypt", text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" },
+		{ "graveyard", text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" },
+		{ "castle", text = "The castle was not built for defence but as a residence for the royal family." },
+		{ "gods", text = "I worship Banor, the first warrior!" },
+		{ "banor", text = "He is the idol for all fighting women and a reminder of what a man could become if he jumps over his own shadow!" },
+		{ "zathroth", text = "Don't mention the dark one in the city of life!" },
+		{ "armor", text = "Cornelia forges the armor for our troops." },
+		{ "cornelia", text = "Cornelia forges the armor for our troops." },
+		{ "barbara", text = "She is one of the Green Ferrets and one of the queen's bodyguards." },
+		{ "fenbala", text = "She is one of the Green Ferrets and one of the queen's bodyguards." },
+		{ "rowenna", text = "Rowenna is responsible for our troops' supply of weapons." },
+		{ "weapon", text = "Rowenna is responsible for our troops' supply of weapons." },
+		{ "harkath bloodblade", text = "Old man. I can't tell what's worse for the shape of Thais' army." },
+		{ "legola", text = "She is a distant cousin of me and my sisters." },
+		{ "monster", text = "We cleared the woods around Carlin of most monsters. But lately, more and more show up again." },
+		{ "ferumbras", text = "Believe it or not, I killed him two times with my own bow, but some unholy forces rise him again and again." },
+		{ "excalibug", text = "I'm sure only a woman has the courage and strength to wield this weapon of myth." },
+		{ "swear", text = "Take this!" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -66,56 +92,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "hail general" }, StdModule.say, { npcHandler = npcHandler, text = "Salutations, commoner |PLAYERNAME|!" })
-keywordHandler:addKeyword({ "how", "are", "you" }, StdModule.say, { npcHandler = npcHandler, text = "We are in constant training and in perfect health." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the general of the queen's army. I don't have time to explain this concept to you." })
-keywordHandler:addKeyword({ "bonecrusher" }, StdModule.say, { npcHandler = npcHandler, text = "Our family has been serving the Carlin army since countless generations!" })
-keywordHandler:addKeyword({ "sister" }, StdModule.say, { npcHandler = npcHandler, text = "Our family has been serving the Carlin army since countless generations!" })
-keywordHandler:addKeyword({ "family" }, StdModule.say, { npcHandler = npcHandler, text = "She is one of my beloved sisters and serves Carlin as a town guard." })
-keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, text = "HAIL TO QUEEN ELOISE, OUR NOBLE {LEADER}!" })
-keywordHandler:addKeyword({ "leader" }, StdModule.say, { npcHandler = npcHandler, text = "Queen Eloise is a fine leader for our fair town, indeed!" })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "The army protects the defenceless males of our {city}. Our elite forces are the {Green Ferrets}." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "Our city blends in with the nature surrounding it. Our {druids} take care of that." })
-keywordHandler:addKeyword({ "druids" }, StdModule.say, { npcHandler = npcHandler, text = "They are our main magic support and play a major role in our battle {tactics}." })
-keywordHandler:addKeyword({ "tactics" }, StdModule.say, { npcHandler = npcHandler, text = "Our tactic is to kiss." })
-keywordHandler:addKeyword({ "kiss" }, StdModule.say, { npcHandler = npcHandler, text = "K.I.S.S.! Keep It Simple, Stupid! Complicated tactics are too easy to be crushed by a twist of fate." })
-keywordHandler:addKeyword({ "green ferrets" }, StdModule.say, { npcHandler = npcHandler, text = "Our elite forces are trained by rangers and druids. In the woods they come a close second to elves." })
-keywordHandler:addKeyword({ "join" }, StdModule.say, { npcHandler = npcHandler, text = "Join what?" })
-keywordHandler:addKeyword({ "join army" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, we don't recruit foreigners. Maybe you can join if you prove yourself in a mission for the queen." })
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setMessage(MESSAGE_GREET, "Address me properly |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE QUEEN!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE QUEEN!")
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "druid" }, StdModule.say, { npcHandler = npcHandler, text = "They are our main magic support and play a major role in our battle tactics." })
-keywordHandler:addKeyword({ "dogs of war" }, StdModule.say, { npcHandler = npcHandler, text = "This is a men's club, mainly busy with bragging and drinking alcohol." })
-keywordHandler:addKeyword({ "knights of noodles" }, StdModule.say, { npcHandler = npcHandler, text = "They are rumoured to be skilled fighters. Then again, in the land of the blind..." })
-keywordHandler:addKeyword({ "reports" }, StdModule.say, { npcHandler = npcHandler, text = "Our reports are only for internal use." })
-keywordHandler:addKeyword({ "commoner" }, StdModule.say, { npcHandler = npcHandler, text = "I am the general of the queen's army! You really should consider to join, sister." })
-keywordHandler:addKeyword({ "subjects" }, StdModule.say, { npcHandler = npcHandler, text = "Our citizens are lucky to live under the wise rule of our beloved queen!" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "It's just a rotten hideout for drunks and men too lazy to do some serious work." })
-keywordHandler:addKeyword({ "cemetery" }, StdModule.say, { npcHandler = npcHandler, text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" })
-keywordHandler:addKeyword({ "crypt" }, StdModule.say, { npcHandler = npcHandler, text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" })
-keywordHandler:addKeyword({ "graveyard" }, StdModule.say, { npcHandler = npcHandler, text = "Bah! Just men's tales! Who believes in such rubbish? Perhaps we should put some men there overnight and see what happens. Hehehe!" })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "The castle was not built for defence but as a residence for the royal family." })
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "I worship Banor, the first warrior!" })
-keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "He is the idol for all fighting women and a reminder of what a man could become if he jumps over his own shadow!" })
-keywordHandler:addKeyword({ "zathroth" }, StdModule.say, { npcHandler = npcHandler, text = "Don't mention the dark one in the city of life!" })
-keywordHandler:addKeyword({ "armor" }, StdModule.say, { npcHandler = npcHandler, text = "Cornelia forges the armor for our troops." })
-keywordHandler:addKeyword({ "cornelia" }, StdModule.say, { npcHandler = npcHandler, text = "Cornelia forges the armor for our troops." })
-keywordHandler:addKeyword({ "barbara" }, StdModule.say, { npcHandler = npcHandler, text = "She is one of the Green Ferrets and one of the queen's bodyguards." })
-keywordHandler:addKeyword({ "fenbala" }, StdModule.say, { npcHandler = npcHandler, text = "She is one of the Green Ferrets and one of the queen's bodyguards." })
-keywordHandler:addKeyword({ "rowenna" }, StdModule.say, { npcHandler = npcHandler, text = "Rowenna is responsible for our troops' supply of weapons." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Rowenna is responsible for our troops' supply of weapons." })
-keywordHandler:addKeyword({ "harkath bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "Old man. I can't tell what's worse for the shape of Thais' army." })
-keywordHandler:addKeyword({ "legola" }, StdModule.say, { npcHandler = npcHandler, text = "She is a distant cousin of me and my sisters." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "We cleared the woods around Carlin of most monsters. But lately, more and more show up again." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Believe it or not, I killed him two times with my own bow, but some unholy forces rise him again and again." })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sure only a woman has the courage and strength to wield this weapon of myth." })
-keywordHandler:addKeyword({ "swear" }, StdModule.say, { npcHandler = npcHandler, text = "Take this!" })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

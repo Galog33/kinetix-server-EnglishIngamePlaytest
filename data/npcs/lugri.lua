@@ -1,31 +1,70 @@
-local internalNpcName = "Lugri"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 145,
-	lookHead = 132,
-	lookBody = 114,
-	lookLegs = 0,
-	lookFeet = 38,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Lugri", {
+	job = "trader",
+	outfit = { look = 145, head = 132, body = 114, feet = 38, addons = 3 },
+	messages = {
+		greet = "What is it that you {want}, |PLAYERNAME|?",
+		farewell = "Bye.",
+		walkaway = "Bye.",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "necromants nectar", text = "That's none of your business!" },
+		{ "the first dragon", text = "So many claimed to have found and slain him but they had nothing to prove it." },
+		{ "pits of inferno", text = "After the ruthless seven conquered it, it's again a holy place for the followers of the dark path." },
+		{ "ruthless seven", text = "Infernatil, Pumin, Verminor, Tafariel, Apocalypse, Bazir and Ashfalor." },
+		{ "how are you", text = "Fine, thank you for asking - I mean - I revel in the rising tide of evil and darkness that is engulfing this land, and I am loving every minute of it!" },
+		{ "archdemons", text = "The demons are powerful followers of Zathroth. Their leaders are known as the ruthless seven." },
+		{ "infernatil", text = "The incendiary of hell." },
+		{ "apocalypse", text = "It is said even speaking its TRUE name will bring total destruction upon you! <takes a step back from you>" },
+		{ "excalibug", text = "It's existence is just a lie to inspire hope and bravery in the hearts of the followers of good." },
+		{ "ferumbras", text = "He is one of Zathroth's most devoted followers and wields special powers, given to him by the Dark One." },
+		{ "tibiasula", text = "Zathroth took her life, recoginzig it was necessary for the process of creation." },
+		{ "kingsday", text = "Oh please. Leave me alone with that rubbish." },
+		{ "monsters", text = "They are a challenge to sift the chaff from the wheat." },
+		{ "divorces", text = "Spreading anguish and divorcing couples are fun leisure activities. Are you married, you fool?" },
+		{ "darkness", text = "The glorious Gods of Darkness are Zathroth, Fafnar, Brog, Urgith, and the Archdemons. May they be praised!" },
+		{ "zathroth", text = "Zathroth represents the true and unbound power of magic. He is the keeper of Great Secrets." },
+		{ "verminor", text = "Ah, the Plaguelord." },
+		{ "tafariel", text = "She is the Mistress of the Damned! Rewarding or torturing, it is the same for her victims!" },
+		{ "ashfalor", text = "The right hand of Urgith. The general of the Undead Hordes." },
+		{ "elements", text = "The Elements are Tibia, Sula, Air and Fire." },
+		{ "citizen", text = "The people of Tibia are sheep, so be smart and strong enough to become their wolf." },
+		{ "goshnar", text = "The necromant king was only defeated by the nightmare knights due to a bad twist of fate." },
+		{ "bastesh", text = "Bastesh is so afraid that she hides in the depth of the seas." },
+		{ "people", text = "The people of Tibia are sheep, so be smart and strong enough to become their wolf." },
+		{ "priest", text = "I'm a servant of the only true God - Zathroth. As such I can also carry out divorces. Just in case you're interested." },
+		{ "fafnar", text = "Fafnar is the power of the sun. She burns the weak to ashes." },
+		{ "urgith", text = "Urgith is the master of the undead. The Bonemaster is also patron of damned souls." },
+		{ "fardos", text = "Fardos is the creator. He is a helpless watcher whose 'creation' is far more then he bargained for." },
+		{ "crunor", text = "Crunor is the God of nature, of plants and trees ... and plants and trees are there to be stomped upon and burnt!" },
+		{ "nornur", text = "Nornur claims to be a God of Fate without even understanding the ways of fate at all." },
+		{ "tibia", text = "The world of Tibia is there to be taken by the strongest. When the time is right, it will fall like an overripe plum..." },
+		{ "fight", text = "Life is an eternal fight!" },
+		{ "pumin", text = "He is the Lord of Despair." },
+		{ "bazir", text = "He is the Great Deciver, the Lord of Lies." },
+		{ "light", text = "The so-called Gods of Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." },
+		{ "kirok", text = "Kirok, the Mad One, is the patron of scientists and jesters, more a nuisance than a God." },
+		{ "banor", text = "Banor isn't a God at all, merely one of their tools. Is it not stupidity to worship a tool?" },
+		{ "name", text = "My name is Lugri." },
+		{ "time", text = "Who cares?" },
+		{ "news", text = "You will soon see the 'news' with your own eyes, so be watchful! <chuckle>" },
+		{ "king", text = "This puny king is no threat for our master's plans." },
+		{ "life", text = "Life is war. It's about survival of the fittest." },
+		{ "slay", text = "The weak have to be slain by the strong!" },
+		{ "heal", text = "Your wounds are your problem, not mine." },
+		{ "gods", text = "The gods of darkness give us the chance to reach our whole potentials, the gods of good want to capture us in eternal stasis!" },
+		{ "evil", text = "The glorious Gods of Darkness are Zathroth, Fafnar, Brog, Urgith, and the Archdemons. May they be praised!" },
+		{ "brog", text = "Brog, the Raging One, the Great Destroyer, the Berserker of Darkness ... he has many names, but each inspires fear in the prudent." },
+		{ "good", text = "The so-called Gods of Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." },
+		{ "uman", text = "Uman is a jealous keeper of magic. He shares only fragments of his knowledge with the mortals. To be strong one must take, not wait to be given, with Gods like that!." },
+		{ "suon", text = "Suon is one of the suns of our world. He gives his light mindlessly to the weak and the strong alike." },
+		{ "toth", text = "Toth is just the undertaker for the other 'gods of good'." },
+		{ "sula", text = "Sula is just the mindless elemental power of water." },
+		{ "fire", text = "Fire is just a mindless elemental force." },
+		{ "job", text = "I am a priest of Zathroth, the bringer of dark secrets." },
+		{ "air", text = "Air is just a mindless elemental force." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -177,67 +216,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "What is it that you {want}, |PLAYERNAME|?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "necromants nectar" }, StdModule.say, { npcHandler = npcHandler, text = "That's none of your business!" })
-keywordHandler:addKeyword({ "the first dragon" }, StdModule.say, { npcHandler = npcHandler, text = "So many claimed to have found and slain him but they had nothing to prove it." })
-keywordHandler:addKeyword({ "pits of inferno" }, StdModule.say, { npcHandler = npcHandler, text = "After the ruthless seven conquered it, it's again a holy place for the followers of the dark path." })
-keywordHandler:addKeyword({ "ruthless seven" }, StdModule.say, { npcHandler = npcHandler, text = "Infernatil, Pumin, Verminor, Tafariel, Apocalypse, Bazir and Ashfalor." })
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Fine, thank you for asking - I mean - I revel in the rising tide of evil and darkness that is engulfing this land, and I am loving every minute of it!" })
-keywordHandler:addKeyword({ "archdemons" }, StdModule.say, { npcHandler = npcHandler, text = "The demons are powerful followers of Zathroth. Their leaders are known as the ruthless seven." })
-keywordHandler:addKeyword({ "infernatil" }, StdModule.say, { npcHandler = npcHandler, text = "The incendiary of hell." })
-keywordHandler:addKeyword({ "apocalypse" }, StdModule.say, { npcHandler = npcHandler, text = "It is said even speaking its TRUE name will bring total destruction upon you! <takes a step back from you>" })
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It's existence is just a lie to inspire hope and bravery in the hearts of the followers of good." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is one of Zathroth's most devoted followers and wields special powers, given to him by the Dark One." })
-keywordHandler:addKeyword({ "tibiasula" }, StdModule.say, { npcHandler = npcHandler, text = "Zathroth took her life, recoginzig it was necessary for the process of creation." })
-keywordHandler:addKeyword({ "kingsday" }, StdModule.say, { npcHandler = npcHandler, text = "Oh please. Leave me alone with that rubbish." })
-keywordHandler:addKeyword({ "monsters" }, StdModule.say, { npcHandler = npcHandler, text = "They are a challenge to sift the chaff from the wheat." })
-keywordHandler:addKeyword({ "divorces" }, StdModule.say, { npcHandler = npcHandler, text = "Spreading anguish and divorcing couples are fun leisure activities. Are you married, you fool?" })
-keywordHandler:addKeyword({ "darkness" }, StdModule.say, { npcHandler = npcHandler, text = "The glorious Gods of Darkness are Zathroth, Fafnar, Brog, Urgith, and the Archdemons. May they be praised!" })
-keywordHandler:addKeyword({ "zathroth" }, StdModule.say, { npcHandler = npcHandler, text = "Zathroth represents the true and unbound power of magic. He is the keeper of Great Secrets." })
-keywordHandler:addKeyword({ "verminor" }, StdModule.say, { npcHandler = npcHandler, text = "Ah, the Plaguelord." })
-keywordHandler:addKeyword({ "tafariel" }, StdModule.say, { npcHandler = npcHandler, text = "She is the Mistress of the Damned! Rewarding or torturing, it is the same for her victims!" })
-keywordHandler:addKeyword({ "ashfalor" }, StdModule.say, { npcHandler = npcHandler, text = "The right hand of Urgith. The general of the Undead Hordes." })
-keywordHandler:addKeyword({ "elements" }, StdModule.say, { npcHandler = npcHandler, text = "The Elements are Tibia, Sula, Air and Fire." })
-keywordHandler:addKeyword({ "citizen" }, StdModule.say, { npcHandler = npcHandler, text = "The people of Tibia are sheep, so be smart and strong enough to become their wolf." })
-keywordHandler:addKeyword({ "goshnar" }, StdModule.say, { npcHandler = npcHandler, text = "The necromant king was only defeated by the nightmare knights due to a bad twist of fate." })
-keywordHandler:addKeyword({ "bastesh" }, StdModule.say, { npcHandler = npcHandler, text = "Bastesh is so afraid that she hides in the depth of the seas." })
-keywordHandler:addKeyword({ "people" }, StdModule.say, { npcHandler = npcHandler, text = "The people of Tibia are sheep, so be smart and strong enough to become their wolf." })
-keywordHandler:addKeyword({ "priest" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a servant of the only true God - Zathroth. As such I can also carry out divorces. Just in case you're interested." })
-keywordHandler:addKeyword({ "fafnar" }, StdModule.say, { npcHandler = npcHandler, text = "Fafnar is the power of the sun. She burns the weak to ashes." })
-keywordHandler:addKeyword({ "urgith" }, StdModule.say, { npcHandler = npcHandler, text = "Urgith is the master of the undead. The Bonemaster is also patron of damned souls." })
-keywordHandler:addKeyword({ "fardos" }, StdModule.say, { npcHandler = npcHandler, text = "Fardos is the creator. He is a helpless watcher whose 'creation' is far more then he bargained for." })
-keywordHandler:addKeyword({ "crunor" }, StdModule.say, { npcHandler = npcHandler, text = "Crunor is the God of nature, of plants and trees ... and plants and trees are there to be stomped upon and burnt!" })
-keywordHandler:addKeyword({ "nornur" }, StdModule.say, { npcHandler = npcHandler, text = "Nornur claims to be a God of Fate without even understanding the ways of fate at all." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The world of Tibia is there to be taken by the strongest. When the time is right, it will fall like an overripe plum..." })
-keywordHandler:addKeyword({ "fight" }, StdModule.say, { npcHandler = npcHandler, text = "Life is an eternal fight!" })
-keywordHandler:addKeyword({ "pumin" }, StdModule.say, { npcHandler = npcHandler, text = "He is the Lord of Despair." })
-keywordHandler:addKeyword({ "bazir" }, StdModule.say, { npcHandler = npcHandler, text = "He is the Great Deciver, the Lord of Lies." })
-keywordHandler:addKeyword({ "light" }, StdModule.say, { npcHandler = npcHandler, text = "The so-called Gods of Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." })
-keywordHandler:addKeyword({ "kirok" }, StdModule.say, { npcHandler = npcHandler, text = "Kirok, the Mad One, is the patron of scientists and jesters, more a nuisance than a God." })
-keywordHandler:addKeyword({ "banor" }, StdModule.say, { npcHandler = npcHandler, text = "Banor isn't a God at all, merely one of their tools. Is it not stupidity to worship a tool?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Lugri." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Who cares?" })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "You will soon see the 'news' with your own eyes, so be watchful! <chuckle>" })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "This puny king is no threat for our master's plans." })
-keywordHandler:addKeyword({ "life" }, StdModule.say, { npcHandler = npcHandler, text = "Life is war. It's about survival of the fittest." })
-keywordHandler:addKeyword({ "slay" }, StdModule.say, { npcHandler = npcHandler, text = "The weak have to be slain by the strong!" })
-keywordHandler:addKeyword({ "heal" }, StdModule.say, { npcHandler = npcHandler, text = "Your wounds are your problem, not mine." })
-keywordHandler:addKeyword({ "gods" }, StdModule.say, { npcHandler = npcHandler, text = "The gods of darkness give us the chance to reach our whole potentials, the gods of good want to capture us in eternal stasis!" })
-keywordHandler:addKeyword({ "evil" }, StdModule.say, { npcHandler = npcHandler, text = "The glorious Gods of Darkness are Zathroth, Fafnar, Brog, Urgith, and the Archdemons. May they be praised!" })
-keywordHandler:addKeyword({ "brog" }, StdModule.say, { npcHandler = npcHandler, text = "Brog, the Raging One, the Great Destroyer, the Berserker of Darkness ... he has many names, but each inspires fear in the prudent." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "The so-called Gods of Good are Fardos, Uman, the Elements, Suon, Crunor, Nornur, Bastesh, Kirok, Toth, and Banor." })
-keywordHandler:addKeyword({ "uman" }, StdModule.say, { npcHandler = npcHandler, text = "Uman is a jealous keeper of magic. He shares only fragments of his knowledge with the mortals. To be strong one must take, not wait to be given, with Gods like that!." })
-keywordHandler:addKeyword({ "suon" }, StdModule.say, { npcHandler = npcHandler, text = "Suon is one of the suns of our world. He gives his light mindlessly to the weak and the strong alike." })
-keywordHandler:addKeyword({ "toth" }, StdModule.say, { npcHandler = npcHandler, text = "Toth is just the undertaker for the other 'gods of good'." })
-keywordHandler:addKeyword({ "sula" }, StdModule.say, { npcHandler = npcHandler, text = "Sula is just the mindless elemental power of water." })
-keywordHandler:addKeyword({ "fire" }, StdModule.say, { npcHandler = npcHandler, text = "Fire is just a mindless elemental force." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am a priest of Zathroth, the bringer of dark secrets." })
-keywordHandler:addKeyword({ "air" }, StdModule.say, { npcHandler = npcHandler, text = "Air is just a mindless elemental force." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

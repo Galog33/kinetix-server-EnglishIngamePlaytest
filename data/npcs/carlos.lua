@@ -1,49 +1,39 @@
-local internalNpcName = "Carlos"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 114,
-	lookBody = 94,
-	lookLegs = 86,
-	lookFeet = 114,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hmm, we should do something about your outfit." },
-	{ text = "Ah, another adventurer. Let's talk a little." },
-	{ text = "Psst! Come over here for a little trade." },
-	{ text = "Hello, hello! Don't be shy, I don't bite." },
-	{ text = "By the way, if you want to look at old hints again, find the 'Help' button near your inventory and select 'Tutorial Hints'." },
-}
-
--- Npc shop
-npcConfig.shop = {
-	{ itemName = "ham", clientId = 3582, sell = 2, count = 1 },
-	{ itemName = "meat", clientId = 3577, sell = 2, count = 1 },
-}
-
-local npcHandler = npcType:converse()
-
 local storeTalkCid = {}
+local function onTradeRequest(npc, creature)
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcTradeStorage) ~= 1 then
+		return false
+	end
+
+	return true
+end
+
+local function onReleaseFocus(npc, creature)
+	local playerId = creature:getId()
+	storeTalkCid[playerId] = nil
+end
+
+local npcHandler = npc("Carlos", {
+	outfit = { look = 132, head = 114, body = 94, legs = 86, feet = 114, addons = 3 },
+	says = {
+		"Hmm, we should do something about your outfit.",
+		"Ah, another adventurer. Let's talk a little.",
+		"Psst! Come over here for a little trade.",
+		"Hello, hello! Don't be shy, I don't bite.",
+		"By the way, if you want to look at old hints again, find the 'Help' button near your inventory and select 'Tutorial Hints'.",
+	},
+	shop = {
+		{ "ham", sell = 2, count = 1 },
+		{ "meat", sell = 2, count = 1 },
+	},
+	messages = {
+		trade = "Very nice! Food for me! Sell it to me, fast! Once you sold your food to me, just say {ready} to let me know you are done.",
+		farewell = "Good bye |PLAYERNAME|!.",
+		walkaway = "Good bye traveller and enjoy your stay on Rookgaard.",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -185,30 +175,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onTradeRequest(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.CarlosNpcTradeStorage) ~= 1 then
-		return false
-	end
-
-	return true
-end
-
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	storeTalkCid[playerId] = nil
-end
-
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Very nice! Food for me! Sell it to me, fast! Once you sold your food to me, just say {ready} to let me know you are done.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye |PLAYERNAME|!.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye traveller and enjoy your stay on Rookgaard.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

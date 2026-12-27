@@ -1,32 +1,3 @@
-local internalNpcName = "Walter Jaeger"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 957,
-	lookHead = 78,
-	lookBody = 5,
-	lookLegs = 5,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 --
 --	To-Do: Task hunting points history
 --
@@ -274,6 +245,24 @@ local function processItemInboxPurchase(player, name, id)
 	return false
 end
 
+local npcHandler = npc("Walter Jaeger", {
+	job = "trader",
+	outfit = { look = 957, head = 78, body = 5, legs = 5, feet = 115 },
+	messages = {
+		greet = "Good hunting! I can offer you some lovely {rewards} for finishing prey hunting tasks! Furthermore I can tell you how many hunting task points (HTP) you actually {have} and you have already {spent}.",
+		farewell = "Keep on hunting!",
+		walkaway = "Keep on hunting!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "moderate", text = "Too much of anything is always a problem. Nothing in excess! That's my motto." },
+		{ "falconer", text = "The base Falconer outfit costs 100,000 HTP, the first addon 35,000 HTP and the second addon 35,000 HTP." },
+		{ "antelope", text = "The antelope mount costs 145,000 HTP." },
+		{ "name", text = "My name is Walter Jaeger. Hunting is for me a necessary process to keep the creatures in Tibia in a sustainable balance. None of the creatures should gain the upper hand." },
+		{ "job", text = "I am the commissioner for hunting in Tibia. It is important to keep populations of all creatures at a moderate level. That's why the prey hunting tasks are that important." },
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -459,18 +448,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Good hunting! I can offer you some lovely {rewards} for finishing prey hunting tasks! Furthermore I can tell you how many hunting task points (HTP) you actually {have} and you have already {spent}.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Keep on hunting!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Keep on hunting!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "moderate" }, StdModule.say, { npcHandler = npcHandler, text = "Too much of anything is always a problem. Nothing in excess! That's my motto." })
-keywordHandler:addKeyword({ "falconer" }, StdModule.say, { npcHandler = npcHandler, text = "The base Falconer outfit costs 100,000 HTP, the first addon 35,000 HTP and the second addon 35,000 HTP." })
-keywordHandler:addKeyword({ "antelope" }, StdModule.say, { npcHandler = npcHandler, text = "The antelope mount costs 145,000 HTP." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Walter Jaeger. Hunting is for me a necessary process to keep the creatures in Tibia in a sustainable balance. None of the creatures should gain the upper hand." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the commissioner for hunting in Tibia. It is important to keep populations of all creatures at a moderate level. That's why the prey hunting tasks are that important." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

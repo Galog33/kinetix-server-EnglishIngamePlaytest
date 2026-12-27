@@ -1,123 +1,40 @@
-local mType = Game.createMonsterType("Dwarf Soldier")
-local monster = {}
+monster("Dwarf Soldier", {
+	health = 135, experience = 70, speed = 88,
+	outfit = { look = 71 },
+	corpse = 6014,
+	mana = 360, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a dwarf soldier"
-monster.experience = 70
-monster.outfit = {
-	lookType = 71,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 71, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Kazordoon Dwarf Mines, Cyclopolis, Dwacatra, Ferngrims Gate, Dwarf Bridge, Mount Sternum Undead Cave, Beregar, Tiquanda Dwarf Cave, Cormaya Dwarf Cave.",
+	},
 
-monster.raceId = 71
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Kazordoon Dwarf Mines, Cyclopolis, Dwacatra, Ferngrims Gate, Dwarf Bridge, \z
-		Mount Sternum Undead Cave, Beregar, Tiquanda Dwarf Cave, Cormaya Dwarf Cave.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 135
-monster.maxHealth = 135
-monster.race = "blood"
-monster.corpse = 6014
-monster.speed = 88
-monster.manaCost = 360
+	says = { "Hail Durin!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 28, count = 12 },
+		{ 3092, chance = 0.12 }, -- axe ring
+		{ "battle axe", chance = 2.5 },
+		{ "crossbow", chance = 3 },
+		{ "chain armor", chance = 8 },
+		{ "soldier helmet", chance = 12 },
+		{ "dwarven shield", chance = 3 },
+		{ "bolt", chance = 40, count = 7 },
+		{ 3457, chance = 10 }, -- shovel
+		{ "white mushroom", chance = 40, count = 3 },
+		{ "iron ore", chance = 0.3 },
+		{ "piercing bolt", chance = 4, count = 3 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { earth = 10, fire = -5, death = -5 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 70 } },
+		{ element = "physical", damage = { 0, 60 }, chance = 10, range = 7, missile = "bolt" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Hail Durin!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 28000, maxCount = 12 },
-	{ id = 3092, chance = 120 }, -- axe ring
-	{ name = "battle axe", chance = 2500 },
-	{ name = "crossbow", chance = 3000 },
-	{ name = "chain armor", chance = 8000 },
-	{ name = "soldier helmet", chance = 12000 },
-	{ name = "dwarven shield", chance = 3000 },
-	{ name = "bolt", chance = 40000, maxCount = 7 },
-	{ id = 3457, chance = 10000 }, -- shovel
-	{ name = "white mushroom", chance = 40000, maxCount = 3 },
-	{ name = "iron ore", chance = 300 },
-	{ name = "piercing bolt", chance = 4000, maxCount = 3 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -70 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -60, range = 7, shootEffect = CONST_ANI_BOLT, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 9,
-	mitigation = 0.51,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 9, defense = 15, mitigation = 0.51,
+})

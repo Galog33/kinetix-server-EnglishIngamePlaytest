@@ -1,38 +1,44 @@
-local internalNpcName = "Sandra"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 115,
-	lookBody = 95,
-	lookLegs = 125,
-	lookFeet = 57,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Great spirit potions as well as health and mana potions in different sizes!" },
-	{ text = "If you need alchemical fluids like slime and blood, get them here." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Sandra", {
+	outfit = { look = 140, head = 115, body = 95, legs = 125, feet = 57, addons = 1 },
+	says = {
+		"Great spirit potions as well as health and mana potions in different sizes!",
+		"If you need alchemical fluids like slime and blood, get them here.",
+	},
+	shop = {
+		{ "empty potion flask", sell = 5 },
+		{ "empty potion flask", id = 284, sell = 5 },
+		{ "empty potion flask", id = 285, sell = 5 },
+		{ "great health potion", buy = 225 },
+		{ "great mana potion", buy = 158 },
+		{ "superior mana potion", buy = 254 },
+		{ "distilled superior mana potion", buy = 381 },
+		{ "distilled ultimate mana potion", buy = 732 },
+		{ "great spirit potion", buy = 254 },
+		{ "health potion", buy = 50 },
+		{ "mana potion", buy = 56 },
+		{ "strong health potion", buy = 115 },
+		{ "strong mana potion", buy = 108 },
+		{ "supreme health potion", buy = 650 },
+		{ "ultimate health potion", buy = 379 },
+		{ "ultimate mana potion", buy = 488 },
+		{ "ultimate spirit potion", buy = 488 },
+		{ "vial", sell = 5 },
+		{ "vial of blood", id = 2874, buy = 15, count = 5 },
+		{ "vial of oil", id = 2874, buy = 20, count = 7 },
+		{ "vial of slime", id = 2874, buy = 12, count = 6 },
+		{ "vial of urine", id = 2874, buy = 10, count = 8 },
+		{ "vial of water", id = 2874, buy = 8, count = 1 },
+	},
+	messages = {
+		greet = "Hello |PLAYERNAME|, welcome to the fluid and potion {shop} of Edron.",
+		farewell = "Good bye, |PLAYERNAME|, please come back soon.",
+		walkaway = "Good bye, |PLAYERNAME|, please come back soon.",
+		trade = "Of course, just browse through my wares. By the way, if you'd like to join our bonus system for depositing flasks and vial, you have to tell me about that {deposit}.",
+	},
+	answers = {
+		{ "shop", text = "I sell potions and fluids. If you'd like to see my offers, ask me for a {trade}." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -111,42 +117,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-keywordHandler:addKeyword({ "shop" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I sell potions and fluids. If you'd like to see my offers, ask me for a {trade}.",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|, welcome to the fluid and potion {shop} of Edron.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|, please come back soon.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye, |PLAYERNAME|, please come back soon.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. By the way, if you'd like to join our bonus system for depositing flasks and vial, you have to tell me about that {deposit}.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-	{ itemName = "great health potion", clientId = 239, buy = 225 },
-	{ itemName = "great mana potion", clientId = 238, buy = 158 },
-	{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-	{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
-	{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
-	{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-	{ itemName = "health potion", clientId = 266, buy = 50 },
-	{ itemName = "mana potion", clientId = 268, buy = 56 },
-	{ itemName = "strong health potion", clientId = 236, buy = 115 },
-	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-	{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
-	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
-	{ itemName = "vial", clientId = 2874, sell = 5 },
-	{ itemName = "vial of blood", clientId = 2874, buy = 15, count = 5 },
-	{ itemName = "vial of oil", clientId = 2874, buy = 20, count = 7 },
-	{ itemName = "vial of slime", clientId = 2874, buy = 12, count = 6 },
-	{ itemName = "vial of urine", clientId = 2874, buy = 10, count = 8 },
-	{ itemName = "vial of water", clientId = 2874, buy = 8, count = 1 },
-}
-
-npcType:register(npcConfig)

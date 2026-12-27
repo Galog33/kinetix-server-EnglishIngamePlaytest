@@ -1,31 +1,15 @@
-local internalNpcName = "Morgan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 134,
-	lookHead = 78,
-	lookBody = 120,
-	lookLegs = 122,
-	lookFeet = 132,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Morgan", {
+	job = "trader",
+	outfit = { look = 134, head = 78, body = 120, legs = 122, feet = 132, addons = 2 },
+	messages = {
+		greet = "Hello there.",
+		farewell = "Good bye.",
+	},
+	answers = {
+		{ "addon", text = "I can forge the finest {weapons} for knights and warriors. They may wear them proudly and visible to everyone." },
+		{ "weapons", text = "Would you rather be interested in a {knight's sword} or in a {warrior's sword}?" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -120,19 +104,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "addon" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I can forge the finest {weapons} for knights and warriors. They may wear them proudly and visible to everyone.",
-})
-keywordHandler:addKeyword({ "weapons" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Would you rather be interested in a {knight's sword} or in a {warrior's sword}?",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello there.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,134 +1,60 @@
-local mType = Game.createMonsterType("Ancient Lion Knight")
-local monster = {}
+monster("Ancient Lion Knight", {
+	health = 9100, experience = 8100, speed = 130,
+	outfit = { look = 1071, head = 57, body = 78, legs = 76, feet = 76, addons = 1 },
+	corpse = 28621,
+	reward_boss = true,
 
-monster.description = "an ancient lion knight"
-monster.experience = 8100
-monster.outfit = {
-	lookType = 1071,
-	lookHead = 57,
-	lookBody = 78,
-	lookLegs = 76,
-	lookFeet = 76,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	prefers = { nearest = 100 },
+	steady = 70,
+	side = "lion usurper", fights = { "player", "lion" },
 
-monster.health = 9100
-monster.maxHealth = 9100
-monster.race = "blood"
-monster.corpse = 28621
-monster.speed = 130
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "dirty fur", chance = 53.75 },
+		{ 3130, chance = 8.3 }, -- twigs
+		{ "fishbone", chance = 9.5 },
+		{ "dark shield", chance = 2 },
+		{ "ham", chance = 53.75 },
+		{ "dirty cape", chance = 47.5 },
+		{ 3114, chance = 28.75 }, -- skull
+		{ "knife", chance = 25 },
+		{ "broken helmet", chance = 23.75 },
+		{ "dark armor", chance = 18.75 },
+		{ "bug meat", chance = 12.5 },
+		{ "combat knife", chance = 8.75 },
+		{ "plate armor", chance = 7.5 },
+		{ "studded shield", chance = 7.5 },
+		{ "big bone", chance = 5 },
+		{ "cape", chance = 5 },
+		{ "life preserver", chance = 3.75 },
+		{ "dwarven shield", chance = 1.25 },
+		{ "lion spangenhelm", chance = 0.035 },
+		{ "lion plate", chance = 0.035 },
+		{ "lion shield", chance = 0.035 },
+		{ "lion longsword", chance = 0.035 },
+		{ "lion hammer", chance = 0.035 },
+		{ "lion axe", chance = 0.035 },
+		{ "lion longbow", chance = 0.035 },
+		{ "lion spellbook", chance = 0.035 },
+		{ "lion wand", chance = 0.035 },
+		{ "lion amulet", chance = 0.035 },
+		{ "lion rod", chance = 0.035 },
+	},
 
-monster.faction = FACTION_LIONUSURPERS
-monster.enemyFactions = { FACTION_PLAYER, FACTION_LION }
+	resists = { fire = 10, ice = 20, death = -30 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 750 }, effect = "blood" },
+		{ element = "holy", damage = { 450, 750 }, every = 6, chance = 30, length = 8, effect = "holy area" },
+		{ element = "death", damage = { 400, 800 }, every = 2.75, chance = 20, range = 7, effect = "death area", missile = "sudden death" },
+		{ element = "death", damage = { 400, 500 }, every = 2.5, chance = 22, radius = 3, effect = "death area" },
+		{ element = "ice", damage = { 250, 350 }, every = 3.3, chance = 24, length = 4, effect = "ice attack" },
+		{ element = "energy", damage = { 200, 500 }, every = 3, chance = 20, radius = 4, effect = "big clouds" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 5 },
-	{ name = "dirty fur", chance = 53750 },
-	{ id = 3130, chance = 8300 }, -- twigs
-	{ name = "fishbone", chance = 9500 },
-	{ name = "dark shield", chance = 2000 },
-	{ name = "ham", chance = 53750 },
-	{ name = "dirty cape", chance = 47500 },
-	{ id = 3114, chance = 28750 }, -- skull
-	{ name = "knife", chance = 25000 },
-	{ name = "broken helmet", chance = 23750 },
-	{ name = "dark armor", chance = 18750 },
-	{ name = "bug meat", chance = 12500 },
-	{ name = "combat knife", chance = 8750 },
-	{ name = "plate armor", chance = 7500 },
-	{ name = "studded shield", chance = 7500 },
-	{ name = "big bone", chance = 5000 },
-	{ name = "cape", chance = 5000 },
-	{ name = "life preserver", chance = 3750 },
-	{ name = "dwarven shield", chance = 1250 },
-	{ name = "lion spangenhelm", chance = 35 },
-	{ name = "lion plate", chance = 35 },
-	{ name = "lion shield", chance = 35 },
-	{ name = "lion longsword", chance = 35 },
-	{ name = "lion hammer", chance = 35 },
-	{ name = "lion axe", chance = 35 },
-	{ name = "lion longbow", chance = 35 },
-	{ name = "lion spellbook", chance = 35 },
-	{ name = "lion wand", chance = 35 },
-	{ name = "lion amulet", chance = 35 },
-	{ name = "lion rod", chance = 35 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -750, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 6000, chance = 30, type = COMBAT_HOLYDAMAGE, minDamage = -450, maxDamage = -750, length = 8, spread = 0, effect = CONST_ME_HOLYAREA, target = false },
-	{ name = "combat", interval = 2750, chance = 20, type = COMBAT_DEATHDAMAGE, minDamage = -400, maxDamage = -800, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 2500, chance = 22, type = COMBAT_DEATHDAMAGE, minDamage = -400, maxDamage = -500, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 3300, chance = 24, type = COMBAT_ICEDAMAGE, minDamage = -250, maxDamage = -350, length = 4, spread = 0, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -200, maxDamage = -500, radius = 4, effect = CONST_ME_BIGCLOUDS, target = false },
-}
-
-monster.defenses = {
 	defense = 60,
-	armor = 0,
-	--	mitigation = ???,
-	{ name = "speed", interval = 1000, chance = 10, speedChange = 160, effect = CONST_ME_POFF, target = false, duration = 4000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -30 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	defenses = {
+		{ hastens = { by = 0.16, lasts = 4 }, every = 1, chance = 10, effect = "poff" },
+	},
+})

@@ -1,151 +1,75 @@
-local mType = Game.createMonsterType("Undead Jester")
-local monster = {}
+monster("Undead Jester", {
+	health = 355, experience = 5, speed = 112,
+	outfit = { look = 273, legs = 114, addons = 2 },
+	race = "undead",
+	corpse = 18238,
+	pushes_creatures = false,
 
-monster.description = "an undead jester"
-monster.experience = 5
-monster.outfit = {
-	lookType = 273,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 114,
-	lookFeet = 0,
-	lookAddons = 2,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 388, class = "undead", kills = { 1, 2, 5 }, points = 10, stars = 0, occurrence = "very rare",
+		places = "Ab'Dendriel, Ankrahmun, Carlin, Darashia, Edron, Kazordoon, Liberty Bay, Port Hope, Svargrond, Thais, Venore and Yalahar, during the raids of April.",
+	},
 
-monster.raceId = 388
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5,
-	FirstUnlock = 1,
-	SecondUnlock = 2,
-	CharmsPoints = 10,
-	Stars = 0,
-	Occurrence = 3,
-	Locations = "Ab'Dendriel, Ankrahmun, Carlin, Darashia, Edron, Kazordoon, Liberty Bay, Port Hope, Svargrond, Thais, Venore and Yalahar, \z
-		during the raids of April.",
-}
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 107,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 355
-monster.maxHealth = 355
-monster.race = "undead"
-monster.corpse = 18238
-monster.speed = 112
-monster.manaCost = 0
+	says = {
+		"Who's bad?",
+		"I have a cunning plan!",
+		"Resistance is futile! You will be amused!",
+		"Pull my finger!",
+		"Why did the chicken cross the road? TO KILL YOU!!!",
+		"I will teach you all to mock me!",
+		"He who laughs last, laughs best!",
+		"Th-Th-Th-That's all, folks!",
+		"A zathroth priest, a druid and a paladin walk into a bar ...",
+		"Haha!",
+		"Doh!",
+		"Zathroth made me do it!",
+		"And now for something completely different!",
+		"You think this is funny now?",
+		"Are we having fun yet?",
+		"Did I do that?",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	-- From the statistics of the wiki (337 samples). ASSUMED(15.40): that the four limbs of the doll share the 3.6% of their name, and
+	-- the chance of the red piece of cloth, which is listed without a number
+	loot = {
+		{ 3578, chance = 56 }, -- fish
+		{ 8853, chance = 39 }, -- suspicious surprise bag
+		{ 3081, chance = 4.7 }, -- stone skin amulet
+		{ 5914, chance = 2.1 }, -- yellow piece of cloth
+		{ 5912, chance = 1.8 }, -- blue piece of cloth
+		{ 7159, chance = 1.8 }, -- green perch
+		{ 5909, chance = 1.2 }, -- white piece of cloth
+		{ 8781, chance = 0.9 }, -- part of a jester doll (left arm)
+		{ 8782, chance = 0.9 }, -- part of a jester doll (right arm)
+		{ 8783, chance = 0.9 }, -- part of a jester doll (left leg)
+		{ 8784, chance = 0.9 }, -- part of a jester doll (right leg)
+		{ 8780, chance = 0.59 }, -- the torso of a jester doll
+		{ 7158, chance = 0.59 }, -- rainbow trout
+		{ 5910, chance = 0.3 }, -- green piece of cloth
+		{ 5913, chance = 0.3 }, -- brown piece of cloth
+		{ 901, chance = 0.3 }, -- marlin
+		{ 8779, chance = 0.3 }, -- the head of a jester doll
+		{ 5911, chance = 0.1 }, -- red piece of cloth
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 10, earth = 100, fire = 20, ice = 30, holy = -20, death = 100 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 107,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	-- ASSUMED(15.40): the chance of each ability
+	attacks = {
+		{ "melee", damage = { 0, 3 } },
+		{ drunk = 20, chance = 15, range = 7, effect = "cake", missile = "cake" },
+		{ "undead jester paralyze", chance = 10 },
+		{ "undead jester summon", chance = 10 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Who's bad?", yell = false },
-	{ text = "I have a cunning plan!", yell = false },
-	{ text = "Resistance is futile! You will be amused!", yell = false },
-	{ text = "Pull my finger!", yell = false },
-	{ text = "Why did the chicken cross the road? TO KILL YOU!!!", yell = false },
-	{ text = "I will teach you all to mock me!", yell = false },
-	{ text = "He who laughs last, laughs best!", yell = false },
-	{ text = "Th-Th-Th-That's all, folks!", yell = false },
-	{ text = "A zathroth priest, a druid and a paladin walk into a bar ...", yell = false },
-	{ text = "Haha!", yell = false },
-	{ text = "Doh!", yell = false },
-	{ text = "Zathroth made me do it!", yell = false },
-	{ text = "And now for something completely different!", yell = false },
-	{ text = "You think this is funny now?", yell = false },
-	{ text = "Are we having fun yet?", yell = false },
-	{ text = "Did I do that?", yell = false },
-}
-
--- From the statistics of the wiki (337 samples). ASSUMED(15.40): that the four limbs of the doll share the 3.6% of their name, and
--- the chance of the red piece of cloth, which is listed without a number
-monster.loot = {
-	{ id = 3578, chance = 56000 }, -- fish
-	{ id = 8853, chance = 39000 }, -- suspicious surprise bag
-	{ id = 3081, chance = 4700 }, -- stone skin amulet
-	{ id = 5914, chance = 2100 }, -- yellow piece of cloth
-	{ id = 5912, chance = 1800 }, -- blue piece of cloth
-	{ id = 7159, chance = 1800 }, -- green perch
-	{ id = 5909, chance = 1200 }, -- white piece of cloth
-	{ id = 8781, chance = 900 }, -- part of a jester doll (left arm)
-	{ id = 8782, chance = 900 }, -- part of a jester doll (right arm)
-	{ id = 8783, chance = 900 }, -- part of a jester doll (left leg)
-	{ id = 8784, chance = 900 }, -- part of a jester doll (right leg)
-	{ id = 8780, chance = 590 }, -- the torso of a jester doll
-	{ id = 7158, chance = 590 }, -- rainbow trout
-	{ id = 5910, chance = 300 }, -- green piece of cloth
-	{ id = 5913, chance = 300 }, -- brown piece of cloth
-	{ id = 901, chance = 300 }, -- marlin
-	{ id = 8779, chance = 300 }, -- the head of a jester doll
-	{ id = 5911, chance = 100 }, -- red piece of cloth
-}
-
--- ASSUMED(15.40): the chance of each ability
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -3 },
-	{ name = "drunk", interval = 2000, chance = 15, range = 7, shootEffect = CONST_ANI_CAKE, effect = CONST_ME_CAKE, target = true, duration = 20000 },
-	{ name = "undead jester paralyze", interval = 2000, chance = 10, target = false },
-	{ name = "undead jester summon", interval = 2000, chance = 10, target = false },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 3,
-	mitigation = 0.20,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 10, maxDamage = 30, effect = CONST_ME_GIFT_WRAPS, target = false },
-	{ name = "invisible", interval = 2000, chance = 10, effect = CONST_ME_MORTAREA },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 3, defense = 5, mitigation = 0.2,
+	defenses = {
+		{ heals = { 10, 30 }, chance = 15, effect = "gift" },
+		{ invisible = 10, chance = 10, effect = "death area" },
+	},
+})

@@ -1,141 +1,52 @@
-local mType = Game.createMonsterType("Menacing Carnivor")
-local monster = {}
+monster("Menacing Carnivor", {
+	health = 3500, experience = 2112, speed = 170,
+	outfit = { look = 1138, head = 86, body = 51, legs = 83, feet = 91, addons = 3 },
+	corpse = 30103,
+	light = { level = 5, color = 184 },
 
-monster.description = "a menacing carnivor"
-monster.experience = 2112
-monster.outfit = {
-	lookType = 1138,
-	lookHead = 86,
-	lookBody = 51,
-	lookLegs = 83,
-	lookFeet = 91,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1723, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Carnivora's Rocks.",
+	},
 
-monster.raceId = 1723
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Carnivora's Rocks.",
-}
+	loot = {
+		{ "platinum coin", chance = 65.41, count = 8 },
+		{ "morning star", chance = 16.73 },
+		{ "ultimate mana potion", chance = 9.82 },
+		{ "violet glass plate", chance = 0.691 },
+		{ "crystal sword", chance = 4.75 },
+		{ "terra rod", chance = 4.48 },
+		{ "small ruby", chance = 4 },
+		{ "onyx chip", chance = 3.35 },
+		{ "green crystal fragment", chance = 3.18 },
+		{ "small enchanted ruby", chance = 2.05 },
+		{ "terra legs", chance = 2 },
+		{ "knight legs", chance = 1.78 },
+		{ "machete", chance = 1.73 },
+		{ "wand of voodoo", chance = 1.57 },
+		{ "heavy machete", chance = 1.24 },
+		{ "wand of starstorm", chance = 1.24 },
+		{ "wand of dragonbreath", chance = 0.97 },
+		{ "tiger eye", chance = 0.92 },
+		{ "opal", chance = 0.81 },
+		{ "iron helmet", chance = 0.76 },
+		{ "serpent sword", chance = 0.7 },
+		{ "wand of decay", chance = 0.49 },
+	},
 
-monster.health = 3500
-monster.maxHealth = 3500
-monster.race = "blood"
-monster.corpse = 30103
-monster.speed = 170
-monster.manaCost = 0
+	resists = { physical = 50, ice = -20 },
+	reflects = { physical = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	attacks = {
+		{ "melee", damage = { 300, 450 } },
+		{ element = "life drain", damage = { 100, 180 }, chance = 20, length = 4, effect = "smoke" },
+		{ element = "life drain", damage = { 100, 200 }, chance = 14, length = 4, effect = "poison area" },
+		{ element = "physical", damage = { 150, 330 }, chance = 15, radius = 4, effect = "groundshaker" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 5,
-	color = 184,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 65410, maxCount = 8 },
-	{ name = "morning star", chance = 16730 },
-	{ name = "ultimate mana potion", chance = 9820 },
-	{ name = "violet glass plate", chance = 691 },
-	{ name = "crystal sword", chance = 4750 },
-	{ name = "terra rod", chance = 4480 },
-	{ name = "small ruby", chance = 4000 },
-	{ name = "onyx chip", chance = 3350 },
-	{ name = "green crystal fragment", chance = 3180 },
-	{ name = "small enchanted ruby", chance = 2050 },
-	{ name = "terra legs", chance = 2000 },
-	{ name = "knight legs", chance = 1780 },
-	{ name = "machete", chance = 1730 },
-	{ name = "wand of voodoo", chance = 1570 },
-	{ name = "heavy machete", chance = 1240 },
-	{ name = "wand of starstorm", chance = 1240 },
-	{ name = "wand of dragonbreath", chance = 970 },
-	{ name = "tiger eye", chance = 920 },
-	{ name = "opal", chance = 810 },
-	{ name = "iron helmet", chance = 760 },
-	{ name = "serpent sword", chance = 700 },
-	{ name = "wand of decay", chance = 490 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = -300, maxDamage = -450 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -180, length = 4, spread = 0, effect = CONST_ME_SMOKE, target = false },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -200, length = 4, spread = 0, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -150, maxDamage = -330, radius = 4, effect = CONST_ME_GROUNDSHAKER, target = false },
-}
-
-monster.defenses = {
-	defense = 0,
-	armor = 68,
-	mitigation = 1.88,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 150, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.reflects = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 50 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 68, mitigation = 1.88,
+	defenses = {
+		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
+	},
+})

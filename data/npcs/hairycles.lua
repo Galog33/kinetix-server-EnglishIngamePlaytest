@@ -1,31 +1,31 @@
-local internalNpcName = "Hairycles"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
+local function onTradeRequest(npc, creature)
+	if Player(creature):getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline) < 18 then
+		return false
+	end
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
+	return true
+end
 
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 117,
-	lookHead = 10,
-	lookBody = 20,
-	lookLegs = 30,
-	lookFeet = 40,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Hairycles", {
+	outfit = { look = 117, head = 10, body = 20, legs = 30, feet = 40 },
+	shop = {
+		{ "banana", buy = 2 },
+		{ "monkey statue 'hear' kit", id = 5055, buy = 65 },
+		{ "monkey statue 'see' kit", id = 5046, buy = 65 },
+		{ "monkey statue 'speak' kit", id = 5056, buy = 65 },
+	},
+	answers = {
+		{ "busy", text = "Me great {wizard}. Me great doctor of {ape people}. Me know many plants. Me old and me have seen many things." },
+		{ "wizard", text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." },
+		{ "things", text = "Things not good now. Need helper to do {mission} for me people." },
+		{ "ape people", text = "We be {kongra}, {sibang} and {merlkin}. Strange hairless ape people live in city called Port Hope." },
+		{ "kongra", text = "Kongra verry strong. Kongra verry angry verry fast. Take care when kongra comes. Better climb on highest tree." },
+		{ "sibang", text = "Sibang verry fast and funny. Sibang good gather food. Sibang know {jungle} well." },
+		{ "merlkin", text = "Merlkin we are. Merlkin verry wise, merlkin learn many things quick. Teach other apes things a lot. Making {heal} and making {magic}." },
+		{ "magic", text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." },
+		{ "jungle", text = "Jungle is dangerous. Jungle also provides us food. Take care when in jungle and safe you be." },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -461,33 +461,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "busy" }, StdModule.say, { npcHandler = npcHandler, text = "Me great {wizard}. Me great doctor of {ape people}. Me know many plants. Me old and me have seen many things." })
-keywordHandler:addKeyword({ "wizard" }, StdModule.say, { npcHandler = npcHandler, text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." })
-keywordHandler:addKeyword({ "things" }, StdModule.say, { npcHandler = npcHandler, text = "Things not good now. Need helper to do {mission} for me people." })
-keywordHandler:addKeyword({ "ape people" }, StdModule.say, { npcHandler = npcHandler, text = "We be {kongra}, {sibang} and {merlkin}. Strange hairless ape people live in city called Port Hope." })
-keywordHandler:addKeyword({ "kongra" }, StdModule.say, { npcHandler = npcHandler, text = "Kongra verry strong. Kongra verry angry verry fast. Take care when kongra comes. Better climb on highest tree." })
-keywordHandler:addKeyword({ "sibang" }, StdModule.say, { npcHandler = npcHandler, text = "Sibang verry fast and funny. Sibang good gather food. Sibang know {jungle} well." })
-keywordHandler:addKeyword({ "merlkin" }, StdModule.say, { npcHandler = npcHandler, text = "Merlkin we are. Merlkin verry wise, merlkin learn many things quick. Teach other apes things a lot. Making {heal} and making {magic}." })
-keywordHandler:addKeyword({ "magic" }, StdModule.say, { npcHandler = npcHandler, text = "We see many things and learning quick. Merlkin magic learn quick, quick. We just watch and learn. Sometimes we try and learn." })
-keywordHandler:addKeyword({ "jungle" }, StdModule.say, { npcHandler = npcHandler, text = "Jungle is dangerous. Jungle also provides us food. Take care when in jungle and safe you be." })
-
-local function onTradeRequest(npc, creature)
-	if Player(creature):getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline) < 18 then
-		return false
-	end
-
-	return true
-end
-
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "banana", clientId = 3587, buy = 2 },
-	{ itemName = "monkey statue 'hear' kit", clientId = 5055, buy = 65 },
-	{ itemName = "monkey statue 'see' kit", clientId = 5046, buy = 65 },
-	{ itemName = "monkey statue 'speak' kit", clientId = 5056, buy = 65 },
-}
-
-npcType:register(npcConfig)

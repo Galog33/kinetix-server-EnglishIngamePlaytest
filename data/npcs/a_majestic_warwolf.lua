@@ -1,26 +1,11 @@
-local internalNpcName = "A Majestic Warwolf"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("A Majestic Warwolf", {
+	outfit = { look = 3 },
+	messages = {
+		greet = "Interesting. A human who can speak the language of wolves.",
+		farewell = "YOOOOUHHOOOUU!",
+		walkaway = "YOOOOUHHOOOUU!",
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -56,10 +41,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Interesting. A human who can speak the language of wolves.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "YOOOOUHHOOOUU!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "YOOOOUHHOOOUU!")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

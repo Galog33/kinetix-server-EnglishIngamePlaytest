@@ -1,103 +1,142 @@
-local internalNpcName = "Captain Bluebear"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 19,
-	lookBody = 69,
-	lookLegs = 125,
-	lookFeet = 50,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Passages to Carlin, Ab'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Yalahar, Roshamuul, Krailos, Oramond and Svargrond." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, action, condition)
-	if condition then
-		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." }, condition)
-	end
-
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("carlin", 110, Position(32387, 31820, 6), function(player)
-	if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 1 then
-		player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 2)
-	end
-end)
-
-addTravelKeyword("ab'dendriel", 130, Position(32734, 31668, 6))
-addTravelKeyword("edron", 160, Position(33175, 31764, 6))
-addTravelKeyword("venore", 170, Position(32954, 32022, 6))
-addTravelKeyword("port hope", 160, Position(32527, 32784, 6))
-addTravelKeyword("roshamuul", 210, Position(33494, 32567, 7))
-addTravelKeyword("svargrond", 180, Position(32341, 31108, 6))
-addTravelKeyword("liberty bay", 180, Position(32285, 32892, 6))
-addTravelKeyword("yalahar", 200, Position(32816, 31272, 6), nil, function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Thais) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
-end)
-addTravelKeyword("oramond", 150, Position(33479, 31985, 7))
-addTravelKeyword("krailos", 230, Position(33492, 31712, 6))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(32320, 32219, 6), Position(32321, 32210, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Captain Bluebear from the Royal Tibia Line." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this sailing-ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this sailing-ship." })
-keywordHandler:addKeyword({ "ship" }, StdModule.say, { npcHandler = npcHandler, text = "The Royal Tibia Line connects all seaside towns of Tibia." })
-keywordHandler:addKeyword({ "line" }, StdModule.say, { npcHandler = npcHandler, text = "The Royal Tibia Line connects all seaside towns of Tibia." })
-keywordHandler:addKeyword({ "company" }, StdModule.say, { npcHandler = npcHandler, text = "The Royal Tibia Line connects all seaside towns of Tibia." })
-keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "The Royal Tibia Line connects all seaside towns of Tibia." })
-keywordHandler:addKeyword({ "good" }, StdModule.say, { npcHandler = npcHandler, text = "We can transport everything you want." })
-keywordHandler:addKeyword({ "passenger" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to welcome you on board." })
-keywordHandler:addKeyword({ "trip" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "route" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "destination" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" })
-keywordHandler:addKeyword({ "ice" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
-keywordHandler:addKeyword({ "senja" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
-keywordHandler:addKeyword({ "folda" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
-keywordHandler:addKeyword({ "vega" }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry, but we don't serve the routes to the Ice Islands." })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "I'm not sailing there. This route is afflicted by a ghostship! However I've heard that Captain Fearless from Venore sails there." })
-keywordHandler:addKeyword({ "darama" }, StdModule.say, { npcHandler = npcHandler, text = "I'm not sailing there. This route is afflicted by a ghostship! However I've heard that Captain Fearless from Venore sails there." })
-keywordHandler:addKeyword({ "ghost" }, StdModule.say, { npcHandler = npcHandler, text = "Many people who sailed to Darashia never returned because they were attacked by a ghostship! I'll never sail there!" })
-keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler, text = "This is Thais. Where do you want to go?" })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Recommend us if you were satisfied with our service.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "inquisition" }, StdModule.say, { npcHandler = npcHandler, text = "A direct edict from the honorable Henricus orders me to give passage to all potential recruits for a dangerous mission on an island to the north-east." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Bluebear", {
+	job = "sailor",
+	outfit = { look = 129, head = 19, body = 69, legs = 125, feet = 50 },
+	says = { "Passages to Carlin, Ab'Dendriel, Edron, Venore, Port Hope, Liberty Bay, Yalahar, Roshamuul, Krailos, Oramond and Svargrond." },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Good bye. Recommend us if you were satisfied with our service.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{
+			"carlin",
+			text = "Do you seek a passage to Carlin for |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = {
+				travel = Position(32387, 31820, 6),
+				action = function(player)
+					if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01) == 1 then
+						player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission01, 2)
+					end
+				end,
+			},
+			no = "We would like to serve you some time.",
+		},
+		{
+			"ab'dendriel",
+			text = "Do you seek a passage to Ab'dendriel for |TRAVELCOST|?",
+			cost = 130,
+			discount = "postman",
+			yes = { travel = Position(32734, 31668, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(33175, 31764, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"venore",
+			text = "Do you seek a passage to Venore for |TRAVELCOST|?",
+			cost = 170,
+			discount = "postman",
+			yes = { travel = Position(32954, 32022, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"port hope",
+			text = "Do you seek a passage to Port Hope for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(32527, 32784, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"roshamuul",
+			text = "Do you seek a passage to Roshamuul for |TRAVELCOST|?",
+			cost = 210,
+			discount = "postman",
+			yes = { travel = Position(33494, 32567, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"svargrond",
+			text = "Do you seek a passage to Svargrond for |TRAVELCOST|?",
+			cost = 180,
+			discount = "postman",
+			yes = { travel = Position(32341, 31108, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"liberty bay",
+			text = "Do you seek a passage to Liberty Bay for |TRAVELCOST|?",
+			cost = 180,
+			discount = "postman",
+			yes = { travel = Position(32285, 32892, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"yalahar",
+			text = "I'm sorry but I don't sail there.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Thais) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
+			end,
+		},
+		{
+			"yalahar",
+			text = "Do you seek a passage to Yalahar for |TRAVELCOST|?",
+			cost = 200,
+			discount = "postman",
+			yes = { travel = Position(32816, 31272, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"oramond",
+			text = "Do you seek a passage to Oramond for |TRAVELCOST|?",
+			cost = 150,
+			discount = "postman",
+			yes = { travel = Position(33479, 31985, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"krailos",
+			text = "Do you seek a passage to Krailos for |TRAVELCOST|?",
+			cost = 230,
+			discount = "postman",
+			yes = { travel = Position(33492, 31712, 6) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(32320, 32219, 6), Position(32321, 32210, 6) } },
+		{ "name", text = "My name is Captain Bluebear from the Royal Tibia Line." },
+		{ "job", text = "I am the captain of this sailing-ship." },
+		{ "captain", text = "I am the captain of this sailing-ship." },
+		{ "ship", text = "The Royal Tibia Line connects all seaside towns of Tibia." },
+		{ "line", text = "The Royal Tibia Line connects all seaside towns of Tibia." },
+		{ "company", text = "The Royal Tibia Line connects all seaside towns of Tibia." },
+		{ "tibia", text = "The Royal Tibia Line connects all seaside towns of Tibia." },
+		{ "good", text = "We can transport everything you want." },
+		{ "passenger", text = "We would like to welcome you on board." },
+		{ "trip", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "route", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "passage", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "town", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "destination", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "sail", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "go", text = "Where do you want to go? To {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Liberty Bay}, {Svargrond}, {Yalahar}, {Roshamuul}, {Oramond} or {Edron}?" },
+		{ "ice", text = "I'm sorry, but we don't serve the routes to the Ice Islands." },
+		{ "senja", text = "I'm sorry, but we don't serve the routes to the Ice Islands." },
+		{ "folda", text = "I'm sorry, but we don't serve the routes to the Ice Islands." },
+		{ "vega", text = "I'm sorry, but we don't serve the routes to the Ice Islands." },
+		{ "darashia", text = "I'm not sailing there. This route is afflicted by a ghostship! However I've heard that Captain Fearless from Venore sails there." },
+		{ "darama", text = "I'm not sailing there. This route is afflicted by a ghostship! However I've heard that Captain Fearless from Venore sails there." },
+		{ "ghost", text = "Many people who sailed to Darashia never returned because they were attacked by a ghostship! I'll never sail there!" },
+		{ "thais", text = "This is Thais. Where do you want to go?" },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "inquisition", text = "A direct edict from the honorable Henricus orders me to give passage to all potential recruits for a dangerous mission on an island to the north-east." },
+	},
+})

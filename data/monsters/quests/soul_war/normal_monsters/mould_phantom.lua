@@ -1,138 +1,50 @@
-local mType = Game.createMonsterType("Mould Phantom")
-local monster = {}
+monster("Mould Phantom", {
+	health = 28000, experience = 18330, speed = 240,
+	outfit = { look = 1298, head = 106, body = 60, legs = 131, feet = 116 },
+	race = "undead",
+	corpse = 34133,
+	pushes_creatures = false,
 
-monster.description = "a mould phantom"
-monster.experience = 18330
-monster.outfit = {
-	lookType = 1298,
-	lookHead = 106,
-	lookBody = 60,
-	lookLegs = 131,
-	lookFeet = 116,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1945, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Rotten Wasteland.",
+	},
 
-monster.raceId = 1945
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Rotten Wasteland.",
-}
+	retarget = false,
+	distance = 4,
+	events = { "FourthTaintBossesPrepareDeath" },
 
-monster.events = {
-	"FourthTaintBossesPrepareDeath",
-}
+	says = { "Everything decomposes.", "I love the smell of rotten flesh.", "The earth will take you back." },
 
-monster.health = 28000
-monster.maxHealth = 28000
-monster.race = "undead"
-monster.corpse = 34133
-monster.speed = 240
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", chance = 57.37 },
+		{ "gold ingot", chance = 11.84 },
+		{ "wand of starstorm", chance = 4.44 },
+		{ "green gem", chance = 3.8 },
+		{ "violet gem", chance = 3.55 },
+		{ "mould heart", chance = 3.49 },
+		{ "wand of defiance", chance = 2.93 },
+		{ "blue gem", chance = 2.44 },
+		{ "wand of voodoo", chance = 2.36 },
+		{ "mould robe", chance = 2.2 },
+		{ 23542, chance = 1.07 }, -- collar of blue plasma
+		{ 23529, chance = 1.04 }, -- ring of blue plasma
+		{ "ornate crossbow", chance = 0.84 },
+		{ "crystal crossbow", chance = 0.62 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { physical = -10, earth = 50 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 900 } },
+		{ "poison chain", damage = { 1000, 1250 }, chance = 15, range = 7 },
+		{ element = "earth", damage = { 1100, 1350 }, every = 3, chance = 20, radius = 4, effect = "green rings" },
+		{ element = "holy", damage = { 1030, 1350 }, chance = 25, range = 7, effect = "holy", missile = "small holy" },
+		{ element = "holy", damage = { 1100, 1300 }, chance = 25, range = 7, radius = 4, effect = "holy", missile = "small holy", aim = "target" },
+		{ "extended holy chain", damage = { 400, 700 }, chance = 15, range = 7 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Everything decomposes.", yell = false },
-	{ text = "I love the smell of rotten flesh.", yell = false },
-	{ text = "The earth will take you back.", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 57370 },
-	{ name = "gold ingot", chance = 11840 },
-	{ name = "wand of starstorm", chance = 4440 },
-	{ name = "green gem", chance = 3800 },
-	{ name = "violet gem", chance = 3550 },
-	{ name = "mould heart", chance = 3490 },
-	{ name = "wand of defiance", chance = 2930 },
-	{ name = "blue gem", chance = 2440 },
-	{ name = "wand of voodoo", chance = 2360 },
-	{ name = "mould robe", chance = 2200 },
-	{ id = 23542, chance = 1070 }, -- collar of blue plasma
-	{ id = 23529, chance = 1040 }, -- ring of blue plasma
-	{ name = "ornate crossbow", chance = 840 },
-	{ name = "crystal crossbow", chance = 620 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -900 },
-	{ name = "poison chain", interval = 2000, chance = 15, minDamage = -1000, maxDamage = -1250, range = 7 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1100, maxDamage = -1350, radius = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HOLYDAMAGE, minDamage = -1030, maxDamage = -1350, range = 7, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYDAMAGE, target = true },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HOLYDAMAGE, minDamage = -1100, maxDamage = -1300, radius = 4, range = 7, shootEffect = CONST_ANI_SMALLHOLY, effect = CONST_ME_HOLYDAMAGE, target = true },
-	{ name = "extended holy chain", interval = 2000, chance = 15, minDamage = -400, maxDamage = -700, range = 7 },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	mitigation = 2.45,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 50 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100, mitigation = 2.45,
+})

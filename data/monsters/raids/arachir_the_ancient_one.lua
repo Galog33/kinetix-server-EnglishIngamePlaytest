@@ -1,127 +1,51 @@
-local mType = Game.createMonsterType("Arachir the Ancient One")
-local monster = {}
+monster("Arachir the Ancient One", {
+	description = "Arachir the Ancient One",
+	health = 1600, experience = 1800, speed = 143,
+	outfit = { look = 287 },
+	race = "undead",
+	corpse = 8109,
+	reward_boss = true,
 
-monster.description = "Arachir the Ancient One"
-monster.experience = 1800
-monster.outfit = {
-	lookType = 287,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 478, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 478,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 10 },
 
-monster.health = 1600
-monster.maxHealth = 1600
-monster.race = "undead"
-monster.corpse = 8109
-monster.speed = 143
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Lich", chance = 100, interval = 9000, count = 2 },
+	says = {
+		"I was the shadow that haunted the cradle of humanity!",
+		"Your worthles existence will nourish something greater!",
+		"I exist since eons and you want to defy me?",
+		"Can you feel the passage of time, mortal?",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I was the shadow that haunted the cradle of humanity!", yell = false },
-	{ text = "Your worthles existence will nourish something greater!", yell = false },
-	{ text = "I exist since eons and you want to defy me?", yell = false },
-	{ text = "Can you feel the passage of time, mortal?", yell = false },
-}
+	loot = {
+		{ 7416, chance = 1.2 }, -- bloody edge
+		{ 236, chance = 10 }, -- strong health potion
+		{ 3114, chance = 10 }, -- skull
+		{ 3031, count = 98 }, -- gold coin
+		{ 8192 }, -- vampire lord token
+		{ 3035, chance = 50, count = 5 }, -- platinum coin
+		{ 3434, chance = 6.3 }, -- vampire shield
+		{ 3027, chance = 8.98 }, -- black pearl
+	},
 
-monster.loot = {
-	{ id = 7416, chance = 1200 }, -- bloody edge
-	{ id = 236, chance = 10000 }, -- strong health potion
-	{ id = 3114, chance = 10000 }, -- skull
-	{ id = 3031, chance = 100000, maxCount = 98 }, -- gold coin
-	{ id = 8192, chance = 100000 }, -- vampire lord token
-	{ id = 3035, chance = 50000, maxCount = 5 }, -- platinum coin
-	{ id = 3434, chance = 6300 }, -- vampire shield
-	{ id = 3027, chance = 8980 }, -- black pearl
-}
+	resists = { physical = 1, energy = 5, earth = 100, fire = -1, ice = 5, holy = -5, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 70, attack = 95 },
-	{ name = "combat", interval = 9000, chance = 100, type = COMBAT_DEATHDAMAGE, minDamage = -120, maxDamage = -300, radius = 3, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_DEATHDAMAGE, minDamage = 0, maxDamage = -120, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-}
+	attacks = {
+		{ "melee", skill = 70, attack = 95 },
+		{ element = "death", damage = { 120, 300 }, every = 9, radius = 3, effect = "death area" },
+		{ element = "death", damage = { 0, 120 }, every = 1, chance = 12, effect = "death area", missile = "sudden death" },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 1.04,
-	{ name = "combat", interval = 1000, chance = 12, type = COMBAT_HEALING, minDamage = 100, maxDamage = 235, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 3000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-	{ name = "outfit", interval = 4500, chance = 30, target = false, duration = 4000, outfitMonster = "bat" },
-}
+	armor = 30, defense = 30, mitigation = 1.04,
+	defenses = {
+		{ heals = { 100, 235 }, every = 1, chance = 12, effect = "blue magic" },
+		{ invisible = 10, every = 3, chance = 25, effect = "blue magic" },
+		{ becomes = { monster = "bat", lasts = 4 }, every = 4.5, chance = 30 },
+	},
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 1 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -1 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Lich", every = 9 },
+	},
+})

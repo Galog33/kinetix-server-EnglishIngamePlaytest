@@ -1,38 +1,21 @@
-local internalNpcName = "Emael"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 289,
-	lookHead = 114,
-	lookBody = 114,
-	lookLegs = 75,
-	lookFeet = 113,
-	lookAddons = 1,
-	lookMount = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Not enough space for all my trophies..." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Emael", {
+	job = "trader",
+	outfit = { look = 289, head = 114, body = 114, legs = 75, feet = 113, addons = 1 },
+	says = { "Not enough space for all my trophies..." },
+	messages = {
+		greet = {
+			"Hello! Ever asked yourself who killed all the monsters for the wall trophies? Yeah, that was me, Emael the Beasthunter! I am an expert in displaying trophies. ...",
+			"So if you have at least some dangerous monster to show off I strongly advise you to aquire a {podium} of vigour.",
+		},
+		farewell = "I wish you a good hunt. Goodbye!",
+		walkaway = "Good hunting!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "name", text = "My name is Emael." },
+		{ "job", text = "My job is to showcase the trophies of slain monsters as aesthetical as possible. You can admire my work here in the Adventurers' Guild." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -89,14 +72,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-npcHandler:setMessage(MESSAGE_GREET, { "Hello! Ever asked yourself who killed all the monsters for the wall trophies? Yeah, that was me, Emael the Beasthunter! I am an expert in displaying trophies. ...", "So if you have at least some dangerous monster to show off I strongly advise you to aquire a {podium} of vigour." })
-npcHandler:setMessage(MESSAGE_FAREWELL, "I wish you a good hunt. Goodbye!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good hunting!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Emael." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "My job is to showcase the trophies of slain monsters as aesthetical as possible. You can admire my work here in the Adventurers' Guild." })
-
-npcType:register(npcConfig)

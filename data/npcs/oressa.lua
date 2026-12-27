@@ -1,111 +1,3 @@
-local internalNpcName = "Oressa"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 148,
-	lookHead = 114,
-	lookBody = 78,
-	lookLegs = 96,
-	lookFeet = 114,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{
-		text = "You can't take it all with you - sell your Dawnport things before \z
-		you receive the gear of your definite vocation!",
-	},
-	{ text = "Leave all Dawnport things behind you and choose your destiny!" },
-	{ text = "Come to me if you need healing!" },
-	{ text = "Choose your vocation and explore the mainland!" },
-	{ text = "Talk to me to choose your definite vocation! Become a knight, paladin, druid or sorcerer!" },
-	{ text = "World needs brave adventurers like you. Choose your vocation and sail to the mainland!" },
-	{ text = "Poisoned? Bleeding? Wounded? I can help!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Basic keywords
-keywordHandler:addKeyword({ "name" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I am Oressa Fourwinds, the {healer}. ",
-})
-keywordHandler:addKeyword({ "healer" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "If you are hurt my child, I will {heal} your wounds.",
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I can {heal} you if you are hurt. I can also help you choose your {vocation}. ",
-})
-keywordHandler:addKeyword({ "doors" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Behind each of those doors, the equipment and skills of one vocation lies - \z
-		sorcerer, paladin, knight or druid. ...",
-	"When you have reached level 8, you can choose your definite vocation. You have to talk to me to receive it, \z
-		and then you may open one of the doors, take up your vocation's gear, and leave the island. But be aware: ...",
-	"Once you have chosen your vocation and stepped through a door, you cannot go back or choose a different vocation. \z
-		So choose well!",
-})
-keywordHandler:addKeyword({ "inigo" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "He has seen much, and likes to help the younger ones. If you have questions about what to do, \z
-			or whom to ask for anything, go to Inigo.",
-})
-keywordHandler:addKeyword({ "richard" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Found a new way of living and took to it like a fish to water.",
-})
-keywordHandler:addKeyword({ "coltrayne" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Ah. Some wounds never heal. <sighs> Shipwrecked in body and mind. Nowhere to go, so he doesn't leave.",
-})
-keywordHandler:addKeyword({ "morris" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "He broods over problems he won't share. But maybe you can help him with a little quest or two.",
-})
-keywordHandler:addKeyword({ "hamish" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "He lives only for his experiments and potions",
-})
-keywordHandler:addKeyword({ "menesto" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "He is injured? Then I should see to his wounds. I will pack some herbs and be off presently. Thank you.",
-})
-keywordHandler:addKeyword({ "dawnport" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"This is a strange place. Many beings are called to it. I dreamed of it long before I came here. ...",
-		"Something spoke to me, telling me I had to be its voice; a voice of the Oracle here for the sake of \z
-			the adventurers that would come to defend {World} against evil and need to {choose} their destiny.",
-	},
-})
-keywordHandler:addKeyword({ "rookgaard" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I have heard of it, yes.",
-})
-keywordHandler:addKeyword({ "key" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I believe it has been lost. You should ask Mr Morris or some of the others about it.",
-})
-
 --From topic of vocation to topic of the "yes" message (choosing vocation)
 local topicTable = {
 	[5] = VOCATION.ID.KNIGHT,
@@ -122,6 +14,52 @@ local vocationRoomPositions = {
 	[7] = { x = 32073, y = 31883, z = 6 },
 	[8] = { x = 32054, y = 31883, z = 6 },
 }
+
+local npcHandler = npc("Oressa", {
+	job = "sailor",
+	outfit = { look = 148, head = 114, body = 78, legs = 96, feet = 114, addons = 2 },
+	says = {
+		"You can't take it all with you - sell your Dawnport things before you receive the gear of your definite vocation!",
+		"Leave all Dawnport things behind you and choose your destiny!",
+		"Come to me if you need healing!",
+		"Choose your vocation and explore the mainland!",
+		"Talk to me to choose your definite vocation! Become a knight, paladin, druid or sorcerer!",
+		"World needs brave adventurers like you. Choose your vocation and sail to the mainland!",
+		"Poisoned? Bleeding? Wounded? I can help!",
+	},
+	messages = {
+		farewell = "Good bye, child.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		{ "name", text = "I am Oressa Fourwinds, the {healer}. " },
+		{ "healer", text = "If you are hurt my child, I will {heal} your wounds." },
+		{ "job", text = "I can {heal} you if you are hurt. I can also help you choose your {vocation}. " },
+		{
+			"doors",
+			text = {
+				"Behind each of those doors, the equipment and skills of one vocation lies - sorcerer, paladin, knight or druid. ...",
+				"When you have reached level 8, you can choose your definite vocation. You have to talk to me to receive it, and then you may open one of the doors, take up your vocation's gear, and leave the island. But be aware: ...",
+				"Once you have chosen your vocation and stepped through a door, you cannot go back or choose a different vocation. So choose well!",
+			},
+		},
+		{ "inigo", text = "He has seen much, and likes to help the younger ones. If you have questions about what to do, or whom to ask for anything, go to Inigo." },
+		{ "richard", text = "Found a new way of living and took to it like a fish to water." },
+		{ "coltrayne", text = "Ah. Some wounds never heal. <sighs> Shipwrecked in body and mind. Nowhere to go, so he doesn't leave." },
+		{ "morris", text = "He broods over problems he won't share. But maybe you can help him with a little quest or two." },
+		{ "hamish", text = "He lives only for his experiments and potions" },
+		{ "menesto", text = "He is injured? Then I should see to his wounds. I will pack some herbs and be off presently. Thank you." },
+		{
+			"dawnport",
+			text = {
+				"This is a strange place. Many beings are called to it. I dreamed of it long before I came here. ...",
+				"Something spoke to me, telling me I had to be its voice; a voice of the Oracle here for the sake of the adventurers that would come to defend {World} against evil and need to {choose} their destiny.",
+			},
+		},
+		{ "rookgaard", text = "I have heard of it, yes." },
+		{ "key", text = "I believe it has been lost. You should ask Mr Morris or some of the others about it." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -401,10 +339,4 @@ end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, child.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

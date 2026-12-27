@@ -1,71 +1,5 @@
-local internalNpcName = "Cledwyn"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 150
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 114,
-	lookBody = 0,
-	lookLegs = 76,
-	lookFeet = 94,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.currency = 22516
-
-npcConfig.shop = {
-	{ itemName = "earthheart cuirass", clientId = 22521, buy = 100 },
-	{ itemName = "earthheart hauberk", clientId = 22522, buy = 100 },
-	{ itemName = "earthheart platemail", clientId = 22523, buy = 100 },
-	{ itemName = "earthmind raiment", clientId = 22535, buy = 100 },
-	{ itemName = "earthsoul tabard", clientId = 22531, buy = 100 },
-	{ itemName = "fireheart cuirass", clientId = 22518, buy = 100 },
-	{ itemName = "fireheart hauberk", clientId = 22519, buy = 100 },
-	{ itemName = "fireheart platemail", clientId = 22520, buy = 100 },
-	{ itemName = "firemind raiment", clientId = 22534, buy = 100 },
-	{ itemName = "firesoul tabard", clientId = 22530, buy = 100 },
-	{ itemName = "frostheart cuirass", clientId = 22527, buy = 100 },
-	{ itemName = "frostheart hauberk", clientId = 22528, buy = 100 },
-	{ itemName = "frostheart platemail", clientId = 22529, buy = 100 },
-	{ itemName = "frostmind raiment", clientId = 22537, buy = 100 },
-	{ itemName = "frostsoul tabard", clientId = 22533, buy = 100 },
-	{ itemName = "magic shield potion", clientId = 35563, buy = 1 },
-	{ itemName = "thunderheart cuirass", clientId = 22524, buy = 100 },
-	{ itemName = "thunderheart hauberk", clientId = 22525, buy = 100 },
-	{ itemName = "thunderheart platemail", clientId = 22526, buy = 100 },
-	{ itemName = "thundermind raiment", clientId = 22536, buy = 100 },
-	{ itemName = "thundersoul tabard", clientId = 22532, buy = 100 },
-	{ itemName = "magma robe", clientId = 50278, buy = 100 },
-}
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Trading tokens! First-class bargains!" },
-	{ text = "Bespoke armor for all vocations! For the cost of some tokens only!" },
-	{ text = "Tokens! Bring your tokens!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local charge = {}
-
 local chargePrice = {}
-
 local chargeItem = {
 	["pendulet"] = { noChargeID = 29429, ChargeID = 30344 },
 	["sleep shawl"] = { noChargeID = 29428, ChargeID = 30342 },
@@ -80,6 +14,53 @@ local chargeItem = {
 	["merudri brooch"] = { noChargeID = 50156, ChargeID = 50154 },
 	["ethereal ring"] = { noChargeID = 50150, ChargeID = 50147 },
 }
+
+local npcHandler = npc("Cledwyn", {
+	health = 150,
+	outfit = { look = 128, head = 114, legs = 76, feet = 94, addons = 3 },
+	currency = 22516,
+	says = {
+		"Trading tokens! First-class bargains!",
+		"Bespoke armor for all vocations! For the cost of some tokens only!",
+		"Tokens! Bring your tokens!",
+	},
+	shop = {
+		{ "earthheart cuirass", buy = 100 },
+		{ "earthheart hauberk", buy = 100 },
+		{ "earthheart platemail", buy = 100 },
+		{ "earthmind raiment", buy = 100 },
+		{ "earthsoul tabard", buy = 100 },
+		{ "fireheart cuirass", buy = 100 },
+		{ "fireheart hauberk", buy = 100 },
+		{ "fireheart platemail", buy = 100 },
+		{ "firemind raiment", buy = 100 },
+		{ "firesoul tabard", buy = 100 },
+		{ "frostheart cuirass", buy = 100 },
+		{ "frostheart hauberk", buy = 100 },
+		{ "frostheart platemail", buy = 100 },
+		{ "frostmind raiment", buy = 100 },
+		{ "frostsoul tabard", buy = 100 },
+		{ "magic shield potion", buy = 1 },
+		{ "thunderheart cuirass", buy = 100 },
+		{ "thunderheart hauberk", buy = 100 },
+		{ "thunderheart platemail", buy = 100 },
+		{ "thundermind raiment", buy = 100 },
+		{ "thundersoul tabard", buy = 100 },
+		{ "magma robe", buy = 100 },
+	},
+	messages = {
+		greet = "Blessings, Player! How may I be of service? Do you wish to trade some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "cledwyn", text = "Named after my grandfather. He was a gifted jeweller. Lost in the field looking for rare stones, alas." },
+		{ "family", text = "You might find some O'Reilly in some other town, just like me. We're all vagabonds, really. <smiles winningly> Always on the move to trade precious tokens. ... There's a little family competition on who's the most successful token hunter, so if you should have any tokens with you, I'd be delighted to trade you some. <bows>" },
+		{ "name", text = "<bows> Cledwyn O'Reilly, bespoke smith and token trader, at your service." },
+		{ "city", text = "A most delightful place! You meet all sorts here. Some very pretty ladies, too. <winks> And I am looking forward to a good beer in the tavern after sunset." },
+		{ "yana", text = "You already met her? Yes, she's my cousin. She also collects rare tokens, but unlike me she's interested in gold tokens. Call this passion something of a family trait." },
+		{ "job", text = "Well, I'm a smith by trade, but my passion is to collect rare tokens made of metal or gemstones. It's something of a family trait. ... All of my family have a passion for some precious stone or metal, but as we're craftsmen, not warriors, we prefer to trade for what we want. ... At the moment, I'm rather interested in silver tokens. ... If you should happen to have any with you, I'll forge you a first-class armour in return for 100 of 'em." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -178,22 +159,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Blessings, Player! How may I be of service? Do you wish to trade some {token}s, or would you like some {information} or {talk}? Should I {enchant} certain items for you?")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "cledwyn" }, StdModule.say, { npcHandler = npcHandler, text = "Named after my grandfather. He was a gifted jeweller. Lost in the field looking for rare stones, alas." })
-keywordHandler:addKeyword(
-	{ "family" },
-	StdModule.say,
-	{ npcHandler = npcHandler, text = "You might find some O'Reilly in some other town, just like me. We're all vagabonds, really. <smiles winningly> Always on the move to trade precious tokens. ... There's a little family competition on who's the most successful token hunter, so if you should have any tokens with you, I'd be delighted to trade you some. <bows>" }
-)
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "<bows> Cledwyn O'Reilly, bespoke smith and token trader, at your service." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "A most delightful place! You meet all sorts here. Some very pretty ladies, too. <winks> And I am looking forward to a good beer in the tavern after sunset." })
-keywordHandler:addKeyword({ "yana" }, StdModule.say, { npcHandler = npcHandler, text = "You already met her? Yes, she's my cousin. She also collects rare tokens, but unlike me she's interested in gold tokens. Call this passion something of a family trait." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Well, I'm a smith by trade, but my passion is to collect rare tokens made of metal or gemstones. It's something of a family trait. ... All of my family have a passion for some precious stone or metal, but as we're craftsmen, not warriors, we prefer to trade for what we want. ... At the moment, I'm rather interested in silver tokens. ... If you should happen to have any with you, I'll forge you a first-class armour in return for 100 of 'em.",
-})
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

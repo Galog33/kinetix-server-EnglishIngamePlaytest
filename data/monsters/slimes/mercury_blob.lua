@@ -1,123 +1,40 @@
-local mType = Game.createMonsterType("Mercury Blob")
-local monster = {}
+monster("Mercury Blob", {
+	health = 150, experience = 180, speed = 75,
+	outfit = { look = 316 },
+	race = "undead",
+	corpse = 9048,
+	pushes_creatures = false,
 
-monster.description = "a mercury blob"
-monster.experience = 180
-monster.outfit = {
-	lookType = 316,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 515
-monster.Bestiary = {
-	class = "Slime",
-	race = BESTY_RACE_SLIME,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Alchemist Quarter.",
-}
-
-monster.health = 150
-monster.maxHealth = 150
-monster.race = "undead"
-monster.corpse = 9048
-monster.speed = 75
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 85,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Mercury Blob", chance = 10, interval = 2000, count = 3 },
+	bestiary = {
+		number = 515, class = "slime", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Alchemist Quarter.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Crackle", yell = false },
-}
+	retarget = false,
+	steady = 85,
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ name = "glob of mercury", chance = 18750 },
-}
+	says = { "Crackle" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -75 },
-	{ name = "drunk", interval = 2000, chance = 10, range = 7, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_STUN, target = true, duration = 3000 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -10, maxDamage = -30, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = true },
-}
+	loot = {
+		{ "glob of mercury", chance = 18.75 },
+	},
 
-monster.defenses = {
-	defense = 1,
-	armor = 3,
-	mitigation = 0.25,
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 20, maxDamage = 30, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { physical = 10, earth = 65, fire = 10, ["life drain"] = 80, ice = 15, holy = 65, death = 100 },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 65 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 80 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 65 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 75 } },
+		{ drunk = 3, chance = 10, range = 7, effect = "stun", missile = "holy" },
+		{ element = "energy", damage = { 10, 30 }, chance = 20, range = 7, effect = "energy hit", missile = "energy" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
+	armor = 3, defense = 1, mitigation = 0.25,
+	defenses = {
+		{ heals = { 20, 30 }, chance = 5, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Mercury Blob", chance = 10 },
+	},
+})

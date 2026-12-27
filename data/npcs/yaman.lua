@@ -1,32 +1,41 @@
-local internalNpcName = "Yaman"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 103,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Yaman", {
+	outfit = { look = 103 },
+	shop = {
+		{ "ankh", sell = 100 },
+		{ "dragon necklace", buy = 1000, sell = 100, count = 200 },
+		{ "dwarven ring", buy = 2000, sell = 100 },
+		{ "energy ring", buy = 2000, sell = 100 },
+		{ "glacial rod", sell = 6500 },
+		{ "hailstorm rod", sell = 3000 },
+		{ "life ring", buy = 900, sell = 50 },
+		{ "might ring", buy = 25000, sell = 250, count = 20 },
+		{ "moonlight rod", sell = 200 },
+		{ "muck rod", sell = 6000 },
+		{ "mysterious fetish", sell = 50 },
+		{ "necrotic rod", sell = 1000 },
+		{ "northwind rod", sell = 1500 },
+		{ "protection amulet", buy = 700, sell = 100, count = 250 },
+		{ "ring of healing", buy = 2000, sell = 100 },
+		{ "silver amulet", buy = 100, sell = 50, count = 200 },
+		{ "snakebite rod", sell = 100 },
+		{ "springsprout rod", sell = 3600 },
+		{ "strange talisman", buy = 100, sell = 30, count = 200 },
+		{ "terra rod", sell = 2000 },
+		{ "time ring", buy = 2000, sell = 100 },
+		{ "underworld rod", sell = 4400 },
+	},
+	messages = {
+		farewell = "Farewell, human.",
+		walkaway = "Farewell, human.",
+		trade = "At your service, just browse through my wares.",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -139,39 +148,12 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, human.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, human.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "At your service, just browse through my wares.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
-npcConfig.shop = {
-	{ itemName = "ankh", clientId = 3077, sell = 100 },
-	{ itemName = "dragon necklace", clientId = 3085, buy = 1000, sell = 100, count = 200 },
-	{ itemName = "dwarven ring", clientId = 3097, buy = 2000, sell = 100 },
-	{ itemName = "energy ring", clientId = 3051, buy = 2000, sell = 100 },
-	{ itemName = "glacial rod", clientId = 16118, sell = 6500 },
-	{ itemName = "hailstorm rod", clientId = 3067, sell = 3000 },
-	{ itemName = "life ring", clientId = 3052, buy = 900, sell = 50 },
-	{ itemName = "might ring", clientId = 3048, buy = 25000, sell = 250, count = 20 },
-	{ itemName = "moonlight rod", clientId = 3070, sell = 200 },
-	{ itemName = "muck rod", clientId = 16117, sell = 6000 },
-	{ itemName = "mysterious fetish", clientId = 3078, sell = 50 },
-	{ itemName = "necrotic rod", clientId = 3069, sell = 1000 },
-	{ itemName = "northwind rod", clientId = 8083, sell = 1500 },
-	{ itemName = "protection amulet", clientId = 3084, buy = 700, sell = 100, count = 250 },
-	{ itemName = "ring of healing", clientId = 3098, buy = 2000, sell = 100 },
-	{ itemName = "silver amulet", clientId = 3054, buy = 100, sell = 50, count = 200 },
-	{ itemName = "snakebite rod", clientId = 3066, sell = 100 },
-	{ itemName = "springsprout rod", clientId = 8084, sell = 3600 },
-	{ itemName = "strange talisman", clientId = 3045, buy = 100, sell = 30, count = 200 },
-	{ itemName = "terra rod", clientId = 3065, sell = 2000 },
-	{ itemName = "time ring", clientId = 3053, buy = 2000, sell = 100 },
-	{ itemName = "underworld rod", clientId = 8082, sell = 4400 },
-}
-
-npcType:register(npcConfig)
+npcHandler:answers({
+	{ "djanni'hah", run = greetCallback },
+})

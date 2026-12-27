@@ -1,147 +1,66 @@
-local mType = Game.createMonsterType("Efreet")
-local monster = {}
+monster("Efreet", {
+	health = 550, experience = 410, speed = 117,
+	outfit = { look = 103 },
+	corpse = 6032,
+	pushes_creatures = false,
 
-monster.description = "an efreet"
-monster.experience = 410
-monster.outfit = {
-	lookType = 103,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 103
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Mal'ouquah, Deeper Banuta, Goromas Cult Cave (in the classroom), Magician Quarter.",
-}
-
-monster.health = 550
-monster.maxHealth = 550
-monster.race = "blood"
-monster.corpse = 6032
-monster.speed = 117
-monster.manaCost = 0
-
-monster.faction = FACTION_EFREET
-monster.enemyFactions = { FACTION_PLAYER, FACTION_MARID }
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "green djinn", chance = 10, interval = 2000, count = 2 },
+	bestiary = {
+		number = 103, class = "magical", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Mal'ouquah, Deeper Banuta, Goromas Cult Cave (in the classroom), Magician Quarter.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I grant you a deathwish!", yell = false },
-	{ text = "I wish you a merry trip to hell!", yell = false },
-	{ text = "Good wishes are for fairytales", yell = false },
-	{ text = "Muhahahaha!", yell = false },
-	{ text = "Tell me your last wish!", yell = false },
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
+	side = "efreet", fights = { "player", "marid" },
 
-monster.loot = {
-	{ id = 2647, chance = 2200 }, -- green tapestry
-	{ name = "small oil lamp", chance = 160 },
-	{ name = "gold coin", chance = 50000, maxCount = 75 },
-	{ name = "gold coin", chance = 60000, maxCount = 50 },
-	{ name = "small emerald", chance = 7000 },
-	{ name = "green gem", chance = 200 },
-	{ name = "wand of inferno", chance = 390 },
-	{ name = "heavy machete", chance = 5000 },
-	{ name = "mystic turban", chance = 160 },
-	{ name = "pear", chance = 9390, maxCount = 5 },
-	{ name = "green piece of cloth", chance = 3000 },
-	{ name = "royal spear", chance = 15570, maxCount = 3 },
-	{ name = "strong mana potion", chance = 3500 },
-	{ name = "magma monocle", chance = 360 },
-	{ name = "jewelled belt", chance = 8540 },
-	{ name = "noble turban", chance = 1130 },
-}
+	says = {
+		"I grant you a deathwish!",
+		"I wish you a merry trip to hell!",
+		"Good wishes are for fairytales",
+		"Muhahahaha!",
+		"Tell me your last wish!",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -40, maxDamage = -110, range = 7, shootEffect = CONST_ANI_FIRE, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -30, maxDamage = -90, radius = 3, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -65, maxDamage = -120, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -650, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 15000 },
-	{ name = "drunk", interval = 2000, chance = 10, range = 7, shootEffect = CONST_ANI_ENERGY, target = false, duration = 6000 },
-	{ name = "outfit", interval = 2000, chance = 1, range = 7, effect = CONST_ME_MAGIC_BLUE, target = false, duration = 4000, outfitMonster = "rat" },
-	{ name = "djinn electrify", interval = 2000, chance = 15, range = 5, target = false },
-}
+	loot = {
+		{ 2647, chance = 2.2 }, -- green tapestry
+		{ "small oil lamp", chance = 0.16 },
+		{ "gold coin", chance = 50, count = 75 },
+		{ "gold coin", chance = 60, count = 50 },
+		{ "small emerald", chance = 7 },
+		{ "green gem", chance = 0.2 },
+		{ "wand of inferno", chance = 0.39 },
+		{ "heavy machete", chance = 5 },
+		{ "mystic turban", chance = 0.16 },
+		{ "pear", chance = 9.39, count = 5 },
+		{ "green piece of cloth", chance = 3 },
+		{ "royal spear", chance = 15.57, count = 3 },
+		{ "strong mana potion", chance = 3.5 },
+		{ "magma monocle", chance = 0.36 },
+		{ "jewelled belt", chance = 8.54 },
+		{ "noble turban", chance = 1.13 },
+	},
 
-monster.defenses = {
-	defense = 20,
-	armor = 24,
-	mitigation = 0.91,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 50, maxDamage = 80, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
+	resists = { energy = 60, earth = 10, fire = 90, ice = -5, holy = -8, death = 20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 60 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 90 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -8 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 20 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+		{ element = "fire", damage = { 40, 110 }, chance = 15, range = 7, missile = "fire" },
+		{ element = "energy", damage = { 30, 90 }, chance = 10, radius = 3, effect = "energy hit" },
+		{ element = "energy", damage = { 65, 120 }, chance = 15, range = 7, effect = "energy hit", missile = "energy" },
+		{ slows = { by = 0.65, lasts = 15 }, chance = 15, range = 7, effect = "red magic" },
+		{ drunk = 6, chance = 10, range = 7, missile = "energy" },
+		{ becomes = { monster = "rat", lasts = 4 }, chance = 1, range = 7, effect = "blue magic" },
+		{ "djinn electrify", chance = 15, range = 5 },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 24, defense = 20, mitigation = 0.91,
+	defenses = {
+		{ heals = { 50, 80 }, chance = 15, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "green djinn", chance = 10 },
+	},
+})

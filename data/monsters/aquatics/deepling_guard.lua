@@ -1,135 +1,50 @@
-local mType = Game.createMonsterType("Deepling Guard")
-local monster = {}
+monster("Deepling Guard", {
+	health = 1900, experience = 2100, speed = 135,
+	outfit = { look = 442 },
+	corpse = 13750,
+	pushes_creatures = false,
 
-monster.description = "a deepling guard"
-monster.experience = 2100
-monster.outfit = {
-	lookType = 442,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 770, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Fiehonja. During Deeplings stage 1 around 10 spawns exist. Also may spawn during the gemcutting mission. Many more spawns in almost all areas of Deepling stage 2 and 3.",
+	},
 
-monster.raceId = 770
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Fiehonja. During Deeplings stage 1 around 10 spawns exist. \z
-		Also may spawn during the gemcutting mission. Many more spawns in almost all areas of Deepling stage 2 and 3.",
-}
+	flees_below = 20, steady = 70,
+	avoids = { "energy", "poison" },
+	side = "deepling", fights = { "player", "deathling" },
 
-monster.health = 1900
-monster.maxHealth = 1900
-monster.race = "blood"
-monster.corpse = 13750
-monster.speed = 135
-monster.manaCost = 0
+	shouts = { "QJELL NETA NA!!" },
 
-monster.faction = FACTION_DEEPLING
-monster.enemyFactions = { FACTION_PLAYER, FACTION_DEATHLING }
+	loot = {
+		{ "gold coin", count = 90 },
+		{ "gold coin", count = 90 },
+		{ "platinum coin", chance = 70, count = 2 },
+		{ "great mana potion", chance = 14.285, count = 3 },
+		{ "great health potion", chance = 14.285, count = 3 },
+		{ "deepling breaktime snack", chance = 16.666 },
+		{ "deepling guard belt buckle", chance = 12.5 },
+		{ "eye of a deepling", chance = 10 },
+		{ "deepling claw", chance = 9.09 },
+		{ "small sapphire", chance = 2.89, count = 3 },
+		{ "heavy trident", chance = 1.694 },
+		{ "guardian axe", chance = 0.925 },
+		{ "deepling squelcher", chance = 0.751 },
+		{ "deepling backpack", chance = 0.333 },
+		{ "ornate crossbow", chance = 0.362 },
+		{ "foxtail", chance = 0.01 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { energy = -10, earth = -10, fire = 100, drown = 100, ice = 100, death = 10 },
+	immune = { "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 }, effect = "blood" },
+		{ element = "physical", damage = { 0, 200 }, chance = 20, range = 7, missile = "whirling sword" },
+		{ element = "drown", damage = { 100, 150 }, chance = 15, range = 7, effect = "energy loss", missile = "spear" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "QJELL NETA NA!!", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 90 },
-	{ name = "gold coin", chance = 100000, maxCount = 90 },
-	{ name = "platinum coin", chance = 70000, maxCount = 2 },
-	{ name = "great mana potion", chance = 14285, maxCount = 3 },
-	{ name = "great health potion", chance = 14285, maxCount = 3 },
-	{ name = "deepling breaktime snack", chance = 16666 },
-	{ name = "deepling guard belt buckle", chance = 12500 },
-	{ name = "eye of a deepling", chance = 10000 },
-	{ name = "deepling claw", chance = 9090 },
-	{ name = "small sapphire", chance = 2890, maxCount = 3 },
-	{ name = "heavy trident", chance = 1694 },
-	{ name = "guardian axe", chance = 925 },
-	{ name = "deepling squelcher", chance = 751 },
-	{ name = "deepling backpack", chance = 333 },
-	{ name = "ornate crossbow", chance = 362 },
-	{ name = "foxtail", chance = 10 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -200, range = 7, shootEffect = CONST_ANI_WHIRLWINDSWORD, target = true },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_DROWNDAMAGE, minDamage = -100, maxDamage = -150, range = 7, shootEffect = CONST_ANI_SPEAR, effect = CONST_ME_LOSEENERGY, target = true },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 53,
-	mitigation = 1.57,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 100, maxDamage = 200, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 100 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 53, defense = 35, mitigation = 1.57,
+	defenses = {
+		{ heals = { 100, 200 }, chance = 10, effect = "blue magic" },
+	},
+})

@@ -1,112 +1,33 @@
-local mType = Game.createMonsterType("Spirit Overlord")
-local monster = {}
+monster("Spirit Overlord", {
+	description = "Spirit Overlord",
+	health = 4000, experience = 2800, speed = 165,
+	outfit = { look = 1840, addons = 3 },
+	race = "undead",
+	corpse = 8105,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Spirit Overlord"
-monster.experience = 2800
-monster.outfit = {
-	lookType = 1840,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	retarget = { every = 20, chance = 30 },
+	flees_below = 1, steady = 80,
+	events = { "ElementalOverlordDeath" },
 
-monster.events = {
-	"ElementalOverlordDeath",
-}
+	loot = {
+		{ "gold coin", chance = 44, count = 120 },
+		{ "platinum coin", chance = 29, count = 3 },
+		{ "holy ash", chance = 10.8 },
+		{ "great spirit potion", chance = 8.75, count = 2 },
+		{ "moonlight rod", chance = 8.3 },
+		{ "spirited soil", chance = 7 },
+		{ "holy orchid", chance = 6 },
+	},
 
-monster.health = 4000
-monster.maxHealth = 4000
-monster.race = "undead"
-monster.corpse = 8105
-monster.speed = 165
-monster.manaCost = 0
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 20000,
-	chance = 30,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "earth", damage = { 0, 800 }, every = 1, chance = 10, length = 7, effect = "stones" },
+		{ element = "earth", damage = { 0, 490 }, every = 1, chance = 9, radius = 6, effect = "big plants" },
+		{ slows = { by = 0.75, lasts = 4 }, chance = 20, range = 7, effect = "red magic" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 1,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 44000, maxCount = 120 },
-	{ name = "platinum coin", chance = 29000, maxCount = 3 },
-	{ name = "holy ash", chance = 10800 },
-	{ name = "great spirit potion", chance = 8750, maxCount = 2 },
-	{ name = "moonlight rod", chance = 8300 },
-	{ name = "spirited soil", chance = 7000 },
-	{ name = "holy orchid", chance = 6000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 1000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -800, length = 7, spread = 0, effect = CONST_ME_STONES, target = false },
-	{ name = "combat", interval = 1000, chance = 9, type = COMBAT_EARTHDAMAGE, minDamage = 0, maxDamage = -490, radius = 6, effect = CONST_ME_BIGPLANTS, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -750, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 4000 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30,
+})

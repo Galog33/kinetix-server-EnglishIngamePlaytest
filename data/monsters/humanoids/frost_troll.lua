@@ -1,118 +1,37 @@
-local mType = Game.createMonsterType("Frost Troll")
-local monster = {}
+monster("Frost Troll", {
+	health = 55, experience = 23, speed = 70,
+	outfit = { look = 53 },
+	corpse = 5998,
+	mana = 300, summonable = true, convinceable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a frost troll"
-monster.experience = 23
-monster.outfit = {
-	lookType = 53,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 53, class = "humanoid", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		places = "Ice Islands, Svargrond and Edron.",
+	},
 
-monster.raceId = 53
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 250,
-	FirstUnlock = 10,
-	SecondUnlock = 100,
-	CharmsPoints = 5,
-	Stars = 1,
-	Occurrence = 0,
-	Locations = "Ice Islands, Svargrond and Edron.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 10,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 55
-monster.maxHealth = 55
-monster.race = "blood"
-monster.corpse = 5998
-monster.speed = 70
-monster.manaCost = 300
+	says = { "Brrr", "Broar!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", chance = 50.84, count = 12 },
+		{ 3130, chance = 8.3 }, -- twigs
+		{ "rapier", chance = 15.5 },
+		{ "spear", chance = 21.5 },
+		{ 3412, chance = 15.85 }, -- wooden shield
+		{ "coat", chance = 1.2 },
+		{ 3578, chance = 18 }, -- fish
+		{ "frosty ear of a troll", chance = 2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -15, earth = -10, fire = 40, holy = 10, death = -10 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Brrr", yell = false },
-	{ text = "Broar!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 50840, maxCount = 12 },
-	{ id = 3130, chance = 8300 }, -- twigs
-	{ name = "rapier", chance = 15500 },
-	{ name = "spear", chance = 21500 },
-	{ id = 3412, chance = 15850 }, -- wooden shield
-	{ name = "coat", chance = 1200 },
-	{ id = 3578, chance = 18000 }, -- fish
-	{ name = "frosty ear of a troll", chance = 2000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -20 },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 6,
-	mitigation = 0.23,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 40 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 6, defense = 15, mitigation = 0.23,
+})

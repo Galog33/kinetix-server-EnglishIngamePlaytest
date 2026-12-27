@@ -1,36 +1,33 @@
-local internalNpcName = "Noodles"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 32,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Grrrrrrr." },
-	{ text = "<wiggles>" },
-	{ text = "<sniff>" },
-	{ text = "Woof! Woof!" },
-	{ text = "Wooof!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Noodles", {
+	outfit = { look = 32 },
+	says = {
+		"Grrrrrrr.",
+		"<wiggles>",
+		"<sniff>",
+		"Woof! Woof!",
+		"Wooof!",
+	},
+	messages = {
+		greet = "<sniff> Woof! <sniff>",
+		farewell = "Woof! <wiggle>",
+		walkaway = "Woof! <wiggle>",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "sniff banana", text = "Woof!" },
+		{ "sniff cheese", text = "Woof!" },
+		{ "how are you", text = "Wooooof! <wiggle> <wiggle> <wiggle>" },
+		{ "ferumbras", text = "Meeep! Meeep!" },
+		{ "sniff fur", text = "Woof!" },
+		{ "tibianus", text = "Wooooof! <wiggle> <wiggle> <wiggle>" },
+		{ "kingsday", text = "Wooooof!" },
+		{ "eloise", text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" },
+		{ "queen", text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" },
+		{ "king", text = "Wooooof! <wiggle> <wiggle> <wiggle>" },
+		{ "cat", text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" },
+		{ "go", text = "Woof! Woof!" },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -79,24 +76,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "<sniff> Woof! <sniff>")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Woof! <wiggle>")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Woof! <wiggle>")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "sniff banana" }, StdModule.say, { npcHandler = npcHandler, text = "Woof!" })
-keywordHandler:addKeyword({ "sniff cheese" }, StdModule.say, { npcHandler = npcHandler, text = "Woof!" })
-keywordHandler:addKeyword({ "how are you" }, StdModule.say, { npcHandler = npcHandler, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "Meeep! Meeep!" })
-keywordHandler:addKeyword({ "sniff fur" }, StdModule.say, { npcHandler = npcHandler, text = "Woof!" })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
-keywordHandler:addKeyword({ "kingsday" }, StdModule.say, { npcHandler = npcHandler, text = "Wooooof!" })
-keywordHandler:addKeyword({ "eloise" }, StdModule.say, { npcHandler = npcHandler, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
-keywordHandler:addKeyword({ "queen" }, StdModule.say, { npcHandler = npcHandler, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "Wooooof! <wiggle> <wiggle> <wiggle>" })
-keywordHandler:addKeyword({ "cat" }, StdModule.say, { npcHandler = npcHandler, text = "GRRRRRRR! WOOOOOOF! WOOOOOF! WOOOOOF!" })
-keywordHandler:addKeyword({ "go" }, StdModule.say, { npcHandler = npcHandler, text = "Woof! Woof!" })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

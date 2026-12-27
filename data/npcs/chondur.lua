@@ -1,32 +1,3 @@
-local internalNpcName = "Chondur"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 154,
-	lookHead = 38,
-	lookBody = 113,
-	lookLegs = 119,
-	lookFeet = 116,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler = npcType:converse()
-
 local function handleAddonMessages(npcHandler, npc, creature, message, playerId)
 	local player = Player(creature)
 
@@ -274,6 +245,22 @@ local function handleOtherMessages(npcHandler, npc, creature, message, playerId)
 	return false
 end
 
+local npcHandler = npc("Chondur", {
+	job = "sailor",
+	outfit = { look = 154, head = 38, body = 113, legs = 119, feet = 116, addons = 3 },
+	shop = {
+		{ "black skull", sell = 4000 },
+		{ "blood goblet", sell = 10000 },
+		{ "blood herb", sell = 500 },
+		{ "enigmatic voodoo skull", sell = 4000 },
+		{ "mysterious voodoo skull", sell = 4000 },
+	},
+	messages = {
+		greet = "Be greeted, child.",
+		farewell = "Good bye.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -293,17 +280,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return false
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Be greeted, child.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "black skull", clientId = 9056, sell = 4000 },
-	{ itemName = "blood goblet", clientId = 8531, sell = 10000 },
-	{ itemName = "blood herb", clientId = 3734, sell = 500 },
-	{ itemName = "enigmatic voodoo skull", clientId = 5669, sell = 4000 },
-	{ itemName = "mysterious voodoo skull", clientId = 5668, sell = 4000 },
-}
-
-npcType:register(npcConfig)

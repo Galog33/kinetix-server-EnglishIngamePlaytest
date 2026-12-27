@@ -1,128 +1,47 @@
-local mType = Game.createMonsterType("Cobra Assassin")
-local monster = {}
+monster("Cobra Assassin", {
+	health = 8200, experience = 6980, speed = 140,
+	outfit = { look = 1217, head = 2, body = 2, legs = 77, feet = 19, addons = 1 },
+	corpse = 31547,
 
-monster.description = "a cobra assassin"
-monster.experience = 6980
-monster.outfit = {
-	lookType = 1217,
-	lookHead = 2,
-	lookBody = 2,
-	lookLegs = 77,
-	lookFeet = 19,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1775, class = "human", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Cobra Bastion.",
+	},
 
-monster.raceId = 1775
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Cobra Bastion.",
-}
+	prefers = { nearest = 100 },
 
-monster.health = 8200
-monster.maxHealth = 8200
-monster.race = "blood"
-monster.corpse = 31547
-monster.speed = 140
-monster.manaCost = 0
+	says = {
+		"Hey, maybe you want to strike a deal... no?",
+		"Stand and deliver! Your money... AND your life actually!",
+		"You will not leave this place breathing!",
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "platinum coin", count = 3 },
+		{ "knife", chance = 10.5 },
+		{ "cobra crest", chance = 7.75 },
+		{ 3307, chance = 7.75 }, -- scimitar
+		{ "protection amulet", chance = 7.5 },
+		{ "heavy machete", chance = 6.5 },
+		{ "bone sword", chance = 5 },
+		{ "machete", chance = 2.25 },
+		{ "carlin sword", chance = 2.25 },
+		{ 23533, chance = 1.69 }, -- ring of red plasma
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 20, earth = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 450 } },
+		{ "wave t", damage = { 300, 380 }, chance = 10 },
+		{ element = "physical", damage = { 300, 500 }, chance = 15, radius = 4, effect = "explosion hit" },
+		{ element = "physical", damage = { 300, 500 }, chance = 12, length = 5, effect = "blocked hit" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	armor = 81, defense = 81, mitigation = 2.22,
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Hey, maybe you want to strike a deal... no?", yell = false },
-	{ text = "Stand and deliver! Your money... AND your life actually!", yell = false },
-	{ text = "You will not leave this place breathing!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 3 },
-	{ name = "knife", chance = 10500 },
-	{ name = "cobra crest", chance = 7750 },
-	{ id = 3307, chance = 7750 }, -- scimitar
-	{ name = "protection amulet", chance = 7500 },
-	{ name = "heavy machete", chance = 6500 },
-	{ name = "bone sword", chance = 5000 },
-	{ name = "machete", chance = 2250 },
-	{ name = "carlin sword", chance = 2250 },
-	{ id = 23533, chance = 1690 }, -- ring of red plasma
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -450 },
-	{ name = "wave t", interval = 2000, chance = 10, minDamage = -300, maxDamage = -380, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -500, radius = 4, effect = CONST_ME_EXPLOSIONHIT, target = false },
-	{ name = "combat", interval = 2000, chance = 12, type = COMBAT_PHYSICALDAMAGE, minDamage = -300, maxDamage = -500, length = 5, spread = 0, effect = CONST_ME_BLOCKHIT, target = false },
-}
-
-monster.defenses = {
-	defense = 81,
-	armor = 81,
-	mitigation = 2.22,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType.onSpawn = function(monster)
-	monster:handleCobraOnSpawn()
-end
-
-mType:register(monster)
+	on_spawn = function(monster)
+		monster:handleCobraOnSpawn()
+	end,
+})

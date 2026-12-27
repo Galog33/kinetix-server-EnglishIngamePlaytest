@@ -1,38 +1,36 @@
-local internalNpcName = "Faloriel"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 113,
-	lookBody = 100,
-	lookLegs = 29,
-	lookFeet = 97,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Health potions! Mana potions! Buy them here!" },
-	{ text = "All kinds of potions available here!" },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Faloriel", {
+	job = "banker",
+	outfit = { look = 159, head = 113, body = 100, legs = 29, feet = 97 },
+	still = true,
+	says = {
+		"Health potions! Mana potions! Buy them here!",
+		"All kinds of potions available here!",
+	},
+	shop = {
+		{ "empty potion flask", sell = 5 },
+		{ "empty potion flask", id = 284, sell = 5 },
+		{ "empty potion flask", id = 285, sell = 5 },
+		{ "great health potion", buy = 225 },
+		{ "great mana potion", buy = 158 },
+		{ "superior mana potion", buy = 254 },
+		{ "distilled superior mana potion", buy = 381 },
+		{ "distilled ultimate mana potion", buy = 732 },
+		{ "great spirit potion", buy = 254 },
+		{ "health potion", buy = 50 },
+		{ "mana potion", buy = 56 },
+		{ "strong health potion", buy = 115 },
+		{ "strong mana potion", buy = 108 },
+		{ "supreme health potion", buy = 650 },
+		{ "ultimate health potion", buy = 379 },
+		{ "ultimate mana potion", buy = 488 },
+		{ "ultimate spirit potion", buy = 488 },
+		{ "vial", sell = 5 },
+	},
+	messages = {
+		greet = "Greetings, dear guest and welcome to my {potion} shop.",
+		walkaway = "Well, bye then.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -64,32 +62,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, dear guest and welcome to my {potion} shop.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-	{ itemName = "great health potion", clientId = 239, buy = 225 },
-	{ itemName = "great mana potion", clientId = 238, buy = 158 },
-	{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-	{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
-	{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
-	{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-	{ itemName = "health potion", clientId = 266, buy = 50 },
-	{ itemName = "mana potion", clientId = 268, buy = 56 },
-	{ itemName = "strong health potion", clientId = 236, buy = 115 },
-	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-	{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
-	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
-	{ itemName = "vial", clientId = 2874, sell = 5 },
-}
-
-npcType:register(npcConfig)

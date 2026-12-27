@@ -1,38 +1,3 @@
-local internalNpcName = "Ambassador Manop"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 1816,
-	lookHead = 40,
-	lookBody = 9,
-	lookLegs = 63,
-	lookFeet = 63,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{
-		text = "Harmony. Enlightenment. Power.",
-	},
-}
-
 local function addMainItems(player)
 	local firstItems = {
 		slots = {
@@ -51,41 +16,29 @@ local function addMainItems(player)
 	end
 end
 
-local npcHandler, keywordHandler = npcType:converse()
-
--- Basic keywords
-keywordHandler:addKeyword({ "three-fold path" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Let me know if you are still looking for answers, {seeker}.",
-})
-
-keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The pilgrimage is the sacred {Three-Fold Path} every monk must go. Are you familiar with the {Merudri} ways of the {monks}?",
-})
-
-keywordHandler:addKeyword({ "blue valley" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The Blue Valley is our ancestral home and heart of the {Merudri} culture, or what is left of it. Our ancestors from the Valley have long been separated from the true home of the Merudri.",
-})
-
-keywordHandler:addKeyword({ "serenity" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Harmony, enlightenment and power are the keys and control is the door to true serenity.",
-})
-
-keywordHandler:addKeyword({ "monks" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = {
-		"The warrior monk combines harmony of the soul, enlightenment of the mind and the power of the body. Honing all these skills with focus and following the Merudri ways with dedication will allow a monk to reach true {serenity} of their spirit. ...",
-		"A warrior monk is a weapon in itself, trained, dynamic and deadly. Make no mistake, we are using our skills to preserve, defend and protect our legacy. Violence is a means to a terrible end and we'll refrain from using it unless the utmost necessity. ...",
-		"Given a monk has to utilise such measures, however, direct opposition will be eradicated.",
+local npcHandler = npc("Ambassador Manop", {
+	job = "sailor",
+	outfit = { look = 1816, head = 40, body = 9, legs = 63, feet = 63, addons = 1 },
+	says = { "Harmony. Enlightenment. Power." },
+	messages = {
+		farewell = "Safe passage, traveller.",
+		walkaway = "Harmony. Enlightenment. Power.",
 	},
-})
-
-keywordHandler:addKeyword({ "merudri" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "We are Merudri, warrior monks. Honing {serenity}, preserving our legacy, defending the {Blue Valley} and beyond.",
+	answers = {
+		{ "three-fold path", text = "Let me know if you are still looking for answers, {seeker}." },
+		{ "pilgrimage", text = "The pilgrimage is the sacred {Three-Fold Path} every monk must go. Are you familiar with the {Merudri} ways of the {monks}?" },
+		{ "blue valley", text = "The Blue Valley is our ancestral home and heart of the {Merudri} culture, or what is left of it. Our ancestors from the Valley have long been separated from the true home of the Merudri." },
+		{ "serenity", text = "Harmony, enlightenment and power are the keys and control is the door to true serenity." },
+		{
+			"monks",
+			text = {
+				"The warrior monk combines harmony of the soul, enlightenment of the mind and the power of the body. Honing all these skills with focus and following the Merudri ways with dedication will allow a monk to reach true {serenity} of their spirit. ...",
+				"A warrior monk is a weapon in itself, trained, dynamic and deadly. Make no mistake, we are using our skills to preserve, defend and protect our legacy. Violence is a means to a terrible end and we'll refrain from using it unless the utmost necessity. ...",
+				"Given a monk has to utilise such measures, however, direct opposition will be eradicated.",
+			},
+		},
+		{ "merudri", text = "We are Merudri, warrior monks. Honing {serenity}, preserving our legacy, defending the {Blue Valley} and beyond." },
+	},
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -155,10 +108,4 @@ end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcHandler:setMessage(MESSAGE_FAREWELL, "Safe passage, traveller.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Harmony. Enlightenment. Power.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

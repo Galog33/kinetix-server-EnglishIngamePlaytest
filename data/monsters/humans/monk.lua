@@ -1,129 +1,45 @@
-local mType = Game.createMonsterType("Monk")
-local monster = {}
+monster("Monk", {
+	health = 240, experience = 200, speed = 120,
+	outfit = { look = 57 },
+	corpse = 18090,
+	mana = 600, summonable = true, illusionable = true,
 
-monster.description = "a monk"
-monster.experience = 200
-monster.outfit = {
-	lookType = 57,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 57, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Edron Hero Cave, Triangle Tower near Thais, Maze of Lost Souls, Deeper Dark Cathedral, Isle of the Kings, Trade Quarter.",
+	},
 
-monster.raceId = 57
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Edron Hero Cave, Triangle Tower near Thais, Maze of Lost Souls, Deeper Dark Cathedral, \z
-		Isle of the Kings, Trade Quarter.",
-}
+	prefers = { nearest = 70, weakest = 20, most_harmful = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 240
-monster.maxHealth = 240
-monster.race = "blood"
-monster.corpse = 18090
-monster.speed = 120
-monster.manaCost = 600
+	says = { "Repent Heretic!", "A prayer to the almighty one!", "I will punish the sinners!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 2815, chance = 2 }, -- scroll
+		{ "brown flask", chance = 0.82 },
+		{ 2914, chance = 0.88 }, -- lamp
+		{ "gold coin", chance = 15, count = 18 },
+		{ 3050, chance = 0.1 }, -- power ring
+		{ "life crystal", chance = 1.002 },
+		{ "ankh", chance = 2.24 },
+		{ 3289, chance = 0.44 }, -- staff
+		{ "sandals", chance = 0.71 },
+		{ "bread", chance = 20 },
+		{ "book of prayers", chance = 4.93 },
+		{ "rope belt", chance = 2.95 },
+		{ "safety pin", chance = 1.001 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 20,
-	damage = 10,
-}
+	resists = { physical = -5, holy = 50, death = 50 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 130 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Repent Heretic!", yell = false },
-	{ text = "A prayer to the almighty one!", yell = false },
-	{ text = "I will punish the sinners!", yell = false },
-}
-
-monster.loot = {
-	{ id = 2815, chance = 2000 }, -- scroll
-	{ name = "brown flask", chance = 820 },
-	{ id = 2914, chance = 880 }, -- lamp
-	{ name = "gold coin", chance = 15000, maxCount = 18 },
-	{ id = 3050, chance = 100 }, -- power ring
-	{ name = "life crystal", chance = 1002 },
-	{ name = "ankh", chance = 2240 },
-	{ id = 3289, chance = 440 }, -- staff
-	{ name = "sandals", chance = 710 },
-	{ name = "bread", chance = 20000 },
-	{ name = "book of prayers", chance = 4930 },
-	{ name = "rope belt", chance = 2950 },
-	{ name = "safety pin", chance = 1001 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -130 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 25,
-	mitigation = 1.37,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 30, maxDamage = 50, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 300, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 25, defense = 30, mitigation = 1.37,
+	defenses = {
+		{ heals = { 30, 50 }, chance = 15, effect = "blue magic" },
+		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

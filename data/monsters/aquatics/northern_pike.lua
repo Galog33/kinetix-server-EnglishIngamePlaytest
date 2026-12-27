@@ -1,103 +1,22 @@
-local mType = Game.createMonsterType("Northern Pike")
-local monster = {}
+monster("Northern Pike", {
+	health = 95, experience = 0, speed = 105,
+	outfit = { look = 454 },
+	race = "undead",
+	corpse = 3580,
+	mana = 315, convinceable = true, illusionable = true, pushes_items = false,
 
-monster.description = "a northern pike"
-monster.experience = 0
-monster.outfit = {
-	lookType = 454,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 783, class = "aquatic", kills = { 5, 10, 25 }, points = 1, stars = 0, occurrence = "uncommon",
+		places = "Fiehonja.",
+	},
 
-monster.raceId = 783
-monster.Bestiary = {
-	class = "Aquatic",
-	race = BESTY_RACE_AQUATIC,
-	toKill = 25,
-	FirstUnlock = 5,
-	SecondUnlock = 10,
-	CharmsPoints = 1,
-	Stars = 0,
-	Occurrence = 1,
-	Locations = "Fiehonja.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 95, steady = 95,
+	avoids = { "energy" },
 
-monster.health = 95
-monster.maxHealth = 95
-monster.race = "undead"
-monster.corpse = 3580
-monster.speed = 105
-monster.manaCost = 315
+	resists = { physical = -5, energy = -5, earth = 100, fire = 100, drown = 100 },
+	immune = { "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 95,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-
-monster.defenses = {
-	defense = 5,
-	armor = 9,
-	mitigation = 0.10,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 9, defense = 5, mitigation = 0.1,
+})

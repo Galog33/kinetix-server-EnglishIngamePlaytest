@@ -1,40 +1,28 @@
-local internalNpcName = "Servant Sentry"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 396,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Heed. Your. Will. We. Will." },
-	{ text = "Intruder. Intrude. Must. Explain." },
-	{ text = "Ssssttttoooopppp." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "Our. Master. Is. Gone. You. Can. Not. Visit. Him! We. Stand. {Sentry}!" })
-keywordHandler:addKeyword({ "sentry" }, StdModule.say, { npcHandler = npcHandler, text = "{Master}. Conducted. Experiments. Great. Problems. You. Must. Go!" })
-keywordHandler:addKeyword({ "slime" }, StdModule.say, { npcHandler = npcHandler, text = "{Slime}. Dangerous. We. Have. It. Under. Control. ... We. Will. Stand. {Sentry}." }, function(player)
-	return player:getStorageValue(Storage.Quest.U9_1.TheirMastersVoiceWorldChange.SlimeGobblerReceived) == 1
-end)
+local npcHandler = npc("Servant Sentry", {
+	job = "trader",
+	outfit = { look = 396 },
+	says = {
+		"Heed. Your. Will. We. Will.",
+		"Intruder. Intrude. Must. Explain.",
+		"Ssssttttoooopppp.",
+	},
+	messages = {
+		greet = "The. Slime. Has. Entered. Our. Master. Has. Left! We. Must. Help.",
+		farewell = "Goodbye. Human. Being!",
+		walkaway = "Goodbye. Human. Being!",
+	},
+	answers = {
+		{ "master", text = "Our. Master. Is. Gone. You. Can. Not. Visit. Him! We. Stand. {Sentry}!" },
+		{ "sentry", text = "{Master}. Conducted. Experiments. Great. Problems. You. Must. Go!" },
+		{
+			"slime",
+			text = "{Slime}. Dangerous. We. Have. It. Under. Control. ... We. Will. Stand. {Sentry}.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U9_1.TheirMastersVoiceWorldChange.SlimeGobblerReceived) == 1
+			end,
+		},
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -68,11 +56,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "The. Slime. Has. Entered. Our. Master. Has. Left! We. Must. Help.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye. Human. Being!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye. Human. Being!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

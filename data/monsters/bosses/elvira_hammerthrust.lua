@@ -1,109 +1,34 @@
-local mType = Game.createMonsterType("Elvira Hammerthrust")
-local monster = {}
-
-monster.description = "Elvira Hammerthrust"
-monster.experience = 165
-monster.outfit = {
-	lookType = 70,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.bosstiary = {
-	bossRaceId = 766,
-	bossRace = RARITY_NEMESIS,
-}
-
-monster.health = 245
-monster.maxHealth = 245
-monster.race = "blood"
-monster.corpse = 6013
-monster.speed = 103
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 20,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Elvira Hammerthrust", {
+	description = "Elvira Hammerthrust",
+	health = 245, experience = 165, speed = 103,
+	outfit = { look = 70 },
+	corpse = 6013,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	boss = { number = 766, rank = "nemesis" },
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Didn't think a dwarf girl could be so pretty and strong at the same time, did you?", yell = false },
-	{ text = "Hail no one except for me!", yell = false },
-	{ text = "You won't get this bag, I worked hard for this!", yell = false },
-	{ text = "Keep your hands off!", yell = false },
-	{ text = "How did you find us?!", yell = false },
-}
+	prefers = { nearest = 70, most_harmful = 20, random = 10 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ name = "bag with stolen gold", chance = 100000 },
-	{ name = "platinum coin", chance = 75000, maxCount = 100 },
-}
+	says = {
+		"Didn't think a dwarf girl could be so pretty and strong at the same time, did you?",
+		"Hail no one except for me!",
+		"You won't get this bag, I worked hard for this!",
+		"Keep your hands off!",
+		"How did you find us?!",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -140 },
-}
+	loot = {
+		{ "bag with stolen gold" },
+		{ "platinum coin", chance = 75, count = 100 },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 15,
-	mitigation = 1.02,
-}
+	resists = { physical = 20, earth = 20, fire = -5, death = -5 },
+	immune = { "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 140 } },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 30, mitigation = 1.02,
+})

@@ -1,32 +1,55 @@
-local internalNpcName = "Tarun"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
+local function onTradeRequest(npc, creature)
+	local player = Player(creature)
+	if not player then
+		return false
+	end
+	local playerId = player:getId()
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
+	if player:getStorageValue(Storage.Quest.U10_80.TheLostBrotherQuest) ~= 3 then
+		return false
+	end
 
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
+	return true
+end
 
-npcConfig.outfit = {
-	lookType = 146,
-	lookHead = 0,
-	lookBody = 67,
-	lookLegs = 0,
-	lookFeet = 67,
-	lookAddons = 2,
-	lookMount = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Tarun", {
+	outfit = { look = 146, body = 67, feet = 67, addons = 2 },
+	shop = {
+		{ "colourful feather", sell = 110 },
+		{ "empty potion flask", sell = 5 },
+		{ "empty potion flask", id = 284, sell = 5 },
+		{ "empty potion flask", id = 285, sell = 5 },
+		{ "golden lotus brooch", sell = 270 },
+		{ "great health potion", buy = 225 },
+		{ "great mana potion", buy = 158 },
+		{ "superior mana potion", buy = 254 },
+		{ "distilled superior mana potion", buy = 381 },
+		{ "distilled ultimate mana potion", buy = 732 },
+		{ "great spirit potion", buy = 254 },
+		{ "health potion", buy = 50 },
+		{ "hellspawn tail", sell = 475 },
+		{ "mammoth tusk", sell = 100 },
+		{ "mana potion", buy = 56 },
+		{ "orc tusk", sell = 700 },
+		{ "peacock feather fan", sell = 350 },
+		{ "sabretooth", sell = 400 },
+		{ "spider silk", sell = 100 },
+		{ "strong health potion", buy = 115 },
+		{ "strong mana potion", buy = 108 },
+		{ "supreme health potion", buy = 650 },
+		{ "tusk", sell = 100 },
+		{ "ultimate health potion", buy = 379 },
+		{ "ultimate mana potion", buy = 488 },
+		{ "ultimate spirit potion", buy = 488 },
+		{ "vial", sell = 5 },
+	},
+	messages = {
+		greet = "Greetings!",
+		farewell = "Farewell.",
+		trade = "Of course, just have a look.",
+		walkaway = "Farewell.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -76,55 +99,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function onTradeRequest(npc, creature)
-	local player = Player(creature)
-	if not player then
-		return false
-	end
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U10_80.TheLostBrotherQuest) ~= 3 then
-		return false
-	end
-
-	return true
-end
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just have a look.")
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell.")
-
-npcConfig.shop = {
-	{ itemName = "colourful feather", clientId = 11514, sell = 110 },
-	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-	{ itemName = "golden lotus brooch", clientId = 21974, sell = 270 },
-	{ itemName = "great health potion", clientId = 239, buy = 225 },
-	{ itemName = "great mana potion", clientId = 238, buy = 158 },
-	{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-	{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
-	{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
-	{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-	{ itemName = "health potion", clientId = 266, buy = 50 },
-	{ itemName = "hellspawn tail", clientId = 10304, sell = 475 },
-	{ itemName = "mammoth tusk", clientId = 10321, sell = 100 },
-	{ itemName = "mana potion", clientId = 268, buy = 56 },
-	{ itemName = "orc tusk", clientId = 7786, sell = 700 },
-	{ itemName = "peacock feather fan", clientId = 21975, sell = 350 },
-	{ itemName = "sabretooth", clientId = 10311, sell = 400 },
-	{ itemName = "spider silk", clientId = 5879, sell = 100 },
-	{ itemName = "strong health potion", clientId = 236, buy = 115 },
-	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-	{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
-	{ itemName = "tusk", clientId = 3044, sell = 100 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
-	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
-	{ itemName = "vial", clientId = 2874, sell = 5 },
-}
-
-npcType:register(npcConfig)

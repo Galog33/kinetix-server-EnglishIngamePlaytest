@@ -1,127 +1,73 @@
-local internalNpcName = "Sigurd"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 69,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hiho adventurers, get your runes, potions, wands and rods here!" },
-}
-
-local itemsTable = {
-	["potions"] = {
-		{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-		{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-		{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-		{ itemName = "great health potion", clientId = 239, buy = 225 },
-		{ itemName = "great mana potion", clientId = 238, buy = 158 },
-		{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-		{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-		{ itemName = "health potion", clientId = 266, buy = 50 },
-		{ itemName = "mana potion", clientId = 268, buy = 56 },
-		{ itemName = "strong health potion", clientId = 236, buy = 115 },
-		{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-		{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-		{ itemName = "vial", clientId = 2874, sell = 5 },
+npc("Sigurd", {
+	outfit = { look = 69 },
+	says = { "Hiho adventurers, get your runes, potions, wands and rods here!" },
+	shop = {
+		potions = {
+			{ "empty potion flask", sell = 5 },
+			{ "empty potion flask", id = 284, sell = 5 },
+			{ "empty potion flask", id = 285, sell = 5 },
+			{ "great health potion", buy = 225 },
+			{ "great mana potion", buy = 158 },
+			{ "superior mana potion", buy = 254 },
+			{ "great spirit potion", buy = 254 },
+			{ "health potion", buy = 50 },
+			{ "mana potion", buy = 56 },
+			{ "strong health potion", buy = 115 },
+			{ "strong mana potion", buy = 108 },
+			{ "ultimate health potion", buy = 379 },
+			{ "vial", sell = 5 },
+		},
+		runes = {
+			{ "avalanche rune", buy = 64 },
+			{ "blank rune", buy = 10 },
+			{ "chameleon rune", buy = 210 },
+			{ "convince creature rune", buy = 80 },
+			{ "cure poison rune", buy = 65 },
+			{ "destroy field rune", buy = 15 },
+			{ "energy field rune", buy = 38 },
+			{ "energy wall rune", buy = 85 },
+			{ "explosion rune", buy = 31 },
+			{ "fire bomb rune", buy = 147 },
+			{ "fire field rune", buy = 28 },
+			{ "fire wall rune", buy = 61 },
+			{ "great fireball rune", buy = 64 },
+			{ "heavy magic missile rune", buy = 12 },
+			{ "intense healing rune", buy = 95 },
+			{ "light magic missile rune", buy = 4 },
+			{ "poison field rune", buy = 21 },
+			{ "poison wall rune", buy = 52 },
+			{ "stalagmite rune", buy = 12 },
+			{ "sudden death rune", buy = 162 },
+			{ "ultimate healing rune", buy = 175 },
+		},
+		wands = {
+			{ "moonlight rod", buy = 1000 },
+			{ "necrotic rod", buy = 5000 },
+			{ "snakebite rod", buy = 500 },
+			{ "terra rod", buy = 10000 },
+			{ "wand of cosmic energy", buy = 10000 },
+			{ "wand of decay", buy = 5000 },
+			{ "wand of dragonbreath", buy = 1000 },
+			{ "wand of vortex", buy = 500 },
+		},
+		["exercise weapons"] = {
+			{ "durable exercise rod", buy = 1562500, count = 1800 },
+			{ "durable exercise wand", buy = 1562500, count = 1800 },
+			{ "exercise rod", buy = 434028, count = 500 },
+			{ "exercise wand", buy = 434028, count = 500 },
+			{ "lasting exercise rod", buy = 12500000, count = 14400 },
+			{ "lasting exercise wand", buy = 12500000, count = 14400 },
+		},
+		others = {
+			{ "spellwand", sell = 299 },
+		},
+		shields = {
+			{ "spellbook", buy = 150 },
+		},
 	},
-	["runes"] = {
-		{ itemName = "avalanche rune", clientId = 3161, buy = 64 },
-		{ itemName = "blank rune", clientId = 3147, buy = 10 },
-		{ itemName = "chameleon rune", clientId = 3178, buy = 210 },
-		{ itemName = "convince creature rune", clientId = 3177, buy = 80 },
-		{ itemName = "cure poison rune", clientId = 3153, buy = 65 },
-		{ itemName = "destroy field rune", clientId = 3148, buy = 15 },
-		{ itemName = "energy field rune", clientId = 3164, buy = 38 },
-		{ itemName = "energy wall rune", clientId = 3166, buy = 85 },
-		{ itemName = "explosion rune", clientId = 3200, buy = 31 },
-		{ itemName = "fire bomb rune", clientId = 3192, buy = 147 },
-		{ itemName = "fire field rune", clientId = 3188, buy = 28 },
-		{ itemName = "fire wall rune", clientId = 3190, buy = 61 },
-		{ itemName = "great fireball rune", clientId = 3191, buy = 64 },
-		{ itemName = "heavy magic missile rune", clientId = 3198, buy = 12 },
-		{ itemName = "intense healing rune", clientId = 3152, buy = 95 },
-		{ itemName = "light magic missile rune", clientId = 3174, buy = 4 },
-		{ itemName = "poison field rune", clientId = 3172, buy = 21 },
-		{ itemName = "poison wall rune", clientId = 3176, buy = 52 },
-		{ itemName = "stalagmite rune", clientId = 3179, buy = 12 },
-		{ itemName = "sudden death rune", clientId = 3155, buy = 162 },
-		{ itemName = "ultimate healing rune", clientId = 3160, buy = 175 },
+	messages = {
+		greet = "Welcome to the magic store, |PLAYERNAME|! Ask me for a trade if you need something.",
+		farewell = "Good bye. Come back soon.",
+		walkaway = "Good bye. Come back soon.",
 	},
-	["wands"] = {
-		{ itemName = "moonlight rod", clientId = 3070, buy = 1000 },
-		{ itemName = "necrotic rod", clientId = 3069, buy = 5000 },
-		{ itemName = "snakebite rod", clientId = 3066, buy = 500 },
-		{ itemName = "terra rod", clientId = 3065, buy = 10000 },
-		{ itemName = "wand of cosmic energy", clientId = 3073, buy = 10000 },
-		{ itemName = "wand of decay", clientId = 3072, buy = 5000 },
-		{ itemName = "wand of dragonbreath", clientId = 3075, buy = 1000 },
-		{ itemName = "wand of vortex", clientId = 3074, buy = 500 },
-	},
-	["exercise weapons"] = {
-		{ itemName = "durable exercise rod", clientId = 35283, buy = 1562500, count = 1800 },
-		{ itemName = "durable exercise wand", clientId = 35284, buy = 1562500, count = 1800 },
-		{ itemName = "exercise rod", clientId = 28556, buy = 434028, count = 500 },
-		{ itemName = "exercise wand", clientId = 28557, buy = 434028, count = 500 },
-		{ itemName = "lasting exercise rod", clientId = 35289, buy = 12500000, count = 14400 },
-		{ itemName = "lasting exercise wand", clientId = 35290, buy = 12500000, count = 14400 },
-	},
-	["others"] = {
-		{ itemName = "spellwand", clientId = 651, sell = 299 },
-	},
-	["shields"] = {
-		{ itemName = "spellbook", clientId = 3059, buy = 150 },
-	},
-}
-
-npcConfig.shop = {}
-for _, categoryTable in pairs(itemsTable) do
-	for _, itemTable in ipairs(categoryTable) do
-		table.insert(npcConfig.shop, itemTable)
-	end
-end
-
-local npcHandler = npcType:converse()
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	local categoryTable = itemsTable[message:lower()]
-
-	if categoryTable then
-		local remainingCategories = npc:getRemainingShopCategories(message:lower(), itemsTable)
-		npcHandler:say("Of course, just browse through my wares. You can also look at " .. remainingCategories .. ".", npc, player)
-		npc:openShopWindowTable(player, categoryTable)
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to the magic store, |PLAYERNAME|! Ask me for a trade if you need something.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye. Come back soon.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Come back soon.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "Of course, just browse through my wares. Or do you want to look only at " .. GetFormattedShopCategoryNames(itemsTable) .. ".")
-
-npcType:register(npcConfig)
+})

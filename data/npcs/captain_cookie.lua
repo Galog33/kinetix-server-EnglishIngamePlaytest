@@ -1,46 +1,25 @@
-local internalNpcName = "Captain Cookie"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 96,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local travelKeyword = keywordHandler:addKeyword({ "liberty bay" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you to our base in Liberty Bay for |TRAVELCOST|. Is that what you want?", cost = 400, discount = "postman" })
-travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = 400, discount = "postman", destination = Position(32285, 32892, 6) })
-travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-keywordHandler:addAliasKeyword({ "passage" })
-
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Liberty Bay}." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "yalahar" }, StdModule.say, { npcHandler = npcHandler, text = "I travelled here, hoping to find the cockaigne. Imagine my disappointment when I discovered I was wrong." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, daring adventurer. If you need a {passage}, let me know.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Captain Cookie", {
+	job = "sailor",
+	outfit = { look = 96 },
+	messages = {
+		greet = "Greetings, daring adventurer. If you need a {passage}, let me know.",
+		farewell = "Good bye.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		-- Travel
+		{
+			"liberty bay",
+			also = { "passage" },
+			text = "I can bring you to our base in Liberty Bay for |TRAVELCOST|. Is that what you want?",
+			cost = 400,
+			discount = "postman",
+			yes = { travel = Position(32285, 32892, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{ "sail", text = "I can take you to {Liberty Bay}." },
+		{ "job", text = "I am the captain of this ship." },
+		{ "captain", text = "I am the captain of this ship." },
+		{ "yalahar", text = "I travelled here, hoping to find the cockaigne. Imagine my disappointment when I discovered I was wrong." },
+	},
+})

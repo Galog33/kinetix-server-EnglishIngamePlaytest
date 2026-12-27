@@ -1,105 +1,23 @@
-local mType = Game.createMonsterType("The Frog Prince")
-local monster = {}
+monster("The Frog Prince", {
+	description = "The Frog Prince",
+	health = 55, experience = 1, speed = 115,
+	outfit = { look = 224, head = 69, body = 66, legs = 69, feet = 66 },
+	race = "venom",
+	corpse = 6079,
+	reward_boss = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "The Frog Prince"
-monster.experience = 1
-monster.outfit = {
-	lookType = 224,
-	lookHead = 69,
-	lookBody = 66,
-	lookLegs = 69,
-	lookFeet = 66,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 420, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 420,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 5, chance = 20 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 55
-monster.maxHealth = 55
-monster.race = "venom"
-monster.corpse = 6079
-monster.speed = 115
-monster.manaCost = 0
+	says = { "Don't Kill me!!!", "Have mercy!", "Perhaps a kiss might release me!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 20,
-}
+	resists = { physical = 98, energy = 90, earth = 80, fire = 90, ice = 90 },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 10, attack = 1 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Don't Kill me!!!", yell = false },
-	{ text = "Have mercy!", yell = false },
-	{ text = "Perhaps a kiss might release me!", yell = false },
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 10, attack = 1 },
-}
-
-monster.defenses = {
-	defense = 2,
-	armor = 3,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 98 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 80 },
-	{ type = COMBAT_FIREDAMAGE, percent = 90 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 90 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 3, defense = 2,
+})

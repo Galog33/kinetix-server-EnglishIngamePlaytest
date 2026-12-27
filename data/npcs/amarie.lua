@@ -1,41 +1,10 @@
-local internalNpcName = "Amarie"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 159,
-	lookHead = 128,
-	lookBody = 34,
-	lookLegs = 28,
-	lookFeet = 116,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Please leave me alone... I have to study." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Greeting message
-keywordHandler:addGreetKeyword({ "ashari" }, { npcHandler = npcHandler, text = "Greetings, |PLAYERNAME|." })
---Farewell message
-keywordHandler:addFarewellKeyword({ "asgha thrazi" }, { npcHandler = npcHandler, text = "Good bye, |PLAYERNAME|." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Amarie", {
+	outfit = { look = 159, head = 128, body = 34, legs = 28, feet = 116 },
+	says = { "Please leave me alone... I have to study." },
+	answers = {
+		-- Greeting message
+		{ "ashari", text = "Greetings, |PLAYERNAME|.", greets = true },
+		--Farewell message
+		{ "asgha thrazi", text = "Good bye, |PLAYERNAME|.", parts = true },
+	},
+})

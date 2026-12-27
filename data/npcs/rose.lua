@@ -1,31 +1,15 @@
-local internalNpcName = "Rose"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 79,
-	lookBody = 77,
-	lookLegs = 112,
-	lookFeet = 116,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Rose", {
+	job = "banker",
+	outfit = { look = 136, head = 79, body = 77, legs = 112, feet = 116 },
+	shop = {
+		{ "exotic flowers", buy = 300 },
+		{ "flower bowl", buy = 6 },
+		{ "god flowers", buy = 5 },
+		{ "honey flower", buy = 5 },
+		{ "indoor plant kit", id = 2982, buy = 8 },
+		{ "potted flower", buy = 5 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -59,14 +43,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "exotic flowers", clientId = 2988, buy = 300 },
-	{ itemName = "flower bowl", clientId = 2983, buy = 6 },
-	{ itemName = "god flowers", clientId = 2981, buy = 5 },
-	{ itemName = "honey flower", clientId = 2984, buy = 5 },
-	{ itemName = "indoor plant kit", clientId = 2982, buy = 8 },
-	{ itemName = "potted flower", clientId = 2985, buy = 5 },
-}
-
-npcType:register(npcConfig)

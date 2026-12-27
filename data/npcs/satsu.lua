@@ -1,48 +1,20 @@
-local internalNpcName = "Satsu"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 158,
-	lookHead = 78,
-	lookBody = 96,
-	lookLegs = 118,
-	lookFeet = 96,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "cocktail glass", clientId = 9232, sell = 50 },
-	{ itemName = "cocktail glass of beer", clientId = 9232, buy = 52, count = 3 },
-	{ itemName = "cocktail glass of fruit juice", clientId = 9232, buy = 52, count = 14 },
-	{ itemName = "cocktail glass of lemonade", clientId = 9232, buy = 52, count = 12 },
-	{ itemName = "cocktail glass of mead", clientId = 9232, buy = 52, count = 16 },
-	{ itemName = "cocktail glass of milk", clientId = 9232, buy = 52, count = 9 },
-	{ itemName = "cocktail glass of rum", clientId = 9232, buy = 52, count = 13 },
-	{ itemName = "cocktail glass of tea", clientId = 9232, buy = 52, count = 17 },
-	{ itemName = "cocktail glass of water", clientId = 9232, buy = 52, count = 1 },
-	{ itemName = "cocktail glass of wine", clientId = 9232, buy = 52, count = 2 },
-	{ itemName = "vial of beer", clientId = 2874, buy = 52, count = 1, subType = 3 },
-	{ itemName = "vial of wine", clientId = 2874, buy = 52, count = 1, subType = 2 },
-	{ itemName = "vial of milk", clientId = 2874, buy = 52, count = 1, subType = 9 },
-	{ itemName = "vial of mead", clientId = 2874, buy = 52, count = 1, subType = 16 },
-	{ itemName = "vial of water", clientId = 2874, buy = 52, count = 1 },
-}
-
-npcType:register(npcConfig)
+npc("Satsu", {
+	outfit = { look = 158, head = 78, body = 96, legs = 118, feet = 96 },
+	shop = {
+		{ "cocktail glass", sell = 50 },
+		{ "cocktail glass of beer", id = 9232, buy = 52, count = 3 },
+		{ "cocktail glass of fruit juice", id = 9232, buy = 52, count = 14 },
+		{ "cocktail glass of lemonade", id = 9232, buy = 52, count = 12 },
+		{ "cocktail glass of mead", id = 9232, buy = 52, count = 16 },
+		{ "cocktail glass of milk", id = 9232, buy = 52, count = 9 },
+		{ "cocktail glass of rum", id = 9232, buy = 52, count = 13 },
+		{ "cocktail glass of tea", id = 9232, buy = 52, count = 17 },
+		{ "cocktail glass of water", id = 9232, buy = 52, count = 1 },
+		{ "cocktail glass of wine", id = 9232, buy = 52, count = 2 },
+		{ "vial of beer", id = 2874, buy = 52, count = 3 },
+		{ "vial of wine", id = 2874, buy = 52, count = 2 },
+		{ "vial of milk", id = 2874, buy = 52, count = 9 },
+		{ "vial of mead", id = 2874, buy = 52, count = 16 },
+		{ "vial of water", id = 2874, buy = 52, count = 1 },
+	},
+})

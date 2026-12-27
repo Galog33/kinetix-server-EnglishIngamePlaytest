@@ -1,103 +1,19 @@
-local mType = Game.createMonsterType("Adventurer")
-local monster = {}
+monster("Adventurer", {
+	health = 65, experience = 0, speed = 53,
+	outfit = { look = 129, head = 93, body = 15, legs = 72, feet = 80 },
+	corpse = 18034,
+	hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "an adventurer"
-monster.experience = 0
-monster.outfit = {
-	lookType = 129,
-	lookHead = 93,
-	lookBody = 15,
-	lookLegs = 72,
-	lookFeet = 80,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 922, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Venore swamp.",
+	},
 
-monster.raceId = 922
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Venore swamp.",
-}
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 65,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 65
-monster.maxHealth = 65
-monster.race = "blood"
-monster.corpse = 18034
-monster.speed = 53
-monster.manaCost = 0
+	immune = { "paralysis", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = false,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 65,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {}
-monster.defenses = {
-	defense = 5,
-	armor = 8,
-	mitigation = 0.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 5, mitigation = 0.28,
+})

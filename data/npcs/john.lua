@@ -1,43 +1,15 @@
-local internalNpcName = "John"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 58,
-	lookBody = 68,
-	lookLegs = 38,
-	lookFeet = 114,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "camouflage backpack", clientId = 2872, buy = 30 },
-	{ itemName = "camouflage bag", clientId = 2864, buy = 10 },
-	{ itemName = "fishing rod", clientId = 3483, buy = 300 },
-	{ itemName = "pick", clientId = 3456, buy = 100 },
-	{ itemName = "rope", clientId = 3003, buy = 100 },
-	{ itemName = "shovel", clientId = 3457, buy = 100 },
-	{ itemName = "torch", clientId = 2920, buy = 5 },
-	{ itemName = "treasure map", clientId = 5090, buy = 1000 },
-	{ itemName = "very noble-looking watch", clientId = 6092, buy = 500 },
-	{ itemName = "worm", clientId = 3492, buy = 2 },
-}
-
-npcType:register(npcConfig)
+npc("John", {
+	outfit = { look = 128, head = 58, body = 68, legs = 38, feet = 114 },
+	shop = {
+		{ "camouflage backpack", buy = 30 },
+		{ "camouflage bag", buy = 10 },
+		{ "fishing rod", buy = 300 },
+		{ "pick", buy = 100 },
+		{ "rope", buy = 100 },
+		{ "shovel", buy = 100 },
+		{ "torch", buy = 5 },
+		{ "treasure map", buy = 1000 },
+		{ "very noble-looking watch", id = 6092, buy = 500 },
+		{ "worm", buy = 2 },
+	},
+})

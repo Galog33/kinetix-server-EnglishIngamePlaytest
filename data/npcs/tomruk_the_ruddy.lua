@@ -1,35 +1,16 @@
-local internalNpcName = "Tomruk The Ruddy"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 553,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Interesting reaction. Bloodcurdling. Must inspect further." },
-	{ text = "This is really sanguine!" },
-	{ text = "Hmm... the conductors are too dry to transmit energy." },
-	{ text = "Ah, fresh blood. My favourite." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Tomruk The Ruddy", {
+	job = "trader",
+	outfit = { look = 553 },
+	says = {
+		"Interesting reaction. Bloodcurdling. Must inspect further.",
+		"This is really sanguine!",
+		"Hmm... the conductors are too dry to transmit energy.",
+		"Ah, fresh blood. My favourite.",
+	},
+	messages = {
+		greet = "Hello hello! Always good to see fresh blood! What brings you here?",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -100,8 +81,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello hello! Always good to see fresh blood! What brings you here?")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

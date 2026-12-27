@@ -1,43 +1,112 @@
 # NPCs
 
-Cada arquivo `.lua` desta pasta é um NPC. Onde ele fica no mundo está no arquivo `-npc.xml` do mapa. Mudanças valem ao reiniciar o servidor.
+Cada arquivo `.lua` desta pasta é um NPC, escrito em uma tabela. Onde ele fica no mundo está no arquivo `-npc.xml` do mapa. Mudanças valem ao reiniciar o servidor.
 
 Saudação, despedida, compra e venda já vêm prontas. O arquivo só diz como o NPC é, o que vende e o que responde:
 
 ```lua
-local npcType = Game.createNpcType("Maria")
-local npcConfig = {
-	name = "Maria",
-	description = "Maria",
-	health = 100,
-	maxHealth = 100,
-	walkInterval = 2000,
-	walkRadius = 2,
-	outfit = { lookType = 136, lookHead = 78, lookBody = 63, lookLegs = 58, lookFeet = 115 },
-	flags = { floorchange = false },
+npc("Maria", {
+	outfit = { look = 136, head = 78, body = 63, legs = 58, feet = 115 },
+	says = { "Cordas! Cordas novinhas!" },
 	shop = {
-		{ itemName = "rope", clientId = 3003, buy = 50, sell = 8 },
+		{ "rope", buy = 50, sell = 8 },
 	},
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-npcHandler:setMessage(MESSAGE_GREET, "Olá, |PLAYERNAME|! Posso falar do meu {trabalho}.")
-keywordHandler:addKeyword({ "trabalho" }, StdModule.say, { npcHandler = npcHandler, text = "Vendo cordas." })
-
-npcType:register(npcConfig)
+	messages = {
+		greet = "Olá, |PLAYERNAME|! Posso falar do meu {trabalho}.",
+		farewell = "Até logo.",
+	},
+	answers = {
+		{ "trabalho", also = { "emprego" }, text = "Vendo cordas." },
+		{ "segredo", text = "Quer mesmo saber?", yes = "Também não sei.", no = "Melhor assim." },
+	},
+})
 ```
 
-`npcType:converse()` faz o NPC conversar. Aceita duas opções:
+O que você não escrever fica como na maioria dos NPCs. Um erro de escrita deixa o arquivo de fora, e o servidor diz o arquivo, a linha e o que está errado.
 
-| Opção | Efeito |
+## O NPC
+
+| Opção | O que faz | Sem ela |
+|---|---|---|
+| `outfit` | `look` (roupa) ou `item`, e `head`, `body`, `legs`, `feet`, `addons`, `mount` | invisível |
+| `job` | Desenho sobre a cabeça: `normal`, `trader`, `banker`, `sailor`, `king`, `queen` | `trader` se tem loja |
+| `still`, `walks` | `still = true` não anda. `walks = { every = 2, squares = 2 }`: segundos entre os passos e até onde vai | anda como no exemplo |
+| `says`, `shouts`, `speaks` | Falas e gritos soltos, e quando: `{ every = 15, chance = 50 }` | como no exemplo |
+| `name`, `description` | Nome mostrado e texto ao olhar, se forem outros | o nome do início |
+| `health`, `speed`, `light`, `pushable`, `changes_floor` | Detalhes do corpo | os comuns |
+| `greets`, `trades`, `talks` | `false` tira as saudações prontas, a palavra "trade" ou a conversa inteira | ligados |
+
+`messages` troca as frases prontas: `greet`, `farewell`, `walkaway` (o jogador foi embora), `trade`, `buy`, `decline` e `no_shop`.
+
+## Loja
+
+`buy` é quanto o jogador paga, e `sell`, quanto recebe. `count` é a carga ou o líquido, para o que tem isso. Quando dois itens têm o mesmo nome, use `id = 3003`. `needs = { storage, valor }` só mostra o item a quem chegou àquele ponto. `currency = 22118` muda a moeda da loja inteira.
+
+Dá para dividir em listas. O jogador diz o nome de uma e vê só ela:
+
+```lua
+	shop = {
+		potions = { { "mana potion", buy = 56 } },
+		["exercise weapons"] = { { "exercise rod", buy = 434028, count = 500 } },
+	},
+```
+
+Na frase `trade`, `|SHOPS|` vira os nomes das listas.
+
+## Respostas
+
+Cada linha de `answers` começa com as palavras que o jogador diz. Duas palavras, `{ "comprar", "corda" }`, precisam aparecer nessa ordem. Vale a primeira linha que servir, e maiúsculas não importam.
+
+| Opção | O que faz |
 |---|---|
-| `{ trades = false }` | Não responde a "trade" nem a "offers" |
-| `{ greets = false }` | Não responde a "hi", "bye" nem "trade"; o arquivo cria as próprias saudações |
+| `text` | O que responde. Uma lista vira várias falas, uma depois da outra |
+| `also` | Outras palavras para a mesma resposta |
+| `when` | Função que diz se a linha vale para esse jogador. Se não vale, a próxima é tentada |
+| `action` | Função que roda junto com a resposta |
+| `yes`, `no`, `otherwise` | O que vem depois: um texto, ou uma tabela com as mesmas opções |
+| `answers` | Outras palavras que ele espera depois desta |
+| `reset`, `goodbye` | Encerra o assunto, ou a conversa |
+| `before_hello` | Responde só a quem ainda não o cumprimentou |
+| `cost`, `discount` | Preço que `\|TRAVELCOST\|` mostra, e quem paga menos: `"postman"` |
 
-As palavras do arquivo valem antes das comuns.
+Uma linha também pode fazer uma destas coisas:
 
-Só escreva estas funções se o NPC fizer algo diferente do normal:
+| Opção | O que faz |
+|---|---|
+| `teaches = "light healing", cost = 0` | Ensina a magia. A palavra e a pergunta já vêm prontas |
+| `travel = Position(32387, 31820, 6)` | Leva o jogador e cobra. Dentro de `yes`, usa o preço da pergunta |
+| `blesses = 1, cost = "\|PVPBLESSCOST\|"` | Dá uma bênção |
+| `cures = "fire"` | Só responde a quem está assim, e cura. `heals_to = 65` completa a vida |
+| `greets = true`, `parts = true` | Começa ou termina a conversa com outras palavras |
+| `kicks = Position(...)` | Manda o jogador embora |
+| `run = função` | Roda uma função da biblioteca de conversas |
+
+Uma viagem inteira:
+
+```lua
+		{
+			"carlin",
+			text = "Quer ir a Carlin por |TRAVELCOST|?",
+			cost = 110,
+			discount = "postman",
+			yes = { travel = Position(32387, 31820, 6), text = "Içar velas!" },
+			no = "Fica para outro dia.",
+		},
+```
+
+## Quando a tabela não basta
+
+`npc` devolve a conversa, as palavras e o NPC, e o resto do arquivo pode usá-los:
+
+```lua
+local npcHandler, keywordHandler, npcType = npc("Maria", { ... })
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, message)
+	-- o que nenhuma resposta da tabela entendeu
+end)
+```
+
+`npcHandler:answers({ ... })` acrescenta respostas que dependem de algo escrito depois da tabela.
 
 | Função | Quando roda |
 |---|---|
@@ -47,4 +116,4 @@ Só escreva estas funções se o NPC fizer algo diferente do normal:
 | `npcType.onCloseChannel` | O jogador fecha a conversa |
 | `npcType.onThink` | A cada segundo, com jogador por perto. Evite: custa tempo do servidor |
 
-Arquivos de NPC do Canary, com as funções repetidas, também funcionam.
+Arquivos de NPC do Canary (`Game.createNpcType`) também funcionam.

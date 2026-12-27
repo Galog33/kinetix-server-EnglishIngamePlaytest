@@ -1,37 +1,126 @@
-local internalNpcName = "Sam"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 38,
-	lookBody = 113,
-	lookLegs = 67,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Hello there, adventurer! Need a deal in weapons or armor? I'm your man!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Sam", {
+	outfit = { look = 131, head = 38, body = 113, legs = 67, feet = 95 },
+	says = { "Hello there, adventurer! Need a deal in weapons or armor? I'm your man!" },
+	shop = {
+		{ "axe", buy = 20, sell = 7 },
+		{ "battle axe", buy = 235, sell = 80 },
+		{ "battle hammer", buy = 350, sell = 120 },
+		{ "battle shield", sell = 95 },
+		{ "bone club", sell = 5 },
+		{ "bone sword", buy = 75, sell = 20 },
+		{ "brass armor", buy = 450, sell = 150 },
+		{ "brass helmet", buy = 120, sell = 30 },
+		{ "brass legs", buy = 195, sell = 49 },
+		{ "brass shield", buy = 65, sell = 25 },
+		{ "carlin sword", buy = 473, sell = 118 },
+		{ "chain armor", buy = 200, sell = 70 },
+		{ "chain helmet", buy = 52, sell = 17 },
+		{ "chain legs", buy = 80, sell = 25 },
+		{ "club", buy = 5, sell = 1 },
+		{ "coat", buy = 8, sell = 1 },
+		{ "copper shield", sell = 50 },
+		{ "crowbar", buy = 260, sell = 50 },
+		{ "dagger", buy = 5, sell = 2 },
+		{ "double axe", sell = 260 },
+		{ "doublet", buy = 16, sell = 3 },
+		{ "durable exercise axe", buy = 1562500, count = 1800 },
+		{ "durable exercise bow", buy = 1562500, count = 1800 },
+		{ "durable exercise club", buy = 1562500, count = 1800 },
+		{ "durable exercise shield", buy = 1562500, count = 1800 },
+		{ "durable exercise sword", buy = 1562500, count = 1800 },
+		{ "dwarven shield", buy = 500, sell = 100 },
+		{ "exercise axe", buy = 434028, count = 500 },
+		{ "exercise bow", buy = 434028, count = 500 },
+		{ "exercise club", buy = 434028, count = 500 },
+		{ "exercise shield", buy = 434028, count = 500 },
+		{ "exercise sword", buy = 434028, count = 500 },
+		{ "fire sword", sell = 1000 },
+		{ "halberd", sell = 400 },
+		{ "hand axe", buy = 8, sell = 4 },
+		{ "hatchet", sell = 25 },
+		{ "iron helmet", buy = 390, sell = 150 },
+		{ "jacket", buy = 12, sell = 1 },
+		{ "katana", sell = 35 },
+		{ "lasting exercise axe", buy = 12500000, count = 14400 },
+		{ "lasting exercise bow", buy = 12500000, count = 14400 },
+		{ "lasting exercise club", buy = 12500000, count = 14400 },
+		{ "lasting exercise shield", buy = 12500000, count = 14400 },
+		{ "lasting exercise sword", buy = 12500000, count = 14400 },
+		{ "leather armor", buy = 35, sell = 12 },
+		{ "leather boots", buy = 10, sell = 2 },
+		{ "leather helmet", buy = 12, sell = 4 },
+		{ "leather legs", buy = 10, sell = 9 },
+		{ "legion helmet", sell = 22 },
+		{ "longsword", buy = 160, sell = 51 },
+		{ "mace", buy = 90, sell = 30 },
+		{ "magic plate armor", sell = 6400 },
+		{ "morning star", buy = 430, sell = 100 },
+		{ "orcish axe", sell = 350 },
+		{ "plate armor", buy = 1200, sell = 400 },
+		{ "plate legs", sell = 115 },
+		{ "plate shield", buy = 125, sell = 45 },
+		{ "rapier", buy = 15, sell = 5 },
+		{ "sabre", buy = 35, sell = 12 },
+		{ "scale armor", buy = 260, sell = 75 },
+		{ "short sword", buy = 26, sell = 10 },
+		{ "sickle", buy = 7, sell = 3 },
+		{ "small axe", sell = 5 },
+		{ "soldier helmet", buy = 110, sell = 16 },
+		{ "spike sword", buy = 8000, sell = 240 },
+		{ "steel helmet", buy = 580, sell = 293 },
+		{ "steel shield", buy = 240, sell = 80 },
+		{ "studded armor", buy = 90, sell = 25 },
+		{ "studded club", sell = 10 },
+		{ "studded helmet", buy = 63, sell = 20 },
+		{ "studded legs", buy = 50, sell = 15 },
+		{ "studded shield", buy = 50, sell = 16 },
+		{ "sword", buy = 85, sell = 25 },
+		{ "throwing knife", buy = 25, sell = 2 },
+		{ "two handed sword", buy = 950, sell = 450 },
+		{ "viking helmet", buy = 265, sell = 66 },
+		{ "viking shield", buy = 260, sell = 85 },
+		{ "war hammer", buy = 10000, sell = 470 },
+		{ "wooden shield", buy = 15, sell = 5 },
+	},
+	messages = {
+		greet = "Welcome to my shop, adventurer |PLAYERNAME|! I {trade} with weapons and armor.",
+		farewell = "Good bye and come again, |PLAYERNAME|.",
+		walkaway = "Good bye and come again.",
+	},
+	answers = {
+		{ "job", text = "I am the blacksmith. If you need weapons or armor - just ask me." },
+		-- Dialogue keywords the NPC answers on the official server
+		{ "excalibug", text = "It is rumoured to be a weapon beyond mortal craftsmanship." },
+		{ "ferumbras", text = "A threat for mankind! Buy weapons to be ready to face him." },
+		{ "tibianus", text = "The king supports Tibia's economy a lot." },
+		{ "eclesius", text = "Yes, I know that guy. He's a good customer at Frodo's. We don't really chat though." },
+		{ "quentin", text = "He is a monk of some kind!" },
+		{ "dungeon", text = "Below our city are the sewers and I heard about a passage to the deeper dungeons." },
+		{ "monster", text = "Yeah, these awful beasts. They live in the forests near the city and in the sewers and dungeons." },
+		{ "general", text = "A warrior who is a joy for Banor." },
+		{ "harkath", text = "A warrior who is a joy for Banor." },
+		{ "passage", text = "Don't ask me. I have never been there." },
+		{ "sandals", text = "Sandals? I don't sell those. I only wear some myself, they're in the chest beside my bed. But they're not for sale, of course!" },
+		{ "muriel", text = "Sorcerers seldom need my skills." },
+		{ "baxter", text = "A fine warrior." },
+		{ "gregor", text = "His guild relies heavily on my wares." },
+		{ "donald", text = "The McRonalds are the local farmers, aren't they?" },
+		{ "marvik", text = "I never visited his ... cave or whatever it's called." },
+		{ "oswald", text = "Oswald isn't one of the most liked people in this city." },
+		{ "frodo", text = "I don't like crowded places like his bar." },
+		{ "lugri", text = "I just know some rumours that he is a follower of evil." },
+		{ "elane", text = "Oh, I hardly know her." },
+		{ "sewer", text = "Below our city are the sewers and I heard about a passage to the deeper dungeons." },
+		{ "lynda", text = "Uhm! <blushes>" },
+		{ "name", text = "My name is Samuel, but you can call me Sam." },
+		{ "king", text = "The king supports Tibia's economy a lot." },
+		{ "bozo", text = "He is funny now and then." },
+		{ "gorn", text = "He can tell a tale or two about his adventures with baxter in their younger days." },
+		{ "army", text = "I supply the army with weapons and armor." },
+		{ "news", text = "I know nothing of interest." },
+		{ "sam", text = "I was named after my grandfather." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -125,124 +214,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the blacksmith. If you need weapons or armor - just ask me." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome to my shop, adventurer |PLAYERNAME|! I {trade} with weapons and armor.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and come again, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and come again.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "It is rumoured to be a weapon beyond mortal craftsmanship." })
-keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "A threat for mankind! Buy weapons to be ready to face him." })
-keywordHandler:addKeyword({ "tibianus" }, StdModule.say, { npcHandler = npcHandler, text = "The king supports Tibia's economy a lot." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Yes, I know that guy. He's a good customer at Frodo's. We don't really chat though." })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "He is a monk of some kind!" })
-keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Below our city are the sewers and I heard about a passage to the deeper dungeons." })
-keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Yeah, these awful beasts. They live in the forests near the city and in the sewers and dungeons." })
-keywordHandler:addKeyword({ "general" }, StdModule.say, { npcHandler = npcHandler, text = "A warrior who is a joy for Banor." })
-keywordHandler:addKeyword({ "harkath" }, StdModule.say, { npcHandler = npcHandler, text = "A warrior who is a joy for Banor." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Don't ask me. I have never been there." })
-keywordHandler:addKeyword({ "sandals" }, StdModule.say, { npcHandler = npcHandler, text = "Sandals? I don't sell those. I only wear some myself, they're in the chest beside my bed. But they're not for sale, of course!" })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "Sorcerers seldom need my skills." })
-keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, text = "A fine warrior." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "His guild relies heavily on my wares." })
-keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "The McRonalds are the local farmers, aren't they?" })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "I never visited his ... cave or whatever it's called." })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "Oswald isn't one of the most liked people in this city." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "I don't like crowded places like his bar." })
-keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler, text = "I just know some rumours that he is a follower of evil." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, I hardly know her." })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "Below our city are the sewers and I heard about a passage to the deeper dungeons." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "Uhm! <blushes>" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Samuel, but you can call me Sam." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The king supports Tibia's economy a lot." })
-keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "He is funny now and then." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "He can tell a tale or two about his adventures with baxter in their younger days." })
-keywordHandler:addKeyword({ "army" }, StdModule.say, { npcHandler = npcHandler, text = "I supply the army with weapons and armor." })
-keywordHandler:addKeyword({ "news" }, StdModule.say, { npcHandler = npcHandler, text = "I know nothing of interest." })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "I was named after my grandfather." })
-
-npcConfig.shop = {
-	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
-	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
-	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 120 },
-	{ itemName = "battle shield", clientId = 3413, sell = 95 },
-	{ itemName = "bone club", clientId = 3337, sell = 5 },
-	{ itemName = "bone sword", clientId = 3338, buy = 75, sell = 20 },
-	{ itemName = "brass armor", clientId = 3359, buy = 450, sell = 150 },
-	{ itemName = "brass helmet", clientId = 3354, buy = 120, sell = 30 },
-	{ itemName = "brass legs", clientId = 3372, buy = 195, sell = 49 },
-	{ itemName = "brass shield", clientId = 3411, buy = 65, sell = 25 },
-	{ itemName = "carlin sword", clientId = 3283, buy = 473, sell = 118 },
-	{ itemName = "chain armor", clientId = 3358, buy = 200, sell = 70 },
-	{ itemName = "chain helmet", clientId = 3352, buy = 52, sell = 17 },
-	{ itemName = "chain legs", clientId = 3558, buy = 80, sell = 25 },
-	{ itemName = "club", clientId = 3270, buy = 5, sell = 1 },
-	{ itemName = "coat", clientId = 3562, buy = 8, sell = 1 },
-	{ itemName = "copper shield", clientId = 3430, sell = 50 },
-	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
-	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
-	{ itemName = "double axe", clientId = 3275, sell = 260 },
-	{ itemName = "doublet", clientId = 3379, buy = 16, sell = 3 },
-	{ itemName = "durable exercise axe", clientId = 35280, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise bow", clientId = 35282, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise club", clientId = 35281, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise shield", clientId = 44066, buy = 1562500, count = 1800 },
-	{ itemName = "durable exercise sword", clientId = 35279, buy = 1562500, count = 1800 },
-	{ itemName = "dwarven shield", clientId = 3425, buy = 500, sell = 100 },
-	{ itemName = "exercise axe", clientId = 28553, buy = 434028, count = 500 },
-	{ itemName = "exercise bow", clientId = 28555, buy = 434028, count = 500 },
-	{ itemName = "exercise club", clientId = 28554, buy = 434028, count = 500 },
-	{ itemName = "exercise shield", clientId = 44065, buy = 434028, count = 500 },
-	{ itemName = "exercise sword", clientId = 28552, buy = 434028, count = 500 },
-	{ itemName = "fire sword", clientId = 3280, sell = 1000 },
-	{ itemName = "halberd", clientId = 3269, sell = 400 },
-	{ itemName = "hand axe", clientId = 3268, buy = 8, sell = 4 },
-	{ itemName = "hatchet", clientId = 3276, sell = 25 },
-	{ itemName = "iron helmet", clientId = 3353, buy = 390, sell = 150 },
-	{ itemName = "jacket", clientId = 3561, buy = 12, sell = 1 },
-	{ itemName = "katana", clientId = 3300, sell = 35 },
-	{ itemName = "lasting exercise axe", clientId = 35286, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise bow", clientId = 35288, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise club", clientId = 35287, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise shield", clientId = 44067, buy = 12500000, count = 14400 },
-	{ itemName = "lasting exercise sword", clientId = 35285, buy = 12500000, count = 14400 },
-	{ itemName = "leather armor", clientId = 3361, buy = 35, sell = 12 },
-	{ itemName = "leather boots", clientId = 3552, buy = 10, sell = 2 },
-	{ itemName = "leather helmet", clientId = 3355, buy = 12, sell = 4 },
-	{ itemName = "leather legs", clientId = 3559, buy = 10, sell = 9 },
-	{ itemName = "legion helmet", clientId = 3374, sell = 22 },
-	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
-	{ itemName = "mace", clientId = 3286, buy = 90, sell = 30 },
-	{ itemName = "magic plate armor", clientId = 3366, sell = 6400 },
-	{ itemName = "morning star", clientId = 3282, buy = 430, sell = 100 },
-	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
-	{ itemName = "plate armor", clientId = 3357, buy = 1200, sell = 400 },
-	{ itemName = "plate legs", clientId = 3557, sell = 115 },
-	{ itemName = "plate shield", clientId = 3410, buy = 125, sell = 45 },
-	{ itemName = "rapier", clientId = 3272, buy = 15, sell = 5 },
-	{ itemName = "sabre", clientId = 3273, buy = 35, sell = 12 },
-	{ itemName = "scale armor", clientId = 3377, buy = 260, sell = 75 },
-	{ itemName = "short sword", clientId = 3294, buy = 26, sell = 10 },
-	{ itemName = "sickle", clientId = 3293, buy = 7, sell = 3 },
-	{ itemName = "small axe", clientId = 3462, sell = 5 },
-	{ itemName = "soldier helmet", clientId = 3375, buy = 110, sell = 16 },
-	{ itemName = "spike sword", clientId = 3271, buy = 8000, sell = 240 },
-	{ itemName = "steel helmet", clientId = 3351, buy = 580, sell = 293 },
-	{ itemName = "steel shield", clientId = 3409, buy = 240, sell = 80 },
-	{ itemName = "studded armor", clientId = 3378, buy = 90, sell = 25 },
-	{ itemName = "studded club", clientId = 3336, sell = 10 },
-	{ itemName = "studded helmet", clientId = 3376, buy = 63, sell = 20 },
-	{ itemName = "studded legs", clientId = 3362, buy = 50, sell = 15 },
-	{ itemName = "studded shield", clientId = 3426, buy = 50, sell = 16 },
-	{ itemName = "sword", clientId = 3264, buy = 85, sell = 25 },
-	{ itemName = "throwing knife", clientId = 3298, buy = 25, sell = 2 },
-	{ itemName = "two handed sword", clientId = 3265, buy = 950, sell = 450 },
-	{ itemName = "viking helmet", clientId = 3367, buy = 265, sell = 66 },
-	{ itemName = "viking shield", clientId = 3431, buy = 260, sell = 85 },
-	{ itemName = "war hammer", clientId = 3279, buy = 10000, sell = 470 },
-	{ itemName = "wooden shield", clientId = 3412, buy = 15, sell = 5 },
-}
-
-npcType:register(npcConfig)

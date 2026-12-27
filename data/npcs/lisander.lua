@@ -1,33 +1,22 @@
-local internalNpcName = "Lisander"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 146,
-	lookHead = 94,
-	lookBody = 100,
-	lookLegs = 117,
-	lookFeet = 115,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
+
+local npcHandler = npc("Lisander", {
+	job = "trader",
+	outfit = { look = 146, head = 94, body = 100, legs = 117, feet = 115 },
+	messages = {
+		greet = "I'd rather be left in {peace}. Keep it short.",
+	},
+	answers = {
+		{
+			"alori mort",
+			text = "Hold your tongue.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
+			end,
+		},
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -46,13 +35,5 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	end
 end
---Basic
-keywordHandler:addKeyword({ "alori mort" }, StdModule.say, { npcHandler = npcHandler, text = "Hold your tongue." }, function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.BloodBrothers.Mission03) == 1
-end)
 
-npcHandler:setMessage(MESSAGE_GREET, "I'd rather be left in {peace}. Keep it short.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

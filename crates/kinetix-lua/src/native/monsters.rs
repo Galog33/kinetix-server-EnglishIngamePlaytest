@@ -445,6 +445,8 @@ fn read(
         mana: mask.whole("manaCost", 0)?,
         ..usual
     };
+    let health = mask.whole("health", kind.max_health)?;
+    kind.missing = kind.max_health.saturating_sub(health);
     if let Some(look) = part("outfit")? {
         kind.outfit = outfit(&look)?;
     }
@@ -833,11 +835,14 @@ fn read_act(
             let kind = ailment(row.get::<Option<u8>>("type")?.unwrap_or(0))?;
             let total = amount(row)?;
             let first = row.whole("startDamage", 0)?;
+            // Tables of Canary have one time for both, how often it is cast and
+            // how often it hurts.
+            let cast_every = row.whole("interval", EVERY_MS)?;
             blow.afflictions.push(poison(
                 kind,
                 total,
                 if first > total.0 { 0 } else { first },
-                row.whole("interval", EVERY_MS)?,
+                row.whole("tick", cast_every)?,
             ));
         }
         // Only something to see. ASSUMED(15.40): the second should make who it

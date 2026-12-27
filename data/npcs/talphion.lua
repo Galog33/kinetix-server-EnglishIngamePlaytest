@@ -1,30 +1,10 @@
-local internalNpcName = "Talphion"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 160,
-	lookHead = 27,
-	lookBody = 86,
-	lookLegs = 126,
-	lookFeet = 127,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Talphion", {
+	outfit = { look = 160, head = 27, body = 86, legs = 126, feet = 127 },
+	shop = {
+		{ "bolt", buy = 5 },
+		{ "crossbow", buy = 1150 },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -59,10 +39,3 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "bolt", clientId = 3446, buy = 5 },
-	{ itemName = "crossbow", clientId = 3349, buy = 1150 },
-}
-
-npcType:register(npcConfig)

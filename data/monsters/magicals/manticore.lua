@@ -1,129 +1,47 @@
-local mType = Game.createMonsterType("Manticore")
-local monster = {}
+monster("Manticore", {
+	health = 6700, experience = 5100, speed = 150,
+	outfit = { look = 1189, head = 116, body = 97, legs = 113, feet = 20 },
+	corpse = 31390,
 
-monster.description = "a manticore"
-monster.experience = 5100
-monster.outfit = {
-	lookType = 1189,
-	lookHead = 116,
-	lookBody = 97,
-	lookLegs = 113,
-	lookFeet = 20,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1816, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Kilmaresh.",
+	},
 
-monster.raceId = 1816
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Kilmaresh.",
-}
+	prefers = { nearest = 100 },
+	distance = 4,
 
-monster.health = 6700
-monster.maxHealth = 6700
-monster.race = "blood"
-monster.corpse = 31390
-monster.speed = 150
-monster.manaCost = 0
+	says = { "I'm spotting my next meal" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "platinum coin", count = 3 },
+		{ "manticore tail", chance = 10.25 },
+		{ "manticore ear", chance = 7.39 },
+		{ "small emerald", chance = 5.88 },
+		{ "green crystal fragment", chance = 5.71 },
+		{ "flaming arrow", chance = 4.87, count = 9 },
+		{ "prismatic quartz", chance = 4.37 },
+		{ "rainbow quartz", chance = 3.7, count = 3 },
+		{ "magma coat", chance = 3.19 },
+		{ "violet gem", chance = 3.03 },
+		{ "magma boots", chance = 2.86 },
+		{ "magma monocle", chance = 2.02 },
+		{ "wand of dragonbreath", chance = 1.68 },
+		{ "wand of draconia", chance = 1.18 },
+		{ "royal star", chance = 1.01, count = 3 },
+		{ "wand of everblazing", chance = 1.01 },
+		{ "magma legs", chance = 0.34 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { fire = 20, ice = -20 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 500 } },
+		{ element = "fire", damage = { 300, 450 }, chance = 13, length = 8, spread = 3, effect = "burning" },
+		{ element = "earth", damage = { 300, 400 }, every = 4, chance = 15, radius = 3, effect = "green rings", missile = "envenomed arrow", aim = "target" },
+		{ element = "fire", damage = { 450, 550 }, chance = 22, range = 4, missile = "burst arrow" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I'm spotting my next meal", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 3 },
-	{ name = "manticore tail", chance = 10250 },
-	{ name = "manticore ear", chance = 7390 },
-	{ name = "small emerald", chance = 5880 },
-	{ name = "green crystal fragment", chance = 5710 },
-	{ name = "flaming arrow", chance = 4870, maxCount = 9 },
-	{ name = "prismatic quartz", chance = 4370 },
-	{ name = "rainbow quartz", chance = 3700, maxCount = 3 },
-	{ name = "magma coat", chance = 3190 },
-	{ name = "violet gem", chance = 3030 },
-	{ name = "magma boots", chance = 2860 },
-	{ name = "magma monocle", chance = 2020 },
-	{ name = "wand of dragonbreath", chance = 1680 },
-	{ name = "wand of draconia", chance = 1180 },
-	{ name = "royal star", chance = 1010, maxCount = 3 },
-	{ name = "wand of everblazing", chance = 1010 },
-	{ name = "magma legs", chance = 340 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -500 },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_FIREDAMAGE, minDamage = -300, maxDamage = -450, length = 8, spread = 3, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "combat", interval = 4000, chance = 15, type = COMBAT_EARTHDAMAGE, minDamage = -300, maxDamage = -400, radius = 3, shootEffect = CONST_ANI_ENVENOMEDARROW, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 22, type = COMBAT_FIREDAMAGE, minDamage = -450, maxDamage = -550, range = 4, shootEffect = CONST_ANI_BURSTARROW, target = true },
-}
-
-monster.defenses = {
-	defense = 78,
-	armor = 78,
-	mitigation = 2.16,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 78, defense = 78, mitigation = 2.16,
+})

@@ -1,129 +1,58 @@
-local mType = Game.createMonsterType("Ethershreck")
-local monster = {}
+monster("Ethershreck", {
+	description = "Ethershreck",
+	health = 9500, experience = 5600, speed = 160,
+	outfit = { look = 351 },
+	race = "undead",
+	corpse = 10445,
+	light = { level = 4, color = 119 },
+	reward_boss = true,
 
-monster.description = "Ethershreck"
-monster.experience = 5600
-monster.outfit = {
-	lookType = 351,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 4, chance = 5 },
+	flees_below = 366, steady = 70,
 
-monster.health = 9500
-monster.maxHealth = 9500
-monster.race = "undead"
-monster.corpse = 10445
-monster.speed = 160
-monster.manaCost = 0
+	shouts = { "EMBRACE MY GIFTS!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 5,
-}
+	loot = {
+		{ 10449 }, -- ghastly dragon head
+		{ 3031, count = 230 }, -- gold coin
+		{ 3035, count = 15 }, -- platinum coin
+		{ 10450 }, -- undead heart
+		{ 6499, chance = 97 }, -- demonic essence
+		{ 281, chance = 45 }, -- giant shimmering pearl (green)
+		{ 282, chance = 45 }, -- giant shimmering pearl (brown)
+		{ 9057, chance = 97, count = 10 }, -- small topaz
+		{ 10406, chance = 76 }, -- zaoan halberd
+		{ 7643, chance = 60 }, -- ultimate health potion
+		{ 10310, chance = 45 }, -- shiny stone
+		{ 10451, chance = 37 }, -- jade hat
+		{ 239, chance = 34, count = 3 }, -- great health potion
+		{ 10386, chance = 30 }, -- zaoan shoes
+		{ 238, chance = 26, count = 3 }, -- great mana potion
+		{ 7642, chance = 26, count = 3 }, -- great spirit potion
+		{ 10438, chance = 21 }, -- spellweaver's robe
+		{ 10387, chance = 15 }, -- zaoan legs
+		{ 10384, chance = 13 }, -- zaoan armor
+		{ 10385, chance = 13 }, -- zaoan helmet
+		{ 10389, chance = 10 }, -- sai
+		{ 10388, chance = 8.7 }, -- drakinata
+		{ 12801, chance = 2.17 }, -- golden can of oil
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -10, energy = -10, earth = 100, fire = 10, ice = 50, holy = -15, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 366,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", skill = 80, attack = 100 },
+		{ element = "life drain", damage = { 80, 230 }, chance = 15, range = 7, effect = "red magic" },
+		{ "ghastly dragon curse", chance = 10, range = 7 },
+		-- poison
+		{ over_time = { condition = "poison", total = { 920, 1260 }, every = 2 }, chance = 10, range = 7, effect = "small clouds", missile = "death" },
+		{ element = "life drain", damage = { 90, 350 }, chance = 20, range = 7, effect = "red magic" },
+		{ element = "death", damage = { 70, 180 }, chance = 13, radius = 4, effect = "death area" },
+	},
 
-monster.light = {
-	level = 4,
-	color = 119,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "EMBRACE MY GIFTS!", yell = true },
-}
-
-monster.loot = {
-	{ id = 10449, chance = 100000 }, -- ghastly dragon head
-	{ id = 3031, chance = 100000, maxCount = 230 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 15 }, -- platinum coin
-	{ id = 10450, chance = 100000 }, -- undead heart
-	{ id = 6499, chance = 97000 }, -- demonic essence
-	{ id = 281, chance = 45000 }, -- giant shimmering pearl (green)
-	{ id = 282, chance = 45000 }, -- giant shimmering pearl (brown)
-	{ id = 9057, chance = 97000, maxCount = 10 }, -- small topaz
-	{ id = 10406, chance = 76000 }, -- zaoan halberd
-	{ id = 7643, chance = 60000 }, -- ultimate health potion
-	{ id = 10310, chance = 45000 }, -- shiny stone
-	{ id = 10451, chance = 37000 }, -- jade hat
-	{ id = 239, chance = 34000, maxCount = 3 }, -- great health potion
-	{ id = 10386, chance = 30000 }, -- zaoan shoes
-	{ id = 238, chance = 26000, maxCount = 3 }, -- great mana potion
-	{ id = 7642, chance = 26000, maxCount = 3 }, -- great spirit potion
-	{ id = 10438, chance = 21000 }, -- spellweaver's robe
-	{ id = 10387, chance = 15000 }, -- zaoan legs
-	{ id = 10384, chance = 13000 }, -- zaoan armor
-	{ id = 10385, chance = 13000 }, -- zaoan helmet
-	{ id = 10389, chance = 10000 }, -- sai
-	{ id = 10388, chance = 8700 }, -- drakinata
-	{ id = 12801, chance = 2170 }, -- golden can of oil
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 80, attack = 100 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -80, maxDamage = -230, range = 7, effect = CONST_ME_MAGIC_RED, target = true },
-	{ name = "ghastly dragon curse", interval = 2000, chance = 10, range = 7, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -920, maxDamage = -1260, range = 7, shootEffect = CONST_ANI_DEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -90, maxDamage = -350, range = 7, effect = CONST_ME_MAGIC_RED, target = true },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_DEATHDAMAGE, minDamage = -70, maxDamage = -180, radius = 4, effect = CONST_ME_MORTAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 45,
-	mitigation = 1.74,
-	{ name = "combat", interval = 2000, chance = 9, type = COMBAT_HEALING, minDamage = 70, maxDamage = 300, effect = CONST_ME_MAGIC_GREEN, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -15 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 45, defense = 35, mitigation = 1.74,
+	defenses = {
+		{ heals = { 70, 300 }, chance = 9, effect = "green magic" },
+	},
+})

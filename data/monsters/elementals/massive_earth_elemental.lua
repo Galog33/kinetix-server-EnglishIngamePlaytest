@@ -1,134 +1,51 @@
-local mType = Game.createMonsterType("Massive Earth Elemental")
-local monster = {}
+monster("Massive Earth Elemental", {
+	health = 1330, experience = 1100, speed = 185,
+	outfit = { look = 285 },
+	race = "undead",
+	corpse = 8105,
+	pushes_creatures = false,
 
-monster.description = "a massive earth elemental"
-monster.experience = 1100
-monster.outfit = {
-	lookType = 285,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 455, class = "elemental", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Forbidden Lands, on top of a hill in the northern part of the Arena and Zoo Quarter, Lower Spike, Truffels Garden and Mushroom Gardens.",
+	},
 
-monster.raceId = 455
-monster.Bestiary = {
-	class = "Elemental",
-	race = BESTY_RACE_ELEMENTAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Forbidden Lands, on top of a hill in the northern part of the Arena and Zoo Quarter, \z
-		Lower Spike, Truffels Garden and Mushroom Gardens.",
-}
+	steady = 80,
+	avoids = { "fire", "energy" },
 
-monster.health = 1330
-monster.maxHealth = 1330
-monster.race = "undead"
-monster.corpse = 8105
-monster.speed = 185
-monster.manaCost = 0
+	loot = {
+		{ "small stone", chance = 25.28, count = 10 },
+		{ "gold coin", chance = 32, count = 100 },
+		{ "gold coin", chance = 32, count = 100 },
+		{ "gold coin", chance = 32, count = 41 },
+		{ "stone skin amulet", chance = 0.98 },
+		{ "protection amulet", chance = 1.58 },
+		{ 3097, chance = 2.79 }, -- dwarven ring
+		{ "diamond sceptre", chance = 0.15 },
+		{ "terra amulet", chance = 0.5 },
+		{ 8895, chance = 3.3 }, -- rusted armor
+		{ "small topaz", chance = 5.28, count = 2 },
+		{ "lump of earth", chance = 40.68 },
+		{ "clay lump", chance = 0.48 },
+		{ 12600, chance = 0.43 }, -- coal
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 20, energy = 90, earth = 100, fire = -15, ice = 15, holy = 50, death = 45 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+		{ element = "earth", damage = { 99, 145 }, chance = 10, range = 7, effect = "green rings", missile = "small earth" },
+		{ element = "physical", damage = { 95, 169 }, chance = 10, range = 7, radius = 2, effect = "poff", missile = "large rock", aim = "target" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 300, 320 }, every = 2 }, chance = 15, length = 6, effect = "big plants" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 200, 220 }, every = 2 }, chance = 10, radius = 5, effect = "poison area", missile = "poison" },
+		{ slows = { by = 0.33, lasts = 5 }, chance = 20, range = 5, effect = "small plants" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "small stone", chance = 25280, maxCount = 10 },
-	{ name = "gold coin", chance = 32000, maxCount = 100 },
-	{ name = "gold coin", chance = 32000, maxCount = 100 },
-	{ name = "gold coin", chance = 32000, maxCount = 41 },
-	{ name = "stone skin amulet", chance = 980 },
-	{ name = "protection amulet", chance = 1580 },
-	{ id = 3097, chance = 2790 }, -- dwarven ring
-	{ name = "diamond sceptre", chance = 150 },
-	{ name = "terra amulet", chance = 500 },
-	{ id = 8895, chance = 3300 }, -- rusted armor
-	{ name = "small topaz", chance = 5280, maxCount = 2 },
-	{ name = "lump of earth", chance = 40680 },
-	{ name = "clay lump", chance = 480 },
-	{ id = 12600, chance = 430 }, -- coal
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -99, maxDamage = -145, range = 7, shootEffect = CONST_ANI_SMALLEARTH, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -95, maxDamage = -169, range = 7, radius = 2, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_POFF, target = true },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 15, minDamage = -300, maxDamage = -320, length = 6, spread = 0, effect = CONST_ME_BIGPLANTS, target = false },
-	-- poison
-	{ name = "condition", type = CONDITION_POISON, interval = 2000, chance = 10, minDamage = -200, maxDamage = -220, radius = 5, shootEffect = CONST_ANI_POISON, effect = CONST_ME_POISONAREA, target = false },
-	{ name = "speed", interval = 2000, chance = 20, speedChange = -330, range = 5, effect = CONST_ME_SMALLPLANTS, target = true, duration = 5000 },
-}
-
-monster.defenses = {
-	defense = 35,
-	armor = 60,
-	mitigation = 1.04,
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 150, maxDamage = 180, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 90 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 45 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, defense = 35, mitigation = 1.04,
+	defenses = {
+		{ heals = { 150, 180 }, chance = 5, effect = "blue magic" },
+	},
+})

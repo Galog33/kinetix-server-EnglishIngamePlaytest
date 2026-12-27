@@ -1,140 +1,61 @@
-local mType = Game.createMonsterType("Sir Baeloc")
-local monster = {}
+monster("Sir Baeloc", {
+	description = "Sir Baeloc",
+	health = 75000, experience = 55000, speed = 125,
+	outfit = { look = 1222, head = 57, body = 81, legs = 3, feet = 93, addons = 1 },
+	race = "venom",
+	corpse = 31599,
+	reward_boss = true,
 
-monster.description = "Sir Baeloc"
-monster.experience = 55000
-monster.outfit = {
-	lookType = 1222,
-	lookHead = 57,
-	lookBody = 81,
-	lookLegs = 3,
-	lookFeet = 93,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 1755, rank = "archfoe" },
 
-monster.health = 75000
-monster.maxHealth = 75000
-monster.race = "venom"
-monster.corpse = 31599
-monster.speed = 125
-monster.manaCost = 0
+	prefers = { nearest = 100 },
+	events = { "BossHealthCheck" },
 
-monster.events = {
-	"BossHealthCheck",
-}
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.bosstiary = {
-	bossRaceId = 1755,
-	bossRace = RARITY_ARCHFOE,
-}
-
-monster.strategiesTarget = {
-	nearest = 100,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 3,
-	summons = {
-		{ name = "Retainer of Baeloc", chance = 20, interval = 2000, count = 3 },
+	loot = {
+		{ "platinum coin", count = 5 },
+		{ "crystal coin", chance = 50, count = 2 },
+		{ "silver token", chance = 40, count = 3 },
+		{ "supreme health potion", chance = 35, count = 6 },
+		{ "ultimate mana potion", chance = 32, count = 20 },
+		{ "ultimate spirit potion", chance = 32, count = 20 },
+		{ "mastermind potion", chance = 12, count = 10 },
+		{ "berserk potion", chance = 12, count = 10 },
+		{ "piece of draconian steel", chance = 9, count = 4 },
+		{ 3039, chance = 12 }, -- red gem
+		{ 23542, chance = 5.2 }, -- collar of blue plasma
+		{ 23544, chance = 5.2 }, -- collar of red plasma
+		{ "knight legs", chance = 11 },
+		{ "gold ingot", chance = 10 },
+		{ "violet gem", chance = 10 },
+		{ "yellow gem", chance = 10 },
+		{ 23529, chance = 5 }, -- ring of blue plasma
+		{ 23533, chance = 5 }, -- ring of red plasma
+		{ "skull staff", chance = 9 },
+		{ "young lich worm", chance = 5.8 },
+		{ "embrace of nature", chance = 1.4 },
+		{ 31592, chance = 1.8 }, -- signet ring
+		{ "terra helmet", chance = 0.75 },
+		{ "final judgement", chance = 0.45 },
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { earth = 70, fire = -10, ice = 35, holy = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ name = "platinum coin", minCount = 1, maxCount = 5, chance = 100000 },
-	{ name = "crystal coin", minCount = 0, maxCount = 2, chance = 50000 },
-	{ name = "silver token", minCount = 0, maxCount = 3, chance = 40000 },
-	{ name = "supreme health potion", minCount = 0, maxCount = 6, chance = 35000 },
-	{ name = "ultimate mana potion", minCount = 0, maxCount = 20, chance = 32000 },
-	{ name = "ultimate spirit potion", minCount = 0, maxCount = 20, chance = 32000 },
-	{ name = "mastermind potion", minCount = 0, maxCount = 10, chance = 12000 },
-	{ name = "berserk potion", minCount = 0, maxCount = 10, chance = 12000 },
-	{ name = "piece of draconian steel", minCount = 0, maxCount = 4, chance = 9000 },
-	{ id = 3039, minCount = 0, maxCount = 1, chance = 12000 }, -- red gem
-	{ id = 23542, chance = 5200 }, -- collar of blue plasma
-	{ id = 23544, chance = 5200 }, -- collar of red plasma
-	{ name = "knight legs", chance = 11000 },
-	{ name = "gold ingot", minCount = 0, maxCount = 1, chance = 10000 },
-	{ name = "violet gem", minCount = 0, maxCount = 1, chance = 10000 },
-	{ name = "yellow gem", minCount = 0, maxCount = 1, chance = 10000 },
-	{ id = 23529, chance = 5000 }, -- ring of blue plasma
-	{ id = 23533, chance = 5000 }, -- ring of red plasma
-	{ name = "skull staff", chance = 9000 },
-	{ name = "young lich worm", chance = 5800 },
-	{ name = "embrace of nature", chance = 1400 },
-	{ id = 31592, chance = 1800 }, -- signet ring
-	{ name = "terra helmet", chance = 750 },
-	{ name = "final judgement", chance = 450 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 900 }, effect = "blood" },
+		{ element = "physical", damage = { 400, 1000 }, every = 3.1, chance = 37, length = 7, effect = "blood" },
+		{ element = "physical", damage = { 350, 625 }, every = 2.5, chance = 35, range = 5, effect = "blood", missile = "whirling axe" },
+		{ element = "death", damage = { 180, 250 }, every = 2.7, chance = 30, range = 1, effect = "death area", missile = "sudden death" },
+		{ "boss lesser hex", every = 4, chance = 20, range = 7 },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -900, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 3100, chance = 37, type = COMBAT_PHYSICALDAMAGE, minDamage = -400, maxDamage = -1000, length = 7, spread = 0, effect = CONST_ME_DRAWBLOOD, target = false },
-	{ name = "combat", interval = 2500, chance = 35, type = COMBAT_PHYSICALDAMAGE, minDamage = -350, maxDamage = -625, range = 5, shootEffect = CONST_ANI_WHIRLWINDAXE, effect = CONST_ME_DRAWBLOOD, target = true },
-	{ name = "combat", interval = 2700, chance = 30, type = COMBAT_DEATHDAMAGE, minDamage = -180, maxDamage = -250, range = 1, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "boss lesser hex", interval = 4000, chance = 20, range = 7, target = true },
-}
+	armor = 78, defense = 25,
+	defenses = {
+		{ heals = { 350, 550 }, chance = 35, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 78,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 35, type = COMBAT_HEALING, minDamage = 350, maxDamage = 550, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 70 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 35 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 3,
+		{ "Retainer of Baeloc", chance = 20 },
+	},
+})

@@ -1,31 +1,45 @@
-local internalNpcName = "Pemaret"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 79,
-	lookBody = 10,
-	lookLegs = 126,
-	lookFeet = 126,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Pemaret", {
+	job = "sailor",
+	outfit = { look = 128, head = 79, body = 10, legs = 126, feet = 126 },
+	shop = {
+		{ "fish", buy = 5 },
+		{ "green perch", sell = 100 },
+		{ "marlin", sell = 800 },
+		{ "northern pike", sell = 100 },
+		{ "rainbow trout", sell = 100 },
+		{ "shimmer swimmer", sell = 3000 },
+	},
+	messages = {
+		greet = "Greetings, young man. Looking for a passage or some fish, |PLAYERNAME|?",
+		farewell = "Good bye, |PLAYERNAME|.",
+		walkaway = "Good bye.",
+	},
+	answers = {
+		{
+			"edron",
+			text = "Do you seek a passage to Edron for |TRAVELCOST|?",
+			cost = 20,
+			discount = "postman",
+			yes = { travel = Position(33176, 31764, 6) },
+			no = "Maybe later.",
+		},
+		{
+			"eremo",
+			text = "Do you seek a passage to Eremo for |TRAVELCOST|?",
+			cost = 0,
+			discount = "postman",
+			yes = { travel = Position(33314, 31883, 7) },
+			no = "Maybe later.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33293, 31957, 6), Position(33294, 31955, 6), Position(33294, 31958, 6) } },
+		{ "job", text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." },
+		{ "captain", text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." },
+		{ "fish", text = "My fish is of the finest quality you could find. Ask me for a trade to check for yourself." },
+		{ "cormaya", text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" },
+		{ "name", text = "My name is Pemaret, the fisherman." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -59,39 +73,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Maybe later.", reset = true })
-end
-
-addTravelKeyword("edron", "Do you want to get to Edron for |TRAVELCOST|?", 20, Position(33176, 31764, 6))
-addTravelKeyword("eremo", "Oh, you know the good old sage Eremo. I can bring you to his little island. Do you want me to do that?", 0, Position(33314, 31883, 7))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33293, 31957, 6), Position(33294, 31955, 6), Position(33294, 31958, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm a fisherman and I take along people to Edron. You can also buy some fresh fish." })
-keywordHandler:addKeyword({ "fish" }, StdModule.say, { npcHandler = npcHandler, text = "My fish is of the finest quality you could find. Ask me for a trade to check for yourself." })
-keywordHandler:addKeyword({ "cormaya" }, StdModule.say, { npcHandler = npcHandler, text = "It's a lovely and peaceful isle. Did you already visit the nice sandy beach?" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Pemaret, the fisherman." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, young man. Looking for a passage or some fish, |PLAYERNAME|?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "fish", clientId = 3578, buy = 5 },
-	{ itemName = "green perch", clientId = 7159, sell = 100 },
-	{ itemName = "marlin", clientId = 901, sell = 800 },
-	{ itemName = "northern pike", clientId = 3580, sell = 100 },
-	{ itemName = "rainbow trout", clientId = 7158, sell = 100 },
-	{ itemName = "shimmer swimmer", clientId = 12557, sell = 3000 },
-}
-
-npcType:register(npcConfig)

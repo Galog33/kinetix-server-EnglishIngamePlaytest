@@ -1,137 +1,54 @@
-local mType = Game.createMonsterType("Glooth Brigand")
-local monster = {}
+monster("Glooth Brigand", {
+	health = 2400, experience = 1900, speed = 160,
+	outfit = { look = 137, head = 114, body = 114, legs = 110, feet = 114 },
+	corpse = 21888,
+	pushes_creatures = false,
 
-monster.description = "a glooth brigand"
-monster.experience = 1900
-monster.outfit = {
-	lookType = 137,
-	lookHead = 114,
-	lookBody = 114,
-	lookLegs = 110,
-	lookFeet = 114,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1120, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Underground Glooth Factory.",
+	},
 
-monster.raceId = 1120
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Underground Glooth Factory.",
-}
+	retarget = { every = 5, chance = 5 },
+	avoids = { "fire", "energy" },
 
-monster.health = 2400
-monster.maxHealth = 2400
-monster.race = "blood"
-monster.corpse = 21888
-monster.speed = 160
-monster.manaCost = 0
+	loot = {
+		{ 3031, count = 100 }, -- gold coin
+		{ 3035, count = 3 }, -- platinum coin
+		{ 21203, chance = 9.09 }, -- glooth bag
+		{ 21816, chance = 7.692 }, -- tainted glooth capsule
+		{ 238, chance = 5.882 }, -- great mana potion
+		{ 21143, chance = 4 }, -- glooth sandwich
+		{ 21814, chance = 3.03 }, -- glooth capsule
+		{ 7642, chance = 2.5 }, -- great spirit potion
+		{ 21146, chance = 2 }, -- glooth steak
+		{ 7643, chance = 2 }, -- ultimate health potion
+		{ 21178, chance = 1.515 }, -- glooth club
+		{ 21183, chance = 1.515 }, -- glooth amulet
+		{ 7386, chance = 1 }, -- mercenary sword
+		{ 811, chance = 1 }, -- terra mantle
+		{ 281, chance = 1 }, -- giant shimmering pearl (green)
+		{ 814, chance = 1 }, -- terra amulet
+		{ 7412, chance = 1 }, -- butcher's axe
+		{ 3038, chance = 1 }, -- green gem
+		{ 813, chance = 0.502 }, -- terra boots
+		{ 7419, chance = 0.502 }, -- dreaded cleaver
+		{ 21167, chance = 0.502 }, -- heat core
+		{ 21158, chance = 0.502 }, -- glooth spear
+		{ 21165, chance = 0.502 }, -- rubber cap
+		{ 830, chance = 0.502 }, -- terra hood
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 5,
-}
+	resists = { physical = 10, energy = 25, earth = 100, ice = 10, holy = -5, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 80, attack = 68 },
+		{ element = "physical", damage = { 40, 200 }, chance = 50, range = 8, missile = "arrow" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 100 }, -- gold coin
-	{ id = 3035, chance = 100000, maxCount = 3 }, -- platinum coin
-	{ id = 21203, chance = 9090 }, -- glooth bag
-	{ id = 21816, chance = 7692 }, -- tainted glooth capsule
-	{ id = 238, chance = 5882 }, -- great mana potion
-	{ id = 21143, chance = 4000 }, -- glooth sandwich
-	{ id = 21814, chance = 3030 }, -- glooth capsule
-	{ id = 7642, chance = 2500 }, -- great spirit potion
-	{ id = 21146, chance = 2000 }, -- glooth steak
-	{ id = 7643, chance = 2000 }, -- ultimate health potion
-	{ id = 21178, chance = 1515 }, -- glooth club
-	{ id = 21183, chance = 1515 }, -- glooth amulet
-	{ id = 7386, chance = 1000 }, -- mercenary sword
-	{ id = 811, chance = 1000 }, -- terra mantle
-	{ id = 281, chance = 1000 }, -- giant shimmering pearl (green)
-	{ id = 814, chance = 1000 }, -- terra amulet
-	{ id = 7412, chance = 1000 }, -- butcher's axe
-	{ id = 3038, chance = 1000 }, -- green gem
-	{ id = 813, chance = 502 }, -- terra boots
-	{ id = 7419, chance = 502 }, -- dreaded cleaver
-	{ id = 21167, chance = 502 }, -- heat core
-	{ id = 21158, chance = 502 }, -- glooth spear
-	{ id = 21165, chance = 502 }, -- rubber cap
-	{ id = 830, chance = 502 }, -- terra hood
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 80, attack = 68 },
-	{ name = "combat", interval = 2000, chance = 50, type = COMBAT_PHYSICALDAMAGE, minDamage = -40, maxDamage = -200, range = 8, shootEffect = CONST_ANI_ARROW, target = false },
-}
-
-monster.defenses = {
-	defense = 26,
-	armor = 51,
-	mitigation = 1.74,
-	{ name = "combat", interval = 3000, chance = 35, type = COMBAT_HEALING, minDamage = 200, maxDamage = 245, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 25 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 51, defense = 26, mitigation = 1.74,
+	defenses = {
+		{ heals = { 200, 245 }, every = 3, chance = 35, effect = "blue magic" },
+	},
+})

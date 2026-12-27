@@ -1,48 +1,43 @@
-local internalNpcName = "Arkulius"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 0,
-	lookBody = 79,
-	lookLegs = 90,
-	lookFeet = 117,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "...the arithmetical paradox has the same value in a metaphysical way, then..." },
-	{ text = "Oh my! Alverus!! Did you really...?!?! I have to recalculate it to make sure that I made no mistake." },
-	{ text = "<mumbles>" },
-	{ text = "...the minimum square deviation could cause a dislocation, in a matter of fact..." },
-	{ text = "...it could be possible to bring the sphere to a destination where..." },
-	{ text = "Yes, that's it! The elementary particle are corresponding to the... the ... UNBELIEVEABLE!!!" },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local greetMsg = {
 	"...if the expected constant is higher than... Hmmm, who are you?? What do you want?",
 	"...then I could transform a spell to bend... How can anyone expect me to work under these conditions?? What do you want?",
 	"...if my calculations are correct, I will be able to revive... Arrgghh!! What do you want?",
 }
+
+local npcHandler = npc("Arkulius", {
+	outfit = { look = 130, body = 79, legs = 90, feet = 117, addons = 3 },
+	says = {
+		"...the arithmetical paradox has the same value in a metaphysical way, then...",
+		"Oh my! Alverus!! Did you really...?!?! I have to recalculate it to make sure that I made no mistake.",
+		"<mumbles>",
+		"...the minimum square deviation could cause a dislocation, in a matter of fact...",
+		"...it could be possible to bring the sphere to a destination where...",
+		"Yes, that's it! The elementary particle are corresponding to the... the ... UNBELIEVEABLE!!!",
+	},
+	shop = {
+		{ "energy soil", sell = 2000 },
+		{ "eternal flames", sell = 5000 },
+		{ "flawless ice crystal", sell = 5000 },
+		{ "glimmering soil", sell = 2000 },
+		{ "iced soil", sell = 2000 },
+		{ "mother soil", sell = 5000 },
+		{ "natural soil", sell = 2000 },
+		{ "neutral matter", sell = 5000 },
+		{ "pure energy", sell = 5000 },
+	},
+	messages = {
+		walkaway = "Good bye and please stay away, okay?",
+		farewell = "At last! Good things come to those who wait.",
+	},
+	answers = {
+		{ "job", text = "How dare you asking me this?!? I'm Arkulius - Master of Elements, the HEADMASTER of this academy!!" },
+		{ "name", text = "I'm Arkulius - Master of Elements, the headmaster of this academy." },
+		{ "help", text = "I have better things to do than helping you. See that ice statue over there? My dear friend Alverus needs to be revived!" },
+		{ "time", text = "Time is an illusion and completely irrelevant to me." },
+		{ "weapon", text = "Weapons are for those people who aren't able to use their heads or better what's INSIDE their heads. No offence <coughs>." },
+		{ "pits of inferno", text = "Yeye, I believe you almost feel like home among all those brainless creatures!" },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -150,28 +145,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "How dare you asking me this?!? I'm Arkulius - Master of Elements, the HEADMASTER of this academy!!" })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Arkulius - Master of Elements, the headmaster of this academy." })
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I have better things to do than helping you. See that ice statue over there? My dear friend Alverus needs to be revived!" })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Time is an illusion and completely irrelevant to me." })
-keywordHandler:addKeyword({ "weapon" }, StdModule.say, { npcHandler = npcHandler, text = "Weapons are for those people who aren't able to use their heads or better what's INSIDE their heads. No offence <coughs>." }) -- < Knight; FIXME !!!
-keywordHandler:addKeyword({ "pits of inferno" }, StdModule.say, { npcHandler = npcHandler, text = "Yeye, I believe you almost feel like home among all those brainless creatures!" })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye and please stay away, okay?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "At last! Good things come to those who wait.")
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "energy soil", clientId = 945, sell = 2000 },
-	{ itemName = "eternal flames", clientId = 946, sell = 5000 },
-	{ itemName = "flawless ice crystal", clientId = 942, sell = 5000 },
-	{ itemName = "glimmering soil", clientId = 941, sell = 2000 },
-	{ itemName = "iced soil", clientId = 944, sell = 2000 },
-	{ itemName = "mother soil", clientId = 947, sell = 5000 },
-	{ itemName = "natural soil", clientId = 940, sell = 2000 },
-	{ itemName = "neutral matter", clientId = 954, sell = 5000 },
-	{ itemName = "pure energy", clientId = 948, sell = 5000 },
-}
-
-npcType:register(npcConfig)

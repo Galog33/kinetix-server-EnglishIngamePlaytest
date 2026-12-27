@@ -1,31 +1,3 @@
-local internalNpcName = "Bigfoot Soldier"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 514,
-	lookHead = 78,
-	lookBody = 120,
-	lookLegs = 58,
-	lookFeet = 15,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcType:converse()
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Bigfoot Soldier", {
+	outfit = { look = 514, head = 78, body = 120, legs = 58, feet = 15, addons = 3 },
+})

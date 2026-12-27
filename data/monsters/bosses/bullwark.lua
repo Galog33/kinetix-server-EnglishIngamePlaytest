@@ -1,130 +1,53 @@
-local mType = Game.createMonsterType("Bullwark")
-local monster = {}
+monster("Bullwark", {
+	description = "Bullwark",
+	health = 72000, experience = 22000, speed = 150,
+	outfit = { look = 607 },
+	corpse = 20996,
+	reward_boss = true,
 
-monster.description = "Bullwark"
-monster.experience = 22000
-monster.outfit = {
-	lookType = 607,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 1060, rank = "bane" },
 
-monster.bosstiary = {
-	bossRaceId = 1060,
-	bossRace = RARITY_BANE,
-}
+	retarget = { every = 2, chance = 3 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 72000
-monster.maxHealth = 72000
-monster.race = "blood"
-monster.corpse = 20996
-monster.speed = 150
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 200 },
+		{ "platinum coin", chance = 80, count = 5 },
+		{ "great health potion", chance = 40, count = 5 },
+		{ "great mana potion", chance = 40, count = 5 },
+		{ "great spirit potion", chance = 40, count = 5 },
+		{ "ham", chance = 35.25, count = 5 },
+		{ "meat", chance = 35.25, count = 5 },
+		{ "minotaur leather", chance = 26.5, count = 2 },
+		{ "moohtant horn", chance = 21, count = 2 },
+		{ "small diamond", chance = 17.9, count = 5 },
+		{ "small emerald", chance = 16.35, count = 5 },
+		{ "small ruby", chance = 15.5, count = 5 },
+		{ "small sapphire", chance = 14.2, count = 5 },
+		{ "giant pacifier", chance = 1.92 },
+		{ "moohtant cudgel", chance = 1.8 },
+		{ "red piece of cloth", chance = 1.5 },
+		{ "yellow gem", chance = 1.2 },
+		{ "one hit wonder", chance = 0.35 },
+	},
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 3,
-}
+	resists = { energy = 15, earth = 100, fire = 5, ice = 15, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 180, attack = 200 },
+		{ element = "life drain", damage = { 200, 400 }, chance = 19, radius = 6, effect = "red magic" },
+		-- bleed
+		{ over_time = { condition = "bleeding", total = { 400, 600 }, every = 2 }, chance = 9, radius = 8, effect = "ice attack" },
+		{ element = "physical", damage = { 250, 400 }, chance = 8, range = 7, radius = 6, effect = "stones", missile = "large rock", aim = "target" },
+		{ element = "physical", damage = { 200, 400 }, chance = 13, range = 7, radius = 4, effect = "explosion hit", missile = "whirling club", aim = "target" },
+		{ "bullwark paralyze", chance = 6 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 200 },
-	{ name = "platinum coin", chance = 80000, maxCount = 5 },
-	{ name = "great health potion", chance = 40000, maxCount = 5 },
-	{ name = "great mana potion", chance = 40000, maxCount = 5 },
-	{ name = "great spirit potion", chance = 40000, maxCount = 5 },
-	{ name = "ham", chance = 35250, maxCount = 5 },
-	{ name = "meat", chance = 35250, maxCount = 5 },
-	{ name = "minotaur leather", chance = 26500, maxCount = 2 },
-	{ name = "moohtant horn", chance = 21000, maxCount = 2 },
-	{ name = "small diamond", chance = 17900, maxCount = 5 },
-	{ name = "small emerald", chance = 16350, maxCount = 5 },
-	{ name = "small ruby", chance = 15500, maxCount = 5 },
-	{ name = "small sapphire", chance = 14200, maxCount = 5 },
-	{ name = "giant pacifier", chance = 1920 },
-	{ name = "moohtant cudgel", chance = 1800 },
-	{ name = "red piece of cloth", chance = 1500 },
-	{ name = "yellow gem", chance = 1200 },
-	{ name = "one hit wonder", chance = 350 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, skill = 180, attack = 200 },
-	{ name = "combat", interval = 2000, chance = 19, type = COMBAT_LIFEDRAIN, minDamage = -200, maxDamage = -400, radius = 6, effect = CONST_ME_MAGIC_RED, target = false },
-	-- bleed
-	{ name = "condition", type = CONDITION_BLEEDING, interval = 2000, chance = 9, minDamage = -400, maxDamage = -600, radius = 8, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 8, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -400, range = 7, radius = 6, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_STONES, target = true },
-	{ name = "combat", interval = 2000, chance = 13, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -400, range = 7, radius = 4, shootEffect = CONST_ANI_WHIRLWINDCLUB, effect = CONST_ME_EXPLOSIONHIT, target = true },
-	{ name = "bullwark paralyze", interval = 2000, chance = 6, target = false },
-}
-
-monster.defenses = {
-	defense = 66,
-	armor = 48,
-	--	mitigation = ???,
-	{ name = "combat", interval = 2000, chance = 1, type = COMBAT_HEALING, minDamage = 4000, maxDamage = 6000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "speed", interval = 2000, chance = 11, speedChange = 660, effect = CONST_ME_HITAREA, target = false, duration = 7000 },
-	{ name = "bullwark summon", interval = 2000, chance = 9, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 48, defense = 66,
+	defenses = {
+		{ heals = { 4000, 6000 }, chance = 1, effect = "blue magic" },
+		{ hastens = { by = 0.66, lasts = 7 }, chance = 11, effect = "hit area" },
+		{ "bullwark summon", chance = 9 },
+	},
+})

@@ -1,37 +1,15 @@
-local internalNpcName = "Atrad"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 152,
-	lookHead = 77,
-	lookBody = 113,
-	lookLegs = 132,
-	lookFeet = 94,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Atrad", {
+	outfit = { look = 152, head = 77, body = 113, legs = 132, feet = 94, addons = 3 },
+	shop = {
+		{ "assassin star", buy = 100 },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
@@ -84,10 +62,5 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "assassin star", clientId = 7368, buy = 100 },
-}
-
-npcType:register(npcConfig)

@@ -1,26 +1,13 @@
-local internalNpcName = "Zlak"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 339,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Zlak", {
+	outfit = { look = 339 },
+	messages = {
+		greet = {
+			"Ah, ze human everyone iz talking about. Your victory over ze champion waz quite imprezzive. ...",
+			"Alzough, for many ziz only provez what a huge zreat you blank-zkinz ztill poze. What do you {want}?",
+		},
+		farewell = "Juzt leave me alone.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -73,12 +60,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setMessage(MESSAGE_GREET, {
-	"Ah, ze human everyone iz talking about. Your victory over ze champion waz quite imprezzive. ...",
-	"Alzough, for many ziz only provez what a huge zreat you blank-zkinz ztill poze. What do you {want}?",
-})
-npcHandler:setMessage(MESSAGE_FAREWELL, "Juzt leave me alone.")
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

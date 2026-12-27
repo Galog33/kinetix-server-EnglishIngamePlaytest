@@ -1,120 +1,36 @@
-local mType = Game.createMonsterType("Terror Bird")
-local monster = {}
+monster("Terror Bird", {
+	health = 300, experience = 150, speed = 106,
+	outfit = { look = 218 },
+	corpse = 6057,
+	mana = 490, summonable = true, convinceable = true, illusionable = true,
 
-monster.description = "a terror bird"
-monster.experience = 150
-monster.outfit = {
-	lookType = 218,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 218, class = "bird", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Around Port Hope, Arena and Zoo Quarter in Yalahar, few on Zao steppes.",
+	},
 
-monster.raceId = 218
-monster.Bestiary = {
-	class = "Bird",
-	race = BESTY_RACE_BIRD,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Around Port Hope, Arena and Zoo Quarter in Yalahar, few on Zao steppes.",
-}
+	prefers = { nearest = 70, most_harmful = 30 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 6057
-monster.speed = 106
-monster.manaCost = 490
+	says = { "Carrah! Carrah!", "Gruuuh Gruuuh." },
+	shouts = { "CRAAAHHH!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 82.43, count = 30 },
+		{ "meat", chance = 48.55, count = 3 },
+		{ "terrorbird beak", chance = 10.31 },
+		{ "worm", chance = 9.54, count = 3 },
+		{ "colourful feather", chance = 3.09 },
+		{ "health potion", chance = 0.69 },
+		{ "seeds", chance = 0.28 },
+		{ "feather headdress", chance = 0.1 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	damage = 30,
-}
+	resists = { energy = 20, earth = -10, fire = -10, ice = 20, death = -5 },
 
-monster.flags = {
-	summonable = true,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 90 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Carrah! Carrah!", yell = false },
-	{ text = "Gruuuh Gruuuh.", yell = false },
-	{ text = "CRAAAHHH!", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 82430, maxCount = 30 },
-	{ name = "meat", chance = 48550, maxCount = 3 },
-	{ name = "terrorbird beak", chance = 10310 },
-	{ name = "worm", chance = 9540, maxCount = 3 },
-	{ name = "colourful feather", chance = 3090 },
-	{ name = "health potion", chance = 690 },
-	{ name = "seeds", chance = 280 },
-	{ name = "feather headdress", chance = 100 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -90 },
-}
-
-monster.defenses = {
-	defense = 13,
-	armor = 13,
-	mitigation = 0.54,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 13, defense = 13, mitigation = 0.54,
+})

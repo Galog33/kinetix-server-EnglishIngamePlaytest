@@ -1,35 +1,14 @@
-local internalNpcName = "Lucius"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 325,
-	lookHead = 76,
-	lookBody = 79,
-	lookLegs = 117,
-	lookFeet = 114,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 -- ASSUMED(15.40): his words, and that he leads to the hall of the lightbearers and back
-
 local TOPIC_TORCH, TOPIC_EXPERIENCE, TOPIC_GOLD = 1, 2, 3
+
+local npcHandler = npc("Lucius", {
+	outfit = { look = 325, head = 76, body = 79, legs = 117, feet = 114, addons = 3 },
+	messages = {
+		greet = "Greetings, |PLAYERNAME|. Have you come to bear the {light}, for your {reward}, or to trade {shards}?",
+		farewell = "May the light guide you.",
+		walkaway = "May the light guide you.",
+	},
+})
 
 ---@return boolean the message was about the midnight shards
 local function tradeShards(npc, player, message)
@@ -123,10 +102,5 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, |PLAYERNAME|. Have you come to bear the {light}, for your {reward}, or to trade {shards}?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May the light guide you.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May the light guide you.")
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

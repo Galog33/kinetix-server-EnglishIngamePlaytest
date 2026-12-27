@@ -1,40 +1,27 @@
-local internalNpcName = "Spectulus"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 130,
-	lookHead = 0,
-	lookBody = 77,
-	lookLegs = 78,
-	lookFeet = 97,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Precisely." },
-	{ text = "So my initial calculations had been correct!" },
-	{ text = "Looks like I have to find another way then." },
-	{ text = "Hm, I need to recapitulate my equipment..." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Spectulus", {
+	job = "sailor",
+	outfit = { look = 130, body = 77, legs = 78, feet = 97, addons = 2 },
+	says = {
+		"Precisely.",
+		"So my initial calculations had been correct!",
+		"Looks like I have to find another way then.",
+		"Hm, I need to recapitulate my equipment...",
+	},
+	messages = {
+		greet = "Hello |PLAYERNAME|! You're late, do you have no concept of time? My mission is of utmost importance. If you are not interested in helping me, you might as well just leave.",
+		farewell = "Yes yes. Goodbye |PLAYERNAME|.",
+		walkaway = "Yes yes. Goodbye |PLAYERNAME|.",
+	},
+	answers = {
+		{ "device", text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action." },
+		{ "lightboat", text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action." },
+		{ "magic device", text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action." },
+		{ "sea of light", text = "The sea of light is what I call the endless arrangement of shiny stars in the night sky. If we fail to complete the {magic device}, science will probably never uncover its secrets." },
+		{ "mirror crystal", text = "I found the cause of the initial failure. A rare component, a mirror crystal was used to store magical energy. Miscalculations within the construction damaged this fragile power source. The unleashed energy must have been devastating." },
+		{ "lost mines", text = "The people of Edron were digging there for minerals and gold. It seemed all that work was of no avail when they finally hit the motherlode. Gems, rare crystals and... water. So much that it flooded the whole system. And not a single soul escaped." },
+		{ "collector", text = "I heard rumours of a fabled creature whose traces were found on an island near Carlin. It lives solely to collect all kinds of rare gems, crystals and minerals. Offering an item it does not already own, reportedly allows passage into its lair." },
+	},
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -437,41 +424,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "device" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
-})
-keywordHandler:addKeyword({ "lightboat" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
-})
-keywordHandler:addKeyword({ "magic device" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I heard of a device which would allow man to sail the sea of light. I call it the {Lightboat}, probably the most important invention in our history. And I will not rest until I have found a way to put the plan of its inventor into action.",
-})
-keywordHandler:addKeyword({ "sea of light" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The sea of light is what I call the endless arrangement of shiny stars in the night sky. If we fail to complete the {magic device}, science will probably never uncover its secrets.",
-})
-keywordHandler:addKeyword({ "mirror crystal" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I found the cause of the initial failure. A rare component, a mirror crystal was used to store magical energy. Miscalculations within the construction damaged this fragile power source. The unleashed energy must have been devastating.",
-})
-keywordHandler:addKeyword({ "lost mines" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "The people of Edron were digging there for minerals and gold. It seemed all that work was of no avail when they finally hit the motherlode. Gems, rare crystals and... water. So much that it flooded the whole system. And not a single soul escaped.",
-})
-keywordHandler:addKeyword({ "collector" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I heard rumours of a fabled creature whose traces were found on an island near Carlin. It lives solely to collect all kinds of rare gems, crystals and minerals. Offering an item it does not already own, reportedly allows passage into its lair.",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|! You're late, do you have no concept of time? My mission is of utmost importance. If you are not interested in helping me, you might as well just leave.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Yes yes. Goodbye |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Yes yes. Goodbye |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

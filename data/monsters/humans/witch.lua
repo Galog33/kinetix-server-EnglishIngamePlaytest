@@ -1,132 +1,47 @@
-local mType = Game.createMonsterType("Witch")
-local monster = {}
+monster("Witch", {
+	health = 300, experience = 120, speed = 102,
+	outfit = { look = 54 },
+	corpse = 18254,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a witch"
-monster.experience = 120
-monster.outfit = {
-	lookType = 54,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 54, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Vandura, west of the Dwarf Mines in a small house, Amazon Tower north of Carlin, Triangle Tower, Temple of Xayepocax, Green Claw Swamp and Amazon Camp (Venore), Dark Cathedral (2 levels underground), Goroma Volcano (underground), west from Necromant House, Mammoth Shearing Factory, Trade Quarter in Yalahar, The Witches' Cliff (only accessible during a quest).",
+	},
 
-monster.raceId = 54
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Vandura, west of the Dwarf Mines in a small house, Amazon Tower north of Carlin, \z
-		Triangle Tower, Temple of Xayepocax, Green Claw Swamp and Amazon Camp (Venore), \z
-		Dark Cathedral (2 levels underground), Goroma Volcano (underground), west from Necromant House, \z
-		Mammoth Shearing Factory, Trade Quarter in Yalahar, The Witches' Cliff (only accessible during a quest).",
-}
+	prefers = { nearest = 100 },
+	distance = 4, flees_below = 30,
+	avoids = { "fire", "poison" },
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 18254
-monster.speed = 102
-monster.manaCost = 0
+	says = { "Herba budinia ex!", "Horax Pokti!", "Hihihihi!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ 3012, chance = 10.12 }, -- wolf tooth chain
+		{ "gold coin", chance = 64, count = 40 },
+		{ "necrotic rod", chance = 1.14 },
+		{ "garlic necklace", chance = 1 },
+		{ "silver dagger", chance = 0.5 },
+		{ "sickle", chance = 3.91 },
+		{ "leather boots", chance = 4.95 },
+		{ "coat", chance = 2.01 },
+		{ "cape", chance = 4.87 },
+		{ "cookie", chance = 29.75, count = 8 },
+		{ "star herb", chance = 8.95 },
+		{ "witch broom", chance = 10 },
+		{ "witch hat", chance = 0.08 },
+		{ "stuffed toad", chance = 0.01 },
+		{ "bag of apple slices", chance = 0.92 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = -5, energy = 100, earth = 20, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 20 } },
+		{ element = "fire", damage = { 30, 75 }, chance = 20, range = 7, effect = "burning", missile = "fire" },
+		{ leaves = "fire field", chance = 10, range = 7, radius = 1, missile = "fire", aim = "target" },
+		{ becomes = { monster = "green frog", lasts = 2 }, chance = 1, range = 5, aim = "target" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Herba budinia ex!", yell = false },
-	{ text = "Horax Pokti!", yell = false },
-	{ text = "Hihihihi!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3012, chance = 10120 }, -- wolf tooth chain
-	{ name = "gold coin", chance = 64000, maxCount = 40 },
-	{ name = "necrotic rod", chance = 1140 },
-	{ name = "garlic necklace", chance = 1000 },
-	{ name = "silver dagger", chance = 500 },
-	{ name = "sickle", chance = 3910 },
-	{ name = "leather boots", chance = 4950 },
-	{ name = "coat", chance = 2010 },
-	{ name = "cape", chance = 4870 },
-	{ name = "cookie", chance = 29750, maxCount = 8 },
-	{ name = "star herb", chance = 8950 },
-	{ name = "witch broom", chance = 10000 },
-	{ name = "witch hat", chance = 80 },
-	{ name = "stuffed toad", chance = 10 },
-	{ name = "bag of apple slices", chance = 920 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -20 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_FIREDAMAGE, minDamage = -30, maxDamage = -75, range = 7, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_HITBYFIRE, target = false },
-	{ name = "firefield", interval = 2000, chance = 10, range = 7, radius = 1, shootEffect = CONST_ANI_FIRE, target = true },
-	{ name = "outfit", interval = 2000, chance = 1, range = 5, target = true, duration = 2000, outfitMonster = "green frog" },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 8,
-	mitigation = 0.30,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 15, mitigation = 0.3,
+})

@@ -1,135 +1,51 @@
-local mType = Game.createMonsterType("Vampire")
-local monster = {}
-
-monster.description = "a vampire"
-monster.experience = 305
-monster.outfit = {
-	lookType = 68,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 68
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Drefia, Ghost Ship between Venore and Darashia, some Ankrahmun Tombs, Lich Hell, \z
-		Serpentine Tower (unreachable), Ghostlands (unreachable). House between Plains of Havoc and Dark Cathedral, \z
-		Hellgate (only during Zevelon Duskbringer raid), Edron Undead Cave, Vengoth Castle (and mountains before door), \z
-		Edron Vampire Crypt.",
-}
-
-monster.health = 475
-monster.maxHealth = 475
-monster.race = "blood"
-monster.corpse = 6006
-monster.speed = 119
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 30,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
+monster("Vampire", {
+	health = 475, experience = 305, speed = 119,
+	outfit = { look = 68 },
+	corpse = 6006,
 	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
+	bestiary = {
+		number = 68, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Drefia, Ghost Ship between Venore and Darashia, some Ankrahmun Tombs, Lich Hell, Serpentine Tower (unreachable), Ghostlands (unreachable). House between Plains of Havoc and Dark Cathedral, Hellgate (only during Zevelon Duskbringer raid), Edron Undead Cave, Vengoth Castle (and mountains before door), Edron Vampire Crypt.",
+	},
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "BLOOD!", yell = true },
-	{ text = "Let me kiss your neck", yell = false },
-	{ text = "I smell warm blood!", yell = false },
-	{ text = "I call you, my bats! Come!", yell = false },
-}
+	prefers = { nearest = 70, weakest = 30 },
+	flees_below = 30,
+	avoids = { "fire", "energy" },
 
-monster.loot = {
-	{ name = "emerald bangle", chance = 230 },
-	{ name = "black pearl", chance = 1800 },
-	{ name = "gold coin", chance = 90230, maxCount = 60 },
-	{ name = "bronze amulet", chance = 220 },
-	{ id = 3114, chance = 1000 }, -- skull
-	{ name = "spike sword", chance = 1000 },
-	{ name = "ice rapier", chance = 420 },
-	{ name = "katana", chance = 1560 },
-	{ name = "strange helmet", chance = 420 },
-	{ name = "vampire shield", chance = 230 },
-	{ name = "grave flower", chance = 1910 },
-	{ name = "strong health potion", chance = 1500 },
-	{ name = "vampire teeth", chance = 7600 },
-	{ name = "blood preservation", chance = 5100 },
-}
+	says = { "Let me kiss your neck", "I smell warm blood!", "I call you, my bats! Come!" },
+	shouts = { "BLOOD!" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -150 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -50, maxDamage = -200, range = 1, effect = CONST_ME_SMALLCLOUDS, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -400, range = 1, effect = CONST_ME_MAGIC_RED, target = true, duration = 60000 },
-}
+	loot = {
+		{ "emerald bangle", chance = 0.23 },
+		{ "black pearl", chance = 1.8 },
+		{ "gold coin", chance = 90.23, count = 60 },
+		{ "bronze amulet", chance = 0.22 },
+		{ 3114, chance = 1 }, -- skull
+		{ "spike sword", chance = 1 },
+		{ "ice rapier", chance = 0.42 },
+		{ "katana", chance = 1.56 },
+		{ "strange helmet", chance = 0.42 },
+		{ "vampire shield", chance = 0.23 },
+		{ "grave flower", chance = 1.91 },
+		{ "strong health potion", chance = 1.5 },
+		{ "vampire teeth", chance = 7.6 },
+		{ "blood preservation", chance = 5.1 },
+	},
 
-monster.defenses = {
-	defense = 30,
-	armor = 28,
-	mitigation = 1.04,
-	{ name = "outfit", interval = 4000, chance = 10, effect = CONST_ME_GROUNDSHAKER, target = false, duration = 5000, outfitMonster = "bat" },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 300, effect = CONST_ME_MAGIC_RED, target = false, duration = 3000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 15, maxDamage = 25, target = false },
-}
+	resists = { physical = 25, earth = 100, fire = -10, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 25 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 100 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 100 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -25 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 150 } },
+		{ element = "life drain", damage = { 50, 200 }, chance = 20, range = 1, effect = "small clouds" },
+		{ slows = { by = 0.4, lasts = 60 }, chance = 15, range = 1, effect = "red magic" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 28, defense = 30, mitigation = 1.04,
+	defenses = {
+		{ becomes = { monster = "bat", lasts = 5 }, every = 4, chance = 10, effect = "groundshaker" },
+		{ hastens = { by = 0.3, lasts = 3 }, chance = 15, effect = "red magic" },
+		{ heals = { 15, 25 }, chance = 15 },
+	},
+})

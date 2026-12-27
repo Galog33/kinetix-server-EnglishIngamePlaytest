@@ -1,146 +1,63 @@
-local mType = Game.createMonsterType("Enlightened of the Cult")
-local monster = {}
+monster("Enlightened of the Cult", {
+	health = 700, experience = 500, speed = 100,
+	outfit = { look = 193 },
+	corpse = 18110,
 
-monster.description = "an enlightened of the cult"
-monster.experience = 500
-monster.outfit = {
-	lookType = 193,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 252
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Goroma, Formorgar Mines, Magician Quarter, Forbidden Temple.",
-}
-
-monster.health = 700
-monster.maxHealth = 700
-monster.race = "blood"
-monster.corpse = 18110
-monster.speed = 100
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 50,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 2,
-	summons = {
-		{ name = "Crypt Shambler", chance = 10, interval = 2000, count = 1 },
-		{ name = "Ghost", chance = 10, interval = 2000, count = 1 },
+	bestiary = {
+		number = 252, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Goroma, Formorgar Mines, Magician Quarter, Forbidden Temple.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Praise to my master Urgith!", yell = false },
-	{ text = "You will rise as my servant!", yell = false },
-	{ text = "Praise to my masters! Long live the triangle!", yell = false },
-	{ text = "You will die in the name of the triangle!", yell = false },
-}
+	distance = 4, steady = 50,
+	avoids = { "fire", "energy", "poison" },
 
-monster.loot = {
-	{ id = 2828, chance = 910 }, -- book
-	{ name = "piggy bank", chance = 130 },
-	{ name = "small sapphire", chance = 550 },
-	{ name = "gold coin", chance = 64550, maxCount = 70 },
-	{ id = 3051, chance = 450 }, -- energy ring
-	{ name = "platinum amulet", chance = 200 },
-	{ name = "wand of inferno", chance = 180 },
-	{ name = "protection amulet", chance = 790 },
-	{ name = "skull staff", chance = 350 },
-	{ name = "blue robe", chance = 40 },
-	{ name = "jewelled backpack", chance = 100 },
-	{ name = "pirate voodoo doll", chance = 430 },
-	{ id = 6090, chance = 490 }, -- music sheet
-	{ name = "amber staff", chance = 100 },
-	{ name = "strong mana potion", chance = 740 },
-	{ name = "cultish mask", chance = 10250 },
-	{ name = "cultish symbol", chance = 890 },
-	{ name = "broken key ring", chance = 100 },
-}
+	says = {
+		"Praise to my master Urgith!",
+		"You will rise as my servant!",
+		"Praise to my masters! Long live the triangle!",
+		"You will die in the name of the triangle!",
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -100, condition = { type = CONDITION_POISON, totalDamage = 4, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_LIFEDRAIN, minDamage = -70, maxDamage = -185, range = 1, radius = 1, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYAREA, target = true },
-	{ name = "drunk", interval = 2000, chance = 10, range = 7, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYDAMAGE, target = true, duration = 5000 },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -360, range = 7, effect = CONST_ME_MAGIC_RED, target = true, duration = 6000 },
-}
+	loot = {
+		{ 2828, chance = 0.91 }, -- book
+		{ "piggy bank", chance = 0.13 },
+		{ "small sapphire", chance = 0.55 },
+		{ "gold coin", chance = 64.55, count = 70 },
+		{ 3051, chance = 0.45 }, -- energy ring
+		{ "platinum amulet", chance = 0.2 },
+		{ "wand of inferno", chance = 0.18 },
+		{ "protection amulet", chance = 0.79 },
+		{ "skull staff", chance = 0.35 },
+		{ "blue robe", chance = 0.04 },
+		{ "jewelled backpack", chance = 0.1 },
+		{ "pirate voodoo doll", chance = 0.43 },
+		{ 6090, chance = 0.49 }, -- music sheet
+		{ "amber staff", chance = 0.1 },
+		{ "strong mana potion", chance = 0.74 },
+		{ "cultish mask", chance = 10.25 },
+		{ "cultish symbol", chance = 0.89 },
+		{ "broken key ring", chance = 0.1 },
+	},
 
-monster.defenses = {
-	defense = 25,
-	armor = 40,
-	mitigation = 1.18,
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_HEALING, minDamage = 60, maxDamage = 90, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_YELLOW_RINGS },
-}
+	resists = { physical = -5, energy = -5, ice = 20, holy = 20, death = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 100 }, over_time = { condition = "poison", total = 4, every = 4 } },
+		{ element = "life drain", damage = { 70, 185 }, chance = 25, range = 1, radius = 1, effect = "holy area", missile = "holy", aim = "target" },
+		{ drunk = 5, chance = 10, range = 7, effect = "holy", missile = "holy" },
+		{ slows = { by = 0.36, lasts = 6 }, chance = 10, range = 7, effect = "red magic" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 40, defense = 25, mitigation = 1.18,
+	defenses = {
+		{ heals = { 60, 90 }, chance = 25, effect = "blue magic" },
+		{ invisible = 10, chance = 15, effect = "yellow rings" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 2,
+		{ "Crypt Shambler", chance = 10, most = 1 },
+		{ "Ghost", chance = 10, most = 1 },
+	},
+})

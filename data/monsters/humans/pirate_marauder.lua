@@ -1,127 +1,46 @@
-local mType = Game.createMonsterType("Pirate Marauder")
-local monster = {}
+monster("Pirate Marauder", {
+	health = 210, experience = 125, speed = 105,
+	outfit = { look = 93 },
+	corpse = 18202,
+	mana = 490, convinceable = true, illusionable = true, pushes_creatures = false,
 
-monster.description = "a pirate marauder"
-monster.experience = 125
-monster.outfit = {
-	lookType = 93,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 247, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Nargor, Tyrsung, Yalahar, Krailos Steppe, The Cave.",
+	},
 
-monster.raceId = 247
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Nargor, Tyrsung, Yalahar, Krailos Steppe, The Cave.",
-}
+	retarget = { every = 4, chance = 15 },
+	prefers = { nearest = 100 },
+	flees_below = 20,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 210
-monster.maxHealth = 210
-monster.race = "blood"
-monster.corpse = 18202
-monster.speed = 105
-monster.manaCost = 490
+	says = { "Plundeeeeer!", "Hiyaa!", "Give up!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 15,
-}
+	loot = {
+		{ 2920, chance = 9.88 }, -- torch
+		{ "gold coin", chance = 77.67, count = 40 },
+		{ "spear", chance = 5.14, count = 2 },
+		{ "chain armor", chance = 3 },
+		{ "plate shield", chance = 5 },
+		{ 5090, chance = 0.91 }, -- treasure map
+		{ "rum flask", chance = 0.11 },
+		{ 5792, chance = 0.09 }, -- die
+		{ "bandana", chance = 0.88 },
+		{ "pirate bag", chance = 0.43 },
+		{ "empty goldfish bowl", chance = 0.08 },
+		{ "hook", chance = 0.52 },
+		{ "eye patch", chance = 0.53 },
+		{ "peg leg", chance = 0.52 },
+		{ "compass", chance = 9.72 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = -3, earth = 10, fire = -10, holy = 20, death = -5 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 20,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 140 } },
+		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 7, missile = "spear" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Plundeeeeer!", yell = false },
-	{ text = "Hiyaa!", yell = false },
-	{ text = "Give up!", yell = false },
-}
-
-monster.loot = {
-	{ id = 2920, chance = 9880 }, -- torch
-	{ name = "gold coin", chance = 77670, maxCount = 40 },
-	{ name = "spear", chance = 5140, maxCount = 2 },
-	{ name = "chain armor", chance = 3000 },
-	{ name = "plate shield", chance = 5000 },
-	{ id = 5090, chance = 910 }, -- treasure map
-	{ name = "rum flask", chance = 110 },
-	{ id = 5792, chance = 90 }, -- die
-	{ name = "bandana", chance = 880 },
-	{ name = "pirate bag", chance = 430 },
-	{ name = "empty goldfish bowl", chance = 80 },
-	{ name = "hook", chance = 520 },
-	{ name = "eye patch", chance = 530 },
-	{ name = "peg leg", chance = 520 },
-	{ name = "compass", chance = 9720 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -140 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -40, range = 7, shootEffect = CONST_ANI_SPEAR, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 8,
-	mitigation = 0.56,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -3 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 8, defense = 15, mitigation = 0.56,
+})

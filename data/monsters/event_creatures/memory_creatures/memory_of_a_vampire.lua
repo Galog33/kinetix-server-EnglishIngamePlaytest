@@ -1,113 +1,38 @@
-local mType = Game.createMonsterType("Memory of a Vampire")
-local monster = {}
+monster("Memory of a Vampire", {
+	health = 3650, experience = 1550, speed = 119,
+	outfit = { look = 68 },
+	corpse = 6006,
 
-monster.description = "a memory of a vampire"
-monster.experience = 1550
-monster.outfit = {
-	lookType = 68,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	prefers = { nearest = 70, weakest = 30 },
+	flees_below = 30,
 
-monster.health = 3650
-monster.maxHealth = 3650
-monster.race = "blood"
-monster.corpse = 6006
-monster.speed = 119
-monster.manaCost = 0
+	loot = {
+		{ "emerald bangle", chance = 0.23 },
+		{ "black pearl", chance = 1.8 },
+		{ "gold coin", chance = 90.23, count = 60 },
+		{ "bronze amulet", chance = 0.22 },
+		{ "spike sword", chance = 1 },
+		{ "ice rapier", chance = 0.42 },
+		{ "katana", chance = 1.56 },
+		{ "strange helmet", chance = 0.42 },
+		{ "vampire shield", chance = 0.23 },
+		{ "grave flower", chance = 1.91 },
+		{ "special fx box", chance = 1.5 },
+		{ "strong health potion", chance = 1.5 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 30,
-}
+	attacks = {
+		{ "melee", damage = { 0, 150 } },
+		{ element = "life drain", damage = { 50, 100 }, chance = 20, range = 1, effect = "small clouds" },
+		{ slows = { by = 0.4, lasts = 60 }, chance = 15, range = 1, effect = "red magic" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "emerald bangle", chance = 230 },
-	{ name = "black pearl", chance = 1800 },
-	{ name = "gold coin", chance = 90230, maxCount = 60 },
-	{ name = "bronze amulet", chance = 220 },
-	{ name = "spike sword", chance = 1000 },
-	{ name = "ice rapier", chance = 420 },
-	{ name = "katana", chance = 1560 },
-	{ name = "strange helmet", chance = 420 },
-	{ name = "vampire shield", chance = 230 },
-	{ name = "grave flower", chance = 1910 },
-	{ name = "special fx box", chance = 1500 },
-	{ name = "strong health potion", chance = 1500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -150 },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -50, maxDamage = -100, range = 1, effect = CONST_ME_SMALLCLOUDS, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -400, range = 1, effect = CONST_ME_MAGIC_RED, target = true, duration = 60000 },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 1.20,
-	{ name = "outfit", interval = 4000, chance = 10, effect = CONST_ME_GROUNDSHAKER, target = false, duration = 5000, outfitMonster = "bat" },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 300, effect = CONST_ME_MAGIC_RED, target = false, duration = 3000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 15, maxDamage = 25, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 1.2,
+	defenses = {
+		{ becomes = { monster = "bat", lasts = 5 }, every = 4, chance = 10, effect = "groundshaker" },
+		{ hastens = { by = 0.3, lasts = 3 }, chance = 15, effect = "red magic" },
+		{ heals = { 15, 25 }, chance = 15 },
+	},
+})

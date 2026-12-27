@@ -1,134 +1,51 @@
-local mType = Game.createMonsterType("Eyeless Devourer")
-local monster = {}
+monster("Eyeless Devourer", {
+	health = 10000, experience = 6000, speed = 165,
+	outfit = { look = 1399 },
+	corpse = 36696,
 
-monster.description = "an eyeless devourer"
-monster.experience = 6000
-monster.outfit = {
-	lookType = 1399,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2092, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Antrum of the Fallen.",
+	},
 
-monster.raceId = 2092
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Antrum of the Fallen.",
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 100 },
 
-monster.health = 10000
-monster.maxHealth = 10000
-monster.race = "blood"
-monster.corpse = 36696
-monster.speed = 165
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 66.5, count = 22 },
+		{ "ultimate health potion", chance = 27.75, count = 3 },
+		{ "eyeless devourer maw", chance = 13.946 },
+		{ "blue crystal shard", chance = 6.365, count = 3 },
+		{ "green crystal shard", chance = 6.061, count = 3 },
+		{ "violet crystal shard", chance = 5.918, count = 3 },
+		{ "eyeless devourer legs", chance = 7.125, count = 2 },
+		{ "green gem", chance = 5.985 },
+		{ "eyeless devourer tongue", chance = 3.41 },
+		{ "sacred tree amulet", chance = 3.03 },
+		{ "crystal mace", chance = 1.748 },
+		{ "glacier amulet", chance = 2.65 },
+		{ "noble axe", chance = 1.748 },
+		{ "warrior's axe", chance = 1.368 },
+		{ "relic sword", chance = 0.836 },
+		{ "giant sword", chance = 0.836 },
+		{ "mercenary sword", chance = 0.608 },
+		{ "war axe", chance = 1.292 },
+		{ "execowtioner axe", chance = 0.608 },
+		{ "ornate crossbow", chance = 0.988 },
+		{ "jade hammer", chance = 1.14 },
+		{ "shadow sceptre", chance = 0.38 },
+		{ "metal bat", chance = 0.304 },
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { physical = -10, energy = 5, earth = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 }, effect = "blood" },
+		{ element = "energy", damage = { 700, 800 }, every = 2.75, chance = 20, range = 5, effect = "energy area", missile = "energy" },
+		{ element = "energy", damage = { 500, 700 }, chance = 60, radius = 3, effect = "energy area" },
+		{ element = "earth", damage = { 500, 560 }, chance = 20, length = 5, effect = "green rings" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 66500, maxCount = 22 },
-	{ name = "ultimate health potion", chance = 27750, maxCount = 3 },
-	{ name = "eyeless devourer maw", chance = 13946, maxCount = 1 },
-	{ name = "blue crystal shard", chance = 6365, maxCount = 3 },
-	{ name = "green crystal shard", chance = 6061, maxCount = 3 },
-	{ name = "violet crystal shard", chance = 5918, maxCount = 3 },
-	{ name = "eyeless devourer legs", chance = 7125, maxCount = 2 },
-	{ name = "green gem", chance = 5985 },
-	{ name = "eyeless devourer tongue", chance = 3410 },
-	{ name = "sacred tree amulet", chance = 3030 },
-	{ name = "crystal mace", chance = 1748 },
-	{ name = "glacier amulet", chance = 2650 },
-	{ name = "noble axe", chance = 1748 },
-	{ name = "warrior's axe", chance = 1368 },
-	{ name = "relic sword", chance = 836 },
-	{ name = "giant sword", chance = 836 },
-	{ name = "mercenary sword", chance = 608 },
-	{ name = "war axe", chance = 1292, maxCount = 1 },
-	{ name = "execowtioner axe", chance = 608 },
-	{ name = "ornate crossbow", chance = 988 },
-	{ name = "jade hammer", chance = 1140 },
-	{ name = "shadow sceptre", chance = 380 },
-	{ name = "metal bat", chance = 304 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400, effect = CONST_ME_DRAWBLOOD },
-	{ name = "combat", interval = 2750, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -700, maxDamage = -800, range = 5, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = true },
-	{ name = "combat", interval = 2000, chance = 60, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -700, radius = 3, effect = CONST_ME_ENERGYAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -560, length = 5, spread = 0, effect = CONST_ME_GREEN_RINGS, target = false },
-}
-
-monster.defenses = {
-	defense = 63,
-	armor = 63,
-	mitigation = 1.82,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 63, defense = 63, mitigation = 1.82,
+})

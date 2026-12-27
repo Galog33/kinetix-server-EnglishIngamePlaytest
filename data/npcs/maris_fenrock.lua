@@ -1,54 +1,32 @@
-local internalNpcName = "Maris"
-local npcType = Game.createNpcType("Maris (Fenrock)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 78,
-	lookBody = 51,
-	lookLegs = 85,
-	lookFeet = 126,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you want go to " .. text .. " for |TRAVELCOST|?", cost = cost })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "Alright then!", reset = true })
-end
-
-addTravelKeyword("yalahar", "back to Yalahar", 100, Position(32649, 31292, 6))
-addTravelKeyword("mistrock", "to the Mistrock", 50, Position(32640, 31439, 7))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(32561, 31312, 7) } })
-
--- Basic
-keywordHandler:addKeyword({ "offer" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Yalahar} or {Mistrock}!" })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can take you to {Yalahar} or {Mistrock}!" })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, Captain of this ship." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I am Maris, Captain of this ship." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Oh, you're still alive. Hello, |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Yeah, bye or whatever.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Maris (Fenrock)", {
+	name = "Maris",
+	job = "sailor",
+	outfit = { look = 151, head = 78, body = 51, legs = 85, feet = 126 },
+	messages = {
+		greet = "Oh, you're still alive. Hello, |PLAYERNAME|.",
+		farewell = "Yeah, bye or whatever.",
+		walkaway = "Bye.",
+	},
+	answers = {
+		{
+			"yalahar",
+			text = "Do you want go to back to Yalahar for |TRAVELCOST|?",
+			cost = 100,
+			yes = { travel = Position(32649, 31292, 6) },
+			no = "Alright then!",
+		},
+		{
+			"mistrock",
+			text = "Do you want go to to the Mistrock for |TRAVELCOST|?",
+			cost = 50,
+			yes = { travel = Position(32640, 31439, 7) },
+			no = "Alright then!",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(32561, 31312, 7) } },
+		{ "offer", text = "I can take you to {Yalahar} or {Mistrock}!" },
+		{ "passage", text = "I can take you to {Yalahar} or {Mistrock}!" },
+		{ "job", text = "I am Maris, Captain of this ship." },
+		{ "captain", text = "I am Maris, Captain of this ship." },
+	},
+})

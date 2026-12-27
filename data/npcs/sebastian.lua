@@ -1,31 +1,33 @@
-local internalNpcName = "Sebastian"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 151,
-	lookHead = 57,
-	lookBody = 52,
-	lookLegs = 109,
-	lookFeet = 115,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Sebastian", {
+	job = "banker",
+	outfit = { look = 151, head = 57, body = 52, legs = 109, feet = 115, addons = 3 },
+	messages = {
+		greet = "Greetings, daring adventurer. If you need a {passage}, let me know.",
+		farewell = "Good bye.",
+		walkaway = "Oh well.",
+	},
+	answers = {
+		{
+			"liberty bay",
+			text = "Do you want to sail Liberty Bay for |TRAVELCOST|?",
+			cost = 50,
+			discount = "postman",
+			yes = { travel = Position(32316, 32702, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"nargor",
+			text = "Do you want to sail Nargor for |TRAVELCOST|?",
+			cost = 50,
+			discount = "postman",
+			yes = { travel = Position(32025, 32812, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{ "passage", text = "Where do you want to go? To {Liberty bay} or to {Nargor}?" },
+		{ "job", text = "I am the captain of this ship." },
+		{ "captain", text = "I am the captain of this ship." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -51,49 +53,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
--- Travel
-local function addTravelKeyword(keyword, cost, destination)
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, {
-		npcHandler = npcHandler,
-		text = "Do you want to sail " .. keyword:titleCase() .. " for |TRAVELCOST|?",
-		cost = cost,
-		discount = "postman",
-	})
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, {
-		npcHandler = npcHandler,
-		premium = false,
-		cost = cost,
-		discount = "postman",
-		destination = destination,
-	})
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, {
-		npcHandler = npcHandler,
-		text = "We would like to serve you some time.",
-		reset = true,
-	})
-end
-
-addTravelKeyword("liberty bay", 50, Position(32316, 32702, 7))
-addTravelKeyword("nargor", 50, Position(32025, 32812, 7))
-
--- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Where do you want to go? To {Liberty bay} or to {Nargor}?",
-})
-keywordHandler:addKeyword({ "job" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I am the captain of this ship.",
-})
-keywordHandler:addKeyword({ "captain" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I am the captain of this ship.",
-})
-
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, daring adventurer. If you need a {passage}, let me know.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Oh well.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

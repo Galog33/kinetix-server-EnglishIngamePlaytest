@@ -1,31 +1,7 @@
-local internalNpcName = "Edron Guardsman"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 38,
-	lookBody = 19,
-	lookLegs = 57,
-	lookFeet = 95,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Edron Guardsman", {
+	outfit = { look = 131, head = 38, body = 19, legs = 57, feet = 95, addons = 1 },
+	still = true,
+})
 
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
@@ -36,6 +12,3 @@ local function greetCallback(npc, creature)
 end
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

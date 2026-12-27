@@ -1,31 +1,14 @@
-local internalNpcName = "Kulag, The Guard"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 131,
-	lookHead = 0,
-	lookBody = 19,
-	lookLegs = 19,
-	lookFeet = 19,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Kulag, The Guard", {
+	outfit = { look = 131, body = 19, legs = 19, feet = 19 },
+	messages = {
+		greet = "LONG LIVE THE KING!",
+		farewell = "LONG LIVE THE KING!",
+		walkaway = "LONG LIVE THE KING!",
+	},
+	answers = {
+		{ "job", text = "It's my duty to protect the city." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -52,13 +35,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "It's my duty to protect the city." })
-
-npcHandler:setMessage(MESSAGE_GREET, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "LONG LIVE THE KING!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "LONG LIVE THE KING!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

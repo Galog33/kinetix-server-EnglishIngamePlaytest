@@ -1,119 +1,35 @@
-local mType = Game.createMonsterType("Mammoth")
-local monster = {}
+monster("Mammoth", {
+	health = 320, experience = 160, speed = 95,
+	outfit = { look = 199 },
+	corpse = 6074,
+	mana = 500, convinceable = true, pushes_creatures = false,
 
-monster.description = "a mammoth"
-monster.experience = 160
-monster.outfit = {
-	lookType = 199,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 260, class = "mammal", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Formorgar Glacier, Tyrsung, around the Barbarian Settlements, Mammoth Shearing Factory, Chyllfroest.",
+	},
 
-monster.raceId = 260
-monster.Bestiary = {
-	class = "Mammal",
-	race = BESTY_RACE_MAMMAL,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Formorgar Glacier, Tyrsung, around the Barbarian Settlements, Mammoth Shearing Factory, Chyllfroest.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 320
-monster.maxHealth = 320
-monster.race = "blood"
-monster.corpse = 6074
-monster.speed = 95
-monster.manaCost = 500
+	says = { "Troooooot!", "Hooooot-Toooooot!", "Tooooot." },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 90, count = 40 },
+		{ "meat", chance = 39 },
+		{ "ham", chance = 30, count = 3 },
+		{ "tusk shield", chance = 0.5 },
+		{ "mammoth whopper", chance = 2.8 },
+		{ "furry club", chance = 0.5 },
+		{ "thick fur", chance = 7.28 },
+		{ "mammoth tusk", chance = 7.5, count = 2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { physical = 10, earth = 20, fire = -10, ice = 20 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 110 } },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Troooooot!", yell = false },
-	{ text = "Hooooot-Toooooot!", yell = false },
-	{ text = "Tooooot.", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 90000, maxCount = 40 },
-	{ name = "meat", chance = 39000 },
-	{ name = "ham", chance = 30000, maxCount = 3 },
-	{ name = "tusk shield", chance = 500 },
-	{ name = "mammoth whopper", chance = 2800 },
-	{ name = "furry club", chance = 500 },
-	{ name = "thick fur", chance = 7280 },
-	{ name = "mammoth tusk", chance = 7500, maxCount = 2 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -110 },
-}
-
-monster.defenses = {
-	defense = 25,
-	armor = 20,
-	mitigation = 0.41,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 20 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 20, defense = 25, mitigation = 0.41,
+})

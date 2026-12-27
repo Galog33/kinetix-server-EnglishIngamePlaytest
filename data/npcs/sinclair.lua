@@ -1,40 +1,18 @@
-local internalNpcName = "Sinclair"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 133,
-	lookHead = 21,
-	lookBody = 38,
-	lookLegs = 19,
-	lookFeet = 95,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Indeed, there has to be some other way." },
-	{ text = "Mmh, interesting." },
-	{ text = "Yes indeed, all of the equipment should be checked and calibrated regularly." },
-	{ text = "No, we have to give this another go." },
-}
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Sinclair", {
+	job = "trader",
+	outfit = { look = 133, head = 21, body = 38, legs = 19, feet = 95, addons = 1 },
+	says = {
+		"Indeed, there has to be some other way.",
+		"Mmh, interesting.",
+		"Yes indeed, all of the equipment should be checked and calibrated regularly.",
+		"No, we have to give this another go.",
+	},
+	messages = {
+		greet = "Greetings |PLAYERNAME|. I have - very - little time, please make it as short as possible. I may be able to help you if you are here to help us with any of our tasks or missions.",
+		farewell = "Goodbye and good luck |PLAYERNAME|.",
+		walkaway = "Goodbye and good luck |PLAYERNAME|.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -131,10 +109,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|. I have - very - little time, please make it as short as possible. I may be able to help you if you are here to help us with any of our tasks or missions.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye and good luck |PLAYERNAME|.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Goodbye and good luck |PLAYERNAME|.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcType:register(npcConfig)

@@ -1,32 +1,42 @@
-local internalNpcName = "Haroun"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 80,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local function endConversationWithDelay(npcHandler, npc, creature)
 	addEvent(function()
 		npcHandler:unGreet(npc, creature)
 	end, 1000)
 end
+
+local npcHandler = npc("Haroun", {
+	outfit = { look = 80 },
+	shop = {
+		{ "axe ring", buy = 500, sell = 100 },
+		{ "bronze amulet", buy = 100, sell = 50, count = 200 },
+		{ "club ring", buy = 500, sell = 100 },
+		{ "elven amulet", buy = 500, sell = 100, count = 50 },
+		{ "garlic necklace", buy = 100, sell = 50 },
+		{ "life crystal", sell = 50 },
+		{ "magic light wand", buy = 120, sell = 35 },
+		{ "mind stone", sell = 100 },
+		{ "orb", sell = 750 },
+		{ "power ring", buy = 100, sell = 50 },
+		{ "stealth ring", buy = 5000, sell = 200 },
+		{ "stone skin amulet", buy = 25000, sell = 500, count = 5 },
+		{ "sword ring", buy = 500, sell = 100 },
+		{ "wand of cosmic energy", sell = 2000 },
+		{ "wand of decay", sell = 1000 },
+		{ "wand of defiance", sell = 6500 },
+		{ "wand of draconia", sell = 1500 },
+		{ "wand of dragonbreath", sell = 200 },
+		{ "wand of everblazing", sell = 6000 },
+		{ "wand of inferno", sell = 3000 },
+		{ "wand of starstorm", sell = 3600 },
+		{ "wand of voodoo", sell = 4400 },
+		{ "wand of vortex", sell = 100 },
+	},
+	messages = {
+		farewell = "Farewell! May the serene light of the enlightened one rest shine on your travels.",
+		walkaway = "Farewell, human.",
+		trade = "At your service, just browse through my wares.",
+	},
+})
 
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
@@ -113,41 +123,13 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
--- Greeting
-keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
-
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell! May the serene light of the enlightened one rest shine on your travels.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, human.")
-npcHandler:setMessage(MESSAGE_SENDTRADE, "At your service, just browse through my wares.")
-
 npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
-npcConfig.shop = {
-	{ itemName = "axe ring", clientId = 3092, buy = 500, sell = 100 },
-	{ itemName = "bronze amulet", clientId = 3056, buy = 100, sell = 50, count = 200 },
-	{ itemName = "club ring", clientId = 3093, buy = 500, sell = 100 },
-	{ itemName = "elven amulet", clientId = 3082, buy = 500, sell = 100, count = 50 },
-	{ itemName = "garlic necklace", clientId = 3083, buy = 100, sell = 50 },
-	{ itemName = "life crystal", clientId = 3061, sell = 50 },
-	{ itemName = "magic light wand", clientId = 3046, buy = 120, sell = 35 },
-	{ itemName = "mind stone", clientId = 3062, sell = 100 },
-	{ itemName = "orb", clientId = 3060, sell = 750 },
-	{ itemName = "power ring", clientId = 3050, buy = 100, sell = 50 },
-	{ itemName = "stealth ring", clientId = 3049, buy = 5000, sell = 200 },
-	{ itemName = "stone skin amulet", clientId = 3081, buy = 25000, sell = 500, count = 5 },
-	{ itemName = "sword ring", clientId = 3091, buy = 500, sell = 100 },
-	{ itemName = "wand of cosmic energy", clientId = 3073, sell = 2000 },
-	{ itemName = "wand of decay", clientId = 3072, sell = 1000 },
-	{ itemName = "wand of defiance", clientId = 16096, sell = 6500 },
-	{ itemName = "wand of draconia", clientId = 8093, sell = 1500 },
-	{ itemName = "wand of dragonbreath", clientId = 3075, sell = 200 },
-	{ itemName = "wand of everblazing", clientId = 16115, sell = 6000 },
-	{ itemName = "wand of inferno", clientId = 3071, sell = 3000 },
-	{ itemName = "wand of starstorm", clientId = 8092, sell = 3600 },
-	{ itemName = "wand of voodoo", clientId = 8094, sell = 4400 },
-	{ itemName = "wand of vortex", clientId = 3074, sell = 100 },
-}
-
-npcType:register(npcConfig)
+npcHandler:answers({
+	-- Greeting
+	{ "djanni'hah", run = greetCallback },
+})

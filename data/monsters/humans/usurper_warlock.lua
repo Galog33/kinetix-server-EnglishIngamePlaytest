@@ -1,132 +1,47 @@
-local mType = Game.createMonsterType("Usurper Warlock")
-local monster = {}
+monster("Usurper Warlock", {
+	health = 7500, experience = 7000, speed = 165,
+	outfit = { look = 1316, head = 57, body = 2, legs = 21, feet = 95 },
+	corpse = 34184,
 
-monster.description = "an usurper warlock"
-monster.experience = 7000
-monster.outfit = {
-	lookType = 1316,
-	lookHead = 57,
-	lookBody = 2,
-	lookLegs = 21,
-	lookFeet = 95,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1974, class = "human", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Bounac, the Order of the Lion settlement.",
+	},
 
-monster.raceId = 1974
-monster.Bestiary = {
-	class = "Human",
-	race = BESTY_RACE_HUMAN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Bounac, the Order of the Lion settlement.",
-}
+	prefers = { nearest = 100 },
+	steady = 70,
+	side = "lion usurper", fights = { "player", "lion" },
 
-monster.health = 7500
-monster.maxHealth = 7500
-monster.race = "blood"
-monster.corpse = 34184
-monster.speed = 165
-monster.manaCost = 0
+	says = { "What, are you afraid? So you should be!", "Die in the flames of true righteousness!" },
 
-monster.faction = FACTION_LIONUSURPERS
-monster.enemyFactions = { FACTION_PLAYER, FACTION_LION }
+	loot = {
+		{ "platinum coin", chance = 77.111, count = 4 },
+		{ "gold ingot", chance = 11.778 },
+		{ "lion cloak patch", chance = 8.444 },
+		{ "lion crest", chance = 8.222 },
+		{ "black pearl", chance = 5.778 },
+		{ 281, chance = 5.556 }, -- giant shimmering pearl (green)
+		{ "terra hood", chance = 4.667 },
+		{ "lightning headband", chance = 3.778 },
+		{ "green gem", chance = 3.556 },
+		{ "springsprout rod", chance = 2.667 },
+		{ "ham", chance = 2.444 },
+		{ "magma monocle", chance = 1.778 },
+		{ "wand of cosmic energy", chance = 1.778 },
+		{ "underworld rod", chance = 1.333 },
+		{ "knight legs", chance = 1.111 },
+		{ "wand of starstorm", chance = 0.667 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 10, fire = 5, ice = 30, holy = 32, death = -10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 250 }, effect = "blood" },
+		{ "singledeathchain", damage = { 250, 530 }, every = 6, chance = 15, range = 5 },
+		{ "singleicechain", damage = { 150, 450 }, every = 6, chance = 18, range = 5 },
+		{ element = "ice", damage = { 200, 450 }, every = 4, chance = 12, radius = 4, effect = "ice attack", missile = "ice", aim = "target" }, -- avalanche
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 70,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "What, are you afraid? So you should be!", yell = false },
-	{ text = "Die in the flames of true righteousness!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 77111, maxCount = 4 },
-	{ name = "gold ingot", chance = 11778 },
-	{ name = "lion cloak patch", chance = 8444 },
-	{ name = "lion crest", chance = 8222 },
-	{ name = "black pearl", chance = 5778 },
-	{ id = 281, chance = 5556 }, -- giant shimmering pearl (green)
-	{ name = "terra hood", chance = 4667 },
-	{ name = "lightning headband", chance = 3778 },
-	{ name = "green gem", chance = 3556 },
-	{ name = "springsprout rod", chance = 2667 },
-	{ name = "ham", chance = 2444 },
-	{ name = "magma monocle", chance = 1778 },
-	{ name = "wand of cosmic energy", chance = 1778 },
-	{ name = "underworld rod", chance = 1333 },
-	{ name = "knight legs", chance = 1111 },
-	{ name = "wand of starstorm", chance = 667 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -250, effect = CONST_ME_DRAWBLOOD },
-	{ name = "singledeathchain", interval = 6000, chance = 15, minDamage = -250, maxDamage = -530, range = 5, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "singleicechain", interval = 6000, chance = 18, minDamage = -150, maxDamage = -450, range = 5, effect = CONST_ME_ICEATTACK, target = true },
-	{ name = "combat", interval = 4000, chance = 12, type = COMBAT_ICEDAMAGE, minDamage = -200, maxDamage = -450, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_ICEATTACK, target = true }, -- avalanche
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 80,
-	mitigation = 2.25,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 32 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 80, defense = 50, mitigation = 2.25,
+})

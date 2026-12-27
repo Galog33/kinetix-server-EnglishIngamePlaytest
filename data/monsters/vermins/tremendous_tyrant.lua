@@ -1,134 +1,49 @@
-local mType = Game.createMonsterType("Tremendous Tyrant")
-local monster = {}
+monster("Tremendous Tyrant", {
+	health = 11500, experience = 6100, speed = 115,
+	outfit = { look = 1396, head = 60, body = 84, legs = 40, feet = 94, addons = 3 },
+	corpse = 36684,
+	light = { level = 3, color = 106 },
 
-monster.description = "a tremendous tyrant"
-monster.experience = 6100
-monster.outfit = {
-	lookType = 1396,
-	lookHead = 60,
-	lookBody = 84,
-	lookLegs = 40,
-	lookFeet = 94,
-	lookAddons = 3,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2089, class = "vermin", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Dwelling of the Forgotten",
+	},
 
-monster.raceId = 2089
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Dwelling of the Forgotten",
-}
+	retarget = { every = 10, chance = 10 },
+	avoids = { "poison" },
 
-monster.health = 11500
-monster.maxHealth = 11500
-monster.race = "blood"
-monster.corpse = 36684
-monster.speed = 115
-monster.manaCost = 0
+	loot = {
+		{ "platinum coin", chance = 64.05, count = 24 },
+		{ "gold ingot", chance = 10.815, count = 2 },
+		{ 3039, chance = 13.313 }, -- red gem
+		{ "violet crystal shard", chance = 5.819, count = 3 },
+		{ "green crystal shard", chance = 4.987 },
+		{ "blue crystal shard", chance = 4.987 },
+		{ "tremendous tyrant shell", chance = 4.163 },
+		{ "yellow gem", chance = 8.317 },
+		{ "spellbook of warding", chance = 7.485 },
+		{ "wand of starstorm", chance = 0.833 },
+		{ "ice rapier", chance = 1.665 },
+		{ "hailstorm rod", chance = 2.498 },
+		{ "knight axe", chance = 4.163 },
+		{ "dragonbone staff", chance = 3.331 },
+		{ "tremendous tyrant head", chance = 7.485 },
+		{ "wand of cosmic energy", chance = 2.498 },
+		{ "warrior's shield", chance = 1.665 },
+		{ "elven amulet", chance = 2.498 },
+		{ "focus cape", chance = 1.665 },
+		{ "glacier robe", chance = 4.168 },
+	},
 
-monster.changeTarget = {
-	interval = 10000,
-	chance = 10,
-}
+	resists = { energy = 20, earth = -20, ice = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "ice", damage = { 600, 650 }, chance = 40, length = 5, effect = "ice attack" },
+		{ element = "ice", damage = { 600, 700 }, chance = 20, radius = 4, effect = "ice area", missile = "ice" }, -- avalanche
+		{ element = "holy", damage = { 750, 950 }, chance = 30, range = 5, effect = "holy area", missile = "holy" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = false,
-}
-
-monster.light = {
-	level = 3,
-	color = 106,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 64050, maxCount = 24 },
-	{ name = "gold ingot", chance = 10815, maxCount = 2 },
-	{ id = 3039, chance = 13313, maxCount = 1 }, -- red gem
-	{ name = "violet crystal shard", chance = 5819, maxCount = 3 },
-	{ name = "green crystal shard", chance = 4987 },
-	{ name = "blue crystal shard", chance = 4987 },
-	{ name = "tremendous tyrant shell", chance = 4163 },
-	{ name = "yellow gem", chance = 8317, maxCount = 1 },
-	{ name = "spellbook of warding", chance = 7485 },
-	{ name = "wand of starstorm", chance = 833 },
-	{ name = "ice rapier", chance = 1665 },
-	{ name = "hailstorm rod", chance = 2498 },
-	{ name = "knight axe", chance = 4163 },
-	{ name = "dragonbone staff", chance = 3331 },
-	{ name = "tremendous tyrant head", chance = 7485 },
-	{ name = "wand of cosmic energy", chance = 2498 },
-	{ name = "warrior's shield", chance = 1665 },
-	{ name = "elven amulet", chance = 2498 },
-	{ name = "focus cape", chance = 1665 },
-	{ name = "glacier robe", chance = 4168 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 40, type = COMBAT_ICEDAMAGE, minDamage = -600, maxDamage = -650, length = 5, spread = 0, effect = CONST_ME_ICEATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -600, maxDamage = -700, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_ICEAREA, target = false }, -- avalanche
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_HOLYDAMAGE, minDamage = -750, maxDamage = -950, range = 5, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYAREA, target = true },
-}
-
-monster.defenses = {
-	defense = 71,
-	armor = 71,
-	mitigation = 1.88,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 71, defense = 71, mitigation = 1.88,
+})

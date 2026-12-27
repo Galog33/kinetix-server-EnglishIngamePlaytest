@@ -1,28 +1,16 @@
-local internalNpcName = "Aurita"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 5811,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
-
 local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+
+local npcHandler = npc("Aurita", {
+	job = "trader",
+	outfit = { item = 5811 },
+	still = true,
+	messages = {
+		greet = "Greetings, traveller!",
+		farewell = "May your path always be even.",
+		walkaway = "May your path always be even.",
+	},
+})
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -88,11 +76,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings, traveller!")
-npcHandler:setMessage(MESSAGE_FAREWELL, "May your path always be even.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "May your path always be even.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

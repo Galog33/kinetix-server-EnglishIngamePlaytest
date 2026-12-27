@@ -1,56 +1,28 @@
-local internalNpcName = "Velvet"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 136,
-	lookHead = 59,
-	lookBody = 96,
-	lookLegs = 115,
-	lookFeet = 95,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-npcType:converse()
-
-npcConfig.shop = {
-	{ itemName = "blue pillow", clientId = 2394, buy = 25 },
-	{ itemName = "blue tapestry", clientId = 2659, buy = 25 },
-	{ itemName = "green pillow", clientId = 2396, buy = 25 },
-	{ itemName = "green tapestry", clientId = 2647, buy = 25 },
-	{ itemName = "heart pillow", clientId = 2393, buy = 30 },
-	{ itemName = "orange tapestry", clientId = 2653, buy = 25 },
-	{ itemName = "purple tapestry", clientId = 2644, buy = 25 },
-	{ itemName = "red pillow", clientId = 2395, buy = 25 },
-	{ itemName = "red tapestry", clientId = 2656, buy = 25 },
-	{ itemName = "round blue pillow", clientId = 2398, buy = 25 },
-	{ itemName = "round purple pillow", clientId = 2400, buy = 25 },
-	{ itemName = "round red pillow", clientId = 2399, buy = 25 },
-	{ itemName = "round turquoise pillow", clientId = 2401, buy = 25 },
-	{ itemName = "small blue pillow", clientId = 2389, buy = 20 },
-	{ itemName = "small green pillow", clientId = 2387, buy = 20 },
-	{ itemName = "small orange pillow", clientId = 2390, buy = 20 },
-	{ itemName = "small purple pillow", clientId = 2386, buy = 20 },
-	{ itemName = "small red pillow", clientId = 2388, buy = 20 },
-	{ itemName = "small turquoise pillow", clientId = 2391, buy = 20 },
-	{ itemName = "small white pillow", clientId = 2392, buy = 20 },
-	{ itemName = "white tapestry", clientId = 2667, buy = 25 },
-	{ itemName = "yellow pillow", clientId = 900, buy = 25 },
-	{ itemName = "yellow tapestry", clientId = 2650, buy = 25 },
-}
-
-npcType:register(npcConfig)
+npc("Velvet", {
+	outfit = { look = 136, head = 59, body = 96, legs = 115, feet = 95 },
+	shop = {
+		{ "blue pillow", buy = 25 },
+		{ "blue tapestry", id = 2659, buy = 25 },
+		{ "green pillow", buy = 25 },
+		{ "green tapestry", id = 2647, buy = 25 },
+		{ "heart pillow", buy = 30 },
+		{ "orange tapestry", id = 2653, buy = 25 },
+		{ "purple tapestry", id = 2644, buy = 25 },
+		{ "red pillow", buy = 25 },
+		{ "red tapestry", id = 2656, buy = 25 },
+		{ "round blue pillow", buy = 25 },
+		{ "round purple pillow", buy = 25 },
+		{ "round red pillow", buy = 25 },
+		{ "round turquoise pillow", buy = 25 },
+		{ "small blue pillow", buy = 20 },
+		{ "small green pillow", buy = 20 },
+		{ "small orange pillow", buy = 20 },
+		{ "small purple pillow", buy = 20 },
+		{ "small red pillow", buy = 20 },
+		{ "small turquoise pillow", buy = 20 },
+		{ "small white pillow", buy = 20 },
+		{ "white tapestry", id = 2667, buy = 25 },
+		{ "yellow pillow", buy = 25 },
+		{ "yellow tapestry", id = 2650, buy = 25 },
+	},
+})

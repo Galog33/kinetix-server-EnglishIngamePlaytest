@@ -1,129 +1,51 @@
-local mType = Game.createMonsterType("Abyssador")
-local monster = {}
+monster("Abyssador", {
+	description = "Abyssador",
+	health = 340000, experience = 400000, speed = 230,
+	outfit = { look = 495 },
+	corpse = 16067,
+	reward_boss = true, pushes_creatures = false,
 
-monster.description = "Abyssador"
-monster.experience = 400000
-monster.outfit = {
-	lookType = 495,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	boss = { number = 887, rank = "archfoe" },
 
-monster.events = {
-	"BossesWarzoneDeath",
-}
+	retarget = { every = 5, chance = 10 },
+	events = { "BossesWarzoneDeath" },
 
-monster.bosstiary = {
-	bossRaceId = 887,
-	bossRace = RARITY_ARCHFOE,
-}
+	shouts = {
+		"*** STEALTH ***",
+		"*** TIME ***",
+		"*** IMPORTANT ***",
+		"*** BRAINS *** SMALL ***",
+		"*** DEATH ***",
+		"*** FIRE *** HOME *** VICTORY ***",
+		"*** EXISTENCE *** FUTILE ***",
+	},
 
-monster.health = 340000
-monster.maxHealth = 340000
-monster.race = "blood"
-monster.corpse = 16067
-monster.speed = 230
-monster.manaCost = 0
+	loot = {
+		{ 16206 }, -- abyssador's lash
+		{ 16163, chance = 8.333 }, -- crystal crossbow
+		{ 16161, chance = 7.333 }, -- crystalline axe
+		{ 16175, chance = 5.333 }, -- shiny blade
+		{ 16160, chance = 6.666 }, -- crystalline sword
+		{ 16164, chance = 6.263 }, -- mycological bow
+		{ 16155, chance = 2.754 }, -- decorative ribbon
+		{ 16162, chance = 2.754 }, -- mycological mace
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 10,
-}
+	resists = { energy = 15, earth = 100, fire = 15, ice = 15, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", skill = 300, attack = 150, every = 3 },
+		-- energy damage
+		{ over_time = { condition = "energy", total = 800, every = 1 }, every = 1, chance = 10, radius = 4, effect = "small plants", missile = "poison" },
+		{ element = "energy", damage = { 500, 1600 }, chance = 20, radius = 4, effect = "energy hit", missile = "energy" },
+		{ "abyssador poison wave", damage = { 1000, 1800 }, every = 1, chance = 20 },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "*** STEALTH ***", yell = true },
-	{ text = "*** TIME ***", yell = true },
-	{ text = "*** IMPORTANT ***", yell = true },
-	{ text = "*** BRAINS *** SMALL ***", yell = true },
-	{ text = "*** DEATH ***", yell = true },
-	{ text = "*** FIRE *** HOME *** VICTORY ***", yell = true },
-	{ text = "*** EXISTENCE *** FUTILE ***", yell = true },
-}
-
-monster.loot = {
-	{ id = 16206, chance = 100000 }, -- abyssador's lash
-	{ id = 16163, chance = 8333 }, -- crystal crossbow
-	{ id = 16161, chance = 7333 }, -- crystalline axe
-	{ id = 16175, chance = 5333 }, -- shiny blade
-	{ id = 16160, chance = 6666 }, -- crystalline sword
-	{ id = 16164, chance = 6263 }, -- mycological bow
-	{ id = 16155, chance = 2754 }, -- decorative ribbon
-	{ id = 16162, chance = 2754 }, -- mycological mace
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 3000, chance = 100, skill = 300, attack = 150 },
-	-- energy damage
-	{ name = "condition", type = CONDITION_ENERGY, interval = 1000, chance = 10, minDamage = -800, maxDamage = -800, radius = 4, shootEffect = CONST_ANI_POISON, effect = CONST_ME_SMALLPLANTS, target = false },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -1600, radius = 4, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYHIT, target = false },
-	{ name = "abyssador poison wave", interval = 1000, chance = 20, minDamage = -1000, maxDamage = -1800, target = false },
-}
-
-monster.defenses = {
-	defense = 20,
-	armor = 15,
-	--	mitigation = ???,
-	{ name = "combat", interval = 1000, chance = 1, type = COMBAT_HEALING, minDamage = 0, maxDamage = 300000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "combat", interval = 5000, chance = 30, type = COMBAT_HEALING, minDamage = 1000, maxDamage = 1000, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 25, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 15 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 15 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 15, defense = 20,
+	defenses = {
+		{ heals = { 0, 300000 }, every = 1, chance = 1, effect = "blue magic" },
+		{ heals = 1000, every = 5, chance = 30, effect = "blue magic" },
+		{ invisible = 10, chance = 25, effect = "blue magic" },
+	},
+})

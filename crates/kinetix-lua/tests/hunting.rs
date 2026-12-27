@@ -349,7 +349,9 @@ fn quoted(folder: &str, mark: &str) -> Vec<String> {
             let path = entry.unwrap().path();
             if path.is_dir() {
                 folders.push(path);
-            } else if let Ok(text) = fs::read_to_string(&path) {
+            } else if path.extension().is_some_and(|it| it == "lua")
+                && let Ok(text) = fs::read_to_string(&path)
+            {
                 let after = text.split(mark).skip(1);
                 found.extend(after.filter_map(|rest| Some(rest.split_once('"')?.0.to_owned())));
             }
@@ -365,7 +367,7 @@ fn quoted(folder: &str, mark: &str) -> Vec<String> {
 #[ignore = "needs the content and the map"]
 fn every_monster_of_canary_fights() {
     let mut game = start();
-    let names = quoted("monsters", "Game.createMonsterType(\"");
+    let names = quoted("monsters", "monster(\"");
     assert!(names.len() > 1_600);
     for name in names {
         game.become_hunter(KNIGHT, 1_000);

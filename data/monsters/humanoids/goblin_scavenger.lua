@@ -1,128 +1,45 @@
-local mType = Game.createMonsterType("Goblin Scavenger")
-local monster = {}
+monster("Goblin Scavenger", {
+	health = 60, experience = 37, speed = 66,
+	outfit = { look = 297 },
+	corpse = 6002,
+	mana = 310, convinceable = true, illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
-monster.description = "a goblin scavenger"
-monster.experience = 37
-monster.outfit = {
-	lookType = 297,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 464, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
+		places = "Femor Hills, Edron Goblin Cave, and Fenrock.",
+	},
 
-monster.raceId = 464
-monster.Bestiary = {
-	class = "Humanoid",
-	race = BESTY_RACE_HUMANOID,
-	toKill = 500,
-	FirstUnlock = 25,
-	SecondUnlock = 250,
-	CharmsPoints = 15,
-	Stars = 2,
-	Occurrence = 0,
-	Locations = "Femor Hills, Edron Goblin Cave, and Fenrock.",
-}
+	prefers = { nearest = 100 },
+	flees_below = 10,
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 60
-monster.maxHealth = 60
-monster.race = "blood"
-monster.corpse = 6002
-monster.speed = 66
-monster.manaCost = 310
+	says = { "Shiny, shiny!", "You mean!", "All mine!", "Uhh!", "Gimme gimme!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "small stone", chance = 25.56, count = 2 },
+		{ "gold coin", chance = 50.81, count = 9 },
+		{ 3115, chance = 12.45 }, -- bone
+		{ "mouldy cheese", chance = 7 },
+		{ "dagger", chance = 18.28 },
+		{ "short sword", chance = 8.9 },
+		{ "bone club", chance = 5 },
+		{ "leather helmet", chance = 10.18 },
+		{ "leather armor", chance = 7.7 },
+		{ "small axe", chance = 9.79 },
+		{ 3578, chance = 13.64 }, -- fish
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 20, earth = -10, holy = 20, death = -10 },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = true,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 10,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 15 } },
+		{ element = "physical", damage = { 0, 30 }, chance = 10, range = 7, missile = "spear" },
+		{ element = "life drain", damage = { 22, 30 }, chance = 5, range = 7, effect = "red magic" },
+		{ element = "death", damage = { 1, 30 }, chance = 5, range = 7, effect = "small clouds", missile = "sudden death" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Shiny, shiny!", yell = false },
-	{ text = "You mean!", yell = false },
-	{ text = "All mine!", yell = false },
-	{ text = "Uhh!", yell = false },
-	{ text = "Gimme gimme!", yell = false },
-}
-
-monster.loot = {
-	{ name = "small stone", chance = 25560, maxCount = 2 },
-	{ name = "gold coin", chance = 50810, maxCount = 9 },
-	{ id = 3115, chance = 12450 }, -- bone
-	{ name = "mouldy cheese", chance = 7000 },
-	{ name = "dagger", chance = 18280 },
-	{ name = "short sword", chance = 8900 },
-	{ name = "bone club", chance = 5000 },
-	{ name = "leather helmet", chance = 10180 },
-	{ name = "leather armor", chance = 7700 },
-	{ name = "small axe", chance = 9790 },
-	{ id = 3578, chance = 13640 }, -- fish
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -15 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -30, range = 7, shootEffect = CONST_ANI_SPEAR, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_LIFEDRAIN, minDamage = -22, maxDamage = -30, range = 7, effect = CONST_ME_MAGIC_RED, target = false },
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_DEATHDAMAGE, minDamage = -1, maxDamage = -30, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-}
-
-monster.defenses = {
-	defense = 15,
-	armor = 7,
-	mitigation = 0.23,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 10, maxDamage = 16, effect = CONST_ME_ENERGYHIT, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 20 },
-	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 20 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 7, defense = 15, mitigation = 0.23,
+	defenses = {
+		{ heals = { 10, 16 }, chance = 15, effect = "energy hit" },
+	},
+})

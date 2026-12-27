@@ -1,43 +1,4 @@
-local internalNpcName = "Denominator"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 0
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookTypeEx = 2025,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler = npcType:converse()
-
 local playerLastResp = {}
-
-local function greetCallback(npc, creature)
-	local playerId = creature:getId()
-
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U11_40.CultsOfTibia.MotA.Mission) == 13 then
-		npcHandler:setMessage(MESSAGE_GREET, "Enter answers for the following {questions}:")
-	else
-		npcHandler:setMessage(MESSAGE_GREET, "Greetings.")
-	end
-	return true
-end
-
 local quiz1 = {
 	[1] = {
 		p = "The sum of the first and second digit?",
@@ -124,6 +85,28 @@ local quiz3 = {
 		end,
 	},
 }
+
+local npcHandler = npc("Denominator", {
+	outfit = { item = 2025 },
+	still = true,
+	messages = {
+		walkaway = "Well, bye then.",
+	},
+})
+
+local function greetCallback(npc, creature)
+	local playerId = creature:getId()
+
+	local player = Player(creature)
+	local playerId = player:getId()
+
+	if player:getStorageValue(Storage.Quest.U11_40.CultsOfTibia.MotA.Mission) == 13 then
+		npcHandler:setMessage(MESSAGE_GREET, "Enter answers for the following {questions}:")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Greetings.")
+	end
+	return true
+end
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -239,13 +222,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Well, bye then.")
-
 npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
+
 npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

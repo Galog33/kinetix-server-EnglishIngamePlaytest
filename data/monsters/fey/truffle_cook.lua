@@ -1,111 +1,26 @@
-local mType = Game.createMonsterType("Truffle Cook")
-local monster = {}
+monster("Truffle Cook", {
+	health = 54, experience = 13, speed = 160,
+	outfit = { look = 1751 },
+	race = "undead",
+	corpse = 48353,
+	illusionable = true, pushable = true, hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
 
-monster.description = "a truffle cook"
-monster.experience = 13
-monster.outfit = {
-	lookType = 1751,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 2563, class = "fey", kills = { 5, 10, 25 }, points = 1, stars = 0,
+		places = "Candia",
+	},
 
-monster.raceId = 2563
-monster.Bestiary = {
-	class = "Fey",
-	race = BESTY_RACE_FEY,
-	toKill = 25,
-	FirstUnlock = 5,
-	SecondUnlock = 10,
-	CharmsPoints = 1,
-	Stars = 0,
-	Occurrence = 0,
-	Locations = "Candia",
-}
+	retarget = { every = 4, chance = 20 },
+	prefers = { nearest = 100 },
+	flees_below = 54,
 
-monster.health = 54
-monster.maxHealth = 54
-monster.race = "undead"
-monster.corpse = 48353
-monster.speed = 160
-monster.manaCost = 0
+	says = { "You have to taste my latest creation!", "Please stand still and try my newest creation.", "Delicious!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 20,
-}
+	resists = { earth = 25, fire = 5, ice = -5, holy = -5, death = 5 },
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = false,
-	convinceable = false,
-	pushable = true,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = false,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 54,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "You have to taste my latest creation!", yell = false },
-	{ text = "Please stand still and try my newest creation.", yell = false },
-	{ text = "Delicious!", yell = false },
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1 },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 13,
-	mitigation = 0.30,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 25 },
-	{ type = COMBAT_FIREDAMAGE, percent = 5 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = false },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 13, defense = 5, mitigation = 0.3,
+})

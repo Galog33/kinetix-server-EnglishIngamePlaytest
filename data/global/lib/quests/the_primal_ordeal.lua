@@ -1,15 +1,9 @@
-function RegisterPrimalPackBeast(template)
-	local name = template.name or template.description:gsub("an ", ""):gsub("a ", ""):titleCase()
-	local primal = Game.createMonsterType(name .. " (Primal)")
-	local primalMonster = table.copy(template)
-	primalMonster.experience = 0
-	primalMonster.loot = {}
-	primalMonster.name = "Primal Pack Beast"
-	primalMonster.description = "a primal pack beast"
-	primalMonster.maxHealth = primalMonster.maxHealth * 0.7
-	primalMonster.health = primalMonster.maxHealth
-	primalMonster.raceId = nil
-	primalMonster.Bestiary = nil
-	primalMonster.corpse = 0
-	primal:register(primalMonster)
+-- A weaker one of a kind, which gives nothing: what the Primal Menace calls.
+function RegisterPrimalPackBeast(name, template)
+	local beast = table.copy(template)
+	beast.name = "Primal Pack Beast"
+	beast.description = "a primal pack beast"
+	beast.health = math.floor(beast.health * 0.7 + 0.5)
+	beast.experience, beast.loot, beast.bestiary, beast.corpse = nil, nil, nil, nil
+	monster(name .. " (Primal)", beast)
 end

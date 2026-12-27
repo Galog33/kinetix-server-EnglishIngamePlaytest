@@ -1,46 +1,34 @@
-local internalNpcName = "Guide Davina"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 157,
-	lookHead = 113,
-	lookBody = 97,
-	lookLegs = 116,
-	lookFeet = 114,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "I'm informed about the status the world is in. If you have questions, let me know." },
-	{ text = "Need some help finding your way through Liberty Bay? Let me assist you." },
-	{ text = "Free escort to the depot for newcomers!" },
-	{ text = "Hello, is this your first visit to Liberty Bay? I can show you around the town." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
 local configMarks = {
 	{ mark = "shops", position = Position(32293, 32824, 7), markId = MAPMARK_BAG, description = "Shops" },
 	{ mark = "depot", position = Position(32336, 32838, 7), markId = MAPMARK_LOCK, description = "Depot" },
 	{ mark = "temple", position = Position(32317, 32826, 7), markId = MAPMARK_TEMPLE, description = "Temple" },
 }
+
+local npcHandler = npc("Guide Davina", {
+	job = "banker",
+	outfit = { look = 157, head = 113, body = 97, legs = 116, feet = 114, addons = 1 },
+	says = {
+		"I'm informed about the status the world is in. If you have questions, let me know.",
+		"Need some help finding your way through Liberty Bay? Let me assist you.",
+		"Free escort to the depot for newcomers!",
+		"Hello, is this your first visit to Liberty Bay? I can show you around the town.",
+	},
+	messages = {
+		greet = "Hello there, |PLAYERNAME| and welcome to Liberty Bay! Would you like some information and a map guide?",
+		walkaway = "Good bye.",
+		farewell = "Good bye and enjoy your stay in Liberty Bay, |PLAYERNAME|",
+	},
+	answers = {
+		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
+		{ "temple", text = "The temple is just north west of the depot. You can't miss it." },
+		{ "bank", text = "Jefrey, our bank clerk, can be found inside the depot. Easy to find." },
+		{ "shops", text = "You can buy weapons, armor, tools, gems, magical equipment, furniture and food here." },
+		{ "depot", text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I escort newcomers there." },
+		{ "job", text = "Well, I'm a guide. I can mark important locations on your map and give you some information about the town. I do this for free, but I'm always happy about a small donation if you can spare some money." },
+		{ "town", text = "This city has three main districts - a noble district, a merchant district and the slums. The class difference is clearly visible here. Most shops are in the merchant district. There are also large sugarcane plantations." },
+		{ "name", text = "I'm Davina. Glad to help you today." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -68,20 +56,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "information" }, StdModule.say, { npcHandler = npcHandler, text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." })
-keywordHandler:addKeyword({ "temple" }, StdModule.say, { npcHandler = npcHandler, text = "The temple is just north west of the depot. You can't miss it." })
-keywordHandler:addKeyword({ "bank" }, StdModule.say, { npcHandler = npcHandler, text = "Jefrey, our bank clerk, can be found inside the depot. Easy to find." })
-keywordHandler:addKeyword({ "shops" }, StdModule.say, { npcHandler = npcHandler, text = "You can buy weapons, armor, tools, gems, magical equipment, furniture and food here." })
-keywordHandler:addKeyword({ "depot" }, StdModule.say, { npcHandler = npcHandler, text = "The depot is a place where you can safely store your belongings. You are also protected against attacks there. I escort newcomers there." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I'm a guide. I can mark important locations on your map and give you some information about the town. I do this for free, but I'm always happy about a small donation if you can spare some money." })
-keywordHandler:addKeyword({ "town" }, StdModule.say, { npcHandler = npcHandler, text = "This city has three main districts - a noble district, a merchant district and the slums. The class difference is clearly visible here. Most shops are in the merchant district. There are also large sugarcane plantations." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I'm Davina. Glad to help you today." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello there, |PLAYERNAME| and welcome to Liberty Bay! Would you like some information and a map guide?")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye and enjoy your stay in Liberty Bay, |PLAYERNAME|")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

@@ -1,35 +1,18 @@
-local internalNpcName = "Zarifan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 560,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "<sigh> lost... word..." },
-	{ text = "<sigh> ohhhh.... memories..." },
-	{ text = "The secrets... too many... sleep..." },
-	{ text = "Loneliness..." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Zarifan", {
+	outfit = { look = 560 },
+	says = {
+		"<sigh> lost... word...",
+		"<sigh> ohhhh.... memories...",
+		"The secrets... too many... sleep...",
+		"Loneliness...",
+	},
+	messages = {
+		greet = "... ... hello...magic... words?",
+	},
+	answers = {
+		{ "mission", text = "..what about {magic}.." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -61,10 +44,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 end
 
-keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "..what about {magic}.." })
-
-npcHandler:setMessage(MESSAGE_GREET, "... ... hello...magic... words?")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

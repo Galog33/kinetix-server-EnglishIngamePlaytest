@@ -1,44 +1,13 @@
-local internalNpcName = "A Ghostly Woman"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 140,
-	lookHead = 9,
-	lookBody = 85,
-	lookLegs = 10,
-	lookFeet = 85,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "Alone ... so alone. So cold." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Once I was a member of the order of the nightmare knights. Now I am but a shadow who walks these cold halls." })
-keywordHandler:addKeyword({ "boots" }, StdModule.say, { npcHandler = npcHandler, text = "The north has a puzzle to complete." })
-
-npcHandler:setMessage(MESSAGE_GREET, "I feel you. I hear your thoughts. You are ... alive.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Alone ... so alone. So cold.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Alone ... so alone. So cold.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("A Ghostly Woman", {
+	outfit = { look = 140, head = 9, body = 85, legs = 10, feet = 85, addons = 1 },
+	says = { "Alone ... so alone. So cold." },
+	messages = {
+		greet = "I feel you. I hear your thoughts. You are ... alive.",
+		farewell = "Alone ... so alone. So cold.",
+		walkaway = "Alone ... so alone. So cold.",
+	},
+	answers = {
+		{ "job", text = "Once I was a member of the order of the nightmare knights. Now I am but a shadow who walks these cold halls." },
+		{ "boots", text = "The north has a puzzle to complete." },
+	},
+})

@@ -1,145 +1,65 @@
-local mType = Game.createMonsterType("Lava Golem")
-local monster = {}
+monster("Lava Golem", {
+	health = 9000, experience = 7900, speed = 210,
+	outfit = { look = 491 },
+	race = "fire",
+	corpse = 15988,
+	light = { level = 10, color = 206 },
+	pushes_items = false, prey = false,
 
-monster.description = "a lava golem"
-monster.experience = 7900
-monster.outfit = {
-	lookType = 491,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 884, class = "construct", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		places = "Warzone 2.",
+	},
 
-monster.raceId = 884
-monster.Bestiary = {
-	class = "Construct",
-	race = BESTY_RACE_CONSTRUCT,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 1,
-	Locations = "Warzone 2.",
-}
+	retarget = false,
+	prefers = { nearest = 80, random = 20 },
+	avoids = { "energy" },
 
-monster.health = 9000
-monster.maxHealth = 9000
-monster.race = "fire"
-monster.corpse = 15988
-monster.speed = 210
-monster.manaCost = 0
+	says = { "Grrrrunt" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", count = 199 },
+		{ "platinum coin", count = 11 },
+		{ "yellow gem", chance = 6.48 },
+		{ 3039, chance = 1.18 }, -- red gem
+		{ "wand of inferno", chance = 2.95 },
+		{ "fire sword", chance = 1.71 },
+		{ "fire axe", chance = 1.56 },
+		{ "crown shield", chance = 1.18 },
+		{ "iron ore", chance = 11.57 },
+		{ "white piece of cloth", chance = 4.81 },
+		{ "red piece of cloth", chance = 3.53 },
+		{ "yellow piece of cloth", chance = 7.23 },
+		{ "strong health potion", chance = 18.83, count = 2 },
+		{ "strong mana potion", chance = 18.15, count = 2 },
+		{ "great mana potion", chance = 16.03, count = 2 },
+		{ "mana potion", chance = 20.72, count = 2 },
+		{ "magma amulet", chance = 2.9 },
+		{ "magma boots", chance = 2.65 },
+		{ "magma coat", chance = 0.43 },
+		{ "ultimate health potion", chance = 15.39 },
+		{ "spellbook of mind control", chance = 0.45 },
+		{ "fiery heart", chance = 13.51 },
+		{ "wand of everblazing", chance = 1.39 },
+		{ "violet crystal shard", chance = 6.2 },
+		{ "green crystal splinter", chance = 13.99, count = 2 },
+		{ "red crystal fragment", chance = 10.99 },
+		{ "magma clump", chance = 15.37, count = 2 },
+		{ "blazing bone", chance = 15.2 },
+		{ "prismatic bolt", chance = 12.58, count = 5 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 80,
-	random = 20,
-}
+	resists = { physical = 30, energy = 30, earth = 100, fire = 100, ice = -5, death = 35 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "fire", damage = { 350, 700 }, chance = 15, length = 8, effect = "fire attack" },
+		{ "lava golem soulfire", chance = 15 },
+		{ element = "fire", damage = { 220, 350 }, chance = 15, radius = 4, effect = "fire area", aim = "target" },
+		{ slows = { by = 0.8, lasts = 30 }, chance = 10, length = 5, spread = 3, effect = "blocked hit" },
+		{ element = "fire", damage = { 280, 350 }, chance = 30, radius = 3, effect = "burning" },
+	},
 
-monster.light = {
-	level = 10,
-	color = 206,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grrrrunt", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 199 },
-	{ name = "platinum coin", chance = 100000, maxCount = 11 },
-	{ name = "yellow gem", chance = 6480 },
-	{ id = 3039, chance = 1180 }, -- red gem
-	{ name = "wand of inferno", chance = 2950 },
-	{ name = "fire sword", chance = 1710 },
-	{ name = "fire axe", chance = 1560 },
-	{ name = "crown shield", chance = 1180 },
-	{ name = "iron ore", chance = 11570 },
-	{ name = "white piece of cloth", chance = 4810 },
-	{ name = "red piece of cloth", chance = 3530 },
-	{ name = "yellow piece of cloth", chance = 7230 },
-	{ name = "strong health potion", chance = 18830, maxCount = 2 },
-	{ name = "strong mana potion", chance = 18150, maxCount = 2 },
-	{ name = "great mana potion", chance = 16030, maxCount = 2 },
-	{ name = "mana potion", chance = 20720, maxCount = 2 },
-	{ name = "magma amulet", chance = 2900 },
-	{ name = "magma boots", chance = 2650 },
-	{ name = "magma coat", chance = 430 },
-	{ name = "ultimate health potion", chance = 15390 },
-	{ name = "spellbook of mind control", chance = 450 },
-	{ name = "fiery heart", chance = 13510 },
-	{ name = "wand of everblazing", chance = 1390 },
-	{ name = "violet crystal shard", chance = 6200 },
-	{ name = "green crystal splinter", chance = 13990, maxCount = 2 },
-	{ name = "red crystal fragment", chance = 10990 },
-	{ name = "magma clump", chance = 15370, maxCount = 2 },
-	{ name = "blazing bone", chance = 15200 },
-	{ name = "prismatic bolt", chance = 12580, maxCount = 5 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -350, maxDamage = -700, length = 8, spread = 0, effect = CONST_ME_FIREATTACK, target = false },
-	{ name = "lava golem soulfire", interval = 2000, chance = 15, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -220, maxDamage = -350, radius = 4, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -800, length = 5, spread = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 30000 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_FIREDAMAGE, minDamage = -280, maxDamage = -350, radius = 3, effect = CONST_ME_HITBYFIRE, target = false },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 84,
-	mitigation = 2.51,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 35 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 84, defense = 60, mitigation = 2.51,
+})

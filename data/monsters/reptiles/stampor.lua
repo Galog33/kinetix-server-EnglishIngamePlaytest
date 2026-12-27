@@ -1,124 +1,44 @@
-local mType = Game.createMonsterType("Stampor")
-local monster = {}
+monster("Stampor", {
+	health = 1200, experience = 780, speed = 220,
+	outfit = { look = 381 },
+	corpse = 12325,
 
-monster.description = "a stampor"
-monster.experience = 780
-monster.outfit = {
-	lookType = 381,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 694, class = "reptile", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Stampor Cave on the Muggy Plains, Chyllfroest.",
+	},
 
-monster.raceId = 694
-monster.Bestiary = {
-	class = "Reptile",
-	race = BESTY_RACE_REPTILE,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Stampor Cave on the Muggy Plains, Chyllfroest.",
-}
+	prefers = { nearest = 100 },
+	avoids = { "fire", "energy", "poison" },
 
-monster.health = 1200
-monster.maxHealth = 1200
-monster.race = "blood"
-monster.corpse = 12325
-monster.speed = 220
-monster.manaCost = 0
+	shouts = { "KRRRRRNG" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", chance = 30, count = 242 },
+		{ "platinum coin", chance = 9.92, count = 2 },
+		{ "war hammer", chance = 1.01 },
+		{ "knight armor", chance = 0.87 },
+		{ "spiked squelcher", chance = 0.16 },
+		{ "strong health potion", chance = 5, count = 2 },
+		{ "strong mana potion", chance = 5, count = 2 },
+		{ "small topaz", chance = 7.94, count = 2 },
+		{ "stampor horn", chance = 4.92 },
+		{ "stampor talons", chance = 9.95, count = 2 },
+		{ "hollow stampor hoof", chance = 3.02 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 30, fire = 20, ice = 10, holy = 50, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = false,
-}
+	attacks = {
+		{ "melee", damage = { 0, 130 } },
+		{ element = "physical", damage = { 150, 280 }, chance = 15, radius = 3, effect = "groundshaker" },
+		{ element = "life drain", damage = { 75, 100 }, chance = 15, missile = "small stone" },
+		{ "stampor skill reducer", chance = 10, range = 5 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "KRRRRRNG", yell = true },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 30000, maxCount = 242 },
-	{ name = "platinum coin", chance = 9920, maxCount = 2 },
-	{ name = "war hammer", chance = 1010 },
-	{ name = "knight armor", chance = 870 },
-	{ name = "spiked squelcher", chance = 160 },
-	{ name = "strong health potion", chance = 5000, maxCount = 2 },
-	{ name = "strong mana potion", chance = 5000, maxCount = 2 },
-	{ name = "small topaz", chance = 7940, maxCount = 2 },
-	{ name = "stampor horn", chance = 4920 },
-	{ name = "stampor talons", chance = 9950, maxCount = 2 },
-	{ name = "hollow stampor hoof", chance = 3020 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -130 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -150, maxDamage = -280, radius = 3, effect = CONST_ME_GROUNDSHAKER, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -75, maxDamage = -100, shootEffect = CONST_ANI_SMALLSTONE, target = true },
-	{ name = "stampor skill reducer", interval = 2000, chance = 10, range = 5, target = false },
-}
-
-monster.defenses = {
-	defense = 0,
-	armor = 60,
-	mitigation = 0.91,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 90, maxDamage = 120, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, mitigation = 0.91,
+	defenses = {
+		{ heals = { 90, 120 }, chance = 15, effect = "blue magic" },
+	},
+})

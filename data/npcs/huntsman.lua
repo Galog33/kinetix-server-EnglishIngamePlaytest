@@ -1,31 +1,16 @@
-local internalNpcName = "Huntsman"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 95,
-	lookBody = 40,
-	lookLegs = 40,
-	lookFeet = 57,
-	lookAddons = 1,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Huntsman", {
+	job = "banker",
+	outfit = { look = 129, head = 95, body = 40, legs = 40, feet = 57, addons = 1 },
+	messages = {
+		walkaway = "Good bye. Take care.",
+		farewell = "I can still see you.",
+		greet = "Howdy partner.",
+	},
+	answers = {
+		{ "job", text = "I'm just a simple {huntsman}." },
+		{ "name", text = "Sorry, I don't think telling a stranger your name is a smart thing to do." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -72,13 +57,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm just a simple {huntsman}." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Sorry, I don't think telling a stranger your name is a smart thing to do." })
-
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye. Take care.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "I can still see you.")
-npcHandler:setMessage(MESSAGE_GREET, "Howdy partner.")
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

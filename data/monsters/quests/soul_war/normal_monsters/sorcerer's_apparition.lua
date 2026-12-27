@@ -1,138 +1,50 @@
-local mType = Game.createMonsterType("Sorcerer's Apparition")
-local monster = {}
+monster("Sorcerer's Apparition", {
+	health = 25000, experience = 21130, speed = 235,
+	outfit = { look = 138, head = 95, body = 114, legs = 52, feet = 76 },
+	corpse = 6081,
+	pushes_creatures = false,
 
-monster.description = "a sorcerer's apparition"
-monster.experience = 21130
-monster.outfit = {
-	lookType = 138,
-	lookHead = 95,
-	lookBody = 114,
-	lookLegs = 52,
-	lookFeet = 76,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1949, class = "undead", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
+		places = "Mirrored Nightmare.",
+	},
 
-monster.raceId = 1949
-monster.Bestiary = {
-	class = "Undead",
-	race = BESTY_RACE_UNDEAD,
-	toKill = 5000,
-	FirstUnlock = 200,
-	SecondUnlock = 2000,
-	CharmsPoints = 100,
-	Stars = 5,
-	Occurrence = 0,
-	Locations = "Mirrored Nightmare.",
-}
+	retarget = false,
+	events = { "MirroredNightmareBossAccess" },
 
-monster.health = 25000
-monster.maxHealth = 25000
-monster.race = "blood"
-monster.corpse = 6081
-monster.speed = 235
-monster.manaCost = 0
+	says = { "I'll take your place when you are gone." },
 
-monster.events = {
-	"MirroredNightmareBossAccess",
-}
+	loot = {
+		{ "crystal coin", chance = 79.04 },
+		{ "great mana potion", chance = 62.45, count = 3 },
+		-- {name = "giant shimmering pearl", chance = 10040}, -- unknown item: giant shimmering pearl
+		{ "blue gem", chance = 5.24 },
+		{ 23533, chance = 4.37 }, -- ring of red plasma
+		{ "wand of voodoo", chance = 4.37 },
+		{ 23531, chance = 3.49 }, -- ring of green plasma
+		{ 23529, chance = 3.06 }, -- ring of blue plasma
+		{ "violet gem", chance = 2.62 },
+		{ "glacier amulet", chance = 2.62 },
+		{ "wand of everblazing", chance = 2.18 },
+		{ "wand of defiance", chance = 1.75 },
+		{ "wand of starstorm", chance = 1.31 },
+		{ "stone skin amulet", chance = 1.31 },
+		{ "alloy legs", chance = 0.44 },
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	resists = { physical = -20, fire = -20, ice = 30, holy = 40, death = -20 },
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 900 } },
+		{ element = "ice", damage = { 1080, 1300 }, every = 4, chance = 26, range = 7, radius = 4, effect = "big clouds", missile = "ice", aim = "target" },
+		{ element = "ice", damage = { 1100, 1300 }, every = 3, chance = 20, radius = 3, effect = "big clouds" },
+		{ element = "ice", damage = { 1100, 1300 }, every = 5, chance = 34, range = 7, effect = "big clouds", missile = "ice" },
+		{ "ice chain", damage = { 1100, 1300 }, every = 9.5, chance = 52, range = 7 },
+		{ element = "holy", damage = { 1100, 1250 }, every = 3, chance = 14, range = 7, effect = "holy", missile = "holy" },
+		{ element = "holy", damage = { 1250, 1400 }, every = 4, chance = 19, radius = 4, effect = "holy area" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "I'll take your place when you are gone.", yell = false },
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 79040 },
-	{ name = "great mana potion", chance = 62450, maxCount = 3 },
-	-- {name = "giant shimmering pearl", chance = 10040}, -- unknown item: giant shimmering pearl
-	{ name = "blue gem", chance = 5240 },
-	{ id = 23533, chance = 4370 }, -- ring of red plasma
-	{ name = "wand of voodoo", chance = 4370 },
-	{ id = 23531, chance = 3490 }, -- ring of green plasma
-	{ id = 23529, chance = 3060 }, -- ring of blue plasma
-	{ name = "violet gem", chance = 2620 },
-	{ name = "glacier amulet", chance = 2620 },
-	{ name = "wand of everblazing", chance = 2180 },
-	{ name = "wand of defiance", chance = 1750 },
-	{ name = "wand of starstorm", chance = 1310 },
-	{ name = "stone skin amulet", chance = 1310 },
-	{ name = "alloy legs", chance = 440 },
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -900 },
-	{ name = "combat", interval = 4000, chance = 26, type = COMBAT_ICEDAMAGE, minDamage = -1080, maxDamage = -1300, range = 7, radius = 4, shootEffect = CONST_ANI_ICE, effect = CONST_ME_BIGCLOUDS, target = true },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -1100, maxDamage = -1300, radius = 3, effect = CONST_ME_BIGCLOUDS, target = false },
-	{ name = "combat", interval = 5000, chance = 34, type = COMBAT_ICEDAMAGE, minDamage = -1100, maxDamage = -1300, range = 7, shootEffect = CONST_ANI_ICE, effect = CONST_ME_BIGCLOUDS, target = true },
-	{ name = "ice chain", interval = 9500, chance = 52, minDamage = -1100, maxDamage = -1300, range = 7 },
-	{ name = "combat", interval = 3000, chance = 14, type = COMBAT_HOLYDAMAGE, minDamage = -1100, maxDamage = -1250, range = 7, shootEffect = CONST_ANI_HOLY, effect = CONST_ME_HOLYDAMAGE, target = true },
-	{ name = "combat", interval = 4000, chance = 19, type = COMBAT_HOLYDAMAGE, minDamage = -1250, maxDamage = -1400, radius = 4, effect = CONST_ME_HOLYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	mitigation = 2.74,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -20 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = -20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 30 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -20 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100, mitigation = 2.74,
+})

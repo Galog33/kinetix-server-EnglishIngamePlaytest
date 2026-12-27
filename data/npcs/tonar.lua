@@ -1,52 +1,18 @@
-local internalNpcName = "Tonar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 146,
-	lookHead = 0,
-	lookBody = 66,
-	lookLegs = 124,
-	lookFeet = 0,
-	lookAddons = 2,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-npcConfig.voices = {
-	interval = 15000,
-	chance = 50,
-	{ text = "What a beautiful day for a little boat trip." },
-}
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, text, cost, destination, action, condition)
-	if condition then
-		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "You are not ready yet." }, condition)
-	end
-
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = text, cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, text = "Alright, off we go!", cost = cost, discount = "postman", destination = destination }, nil, action)
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("passage", "A passage to Oskayaat? Shall we cast off?", 0, Position(33070, 32916, 7))
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, Sir.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Tonar", {
+	job = "sailor",
+	outfit = { look = 146, body = 66, legs = 124, addons = 2 },
+	says = { "What a beautiful day for a little boat trip." },
+	messages = {
+		greet = "Welcome, Sir.",
+	},
+	answers = {
+		{
+			"passage",
+			text = "A passage to Oskayaat? Shall we cast off?",
+			cost = 0,
+			discount = "postman",
+			yes = { text = "Alright, off we go!", travel = Position(33070, 32916, 7) },
+			no = "We would like to serve you some time.",
+		},
+	},
+})

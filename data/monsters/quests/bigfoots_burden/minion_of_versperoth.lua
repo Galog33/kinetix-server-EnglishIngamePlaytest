@@ -1,102 +1,28 @@
-local mType = Game.createMonsterType("Minion of Versperoth")
-local monster = {}
+monster("Minion of Versperoth", {
+	description = "a minion of Versperoth",
+	health = 9000, experience = 0, speed = 155,
+	outfit = { look = 491 },
+	race = "fire",
+	pushes_items = false,
 
-monster.description = "a minion of Versperoth"
-monster.experience = 0
-monster.outfit = {
-	lookType = 491,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	prefers = { nearest = 80, random = 20 },
+	avoids = { "energy" },
 
-monster.health = 9000
-monster.maxHealth = 9000
-monster.race = "fire"
-monster.corpse = 0
-monster.speed = 155
-monster.manaCost = 0
+	says = { "Grrrrunt" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { physical = 30, energy = 30, earth = 100, fire = 100, ice = -5, death = 35 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 80,
-	random = 20,
-}
+	attacks = {
+		{ "melee", damage = { 0, 390 } },
+		{ element = "fire", damage = { 350, 700 }, chance = 15, length = 8, effect = "fire attack" },
+		{ element = "mana drain", damage = { 600, 1300 }, chance = 10, length = 8, effect = "death area" },
+		{ "lava golem soulfire", chance = 15 },
+		{ element = "fire", damage = { 220, 350 }, chance = 15, radius = 4, effect = "fire area", aim = "target" },
+		{ slows = { by = 0.3, lasts = 10 }, chance = 10, length = 5, spread = 3, effect = "blocked hit" },
+		{ element = "fire", damage = { 280, 350 }, chance = 30, radius = 3, effect = "burning" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = false,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Grrrrunt", yell = false },
-}
-
-monster.loot = {}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -390 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -350, maxDamage = -700, length = 8, spread = 0, effect = CONST_ME_FIREATTACK, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -600, maxDamage = -1300, length = 8, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-	{ name = "lava golem soulfire", interval = 2000, chance = 15, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_FIREDAMAGE, minDamage = -220, maxDamage = -350, radius = 4, effect = CONST_ME_FIREAREA, target = true },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -300, length = 5, spread = 3, effect = CONST_ME_BLOCKHIT, target = false, duration = 10000 },
-	{ name = "combat", interval = 2000, chance = 30, type = COMBAT_FIREDAMAGE, minDamage = -280, maxDamage = -350, radius = 3, effect = CONST_ME_HITBYFIRE, target = false },
-}
-
-monster.defenses = {
-	defense = 60,
-	armor = 60,
-	--	mitigation = ???,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 30 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 30 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 100 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 35 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 60, defense = 60,
+})

@@ -1,117 +1,40 @@
-local mType = Game.createMonsterType("Swarmer")
-local monster = {}
+monster("Swarmer", {
+	health = 460, experience = 350, speed = 128,
+	outfit = { look = 460 },
+	race = "venom",
+	corpse = 13973,
+	illusionable = true, pushes_creatures = false,
 
-monster.description = "a swarmer"
-monster.experience = 350
-monster.outfit = {
-	lookType = 460,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 790, class = "vermin", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "The Hive, Hive Outpost.",
+	},
 
-monster.raceId = 790
-monster.Bestiary = {
-	class = "Vermin",
-	race = BESTY_RACE_VERMIN,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "The Hive, Hive Outpost.",
-}
+	retarget = false,
+	prefers = { nearest = 100 },
+	flees_below = 50, steady = 95,
+	avoids = { "fire", "energy" },
 
-monster.health = 460
-monster.maxHealth = 460
-monster.race = "venom"
-monster.corpse = 13973
-monster.speed = 128
-monster.manaCost = 0
+	says = { "Flzlzlzlzlzlzlz!", "Rzlrzlrzlrzlrzlrzl!" },
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 0,
-}
+	loot = {
+		{ "gold coin", count = 75 },
+		{ "small emerald", chance = 0.92 },
+		{ "epee", chance = 0.45 },
+		{ "swarmer antenna", chance = 15.3 },
+		{ "compound eye", chance = 12.5 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 75, earth = 100, fire = -8, ice = -3 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = true,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 95,
-	targetDistance = 1,
-	runHealth = 50,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 102 }, over_time = { condition = "poison", total = 80, every = 4 } },
+		{ element = "life drain", damage = { 50, 110 }, chance = 20, range = 7, effect = "red magic" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Flzlzlzlzlzlzlz!", yell = false },
-	{ text = "Rzlrzlrzlrzlrzlrzl!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 75 },
-	{ name = "small emerald", chance = 920 },
-	{ name = "epee", chance = 450 },
-	{ name = "swarmer antenna", chance = 15300 },
-	{ name = "compound eye", chance = 12500 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -102, condition = { type = CONDITION_POISON, totalDamage = 80, interval = 4000 } },
-	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_LIFEDRAIN, minDamage = -50, maxDamage = -110, range = 7, effect = CONST_ME_MAGIC_RED, target = true },
-}
-
-monster.defenses = {
-	defense = 10,
-	armor = 29,
-	mitigation = 0.91,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 220, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 75 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = -8 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = -3 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 29, defense = 10, mitigation = 0.91,
+	defenses = {
+		{ hastens = { by = 0.22, lasts = 5 }, chance = 15, effect = "red magic" },
+	},
+})

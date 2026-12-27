@@ -1,26 +1,53 @@
-local internalNpcName = "Chartan"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 338,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler = npcType:converse()
+local npcHandler = npc("Chartan", {
+	outfit = { look = 338 },
+	shop = {
+		{ "avalanche rune", buy = 64 },
+		{ "blank rune", buy = 10 },
+		{ "chameleon rune", buy = 210 },
+		{ "convince creature rune", buy = 80 },
+		{ "cure poison rune", buy = 65 },
+		{ "destroy field rune", buy = 15 },
+		{ "dragonfruit", buy = 5 },
+		{ "egg", buy = 3 },
+		{ "empty potion flask", sell = 5 },
+		{ "empty potion flask", id = 284, sell = 5 },
+		{ "empty potion flask", id = 285, sell = 5 },
+		{ "energy field rune", buy = 38 },
+		{ "energy wall rune", buy = 85 },
+		{ "explosion rune", buy = 31 },
+		{ "fire bomb rune", buy = 147 },
+		{ "fire field rune", buy = 28 },
+		{ "fire wall rune", buy = 61 },
+		{ "great fireball rune", buy = 64 },
+		{ "great health potion", buy = 225 },
+		{ "great mana potion", buy = 158 },
+		{ "superior mana potion", buy = 254 },
+		{ "distilled superior mana potion", buy = 381 },
+		{ "distilled ultimate mana potion", buy = 732 },
+		{ "great spirit potion", buy = 254 },
+		{ "ham", buy = 10 },
+		{ "health potion", buy = 50 },
+		{ "heavy magic missile rune", buy = 12 },
+		{ "intense healing rune", buy = 95 },
+		{ "light magic missile rune", buy = 4 },
+		{ "mana potion", buy = 56 },
+		{ "poison field rune", buy = 21 },
+		{ "poison wall rune", buy = 52 },
+		{ "stalagmite rune", buy = 12 },
+		{ "strong health potion", buy = 115 },
+		{ "strong mana potion", buy = 108 },
+		{ "sudden death rune", buy = 162 },
+		{ "supreme health potion", buy = 650 },
+		{ "ultimate healing rune", buy = 175 },
+		{ "ultimate health potion", buy = 379 },
+		{ "ultimate mana potion", buy = 488 },
+		{ "ultimate spirit potion", buy = 488 },
+		{ "vial", sell = 5 },
+	},
+	messages = {
+		greet = "Great Znake forgive me to converze wiz ziz unworzy blankzkin.",
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -81,53 +108,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Great Znake forgive me to converze wiz ziz unworzy blankzkin.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcConfig.shop = {
-	{ itemName = "avalanche rune", clientId = 3161, buy = 64 },
-	{ itemName = "blank rune", clientId = 3147, buy = 10 },
-	{ itemName = "chameleon rune", clientId = 3178, buy = 210 },
-	{ itemName = "convince creature rune", clientId = 3177, buy = 80 },
-	{ itemName = "cure poison rune", clientId = 3153, buy = 65 },
-	{ itemName = "destroy field rune", clientId = 3148, buy = 15 },
-	{ itemName = "dragonfruit", clientId = 11682, buy = 5 },
-	{ itemName = "egg", clientId = 3606, buy = 3 },
-	{ itemName = "empty potion flask", clientId = 283, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 284, sell = 5 },
-	{ itemName = "empty potion flask", clientId = 285, sell = 5 },
-	{ itemName = "energy field rune", clientId = 3164, buy = 38 },
-	{ itemName = "energy wall rune", clientId = 3166, buy = 85 },
-	{ itemName = "explosion rune", clientId = 3200, buy = 31 },
-	{ itemName = "fire bomb rune", clientId = 3192, buy = 147 },
-	{ itemName = "fire field rune", clientId = 3188, buy = 28 },
-	{ itemName = "fire wall rune", clientId = 3190, buy = 61 },
-	{ itemName = "great fireball rune", clientId = 3191, buy = 64 },
-	{ itemName = "great health potion", clientId = 239, buy = 225 },
-	{ itemName = "great mana potion", clientId = 238, buy = 158 },
-	{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
-	{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
-	{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
-	{ itemName = "great spirit potion", clientId = 7642, buy = 254 },
-	{ itemName = "ham", clientId = 3582, buy = 10 },
-	{ itemName = "health potion", clientId = 266, buy = 50 },
-	{ itemName = "heavy magic missile rune", clientId = 3198, buy = 12 },
-	{ itemName = "intense healing rune", clientId = 3152, buy = 95 },
-	{ itemName = "light magic missile rune", clientId = 3174, buy = 4 },
-	{ itemName = "mana potion", clientId = 268, buy = 56 },
-	{ itemName = "poison field rune", clientId = 3172, buy = 21 },
-	{ itemName = "poison wall rune", clientId = 3176, buy = 52 },
-	{ itemName = "stalagmite rune", clientId = 3179, buy = 12 },
-	{ itemName = "strong health potion", clientId = 236, buy = 115 },
-	{ itemName = "strong mana potion", clientId = 237, buy = 108 },
-	{ itemName = "sudden death rune", clientId = 3155, buy = 162 },
-	{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
-	{ itemName = "ultimate healing rune", clientId = 3160, buy = 175 },
-	{ itemName = "ultimate health potion", clientId = 7643, buy = 379 },
-	{ itemName = "ultimate mana potion", clientId = 23373, buy = 488 },
-	{ itemName = "ultimate spirit potion", clientId = 23374, buy = 488 },
-	{ itemName = "vial", clientId = 2874, sell = 5 },
-}
-
-npcType:register(npcConfig)

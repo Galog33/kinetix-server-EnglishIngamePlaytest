@@ -1,138 +1,57 @@
-local mType = Game.createMonsterType("Yakchal")
-local monster = {}
+monster("Yakchal", {
+	description = "Yakchal",
+	health = 5750, experience = 4400, speed = 110,
+	outfit = { look = 149, head = 9, legs = 85, feet = 85, addons = 1 },
+	corpse = 18265,
+	reward_boss = true,
 
-monster.description = "Yakchal"
-monster.experience = 4400
-monster.outfit = {
-	lookType = 149,
-	lookHead = 9,
-	lookBody = 0,
-	lookLegs = 85,
-	lookFeet = 85,
-	lookAddons = 1,
-	lookMount = 0,
-}
+	boss = { number = 336, rank = "nemesis" },
 
-monster.bosstiary = {
-	bossRaceId = 336,
-	bossRace = RARITY_NEMESIS,
-}
+	retarget = { every = 2, chance = 5 },
+	distance = 4, flees_below = 100, steady = 50,
+	avoids = { "energy" },
 
-monster.health = 5750
-monster.maxHealth = 5750
-monster.race = "blood"
-monster.corpse = 18265
-monster.speed = 110
-monster.manaCost = 0
+	says = { "You are mine!", "I will make you all pay!", "No one will stop my plans!", "You are responsible for this!" },
+	shouts = { "YOU BETTER DIE TO MY MINIONS BECAUSE YOU'LL WISH YOU DID IF I COME FOR YOU!", "DESTROY THE INFIDELS" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 5,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 50,
-	targetDistance = 4,
-	runHealth = 100,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = false,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Ice Golem", chance = 13, interval = 1000, count = 4 },
+	loot = {
+		{ 7290 }, -- shard
+		{ 3031, chance = 97, count = 283 }, -- gold coin
+		{ 5912, chance = 74 }, -- blue piece of cloth
+		{ 7440, chance = 65 }, -- mastermind potion
+		{ 9058, chance = 33 }, -- gold ingot
+		{ 7449, chance = 22 }, -- crystal sword
+		{ 3085, chance = 15 }, -- dragon necklace
+		{ 823, chance = 12 }, -- glacier kilt
+		{ 238, chance = 9.5 }, -- great mana potion
+		{ 7443, chance = 8 }, -- bullseye potion
+		{ 824, chance = 8 }, -- glacier robe
+		{ 3324, chance = 8 }, -- skull staff
+		{ 7459, chance = 6.35 }, -- pair of earmuffs
+		{ 7439, chance = 4.7 }, -- berserk potion
+		{ 3052, chance = 4.7 }, -- life ring
+		{ 7410, chance = 4.7 }, -- queen's sceptre
+		{ 3079, chance = 1.5 }, -- boots of haste
+		{ 3732, chance = 1.5 }, -- green mushroom
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "YOU BETTER DIE TO MY MINIONS BECAUSE YOU'LL WISH YOU DID IF I COME FOR YOU!", yell = true },
-	{ text = "DESTROY THE INFIDELS", yell = true },
-	{ text = "You are mine!", yell = false },
-	{ text = "I will make you all pay!", yell = false },
-	{ text = "No one will stop my plans!", yell = false },
-	{ text = "You are responsible for this!", yell = false },
-}
+	resists = { energy = -5, earth = 80, holy = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.loot = {
-	{ id = 7290, chance = 100000 }, -- shard
-	{ id = 3031, chance = 97000, maxCount = 283 }, -- gold coin
-	{ id = 5912, chance = 74000 }, -- blue piece of cloth
-	{ id = 7440, chance = 65000 }, -- mastermind potion
-	{ id = 9058, chance = 33000 }, -- gold ingot
-	{ id = 7449, chance = 22000 }, -- crystal sword
-	{ id = 3085, chance = 15000 }, -- dragon necklace
-	{ id = 823, chance = 12000 }, -- glacier kilt
-	{ id = 238, chance = 9500 }, -- great mana potion
-	{ id = 7443, chance = 8000 }, -- bullseye potion
-	{ id = 824, chance = 8000 }, -- glacier robe
-	{ id = 3324, chance = 8000 }, -- skull staff
-	{ id = 7459, chance = 6350 }, -- pair of earmuffs
-	{ id = 7439, chance = 4700 }, -- berserk potion
-	{ id = 3052, chance = 4700 }, -- life ring
-	{ id = 7410, chance = 4700 }, -- queen's sceptre
-	{ id = 3079, chance = 1500 }, -- boots of haste
-	{ id = 3732, chance = 1500 }, -- green mushroom
-}
+	attacks = {
+		{ "melee", damage = { 0, 389 } },
+		{ element = "ice", damage = { 0, 430 }, chance = 18, radius = 4, effect = "ice area", missile = "small ice", aim = "target" },
+		{ element = "physical", damage = { 200, 300 }, every = 3, chance = 34, range = 7, radius = 3, effect = "hit area", missile = "snowball", aim = "target" },
+		{ slows = { by = 0.3, lasts = 20 }, chance = 10, range = 7, effect = "red magic" },
+	},
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -389 },
-	{ name = "combat", interval = 2000, chance = 18, type = COMBAT_ICEDAMAGE, minDamage = 0, maxDamage = -430, radius = 4, shootEffect = CONST_ANI_SMALLICE, effect = CONST_ME_ICEAREA, target = true },
-	{ name = "combat", interval = 3000, chance = 34, type = COMBAT_PHYSICALDAMAGE, minDamage = -200, maxDamage = -300, range = 7, radius = 3, shootEffect = CONST_ANI_SNOWBALL, effect = CONST_ME_HITAREA, target = true },
-	{ name = "speed", interval = 2000, chance = 10, speedChange = -300, range = 7, effect = CONST_ME_MAGIC_RED, target = false, duration = 20000 },
-}
+	armor = 15, defense = 20, mitigation = 1.74,
+	defenses = {
+		{ heals = { 50, 100 }, every = 1, chance = 25, effect = "blue magic" },
+	},
 
-monster.defenses = {
-	defense = 20,
-	armor = 15,
-	mitigation = 1.74,
-	{ name = "combat", interval = 1000, chance = 25, type = COMBAT_HEALING, minDamage = 50, maxDamage = 100, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 80 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 50 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	summons = {
+		most = 4,
+		{ "Ice Golem", every = 1, chance = 13 },
+	},
+})

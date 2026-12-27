@@ -1,67 +1,40 @@
-local internalNpcName = "Donald McRonald"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 22,
-	lookBody = 94,
-	lookLegs = 79,
-	lookFeet = 117,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "trader",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_TRADE
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "bloodblade" }, StdModule.say, { npcHandler = npcHandler, text = "A general in the army." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "He sometimes comes to shop our food." })
-keywordHandler:addKeyword({ "weather" }, StdModule.say, { npcHandler = npcHandler, text = "Weather is good enough to work on the fields." })
-keywordHandler:addKeyword({ "spooked" }, StdModule.say, { npcHandler = npcHandler, text = "I dont know." })
-keywordHandler:addKeyword({ "quentin" }, StdModule.say, { npcHandler = npcHandler, text = "A generous person." })
-keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "I am Donald." })
-keywordHandler:addKeyword({ "oswald" }, StdModule.say, { npcHandler = npcHandler, text = "He ignores us and we ignore him." })
-keywordHandler:addKeyword({ "muriel" }, StdModule.say, { npcHandler = npcHandler, text = "I don't trust sorcerers like you." })
-keywordHandler:addKeyword({ "gregor" }, StdModule.say, { npcHandler = npcHandler, text = "Knights always feel superior to us farmers." })
-keywordHandler:addKeyword({ "marvik" }, StdModule.say, { npcHandler = npcHandler, text = "Druids are a great help for us, they know much about nature." })
-keywordHandler:addKeyword({ "crops" }, StdModule.say, { npcHandler = npcHandler, text = "It is hard to grow but worth the effort." })
-keywordHandler:addKeyword({ "field" }, StdModule.say, { npcHandler = npcHandler, text = "My fields are enchanted by the druids and the wheat grows very quickly." })
-keywordHandler:addKeyword({ "frodo" }, StdModule.say, { npcHandler = npcHandler, text = "Frodo? He is a friend of mine." })
-keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Too noble to care about us." })
-keywordHandler:addKeyword({ "lynda" }, StdModule.say, { npcHandler = npcHandler, text = "She has a good soul." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "Donald McRonald." })
-keywordHandler:addKeyword({ "farm" }, StdModule.say, { npcHandler = npcHandler, text = "It is my farm, yes." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "Who cares?" })
-keywordHandler:addKeyword({ "wife" }, StdModule.say, { npcHandler = npcHandler, text = "Sherry is my wife." })
-keywordHandler:addKeyword({ "city" }, StdModule.say, { npcHandler = npcHandler, text = "The city is to the north." })
-keywordHandler:addKeyword({ "mill" }, StdModule.say, { npcHandler = npcHandler, text = "I sometimes have to bring the wheat there." })
-keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "King Tibianus is our king." })
-keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "Hardly know him." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I run a farm, what else?!" })
-keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, text = "A blacksmith, eh?" })
-
-npcConfig.shop = {
-	{ itemName = "beetroot", clientId = 8017, buy = 2 },
-	{ itemName = "bunch of wheat", clientId = 3605, buy = 1 },
-	{ itemName = "carrot", clientId = 3595, buy = 3 },
-	{ itemName = "cheese", clientId = 3607, buy = 5 },
-	{ itemName = "corncob", clientId = 3597, buy = 3 },
-	{ itemName = "cucumber", clientId = 8014, buy = 3 },
-	{ itemName = "dead spider", clientId = 3988, sell = 2 },
-}
-
-npcType:register(npcConfig)
+npc("Donald McRonald", {
+	outfit = { look = 128, head = 22, body = 94, legs = 79, feet = 117 },
+	shop = {
+		{ "beetroot", buy = 2 },
+		{ "bunch of wheat", buy = 1 },
+		{ "carrot", buy = 3 },
+		{ "cheese", buy = 5 },
+		{ "corncob", buy = 3 },
+		{ "cucumber", buy = 3 },
+		{ "dead spider", sell = 2 },
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "bloodblade", text = "A general in the army." },
+		{ "eclesius", text = "He sometimes comes to shop our food." },
+		{ "weather", text = "Weather is good enough to work on the fields." },
+		{ "spooked", text = "I dont know." },
+		{ "quentin", text = "A generous person." },
+		{ "donald", text = "I am Donald." },
+		{ "oswald", text = "He ignores us and we ignore him." },
+		{ "muriel", text = "I don't trust sorcerers like you." },
+		{ "gregor", text = "Knights always feel superior to us farmers." },
+		{ "marvik", text = "Druids are a great help for us, they know much about nature." },
+		{ "crops", text = "It is hard to grow but worth the effort." },
+		{ "field", text = "My fields are enchanted by the druids and the wheat grows very quickly." },
+		{ "frodo", text = "Frodo? He is a friend of mine." },
+		{ "elane", text = "Too noble to care about us." },
+		{ "lynda", text = "She has a good soul." },
+		{ "name", text = "Donald McRonald." },
+		{ "farm", text = "It is my farm, yes." },
+		{ "time", text = "Who cares?" },
+		{ "wife", text = "Sherry is my wife." },
+		{ "city", text = "The city is to the north." },
+		{ "mill", text = "I sometimes have to bring the wheat there." },
+		{ "king", text = "King Tibianus is our king." },
+		{ "gorn", text = "Hardly know him." },
+		{ "job", text = "I run a farm, what else?!" },
+		{ "sam", text = "A blacksmith, eh?" },
+	},
+})

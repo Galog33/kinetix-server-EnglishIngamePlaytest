@@ -1,125 +1,45 @@
-local mType = Game.createMonsterType("Hazardous Phantom")
-local monster = {}
+monster("Hazardous Phantom", {
+	health = 70000, experience = 66000, speed = 100,
+	outfit = { look = 1298, head = 114, body = 80, legs = 94, feet = 78 },
+	race = "undead",
+	corpse = 34125,
+	pushes_creatures = false,
 
-monster.description = "a hazardous phantom"
-monster.experience = 66000
-monster.outfit = {
-	lookType = 1298,
-	lookHead = 114,
-	lookBody = 80,
-	lookLegs = 94,
-	lookFeet = 78,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = false,
+	distance = 4,
+	events = { "HazardousPhantomDeath" },
 
-monster.health = 70000
-monster.maxHealth = 70000
-monster.race = "undead"
-monster.corpse = 34125
-monster.speed = 100
-monster.manaCost = 0
+	loot = {
+		{ "crystal coin", count = 4 },
+		{ "crystal coin", chance = 28.275 },
+		{ "ultimate health potion", chance = 88.863, count = 5 },
+		{ "gold ingot", chance = 26.927 },
+		{ "hailstorm rod", chance = 11.674 },
+		{ "green gem", chance = 8.083 },
+		{ "violet gem", chance = 6.281 },
+		{ "gemmed figurine", chance = 5.381 },
+		{ "hazardous robe", chance = 5.381 },
+		{ "hazardous heart", chance = 4.492 },
+		{ "blue gem", chance = 3.591 },
+		{ "northwind rod", chance = 2.69 },
+		{ "glacier robe", chance = 2.69 },
+		{ 282, chance = 1.79 }, -- giant shimmering pearl
+		{ "wand of everblazing", chance = 0.901 },
+		{ 23542, chance = 0.901 }, -- collar of blue plasma
+		{ "bag you desire", chance = 0.015 },
+	},
 
-monster.events = {
-	"HazardousPhantomDeath",
-}
+	immune = { "paralysis", "outfit", "invisibility" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	attacks = {
+		{ "melee", damage = { 0, 1100 } },
+		{ element = "earth", damage = { 1050, 1400 }, every = 3, chance = 20, range = 7, radius = 3, effect = "green rings", missile = "poison arrow", aim = "target" },
+		{ element = "earth", damage = { 900, 1250 }, chance = 10, length = 6, spread = 4, effect = "green rings" },
+		{ element = "ice", damage = { 1050, 1100 }, every = 3, chance = 20, radius = 3, effect = "ice tornado" },
+		{ element = "ice", damage = { 1050, 1300 }, every = 3, chance = 20, range = 7, radius = 4, effect = "ice attack", aim = "target" },
+		{ "ice chain", damage = { 1300, 1500 }, chance = 15, range = 7 },
+		{ frightens = 6, chance = 2 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = false,
-	staticAttackChance = 90,
-	targetDistance = 4,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ name = "crystal coin", chance = 100000, maxCount = 4 },
-	{ name = "crystal coin", chance = 28275 },
-	{ name = "ultimate health potion", chance = 88863, maxCount = 5 },
-	{ name = "gold ingot", chance = 26927 },
-	{ name = "hailstorm rod", chance = 11674 },
-	{ name = "green gem", chance = 8083 },
-	{ name = "violet gem", chance = 6281 },
-	{ name = "gemmed figurine", chance = 5381 },
-	{ name = "hazardous robe", chance = 5381 },
-	{ name = "hazardous heart", chance = 4492 },
-	{ name = "blue gem", chance = 3591 },
-	{ name = "northwind rod", chance = 2690 },
-	{ name = "glacier robe", chance = 2690 },
-	{ id = 282, chance = 1790 }, -- giant shimmering pearl
-	{ name = "wand of everblazing", chance = 901 },
-	{ id = 23542, chance = 901 }, -- collar of blue plasma
-	{ name = "bag you desire", chance = 15 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1100 },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -1050, maxDamage = -1400, range = 7, radius = 3, shootEffect = CONST_ANI_POISONARROW, effect = CONST_ME_GREEN_RINGS, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_EARTHDAMAGE, minDamage = -900, maxDamage = -1250, length = 6, spread = 4, effect = CONST_ME_GREEN_RINGS, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -1050, maxDamage = -1100, radius = 3, effect = CONST_ME_ICETORNADO, target = false },
-	{ name = "combat", interval = 3000, chance = 20, type = COMBAT_ICEDAMAGE, minDamage = -1050, maxDamage = -1300, range = 7, radius = 4, effect = CONST_ME_ICEATTACK, target = true },
-	{ name = "ice chain", interval = 2000, chance = 15, minDamage = -1300, maxDamage = -1500, range = 7 },
-	{ name = "soulwars fear", interval = 2000, chance = 2, target = true },
-}
-
-monster.defenses = {
-	defense = 100,
-	armor = 100,
-	mitigation = 4.45,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 0 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = true },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 100, defense = 100, mitigation = 4.45,
+})

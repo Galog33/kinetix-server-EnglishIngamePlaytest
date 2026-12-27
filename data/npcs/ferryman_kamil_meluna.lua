@@ -1,36 +1,14 @@
-local internalNpcName = "Ferryman Kamil"
-local npcType = Game.createNpcType("Ferryman Kamil (Meluna)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 132,
-	lookHead = 0,
-	lookBody = 71,
-	lookLegs = 76,
-	lookFeet = 115,
-	lookAddons = 3,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
-local travelNode = keywordHandler:addKeyword({ "fibula" }, StdModule.say, { npcHandler = npcHandler, text = "You want me to transport you and your spouse back to {Fibula}?" })
-travelNode:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, level = 0, cost = 0, destination = Position(32153, 32457, 7) })
-travelNode:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, reset = true, text = "You shouldn't miss the experience." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Ferryman Kamil (Meluna)", {
+	name = "Ferryman Kamil",
+	job = "sailor",
+	outfit = { look = 132, body = 71, legs = 76, feet = 115, addons = 3 },
+	answers = {
+		-- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
+		{
+			"fibula",
+			text = "You want me to transport you and your spouse back to {Fibula}?",
+			yes = { travel = Position(32153, 32457, 7), cost = 0 },
+			no = "You shouldn't miss the experience.",
+		},
+	},
+})

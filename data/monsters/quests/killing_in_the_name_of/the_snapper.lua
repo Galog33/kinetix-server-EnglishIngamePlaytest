@@ -1,105 +1,29 @@
-local mType = Game.createMonsterType("The Snapper")
-local monster = {}
+monster("The Snapper", {
+	description = "The Snapper",
+	health = 300, experience = 150, speed = 120,
+	outfit = { look = 119 },
+	corpse = 6046,
+	reward_boss = true,
 
-monster.description = "The Snapper"
-monster.experience = 150
-monster.outfit = {
-	lookType = 119,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	retarget = { every = 5, chance = 8 },
+	flees_below = 30,
 
-monster.health = 300
-monster.maxHealth = 300
-monster.race = "blood"
-monster.corpse = 6046
-monster.speed = 120
-monster.manaCost = 0
+	loot = {
+		{ 3031, count = 178 }, -- gold coin
+		{ 266, chance = 80, count = 5 }, -- health potion
+		{ 3032, chance = 75, count = 4 }, -- small emerald
+		{ 3557, chance = 44 }, -- plate legs
+		{ 3357, chance = 39.8 }, -- plate armor
+		{ 3556, chance = 6 }, -- crocodile boots
+		{ 3370, chance = 0.4 }, -- knight armor
+	},
 
-monster.changeTarget = {
-	interval = 5000,
-	chance = 8,
-}
+	resists = { physical = -5, energy = -5, earth = 15, fire = -10, ice = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 60 } },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = true,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 30,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 178 }, -- gold coin
-	{ id = 266, chance = 80000, maxCount = 5 }, -- health potion
-	{ id = 3032, chance = 75000, maxCount = 4 }, -- small emerald
-	{ id = 3557, chance = 44000 }, -- plate legs
-	{ id = 3357, chance = 39800 }, -- plate armor
-	{ id = 3556, chance = 6000 }, -- crocodile boots
-	{ id = 3370, chance = 400 }, -- knight armor
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -60 },
-}
-
-monster.defenses = {
-	defense = 5,
-	armor = 13,
-	mitigation = 0.28,
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 10 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 13, defense = 5, mitigation = 0.28,
+})

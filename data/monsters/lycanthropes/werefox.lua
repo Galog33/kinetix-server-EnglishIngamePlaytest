@@ -1,140 +1,54 @@
-local mType = Game.createMonsterType("Werefox")
-local monster = {}
+monster("Werefox", {
+	health = 1500, experience = 1600, speed = 140,
+	outfit = { look = 1030 },
+	corpse = 27521,
 
-monster.description = "a werefox"
-monster.experience = 1600
-monster.outfit = {
-	lookType = 1030,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
-
-monster.raceId = 1549
-monster.Bestiary = {
-	class = "Lycanthrope",
-	race = BESTY_RACE_LYCANTHROPE,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Were-beasts cave south-west of Edron and in the Last Sanctum east of Cormaya.",
-}
-
-monster.health = 1500
-monster.maxHealth = 1500
-monster.race = "blood"
-monster.corpse = 27521
-monster.speed = 140
-monster.manaCost = 0
-
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
-
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
-
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = false,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 1,
-	summons = {
-		{ name = "fox", chance = 10, interval = 2000, count = 1 },
+	bestiary = {
+		number = 1549, class = "lycanthrope", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Were-beasts cave south-west of Edron and in the Last Sanctum east of Cormaya.",
 	},
-}
 
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Yelp!", yell = false },
-	{ text = "Grrrrrr", yell = false },
-}
+	avoids = { "fire" },
 
-monster.loot = {
-	{ name = "gold coin", chance = 405000, maxCount = 200 },
-	{ name = "platinum coin", chance = 4050, maxCount = 2 },
-	{ name = "fox paw", chance = 4050, maxCount = 2 },
-	{ name = "werefox tail", chance = 4050, maxCount = 2 },
-	{ name = "strong mana potion", chance = 4050, maxCount = 2 },
-	{ name = "great mana potion", chance = 4050, maxCount = 2 },
-	{ name = "mana potion", chance = 4050, maxCount = 2 },
-	{ name = "small enchanted emerald", chance = 4050, maxCount = 2 },
-	{ name = "emerald bangle", chance = 4050, maxCount = 2 },
-	{ name = "moonlight rod", chance = 500 },
-	{ name = "troll green", chance = 500, maxCount = 2 },
-	{ name = "assassin star", chance = 300, maxCount = 5 },
-	{ name = "platinum amulet", chance = 130 },
-	{ id = 3098, chance = 200 }, -- ring of healing
-	{ name = "werewolf amulet", chance = 50 },
-	{ id = 27706, chance = 30 }, -- werefox trophy
-}
+	says = { "Yelp!", "Grrrrrr" },
 
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -290 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = -100, maxDamage = -200, shootEffect = CONST_ANI_GREENSTAR, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_LIFEDRAIN, minDamage = -100, maxDamage = -225, range = 7, radius = 4, effect = CONST_ME_MAGIC_RED, target = true },
-	{ name = "combat", interval = 2000, chance = 14, type = COMBAT_DEATHDAMAGE, minDamage = -100, maxDamage = -700, length = 5, spread = 0, effect = CONST_ME_MORTAREA, target = false },
-}
+	loot = {
+		{ "gold coin", chance = 405, count = 200 },
+		{ "platinum coin", chance = 4.05, count = 2 },
+		{ "fox paw", chance = 4.05, count = 2 },
+		{ "werefox tail", chance = 4.05, count = 2 },
+		{ "strong mana potion", chance = 4.05, count = 2 },
+		{ "great mana potion", chance = 4.05, count = 2 },
+		{ "mana potion", chance = 4.05, count = 2 },
+		{ "small enchanted emerald", chance = 4.05, count = 2 },
+		{ "emerald bangle", chance = 4.05, count = 2 },
+		{ "moonlight rod", chance = 0.5 },
+		{ "troll green", chance = 0.5, count = 2 },
+		{ "assassin star", chance = 0.3, count = 5 },
+		{ "platinum amulet", chance = 0.13 },
+		{ 3098, chance = 0.2 }, -- ring of healing
+		{ "werewolf amulet", chance = 0.05 },
+		{ 27706, chance = 0.03 }, -- werefox trophy
+	},
 
-monster.defenses = {
-	defense = 45,
-	armor = 40,
-	{ name = "combat", interval = 4000, chance = 15, type = COMBAT_HEALING, minDamage = 50, maxDamage = 145, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 20, effect = CONST_ME_MAGIC_BLUE },
-}
+	resists = { physical = 5, energy = 10, earth = 40, fire = -10, holy = -10, death = 40 },
+	immune = { "paralysis", "invisibility" },
 
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 10 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 40 },
-	{ type = COMBAT_FIREDAMAGE, percent = -10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -10 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
-}
+	attacks = {
+		{ "melee", damage = { 0, 290 } },
+		{ element = "physical", damage = { 100, 200 }, chance = 15, missile = "green star" },
+		{ element = "life drain", damage = { 100, 225 }, chance = 15, range = 7, radius = 4, effect = "red magic", aim = "target" },
+		{ element = "death", damage = { 100, 700 }, chance = 14, length = 5, effect = "death area" },
+	},
 
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
+	armor = 40, defense = 45,
+	defenses = {
+		{ heals = { 50, 145 }, every = 4, chance = 15, effect = "blue magic" },
+		{ invisible = 10, chance = 20, effect = "blue magic" },
+	},
 
-mType:register(monster)
+	summons = {
+		most = 1,
+		{ "fox", chance = 10 },
+	},
+})

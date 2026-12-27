@@ -1,31 +1,19 @@
-local internalNpcName = "Jack Fate"
-local npcType = Game.createNpcType("Jack Fate (Goroma)")
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 129,
-	lookHead = 19,
-	lookBody = 69,
-	lookLegs = 88,
-	lookFeet = 69,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Jack Fate (Goroma)", {
+	name = "Jack Fate",
+	job = "sailor",
+	outfit = { look = 129, head = 19, body = 69, legs = 88, feet = 69 },
+	messages = {
+		greet = "Hello, Sir |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Good bye.",
+		walkaway = "Good bye then.",
+	},
+	answers = {
+		{ "name", text = "My name is Jack Fate from the Royal Tibia Line." },
+		{ "job", text = "I'm the captain of this - well, wreck. Argh." },
+		{ "captain", text = "I'm the captain of this - well, wreck. Argh" },
+		{ "goroma", text = "This is where we are... the volcano island Goroma. There are many rumours about this place." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -85,16 +73,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "My name is Jack Fate from the Royal Tibia Line." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this - well, wreck. Argh." })
-keywordHandler:addKeyword({ "captain" }, StdModule.say, { npcHandler = npcHandler, text = "I'm the captain of this - well, wreck. Argh" })
-keywordHandler:addKeyword({ "goroma" }, StdModule.say, { npcHandler = npcHandler, text = "This is where we are... the volcano island Goroma. There are many rumours about this place." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Hello, Sir |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Good bye then.")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

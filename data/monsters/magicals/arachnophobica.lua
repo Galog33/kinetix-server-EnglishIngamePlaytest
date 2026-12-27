@@ -1,147 +1,62 @@
-local mType = Game.createMonsterType("Arachnophobica")
-local monster = {}
+monster("Arachnophobica", {
+	health = 5000, experience = 4700, speed = 200,
+	outfit = { look = 1135 },
+	corpse = 30073,
 
-monster.description = "an arachnophobica"
-monster.experience = 4700
-monster.outfit = {
-	lookType = 1135,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1729, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Buried Cathedral, Haunted Cellar, Court of Summer, Court of Winter, Dream Labyrinth.",
+	},
 
-monster.raceId = 1729
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Buried Cathedral, Haunted Cellar, Court of Summer, Court of Winter, Dream Labyrinth.",
-}
+	retarget = false,
 
-monster.health = 5000
-monster.maxHealth = 5000
-monster.race = "blood"
-monster.corpse = 30073
-monster.speed = 200
-monster.manaCost = 0
+	says = { "Tip tap tip tap!", "Zip zip zip!!!" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 0,
-}
+	loot = {
+		{ "platinum coin", count = 14 },
+		{ "great spirit potion", count = 3 },
+		{ "essence of a bad dream", chance = 15 },
+		{ 3051, chance = 12.05 }, -- energy ring
+		{ "silver amulet", chance = 15 },
+		{ 3091, chance = 11.05 }, -- sword ring
+		{ "spider fangs", chance = 11.8 },
+		{ "mind stone", chance = 17.8 },
+		{ "wand of cosmic energy", chance = 17.8 },
+		{ "magma amulet", chance = 8.9 },
+		{ "elven amulet", chance = 8.1, count = 2 },
+		{ 23544, chance = 10.59 }, -- collar of red plasma
+		{ "sacred tree amulet", chance = 7.5 },
+		{ "spider silk", chance = 6.5 },
+		{ 3052, chance = 5.56 }, -- life ring
+		{ "orb", chance = 7.8 },
+		{ "underworld rod", chance = 7.12 },
+		{ 23529, chance = 1 }, -- ring of blue plasma
+		{ 3098, chance = 9.12 }, -- ring of healing
+		{ "strange talisman", chance = 8.11 },
+		{ 3092, chance = 7.22 }, -- axe ring
+		{ 3050, chance = 6.08 }, -- power ring
+		{ 6299, chance = 7.502 }, -- death ring
+		{ "garlic necklace", chance = 7.55 },
+		{ "platinum amulet", chance = 7.65 },
+		{ 23543, chance = 10.59 }, -- collar of green plasma
+		{ "strange symbol", chance = 2.64 },
+		{ "stone skin amulet", chance = 2.6 },
+		{ "necklace of the deep", chance = 1.8 },
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { energy = 50, holy = -40, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 350 } },
+		{ "arachnophobicawavedice", damage = { 250, 350 }, chance = 20 },
+		{ "arachnophobicawaveenergy", damage = { 250, 350 }, chance = 20 },
+		{ element = "physical", damage = { 250, 350 }, chance = 10, radius = 4, effect = "blocked hit", aim = "target" },
+		{ element = "death", damage = { 200, 300 }, chance = 10, range = 7, effect = "small clouds", missile = "sudden death" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Tip tap tip tap!", yell = false },
-	{ text = "Zip zip zip!!!", yell = false },
-}
-
-monster.loot = {
-	{ name = "platinum coin", chance = 100000, maxCount = 14 },
-	{ name = "great spirit potion", chance = 100000, maxCount = 3 },
-	{ name = "essence of a bad dream", chance = 15000 },
-	{ id = 3051, chance = 12050 }, -- energy ring
-	{ name = "silver amulet", chance = 15000 },
-	{ id = 3091, chance = 11050 }, -- sword ring
-	{ name = "spider fangs", chance = 11800 },
-	{ name = "mind stone", chance = 17800 },
-	{ name = "wand of cosmic energy", chance = 17800 },
-	{ name = "magma amulet", chance = 8900 },
-	{ name = "elven amulet", chance = 8100, maxCount = 2 },
-	{ id = 23544, chance = 10590 }, -- collar of red plasma
-	{ name = "sacred tree amulet", chance = 7500 },
-	{ name = "spider silk", chance = 6500 },
-	{ id = 3052, chance = 5560 }, -- life ring
-	{ name = "orb", chance = 7800 },
-	{ name = "underworld rod", chance = 7120 },
-	{ id = 23529, chance = 1000 }, -- ring of blue plasma
-	{ id = 3098, chance = 9120 }, -- ring of healing
-	{ name = "strange talisman", chance = 8110 },
-	{ id = 3092, chance = 7220 }, -- axe ring
-	{ id = 3050, chance = 6080 }, -- power ring
-	{ id = 6299, chance = 7502 }, -- death ring
-	{ name = "garlic necklace", chance = 7550 },
-	{ name = "platinum amulet", chance = 7650 },
-	{ id = 23543, chance = 10590 }, -- collar of green plasma
-	{ name = "strange symbol", chance = 2640 },
-	{ name = "stone skin amulet", chance = 2600 },
-	{ name = "necklace of the deep", chance = 1800 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -350 },
-	{ name = "arachnophobicawavedice", interval = 2000, chance = 20, minDamage = -250, maxDamage = -350, target = false },
-	{ name = "arachnophobicawaveenergy", interval = 2000, chance = 20, minDamage = -250, maxDamage = -350, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = -250, maxDamage = -350, radius = 4, effect = CONST_ME_BLOCKHIT, target = true },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -300, range = 7, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_SMALLCLOUDS, target = false },
-}
-
-monster.defenses = {
-	defense = 0,
-	armor = 70,
-	mitigation = 1.94,
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_HEALING, minDamage = 150, maxDamage = 250, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 50 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 0 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -40 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 70, mitigation = 1.94,
+	defenses = {
+		{ heals = { 150, 250 }, chance = 10, effect = "blue magic" },
+	},
+})

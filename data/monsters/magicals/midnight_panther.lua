@@ -1,122 +1,40 @@
-local mType = Game.createMonsterType("Midnight Panther")
-local monster = {}
+monster("Midnight Panther", {
+	health = 1200, experience = 900, speed = 290,
+	outfit = { look = 385 },
+	corpse = 12340,
+	prey = false,
 
-monster.description = "a midnight panther"
-monster.experience = 900
-monster.outfit = {
-	lookType = 385,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 698, class = "magical", kills = { 2, 3, 5 }, points = 50, stars = 3, occurrence = "very rare",
+		places = "Tiquanda.",
+	},
 
-monster.raceId = 698
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 5,
-	FirstUnlock = 2,
-	SecondUnlock = 3,
-	CharmsPoints = 50,
-	Stars = 3,
-	Occurrence = 3,
-	Locations = "Tiquanda.",
-}
+	prefers = { nearest = 100 },
+	steady = 80,
 
-monster.health = 1200
-monster.maxHealth = 1200
-monster.race = "blood"
-monster.corpse = 12340
-monster.speed = 290
-monster.manaCost = 0
+	says = { "Groooooooar", "Groarrrrrrrr", "Purrrrrrr" },
+	shouts = { "MEOW" },
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	loot = {
+		{ "gold coin", count = 57 },
+		{ 3052, chance = 12.5 }, -- life ring
+		{ "meat", chance = 25, count = 4 },
+		{ "panther head", chance = 12.5 },
+		{ "panther paw" },
+	},
 
-monster.strategiesTarget = {
-	nearest = 100,
-}
+	resists = { energy = 100, fire = 20, death = -5 },
+	immune = { "paralysis", "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 80,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-	isPreyExclusive = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 90 }, every = 1.5 },
+		{ element = "energy", damage = { 75, 215 }, chance = 15, range = 7, effect = "energy area", missile = "energy" },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Groooooooar", yell = false },
-	{ text = "MEOW", yell = true },
-	{ text = "Groarrrrrrrr", yell = false },
-	{ text = "Purrrrrrr", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 57 },
-	{ id = 3052, chance = 12500 }, -- life ring
-	{ name = "meat", chance = 25000, maxCount = 4 },
-	{ name = "panther head", chance = 12500 },
-	{ name = "panther paw", chance = 100000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 1500, chance = 100, minDamage = 0, maxDamage = -90 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_ENERGYDAMAGE, minDamage = -75, maxDamage = -215, range = 7, shootEffect = CONST_ANI_ENERGY, effect = CONST_ME_ENERGYAREA, target = false },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 30,
-	mitigation = 0.99,
-	{ name = "speed", interval = 2000, chance = 15, speedChange = 370, effect = CONST_ME_MAGIC_RED, target = false, duration = 5000 },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 50, maxDamage = 125, effect = CONST_ME_MAGIC_BLUE, target = false },
-	{ name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_MAGIC_BLUE },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
-	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = -5 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 30, defense = 30, mitigation = 0.99,
+	defenses = {
+		{ hastens = { by = 0.37, lasts = 5 }, chance = 15, effect = "red magic" },
+		{ heals = { 50, 125 }, chance = 15, effect = "blue magic" },
+		{ invisible = 10, chance = 15, effect = "blue magic" },
+	},
+})

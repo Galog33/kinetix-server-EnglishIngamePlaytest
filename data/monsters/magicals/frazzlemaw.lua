@@ -1,155 +1,69 @@
-local mType = Game.createMonsterType("Frazzlemaw")
-local monster = {}
+monster("Frazzlemaw", {
+	health = 4100, experience = 3740, speed = 200,
+	outfit = { look = 594 },
+	corpse = 20233,
 
-monster.description = "a frazzlemaw"
-monster.experience = 3740
-monster.outfit = {
-	lookType = 594,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1022, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		places = "Lower Roshamuul, Guzzlemaw Valley, the entrance to Upper Roshamuul.",
+	},
 
-monster.events = {
-	"RoshamuulKillsDeath",
-}
+	events = { "RoshamuulKillsDeath" },
 
-monster.raceId = 1022
-monster.Bestiary = {
-	class = "Magical",
-	race = BESTY_RACE_MAGICAL,
-	toKill = 2500,
-	FirstUnlock = 100,
-	SecondUnlock = 1000,
-	CharmsPoints = 50,
-	Stars = 4,
-	Occurrence = 0,
-	Locations = "Lower Roshamuul, Guzzlemaw Valley, the entrance to Upper Roshamuul.",
-}
+	says = {
+		"Mwaaahgod! Overmwaaaaah! *gurgle*",
+		"Mwaaaahnducate youuuuuu *gurgle*, mwaaah!",
+		"Mmmwhamwhamwhah, mwaaah!",
+	},
+	shouts = { "MMMWAHMWAHMWAHMWAAAAH!" },
 
-monster.health = 4100
-monster.maxHealth = 4100
-monster.race = "blood"
-monster.corpse = 20233
-monster.speed = 200
-monster.manaCost = 0
+	loot = {
+		{ "gold coin", count = 100 },
+		{ "platinum coin", count = 7 },
+		{ "banana skin", chance = 9.5 },
+		{ "piece of iron", chance = 10.4 },
+		{ "fishbone", chance = 10 },
+		{ 3114, chance = 12.68 }, -- skull
+		{ 3115, chance = 10 }, -- bone
+		{ 3116, chance = 5.5 }, -- big bone
+		{ "two handed sword", chance = 3.2 },
+		{ 3578, chance = 6.75, count = 3 }, -- fish
+		{ "ham", chance = 6, count = 2 },
+		{ "iron ore", chance = 3 },
+		{ "fish fin", chance = 4.7 },
+		{ "hardened bone", chance = 5 },
+		{ 5951, chance = 10.8 }, -- fish tail
+		{ "assassin dagger", chance = 1 },
+		{ "haunted blade", chance = 2.24 },
+		{ "nightmare blade", chance = 1.1 },
+		{ "great mana potion", chance = 15, count = 3 },
+		{ "great health potion", chance = 15, count = 2 },
+		{ "gold ingot", chance = 2.3 },
+		{ "traditional sai", chance = 1.46 },
+		{ "violet crystal shard", chance = 3 },
+		{ "brown crystal splinter", chance = 16 },
+		{ "red crystal fragment", chance = 7.6 },
+		{ 16279, chance = 10 }, -- crystal rubbish
+		{ "cluster of solace", chance = 4.45 },
+		{ "frazzle tongue", chance = 18.76 },
+		{ "frazzle skin", chance = 16 },
+	},
 
-monster.changeTarget = {
-	interval = 4000,
-	chance = 10,
-}
+	resists = { physical = 5, energy = 15, earth = 20, fire = 10, ice = 5, holy = -5, death = 10 },
+	immune = { "paralysis", "invisibility" },
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		-- bleed
+		{ over_time = { condition = "bleeding", total = { 300, 400 }, every = 2 }, chance = 10, radius = 3, effect = "blood" },
+		{ element = "life drain", damage = { 0, 700 }, chance = 10, length = 5, effect = "explosion" },
+		{ element = "physical", damage = { 0, 400 }, chance = 15, radius = 2, effect = "stones", missile = "large rock", aim = "target" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 15, radius = 5, effect = "red magic" },
+		{ element = "mana drain", damage = { 80, 150 }, chance = 10, radius = 4, effect = "red magic" },
+	},
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
-
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Mwaaahgod! Overmwaaaaah! *gurgle*", yell = false },
-	{ text = "Mwaaaahnducate youuuuuu *gurgle*, mwaaah!", yell = false },
-	{ text = "MMMWAHMWAHMWAHMWAAAAH!", yell = true },
-	{ text = "Mmmwhamwhamwhah, mwaaah!", yell = false },
-}
-
-monster.loot = {
-	{ name = "gold coin", chance = 100000, maxCount = 100 },
-	{ name = "platinum coin", chance = 100000, maxCount = 7 },
-	{ name = "banana skin", chance = 9500 },
-	{ name = "piece of iron", chance = 10400 },
-	{ name = "fishbone", chance = 10000 },
-	{ id = 3114, chance = 12680 }, -- skull
-	{ id = 3115, chance = 10000 }, -- bone
-	{ id = 3116, chance = 5500 }, -- big bone
-	{ name = "two handed sword", chance = 3200 },
-	{ id = 3578, chance = 6750, maxCount = 3 }, -- fish
-	{ name = "ham", chance = 6000, maxCount = 2 },
-	{ name = "iron ore", chance = 3000 },
-	{ name = "fish fin", chance = 4700 },
-	{ name = "hardened bone", chance = 5000 },
-	{ id = 5951, chance = 10800 }, -- fish tail
-	{ name = "assassin dagger", chance = 1000 },
-	{ name = "haunted blade", chance = 2240 },
-	{ name = "nightmare blade", chance = 1100 },
-	{ name = "great mana potion", chance = 15000, maxCount = 3 },
-	{ name = "great health potion", chance = 15000, maxCount = 2 },
-	{ name = "gold ingot", chance = 2300 },
-	{ name = "traditional sai", chance = 1460 },
-	{ name = "violet crystal shard", chance = 3000 },
-	{ name = "brown crystal splinter", chance = 16000 },
-	{ name = "red crystal fragment", chance = 7600 },
-	{ id = 16279, chance = 10000 }, -- crystal rubbish
-	{ name = "cluster of solace", chance = 4450 },
-	{ name = "frazzle tongue", chance = 18760 },
-	{ name = "frazzle skin", chance = 16000 },
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	-- bleed
-	{ name = "condition", type = CONDITION_BLEEDING, interval = 2000, chance = 10, minDamage = -300, maxDamage = -400, radius = 3, effect = CONST_ME_DRAWBLOOD, target = false },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_LIFEDRAIN, minDamage = 0, maxDamage = -700, length = 5, spread = 0, effect = CONST_ME_EXPLOSIONAREA, target = false },
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -400, radius = 2, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_STONES, target = true },
-	{ name = "speed", interval = 2000, chance = 15, speedChange = -600, radius = 5, effect = CONST_ME_MAGIC_RED, target = false, duration = 15000 },
-	{ name = "combat", interval = 2000, chance = 10, type = COMBAT_MANADRAIN, minDamage = -80, maxDamage = -150, radius = 4, effect = CONST_ME_MAGIC_RED, target = false },
-}
-
-monster.defenses = {
-	defense = 30,
-	armor = 74,
-	mitigation = 2.31,
-	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 250, maxDamage = 425, effect = CONST_ME_HITBYPOISON, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 15 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 20 },
-	{ type = COMBAT_FIREDAMAGE, percent = 10 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 10 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = true },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 74, defense = 30, mitigation = 2.31,
+	defenses = {
+		{ heals = { 250, 425 }, chance = 15, effect = "poison hit" },
+	},
+})

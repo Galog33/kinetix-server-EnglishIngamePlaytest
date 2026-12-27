@@ -119,6 +119,8 @@ pub struct MonsterKind {
     pub outfit: Outfit,
     pub race: Race,
     pub max_health: u32,
+    /// What is missing of it when it comes into the world.
+    pub missing: u32,
     pub experience: u64,
     pub speed: u16,
     /// Item it becomes; zero for none.
@@ -192,6 +194,7 @@ impl Default for MonsterKind {
             outfit: Outfit::default(),
             race: Race::Blood,
             max_health: 100,
+            missing: 0,
             experience: 0,
             speed: 110,
             corpse: 0,

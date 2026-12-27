@@ -1,43 +1,22 @@
-local internalNpcName = "Eliza"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-npcConfig.outfit = {
-	lookType = 58,
-}
-npcConfig.flags = {
-	floorchange = false,
-	profession = "normal",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_NORMAL
-
-local npcHandler, keywordHandler = npcType:converse()
-local node1 = keywordHandler:addKeyword({ "enchant party" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {enchant party} magic spell for 4000 gold?" })
-node1:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "enchant party", vocation = { 1, 5 }, price = 4000, level = 32 })
-
-local node2 = keywordHandler:addKeyword({ "heal party" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {heal party} magic spell for 4000 gold?" })
-node2:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "heal party", vocation = { 2, 6 }, price = 4000, level = 32 })
-
-local node3 = keywordHandler:addKeyword({ "protect party" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {protect party} magic spell for 4000 gold?" })
-node3:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "protect party", vocation = { 3, 7 }, price = 4000, level = 32 })
-
-local node4 = keywordHandler:addKeyword({ "train party" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Would you like to learn {train party} magic spell for 4000 gold?" })
-node4:addChildKeyword({ "yes" }, StdModule.learnSpell, { npcHandler = npcHandler, premium = false, spellName = "train party", vocation = { 4, 8 }, price = 4000, level = 32 })
-
-keywordHandler:addKeyword({ "spells" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I can teach you {support} spells. I can also tell you which spells are available at your {level}." })
-keywordHandler:addKeyword({ "support" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Support spells: {Enchant Party} (Sorcerer), {Heal Party} (Druid), {Protect Party} (Paladin), {Train Party} (Knight)." })
-
-local nodeLevels = keywordHandler:addKeyword({ "level" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "I have spells for level {32}." })
-
-nodeLevels:addChildKeyword({ "32" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "For level 32 I have {Enchant Party} for 4000 gold, {Heal Party} for 4000 gold, {Protect Party} for 4000 gold and {Train Party} for 4000 gold." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome, |PLAYERNAME|. If you're interested in {spells} to support your party, I can be your teacher.")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Goodbye, |PLAYERNAME|.")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Eliza", {
+	outfit = { look = 58 },
+	messages = {
+		greet = "Welcome, |PLAYERNAME|. If you're interested in {spells} to support your party, I can be your teacher.",
+		farewell = "Goodbye, |PLAYERNAME|.",
+	},
+	answers = {
+		{ teaches = "enchant party", cost = 4000 },
+		{ teaches = "heal party", cost = 4000 },
+		{ teaches = "protect party", cost = 4000 },
+		{ teaches = "train party", cost = 4000 },
+		{ "spells", text = "I can teach you {support} spells. I can also tell you which spells are available at your {level}." },
+		{ "support", text = "Support spells: {Enchant Party} (Sorcerer), {Heal Party} (Druid), {Protect Party} (Paladin), {Train Party} (Knight)." },
+		{
+			"level",
+			text = "I have spells for level {32}.",
+			answers = {
+				{ "32", text = "For level 32 I have {Enchant Party} for 4000 gold, {Heal Party} for 4000 gold, {Protect Party} for 4000 gold and {Train Party} for 4000 gold." },
+			},
+		},
+	},
+})

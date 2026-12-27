@@ -61,9 +61,11 @@ pub struct Engine {
 const KINETIX: &str = include_str!("lua/kinetix.lua");
 const SPELLS: &str = include_str!("lua/spells.lua");
 const MONSTER_SPELLS: &str = include_str!("lua/monster_spells.lua");
+const MONSTERS: &str = include_str!("lua/monsters.lua");
+const NPCS: &str = include_str!("lua/npcs.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 42] = [
+const BRIDGE: [(&str, &str); 43] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -84,6 +86,7 @@ const BRIDGE: [(&str, &str); 42] = [
     ("guild_bank", include_str!("lua/bridge/guild_bank.lua")),
     ("houses", include_str!("lua/bridge/houses.lua")),
     ("npcs", include_str!("lua/bridge/npcs.lua")),
+    ("answers", include_str!("lua/bridge/answers.lua")),
     ("achievements", include_str!("lua/bridge/achievements.lua")),
     ("events", include_str!("lua/bridge/events.lua")),
     ("zones", include_str!("lua/bridge/zones.lua")),
@@ -129,12 +132,15 @@ impl Engine {
             .load(KINETIX)
             .set_name("@kinetix")
             .call((native, check))?;
-        lua.load(SPELLS)
-            .set_name("@spells")
-            .call::<()>(kinetix.clone())?;
-        lua.load(MONSTER_SPELLS)
-            .set_name("@monster_spells")
-            .call::<()>(kinetix.clone())?;
+        for (name, source) in [
+            ("@spells", SPELLS),
+            ("@monster_spells", MONSTER_SPELLS),
+            ("@monsters", MONSTERS),
+            ("@npcs", NPCS),
+        ] {
+            let part = lua.load(source).set_name(name);
+            part.call::<()>(kinetix.clone())?;
+        }
         context.set_runner(kinetix.get("run")?, kinetix.get("events")?);
         Ok(Self {
             lua,

@@ -1,26 +1,24 @@
-local internalNpcName = "Skjaar"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 9,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "banker",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
-
-local npcHandler, keywordHandler = npcType:converse()
+local npcHandler = npc("Skjaar", {
+	job = "banker",
+	outfit = { look = 9 },
+	messages = {
+		greet = "Another creature who believes thinks physical strength is more important than wisdom! Why are you disturbing me?",
+		farewell = "Farewell, |PLAYERNAME|!",
+		walkaway = "Run away, unworthy |PLAYERNAME|!",
+	},
+	answers = {
+		-- Dialogue keywords the NPC answers on the official server
+		{ "mountain", text = "Hundreds of years my master's castle stood on the top of this mountain. Now there is a volcano." },
+		{ "volcano", text = "I can still feel the magical energy in the volcano." },
+		{ "master", text = "If you are one of his followers, you need not ask about him, for you will know. And if you aren't, you are not worthy anyway!" },
+		{ "castle", text = "The castle was destroyed when my master tried to summon a nameless creature. All that is left is this volcano." },
+		{ "crypt", text = "Here lies my master. Only his closest followers may enter." },
+		{ "name", text = "I am Skjaar the Mage, master of all spells." },
+		{ "time", text = "To those who have lived for a thousand years time holds no more terror." },
+		{ "door", text = "This door seals a crypt." },
+		{ "job", text = "Once I was the master of all mages, but now I only protect this crypt." },
+	},
+})
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -63,21 +61,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Another creature who believes thinks physical strength is more important than wisdom! Why are you disturbing me?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, |PLAYERNAME|!")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Run away, unworthy |PLAYERNAME|!")
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
--- Dialogue keywords the NPC answers on the official server
-keywordHandler:addKeyword({ "mountain" }, StdModule.say, { npcHandler = npcHandler, text = "Hundreds of years my master's castle stood on the top of this mountain. Now there is a volcano." })
-keywordHandler:addKeyword({ "volcano" }, StdModule.say, { npcHandler = npcHandler, text = "I can still feel the magical energy in the volcano." })
-keywordHandler:addKeyword({ "master" }, StdModule.say, { npcHandler = npcHandler, text = "If you are one of his followers, you need not ask about him, for you will know. And if you aren't, you are not worthy anyway!" })
-keywordHandler:addKeyword({ "castle" }, StdModule.say, { npcHandler = npcHandler, text = "The castle was destroyed when my master tried to summon a nameless creature. All that is left is this volcano." })
-keywordHandler:addKeyword({ "crypt" }, StdModule.say, { npcHandler = npcHandler, text = "Here lies my master. Only his closest followers may enter." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "I am Skjaar the Mage, master of all spells." })
-keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, text = "To those who have lived for a thousand years time holds no more terror." })
-keywordHandler:addKeyword({ "door" }, StdModule.say, { npcHandler = npcHandler, text = "This door seals a crypt." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "Once I was the master of all mages, but now I only protect this crypt." })
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)

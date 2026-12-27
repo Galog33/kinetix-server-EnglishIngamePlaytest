@@ -1,131 +1,48 @@
-local mType = Game.createMonsterType("Stabilizing Dread Intruder")
-local monster = {}
+monster("Stabilizing Dread Intruder", {
+	health = 2800, experience = 1900, speed = 145,
+	outfit = { look = 882 },
+	race = "venom",
+	corpse = 23478,
 
-monster.description = "a stabilizing dread intruder"
-monster.experience = 1900
-monster.outfit = {
-	lookType = 882,
-	lookHead = 0,
-	lookBody = 0,
-	lookLegs = 0,
-	lookFeet = 0,
-	lookAddons = 0,
-	lookMount = 0,
-}
+	bestiary = {
+		number = 1267, class = "extra dimensional", kills = { 50, 500, 1000 }, points = 25, stars = 3,
+		places = "Otherworld (Edron)",
+	},
 
-monster.raceId = 1267
-monster.Bestiary = {
-	class = "Extra Dimensional",
-	race = BESTY_RACE_EXTRA_DIMENSIONAL,
-	toKill = 1000,
-	FirstUnlock = 50,
-	SecondUnlock = 500,
-	CharmsPoints = 25,
-	Stars = 3,
-	Occurrence = 0,
-	Locations = "Otherworld (Edron)",
-}
+	retarget = { every = 2, chance = 25 },
 
-monster.health = 2800
-monster.maxHealth = 2800
-monster.race = "venom"
-monster.corpse = 23478
-monster.speed = 145
-monster.manaCost = 0
+	says = { "Whirr!" },
 
-monster.changeTarget = {
-	interval = 2000,
-	chance = 25,
-}
+	loot = {
+		{ 3031, count = 100 }, -- gold coin
+		{ 3035, chance = 20, count = 5 }, -- platinum coin
+		{ 23535, chance = 12.2 }, -- energy bar
+		{ 238, chance = 10.8 }, -- great mana potion
+		{ 23513, chance = 9.8 }, -- strange proto matter
+		{ 23517, chance = 9.4 }, -- solid rage
+		{ 23522, chance = 9 }, -- glistening bone
+		{ 7643, chance = 8.7 }, -- ultimate health potion
+		{ 23545, chance = 8.7 }, -- energy drink
+		{ 7642, chance = 8.7 }, -- great spirit potion
+		{ 3033, chance = 5, count = 2 }, -- small amethyst
+		{ 16124, chance = 4.8 }, -- blue crystal splinter
+		{ 3029, chance = 4.4, count = 2 }, -- small sapphire
+		{ 16120, chance = 4.2 }, -- violet crystal shard
+		{ 3030, chance = 3.4, count = 2 }, -- small ruby
+		{ 16125, chance = 3.3 }, -- cyan crystal fragment
+	},
 
-monster.strategiesTarget = {
-	nearest = 70,
-	health = 10,
-	damage = 10,
-	random = 10,
-}
+	resists = { physical = -5, energy = 80, fire = 20, ice = 5, holy = -5, death = 70 },
+	immune = { "invisibility" },
 
-monster.flags = {
-	summonable = false,
-	attackable = true,
-	hostile = true,
-	convinceable = false,
-	pushable = false,
-	rewardBoss = false,
-	illusionable = false,
-	canPushItems = true,
-	canPushCreatures = true,
-	staticAttackChance = 90,
-	targetDistance = 1,
-	runHealth = 0,
-	healthHidden = false,
-	isBlockable = false,
-	canWalkOnEnergy = true,
-	canWalkOnFire = true,
-	canWalkOnPoison = true,
-}
+	attacks = {
+		{ "melee", damage = { 0, 400 } },
+		{ element = "death", damage = { 200, 300 }, chance = 25, range = 4, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
+		{ "dread intruder wave", damage = { 350, 450 }, chance = 25 },
+	},
 
-monster.light = {
-	level = 0,
-	color = 0,
-}
-
-monster.voices = {
-	interval = 5000,
-	chance = 10,
-	{ text = "Whirr!", yell = false },
-}
-
-monster.loot = {
-	{ id = 3031, chance = 100000, maxCount = 100 }, -- gold coin
-	{ id = 3035, chance = 20000, maxCount = 5 }, -- platinum coin
-	{ id = 23535, chance = 12200 }, -- energy bar
-	{ id = 238, chance = 10800 }, -- great mana potion
-	{ id = 23513, chance = 9800 }, -- strange proto matter
-	{ id = 23517, chance = 9400 }, -- solid rage
-	{ id = 23522, chance = 9000 }, -- glistening bone
-	{ id = 7643, chance = 8700 }, -- ultimate health potion
-	{ id = 23545, chance = 8700 }, -- energy drink
-	{ id = 7642, chance = 8700 }, -- great spirit potion
-	{ id = 3033, chance = 5000, maxCount = 2 }, -- small amethyst
-	{ id = 16124, chance = 4800 }, -- blue crystal splinter
-	{ id = 3029, chance = 4400, maxCount = 2 }, -- small sapphire
-	{ id = 16120, chance = 4200 }, -- violet crystal shard
-	{ id = 3030, chance = 3400, maxCount = 2 }, -- small ruby
-	{ id = 16125, chance = 3300 }, -- cyan crystal fragment
-}
-
-monster.attacks = {
-	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -400 },
-	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_DEATHDAMAGE, minDamage = -200, maxDamage = -300, range = 4, radius = 4, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA, target = true },
-	{ name = "dread intruder wave", interval = 2000, chance = 25, minDamage = -350, maxDamage = -450, target = false },
-}
-
-monster.defenses = {
-	defense = 50,
-	armor = 46,
-	mitigation = 1.37,
-	{ name = "combat", interval = 2000, chance = 5, type = COMBAT_HEALING, minDamage = 80, maxDamage = 120, effect = CONST_ME_MAGIC_BLUE, target = false },
-}
-
-monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = -5 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = 80 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 0 },
-	{ type = COMBAT_FIREDAMAGE, percent = 20 },
-	{ type = COMBAT_LIFEDRAIN, percent = 0 },
-	{ type = COMBAT_MANADRAIN, percent = 0 },
-	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 5 },
-	{ type = COMBAT_HOLYDAMAGE, percent = -5 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 70 },
-}
-
-monster.immunities = {
-	{ type = "paralyze", condition = false },
-	{ type = "outfit", condition = false },
-	{ type = "invisible", condition = true },
-	{ type = "bleed", condition = false },
-}
-
-mType:register(monster)
+	armor = 46, defense = 50, mitigation = 1.37,
+	defenses = {
+		{ heals = { 80, 120 }, chance = 5, effect = "blue magic" },
+	},
+})

@@ -1,67 +1,89 @@
-local internalNpcName = "Petros"
-local npcType = Game.createNpcType(internalNpcName)
-local npcConfig = {}
-
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
-
-npcConfig.health = 100
-npcConfig.maxHealth = npcConfig.health
-npcConfig.walkInterval = 2000
-npcConfig.walkRadius = 2
-
-npcConfig.outfit = {
-	lookType = 128,
-	lookHead = 79,
-	lookBody = 10,
-	lookLegs = 127,
-	lookFeet = 127,
-	lookAddons = 0,
-}
-
-npcConfig.flags = {
-	floorchange = false,
-	profession = "sailor",
-}
-npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
-
-local npcHandler, keywordHandler = npcType:converse()
-
--- Travel
-local function addTravelKeyword(keyword, cost, destination, condition)
-	if condition then
-		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "I'm sorry but I don't sail there." }, condition)
-	end
-
-	local travelKeyword = keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Do you seek a passage to " .. keyword:titleCase() .. " for |TRAVELCOST|?", cost = cost, discount = "postman" })
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, { npcHandler = npcHandler, premium = false, cost = cost, discount = "postman", destination = destination })
-	travelKeyword:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, text = "We would like to serve you some time.", reset = true })
-end
-
-addTravelKeyword("venore", 180, Position(32954, 32022, 6))
-addTravelKeyword("port hope", 50, Position(32527, 32784, 6))
-addTravelKeyword("liberty bay", 140, Position(32285, 32892, 6))
-addTravelKeyword("ankrahmun", 150, Position(33092, 32883, 6))
-addTravelKeyword("yalahar", 210, Position(32816, 31272, 6), function(player)
-	return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Darashia) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
-end)
-addTravelKeyword("gray island", 160, Position(33196, 31984, 7))
-addTravelKeyword("krailos", 200, Position(33493, 31712, 6))
-addTravelKeyword("issavi", 130, Position(33902, 31462, 6))
-
--- Kick
-keywordHandler:addKeyword({ "kick" }, StdModule.kick, { npcHandler = npcHandler, destination = { Position(33288, 32474, 6), Position(33291, 32474, 6), Position(33293, 32471, 6) } })
-
--- Basic
-keywordHandler:addKeyword({ "sail" }, StdModule.say, { npcHandler = npcHandler, text = "My boat is ready to bring you to {Venore}, {Port Hope}, {Liberty Bay}, {Yalahar}, {Gray Island}, {Ankrahmun}, {Krailos} or {Issavi}. Or to {Travora} - a place between the worlds." })
-keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = "I am the captain of this ship." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "Where do you want to go - {Krailos}, {Venore}, {Port Hope}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Gray Island}?" })
-keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "That's where we are." })
-keywordHandler:addKeyword({ "name" }, StdModule.say, { npcHandler = npcHandler, text = "It's Petros." })
-
-npcHandler:setMessage(MESSAGE_GREET, "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Bye.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye")
-
--- npcType registering the npcConfig table
-npcType:register(npcConfig)
+npc("Petros", {
+	job = "sailor",
+	outfit = { look = 128, head = 79, body = 10, legs = 127, feet = 127 },
+	messages = {
+		greet = "Welcome on board, |PLAYERNAME|. Where can I {sail} you today?",
+		farewell = "Bye.",
+		walkaway = "Bye",
+	},
+	answers = {
+		{
+			"venore",
+			text = "Do you seek a passage to Venore for |TRAVELCOST|?",
+			cost = 180,
+			discount = "postman",
+			yes = { travel = Position(32954, 32022, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"port hope",
+			text = "Do you seek a passage to Port Hope for |TRAVELCOST|?",
+			cost = 50,
+			discount = "postman",
+			yes = { travel = Position(32527, 32784, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"liberty bay",
+			text = "Do you seek a passage to Liberty Bay for |TRAVELCOST|?",
+			cost = 140,
+			discount = "postman",
+			yes = { travel = Position(32285, 32892, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"ankrahmun",
+			text = "Do you seek a passage to Ankrahmun for |TRAVELCOST|?",
+			cost = 150,
+			discount = "postman",
+			yes = { travel = Position(33092, 32883, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"yalahar",
+			text = "I'm sorry but I don't sail there.",
+			when = function(player)
+				return player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.Darashia) ~= 1 and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.SearoutesAroundYalahar.TownsCounter) < 5
+			end,
+		},
+		{
+			"yalahar",
+			text = "Do you seek a passage to Yalahar for |TRAVELCOST|?",
+			cost = 210,
+			discount = "postman",
+			yes = { travel = Position(32816, 31272, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"gray island",
+			text = "Do you seek a passage to Gray Island for |TRAVELCOST|?",
+			cost = 160,
+			discount = "postman",
+			yes = { travel = Position(33196, 31984, 7) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"krailos",
+			text = "Do you seek a passage to Krailos for |TRAVELCOST|?",
+			cost = 200,
+			discount = "postman",
+			yes = { travel = Position(33493, 31712, 6) },
+			no = "We would like to serve you some time.",
+		},
+		{
+			"issavi",
+			text = "Do you seek a passage to Issavi for |TRAVELCOST|?",
+			cost = 130,
+			discount = "postman",
+			yes = { travel = Position(33902, 31462, 6) },
+			no = "We would like to serve you some time.",
+		},
+		-- Kick
+		{ "kick", kicks = { Position(33288, 32474, 6), Position(33291, 32474, 6), Position(33293, 32471, 6) } },
+		{ "sail", text = "My boat is ready to bring you to {Venore}, {Port Hope}, {Liberty Bay}, {Yalahar}, {Gray Island}, {Ankrahmun}, {Krailos} or {Issavi}. Or to {Travora} - a place between the worlds." },
+		{ "job", text = "I am the captain of this ship." },
+		{ "passage", text = "Where do you want to go - {Krailos}, {Venore}, {Port Hope}, {Liberty Bay}, {Ankrahmun}, {Yalahar} or {Gray Island}?" },
+		{ "darashia", text = "That's where we are." },
+		{ "name", text = "It's Petros." },
+	},
+})
