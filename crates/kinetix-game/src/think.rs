@@ -25,7 +25,7 @@ const DROWSY_MS: u64 = 10_000;
 /// Farthest a summon stays from its master.
 const LEASH: u16 = 15;
 /// Farthest a monster strolls from home with nobody to chase.
-const STROLL: u16 = 6;
+pub(crate) const STROLL: u16 = 6;
 
 impl World {
     /// Starts the clock of a creature.
@@ -172,7 +172,10 @@ impl World {
             };
             if watched {
                 mind.seen_at = now;
-            } else if !busy && mind.seen_at + DROWSY_MS <= now {
+            }
+            let drowsy = !watched && !busy && mind.seen_at + DROWSY_MS <= now;
+            self.mark_way(id, !watched);
+            if drowsy && !self.is_homing(id) {
                 self.go_home(id);
                 return false;
             }
@@ -202,25 +205,6 @@ impl World {
     pub(crate) fn mind(&mut self, id: CreatureId) -> Option<&mut Mind> {
         let mind = &mut self.creatures.get_mut(id)?.monster_mut()?.mind;
         Some(mind.get_or_insert_default())
-    }
-
-    /// Goes back to where it was born, now that nobody sees it.
-    fn go_home(&mut self, id: CreatureId) {
-        let Some(creature) = self.creature(id) else {
-            return;
-        };
-        let Some(monster) = creature.monster() else {
-            return;
-        };
-        let home = monster.home;
-        if creature.position != home
-            && monster.spawn.is_some()
-            && self.is_resting_place(home)
-            && !self.is_watched(home)
-        {
-            self.abandon_walk(id);
-            self.relocate(id, home);
-        }
     }
 
     /// Makes a monster turn on someone.
@@ -271,6 +255,14 @@ impl World {
         };
         let keeps = current.is_some_and(|target| self.is_prey(id, target));
         if keeps {
+            // ASSUMED(15.40): players tell that who cannot be reached is left
+            // for who can.
+            if self.mind(id).is_some_and(|mind| mind.cut_off)
+                && !self.is_challenged(id)
+                && let Some(other) = self.reachable_prey(id, position, current)
+            {
+                return self.aim_at(id, Some(other), Some(other));
+            }
             if kind.retarget_ms == 0 || self.is_challenged(id) {
                 return;
             }
@@ -344,15 +336,45 @@ impl World {
         self.aim_at(id, target, target);
     }
 
+    /// Someone else that a monster could attack and has a way to.
+    fn reachable_prey(
+        &self,
+        id: CreatureId,
+        from: Position,
+        current: Option<CreatureId>,
+    ) -> Option<CreatureId> {
+        /// Most of them tried at a time.
+        const MOST: usize = 3;
+        let mut prey: Vec<_> = self
+            .creatures_around(from, SIGHT, from.z..=from.z)
+            .filter(|&other| other != id && Some(other) != current && self.is_prey(id, other))
+            .filter_map(|other| {
+                let creature = self.creature(other)?;
+                let far = distance(creature.position, from);
+                Some((creature.monster().is_some(), far, creature.position, other))
+            })
+            .collect();
+        prey.sort_by_key(|&(is_monster, far, ..)| (is_monster, far));
+        let mut nearest = prey.into_iter().take(MOST);
+        nearest
+            .find(|&(_, _, to, _)| self.find_path(id, from, to, Reach::BESIDE).is_some())
+            .map(|(.., other)| other)
+    }
+
     fn aim_at(
         &mut self,
         id: CreatureId,
         target: Option<CreatureId>,
         otherwise: Option<CreatureId>,
     ) {
-        if let Some(creature) = self.creatures.get_mut(id) {
-            creature.target = target;
-            creature.following = target.or(otherwise);
+        let Some(creature) = self.creatures.get_mut(id) else {
+            return;
+        };
+        creature.target = target;
+        let before = std::mem::replace(&mut creature.following, target.or(otherwise));
+        if before.is_some() && creature.following.is_none() {
+            // The steps left led to who is gone.
+            self.abandon_walk(id);
         }
     }
 
@@ -619,11 +641,15 @@ impl World {
                     .as_ref()
                     .is_none_or(|mind| mind.held_until <= now);
         let Some(to) = goal.filter(|to| to.z == from.z) else {
-            // A step now and then, not far from home.
-            if !summoned {
-                self.step_aside(id, from, now, |tile| distance(tile, home) <= STROLL);
+            if summoned {
+                return;
             }
-            return;
+            if self.heads_home(id) {
+                return self.walk_home(id, from, now);
+            }
+            // A step now and then, not far from home, or at least no farther.
+            let reach = STROLL.max(distance(from, home));
+            return self.step_aside(id, from, now, |tile| distance(tile, home) <= reach);
         };
         let away = distance(from, to);
         if flees {
@@ -640,6 +666,9 @@ impl World {
         }
         if away == keeps && sees {
             self.abandon_walk(id);
+            if let Some(mind) = self.mind(id) {
+                mind.cut_off = false;
+            }
             if attacks && !self.chance.percent(kind.steady.into()) {
                 self.step_aside(id, from, now, |tile| distance(tile, to) == keeps);
             }
@@ -654,6 +683,10 @@ impl World {
             .find_path(id, from, to, reach)
             // Closer than it would like is better than not at all.
             .or_else(|| (keeps > 1).then(|| self.find_path(id, from, to, Reach::BESIDE))?);
+        if let Some(mind) = self.mind(id) {
+            // Who shoots may reach its target without a way to it.
+            mind.cut_off = attacks && path.is_none() && !(keeps > 1 && away <= keeps && sees);
+        }
         if let Some(path) = path {
             self.follow_path(id, path, now);
         } else {

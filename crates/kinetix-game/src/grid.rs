@@ -1,9 +1,10 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-use std::{collections::HashMap, ops::RangeInclusive};
+use std::ops::RangeInclusive;
 
 use kinetix_core::Position;
+use rustc_hash::FxHashMap;
 
 use crate::CreatureId;
 
@@ -15,7 +16,7 @@ type Cell = (u16, u16, u8);
 /// earliest to the latest arrival, which is also their order on a tile.
 #[derive(Debug, Default)]
 pub struct Grid {
-    cells: HashMap<Cell, Vec<(Position, CreatureId)>>,
+    cells: FxHashMap<Cell, Vec<(Position, CreatureId)>>,
 }
 
 impl Grid {

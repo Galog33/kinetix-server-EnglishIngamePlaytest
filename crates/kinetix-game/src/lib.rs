@@ -45,6 +45,7 @@ mod hazard;
 mod heed;
 mod hireling;
 mod homecoming;
+mod homing;
 mod honors;
 mod house;
 mod hunt;

@@ -545,6 +545,142 @@ fn monsters_wake_chase_around_walls_and_kill() {
     assert!(world.creature(rat).is_some());
 }
 
+/// A world where one rat was born at a place, with a hero beside it.
+fn lair(walls: &[Position], home: Position, hero: Position) -> (World, CreatureId, CreatureId) {
+    let mut world = world(walls);
+    world.define_monster(MonsterKind {
+        attacks: Vec::new(),
+        ..rat()
+    });
+    let spawn = Spawn {
+        name: "Rat".into(),
+        position: home,
+        seconds: 60,
+    };
+    assert_eq!(world.populate(&[spawn]).0, 1);
+    let hero = world.add_creature(knight("Hero", 1, 30, hero));
+    let mut around = world.creatures_around(home, 0, 7..=7);
+    let rat = around.next().unwrap();
+    drop(around);
+    (world, hero, rat)
+}
+
+/// Where a creature is each time something happens, for some seconds.
+fn trail(world: &mut World, id: CreatureId, seconds: u64) -> Vec<Position> {
+    let end = world.now() + seconds * 1000;
+    let mut trail = vec![world.creature(id).unwrap().position()];
+    while let Some(when) = world.next_due_at().filter(|&when| when <= end) {
+        world.take_due(when);
+        world.take_events();
+        let here = world.creature(id).unwrap().position();
+        if trail.last() != Some(&here) {
+            trail.push(here);
+        }
+    }
+    world.set_time(end);
+    trail
+}
+
+fn is_walked(trail: &[Position]) -> bool {
+    let steps = trail.iter().zip(trail.iter().skip(1));
+    steps
+        .map(|(one, next)| (one.x.abs_diff(next.x), one.y.abs_diff(next.y)))
+        .all(|(x, y)| x <= 1 && y <= 1)
+}
+
+/// Leads whoever follows along some places.
+fn lead(world: &mut World, hero: CreatureId, places: &[Position]) {
+    for &place in places {
+        let path = world.way_of(hero, place, 0, 0, false).unwrap();
+        let now = world.now();
+        world.follow_path(hero, path, now);
+        live(world, 6);
+        assert_eq!(world.creature(hero).unwrap().position(), place);
+    }
+}
+
+#[test]
+fn a_lured_monster_walks_home_the_way_it_came() {
+    // The way goes around a long wall, far more than a path looks ahead.
+    let walls: Vec<_> = (0..22).map(|y| at(12, y)).collect();
+    let home = at(3, 2);
+    let (mut world, hero, rat) = lair(&walls, home, at(5, 2));
+    let places = [at(5, 12), at(8, 22), at(16, 22), at(20, 14), at(20, 4)];
+    lead(&mut world, hero, &places);
+    let lured = world.creature(rat).unwrap().position();
+    assert!(lured.x > 112 && lured.y < 112, "it followed to {lured:?}");
+
+    world.remove_creature(hero);
+    let trail = trail(&mut world, rat, 120);
+    assert!(is_walked(&trail), "{trail:?}");
+    assert_eq!(trail.last(), Some(&home));
+    assert_eq!(world.next_due_at(), None, "at home, it sleeps");
+}
+
+#[test]
+fn a_monster_that_loses_its_target_goes_home_in_front_of_players() {
+    let home = at(20, 10);
+    let (mut world, hero, rat) = lair(&[], home, at(18, 10));
+    lead(&mut world, hero, &[at(10, 10), at(4, 10)]);
+    assert!(world.creature(rat).unwrap().position().x < 107);
+
+    // Nobody it could attack any more, but the player still sees it.
+    let watcher = world.add_creature(knight("Watcher", 2, 30, at(0, 10)));
+    world.remove_creature(hero);
+    let trail = trail(&mut world, rat, 20);
+    assert!(is_walked(&trail), "{trail:?}");
+    assert!(trail.last().unwrap().x >= home.x - 6, "{trail:?}");
+    assert!(world.creature(watcher).is_some());
+}
+
+#[test]
+fn a_monster_going_home_turns_on_who_it_meets() {
+    let (mut world, hero, rat) = lair(&[], at(3, 10), at(5, 10));
+    lead(&mut world, hero, &[at(14, 10), at(20, 10)]);
+    world.remove_creature(hero);
+    live(&mut world, 2);
+    let other = world.add_creature(knight("Other", 2, 30, at(16, 14)));
+    live(&mut world, 5);
+    let rat = world.creature(rat).unwrap();
+    assert_eq!(rat.target(), Some(other));
+}
+
+#[test]
+fn a_monster_that_cannot_walk_home_is_taken_there_unseen() {
+    let home = at(3, 10);
+    let (mut world, hero, rat) = lair(
+        &(0..24).map(|y| at(12, y)).collect::<Vec<_>>(),
+        home,
+        at(1, 1),
+    );
+    world.teleport(rat, at(20, 10)).unwrap();
+    world.remove_creature(hero);
+    live(&mut world, 60);
+    assert_eq!(world.creature(rat).unwrap().position(), home);
+    assert_eq!(world.next_due_at(), None);
+}
+
+#[test]
+fn a_monster_leaves_who_it_cannot_reach_for_who_it_can() {
+    let ring = [
+        (9, 9),
+        (10, 9),
+        (11, 9),
+        (9, 10),
+        (11, 10),
+        (9, 11),
+        (10, 11),
+        (11, 11),
+    ];
+    let walls = ring.map(|(x, y)| at(x, y));
+    let (mut world, shut, rat) = lair(&walls, at(7, 10), at(10, 10));
+    live(&mut world, 3);
+    assert_eq!(world.creature(rat).unwrap().target(), Some(shut));
+    let free = world.add_creature(knight("Free", 2, 30, at(8, 15)));
+    live(&mut world, 5);
+    assert_eq!(world.creature(rat).unwrap().target(), Some(free));
+}
+
 #[test]
 fn what_a_dead_player_left_is_no_loot() {
     let (mut world, one, other) = duel();

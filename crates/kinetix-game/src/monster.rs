@@ -282,6 +282,9 @@ pub(crate) struct Mind {
     pub held_until: u64,
     /// Until then it goes for who challenged it and no one else.
     pub challenged_until: u64,
+    /// Whether it found no way to its target.
+    pub cut_off: bool,
+    pub homing: crate::homing::Homing,
 }
 
 impl Monster {

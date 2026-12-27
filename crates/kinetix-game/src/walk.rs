@@ -47,6 +47,11 @@ impl Walk {
     pub(crate) fn is_stepping(&self, now: u64) -> bool {
         self.ready_at > now
     }
+
+    /// Whether no step is left.
+    pub(crate) fn is_over(&self) -> bool {
+        self.path.is_empty()
+    }
 }
 
 /// Milliseconds a straight step takes on a ground.

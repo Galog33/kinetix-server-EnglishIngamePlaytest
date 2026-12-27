@@ -6,14 +6,13 @@
 use std::{cmp::Reverse, collections::BinaryHeap};
 
 use kinetix_core::{Direction, Position};
-use rustc_hash::FxHashMap;
 
 use crate::{CreatureId, Refusal, World, moving::Intent};
 
-/// Tiles looked at before giving up, enough for everything on the screen.
-const MOST_TILES: usize = 1000;
 /// How far from the start a path may go: the edge of the screen.
 const FARTHEST: u16 = 12;
+/// Tiles along each side of the area where a path is looked for.
+const SIDE: usize = 2 * FARTHEST as usize + 1;
 const STRAIGHT: u32 = 10;
 /// As much longer as the step takes.
 const DIAGONAL: u32 = 30;
@@ -28,6 +27,11 @@ pub(crate) struct Reach {
 }
 
 impl Reach {
+    pub const EXACT: Self = Self {
+        near: 0,
+        far: 0,
+        sight: false,
+    };
     pub const BESIDE: Self = Self {
         near: 0,
         far: 1,
@@ -114,18 +118,26 @@ impl World {
             let steps = along(position.x, target.x) + along(position.y, target.y);
             u32::from(steps) * STRAIGHT
         };
-        let mut open = BinaryHeap::from([Reverse((ahead(from), 0_u32, 0_u32))]);
-        let mut numbers = vec![from];
-        // Cost to get to a tile and the last step taken.
-        let mut best: FxHashMap<Position, (u32, Option<Direction>)> = FxHashMap::default();
-        best.insert(from, (0, None));
-        while let Some(Reverse((_, cost, number))) = open.pop() {
-            let here = *numbers.get(number as usize)?;
-            if best.get(&here).is_some_and(|&(known, _)| known < cost) {
+        // Every tile that a path may use has its place here, so that nothing
+        // has to be looked up: monsters ask for thousands of paths a second.
+        let mut known = [Known::default(); SIDE * SIDE];
+        let index = |position: Position| {
+            let along =
+                |at: u16, from: u16| usize::from(at) + usize::from(FARTHEST) - usize::from(from);
+            along(position.y, from.y) * SIDE + along(position.x, from.x)
+        };
+        known.get_mut(index(from))?.cost = 0;
+        // Where costs are the same, the first tile found goes first.
+        let mut found = 0_u32;
+        let mut open = BinaryHeap::with_capacity(64);
+        open.push(Reverse((ahead(from), 0_u32, found, (from.x, from.y))));
+        while let Some(Reverse((_, cost, _, (x, y)))) = open.pop() {
+            let here = Position::new(x, y, from.z);
+            if known.get(index(here))?.cost < cost {
                 continue;
             }
             if arrives(here) {
-                return walk_back(&best, here);
+                return walk_back(here, |tile| known.get(index(tile))?.step);
             }
             for direction in DIRECTIONS {
                 let Some(next) = here.step(direction) else {
@@ -140,22 +152,47 @@ impl World {
                     STRAIGHT
                 };
                 let total = cost + step;
-                if best.get(&next).is_some_and(|&(known, _)| known <= total) {
+                let tile = known.get_mut(index(next))?;
+                if tile.cost <= total || tile.closed {
                     continue;
                 }
-                if !self.may_enter(id, next) {
+                if tile.cost == u32::MAX && !self.may_enter(id, next) {
+                    tile.closed = true;
                     continue;
                 }
-                if numbers.len() >= MOST_TILES {
-                    return None;
-                }
-                best.insert(next, (total, Some(direction)));
-                let number = u32::try_from(numbers.len()).ok()?;
-                numbers.push(next);
-                open.push(Reverse((total + ahead(next), total, number)));
+                tile.cost = total;
+                tile.step = Some(direction);
+                found += 1;
+                open.push(Reverse((
+                    total + ahead(next),
+                    total,
+                    found,
+                    (next.x, next.y),
+                )));
             }
         }
         None
+    }
+}
+
+/// What is known of a tile while looking for a path.
+#[derive(Clone, Copy)]
+struct Known {
+    /// The least it takes to get there so far.
+    cost: u32,
+    /// The last step taken to get there.
+    step: Option<Direction>,
+    /// Whether nobody goes through it.
+    closed: bool,
+}
+
+impl Default for Known {
+    fn default() -> Self {
+        Self {
+            cost: u32::MAX,
+            step: None,
+            closed: false,
+        }
     }
 }
 
@@ -165,12 +202,12 @@ pub(crate) fn distance(one: Position, other: Position) -> u16 {
 }
 
 fn walk_back(
-    best: &FxHashMap<Position, (u32, Option<Direction>)>,
     end: Position,
+    step_to: impl Fn(Position) -> Option<Direction>,
 ) -> Option<Vec<Direction>> {
     let mut path = Vec::new();
     let mut here = end;
-    while let (_, Some(direction)) = *best.get(&here)? {
+    while let Some(direction) = step_to(here) {
         path.push(direction);
         let (dx, dy) = direction.offset();
         here = here.offset(-dx, -dy, 0)?;
