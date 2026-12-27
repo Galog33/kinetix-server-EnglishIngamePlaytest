@@ -570,9 +570,12 @@ local function give_coins(player, message)
 	giving[player:getId()] = { to = to, coins = coins }
 end
 
+local FROZEN = "Your account is frozen while our team looks into it. Please see your account page on the website."
+
 local function gave(player, gift, kind)
 	local problems = {
 		too_few = "You don't have this amount of coins.",
+		frozen = FROZEN,
 		nobody = "We couldn't find that player.",
 		oneself = "You cannot transfer coin to a character in the same account.",
 	}
@@ -657,6 +660,7 @@ function kinetix.hooks.store(who, kind, lines, total)
 	end
 	show_coins(player)
 	refuse(player, kind == "too_few" and "You don't have enough coins. Your purchase has been cancelled."
+		or kind == "frozen" and FROZEN
 		or kind == "name_taken" and "This name is already used, please try again!"
 		or WRONG)
 end

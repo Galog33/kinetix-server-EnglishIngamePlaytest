@@ -17,6 +17,7 @@ mod houses;
 mod hunt;
 mod imbuing;
 mod inspect;
+mod justice;
 mod mail;
 mod market;
 mod pace;
@@ -186,6 +187,7 @@ struct Game {
     reports: JoinSet<report::Reported>,
     reporting: HashSet<CreatureId>,
     desks: desk::Desks,
+    court: justice::Court,
     socials: social::Socials,
     /// Mail for characters who were read and are about to arrive.
     held_mail: Vec<(Posted, u32)>,
@@ -228,6 +230,7 @@ impl Game {
             reports: JoinSet::new(),
             reporting: HashSet::new(),
             desks: desk::Desks::default(),
+            court: justice::Court::default(),
             socials: social::Socials::default(),
             held_mail: Vec::new(),
             saves: VecDeque::new(),
@@ -346,6 +349,7 @@ impl Game {
                 Some(answered) = self.orders.join_next() => self.finish_order(answered),
                 Some(account) = self.credited.recv() => self.look_again(account),
                 Some(done) = self.desks.errands.join_next() => self.finish_errand(done),
+                Some(done) = self.court.trials.join_next() => self.finish_trial(done),
                 Some(done) = self.socials.done.join_next() => self.finish_deed(done),
                 Some(made) = self.ranks.join_next() => {
                     match made {
@@ -376,6 +380,7 @@ impl Game {
             self.scripts.settle(now);
             self.start_orders();
             self.collect_names();
+            self.hold_court();
             self.let_go();
             let goes_on = self.meet_demands();
             pace.end(Part::Telling);
@@ -405,7 +410,9 @@ impl Game {
         self.world.borrow_mut().note_fading_in_houses();
         self.save_world();
         while self.reports.join_next().await.is_some() {}
+        self.hold_court();
         while self.desks.errands.join_next().await.is_some() {}
+        while self.court.trials.join_next().await.is_some() {}
         while self.socials.done.join_next().await.is_some() {}
         info!("the world is closed");
     }

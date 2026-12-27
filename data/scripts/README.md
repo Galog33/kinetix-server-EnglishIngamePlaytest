@@ -11,7 +11,44 @@ Cada arquivo `.lua` desta pasta é lido sozinho quando o servidor abre. Para tir
 | `players/` | O que acontece quando alguém entra, sai ou sobe de nível: itens iniciais, bênçãos, descanso, treino fora do jogo, familiar |
 | `monsters/` | O que acontece quando certos monstros morrem |
 | `world/` | O servidor: salvamento diário e recorde de jogadores |
-| `doors/`, `staff/` | Portas e comandos da equipe |
+| `doors/` | Portas |
+| `commands/`, `staff/` | Comandos dos jogadores e da equipe |
+
+## Comandos
+
+```lua
+on.say({
+	words = "!cheer",
+	about = "Lights fireworks on a player.", -- shown by "!commands"
+	takes = {
+		{ "player", "player" },
+		{ "times", "number", least = 1, most = 5, otherwise = 1 },
+	},
+	run = function(player, given)
+		for _ = 1, given.times do
+			world.effect(given.player:position(), "holy")
+		end
+		player:message("You cheered for " .. given.player:name() .. ".")
+	end,
+})
+```
+
+Escreva em `takes` o que o comando recebe, na ordem e separado por vírgulas. O servidor lê, confere e explica ao jogador o que está errado: `run` só começa com tudo certo.
+
+| Tipo | O que chega |
+|---|---|
+| `text` | O que foi escrito; `longest` é o limite de letras. No fim da lista, pode ter vírgulas |
+| `number` | Número inteiro entre `least` e `most` |
+| `choice` | Uma das opções de `of = { "on", "off" }` |
+| `player` | Jogador que está no jogo |
+| `character` | Personagem que pode estar fora: `character` (número), `name` e `vocation` |
+| `creature` | Jogador, monstro ou NPC |
+| `item`, `monster` | Número do item, por nome ou número; nome do monstro |
+| `position` | `100, 200, 7` |
+
+`optional = true` permite deixar de fora, `otherwise` diz o valor quando falta (`"oneself"` é quem falou) e `below = true` recusa alguém do mesmo cargo ou acima. Sem `takes`, o que veio depois da palavra está em `given.text`.
+
+Para a equipe, ponha `access`: `tutor`, `senior tutor`, `gamemaster`, `community manager` ou `god`. Para os outros o comando nem existe, e cada uso fica anotado no banco, na tabela `staff_deeds`.
 
 ## Pisos
 

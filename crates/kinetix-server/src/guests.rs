@@ -63,7 +63,7 @@ impl Drop for Place {
 }
 
 /// One home has a whole range of addresses of the sixth version.
-fn house_of(address: IpAddr) -> IpAddr {
+pub fn house_of(address: IpAddr) -> IpAddr {
     match address.to_canonical() {
         IpAddr::V6(address) => {
             let [a, b, c, d, ..] = address.segments();

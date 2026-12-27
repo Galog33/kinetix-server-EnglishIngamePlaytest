@@ -23,6 +23,7 @@ mod progress;
 mod purchase;
 mod report;
 mod social;
+mod staff;
 mod storage;
 mod website;
 mod wheel;
@@ -56,6 +57,7 @@ pub use social::{
     Asker, Circle, Deed, Found, Friendship, Invitation, Member, News, Notice, Openness, Portrait,
     Social,
 };
+pub use staff::{Ban, Bar, Deed as StaffDeed, Present, Ruling};
 pub use storage::{
     CharacterSave, Delivery, Known, LoadError, Opened, Request, Save, Storage, StorageError,
 };

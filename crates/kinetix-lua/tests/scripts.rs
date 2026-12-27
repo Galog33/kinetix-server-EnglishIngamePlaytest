@@ -322,13 +322,73 @@ fn commands_ask_for_the_rank() {
     let game = game();
     game.load(&own(
         "words",
-        "on.say{ words = '!hello', access = 1, run = function(player, word, rest) player:message(word .. '|' .. rest) end }
-         on.say{ words = '/god', access = 6, run = function(player) player:message('god') end }",
+        "on.say{ words = '!hello', run = function(player, given) player:message(given.word .. '|' .. given.text) end }
+         on.say{ words = '/god', access = 'god', run = function(player) player:message('god') end }",
     ));
     assert!(game.engine.say(game.player, "!hello  there you ", 0));
     assert!(!game.engine.say(game.player, "!hellos", 0));
     assert!(!game.engine.say(game.player, "/god", 0));
     assert_eq!(game.told(), ["!hello|there you"]);
+}
+
+/// What a command takes comes read and checked, or the player is told why not.
+#[test]
+fn commands_get_what_they_ask_for() {
+    let game = game();
+    game.load(&own(
+        "takes",
+        "local function show(player, given)
+             player:message(('%s|%s|%s|%s'):format(given.who:name(), given.how_many, given.mode, tostring(given.why)))
+         end
+         on.say{ words = '!take', run = show, takes = {
+             { 'who', 'player', otherwise = 'oneself' }, { 'how_many', 'number', least = 1, most = 50, otherwise = 3 },
+             { 'mode', 'choice', of = { 'One', 'Two' }, otherwise = 'One' }, { 'why', 'text', longest = 9, optional = true } } }
+         on.say{ words = '!at', takes = { { 'place', 'position' } }, run = function(player, given)
+             player:message(('%d %d %d'):format(given.place.x, given.place.y, given.place.z)) end }
+         on.say{ words = '!none', takes = {}, run = function(player) player:message('none') end }",
+    ));
+    for (said, answer) in [
+        ("!take", "Tester|3|One|nil"),
+        ("!take tester , 50, TWO, a, b,c", "Tester|50|Two|a, b,c"),
+        ("!take ,,two", "Tester|3|Two|nil"),
+        ("!take nobody", "A player with this name is not online."),
+        (
+            "!take tester, 0",
+            "The how many must be a whole number from 1 to 50.",
+        ),
+        (
+            "!take tester, 0x10",
+            "The how many must be a whole number from 1 to 50.",
+        ),
+        (
+            "!take tester, 1e1",
+            "The how many must be a whole number from 1 to 50.",
+        ),
+        (
+            "!take tester, nan",
+            "The how many must be a whole number from 1 to 50.",
+        ),
+        (
+            "!take tester, 1, three",
+            "The mode must be one of: One, Two.",
+        ),
+        (
+            "!take tester, 1, one, much too long",
+            "The why may have up to 9 letters.",
+        ),
+        ("!at 100, 200, 7", "100 200 7"),
+        ("!at {x = 100, y = 200, z = 7}", "100 200 7"),
+        (
+            "!at 70000, 200, 7",
+            "A position is written like this: 100, 200, 7.",
+        ),
+        ("!at", "Use: !at x, y, z"),
+        ("!none", "none"),
+        ("!none at all", "Use: !none"),
+    ] {
+        assert!(game.engine.say(game.player, said, 0));
+        assert_eq!(game.told(), [answer], "{said}");
+    }
 }
 
 #[test]

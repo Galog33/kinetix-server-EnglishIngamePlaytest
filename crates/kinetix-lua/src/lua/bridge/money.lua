@@ -68,6 +68,8 @@ local function whom(name)
 	return nil
 end
 
+kinetix.hooks.whom, kinetix.hooks.with_names = whom, money.with_names
+
 function kinetix.hooks.named(who, name, character, right, vocation)
 	local now = os.time()
 	for key, it in pairs(known) do

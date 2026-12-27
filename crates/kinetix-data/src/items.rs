@@ -272,6 +272,8 @@ pub struct ItemTypes {
     gear: HashMap<u16, Box<Gear>, FxBuildHasher>,
     notes: HashMap<u16, Box<Notes>, FxBuildHasher>,
     papers: HashMap<u16, Paper, FxBuildHasher>,
+    /// Looks of creatures the client can show. Others may close it.
+    looks: HashSet<u16, FxBuildHasher>,
     /// What mastering a weapon teaches, by its number in the list of those.
     proficiencies: HashMap<u16, u16, FxBuildHasher>,
     beds: HashMap<u16, Bed, FxBuildHasher>,
@@ -286,9 +288,13 @@ impl ItemTypes {
     /// Fails if the file is damaged.
     pub fn from_appearances(file: &[u8]) -> Result<Self, ItemsError> {
         const OBJECT: u64 = 1;
+        const OUTFIT: u64 = 2;
         let mut items = Self::default();
         for field in Fields::new(file) {
-            let (OBJECT, object) = field? else { continue };
+            let (kind, object) = field?;
+            if kind != OBJECT && kind != OUTFIT {
+                continue;
+            }
             let mut id = 0;
             let mut flags = None;
             let mut name = Cow::default();
@@ -301,7 +307,9 @@ impl ItemTypes {
                 }
             }
             let id = u16::try_from(id).map_err(|_| ItemsError::IdOutOfRange(id))?;
-            if let Some(flags) = flags {
+            if kind == OUTFIT {
+                items.looks.insert(id);
+            } else if let Some(flags) = flags {
                 if flags.clone().any(|flag| matches!(flag, Ok((10 | 11, _)))) {
                     items.papers.insert(id, Paper::default());
                 }
@@ -317,6 +325,12 @@ impl ItemTypes {
         items.types.shrink_to_fit();
         items.names.shrink_to_fit();
         Ok(items)
+    }
+
+    /// Whether the client can show a creature with this look.
+    #[must_use]
+    pub fn has_look(&self, look: u16) -> bool {
+        self.looks.contains(&look)
     }
 
     pub fn insert(&mut self, id: u16, item: ItemType) {

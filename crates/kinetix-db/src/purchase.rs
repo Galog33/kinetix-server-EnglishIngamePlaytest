@@ -11,7 +11,7 @@ use sqlx::{AssertSqlSafe, MySqlConnection, MySqlPool, Row};
 
 use kinetix_core::{Coins, Price, Sibling, StoreEntry};
 
-use crate::{Database, character::number, website};
+use crate::{Database, character::number, staff, website};
 
 const PAID: u8 = 0;
 const DELIVERED: u8 = 1;
@@ -59,6 +59,8 @@ pub enum Charge {
     },
     /// There are not enough coins; these are the ones there are.
     TooFew(Coins),
+    /// The website holds the account while the staff looks into it.
+    Frozen,
     /// The new name is of somebody else.
     NameTaken,
     /// The account or the character do not exist any more, or what was bought
@@ -83,6 +85,8 @@ pub enum GiftAnswer {
         to: u32,
     },
     TooFew(Coins),
+    /// The website holds the account while the staff looks into it.
+    Frozen,
     Nobody,
     /// It is the same account.
     Oneself,
@@ -208,6 +212,11 @@ pub(crate) async fn charge(
     (run, id): (u64, u64),
     bill: &Bill,
 ) -> Result<Charge, sqlx::Error> {
+    // Before the transaction: with two connections each, many at once would
+    // wait for each other.
+    if staff::is_frozen(&database.website, bill.account).await? {
+        return Ok(Charge::Frozen);
+    }
     let game = &*database.game_name;
     let mut transaction = database.website.begin().await?;
     // The next server gives back what this one leaves open. If it is already
@@ -473,6 +482,11 @@ pub(crate) async fn sales(website: &MySqlPool) -> Result<Vec<(String, u32)>, sql
 }
 
 pub(crate) async fn give(website: &MySqlPool, gift: &Gift) -> Result<GiftAnswer, sqlx::Error> {
+    // Before the transaction, as above: with two connections each, many at once would
+    // wait for each other.
+    if staff::is_frozen(website, gift.from.0).await? {
+        return Ok(GiftAnswer::Frozen);
+    }
     let mut transaction = website.begin().await?;
     let to = sqlx::query("SELECT account_id FROM players WHERE name = ? AND deletion = 0")
         .bind(&gift.to)

@@ -15,8 +15,8 @@ use kinetix_data::{
     otbm::{RawItem, RawTile},
 };
 use kinetix_db::{
-    Answer, Character, CharacterSave, Charge, Goods, Known, Membership, Progress, Ranked, Request,
-    StoredFall, StoredPerk, StoredWeapon,
+    Answer, Character, CharacterSave, Charge, Goods, Known, Membership, Present, Progress, Ranked,
+    Request, Ruling, StoredFall, StoredPerk, StoredWeapon,
 };
 use kinetix_protocol::{
     Assigned, Closeness, ExivaView, ForgeRequest, FriendRequest, Handling, HouseAction, Inspected,
@@ -25,7 +25,7 @@ use kinetix_protocol::{
 };
 use tokio::sync::mpsc::{Receiver, UnboundedReceiver};
 
-use kinetix_game::{CoinSale, MarketOrder, Order, Wanted};
+use kinetix_game::{CoinSale, MarketOrder, Order, Verdict, Wanted};
 
 use super::*;
 
@@ -273,6 +273,10 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::Report { .. }
             | Request::Reports { .. }
             | Request::SettleReport { .. }
+            | Request::Ban { .. }
+            | Request::Pardon { .. }
+            | Request::NoteDeed(_)
+            | Request::Barred { .. }
             | Request::Coins { .. }
             | Request::Charge { .. }
             | Request::GiveBack { .. }
@@ -1092,7 +1096,7 @@ async fn scripts_answer_players_and_are_saved_with_them() {
             "chest",
             r#"
             on.login(function(player) player:message("Welcome!") end)
-            on.say { words = "!where", access = 1, run = function(player) player:message("Here.") end }
+            on.say { words = "!where", run = function(player) player:message("Here.") end }
             on.use { type = 102, run = function(use)
                 local player = use.player
                 if player:data("opened") then
@@ -2151,6 +2155,169 @@ async fn a_report_quotes_what_was_really_said() {
     game.flush();
     assert!(tells(&drain(&mut ana), "Thank you for reporting Tester 2."));
     assert!(game.reporting.is_empty());
+}
+
+/// Answers what the staff or the server asked the database about bans.
+async fn rule(game: &mut Game, requests: &mut Requests, answer: impl FnOnce(Request) -> bool) {
+    game.hold_court();
+    let asked = std::iter::from_fn(|| requests.try_recv().ok()).find(|asked| {
+        matches!(
+            asked,
+            Request::Ban { .. } | Request::Pardon { .. } | Request::Barred { .. }
+        )
+    });
+    assert!(answer(asked.unwrap()));
+    let done = game.court.trials.join_next().await.unwrap();
+    game.finish_trial(done);
+    game.flush();
+}
+
+fn decide(game: &Game, by: CreatureId, name: &str, days: u16, address: bool) {
+    let verdict = Verdict::Ban {
+        name: name.into(),
+        days,
+        reason: "stealing".into(),
+        address,
+    };
+    assert!(game.world.borrow_mut().decide(by, verdict));
+}
+
+/// Whoever is banned leaves at once and what it did is saved; the other one,
+/// who plays from elsewhere, stays.
+#[tokio::test]
+async fn whoever_is_banned_leaves_at_once() {
+    let (mut game, mut requests) = game();
+    let mut staff = enter((&mut game, &mut requests), 1, character(1, 1010)).await;
+    let mut bad = enter((&mut game, &mut requests), 2, character(2, 1012)).await;
+    let mut good = enter((&mut game, &mut requests), 3, character(3, 1014)).await;
+    let (id, thief) = (player(&game, 1), player(&game, 2));
+    {
+        let mut world = game.world.borrow_mut();
+        world.creature_mut(id).unwrap().player_mut().unwrap().rank = kinetix_game::STAFF;
+        let player = world.creature_mut(thief).and_then(Creature::player_mut);
+        player.unwrap().address = Some(IpAddr::from([10, 0, 0, 2]));
+    }
+    game.court.looks_at = u64::MAX;
+    drain(&mut staff);
+    drain(&mut good);
+    requests_of(&mut requests);
+
+    decide(&game, id, "Tester 2", 7, false);
+    rule(&mut game, &mut requests, |asked| {
+        let Request::Ban { ban, reply } = asked else {
+            return false;
+        };
+        assert_eq!((&*ban.name, ban.days, ban.address), ("Tester 2", 7, None));
+        assert_eq!(ban.by, (1, kinetix_game::STAFF));
+        let banned = Ruling::Banned {
+            account: 2,
+            name: "Tester 2".into(),
+            days: 14,
+        };
+        reply.send(Ok(banned)).is_ok()
+    })
+    .await;
+    assert!(tells(
+        &drain(&mut staff),
+        "Tester 2 is banned for the next 14 days."
+    ));
+    assert!(game.world.borrow().creature(thief).is_none());
+    drain(&mut bad);
+    assert!(bad.is_closed(), "the connection ends");
+    assert!(game.world.borrow().creature(player(&game, 3)).is_some());
+    let saved = saves(&mut requests).concat();
+    assert!(
+        saved.iter().any(|save| save.character == 2),
+        "nothing is lost"
+    );
+}
+
+/// An address is only banned if nobody of the staff plays from it, and takes
+/// everyone who does.
+#[tokio::test]
+async fn a_banned_address_takes_everyone_but_the_staff() {
+    let (mut game, mut requests) = game();
+    let mut staff = enter((&mut game, &mut requests), 1, character(1, 1010)).await;
+    let _one = enter((&mut game, &mut requests), 2, character(2, 1012)).await;
+    let _other = enter((&mut game, &mut requests), 3, character(3, 1014)).await;
+    let id = player(&game, 1);
+    let (one, other) = (player(&game, 2), player(&game, 3));
+    let set = |game: &Game, id, rank, last| {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(id).and_then(Creature::player_mut);
+        let player = player.unwrap();
+        player.rank = rank;
+        player.address = Some(IpAddr::from([10, 0, 0, last]));
+    };
+    set(&game, id, 5, 9);
+    set(&game, one, 1, 9);
+    set(&game, other, 1, 9);
+    game.court.looks_at = u64::MAX;
+    drain(&mut staff);
+    requests_of(&mut requests);
+
+    decide(&game, id, "Tester 2", 7, true);
+    game.hold_court();
+    game.flush();
+    assert!(tells(&drain(&mut staff), "Someone of the staff plays"));
+    assert!(requests_of(&mut requests).is_empty());
+
+    set(&game, id, 5, 1);
+    decide(&game, id, "Tester 2", 7, true);
+    rule(&mut game, &mut requests, |asked| {
+        let Request::Ban { ban, reply } = asked else {
+            return false;
+        };
+        assert_eq!(ban.address, Some(IpAddr::from([10, 0, 0, 9])));
+        let banned = Ruling::Banned {
+            account: 2,
+            name: "Tester 2".into(),
+            days: 7,
+        };
+        reply.send(Ok(banned)).is_ok()
+    })
+    .await;
+    let world = game.world.borrow();
+    assert!(world.creature(one).is_none() && world.creature(other).is_none());
+    assert!(world.creature(id).is_some());
+}
+
+/// The website bans and freezes without telling the server, which asks from
+/// time to time.
+#[tokio::test]
+async fn who_the_website_bars_leaves_soon() {
+    let (mut game, mut requests) = game();
+    let _ana = enter((&mut game, &mut requests), 1, character(1, 1010)).await;
+    let _bob = enter((&mut game, &mut requests), 2, character(2, 1012)).await;
+    let bob = player(&game, 2);
+    requests_of(&mut requests);
+    game.court.looks_at = 0;
+    rule(&mut game, &mut requests, |asked| {
+        let Request::Barred { mut present, reply } = asked else {
+            return false;
+        };
+        present.accounts.sort_unstable();
+        assert_eq!(present.accounts, [1, 2]);
+        let barred = Present {
+            accounts: vec![2],
+            addresses: Vec::new(),
+        };
+        reply.send(Ok(barred)).is_ok()
+    })
+    .await;
+    assert!(game.world.borrow().creature(bob).is_none());
+    assert!(game.world.borrow().creature(player(&game, 1)).is_some());
+    // Not again right away.
+    game.hold_court();
+    assert!(requests_of(&mut requests).is_empty());
+}
+
+/// Everything asked so far about bans.
+fn requests_of(requests: &mut Requests) -> Vec<Request> {
+    let asked = std::iter::from_fn(|| requests.try_recv().ok());
+    asked
+        .filter(|asked| matches!(asked, Request::Ban { .. } | Request::Barred { .. }))
+        .collect()
 }
 
 #[tokio::test]

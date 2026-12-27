@@ -3,7 +3,7 @@
 
 //! What only scripts of the staff ask for.
 
-use kinetix_game::{Creature, Demand, Gate, Silence};
+use kinetix_game::{Creature, Demand, Gate, Silence, Verdict};
 
 use crate::object::Who;
 
@@ -61,6 +61,23 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("save_all", |world, ()| world.demand(Demand::Save))?;
     natives.change("shut_down", |world, ()| world.demand(Demand::Shutdown))?;
     natives.change("clean_map", |world, ()| world.clean_map())?;
+    // The answer comes once the database knows. False for who is not of the
+    // staff.
+    natives.change(
+        "ban",
+        |world, (who, name, days, reason, address): (Who, String, u16, String, bool)| {
+            let ban = Verdict::Ban {
+                name,
+                days,
+                reason,
+                address,
+            };
+            world.decide(who.0, ban)
+        },
+    )?;
+    natives.change("pardon", |world, (who, name): (Who, String)| {
+        world.decide(who.0, Verdict::Pardon { name })
+    })?;
     // None while nobody plays it.
     natives.ask("address", |world, who: Who| {
         let player = world.creature(who.0).and_then(Creature::player);

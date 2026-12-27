@@ -26,6 +26,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         .map(|(name, numbers)| Look { name, numbers })
         .collect::<Vec<_>>()
     })?;
+    natives.ask("is_look", |world, look: u16| {
+        world.item_types().has_look(look)
+    })?;
     natives.ask(
         "has_outfit",
         |world, (who, look, addons): (Who, u16, u8)| world.has_outfit(who.0, look, addons),

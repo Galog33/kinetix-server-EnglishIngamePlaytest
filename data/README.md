@@ -42,6 +42,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - as portas são as de `scripts/doors`; as antigas saíram;
 - escadas, comida, poções, corda e pá são do servidor; os scripts delas saíram;
 - os itens de uso e os objetos do mapa são os de `scripts/items` e `scripts/objects`; os antigos saíram;
-- os pisos, as armas com efeito especial e as rotinas de jogadores e do servidor são os de `scripts/`; os antigos saíram.
+- os pisos, as armas com efeito especial e as rotinas de jogadores e do servidor são os de `scripts/`; os antigos saíram;
+- os comandos dos jogadores e da equipe são os de `scripts/commands` e `scripts/staff`; os antigos saíram, menos três que esperam os seus sistemas.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

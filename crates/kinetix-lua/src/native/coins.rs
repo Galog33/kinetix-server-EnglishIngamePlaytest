@@ -108,6 +108,7 @@ pub fn told(lua: &Lua, reply: &Reply) -> mlua::Result<(&'static str, Option<Vec<
         Reply::Coins => "coins",
         Reply::Paid => "paid",
         Reply::TooFew => "too_few",
+        Reply::Frozen => "frozen",
         Reply::NameTaken => "name_taken",
         Reply::Failed => "failed",
         Reply::Given => "given",

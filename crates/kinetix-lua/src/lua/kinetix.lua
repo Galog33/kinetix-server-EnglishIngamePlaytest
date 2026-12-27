@@ -864,17 +864,6 @@ function kinetix.check_deaths()
 	end
 end
 
--- Commands; `access` is the lowest rank that has them, 1 for everyone.
-function on.say(given)
-	options(given, { words = 1, access = 1, run = 1 }, "on.say")
-	local number = kinetix.keep(given.run)
-	for _, word in each(given.words) do
-		if not native.answer_word(word, number, whole(given.access, "access", 1, 6)) then
-			fail("on.say: another script answers for '%s'", word)
-		end
-	end
-end
-
 for _, event in ipairs({ "login", "logout", "startup", "shutdown" }) do
 	on[event] = function(run)
 		if type(run) ~= "function" then

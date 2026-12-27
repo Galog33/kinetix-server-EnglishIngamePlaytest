@@ -374,7 +374,7 @@ impl Game {
             .ok_or_else(|| "A player with this name is not online.".into())
     }
 
-    fn name_of(&self, id: CreatureId) -> String {
+    pub(super) fn name_of(&self, id: CreatureId) -> String {
         self.world
             .borrow()
             .creature(id)

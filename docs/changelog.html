@@ -37,6 +37,15 @@
 <div class="in">
 <p>O projeto ainda não tem versões numeradas. Cada item abaixo é uma entrega já publicada no repositório.</p>
 <ol class="log" reversed>
+<li><div><h3>Banimentos e comandos</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Os comandos dos jogadores e da equipe foram reescritos na linguagem do Kinetix, um por um, com revisão de segurança. E agora dá para banir pelo jogo.</p><ul>
+<li>Quem é banido sai na hora. Antes, um banimento só valia na próxima entrada.</li>
+<li>Banimentos somam, como no oficial, e há banimento de endereço para casos graves.</li>
+<li>O servidor respeita também o que foi decidido no site: endereço banido e conta congelada, inteira ou só na economia.</li>
+<li>Ninguém da equipe decide sobre alguém do mesmo cargo ou acima, e todo comando dela fica anotado.</li>
+<li>Os comandos explicam como são usados quando falta algo, e <i>!commands</i> mostra só os que você pode usar.</li>
+<li>Criar um comando ficou curto: você escreve o que ele recebe, e o servidor lê e confere. Há <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">um guia</a>.</li>
+<li>Saíram <i>!autoloot</i>, <i>!emote</i> e <i>!hiddenshop</i>, que não tinham efeito, e os comandos que só serviam para testes.</li>
+</ul></div></li>
 <li><div><h3>Pisos, armas e rotinas do servidor</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Água, armadilhas, placas de nível, neve, forno, flechas que explodem, itens iniciais, bênçãos de iniciante, descanso, treino fora do jogo, familiares, troca de nome obrigatória e salvamento diário foram reescritos na linguagem do Kinetix, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">um guia</a> para criar os seus.</p><ul>
 <li>Quatro posturas que não faziam nada nas lutas agora funcionam: Divine Defiance, Shared Conservation e as duas auras do Sorcerer.</li>
 <li>Flechas especiais não chamam mais um script a cada tiro, e o tiro com elas voltou a treinar a habilidade.</li>
@@ -46,7 +55,7 @@
 <li>O familiar aparece sempre: antes podia ficar invisível para quem não tinha escolhido a aparência dele.</li>
 <li>Quem perde o premium perde também a aparência de familiar da vocação, e a recebe de volta ao renovar.</li>
 <li>Saíram 51 arquivos antigos. Parte deles repetia o que o servidor já faz sozinho.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f8ef8e1">Ver no GitHub</a></p></div></li>
 <li><div><h3>Apresentação no console</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Ao abrir, o servidor mostra primeiro o nome Kinetix Server, a versão, o autor, Lucas Giovanni, a licença e o endereço do projeto. As mensagens de abertura vêm logo abaixo.</p><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/953c16d">Ver no GitHub</a></p></div></li>
 <li><div><h3>Itens de uso e objetos do mapa</h3><time datetime="2026-12-27">27 de dezembro de 2026</time></div><div><p>Sacolas, pratos especiais, montarias e roupas em item, brinquedos, moedas, barris de poção, tapetes, janelas, camas e lâmpadas foram reescritos em listas curtas: 1.112 tipos de item. Para criar uma sacola nova ou mudar uma chance, basta mexer em uma linha, com um guia ao lado.</p><ul>
 <li>Cobrar e entregar agora é um passo só: se algo der errado, ninguém perde o que pagou nem recebe duas vezes.</li>

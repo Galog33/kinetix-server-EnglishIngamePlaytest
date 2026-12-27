@@ -855,53 +855,6 @@ function Player:doCheckBossRoom(bossName, fromPos, toPos)
 	return true
 end
 
-function CheckDustLevel(monsterForge, player)
-	local canSetFiendish = false
-	local canSetInfluenced
-	if type(monsterForge) == "string" and monsterForge == "fiendish" then
-		canSetFiendish = true
-	end
-	local influencedLevel
-	if not canSetFiendish then
-		influencedLevel = tonumber(monsterForge)
-	end
-	if influencedLevel and influencedLevel > 0 then
-		if influencedLevel > 5 then
-			player:sendCancelMessage("Invalid influenced level.")
-			return false
-		end
-		canSetInfluenced = true
-	end
-	return canSetFiendish, canSetInfluenced, influencedLevel
-end
-
-function SetFiendish(monsterType, position, player, monster)
-	if monsterType and not monsterType:isForgeCreature() then
-		player:sendCancelMessage("Only allowed monsters can be fiendish.")
-		return false
-	end
-	monster:setFiendish(position, player)
-end
-
-function SetInfluenced(monsterType, monster, player, influencedLevel)
-	if monsterType and not monsterType:isForgeCreature() then
-		player:sendCancelMessage("Only allowed monsters can be influenced.")
-		return false
-	end
-	local influencedMonster = Monster(ForgeMonster:pickInfluenced())
-	-- If it's reached the limit, we'll remove one to add the new one.
-	if ForgeMonster:exceededMaxInfluencedMonsters() then
-		if influencedMonster then
-			Game.removeInfluencedMonster(influencedMonster:getId())
-		end
-	end
-	if not Game.addInfluencedMonster(monster, influencedLevel) then
-		player:sendCancelMessage("Could not add influenced monster.")
-		return false
-	end
-	return true
-end
-
 function ReloadDataEvent(cid)
 	local player = Player(cid)
 	if not player then
@@ -909,21 +862,6 @@ function ReloadDataEvent(cid)
 	end
 
 	player:reloadData()
-end
-
-function HasValidTalkActionParams(player, param, usage)
-	if not param or param == "" then
-		player:sendCancelMessage("Command param required. Usage: " .. usage)
-		return false
-	end
-
-	local split = param:split(",")
-	if not split[2] then
-		player:sendCancelMessage("Insufficient parameters. Usage: " .. usage)
-		return false
-	end
-
-	return true
 end
 
 function FormatNumber(number)

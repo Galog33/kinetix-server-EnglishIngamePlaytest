@@ -4,7 +4,6 @@
 -- What the scripts of `base` and `global` ask about the rules of the game. How
 -- fast players grow and the kind of world are in config.toml.
 adventurersBlessingLevel = 21
-autoLoot = false
 bestiaryRateCharmShopPrice = 1.0
 bossDefaultTimeToDefeat = 20 * 60 -- 20 minutes
 bossDefaultTimeToFightAgain = 20 * 60 * 60 -- 20 hours
@@ -13,7 +12,6 @@ buyBlessCommandFee = 0
 dayKillsToRedSkull = 3
 depotBoxes = 20
 echoRaidsEnabled = true
-emoteSpells = false
 experienceDisplayRates = true
 familiarTime = 30
 forgeAmountMultiplier = 3
@@ -68,7 +66,6 @@ toggleImbuementShrineStorage = false
 toggleReceiveReward = false
 toggleTravelsFree = false
 toogleHazardSystem = true
-vipAutoLootVipOnly = false
 vipBonusExp = 0
 vipBonusLoot = 0
 vipBonusSkill = 0

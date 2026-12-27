@@ -34,6 +34,31 @@ pub enum Demand {
     Shutdown,
 }
 
+/// A command that someone of the staff used, as it was said.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StaffDeed {
+    pub character: u32,
+    pub name: String,
+    pub words: String,
+    pub position: Position,
+}
+
+/// What someone of the staff decided about a character, who may be away.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Verdict {
+    Ban {
+        name: String,
+        /// Zero for good.
+        days: u16,
+        reason: String,
+        /// Where it plays from as well.
+        address: bool,
+    },
+    Pardon {
+        name: String,
+    },
+}
+
 /// Where a player may not speak.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Silence {
@@ -200,6 +225,37 @@ impl World {
         if !self.demands.contains(&demand) {
             self.demands.push(demand);
         }
+    }
+
+    /// Keeps note of a command that only the staff has.
+    pub fn note_deed(&mut self, id: CreatureId, words: &str) {
+        let deed = self.creature(id).and_then(|creature| {
+            Some(StaffDeed {
+                character: creature.player()?.character,
+                name: creature.name.to_string(),
+                words: words.to_owned(),
+                position: creature.position,
+            })
+        });
+        self.deeds.extend(deed);
+    }
+
+    pub fn take_deeds(&mut self) -> Vec<StaffDeed> {
+        std::mem::take(&mut self.deeds)
+    }
+
+    /// Asks the server to carry out what someone of the staff decided. False
+    /// for who is not of the staff.
+    pub fn decide(&mut self, id: CreatureId, verdict: Verdict) -> bool {
+        let may = self.has_access(id);
+        if may {
+            self.verdicts.push((id, verdict));
+        }
+        may
+    }
+
+    pub fn take_verdicts(&mut self) -> Vec<(CreatureId, Verdict)> {
+        std::mem::take(&mut self.verdicts)
     }
 
     pub fn take_demands(&mut self) -> Vec<Demand> {

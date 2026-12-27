@@ -768,6 +768,19 @@ impl World {
             .filter(|(_, creature)| creature.player().is_some())
     }
 
+    /// Everyone with a name, monsters and NPCs too, in the order they came.
+    /// Letter case does not matter. It looks at every creature: only for
+    /// commands.
+    #[must_use]
+    pub fn creatures_named(&self, name: &str) -> Vec<CreatureId> {
+        let mut found: Vec<_> = (self.creatures.iter())
+            .filter(|(_, creature)| creature.name.eq_ignore_ascii_case(name))
+            .map(|(id, creature)| (creature.number(), id))
+            .collect();
+        found.sort_unstable();
+        found.into_iter().map(|(_, id)| id).collect()
+    }
+
     /// Tells something for others to translate, such as an effect.
     pub fn announce(&mut self, event: GameEvent) {
         self.emit(event);

@@ -195,6 +195,7 @@ impl Game {
                 self.world.borrow_mut().set_coins(id, coins);
                 Reply::TooFew
             }
+            Ok(Charge::Frozen) => Reply::Frozen,
             Ok(Charge::NameTaken) => Reply::NameTaken,
             Ok(Charge::Gone) => Reply::Failed,
             Err(problem) => {
@@ -212,7 +213,9 @@ impl Game {
         let (paid, coins, refusal) = match charge {
             Ok(Charge::Paid { number, coins, .. }) => (Some(number), Some(coins), None),
             Ok(Charge::TooFew(coins)) => (None, Some(coins), Some(Refusal::NotEnoughCoins)),
-            Ok(Charge::Gone | Charge::NameTaken) => (None, None, Some(Refusal::NotPossible)),
+            Ok(Charge::Gone | Charge::Frozen | Charge::NameTaken) => {
+                (None, None, Some(Refusal::NotPossible))
+            }
             Err(problem) => {
                 warn!("coins for the market could not be taken: {problem}");
                 (None, None, Some(Refusal::NotPossible))
@@ -263,6 +266,7 @@ impl Game {
                 world.set_coins(id, coins);
                 Reply::TooFew
             }
+            Ok(GiftAnswer::Frozen) => Reply::Frozen,
             Ok(GiftAnswer::Nobody) => Reply::Nobody,
             Ok(GiftAnswer::Oneself) => Reply::Oneself,
             Err(problem) => {

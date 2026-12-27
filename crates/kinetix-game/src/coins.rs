@@ -45,6 +45,8 @@ pub enum Reply {
     /// What was bought is paid and has to be given now.
     Paid,
     TooFew,
+    /// The website holds the account while the staff looks into it.
+    Frozen,
     NameTaken,
     /// Nothing was done, for a reason that is not of the player.
     Failed,

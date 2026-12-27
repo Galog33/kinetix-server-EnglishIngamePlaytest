@@ -56,6 +56,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.ask("players", |world, ()| {
         super::all(world.players().map(|(id, _)| id))
     })?;
+    natives.ask("creatures_named", |world, name: String| {
+        super::all(world.creatures_named(&name))
+    })?;
     natives.add("creature", |lua, (who, what): (Who, String)| {
         let context = Context::of(lua)?;
         let world = context.world();

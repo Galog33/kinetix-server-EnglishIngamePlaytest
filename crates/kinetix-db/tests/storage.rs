@@ -14,10 +14,10 @@ use kinetix_core::{
     Sibling, StoredItem, Tenant,
 };
 use kinetix_db::{
-    Answer, Bill, Character, CharacterSave, Charge, Database, Deed, Delivery, Gift, GiftAnswer,
-    Goods, LoadError, LoginError, Measure, News, Notice, OpenError, Opened, Openness, Pass, Report,
-    Save, Skill, Storage, StorageError, StoredExiva, StoredFall, StoredGem, StoredHunt, StoredPerk,
-    StoredPrey, StoredWeapon, StoredWheel,
+    Answer, Ban, Bar, Bill, Character, CharacterSave, Charge, Database, Deed, Delivery, Gift,
+    GiftAnswer, Goods, LoadError, LoginError, Measure, News, Notice, OpenError, Opened, Openness,
+    Pass, Present, Report, Ruling, Save, Skill, StaffDeed, Storage, StorageError, StoredExiva,
+    StoredFall, StoredGem, StoredHunt, StoredPerk, StoredPrey, StoredWeapon, StoredWheel,
 };
 use sqlx::{AssertSqlSafe, MySqlPool, mysql::MySqlConnectOptions};
 
@@ -53,7 +53,14 @@ CREATE TABLE store_history (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UN
   description VARCHAR(3500) NOT NULL, coin_type TINYINT(1) NOT NULL DEFAULT 0, coin_amount INT NOT NULL, time BIGINT UNSIGNED NOT NULL,
   timestamp INT NOT NULL DEFAULT 0, coins INT NOT NULL DEFAULT 0);
 CREATE TABLE account_sessions (id VARCHAR(191) PRIMARY KEY, account_id INT UNSIGNED, expires BIGINT UNSIGNED);
-CREATE TABLE account_bans (account_id INT PRIMARY KEY, reason VARCHAR(255), expires_at BIGINT);
+CREATE TABLE account_bans (account_id INT UNSIGNED PRIMARY KEY, reason VARCHAR(255) NOT NULL, banned_at BIGINT NOT NULL,
+  expires_at BIGINT NOT NULL, banned_by INT NOT NULL);
+CREATE TABLE account_ban_history (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL, reason VARCHAR(255) NOT NULL,
+  banned_at BIGINT NOT NULL, expired_at BIGINT NOT NULL, banned_by INT NOT NULL);
+CREATE TABLE ip_bans (ip INT PRIMARY KEY, reason VARCHAR(255) NOT NULL, banned_at BIGINT NOT NULL, expires_at BIGINT NOT NULL,
+  banned_by INT NOT NULL);
+CREATE TABLE account_freezes (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL, level VARCHAR(10) NOT NULL,
+  lifted_at TIMESTAMP NULL);
 CREATE TABLE player_namelocks (player_id INT PRIMARY KEY);
 CREATE TABLE character_options (player_id INT UNSIGNED PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
   hidden TINYINT(1) NOT NULL DEFAULT 0, main TINYINT(1) NOT NULL DEFAULT 0,
@@ -255,7 +262,8 @@ async fn from_nothing(fixture: &Fixture) {
          INSERT INTO players (id, account_id, name, conditions) VALUES (1, 1, 'Ana', ''), (2, 1, 'Bia', ''); \
          INSERT INTO account_sessions VALUES (SHA2('kinetix-automatic-test', 256), 1, 1900000000)")
     .await;
-    let ana = database.authorize(TOKEN, "Ana", NOW).await.unwrap();
+    let home = "10.0.0.1".parse().unwrap();
+    let ana = database.authorize(TOKEN, "Ana", home, NOW).await.unwrap();
     let Opened { storage, task, .. } = Storage::start(database).await.unwrap();
     let ana = storage.load(ana).await.unwrap();
     assert_eq!((ana.progress.experience, ana.progress.health), (0, 150));
@@ -323,6 +331,7 @@ async fn scenarios(fixture: Arc<Fixture>) {
     what_was_refused_is_written_once_when_it_can(&fixture).await;
     what_scripts_keep_goes_with_the_items(&fixture).await;
     only_the_right_session_opens_the_character(&fixture).await;
+    the_staff_bans_and_forgives(&fixture).await;
     a_delivery_waits_for_who_is_away(&fixture).await;
     guilds_come_over_once_and_change_with_who_changes_them(&fixture).await;
     houses_are_kept_along_with_who_lives_there(&fixture).await;
@@ -1905,7 +1914,8 @@ async fn only_the_right_session_opens_the_character(fixture: &Fixture) {
         .execute(&fixture.website)
         .await
         .unwrap();
-    let login = |token, name, now| database.authorize(token, name, now);
+    let home = "10.0.0.1".parse().unwrap();
+    let login = |token, name, now| database.authorize(token, name, home, now);
 
     let fine = login(TOKEN, "Ana", NOW).await.unwrap();
     assert_eq!((fine.character, fine.account), (1, 1));
@@ -1921,9 +1931,167 @@ async fn only_the_right_session_opens_the_character(fixture: &Fixture) {
         login(TOKEN, "Ana", NOW).await,
         Err(LoginError::NameLocked)
     ));
-    run("INSERT INTO account_bans VALUES (1, 'testing', 0)").await;
-    let banned = login(TOKEN, "Ana", NOW).await;
-    assert!(matches!(banned, Err(LoginError::Banned { until: 0, .. })));
+    run("DELETE FROM player_namelocks").await;
+
+    let mut barred = Vec::new();
+    for (sql, back) in [
+        (
+            "INSERT INTO account_bans VALUES (1, 'testing', 0, 0, 1)",
+            "DELETE FROM account_bans",
+        ),
+        (
+            "INSERT INTO account_freezes VALUES (1, 1, 'full', NULL)",
+            "UPDATE account_freezes SET lifted_at = NOW()",
+        ),
+        // 10.0.0.1, as the website writes it.
+        (
+            "INSERT INTO ip_bans VALUES (16777226, 'a bot', 0, 0, 1)",
+            "DELETE FROM ip_bans",
+        ),
+    ] {
+        run(sql).await;
+        match login(TOKEN, "Ana", NOW).await {
+            Err(LoginError::Barred(bar)) => barred.push(bar),
+            other => panic!("{sql}: {other:?}"),
+        }
+        run(back).await;
+        login(TOKEN, "Ana", NOW).await.unwrap();
+    }
+    let reason = |reason: &str| reason.to_owned();
+    let expected = [
+        Bar::Account {
+            reason: reason("testing"),
+            until: 0,
+        },
+        Bar::Frozen,
+        Bar::Address {
+            reason: reason("a bot"),
+            until: 0,
+        },
+    ];
+    assert_eq!(barred, expected);
+    // Who may play but not spend comes in, and so does the staff from
+    // anywhere.
+    run("INSERT INTO account_freezes VALUES (2, 1, 'economy', NULL)").await;
+    run("INSERT INTO ip_bans VALUES (16777226, 'a bot', 0, 0, 1)").await;
+    run("UPDATE accounts SET type = 4 WHERE id = 1").await;
+    login(TOKEN, "Ana", NOW).await.unwrap();
+    // A ban that is over keeps nobody out.
+    run("INSERT INTO account_bans VALUES (1, 'testing', 0, 1700000000, 1)").await;
+    login(TOKEN, "Ana", NOW).await.unwrap();
+    run("DELETE FROM account_bans").await;
+    run("DELETE FROM account_freezes").await;
+    run("DELETE FROM ip_bans").await;
+    run("UPDATE accounts SET type = 1 WHERE id = 1").await;
+}
+
+/// What the staff decides in the game holds for both the account and the
+/// address, and who is in the game when the website decides is found.
+async fn the_staff_bans_and_forgives(fixture: &Fixture) {
+    let run = async |sql: &'static str| {
+        sqlx::query(sql).execute(&fixture.website).await.unwrap();
+    };
+    let count = async |sql: &'static str| -> i64 {
+        let count = sqlx::query_scalar(sql).fetch_one(&fixture.website);
+        count.await.unwrap()
+    };
+    let Opened { storage, task, .. } = Storage::start(fixture.database().await).await.unwrap();
+    let homes = ["10.0.0.200", "2001:db8::", "10.0.0.7"].map(|home| home.parse().unwrap());
+    let ban = |name: &str, days, address| Ban {
+        name: name.to_owned(),
+        days,
+        reason: "x".repeat(300),
+        by: (2, 4),
+        address,
+    };
+    let everyone = || Present {
+        accounts: vec![1, 2],
+        addresses: homes.to_vec(),
+    };
+    let nobody = Present::default();
+    assert_eq!(storage.barred(everyone()).await.unwrap(), nobody);
+
+    let unknown = storage.ban(ban("Zeca", 2, None)).await.unwrap();
+    assert_eq!(unknown, Ruling::Nobody);
+    run("UPDATE accounts SET type = 4 WHERE id = 1").await;
+    let equal = storage.ban(ban("Ana", 2, None)).await.unwrap();
+    assert_eq!(equal, Ruling::TooHigh);
+    run("UPDATE accounts SET type = 3 WHERE id = 1").await;
+    assert_eq!(count("SELECT COUNT(*) FROM account_bans").await, 0);
+
+    // Another ban adds its days, as in the official game.
+    let banned = |days| Ruling::Banned {
+        account: 1,
+        name: "Ana".to_owned(),
+        days,
+    };
+    let first = storage.ban(ban("ana", 2, Some(homes[0]))).await.unwrap();
+    assert_eq!(first, banned(2));
+    let second = storage.ban(ban("Eva", 7, Some(homes[1]))).await.unwrap();
+    let eva = Ruling::Banned {
+        account: 1,
+        name: "Eva".to_owned(),
+        days: 9,
+    };
+    assert_eq!(second, eva);
+    assert_eq!(count("SELECT COUNT(*) FROM account_ban_history").await, 1);
+    let found = storage.barred(everyone()).await.unwrap();
+    assert_eq!(found.accounts, [1]);
+    assert!(found.addresses.len() == 2 && found.addresses.iter().all(|a| homes[..2].contains(a)));
+
+    // Forgiven by the website, which knows nothing of the address.
+    run("DELETE FROM account_bans").await;
+    assert_eq!(storage.barred(everyone()).await.unwrap(), nobody);
+
+    let for_good = storage.ban(ban("Ana", 0, None)).await.unwrap();
+    assert_eq!(for_good, banned(0));
+    let again = storage.ban(ban("Ana", 2, None)).await.unwrap();
+    let name = "Ana".to_owned();
+    assert_eq!(again, Ruling::BannedForGood { name });
+    let pardon = async |name: &str| storage.pardon(name.to_owned()).await.unwrap();
+    assert_eq!(pardon("Zeca").await, None);
+    assert_eq!(pardon("Ana").await, Some(true));
+    assert_eq!(pardon("Ana").await, Some(false));
+    assert_eq!(storage.barred(everyone()).await.unwrap(), nobody);
+    assert_eq!(count("SELECT COUNT(*) FROM account_ban_history").await, 2);
+
+    // Decided by the website while they play; 10.0.0.7 as it writes it.
+    run("INSERT INTO account_freezes VALUES (3, 1, 'economy', NULL), (4, 2, 'full', NULL)").await;
+    run("INSERT INTO ip_bans VALUES (117440522, 'a bot', 0, 0, 1)").await;
+    let found = storage.barred(everyone()).await.unwrap();
+    assert_eq!(found.accounts, [2]);
+    assert_eq!(found.addresses, [homes[2]]);
+
+    // Who is frozen in any way neither spends nor gives.
+    run("UPDATE accounts SET coins_transferable = 50 WHERE id = 1").await;
+    assert_eq!(
+        storage.charge(bill(10, Goods::InGame)).await.unwrap(),
+        Charge::Frozen
+    );
+    let gift = Gift {
+        from: (1, "Ana".to_owned()),
+        to: "Beto".to_owned(),
+        coins: 10,
+    };
+    assert_eq!(storage.gift(gift).await.unwrap(), GiftAnswer::Frozen);
+    let kept = count("SELECT CAST(coins_transferable AS SIGNED) FROM accounts WHERE id = 1").await;
+    assert_eq!(kept, 50);
+
+    storage.note_deed(StaffDeed {
+        character: 1,
+        name: "Ana".to_owned(),
+        words: "/ban Beto, 2, é".repeat(30),
+        position: Position::new(100, 200, 7),
+    });
+    drop(storage);
+    task.await.unwrap().unwrap();
+    let noted = "SELECT COUNT(*) FROM staff_deeds WHERE character_id = 1 AND x = 100 \
+                 AND CHAR_LENGTH(words) = 255";
+    assert_eq!(fixture.count(noted).await, 1);
+    run("DELETE FROM account_freezes").await;
+    run("DELETE FROM ip_bans").await;
+    run("DELETE FROM account_ban_history").await;
+    run("UPDATE accounts SET type = 1, coins_transferable = 0 WHERE id = 1").await;
 }
 
 /// Brings every character of a real website database over, and reads it back.

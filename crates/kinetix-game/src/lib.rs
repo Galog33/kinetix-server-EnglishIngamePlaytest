@@ -191,7 +191,7 @@ pub use shop::{Bought, Deal, Shop};
 pub use soul::Might;
 pub use spawn::Ground;
 pub use spell::SpellRules;
-pub use staff::{Demand, Gate, Silence};
+pub use staff::{Demand, Gate, Silence, StaffDeed, Verdict};
 pub use stance::{Frame, Stance};
 pub use stash::Stow;
 pub use store::{Changes, Store};

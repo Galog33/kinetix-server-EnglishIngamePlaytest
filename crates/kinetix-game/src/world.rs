@@ -152,6 +152,9 @@ pub struct World {
     pub(crate) gate: crate::Gate,
     /// What only the server can do for the staff.
     pub(crate) demands: Vec<crate::Demand>,
+    /// What the staff did and decided since the server last looked.
+    pub(crate) deeds: Vec<crate::StaffDeed>,
+    pub(crate) verdicts: Vec<(CreatureId, crate::Verdict)>,
     /// How many times each product of the store was bought.
     pub(crate) sales: FxHashMap<Box<str>, u32>,
     /// Those that serve each master.

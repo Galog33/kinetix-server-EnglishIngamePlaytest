@@ -4,12 +4,12 @@
 //! One connected client: login, and messages between the socket and the game.
 
 use std::{
-    net::SocketAddr,
+    net::{IpAddr, SocketAddr},
     sync::atomic::{AtomicU64, Ordering},
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use kinetix_db::{Database, LoginError, Pass};
+use kinetix_db::{Bar, Database, LoginError, Pass};
 use kinetix_net::{ConnectionError, HandshakeConfig, Incoming, Outgoing, accept};
 use kinetix_protocol::{ClientMessage, GameLogin, Writer, login_refused, ping};
 use tokio::{
@@ -19,7 +19,10 @@ use tokio::{
 };
 use tracing::{info, warn};
 
-use crate::game::{Command, SessionId};
+use crate::{
+    game::{Command, SessionId},
+    guests::house_of,
+};
 
 const PING_EVERY: Duration = Duration::from_secs(5);
 /// A live client answers pings, so silence this long means it is gone.
@@ -56,7 +59,7 @@ pub async fn serve(
     };
     let (login, connection) = accept(stream, &services.handshake).await?;
     let mut outgoing = connection.outgoing;
-    let pass = match authenticate(&login, &services.database).await {
+    let pass = match authenticate(&login, address.ip(), &services.database).await {
         Ok(pass) => pass,
         Err(reason) => {
             info!("{address} refused as {:?}: {reason}", login.character);
@@ -89,7 +92,31 @@ pub async fn serve(
     result
 }
 
-async fn authenticate(login: &GameLogin, database: &Database) -> Result<Pass, String> {
+/// What the client shows to who may not come in.
+fn why_barred(bar: &Bar, now: i64) -> String {
+    let (whose, reason, until) = match bar {
+        Bar::Account { reason, until } => ("Your account", reason, *until),
+        Bar::Address { reason, until } => ("Your IP address", reason, *until),
+        Bar::Frozen => {
+            return "Your account is frozen while our team looks into it.\n\n\
+                    Please see your account page on the website."
+                .to_owned();
+        }
+    };
+    let time = if until <= 0 {
+        "permanently banned".to_owned()
+    } else {
+        let hours = until.saturating_sub(now).max(0) / 3600 + 1;
+        format!("banned for {hours} more hours")
+    };
+    format!("{whose} has been {time}.\n\nReason specified:\n{reason}")
+}
+
+async fn authenticate(
+    login: &GameLogin,
+    address: IpAddr,
+    database: &Database,
+) -> Result<Pass, String> {
     if !login.is_supported_version() {
         return Err("Only client version 15.40 is supported.".into());
     }
@@ -99,23 +126,14 @@ async fn authenticate(login: &GameLogin, database: &Database) -> Result<Pass, St
         .and_then(|elapsed| i64::try_from(elapsed.as_secs()).ok())
         .unwrap_or(i64::MAX);
     database
-        .authorize(&login.session.0, &login.character, now)
+        .authorize(&login.session.0, &login.character, house_of(address), now)
         .await
         .map_err(|error| match error {
             LoginError::InvalidSession => {
                 "Your session has expired. Please log in again.".to_owned()
             }
             LoginError::NoSuchCharacter => "Your character could not be loaded.".to_owned(),
-            LoginError::Banned { reason, until: 0 } => {
-                format!("Your account has been permanently banned.\n\nReason specified:\n{reason}")
-            }
-            LoginError::Banned { reason, until } => {
-                let hours = until.saturating_sub(now).max(0) / 3600 + 1;
-                format!(
-                    "Your account has been banned for {hours} more hours.\n\n\
-                     Reason specified:\n{reason}"
-                )
-            }
+            LoginError::Barred(bar) => why_barred(&bar, now),
             LoginError::NameLocked => "Your character has been namelocked.".to_owned(),
             LoginError::Database(error) => {
                 warn!("could not check {:?}: {error}", login.character);

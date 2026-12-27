@@ -6,22 +6,22 @@
 local items = include("items")
 local bags = include("reward_bags")
 
-local GAMEMASTER, MOST = 4, 10000
+local MOST = 10000
 
 on.say({
 	words = "/rewardbag",
-	access = GAMEMASTER,
-	run = function(player, _, param)
-		local type, times = param:match("^%s*(%d+)%s*,?%s*(%d*)%s*$")
-		local bag = bags[tonumber(type)]
+	access = "gamemaster",
+	about = "Tells in the log what reward bags would give.",
+	takes = { { "bag", "number", most = 65535 }, { "times", "number", least = 1, most = MOST, otherwise = 1 } },
+	run = function(player, given)
+		local bag, times = bags[given.bag], given.times
 		if not bag then
 			local names = {}
 			for _, number in ipairs(items.types(bags)) do
 				names[#names + 1] = ("%d (%s)"):format(number, kind(number, "name"))
 			end
-			return player:refuse("Use: /rewardbag type, times. Types: " .. table.concat(names, ", ") .. ".")
+			return player:refuse("There are these bags: " .. table.concat(names, ", ") .. ".")
 		end
-		times = math.max(1, math.min(tonumber(times) or 1, MOST))
 		local counts, rows = {}, {}
 		for _ = 1, times do
 			local row = items.draw(bag)
@@ -34,7 +34,7 @@ on.say({
 			return counts[one] > counts[other]
 		end)
 		for _, row in ipairs(rows) do
-			log.info(("reward bag %s: %d of %d were %s"):format(type, counts[row], times, kind(row[1], "name")))
+			log.info(("reward bag %d: %d of %d were %s"):format(given.bag, counts[row], times, kind(row[1], "name")))
 		end
 		player:message(("%d bags would give %d different items. The log of the server has the list."):format(times, #rows), "look")
 	end,

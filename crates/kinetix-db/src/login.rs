@@ -1,13 +1,20 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-use std::fmt::Write;
+use std::{fmt::Write, net::IpAddr};
 
 use sha2::{Digest, Sha256};
 use sqlx::Row;
 use thiserror::Error;
 
-use crate::{Database, character::number};
+use crate::{
+    Database,
+    character::number,
+    staff::{self, Bar},
+};
+
+/// From this rank on, an address keeps nobody out.
+const STAFF: u8 = 4;
 
 /// Proof that a client may play a character.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -28,9 +35,8 @@ pub enum LoginError {
     InvalidSession,
     #[error("the character does not belong to this account")]
     NoSuchCharacter,
-    /// `until` is a unix time; zero means forever.
-    #[error("the account is banned")]
-    Banned { reason: String, until: i64 },
+    #[error("the account or the address may not play")]
+    Barred(Bar),
     #[error("the character name is locked")]
     NameLocked,
     #[error(transparent)]
@@ -40,11 +46,17 @@ pub enum LoginError {
 impl Database {
     /// Asks the website whether a session may play a character.
     ///
-    /// `now` is the unix time the session and the ban are checked against.
+    /// `now` is the unix time the session and the bans are checked against.
     ///
     /// # Errors
     /// Tells why the character cannot enter.
-    pub async fn authorize(&self, token: &str, name: &str, now: i64) -> Result<Pass, LoginError> {
+    pub async fn authorize(
+        &self,
+        token: &str,
+        name: &str,
+        address: IpAddr,
+        now: i64,
+    ) -> Result<Pass, LoginError> {
         // The website stores only the hash, so a leaked table opens no account.
         let session = hash(token);
         let account: Option<(u32,)> = sqlx::query_as(
@@ -57,16 +69,8 @@ impl Database {
         .await?;
         let (account,) = account.ok_or(LoginError::InvalidSession)?;
 
-        let ban: Option<(String, i64)> = sqlx::query_as(
-            "SELECT reason, expires_at FROM account_bans \
-             WHERE account_id = ? AND (expires_at = 0 OR expires_at >= ?)",
-        )
-        .bind(account)
-        .bind(now)
-        .fetch_optional(&self.website)
-        .await?;
-        if let Some((reason, until)) = ban {
-            return Err(LoginError::Banned { reason, until });
+        if let Some(bar) = staff::bar_of(self, account, now).await? {
+            return Err(LoginError::Barred(bar));
         }
 
         let row = sqlx::query(
@@ -86,6 +90,12 @@ impl Database {
             premium_until: number(&row, "lastday")?,
             rank: number(&row, "type")?,
         };
+
+        if pass.rank < STAFF
+            && let Some(bar) = staff::bar_from(self, address, now).await?
+        {
+            return Err(LoginError::Barred(bar));
+        }
 
         let locked = sqlx::query("SELECT 1 FROM player_namelocks WHERE player_id = ?")
             .bind(pass.character)

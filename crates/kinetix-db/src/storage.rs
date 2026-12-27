@@ -44,6 +44,7 @@ use crate::{
     purchase::{self, Bill, Charge, Gift, GiftAnswer},
     report::{self, Answer, Report, Waiting},
     social::{self, Asker, Deed, Social},
+    staff::{self, Ban, Deed as StaffDeed, Present, Ruling},
 };
 
 /// Saves written in one go when many are waiting.
@@ -174,6 +175,23 @@ pub enum Request {
         by: (u32, String),
         reply: oneshot::Sender<Result<bool, sqlx::Error>>,
     },
+    /// Keeps an account out.
+    Ban {
+        ban: Box<Ban>,
+        reply: oneshot::Sender<Result<Ruling, sqlx::Error>>,
+    },
+    /// Lets the account of a character in again.
+    Pardon {
+        name: String,
+        reply: oneshot::Sender<Result<Option<bool>, sqlx::Error>>,
+    },
+    /// Who of those in the game may not be there any more.
+    Barred {
+        present: Present,
+        reply: oneshot::Sender<Result<Present, sqlx::Error>>,
+    },
+    /// A command that someone of the staff used.
+    NoteDeed(Box<StaffDeed>),
     /// The coins of an account.
     Coins {
         account: u32,
@@ -429,6 +447,43 @@ impl Storage {
         self.requests
             .send(Request::SettleReport { number, by, reply });
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Keeps the account of a character out.
+    pub fn ban(
+        &self,
+        ban: Ban,
+    ) -> impl Future<Output = Result<Ruling, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        let ban = Box::new(ban);
+        self.requests.send(Request::Ban { ban, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Lets the account of a character in again. Nothing if there is no such
+    /// character; false if it was not banned.
+    pub fn pardon(
+        &self,
+        name: String,
+    ) -> impl Future<Output = Result<Option<bool>, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::Pardon { name, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Finds who of those in the game was banned or frozen meanwhile.
+    pub fn barred(
+        &self,
+        present: Present,
+    ) -> impl Future<Output = Result<Present, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::Barred { present, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Keeps note of a command that someone of the staff used.
+    pub fn note_deed(&self, deed: StaffDeed) {
+        self.requests.send(Request::NoteDeed(Box::new(deed)));
     }
 
     /// The coins of an account.
@@ -742,6 +797,30 @@ impl Worker {
                     tokio::spawn(async move {
                         let _ = reply.send(report::settle(&pool, number, by).await);
                     });
+                }
+                Request::Ban { ban, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(staff::ban(&database, &ban).await);
+                    });
+                }
+                Request::Pardon { name, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(staff::pardon(&database, &name).await);
+                    });
+                }
+                Request::Barred { present, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(staff::barred(&database, &present).await);
+                    });
+                }
+                Request::NoteDeed(deed) => {
+                    // At once, so that none is lost if the server ends now.
+                    if let Err(problem) = staff::note(&self.database.game, &deed).await {
+                        warn!("a command of {} was not noted: {problem}", deed.name);
+                    }
                 }
                 Request::Coins { account, reply } => {
                     let website = self.database.website.clone();
