@@ -1,5 +1,5 @@
 local meleeCondition = Condition(CONDITION_ATTRIBUTES)
-meleeCondition:setParameter(CONDITION_PARAM_SUBID, JeanPierreMelee)
+meleeCondition:setParameter(CONDITION_PARAM_SUBID, AttrSubId_JeanPierreMelee)
 meleeCondition:setParameter(CONDITION_PARAM_BUFF_SPELL, 1)
 meleeCondition:setParameter(CONDITION_PARAM_TICKS, 60 * 60 * 1000)
 meleeCondition:setParameter(CONDITION_PARAM_SKILL_MELEE, 10)

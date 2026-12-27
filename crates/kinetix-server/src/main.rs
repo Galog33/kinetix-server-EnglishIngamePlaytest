@@ -294,6 +294,19 @@ fn load_world(files: &config::Data) -> Result<World> {
     if let Some(path) = there(files.item("imbuements.xml")) {
         world.imbuements = imbuements::read(&text(&path)?).with_context(|| invalid(&path))?;
     }
+    if let Some(path) = there(files.item("foods.xml")) {
+        let foods = world.provisions.read_foods(&text(&path)?);
+        foods.with_context(|| invalid(&path))?;
+    }
+    if let Some(path) = there(files.item("potions.xml")) {
+        let potions = world.provisions.read_potions(&text(&path)?);
+        potions.with_context(|| invalid(&path))?;
+    }
+    for type_id in world.provisions.types() {
+        if world.item_types().get(type_id).is_none() {
+            warn!("item {type_id}, among foods and potions, does not exist");
+        }
+    }
     if let Some(path) = there(files.item("proficiencies.json")) {
         let all = Proficiencies::read(&read(&path)?).with_context(|| invalid(&path))?;
         let (count, unknown) = (all.count(), all.unknown());

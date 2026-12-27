@@ -40,6 +40,11 @@ function ColoursOfMagic.finish()
 	if ColoursOfMagic.winner then
 		logger.info("[ColoursOfMagic] the world has the reward of {}", config.wizards[ColoursOfMagic.winner].name)
 	end
+	if ColoursOfMagic.isWinner("green") then
+		Game.strengthenPotions(ColoursOfMagic.config.potionFactor, 0)
+	elseif ColoursOfMagic.isWinner("violet") then
+		Game.strengthenPotions(1, ColoursOfMagic.config.potionBonus)
+	end
 	if ColoursOfMagic.isWinner("orange") then
 		addLoot(config.festiveItems, config.festiveChance)
 	end

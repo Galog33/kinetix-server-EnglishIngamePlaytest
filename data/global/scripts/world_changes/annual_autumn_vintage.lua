@@ -299,7 +299,9 @@ local startup = GlobalEvent("VintageStartup")
 function startup.onStartup()
 	local now = os.time()
 	if not VintageActive then
-		quest:updateReward(now)
+		if quest:updateReward(now) then
+			Game.strengthenPotions(config.potionFactor, 0)
+		end
 		return true
 	end
 	if quest:keepEdition(now) then

@@ -350,9 +350,12 @@ impl Context {
             return self.world().refuse(id, Refusal::NotPossible);
         };
         let handler = self.registry.borrow().find(Event::Use, &pointed.marks);
-        let Some(handler) = handler.filter(|handler| !self.is_waiting(handler.number)) else {
-            return self.world().use_by_default(id, order);
+        let Some(handler) = handler else {
+            return self.world().use_unscripted(id, order, may_walk, now);
         };
+        if self.is_waiting(handler.number) {
+            return self.world().use_by_default(id, order);
+        }
         let aimed = self.world().aim(id, order, handler.far, may_walk, now);
         match aimed {
             Ok(true) => {}

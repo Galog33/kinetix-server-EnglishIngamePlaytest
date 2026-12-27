@@ -109,6 +109,8 @@ pub struct Player {
     /// What scripts keep about the player.
     pub data: Store,
     pub(crate) may_use_at: u64,
+    /// Potions are not used up when it drinks them.
+    pub(crate) keeps_potions: bool,
     pub(crate) may_deal_at: u64,
     pub(crate) curiosity: crate::team::Curiosity,
     /// NPCs it talks to, the latest last.

@@ -47,7 +47,8 @@ pub enum UseOn {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Trigger {
     /// A player reached an item and uses it. Whoever takes this must call
-    /// [`World::use_by_default`] if no script does.
+    /// [`World::use_unscripted`] if no script knows it, and
+    /// [`World::use_by_default`] if one does and wants nothing.
     Use {
         id: CreatureId,
         order: UseOrder,
@@ -467,7 +468,9 @@ impl World {
         }
     }
 
-    /// What using something does when no script takes care of it.
+    /// What using something does when no script takes care of it, but for
+    /// what [`Self::use_unscripted`] adds: a script that declined to give food
+    /// or a way up must not have it given anyway.
     pub fn use_by_default(&mut self, id: CreatureId, order: UseOrder) {
         let result = match order.on {
             UseOn::Itself { .. } if order.type_id == locker::STASH => self.open_stash(id, false),

@@ -182,6 +182,11 @@ function Player:addMana(change)
 	return true
 end
 
+-- Whether the potions it drinks are not used up.
+function Player:keepPotions(last)
+	native.keep_potions(self, last)
+end
+
 function Player:addSoul(change)
 	native.add_soul(self, math.floor(change))
 	return true

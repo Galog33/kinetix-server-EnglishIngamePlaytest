@@ -3,16 +3,16 @@
 
 //! Powers that players put on their equipment for a while.
 
-use std::{collections::HashMap, str::FromStr};
+use std::collections::HashMap;
 
 use kinetix_core::Element;
-use quick_xml::{
-    Reader,
-    events::{BytesStart, Event},
-};
+use quick_xml::{Reader, events::Event};
 use thiserror::Error;
 
-use crate::gear::{FightSkill, Gear};
+use crate::{
+    gear::{FightSkill, Gear},
+    tag::{Values, number, text, values},
+};
 
 #[derive(Debug, Error)]
 #[error("invalid list of imbuements at byte {position}: {reason}")]
@@ -88,8 +88,6 @@ pub(crate) fn category(name: &str) -> Option<u8> {
     known.find(|(known, _)| *known == name).map(|&(_, it)| it)
 }
 
-type Values = HashMap<String, String>;
-
 /// What all imbuements of a strength have in common.
 struct Base {
     name: String,
@@ -143,25 +141,6 @@ pub fn read(text: &str) -> Result<Vec<Imbuement>, ImbuementsError> {
             reason,
         })?;
     }
-}
-
-fn values(tag: &BytesStart<'_>) -> Result<Values, String> {
-    let values = tag.attributes().map(|attribute| {
-        let attribute = attribute.map_err(|error| error.to_string())?;
-        let name = attribute.key.as_ref().to_lowercase();
-        Ok((name, attribute.value.into_owned()))
-    });
-    values.collect()
-}
-
-fn text<'a>(values: &'a Values, key: &str) -> Result<&'a str, String> {
-    let text = values.get(key).ok_or_else(|| format!("{key} is missing"))?;
-    Ok(text.trim())
-}
-
-fn number<T: FromStr>(values: &Values, key: &str) -> Result<T, String> {
-    let text = text(values, key)?;
-    text.parse().map_err(|_| format!("invalid {key}: {text:?}"))
 }
 
 fn base(values: &Values) -> Result<Base, String> {

@@ -529,8 +529,10 @@ impl<'t> MapBuilder<'t> {
         let types = self.types;
         let known = tile.items.iter().filter_map(|item| {
             let kind = types.get(item.type_id)?;
-            let stays = kind.fixed || kind.layer == Layer::Ground;
-            (stays && !matches!(kind.role, Role::Bed | Role::Trash)).then_some((item, kind))
+            // Water takes what is thrown in it, but it is the ground itself.
+            let is_ground = kind.layer == Layer::Ground;
+            let brought = matches!(kind.role, Role::Bed | Role::Trash);
+            (is_ground || kind.fixed && !brought).then_some((item, kind))
         });
         let ground = self.map.houses.entry(tile.house_id).or_default();
         ground.tiles.push(tile.position);

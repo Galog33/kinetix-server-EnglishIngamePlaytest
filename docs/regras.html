@@ -48,7 +48,7 @@
 <button type="button" data-state="half" aria-pressed="false">A conferir</button>
 <button type="button" data-state="own" aria-pressed="false">Nossa</button>
 </div>
-<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a></nav>
+<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pocoes">Poções</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a></nav>
 <p id="none" hidden>Nada encontrado. Tente outra palavra ou escolha “Todas”.</p>
 <section class="group diff" id="diferente"><h2>O que é diferente</h2>
 <p>Pontos em que o Kinetix não age como o Canary ou ainda não age como o jogo oficial.</p>
@@ -99,6 +99,16 @@
 <tr><td>Tempo em luta</td><td>60 segundos depois da última violência, feita ou sofrida. Não dá para sair do jogo antes disso. Quem mata um jogador espera 15 minutos.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Sair lutando em zona de proteção</td><td>É permitido.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Fechar o cliente lutando</td><td>O personagem continua no mundo e pode morrer.</td><td><span class="s full">Oficial</span></td></tr>
+</tbody></table></section>
+<section class="group" id="pocoes"><h2>Poções</h2>
+<table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
+<tr><td>Quem pode beber</td><td>O nível e as vocações que aparecem na descrição de cada poção no jogo.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Superior mana potion</td><td>Dá de 240 a 360 de mana, a partir do nível 100. A versão distilled dá o mesmo e serve a todas as vocações.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Great mana potion</td><td>Todas as vocações podem usar.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Spirit potions</td><td>A great dá de 125 a 185 de mana, e a ultimate, de 150 a 250.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Dar poção a outro</td><td>Vale o nível e a vocação de quem dá, não de quem bebe.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Magic shield potion</td><td>O escudo dura 3 minutos.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Frasco vazio</td><td>Fica na mochila de quem usou. Se não couber, cai no chão.</td><td><span class="s half">A conferir</span></td></tr>
 </tbody></table></section>
 <section class="group" id="pvp"><h2>PvP e skulls</h2>
 <table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
@@ -169,7 +179,7 @@
 <tr><td>Dummy de casa</td><td>Rende 10% a mais que o público. Só para quem está na mesma casa, um jogador por vez.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Quanto vale uma carga de exercise weapon</td><td>7,2 golpes nas armas de perto e no punho, 4,32 no arco, 14,4 bloqueios no escudo e 600 de mana na wand e na rod.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Voltar a treinar no dummy</td><td>30 segundos depois do começo do último treino.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Comida</td><td>Dá para acumular até 20 minutos.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Comida</td><td>Dá para acumular até 20 minutos. Cada comida alimenta por um tempo próprio.</td><td><span class="s half">A conferir</span></td></tr>
 </tbody></table></section>
 <section class="group" id="party"><h2>Party</h2>
 <table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
@@ -358,6 +368,9 @@
 </tbody></table></section>
 <section class="group" id="ferramentas"><h2>Ferramentas e objetos</h2>
 <table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
+<tr><td>Escada</td><td>Quem sobe sai ao sul dela ou, se não houver lugar, em outro lado livre.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Escada de enfeite</td><td>Sem lugar livre no andar de cima, ela não leva a lugar nenhum e avisa que não há espaço.</td><td><span class="s own">Nossa</span></td></tr>
+<tr><td>Escada e zona de proteção</td><td>Quem não pode entrar na zona de proteção ou na casa também não chega lá pela escada.</td><td><span class="s own">Nossa</span></td></tr>
 <tr><td>Corda</td><td>Sobe pelos pontos de corda e puxa quem ou o que está no buraco. Quem sobe sai ao sul do buraco, se houver lugar.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Corda e zona de proteção</td><td>Quem não pode entrar na zona de proteção ou na casa também não é puxado para lá.</td><td><span class="s own">Nossa</span></td></tr>
 <tr><td>Pá</td><td>Abre pedras soltas, e quem cavou desce. O buraco fecha depois de 5 minutos.</td><td><span class="s half">A conferir</span></td></tr>

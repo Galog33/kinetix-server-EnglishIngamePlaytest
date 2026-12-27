@@ -1,5 +1,5 @@
 local defenseCondition = Condition(CONDITION_ATTRIBUTES)
-defenseCondition:setParameter(CONDITION_PARAM_SUBID, JeanPierreDefense)
+defenseCondition:setParameter(CONDITION_PARAM_SUBID, AttrSubId_JeanPierreDefense)
 defenseCondition:setParameter(CONDITION_PARAM_BUFF_SPELL, 1)
 defenseCondition:setParameter(CONDITION_PARAM_TICKS, 60 * 60 * 1000)
 defenseCondition:setParameter(CONDITION_PARAM_SKILL_SHIELD, 10)

@@ -33,6 +33,16 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         world.set_event_experience(percent);
     })?;
     natives.change(
+        "strengthen_potions",
+        |world, (percent, bonus): (u16, i16)| {
+            world.strengthen_potions(percent, bonus);
+        },
+    )?;
+    // For everyone when it says nobody.
+    natives.change("keep_potions", |world, (who, last): (Option<Who>, bool)| {
+        world.keep_potions(who.map(|who| who.0), last);
+    })?;
+    natives.change(
         "celebrate",
         |world, (rates, beasts, bosses): ([u16; 5], bool, bool)| {
             let [skill, loot, boss_loot, births, forge] = rates;

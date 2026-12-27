@@ -456,12 +456,10 @@ function Game.getClientVersion()
 	return { min = 1540, max = 1540, string = "15.40" }
 end
 
-local ladders
-function Game.getLadderIds()
-	if not ladders then
-		ladders = native.types_with_role("ladder")
-	end
-	return ladders
+-- What every potion gives back, times this, and points more for each skill
+-- it changes. It adds to what others did, until the server stops.
+function Game.strengthenPotions(factor, points)
+	native.strengthen_potions(math.floor(factor * 100 + 0.5), points or 0)
 end
 
 -- What one trains with, and how well, in percent.

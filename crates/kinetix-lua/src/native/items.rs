@@ -220,11 +220,6 @@ fn add_types(natives: &Natives<'_>) -> mlua::Result<()> {
         let ends = |&id: &u16| types.name(id).ends_with(&end);
         (0..=u16::MAX).filter(ends).collect::<Vec<_>>()
     })?;
-    natives.ask("types_with_role", |world, name: String| {
-        let types = world.item_types();
-        let has_role = |&id: &u16| types.get(id).is_some_and(|kind| role(kind.role) == name);
-        (0..=u16::MAX).filter(has_role).collect::<Vec<_>>()
-    })?;
     // How well one trains with each dummy, by type.
     natives.ask("dummies", |world, ()| {
         world.item_types().dummies().collect::<HashMap<_, _>>()

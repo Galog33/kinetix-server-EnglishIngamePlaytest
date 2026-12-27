@@ -517,6 +517,7 @@ function TD.removePlayer(player, reason)
 	local entry = fight.players[guid]
 	fight.players[guid] = nil
 	TD.fightByPlayer[guid] = nil
+	player:keepPotions(false)
 
 	for _, name in ipairs(PLAYER_EVENTS) do
 		player:unregisterEvent(name)
@@ -910,6 +911,7 @@ function TD.startFight(player, dromeKey)
 		local guid = member:getGuid()
 		fight.players[guid] = { id = member:getId(), health = member:getHealth(), mana = member:getMana(), debuffs = {} }
 		TD.fightByPlayer[guid] = fight
+		member:keepPotions(true)
 		playerKV(member):set("fighting", 1)
 		for _, name in ipairs(PLAYER_EVENTS) do
 			member:registerEvent(name)

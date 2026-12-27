@@ -40,6 +40,9 @@ Event.config = {
 	ravenCost = 1000,
 	ravens = { white = 30373, grey = 30372, black = 30371 },
 	potions = {
+		{ "distilled ultimate mana", 53164, 56 },
+		{ "distilled superior mana", 53163, 29 },
+		{ "superior mana", 53162, 19 },
 		{ "ultimate mana", 23373, 37 },
 		{ "great mana", 238, 12 },
 		{ "strong mana", 237, 8 },

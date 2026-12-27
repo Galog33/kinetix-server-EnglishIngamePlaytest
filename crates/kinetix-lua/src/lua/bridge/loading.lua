@@ -29,6 +29,7 @@ local function read_settings(folder)
 	for _, setting in pairs(parts.settings) do
 		parts.config[setting[1]] = rawget(values, setting[1])
 	end
+	native.keep_potions(nil, parts.config.removeChargesFromPotions == false)
 end
 
 -- What the library of Canary does in a way that has no place here.

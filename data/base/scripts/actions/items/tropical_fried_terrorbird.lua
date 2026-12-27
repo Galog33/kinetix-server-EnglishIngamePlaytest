@@ -1,5 +1,5 @@
 local magicLevelCondition = Condition(CONDITION_ATTRIBUTES)
-magicLevelCondition:setParameter(CONDITION_PARAM_SUBID, JeanPierreMagicLevel)
+magicLevelCondition:setParameter(CONDITION_PARAM_SUBID, AttrSubId_JeanPierreMagic)
 magicLevelCondition:setParameter(CONDITION_PARAM_BUFF_SPELL, 1)
 magicLevelCondition:setParameter(CONDITION_PARAM_TICKS, 60 * 60 * 1000)
 magicLevelCondition:setParameter(CONDITION_PARAM_STAT_MAGICPOINTS, 5)

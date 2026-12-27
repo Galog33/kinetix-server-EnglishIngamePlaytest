@@ -1,5 +1,5 @@
 local fishingCondition = Condition(CONDITION_ATTRIBUTES)
-fishingCondition:setParameter(CONDITION_PARAM_SUBID, JeanPierreFishing)
+fishingCondition:setParameter(CONDITION_PARAM_SUBID, AttrSubId_JeanPierreFishing)
 fishingCondition:setParameter(CONDITION_PARAM_BUFF_SPELL, 1)
 fishingCondition:setParameter(CONDITION_PARAM_TICKS, 60 * 60 * 1000)
 fishingCondition:setParameter(CONDITION_PARAM_SKILL_FISHING, 50)

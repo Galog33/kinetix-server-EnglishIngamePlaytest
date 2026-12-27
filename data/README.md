@@ -8,7 +8,7 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 | `base/` | Biblioteca, magias, runas, loja, janelas e comandos |
 | `global/` | Missões, alavancas, chefes e acontecimentos do mundo |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
-| `items/` | Regras dos itens, roupas, montarias, familiares e imbuements |
+| `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.xml`, e o que cada poção faz, em `potions.xml` |
 | `world/` | Mapa e o que nasce nele |
 | `settings.lua` | Opções que os scripts de `base` e `global` consultam |
 
@@ -38,6 +38,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - saiu o que o servidor já faz sozinho ou não usa;
 - erros encontrados são corrigidos nesta cópia;
 - as invasões (`raids/`) foram refeitas para o Kinetix;
-- os NPCs usam uma base só, sem as funções que cada arquivo repetia.
+- os NPCs usam uma base só, sem as funções que cada arquivo repetia;
+- escadas, comida e poções são do servidor; os scripts delas saíram.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

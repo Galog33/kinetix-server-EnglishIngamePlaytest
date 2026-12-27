@@ -411,7 +411,7 @@
 	<item id="238" article="a" name="great mana potion">
 		<attribute key="primarytype" value="liquids"/>
 		<attribute key="weight" value="310"/>
-		<attribute key="description" value="This potion can only be consumed by sorcerers, druids, paladins and monks of level 80 or higher."/>
+		<attribute key="description" value="This potion can only be consumed by players of level 80 or higher."/>
 	</item>
 	<item id="239" article="a" name="great health potion">
 		<attribute key="primarytype" value="liquids"/>
@@ -85219,6 +85219,21 @@ Granted by TibiaGoals.com"/>
 	<item id="52963" article="a" name="skill trainer">
 		<!-- ASSUMED(15.40): object of the Skill Trainer (All); only object of the client with the flags of the other trainers -->
 		<attribute key="description" value="Use this statue to train one of your skills and shielding offline."/>
+	</item>
+	<item id="53162" article="a" name="superior mana potion">
+		<attribute key="primarytype" value="liquids"/>
+		<attribute key="weight" value="310"/>
+		<attribute key="description" value="This potion can only be consumed by paladins, monks, sorcerers and druids of level 100 or higher."/>
+	</item>
+	<item id="53163" article="a" name="distilled superior mana potion">
+		<attribute key="primarytype" value="liquids"/>
+		<attribute key="weight" value="310"/>
+		<attribute key="description" value="This potion can only be consumed by players of level 130 or higher."/>
+	</item>
+	<item id="53164" article="a" name="distilled ultimate mana potion">
+		<attribute key="primarytype" value="liquids"/>
+		<attribute key="weight" value="310"/>
+		<attribute key="description" value="This potion can only be consumed by players of level 200 or higher."/>
 	</item>
 	<item id="53207" article="a" name="moonsilver epee">
 		<attribute key="primarytype" value="sword weapons"/>

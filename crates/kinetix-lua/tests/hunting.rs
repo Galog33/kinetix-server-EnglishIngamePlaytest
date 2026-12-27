@@ -30,6 +30,8 @@ fn start() -> Game {
     let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
     world.number_items_from(1_000);
     world.choose_luck(7);
+    let potions = fs::read_to_string(content.join("items/potions.xml")).unwrap();
+    world.provisions.read_potions(&potions).unwrap();
     let field = open_field(&world);
     let game = Game::new(world, field);
     let nothing = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("nothing");

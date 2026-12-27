@@ -178,7 +178,7 @@ fn a_hireling_serves_what_it_learned() {
         wares.starts_with("Of course") && !wares.contains("{potions}"),
         "{wares}"
     );
-    assert_eq!(game.goods(), 15);
+    assert_eq!(game.goods(), 18);
     let deal = Deal {
         type_id: 268,
         amount: 0,

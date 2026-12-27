@@ -48,6 +48,9 @@ pub struct World {
     pub imbuements_need_quests: bool,
     /// What can be learned about each kind of weapon.
     pub proficiencies: kinetix_data::proficiency::Proficiencies,
+    /// What can be eaten and drunk.
+    pub provisions: kinetix_data::provisions::Provisions,
+    pub(crate) brewing: crate::provision::Brewing,
     /// How players know it.
     pub name: Box<str>,
     /// Whether players may only fight each other in a war of guilds.
