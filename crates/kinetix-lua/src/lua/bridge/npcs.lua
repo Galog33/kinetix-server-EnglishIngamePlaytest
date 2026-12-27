@@ -95,10 +95,23 @@ end
 -- Files of NPCs call it by this name, which scripts may use for something else
 -- before and after.
 function npcs.reading(run)
-	local before = rawget(_G, "npc")
-	rawset(_G, "npc", npc)
+	-- They may ask for what the scripts of this server share, which takes
+	-- players as those scripts know them: see `Player:own`.
+	local given = { npc = npc, include = kinetix.environment.include }
+	local before = {}
+	for name, value in pairs(given) do
+		before[name] = rawget(_G, name)
+		rawset(_G, name, value)
+	end
 	run()
-	rawset(_G, "npc", before)
+	for name in pairs(given) do
+		rawset(_G, name, before[name])
+	end
+end
+
+-- The same player, as the scripts of this server know it.
+function Player:own()
+	return native.as_class(self, 0)
 end
 
 -- The library of Canary has its own; this one is put in its place.

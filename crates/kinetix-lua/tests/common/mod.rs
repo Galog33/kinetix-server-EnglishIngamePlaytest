@@ -293,6 +293,10 @@ impl Game {
         let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
         world.number_items_from(1_000);
         world.digging = digging();
+        for looks in ["mounts", "outfits"] {
+            let list = fs::read_to_string(content.join(format!("items/{looks}.xml")));
+            world.wardrobe.read(&list.unwrap()).unwrap();
+        }
         let game = Self::new(world, Position::new(32_369, 32_241, 7));
         let folders = Folders {
             own: own_scripts(),

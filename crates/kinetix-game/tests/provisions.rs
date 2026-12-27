@@ -451,7 +451,7 @@ fn the_world_may_make_potions_better_or_last() {
     game.drink(id, MANA, id);
     assert_eq!(game.state(id).1, 146);
     // It is not used up, and so leaves no flask either.
-    game.world.keep_potions(Some(id), true);
+    game.world.practise(id, true);
     game.drink(id, MANA, id);
     assert_eq!((game.has(id, MANA), game.has(id, FLASK)), (1, 1));
     assert_eq!(game.state(id).1, 292);

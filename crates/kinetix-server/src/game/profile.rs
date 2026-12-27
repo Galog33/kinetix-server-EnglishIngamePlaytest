@@ -705,7 +705,7 @@ fn write_misc(session: &mut Session, world: &World, id: CreatureId) {
             calendar[1],
         ],
         amplification: [boots + calendar[2], boots, 0, calendar[2]],
-        concoctions: player.map_or_else(Vec::new, |player| player.concoctions().to_vec()),
+        concoctions: world.concoctions(id),
         augments: [mastery_augments(world, id), Vec::new(), Vec::new()],
         blessings: (player.map_or(0, |player| player.protections()), BLESSINGS),
     };

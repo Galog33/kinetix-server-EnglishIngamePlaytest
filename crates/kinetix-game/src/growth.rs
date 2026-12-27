@@ -216,7 +216,10 @@ impl World {
             .is_some_and(|gear| gear.arm == Arm::Shield || gear.defense > 0)
     }
 
-    fn strengths(&self, id: CreatureId) -> impl Iterator<Item = &crate::condition::Strength> + '_ {
+    pub(crate) fn strengths(
+        &self,
+        id: CreatureId,
+    ) -> impl Iterator<Item = &crate::condition::Strength> + '_ {
         self.creature(id)
             .into_iter()
             .flat_map(|creature| &creature.conditions)
@@ -351,12 +354,15 @@ impl World {
         })
     }
 
-    /// Hundredths of its damage of an element, for what makes it stronger.
-    pub(crate) fn amplified(&self, id: CreatureId, element: kinetix_core::Element) -> u32 {
-        self.strengths(id).fold(100, |percent, strength| {
-            let more = 100 + i32::from(strength.amplified.get(element));
-            percent * u32::try_from(more).unwrap_or(0) / 100
-        })
+    /// How much less a monster resists its damage of an element. By CipSoft,
+    /// what amplifies treats the target as that much more sensitive (tibia.com,
+    /// forum post 39196391), and the items say it is only against monsters.
+    pub(crate) fn amplified(&self, by: CreatureId, target: CreatureId, element: Element) -> i32 {
+        if self.creature(target).and_then(Creature::monster).is_none() {
+            return 0;
+        }
+        let pierces = self.strengths(by).map(|it| it.pierces.get(element));
+        pierces.map(i32::from).sum()
     }
 
     pub(crate) fn lucky_charms(&self, id: CreatureId) -> u32 {
@@ -736,6 +742,9 @@ impl World {
 
     /// Counts tries towards the next level of a skill.
     pub fn train(&mut self, id: CreatureId, skill: usize, tries: u64) {
+        if self.practises(id) {
+            return;
+        }
         let tries = times(tries, self.rates.skill * self.festivity.skill());
         let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
             return;
@@ -903,6 +912,9 @@ impl World {
 
     /// Counts mana as if it had been spent on spells.
     pub fn study(&mut self, id: CreatureId, mana: u64) {
+        if self.practises(id) {
+            return;
+        }
         let rate = self.rates.magic * self.festivity.skill();
         let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
             return;

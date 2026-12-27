@@ -608,11 +608,8 @@ impl World {
         let (quarry, leech) = by.map_or((10_000, 0), |by| self.quarry_fight(by, target));
         force.life += leech;
         let mut parts = [(blow.element, amount), second.unwrap_or_default()];
-        for (element, amount) in &mut parts {
+        for (_, amount) in &mut parts {
             *amount = share(share(*amount, percent), quarry) / 100;
-            if let Some(by) = by {
-                *amount = share(*amount, self.amplified(by, *element));
-            }
             if by.is_some_and(|by| by != target && self.is_pvp(by, target)) {
                 // Who has a black skull suffers the whole of it.
                 let other = self
@@ -656,6 +653,7 @@ impl World {
             let pierce = by.map_or_else(Pierce::default, |by| Pierce {
                 resistance: self.pierce(by, *element)
                     + self.perk_pierce(by, *element)
+                    + self.amplified(by, target, *element)
                     + self.exposure(target, *element),
                 armor: self.perk_penetration(by),
             });

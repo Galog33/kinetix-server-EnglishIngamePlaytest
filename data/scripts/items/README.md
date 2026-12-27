@@ -7,6 +7,7 @@ Cada arquivo cuida de um assunto, e quase todos são listas: para mudar um núme
 | O que sai de sacolas, caixas e embrulhos | `surprises.lua` |
 | Prêmios das sacolas dos grandes chefes | `../../lib/reward_bags.lua` |
 | Pratos especiais e cupcakes | `gourmet.lua` |
+| Preparados do Tibiadrome | `concoctions.lua` |
 | Itens que dão montaria, roupa ou familiar | `mounts.lua`, `outfits.lua`, `familiars.lua` |
 | Fantasias e brinquedos | `costumes.lua`, `toys.lua` |
 | Limpar ferrugem e lodo, bilhete, cofrinho e argila | `cleaning.lua`, `luck.lua` |
@@ -66,6 +67,7 @@ on.use({
 | `item:wear_out(n)` | Gasta cargas e devolve quantas restam; na última, o item some |
 | `player:give_mount("nome")`, `player:give_outfit("nome", 1)` | Pelo nome que está em `data/items` |
 | `player:strengthen({ slot = 5, lasts = 3600, plus = { melee = 10 } })` | Bônus por um tempo; dois da mesma casa (`slot`) não somam |
+| `player:concoct({ item = 36723, lasts = 3600, plus = { melee = 10 } })` | O mesmo, mas aparece na Cyclopedia como preparado e só corre com o jogador no jogo |
 | `player:achieve("nome")`, `player:count_toward("nome", 100)` | Conquista na hora, ou uma vez a mais das que ela pede |
 
 Um item que volta sozinho ao estado de antes, como um boneco que se mexe, tem o tempo em `data/items/items.xml`: `duration` e `decayto`.

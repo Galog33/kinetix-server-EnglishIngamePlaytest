@@ -223,8 +223,23 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             .into_iter()
             .flat_map(|hunts| hunts.owned());
         let (charm, own) = owned.find(|(it, _)| *it as u8 == charm)?;
-        Some(vec![u32::from(own.race), charm.strength(own.tier)])
+        Some(vec![
+            u32::from(own.race),
+            world.charm_rules.strength(charm, own.tier),
+        ])
     })?;
+    natives.change(
+        "set_charm",
+        |world, (name, costs, strength): (String, [u32; 3], [u32; 3])| {
+            let mut all = kinetix_game::Charm::ALL.into_iter();
+            let charm = all.find(|charm| charm.name() == name);
+            if let Some(charm) = charm {
+                let rule = kinetix_game::CharmRule { costs, strength };
+                world.charm_rules.set(charm, rule);
+            }
+            charm.is_some()
+        },
+    )?;
     natives.ask("world_name", |world, ()| world.name.to_string())?;
     natives.ask("boosted_names", |world, ()| {
         let today = world.boosted();

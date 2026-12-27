@@ -1025,7 +1025,9 @@ impl World {
             Merit::LeadsGuild => self.guild_rank(id).is_some_and(|rank| rank.level == 3),
             Merit::Dressed(looks) => looks.into_iter().any(|look| self.has_outfit(id, look, 3)),
             Merit::Kills(race, amount) => player.hunts.kills(race) >= amount,
-            Merit::CharmPoints(points) => player.hunts.charm_points().earned >= points,
+            Merit::CharmPoints(points) => {
+                player.hunts.charm_points(&self.charm_rules).earned >= points
+            }
             Merit::BossPoints(points) => self.boss_points(id) >= points,
             Merit::Script => false,
         }
@@ -1084,6 +1086,23 @@ impl World {
             self.celebrate_feat(id, feat);
         }
         true
+    }
+
+    /// Takes back a title that only scripts give. False if it had none.
+    pub fn take_title(&mut self, id: CreatureId, number: u8) -> bool {
+        let title = TITLES.iter().find(|title| title.id == number);
+        let title = title.filter(|title| matches!(title.merit, Merit::Script));
+        let player = self.creatures.get_mut(id).and_then(Creature::player_mut);
+        let Some((title, player)) = title.zip(player) else {
+            return false;
+        };
+        let name = format!("{UNLOCKED}{}", title.name);
+        let had = player.data.get(&name).is_some();
+        player.data.set(&name, None);
+        if had {
+            self.emit(GameEvent::TitleChanged { id });
+        }
+        had
     }
 
     /// The title a player shows, while it has it.

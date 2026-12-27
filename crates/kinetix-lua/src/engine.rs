@@ -62,13 +62,14 @@ const KINETIX: &str = include_str!("lua/kinetix.lua");
 /// The rank every player has.
 const EVERYONE: u8 = 1;
 const COMMANDS: &str = include_str!("lua/commands.lua");
+const REGIONS: &str = include_str!("lua/regions.lua");
 const SPELLS: &str = include_str!("lua/spells.lua");
 const MONSTER_SPELLS: &str = include_str!("lua/monster_spells.lua");
 const MONSTERS: &str = include_str!("lua/monsters.lua");
 const NPCS: &str = include_str!("lua/npcs.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 46] = [
+const BRIDGE: [(&str, &str); 47] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -118,6 +119,7 @@ const BRIDGE: [(&str, &str); 46] = [
     ("arrival", include_str!("lua/bridge/arrival.lua")),
     ("staff", include_str!("lua/bridge/staff.lua")),
     ("commands", include_str!("lua/bridge/commands.lua")),
+    ("regions", include_str!("lua/bridge/regions.lua")),
     ("quests", include_str!("lua/bridge/quests.lua")),
     ("storages", include_str!("lua/bridge/storages.lua")),
     ("loading", include_str!("lua/bridge/loading.lua")),
@@ -140,6 +142,7 @@ impl Engine {
             .call((native, check))?;
         for (name, source) in [
             ("@commands", COMMANDS),
+            ("@regions", REGIONS),
             ("@spells", SPELLS),
             ("@monster_spells", MONSTER_SPELLS),
             ("@monsters", MONSTERS),

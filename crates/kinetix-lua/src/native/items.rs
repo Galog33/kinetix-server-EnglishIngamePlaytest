@@ -281,6 +281,7 @@ fn add_types(natives: &Natives<'_>) -> mlua::Result<()> {
             // Files forget to say that the ground stays where it is.
             "movable" => (!kind.fixed && kind.layer != Layer::Ground).into_lua(lua),
             "takeable" => kind.takeable.into_lua(lua),
+            "packs" => kind.packs.into_lua(lua),
             "blocks" => kind.blocks.into_lua(lua),
             "blocks_sight" => kind.blocks_sight.into_lua(lua),
             "avoided" => kind.avoided.into_lua(lua),
@@ -389,6 +390,10 @@ fn describe(lua: &Lua, world: &World, handle: ItemHandle, what: &str) -> mlua::R
         "capacity" => {
             let inside = item.contents().and_then(|id| world.container(id));
             inside.map(kinetix_game::Container::capacity).into_lua(lua)
+        }
+        "most" => {
+            let inside = item.contents().and_then(|id| world.container(id));
+            inside.map(kinetix_game::Container::most).into_lua(lua)
         }
         "free_places" => item
             .contents()

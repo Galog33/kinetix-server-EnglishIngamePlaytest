@@ -96,9 +96,7 @@ impl Charm {
         )
     }
 
-    /// What each tier costs.
-    #[must_use]
-    pub fn costs(self) -> [u32; 3] {
+    fn costs(self) -> [u32; 3] {
         match self {
             Self::Wound | Self::Poison | Self::Dodge => [240, 360, 1200],
             Self::Freeze | Self::Zap => [320, 480, 1600],
@@ -112,11 +110,8 @@ impl Charm {
         }
     }
 
-    /// How strong each tier is, in hundredths of a percent: for most, the
-    /// chance of working.
-    #[must_use]
-    pub fn strength(self, tier: u8) -> u32 {
-        let tiers = match self {
+    fn strength(self) -> [u32; 3] {
+        match self {
             Self::Cripple
             | Self::AdrenalineBurst
             | Self::Numb
@@ -132,12 +127,9 @@ impl Charm {
             Self::VoidInversion => [2000, 3000, 4000],
             Self::Carnage => [1000, 2000, 2200],
             _ => [500, 1000, 1100],
-        };
-        let index = usize::from(tier).checked_sub(1);
-        index.and_then(|tier| tiers.get(tier)).copied().unwrap_or(0)
+        }
     }
 
-    /// Those that hurt by themselves: the element and what it looks like.
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
@@ -169,6 +161,13 @@ impl Charm {
         }
     }
 
+    /// Whether what strengthens charms counts for this one: by CipSoft, for
+    /// those that attack, except Cripple (tibia.com, forum post 39196391).
+    fn has_luck(self) -> bool {
+        self.sting().is_some() || self == Self::Carnage
+    }
+
+    /// Those that hurt by themselves: the element and what it looks like.
     fn sting(self) -> Option<(Element, u16)> {
         Some(match self {
             Self::Wound => (Element::Physical, effect::HIT_AREA),
@@ -186,11 +185,58 @@ impl Charm {
     }
 }
 
-/// Charms a player turned against a kind of monster, with their tiers.
+/// What one charm costs, and how strong each tier is, in hundredths of a
+/// percent: for most, the chance of working.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CharmRule {
+    pub costs: [u32; 3],
+    pub strength: [u32; 3],
+}
+
+/// The rules of every charm, which a server may change.
+#[derive(Clone, Debug)]
+pub struct CharmRules([CharmRule; 25]);
+
+impl Default for CharmRules {
+    fn default() -> Self {
+        Self(Charm::ALL.map(|charm| CharmRule {
+            costs: charm.costs(),
+            strength: charm.strength(),
+        }))
+    }
+}
+
+impl CharmRules {
+    #[must_use]
+    pub fn of(&self, charm: Charm) -> CharmRule {
+        let Self(rules) = self;
+        // There is one for each charm.
+        rules.get(charm as usize).copied().unwrap_or(CharmRule {
+            costs: charm.costs(),
+            strength: charm.strength(),
+        })
+    }
+
+    pub fn set(&mut self, charm: Charm, rule: CharmRule) {
+        if let Some(known) = self.0.get_mut(charm as usize) {
+            *known = rule;
+        }
+    }
+
+    /// How strong a charm is at a tier; nothing without it.
+    #[must_use]
+    pub fn strength(&self, charm: Charm, tier: u8) -> u32 {
+        let index = usize::from(tier).checked_sub(1);
+        let strength = index.and_then(|tier| self.of(charm).strength.get(tier).copied());
+        strength.unwrap_or(0)
+    }
+}
+
+/// Charms a player turned against a kind of monster, with how strong they are.
 #[derive(Clone, Copy, Debug, Default)]
 pub(crate) struct Charms {
-    pub major: Option<(Charm, u8)>,
-    pub minor: Option<(Charm, u8)>,
+    pub major: Option<(Charm, u32)>,
+    pub minor: Option<(Charm, u32)>,
 }
 
 impl Charms {
@@ -198,7 +244,7 @@ impl Charms {
     pub fn strength(&self, charm: Charm) -> u32 {
         let both = [self.major, self.minor];
         let mut found = both.into_iter().flatten().filter(|it| it.0 == charm);
-        found.next().map_or(0, |(charm, tier)| charm.strength(tier))
+        found.next().map_or(0, |(_, strength)| strength)
     }
 }
 
@@ -234,7 +280,7 @@ impl World {
             .map(|beast| beast.race);
         let player = self.creature(player).and_then(Creature::player);
         match (race, player) {
-            (Some(race), Some(player)) => player.hunts.charms_against(race),
+            (Some(race), Some(player)) => player.hunts.charms_against(race, &self.charm_rules),
             _ => Charms::default(),
         }
     }
@@ -247,14 +293,15 @@ impl World {
     /// What charms do to a monster a player just hit.
     pub(crate) fn work_charms(&mut self, by: CreatureId, target: CreatureId, charms: Charms) {
         let luck = self.lucky_charms(by);
-        for (charm, tier) in [charms.major, charms.minor].into_iter().flatten() {
+        for (charm, strength) in [charms.major, charms.minor].into_iter().flatten() {
             let Some(monster) = self.creature(target).filter(|it| it.health() > 0) else {
                 return;
             };
             let (at, health) = (monster.position(), monster.max_health());
             let is_sting = charm.sting().is_some();
             let works = is_sting || matches!(charm, Charm::Cripple | Charm::FatalHold);
-            if !works || !self.happens(charm.strength(tier) + luck) {
+            let luck = if charm.has_luck() { luck } else { 0 };
+            if !works || !self.happens(strength + luck) {
                 continue;
             }
             if let Some((_, look)) = charm.sting() {
@@ -334,8 +381,7 @@ impl World {
     /// player dodged it.
     pub(crate) fn answer_hit(&mut self, by: CreatureId, target: CreatureId, amount: u32) -> bool {
         let charms = self.charms_between(target, by);
-        if let Some((charm, tier)) = charms.minor {
-            let strength = charm.strength(tier);
+        if let Some((charm, strength)) = charms.minor {
             match charm {
                 Charm::AdrenalineBurst if self.happens(strength) => {
                     self.afflict(target, &hurry(Ailment::Haste, (2.5, 40.0)), None);
@@ -350,12 +396,11 @@ impl World {
                 _ => {}
             }
         }
-        let Some((charm, tier)) = charms.major else {
+        let Some((charm, strength)) = charms.major else {
             return false;
         };
         let answers = matches!(charm, Charm::Dodge | Charm::Parry);
-        let luck = self.lucky_charms(target);
-        if !answers || !self.happens(charm.strength(tier) + luck) {
+        if !answers || !self.happens(strength) {
             return false;
         }
         if charm == Charm::Dodge {
@@ -397,7 +442,7 @@ impl World {
     pub(crate) fn burst(&mut self, by: CreatureId, fallen: CreatureId) {
         let charms = self.charms_between(by, fallen);
         let chance = charms.strength(Charm::Carnage);
-        if !self.happens(chance) {
+        if chance == 0 || !self.happens(chance + self.lucky_charms(by)) {
             return;
         }
         let Some(monster) = self.creature(fallen) else {

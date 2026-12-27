@@ -58,7 +58,6 @@ staminaTrainerGain = 1
 teleportPlayerToVocationRoom = true
 tibiadromeConcoctionCooldown = 24 * 60 * 60 -- 24 hours
 tibiadromeConcoctionDuration = 60 * 60 -- 1 hour
-tibiadromeConcoctionTickType = "online" -- "online" | "experience"
 timeBetweenExActions = 1000
 toggleCyclopediaHouseAuction = true
 toggleFreeQuest = true

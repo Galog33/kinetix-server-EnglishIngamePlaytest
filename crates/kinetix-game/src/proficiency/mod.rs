@@ -216,6 +216,9 @@ impl World {
 
     /// Experience a kill gives to the weapon of each player it counts for.
     pub(crate) fn study_kill(&mut self, id: CreatureId, victim: CreatureId, kind: &MonsterKind) {
+        if self.practises(id) {
+            return;
+        }
         let Some(weapon) = self.weapon_studied(id) else {
             return;
         };

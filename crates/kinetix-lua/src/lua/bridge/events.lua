@@ -370,6 +370,16 @@ function Creature:unregisterEvent(name)
 	return true
 end
 
+-- Whether some of them want what the engine tells only when asked.
+function parts.follows(number, what)
+	for name in pairs(follows[number] or {}) do
+		if by_name[name] and heeded[by_name[name].kind] == what then
+			return true
+		end
+	end
+	return false
+end
+
 -- Runs in turn the functions of a kind that follow a creature. One with an
 -- error does not stop the others.
 local function each_event(who, kind, call)

@@ -85,15 +85,9 @@ return function(api)
 			end
 		end
 
-		local runtimeConcoction = rawget(_G, "Concoction")
-		if type(runtimeConcoction) == "table" and type(runtimeConcoction.find) == "function" and type(runtimeConcoction.Ids) == "table" then
-			local found, concoction = pcall(runtimeConcoction.find, runtimeConcoction.Ids.BestiaryBetterment)
-			if found and concoction and type(concoction.active) == "function" then
-				local ok, active = pcall(concoction.active, concoction, player)
-				if ok and active == true then
-					amount = amount * 2
-				end
-			end
+		local BESTIARY_BETTERMENT = 36728
+		if type(player.getConcoctionTime) == "function" and player:getConcoctionTime(BESTIARY_BETTERMENT) > 0 then
+			amount = amount * 2
 		end
 		return math.min(0xFFFFFFFF, amount)
 	end

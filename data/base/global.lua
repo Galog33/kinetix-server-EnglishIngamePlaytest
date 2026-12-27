@@ -128,10 +128,6 @@ if not _G.NextUseXpStamina then
 	_G.NextUseXpStamina = {}
 end
 
-if not _G.NextUseConcoctionTime then
-	_G.NextUseConcoctionTime = {}
-end
-
 table.contains = function(array, value)
 	for _, targetColumn in pairs(array) do
 		if targetColumn == value then

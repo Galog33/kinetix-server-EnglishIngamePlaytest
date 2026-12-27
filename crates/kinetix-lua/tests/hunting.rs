@@ -330,7 +330,7 @@ fn monsters_of_two_sides_fight_each_other() {
     ] {
         let pair = [game.monster(one, 2, 0), game.monster(other, 2, 1)];
         let whole = pair.map(|id| game.health(id));
-        game.live(15_000);
+        game.live(30_000);
         let left = pair.map(|id| game.health(id));
         assert!(left[0] < whole[0] && left[1] < whole[1], "{one}: {left:?}");
         for id in pair {

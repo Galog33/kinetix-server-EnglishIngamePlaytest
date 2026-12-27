@@ -218,7 +218,7 @@ local function harm(self, given, told)
 end
 
 local function strengthen(given, told)
-	local strength, resistances, amplified = {}, {}, {}
+	local strength, resistances, pierces = {}, {}, {}
 	for key, value in pairs(given) do
 		for _, name in ipairs(strengths[key] or {}) do
 			strength[name] = value
@@ -226,10 +226,10 @@ local function strengthen(given, told)
 		if protections[key] then
 			resistances[protections[key]] = value
 		elseif increases[key] then
-			amplified[increases[key]] = value
+			pierces[increases[key]] = value
 		end
 	end
-	strength.resistances, strength.amplified = resistances, amplified
+	strength.resistances, strength.pierces = resistances, pierces
 	told.strength = strength
 end
 

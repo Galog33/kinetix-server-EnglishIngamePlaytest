@@ -9,7 +9,9 @@
 
 use kinetix_core::Data;
 
-use crate::{Creature, CreatureId, GameEvent, Player, TierPower, World, growth::TIRED};
+use crate::{
+    Ailment, Creature, CreatureId, GameEvent, MessageKind, Player, TierPower, World, growth::TIRED,
+};
 
 const DAILY_PERCENT: &str = "daily-reward-xp-boost-percent";
 const DAILY_MINUTES: &str = "daily-reward-xp-boost";
@@ -154,27 +156,37 @@ impl World {
         chance > 0 && self.chance.percent(chance)
     }
 
-    /// Tells how long a concoction still works, or that it no longer does.
-    pub fn set_concoction(&mut self, id: CreatureId, item: u16, seconds: u32) {
-        /// There are twenty of them.
-        const MOST: usize = 32;
-        if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
-            player.concoctions.retain(|&(other, _)| other != item);
-            if seconds > 0 && player.concoctions.len() < MOST {
-                player.concoctions.push((item, seconds));
+    /// Concoctions at work and the seconds each one has left. They count only
+    /// while the player is in the game, as any condition.
+    #[must_use]
+    pub fn concoctions(&self, id: CreatureId) -> Vec<(u16, u32)> {
+        let conditions = self.creature(id).map_or(&[][..], |it| &it.conditions);
+        let drunk = conditions
+            .iter()
+            .filter(|it| it.kind == Ailment::Concoction);
+        let known = drunk.filter_map(|it| {
+            let left = self.time_left(it).div_ceil(1000);
+            let item = u16::try_from(it.variant).ok()?;
+            Some((item, u32::try_from(left).unwrap_or(u32::MAX)))
+        });
+        known.collect()
+    }
+
+    /// Tells a player which concoctions are over now.
+    pub(crate) fn end_concoctions(&mut self, id: CreatureId) {
+        for (item, left) in self.concoctions(id) {
+            if left == 0 {
+                let name = self.types.name(item);
+                let text = format!("Your concoction {name} has worn off.");
+                self.tell(id, MessageKind::Event, &text);
             }
         }
     }
 
     /// Times each kill counts in the bestiary because of a concoction.
     pub(crate) fn betterment(&self, id: CreatureId) -> u32 {
-        const BESTIARY_BETTERMENT: u16 = 36_728;
-        let player = self.creature(id).and_then(Creature::player);
-        let known = player.is_some_and(|player| {
-            let mut all = player.concoctions.iter();
-            all.any(|&(item, _)| item == BESTIARY_BETTERMENT)
-        });
-        if known { 2 } else { 1 }
+        let doubles = self.strengths(id).any(|strength| strength.doubles_kills);
+        if doubles { 2 } else { 1 }
     }
 
     fn change_boosts(&mut self, id: CreatureId, change: impl FnOnce(&mut Player)) {

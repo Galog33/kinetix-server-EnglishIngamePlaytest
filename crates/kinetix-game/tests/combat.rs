@@ -15,9 +15,9 @@ use kinetix_data::{
 };
 use kinetix_game::{
     Act, Affliction, Ailment, Aim, Allegiance, Area, Attack, Beast, Blow, Boss, BossRank, Charm,
-    CharmOrder, Creature, CreatureId, CreatureKind, Dose, Drop, Feat, GameEvent, Mark, MessageKind,
-    Moment, MonsterKind, OwnCharm, Player, PreyOrder, Refusal, Skill, Skull, SpellRules, Strike,
-    Tactics, Tally, Toll, Trigger, Work, World, slot,
+    CharmOrder, CharmRule, Creature, CreatureId, CreatureKind, Dose, Drop, Feat, GameEvent, Mark,
+    MessageKind, Moment, MonsterKind, OwnCharm, Player, PreyOrder, Refusal, Skill, Skull,
+    SpellRules, Strength, Strike, Tactics, Tally, Toll, Trigger, Work, World, slot,
 };
 
 const GRASS: u16 = 1;
@@ -1273,9 +1273,18 @@ fn kills_fill_the_bestiary_and_pay_for_charms() {
     let events = world.take_events();
     assert_eq!(events.iter().filter(|it| refused(it)).count(), 1);
     let hunts = world.hunts(hero).unwrap();
-    assert_eq!((hunts.charms[0].tier, hunts.charm_points().left), (3, 3200));
     assert_eq!(
-        (hunts.charm_echoes().left, hunts.charm_echoes().earned),
+        (
+            hunts.charms[0].tier,
+            hunts.charm_points(&world.charm_rules).left
+        ),
+        (3, 3200)
+    );
+    assert_eq!(
+        (
+            hunts.charm_echoes(&world.charm_rules).left,
+            hunts.charm_echoes(&world.charm_rules).earned
+        ),
         (350, 350)
     );
 
@@ -1299,14 +1308,20 @@ fn kills_fill_the_bestiary_and_pay_for_charms() {
     world.set_bank(hero, 1_000_000);
     world.order_charm(hero, CharmOrder::ResetAll);
     let hunts = world.hunts(hero).unwrap();
-    assert_eq!((hunts.charms[0].tier, hunts.charm_points().left), (0, 5000));
+    assert_eq!(
+        (
+            hunts.charms[0].tier,
+            hunts.charm_points(&world.charm_rules).left
+        ),
+        (0, 5000)
+    );
     assert_eq!(world.bank(hero), 900_000);
 
     // What the staff opens takes no points.
     world.open_charms(hero);
     let hunts = world.hunts(hero).unwrap();
     assert!(hunts.charms.iter().all(|own| own.tier == 1));
-    assert_eq!(hunts.charm_points().left, 5000);
+    assert_eq!(hunts.charm_points(&world.charm_rules).left, 5000);
 }
 
 #[test]
@@ -2136,4 +2151,131 @@ fn nothing_is_lost_in_an_arena() {
     assert_eq!(world.last_toll(other), Toll::Free);
     assert!(world.worn(other, 3).is_some());
     assert!(!type_ids(&world, ARENA).contains(&MALE_CORPSE));
+}
+
+/// Drinks something with this strength for a minute.
+fn drink(world: &mut World, id: CreatureId, item: u32, strength: Strength) {
+    let concoction = Affliction {
+        variant: item,
+        work: Work::Strength(Box::new(strength)),
+        ..Affliction::simple(Ailment::Concoction, Some(60_000))
+    };
+    assert!(world.afflict(id, &concoction, None));
+}
+
+#[test]
+fn what_amplifies_an_element_makes_only_monsters_more_sensitive() {
+    let mut world = world(&[]);
+    let mut kind = rat();
+    kind.max_health = 10_000;
+    kind.resistances.set(Element::Fire, 20);
+    world.define_monster(kind);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let other = world.add_creature(knight("Other", 2, 100, ARENA));
+    let prey = world.create_monster("Rat", at(6, 5), None, true).unwrap();
+    let burn = |world: &mut World, target: CreatureId| {
+        let before = world.creature(target).unwrap().health();
+        let mut fire = hurt(100);
+        fire.blow.element = Element::Fire;
+        world.strike(Some(hero), Aim::Creature(target), &fire);
+        before - world.creature(target).unwrap().health()
+    };
+    assert_eq!(burn(&mut world, prey), 80);
+    let mut strength = Strength::default();
+    strength.pierces.set(Element::Fire, 8);
+    drink(&mut world, hero, 36_736, strength);
+    // 20 less 8, not 80 and 8 in a hundred of it.
+    assert_eq!(burn(&mut world, prey), 88);
+    world
+        .teleport(hero, Position::new(ARENA.x - 1, ARENA.y, 7))
+        .unwrap();
+    assert_eq!(burn(&mut world, other), 50);
+}
+
+#[test]
+fn a_concoction_outlives_its_drinker_and_tells_when_it_is_over() {
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    drink(&mut world, hero, 5, Strength::default());
+    drink(&mut world, hero, 3, Strength::default());
+    live(&mut world, 10);
+    assert_eq!(world.concoctions(hero), [(5, 50), (3, 50)]);
+    // The same again starts it over.
+    drink(&mut world, hero, 5, Strength::default());
+    let mut known = world.concoctions(hero);
+    known.sort_unstable();
+    assert_eq!(known, [(3, 50), (5, 60)]);
+    let saved = world.lasting_conditions(hero);
+    assert_eq!(saved.len(), 2, "kept for when the player comes back");
+    let events = live(&mut world, 51);
+    let told = told(&events, MessageKind::Event);
+    assert_eq!(told, ["Your concoction sword has worn off."]);
+    assert_eq!(world.concoctions(hero), [(5, 9)]);
+}
+
+#[test]
+fn common_monsters_leave_twice_as_much_to_who_drank_for_it() {
+    use kinetix_game::BossRank;
+    for (boss, extra) in [(None, true), (Some(BossRank::Bane), false)] {
+        let mut world = world(&[]);
+        let mut rat = rat();
+        rat.boss = boss.map(|rank| kinetix_game::Boss { race: 9, rank });
+        world.define_monster(rat);
+        let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+        let strength = Strength {
+            doubles_loot: true,
+            ..Strength::default()
+        };
+        drink(&mut world, hero, 5, strength);
+        let prey = world.create_monster("Rat", at(6, 5), None, true).unwrap();
+        world.take_events();
+        world.strike(Some(hero), Aim::Creature(prey), &hurt(500));
+        let events = live(&mut world, 1);
+        let loot = told(&events, MessageKind::Loot);
+        assert_eq!(loot[0].contains("active wealth duplex"), extra, "{loot:?}");
+    }
+}
+
+#[test]
+fn practice_teaches_nothing_and_spends_no_arrows() {
+    let mut world = world(&[]);
+    let mut kind = rat();
+    kind.max_health = 100_000;
+    world.define_monster(kind);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let items = vec![item(BOW, slot::LEFT_HAND, 1), item(ARROW, slot::EXTRA, 20)];
+    world.equip(hero, items);
+    let prey = world.create_monster("Rat", at(8, 5), None, true).unwrap();
+    let skills = |world: &World| world.creature(hero).unwrap().player().unwrap().skills;
+    let before = skills(&world);
+    world.practise(hero, true);
+    world.attack(hero, Some(prey));
+    live(&mut world, 20);
+    world.study(hero, 10_000);
+    assert_eq!(world.count_carried(hero, ARROW, None), 20);
+    assert_eq!(skills(&world), before);
+    world.practise(hero, false);
+    live(&mut world, 20);
+    assert!(world.count_carried(hero, ARROW, None) < 20);
+    assert_ne!(skills(&world), before);
+}
+
+#[test]
+fn a_server_sets_the_price_and_the_strength_of_charms() {
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let rule = CharmRule {
+        costs: [10, 20, 30],
+        strength: [100, 200, 300],
+    };
+    world.charm_rules.set(Charm::Zap, rule);
+    world.add_charm_points(hero, 35, 0);
+    for _ in 0..3 {
+        world.order_charm(hero, CharmOrder::Improve(Charm::Zap));
+    }
+    let hunts = world.hunts(hero).unwrap();
+    assert_eq!(hunts.charms[4].tier, 2);
+    assert_eq!(hunts.charm_points(&world.charm_rules).left, 5);
+    assert_eq!(world.charm_rules.strength(Charm::Zap, 2), 200);
+    assert_eq!(world.charm_rules.strength(Charm::Zap, 0), 0);
 }

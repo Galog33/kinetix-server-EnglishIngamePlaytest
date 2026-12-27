@@ -215,6 +215,9 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("give_title", |world, (who, number): (Who, u8)| {
         world.give_title(who.0, number)
     })?;
+    natives.change("take_title", |world, (who, number): (Who, u8)| {
+        world.take_title(who.0, number)
+    })?;
     natives.change("give_badge", |world, (who, number): (Who, u32)| {
         world.give_badge(who.0, number)
     })?;

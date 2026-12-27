@@ -751,7 +751,10 @@ function Container:getCapacity()
 	return native.item(self, "capacity")
 end
 
-Container.getMaxCapacity = Container.getCapacity
+-- In all of its pages, as in the inbox of the store.
+function Container:getMaxCapacity()
+	return native.item(self, "most")
+end
 
 function Container:getEmptySlots(deep)
 	if deep then

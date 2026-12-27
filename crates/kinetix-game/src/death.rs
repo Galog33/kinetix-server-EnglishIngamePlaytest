@@ -303,7 +303,8 @@ impl World {
             }
             self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
             if let Some((owner, _, _)) = owner {
-                let reasons = self.fill_again(owner, race, &kind.loot, container);
+                let is_common = kind.boss.is_none();
+                let reasons = self.fill_again(owner, (race, is_common), &kind.loot, container);
                 if !reasons.is_empty() {
                     let text = Attribute::Text(reasons.join(", ").into());
                     let _ = self.set_attribute(corpse, SUFFIX, Some(text));
@@ -513,15 +514,15 @@ impl World {
     fn fill_again(
         &mut self,
         owner: CreatureId,
-        race: u16,
+        (race, is_common): (u16, bool),
         loot: &[Drop],
         container: crate::ContainerId,
     ) -> Vec<String> {
         let mut reasons = Vec::new();
-        if race == 0 {
-            return reasons;
+        for _ in 0..if is_common { self.extra_loot(owner) } else { 0 } {
+            reasons.push("active wealth duplex".to_owned());
         }
-        if self.boosted().beast == race {
+        if race != 0 && self.boosted().beast == race {
             reasons.push("boosted loot".to_owned());
         }
         let (luck, names) = self.prey_luck(owner, race);
@@ -531,7 +532,9 @@ impl World {
                 None => "active prey bonus".to_owned(),
             });
         }
-        for _ in &reasons {
+        let times = reasons.len();
+        reasons.dedup();
+        for _ in 0..times {
             let draw = Draw {
                 factor: self.festivity.loot(),
                 ..Draw::usual()
@@ -767,7 +770,10 @@ impl World {
         let Some(creature) = self.creatures.get_mut(id).filter(|it| it.health() == 0) else {
             return;
         };
-        creature.conditions.clear();
+        // Who drank a concoction paid for a whole hour of it.
+        creature
+            .conditions
+            .retain(|it| it.kind == crate::Ailment::Concoction);
         creature.wounds.clear();
         let black = creature
             .player()

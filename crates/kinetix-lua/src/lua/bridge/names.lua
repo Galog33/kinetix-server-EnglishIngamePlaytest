@@ -10,10 +10,6 @@ balance credit debit deposit hasBalance transfer transferToGuild withdraw
 	BatchUpdate = [[
 add delete
 ]],
-	Charm = [[
-castSound category chance damageType description effect impactSound messageCancel
-messageServerLog name percentage points type
-]],
 	Combat = [[
 addCondition execute setArea setCallback setFormula setOrigin setParameter
 ]],
@@ -49,10 +45,10 @@ register type
 getEventSBossLoot getEventSExp getEventSLoot getEventSSkill getSpawnMonsterSchedule
 ]],
 	Game = [[
-addInfluencedMonster cancelCharacterAuction createBestiaryCharm createContainer createItem
+addInfluencedMonster cancelCharacterAuction createContainer createItem
 createItemClassification createMonster createMonsterType createNpc createNpcType
 createSoulPitMonster createTile generateNpc getAchievementInfoById getAchievementInfoByName
-getAchievements getBestiaryCharm getBestiaryList getBoostedBoss getBoostedCreature
+getAchievements getBestiaryList getBoostedBoss getBoostedCreature
 getClientVersion getDummies getEventCallbacks getExperienceForLevel getFiendishMonsters
 getGameState getHouses getInfluencedMonsters getLadderIds getMonsterCount getMonsterSpawns
 getMonsterTypeByName getMonsterTypes getMonstersByBestiaryStars getMonstersByRace
@@ -245,7 +241,7 @@ setRemoveBossTime setSerene setSex setSkillLevel setSkullTime setSpecialContaine
 setSpeed setStamina setStaminaXpBoost setStance setStorageValue setTown setTraining
 setVirtue setVocation setVoucherXpBoost setXpBoostPercent setXpBoostTime showTextDialog
 takeScreenshot taskHuntingThirdSlot unlockAllCharmRunes updateCharacterInfoAccess
-updateConcoction updateFood updateKillTracker updateSupplyTracker updateUIExhausted
+updateFood updateKillTracker updateSupplyTracker updateUIExhausted
 upgradeSpellsWOD wheelUnlockScroll
 ]],
 	Position = [[

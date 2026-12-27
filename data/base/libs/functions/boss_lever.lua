@@ -18,7 +18,7 @@
 ---@field private monsters {name: string, pos: Position, delay: number}[]
 ---@field private exitTeleporter Position
 ---@field private exit Position
----@field private encounter Encounter
+---@field private encounter string name of the fight, as `on.fight` has it
 ---@field private timeoutEvent Event
 ---@field private disableCooldown boolean
 ---@field private difficulty boolean
@@ -298,9 +298,7 @@ function BossLever:onUse(player, confirmedLevel)
 			lever:setCooldownAllPlayers(self.name, os.time() + self.timeToFightAgain)
 		end
 		if self.encounter then
-			local encounter = Encounter(self.encounter)
-			encounter:reset()
-			encounter:start()
+			Game.startFight(self.encounter)
 		end
 		if not (difficultyLevel == 0 and not BossDifficulty.LEARNING_USES_COOLDOWN) then
 			self:setLastEncounterTime(os.time() + self.timeToFightAgain)

@@ -8,7 +8,8 @@ use std::{collections::BTreeMap, sync::Arc};
 
 use crate::{
     Ailment, Charm, Creature, CreatureId, Feat, GameEvent, MessageKind, MonsterKind, Refusal,
-    World, charm::Charms,
+    World,
+    charm::{CharmRules, Charms},
 };
 
 /// The page of a kind of monster.
@@ -111,24 +112,24 @@ impl Hunts {
         self.charms.get(charm as usize).copied().unwrap_or_default()
     }
 
-    fn spent(&self, major: bool) -> u32 {
+    fn spent(&self, major: bool, rules: &CharmRules) -> u32 {
         let owned = self.owned().filter(|(charm, _)| charm.is_major() == major);
         owned
-            .flat_map(|(charm, own)| charm.costs().into_iter().take(own.tier.into()))
+            .flat_map(|(charm, own)| rules.of(charm).costs.into_iter().take(own.tier.into()))
             .sum()
     }
 
     #[must_use]
-    pub fn charm_points(&self) -> Funds {
+    pub fn charm_points(&self, rules: &CharmRules) -> Funds {
         Funds {
-            left: self.points.saturating_sub(self.spent(true)),
+            left: self.points.saturating_sub(self.spent(true, rules)),
             earned: self.points,
         }
     }
 
     /// Buying each tier of a major charm gives some.
     #[must_use]
-    pub fn charm_echoes(&self) -> Funds {
+    pub fn charm_echoes(&self, rules: &CharmRules) -> Funds {
         const GIVEN: [u32; 3] = [50, 100, 200];
         let majors = self.owned().filter(|(charm, _)| charm.is_major());
         let given: u32 = majors
@@ -136,12 +137,12 @@ impl Hunts {
             .sum();
         let earned = self.echoes.saturating_add(given);
         Funds {
-            left: earned.saturating_sub(self.spent(false)),
+            left: earned.saturating_sub(self.spent(false, rules)),
             earned,
         }
     }
 
-    pub(crate) fn charms_against(&self, race: u16) -> Charms {
+    pub(crate) fn charms_against(&self, race: u16, rules: &CharmRules) -> Charms {
         let mut found = Charms::default();
         if race == 0 {
             return found;
@@ -152,7 +153,7 @@ impl Hunts {
                     true => &mut found.major,
                     false => &mut found.minor,
                 };
-                *place = Some((charm, own.tier));
+                *place = Some((charm, rules.strength(charm, own.tier)));
             }
         }
         found
@@ -276,6 +277,7 @@ impl World {
     /// Opens the charms a player does not have yet, for no points.
     pub fn open_charms(&mut self, id: CreatureId) {
         let mut spent = (0, 0);
+        let rules = self.charm_rules.clone();
         let Some(hunts) = self.hunts_mut(id) else {
             return;
         };
@@ -286,8 +288,8 @@ impl World {
             if own.tier == 0 {
                 own.tier = 1;
                 match charm.is_major() {
-                    true => spent.0 += charm.costs()[0],
-                    false => spent.1 += charm.costs()[0],
+                    true => spent.0 += rules.of(charm).costs[0],
+                    false => spent.1 += rules.of(charm).costs[0],
                 }
             }
         }
@@ -347,11 +349,18 @@ impl World {
         match order {
             CharmOrder::Improve(charm) => {
                 let tier = hunts.own(charm).tier;
-                let cost = charm.costs().get(usize::from(tier)).copied();
+                let cost = self.charm_rules.of(charm).costs;
+                let cost = cost.get(usize::from(tier)).copied();
                 let cost = cost.ok_or(Refusal::CharmComplete)?;
                 let (funds, reason) = match charm.is_major() {
-                    true => (hunts.charm_points(), Refusal::NotEnoughCharmPoints),
-                    false => (hunts.charm_echoes(), Refusal::NotEnoughCharmEchoes),
+                    true => (
+                        hunts.charm_points(&self.charm_rules),
+                        Refusal::NotEnoughCharmPoints,
+                    ),
+                    false => (
+                        hunts.charm_echoes(&self.charm_rules),
+                        Refusal::NotEnoughCharmEchoes,
+                    ),
                 };
                 if funds.left < cost {
                     return Err(reason);
@@ -366,7 +375,7 @@ impl World {
                 if own.tier == 0 || own.race != 0 {
                     return Err(Refusal::Impossible);
                 }
-                let other = hunts.charms_against(race);
+                let other = hunts.charms_against(race, &self.charm_rules);
                 let (taken, needed) = match charm.is_major() {
                     true => (other.major.is_some(), 4),
                     false => (other.minor.is_some(), 3),

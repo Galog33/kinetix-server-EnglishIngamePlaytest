@@ -156,6 +156,50 @@ function Creature:end_strength(slot)
 	return native.end_condition(self, CONDITION_ATTRIBUTES, CONDITIONID_COMBAT, whole(slot, "slot", 0, 2 ^ 31))
 end
 
+local function by_element(percents)
+	local list = {}
+	for name, percent in pairs(percents or {}) do
+		local element = kinetix.checks.elements[name] or error(("there is no element '%s'"):format(tostring(name)), 3)
+		list[element] = whole(percent, name, 1, 100)
+	end
+	return list
+end
+
+local doubles = { kills = "doubles_kills", loot = "doubles_loot" }
+
+-- What a concoction does for some seconds, all in percent: { item = 36724,
+-- lasts = 3600, critical = 5, charms = 5, resists = { fire = 8 }, pierces =
+-- { fire = 8 }, doubles = "loot" }. The time counts only in the game, and death
+-- does not end it. Drinking the same again starts it over.
+function Creature:concoct(given)
+	only(given, { item = 1, lasts = 1, critical = 1, charms = 1, resists = 1, pierces = 1, doubles = 1 }, "concoct")
+	local strength = {
+		critical_chance = whole(given.critical or 0, "critical", 0, 100) * 100,
+		charm_chance = whole(given.charms or 0, "charms", 0, 100),
+		resistances = by_element(given.resists),
+		pierces = by_element(given.pierces),
+	}
+	if given.doubles then
+		strength[doubles[given.doubles] or error(("nothing doubles '%s'"):format(tostring(given.doubles)), 2)] = true
+	end
+	return native.afflict(self, native.affliction({
+		kind = CONDITION_CONCOCTION, variant = whole(given.item, "item", 1, 65535),
+		lasts = milliseconds(given.lasts, "lasts"), strength = strength,
+	}))
+end
+
+-- Seconds a concoction still works; zero for one that does not.
+function Creature:concoction_left(item)
+	return native.concoction_left(self, whole(item, "item", 1, 65535))
+end
+
+-- It fights only for practice until told otherwise: potions, runes and
+-- ammunition are not used up, nothing is learned and spells that ask for soul
+-- points do not work.
+function Creature:practise(practises)
+	native.practise(self, practises == true)
+end
+
 -- Gives health or mana every so many seconds: { slot = 1, health = 20, every =
 -- 2, lasts = 120 }.
 function Creature:regenerate(given)
@@ -213,7 +257,7 @@ end
 
 -- Whether it has an ill now.
 function Creature:is_ill(name)
-	return native.condition(self, ill(name)) ~= nil
+	return native.condition(self, holds[name] or ill(name)) ~= nil
 end
 
 -- Ends what harms it: the ills named, or all of them. What holds it, "roots"
@@ -227,6 +271,36 @@ function Creature:cure(...)
 			native.end_condition(self, kind)
 		end
 	end
+end
+
+-- An ill that does nothing but last for some seconds: "roots", "fear",
+-- "drunkenness" and the like.
+function Creature:afflict(name, seconds)
+	local condition = Condition(holds[name] or ill(name))
+	condition:setTicks(milliseconds(seconds))
+	return old(self):addCondition(condition)
+end
+
+-- Nothing hurts it while it is `immune`.
+function Creature:set_immune(immune)
+	native.set_immune(self, immune == true)
+end
+
+-- A small picture beside its name with a number, such as "green shield". Each
+-- `key` is of one script; without a picture it goes away.
+function Creature:set_icon(key, picture, count)
+	if not picture then
+		return native.remove_icon(self, key)
+	end
+	local name = "CreatureIconQuests_" .. (" " .. picture):gsub(" (%l)", string.upper)
+	local icon = rawget(_G, name) or error(("there is no icon '%s'"):format(picture), 2)
+	native.set_icon(self, key, CreatureIconCategory_Quests, icon, whole(count or 0, "count", 0, 65535))
+end
+
+-- The number beside the picture, or nothing without one.
+function Creature:icon(key)
+	local icon = native.icon(self, key)
+	return icon and icon[3]
 end
 
 -- Hurts it little by little: { ill = "curse", hits = { 1, 2, 4 }, every = 4 },
@@ -502,6 +576,13 @@ function Creature:party(range)
 	return found
 end
 
+-- Who leads its party; nobody without one.
+function Creature:party_leader()
+	local party = native.party_of(self)
+	local people = party and native.party_people(party)
+	return people and own(people[1]) or nil
+end
+
 local GUESTS, SUBOWNERS = GUEST_LIST, SUBOWNER_LIST
 
 -- Opens a list of the house it is in: "guests", "subowners" or that of the
@@ -549,6 +630,22 @@ function world.fiendish()
 		list[#list + 1] = { creature = creature, left = math.floor((native.fiendish_left(creature) or 0) / 1000) }
 	end
 	return list
+end
+
+-- What a charm costs and how strong it is, in percent, at each of its tiers.
+function world.set_charm(name, costs, strength)
+	local hundredths = {}
+	for tier = 1, 3 do
+		whole(costs[tier], "cost", 0, 10 ^ 6)
+		local value = strength[tier]
+		if type(value) ~= "number" or value < 0 or value > 1000 then
+			error("strength must be from 0 to 1000", 2)
+		end
+		hundredths[tier] = math.floor(value * 100 + 0.5)
+	end
+	if not native.set_charm(name, costs, hundredths) then
+		error(("there is no charm '%s'"):format(tostring(name)), 2)
+	end
 end
 
 return abilities

@@ -48,7 +48,7 @@
 <button type="button" data-state="half" aria-pressed="false">A conferir</button>
 <button type="button" data-state="own" aria-pressed="false">Nossa</button>
 </div>
-<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pocoes">Poções</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a><a href="#itens">Itens especiais</a></nav>
+<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pocoes">Poções</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#drome">Tibiadrome</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a><a href="#itens">Itens especiais</a></nav>
 <p id="none" hidden>Nada encontrado. Tente outra palavra ou escolha “Todas”.</p>
 <section class="group diff" id="diferente"><h2>O que é diferente</h2>
 <p>Pontos em que o Kinetix não age como o Canary ou ainda não age como o jogo oficial.</p>
@@ -171,7 +171,10 @@
 <tr><td>Taxas</td><td>O padrão é 1x em tudo. Quem administra o servidor pode mudar, inclusive por faixa de nível.</td><td><span class="s own">Nossa</span></td></tr>
 <tr><td>Bônus de nível baixo</td><td>Começa em 100% a mais nos níveis 1 e 2 e diminui até acabar no nível 50. Pode ser desligado.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Lealdade</td><td>Cada dia de premium comprado e já usado vale 1 ponto. A cada 360 pontos, o esforço em todas as habilidades conta 5% a mais, até 50%. Os rankings mostram a habilidade sem esse bônus.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Preparados (concoctions)</td><td>Cada um dura uma hora e não gasta quando o personagem está fora do jogo.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Preparados (concoctions)</td><td>Duram uma hora ou agem uma vez só. O mesmo só pode ser usado de novo depois de 24 horas, e tipos diferentes valem juntos.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Tempo dos preparados</td><td>Só corre com o personagem no jogo.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Preparado de dano físico</td><td>16% a mais contra monstros. Os dos outros elementos dão 8%.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Preparado de charms</td><td>5% a mais no dano dos charms que ferem com um elemento ou dano físico.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Nível de hazard</td><td>Só vale nos Gnomprona Gardens. Em grupo, conta o menor nível escolhido entre todos, e vencer The Primal Menace no maior liberado abre o próximo. O chefe só pode ser enfrentado a cada 20 horas.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Arena do Soulpit</td><td>Até cinco jogadores, sem nível mínimo, com 10 minutos para vencer quatro ondas. As criaturas não deixam loot nem contam no bestiário. Só ganha a maestria quem estiver vivo no fim.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Animus Mastery</td><td>2% a mais de experiência na criatura dominada, mais 0,1% a cada 10 maestrias, até 4%.</td><td><span class="s full">Oficial</span></td></tr>
@@ -289,6 +292,18 @@
 <tr><td>Imbuements que correm sempre</td><td>Os de velocidade e capacidade gastam o tempo também fora de luta, com o item vestido.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Onde aplicar</td><td>Só em item que não está vestido.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Pergaminhos de imbuement</td><td>No altar se fazem os dos dois níveis mais fortes. Os básicos caem dos Echo Wardens.</td><td><span class="s full">Oficial</span></td></tr>
+</tbody></table></section>
+<section class="group" id="drome"><h2>Tibiadrome</h2>
+<table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
+<tr><td>Quem pode lutar</td><td>De 1 a 5 jogadores premium, do nível 50 em diante. Só um grupo por vez.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Grupo</td><td>Os níveis precisam estar na distância em que se divide experiência.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ondas</td><td>8 segundos de preparo e 120 para vencer cada uma. Vêm 4, 8, 11, 14 ou 17 criaturas, conforme o número de jogadores.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Força das criaturas</td><td>A vida cresce 3,9% por onda, e o dano também.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>O que não se gasta nem se ganha</td><td>Poções de vida e mana, runas, flechas e virotes não acabam, e morrer não custa nada. Também não há experiência nem treino, e magias que pedem pontos de alma não funcionam.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Voltar a lutar</td><td>Uma hora depois de sair.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Rodadas</td><td>Duram duas semanas, cada uma com dois modificadores. Trocam no salvamento do servidor.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Prêmios da rodada</td><td>Os cinco primeiros ficam com o título de campeão até a rodada seguinte acabar. Do 1º ao 5º são 3 preparados, até o 10º são 2 e até o 20º é 1. De quem sobra, 20% ganham um por sorteio, até 50 pessoas.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Pontos</td><td>10 por nível alcançado, para trocar com o Lorenzo.</td><td><span class="s full">Oficial</span></td></tr>
 </tbody></table></section>
 <section class="group" id="desgaste"><h2>Itens que se gastam</h2>
 <table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>

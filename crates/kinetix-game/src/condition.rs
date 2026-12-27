@@ -45,10 +45,12 @@ pub enum Ailment {
     Agony = 37,
     Serene = 38,
     MentorOther = 39,
+    /// What someone drank for an hour or so; its variant is the item.
+    Concoction = 40,
 }
 
 impl Ailment {
-    const ALL: [Self; 32] = [
+    const ALL: [Self; 33] = [
         Self::Poison,
         Self::Fire,
         Self::Energy,
@@ -81,6 +83,7 @@ impl Ailment {
         Self::Agony,
         Self::Serene,
         Self::MentorOther,
+        Self::Concoction,
     ];
 
     #[must_use]
@@ -195,10 +198,14 @@ pub struct Strength {
     pub max_mana: i32,
     pub max_mana_percent: u16,
     pub resistances: Resistances,
-    /// How much more damage of each element it deals, in a hundred.
-    pub amplified: Resistances,
+    /// How much less monsters resist its damage of each element, in a hundred.
+    pub pierces: Resistances,
     /// Added to the chance of charms, in hundredths of a percent.
     pub charm_chance: u16,
+    /// Each kill counts twice in the bestiary.
+    pub doubles_kills: bool,
+    /// Common monsters leave twice as much.
+    pub doubles_loot: bool,
     /// Damage dealt and received, in hundredths.
     pub dealt_percent: u16,
     pub received_percent: u16,
@@ -220,8 +227,10 @@ impl Default for Strength {
             max_mana: 0,
             max_mana_percent: 100,
             resistances: Resistances::default(),
-            amplified: Resistances::default(),
+            pierces: Resistances::default(),
             charm_chance: 0,
+            doubles_kills: false,
+            doubles_loot: false,
             dealt_percent: 100,
             received_percent: 100,
             heals_percent: 100,
@@ -649,7 +658,7 @@ impl World {
             Ailment::Haste | Ailment::Paralyze => self.refresh_speed(id),
             Ailment::Outfit | Ailment::Invisible => self.emit(GameEvent::OutfitChanged { id }),
             Ailment::Light => self.emit(GameEvent::LightChanged { id }),
-            Ailment::Attributes => {
+            Ailment::Attributes | Ailment::Concoction => {
                 self.refresh_limits(id);
                 self.emit(GameEvent::SkillsChanged { id });
             }
@@ -723,6 +732,7 @@ impl World {
         if dimmed {
             self.emit(GameEvent::LightChanged { id });
         }
+        self.end_concoctions(id);
         self.end_conditions(id, |condition| condition.ends_at <= now);
         self.recover(id, given.0, given.1);
         for (element, hit, by) in harm {

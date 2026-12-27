@@ -15,130 +15,6 @@ local function each(prefix, run)
 	end
 end
 
-------------------------------------------------------------- the Tibiadrome
-
--- One record for each player in a rotation, and one for each prize to come.
-local SCORES, PRIZES = "tibiadrome.scores.%d.", "tibiadrome.prizes.%d."
--- The last rotation a player got the prize of. It is saved with the prize
--- itself, so that no one gets it twice, nor loses it.
-local TAKEN = "tibiadrome.taken"
-local SCORED = "^INSERT INTO `tibiadrome_scores` .- VALUES %((%d+), (%d+), (%d+), (%d+), (%d+)%) ON DUPLICATE KEY UPDATE "
-
--- Answers a script that tells its database about a score.
-function records.keep_score(text)
-	local guid, rota, level, experience, at = text:match(SCORED)
-	local player = guid and Player(tonumber(guid))
-	if not player then
-		return nil
-	end
-	return native.set_data(nil, SCORES:format(rota) .. guid, {
-		name = player:getName(), level = tonumber(level), experience = tonumber(experience), at = tonumber(at),
-	})
-end
-
--- The best of a rotation first. With the same level, whoever had less
--- experience; with the same of both, whoever got there before.
-local function scores_of(rota)
-	local list = {}
-	each(SCORES:format(rota), function(score, guid)
-		if score.level > 0 then
-			score.id = tonumber(guid)
-			list[#list + 1] = score
-		end
-	end)
-	table.sort(list, function(one, other)
-		if one.level ~= other.level then
-			return one.level > other.level
-		elseif one.experience ~= other.experience then
-			return one.experience < other.experience
-		elseif one.at ~= other.at then
-			return one.at < other.at
-		end
-		return one.id < other.id
-	end)
-	return list
-end
-
-local function tibiadrome(TD)
-	function TD.topOfRota(rota, limit)
-		local list = {}
-		for index, score in ipairs(scores_of(rota)) do
-			if index > limit then
-				break
-			end
-			list[index] = { name = score.name, level = score.level }
-		end
-		return list
-	end
-
-	local function give(player, rota, prize)
-		native.set_data(player, TAKEN, rota)
-		TD.addPoints(player, prize.points)
-		local kinds, given = {}, 0
-		for _, id in pairs(rawget(_G, "Concoction") and Concoction.Ids or {}) do
-			kinds[#kinds + 1] = id or nil
-		end
-		local inbox = player:getStoreInbox()
-		for _ = 1, #kinds > 0 and inbox and prize.potions or 0 do
-			given = given + (inbox:addItem(kinds[math.random(#kinds)], 1) and 1 or 0)
-		end
-		if prize.champion then
-			player:kv():scoped(TD.STORAGE_SCOPE):set("champion-until", TD.rotaEnd(rota + 1))
-			player:addTitle(TD.TITLE_CHAMPION)
-		end
-		local text = ("Tibiadrome rotation #%d is over. You ranked %d and received %d drome points"):format(rota, prize.rank, prize.points)
-		if given > 0 then
-			text = text .. (" and %d potion(s) in your store inbox"):format(given)
-		end
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, text .. (prize.champion and ", and the title Reigning Drome Champion." or "."))
-	end
-
-	function TD.claimRewards(player)
-		local waiting = {}
-		each(PRIZES:format(player:getGuid()), function(prize, rota, name)
-			waiting[#waiting + 1] = { prize = prize, rota = tonumber(rota), name = name }
-		end)
-		table.sort(waiting, function(one, other) return one.rota < other.rota end)
-		for _, it in ipairs(waiting) do
-			if it.rota > (native.data(player, TAKEN) or 0) then
-				give(player, it.rota, it.prize)
-			else
-				-- Taken before, and saved as such.
-				native.set_data(nil, it.name, nil)
-			end
-		end
-	end
-
-	function TD.closeRota(rota)
-		local rows = {}
-		for index, score in ipairs(scores_of(rota)) do
-			rows[index] = { id = score.id, level = score.level, exp = score.experience }
-		end
-		local prizes = TD.computeRewards(rows)
-		for _, prize in ipairs(prizes) do
-			native.set_data(nil, PRIZES:format(prize.id) .. rota, {
-				rank = prize.rank, points = prize.points, potions = prize.potions, champion = prize.champion == true,
-			})
-		end
-		-- The one before this is not shown anywhere any more.
-		each("tibiadrome.scores.", function(_, rest, name)
-			if tonumber(rest:match("^%d+")) < rota then
-				native.set_data(nil, name, nil)
-			end
-		end)
-		kv.scoped(TD.STORAGE_SCOPE):set("processed-rota", rota)
-		native.log("info", ("Tibiadrome rotation %d is over, with %d in it"):format(rota, #prizes))
-		for _, player in ipairs(Game.getPlayers()) do
-			TD.claimRewards(player)
-			TD.syncPlayer(player)
-		end
-	end
-
-	for _, name in ipairs({ "topOfRota", "claimRewards", "closeRota" }) do
-		classes.own(TD[name])
-	end
-end
-
 --------------------------------------------- what others may ask of a player
 
 -- Values that are asked even when the player is away: called with the player
@@ -309,36 +185,6 @@ function Player:removeIconBakragore()
 	return true
 end
 
--- How long a concoction still works. What it does comes with its condition,
--- except for those the engine or a script looks up by its number.
-local counted = {}
-
-function Player:updateConcoction(item, seconds)
-	seconds = math.max(0, math.floor(seconds or 0))
-	native.set_concoction(self, item, seconds)
-	local since = counted[self:getId()] or {}
-	counted[self:getId()] = since
-	since[item] = seconds > 0 and native.now() or nil
-	return true
-end
-
--- The script takes time off a minute at a time. Who leaves pays for the part of
--- the last one: otherwise coming back every so often would make it last forever.
-kinetix.listen("logout", function(who)
-	local player = Player(native.creature(who, "number"))
-	local since = player and counted[player:getId()] or {}
-	for item, moment in pairs(since) do
-		local concoction = Concoction.find(item)
-		if concoction and concoction:tickType() == ConcoctionTickType.Online then
-			local spent = math.ceil((native.now() - moment) / 1000)
-			concoction:timeLeft(player, math.max(0, concoction:timeLeft(player) - spent))
-		end
-	end
-	if player then
-		counted[player:getId()] = nil
-	end
-end)
-
 -- What events add is of the whole world, not of each player.
 function Player:getBaseXpGain()
 	return rawget(_G, "SCHEDULE_EXP_RATE") or 100
@@ -436,9 +282,6 @@ function records.after_library()
 end
 
 function records.after_scripts()
-	if rawget(_G, "Tibiadrome") then
-		tibiadrome(Tibiadrome)
-	end
 	if rawget(_G, "TibiaAnniversary") and TibiaAnniversary.startParty then
 		anniversary(TibiaAnniversary)
 	end

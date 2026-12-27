@@ -190,7 +190,7 @@ end
 -- the ones of a pile, or charges. False without room for it.
 function Creature:receive_in_store_inbox(kind, units, description)
 	local inbox = old(self):getStoreInbox()
-	local item = inbox and #inbox:getItems() < inbox:getMaxCapacity() and inbox:addItem(kind, units or 1)
+	local item = inbox and inbox:addItem(kind, units or 1)
 	if not item then
 		return false
 	end
@@ -198,6 +198,22 @@ function Creature:receive_in_store_inbox(kind, units, description)
 	item:setAttribute(ITEM_ATTRIBUTE_STORE, systemTime())
 	if description then
 		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, description)
+	end
+	return true
+end
+
+-- Puts items in its inbox of the store that may be taken out of there and
+-- traded. Furniture that nobody can carry comes in a decoration kit. False
+-- without room, and then it gets none.
+function Creature:receive_in_inbox(kind, units)
+	local inbox = old(self):getStoreInbox()
+	local is_kit = not native.type(kind, "takeable") and native.type(kind, "packs")
+	local item = inbox and inbox:addItem(is_kit and ITEM_DECORATION_KIT or kind, whole(units or 1, "units", 1, 100))
+	if not item then
+		return false
+	elseif is_kit then
+		item:setCustomAttribute("unWrapId", kind)
+		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, ("Unwrap it in your own house to create a <%s>."):format(native.type(kind, "name")))
 	end
 	return true
 end
@@ -238,6 +254,11 @@ function Creature:give_title(number)
 	return native.give_title(self, whole(number, "title", 1, 255))
 end
 
+-- Takes back a title that a script gave.
+function Creature:take_title(number)
+	return native.take_title(self, whole(number, "title", 1, 255))
+end
+
 function Creature:show_title(number)
 	return native.show_title(self, whole(number, "title", 0, 255))
 end
@@ -273,6 +294,15 @@ end
 -- Every spell may be cast again.
 function Creature:end_spell_waits()
 	return old(self):clearSpellCooldowns()
+end
+
+-- Seconds left until it may fight a boss again, as its window tells.
+function Creature:boss_wait_left(boss)
+	return math.max(0, old(self):getBossCooldown(boss) - os.time())
+end
+
+function Creature:start_boss_wait(boss, seconds)
+	old(self):setBossCooldown(boss, os.time() + whole(seconds, "seconds", 1, 366 * 86400))
 end
 
 -- It may fight a boss again. False if there is no such boss.

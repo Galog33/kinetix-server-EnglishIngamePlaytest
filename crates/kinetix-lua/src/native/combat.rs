@@ -457,9 +457,13 @@ fn strength(table: &Table) -> mlua::Result<Strength> {
     if let Some(protections) = table.get::<Option<Table>>("resistances")? {
         strength.resistances = resistances(&protections)?;
     }
-    if let Some(amplified) = table.get::<Option<Table>>("amplified")? {
-        strength.amplified = resistances(&amplified)?;
+    if let Some(pierces) = table.get::<Option<Table>>("pierces")? {
+        strength.pierces = resistances(&pierces)?;
     }
+    let is_set =
+        |name: &str| Ok::<_, mlua::Error>(table.get::<Option<bool>>(name)?.unwrap_or(false));
+    strength.doubles_kills = is_set("doubles_kills")?;
+    strength.doubles_loot = is_set("doubles_loot")?;
     let charm_chance = table.get::<Option<u16>>("charm_chance")?;
     strength.charm_chance = charm_chance.unwrap_or(0).min(100) * 100;
     Ok(strength)

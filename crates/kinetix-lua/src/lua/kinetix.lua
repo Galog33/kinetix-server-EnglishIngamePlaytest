@@ -680,6 +680,15 @@ function world.set_data(name, value)
 	return native.set_data(nil, name, value)
 end
 
+-- What of the world starts with a name, as { name, value } in no order.
+function world.data_like(start)
+	local list = {}
+	for _, name in ipairs(native.data_names(nil, start)) do
+		list[#list + 1] = { name = name, value = native.data(nil, name) }
+	end
+	return list
+end
+
 ---------------------------------------------------------------------- events
 
 local environment -- what scripts see, below

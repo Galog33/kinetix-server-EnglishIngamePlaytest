@@ -1,7 +1,6 @@
 -- Tibiadrome (12.70). Vida base e papel: TibiaWiki "Tibiadrome" e "Murmillion" (lidas em 2026-12-08).
 -- Tanque corpo a corpo; paralisa.
--- A vida e trocada na criacao: base * 1.039 ^ onda (Tibiadrome.monsterHealth); o dano cresce no
--- onHealthChange dos lutadores (data/libs/systems/tibiadrome.lua).
+-- A vida e o dano crescem a cada onda: scripts/fights/tibiadrome.lua.
 -- ASSUMED(12.70): looktype (1422-1426 sao os unicos ids livres do appearances logo depois do Phant 1417 e do Carnisylvan 1418-1419, tambem da 12.70), velocidade, defesa e valores dos ataques nao sao publicados; a TibiaWiki so
 -- lista os elementos. Conferir o visual em jogo e ajustar.
 monster("Murmillion", {

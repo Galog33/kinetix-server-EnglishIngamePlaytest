@@ -25,10 +25,15 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             world.set_store_boost(who.0, percent, seconds);
         },
     )?;
-    natives.change(
-        "set_concoction",
-        |world, (who, item, seconds): (Who, u16, u32)| world.set_concoction(who.0, item, seconds),
-    )?;
+    // The seconds a concoction still works; zero for one that does not.
+    natives.ask("concoction_left", |world, (who, item): (Who, u16)| {
+        let mut known = world.concoctions(who.0).into_iter();
+        known.find(|it| it.0 == item).map_or(0, |it| it.1)
+    })?;
+    natives.change("practise", |world, (who, practises): (Who, bool)| {
+        world.practise(who.0, practises);
+    })?;
+    natives.ask("practises", |world, who: Who| world.practises(who.0))?;
     natives.change("set_event_experience", |world, percent: u16| {
         world.set_event_experience(percent);
     })?;
@@ -38,10 +43,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             world.strengthen_potions(percent, bonus);
         },
     )?;
-    // For everyone when it says nobody.
-    natives.change("keep_potions", |world, (who, last): (Option<Who>, bool)| {
-        world.keep_potions(who.map(|who| who.0), last);
-    })?;
+    natives.change("keep_potions", |world, last: bool| world.keep_potions(last))?;
     natives.change(
         "celebrate",
         |world, (rates, beasts, bosses): ([u16; 5], bool, bool)| {

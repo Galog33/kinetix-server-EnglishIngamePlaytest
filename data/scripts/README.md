@@ -9,6 +9,7 @@ Cada arquivo `.lua` desta pasta é lido sozinho quando o servidor abre. Para tir
 | `floors/` | Pisos: água, armadilhas, placas, neve, forno |
 | `weapons/` | Munição e armas de arremesso com efeito especial |
 | `players/` | O que acontece quando alguém entra, sai ou sobe de nível: itens iniciais, bênçãos, descanso, treino fora do jogo, familiar |
+| `fights/` | Tibiadrome e lutas por etapas: [guia](fights/README.md) |
 | `monsters/` | O que acontece quando certos monstros morrem |
 | `world/` | O servidor: salvamento diário e recorde de jogadores |
 | `doors/` | Portas |

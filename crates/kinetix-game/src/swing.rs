@@ -227,7 +227,10 @@ impl World {
         if attack.mana > 0 && self.spend_mana(id, attack.mana).is_err() {
             return false;
         }
-        if let Some((place, item)) = attack.spends {
+        // Only what is thrown is used up for practice.
+        if let Some((place, item)) = attack.spends
+            && (attack.thrown || !self.practises(id))
+        {
             self.spend(place, item, attack.breaks, attack.thrown, to);
         }
         if let Some(chance) = attack.hit_chance

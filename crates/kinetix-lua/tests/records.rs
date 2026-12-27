@@ -75,8 +75,6 @@ fn check(game: &Game, source: &str) {
 fn what_read_the_database_is_ready() {
     let (_, report) = start();
     for file in [
-        "systems/tibiadrome.lua",
-        "systems/concoctions.lua",
         "npc/inigo.lua",
         "npc/lynda.lua",
         "title_rules.lua",
@@ -91,40 +89,6 @@ fn what_read_the_database_is_ready() {
             .collect();
         assert!(waiting.is_empty(), "{waiting:?}");
     }
-}
-
-#[test]
-#[ignore = "needs the content and the map"]
-fn a_rotation_of_the_tibiadrome_ends_once_for_each_one() {
-    let (mut game, _) = start();
-    friend(&mut game);
-    let score = "local function score(guid, rota, level, exp, at)
-        return db.asyncQuery(string.format('INSERT INTO `tibiadrome_scores` (`player_id`) VALUES (%d, %d, %d, %d, %d) ON DUPLICATE KEY UPDATE `x` = 1', guid, rota, level, exp, at))
-    end\n";
-    check(
-        &game,
-        &format!(
-            "{score}
-            local rota = Tibiadrome.currentRota()
-            assert(score(7, rota, 10, 500, 1))
-            assert(score(8, rota, 10, 400, 2))
-            local top = Tibiadrome.topOfRota(rota, 20)
-            assert(#top == 2 and top[1].name == 'Friend' and top[2].name == 'Tester')
-            assert(score(7, rota, 12, 900, 3))
-            top = Tibiadrome.topOfRota(rota, 1)
-            assert(#top == 1 and top[1].name == 'Tester' and top[1].level == 12)
-            local before = Tibiadrome.getPoints(me)
-            Tibiadrome.closeRota(rota)
-            assert(Tibiadrome.getPoints(me) == before + 12 * Tibiadrome.POINTS_PER_LEVEL)
-            Tibiadrome.claimRewards(me)
-            Tibiadrome.claimRewards(me)
-            assert(Tibiadrome.getPoints(me) == before + 12 * Tibiadrome.POINTS_PER_LEVEL)
-            assert(Tibiadrome.getPoints(friend) == 10 * Tibiadrome.POINTS_PER_LEVEL)"
-        ),
-    );
-    let told = game.told();
-    let won = "You ranked 1 and received";
-    assert!(told.iter().any(|it| it.contains(won)), "{told:?}");
 }
 
 #[test]
@@ -197,13 +161,14 @@ fn a_concoction_works_and_wears_off() {
         game.use_at(FIRST, item, kinetix_game::UseOn::Itself { window: 1 });
     }
     let active = |game: &Game| {
-        let world = game.world.borrow();
-        let player = world.creature(game.player).unwrap().player().unwrap();
-        let mut items: Vec<_> = player.concoctions().iter().map(|it| it.0).collect();
+        let mut items = game.world.borrow().concoctions(game.player);
         items.sort_unstable();
         items
     };
-    assert_eq!(active(&game), [36_728, 36_729, 36_736]);
+    assert_eq!(
+        active(&game).iter().map(|it| it.0).collect::<Vec<_>>(),
+        [36_728, 36_729, 36_736]
+    );
     // What each one loses to fifty of fire, from nobody and from the other.
     let strike_once = |game: &Game| {
         check(
@@ -224,27 +189,39 @@ fn a_concoction_works_and_wears_off() {
         let hits = [(); 4].map(|()| strike_once(game));
         [0, 1].map(|who| hits.iter().map(|hit| hit[who]).min().unwrap())
     };
-    // Half between players, and eight in a hundred less or more.
-    assert_eq!(strike(&game), [46, 27]);
-    // Leaving half way through a minute does not give that half back.
-    game.live(30_000);
-    game.engine.logout(game.player, game.now);
-    check(
-        &game,
-        "for _, id in ipairs({ 36729, 36736, 36728 }) do
-            local left = Concoction.find(id):timeLeft(me)
-            assert(left >= 3565 and left <= 3570, left)
-        end",
+    // Half between players, whom an amplification does not reach, and eight in a
+    // hundred less.
+    assert_eq!(strike(&game), [46, 25]);
+    // The same again only after a day.
+    check(&game, "assert(Game.createItem(36729, 1, me:getPosition()))");
+    game.events();
+    game.use_at(FIRST, 36_729, kinetix_game::UseOn::Itself { window: 1 });
+    let told = game.told();
+    let wait = "You must wait 24 hours before using fire resilience again.";
+    assert!(told.iter().any(|it| it == wait), "{told:?}");
+    game.live(1_800_000);
+    let half = active(&game);
+    assert!(
+        half.iter().all(|it| (1_700..1_800).contains(&it.1)),
+        "{half:?}"
     );
-    // Until it is over.
-    check(
-        &game,
-        "for _, id in pairs(Concoction.Ids) do
-            Concoction.find(id):tick(me, 24 * 60 * 60)
-        end",
-    );
+    game.live(1_800_000);
     assert!(active(&game).is_empty());
     assert_eq!(strike(&game), [50, 25]);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn charms_cost_and_work_as_the_list_says() {
+    let (game, _) = start();
+    // The list is that of the official game, as the engine has it by itself.
+    let (known, usual) = (
+        &game.world.borrow().charm_rules,
+        kinetix_game::CharmRules::default(),
+    );
+    for charm in kinetix_game::Charm::ALL {
+        assert_eq!(known.of(charm), usual.of(charm), "{}", charm.name());
+    }
 }
 
 #[test]

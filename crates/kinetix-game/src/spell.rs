@@ -117,6 +117,7 @@ impl World {
             Refusal::NotEnoughMana,
         )?;
         require(player.soul >= rules.soul, Refusal::NotEnoughSoul)?;
+        require(rules.soul == 0 || !player.practises, Refusal::NotPossible)?;
         require(
             !rules.needs_weapon || self.has_melee_weapon(id),
             Refusal::NeedsWeapon,

@@ -4,6 +4,8 @@
 -- Skills trained while away, on the statues of the training rooms. The time
 -- for it, up to 12 hours, comes back as the player is away without training.
 -- ASSUMED(15.40): how much is learned is as in Canary.
+local words = include("words")
+
 local SHORTEST = 10 * 60 -- seconds
 local LONGEST = 12 * 60 -- minutes
 local MOST_AWAY = 21 * 24 * 60 -- minutes; more than this changes nothing
@@ -28,18 +30,6 @@ local function learn(player, skill, tries)
 	end
 end
 
-local function amount(count, name)
-	return ("%d %s%s"):format(count, name, count == 1 and "" or "s")
-end
-
-local function in_words(minutes)
-	local hours, rest = math.floor(minutes / 60), minutes % 60
-	if hours == 0 then
-		return amount(rest, "minute")
-	end
-	return amount(hours, "hour") .. (rest > 0 and " and " .. amount(rest, "minute") or "")
-end
-
 on.login(function(player)
 	local away = player:time_away()
 	local minutes, skill = math.min(math.floor(away / 60), MOST_AWAY), player:trains_away()
@@ -55,7 +45,7 @@ on.login(function(player)
 	if trained < 1 then
 		return
 	end
-	player:message(("During your absence you trained for %s."):format(in_words(trained)), "training")
+	player:message(("During your absence you trained for %s."):format(words.time(trained * 60)), "training")
 
 	local seconds, tries = trained * 60, nil
 	if skill == "magic" then

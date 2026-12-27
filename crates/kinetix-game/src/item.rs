@@ -109,6 +109,16 @@ impl Container {
         self.capacity
     }
 
+    /// How many things it may hold: with pages, far more than one shows.
+    #[must_use]
+    pub fn most(&self) -> usize {
+        if self.has_pages() {
+            crate::moving::MOST_ITEMS
+        } else {
+            self.capacity.into()
+        }
+    }
+
     /// Whether it is itself inside another container.
     #[must_use]
     pub fn has_parent(&self) -> bool {

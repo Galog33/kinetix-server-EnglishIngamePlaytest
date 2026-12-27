@@ -119,7 +119,7 @@ pub use bosstiary::{
 };
 pub use browse::FIELD_PAGE;
 pub use changes::ItemHandle;
-pub use charm::Charm;
+pub use charm::{Charm, CharmRule, CharmRules};
 pub use chat::{Channel, Voice};
 pub use closeness::Request as ClosenessRequest;
 pub use coins::{Order, Reply, Wanted};

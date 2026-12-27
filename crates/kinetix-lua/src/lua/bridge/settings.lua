@@ -322,7 +322,6 @@ return {
 	TELEPORT_SUMMONS = { "teleportSummons", false },
 	TIBIADROME_CONCOCTION_COOLDOWN = { "tibiadromeConcoctionCooldown", 86400 },
 	TIBIADROME_CONCOCTION_DURATION = { "tibiadromeConcoctionDuration", 3600 },
-	TIBIADROME_CONCOCTION_TICK_TYPE = { "tibiadromeConcoctionTickType", "online" },
 	TOGGLE_CHAIN_SYSTEM = { "toggleChainSystem", true },
 	TOGGLE_DOWNLOAD_MAP = { "toggleDownloadMap", false },
 	TOGGLE_FREE_QUEST = { "toggleFreeQuest", true },

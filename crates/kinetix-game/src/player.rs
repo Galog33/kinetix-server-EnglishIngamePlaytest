@@ -88,8 +88,6 @@ pub struct Player {
     pub(crate) tiers: crate::tier::Moment,
     /// What the calendar adds to its experience, in a hundred.
     pub(crate) calendar_percent: u16,
-    /// Concoctions at work and the seconds each one has left.
-    pub(crate) concoctions: Vec<(u16, u32)>,
     pub(crate) risk: crate::hazard::Risk,
     pub(crate) wallet: crate::coins::Wallet,
     /// The gift for coming back that it has and is not saved with yet.
@@ -111,8 +109,8 @@ pub struct Player {
     /// What scripts keep about the player.
     pub data: Store,
     pub(crate) may_use_at: u64,
-    /// Potions are not used up when it drinks them.
-    pub(crate) keeps_potions: bool,
+    /// It fights only for practice: see [`World::practise`](crate::World::practise).
+    pub(crate) practises: bool,
     pub(crate) may_deal_at: u64,
     pub(crate) curiosity: crate::team::Curiosity,
     /// NPCs it talks to, the latest last.
@@ -213,12 +211,6 @@ impl Player {
     #[must_use]
     pub fn is_locked(&self) -> bool {
         self.locked
-    }
-
-    /// Concoctions at work and the seconds each one has left.
-    #[must_use]
-    pub fn concoctions(&self) -> &[(u16, u32)] {
-        &self.concoctions
     }
 
     /// Different blessings that make a death cost less.

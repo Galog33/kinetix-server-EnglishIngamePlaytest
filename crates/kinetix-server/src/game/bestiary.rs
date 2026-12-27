@@ -216,7 +216,10 @@ pub fn write_charms(session: &mut Session, world: &World, id: CreatureId) {
 
 pub fn write_funds(session: &mut Session, world: &World, id: CreatureId) {
     let Some(hunts) = world.hunts(id) else { return };
-    let (points, echoes) = (hunts.charm_points(), hunts.charm_echoes());
+    let (points, echoes) = (
+        hunts.charm_points(&world.charm_rules),
+        hunts.charm_echoes(&world.charm_rules),
+    );
     let funds = [points.left, echoes.left, points.earned, echoes.earned];
     session.write(|writer| protocol::charm_funds(writer, funds));
 }

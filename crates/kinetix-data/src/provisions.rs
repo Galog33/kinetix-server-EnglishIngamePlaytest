@@ -57,6 +57,11 @@ impl Potion {
         self.health.is_some() || self.mana.is_some() || self.cures_poison
     }
 
+    #[must_use]
+    pub fn restores(&self) -> bool {
+        self.health.is_some() || self.mana.is_some()
+    }
+
     /// Why someone may not use it.
     #[must_use]
     pub fn restriction(&self) -> String {

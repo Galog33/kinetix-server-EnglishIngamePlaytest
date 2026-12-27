@@ -190,6 +190,28 @@ impl World {
         (whole / share, Some(names.join(", ")))
     }
 
+    /// How many times more common monsters leave what they have, for what
+    /// doubles it. In worlds where a party shares its luck, that of all counts.
+    pub(crate) fn extra_loot(&mut self, id: CreatureId) -> u32 {
+        let shares = self.shared_prey_luck.is_some() && self.sharing_party(id).is_some();
+        let doubles = |id| self.strengths(id).any(|it| it.doubles_loot);
+        let Some(fade) = self.shared_prey_luck else {
+            return doubles(id).into();
+        };
+        let mut hunters = vec![id];
+        if shares {
+            hunters.extend(self.companions(id).filter(|&other| other != id));
+        }
+        let lucky = hunters.into_iter().filter(|&id| doubles(id)).count();
+        // A handful of people, so nothing is lost here.
+        #[allow(clippy::cast_precision_loss)]
+        let lucky = lucky as f64;
+        let times = lucky / lucky.max(1.0).powf(fade);
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        let (whole, rest) = (times as u32, (times.fract() * 100.0) as u32);
+        whole + u32::from(self.chance.percent(rest))
+    }
+
     /// The race of the bestiary of a wild monster.
     pub(crate) fn race_of(&self, id: CreatureId) -> u16 {
         let creature = self.creature(id).filter(|it| it.master.is_none());

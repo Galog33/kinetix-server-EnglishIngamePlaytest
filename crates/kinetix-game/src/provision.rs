@@ -52,16 +52,25 @@ impl World {
         brewing.bonus = brewing.bonus.saturating_add(bonus);
     }
 
-    /// Whether potions are not used up, for a player or for everyone.
-    pub fn keep_potions(&mut self, id: Option<CreatureId>, last: bool) {
-        match id {
-            None => self.brewing.last = last,
-            Some(id) => {
-                if let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) {
-                    player.keeps_potions = last;
-                }
-            }
+    /// Whether potions are not used up, for everyone.
+    pub fn keep_potions(&mut self, last: bool) {
+        self.brewing.last = last;
+    }
+
+    /// Whether a player fights only for practice, as in the Tibiadrome. By the
+    /// manual of the game (tibia.com, 5.3.14) it does not use up potions of
+    /// health and mana, runes, arrows and bolts, gets no better at any skill
+    /// and casts nothing that asks for soul points.
+    pub fn practise(&mut self, id: CreatureId, practises: bool) {
+        if let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) {
+            player.practises = practises;
         }
+    }
+
+    #[must_use]
+    pub fn practises(&self, id: CreatureId) -> bool {
+        let player = self.creature(id).and_then(Creature::player);
+        player.is_some_and(|player| player.practises)
     }
 
     /// Uses something no script was asked about.
@@ -166,7 +175,7 @@ impl World {
         // ASSUMED(15.40): who gives a potion to another needs the level and
         // the vocation, and not who drinks it, as in Canary.
         let allowed = player.level >= potion.level && potion.vocations.allow(player.vocation);
-        let lasts = self.brewing.last || player.keeps_potions;
+        let lasts = self.brewing.last || player.practises && potion.restores();
         let wants_flask = !matches!(player.data.get(NO_FLASKS), Some(Data::Flag(true)));
         if !allowed && !self.has_access(id) {
             self.emit(GameEvent::Drank {
