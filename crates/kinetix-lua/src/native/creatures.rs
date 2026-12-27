@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 use kinetix_core::Direction;
-use kinetix_game::{Creature, CreatureKind, GameEvent, MessageKind, Player, Refusal, World};
+use kinetix_game::{
+    Creature, CreatureKind, GameEvent, MessageKind, Overflow, Player, Refusal, World,
+};
 use mlua::{Lua, Value};
 
 use crate::{
@@ -11,6 +13,26 @@ use crate::{
 };
 
 use super::{At, Natives, Outcome, outcome, position, things};
+
+/// By whom, the items it pays with, how much of each, what it pays by type,
+/// what it gets, and whether that may go to its inbox of the store.
+type Exchanged = (
+    Who,
+    Vec<Thing>,
+    Vec<u16>,
+    Vec<Vec<u32>>,
+    Vec<Vec<u32>>,
+    bool,
+);
+
+/// A list of types and amounts, as scripts write it.
+fn counted(list: Vec<Vec<u32>>) -> Option<Vec<(u16, u32)>> {
+    let pair = |entry: Vec<u32>| match entry[..] {
+        [type_id, count] => Some((u16::try_from(type_id).ok()?, count)),
+        _ => None,
+    };
+    list.into_iter().map(pair).collect()
+}
 
 /// Who says what, how, from where and for whom only.
 type Speech = (Who, String, String, Option<mlua::Table>, Option<Who>);
@@ -144,6 +166,27 @@ fn add_belongings(natives: &Natives<'_>) -> mlua::Result<()> {
             Err(reason) => (None, Some(reason.to_string())),
         }
     })?;
+    natives.change(
+        "exchange",
+        |world, (who, items, units, carried, gifts, to_inbox): Exchanged| {
+            if items.len() != units.len() {
+                return (None, Some("each item needs an amount".to_owned()));
+            }
+            let (Some(carried), Some(gifts)) = (counted(carried), counted(gifts)) else {
+                return (None, Some("a type and an amount are expected".to_owned()));
+            };
+            let items: Vec<_> = items.into_iter().map(|item| item.0).zip(units).collect();
+            let overflow = if to_inbox {
+                Overflow::StoreInbox
+            } else {
+                Overflow::Feet
+            };
+            match world.exchange(who.0, &items, &carried, &gifts, overflow) {
+                Ok(all_fit) => (Some(all_fit), None),
+                Err(reason) => (None, Some(reason.to_string())),
+            }
+        },
+    )?;
     natives.change(
         "take",
         |world, (who, type_id, count, amount): (Who, u16, u32, Option<u16>)| {

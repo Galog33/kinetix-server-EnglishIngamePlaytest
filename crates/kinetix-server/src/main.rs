@@ -4,6 +4,7 @@
 //! Kinetix server executable: configuration, startup and shutdown.
 
 mod backup;
+mod banner;
 mod client;
 mod config;
 mod game;
@@ -76,7 +77,10 @@ async fn main() -> Result<()> {
             let config = Config::load(configuration(rest))?;
             keeper(&config)?.restore(Path::new(copy)).await
         }
-        words => run(Config::load(configuration(words))?).await,
+        words => {
+            banner::show();
+            run(Config::load(configuration(words))?).await
+        }
     }
 }
 

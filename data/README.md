@@ -4,7 +4,7 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 
 | Pasta | O que tem |
 |---|---|
-| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Como escrever uma magia: [scripts/spells/README.md](scripts/spells/README.md) |
+| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Como escrever uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item de uso ou objeto: [scripts/items/README.md](scripts/items/README.md) |
 | `base/` | Biblioteca, magias, runas, loja, janelas e comandos |
 | `global/` | Missões, alavancas, chefes e acontecimentos do mundo |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
@@ -40,6 +40,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - as invasões (`raids/`) foram refeitas para o Kinetix;
 - os monstros e os NPCs foram reescritos em tabelas, com uma base só;
 - as portas são as de `scripts/doors`; as antigas saíram;
-- escadas, comida, poções, corda e pá são do servidor; os scripts delas saíram.
+- escadas, comida, poções, corda e pá são do servidor; os scripts delas saíram;
+- os itens de uso e os objetos do mapa são os de `scripts/items` e `scripts/objects`; os antigos saíram.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

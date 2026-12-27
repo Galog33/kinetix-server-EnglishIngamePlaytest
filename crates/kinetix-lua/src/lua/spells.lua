@@ -35,6 +35,7 @@ local effects = {
 	["pixie explosion"] = 184, ["pink vortex"] = 193, ["pink beam"] = 195, ["black blood"] = 202, ["ghostly bite"] = 214,
 	["big scratch"] = 215, slash = 216, bite = 217, ["electric spark"] = 221, ["grey teleport"] = 225, ["white smoke"] = 241,
 	["water drop"] = 243, reaper = 264, ["powerful hearts"] = 265, cream = 266, starburst = 268, syrup = 269, cacao = 270,
+	["prismatic spark"] = 203, ferumbras = 235, gazharagoth = 236, ["mad mage"] = 237, horestis = 238, devovorga = 239,
 	["divine barrage"] = 319, ["ethereal barrage"] = 320, ["death echo"] = 321, ["forked glacier"] = 324,
 	["forked thorns"] = 325, ["thousand fists"] = 326,
 }
@@ -42,7 +43,7 @@ local missiles = {
 	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,
 	["sudden death"] = 32, ["energy ball"] = 36, ["small ice"] = 37, ["small holy"] = 38, ["small earth"] = 39,
 	explosion = 41, ["burst arrow"] = 7, ["large rock"] = 12, snowball = 13, ["flash arrow"] = 33, leafstar = 56,
-	spear = 1, bolt = 2, arrow = 3, ["poison arrow"] = 6, ["throwing star"] = 8, ["throwing knife"] = 9, ["small stone"] = 10,
+	spear = 1, bolt = 2, arrow = 3, ["simple arrow"] = 54, ["poison arrow"] = 6, ["throwing star"] = 8, ["throwing knife"] = 9, ["small stone"] = 10,
 	["power bolt"] = 14, ["infernal bolt"] = 16, ["hunting spear"] = 17, ["enchanted spear"] = 18, ["green star"] = 20,
 	["royal spear"] = 21, ["sniper arrow"] = 22, ["onyx arrow"] = 23, ["piercing bolt"] = 24, ["whirling sword"] = 25,
 	["whirling axe"] = 26, ["whirling club"] = 27, ["flaming arrow"] = 34, ["shiver arrow"] = 35, ["earth arrow"] = 40, cake = 42,

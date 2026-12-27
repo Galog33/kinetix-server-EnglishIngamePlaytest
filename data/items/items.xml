@@ -24462,10 +24462,17 @@
 	<item id="9143" name="Amarie's favourite book">
 		<attribute key="weight" value="800"/>
 	</item>
-	<item fromid="9144" toid="9145" article="an" name="Epaminondas doll">
+	<item id="9144" article="an" name="Epaminondas doll">
 		<attribute key="primarytype" value="dolls and bears"/>
 		<attribute key="description" value="He talks, moves and sings just like a real person. It is awarded only by PortalTibia.com.br"/>
 		<attribute key="weight" value="777"/>
+	</item>
+	<item id="9145" article="an" name="Epaminondas doll">
+		<attribute key="primarytype" value="dolls and bears"/>
+		<attribute key="description" value="He talks, moves and sings just like a real person. It is awarded only by PortalTibia.com.br"/>
+		<attribute key="weight" value="777"/>
+		<attribute key="duration" value="3"/>
+		<attribute key="decayto" value="9144"/>
 	</item>
 	<item id="9147" article="a" name="glob of grease">
 		<attribute key="weight" value="260"/>
@@ -31184,6 +31191,8 @@
 		<attribute key="weight" value="1100"/>
 	</item>
 	<item id="12905" name="dread doll">
+		<attribute key="duration" value="3"/>
+		<attribute key="decayto" value="12904"/>
 		<attribute key="primarytype" value="dolls and bears"/>
 		<attribute key="description" value="It is shining with positive energy and was awarded by FunTibia.com"/>
 		<attribute key="weight" value="1100"/>
@@ -32884,9 +32893,15 @@
 		<attribute key="description" value="You see a medusa skull. Her hair's snakes are still alive. Awarded only on TibiaPic.com"/>
 		<attribute key="weight" value="1000"/>
 	</item>
-	<item fromid="14764" toid="14765" article="a" name="Durin The Almighty">
+	<item id="14764" article="a" name="Durin The Almighty">
 		<attribute key="description" value="The mightiest. The only. God of all dwarfs. Awarded by Tibia Bariloche"/>
 		<attribute key="weight" value="4000"/>
+	</item>
+	<item id="14765" article="a" name="Durin The Almighty">
+		<attribute key="description" value="The mightiest. The only. God of all dwarfs. Awarded by Tibia Bariloche"/>
+		<attribute key="weight" value="4000"/>
+		<attribute key="duration" value="3"/>
+		<attribute key="decayto" value="14764"/>
 	</item>
 	<item fromid="14766" toid="14767" article="a" name="majestic shield">
 		<attribute key="primarytype" value="fansite items"/>
@@ -44073,10 +44088,17 @@ Awarded by TibiaMagazine.com.ve"/>
 		<attribute key="attack" value="27"/>
 		<attribute key="weight" value="90"/>
 	</item>
-	<item fromid="22120" toid="22121" article="a" name="little adventurer doll">
+	<item id="22120" article="a" name="little adventurer doll">
 		<attribute key="primarytype" value="dolls and bears"/>
 		<attribute key="description" value="This little fellow has faced many dangers. He will follow you anywhere. Awarded by TibiaGuias"/>
 		<attribute key="weight" value="2613"/>
+	</item>
+	<item id="22121" article="a" name="little adventurer doll">
+		<attribute key="primarytype" value="dolls and bears"/>
+		<attribute key="description" value="This little fellow has faced many dangers. He will follow you anywhere. Awarded by TibiaGuias"/>
+		<attribute key="weight" value="2613"/>
+		<attribute key="duration" value="3"/>
+		<attribute key="decayto" value="22120"/>
 	</item>
 	<item id="22124" name="remains of owin">
 		<attribute key="duration" value="10"/>
@@ -45461,6 +45483,8 @@ Awarded by TibiaMisterios.com.br"/>
 		</attribute>
 	</item>
 	<item id="22768" article="a" name="Ferumbras' amulet">
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayto" value="22767"/>
 		<attribute key="primarytype" value="amulets and necklaces"/>
 		<attribute key="description" value="The rare jewel is made of sapphire and ruby and has a golden F-pendant"/>
 		<attribute key="armor" value="3"/>
@@ -45476,6 +45500,8 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="weight" value="1400"/>
 	</item>
 	<item id="22770" article="a" name="Ferumbras' mana keg">
+		<attribute key="duration" value="86400"/>
+		<attribute key="decayto" value="22769"/>
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="description" value="It is made of dark oak and crested with a large golden F"/>
 		<attribute key="weight" value="1400"/>
@@ -45485,6 +45511,8 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="weight" value="800"/>
 	</item>
 	<item id="22772" article="a" name="scroll of ascension">
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayto" value="22771"/>
 		<attribute key="description" value="It is inscribed with faintly glowing ink and sealed with the letter F"/>
 		<attribute key="weight" value="800"/>
 	</item>

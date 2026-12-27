@@ -134,10 +134,6 @@ if not _G.GlobalBosses then
 	_G.GlobalBosses = {}
 end
 
-if not _G.OnExerciseTraining then
-	_G.OnExerciseTraining = {}
-end
-
 -- Stamina
 if not _G.NextUseStaminaTime then
 	_G.NextUseStaminaTime = {}

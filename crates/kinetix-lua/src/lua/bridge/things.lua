@@ -478,17 +478,6 @@ local Item = made("Item", nil, function(value)
 	return item and native.item(item, "type") and item
 end)
 
--- Who trains with a dummy marks it, for the scripts that ask.
-local busy = {}
-function Item:actor(is_busy)
-	local number = native.item_number(self)
-	if is_busy == nil then
-		return busy[number] or false
-	end
-	busy[number] = is_busy or nil
-	return true
-end
-
 -- Carpets may be laid under what is flat and blocks nothing.
 function Item:canReceiveAutoCarpet()
 	local kind = native.item(self, "type")

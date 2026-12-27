@@ -117,6 +117,7 @@ end
 local add = {
 	melee = CONDITION_PARAM_SKILL_MELEE, fist = CONDITION_PARAM_SKILL_FIST, distance = CONDITION_PARAM_SKILL_DISTANCE,
 	shielding = CONDITION_PARAM_SKILL_SHIELD, magic = CONDITION_PARAM_STAT_MAGICPOINTS,
+	fishing = CONDITION_PARAM_SKILL_FISHING,
 }
 local multiply = {
 	melee = CONDITION_PARAM_SKILL_MELEEPERCENT, fist = CONDITION_PARAM_SKILL_FISTPERCENT,
@@ -167,6 +168,76 @@ function Creature:regenerate(given)
 		parameters[CONDITION_PARAM_MANAGAIN], parameters[CONDITION_PARAM_MANATICKS] = given.mana, every
 	end
 	return afflict(self, CONDITION_REGENERATION, whole(given.slot, "slot", 0, 2 ^ 31), milliseconds(given.lasts, "lasts"), parameters)
+end
+
+-- Makes it faster for some seconds: { plus = 80, lasts = 3600 }. What makes it
+-- faster or slower later takes the place of this.
+function Creature:hasten(given)
+	only(given, { plus = 1, lasts = 1 }, "hasten")
+	local condition = Condition(CONDITION_HASTE)
+	condition:setParameter(CONDITION_PARAM_SPEED, whole(given.plus, "plus", 1, 1000))
+	condition:setTicks(milliseconds(given.lasts, "lasts"))
+	return old(self):addCondition(condition)
+end
+
+-- Makes it shine for some seconds: { level = 6, color = 198, lasts = 3600 }.
+function Creature:shine(given)
+	only(given, { level = 1, color = 1, lasts = 1 }, "shine")
+	local condition = Condition(CONDITION_LIGHT)
+	condition:setParameter(CONDITION_PARAM_LIGHT_LEVEL, whole(given.level, "level", 1, 15))
+	condition:setParameter(CONDITION_PARAM_LIGHT_COLOR, whole(given.color, "color", 0, 255))
+	condition:setTicks(milliseconds(given.lasts, "lasts"))
+	return old(self):addCondition(condition)
+end
+
+local ills = {
+	poison = CONDITION_POISON, fire = CONDITION_FIRE, energy = CONDITION_ENERGY, bleeding = CONDITION_BLEEDING,
+	paralysis = CONDITION_PARALYZE, drunkenness = CONDITION_DRUNK, drowning = CONDITION_DROWN,
+	freezing = CONDITION_FREEZING, dazzle = CONDITION_DAZZLED, curse = CONDITION_CURSED,
+}
+
+local function ill(name)
+	return ills[name] or error(("there is no ill '%s'"):format(tostring(name)), 3)
+end
+
+-- Ends what harms it: the ills named, or all of them.
+function Creature:cure(...)
+	for _, name in ipairs({ ... }) do
+		native.end_condition(self, ill(name))
+	end
+	if select("#", ...) == 0 then
+		for _, kind in pairs(ills) do
+			native.end_condition(self, kind)
+		end
+	end
+end
+
+-- Hurts it little by little: { ill = "curse", hits = { 1, 2, 4 }, every = 4 },
+-- or { ill = "curse", total = { 800, 1200 }, first = 1, every = 4 }.
+function Creature:sicken(given)
+	only(given, { ill = 1, hits = 1, total = 1, first = 1, every = 1 }, "sicken")
+	local condition = Condition(ill(given.ill))
+	local every = milliseconds(given.every, "every")
+	condition:setParameter(CONDITION_PARAM_DELAYED, true)
+	if given.hits then
+		for _, hit in ipairs(given.hits) do
+			condition:addDamage(1, every, whole(hit, "each hit", 1, 2 ^ 31))
+		end
+	else
+		condition:setParameter(CONDITION_PARAM_TICKINTERVAL, every)
+		condition:setParameter(CONDITION_PARAM_MINVALUE, given.total[1])
+		condition:setParameter(CONDITION_PARAM_MAXVALUE, given.total[2])
+		condition:setParameter(CONDITION_PARAM_STARTVALUE, whole(given.first or 1, "first", 1, 2 ^ 31))
+	end
+	return old(self):addCondition(condition)
+end
+
+function Creature:heal(amount)
+	native.heal(self, whole(amount, "amount", 0, 2 ^ 31))
+end
+
+function Creature:fill_mana(amount)
+	native.give_mana(self, whole(amount, "amount", 0, 2 ^ 31))
 end
 
 -- Damage goes to a shield of mana first, until it breaks.

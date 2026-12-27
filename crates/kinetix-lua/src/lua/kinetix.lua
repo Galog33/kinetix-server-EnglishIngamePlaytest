@@ -322,9 +322,10 @@ function Player:refuse(text)
 	return native.tell(self, "failure", text)
 end
 
--- Words over its head, or over another place, that are no chat.
-function Player:say(text, at)
-	return native.say(self, text, "scene", at)
+-- Words over its head, or over another place, that are no chat. With `only`,
+-- nobody but that player sees them.
+function Player:say(text, at, only)
+	return native.say(self, text, "scene", at, only)
 end
 
 function Player:teleport(to)
@@ -643,6 +644,9 @@ function world.sound(at, sound, only)
 end
 
 world.players = native.players
+-- The types of training dummies, with how much each teaches: 100 is the
+-- common one.
+world.dummies = native.dummies
 world.name = native.world_name
 
 -- Names of the creature and of the boss of the day.

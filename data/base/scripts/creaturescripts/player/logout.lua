@@ -43,11 +43,6 @@ function playerLogout.onLogout(player)
 		end
 	end
 
-	if _G.OnExerciseTraining[playerId] then
-		stopEvent(_G.OnExerciseTraining[playerId].event)
-		_G.OnExerciseTraining[playerId] = nil
-		player:setTraining(false)
-	end
 	return true
 end
 
