@@ -20,7 +20,8 @@ spell("Energy Strike", {
 | `attack/` | Spells that hurt, by vocation. `shared.lua` has those of more than one |
 | `healing.lua` | Spells that heal and cure |
 | `support.lua` | Light |
-| `runes.lua` | Runes |
+| `making.lua` | Spells that make items: runes, arrows, a wand |
+| `runes.lua` | Runes, as they are used |
 
 ## What it asks for
 
@@ -31,6 +32,7 @@ spell("Energy Strike", {
 | `group` | `attack`, `healing` or `support`. Casting one spell makes the others of the group wait |
 | `vocations` | Who may cast it. `druid` means Elder Druid too; `elder druid` leaves out those not promoted; `{ "none" }` is for who has no vocation yet |
 | `level`, `mana`, `premium` | `premium` is `false` if left out |
+| `soul` | Soul points it takes. None if left out |
 | `weapon` | `true` if it needs a weapon in hand |
 | `learned` | `true` if the player has to be taught it first |
 | `cooldown` | Seconds until the same spell can be cast again |
@@ -92,6 +94,23 @@ end,
 What the element, the Wheel of Destiny, critical hits and protections change
 comes after this, for every spell alike.
 
+## Spells that make items
+
+```lua
+spell("Sudden Death Rune", {
+	id = 21, words = "adori gran mort", vocations = { "sorcerer" },
+	level = 45, mana = 985, soul = 5, cooldown = 2,
+	makes = { item = 3155, count = 3, from = 3147 },
+})
+```
+
+`makes` has the `item`, how many (`count`) and, if it is made out of another
+item, which one (`from`): one of it is taken. Without `from` it is made out of
+nothing. What the player cannot carry lies at its feet.
+
+They do nothing else, so `group`, `aim` and `effect` may be left out: they are
+`support`, `self` and `red magic`.
+
 ## Runes
 
 A rune is written with `rune` and has the same options, but for these:
@@ -119,6 +138,6 @@ The name has to be that of the spell that makes the rune.
 ## Spells with their own rules
 
 This format is for spells that only do what is above. The others, such as those
-that jump from target to target, summon or make items, are still in
+that jump from target to target or summon, are still in
 `base/scripts/spells` and `base/scripts/runes`, and keep working as they are. A
 spell here takes the place of one with the same name there.

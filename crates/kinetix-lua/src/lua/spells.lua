@@ -307,13 +307,20 @@ end
 
 local spells = kind_of({
 	words = text, aim = one_of(aims), weapon = yes_or_no, learned = yes_or_no, harmony = one_of(harmonies),
+	soul = whole(0, 200),
+	makes = described({ item = whole(1, 65535), count = whole(1, 100), from = whole(1, 65535) }, { from = true }),
 }, { "id", "words", "group", "cooldown", "vocations", "level", "mana", "aim" }, { "name", "words", "id" })
 
 local runes = kind_of({
 	item = whole(1, 65535), aim = one_of(rune_aims), needs_open_tile = yes_or_no,
 }, { "id", "item", "group", "cooldown", "level", "magic_level", "aim" }, { "name", "item", "id" })
 
-local does = { "damage", "heal", "over_time", "cures", "leaves", "light", "regeneration" }
+local does = { "damage", "heal", "over_time", "cures", "leaves", "light", "regeneration", "makes" }
+
+-- What a spell that makes items has beside them, unless it says otherwise.
+local making = { group = "support", aim = "self", effect = effects["red magic"] }
+-- And what means nothing for it.
+local not_making = { "range", "area", "missile", "element", "harmony" }
 
 local function read(kind, name, given)
 	if type(given) ~= "table" then
@@ -331,16 +338,29 @@ local function read(kind, name, given)
 		end
 		told[option] = good
 	end
+	for option, value in pairs(told.makes and making or {}) do
+		if told[option] == nil then
+			told[option] = value
+		end
+	end
 	for _, option in ipairs(kind.needed) do
 		if told[option] == nil then
 			return nil, ("it needs '%s'"):format(option)
 		end
 	end
-	local hurts, something = told.damage or told.over_time or told.leaves, false
+	local hurts, something = told.damage or told.over_time or told.leaves, 0
 	for _, option in ipairs(does) do
-		something = something or told[option] ~= nil
+		something = something + (told[option] ~= nil and 1 or 0)
 	end
-	if not something then
+	if told.makes then
+		for _, option in ipairs(not_making) do
+			something = something + (told[option] ~= nil and 1 or 0)
+		end
+		if something > 1 or told.aim ~= "self" then
+			return nil, "a spell that makes items does nothing else"
+		end
+	end
+	if something == 0 then
 		return nil, "it needs something to do: one of " .. table.concat(does, ", ")
 	elseif hurts and (told.heal or told.light or told.regeneration) then
 		return nil, "it cannot both hurt and help"

@@ -616,10 +616,36 @@ local function blow_of(told)
 	return blow
 end
 
+-- Makes items, some of them out of others. What the player cannot carry lies at
+-- its feet.
+local function maker(told)
+	local item, count, from = told.makes.item, told.makes.count, told.makes.from
+	return function(player)
+		if from and not player:removeItem(from, 1, -1) then
+			player:sendCancelMessage(RETURNVALUE_YOUNEEDAMAGICITEMTOCASTSPELL)
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+			return false
+		end
+		local made = player:addItem(item, count)
+		if not made then
+			if from then
+				player:addItem(from, 1)
+			end
+			error(("'%s' cannot make the item %d"):format(told.name, item), 0)
+		end
+		if count == 1 and made:hasAttribute(ITEM_ATTRIBUTE_DURATION) then
+			made:decay()
+		end
+		player:getPosition():sendMagicEffect(told.effect)
+		return true
+	end
+end
+
 local harmonies = { gathers = MonkSpell_Builder, spends = MonkSpell_Spender }
 
 for _, told in ipairs(kinetix.spells) do
-	local blow = blow_of(told)
+	local makes = told.makes and maker(told)
+	local blow = not makes and blow_of(told)
 	local spell = Spell(told.rune and "rune" or "instant")
 	local open = told.needs_open_tile
 	if told.rune and open == nil then
@@ -628,7 +654,7 @@ for _, told in ipairs(kinetix.spells) do
 	spell.ours = true
 	spell.facts = {
 		name = told.name, id = told.id, words = told.words, runeId = told.item, level = told.level,
-		magicLevel = told.magic_level, mana = told.mana, range = told.range, isPremium = told.premium,
+		magicLevel = told.magic_level, mana = told.mana, soul = told.soul, range = told.range, isPremium = told.premium,
 		vocations = told.vocations, isAggressive = told.hurts, solid = open or nil,
 		cooldown = told.cooldown, group = groups[told.group], group_cooldown = told.group_cooldown,
 		second_group = groups[told.second_group], second_cooldown = told.second_cooldown,
@@ -636,7 +662,7 @@ for _, told in ipairs(kinetix.spells) do
 		needDirection = told.aim == "ahead", needCasterTargetOrDirection = told.aim == "target or ahead",
 		needWeapon = told.weapon, needLearn = told.learned, monkSpellType = harmonies[told.harmony],
 	}
-	spell.run = function(player, variant)
+	spell.run = makes or function(player, variant)
 		return blow:execute(player, variant)
 	end
 	spell:register()

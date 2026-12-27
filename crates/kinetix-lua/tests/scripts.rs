@@ -1092,7 +1092,15 @@ fn a_spell_written_wrong_says_what_is_wrong() {
             &[("heal", ""), ("over_time", given), ("element", "'fire'")],
         )
     };
+    let making = |given: &str| {
+        spark(
+            "Spark",
+            &[("heal", ""), ("group", ""), ("aim", ""), ("makes", given)],
+        )
+    };
     let good = [
+        making("{ item = 103, count = 3 }, soul = 2"),
+        making("{ item = 103, count = 3, from = 104 }"),
         spark("Spark", &[]),
         spark("Spark", &[("effect", "'fire area'"), ("cures", "'poison'")]),
         spark(
@@ -1142,6 +1150,23 @@ fn a_spell_written_wrong_says_what_is_wrong() {
             "'cooldown' must be",
         ),
         (spark("Spark", &[("heal", "")]), "it needs something to do"),
+        (making("{ item = 103 }"), "'makes' must be a table with"),
+        (
+            making("{ item = 103, count = 0 }"),
+            "'count' is a whole number",
+        ),
+        (
+            making("{ item = 103, count = 1 }, heal = { magic = { 1, 2 } }"),
+            "does nothing else",
+        ),
+        (
+            making("{ item = 103, count = 1 }, area = { 'x o' }"),
+            "does nothing else",
+        ),
+        (
+            making("{ item = 103, count = 1 }, soul = 201"),
+            "'soul' must be a whole number",
+        ),
         (hurt("{ power = -1 }"), "'damage' must be"),
         (hurt("{ plus = { 1, 2 } }"), "'damage' must be"),
         (hurt("{ magic = { 1, 2 }, times = 0 }"), "'damage' must be"),
@@ -1226,6 +1251,47 @@ fn a_spell_written_wrong_says_what_is_wrong() {
             "{broken:?}"
         );
     }
+}
+
+#[test]
+fn a_spell_makes_items_out_of_others() {
+    let script = "
+        local function making(id, words, item)
+            spell(words, { id = id, words = words, vocations = { 'druid' }, level = 8, mana = 20,
+                soul = 2, cooldown = 0, group_cooldown = 0, makes = { item = item, count = 1, from = 3_031 } })
+        end
+        making(900, 'adori ring', 104) making(901, 'adori none', 60000)";
+    let game = game();
+    let mut folders = canary("spell_makes_none", "");
+    folders.own = folder("spell_makes", &[("scripts/test.lua", script)]);
+    game.load(&folders);
+    game.run(
+        "local p = world.players()[1] p:take(3_031, p:carries(3_031)) assert(p:give(3_031, 2))",
+    );
+    // The ring made goes to the finger, where it is another.
+    let state = || {
+        let world = game.world.borrow();
+        let player = world.creature(game.player).unwrap().player().unwrap();
+        let has = |item| world.count_carried(game.player, item, None);
+        (has(3_031), has(RING + 1), player.mana, player.soul)
+    };
+    {
+        let mut world = game.world.borrow_mut();
+        let druid = world.creature_mut(game.player).unwrap();
+        let druid = druid.player_mut().unwrap();
+        (druid.vocation, druid.mana, druid.soul) = (2, 100, 10);
+    }
+    // What does not exist cannot be made: nothing is spent.
+    game.events();
+    let _ = game.engine.say(game.player, "adori none", 10_000);
+    let took = |event: &_| matches!(event, kinetix_game::GameEvent::LoadChanged { .. });
+    assert!(game.events().iter().any(took), "it was not cast");
+    assert_eq!(state(), (2, 0, 100, 10));
+    let _ = game.engine.say(game.player, "adori ring", 20_000);
+    assert_eq!(state(), (1, 1, 80, 8));
+    game.run("assert(world.players()[1]:take(3_031))");
+    let _ = game.engine.say(game.player, "adori ring", 30_000);
+    assert_eq!(state(), (0, 1, 80, 8));
 }
 
 #[test]

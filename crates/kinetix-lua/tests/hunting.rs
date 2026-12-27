@@ -650,6 +650,12 @@ fn spells_of_weapons_hurt_whoever_they_hit() {
         ),
     ] {
         game.become_hunter(vocation, 200);
+        // With less, armor stops most blows of a monk.
+        game.change(|player| {
+            for skill in &mut player.skills {
+                skill.level = 120;
+            }
+        });
         let worn = game.world.borrow().worn_handle(game.player, 6);
         if let Some(worn) = worn {
             game.world.borrow_mut().remove_item(worn, None).unwrap();
