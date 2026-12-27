@@ -130,10 +130,14 @@ function Spell:suits(player)
 	return suits(player, self)
 end
 
+-- The next position in a direction.
+function parts.next_to(position, direction)
+	local at = kinetix.position(position.x, position.y, position.z):ahead(direction)
+	return Position(at.x, at.y, at.z)
+end
+
 local function ahead(creature)
-	local position = creature:getPosition()
-	position:getNextPosition(creature:getDirection())
-	return Variant(position)
+	return Variant(parts.next_to(creature:getPosition(), creature:getDirection()))
 end
 
 -- Numbers of the spells of monks that gather harmony, or spend it.

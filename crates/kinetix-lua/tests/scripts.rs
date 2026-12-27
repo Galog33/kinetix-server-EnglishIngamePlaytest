@@ -137,24 +137,7 @@ fn own(name: &str, script: &str) -> Folders {
 fn canary(name: &str, script: &str) -> Folders {
     let files = [
         ("settings.lua", "houseBuyLevel = 100"),
-        (
-            "base/core.lua",
-            "function Player:sendCancelMessage(text) self:sendTextMessage(MESSAGE_FAILURE, text) end\n\
-             rawgetmetatable('Action').__newindex = function(self, key, value)\n\
-             if key == 'onUse' then self:onUse(value) return end rawset(self, key, value) end\n\
-             rawgetmetatable('MoveEvent').__newindex = function(self, key, value)\n\
-             self:type(key:sub(3)) self[key](self, value) end\n\
-             rawgetmetatable('CreatureEvent').__newindex = function(self, key, value)\n\
-             self:type(key:sub(3)) self[key](self, value) end\n\
-             local calls = Game.getEventCallbacks()\n\
-             rawgetmetatable('EventCallback').__newindex = function(self, key, value)\n\
-             calls[key](self, value) self:type(key) end\n\
-             rawgetmetatable('TalkAction').__newindex = function(self, key, value) self:onSay(value) end\n\
-             local index = rawgetmetatable('Item').__index\n\
-             rawgetmetatable('Item').__index = function(self, key)\n\
-             if key == 'itemid' then return self:getId() elseif key == 'uid' then return self:getUniqueId() end\n\
-             return getmetatable(self)[key] end",
-        ),
+        ("base/core.lua", common::OLD_CORE),
         ("base/npclib/load.lua", ""),
         ("base/scripts/lib/none.lua", ""),
         ("global/scripts/lib/none.lua", ""),

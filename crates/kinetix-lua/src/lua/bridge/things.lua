@@ -53,6 +53,13 @@ function Creature:isCreature()
 	return true
 end
 
+-- Each kind of creature answers for itself.
+for _, name in ipairs({ "isPlayer", "isMonster", "isNpc" }) do
+	Creature[name] = function()
+		return false
+	end
+end
+
 function Creature:isRemoved()
 	return native.creature(self, "name") == nil
 end

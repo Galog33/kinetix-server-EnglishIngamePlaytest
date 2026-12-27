@@ -23,13 +23,20 @@ local effects = {
 	["white spark"] = 180, ["knight chain"] = 219, ["holy chain"] = 220, avatar = 244, ["divine grenade"] = 245,
 	["white pulse"] = 279, ["white claw"] = 282, ["white blow"] = 285, ["green blow"] = 286, ["blue blow"] = 287,
 	["pink blow"] = 288, ["white chain"] = 301, ["purple chain"] = 303, ["shield slam"] = 318,
+	["energy loss"] = 2, ["blocked hit"] = 4, ["explosion hit"] = 6, ["yellow rings"] = 8, ["poison hit"] = 17, ["green sound"] = 19,
+	["red sound"] = 20, ["poison area"] = 21, ["yellow sound"] = 22, ["purple sound"] = 23, ["white sound"] = 25, bubbles = 26,
+	stun = 32, sleep = 33, ["water creature"] = 34, ["purple energy"] = 48, ["yellow energy"] = 49, ["giant ice"] = 53,
+	["water splash"] = 54, ["plant attack"] = 55, bats = 67, smoke = 68, ["black smoke"] = 158, ["ghost smoke"] = 206, ["orange teleport"] = 224, agony = 249, ["critical hit"] = 173,
+	["white spark"] = 180, storm = 188, ["red smoke"] = 167,
+	["yellow smoke"] = 168, ["purple smoke"] = 170, ["blue spark"] = 176, ["orange spark"] = 177, ["green spark"] = 178,
+	["pink spark"] = 179, ["stone storm"] = 189, ["blue ghost"] = 191, roots = 210,
 	["divine barrage"] = 319, ["ethereal barrage"] = 320, ["death echo"] = 321, ["forked glacier"] = 324,
 	["forked thorns"] = 325, ["thousand fists"] = 326,
 }
 local missiles = {
 	fire = 4, energy = 5, death = 11, poison = 15, ["ethereal spear"] = 28, ice = 29, earth = 30, holy = 31,
 	["sudden death"] = 32, ["energy ball"] = 36, ["small ice"] = 37, ["small holy"] = 38, ["small earth"] = 39,
-	explosion = 41,
+	explosion = 41, ["burst arrow"] = 7, ["large rock"] = 12, snowball = 13, ["flash arrow"] = 33, leafstar = 56,
 	weapon = 254, -- what the weapon in hand looks like
 }
 local fields = {
@@ -37,7 +44,7 @@ local fields = {
 	["wild growth"] = 2130,
 }
 local conditions = {
-	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, invisibility = 8, freezing = 21, dazzle = 22, curse = 23,
+	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, invisibility = 8, drowning = 16, freezing = 21, agony = 37, dazzle = 22, curse = 23,
 }
 
 -- With the wait of each when the spell does not say another, in seconds.
@@ -338,6 +345,9 @@ local function between(least, most)
 end
 local haste = described({ times = between(1, 5), plus = whole(0, 1000), lasts = seconds })
 local slowness = described({ times = between(0, 1), lasts = seconds })
+local chain = described({
+	targets = whole(1, 12), reach = whole(1, 15), effect = numbered(effects, 65535), picks = runs,
+}, { picks = true, effect = true })
 
 -- What spells and runes share.
 local shared = {
@@ -348,9 +358,7 @@ local shared = {
 	element = numbered(elements, 13), effect = numbered(effects, 65535), missile = numbered(missiles, 65535),
 	damage = amount, heal = amount, cures = numbered(conditions, 39), over_time = hurting,
 	leaves = numbered(fields, 65535), lasts = lasting, slows = slowness, cast = runs, reached = runs,
-	chain = described({
-		targets = whole(1, 12), reach = whole(1, 15), effect = numbered(effects, 65535), picks = runs,
-	}, { picks = true, effect = true }),
+	chain = chain,
 	light = described({ level = whole(1, 15), color = whole(0, 255), lasts = seconds }),
 	regeneration = described({ health = whole(1, 65535), every = seconds, lasts = seconds }),
 }
@@ -387,13 +395,14 @@ local making = { group = "support", aim = "self", effect = effects["red magic"] 
 -- And what means nothing for it.
 local not_making = { "range", "area", "missile", "element", "harmony" }
 
-local function read(kind, name, given)
+-- What a table says, or nothing and what is wrong in it.
+local function checked(checks, given)
 	if type(given) ~= "table" then
-		return nil, "it needs a table that describes it"
+		return nil, "it needs a table"
 	end
-	local told = { name = name }
+	local told = {}
 	for option, value in pairs(given) do
-		local check = kind.checks[option]
+		local check = checks[option]
 		if not check then
 			return nil, ("there is no option '%s'"):format(tostring(option))
 		end
@@ -403,6 +412,18 @@ local function read(kind, name, given)
 		end
 		told[option] = good
 	end
+	return told
+end
+
+local function read(kind, name, given)
+	if type(given) ~= "table" then
+		return nil, "it needs a table that describes it"
+	end
+	local told, reason = checked(kind.checks, given)
+	if not told then
+		return nil, reason
+	end
+	told.name = name
 	for option, value in pairs(told.makes and making or {}) do
 		if told[option] == nil then
 			told[option] = value
@@ -484,3 +505,9 @@ kinetix.environment.spell = writer("spell", spells)
 kinetix.environment.rune = writer("rune", runes)
 kinetix.spells = made
 kinetix.drawing, kinetix.effects = drawing, effects
+-- Those of monsters are read with these too.
+kinetix.checks = {
+	whole = whole, seconds = seconds, text = text, one_of = one_of, numbered = numbered, described = described,
+	yes_or_no = yes_or_no, runs = runs, drawing = drawing, over_time = hurting, chain = chain, names_in = names_in,
+	read = checked, elements = elements, effects = effects, missiles = missiles, conditions = conditions,
+}

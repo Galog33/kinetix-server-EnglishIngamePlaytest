@@ -60,9 +60,10 @@ pub struct Engine {
 
 const KINETIX: &str = include_str!("lua/kinetix.lua");
 const SPELLS: &str = include_str!("lua/spells.lua");
+const MONSTER_SPELLS: &str = include_str!("lua/monster_spells.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 41] = [
+const BRIDGE: [(&str, &str); 42] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -102,6 +103,10 @@ const BRIDGE: [(&str, &str); 41] = [
     ("boards", include_str!("lua/bridge/boards.lua")),
     ("purchases", include_str!("lua/bridge/purchases.lua")),
     ("abilities", include_str!("lua/bridge/abilities.lua")),
+    (
+        "monster_spells",
+        include_str!("lua/bridge/monster_spells.lua"),
+    ),
     ("arrival", include_str!("lua/bridge/arrival.lua")),
     ("staff", include_str!("lua/bridge/staff.lua")),
     ("quests", include_str!("lua/bridge/quests.lua")),
@@ -126,6 +131,9 @@ impl Engine {
             .call((native, check))?;
         lua.load(SPELLS)
             .set_name("@spells")
+            .call::<()>(kinetix.clone())?;
+        lua.load(MONSTER_SPELLS)
+            .set_name("@monster_spells")
             .call::<()>(kinetix.clone())?;
         context.set_runner(kinetix.get("run")?, kinetix.get("events")?);
         Ok(Self {

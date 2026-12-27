@@ -27,6 +27,7 @@ spell("Energy Strike", {
 | `house.lua` | Spells for who lives in a house |
 | `making.lua` | Spells that make items: runes, arrows, a wand |
 | `runes.lua` | Runes, as they are used |
+| `monsters/` | What monsters cast, with a guide of its own |
 
 ## What it asks for
 
