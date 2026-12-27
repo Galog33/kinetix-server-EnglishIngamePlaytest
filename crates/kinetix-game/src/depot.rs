@@ -271,6 +271,22 @@ impl World {
             .saturating_sub(locker.boxes.len())
     }
 
+    /// The same, counting every unit of each pile.
+    #[must_use]
+    pub fn depot_units(&self, id: CreatureId) -> u64 {
+        let boxes = self.locker(id).into_iter().flat_map(|it| &it.boxes);
+        boxes
+            .flat_map(|&inside| self.items.tree(inside))
+            .filter_map(|id| self.container(id))
+            .flat_map(|container| &container.items)
+            .map(|item| {
+                let kind = self.types.get(item.type_id);
+                let is_pile = kind.is_some_and(|kind| kind.stackable());
+                if is_pile { u64::from(item.count) } else { 1 }
+            })
+            .sum()
+    }
+
     /// Items a player may have in the boxes together.
     #[must_use]
     pub fn depot_limit(&self, id: CreatureId) -> usize {

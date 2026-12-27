@@ -39,6 +39,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - erros encontrados são corrigidos nesta cópia;
 - as invasões (`raids/`) foram refeitas para o Kinetix;
 - os NPCs usam uma base só, sem as funções que cada arquivo repetia;
+- as portas são as de `scripts/doors`; as antigas saíram;
 - escadas, comida, poções, corda e pá são do servidor; os scripts delas saíram.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

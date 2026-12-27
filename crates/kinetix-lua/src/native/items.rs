@@ -61,6 +61,11 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let number = number.unwrap_or(ItemPlace::INBOX);
         world.depot_item(who.0, number).map(Thing)
     })?;
+    // Units in the boxes, the places they take and how many there are.
+    natives.ask("depot_use", |world, who: Who| {
+        let taken = world.depot_count(who.0);
+        (world.depot_units(who.0), taken, world.depot_limit(who.0))
+    })?;
     natives.ask(
         "stashed",
         |world, (who, type_id): (Who, Option<u16>)| match type_id {

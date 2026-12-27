@@ -8,7 +8,7 @@
 
 mod common;
 
-use std::{fs, fs::File, path::PathBuf};
+use std::fs;
 
 use common::{Game, own_scripts};
 use kinetix_core::{Attribute, Data, Position};
@@ -17,7 +17,7 @@ use kinetix_game::{UseOn, World};
 use kinetix_lua::Folders;
 
 const ITSELF: UseOn = UseOn::Itself { window: 0 };
-const BACKPACK: u32 = 2854;
+const BACKPACK: u16 = 2854;
 
 /// Position of the first door of a type with nothing special about it.
 fn plain_door(game: &Game, type_id: u16) -> Position {
@@ -30,43 +30,39 @@ fn plain_door(game: &Game, type_id: u16) -> Position {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn levers_chests_and_doors_of_canary_work() {
-    let content = common::content();
-    let read = |path: &str| fs::read(content.join(path)).unwrap();
-    let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
-    types.apply_xml(&read("items/items.xml")).unwrap();
-    let map = content.join("world/otservbr.otbm");
+fn levers_chests_doors_and_depots_work() {
+    let (mut game, report) = Game::on_the_real_map();
+    assert!(report.broken.len() < 5, "{:#?}", report.broken);
+    assert!(report.ready > 900, "{}", report.ready);
+    game.run(&format!("assert(world.players()[1]:give({BACKPACK}))"));
+    game.told();
 
-    for with_own_doors in [false, true] {
-        let mut world = World::new(
-            BaseMap::load(File::open(&map).unwrap(), &types).unwrap(),
-            types.clone(),
-        );
-        world.number_items_from(1_000);
-        let mut game = Game::new(world, Position::new(32_369, 32_241, 7));
-        let nothing = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("nothing");
-        fs::create_dir_all(nothing.join("scripts")).unwrap();
-        let folders = Folders {
-            own: if with_own_doors {
-                own_scripts()
-            } else {
-                nothing
-            },
-            ported: Some(content.clone()),
-            festivals: false,
-        };
-        let report = game.engine.load(&folders).unwrap();
-        assert!(report.broken.len() < 5, "{:#?}", report.broken);
-        assert!(report.ready > 900, "{}", report.ready);
-        game.engine.startup(game.now);
-        game.run(&format!("assert(world.players()[1]:give({BACKPACK}))"));
-        game.told();
+    dawnport_lever(&mut game);
+    sewer_lever(&mut game);
+    chest(&mut game);
+    door(&mut game);
+    depot(&game);
+}
 
-        dawnport_lever(&mut game);
-        sewer_lever(&mut game);
-        chest(&mut game);
-        door(&mut game);
+/// Whoever steps in front of a locker is told what is in the depot.
+fn depot(game: &Game) {
+    const COIN: u16 = 3_031;
+    let before_locker = Position::new(32_332, 31_778, 5);
+    let mut world = game.world.borrow_mut();
+    world.equip(game.player, Vec::new());
+    let inside = world.depot_box(game.player, 1).unwrap();
+    for (type_id, count) in [(BACKPACK, 1), (COIN, 100), (COIN, 40)] {
+        let item = world.create_item(type_id, count).unwrap();
+        world.put_inside(inside, item).unwrap();
     }
+    assert!(world.add_stashed(game.player, 3_030, 7));
+    drop(world);
+    game.place(before_locker);
+    let told = game.told();
+    let text = "Your depot contains 141 items using 3 out of 2000 available slots. \
+                Your stash contains 7 items.";
+    let times = told.iter().filter(|it| *it == text).count();
+    assert_eq!(times, 1, "{told:?}");
 }
 
 fn dawnport_lever(game: &mut Game) {

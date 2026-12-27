@@ -248,6 +248,11 @@ function Player:getDepotChest(number)
 	return number >= 1 and number <= 20 and old(native.depot(self, number)) or false
 end
 
+-- Units in the depot, the places they take and how many places there are.
+function Player:getDepotUse()
+	return native.depot_use(self)
+end
+
 function Player:getStashCount()
 	return native.stashed(self)
 end

@@ -258,6 +258,27 @@ fn a_box_keeps_things_wherever_it_is_opened() {
 }
 
 #[test]
+fn the_depot_tells_units_and_places_at_any_depth() {
+    let mut world = world();
+    let me = person(&mut world, "Ana", at(5, 5));
+    assert_eq!((world.depot_units(me), world.depot_count(me)), (0, 0));
+    let first = world.depot_box(me, 1).unwrap();
+    let pack = world.create_item(BACKPACK, 1).unwrap();
+    world.put_inside(first, pack).unwrap();
+    let within = world.item_of(pack).unwrap().contents().unwrap();
+    let last = world.depot_box(me, 20).unwrap();
+    for (place, type_id, count) in [(within, COIN, 60), (within, ROCK, 1), (last, COIN, 5)] {
+        let item = world.create_item(type_id, count).unwrap();
+        world.put_inside(place, item).unwrap();
+    }
+    assert_eq!((world.depot_units(me), world.depot_count(me)), (67, 4));
+    // The inbox is not the depot.
+    let mail = world.create_item(ROCK, 1).unwrap();
+    world.put_in_inbox(me, mail).unwrap();
+    assert_eq!((world.depot_units(me), world.depot_count(me)), (67, 4));
+}
+
+#[test]
 fn the_furniture_stays_and_the_inbox_only_gives() {
     let mut world = world();
     let me = person(&mut world, "Ana", at(5, 5));
