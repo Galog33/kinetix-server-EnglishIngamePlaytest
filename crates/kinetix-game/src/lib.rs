@@ -25,6 +25,7 @@ mod death;
 mod decay;
 mod depot;
 mod describe;
+mod digging;
 mod echo;
 mod event;
 mod exiva;

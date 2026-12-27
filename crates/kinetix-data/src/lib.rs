@@ -3,6 +3,7 @@
 
 //! Readers for the static files the server loads at startup.
 
+pub mod digging;
 pub mod festivals;
 pub mod gear;
 pub mod houses;
@@ -18,3 +19,5 @@ pub mod raids;
 pub mod spawns;
 mod tag;
 pub mod wardrobe;
+
+pub use tag::ListError;

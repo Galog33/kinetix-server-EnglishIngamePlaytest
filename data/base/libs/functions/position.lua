@@ -19,36 +19,6 @@ function Position:getNextPosition(direction, steps)
 	end
 end
 
-function Position:moveUpstairs()
-	local swap = function(lhs, rhs)
-		lhs.x, rhs.x = rhs.x, lhs.x
-		lhs.y, rhs.y = rhs.y, lhs.y
-		lhs.z, rhs.z = rhs.z, lhs.z
-	end
-
-	self.z = self.z - 1
-
-	local defaultPosition = self + Position.directionOffset[DIRECTION_SOUTH]
-	local toTile = Tile(defaultPosition)
-	if not toTile or not toTile:isWalkable(false, false, false, false, true) then
-		for direction = DIRECTION_NORTH, DIRECTION_NORTHEAST do
-			if direction == DIRECTION_SOUTH then
-				direction = DIRECTION_WEST
-			end
-
-			local position = Position(self)
-			position:getNextPosition(direction)
-			toTile = Tile(position)
-			if toTile and toTile:isWalkable(false, false, false, false, true) then
-				swap(self, position)
-				return self
-			end
-		end
-	end
-	swap(self, defaultPosition)
-	return self
-end
-
 function Position:isInRange(from, to)
 	-- No matter what corner from and to is, we want to make
 	-- life easier by calculating north-west and south-east

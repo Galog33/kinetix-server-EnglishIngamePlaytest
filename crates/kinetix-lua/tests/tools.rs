@@ -137,6 +137,7 @@ fn game_with(special: &[(Position, u16)], safe: &[Position]) -> Game {
         .collect();
     let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
     world.number_items_from(1_000);
+    world.digging = common::digging();
     let game = Game::new(world, at(3, 2, 7));
     let report = game.load(&Folders {
         own: own_scripts(),
@@ -263,8 +264,15 @@ fn a_shovel_digs_under_who_is_clicked() {
 fn sand_rests_after_something_was_found() {
     let sand = at(3, 3, 7);
     let mut game = game(&[(sand, SAND)]);
+    // Every time something, and always a coin.
+    let mut always = common::digging();
+    let list = always.sands.get_mut(&SAND).unwrap();
+    list.chance = 100;
+    list.finds.truncate(1);
+    game.world.borrow_mut().digging = always;
     let dig = |game: &mut Game| {
-        game.run("local n = 0; math.random = function() n = n + 1; return n == 1 and 100 or 1 end");
+        game.now += 2_000;
+        game.world.borrow_mut().set_time(game.now);
         game.work_on(SHOVEL, sand, SAND);
     };
     let sum = |game: &Game| {
@@ -284,6 +292,40 @@ fn sand_rests_after_something_was_found() {
     game.wait(3_600_000);
     dig(&mut game);
     assert_eq!(sum(&game), 2);
+}
+
+#[test]
+fn sand_the_map_marks_may_open_and_other_marks_are_for_scripts() {
+    let (hollow, marked) = (at(3, 3, 7), at(2, 3, 7));
+    let mut game = game(&[(hollow, SAND), (marked, SAND)]);
+    let mut always = common::digging();
+    let list = always.sands.get_mut(&SAND).unwrap();
+    list.hollow.as_mut().unwrap().chance = 100;
+    game.world.borrow_mut().digging = always;
+    for (place, mark) in [("103, 103", 100), ("102, 103", 101)] {
+        game.run(&format!(
+            "world.tile(world.position({place}, 7)):item({SAND}):set_attribute('action_id', {mark})"
+        ));
+    }
+    game.work_on(SHOVEL, marked, SAND);
+    game.work_on(SHOVEL, hollow, SAND);
+    assert_eq!(game.types_at(marked), [SAND]);
+    assert_eq!(game.types_at(hollow), [615]);
+    assert_eq!(game.position(), at(3, 2, 7), "nobody falls");
+}
+
+#[test]
+fn a_rope_leaves_what_scripts_count_on() {
+    let (hole, below) = (at(3, 3, 7), at(3, 3, 8));
+    let mut game = game(&[(hole, 615)]);
+    game.lay(STONE, 1, below);
+    game.run(&format!(
+        "world.tile(world.position(103, 103, 8)):item({STONE}):set_attribute('unique_id', 5000)"
+    ));
+    game.told();
+    game.work_on(ROPE, hole, 615);
+    assert_eq!(game.told(), ["You cannot move this object."]);
+    assert!(game.types_at(below).contains(&STONE));
 }
 
 #[test]
@@ -428,6 +470,52 @@ fn tools_work_on_the_real_map() {
     game.lay(3585, 1, here);
     game.work_on(3469, here, 3585);
     assert_eq!((game.carried(6277), game.carried(6278)), (0, 1));
+}
+
+/// Ropes and shovels on everything the map has for them, and the spell.
+#[test]
+#[ignore = "needs the content and the map"]
+fn holes_of_the_real_map_can_be_left() {
+    let (mut game, _) = Game::on_the_real_map();
+    let mut spots = Vec::new();
+    {
+        let world = game.world.borrow();
+        let types = world.item_types();
+        assert!(world.digging.types().all(|id| types.get(id).is_some()));
+        let content = common::content().join("world/otservbr.otbm");
+        let map = BaseMap::load(std::fs::File::open(content).unwrap(), types).unwrap();
+        for (position, _) in map.tiles() {
+            if world.is_rope_spot(position) {
+                spots.push(position);
+            }
+        }
+    }
+    let mut closed = Vec::new();
+    let mut world = game.world.borrow_mut();
+    for &spot in &spots {
+        world.teleport(game.player, spot).unwrap();
+        if world.climb_rope(game.player, spot).is_err() {
+            closed.push(spot);
+        }
+    }
+    drop(world);
+    println!("{} rope spots, closed: {closed:?}", spots.len());
+    assert!(spots.len() > 500 && closed.len() * 20 < spots.len());
+
+    let spot = *spots.iter().find(|spot| !closed.contains(spot)).unwrap();
+    let mut world = game.world.borrow_mut();
+    let player = world
+        .creature_mut(game.player)
+        .unwrap()
+        .player_mut()
+        .unwrap();
+    (player.rank, player.mana, player.max_mana) = (6, 1_000, 1_000);
+    drop(world);
+    game.place(spot);
+    game.now += 10_000;
+    game.world.borrow_mut().set_time(game.now);
+    assert!(game.engine.say(game.player, "exani tera", game.now));
+    assert_eq!(game.position().z, spot.z - 1, "{:?}", game.told());
 }
 
 #[test]

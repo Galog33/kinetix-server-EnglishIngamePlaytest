@@ -318,6 +318,17 @@ function Player:may_go(to)
 	return native.may_go(self, place(to))
 end
 
+-- Climbs with a rope from a tile, or pulls up who or what is below a hole.
+-- False if there is nothing to do with a rope there.
+function Player:use_rope(at)
+	return native.use_rope(self, place(at))
+end
+
+-- Opens a pile or searches the sand. False if a shovel does nothing to it.
+function Player:dig(item)
+	return native.dig(self, item)
+end
+
 -- Whether it may change what stands on a tile; guests of a house may not.
 function Player:may_change(at)
 	return native.may_change(self, place(at))

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 use kinetix_core::Direction;
-use kinetix_game::{Creature, CreatureKind, GameEvent, MessageKind, Player, World};
+use kinetix_game::{Creature, CreatureKind, GameEvent, MessageKind, Player, Refusal, World};
 use mlua::{Lua, Value};
 
 use crate::{
@@ -61,6 +61,18 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     })?;
     natives.change("teleport", |world, (who, x, y, z): (Who, u16, u16, u8)| {
         outcome(world.teleport(who.0, position((x, y, z))))
+    })?;
+    natives.change("use_rope", |world, (who, x, y, z): (Who, u16, u16, u8)| {
+        world.use_rope(who.0, position((x, y, z)))
+    })?;
+    // From where it stands.
+    natives.change("climb_rope", |world, who: Who| {
+        let from = world.creature(who.0).map(Creature::position);
+        let climbed = from.ok_or(Refusal::NotPossible);
+        outcome(climbed.and_then(|from| world.climb_rope(who.0, from)))
+    })?;
+    natives.change("dig", |world, (who, item): (Who, Thing)| {
+        world.dig(who.0, item.0)
     })?;
     // Whether zones and houses let a player go to a tile.
     natives.ask("may_go", |world, (who, x, y, z): (Who, u16, u16, u8)| {

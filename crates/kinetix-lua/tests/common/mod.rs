@@ -12,7 +12,7 @@
 use std::{cell::RefCell, fs, fs::File, path::PathBuf, rc::Rc};
 
 use kinetix_core::{Position, Spot};
-use kinetix_data::{items::ItemTypes, map::BaseMap};
+use kinetix_data::{digging::Digging, items::ItemTypes, map::BaseMap};
 use kinetix_game::{Creature, CreatureId, CreatureKind, GameEvent, Player, UseOn, UseOrder, World};
 use kinetix_lua::{Audience, Engine, Folders, Report, SharedWorld};
 
@@ -41,6 +41,12 @@ pub fn own_scripts() -> PathBuf {
 /// client are not in the repository, so it may be elsewhere.
 pub fn content() -> PathBuf {
     std::env::var_os("KINETIX_DATA").map_or_else(own_scripts, PathBuf::from)
+}
+
+/// What ropes and shovels work on, as the server has it.
+pub fn digging() -> Digging {
+    let list = fs::read_to_string(own_scripts().join("items/digging.xml"));
+    Digging::read(&list.unwrap()).unwrap()
 }
 
 impl Game {
@@ -268,6 +274,7 @@ impl Game {
         let map = File::open(content.join("world/otservbr.otbm")).unwrap();
         let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
         world.number_items_from(1_000);
+        world.digging = digging();
         let game = Self::new(world, Position::new(32_369, 32_241, 7));
         let folders = Folders {
             own: own_scripts(),

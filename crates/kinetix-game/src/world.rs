@@ -51,6 +51,10 @@ pub struct World {
     /// What can be eaten and drunk.
     pub provisions: kinetix_data::provisions::Provisions,
     pub(crate) brewing: crate::provision::Brewing,
+    /// What ropes and shovels work on.
+    pub digging: kinetix_data::digging::Digging,
+    /// Sand where something was found, and until when it rests.
+    pub(crate) dug: rustc_hash::FxHashMap<Position, u64>,
     /// How players know it.
     pub name: Box<str>,
     /// Whether players may only fight each other in a war of guilds.

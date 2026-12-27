@@ -101,10 +101,15 @@ impl World {
     }
 
     /// Where who climbs a ladder gets to.
-    /// ASSUMED(15.40): south of it, as players know it. The order of the other
-    /// sides is from Canary.
     #[must_use]
     pub fn top_of_ladder(&self, ladder: Position) -> Option<Position> {
+        self.stand_beside(ladder.offset(0, 0, -1)?)
+    }
+
+    /// Where who comes out of a ladder or a hole stands.
+    /// ASSUMED(15.40): south of it, as players know it. The order of the other
+    /// sides is from Canary.
+    pub(crate) fn stand_beside(&self, hole: Position) -> Option<Position> {
         const SIDES: [(i8, i8); 8] = [
             (0, 1),
             (0, -1),
@@ -115,7 +120,7 @@ impl World {
             (-1, -1),
             (1, -1),
         ];
-        let mut sides = SIDES.iter().filter_map(|&(x, y)| ladder.offset(x, y, -1));
+        let mut sides = SIDES.iter().filter_map(|&(x, y)| hole.offset(x, y, 0));
         sides.find(|&side| self.is_stand(side))
     }
 

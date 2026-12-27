@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+What ropes and shovels work on. What quests want of them is in scripts/quests.
+"name" and comments are only for who reads this file.
+
+  ropespot   leads up, by rope or by the spell Magic Rope
+  hole       a rope pulls up who or what is below
+  pile       loose stones that a shovel opens; it becomes "into"
+  sand       "chance" in a hundred to find something, and then the square
+             rests for some seconds
+  find       what comes out of a sand: an item or a monster. "parts" is how
+             often, compared to the others
+  hollow     sand the map marks with this action id: "chance" in a hundred
+             to open "into" something else
+
+"achievement" is what it counts for, and "times" how many it takes.
+-->
+<digging>
+	<ropespot id="386"/>
+	<ropespot id="421"/>
+	<ropespot id="7762"/>
+	<ropespot id="12202"/>
+	<ropespot id="12935"/>
+	<ropespot id="12936"/>
+	<ropespot id="14238"/>
+	<ropespot id="17238"/>
+	<ropespot id="21965"/>
+	<ropespot id="21966"/>
+	<ropespot id="21967"/>
+	<ropespot id="21968"/>
+	<ropespot id="23363"/>
+
+	<hole id="294"/>
+	<hole id="369"/>
+	<hole id="370"/>
+	<hole id="385"/>
+	<hole id="394"/>
+	<hole id="411"/>
+	<hole id="412"/>
+	<hole id="413"/>
+	<hole id="432"/>
+	<hole id="433"/>
+	<hole id="435"/>
+	<hole id="482"/>
+	<hole id="483"/>
+	<hole id="594"/>
+	<hole id="595"/>
+	<hole id="607"/>
+	<hole id="609"/>
+	<hole id="610"/>
+	<hole id="615"/>
+	<hole id="868"/>
+	<hole id="874"/>
+	<hole id="1156"/>
+	<hole id="4824"/>
+	<hole id="5731"/>
+	<hole id="7515"/>
+	<hole id="7516"/>
+	<hole id="7517"/>
+	<hole id="7518"/>
+	<hole id="7519"/>
+	<hole id="7520"/>
+	<hole id="7521"/>
+	<hole id="7522"/>
+	<hole id="7737"/>
+	<hole id="7755"/>
+	<hole id="7762"/>
+	<hole id="7767"/>
+	<hole id="7768"/>
+	<hole id="8144"/>
+	<hole id="8690"/>
+	<hole id="8709"/>
+	<hole id="12203"/>
+	<hole id="12961"/>
+	<hole id="17239"/>
+	<hole id="19220"/>
+	<hole id="21342"/>
+	<hole id="23364"/>
+
+	<pile id="593" into="594" achievement="134" times="500"/>
+	<pile id="606" into="607" achievement="134" times="500"/>
+	<pile id="608" into="609" achievement="134" times="500"/>
+	<pile id="867" into="868" achievement="134" times="500"/>
+	<pile id="21341" into="21342" achievement="134" times="500"/>
+
+	<!-- What came out in 2571 finds written down by players of the official game. -->
+	<sand id="231" chance="6" rest="3600"/>
+	<find sand="231" item="3042" name="scarab coin" parts="120" achievement="133" times="100"/>
+	<find sand="231" monster="Scarab" parts="2451"/>
+	<hollow sand="231" action_id="100" chance="20" into="615"/>
+</digging>

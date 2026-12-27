@@ -5,21 +5,12 @@
 
 use std::sync::Arc;
 
-use quick_xml::{Reader, events::Event};
 use rustc_hash::FxHashMap;
-use thiserror::Error;
 
 use crate::{
     gear::{FightSkill, Vocations},
-    tag::{Values, number, text, values},
+    tag::{ListError, Values, number, only, text, visit},
 };
-
-#[derive(Debug, Error)]
-#[error("invalid list at byte {position}: {reason}")]
-pub struct ProvisionsError {
-    position: u64,
-    reason: String,
-}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Food {
@@ -108,8 +99,9 @@ pub struct Provisions {
 impl Provisions {
     /// # Errors
     /// Fails on malformed XML and on a food that cannot be understood.
-    pub fn read_foods(&mut self, text: &str) -> Result<(), ProvisionsError> {
-        visit(text, "food", |id, values| {
+    pub fn read_foods(&mut self, text: &str) -> Result<(), ListError> {
+        visit(text, &["food"], |_, values| {
+            let id = number(values, "id")?;
             only(values, &["id", "name", "seconds", "says"])?;
             let food = Food {
                 seconds: number(values, "seconds")?,
@@ -124,8 +116,9 @@ impl Provisions {
 
     /// # Errors
     /// Fails on malformed XML and on a potion that cannot be understood.
-    pub fn read_potions(&mut self, text: &str) -> Result<(), ProvisionsError> {
-        visit(text, "potion", |id, values| {
+    pub fn read_potions(&mut self, text: &str) -> Result<(), ListError> {
+        visit(text, &["potion"], |_, values| {
+            let id = number(values, "id")?;
             match self.potions.insert(id, Arc::new(potion(values)?)) {
                 Some(_) => Err(format!("{id} is there twice")),
                 None => Ok(()),
@@ -141,40 +134,6 @@ impl Provisions {
         });
         let used = self.foods.keys().chain(self.potions.keys());
         used.copied().chain(left)
-    }
-}
-
-/// Shows every tag of a kind, with its id.
-fn visit(
-    text: &str,
-    name: &str,
-    mut show: impl FnMut(u16, &Values) -> Result<(), String>,
-) -> Result<(), ProvisionsError> {
-    let mut reader = Reader::from_str(text);
-    loop {
-        let event = reader.read_event().map_err(|error| ProvisionsError {
-            position: reader.error_position(),
-            reason: error.to_string(),
-        })?;
-        let tag = match &event {
-            Event::Eof => return Ok(()),
-            Event::Start(tag) | Event::Empty(tag) if tag.name().as_ref() == name => tag,
-            _ => continue,
-        };
-        values(tag)
-            .and_then(|values| show(number(&values, "id")?, &values))
-            .map_err(|reason| ProvisionsError {
-                position: reader.buffer_position(),
-                reason,
-            })?;
-    }
-}
-
-/// A misspelled name would otherwise change nothing without a word.
-fn only(values: &Values, known: &[&str]) -> Result<(), String> {
-    match values.keys().find(|key| !known.contains(&key.as_str())) {
-        Some(key) => Err(format!("nothing is known about {key:?}")),
-        None => Ok(()),
     }
 }
 

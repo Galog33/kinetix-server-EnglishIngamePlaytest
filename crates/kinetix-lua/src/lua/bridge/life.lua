@@ -182,6 +182,11 @@ function Player:addMana(change)
 	return true
 end
 
+-- Climbs out by the rope spot it stands on; if not, also the reason.
+function Player:climbRope()
+	return native.climb_rope(self)
+end
+
 -- Whether the potions it drinks are not used up.
 function Player:keepPotions(last)
 	native.keep_potions(self, last)

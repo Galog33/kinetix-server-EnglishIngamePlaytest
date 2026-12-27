@@ -25,6 +25,7 @@ use std::{
 
 use anyhow::{Context, Result};
 use kinetix_data::{
+    digging::Digging,
     houses, imbuements,
     items::ItemTypes,
     map::MapBuilder,
@@ -302,9 +303,12 @@ fn load_world(files: &config::Data) -> Result<World> {
         let potions = world.provisions.read_potions(&text(&path)?);
         potions.with_context(|| invalid(&path))?;
     }
-    for type_id in world.provisions.types() {
+    if let Some(path) = there(files.item("digging.xml")) {
+        world.digging = Digging::read(&text(&path)?).with_context(|| invalid(&path))?;
+    }
+    for type_id in world.provisions.types().chain(world.digging.types()) {
         if world.item_types().get(type_id).is_none() {
-            warn!("item {type_id}, among foods and potions, does not exist");
+            warn!("item {type_id}, named by a list in the items folder, does not exist");
         }
     }
     if let Some(path) = there(files.item("proficiencies.json")) {
