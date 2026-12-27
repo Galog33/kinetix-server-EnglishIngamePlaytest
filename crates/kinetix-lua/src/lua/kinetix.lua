@@ -39,7 +39,12 @@ local timers = {} -- by number: { run, count, ... }
 local listeners = { login = {}, logout = {}, startup = {}, shutdown = {} }
 local current -- file being run
 local report = { files = 0, broken = {} }
-local chunks = {} -- compiled files, until loading ends
+local chunks = {} -- compiled files with something the engine may call, until loading ends
+
+-- What files leave behind piles up faster than Lua would clean it, and the
+-- system does not get back all that room later. So it is cleaned every so many
+-- files. More often takes longer to load.
+local FILES_TO_CLEAN = 250
 
 ----------------------------------------------------------------------- checks
 
@@ -741,12 +746,7 @@ function kinetix.compile(path, name)
 	if not source then
 		return nil, reason
 	end
-	local chunk
-	chunk, reason = loadstring(source, "@" .. name)
-	if chunk then
-		chunks[name] = chunk
-	end
-	return chunk, reason
+	return loadstring(source, "@" .. name)
 end
 
 -- Runs a file and counts it. An error only leaves that file out.
@@ -757,14 +757,20 @@ function kinetix.run_file(chunk, reason, name, scope)
 		if scope then
 			setfenv(chunk, scope)
 		end
-		local before = current
+		local before, kept = current, #handlers
 		current = name
 		native.next_script()
 		ok, reason = try(chunk)
 		current = before
+		if #handlers > kept then
+			chunks[name] = chunk
+		end
 	end
 	if not ok then
 		table.insert(report.broken, tostring(reason))
+	end
+	if report.files % FILES_TO_CLEAN == 0 then
+		collectgarbage()
 	end
 	return ok
 end
@@ -818,7 +824,8 @@ function kinetix.finish()
 			handled[handler.file .. ":" .. check.lines(handler.code)] = true
 		end
 	end
-	local memory = {}
+	local memory, outside = {}, {}
+	collectgarbage()
 	for number, handler in ipairs(handlers) do
 		if handler.file then
 			local lacks = {}
@@ -826,7 +833,8 @@ function kinetix.finish()
 			local function names_of(code)
 				local names = check.names(code)
 				if chunk then
-					kinetix.renamed(names, check.outside(chunk))
+					outside[handler.file] = outside[handler.file] or check.outside(chunk)
+					kinetix.renamed(names, outside[handler.file])
 				end
 				return names
 			end
