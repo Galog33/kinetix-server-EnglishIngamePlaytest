@@ -7,7 +7,6 @@ monster("Sharptooth", {
 	reward_boss = true,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "QuaraLeadersDeath" },
 
 	says = { "Gnarrr!", "Tcharrr!", "Rrrah!", "Rraaar!" },
 

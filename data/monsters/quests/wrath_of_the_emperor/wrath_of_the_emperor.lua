@@ -8,7 +8,6 @@ monster("Wrath of the Emperor", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 366,
-	events = { "WrathOfTheEmperorBossDeath" },
 
 	shouts = {
 		"YOU DON'T EVEN UNDERSTAND WHOM YOU ARE SERVING!",

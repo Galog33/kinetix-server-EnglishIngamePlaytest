@@ -12,7 +12,6 @@ monster("Diseased Dan", {
 	retarget = false,
 	flees_below = 1, steady = 95,
 	avoids = { "fire", "energy", "poison" },
-	events = { "DiseasedTrioDeath" },
 
 	says = {
 		"Can't think ... must kill!",

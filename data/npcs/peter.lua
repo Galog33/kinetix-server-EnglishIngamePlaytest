@@ -1,4 +1,6 @@
-local npcHandler = npc("Peter", {
+local yalahar = include("quests/yalahar")
+
+npc("Peter", {
 	job = "sailor",
 	outfit = { look = 131, head = 58, body = 43, legs = 38, feet = 76 },
 	trades = false,
@@ -7,6 +9,7 @@ local npcHandler = npc("Peter", {
 		greet = "Hello. Unless you have official business here or want to pass the gate, please move on.",
 	},
 	answers = {
+		yalahar.report("Peter", "A report? What do they think is happening here? <gives an angry and bitter report>."),
 		-- Travel without the need to say "pass", remove or comment this two lines if you want to keep the rpg
 		{ "factory", travel = Position(32859, 31302, 7) },
 		{ "trade", travel = Position(32854, 31302, 7) },
@@ -24,53 +27,11 @@ local npcHandler = npc("Peter", {
 		{ "trade quarter", text = "The leader of their pack is the biggest criminal among them all." },
 		{ "quarter", text = "Count them yourself." },
 		{ "yalahar", text = "You're here. So what?" },
+		{
+			"pass",
+			also = { "gate" },
+			text = "Pass the gate? If it must be. Are you headed for the {factory} or the former {trade quarter}?",
+		},
+		{ "", text = "Listen, I don't get paid enough to chat with citizens. Move on." },
 	},
 })
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "report") then
-		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 7 or player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 13 then
-			npcHandler:say("A report? What do they think is happening here? <gives an angry and bitter report>. ", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) + 1)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission02, player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission02) + 1) -- StorageValue for Questlog "Mission 02: Watching the Watchmen"
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif table.contains({ "pass", "gate" }, message:lower()) then
-		npcHandler:say("Pass the gate? If it must be. Are you headed for the {factory} or the former {trade quarter}?", npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "factory") then
-		if npcHandler:getTopic(playerId) == 1 then
-			local destination = Position(32859, 31302, 7)
-			player:teleportTo(destination)
-			destination:sendMagicEffect(CONST_ME_TELEPORT)
-			npcHandler:setTopic(playerId, 0)
-		end
-	else
-		npcHandler:say("Listen, I don't get paid enough to chat with citizens. Move on.", npc, creature)
-	end
-	return true
-end
-
-local function onTradeRequest(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-	if npcHandler:getTopic(playerId) == 1 then
-		local destination = Position(32854, 31302, 7)
-		player:teleportTo(destination)
-		destination:sendMagicEffect(CONST_ME_TELEPORT)
-		npcHandler:setTopic(playerId, 0)
-		npcHandler:say("Be on your guard. Some people are nice, some... aren't.", npc, creature)
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

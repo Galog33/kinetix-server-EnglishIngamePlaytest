@@ -844,3 +844,9 @@ local DOORS = {
 }
 
 doorway.guard(23101, DOORS)
+
+-- The gates between the world and the two courts.
+passages.open({ action_id = 3200, to = at(33672, 32228, 7) }) -- into the Summer Court
+passages.open({ action_id = 3201, to = at(33584, 32208, 7) })
+passages.open({ action_id = 3202, to = at(33675, 32148, 7) }) -- into the Winter Court
+passages.open({ action_id = 3203, to = at(32354, 31248, 3) })

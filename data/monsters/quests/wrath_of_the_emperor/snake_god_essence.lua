@@ -6,7 +6,6 @@ monster("Snake God Essence", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 10 },
-	events = { "ZalamonDeath" },
 
 	shouts = { "AHHH ZHE POWER...", "ZHE TIME OF ZHE SNAKE HAZ COME!" },
 

@@ -12,7 +12,6 @@ monster("Lizard Magistratus", {
 	prefers = { nearest = 100 },
 	distance = 4,
 	avoids = { "energy" },
-	events = { "LizardMagistratusDeath" },
 
 	says = { "Shhhhhhhh.", "I can't work wizh zuch dizturbancez!" },
 

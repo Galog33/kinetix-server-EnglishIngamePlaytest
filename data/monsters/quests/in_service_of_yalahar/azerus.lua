@@ -6,7 +6,6 @@ monster("Azerus", {
 
 	retarget = { every = 5, chance = 8 },
 	steady = 85,
-	events = { "AzerusDeath" },
 
 	says = {
 		"The ultimate will finally consume this unworthy existence!",
@@ -39,13 +38,5 @@ monster("Azerus", {
 	armor = 40, defense = 65,
 	defenses = {
 		{ heals = { 400, 900 }, chance = 11, effect = "green magic" },
-	},
-
-	summons = {
-		most = 10,
-		{ "Rift Worm", every = 0.03, most = 8 },
-		{ "Rift Brood", every = 0.03, most = 8 },
-		{ "Rift Scythe", every = 0.03, most = 8 },
-		{ "War Golem", every = 0.03, most = 5 },
 	},
 })

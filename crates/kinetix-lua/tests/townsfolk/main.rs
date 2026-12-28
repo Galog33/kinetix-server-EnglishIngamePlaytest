@@ -9,6 +9,8 @@
 mod classics;
 #[path = "../common/mod.rs"]
 mod common;
+mod farmine;
+mod wrath;
 
 use std::{collections::BTreeMap, fs, fs::File};
 

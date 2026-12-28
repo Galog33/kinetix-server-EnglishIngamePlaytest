@@ -5,7 +5,6 @@ monster("Tirecz", {
 	pushes_creatures = false,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "TireczDeath" },
 
 	says = { "Hissss!" },
 

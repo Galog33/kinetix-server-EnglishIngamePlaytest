@@ -8,7 +8,6 @@ monster("Splasher", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "energy", "poison" },
-	events = { "QuaraLeadersDeath" },
 
 	says = { "Qua hah tsh!", "Teech tsha tshul!", "Quara tsha Fach!", "Tssssha Quara!", "Blubber.", "Blup." },
 

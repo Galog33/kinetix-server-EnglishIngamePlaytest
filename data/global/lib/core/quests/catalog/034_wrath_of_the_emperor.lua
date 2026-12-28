@@ -78,9 +78,9 @@ local quest = {
 			storageId = Storage.Quest.U8_6.WrathOfTheEmperor.Mission06,
 			missionId = 10353,
 			startValue = 0,
-			endValue = 5,
+			endValue = 4,
 			description = function(player)
-				return string.format("Kill four Magistrati in the office building. Then report back to Zlak. You have killed %d magistrati so far.", (math.max(player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission06), 1)))
+				return string.format("Kill four Magistrati in the office building. Then report back to Zlak. You have killed %d magistrati so far.", (math.max(player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission06), 0)))
 			end,
 		},
 		[7] = {

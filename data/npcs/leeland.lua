@@ -1,65 +1,24 @@
-local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+local farmine = include("quests/farmine")
 
-local npcHandler = npc("Leeland", {
+local SOUL_CONTRACT = 10028
+
+npc("Leeland", {
 	job = "trader",
 	outfit = { look = 130, head = 19, body = 53, legs = 15, feet = 95 },
-})
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	-- The New Frontier
-	if MsgContains(message, "farmine") and player:getStorageValue(TheNewFrontier.Questline) == 14 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-			npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		else
-			npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up. Do you want to try again?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "impress") or MsgContains(message, "plea") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) <= 2 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 1 then
-				npcHandler:say("Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			else
-				npcHandler:say("Wrong Word.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.LeelandKeyword, math.random(3, 4))
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
-			end
-		end
-	elseif MsgContains(message, "reason") or MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) > 2 and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) <= 4 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if MsgContains(message, "reason") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 3 then
-				npcHandler:say("The idea of a promising market and new resources suits us quite well. I think it is reasonable to send some assistance.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			elseif MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 4 then
-				npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			else
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
-			end
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 2 and player:removeItem(10028, 1) then
-				npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 1)
-				npcHandler:setTopic(playerId, 1)
-			end
-		end
-	else
-		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-			npcHandler:say("Wrong Word.", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+}):answers(farmine.negotiation({
+	name = "Leeland",
+	bribe = SOUL_CONTRACT,
+	opens = "Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.",
+	wins = {
+		impress = "Well, there might be some profit in this project. I'll convince my fellow traders to help you out. For a modest fee, we'll take the ungrateful reselling in our capable hands.",
+		plea = "Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.",
+		reason = "The idea of a promising market and new resources suits us quite well. I think it is reasonable to send some assistance.",
+	},
+	fails = {
+		flatter = "Empty words to support a hopeless cause. I don't see any profit for our city in this project.",
+		threaten = "Your attempts to scare me are amusing at best. But threats become tiresome quickly. I think our negotiations end here.",
+		bluff = "Come on. I can smell a lie before you've even told it. Spare me your made-up stories. There will be no support from Venore.",
+	},
+	angry = "You better have a present with you to soothe my anger. Do you have a gift?",
+	again = "How amusing. Of course this is just a piece of paper, but I'll take it as a token of your good will. Now where did we stop?",
+}))

@@ -7,7 +7,6 @@ monster("Mutated Zalamon", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 10 },
-	events = { "ZalamonDeath" },
 
 	resists = { physical = 5, energy = -10, earth = 100, fire = -10, ice = 10 },
 	immune = { "paralysis", "invisibility" },

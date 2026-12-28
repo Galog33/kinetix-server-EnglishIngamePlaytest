@@ -12,7 +12,6 @@ monster("Lizard Noble", {
 	prefers = { nearest = 100 },
 	distance = 4,
 	avoids = { "energy" },
-	events = { "LizardNobleDeath" },
 
 	says = { "Where are zhe guardz when you need zhem!" },
 

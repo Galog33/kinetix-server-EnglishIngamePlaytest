@@ -6,7 +6,6 @@ monster("Shard of Corruption", {
 	corpse = 6005,
 	reward_boss = true,
 
-	events = { "ShardOfCorruptionDeath" },
 
 	resists = { physical = 60, energy = 25, earth = 100, fire = 30, drown = 100, ice = 15, death = 100 },
 	immune = { "paralysis", "invisibility" },

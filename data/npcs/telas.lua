@@ -1,6 +1,8 @@
-local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
+local farmine = include("quests/farmine")
 
-local npcHandler = npc("Telas", {
+local UNIVERSAL_TOOL = 10027
+
+npc("Telas", {
 	job = "banker",
 	outfit = { look = 133, head = 39, feet = 76, addons = 1 },
 	shop = {
@@ -33,55 +35,21 @@ local npcHandler = npc("Telas", {
 	messages = {
 		greet = "Hello!",
 	},
-})
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "farmine") and player:getStorageValue(TheNewFrontier.Questline) == 14 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
-			npcHandler:say("I have heard only little about this mine. I am a bit absorbed in my studies. But what does this mine have to do with me?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		else
-			npcHandler:say("You are starting this discussion again? Why should I listen to you this time, do you have anything to convince me to let you even try?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "reason") or MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.TelasKeyword) <= 2 and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if MsgContains(message, "reason") and player:getStorageValue(TheNewFrontier.Mission05.TelasKeyword) == 1 then
-				npcHandler:say("Well it sounds like a good idea to test my golems in some real environment. I think it is acceptable to send some of them to Farmine.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Telas, 3)
-			elseif MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.TelasKeyword) == 2 then
-				npcHandler:say("Well, of course my worker golems are quite usefull and it might indeed be a good idea to see who they operate on realistic conditions. I will send some to farmine soon.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Telas, 3)
-			end
-			player:setStorageValue(TheNewFrontier.Mission05.TelasKeyword, 3)
-		end
-	elseif MsgContains(message, "plea") and player:getStorageValue(TheNewFrontier.Mission05.TelasKeyword) == 3 and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Well, if the situation is that desperate I think it is possible to send some of the golems to help the poor dwarfs out of their misery.", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.Telas, 3)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			if player:getStorageValue(TheNewFrontier.Mission05.Telas) == 2 and player:removeItem(10027, 1) then
-				npcHandler:say("Oh how nice of you. I might have misjudged you. So let us return to this matter of worker golems. Do you have any better arguments this time?", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Telas, 1)
-				npcHandler:setTopic(playerId, 1)
-			end
-		end
-	else
-		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
-			npcHandler:say("Wrong Word.", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.Telas, 2)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+}):answers(farmine.negotiation({
+	name = "Telas",
+	bribe = UNIVERSAL_TOOL,
+	opens = "I have heard only little about this mine. I am a bit absorbed in my studies. But what does this mine have to do with me?",
+	wins = {
+		flatter = "Well, of course my worker golems are quite usefull and it might indeed be a good idea to see who they operate on realistic conditions. I will send some to farmine soon.",
+		plea = "Well, if the situation is that desperate I think it is possible to send some of the golems to help the poor dwarfs out of their misery.",
+		reason = "Well it sounds like a good idea to test my golems in some real environment. I think it is acceptable to send some of them to Farmine.",
+	},
+	fails = {
+		threaten = "I don't think this kind of language is appropriate. It seems better to end this discussuion here and now.",
+		impress = "Oh, come on. You obviously lack the scientific knowledge to back up what you are talking about. Sorry, I can't risk my reputation as scientist by sending probably malfunctioning golems to that mine.",
+		bluff = "It's a bit insulting that you try to trick one of the smartest brains in the scientific comunity. I don't fall for it!",
+		reason = "Oh no. My golems aren't yet in testing stage. There is no way I could risk them or the life of others by putting them under such a stress test too early.",
+	},
+	angry = "You are starting this discussion again? Why should I listen to you this time, do you have anything to convince me to let you even try?",
+	again = "Oh how nice of you. I might have misjudged you. So let us return to this matter of worker golems. Do you have any better arguments this time?",
+}))

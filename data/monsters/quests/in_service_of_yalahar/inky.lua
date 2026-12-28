@@ -8,7 +8,6 @@ monster("Inky", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "energy", "poison" },
-	events = { "QuaraLeadersDeath" },
 
 	says = { "Tssss!", "Gaaahhh!", "Gluh! Gluh!", "Boohaa!" },
 

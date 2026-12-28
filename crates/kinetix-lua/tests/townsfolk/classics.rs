@@ -6,7 +6,7 @@
 use super::*;
 
 /// Who carries whatever it is given, with premium.
-fn strong() -> Game {
+pub(super) fn strong() -> Game {
     let game = start();
     game.level(20);
     game.old("me:setCapacity(10000000)");
@@ -16,7 +16,7 @@ fn strong() -> Game {
 
 impl Game {
     /// Greets someone, says some words and gives the last answer.
-    fn ask(&mut self, name: &str, words: &[&str]) -> String {
+    pub(super) fn ask(&mut self, name: &str, words: &[&str]) -> String {
         let npc = self.npc(name);
         self.visit(npc);
         self.talk("hi");
@@ -29,7 +29,7 @@ impl Game {
     }
 
     /// The same, and checks what was answered.
-    fn hears(&mut self, name: &str, words: &[&str], answer: &str) {
+    pub(super) fn hears(&mut self, name: &str, words: &[&str], answer: &str) {
         let said = self.ask(name, words);
         assert!(said.contains(answer), "{name}, {words:?}: {said}");
     }
@@ -56,23 +56,23 @@ impl Game {
     }
 
     /// Things for the player.
-    fn bring(&self, type_id: u16, count: u16) {
+    pub(super) fn bring(&self, type_id: u16, count: u16) {
         self.check(&format!("assert(me:give({type_id}, {count}))"));
     }
 
-    fn check(&self, source: &str) {
+    pub(super) fn check(&self, source: &str) {
         let source = format!("local me = world.player_named('Tester') {source}");
         if let Err(error) = self.engine.run("classics", &source) {
             panic!("{source}\n{error}");
         }
     }
 
-    fn old(&self, source: &str) {
+    pub(super) fn old(&self, source: &str) {
         let source = format!("local me = Player('Tester') {source}");
         self.engine.run_old("classics", &source).unwrap();
     }
 
-    fn gold(&self, amount: u64) {
+    pub(super) fn gold(&self, amount: u64) {
         self.old(&format!(
             "me:removeMoneyBank(me:getMoney() + me:getBankBalance()) me:setBankBalance({amount})"
         ));
@@ -515,4 +515,204 @@ fn the_dwarfs_of_beregar() {
     game.check("me:afflict('poison', 60, { 1 })");
     game.talk("hi");
     game.check("assert(me:position() == world.position(33396, 32836, 14), tostring(me:position())) assert(me:quest('U7_4.TheAncientTombs.ThalasTreasure') == 2)");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn two_orders_and_only_one_of_them() {
+    let mut game = strong();
+    let rank = |game: &Game, order: &str, rank: u8| {
+        game.check(&format!(
+            "local rank = me:quest('U7_9.{order}Outfits.Outfits') assert(rank == {rank}, rank)"
+        ));
+    };
+    game.hears("The Dream Master", &["join", "no"], "As you wish");
+    game.hears("The Dream Master", &["join", "yes", "no"], "As you wish");
+    rank(&game, "Nightmare", 0);
+    game.hears(
+        "The Bone Master",
+        &["join", "yes", "yes"],
+        "Welcome to the Brotherhood",
+    );
+    rank(&game, "Brotherhood", 1);
+    game.ask("The Dream Master", &["join", "yes", "yes"]);
+    rank(&game, "Nightmare", 0);
+    game.hears(
+        "The Bone Master",
+        &["advancement", "yes"],
+        "gather all essences",
+    );
+    game.bring(6499, 499);
+    game.hears(
+        "The Bone Master",
+        &["demonic essence", "yes"],
+        "gather all essences",
+    );
+    game.bring(6499, 1);
+    game.hears("The Bone Master", &["advancement", "yes"], "Hyaena");
+    game.bring(6499, 1_000);
+    game.hears("The Bone Master", &["advancement", "yes"], "Death Dealer");
+    game.bring(6499, 1_501);
+    game.hears("The Bone Master", &["advancement", "yes"], "Dread Lord");
+    rank(&game, "Brotherhood", 4);
+    game.check(
+        "assert(me:carries(6499) == 1 and me:carries(768) == 1 and me:carries(769) == 1 and me:carries(770) == 1 and me:carries(6432) == 1)",
+    );
+}
+
+/// Asks for a mission, answers what comes next and tells where that leads.
+fn serves(game: &mut Game, name: &str, words: &[&str], step: u32) {
+    game.ask(name, words);
+    game.check(&format!(
+        "local at = me:quest('U8_4.InServiceOfYalahar.Questline') assert(at == {step}, '{name}: ' .. at)"
+    ));
+}
+
+const YALAHAR: &str = "local function q(name, value) name = 'U8_4.InServiceOfYalahar.' .. name if value then me:set_quest(name, value) else return me:quest(name) end end ";
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn ten_missions_of_yalahar_and_two_sides() {
+    let mut game = strong();
+    let mission: &[&str] = &["mission"];
+    let yes: &[&str] = &["mission", "yes"];
+    let (good, bad) = ("Palimuth", "Yalahari");
+    serves(&mut game, good, &["hi"], 0);
+    serves(&mut game, good, yes, 4);
+    serves(&mut game, good, mission, 5);
+    serves(&mut game, good, yes, 5);
+    game.check(&format!("{YALAHAR} q('Mission01', 5)"));
+    serves(&mut game, good, yes, 6);
+    serves(&mut game, good, yes, 7);
+    // In any order, and each one once.
+    for (index, guard) in ["Reed", "Tony", "Peter", "Hal", "Bruce", "Barry"]
+        .iter()
+        .enumerate()
+    {
+        let step = 8 + u32::try_from(index).unwrap();
+        serves(&mut game, guard, &["report"], step);
+        serves(&mut game, guard, &["report"], step);
+    }
+    serves(&mut game, good, yes, 13);
+    serves(&mut game, "Oliver", &["report"], 14);
+    serves(&mut game, good, yes, 15);
+    serves(&mut game, good, mission, 16);
+    serves(&mut game, good, mission, 16);
+    game.check(&format!("{YALAHAR} q('NotesPalimuth', 1)"));
+    serves(&mut game, good, mission, 17);
+    serves(&mut game, bad, mission, 18);
+    game.check(&format!("{YALAHAR} q('NotesAzerus', 1)"));
+    serves(&mut game, bad, mission, 19);
+    serves(&mut game, bad, mission, 20);
+    serves(&mut game, good, mission, 21);
+    serves(&mut game, bad, &["mission", "no"], 21);
+    game.check(&format!("{YALAHAR} q('AlchemistFormula', 2)"));
+    serves(&mut game, bad, yes, 21);
+    serves(&mut game, bad, &["mission", "no"], 22);
+    game.check(&format!("{YALAHAR} assert(q('GoodSide') == 1)"));
+    serves(&mut game, bad, mission, 23);
+    serves(&mut game, good, mission, 24);
+    serves(&mut game, "Mr. West", mission, 25);
+    serves(&mut game, good, mission, 26);
+    serves(&mut game, bad, mission, 27);
+    serves(&mut game, bad, mission, 28);
+    serves(&mut game, good, mission, 29);
+    serves(&mut game, "Tamerin", yes, 30);
+    serves(&mut game, "Tamerin", &["animal cure"], 30);
+    game.bring(8_819, 1);
+    serves(&mut game, "Tamerin", &["animal cure"], 31);
+    game.bring(8_820, 1);
+    serves(&mut game, "Tamerin", &["morik"], 32);
+    serves(&mut game, "Tamerin", &["mission", "cattle"], 32);
+    serves(&mut game, bad, mission, 32);
+    serves(&mut game, good, mission, 33);
+    serves(&mut game, bad, mission, 34);
+    serves(&mut game, bad, mission, 35);
+    game.check("assert(me:carries(8822) == 1 and me:carries(8820) == 0)");
+    serves(&mut game, good, mission, 36);
+    game.check(&format!(
+        "{YALAHAR} q('Questline', 37) assert(q('GoodSide') == 3 and q('BadSide') == 0)"
+    ));
+    serves(&mut game, good, mission, 37);
+    game.bring(8_827, 1);
+    // From here on with the other side.
+    serves(&mut game, bad, mission, 39);
+    serves(&mut game, bad, mission, 40);
+    serves(&mut game, good, mission, 41);
+    serves(&mut game, bad, mission, 41);
+    game.check(&format!(
+        "{YALAHAR} for _, name in ipairs({{ 'Inky', 'Splasher', 'Sharptooth' }}) do q('Quara' .. name, 1) end"
+    ));
+    serves(&mut game, "Maritima", &["quara"], 41);
+    serves(&mut game, bad, mission, 43);
+    serves(&mut game, bad, mission, 44);
+    serves(&mut game, good, mission, 45);
+    game.check(&format!("{YALAHAR} q('Questline', 46) q('MatrixState', 2)"));
+    serves(&mut game, bad, mission, 47);
+    serves(&mut game, bad, mission, 48);
+    serves(&mut game, good, mission, 49);
+    serves(&mut game, bad, yes, 50);
+    game.check(&format!(
+        "{YALAHAR} assert(q('GoodSide') == 3 and q('BadSide') == 3 and q('SideDecision') == 2)"
+    ));
+    serves(&mut game, good, mission, 50);
+    serves(&mut game, bad, mission, 51);
+    game.check(&format!(
+        "{YALAHAR} assert(q('DoorToLastFight') == 1) q('Questline', 52)"
+    ));
+    serves(&mut game, good, mission, 53);
+    game.check(&format!(
+        "{YALAHAR} assert(me:has_outfit('Yalaharian', 0)) q('Questline', 54)"
+    ));
+    serves(&mut game, good, &["job", "yes"], 54);
+    game.bring(9_041, 1);
+    serves(&mut game, good, &["job", "yes"], 55);
+    game.check("assert(me:has_outfit('Yalaharian', 2) and not me:has_outfit('Yalaharian', 1) and me:carries(9041) == 0)");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn karith_wants_five_towns() {
+    let mut game = strong();
+    game.gold(1_000);
+    game.hears("Karith", &["passage"], "let's make a deal");
+    game.hears("Karith", &["thais", "yes"], "Don't waste my time");
+    game.bring(8_762, 1);
+    game.hears("Karith", &["thais", "yes"], "acceptable quality");
+    game.hears(
+        "Karith",
+        &["thais"],
+        "Do you want a passage to Thais for 200 gold?",
+    );
+    for (town, item) in [
+        ("darashia", 8_760),
+        ("venore", 8_759),
+        ("carlin", 8_763),
+        ("ankrahmun", 8_761),
+    ] {
+        game.bring(item, 1);
+        game.ask("Karith", &[town, "yes"]);
+        game.check(&format!("assert(me:carries({item}) == 0)"));
+    }
+    game.hears("Karith", &["sail"], "For the sake of profit");
+    game.hears("Karith", &["port hope", "yes"], "Set the sails");
+    game.check("assert(me:position() == world.position(32527, 32784, 6))");
+    game.old("assert(me:getBankBalance() == 740)");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_guards_of_yalahar_let_pass() {
+    let mut game = strong();
+    game.hears("Peter", &["weather"], "I don't get paid enough");
+    game.ask("Peter", &["pass", "trade"]);
+    game.check("assert(me:position() == world.position(32854, 31302, 7), tostring(me:position()))");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn a_guard_takes_you_to_the_foreigners() {
+    let mut game = strong();
+    game.ask("Tony", &["pass", "foreigner"]);
+    game.check("assert(me:position() == world.position(32695, 31259, 7))");
 }

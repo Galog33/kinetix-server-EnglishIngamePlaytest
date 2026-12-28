@@ -4,7 +4,6 @@ monster("Lizard Abomination", {
 	light = { level = 4, color = 113 },
 
 	retarget = { every = 2, chance = 10 },
-	events = { "ZalamonDeath" },
 
 	shouts = {
 		"NOOOO! NOW YOU HERETICS WILL FACE MY GODLY WRATH!",

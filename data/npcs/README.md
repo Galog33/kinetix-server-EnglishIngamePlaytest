@@ -123,6 +123,6 @@ end)
 | `npcType.onCloseChannel` | O jogador fecha a conversa |
 | `npcType.onThink` | A cada segundo, com jogador por perto. Evite: custa tempo do servidor |
 
-O que vários NPCs usam fica em `lib/`: descontos de viagem, dicas de Rookgaard e Yalahar. Um desconto novo é uma linha em `lib/discounts.lua`.
+O que vários NPCs usam fica em `lib/`: descontos de viagem e dicas de Rookgaard. Um desconto novo é uma linha em `lib/discounts.lua`.
 
 Arquivos de NPC do Canary (`Game.createNpcType`) também funcionam.

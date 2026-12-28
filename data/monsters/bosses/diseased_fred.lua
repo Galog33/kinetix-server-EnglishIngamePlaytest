@@ -11,7 +11,6 @@ monster("Diseased Fred", {
 
 	retarget = false,
 	flees_below = 1, steady = 95,
-	events = { "DiseasedTrioDeath" },
 
 	says = {
 		"You will suffer the same fate as I do!",

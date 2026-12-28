@@ -1,85 +1,88 @@
+local yalahar = include("quests/yalahar")
+
+local ANIMAL_CURE, MORIKS_HELMET = 8819, 8820
+
 local npcHandler = npc("Tamerin", {
 	job = "trader",
 	outfit = { look = 153, head = 58, body = 119, legs = 120, feet = 121, addons = 3 },
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 30 then
-		npcHandler:setMessage(MESSAGE_GREET, "Have you the {animal cure}?")
-	elseif player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 31 then
-		npcHandler:setMessage(MESSAGE_GREET, "Have you killed {morik}?")
-	else
-		npcHandler:setMessage(MESSAGE_GREET, "Hello, what brings you here?")
-	end
-	return true
+-- Something he waits for, from who is at `from` in the quest.
+local function favour(word, kind, from, says, sets, waits)
+	return {
+		word,
+		when = function(player)
+			player = player:own()
+			return yalahar.at(player) == from and player:carries(kind) > 0
+		end,
+		text = says,
+		action = function(player)
+			player = player:own()
+			if player:take(kind, 1) then
+				yalahar.set(player, sets)
+			end
+		end,
+	}, { word, text = waits }
 end
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 29 then
-			npcHandler:say({
-				"Why should I do something for another human being? I have been on my own for all those years. Hmm, but actually there is something I could need some assistance with. ... ",
-				"If you help me to solve my problems, I will help you with your mission. Do you accept?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 32 then
-			npcHandler:say("You have kept your promise. Now, it's time to fulfil my part of the bargain. What kind of animals shall I raise? {Warbeasts} or {cattle}?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "animal cure") then
-		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 30 and player:removeItem(8819, 1) then
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, 31)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.MorikSummon, 0)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission05, 4) -- StorageValue for Questlog "Mission 05: Food or Fight"
-			npcHandler:say("Thank you very much. As I said, as soon as you have helped me to solve both of my problems, we will talk about your mission. Have you killed {morik}?", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("Come back when you have the cure.", npc, creature)
-		end
-	elseif MsgContains(message, "cattle") then
-		if npcHandler:getTopic(playerId) == 2 then
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.TamerinStatus, 1)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission05, 6) -- StorageValue for Questlog "Mission 05: Food or Fight"
-			npcHandler:say("So be it!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "warbeast") then
-		if npcHandler:getTopic(playerId) == 2 then
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.TamerinStatus, 2)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission05, 7) -- StorageValue for Questlog "Mission 05: Food or Fight"
-			npcHandler:say("So be it!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "morik") then
-		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 31 and player:removeItem(8820, 1) then
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, 32)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission05, 5) -- StorageValue for Questlog "Mission 05: Food or Fight"
-			npcHandler:say("So he finally got what he deserved. As I said, as soon as you have helped me to solve both of my problems, we will talk about your {mission}.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("Come back when you got rid with Morik.", npc, creature)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, 30)
-			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Mission05, 3) -- StorageValue for Questlog "Mission 05: Food or Fight"
-			npcHandler:say("I ask you for two things! For one thing, I need an animal cure and for another thing, I ask you to get rid of the gladiator Morik for me.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
+-- What he shall breed, once he owes something.
+local function breeds(word, side, mission)
+	return {
+		word,
+		text = "So be it!",
+		reset = true,
+		action = yalahar.moves({ sets = { TamerinStatus = side, Mission05 = mission } }),
+	}
 end
 
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+local cure, no_cure = favour(
+	"animal cure",
+	ANIMAL_CURE,
+	30,
+	"Thank you very much. As I said, as soon as you have helped me to solve both of my problems, we will talk about your mission. Have you killed {morik}?",
+	{ Questline = 31, MorikSummon = 0, Mission05 = 4 },
+	"Come back when you have the cure."
+)
+local helmet, no_helmet = favour(
+	"morik",
+	MORIKS_HELMET,
+	31,
+	"So he finally got what he deserved. As I said, as soon as you have helped me to solve both of my problems, we will talk about your {mission}.",
+	{ Questline = 32, Mission05 = 5 },
+	"Come back when you got rid with Morik."
+)
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	yalahar.step({
+		from = 29,
+		says = {
+			"Why should I do something for another human being? I have been on my own for all those years. Hmm, but actually there is something I could need some assistance with. ...",
+			"If you help me to solve my problems, I will help you with your mission. Do you accept?",
+		},
+		yes = {
+			text = "I ask you for two things! For one thing, I need an animal cure and for another thing, I ask you to get rid of the gladiator Morik for me.",
+			reset = true,
+			action = yalahar.moves({ to = 30, sets = { Mission05 = 3 } }),
+		},
+	}),
+	{
+		"mission",
+		text = "You have kept your promise. Now, it's time to fulfil my part of the bargain. What kind of animals shall I raise? {Warbeasts} or {cattle}?",
+		when = function(player)
+			return yalahar.at(player:own()) == 32
+		end,
+		answers = { breeds("cattle", yalahar.PALIMUTH, 6), breeds("warbeast", yalahar.AZERUS, 7) },
+	},
+	cure,
+	no_cure,
+	helmet,
+	no_helmet,
+})
+
+local greetings = { [30] = "Have you the {animal cure}?", [31] = "Have you killed {morik}?" }
+
+npcHandler:setCallback(CALLBACK_GREET, function(_, creature)
+	local at = yalahar.at(Player(creature):own())
+	npcHandler:setMessage(MESSAGE_GREET, greetings[at] or "Hello, what brings you here?")
+	return true
+end)

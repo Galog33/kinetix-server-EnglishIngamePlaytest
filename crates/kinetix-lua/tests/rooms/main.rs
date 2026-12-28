@@ -12,6 +12,7 @@ mod cults_of_tibia;
 mod dangerous_depths;
 mod demon_oak;
 mod dream_courts;
+mod dreamers_challenge;
 mod elemental_spheres;
 mod feaster_of_souls;
 mod ferumbras_ascension;
@@ -21,10 +22,13 @@ mod gravedigger;
 mod heart_of_destruction;
 mod inquisition;
 mod kilmaresh;
+mod new_frontier;
 mod pits_of_inferno;
 mod rotten_blood;
 mod secret_library;
 mod soul_war;
+mod wrath;
+mod yalahar;
 
 use std::sync::{Arc, Mutex};
 
@@ -232,6 +236,8 @@ fn pull_every_fourth(first: i64) {
             me:set_data('test.far', room.alone and 99 or places[1]:distance(found))
             for number, one in ipairs(team) do
                 one:teleport(places[number] or at(32369, 32241, 7))
+                -- The free quests come later and go past the arena of Chazorai.
+                one:set_quest('U8_54.TheNewFrontier.Questline', 25)
             end"
         ));
         let part = |game: &Game, name: &str| game.number(&format!("me:data('test.{name}')"));

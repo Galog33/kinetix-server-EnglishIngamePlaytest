@@ -6,7 +6,6 @@ monster("Snake Thing", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 10 },
-	events = { "ZalamonDeath" },
 
 	shouts = { "POWER! I SEED MORE POWER!" },
 

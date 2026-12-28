@@ -1,4 +1,36 @@
-local npcHandler = npc("Ghost Of A Priest", {
+local emperor, errands = include("quests/emperor"), include("quests/errands")
+
+local DONATION = {
+	"Even though we are spirits, we can't create anything out of thin air. You will have to donate some precious metal which we can drain for energy and substance. ...",
+	"The equivalent of 5000 gold will do. Are you willing to make such a donation?",
+}
+local PRICE = 5000
+
+-- One of them on each floor, each with a part of the sceptre.
+local parts = {
+	[12] = { "GhostOfAPriest01", emperor.PARTS[1] },
+	[13] = { "GhostOfAPriest02", emperor.PARTS[2] },
+	[14] = { "GhostOfAPriest03", emperor.PARTS[3] },
+}
+
+local function waits(player)
+	local part = parts[player:position().z]
+	return part ~= nil and emperor.get(player, part[1]) == 0
+end
+
+local donates = errands.deal({
+	price = PRICE,
+	thanks = "So be it! Here is my part of the sceptre. Combine it with the other parts on the altar of the Great Snake in the depths of this temple.",
+	refuses = "No deal then.",
+	action = function(player)
+		player = player:own()
+		local part = parts[player:position().z]
+		emperor.set(player, { [part[1]] = 1 })
+		player:hand(part[2], 1)
+	end,
+})
+
+npc("Ghost Of A Priest", {
 	job = "banker",
 	outfit = { look = 355 },
 	messages = {
@@ -84,76 +116,19 @@ local npcHandler = npc("Ghost Of A Priest", {
 			},
 		},
 	},
+}):answers({
+	emperor.step({
+		from = 10,
+		also = { "sceptre" },
+		when = function(player) return waits(player) and player:position().z == 12 end,
+		says = {
+			"Although we are willing to hand this item to you, there is something you have to understand: There is no such thing as 'the' sceptre. ...",
+			"Those sceptres are created for special purposes each time anew. Therefore you will have to create one on your own. It will be your {mission} to find us three keepers and to get the three parts of the holy sceptre. ...",
+			"Then go to the holy altar and create a new one.",
+		},
+		answers = {
+			{ "mission", also = { "sceptre" }, text = DONATION, answers = donates },
+		},
+	}),
+	emperor.step({ from = 10, also = { "sceptre" }, when = waits, says = DONATION, answers = donates }),
 })
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") or MsgContains(message, "sceptre") then
-		if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline) == 10 then
-			if player:getPosition().z == 12 and player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest01) < 1 and npcHandler:getTopic(playerId) ~= 1 then
-				npcHandler:say({
-					"Although we are willing to hand this item to you, there is something you have to understand: There is no such thing as 'the' sceptre. ...",
-					"Those sceptres are created for special purposes each time anew. Therefore you will have to create one on your own. It will be your {mission} to find us three keepers and to get the three parts of the holy sceptre. ...",
-					"Then go to the holy altar and create a new one.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 1)
-			elseif npcHandler:getTopic(playerId) == 1 then
-				npcHandler:say({
-					"Even though we are spirits, we can't create anything out of thin air. You will have to donate some precious metal which we can drain for energy and substance. ...",
-					"The equivalent of 5000 gold will do. Are you willing to make such a donation?",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 2)
-			elseif player:getPosition().z == 13 and player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest02) < 1 then
-				npcHandler:say({
-					"Even though we are spirits, we can't create anything out of thin air. You will have to donate some precious metal which we can drain for energy and substance. ...",
-					"The equivalent of 5000 gold will do. Are you willing to make such a donation?",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 3)
-			elseif player:getPosition().z == 14 and player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest03) < 1 then
-				npcHandler:say({
-					"Even though we are spirits, we can't create anything out of thin air. You will have to donate some precious metal which we can drain for energy and substance. ...",
-					"The equivalent of 5000 gold will do. Are you willing to make such a donation?",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 4)
-			end
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			if player:getMoney() + player:getBankBalance() >= 5000 then
-				player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest01, 1)
-				player:removeMoneyBank(5000)
-				player:addItem(11368, 1)
-				npcHandler:say("So be it! Here is my part of the sceptre. Combine it with the other parts on the altar of the Great Snake in the depths of this temple.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:getMoney() + player:getBankBalance() >= 5000 then
-				player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest02, 1)
-				player:removeMoneyBank(5000)
-				player:addItem(11369, 1)
-				npcHandler:say("So be it! Here is my part of the sceptre. Combine it with the other parts on the altar of the Great Snake in the depths of this temple.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:getMoney() + player:getBankBalance() >= 5000 then
-				player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GhostOfAPriest03, 1)
-				player:removeMoneyBank(5000)
-				player:addItem(11370, 1)
-				npcHandler:say("So be it! Here is my part of the sceptre. Combine it with the other parts on the altar of the Great Snake in the depths of this temple.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
-	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) then
-		npcHandler:say("No deal then.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

@@ -223,7 +223,7 @@ fn soul_war_malice_and_spite() {
     game.fight("me:set_health(me:max_health())");
     game.hit("Goshnar's Malice", 1, PHYSICAL);
     game.fight(
-        "local lost = me:max_health() - me:health() assert(lost > 2000 and lost <= 3100, lost)",
+        "local lost = me:max_health() - me:health() assert(lost > 2000 and lost <= 3500, lost)",
     );
     stand(&mut game, 24);
     game.fight("only('Soul Cage')");

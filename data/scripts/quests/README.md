@@ -24,6 +24,7 @@ Ficam em `data/lib/quests`.
 | `quests/passages` | Um lugar que leva a outro, com condição e recusa |
 | `quests/hunts` | Uma morte que avança a quest de quem feriu o monstro, com o grupo ou sem |
 | `quests/errands` | O que um NPC pede para trazer: ele oferece, espera e recebe, tudo ou nada |
+| `quests/storyline` | A linha de uma quest longa: em que passo o jogador está, e o que cada NPC diz e muda nele. Veja `quests/farmine` e `data/npcs/zlak.lua` |
 | `quests/interrogation` | As perguntas que os guardas da Inquisition respondem, em ordem |
 | `quests/drefia` | Em que passo do Coveiro de Drefia o jogador está; serve de modelo para quest de muitos passos |
 | `quests/taints` | Marcas que os chefes deixam em quem os vence, e que mudam as áreas da quest. A Soul War e a Rotten Blood usam |

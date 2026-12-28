@@ -11,7 +11,6 @@ monster("Diseased Bill", {
 
 	retarget = false,
 	flees_below = 1, steady = 95,
-	events = { "DiseasedTrioDeath" },
 
 	says = {
 		"People like you are the plague and I'll be the cure!",

@@ -336,6 +336,11 @@ function Player:refuse(text)
 	return native.tell(self, "failure", text)
 end
 
+-- Puts a mark on the map of its client. `icon` is the number of the drawing.
+function Player:mark_map(at, icon, text)
+	native.mark_map(self, at.x, at.y, at.z, icon, text or "")
+end
+
 -- Words over its head, or over another place, that are no chat. With `only`,
 -- nobody but that player sees them.
 function Player:say(text, at, only)
@@ -454,6 +459,12 @@ end
 function Player:look()
 	local outfit = native.outfit(self)
 	return outfit and outfit.lookType
+end
+
+-- Type of the item it looks like now, 0 for who looks like a creature.
+function Player:look_item()
+	local outfit = native.outfit(self)
+	return outfit and outfit.lookTypeEx or 0
 end
 
 -- Whether it may ride a mount, by its name: it owns the mount and has premium

@@ -8,7 +8,6 @@ monster("The Keeper", {
 
 	flees_below = 275, steady = 80,
 	avoids = { "fire" },
-	events = { "TheKeeperDeath" },
 
 	resists = { energy = -10, earth = 100, fire = -10, ice = 20, death = 50 },
 	immune = { "paralysis", "invisibility" },

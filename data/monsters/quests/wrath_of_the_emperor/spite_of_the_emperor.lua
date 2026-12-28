@@ -8,7 +8,6 @@ monster("Spite of the Emperor", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 366,
-	events = { "WrathOfTheEmperorBossDeath" },
 
 	resists = { physical = -10, energy = -10, earth = 100, fire = 10, ice = 50, holy = -15, death = 100 },
 	immune = { "paralysis", "invisibility" },
