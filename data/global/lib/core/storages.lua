@@ -2826,6 +2826,16 @@ Storage = {
 					Remains = 46925,
 				},
 				AccessDoor = 46926,
+				Tools = {
+					Scissors = 46927,
+					Peeler = 46928,
+				},
+				Tomb = {
+					Labyrinth = 46929,
+				},
+				Omens = {
+					Goanna = 46930,
+				},
 			},
 			Orcsoberfest = {},
 		},
@@ -2850,18 +2860,6 @@ Storage = {
 				QuestLine = 47401,
 				AccessEastSide = 47402,
 				AccessSouthernSide = 47403,
-			},
-			SoulWar = {
-				GoshnarMaliceKilled = 47211,
-				GoshnarHatredKilled = 47213,
-				GoshnarSpiteKilled = 47215,
-				GoshnarCrueltyKilled = 47217,
-				GoshnarGreedKilled = 47219,
-				GoshnarMegalomaniaAccess = 47220,
-				GoshnarMegalomaniaKilled = 47222,
-				QuestReward = 47223,
-				OutfitReward = 47224,
-				MountReward = 47225,
 			},
 		},
 		U12_60 = { -- update 12.60 - Reserved Storages 47501 - 47600

@@ -39,7 +39,6 @@ local function follow_library()
 	parts.quests.after_library()
 	parts.hazard.after_library()
 	parts.soulpit.after_library()
-	parts.taints.after_library()
 	parts.feats.after_library()
 	parts.atlas.after_library()
 end

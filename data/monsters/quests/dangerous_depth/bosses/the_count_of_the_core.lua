@@ -1,6 +1,6 @@
 monster("The Count of the Core", {
 	description = "The Count Of The Core",
-	health = 350000, experience = 300000, speed = 135,
+	health = 500000, experience = 300000, speed = 135,
 	outfit = { look = 1046 },
 	corpse = 27637,
 	reward_boss = true,
@@ -8,13 +8,12 @@ monster("The Count of the Core", {
 	boss = { number = 1519, rank = "bane" },
 
 	retarget = { every = 5, chance = 10 },
-	events = { "DepthWarzoneBossDeath" },
 
 	says = { "Shluush!", "Sluuurp!" },
 
 	loot = {
 		{ "platinum coin", count = 54 },
-		{ 27713, count = 7 }, -- heavy crystal fragment
+		{ 27713, count = { 5, 5 } }, -- heavy crystal fragment
 		{ "mastermind potion", count = 3 },
 		{ "stone skin amulet" },
 		{ "amber staff" },
@@ -57,7 +56,8 @@ monster("The Count of the Core", {
 		{ "tinged pot", chance = 1.69 },
 	},
 
-	resists = { fire = 25 },
+	resists = { fire = 100 },
+	absorbs = { fire = 75 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

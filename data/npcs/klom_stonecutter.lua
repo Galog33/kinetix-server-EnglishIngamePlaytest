@@ -56,11 +56,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	local time = 20 * 60 * 60 -- 20 hours
 
 	if MsgContains(message, "subterraneans") then
-		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Subterranean) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskSubterranean) > 0 then
+		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Subterranean) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskSubterranean) > os.time() then
 			npcHandler:say("I don't need your help for now. Come back later.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Subterranean) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskSubterranean) <= 0 then
+		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Subterranean) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskSubterranean) <= os.time() then
 			npcHandler:say({
 				"Vermin. Everywhere. We get a lot of strange four-legged crawlers and worms down here lately. It's getting out of hand and... well, I need a real killer for this. ",
 				"Prepared to get rid of some seriously foul creepers for us?",
@@ -80,7 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("I'l say I'm blown away but a Klom Stonecutter is not that easily impressed. Still, your got your hands dirt for us and I appreciate that.", npc, creature)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskSubterranean, os.time() + time)
 			player:addItem(27654, 1)
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points) + 1)
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points), 0) + 1)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Subterranean, 2)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -95,11 +95,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "home") then
-		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome) > 0 then
+		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome) > os.time() then
 			npcHandler:say("I don't need your help for now. Come back later.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome) <= 0 then
+		if player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 2 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome) <= os.time() then
 			npcHandler:say({
 				"We need to find a way to drive off the exiles from these caves. Countless makeshift homes are popping up at every corner. Destroy them and get the Lost out of hiding to eliminate them. ... ",
 				"If you can capture a few of them, you'll receive a bonus. Just bring 'em to the border of our outpost and we will take care of the rest. ... ",
@@ -122,14 +122,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome, os.time() + time)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home, 2)
 			player:addItem(27654, 1)
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points) + 1)
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points), 0) + 1)
 			npcHandler:setTopic(playerId, 1)
 		elseif (player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 1) and (player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.LostExiles) >= 20 and player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Prisoners) >= 3) then
 			npcHandler:say("So you did it. And you even made prisoners, the bonus is yours! Well, that won't be the last of 'em but this sure helps our situation down here. Return to me later if you want to help me again!", npc, creature)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.TimeTaskHome, os.time() + time)
 			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home, 2)
 			player:addItem(27654, 2)
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points) + 2)
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points), 0) + 2)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif npcHandler:getTopic(playerId) == 22 and MsgContains(message, "yes") then
@@ -149,8 +149,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("If you bring me any suspicious devices on creatures you slay down here, I'll make it worth your while by telling the others of your generosity. How many do you want to offer?", npc, creature)
 		npcHandler:setTopic(playerId, 55)
 	elseif npcHandler:getTopic(playerId) == 55 then
-		count[playerId] = tonumber(message)
-		if count[playerId] then
+		local offered = tonumber(message)
+		count[playerId] = offered
+		if offered and offered >= 1 and offered <= 100 and offered % 1 == 0 then
 			if count[playerId] > 1 then
 				plural = plural .. "s"
 			end
@@ -168,7 +169,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You earned " .. count[playerId] .. " point" .. plural .. " on the gnomes mission.")
 			player:removeItem(27653, count[playerId])
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Gnomes.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Gnomes.Points) + count[playerId])
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Gnomes.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Gnomes.Points), 0) + count[playerId])
 		else
 			npcHandler:say("You don't have enough suspicious devices.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
@@ -181,7 +182,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You earned " .. count[playerId] .. " point" .. plural .. " on the dwarves mission.")
 			player:removeItem(27653, count[playerId])
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points) + count[playerId])
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Points), 0) + count[playerId])
 		else
 			npcHandler:say("You don't have enough suspicious devices.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
@@ -194,7 +195,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You earned " .. count[playerId] .. " point" .. plural .. " on the scouts mission.")
 			player:removeItem(27653, count[playerId])
-			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Scouts.Points, player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Scouts.Points) + count[playerId])
+			player:setStorageValue(Storage.Quest.U11_50.DangerousDepths.Scouts.Points, math.max(player:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Scouts.Points), 0) + count[playerId])
 		else
 			npcHandler:say("You don't have enough suspicious devices.", npc, creature)
 			npcHandler:setTopic(playerId, 1)

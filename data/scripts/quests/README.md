@@ -23,6 +23,8 @@ Ficam em `data/lib/quests`.
 | `quests/findings` | O que se acha uma vez: baú, ossada, estante. Ou cabe tudo na mochila, ou nada muda |
 | `quests/passages` | Um lugar que leva a outro, com condição e recusa |
 | `quests/hunts` | Uma morte que avança a quest de quem feriu o monstro, com o grupo ou sem |
+| `quests/errands` | O que um NPC pede para trazer: ele oferece, espera e recebe, tudo ou nada |
+| `quests/taints` | Marcas que os chefes deixam em quem os vence, e que mudam as áreas da quest. A Soul War e a Rotten Blood usam |
 | `tools/quests` | Uma ferramenta usada em algo da quest: pá, picareta, faca, martelo, pé de cabra, colher... |
 | `doorway` | Portas: `doorway.restrict` deixa passar só quem pode |
 

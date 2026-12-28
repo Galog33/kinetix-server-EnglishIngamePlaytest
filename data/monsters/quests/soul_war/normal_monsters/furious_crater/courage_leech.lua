@@ -9,8 +9,6 @@ monster("Courage Leech", {
 		places = "Furious Crater",
 	},
 
-	events = { "FourthTaintBossesPrepareDeath" },
-
 	says = { "Hiss.", "Zap! Zap!" },
 
 	loot = {
@@ -28,7 +26,6 @@ monster("Courage Leech", {
 		{ "stone skin amulet", chance = 0.91 },
 		{ "nightmare blade", chance = 1.19 },
 		{ "demonrage sword", chance = 0.6 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 20, energy = 50, earth = -20, holy = 30, death = -25 },

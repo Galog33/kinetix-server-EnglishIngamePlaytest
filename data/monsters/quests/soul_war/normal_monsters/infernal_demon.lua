@@ -11,7 +11,6 @@ monster("Infernal Demon", {
 
 	retarget = false,
 	avoids = { "energy" },
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "The smell of fear follows you.", "Your soul will burn." },
 
@@ -32,7 +31,6 @@ monster("Infernal Demon", {
 		{ "giant sword", chance = 2.86 },
 		{ "magma boots", chance = 2.29 },
 		{ "stone skin amulet", chance = 0.57 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 30, fire = 40, ice = -20, holy = -25, death = 50 },

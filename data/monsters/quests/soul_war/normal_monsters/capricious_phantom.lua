@@ -12,7 +12,6 @@ monster("Capricious Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "I hope you can't swim.", "Troubled Water. Troubled you!", "You should shiver!", "You will leak blood." },
 
@@ -30,7 +29,6 @@ monster("Capricious Phantom", {
 		{ 23542, chance = 1.345 }, -- collar of blue plasma
 		{ "glacial rod", chance = 1.072 },
 		{ "ornate crossbow", chance = 1.072 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -10, earth = 50 },

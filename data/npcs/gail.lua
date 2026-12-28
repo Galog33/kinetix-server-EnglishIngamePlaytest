@@ -69,49 +69,22 @@ local npcHandler = npc("Gail", {
 		{ "white silk flower", sell = 9000 },
 	},
 	messages = {
+		greet = "Greetings. How can I help you?",
 		walkaway = "Well, bye then.",
 	},
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
+local ASURAS = "U11_80.TheSecretLibrary.Asuras.Questline"
 
-	if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Access) < 1 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 1)
-	elseif (player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) >= 0 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) <= 50) and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) < 3 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 15)
-	elseif player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) == 4 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission, 5)
-		npcHandler:setTopic(playerId, 20)
-	end
-	return true
-end
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "daughter") and player:getStorageValue(Storage.Quest.U11_80.TheSecretLibrary.Asuras.Questline) == 3 then
-		npcHandler:say("I always feared that I lost her. And yet, all those years, I still had a gleam of hope. I'm devastated to learn about her fate - but at least I have certainty now. Thank you for telling me.", npc, creature)
-		player:setStorageValue(Storage.Quest.U11_80.TheSecretLibrary.Asuras.Questline, 4)
-		npcHandler:setTopic(playerId, 1)
-	end
-
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	{
+		"daughter",
+		text = "I always feared that I lost her. And yet, all those years, I still had a gleam of hope. I'm devastated to learn about her fate - but at least I have certainty now. Thank you for telling me.",
+		when = function(player)
+			return player:own():quest(ASURAS) == 3
+		end,
+		action = function(player)
+			player:own():set_quest(ASURAS, 4)
+		end,
+	},
+})

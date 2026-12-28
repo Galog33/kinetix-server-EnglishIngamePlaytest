@@ -5,7 +5,6 @@ monster("Greedbeast", {
 
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy" },
-	events = { "GreedMonsterDeath" },
 
 	resists = { earth = 100, fire = -10, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
 	immune = { "paralysis", "invisibility" },

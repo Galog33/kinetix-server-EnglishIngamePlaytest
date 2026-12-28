@@ -33,6 +33,7 @@ monster_spell("gorerilla large ring", {
 	element = "physical", effect = "explosion",
 })
 
+monster_spell("bloodjaw ring", { area = areas.thick_ring6, element = "life drain", effect = "blood" })
 monster_spell("gorerilla small ring", { area = areas.ring2, element = "physical", effect = "explosion" })
 monster_spell("headpecker explosion", { area = areas.square1, element = "earth", effect = "poison hit" })
 monster_spell("largeblackring", { area = areas.thick_ring6, element = "death", effect = "black smoke" })

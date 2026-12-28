@@ -4,7 +4,7 @@
 //! Icons, being held or immune, and what only monks have, for scripts.
 
 use kinetix_core::{Direction, Element};
-use kinetix_game::{Creature, Icon, Poise, Virtue, flat_bonus};
+use kinetix_game::{Blight, Creature, Icon, Poise, Virtue, flat_bonus};
 
 use crate::object::Who;
 
@@ -50,6 +50,18 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             icon.count,
         ])
     })?;
+    natives.change(
+        "set_blight",
+        |world, (who, name, experience, again, harm): (Who, Option<String>, u16, u16, u16)| {
+            let blight = name.map(|name| Blight {
+                name: name.into(),
+                experience,
+                again,
+                harm,
+            });
+            world.set_blight(who.0, blight);
+        },
+    )?;
     natives.change("hold", |world, (who, held): (Who, bool)| {
         world.set_held(who.0, held);
     })?;

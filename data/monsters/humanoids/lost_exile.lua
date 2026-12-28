@@ -11,7 +11,6 @@ monster("Lost Exile", {
 
 	retarget = { every = 5, chance = 10 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "LastExileDeath" },
 
 	says = { "**", "**" },
 

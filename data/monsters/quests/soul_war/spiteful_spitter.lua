@@ -19,8 +19,4 @@ monster("Spiteful Spitter", {
 	},
 
 	armor = 107, defense = 90,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("You have been chosen for a harvest!")
-	end,
 })

@@ -10,7 +10,6 @@ monster("Sorcerer's Apparition", {
 	},
 
 	retarget = false,
-	events = { "MirroredNightmareBossAccess" },
 
 	says = { "I'll take your place when you are gone." },
 
@@ -30,7 +29,6 @@ monster("Sorcerer's Apparition", {
 		{ "wand of starstorm", chance = 1.31 },
 		{ "stone skin amulet", chance = 1.31 },
 		{ "alloy legs", chance = 0.44 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -20, fire = -20, ice = 30, holy = 40, death = -20 },

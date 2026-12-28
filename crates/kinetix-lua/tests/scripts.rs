@@ -1389,3 +1389,41 @@ fn a_spell_of_this_server_replaces_that_of_canary() {
         }
     }
 }
+
+/// As when the server opens: many come at once, and what is done about one
+/// must not be done from inside what is done about the one before.
+#[test]
+fn a_crowd_that_comes_at_once_is_answered_one_by_one() {
+    let game = game();
+    // Regions come with the old scripts.
+    let mut folders = canary("old_crowd", "");
+    folders.own = own(
+        "crowd",
+        "local seen, inside, deepest = 0, 0, 0
+        world.region({ areas = { { 100, 100, 107, 107, 7 } } }):on_enter(function(creature)
+            inside = inside + 1
+            deepest = math.max(deepest, inside)
+            creature:set_health(50)
+            seen, inside = seen + 1, inside - 1
+        end)
+        on.step_in{ position = world.position(103, 104, 7), run = function(step)
+            step.creature:message(seen .. ' seen, ' .. deepest .. ' deep')
+        end }",
+    )
+    .own;
+    let report = game.load(&folders);
+    assert!(report.broken.is_empty(), "{:?}", report.broken);
+    for number in 0..200 {
+        let guest = Creature::new(format!("Guest {number}"), at(3, 3), 100);
+        game.world.borrow_mut().add_creature(guest);
+    }
+    game.engine.settle(game.now);
+    game.told();
+    game.place(at(3, 4));
+    let told = game.told();
+    assert!(
+        told.iter()
+            .any(|it| it.contains("20") && it.ends_with("seen, 1 deep")),
+        "{told:?}"
+    );
+}

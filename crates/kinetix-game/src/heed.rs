@@ -55,6 +55,8 @@ impl Heeds {
     pub const ATTACKED: Self = Self(1 << 5);
     /// Every wound a player gives to a monster.
     pub const STRIKES: Self = Self(1 << 6);
+    /// Every tile it goes to.
+    pub const STEPS: Self = Self(1 << 7);
 
     #[must_use]
     pub fn named(name: &str) -> Option<Self> {
@@ -66,6 +68,7 @@ impl Heeds {
             "hears" => Self::HEARS,
             "attacked" => Self::ATTACKED,
             "strikes" => Self::STRIKES,
+            "steps" => Self::STEPS,
             _ => return None,
         })
     }
@@ -109,6 +112,9 @@ impl World {
         mark: Mark,
     ) {
         self.try_harder(id, &mut parts, by, origin);
+        if origin != Origin::Script {
+            self.blight(id, &mut parts, by);
+        }
         let asks = self
             .creature(id)
             .is_some_and(|it| it.health() > 0 && it.heeds.has(Heeds::HURT));
@@ -121,6 +127,7 @@ impl World {
             self.triggers.push_back(Trigger::Attacked { id, by });
         }
         if let Some(by) = by
+            && !matches!(origin, Origin::Script | Origin::Condition)
             && self
                 .creature(by)
                 .is_some_and(|it| it.heeds.has(Heeds::STRIKES))

@@ -549,6 +549,15 @@ impl World {
                 None => "active prey bonus".to_owned(),
             });
         }
+        if let Some(blight) = self.creature(owner).and_then(Creature::blight)
+            && blight.again > 0
+        {
+            let (name, again) = (blight.name.to_string(), u32::from(blight.again));
+            let sure = again / 1_000 + u32::from(self.chance.one_in(again % 1_000, 1_000));
+            for _ in 0..sure {
+                reasons.push(name.clone());
+            }
+        }
         let times = reasons.len();
         reasons.dedup();
         for _ in 0..times {

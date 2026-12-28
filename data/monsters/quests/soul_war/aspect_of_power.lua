@@ -6,7 +6,6 @@ monster("Aspect of Power", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100, weakest = 20, most_harmful = 30 },
-	events = { "SoulWarAspectOfPowerDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

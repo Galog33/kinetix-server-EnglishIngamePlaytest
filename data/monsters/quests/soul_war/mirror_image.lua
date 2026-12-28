@@ -5,7 +5,6 @@ monster("Mirror Image", {
 
 	retarget = false,
 	distance = 4,
-	events = { "MirrorImageTransform" },
 
 	says = {
 		"Delusional!",
@@ -26,36 +25,4 @@ monster("Mirror Image", {
 	},
 
 	defense = 75,
-
-	on_attacked = function(monster, attackerPlayer)
-		logger.info("Player {}, attacking monster {}", attackerPlayer:getName(), monster:getName())
-
-		local apparitionType = ""
-
-		local sameVocationProbability = 70 -- 70% chance for create monster of first player attack vocation
-		if attackerPlayer:isDruid() then
-			apparitionType = "Druid's Apparition"
-		elseif attackerPlayer:isKnight() then
-			apparitionType = "Knight's Apparition"
-		elseif attackerPlayer:isPaladin() then
-			apparitionType = "Paladin's Apparition"
-		elseif attackerPlayer:isSorcerer() then
-			apparitionType = "Sorcerer's Apparition"
-		elseif attackerPlayer:isMonk() then
-			apparitionType = "Monk's Apparition"
-		end
-
-		if math.random(100) > sameVocationProbability then
-			repeat
-				local randomIndex = math.random(#SoulWarQuest.apparitionNames)
-				if SoulWarQuest.apparitionNames[randomIndex] ~= apparitionType then
-					apparitionType = SoulWarQuest.apparitionNames[randomIndex]
-					break
-				end
-			until false
-		end
-
-		Game.createMonster(apparitionType, monster:getPosition(), true, true)
-		monster:remove()
-	end,
 })

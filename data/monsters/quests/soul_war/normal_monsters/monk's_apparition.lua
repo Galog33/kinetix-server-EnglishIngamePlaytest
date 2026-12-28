@@ -10,7 +10,6 @@ monster("Monk's Apparition", {
 	},
 
 	retarget = false,
-	events = { "MirroredNightmareBossAccess" },
 
 	says = { "Healing is what I do best.", "I'll take your place when you are gone." },
 
@@ -28,7 +27,6 @@ monster("Monk's Apparition", {
 		{ "platinum amulet", chance = 1.75 },
 		{ "glacier robe", chance = 0.88 },
 		{ 23544, chance = 0.44 }, -- collar of red plasma
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 20, fire = -10, holy = 40, death = -20 },

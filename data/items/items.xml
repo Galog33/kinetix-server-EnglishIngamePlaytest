@@ -52857,6 +52857,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="27713" article="a" name="heavy crystal fragment">
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="A heavy fragment harvested from a large tree of crystals. It's fragile but should last about a day"/>
+		<attribute key="duration" value="86400"/>
+		<attribute key="decayTo" value="0"/>
 		<attribute key="weight" value="1000"/>
 	</item>
 	<item id="27714" article="a" name="dead black vixen">
@@ -53675,13 +53677,13 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="containersize" value="10"/>
 	</item>
 	<item id="28609" article="a" name="slain biting book">
-		<attribute key="fluidsource" value="blood"/>
+		<attribute key="fluidsource" value="ink"/>
 		<attribute key="duration" value="300"/>
 		<attribute key="decayTo" value="28608"/>
 		<attribute key="containersize" value="20"/>
 	</item>
 	<item id="28610" article="a" name="slain biting book">
-		<attribute key="fluidsource" value="blood"/>
+		<attribute key="fluidsource" value="ink"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="decayTo" value="28609"/>
 		<attribute key="containersize" value="20"/>
@@ -63015,10 +63017,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	</item>
 	<item id="33785" article="a" name="broken mirror"/>
 	<item fromid="33788" toid="33789" article="a" name="wall"/>
-	<item id="33790" article="a" name="inactive vortex">
-		<attribute key="duration" value="10"/>
-		<attribute key="decayTo" value="33791"/>
-	</item>
+	<item id="33790" article="a" name="inactive vortex"/>
 	<item id="33791" article="a" name="active spirit vortex"/>
 	<item id="33792" article="a" name="condensed remorse"/>
 	<item id="33793" article="a" name="sorrow">
@@ -75389,6 +75388,21 @@ Granted by TibiaGoals.com"/>
 		<attribute key="decayTo" value="43766"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43779" article="an" name="unstable darklight matter">
+		<attribute key="duration" value="300"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="43780" article="a" name="yellow darklight matter">
+		<attribute key="duration" value="300"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="43781" article="a" name="darklight obsidian axe">
+		<attribute key="duration" value="300"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="weight" value="100"/>
 	</item>
 	<item id="43813" article="a" name="dead bloated man-maggot">
 		<attribute key="decayTo" value="0"/>

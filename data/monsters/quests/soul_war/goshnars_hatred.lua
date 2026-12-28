@@ -10,7 +10,6 @@ monster("Goshnar's Hatred", {
 
 	retarget = { every = 2, chance = 10 },
 	steady = 95,
-	events = { "GoshnarsHatredBuff", "SoulWarBossesDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
@@ -53,17 +52,4 @@ monster("Goshnar's Hatred", {
 		{ hastens = { by = 0.5, lasts = 10 }, every = 1, chance = 20, effect = "red magic" },
 		{ heals = { 1250, 3250 }, chance = 25, effect = "blue magic" },
 	},
-
-	on_remove = function()
-		for _, name in pairs(SoulWarQuest.burningHatredMonsters) do
-			local ashes = Creature(name)
-			if ashes then
-				ashes:remove()
-			end
-		end
-	end,
-
-	on_spawn = function(monster)
-		monster:resetHatredDamageMultiplier()
-	end,
 })

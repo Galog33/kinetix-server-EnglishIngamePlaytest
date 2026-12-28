@@ -7,7 +7,6 @@ monster("Urmahlullu the Immaculate", {
 	boss = { number = 1811, rank = "archfoe" },
 
 	flees_below = 10,
-	events = { "UrmahlulluChanges" },
 
 	says = { "Leave this place ridiculous adventurer!", "I am the beast with two faces!" },
 

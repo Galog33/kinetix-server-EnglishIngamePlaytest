@@ -11,7 +11,6 @@ monster("Cloak of Terror", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath", "CloakOfTerrorHealthLoss" },
 
 	says = { "Power up!", "Shocked to meet you.", "You should be more positive!" },
 
@@ -30,7 +29,6 @@ monster("Cloak of Terror", {
 		{ "blue gem", chance = 1.49 },
 		{ "brooch of embracement", chance = 1.49 },
 		{ "wand of defiance", chance = 0.99 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { energy = 60, earth = -5, holy = 40, death = -20 },
@@ -46,8 +44,4 @@ monster("Cloak of Terror", {
 	},
 
 	armor = 107, defense = 107, mitigation = 3.19,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("I am your terror!")
-	end,
 })

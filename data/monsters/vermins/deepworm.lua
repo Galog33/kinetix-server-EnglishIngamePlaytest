@@ -10,7 +10,6 @@ monster("Deepworm", {
 
 	retarget = { every = 5, chance = 10 },
 	avoids = { "fire" },
-	events = { "WarzoneWormDeath" },
 
 	loot = {
 		{ "deepworm jaws", chance = 24.01 },

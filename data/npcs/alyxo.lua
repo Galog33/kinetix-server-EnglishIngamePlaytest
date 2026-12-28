@@ -2,172 +2,152 @@ local npcHandler = npc("Alyxo", {
 	job = "trader",
 	outfit = { look = 330 },
 	messages = {
+		greet = "Greetings. How can I help you?",
 		walkaway = "Well, bye then.",
 	},
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
+local QUEST = "U12_20.KilmareshQuest."
+local DEMONS = { "Twelve.Bragrumol", "Twelve.Mozradek", "Twelve.Xogixath" }
+local STAGE, CULTISTS = QUEST .. "Twelve.Boss", QUEST .. "Thirteen.Fafnar"
+local LYRE, PRESENT = QUEST .. "Thirteen.Lyre", QUEST .. "Thirteen.Presente"
+-- One is where the count of the cultists begins.
+local ALL_CULTISTS = 301
+local IVORY_LYRE, TORTOISE, PETRIFIED, EMBLEM = 31447, 31445, 31446, 31574
 
-	if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Access) < 1 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 1)
-	elseif (player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) >= 0 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) <= 50) and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) < 3 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 15)
-	elseif player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) == 4 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission, 5)
-		npcHandler:setTopic(playerId, 20)
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(quest) == step
 	end
-	return true
 end
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function carries(kind)
+	return function(player)
+		return player:getItemCount(kind) > 0
 	end
-
-	-- Mission 3 Steal The Ambassador Ring
-	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 1 then
-			npcHandler:setTopic(playerId, 1)
-		end
-		npcHandler:say({ "Could you kill 3 bosses for me?" }, npc, creature) -- needs review, this is not the speech of the global
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 1 then
-			npcHandler:say({ "Come back as soon as you kill all 3 bosses." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss, 2)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Bragrumol, 1)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Mozradek, 1)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Xogixath, 1)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say({ "Sorry, you do not have access." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	-- Mission 3 Steal The Ambassador Ring
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 2 then
-			npcHandler:say({ "Did you manage to face all 3 bosses?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 3 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Bragrumol) == 2 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Mozradek) == 2 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Xogixath) == 2 then
-			npcHandler:say({ "I am very satisfied." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss, 3)
-			npcHandler:setTopic(playerId, 4)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 3 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 3 then
-			npcHandler:say({ "Could you help me with some more work?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 5)
-			npcHandler:setTopic(playerId, 5)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 5 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 3 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss) == 3 then
-			npcHandler:say({ "Kill 300 members of the Fafnar cult, help me find Ivory Lyre and help me find an animal to stone." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Twelve.Boss, 4)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar, 1)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre, 1)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente, 1)
-			npcHandler:setTopic(playerId, 6)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "report") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 300 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 300 then
-			npcHandler:say({ "Have you finished killing the 300 members of Fafnar's cult?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 7)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 7 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 300 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 300 then
-			npcHandler:say({ "Thanks. You killed the 300 members of the Fafnar cult." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar, 301)
-			npcHandler:setTopic(playerId, 8)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "report") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre) == 3 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre) == 3 then
-			npcHandler:say({ "Did you manage to find Lyre?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 9)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 9 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre) == 3 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre) == 3 and player:getItemById(31447, 1) then
-			player:removeItem(31447, 1)
-			npcHandler:say({ "Thanks. I was looking for Lyre for a long time." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Lyre, 4)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "report") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente) == 2 then
-			npcHandler:say({ "Did you manage to find Small Tortoise?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 11)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 11 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente) == 2 and player:getItemById(31445, 1) then
-			player:removeItem(31445, 1)
-			npcHandler:say({ "Thanks. I was looking for Small Tortoise." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Presente, 3)
-			npcHandler:setTopic(playerId, 12)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "small tortoise") then
-		if player:getItemById(31445, 1) then
-			npcHandler:say({ "Do you want me to stone a small tortoise?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 15)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 15 then
-		if player:getItemById(31445, 1) then
-			player:removeItem(31445, 1)
-			player:addItem(31446, 1)
-			npcHandler:say({ "Here's your Small Petrified Tortoise." }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 16)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 301 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 301 then
-			npcHandler:say({ "Did you finish the 3 jobs I gave you?" }, npc, creature) -- needs review, this is not the speech of the global
-			npcHandler:setTopic(playerId, 13)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 13 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 301 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Thirteen.Fafnar) == 301 then
-			player:addAchievement("Sculptor Apprentice", 'Congratulations! You earned the achievement "Sculptor Apprentice".')
-			player:addItem(31574, 1)
-			npcHandler:say({ "Congratulations, you have completed the 3 jobs I gave you." }, npc, creature) -- needs review, this is not the speech of the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains, 1)
-			npcHandler:setTopic(playerId, 14)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+local function demons_gone(player)
+	for _, name in ipairs(DEMONS) do
+		if player:own():quest(QUEST .. name) < 2 then
+			return false
+		end
+	end
+	return player:own():quest(STAGE) == 2
+end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function all_told(player)
+	local own = player:own()
+	return own:quest(STAGE) == 4 and own:quest(CULTISTS) > ALL_CULTISTS and own:quest(LYRE) == 4 and own:quest(PRESENT) == 3
+end
+
+npcHandler:answers({
+	{
+		"mission",
+		text = "Three demons were summoned near the city: Bragrumol, Mozradek and Xogixath. Would you rid Kilmaresh of them?",
+		when = at(STAGE, 1),
+		yes = {
+			text = "How brave. They hide in caves beneath the steppe. Come back when all three are dead.",
+			reset = true,
+			action = function(player)
+				player:own():set_quest(STAGE, 2)
+				for _, name in ipairs(DEMONS) do
+					player:own():set_quest(QUEST .. name, 1)
+				end
+			end,
+		},
+		no = "I understand. They are terrible foes.",
+	},
+	{
+		"mission",
+		text = "All three demons are dead! But there is more to be done. Would you help me once again?",
+		when = demons_gone,
+		yes = {
+			text = {
+				"Thank you. First, slay 300 {fafnar cultists}: Priestesses of the Wild Sun and Burning Gladiators. ...",
+				"Then find a present for my beloved Narsai: a {small tortoise}. And my ivory {lyre} was stolen. Moe may know something about it.",
+			},
+			reset = true,
+			action = function(player)
+				player:own():set_quest(STAGE, 4)
+				player:own():set_quest(CULTISTS, 1)
+				player:own():set_quest(LYRE, 1)
+				player:own():set_quest(PRESENT, 1)
+			end,
+		},
+		no = "A pity.",
+	},
+	{ "mission", text = "The demons still threaten Kilmaresh. Please slay all three.", when = at(STAGE, 2) },
+	{
+		"mission",
+		text = "You have done everything I asked for. Take this sunray emblem with my thanks. Saideh could need someone like you: look behind the waterfall at the western cliffs.",
+		when = all_told,
+		reset = true,
+		action = function(player)
+			player:own():set_quest(STAGE, 5)
+			player:own():hand(EMBLEM)
+			player:own():achieve("Sculptor Apprentice")
+			if player:own():quest(QUEST .. "Fourteen.Remains") < 1 then
+				player:own():set_quest(QUEST .. "Fourteen.Remains", 1)
+			end
+		end,
+	},
+	{
+		"mission",
+		text = "Tell me about the {fafnar cultists}, the {small tortoise} and the {lyre} when you are done.",
+		when = at(STAGE, 4),
+	},
+	{
+		"fafnar cultists",
+		text = "The cult will remember this. Thank you!",
+		when = at(CULTISTS, ALL_CULTISTS),
+		reset = true,
+		action = function(player)
+			player:own():set_quest(CULTISTS, ALL_CULTISTS + 1)
+		end,
+	},
+	{ "fafnar cultists", text = "Slay 300 of them, and the city can breathe again.", when = at(STAGE, 4) },
+	{
+		"lyre",
+		text = "My lyre! I never thought I would hold it again. I thank you with all my heart.",
+		when = function(player)
+			return at(LYRE, 3)(player) and carries(IVORY_LYRE)(player)
+		end,
+		reset = true,
+		action = function(player)
+			if player:own():take(IVORY_LYRE) then
+				player:own():set_quest(LYRE, 4)
+			end
+		end,
+	},
+	{ "lyre", text = "It is made of ivory and was stolen from me. Ask Moe about it.", when = at(STAGE, 4) },
+	{
+		"small tortoise",
+		text = "How cute! Narsai will love it. Thank you!",
+		when = function(player)
+			return at(PRESENT, 1)(player) and carries(TORTOISE)(player)
+		end,
+		reset = true,
+		action = function(player)
+			if player:own():take(TORTOISE) then
+				player:own():set_quest(PRESENT, 3)
+			end
+		end,
+	},
+	{ "small tortoise", text = "Young goannas sometimes carry one, and some were caught at sea with a net.", when = at(PRESENT, 1) },
+	{
+		"small tortoise",
+		text = "Another tortoise? If you wish, I can turn it to stone with one gaze. Shall I?",
+		when = carries(TORTOISE),
+		yes = {
+			text = "There you are: a petrified tortoise.",
+			reset = true,
+			action = function(player)
+				if player:own():take(TORTOISE) then
+					player:own():hand(PETRIFIED)
+				end
+			end,
+		},
+		no = "Better so for the poor thing.",
+	},
+})

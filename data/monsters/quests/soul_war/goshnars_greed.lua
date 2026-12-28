@@ -1,7 +1,3 @@
-local immuneTimeCount = 0
-local isImmune = nil
-local createdSoulSphere = nil
-
 monster("Goshnar's Greed", {
 	description = "Goshnar's Greed",
 	health = 300000, experience = 150000, speed = 200,
@@ -14,7 +10,6 @@ monster("Goshnar's Greed", {
 
 	retarget = { every = 2, chance = 10 },
 	steady = 95,
-	events = { "SoulWarBossesDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
@@ -54,40 +49,4 @@ monster("Goshnar's Greed", {
 		{ hastens = { by = 0.5, lasts = 10 }, every = 1, chance = 20, effect = "red magic" },
 		{ heals = { 1250, 3250 }, chance = 25, effect = "blue magic" },
 	},
-
-	on_think = function(monsterCallback, interval)
-		if GreedbeastKills >= 5 and isImmune == nil then
-			isImmune = monsterCallback:immune(false)
-			monsterCallback:teleportTo(Position(33741, 31659, 14))
-			monsterCallback:setSpeed(0)
-			createdSoulSphere = Game.createMonster("Soul Sphere", Position(33752, 31659, 14), true, true)
-		end
-		if isImmune ~= nil then
-			immuneTimeCount = immuneTimeCount + interval
-			if immuneTimeCount >= 45000 then
-				monsterCallback:immune(true)
-				monsterCallback:setSpeed(monsterCallback:getType():baseSpeed())
-				monsterCallback:teleportTo(Position(33746, 31666, 14))
-				immuneTimeCount = 0
-				GreedbeastKills = 0
-				isImmune = nil
-				if createdSoulSphere then
-					createdSoulSphere:remove()
-				end
-			end
-		end
-	end,
-
-	on_spawn = function(monster)
-		isImmune = nil
-		monster:immune(true)
-		immuneTimeCount = 0
-		GreedbeastKills = 0
-	end,
-
-	on_remove = function()
-		if createdSoulSphere then
-			createdSoulSphere:remove()
-		end
-	end,
 })

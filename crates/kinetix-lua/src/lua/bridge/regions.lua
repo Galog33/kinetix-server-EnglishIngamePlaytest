@@ -7,6 +7,7 @@ local kinetix, parts = ...
 local native = kinetix.native
 local Creature = kinetix.members.creature
 local regions = kinetix.regions
+local world = kinetix.members.world
 
 local function run_safely(what, run, ...)
 	local ok, answer = pcall(run, ...)
@@ -36,9 +37,9 @@ end
 
 ------------------------------------------------ what happens to one creature
 
-local followed = {} -- { hurt, healed, dying, death, heard }, by number of the creature
+local followed = {} -- { hurt, healed, dying, death, heard, strikes, steps }, by number of the creature
 -- What the engine is asked to tell for each; death is always told.
-local told = { hurt = "hurt", healed = "hurt", dying = "dying", heard = "hears", death = false }
+local told = { hurt = "hurt", healed = "hurt", dying = "dying", heard = "hears", strikes = "strikes", steps = "steps", death = false }
 
 -- Runs a function each time something happens to this creature, until it dies
 -- or leaves; without a function, no more.
@@ -49,6 +50,9 @@ local told = { hurt = "hurt", healed = "hurt", dying = "dying", heard = "hears",
 -- "dying": { creature, by }. With false it does not die.
 -- "death": { creature, corpse, killer, worst }, as in `on.death`.
 -- "heard": { creature, by, text }, as a player says something near a monster.
+-- "strikes": { creature, target }, as it hits a monster itself, and not with a
+-- field or with something that goes on hurting.
+-- "steps": { creature, from, to }, after each tile it goes to, however it does.
 function Creature:when(event, run)
 	local tells = told[event]
 	if tells == nil then
@@ -110,6 +114,20 @@ function kinetix.hooks.death(who, corpse, killer, worst)
 		run_safely("when dead", run, { creature = who, corpse = corpse, killer = killer, worst = worst })
 	end
 	followed[number or 0] = nil
+end
+
+function kinetix.hooks.struck(target, by)
+	local run = following(by, "strikes")
+	if run then
+		run_safely("when it strikes", run, { creature = by, target = target })
+	end
+end
+
+function kinetix.hooks.stepped(who, x, y, z, to_x, to_y, to_z)
+	local run = following(who, "steps")
+	if run then
+		run_safely("when it steps", run, { creature = who, from = world.position(x, y, z), to = world.position(to_x, to_y, to_z) })
+	end
 end
 
 local hear = parts.monsters.hear

@@ -1,3 +1,4 @@
+-- ASSUMED(15.40): how often it does each thing, its armor and its look.
 monster("Elder Bloodjaw", {
 	health = 86000, experience = 0, speed = 210,
 	outfit = { look = 1628 },
@@ -6,18 +7,16 @@ monster("Elder Bloodjaw", {
 
 	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
 
-	says = { "SHWAARR!", "SHWAARP!" },
-
-	resists = { physical = -15, energy = -10, earth = 5, fire = 40, holy = 25, death = -20 },
+	resists = { physical = -5, energy = -10, earth = -10, fire = 15, ice = 15, death = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
-		{ "melee", damage = { 0, 490 } },
-		{ element = "earth", damage = { 220, 405 }, chance = 20, range = 7, radius = 1, missile = "poison", aim = "target" },
-		{ element = "life drain", damage = { 65, 135 }, chance = 15, radius = 4, effect = "green magic" },
-		{ drunk = 5, chance = 10, radius = 3, effect = "poison hit" },
-		{ "blightwalker curse", chance = 15 },
-		{ slows = { by = 0.3, lasts = 30 }, chance = 15, range = 7, missile = "poison" },
+		{ "melee", damage = { 0, 1600 } },
+		{ "bloodjaw ring", damage = { 2500, 3300 }, chance = 10 },
+		{ element = "life drain", damage = { 800, 1100 }, chance = 15, radius = 2, effect = "blood" },
+		{ element = "life drain", damage = { 800, 1100 }, chance = 15, length = 7, effect = "blood" },
+		{ "bloodjaw root", chance = 10, range = 7 },
+		{ "bloodjaw fear", chance = 10, range = 7 },
 	},
 
 	armor = 100, defense = 100,

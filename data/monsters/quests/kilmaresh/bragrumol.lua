@@ -8,7 +8,6 @@ monster("Bragrumol", {
 
 	boss = { number = 1828, rank = "bane" },
 
-	events = { "BragrumolDeath" },
 
 	loot = {
 		{ "platinum coin", count = 8 },

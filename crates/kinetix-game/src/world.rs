@@ -511,6 +511,12 @@ impl World {
             to,
         });
         self.triggers.push_back(Trigger::Step { id, from, to });
+        if self
+            .creature(id)
+            .is_some_and(|it| it.heeds.has(Heeds::STEPS))
+        {
+            self.triggers.push_back(Trigger::Stepped { id, from, to });
+        }
         self.cross_regions(id, Some(from), to);
         let shelter = crate::combat::zone::PROTECTION | crate::combat::zone::NO_PVP;
         if (self.tile_flags(from) ^ self.tile_flags(to)) & shelter != 0 {

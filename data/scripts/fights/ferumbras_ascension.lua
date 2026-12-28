@@ -13,33 +13,12 @@ local MINUTE, HOUR, DAY = 60, 3600, 86400
 local ASCENSION = "U10_90.FerumbrasAscension."
 
 local HALLS = at(33319, 32318, 13) -- where everyone comes out
-local GATE, OPEN_GATE, GATE_STAYS_OPEN = 1949, 22761, MINUTE
 
 -- A room whose gate leads back to the halls and, once the boss fell, for a
 -- while to what is `beyond`.
 local function sealed(given)
-	local gate, beyond, stays, fell = given.gate, given.beyond, given.stays or GATE_STAYS_OPEN, given.fell
-	given.gate, given.beyond, given.stays = nil, nil, nil
 	given.exit = HALLS
-	given.fell = function(room, players)
-		if places.change(GATE, OPEN_GATE, gate) then
-			after(stays * 1000, function() places.change(OPEN_GATE, GATE, gate) end)
-		end
-		if fell then
-			fell(room, players)
-		end
-	end
-	on.step_in({
-		position = gate,
-		run = function(step)
-			if step.creature:is_player() then
-				local to = places.find(OPEN_GATE, gate) and beyond or HALLS
-				step.creature:teleport(to)
-				world.effect(to, "teleport")
-			end
-		end,
-	})
-	return world.boss_room(given)
+	return bosses.sealed(given)
 end
 
 -- One of the Seven's minions.

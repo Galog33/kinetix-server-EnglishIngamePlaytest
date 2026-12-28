@@ -5,7 +5,6 @@ monster("Organic Matter", {
 
 	retarget = false,
 	steady = 95,
-	events = { "OrganicMatterDeath" },
 
 	armor = 55, defense = 55,
 })

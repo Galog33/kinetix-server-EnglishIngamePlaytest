@@ -40,7 +40,7 @@ impl World {
         Some(*trial)
     }
 
-    fn is_on_side_of_players(&self, id: CreatureId) -> bool {
+    pub(crate) fn is_on_side_of_players(&self, id: CreatureId) -> bool {
         let leader = self.creature(self.leader(id));
         leader.is_some_and(|it| it.player().is_some())
     }
@@ -98,7 +98,7 @@ impl World {
 }
 
 /// So many hundredths of an amount, to the nearest.
-fn scale(amount: u32, percent: u32) -> u32 {
+pub(crate) fn scale(amount: u32, percent: u32) -> u32 {
     let whole = u64::from(amount) * u64::from(percent);
     u32::try_from((whole + 50) / 100).unwrap_or(u32::MAX)
 }

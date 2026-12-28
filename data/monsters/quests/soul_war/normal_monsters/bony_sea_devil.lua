@@ -12,7 +12,6 @@ monster("Bony Sea Devil", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "Bling.", "Clank." },
 
@@ -35,7 +34,6 @@ monster("Bony Sea Devil", {
 		{ "goblet of gloom", chance = 0.994 },
 		{ "glacier kilt", chance = 0.994 },
 		{ "glacial rod", chance = 1.367 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { earth = 40, fire = -5, ice = 60, holy = -10, death = 5 },
@@ -53,8 +51,4 @@ monster("Bony Sea Devil", {
 	},
 
 	armor = 100, defense = 100, mitigation = 3.34,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("Get out the way!")
-	end,
 })

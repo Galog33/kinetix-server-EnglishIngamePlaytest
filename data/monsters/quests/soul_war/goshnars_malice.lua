@@ -1,9 +1,3 @@
-local zone = Zone.getByName("boss.goshnar's-malice")
-local zonePositions = zone:getPositions()
-
-local accumulatedTime = 0
-local desiredInterval = 40000
-
 monster("Goshnar's Malice", {
 	description = "Goshnar's Malice",
 	health = 300000, experience = 75000, speed = 150,
@@ -16,7 +10,6 @@ monster("Goshnar's Malice", {
 
 	retarget = { every = 2, chance = 10 },
 	steady = 95,
-	events = { "SoulWarBossesDeath", "Goshnar's-Malice" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
@@ -60,13 +53,4 @@ monster("Goshnar's Malice", {
 		{ hastens = { by = 0.5, lasts = 10 }, every = 1, chance = 20, effect = "red magic" },
 		{ heals = { 1250, 3250 }, chance = 25, effect = "blue magic" },
 	},
-
-	on_think = function(monster, interval)
-		accumulatedTime = accumulatedTime + interval
-		-- Execute only after 40 seconds
-		if accumulatedTime >= desiredInterval then
-			monster:createSoulWarWhiteTiles(SoulWarQuest.bossPlaces.malice, zonePositions)
-			accumulatedTime = 0
-		end
-	end,
 })

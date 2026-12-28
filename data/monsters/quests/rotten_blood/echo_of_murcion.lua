@@ -1,3 +1,4 @@
+-- ASSUMED(15.40): its hit points, how often it does each thing and how much it hurts.
 monster("Echo Of Murcion", {
 	description = "an echo of Murcion",
 	health = 90000, experience = 0, speed = 100,
@@ -11,8 +12,11 @@ monster("Echo Of Murcion", {
 
 	attacks = {
 		{ "melee", damage = { 750, 1750 } },
-		{ element = "fire", damage = { 950, 2000 }, every = 2.7, chance = 37, length = 8, effect = "burning" },
-		{ element = "physical", damage = { 1100, 1600 }, every = 3.3, chance = 37, length = 8, effect = "explosion hit" },
+		{ element = "death", damage = { 950, 2000 }, every = 2.7, chance = 25, range = 7, radius = 5, effect = "death area", aim = "target" },
+		{ element = "physical", damage = { 1100, 1600 }, every = 3.3, chance = 25, length = 8, effect = "explosion hit" },
+		{ "growing hex", chance = 15, range = 7 },
+		{ "bloodjaw root", chance = 10, range = 7 },
+		{ "bloodjaw fear", chance = 10, range = 7 },
 	},
 
 	defense = 65, mitigation = 2,

@@ -10,7 +10,6 @@ monster("Brachiodemon", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "Feel the heat!", "Hand over your life.", "I can give you a hand... or two." },
 
@@ -35,7 +34,6 @@ monster("Brachiodemon", {
 		{ "mastermind shield", chance = 0.42 },
 		{ "assassin dagger", chance = 0.34 },
 		{ "alloy legs", chance = 0.17 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { fire = 30, ice = -25, holy = -35, death = 50 },
@@ -51,8 +49,4 @@ monster("Brachiodemon", {
 	},
 
 	armor = 100, defense = 100, mitigation = 2.75,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("Burn in hell!")
-	end,
 })

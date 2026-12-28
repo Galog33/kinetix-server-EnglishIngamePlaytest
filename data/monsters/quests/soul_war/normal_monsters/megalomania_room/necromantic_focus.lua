@@ -8,7 +8,6 @@ monster("Necromantic Focus", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy" },
-	events = { "NecromanticFocusDeath" },
 
 	immune = { "paralysis" },
 

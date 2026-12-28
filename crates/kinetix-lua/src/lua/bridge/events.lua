@@ -430,7 +430,6 @@ end
 -- What takes mana is told apart from what takes health. Both parts of a blow
 -- are of the same sort: only the first can be something that drains.
 function kinetix.hooks.hurt(who, by, one, first, two, second, origin)
-	first, second = parts.taints.hurt(who, by, one, first, two, second, origin)
 	first, second = parts.abilities.hurt(by, one, first, second, origin)
 	each_event(who, one == COMBAT_MANADRAIN and "manachange" or "healthchange", function(run)
 		local creature = old(who)

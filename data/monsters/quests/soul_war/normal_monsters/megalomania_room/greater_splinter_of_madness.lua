@@ -17,13 +17,4 @@ monster("Greater Splinter of Madness", {
 	},
 
 	armor = 79, defense = 40,
-
-	on_spawn = function(monsterCallback)
-		addEvent(function(monsterId)
-			local eventMonster = Monster(monsterId)
-			if eventMonster then
-				eventMonster:setType("Mighty Splinter of Madness", true)
-			end
-		end, 120000, monsterCallback:getId())
-	end,
 })

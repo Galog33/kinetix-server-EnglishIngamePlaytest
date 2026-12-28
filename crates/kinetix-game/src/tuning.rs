@@ -19,6 +19,21 @@ impl World {
         self.emit(GameEvent::HealthChanged { id });
     }
 
+    /// Takes a part of the health and mana that are left, in percent, which no
+    /// defense helps against. It never kills.
+    pub fn sap(&mut self, id: CreatureId, percent: u32) {
+        let left = |now: u32| now - crate::trial::scale(now, percent.min(100));
+        let Some(creature) = self.creatures.get_mut(id) else {
+            return;
+        };
+        let health = left(creature.health());
+        if let Some(player) = creature.player_mut() {
+            player.mana = left(player.mana);
+        }
+        self.set_health(id, health);
+        self.tell_once(GameEvent::StatsChanged { id });
+    }
+
     /// Sets the most health a monster can have. That of players comes from
     /// their level.
     pub fn set_max_health(&mut self, id: CreatureId, health: u32) {

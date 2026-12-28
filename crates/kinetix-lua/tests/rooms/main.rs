@@ -7,13 +7,17 @@
 #[path = "../common/mod.rs"]
 mod common;
 mod cults_of_tibia;
+mod dangerous_depths;
 mod dream_courts;
 mod feaster_of_souls;
 mod ferumbras_ascension;
 mod forgotten_knowledge;
 mod grave_danger;
 mod heart_of_destruction;
+mod kilmaresh;
+mod rotten_blood;
 mod secret_library;
+mod soul_war;
 
 use std::sync::{Arc, Mutex};
 
@@ -141,6 +145,13 @@ fn pull_every_fourth(first: i64) {
             one:set_quest('U11_80.TheSecretLibrary.LiquidDeath.Questline', 6)
             one:set_quest('U8_2.ElementalSpheres.QuestLine', 1)
             one:set_quest('U10_94.HeartOfDestruction.Charges', 5)
+            for _, area in ipairs({ 'roots', 'putrefactory', 'pillars', 'core' }) do
+                one:set_data('rotten_blood.charges.' .. area, 100)
+            end
+            local taints = { 'Murcion', 'Chagorz', 'Ichgahal', 'Vemiath' }
+            one:set_data('rotten_blood.taints', { bosses = taints, changed = time() })
+            taints = { \"Goshnar's Malice\", \"Goshnar's Hatred\", \"Goshnar's Spite\", \"Goshnar's Cruelty\", \"Goshnar's Greed\" }
+            one:set_data('soul_war.taints', { bosses = taints, changed = time() })
         end
         for index, item in ipairs({ 946, 947, 942, 948 }) do assert(team[index]:give(item)) end",
     );
@@ -152,7 +163,8 @@ fn pull_every_fourth(first: i64) {
         // These three are on a map of their own; `levers.rs` goes there.
         let apart = "({ ['Mimar Haffar'] = 1, ['Maior Domus'] = 1, Phosphorus = 1 })";
         let apart = format!("{apart}[world.boss_rooms()[{index}]:name()] or 0");
-        if game.number(&apart) == 1 {
+        let door = format!("world.boss_rooms()[{index}].door and 1 or 0"); // no lever
+        if game.number(&apart) == 1 || game.number(&door) == 1 {
             continue;
         }
         let room = format!("local room = world.boss_rooms()[{index}]\n");

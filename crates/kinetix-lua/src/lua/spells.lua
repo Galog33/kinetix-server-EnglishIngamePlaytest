@@ -12,7 +12,7 @@ local made = {} -- in the order they were written
 -- what has no name here yet.
 local elements = {
 	physical = 0, fire = 1, earth = 2, energy = 3, ["life drain"] = 5, ["mana drain"] = 6,
-	drown = 8, ice = 9, holy = 10, death = 11,
+	drown = 8, ice = 9, holy = 10, death = 11, agony = 12,
 }
 local effects = {
 	blood = 1, poff = 3, explosion = 5, ["fire area"] = 7, ["green rings"] = 9, ["hit area"] = 10, teleport = 11, ["energy hit"] = 12,

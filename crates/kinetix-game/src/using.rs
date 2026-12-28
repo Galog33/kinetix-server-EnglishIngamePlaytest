@@ -4,7 +4,7 @@
 //! Using things. What happens is up to scripts, so the world only checks what
 //! the player may reach and asks; see [`Trigger`].
 
-use std::sync::Arc;
+use std::{collections::VecDeque, sync::Arc};
 
 use kinetix_core::{Attributes, Position, Spot};
 use kinetix_data::items::Layer;
@@ -59,6 +59,12 @@ pub enum Trigger {
     /// A creature went from one tile to another, or appeared if both are the
     /// same.
     Step {
+        id: CreatureId,
+        from: Position,
+        to: Position,
+    },
+    /// So did one that scripts [follow](crate::Heeds::STEPS).
+    Stepped {
         id: CreatureId,
         from: Position,
         to: Position,
@@ -309,6 +315,24 @@ impl World {
     /// Next thing scripts may answer to. Take them all after every change.
     pub fn take_trigger(&mut self) -> Option<Trigger> {
         self.triggers.pop_front()
+    }
+
+    /// Sets aside what still waits for an answer, while a script answers to
+    /// something else. Without it, that script would answer to all of it from
+    /// inside its own calls, one within the other.
+    pub fn set_triggers_aside(&mut self) -> VecDeque<Trigger> {
+        if self.triggers.is_empty() {
+            return VecDeque::new();
+        }
+        std::mem::take(&mut self.triggers)
+    }
+
+    /// Puts back what was set aside, ahead of what came since.
+    pub fn put_triggers_back(&mut self, mut waiting: VecDeque<Trigger>) {
+        if !waiting.is_empty() {
+            waiting.append(&mut self.triggers);
+            self.triggers = waiting;
+        }
     }
 
     /// The item an order is about, if it is still there.

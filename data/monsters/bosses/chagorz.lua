@@ -1,6 +1,8 @@
+-- ASSUMED(15.40): what it does and about how much it hurts is told by the guides,
+-- how often is not. What it leaves on the ground is in `scripts/fights/rotten_blood.lua`.
 monster("Chagorz", {
 	description = "Chagorz",
-	health = 350000, experience = 3250000, speed = 250,
+	health = 600000, experience = 3250000, speed = 250,
 	outfit = { look = 1666 },
 	race = "undead",
 	corpse = 44024,
@@ -10,9 +12,8 @@ monster("Chagorz", {
 
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
-	events = { "RottenBloodBossDeath" },
 
-	says = { "The light... that... drains!", "RAAAR!", "WILL ... PUNISH ... YOU!", "Darkness ... devours!" },
+	says = { "The ... light ... that ... drains!", "Light ... that ... isn't!", "Darkness ... devours!" },
 
 	loot = {
 		{ "crystal coin", chance = 4.516, count = 108 },
@@ -33,16 +34,17 @@ monster("Chagorz", {
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 
-	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	resists = { energy = 35, fire = -5, ice = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 1300, 2250 } },
-		{ element = "earth", damage = { 500, 900 }, chance = 20, radius = 4, effect = "green rings" },
-		{ element = "death", damage = { 500, 900 }, chance = 20, range = 4, radius = 4, effect = "white smoke", aim = "target" },
-		{ element = "earth", damage = { 1000, 1200 }, chance = 20, length = 10, effect = "poff" },
-		{ element = "life drain", damage = { 1500, 1900 }, chance = 20, length = 10, effect = "grey teleport" },
-		{ slows = { by = 0.6, lasts = 20 }, chance = 20, radius = 7, effect = "green magic" },
+		{ "largepinkring", damage = { 3200, 4000 }, chance = 10 },
+		{ element = "death", damage = { 400, 600 }, chance = 20, radius = 4, effect = "death area" },
+		{ element = "death", damage = { 400, 600 }, chance = 20, range = 7, radius = 3, effect = "death area", aim = "target" },
+		{ element = "death", damage = { 1000, 1500 }, chance = 15, length = 8, effect = "death area" },
+		{ element = "mana drain", damage = { 400, 600 }, chance = 20, radius = 4, effect = "blue magic" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 7, effect = "green magic" },
 	},
 
 	armor = 105, defense = 105,

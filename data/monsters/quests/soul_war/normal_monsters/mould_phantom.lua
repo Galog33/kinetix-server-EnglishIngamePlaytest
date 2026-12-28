@@ -12,7 +12,6 @@ monster("Mould Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "Everything decomposes.", "I love the smell of rotten flesh.", "The earth will take you back." },
 
@@ -31,7 +30,6 @@ monster("Mould Phantom", {
 		{ 23529, chance = 1.04 }, -- ring of blue plasma
 		{ "ornate crossbow", chance = 0.84 },
 		{ "crystal crossbow", chance = 0.62 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -10, earth = 50 },

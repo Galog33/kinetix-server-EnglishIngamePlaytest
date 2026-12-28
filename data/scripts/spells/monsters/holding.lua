@@ -7,6 +7,8 @@
 local areas = include("areas")
 
 monster_spell("boss lesser hex", { aim = "target", effect = "stun", hexes = "lesser" })
+monster_spell("bloodjaw fear", { aim = "target", effect = "ghost smoke", frightens = 2 })
+monster_spell("bloodjaw root", { aim = "target", effect = "roots", roots = 2 })
 monster_spell("fear", { aim = "target", effect = "blue ghost", frightens = 3 })
 
 monster_spell("king zelos hex beam", {
@@ -21,4 +23,4 @@ monster_spell("root wave", {
 })
 
 -- The one it has now gets worse: lesser, intense and then greater.
-monster_spell("ichgahal hex", { aim = "target", effect = "stun", hexes = "worse" })
+monster_spell("growing hex", { aim = "target", effect = "stun", hexes = "worse" })

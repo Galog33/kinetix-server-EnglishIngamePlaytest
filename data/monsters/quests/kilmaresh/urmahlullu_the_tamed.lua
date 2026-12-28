@@ -7,7 +7,6 @@ monster("Urmahlullu the Tamed", {
 	boss = { number = 1811, rank = "archfoe" },
 
 	flees_below = 10,
-	events = { "UrmahlulluChanges" },
 
 	says = { "Not worth to be here!" },
 

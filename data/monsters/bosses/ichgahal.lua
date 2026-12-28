@@ -1,18 +1,19 @@
+-- ASSUMED(15.40): what it does and about how much it hurts is told by the guides,
+-- how often is not. What it leaves on the ground is in `scripts/fights/rotten_blood.lua`.
 monster("Ichgahal", {
 	description = "Ichgahal",
-	health = 350000, experience = 3250000, speed = 250,
+	health = 600000, experience = 3250000, speed = 250,
 	outfit = { look = 1665 },
 	race = "undead",
 	corpse = 44018,
 	reward_boss = true,
 
-	boss = { number = 2364, rank = "nemesis" },
+	boss = { number = 2364, rank = "archfoe" },
 
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
-	events = { "RottenBloodBossDeath" },
 
-	says = { "Rott!!", "Putrefy!", "Decay!" },
+	says = { "Rott!", "Putrefy!", "Decay!" },
 
 	loot = {
 		{ "crystal coin", chance = 12.13, count = 115 },
@@ -36,25 +37,21 @@ monster("Ichgahal", {
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 
-	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	resists = { physical = 14, energy = -5, earth = 30, fire = 5, ice = -5, death = 30 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
-		{ "melee", damage = { 1500, 2300 }, every = 3 },
-		{ element = "physical", damage = { 700, 1000 }, every = 1, chance = 10, length = 12, effect = "agony" },
-		{ element = "mana drain", damage = { 2300, 2600 }, chance = 20, length = 12, effect = "pink vortex" },
-		{ element = "fire", damage = { 900, 1500 }, chance = 20, length = 6, effect = "fire area" },
-		{ slows = { by = 0.6, lasts = 15 }, chance = 35, radius = 8, effect = "red magic" },
-		{ "ichgahal hex", every = 4, chance = 25, range = 7 },
+		{ "melee", damage = { 1500, 2300 } },
+		{ "largedeathring", damage = { 3800, 4700 }, chance = 10 },
+		{ element = "agony", damage = { 500, 800 }, chance = 15, length = 8, effect = "agony" },
+		{ element = "earth", damage = { 500, 700 }, chance = 20, radius = 4, effect = "green rings" },
+		{ element = "physical", damage = { 1000, 1300 }, chance = 15, range = 7, radius = 3, effect = "explosion hit", aim = "target" },
+		{ element = "mana drain", damage = { 700, 1100 }, chance = 20, length = 8, effect = "blue magic" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 7, effect = "green magic" },
 	},
 
-	armor = 105, defense = 105,
+	armor = 105, defense = 105, mitigation = 7.11,
 	defenses = {
 		{ heals = { 800, 1200 }, every = 3, chance = 10, effect = 236 },
-	},
-
-	summons = {
-		most = 8,
-		{ "Mushroom", every = 5, chance = 30 },
 	},
 })

@@ -12,7 +12,6 @@ monster("Vibrant Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "All this beautiful lightning.", "Feel the vibration!" },
 
@@ -33,7 +32,6 @@ monster("Vibrant Phantom", {
 		{ "violet crystal shard", chance = 1.08 },
 		{ 23529, chance = 1.08 }, -- ring of blue plasma
 		{ "green gem", chance = 1.08 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -10, energy = 20, earth = -10, holy = 10, death = -10 },

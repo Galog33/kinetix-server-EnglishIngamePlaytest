@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! Fights on a chosen difficulty.
+//! Fights on a chosen difficulty, and in places that make them worse.
 #![allow(clippy::unwrap_used, clippy::field_reassign_with_default)]
 
 use kinetix_core::{Element, Position};
@@ -11,7 +11,8 @@ use kinetix_data::{
     otbm::{RawItem, RawTile},
 };
 use kinetix_game::{
-    Aim, Blow, Creature, CreatureId, CreatureKind, MonsterKind, Player, Strike, Trial, World,
+    Aim, Blight, Blow, Creature, CreatureId, CreatureKind, Heeds, MonsterKind, Player, Strike,
+    Trial, Trigger, World,
 };
 
 const HEALTH: u32 = 1_000_000;
@@ -122,4 +123,60 @@ fn only_monsters_that_appear_there_are_tougher() {
     // Players do not get stronger against it.
     let easy = hit(&mut world, hero, outside, Element::Fire);
     assert_eq!(hit(&mut world, hero, late, Element::Fire), easy);
+}
+
+#[test]
+fn a_blighted_player_suffers_more_from_all_but_players() {
+    let (mut world, _) = world();
+    let hero = player(&mut world, "Hero", at(2));
+    let foe = boss(&mut world, 3);
+    let usual = hit(&mut world, foe, hero, Element::Fire);
+    let blight = Blight {
+        name: "a taint".into(),
+        experience: 0,
+        again: 0,
+        harm: 50,
+    };
+    world.set_blight(hero, Some(blight));
+    assert_eq!(hit(&mut world, foe, hero, Element::Fire), usual * 3 / 2);
+    assert_eq!(hit(&mut world, hero, foe, Element::Fire), usual);
+    world.set_blight(hero, None);
+    assert_eq!(hit(&mut world, foe, hero, Element::Fire), usual);
+}
+
+#[test]
+fn sapping_takes_a_part_of_what_is_left_and_never_kills() {
+    let (mut world, _) = world();
+    let hero = player(&mut world, "Hero", at(2));
+    world.sap(hero, 10);
+    assert_eq!(health(&world, hero), HEALTH / 10 * 9);
+    world.set_health(hero, 1);
+    world.sap(hero, 100);
+    assert_eq!(health(&world, hero), 1);
+}
+
+#[test]
+fn only_creatures_that_are_followed_tell_each_step() {
+    let (mut world, _) = world();
+    let hero = player(&mut world, "Hero", at(2));
+    let other = player(&mut world, "Other", at(6));
+    let steps = |world: &mut World| {
+        world.teleport(hero, at(4)).unwrap();
+        world.teleport(other, at(8)).unwrap();
+        let mut told = Vec::new();
+        while let Some(trigger) = world.take_trigger() {
+            if let Trigger::Stepped { id, from, to } = trigger {
+                told.push((id, from, to));
+            }
+        }
+        world.teleport(hero, at(2)).unwrap();
+        world.teleport(other, at(6)).unwrap();
+        while world.take_trigger().is_some() {}
+        told
+    };
+    assert_eq!(steps(&mut world), []);
+    world.heed(hero, Heeds::STEPS, true);
+    assert_eq!(steps(&mut world), [(hero, at(2), at(4))]);
+    world.heed(hero, Heeds::STEPS, false);
+    assert_eq!(steps(&mut world), []);
 }

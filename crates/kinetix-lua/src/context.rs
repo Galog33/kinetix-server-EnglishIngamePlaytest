@@ -281,6 +281,12 @@ impl Context {
             Trigger::Struck { id, by } => {
                 self.fire::<()>(lua, "struck", (Who(id), Who(by)));
             }
+            Trigger::Stepped { id, from, to } => {
+                let places = (from.x, from.y, from.z, to.x, to.y, to.z);
+                let (x, y, z, to_x, to_y, to_z) = places;
+                let told = (Who(id), x, y, z, to_x, to_y, to_z);
+                self.fire::<()>(lua, "stepped", told);
+            }
             Trigger::Born { id } => {
                 self.fire::<()>(lua, "born", Who(id));
             }
@@ -570,10 +576,12 @@ impl Context {
             return None;
         }
         self.depth.set(self.depth.get() + 1);
+        let waiting = self.world().set_triggers_aside();
         let result = arguments.into_lua_multi(lua).and_then(|mut arguments| {
             arguments.push_front(number.into_lua(lua)?);
             self.watch.over(|| run.call::<R>(arguments))
         });
+        self.world().put_triggers_back(waiting);
         self.depth.set(self.depth.get() - 1);
         self.tidy();
         match result {

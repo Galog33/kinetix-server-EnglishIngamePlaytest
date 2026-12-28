@@ -6,12 +6,8 @@ monster("Soul Cage", {
 
 	retarget = false,
 	prefers = {},
-	events = { "SoulCageDeath", "SoulCageHealthChange" },
 
 	immune = { "invisibility" },
 
 	armor = 100, defense = 80,
-	defenses = {
-		{ "heal malice", chance = 90 },
-	},
 })

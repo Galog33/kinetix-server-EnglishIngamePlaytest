@@ -37,8 +37,4 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

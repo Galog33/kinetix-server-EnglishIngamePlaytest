@@ -1,16 +1,17 @@
+-- ASSUMED(15.40): what it does and about how much it hurts is told by the guides,
+-- how often is not. What it leaves on the ground is in `scripts/fights/rotten_blood.lua`.
 monster("Murcion", {
 	description = "Murcion",
-	health = 350000, experience = 3250000, speed = 250,
+	health = 600000, experience = 3250000, speed = 250,
 	outfit = { look = 1664 },
 	race = "undead",
 	corpse = 44015,
 	reward_boss = true,
 
-	boss = { number = 2362, rank = "nemesis" },
+	boss = { number = 2362, rank = "archfoe" },
 
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
-	events = { "RottenBloodBossDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 10.223, count = 91 },
@@ -26,25 +27,20 @@ monster("Murcion", {
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 
-	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	resists = { physical = 10, energy = 35, earth = 25, ice = -15, holy = -15 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 1400, 2300 } },
-		{ element = "death", damage = { 500, 900 }, chance = 20, radius = 4, effect = "small clouds" },
-		{ element = "holy", damage = { 500, 900 }, chance = 20, range = 4, radius = 4, effect = 248, missile = "holy", aim = "target" },
-		{ element = "ice", damage = { 1000, 1200 }, chance = 20, length = 10, effect = "giant ice" },
-		{ element = "physical", damage = { 1500, 1900 }, chance = 20, length = 10, effect = "black smoke" },
-		{ slows = { by = 0.6, lasts = 20 }, chance = 20, radius = 7, effect = "poff" },
+		{ "largedeathring", damage = { 2000, 2400 }, chance = 10 },
+		{ element = "death", damage = { 2500, 3200 }, chance = 10, radius = 4, effect = "death area" },
+		{ element = "agony", damage = { 500, 800 }, chance = 15, length = 8, effect = "agony" },
+		{ element = "mana drain", damage = { 400, 600 }, chance = 20, radius = 4, effect = "blue magic" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 7, effect = "green magic" },
 	},
 
 	armor = 105, defense = 105,
 	defenses = {
 		{ heals = { 800, 1500 }, every = 3, chance = 10, effect = 236 },
-	},
-
-	summons = {
-		most = 8,
-		{ "Mushroom", every = 5, chance = 30 },
 	},
 })

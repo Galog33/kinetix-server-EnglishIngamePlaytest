@@ -38,7 +38,8 @@ fn the_unwelcome_falls_with_its_brother() {
     game.wait(100);
     game.fight("local lost = me:max_health() - me:health() assert(lost > 0, lost)");
     game.hit("Brother Worm", 50, FIRE);
-    game.fight("near(only('The Unwelcome'), 50, 4) near(only('Brother Worm'), 50, 4)");
+    // A blow may be a critical one, a tenth worse.
+    game.fight("near(only('The Unwelcome'), 50, 6) near(only('Brother Worm'), 50, 6)");
     game.fight("only('The Unwelcome'):set_health(3000) only('Brother Worm'):set_health(3000)");
     game.hit("Brother Worm", 50, FIRE);
     // Whoever only hurt the brother is among those who won.

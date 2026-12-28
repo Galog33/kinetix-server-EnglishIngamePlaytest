@@ -1,8 +1,3 @@
-local intervalBetweenExecutions = 10000
-
-local zone = Zone.getByName("boss.goshnar's-megalomania-purple")
-local zonePositions = zone:getPositions()
-
 monster("Goshnar's Megalomania Blue", {
 	name = "Goshnar's Megalomania",
 	description = "Goshnar's Megalomania",
@@ -16,7 +11,6 @@ monster("Goshnar's Megalomania Blue", {
 
 	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
 	steady = 80,
-	events = { "GoshnarsHatredBuff", "MegalomaniaDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
@@ -51,19 +45,8 @@ monster("Goshnar's Megalomania Blue", {
 
 	attacks = {
 		{ "melee", damage = { 400, 2225 } },
-		{ "megalomania blue", every = 6 },
 		{ element = "life drain", damage = { 1000, 1500 }, every = 30, length = 8, effect = "pink spark" },
 	},
 
 	armor = 55, defense = 55,
-
-	on_think = function(monsterCallback, interval)
-		monsterCallback:onThinkGoshnarTormentCounter(interval, 36, intervalBetweenExecutions, SoulWarQuest.bossPlaces.megalomania)
-		monsterCallback:onThinkMegalomaniaWhiteTiles(interval, zonePositions, 8000)
-		monsterCallback:goshnarsDefenseIncrease("cleansed-sanity-action")
-	end,
-
-	on_remove = function(monster)
-		monster:removeGoshnarsMegalomaniaMonsters(zone)
-	end,
 })

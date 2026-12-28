@@ -10,7 +10,6 @@ monster("Goshnar's Spite", {
 
 	retarget = { every = 2, chance = 10 },
 	steady = 95,
-	events = { "SoulWarBossesDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },

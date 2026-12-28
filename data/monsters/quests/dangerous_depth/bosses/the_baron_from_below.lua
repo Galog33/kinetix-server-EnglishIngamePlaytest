@@ -1,13 +1,12 @@
 monster("The Baron from Below", {
 	description = "The Baron From Below",
-	health = 350000, experience = 50000, speed = 120,
+	health = 350000, experience = 300000, speed = 120,
 	outfit = { look = 1045 },
 	corpse = 27633,
 	reward_boss = true,
 
 	boss = { number = 1518, rank = "bane" },
 
-	events = { "DepthWarzoneBossDeath", "TheBaronFromBelowThink" },
 
 	says = { "Krrrk!" },
 
@@ -15,7 +14,7 @@ monster("The Baron from Below", {
 		{ "platinum coin", count = 58 },
 		{ "mastermind potion" },
 		{ "stone skin amulet" },
-		{ 27713 }, -- heavy crystal fragment
+		{ 27713, count = { 5, 5 } }, -- heavy crystal fragment
 		{ "wand of inferno", chance = 72.92 },
 		{ "violet crystal shard", chance = 64.58 },
 		{ "ultimate health potion", chance = 62.5, count = 18 },
@@ -55,6 +54,7 @@ monster("The Baron from Below", {
 	},
 
 	resists = { fire = 100 },
+	absorbs = { fire = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

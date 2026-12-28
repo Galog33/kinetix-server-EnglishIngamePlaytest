@@ -21,11 +21,53 @@ function Monster:setBosstiaryProgress(counts)
 	return true
 end
 
+local function scripted(name, what, ...)
+	local answers = {}
+	for _, it in ipairs(kinetix.spoils[name:lower()] or {}) do
+		if it[what] then
+			local ok, answer = pcall(it[what], ...)
+			if ok then
+				answers[#answers + 1] = answer
+			else
+				native.log("error", ("script error in on.spoils of %s: %s"):format(name, tostring(answer)))
+			end
+		end
+	end
+	return answers
+end
+
+local function add_odds(player, name, items, odds)
+	for _, answer in ipairs(scripted(name, "odds", player, name)) do
+		for item, times in pairs(answer) do
+			items[#items + 1], odds[#odds + 1] = item, times
+		end
+	end
+end
+
+-- Those whose fights have no difficulty.
+local function share_plainly(who, name)
+	local fighters, items, odds = native.fighters(who), {}, {}
+	for index, player in ipairs(fighters) do
+		items[index], odds[index] = {}, {}
+		add_odds(player, name, items[index], odds[index])
+	end
+	local all_times = 1
+	for _, times in ipairs(scripted(name, "times", name)) do
+		all_times = all_times * times
+	end
+	local found = native.share_spoils(who, all_times, fighters, items, odds)
+	for index, player in ipairs(fighters) do
+		scripted(name, "run", player, name, found[index])
+	end
+end
+
 local function share(who)
 	local monster, rules = old(who), parts.difficulty
 	local kind, name = monster:getType(), monster:getName()
 	local level = kind:isRewardBoss() and rules.knows(name) and (kinetix.level_of_boss(who) or FIRST)
-	if not level or level == 0 then
+	if not level and kind:isRewardBoss() and kinetix.spoils[name:lower()] then
+		return share_plainly(who, name)
+	elseif not level or level == 0 then
 		return
 	end
 	local fighters, race = all(native.fighters(who)), kind:raceId()

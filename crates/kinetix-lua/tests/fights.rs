@@ -496,7 +496,7 @@ fn the_inferno_asks_for_two_minutes() {
     let demons = "local function demons()
         local count = 0
         for _, one in ipairs(world.around(at(34015, 31065, 9), 34)) do
-            if one:is_monster() and one:name() == 'Brachiodemon' and at(34015, 31065, 9):distance(one:position()) <= 30
+            if one:is_monster() and (one:name() == 'Brachiodemon' or one:name() == 'Infernal Phantom') and at(34015, 31065, 9):distance(one:position()) <= 30
                 and one:position().y >= 31053 and one:position().y <= 31077 then count = count + 1 end
         end
         return count
@@ -514,4 +514,11 @@ fn the_inferno_asks_for_two_minutes() {
         &game,
         "assert(me:position():distance(at(34009, 31083, 9)) <= 1, tostring(me:position()))",
     );
+    // Whoever was in there rests for three minutes before going in again.
+    let enter = "me:teleport(at(34012, 31048, 9)) me:teleport(at(34012, 31049, 9))";
+    let is_at =
+        |y| format!("{enter} assert(me:position() == at(34012, {y}, 9), tostring(me:position()))");
+    check(&game, &is_at(31_048));
+    pass(&mut game, 181);
+    check(&game, &is_at(31_049));
 }

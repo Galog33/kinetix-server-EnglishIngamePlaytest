@@ -7,7 +7,6 @@ monster("Hazardous Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "HazardousPhantomDeath" },
 
 	loot = {
 		{ "crystal coin", count = 4 },
@@ -26,7 +25,6 @@ monster("Hazardous Phantom", {
 		{ 282, chance = 1.79 }, -- giant shimmering pearl
 		{ "wand of everblazing", chance = 0.901 },
 		{ 23542, chance = 0.901 }, -- collar of blue plasma
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	immune = { "paralysis", "outfit", "invisibility" },

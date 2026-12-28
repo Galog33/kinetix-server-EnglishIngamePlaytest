@@ -20,6 +20,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("set_health", |world, (who, health): (Who, u32)| {
         world.set_health(who.0, health);
     })?;
+    natives.change("sap", |world, (who, percent): (Who, u32)| {
+        world.sap(who.0, percent);
+    })?;
     natives.change("set_max_health", |world, (who, health): (Who, u32)| {
         world.set_max_health(who.0, health);
     })?;

@@ -2,12 +2,14 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- The raids of the Claustrophobic Inferno, of the Soul War. On each floor who
--- steps on the hourglasses calls brachiodemons every ten seconds, and whoever
--- lasts two minutes goes on.
+-- steps on the hourglasses calls demons and phantoms every ten seconds, and
+-- whoever lasts two minutes goes on. The way in closes a few seconds after the
+-- first one came, and who left has to wait before going in again.
 local fights = include("fights")
 
 local WAVES, SECONDS_EACH = 12, 10
 local SECONDS_TO_LEAVE = 5
+local CLOSES_AFTER, WAIT = 5, 180 -- seconds
 
 local raids = {
 	{
@@ -56,16 +58,33 @@ for _, raid in ipairs(raids) do
 		return list
 	end
 
-	local wave = { lasts = SECONDS_EACH, monsters = { { "Brachiodemon", at = places(raid.demons) } } }
+	-- One in three is a phantom.
+	local demons, phantoms = {}, {}
+	for index, place in ipairs(places(raid.demons)) do
+		table.insert(index % 3 == 0 and phantoms or demons, place)
+	end
+	local wave = {
+		lasts = SECONDS_EACH,
+		monsters = { { "Brachiodemon", at = demons }, { "Infernal Phantom", at = phantoms } },
+	}
 	local stages = {}
 	for number = 1, WAVES do
 		stages[number] = wave
 	end
+	local room, waits, closed = world.region({ areas = { raid.room } }), {}, false
+	room:on_leave(function(creature)
+		if creature:is_player() then
+			local name = creature:name()
+			waits[name] = true
+			after(WAIT * 1000, function() waits[name] = nil end)
+		end
+	end)
 	local fight = fights.new({
-		region = world.region({ areas = { raid.room } }),
+		region = room,
 		stages = stages,
 		exit = world.position(raid.exit[1], raid.exit[2], floor),
 		ended = function(fight, won)
+			closed = false
 			if won then
 				fight:send_out(SECONDS_TO_LEAVE)
 			end
@@ -76,8 +95,18 @@ for _, raid in ipairs(raids) do
 		position = places(raid.hourglasses),
 		run = function(event)
 			local comes_out = event.from.y == event.position.y + raid.inwards
-			if event.creature:is_player() and not comes_out and not fight:is_on() then
+			local player = event.creature
+			if not player:is_player() or comes_out then
+				return
+			elseif waits[player:name()] then
+				player:message("You have to rest for a while before you go in here again.")
+				player:teleport(event.from)
+			elseif closed then
+				player:message("The way in is closed.")
+				player:teleport(event.from)
+			elseif not fight:is_on() then
 				fight:start()
+				fight:later(CLOSES_AFTER, function() closed = true end)
 			end
 		end,
 	})

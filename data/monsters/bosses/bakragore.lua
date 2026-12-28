@@ -1,3 +1,5 @@
+-- ASSUMED(15.40): what it does and about how much it hurts is told by the guides,
+-- how often is not. What it leaves on the ground is in `scripts/fights/rotten_blood.lua`.
 monster("Bakragore", {
 	description = "Bakragore",
 	health = 660000, experience = 15000000, speed = 250,
@@ -10,15 +12,8 @@ monster("Bakragore", {
 
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
-	events = { "RottenBloodBakragoreDeath" },
 
-	says = {
-		"Light ... darkens!",
-		"Light .. the ... darkness!",
-		"Darkness ... is ... light!",
-		"WILL ... PUNISH ... YOU!",
-		"RAAAR!",
-	},
+	says = { "Blood ... will ... be ... mine!!", "Revenge! ... Rise! ... Revive!", "World ... to ... devour!" },
 
 	loot = {
 		{ "crystal coin", chance = 8.938, count = 165 },
@@ -38,26 +33,21 @@ monster("Bakragore", {
 		{ 43895, chance = 0.36 }, -- Bag you covet
 	},
 
-	resists = { physical = 15, energy = 15, earth = 15, fire = 15, ice = 15, holy = 15, death = 15 },
+	resists = { earth = -5, death = 35 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 3000 } },
-		{ element = "ice", damage = { 900, 1100 }, every = 3, chance = 35, range = 7, radius = 7, effect = "water drop", missile = "ice", aim = "target" },
-		{ element = "death", damage = { 100, 1000 }, chance = 13, length = 8, effect = 252 },
-		{ element = "fire", damage = { 1000, 2000 }, every = 3, chance = 30, length = 8, effect = "agony" },
-		{ element = "ice", damage = { 950, 2400 }, chance = 30, range = 7, radius = 3, effect = 240, missile = "small ice", aim = "target" },
-		{ element = "death", damage = { 1000, 2500 }, chance = 10, length = 8, effect = "avatar" },
+		{ "largedeathring", damage = { 2500, 3500 }, chance = 10 },
+		{ element = "agony", damage = { 700, 1000 }, chance = 15, length = 8, effect = "agony" },
+		{ element = "death", damage = { 1000, 2500 }, chance = 15, length = 8, effect = "death area" },
+		{ element = "ice", damage = { 950, 2400 }, chance = 15, range = 7, radius = 3, effect = 240, missile = "small ice", aim = "target" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 7, effect = "green magic" },
 	},
 
 	armor = 135, defense = 135,
 	defenses = {
-		{ heals = { 2500, 3500 }, every = 3, chance = 15, effect = 236 },
+		{ heals = { 1200, 4300 }, every = 3, chance = 10, effect = 236 },
 		{ hastens = { by = 0.7, lasts = 6 }, every = 4, chance = 80, effect = "red magic" },
-	},
-
-	summons = {
-		most = 2,
-		{ "Elder Bloodjaw", chance = 20 },
 	},
 })

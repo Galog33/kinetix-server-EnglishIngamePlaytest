@@ -7,6 +7,7 @@ monster("Fiery Heart", {
 	retarget = { every = 4, chance = 1 },
 	steady = 95,
 
+	resists = { fire = 100 },
 	absorbs = { fire = 100 },
 
 	attacks = {

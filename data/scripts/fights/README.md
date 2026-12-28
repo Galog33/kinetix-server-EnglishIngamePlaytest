@@ -52,9 +52,11 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `wait` | Segundos até poder lutar de novo; `0` é sem espera | 20 horas |
 | `time` | Segundos para vencer | 20 minutos |
 | `time_after` | Segundos para sair depois da vitória; `0` mantém o tempo da luta | 60 |
-| `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe | o chefe |
+| `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe, ou uma lista de nomes, para chefe que cai em mais de uma forma | o chefe |
 | `difficulty` | `true` abre a janela de dificuldade | sem janela |
 | `closed` | `true` fecha a sala | aberta |
+| `alone` | Em vez da alavanca, o lugar de um portal por onde entra uma pessoa só | sem portal |
+| `door` | Em vez da alavanca, uma passagem que se abre por um tempo: `{ at = lugar, shut = item que a fecha, seconds = 8 }`. Seu script chama `room:open()` | sem passagem |
 | `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` | Suas funções: no começo, quando o chefe cai e no fim | |
 
 | Na sala | O que faz |
@@ -123,6 +125,8 @@ end)
 | `dying` | `creature`, `by` | `false` para não morrer |
 | `death` | `creature`, `corpse`, `killer`, `worst` | |
 | `heard` | `creature`, `by`, `text` | |
+| `strikes` | `creature`, `target` | |
+| `steps` | `creature`, `from`, `to` | |
 
 Cada criatura tem uma função por acontecimento: a segunda toma o lugar da primeira.
 
@@ -131,6 +135,7 @@ Cada criatura tem uma função por acontecimento: a segunda toma o lugar da prim
 | `monster:become("Rat King", true)` | Vira outro monstro; com `true`, com a vida que tinha |
 | `monster:credit(jogador, dano)` | Conta como dano dele na hora do prêmio |
 | `player:put_hex("lesser", segundos)` | Uma praga: `lesser`, `intense` ou `greater` |
+| `player:set_blight({ name = "nome", harm = 15, experience = 10, again = 10 })` | O que um lugar faz a ele, em %: dano a mais, experiência a mais e chance de um segundo loot. Sem nada, acaba |
 | `player:hazard_level()` | O nível de hazard que vale para o grupo |
 
 Peças prontas, com `local bosses = include("bosses")`:
@@ -142,11 +147,24 @@ Peças prontas, com `local bosses = include("bosses")`:
 | `bosses.reflect` | Devolve a quem bate parte do dano |
 | `bosses.share_life({ um, outro }, quando_cair)` | Uma vida só para todos. Quem bate em um conta em todos |
 | `bosses.swap(região, trocas)` | Troca monstros por outros |
+| `bosses.sealed({ ... })` | Uma sala com um portão dentro, `gate`, que leva para `beyond` depois da vitória |
 | `bosses.lives(monstro)` | Se ele ainda está vivo |
 | `bosses.circle(lugar, 3)`, `bosses.square(lugar, 3)`, `bosses.ring(lugar, 3)` | Os lugares em volta: círculo, quadrado ou só a borda |
 | `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Mostra o efeito e fere quem está ali |
 
 As opções de cada uma estão no começo de `data/lib/bosses.lua`.
+
+Para mexer no que os chefes deixam a cada um:
+
+```lua
+on.spoils({
+	monster = "Rat King",
+	odds = function(player, name) return { [3043] = 2 } end, -- duas vezes mais chance deste item
+	run = function(player, name, items) end, -- depois, com o que ele achou
+})
+```
+
+`times = function(name)` multiplica a chance de tudo.
 
 ## Regiões
 

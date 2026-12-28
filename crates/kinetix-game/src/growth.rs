@@ -618,6 +618,9 @@ impl World {
             false => 1_000,
         };
         let rate = rate * f64::from(hazard) / 1_000.0;
+        let blight = self.creature(id).and_then(Creature::blight);
+        let blight = blight.map_or(0, |blight| blight.experience);
+        let rate = rate * f64::from(1_000 + u32::from(blight)) / 1_000.0;
         let mastery = self.animus_bonus(id, race);
         let rate = rate * f64::from(1_000 + u32::from(mastery)) / 1_000.0;
         let gained = times(amount, if boosted { rate * 2.0 } else { rate });

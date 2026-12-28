@@ -12,7 +12,6 @@ monster("Infernal Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "Ashes to ashes.", "Burn, baby! Burn!" },
 
@@ -34,7 +33,6 @@ monster("Infernal Phantom", {
 		{ "crystal mace", chance = 1.61 },
 		{ "war axe", chance = 1.41 },
 		{ "warrior's axe", chance = 1.41 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -10, energy = 1, earth = -10, fire = 80, ice = -20, holy = -20, death = 100 },

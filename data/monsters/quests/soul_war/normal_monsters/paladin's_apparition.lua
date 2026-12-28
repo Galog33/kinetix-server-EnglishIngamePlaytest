@@ -10,7 +10,6 @@ monster("Paladin's Apparition", {
 	},
 
 	retarget = false,
-	events = { "MirroredNightmareBossAccess" },
 
 	says = { "I could be your evil twin!", "I'll take your place when you are gone." },
 
@@ -28,7 +27,6 @@ monster("Paladin's Apparition", {
 		{ "stone skin amulet", chance = 1.56 },
 		{ 23542, chance = 1.25 }, -- collar of blue plasma
 		{ 23529, chance = 1.25 }, -- ring of blue plasma
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 20, fire = -11, ice = 30, holy = 40, death = -20 },

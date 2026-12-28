@@ -32,38 +32,35 @@ local npcHandler = npc("Faloriel", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local MEMORIES = "U12_20.KilmareshQuest.Fifth.Memories"
+local HALLUCINOGEN, PRICE = 31350, 1000
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "ring") then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fifth.Memories) == 1 then
-			npcHandler:say("So, the Librarian sent you. Well, yes, I have a vial of the hallucinogen you need. I'll give it to you for 1000 gold. Do you agree?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		else
-			npcHandler:say("I don't have anything to offer you regarding a ring.", npc, creature)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 then
-		if player:getMoney() + player:getBankBalance() >= 1000 then
-			npcHandler:say("Great. Here, take it.", npc, creature)
-			player:removeMoneyBank(1000)
-			player:addItem(31350, 1)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("You do not have enough money.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	{
+		"ring",
+		text = "So, the Librarian sent you. Well, yes, I have a vial of the hallucinogen you need. I'll give it to you for 1000 gold. Do you agree?",
+		-- Another vial may be needed until the last memory was seen.
+		when = function(player)
+			local step = player:own():quest(MEMORIES)
+			return step >= 1 and step <= 3
+		end,
+		answers = {
+			{
+				"yes",
+				text = "Great. Here, take it.",
+				reset = true,
+				when = function(player)
+					return player:getMoney() + player:getBankBalance() >= PRICE
+				end,
+				action = function(player)
+					if player:removeMoneyBank(PRICE) then
+						player:own():hand(HALLUCINOGEN)
+					end
+				end,
+			},
+			{ "yes", text = "You do not have enough money.", reset = true },
+			{ "no", text = "Then not.", reset = true },
+		},
+	},
+	{ "ring", text = "I don't have anything to offer you regarding a ring." },
+})

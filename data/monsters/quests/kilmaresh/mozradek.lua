@@ -10,7 +10,6 @@ monster("Mozradek", {
 	boss = { number = 1829, rank = "bane" },
 
 	flees_below = 10, steady = 100,
-	events = { "MozradekDeath" },
 
 	loot = {
 		{ 3039, chance = 60 }, -- red gem

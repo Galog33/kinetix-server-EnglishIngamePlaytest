@@ -302,9 +302,52 @@ function Creature:put_hex(name, seconds)
 	return old(self):addCondition(kinetix.hex(name, milliseconds(seconds)))
 end
 
+-- What the place it is in does to a player until told otherwise, all in
+-- percent: { name = "taint bonus", harm = 14, experience = 4.5, again = 7.8 }.
+-- Everything but players does so much more damage to it. In exchange it learns
+-- more from kills, and what it kills may leave everything once more. The name is
+-- told beside what was left. With nothing, this ends.
+function Creature:set_blight(given)
+	if not given then
+		return native.set_blight(self, nil, 0, 0, 0)
+	end
+	only(given, { name = 1, harm = 1, experience = 1, again = 1 }, "set_blight")
+	local function tenths(name)
+		return whole(math.floor((given[name] or 0) * 10 + 0.5), name, 0, 10000)
+	end
+	native.set_blight(self, tostring(given.name or "bonus"), tenths("experience"), tenths("again"), whole(given.harm or 0, "harm", 0, 1000))
+end
+
+local taints = {
+	goshnar = { kind = CONDITION_GOSHNARTAINT, last = 5 },
+	bakragore = { kind = CONDITION_BAKRAGORE, last = 10 },
+}
+
+-- Shows among the ills of a player how tainted it is, by "goshnar" (1 to 5) or
+-- by "bakragore" (1 to 4, 5 for the final one, 6 to 9 for both); 0 shows none.
+function Creature:show_taint(of, stage)
+	local taint = taints[of] or error(("nobody taints as '%s'"):format(tostring(of)), 2)
+	whole(stage, "stage", 0, taint.last)
+	for other = 1, taint.last do
+		if other ~= stage then
+			native.end_condition(self, taint.kind, nil, other)
+		end
+	end
+	if stage > 0 and not native.condition(self, taint.kind, nil, stage) then
+		local condition = Condition(taint.kind, CONDITIONID_DEFAULT, stage)
+		condition:setTicks(-1)
+		old(self):addCondition(condition)
+	end
+end
+
 -- Nothing hurts it while it is `immune`.
 function Creature:set_immune(immune)
 	native.set_immune(self, immune == true)
+end
+
+-- Whom it attacks now, if anyone.
+function Creature:target()
+	return native.target_of(self)
 end
 
 -- A small picture beside its name with a number, such as "green shield". Each
@@ -422,6 +465,12 @@ function abilities.hurt(by, one, first, second, origin)
 		return math.floor(first * entry[1]), math.floor(second * entry[1])
 	end
 	return first, second
+end
+
+-- Takes so many percent of the health and mana it has left. No defense helps
+-- against it, and it never kills.
+function Creature:sap(percent)
+	native.sap(self, whole(percent, "percent", 1, 100))
 end
 
 -- Spends mana, which trains the magic level. False without enough of it.

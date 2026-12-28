@@ -76,6 +76,14 @@ impl Game {
         found.unwrap_or_else(|| panic!("no {name}")).0
     }
 
+    fn npc_on(&self, name: &str, floor: u8) -> CreatureId {
+        let world = self.world.borrow();
+        let found = world.npcs().find(|(id, npc)| {
+            *npc.name == *name && world.creature(*id).unwrap().position().z == floor
+        });
+        found.unwrap_or_else(|| panic!("no {name}")).0
+    }
+
     /// Goes to a free tile beside someone.
     fn visit(&mut self, npc: CreatureId) {
         let there = self.world.borrow().creature(npc).unwrap().position();
@@ -431,4 +439,363 @@ fn stolen_presents_become_tokens_and_tokens_become_prizes() {
     hear(&mut game, "santa hat");
     assert!(hear(&mut game, "yes").contains("here is your santa hat"));
     assert_eq!((game.carries(HAT), game.carries(TOKEN)), (1, 1));
+}
+
+/// The second half of the quest of Kilmaresh, as its people tell it.
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_people_of_kilmaresh_keep_their_word() {
+    let mut game = start();
+    game.live(60_000);
+    let lua = |game: &Game, source: &str| {
+        let whole = format!(
+            "local me = world.players()[1]
+            local Q = 'U12_20.KilmareshQuest.'
+            local function is(name, value) assert(me:quest(Q .. name) == value, name .. ' is ' .. me:quest(Q .. name)) end
+            {source}"
+        );
+        if let Err(error) = game.engine.run("kilmaresh", &whole) {
+            panic!("{source}\n{error}");
+        }
+        game.engine.settle(game.now);
+    };
+    let ask = |game: &mut Game, name: &str, words: &[&str]| {
+        let npc = game.npc(name);
+        game.visit(npc);
+        let mut said = game.talk("hi").join(" ");
+        for word in words {
+            said = game.talk(word).join(" ");
+        }
+        println!("{name}: {said}");
+        game.talk("bye");
+        said
+    };
+    lua(
+        &game,
+        "assert(me:give(2854)) me:set_quest(Q .. 'Sixth.Favor', 11)
+        for _, name in ipairs({ 'Set.Ritual', 'Eighth.Yonan', 'Nine.Owl', 'Twelve.Boss', 'Fourteen.Remains' }) do me:set_quest(Q .. name, 0) end",
+    );
+    game.engine
+        .run_old("strength", "Player('Tester'):setCapacity(100000000)")
+        .unwrap();
+    ask(&mut game, "Kallimae", &["mission", "yes"]);
+    lua(
+        &game,
+        "is('Eighth.Yonan', 1) is('Eighth.Tefrit', 1) is('Sixth.Favor', 12)",
+    );
+    // Whoever has one thing too few pays nothing.
+    for (name, list, wants) in [
+        ("Yonan", 31_715, "{ 9651, 3 }, { 31325, 12 }, { 31333, 10 }"),
+        (
+            "Narsai",
+            31_717,
+            "{ 31335, 10 }, { 10279, 2 }, { 31332, 5 }",
+        ),
+        (
+            "Tefrit",
+            31_716,
+            "{ 10272, 5 }, { 31329, 20 }, { 31339, 25 }, { 31330, 15 }",
+        ),
+    ] {
+        ask(&mut game, name, &["mission", "yes"]);
+        lua(
+            &game,
+            &format!(
+                "is('Eighth.{name}', 2) assert(me:carries({list}) == 1)
+                for index, want in ipairs({{ {wants} }}) do me:hand(want[1], index == 1 and want[2] - 1 or want[2]) end"
+            ),
+        );
+        ask(&mut game, name, &["mission", "yes"]);
+        lua(
+            &game,
+            &format!(
+                "is('Eighth.{name}', 2)
+                for index, want in ipairs({{ {wants} }}) do
+                    assert(me:carries(want[1]) == (index == 1 and want[2] - 1 or want[2]))
+                    if index == 1 then me:hand(want[1], 1) end
+                end"
+            ),
+        );
+        ask(&mut game, name, &["mission", "yes"]);
+        lua(
+            &game,
+            &format!(
+                "is('Eighth.{name}', 3)
+                for _, want in ipairs({{ {wants} }}) do assert(me:carries(want[1]) == 0) end"
+            ),
+        );
+    }
+    // Ink, and not whatever else is in a vial.
+    ask(&mut game, "Shimun", &["mission", "yes"]);
+    let vials = |game: &Game, of: u8| {
+        game.engine
+            .run_old(
+                "vials",
+                &format!("local me = Player('Tester') for _ = 1, 5 do me:addItem(2874, {of}) end"),
+            )
+            .unwrap();
+        game.engine.settle(game.now);
+    };
+    lua(&game, "me:hand(31340, 1) me:hand(31336, 12)");
+    vials(&game, 1);
+    ask(&mut game, "Shimun", &["mission", "yes"]);
+    lua(&game, "is('Eighth.Shimun', 2)");
+    vials(&game, 18);
+    ask(&mut game, "Shimun", &["mission", "yes"]);
+    lua(
+        &game,
+        "is('Eighth.Shimun', 3) assert(me:carries(2874) == 5)",
+    );
+
+    ask(&mut game, "Kallimae", &["mission"]);
+    lua(
+        &game,
+        "is('Nine.Owl', 1) me:set_quest(Q .. 'Nine.Owl', 2) me:set_quest(Q .. 'Eleven.Basin', 1)",
+    );
+    ask(&mut game, "Kallimae", &["mission"]);
+    lua(
+        &game,
+        "is('Eleven.Basin', 1) me:set_quest(Q .. 'Tem.Bleeds', 1) me:set_quest(Q .. 'Omens.Goanna', 1)",
+    );
+    ask(&mut game, "Kallimae", &["mission"]);
+    lua(
+        &game,
+        "is('Eleven.Basin', 2) is('Twelve.Boss', 1) assert(me:carries(31572) == 1)",
+    );
+
+    ask(&mut game, "Alyxo", &["mission", "yes"]);
+    lua(
+        &game,
+        "is('Twelve.Boss', 2) for _, name in ipairs({ 'Bragrumol', 'Mozradek', 'Xogixath' }) do is('Twelve.' .. name, 1) me:set_quest(Q .. 'Twelve.' .. name, 2) end",
+    );
+    ask(&mut game, "Alyxo", &["mission", "yes"]);
+    lua(
+        &game,
+        "is('Twelve.Boss', 4) is('Thirteen.Lyre', 1) me:set_quest(Q .. 'Thirteen.Fafnar', 301)",
+    );
+    ask(&mut game, "Alyxo", &["fafnar cultists", "mission"]);
+    ask(&mut game, "Moe", &["lyre"]);
+    lua(
+        &game,
+        "is('Thirteen.Fafnar', 302) is('Thirteen.Lyre', 2) is('Twelve.Boss', 4) assert(me:carries(31574) == 0)
+        me:set_quest(Q .. 'Thirteen.Lyre', 3) me:hand(31447) me:hand(31445, 2)",
+    );
+    ask(&mut game, "Alyxo", &["lyre", "small tortoise", "mission"]);
+    lua(
+        &game,
+        "is('Twelve.Boss', 5) is('Fourteen.Remains', 1) assert(me:carries(31574) == 1 and me:carries(31447) == 0 and me:carries(31445) == 1)",
+    );
+    ask(&mut game, "Alyxo", &["mission", "small tortoise", "yes"]);
+    lua(
+        &game,
+        "assert(me:carries(31574) == 1 and me:carries(31445) == 0 and me:carries(31446) == 1)",
+    );
+    ask(&mut game, "Saideh", &["mission", "yes"]);
+    lua(
+        &game,
+        "is('Fourteen.Remains', 2) me:set_quest(Q .. 'Fourteen.Remains', 5)",
+    );
+    ask(&mut game, "Saideh", &["mission"]);
+    lua(
+        &game,
+        "is('Fourteen.Remains', 6) assert(me:carries(31575) == 1)",
+    );
+    ask(&mut game, "Yonan", &["regalia of suon", "yes"]);
+    lua(&game, "assert(me:carries(31576) == 0) me:hand(31573)");
+    ask(&mut game, "Yonan", &["regalia of suon", "yes"]);
+    lua(
+        &game,
+        "assert(me:carries(31576) == 1) for part = 31572, 31575 do assert(me:carries(part) == 0) end",
+    );
+
+    lua(
+        &game,
+        "me:set_quest(Q .. 'Fourth.Moe', 1) me:hand(31437, 9)",
+    );
+    ask(&mut game, "Moe", &["help", "feathers"]);
+    lua(
+        &game,
+        "is('Fourth.Moe', 2) assert(me:carries(31437) == 9) me:hand(31437, 1)",
+    );
+    ask(&mut game, "Moe", &["feathers", "ring"]);
+    lua(
+        &game,
+        "is('Fourth.Moe', 3) assert(me:carries(31437) == 0 and me:carries(31306) == 0) me:set_quest(Q .. 'Fourth.MoeTimer', 1)",
+    );
+    ask(&mut game, "Moe", &["ring"]);
+    lua(
+        &game,
+        "is('Fourth.Moe', 4) assert(me:carries(31306) == 1) me:set_quest(Q .. 'Fifth.Memories', 1) me:hand(3035, 10)",
+    );
+    ask(&mut game, "Faloriel", &["ring", "yes"]);
+    lua(
+        &game,
+        "assert(me:carries(31350) == 1 and me:carries(3035) == 0)",
+    );
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_flickering_soul_opens_the_way_and_cleans() {
+    let mut game = start();
+    game.live(60_000);
+    let lua = |game: &Game, source: &str| {
+        let whole = format!("local me = world.players()[1] {source}");
+        if let Err(error) = game.engine.run("soul war", &whole) {
+            panic!("{source}\n{error}");
+        }
+        game.engine.settle(game.now);
+    };
+    let ask = |game: &mut Game, words: &[&str]| {
+        let npc = game.npc("Flickering Soul");
+        game.visit(npc);
+        game.talk("hi");
+        let mut said = String::new();
+        for word in words {
+            said = game.talk(word).join(" ");
+        }
+        game.talk("bye");
+        said
+    };
+    lua(&game, "assert(not me:data('soul_war.access'))");
+    ask(&mut game, &["task", "no"]);
+    lua(&game, "assert(not me:data('soul_war.access'))");
+    assert!(ask(&mut game, &["task", "yes"]).contains("accepting this burden"));
+    lua(&game, "assert(me:data('soul_war.access') == true)");
+    assert!(ask(&mut game, &["taints"]).contains("not tainted"));
+    let taint = |game: &Game, days: u32| {
+        lua(
+            game,
+            &format!(
+                "me:set_data('soul_war.taints', {{ bosses = {{ \"Goshnar's Malice\" }}, changed = time() - {days} * 86400 }})"
+            ),
+        );
+    };
+    taint(&game, 13);
+    let shards = ask(&mut game, &["shards"]);
+    assert!(
+        !shards.contains("Malice") && shards.contains("Greed"),
+        "{shards}"
+    );
+    assert!(ask(&mut game, &["taints"]).contains("too fresh"));
+    taint(&game, 15);
+    assert!(ask(&mut game, &["taints"]).contains("I have cleansed you"));
+    assert!(ask(&mut game, &["taints"]).contains("not tainted"));
+    lua(&game, "me:set_data('soul_war.won', true)");
+    assert!(!ask(&mut game, &["task"]).is_empty());
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_people_of_the_rotten_blood_take_their_price() {
+    let mut game = start();
+    game.live(60_000);
+    let lua = |game: &Game, source: &str| {
+        let whole = format!("local me = world.players()[1] {source}");
+        if let Err(error) = game.engine.run("rotten blood", &whole) {
+            panic!("{source}\n{error}");
+        }
+        game.engine.settle(game.now);
+    };
+    let old = |game: &Game, source: &str| {
+        game.engine
+            .run_old(
+                "rotten blood",
+                &format!("local me = Player('Tester') {source}"),
+            )
+            .unwrap();
+    };
+    let ask = |game: &mut Game, name: &str, words: &[&str]| {
+        // Two share the name that is shown: one beside the pool, one below.
+        let floor = match name {
+            "Bloodshade Sacrifice" => Some(9),
+            "Bloodshade Rotten" => Some(14),
+            _ => None,
+        };
+        let npc = floor.map_or_else(|| game.npc(name), |z| game.npc_on("A Bloodshade", z));
+        game.visit(npc);
+        game.talk("hi");
+        let mut said = String::new();
+        for word in words {
+            said = game.talk(word).join(" ");
+        }
+        game.talk("bye");
+        said
+    };
+    assert!(ask(&mut game, "Torkada", &["mission"]).contains("at least level 250"));
+    old(&game, "me:addExperience(300000000)");
+    lua(&game, "assert(me:level() >= 250, me:level())");
+    ask(&mut game, "Torkada", &["mission", "no"]);
+    lua(&game, "assert(not me:data('rotten_blood.access'))");
+    ask(&mut game, "Torkada", &["mission", "yes"]);
+    lua(
+        &game,
+        "assert(me:data('rotten_blood.access') == 1 and me:quest('U13_20.RottenBlood.AccessDoor') == 1)",
+    );
+    assert!(ask(&mut game, "Torkada", &["mission"]).contains("already have accepted"));
+
+    // The way around the tears costs five million, once.
+    old(
+        &game,
+        "me:setBankBalance(0) me:removeMoneyBank(me:getMoney())",
+    );
+    let detour = ["quest", "detour", "yes", "yes"];
+    assert!(ask(&mut game, "Bloodshade Sacrifice", &detour).contains("don't have enough gold"));
+    old(&game, "me:setBankBalance(6000000)");
+    assert!(ask(&mut game, "Bloodshade Sacrifice", &detour).contains("The bargain has been made"));
+    lua(&game, "assert(me:data('rotten_blood.access') == 4)");
+    old(&game, "assert(me:getBankBalance() == 1000000)");
+    assert!(ask(&mut game, "Bloodshade Sacrifice", &["quest"]).contains("already have access"));
+
+    ask(&mut game, "Bloodshade Rotten", &["quest"]);
+    lua(&game, "assert(me:data('rotten_blood.access') == 5)");
+    assert!(ask(&mut game, "Bloodshade Rotten", &["taint"]).contains("do not bear any taint"));
+    let taint = |game: &Game, hours: u32, last: bool| {
+        lua(
+            game,
+            &format!(
+                "me:set_data('rotten_blood.taints', {{ bosses = {{ 'Murcion' }}, final = {last} or nil, changed = time() - {hours} * 3600 }})"
+            ),
+        );
+    };
+    taint(&game, 67, false);
+    assert!(ask(&mut game, "Bloodshade Rotten", &["taint"]).contains("too fresh"));
+    taint(&game, 69, false);
+    assert!(ask(&mut game, "Bloodshade Rotten", &["taint", "yes"]).contains("The taints are gone"));
+    taint(&game, 69, true);
+    ask(&mut game, "Bloodshade Rotten", &["taint", "regular"]);
+    lua(
+        &game,
+        "local has = me:data('rotten_blood.taints') assert(#has.bosses == 0 and has.final)",
+    );
+    taint(&game, 69, true);
+    ask(&mut game, "Bloodshade Rotten", &["taint", "all"]);
+    lua(
+        &game,
+        "local has = me:data('rotten_blood.taints') assert(#has.bosses == 0 and not has.final)",
+    );
+
+    // The altar takes nothing unless it can take all of it.
+    let offer = ["kneel", "offer", "yes"];
+    lua(
+        &game,
+        "assert(me:give(2854, 1)) assert(me:give(43854, 5)) assert(me:give(43855, 5))",
+    );
+    let refused = ask(&mut game, "Altar", &offer);
+    assert!(refused.contains("don't have enough gold"), "{refused}");
+    lua(
+        &game,
+        "assert(me:carries(43854) == 5 and me:carries(43855) == 5)",
+    );
+    lua(&game, "assert(me:carries(43895) == 0)");
+    old(&game, "me:setBankBalance(50000000)");
+    assert!(ask(&mut game, "Altar", &offer).contains("Embrace your reward"));
+    lua(
+        &game,
+        "assert(me:carries(43854) == 0 and me:carries(43855) == 0 and me:carries(43895) == 1)",
+    );
+    old(&game, "assert(me:getBankBalance() == 0)");
+    old(&game, "me:setBankBalance(50000000)");
+    assert!(ask(&mut game, "Altar", &offer).contains("don't have all items"));
+    old(&game, "assert(me:getBankBalance() == 50000000)");
 }

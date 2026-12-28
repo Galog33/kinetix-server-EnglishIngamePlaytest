@@ -11,7 +11,6 @@ monster("Rotten Golem", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 60.59 },
@@ -29,7 +28,6 @@ monster("Rotten Golem", {
 		{ "stone skin amulet", chance = 0.74 },
 		{ "terra mantle", chance = 0.51 },
 		{ "rubber cap", chance = 0.43 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 20, energy = -15, earth = 40, fire = -25, holy = 50, death = -20 },

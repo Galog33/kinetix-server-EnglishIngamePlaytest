@@ -1,12 +1,12 @@
 monster("Snail Slime", {
-	health = 4500, experience = 0, speed = 90,
+	health = 5000, experience = 0, speed = 90,
 	outfit = { look = 19 },
 	race = "venom",
 	pushes_creatures = false,
 
-	events = { "SnailSlimeDeath", "SnailSlimeThink" },
 
-	resists = { energy = -1, fire = 100 },
+	resists = { energy = -5, earth = 100, fire = 100 },
+	absorbs = { fire = 100 },
 	immune = { "invisibility" },
 
 	attacks = {

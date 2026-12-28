@@ -8,7 +8,6 @@ monster("Xogixath", {
 
 	boss = { number = 1827, rank = "bane" },
 
-	events = { "XogixathDeath" },
 
 	loot = {
 		{ "platinum coin", count = 9 },

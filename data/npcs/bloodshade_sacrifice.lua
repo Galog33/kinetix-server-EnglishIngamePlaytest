@@ -1,3 +1,10 @@
+local ACCESS, OPEN = "rotten_blood.access", 4
+local PRICE = 5000000
+
+local function is_open(player)
+	return (player:own():data(ACCESS) or 0) >= OPEN
+end
+
 local npcHandler = npc("Bloodshade Sacrifice", {
 	name = "A Bloodshade",
 	job = "banker",
@@ -10,57 +17,42 @@ local npcHandler = npc("Bloodshade Sacrifice", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function buy(npc, player)
+	local answer = "The bargain has been made, the business is done."
+	if is_open(player) then
+		answer = "You already have access."
+	elseif player:removeMoneyBank(PRICE) then
+		player:own():set_data(ACCESS, OPEN)
+	else
+		answer = "Sorry, you don't have enough gold."
 	end
-
-	if RottenBlood.onSayToBloodshade(npcHandler, npc, player, message:lower()) then
-		return true
-	end
-
-	local access = player:kv():scoped("rotten-blood-quest"):get("access") or 0
-	if access > 2 then
-		npcHandler:say("You already have access.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-		return true
-	end
-
-	message = message:lower()
-	if MsgContains(message, "quest") then
-		npcHandler:say({
-			"To enter the realm of the sanguine master and destroy its spawn, a sufficient sacrifice is imperative. ...",
-			"Find and slay the keeper of blooded tears and bring the nectar of his eyes before the blood god. Present your gift on the sacrificial altar. ...",
-			"After - and under no circumstances before - you have completed this procedure, you can enter the sacred fluid. You can, of course also take a slightly faster... {detour}.",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "detour") and npcHandler:getTopic(playerId) == 1 then
-		npcHandler:say({
-			"Hm. I see. Well, I will be frank. Every blood sacrifice has its price. Blood money will please the blood god... just as well. ...",
-			"The sum would be five million gold pieces and I... my master will be pleased. Are you prepared for a sacrifice such as this?",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 2)
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 2 then
-		npcHandler:say("You are willing to pay 5000000 gold pieces, then? There is no turning back after our... transaction is complete. Are you sure?", npc, creature)
-		npcHandler:setTopic(playerId, 3)
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 3 then
-		if not player:removeMoneyBank(5000000) then
-			npcHandler:say("Sorry, you don't have enough gold.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			return true
-		end
-		npcHandler:say("The bargain has been made, the business is done.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-		player:kv():scoped("rotten-blood-quest"):set("access", 4)
-	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then
-		npcHandler:setTopic(playerId, 0)
-		npcHandler:say("Ok then not.", npc, creature)
-	end
-
+	npcHandler:say(answer, npc, player)
 	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	{ "quest", when = is_open, text = "You already have access." },
+	{
+		"quest",
+		text = {
+			"To enter the realm of the sanguine master and destroy its spawn, a sufficient sacrifice is imperative. ...",
+			"Find and slay the keeper of blooded tears and bring the nectar of his eyes before the blood god. Present your gift on the sacrificial altar. ...",
+			"After - and under no circumstances before - you have completed this procedure, you can enter the sacred fluid. You can, of course also take a slightly faster... {detour}.",
+		},
+		answers = {
+			{
+				"detour",
+				text = {
+					"Hm. I see. Well, I will be frank. Every blood sacrifice has its price. Blood money will please the blood god... just as well. ...",
+					"The sum would be five million gold pieces and I... my master will be pleased. Are you prepared for a sacrifice such as this?",
+				},
+				yes = {
+					text = "You are willing to pay 5000000 gold pieces, then? There is no turning back after our... transaction is complete. Are you sure?",
+					yes = { run = buy },
+					no = "Ok then not.",
+				},
+				no = "Ok then not.",
+			},
+		},
+	},
+})

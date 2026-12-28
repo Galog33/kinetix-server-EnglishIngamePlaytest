@@ -7,7 +7,6 @@ monster("Wisdom of Urmahlullu", {
 	boss = { number = 1811, rank = "archfoe" },
 
 	distance = 4, flees_below = 10,
-	events = { "UrmahlulluChanges" },
 
 	says = { "How can you be that dumb?" },
 

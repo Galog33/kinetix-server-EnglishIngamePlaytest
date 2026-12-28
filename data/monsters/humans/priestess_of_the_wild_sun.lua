@@ -12,7 +12,6 @@ monster("Priestess of the Wild Sun", {
 	prefers = { nearest = 100 },
 	steady = 80,
 	side = "fafnar", fights = { "player", "anuma" },
-	events = { "FafnarMissionsDeath" },
 
 	says = { "Fafnar will burn you!", "Fear the Wild Sun!", "There is only one true sun!" },
 

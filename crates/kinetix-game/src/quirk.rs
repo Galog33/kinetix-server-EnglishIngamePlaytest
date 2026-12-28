@@ -19,6 +19,21 @@ pub struct Icon {
     pub count: u16,
 }
 
+/// What a place does to a player for as long as a script says: the more it
+/// suffers there, the more it gets from what it defeats.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Blight {
+    /// Told beside what a monster left, when it was drawn once more for this.
+    pub name: Box<str>,
+    /// More experience, in thousandths.
+    pub experience: u16,
+    /// How likely everything a monster leaves is drawn once more, in
+    /// thousandths; beyond a thousand, that it is drawn twice more.
+    pub again: u16,
+    /// More damage from everything but players, in a hundred.
+    pub harm: u16,
+}
+
 /// Most creatures have none of this.
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Quirks {
@@ -43,12 +58,19 @@ pub(crate) struct Quirks {
     pub in_echo_raid: bool,
     /// The lowest hazard it was fought at.
     pub faced: Option<u16>,
+    pub blight: Option<Blight>,
 }
 
 /// The client shows no more than this.
 const MOST_ICONS: usize = 3;
 
 impl Creature {
+    /// What the place it is in does to it.
+    #[must_use]
+    pub fn blight(&self) -> Option<&Blight> {
+        self.quirks.as_ref()?.blight.as_ref()
+    }
+
     /// The icons beside its name.
     pub fn icons(&self) -> impl Iterator<Item = &Icon> + '_ {
         let quirks = self.quirks.iter();
@@ -118,6 +140,32 @@ impl World {
     pub(crate) fn quirks(&mut self, id: CreatureId) -> Option<&mut Quirks> {
         let creature = self.creatures.get_mut(id)?;
         Some(creature.quirks.get_or_insert_default())
+    }
+
+    /// Sets what the place a player is in does to it, or ends that.
+    pub fn set_blight(&mut self, id: CreatureId, blight: Option<Blight>) {
+        if self.creature(id).and_then(Creature::blight) != blight.as_ref()
+            && let Some(quirks) = self.quirks(id)
+        {
+            quirks.blight = blight;
+        }
+    }
+
+    /// Changes what a player is about to suffer in a blighted place.
+    pub(crate) fn blight(&self, id: CreatureId, parts: &mut crate::Hurt, by: Option<CreatureId>) {
+        let harm = self.creature(id).and_then(Creature::blight);
+        let harm = harm.map_or(0, |blight| blight.harm);
+        if harm == 0 || by.is_some_and(|by| self.is_on_side_of_players(by)) {
+            return;
+        }
+        for (element, amount) in parts {
+            // Mana that nobody drains may come from the player itself.
+            let is_spared =
+                *element == Element::Healing || (*element == Element::ManaDrain && by.is_none());
+            if !is_spared {
+                *amount = crate::trial::scale(*amount, 100 + u32::from(harm));
+            }
+        }
     }
 
     /// Shows an icon beside the name, in the place of any with the same key.

@@ -8,7 +8,6 @@ monster("The Duke of the Depths", {
 	boss = { number = 1520, rank = "bane" },
 
 	retarget = { every = 5, chance = 50 },
-	events = { "DepthWarzoneBossDeath" },
 
 	says = { "SzzzSzzz!", "Chhhhhh!" },
 
@@ -16,7 +15,7 @@ monster("The Duke of the Depths", {
 		{ "platinum coin", count = 63 },
 		{ "mastermind potion" },
 		{ "stone skin amulet" },
-		{ 27713 }, -- heavy crystal fragment
+		{ 27713, count = { 5, 5 } }, -- heavy crystal fragment
 		{ "wand of inferno", chance = 75 },
 		{ "great mana potion", chance = 64.58, count = 18 },
 		{ "blue crystal shard", chance = 60.42 },
@@ -54,6 +53,7 @@ monster("The Duke of the Depths", {
 		{ "gnomish cuirass", chance = 3.39 },
 	},
 
+	resists = { fire = 100 },
 	absorbs = { fire = 100 },
 	immune = { "paralysis", "invisibility" },
 

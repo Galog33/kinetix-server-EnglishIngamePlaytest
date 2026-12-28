@@ -1,52 +1,44 @@
 local npcHandler = npc("Saideh", {
 	outfit = { look = 330 },
 	messages = {
+		greet = "Hello, I am Saideh. This was once the way to the crypt of our heroes. Nowadays it is not a good idea to go there.",
 		walkaway = "Well, bye then.",
 	},
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
+-- Who has the bijou from an older visit is past the last step.
+local REMAINS, BIJOU = "U12_20.KilmareshQuest.Fourteen.Remains", 31575
 
-	if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Access) < 1 then
-		npcHandler:setMessage(MESSAGE_GREET, "Hello, my name is Saideh. Once this was the entry to the crypt of our heroes. One of the graves belongs to our beloved hero Dayyan. Nowadays it is not a good idea to visit this place.")
-		npcHandler:setTopic(playerId, 1)
+local function at(first, last)
+	return function(player)
+		local step = player:own():quest(REMAINS)
+		return step >= first and step <= (last or first)
 	end
-	return true
 end
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains) == 1 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains) == 1 then
-			npcHandler:say({ " I would like you to visit the grave of our beloved hero Dayyan. His remains have to be reburied, because a horde of ogres controls this place. Do you want to start this holy mission?" }, npc, creature)
-			npcHandler:setTopic(playerId, 1)
-			npcHandler:setTopic(playerId, 1)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains) == 1 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains) == 1 then
-			npcHandler:say({ "Well, I appreciate that. Good luck!" }, npc, creature)
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Fourteen.Remains, 2)
-			npcHandler:setTopic(playerId, 2)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	{
+		"mission",
+		text = "I would like you to visit the grave of our hero Dayyan, for a horde of ogres controls the crypt now. Will you see whether it is still untouched?",
+		when = at(1),
+		yes = {
+			text = "I appreciate that. The ogres took a key to the lower cells and keep it in one of their boxes. Good luck!",
+			reset = true,
+			action = function(player)
+				player:own():set_quest(REMAINS, 2)
+			end,
+		},
+		no = "It is a dangerous place. I cannot blame you.",
+	},
+	{ "mission", text = "Did you not find the grave yet? It lies deep in the crypt, behind the riddles of its builders.", when = at(2, 4) },
+	{
+		"mission",
+		text = "So Dayyan still rests in peace! You lifted a burden from my heart. Please, take this golden bijou. It belonged to his family.",
+		when = at(5),
+		reset = true,
+		action = function(player)
+			player:own():set_quest(REMAINS, 6)
+			player:own():hand(BIJOU)
+		end,
+	},
+})

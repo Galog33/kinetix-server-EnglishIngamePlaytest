@@ -12,7 +12,6 @@ monster("Distorted Phantom", {
 
 	retarget = false,
 	distance = 4,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "I'm not here. I am there.", "The night is coming for you.", "Too late... No turning back now." },
 
@@ -30,7 +29,6 @@ monster("Distorted Phantom", {
 		{ "spellbook of warding", chance = 2.89 },
 		{ 23531, chance = 1.93 }, -- ring of green plasma
 		{ "glacial rod", chance = 1.29 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = -10, earth = 50 },

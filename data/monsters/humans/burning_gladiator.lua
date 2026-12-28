@@ -12,7 +12,6 @@ monster("Burning Gladiator", {
 	prefers = { nearest = 100 },
 	steady = 70,
 	side = "fafnar", fights = { "player", "anuma" },
-	events = { "FafnarMissionsDeath" },
 
 	says = { "Burn, infidel!", "Only the Wild Sun shall shine down on this world!", "Praised be Fafnar, the Smiter!" },
 

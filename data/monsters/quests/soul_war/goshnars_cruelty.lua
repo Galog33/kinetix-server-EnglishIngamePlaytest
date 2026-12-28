@@ -1,5 +1,3 @@
-local firstTime = 0
-
 monster("Goshnar's Cruelty", {
 	description = "Goshnar's Cruelty",
 	health = 300000, experience = 75000, speed = 200,
@@ -12,7 +10,6 @@ monster("Goshnar's Cruelty", {
 
 	retarget = { every = 2, chance = 10 },
 	steady = 95,
-	events = { "SoulWarBossesDeath", "GoshnarsCrueltyBuff" },
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
@@ -48,7 +45,6 @@ monster("Goshnar's Cruelty", {
 		{ "singlecloudchain", damage = { 1700, 2500 }, every = 6, chance = 40, range = 6 },
 		{ element = "physical", damage = { 1000, 2500 }, chance = 30, range = 7, radius = 4, effect = "blood", missile = "explosion", aim = "target" },
 		{ element = "death", damage = { 1500, 3000 }, chance = 15, radius = 3, effect = "groundshaker" },
-		{ "cruelty transform elemental", every = SoulWarQuest.goshnarsCrueltyWaveInterval, chance = 50 },
 	},
 
 	armor = 160, defense = 160, mitigation = 5.4,
@@ -56,23 +52,4 @@ monster("Goshnar's Cruelty", {
 		{ hastens = { by = 0.5, lasts = 10 }, every = 1, chance = 20, effect = "red magic" },
 		{ heals = { 1250, 3250 }, chance = 25, effect = "blue magic" },
 	},
-
-	on_think = function(monster, interval)
-		firstTime = firstTime + interval
-		-- Run only 15 seconds before creation
-		if firstTime >= 15000 then
-			monster:goshnarsDefenseIncrease("greedy-maw-action")
-		end
-	end,
-
-	on_spawn = function(monsterCallback)
-		firstTime = 0
-	end,
-
-	on_remove = function()
-		local eye = Creature("A Greedy Eye")
-		if eye then
-			eye:remove()
-		end
-	end,
 })

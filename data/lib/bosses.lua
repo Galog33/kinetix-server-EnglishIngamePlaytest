@@ -110,14 +110,14 @@ function bosses.lives(monster)
 end
 
 -- Hurts the players on these places, as `wound` tells of one of them, and shows
--- the effect on each place that is no wall.
+-- the effect on each place that is no wall. Without a wound it is only seen.
 function bosses.strike(places, effect, wound)
 	for _, place in ipairs(places) do
 		local tile = world.tile(place)
 		if tile and tile:is_free() then
 			world.effect(place, effect)
 			for _, creature in ipairs(tile:creatures()) do
-				if creature:is_player() then
+				if wound and creature:is_player() then
 					creature:wound(wound)
 				end
 			end
@@ -159,6 +159,36 @@ function bosses.swap(region, kinds)
 			monster:become(into, true)
 		end
 	end
+end
+
+local GATE, OPEN_GATE, GATE_STAYS_OPEN = 1949, 22761, 60
+
+-- A `world.boss_room` with a gate inside, at `gate`, that leads to the exit.
+-- Once the boss fell it is a vortex to what is `beyond`, for so many seconds as
+-- `stays` says, or a minute.
+function bosses.sealed(given)
+	local places = include("quests/places")
+	local gate, beyond, stays, fell = given.gate, given.beyond, given.stays or GATE_STAYS_OPEN, given.fell
+	given.gate, given.beyond, given.stays = nil, nil, nil
+	given.fell = function(room, players)
+		if places.change(GATE, OPEN_GATE, gate) then
+			after(stays * 1000, function() places.change(OPEN_GATE, GATE, gate) end)
+		end
+		if fell then
+			fell(room, players)
+		end
+	end
+	on.step_in({
+		position = gate,
+		run = function(step)
+			if step.creature:is_player() then
+				local to = places.find(OPEN_GATE, gate) and beyond or given.exit
+				step.creature:teleport(to)
+				world.effect(to, "teleport")
+			end
+		end,
+	})
+	return world.boss_room(given)
 end
 
 return bosses

@@ -9,7 +9,6 @@ monster("Diremaw", {
 	},
 
 	retarget = { every = 5, chance = 10 },
-	events = { "WarzoneWormDeath" },
 
 	loot = {
 		{ "ham", chance = 40.08, count = 4 },

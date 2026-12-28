@@ -1,80 +1,25 @@
+local errands = include("quests/errands")
+
 local npcHandler = npc("Narsai", {
 	job = "trader",
 	outfit = { look = 1199, head = 114, body = 74, legs = 10, feet = 79, addons = 1 },
 	messages = {
+		greet = "Greetings. How can I help you?",
 		walkaway = "Well, bye then.",
 	},
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Access) < 1 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 1)
-	elseif (player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) >= 0 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.JamesfrancisTask) <= 50) and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) < 3 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		npcHandler:setTopic(playerId, 15)
-	elseif player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission) == 4 then
-		npcHandler:setMessage(MESSAGE_GREET, "How could I help you?") -- It needs to be revised, it's not the same as the global
-		player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.First.Mission, 5)
-		npcHandler:setTopic(playerId, 20)
-	end
-	return true
-end
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 1 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 1 then
-			npcHandler:say({ "Could you help me do a ritual?" }, npc, creature) -- It needs to be revised, it's not the same as the global
-			npcHandler:setTopic(playerId, 1)
-			npcHandler:setTopic(playerId, 1)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 1 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 1 then
-			player:addItem(31714, 1)
-			npcHandler:say({ "Here is the list of ingredients that are missing to complete the ritual. " }, npc, creature) -- It needs to be revised, it's not the same as the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai, 2)
-			npcHandler:setTopic(playerId, 2)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature) -- It needs to be revised, it's not the same as the global
-		end
-	end
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 2 then
-			npcHandler:say({ "Did you bring all the materials I informed you about?" }, npc, creature) -- It needs to be revised, it's not the same as the global
-			npcHandler:setTopic(playerId, 3)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 3 and player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 2 then
-		if player:getStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai) == 2 and player:getItemById(31335, 10) and player:getItemById(10279, 2) and player:getItemById(31332, 5) then
-			player:removeItem(31335, 10)
-			player:removeItem(10279, 2)
-			player:removeItem(31332, 5)
-			npcHandler:say({ "Thank you this stage of the ritual is complete." }, npc, creature) -- It needs to be revised, it's not the same as the global
-			player:setStorageValue(Storage.Quest.U12_20.KilmareshQuest.Eighth.Narsai, 3)
-			npcHandler:setTopic(playerId, 4)
-			npcHandler:setTopic(playerId, 4)
-		else
-			npcHandler:say({ "Sorry." }, npc, creature) -- It needs to be revised, it's not the same as the global
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_SET_INTERACTION, onAddFocus)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
-
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers(errands.fetch({
+	quest = "U12_20.KilmareshQuest.Eighth.Narsai",
+	offers = "Are you here for the ritual of Kallimae? I am still missing some ingredients. Would you gather them for me?",
+	begins = "How kind of you! I wrote everything down. Here, take this list.",
+	gives = { { 31717, 1 } },
+	asks = "Do you have everything from my list with you?",
+	wants = {
+		{ 31335, 10 }, -- vial of cactus milk
+		{ 10279, 2 }, -- piece of crocodile leather
+		{ 31332, 5 }, -- glass full of honey
+	},
+	thanks = "Wonderful, nothing is missing. Now my part of the ritual can begin.",
+	missing = "That is not everything I wrote down. Please have another look at the list.",
+}))

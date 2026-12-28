@@ -12,7 +12,6 @@ monster("Many Faces", {
 
 	retarget = false,
 	avoids = { "fire", "energy", "poison" },
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "I have a head start.", "Look into my eyes! No, the other ones!", "The mirrors can't contain the night!" },
 
@@ -33,7 +32,6 @@ monster("Many Faces", {
 		{ "glacier robe", chance = 2.13 },
 		{ "gruesome fan", chance = 0.61 },
 		{ "glacial rod", chance = 0.61 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { fire = -5, ice = 30, holy = 50, death = -30 },
@@ -49,8 +47,4 @@ monster("Many Faces", {
 	},
 
 	armor = 105, defense = 105, mitigation = 3.34,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("Hands off my comrades!")
-	end,
 })

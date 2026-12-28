@@ -10,7 +10,6 @@ monster("Turbulent Elemental", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 85.363 },
@@ -28,7 +27,6 @@ monster("Turbulent Elemental", {
 		{ "crystalline armor", chance = 0.809 },
 		{ "rubber cap", chance = 0.809 },
 		{ "stone skin amulet", chance = 0.536 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 10, energy = -10, earth = 40, fire = -20, ice = 30 },

@@ -1,6 +1,8 @@
+-- ASSUMED(15.40): what it does and about how much it hurts is told by the guides,
+-- how often is not. What it leaves on the ground is in `scripts/fights/rotten_blood.lua`.
 monster("Vemiath", {
 	description = "Vemiath",
-	health = 350000, experience = 3250000, speed = 250,
+	health = 600000, experience = 3250000, speed = 250,
 	outfit = { look = 1668 },
 	race = "undead",
 	corpse = 44021,
@@ -10,9 +12,8 @@ monster("Vemiath", {
 
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
-	events = { "RottenBloodBossDeath" },
 
-	says = { "The light... that... drains!", "RAAAR!", "WILL ... PUNISH ... YOU!", "Darkness ... devours!" },
+	says = { "The ... light ... that ... drains!", "Light ... that ... isn't!", "Darkness ... devours!" },
 
 	loot = {
 		{ "crystal coin", chance = 7.347, count = 125 },
@@ -42,11 +43,12 @@ monster("Vemiath", {
 
 	attacks = {
 		{ "melee", damage = { 1500, 2500 } },
-		{ element = "fire", damage = { 500, 1000 }, every = 3, chance = 20, length = 10, spread = 3, effect = "avatar" },
-		{ slows = { by = 0.6, lasts = 15 }, chance = 25, radius = 7, effect = "red magic" },
-		{ element = "ice", damage = { 300, 700 }, chance = 15, radius = 5, effect = "water drop" },
-		{ element = "death", damage = { 500, 800 }, chance = 20, length = 10, spread = 3, effect = "explosion hit" },
-		{ element = "fire", damage = { 500, 800 }, chance = 20, length = 8, spread = 3, effect = "fire attack" },
+		{ "largepinkring", damage = { 2000, 3500 }, chance = 10 },
+		{ element = "death", damage = { 500, 700 }, chance = 20, radius = 4, effect = "death area" },
+		{ element = "physical", damage = { 100, 500 }, chance = 20, range = 7, radius = 3, effect = "explosion hit", aim = "target" },
+		{ element = "death", damage = { 1000, 1500 }, chance = 15, length = 8, effect = "death area" },
+		{ element = "mana drain", damage = { 400, 600 }, chance = 20, radius = 4, effect = "blue magic" },
+		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 7, effect = "green magic" },
 	},
 
 	armor = 105, defense = 105,

@@ -999,49 +999,6 @@ fn teams_of_four_go_together_or_not_at_all() {
     assert_eq!(places(&game), before, "one team a day");
 }
 
-#[test]
-#[ignore = "needs the content and the map"]
-fn taints_of_the_soul_war_make_its_monsters_hit_harder() {
-    let mut game = start();
-    // A critical hit would change what is measured.
-    game.world.borrow_mut().choose_luck(7);
-    // The first place of the furious crater where someone can stand.
-    let place = (33_830..33_900).find_map(|x| {
-        let place = Position::new(x, 31_870, 5);
-        game.world.borrow_mut().teleport(game.player, place).ok()?;
-        (game.position() == place).then_some(place)
-    });
-    assert!(place.is_some(), "nowhere to stand");
-    let hurt = |game: &Game| {
-        let mut world = game.world.borrow_mut();
-        world.set_health(game.player, u32::MAX);
-        let before = world.creature(game.player).unwrap().health();
-        drop(world);
-        game.script(
-            "local player = Player('Tester')
-             monster = monster or Game.createMonster('Rat', player:getPosition(), true, true)
-             monster:setMaxHealth(1000000)
-             monster:addHealth(1000000)
-             doTargetCombatHealth(monster, player, COMBAT_LIFEDRAIN, -20, -20, 0, ORIGIN_MELEE)",
-        );
-        game.engine.settle(game.now);
-        before - game.world.borrow().creature(game.player).unwrap().health()
-    };
-    assert_eq!(hurt(&game), 20);
-    game.script("for _ = 1, 3 do Player('Tester'):addNextTaint() end");
-    assert_eq!(hurt(&game), 23);
-    // The second one calls another monster, about once in 200 blows.
-    game.script("known = #Game.getSpectators(Player('Tester'):getPosition())");
-    for _ in 0..3_000 {
-        game.script("doTargetCombatHealth(Player('Tester'), monster, COMBAT_LIFEDRAIN, -1, -1)");
-        game.engine.settle(game.now);
-    }
-    game.live(5_000);
-    game.script("assert(#Game.getSpectators(Player('Tester'):getPosition()) > known)");
-    game.script("Player('Tester'):resetTaints()");
-    assert_eq!(hurt(&game), 20);
-}
-
 /// Portals, tiles and stairs of the medium quests: where each leads, before
 /// and after its mission.
 #[test]

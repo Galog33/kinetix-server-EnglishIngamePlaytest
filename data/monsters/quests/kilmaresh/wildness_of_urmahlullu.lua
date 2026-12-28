@@ -7,7 +7,6 @@ monster("Wildness of Urmahlullu", {
 	boss = { number = 1811, rank = "archfoe" },
 
 	flees_below = 10,
-	events = { "UrmahlulluChanges" },
 
 	resists = { fire = 100 },
 	immune = { "paralysis", "invisibility" },

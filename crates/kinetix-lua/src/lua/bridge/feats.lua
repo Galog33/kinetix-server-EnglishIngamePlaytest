@@ -251,6 +251,12 @@ end
 
 --------------------------------------------------------------------- the kills
 
+-- Of Goshnar, kept by `lib/quests/taints.lua`.
+local function taints_of(player)
+	local kept = player:own():data("soul_war.taints")
+	return kept and #kept.bosses or 0
+end
+
 function feats.killed(player, monster)
 	if monster:getMaster() then
 		return
@@ -264,7 +270,7 @@ function feats.killed(player, monster)
 		end
 	end
 	for _, rule in ipairs(sets[name] or {}) do
-		if not rule.taints or player:getTaintLevel() and player:getTaintLevel() >= rule.taints then
+		if not rule.taints or taints_of(player) >= rule.taints then
 			player:addAchievementPart(rule.number, name, #rule.monsters)
 		end
 	end

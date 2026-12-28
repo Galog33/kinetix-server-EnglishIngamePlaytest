@@ -10,7 +10,6 @@ monster("Knight's Apparition", {
 	},
 
 	retarget = false,
-	events = { "MirroredNightmareBossAccess" },
 
 	says = { "I am you. Just better!", "I'll take your place when you are gone." },
 
@@ -25,7 +24,6 @@ monster("Knight's Apparition", {
 		{ "giant sword", chance = 1.72 },
 		{ "stone skin amulet", chance = 1.5 },
 		{ "crown shield", chance = 0.64 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { physical = 50, fire = -20, ice = 10, death = -20 },

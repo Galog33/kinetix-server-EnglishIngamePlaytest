@@ -193,7 +193,7 @@ pub use proficiency::{
 pub use pvp::{Skull, Tactics};
 pub use quarry::{Elite, Quarry, Talisman};
 pub use quest_log::{Mission, MissionPlace, Quest, QuestBook, ShownMission};
-pub use quirk::Icon;
+pub use quirk::{Blight, Icon};
 pub use raid::{RaidNews, RaidRefusal};
 pub use realm::Realm;
 pub use refusal::Refusal;

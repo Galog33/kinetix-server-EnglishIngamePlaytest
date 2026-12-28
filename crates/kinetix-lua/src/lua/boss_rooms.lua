@@ -19,7 +19,7 @@ kinetix.boss_rooms = rooms
 local known = {
 	boss = 1, name = 1, at = 1, brings = 1, monsters = 1, ends_with = 1,
 	lever = 1, action_id = 1, unique_id = 1, places = 1, arrives = 1, scatters = 1,
-	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1,
+	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1, door = 1,
 	level = 1, least = 1, may = 1, team_may = 1, wait = 1, time = 1, time_after = 1, difficulty = 1, closed = 1,
 	began = 1, fell = 1, ended = 1,
 }
@@ -103,6 +103,8 @@ function world.boss_room(given)
 	end
 	if given.alone then
 		given.places = { given.alone }
+	elseif given.door then
+		given.places = {}
 	end
 	for _, option in ipairs({ "places", "arrives", "exit" }) do
 		if given[option] == nil then
@@ -127,7 +129,7 @@ function world.boss_room(given)
 	if is_place(room.arrives) then
 		room.arrives = { room.arrives }
 	end
-	room.shared = room.scatters or #room.arrives == 1
+	room.shared = room.scatters or given.door ~= nil or #room.arrives == 1
 	for place = 1, room.shared and #room.arrives or #room.places do
 		local to = room.arrives[place]
 		if not to or not room.region:contains(to) then
@@ -135,7 +137,16 @@ function world.boss_room(given)
 		end
 	end
 
-	if given.alone then
+	if given.door then
+		on.step_in({
+			position = given.door.at,
+			run = function(step)
+				if room.door_open and step.creature:is_player() then
+					room:enter(step.creature, step.from)
+				end
+			end,
+		})
+	elseif given.alone then
 		on.step_in({
 			position = given.alone,
 			run = function(step)
@@ -192,6 +203,15 @@ end
 function Room:title()
 	local name = self:name()
 	return native.monster_kind(name, "name") or name
+end
+
+-- By name in small letters, those whose end is that of the fight.
+function Room:last_ones()
+	local last, ones = self.ends_with or self:name(), {}
+	for _, name in ipairs(type(last) == "table" and last or { last }) do
+		ones[name:lower()] = true
+	end
+	return ones
 end
 
 -- Who stands before the lever, and where each one goes. With `scatters` that
@@ -395,7 +415,7 @@ function Room:begin(team, arrivals, level)
 	self:finish(false)
 	self:clear()
 	local name = self:name()
-	local fight = { team = {}, level = level, name = name, last = (self.ends_with or name):lower() }
+	local fight = { team = {}, level = level, name = name, last = self:last_ones() }
 	self.fight, fought[self] = fight, true
 	-- Whatever appears from now on follows the difficulty.
 	if level then
@@ -451,6 +471,57 @@ function Room:finish(won)
 	end
 end
 
+-- Opens the door of a room that has one in place of a lever, and lets the fight
+-- begin. For a few seconds anyone may go in. False while someone is there.
+local DOORWAY = 1949
+
+function Room:open()
+	local door = self.door
+	if self.closed or self.door_open or self:is_taken() then
+		return false
+	end
+	self:begin({}, {})
+	if not self.fight then
+		return false
+	end
+	local tile = world.tile(door.at)
+	local shut = tile and tile:item(door.shut)
+	if shut then
+		shut:remove()
+	end
+	local way = world.create(DOORWAY, 1, door.at)
+	self.door_open = true
+	kinetix.after(door.seconds * 1000, function()
+		self.door_open = nil
+		if way and way:exists() then
+			way:remove()
+		end
+		if shut then
+			world.create(door.shut, 1, door.at)
+		end
+		if self.fight and #self.region:players() == 0 then
+			self:empty()
+		end
+	end)
+	return true
+end
+
+-- Someone goes in by the door, or back to where they came from.
+function Room:enter(player, from)
+	local fight, team = self.fight, { player }
+	if not fight or fight.won or self:refuses(player, team) or self:still_waits(player, team) then
+		return player:teleport(from)
+	end
+	fight.team[player:name()] = true
+	local to = self.arrives[math.random(#self.arrives)]
+	player:teleport(to)
+	world.effect(to, "teleport")
+	local wait = self.wait or kinetix.hooks.boss_times()
+	if wait > 0 then
+		player:start_boss_wait(fight.name, wait)
+	end
+end
+
 -- The time is over: everyone goes out.
 function Room:empty()
 	self:finish(self.fight ~= nil and self.fight.won == true)
@@ -473,7 +544,7 @@ local function ended_by(who)
 		if not fight.won then
 			if fight.number == number and not room.ends_with then
 				return room
-			elseif fight.last == key:lower() and room.region:contains(world.position(native.creature_position(who))) then
+			elseif fight.last[key:lower()] and room.region:contains(world.position(native.creature_position(who))) then
 				return room
 			end
 		end
@@ -530,6 +601,33 @@ on.login(function(player)
 	end
 end)
 
+------------------------------------------------------------- what they leave
+
+-- What scripts say of the bosses that leave something for everyone.
+local spoils = {} -- by name of the boss, a list of { odds, times, run }
+kinetix.spoils = spoils
+
+-- What a boss leaves for each player who fought it: { monster = name or names,
+-- odds = function(player, name), times = function(name), run = function(player,
+-- name, items) }. `odds` answers how many times likelier some things are, such
+-- as { [3043] = 2 }, `times` how many times likelier everything is, and `run`
+-- gets the types of what the player found.
+function on.spoils(given)
+	for option in pairs(given) do
+		if option ~= "monster" and option ~= "odds" and option ~= "times" and option ~= "run" then
+			error(("on.spoils has no option '%s'"):format(tostring(option)), 2)
+		end
+	end
+	if not given.monster or not (given.odds or given.times or given.run) then
+		error("on.spoils needs a 'monster', and 'odds', 'times' or 'run'", 2)
+	end
+	for _, name in ipairs(type(given.monster) == "table" and given.monster or { given.monster }) do
+		local key = name:lower()
+		spoils[key] = spoils[key] or {}
+		table.insert(spoils[key], given)
+	end
+end
+
 --------------------------------------------------------------- what is written
 
 -- What a script tells wrong is told as the server starts, and not as a team
@@ -543,7 +641,9 @@ function kinetix.check_boss_rooms()
 	for _, room in ipairs(rooms) do
 		if not room.trial then
 			check(room, room:name())
-			check(room, room.ends_with or room:name())
+			for name in pairs(room:last_ones()) do
+				check(room, name)
+			end
 		end
 		for _, row in ipairs(type(room.monsters) == "table" and room.monsters or {}) do
 			check(room, row[1])

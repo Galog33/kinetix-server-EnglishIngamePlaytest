@@ -511,9 +511,10 @@ end
 
 ------------------------------------------------------------------- the map
 
--- The nearest place to another where it may stand, itself too.
-function Creature:free_place(at, reach)
-	local found = _G.Creature.getClosestFreePosition(old(self), Position(at.x, at.y, at.z), reach or 1)
+-- The nearest place to another where it may stand, itself too. With `walks`,
+-- only one that it could get to on foot.
+function Creature:free_place(at, reach, walks)
+	local found = _G.Creature.getClosestFreePosition(old(self), Position(at.x, at.y, at.z), reach or 1, walks)
 	return found.x ~= 0 and world.position(found.x, found.y, found.z) or nil
 end
 

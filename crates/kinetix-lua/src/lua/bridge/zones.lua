@@ -227,7 +227,7 @@ local called = {
 	zoneAfterCreatureEnter = {}, zoneAfterCreatureLeave = {}, playerOnLoginComplete = {},
 	playerOnStorageUpdate = {},
 	playerOnKill = {}, playerOnThink = {}, partyOnDisband = {},
-	monsterOnDropLoot = {}, monsterPostDropLoot = {}, creatureOnCombat = {},
+	monsterOnDropLoot = {}, monsterPostDropLoot = {},
 }
 
 local EventCallback, callback_meta

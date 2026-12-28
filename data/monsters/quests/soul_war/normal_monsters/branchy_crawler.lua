@@ -10,7 +10,6 @@ monster("Branchy Crawler", {
 	},
 
 	retarget = false,
-	events = { "FourthTaintBossesPrepareDeath" },
 
 	says = { "Bones are just sticks. They break easily.", "Decay!", "I'll make you crawl, too!" },
 
@@ -30,7 +29,6 @@ monster("Branchy Crawler", {
 		{ "twiceslicer", chance = 0.42 },
 		{ "crystalline sword", chance = 0.39 },
 		{ "ruthless axe", chance = 0.33 },
-		{ "bag you desire", chance = 0.015 },
 	},
 
 	resists = { energy = -5, earth = 50, fire = -9, holy = 40, death = -15 },
@@ -46,8 +44,4 @@ monster("Branchy Crawler", {
 	},
 
 	armor = 100, defense = 100, mitigation = 3.04,
-
-	on_think = function(monster, interval)
-		monster:tryTeleportToPlayer("My growth is your death!")
-	end,
 })
