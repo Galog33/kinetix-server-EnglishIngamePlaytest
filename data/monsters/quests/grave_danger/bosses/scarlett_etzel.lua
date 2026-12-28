@@ -7,7 +7,6 @@ monster("Scarlett Etzel", {
 
 	boss = { number = 1804, rank = "archfoe" },
 
-	events = { "scarlettThink", "scarlettHealth", "grave_danger_death" },
 
 	says = {
 		"Galthen... is that you? ",

@@ -4,7 +4,6 @@ monster("Nightmarish Dream", {
 	race = "undead",
 
 	flees_below = 500,
-	events = { "dreamCourtsDeath" },
 
 	resists = { energy = -20 },
 	immune = { "paralysis", "invisibility" },

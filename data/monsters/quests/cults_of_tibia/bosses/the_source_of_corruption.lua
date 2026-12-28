@@ -10,7 +10,6 @@ monster("The Source of Corruption", {
 
 	retarget = { every = 5, chance = 20 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	reflects = { physical = 15, energy = 15, earth = 15, fire = 15, ["life drain"] = 15, ["mana drain"] = 15, drown = 15, ice = 15, holy = 15, death = 15 },
 	immune = { "paralysis", "invisibility" },

@@ -8,7 +8,6 @@ monster("World Devourer", {
 	boss = { number = 1228, rank = "nemesis" },
 
 	retarget = { every = 2, chance = 25 },
-	events = { "HeartBossDeath" },
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin

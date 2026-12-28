@@ -9,7 +9,6 @@ monster("Ravenous Hunger", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	says = { "SU-*burp* SUFFEEER!" },
 

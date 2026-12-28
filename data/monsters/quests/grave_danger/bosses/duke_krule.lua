@@ -1,6 +1,6 @@
 monster("Duke Krule", {
 	description = "Duke Krule",
-	health = 75000, experience = 55000, speed = 125,
+	health = 290000, experience = 55000, speed = 125,
 	outfit = { look = 1221, head = 8, body = 8, legs = 19, feet = 79, addons = 3 },
 	race = "venom",
 	corpse = 31599,
@@ -9,7 +9,6 @@ monster("Duke Krule", {
 	boss = { number = 1758, rank = "archfoe" },
 
 	prefers = { nearest = 100 },
-	events = { "grave_danger_death" },
 
 	loot = {
 		{ "platinum coin", count = 5 },

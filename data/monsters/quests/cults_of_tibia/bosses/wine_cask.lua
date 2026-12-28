@@ -5,7 +5,6 @@ monster("Wine Cask", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "Splash" },
 
 	resists = { fire = -25, ice = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },

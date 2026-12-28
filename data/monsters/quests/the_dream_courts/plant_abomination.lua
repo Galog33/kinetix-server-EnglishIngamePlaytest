@@ -4,7 +4,6 @@ monster("Plant Abomination", {
 	race = "undead",
 
 	steady = 85,
-	events = { "dreamCourtsDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

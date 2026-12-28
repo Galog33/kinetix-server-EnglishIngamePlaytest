@@ -6,7 +6,6 @@ monster("Overcharge", {
 
 	retarget = { every = 4, chance = 15 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "OverchargeDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

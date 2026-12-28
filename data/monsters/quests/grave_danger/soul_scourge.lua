@@ -1,5 +1,5 @@
 monster("Soul Scourge", {
-	health = 10000, experience = 0, speed = 90,
+	health = 6900, experience = 0, speed = 90,
 	outfit = { look = 300 },
 	race = "undead",
 

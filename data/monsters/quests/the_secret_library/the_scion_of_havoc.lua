@@ -1,6 +1,6 @@
 monster("The Scion of Havoc", {
 	description = "The Scion of Havoc",
-	health = 10000, experience = 0, speed = 175,
+	health = 100000, experience = 0, speed = 175,
 	outfit = { look = 875, head = 94, body = 79, legs = 79, feet = 79, addons = 3 },
 	race = "venom",
 	corpse = 23564,
@@ -12,7 +12,7 @@ monster("The Scion of Havoc", {
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
-		{ "melee", damage = { 0, 200 } },
+		{ "melee", damage = { 0, 500 } },
 		{ element = "physical", damage = { 0, 180 }, every = 1, chance = 15, range = 7, effect = "poff", missile = "snowball" },
 		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
 	},

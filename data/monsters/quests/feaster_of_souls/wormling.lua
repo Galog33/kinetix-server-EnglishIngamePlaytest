@@ -7,8 +7,10 @@ monster("Wormling", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "WormlingDeath" },
 
+	-- They heal it instead.
+	resists = { earth = 100, death = 100 },
+	absorbs = { earth = 100, death = 100 },
 	immune = { "paralysis", "outfit", "invisibility" },
 
 	attacks = {

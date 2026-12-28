@@ -9,7 +9,6 @@ monster("The False God", {
 
 	retarget = { every = 5, chance = 30 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	shouts = { "CREEEAK!" },
 

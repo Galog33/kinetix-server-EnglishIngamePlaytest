@@ -7,9 +7,7 @@ monster("The Corruptor of Souls", {
 
 	retarget = { every = 2, chance = 25 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
-	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ice = 100, holy = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

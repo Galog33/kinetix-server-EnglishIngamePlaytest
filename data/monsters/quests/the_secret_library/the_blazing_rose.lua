@@ -10,7 +10,6 @@ monster("The Blazing Rose", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "AsurasMechanic" },
 
 	resists = { energy = 20, earth = 20, fire = 100 },
 	immune = { "paralysis", "invisibility" },

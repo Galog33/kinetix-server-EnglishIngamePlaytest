@@ -9,7 +9,6 @@ monster("Gorzindel", {
 
 	retarget = { every = 2, chance = 4 },
 	prefers = { nearest = 100 },
-	events = { "gorzindelHealth" },
 
 	loot = {
 		{ "platinum coin", chance = 90 },

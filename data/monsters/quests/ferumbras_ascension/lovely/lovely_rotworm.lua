@@ -1,4 +1,5 @@
 monster("Lovely Rotworm", {
+	name = "Lonely Rotworm",
 	health = 65, experience = 40, speed = 58,
 	outfit = { look = 26 },
 	corpse = 5967,

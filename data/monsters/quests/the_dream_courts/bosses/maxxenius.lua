@@ -7,8 +7,6 @@ monster("Maxxenius", {
 
 	boss = { number = 1697, rank = "nemesis" },
 
-	events = { "dreamCourtsDeath" },
-
 	loot = {
 		{ 23529, chance = 14.29 }, -- ring of blue plasma
 		{ 23529, chance = 3.57 }, -- ring of blue plasma

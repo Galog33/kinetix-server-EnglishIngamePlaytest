@@ -47,6 +47,10 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         world.creature(who.0).and_then(Creature::master).map(Who)
     })?;
     // Who hurt it, how much and how many milliseconds ago, in a row.
+    natives.change(
+        "credit_wound",
+        |world, (who, by, amount): (Who, Who, u32)| world.credit_wound(who.0, by.0, amount),
+    )?;
     natives.add("wounds", |lua, who: Who| {
         let context = Context::of(lua)?;
         let wounds: Vec<_> = {

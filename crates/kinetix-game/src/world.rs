@@ -67,6 +67,8 @@ pub struct World {
     pub(crate) types: ItemTypes,
     /// Tiles that changed since the map was loaded.
     pub(crate) piles: Piles,
+    /// What came with small maps and could be taken; see `lay_map`.
+    pub(crate) laid: rustc_hash::FxHashSet<u64>,
     pub(crate) items: Items,
     /// Kept in order, so that everything runs the same way every time.
     pub(crate) parties: BTreeMap<PartyId, Party>,

@@ -3,6 +3,7 @@
 
 -- The Cursed Crystal: an ointment that unpetrifies, and wax for the ears.
 local tools, findings, passages = include("tools/common"), include("quests/findings"), include("quests/passages")
+local wanted = include("tools/quests")
 local places = include("quests/places")
 local at = world.position
 
@@ -208,6 +209,10 @@ on.use({
 on.use({
 	type = OINTMENT,
 	run = function(use)
+		-- Others want something unpetrified too.
+		if wanted.serve("ointment", use) then
+			return
+		end
 		local player, scream = use.player, use.target
 		if not is(scream, SCREAM) or player:quest(JOE) ~= 2 or not is_near(player) then
 			return false

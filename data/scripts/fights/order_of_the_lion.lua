@@ -44,7 +44,10 @@ on.death({
 	monster = "Usurper Commander",
 	run = function(event)
 		if room.fight and room.region:contains(event.position) and was_last(event) then
-			room:bring("Kesar", at(32444, 32515, 7))
+			local kesar = room:bring("Kesar", at(32444, 32515, 7))
+			if kesar then
+				kesar:when("hurt", function() return 0 end)
+			end
 			room:bring("Drume", at(32444, 32516, 7))
 		end
 	end,

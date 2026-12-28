@@ -10,7 +10,6 @@ monster("The Sandking", {
 
 	retarget = { every = 5, chance = 30 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	shouts = { "CRRRK!" },
 

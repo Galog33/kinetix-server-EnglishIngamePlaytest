@@ -9,7 +9,6 @@ monster("The Enraged Thorn Knight", {
 
 	retarget = false,
 	flees_below = 15,
-	events = { "ForgottenKnowledgeBossDeath", "HealthForgotten" },
 
 	says = { "You've killed my only friend!", "You will pay for this!" },
 	shouts = { "NOOOOO!" },
@@ -51,7 +50,7 @@ monster("The Enraged Thorn Knight", {
 		{ 22516 }, -- silver token
 	},
 
-	resists = { death = -100 },
+	resists = { death = 100 },
 	absorbs = { death = 100 },
 	immune = { "paralysis", "invisibility" },
 

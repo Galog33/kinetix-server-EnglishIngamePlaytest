@@ -96,8 +96,9 @@ local function is_plain(door)
 end
 
 -- Doors that open for one player, who is taken in, and close behind. `may_pass`
--- tells of a player and the action id of the door. With `mark` it is only about
--- the doors with that action id.
+-- tells of a player, the action id of the door and where it is, and may give
+-- its own refusal after the answer. With `mark` it is only about the doors with
+-- that action id.
 function doorway.restrict(rows, refusal, may_pass, mark)
 	local closed, open = doorway.by(rows, 1), doorway.by(rows, 2)
 
@@ -112,11 +113,14 @@ function doorway.restrict(rows, refusal, may_pass, mark)
 				if not doorway.close(door, row[1]) then
 					player:refuse("Sorry, not possible.")
 				end
-			elseif may_pass(player, door:action_id()) then
+				return
+			end
+			local passes, reason = may_pass(player, door:action_id(), door:position())
+			if passes then
 				doorway.open(door, row[2])
 				player:teleport(door:position())
 			else
-				player:message(refusal)
+				player:message(reason or refusal)
 			end
 		end,
 	})
@@ -125,9 +129,14 @@ function doorway.restrict(rows, refusal, may_pass, mark)
 		action_id = mark,
 		type = not mark and doorway.types(open) or nil,
 		run = function(step)
-			local player = step.creature
-			if player:is_player() and not is_plain(step.item) and not may_pass(player, step.item:action_id()) then
-				player:message(refusal)
+			local player, door = step.creature, step.item
+			-- What lies under a door may have the same action id.
+			if not player:is_player() or not open[door:type()] or is_plain(door) then
+				return
+			end
+			local passes, reason = may_pass(player, door:action_id(), step.position)
+			if not passes then
+				player:message(reason or refusal)
 				player:teleport(step.from)
 			end
 		end,
@@ -143,6 +152,25 @@ function doorway.restrict(rows, refusal, may_pass, mark)
 			end
 		end,
 	})
+end
+
+-- Doors of a quest that have an action id in common and each its own rule, in
+-- a list of { place, may_pass(player), refusal }. The refusal may be left out.
+function doorway.guard(mark, guards)
+	local rows, lists = {}, include("doors")
+	for _, list in ipairs({ lists.quest, lists.level }) do
+		for _, row in ipairs(list) do
+			rows[#rows + 1] = row
+		end
+	end
+	doorway.restrict(rows, "The door seems to be sealed against unwanted intruders.", function(player, _, place)
+		for _, guard in ipairs(guards) do
+			if guard[1] == place then
+				return guard[2](player), guard[3]
+			end
+		end
+		return false
+	end, mark)
 end
 
 return doorway

@@ -9,7 +9,6 @@ monster("Preceptor Lazare", {
 
 	retarget = { every = 2, chance = 10 },
 	prefers = { nearest = 100 },
-	events = { "killingLibrary" },
 
 	says = {
 		"There is nothing here for you and you will die alone.",

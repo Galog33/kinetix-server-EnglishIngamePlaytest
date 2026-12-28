@@ -63,6 +63,17 @@ function Creature:is_great_boss()
 	return self:is_monster() and old(self):getType():isRewardBoss()
 end
 
+-- Turns a monster into another kind, where it stands: whoever hurt it before
+-- still counts. It gets the health of the new kind or, with `keeps_health`,
+-- what it had. Returns the kind it was, to turn it back.
+function Creature:become(kind, keeps_health)
+	local before = native.monster_key(self)
+	if not native.monster_kind(kind, "name") then
+		error(("there is no monster '%s'"):format(tostring(kind)), 2)
+	end
+	return before and native.become_monster(self, kind, not keeps_health) and before or nil
+end
+
 function Creature:master()
 	return native.master_of(self)
 end
@@ -248,8 +259,11 @@ local ills = {
 	freezing = CONDITION_FREEZING, dazzle = CONDITION_DAZZLED, curse = CONDITION_CURSED,
 }
 
--- They hold it, and end only by name.
-local holds = { roots = CONDITION_ROOTED, fear = CONDITION_FEARED }
+-- They hold or weaken it, and end only by name.
+local holds = {
+	roots = CONDITION_ROOTED, fear = CONDITION_FEARED,
+	["lesser hex"] = CONDITION_LESSERHEX, ["intense hex"] = CONDITION_INTENSEHEX, ["greater hex"] = CONDITION_GREATERHEX,
+}
 
 local function ill(name)
 	return ills[name] or error(("there is no ill '%s'"):format(tostring(name)), 3)
@@ -261,7 +275,8 @@ function Creature:is_ill(name)
 end
 
 -- Ends what harms it: the ills named, or all of them. What holds it, "roots"
--- and "fear", ends only if named.
+-- and "fear", and the hexes ("lesser hex", "intense hex", "greater hex") end
+-- only if named.
 function Creature:cure(...)
 	for _, name in ipairs({ ... }) do
 		native.end_condition(self, holds[name] or ill(name))
@@ -279,6 +294,12 @@ function Creature:afflict(name, seconds)
 	local condition = Condition(holds[name] or ill(name))
 	condition:setTicks(milliseconds(seconds))
 	return old(self):addCondition(condition)
+end
+
+-- One of the hexes of monsters, with all that it does: "lesser", "intense" or
+-- "greater". Only `cure` ends it before its time.
+function Creature:put_hex(name, seconds)
+	return old(self):addCondition(kinetix.hex(name, milliseconds(seconds)))
 end
 
 -- Nothing hurts it while it is `immune`.
@@ -609,6 +630,11 @@ end
 -- Learns a spell, by its name.
 function Creature:learn(spell)
 	return old(self):learnSpell(spell)
+end
+
+-- Counts as if `by` had hurt it that much, for whom it rewards as it falls.
+function Creature:credit(by, amount)
+	native.credit_wound(self, by, whole(amount, "amount", 0, 2 ^ 31))
 end
 
 -- The players who hurt it, by themselves or with a summon, also as it dies.

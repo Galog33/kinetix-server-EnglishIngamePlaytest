@@ -10,7 +10,6 @@ monster("Brokul", {
 
 	retarget = { every = 1, chance = 10 },
 	flees_below = 60, steady = 60,
-	events = { "killingLibrary" },
 
 	loot = {
 		{ "small sapphire", chance = 2.854, count = 10 },

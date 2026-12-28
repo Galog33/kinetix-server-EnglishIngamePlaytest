@@ -12,7 +12,6 @@ monster("Minotaur Cult Follower", {
 	retarget = false,
 	steady = 95,
 	avoids = { "fire", "energy", "poison" },
-	events = { "MinotaurCultTaskDeath" },
 
 	says = { "We will rule!" },
 

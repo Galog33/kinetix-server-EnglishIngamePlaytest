@@ -8,7 +8,6 @@ monster("Zamulosh3", {
 	pushes_creatures = false,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "ZamuloshClone" },
 
 	says = { "I AM ZAMULOSH!" },
 

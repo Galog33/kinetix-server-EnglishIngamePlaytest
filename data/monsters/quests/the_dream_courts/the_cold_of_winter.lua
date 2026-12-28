@@ -7,6 +7,8 @@ monster("The Cold of Winter", {
 	retarget = false,
 	flees_below = 10,
 
+	resists = { ice = 100 },
+	absorbs = { ice = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

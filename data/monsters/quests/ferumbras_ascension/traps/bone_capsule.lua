@@ -5,7 +5,6 @@ monster("Bone Capsule", {
 	pushes_creatures = false,
 
 	retarget = false,
-	events = { "BoneCapsule" },
 
 	resists = { physical = -10, energy = -10, earth = 90, ice = -10, death = 20 },
 	immune = { "paralysis", "outfit", "invisibility" },

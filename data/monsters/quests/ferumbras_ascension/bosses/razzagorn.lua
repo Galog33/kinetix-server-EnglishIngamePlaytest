@@ -10,7 +10,6 @@ monster("Razzagorn", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 1,
-	events = { "AscendantBossesDeath" },
 
 	says = { "YOUR FUTILE ATTACKS ONLY FEED MY RAGE!", "YOU-ARE-WEAK!!", "DEEESTRUCTIOOON!!" },
 
@@ -69,11 +68,6 @@ monster("Razzagorn", {
 	defenses = {
 		{ heals = { 1000, 3000 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.48, lasts = 6 }, chance = 8, effect = "red magic" },
-		{ "razzagorn summon", chance = 3 },
 	},
 
-	summons = {
-		most = 2,
-		{ "Eruption of Destruction", chance = 15 },
-	},
 })

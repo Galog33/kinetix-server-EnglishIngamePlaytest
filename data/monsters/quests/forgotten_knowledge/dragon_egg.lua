@@ -6,9 +6,8 @@ monster("Dragon Egg", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	events = { "DragonEggPrepareDeath", "DragonEggHealthChange" },
 
-	resists = { fire = 10 },
+	resists = { fire = 100 },
 	absorbs = { fire = 100 },
 	immune = { "paralysis", "outfit", "invisibility" },
 

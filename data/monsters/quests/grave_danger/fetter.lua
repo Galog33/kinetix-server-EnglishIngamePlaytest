@@ -1,11 +1,10 @@
 monster("Fetter", {
-	health = 13500, experience = 0, speed = 140,
+	health = 5500, experience = 0, speed = 140,
 	outfit = { look = 235, head = 20 },
 	race = "undead",
 
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "fetter_death" },
 
 	resists = { physical = 90, energy = -8, earth = 100, fire = -8, ["life drain"] = 100, drown = 100, ice = 1, death = 100 },
 	immune = { "paralysis", "invisibility" },

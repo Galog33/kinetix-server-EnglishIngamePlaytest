@@ -5,7 +5,6 @@ monster("Ugly Monster", {
 
 	prefers = { nearest = 100 },
 	distance = 4,
-	events = { "UglyMonsterDeath", "UglyMonsterDrop" },
 
 	loot = {
 		{ "cobra crossbow", chance = 0.3 },

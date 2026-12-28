@@ -5,7 +5,6 @@ monster("Nargol The Impaler", {
 	reward_boss = true,
 
 	prefers = { nearest = 100 },
-	events = { "nargol_death" },
 
 	resists = { earth = 100, fire = -20, death = 100 },
 	absorbs = { earth = 100 },

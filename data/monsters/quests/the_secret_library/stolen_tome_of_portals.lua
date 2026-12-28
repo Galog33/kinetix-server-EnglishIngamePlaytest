@@ -6,7 +6,6 @@ monster("Stolen Tome of Portals", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "gorzindelDeath" },
 
 	resists = { energy = 10, earth = 50, fire = -10, death = 40 },
 	immune = { "paralysis", "invisibility" },

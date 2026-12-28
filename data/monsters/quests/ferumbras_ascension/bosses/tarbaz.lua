@@ -9,7 +9,6 @@ monster("Tarbaz", {
 	boss = { number = 1188, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	says = { "You are a failure." },
 

@@ -2,7 +2,6 @@ monster("The Armored Voidborn", {
 	description = "The Armored Voidborn",
 	health = 60000, experience = 0, speed = 125,
 	outfit = { look = 987 },
-	events = { "MachineDeath" },
 	reward_boss = true, pushes_creatures = false,
 
 	boss = { number = 1406, rank = "archfoe" },

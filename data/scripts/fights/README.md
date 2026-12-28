@@ -7,10 +7,10 @@ Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em al
 | `tibiadrome.lua` | A arena do Tibiadrome, onda por onda. Pontos, níveis e prêmios: `../../lib/tibiadrome.lua` |
 | `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Sala com alavanca e luta em fases |
 | `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
-| `cults_of_tibia.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua` | Salas em que algo acontece enquanto se luta |
+| `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
 | Os outros | Só salas com alavanca |
 
-O que cada chefe faz ao apanhar ainda está, em parte, em `data/global/scripts/quests`.
+O que alguns dos outros chefes fazem ao apanhar ainda está em `data/global/scripts/quests`.
 
 ## Criar uma sala com alavanca
 
@@ -35,10 +35,12 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 
 | Opção | O que faz | Se não disser |
 |---|---|---|
-| `boss` | Nome do chefe, ou uma função que o diz, para mudar com o dia | obrigatória |
+| `boss` | Nome do chefe, ou uma função que o diz, para mudar com o dia | ela ou `name` |
+| `name` | Nome da sala, quando não há chefe. Sem chefe não há espera | |
 | `at` | Onde ele nasce | um script o traz com `room:bring` |
-| `lever`, `action_id` ou `unique_id` | A alavanca | uma delas é obrigatória |
-| `places` | Onde o grupo fica | obrigatória |
+| `lever`, `action_id` ou `unique_id` | A alavanca | uma delas, ou `alone` |
+| `alone` | Em vez da alavanca e dos lugares: quem pisa ali entra sozinho | |
+| `places` | Onde o grupo fica | obrigatória, menos com `alone` |
 | `arrives` | Onde todos chegam, ou um lugar para cada um. Com `scatters = true`, o lugar é sorteado | obrigatória |
 | `area`, `areas` ou `region` | A sala | uma delas é obrigatória |
 | `exit` | Para onde se sai | obrigatória |
@@ -46,19 +48,23 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `monsters` | Quem vem com o chefe: uma lista, ou uma função que a devolve | ninguém |
 | `level`, `least` | Nível mínimo e número mínimo de jogadores | qualquer nível, 1 jogador |
 | `may` | Função que recebe o jogador e devolve se ele pode ir e, se não, o motivo | todos podem |
+| `team_may` | O mesmo, com a lista de quem vai | qualquer grupo |
 | `wait` | Segundos até poder lutar de novo; `0` é sem espera | 20 horas |
 | `time` | Segundos para vencer | 20 minutos |
 | `time_after` | Segundos para sair depois da vitória; `0` mantém o tempo da luta | 60 |
 | `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe | o chefe |
 | `difficulty` | `true` abre a janela de dificuldade | sem janela |
 | `closed` | `true` fecha a sala | aberta |
-| `began(room, fight, team)`, `ended(room, won)` | Suas funções, no começo e no fim | |
+| `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` | Suas funções: no começo, quando o chefe cai e no fim | |
 
 | Na sala | O que faz |
 |---|---|
 | `room:bring("Rat", lugar)` | Traz um monstro que some com a luta |
 | `room:later(segundos, função)` | Faz algo depois, só se a mesma luta continuar |
+| `room:every(segundos, função)` | Repete algo enquanto a luta durar |
 | `room:leaves_in(segundos)` | Recomeça o tempo para todos saírem |
+| `room:clear()` | Tira os monstros da sala |
+| `room:finish(venceu)` | Dá a luta por acabada, com o tempo para sair |
 | `room:empty()` | Acaba agora e tira todos |
 | `room.region` | A região da sala, como em "Regiões", abaixo |
 
@@ -113,8 +119,34 @@ end)
 | Quando | O que chega | O que devolver |
 |---|---|---|
 | `hurt` | `creature`, `by`, `damage`, `melee` | Quantas vezes o dano: 0 é nenhum. Nada: igual |
+| `healed` | `creature`, `by`, `amount` | Quantas vezes a cura |
 | `dying` | `creature`, `by` | `false` para não morrer |
 | `death` | `creature`, `corpse`, `killer`, `worst` | |
+| `heard` | `creature`, `by`, `text` | |
+
+Cada criatura tem uma função por acontecimento: a segunda toma o lugar da primeira.
+
+| Na criatura | O que faz |
+|---|---|
+| `monster:become("Rat King", true)` | Vira outro monstro; com `true`, com a vida que tinha |
+| `monster:credit(jogador, dano)` | Conta como dano dele na hora do prêmio |
+| `player:put_hex("lesser", segundos)` | Uma praga: `lesser`, `intense` ou `greater` |
+| `player:hazard_level()` | O nível de hazard que vale para o grupo |
+
+Peças prontas, com `local bosses = include("bosses")`:
+
+| Peça | O que faz |
+|---|---|
+| `bosses.marks` | Faz algo a cada tanto de vida perdida |
+| `bosses.turn(monstro, "Nome")` | Troca de forma e devolve a função que desfaz |
+| `bosses.reflect` | Devolve a quem bate parte do dano |
+| `bosses.share_life({ um, outro }, quando_cair)` | Uma vida só para todos. Quem bate em um conta em todos |
+| `bosses.swap(região, trocas)` | Troca monstros por outros |
+| `bosses.lives(monstro)` | Se ele ainda está vivo |
+| `bosses.circle(lugar, 3)`, `bosses.square(lugar, 3)`, `bosses.ring(lugar, 3)` | Os lugares em volta: círculo, quadrado ou só a borda |
+| `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Mostra o efeito e fere quem está ali |
+
+As opções de cada uma estão no começo de `data/lib/bosses.lua`.
 
 ## Regiões
 

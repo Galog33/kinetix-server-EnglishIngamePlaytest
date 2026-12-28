@@ -2,7 +2,7 @@ monster("Dark Soul", {
 	health = 5000, experience = 0, speed = 81,
 	outfit = { look = 714 },
 	race = "undead",
-	corpse = 23729,
+	corpse = 25774,
 	illusionable = true, pushes_creatures = false,
 
 	retarget = false,

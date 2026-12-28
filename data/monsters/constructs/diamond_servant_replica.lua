@@ -14,7 +14,6 @@ monster("Diamond Servant Replica", {
 	prefers = { nearest = 100 },
 	flees_below = 100,
 	avoids = { "fire" },
-	events = { "ReplicaServantDeath" },
 
 	loot = {
 		{ 9655, chance = 5.04 }, -- gear crystal

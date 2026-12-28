@@ -5,7 +5,6 @@ monster("Charged Anomaly", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 25 },
-	events = { "ChargedAnomalyDeath" },
 
 	resists = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },

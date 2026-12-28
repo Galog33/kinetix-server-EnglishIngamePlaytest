@@ -9,7 +9,6 @@ monster("Anomaly", {
 	boss = { number = 1219, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 25 },
-	events = { "AnomalyTransform", "HeartBossDeath" },
 
 	loot = {
 		{ 22721, count = 4 }, -- gold token

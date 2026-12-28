@@ -66,6 +66,16 @@ impl World {
             .map(|wound| (wound.by, wound.amount, wound.at))
     }
 
+    /// Counts as if one had hurt another, for what comes of it when it falls:
+    /// monsters that live off one life are fought through any of them.
+    pub fn credit_wound(&mut self, id: CreatureId, by: CreatureId, amount: u32) {
+        let now = self.now();
+        if let Some(creature) = self.creatures.get_mut(id) {
+            creature.remember_wound(by, amount, now);
+            self.note_effort(id, by, amount);
+        }
+    }
+
     /// Gives soul, or takes it, within what the vocation allows.
     pub fn add_soul(&mut self, id: CreatureId, amount: i32) {
         if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {

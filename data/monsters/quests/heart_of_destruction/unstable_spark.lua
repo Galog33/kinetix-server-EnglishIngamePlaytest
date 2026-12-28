@@ -5,7 +5,6 @@ monster("Unstable Spark", {
 	pushes_creatures = false,
 
 	retarget = { every = 4, chance = 15 },
-	events = { "SparkDeath" },
 
 	resists = { physical = -10, energy = -10, earth = -10, fire = -10, ["life drain"] = -10, ["mana drain"] = -10, drown = -10, ice = -10, holy = -10, death = 100 },
 	immune = { "paralysis", "invisibility" },

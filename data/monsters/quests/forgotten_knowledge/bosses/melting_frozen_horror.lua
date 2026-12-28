@@ -8,7 +8,6 @@ monster("Melting Frozen Horror", {
 	boss = { number = 1336, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 5 },
-	events = { "ForgottenKnowledgeBossDeath", "MeltingDeath" },
 
 	says = { "Chrrrrrk! Chrrrk!" },
 
@@ -38,7 +37,7 @@ monster("Melting Frozen Horror", {
 		{ "spark sphere" },
 	},
 
-	resists = { physical = 1, energy = -5, fire = -15, death = -1 },
+	resists = { physical = 1, energy = -5, fire = -15, death = -1, ice = 100 },
 	absorbs = { ice = 100 },
 	immune = { "paralysis", "invisibility" },
 

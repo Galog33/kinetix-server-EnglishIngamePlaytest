@@ -11,7 +11,6 @@ monster("Misguided Bully", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "GlowingRubbishAmuletDeath" },
 
 	says = { "Found one!", "You shall be guided.", "Fortune brought you here, now let us lead you." },
 

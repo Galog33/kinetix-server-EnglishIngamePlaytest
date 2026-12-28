@@ -8,7 +8,6 @@ monster("The Lord of the Lice", {
 	boss = { number = 1179, rank = "bane" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	says = {
 		"Feel the fever!",

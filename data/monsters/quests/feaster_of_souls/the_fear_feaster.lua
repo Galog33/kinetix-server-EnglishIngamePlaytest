@@ -1,6 +1,6 @@
 monster("The Fear Feaster", {
 	description = "The Fear Feaster",
-	health = 300000, experience = 30000, speed = 125,
+	health = 290000, experience = 30000, speed = 125,
 	outfit = { look = 1276 },
 	race = "undead",
 	corpse = 32737,
@@ -10,7 +10,6 @@ monster("The Fear Feaster", {
 
 	retarget = false,
 	flees_below = 1, steady = 95,
-	events = { "FeasterOfSoulsBossDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 96.08, count = 2 },

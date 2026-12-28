@@ -9,7 +9,6 @@ monster("Rupture", {
 	boss = { number = 1225, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 25 },
-	events = { "RuptureResonance", "RuptureHeal", "HeartBossDeath" },
 
 	loot = {
 		{ 3031, count = 200 }, -- gold coin

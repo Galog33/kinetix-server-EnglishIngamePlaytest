@@ -9,7 +9,6 @@ monster("Realityquake", {
 	boss = { number = 1218, rank = "archfoe" },
 
 	retarget = { every = 3, chance = 20 },
-	events = { "HeartBossDeath" },
 
 	loot = {
 		{ 3031, count = 200 }, -- gold coin

@@ -6,7 +6,6 @@ monster("Kesar", {
 	prefers = { nearest = 100 },
 	steady = 70,
 	side = "lion", fights = { "lion usurper" },
-	events = { "KesarImmortal" },
 
 	immune = { "paralysis", "invisibility" },
 

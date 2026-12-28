@@ -5,7 +5,6 @@ monster("Depolarized Crackler", {
 	pushes_creatures = false,
 
 	retarget = { every = 4, chance = 15 },
-	events = { "DepolarizedTransform", "DepolarizedDeath" },
 
 	resists = { energy = 100, earth = -1, holy = -9, death = 1 },
 	immune = { "paralysis", "invisibility" },

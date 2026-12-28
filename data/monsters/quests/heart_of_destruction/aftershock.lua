@@ -6,7 +6,6 @@ monster("Aftershock", {
 	reward_boss = true,
 
 	retarget = { every = 3, chance = 20 },
-	events = { "ShocksDeath", "AftershockTransform" },
 
 	resists = { physical = 100, energy = 100, fire = 100, ice = 100 },
 	immune = { "paralysis", "invisibility" },

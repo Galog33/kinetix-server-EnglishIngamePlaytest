@@ -11,7 +11,6 @@ monster("Eradicator2", {
 
 	retarget = { every = 2, chance = 25 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "HeartBossDeath", "EradicatorTransform" },
 
 	loot = {
 		{ 3031, count = 200 }, -- gold coin

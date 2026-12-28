@@ -9,7 +9,6 @@ monster("Dazed Leaf Golem", {
 	boss = { number = 1578, rank = "bane" },
 
 	retarget = false,
-	events = { "killingLibrary" },
 
 	loot = {
 		{ "gold coin", count = 442 },

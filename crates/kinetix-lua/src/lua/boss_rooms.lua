@@ -17,11 +17,11 @@ local fought = {} -- those with a fight going on, as keys
 kinetix.boss_rooms = rooms
 
 local known = {
-	boss = 1, at = 1, brings = 1, monsters = 1, ends_with = 1,
+	boss = 1, name = 1, at = 1, brings = 1, monsters = 1, ends_with = 1,
 	lever = 1, action_id = 1, unique_id = 1, places = 1, arrives = 1, scatters = 1,
-	area = 1, areas = 1, region = 1, exit = 1, portal = 1,
-	level = 1, least = 1, may = 1, wait = 1, time = 1, time_after = 1, difficulty = 1, closed = 1,
-	began = 1, ended = 1,
+	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1,
+	level = 1, least = 1, may = 1, team_may = 1, wait = 1, time = 1, time_after = 1, difficulty = 1, closed = 1,
+	began = 1, fell = 1, ended = 1,
 }
 
 local Room = {}
@@ -101,15 +101,24 @@ function world.boss_room(given)
 			error(("a room of a boss has no option '%s'"):format(tostring(option)), 2)
 		end
 	end
-	for _, option in ipairs({ "boss", "places", "arrives", "exit" }) do
+	if given.alone then
+		given.places = { given.alone }
+	end
+	for _, option in ipairs({ "places", "arrives", "exit" }) do
 		if given[option] == nil then
 			error(("a room of a boss needs '%s'"):format(option), 2)
 		end
+	end
+	if (given.boss == nil) == (given.name == nil) then
+		error("a room needs a 'boss' or, if none is there, a 'name'", 2)
 	end
 	local room = setmetatable({}, Room)
 	for option, value in pairs(given) do
 		room[option] = value
 	end
+	-- Without a boss there is nothing to wait for again.
+	room.boss, room.name = given.boss or given.name, nil
+	room.trial, room.wait = given.boss == nil, given.wait or given.boss == nil and 0 or nil
 	room.level, room.least = given.level or 0, given.least or 1
 	room.time_after = given.time_after or TIME_AFTER
 	room.region = given.region or world.region({ areas = given.areas or { given.area }, bars_servants = true })
@@ -126,10 +135,25 @@ function world.boss_room(given)
 		end
 	end
 
-	on.use({
-		position = given.lever, action_id = given.action_id, unique_id = given.unique_id,
-		run = function(use) return room:pull(use.player) end,
-	})
+	if given.alone then
+		on.step_in({
+			position = given.alone,
+			run = function(step)
+				local player = step.creature
+				if player:is_player() then
+					room:pull(player)
+					if player:position() == given.alone then
+						player:teleport(step.from)
+					end
+				end
+			end,
+		})
+	else
+		on.use({
+			position = given.lever, action_id = given.action_id, unique_id = given.unique_id,
+			run = function(use) return room:pull(use.player) end,
+		})
+	end
 	if given.portal then
 		on.step_in({
 			position = given.portal,
@@ -193,8 +217,11 @@ end
 -- Brings a monster that leaves with the fight, wherever it is by then.
 function Room:bring(name, at)
 	local monster = world.monster(name, at)
-	if monster then
+	-- What it stepped on may have taken it away already.
+	if monster and monster:exists() then
 		self.brought[monster:number()] = true
+	elseif monster then
+		return nil
 	else
 		native.log("warn", ("no %s could come to the room of %s"):format(name, self:name()))
 	end
@@ -206,6 +233,16 @@ function Room:later(seconds, run)
 	local fight = self.fight
 	return kinetix.after(math.floor(seconds * 1000), function()
 		if self.fight == fight and fight then
+			run()
+		end
+	end)
+end
+
+-- Runs something every so many seconds for as long as the fight goes on.
+function Room:every(seconds, run)
+	self:later(seconds, function()
+		if not self.fight.won then
+			self:every(seconds, run)
 			run()
 		end
 	end)
@@ -259,6 +296,12 @@ function Room:refuses(leader, team)
 	if #team < self.least then
 		tell_all(team, ("You need %d qualified players for this challenge."):format(self.least))
 		return true
+	elseif self.team_may then
+		local may, reason = self.team_may(team)
+		if not may then
+			tell_all(team, reason)
+			return true
+		end
 	end
 	return holds_back(leader, team, function(player)
 		if player:level() < self.level and not is_staff(player) then
@@ -459,6 +502,9 @@ function kinetix.boss_fell(who)
 			end
 		end
 	end
+	if room.fell then
+		run_safely("a room of a boss", room.fell, room, room.region:players())
+	end
 	if room.time_after > 0 then
 		local name = room:title()
 		local title = name:lower():find("^the ") and name or "The " .. name
@@ -495,8 +541,10 @@ function kinetix.check_boss_rooms()
 		end
 	end
 	for _, room in ipairs(rooms) do
-		check(room, room:name())
-		check(room, room.ends_with or room:name())
+		if not room.trial then
+			check(room, room:name())
+			check(room, room.ends_with or room:name())
+		end
 		for _, row in ipairs(type(room.monsters) == "table" and room.monsters or {}) do
 			check(room, row[1])
 		end

@@ -6,7 +6,6 @@ monster("Mind-Wrecking Dream", {
 
 	retarget = { every = 5, chance = 20 },
 	steady = 80,
-	events = { "dreamCourtsDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

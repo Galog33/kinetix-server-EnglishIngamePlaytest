@@ -52,30 +52,6 @@ monster_spell("plagirath summon", {
 	},
 })
 
-monster_spell("razzagorn summon", {
-	summons = {
-		monster = "Demon", count = 4, free = true,
-		within = { { x = 33416, y = 32460, z = 14 }, { x = 33431, y = 32474, z = 14 } },
-	},
-})
-
-local SHULGRAX = { { x = 33478, y = 32781, z = 13 }, { x = 33491, y = 32793, z = 13 } }
-
-monster_spell("shulgrax summon", {
-	summons = {
-		{ monster = "Sin Devourer", count = 4, most = 8, within = SHULGRAX },
-		{ monster = "Damned Soul", count = 4, most = 8, free = true, within = SHULGRAX },
-	},
-})
-
-monster_spell("tenebris summon", {
-	effect = "red magic",
-	summons = {
-		monster = "Shadow Fiend", count = 1, free = true, saying = "The shadow fiend revives!",
-		within = { { x = 32906, y = 31594, z = 14 }, { x = 32918, y = 31604, z = 14 } },
-	},
-})
-
 ------------------------------------------------------------ Heart of Destruction
 
 monster_spell("destruction summon", {
@@ -139,25 +115,19 @@ monster_spell("the welter summon2", {
 	end,
 })
 
--- Only who hurts it with poison or bleeding makes the souls come out.
+-- Only what hurts it little by little makes the souls come out.
+local LITTLE_BY_LITTLE = { "poison", "bleeding", "fire", "energy", "curse", "dazzle", "freezing" }
+
 monster_spell("soulcatcher summon", {
 	cast = function(cast)
-		if not (cast.caster:has_condition("poison") or cast.caster:has_condition("bleeding")) then
-			return false
+		for _, ill in ipairs(LITTLE_BY_LITTLE) do
+			if cast.caster:is_ill(ill) then
+				world.monster("Corrupted Soul", cast.at:offset(0, -1))
+				world.effect(cast.at, "teleport")
+				return
+			end
 		end
-		world.monster("Corrupted Soul", cast.at:offset(0, -1))
-		world.effect(cast.at, "teleport")
-	end,
-})
-
-local OF_TIME = { ["the freezing time guardian"] = "Lost Time", ["the blazing time guardian"] = "Time Waster" }
-
-monster_spell("time guardian lost time", {
-	cast = function(cast)
-		local monster = OF_TIME[cast.caster:name():lower()]
-		if monster and cast.at.z == 15 then
-			world.monster(monster, cast.at:offset(math.random(-2, 2), math.random(-2, 2)))
-		end
+		return false
 	end,
 })
 

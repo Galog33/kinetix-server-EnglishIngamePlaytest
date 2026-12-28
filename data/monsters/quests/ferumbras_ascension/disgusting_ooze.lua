@@ -6,7 +6,6 @@ monster("Disgusting Ooze", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 85,
-	events = { "DisgustingOozeDeath" },
 
 	loot = {
 		{ 3031, count = 272 }, -- gold coin

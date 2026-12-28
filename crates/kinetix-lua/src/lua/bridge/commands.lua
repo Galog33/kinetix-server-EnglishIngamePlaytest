@@ -647,6 +647,27 @@ function Creature:show_notice(text)
 	return old(self):popupFYI(text)
 end
 
+-- Puts a small map in the place of what is there; the path begins in `data`.
+-- What players left there stays, and so do creatures.
+--
+-- area  only what the file has here: { west, north, east, south }
+-- by    puts it so many steps { east, south } of where the file has it
+function world.lay_map(path, part)
+	part = part or {}
+	local by = part.by
+	native.lay_map(parts.folder .. "/" .. path, part.area, by and by[1], by and by[2])
+end
+
+-- The window of who died, for quests where a player only seems to. See
+-- `on.come_back`.
+function Creature:show_death()
+	local message = NetworkMessage()
+	for _, byte in ipairs({ 0x28, 0, 0, 0 }) do
+		message:addByte(byte)
+	end
+	return message:sendToPlayer(old(self))
+end
+
 -- A sound that goes on where the player is: "ambient" or "music".
 function Creature:play(kind, sound)
 	local send = kind == "music" and "sendMusicSoundEffect" or "sendAmbientSoundEffect"

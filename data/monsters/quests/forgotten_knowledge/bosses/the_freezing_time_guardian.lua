@@ -1,6 +1,6 @@
 monster("The Freezing Time Guardian", {
 	description = "The Freezing Time Guardian",
-	health = 150000, experience = 50000, speed = 170,
+	health = 290000, experience = 50000, speed = 170,
 	outfit = { look = 943 },
 	race = "undead",
 	corpse = 25085,
@@ -8,7 +8,6 @@ monster("The Freezing Time Guardian", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 5 },
-	events = { "ForgottenKnowledgeBossDeath" },
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
@@ -34,7 +33,7 @@ monster("The Freezing Time Guardian", {
 		{ 22516 }, -- silver token
 	},
 
-	resists = { fire = -1, ice = -100 },
+	resists = { fire = -1, ice = 100 },
 	absorbs = { ice = 100 },
 	immune = { "paralysis", "invisibility" },
 
@@ -50,7 +49,4 @@ monster("The Freezing Time Guardian", {
 	},
 
 	armor = 70, defense = 70,
-	defenses = {
-		{ "time guardian lost time", chance = 10 },
-	},
 })

@@ -3,7 +3,6 @@ monster("Eshtaba The Conjurer Stop", {
 	description = "Eshtaba The Conjurer",
 	health = 15000, experience = 0, speed = 0,
 	outfit = { look = 149, head = 95, body = 68, legs = 68, feet = 68, addons = 3 },
-	events = { "HealthPillar" },
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,

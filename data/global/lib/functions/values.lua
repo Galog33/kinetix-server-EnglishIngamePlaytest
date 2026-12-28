@@ -47,5 +47,3 @@ end
 
 -- Where something is, when it is not on the ground.
 CONTAINER_POSITION = 0xFFFF
-
-SCARLETT_MAY_TRANSFORM, SCARLETT_MAY_DIE = 0, 0

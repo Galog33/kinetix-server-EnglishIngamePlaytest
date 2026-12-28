@@ -5,7 +5,6 @@ monster("The Book of Death", {
 	race = "undead",
 
 	retarget = { every = 5, chance = 8 },
-	events = { "ghuloshDeath" },
 
 	resists = { physical = 50, energy = 50, earth = 50, ice = 50, holy = 50 },
 	immune = { "paralysis", "invisibility" },

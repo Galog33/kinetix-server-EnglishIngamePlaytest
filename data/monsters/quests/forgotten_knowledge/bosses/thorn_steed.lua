@@ -7,7 +7,7 @@ monster("Thorn Steed", {
 	retarget = false,
 	flees_below = 15,
 
-	resists = { energy = 50, earth = 100, ice = 40, death = -100 },
+	resists = { energy = 50, earth = 100, ice = 40, death = 100 },
 	absorbs = { death = 100 },
 	immune = { "paralysis", "invisibility" },
 

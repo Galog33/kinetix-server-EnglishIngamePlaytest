@@ -11,7 +11,6 @@ monster("Minotaur Cult Prophet", {
 
 	steady = 95,
 	avoids = { "fire", "energy", "poison" },
-	events = { "MinotaurCultTaskDeath" },
 
 	says = { "Bow to the power of the iron bull!" },
 

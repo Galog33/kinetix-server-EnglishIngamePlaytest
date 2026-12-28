@@ -7,7 +7,6 @@ monster("Gaffir", {
 
 	boss = { number = 1778, rank = "bane" },
 
-	events = { "UglyMonsterSpawn", "UglyMonsterCleanup", "grave_danger_death" },
 
 	loot = {
 		{ "platinum coin", count = 17 },

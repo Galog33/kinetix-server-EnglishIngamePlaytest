@@ -10,7 +10,6 @@ monster("The Unarmored Voidborn", {
 
 	retarget = { every = 5, chance = 50 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	loot = {
 		{ "magic sulphur", chance = 8.92, count = 10 },

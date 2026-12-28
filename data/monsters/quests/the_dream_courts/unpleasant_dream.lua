@@ -4,7 +4,6 @@ monster("Unpleasant Dream", {
 	pushes_creatures = false,
 
 	retarget = false,
-	events = { "dreamCourtsDeath" },
 
 	resists = { energy = 10, earth = 100 },
 	immune = { "paralysis", "invisibility" },

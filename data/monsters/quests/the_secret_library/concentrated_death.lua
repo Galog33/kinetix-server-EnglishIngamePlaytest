@@ -8,7 +8,6 @@ monster("Concentrated Death", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "energy" },
-	events = { "ghuloshDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

@@ -5,7 +5,6 @@ monster("Corrupted Soul", {
 
 	retarget = { every = 2, chance = 5 },
 	prefers = { nearest = 100 },
-	events = { "CorruptedSoul" },
 
 	resists = { earth = 1 },
 	immune = { "paralysis", "invisibility" },

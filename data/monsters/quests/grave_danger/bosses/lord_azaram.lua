@@ -9,7 +9,6 @@ monster("Lord Azaram", {
 	boss = { number = 1756, rank = "archfoe" },
 
 	prefers = { nearest = 100 },
-	events = { "azaram_health", "azaram_summon" },
 
 	loot = {
 		{ "platinum coin", count = 5 },

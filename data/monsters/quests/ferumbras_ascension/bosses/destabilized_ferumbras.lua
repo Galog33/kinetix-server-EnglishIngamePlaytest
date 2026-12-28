@@ -6,7 +6,6 @@ monster("Destabilized Ferumbras", {
 	reward_boss = true,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "FerumbrasMortalShell" },
 
 	immune = { "paralysis", "outfit", "invisibility" },
 

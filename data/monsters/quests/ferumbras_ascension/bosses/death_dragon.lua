@@ -5,7 +5,6 @@ monster("Death Dragon", {
 
 	retarget = { every = 2, chance = 5 },
 	flees_below = 700,
-	events = { "DeathDragon" },
 
 	loot = {
 		{ 6499, chance = 14.58 }, -- demonic essence

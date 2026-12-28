@@ -1,4 +1,5 @@
 monster("Lovely Souleater", {
+	name = "Lonely Souleater",
 	health = 1100, experience = 1300, speed = 105,
 	outfit = { look = 355 },
 	race = "undead",

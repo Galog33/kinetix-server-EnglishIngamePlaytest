@@ -6,7 +6,6 @@ monster("Charged Disruption", {
 
 	retarget = { every = 4, chance = 15 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "ChargedDisruptionTransform", "HeartMinionDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

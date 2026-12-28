@@ -4,11 +4,10 @@ monster("Mounted Thorn Knight", {
 	outfit = { look = 512, head = 80, body = 100, legs = 6, feet = 119, addons = 3, mount = 626 },
 
 	retarget = false,
-	events = { "ThornKnightDeath", "HealthForgotten" },
 
 	says = { "I'm the hunter and you are my prey!" },
 
-	resists = { energy = 50, earth = 100, ice = 40, death = -100 },
+	resists = { energy = 50, earth = 100, ice = 40, death = 100 },
 	absorbs = { death = 100 },
 	immune = { "paralysis", "invisibility" },
 

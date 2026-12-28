@@ -1,6 +1,6 @@
 monster("Sir Nictros", {
 	description = "Sir Nictros",
-	health = 75000, experience = 55000, speed = 125,
+	health = 150000, experience = 55000, speed = 125,
 	outfit = { look = 1222, head = 101, body = 79, addons = 2 },
 	race = "venom",
 	corpse = 31599,

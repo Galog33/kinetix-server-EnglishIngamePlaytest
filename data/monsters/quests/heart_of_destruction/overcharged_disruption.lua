@@ -5,7 +5,6 @@ monster("Overcharged Disruption", {
 	reward_boss = true, pushes_creatures = false,
 
 	retarget = { every = 4, chance = 15 },
-	events = { "HeartMinionDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

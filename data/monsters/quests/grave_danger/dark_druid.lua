@@ -1,5 +1,6 @@
 monster("Dark Druid", {
-	health = 1800, experience = 0, speed = 125,
+	-- ASSUMED(15.40): as much as the Dark Merudri.
+	health = 6500, experience = 0, speed = 125,
 	outfit = { look = 144, head = 95, body = 95, legs = 95, feet = 95, addons = 1 },
 	corpse = 31205,
 

@@ -45,14 +45,17 @@ local hex_does = {
 	},
 }
 
-local function hex(name)
-	local condition = Condition(hex_kinds[name])
-	condition:setTicks(HEX_LASTS)
+local function hex(name, lasts)
+	local kind = hex_kinds[name] or error(("there is no hex '%s'"):format(tostring(name)), 3)
+	local condition = Condition(kind)
+	condition:setTicks(lasts or HEX_LASTS)
 	for parameter, value in pairs(hex_does[name]) do
 		condition:setParameter(parameter, value)
 	end
 	return condition
 end
+
+kinetix.hex = hex
 
 -- The hex after the one it has now, which ends.
 local function worse_hex(target)

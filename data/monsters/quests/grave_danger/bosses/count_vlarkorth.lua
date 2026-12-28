@@ -1,6 +1,6 @@
 monster("Count Vlarkorth", {
 	description = "Count Vlarkorth",
-	health = 75000, experience = 55000, speed = 125,
+	health = 300000, experience = 55000, speed = 125,
 	outfit = { look = 1221, head = 19, legs = 83, feet = 20, addons = 1 },
 	race = "venom",
 	corpse = 31599,
@@ -9,7 +9,6 @@ monster("Count Vlarkorth", {
 	boss = { number = 1753, rank = "archfoe" },
 
 	prefers = { nearest = 100 },
-	events = { "count_vlarkorth_transform", "grave_danger_death" },
 
 	loot = {
 		{ "platinum coin", count = 5 },

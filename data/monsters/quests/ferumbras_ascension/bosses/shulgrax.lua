@@ -1,6 +1,6 @@
 monster("Shulgrax", {
 	description = "Shulgrax",
-	health = 40000, experience = 500000, speed = 160,
+	health = 290000, experience = 500000, speed = 160,
 	outfit = { look = 842, body = 62, legs = 2, feet = 87, addons = 1 },
 	race = "undead",
 	corpse = 22495,
@@ -9,7 +9,6 @@ monster("Shulgrax", {
 	boss = { number = 1191, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	says = { "DAMMMMNNNNAAATIONN!" },
 	shouts = { "I WILL FEAST ON YOUR SOUL!", "YOU ARE ALL DAMNED!" },
@@ -70,7 +69,6 @@ monster("Shulgrax", {
 	armor = 55, defense = 65,
 	defenses = {
 		{ heals = { 400, 6000 }, every = 3, chance = 35, effect = "blue magic" },
-		{ "shulgrax summon", every = 5, chance = 5 },
 		{ hastens = { by = 0.44, lasts = 6 }, every = 4, chance = 80, effect = "red magic" },
 	},
 })

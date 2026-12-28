@@ -11,7 +11,6 @@ monster("Essence of Malice", {
 
 	retarget = { every = 4, chance = 5 },
 	flees_below = 366, steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	says = { "Your demised will please me!", "You will suffer!" },
 

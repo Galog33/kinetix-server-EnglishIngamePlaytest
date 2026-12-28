@@ -5,7 +5,6 @@ monster("Liquor Spirit", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "Evaporate" },
 
 	resists = { death = 100 },
 	immune = { "paralysis", "invisibility" },

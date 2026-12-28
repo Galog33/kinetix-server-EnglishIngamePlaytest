@@ -9,7 +9,6 @@ monster("The Souldespoiler", {
 
 	retarget = { every = 6, chance = 30 },
 	steady = 95,
-	events = { "CultsOfTibiaBossDeath" },
 
 	says = { "Stop freeing the souls! They are mine alone!", "The souls shall not escape me! ", " You will be mine!" },
 

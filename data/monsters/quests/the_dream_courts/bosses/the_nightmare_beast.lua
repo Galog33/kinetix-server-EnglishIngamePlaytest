@@ -7,8 +7,6 @@ monster("The Nightmare Beast", {
 
 	boss = { number = 1718, rank = "archfoe" },
 
-	events = { "dreamCourtsDeath" },
-
 	loot = {
 		{ 23542, chance = 6.45 }, -- collar of blue plasma
 		{ 23529, chance = 3.23 }, -- ring of blue plasma

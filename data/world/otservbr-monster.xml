@@ -137417,10 +137417,6 @@
 		<monster name="Necromancer" x="8" y="11" z="11" spawntime="90" />
 		<monster name="Ancient Scarab" x="11" y="11" z="11" spawntime="90" />
 	</monster>
-	<monster centerx="33459" centery="32843" centerz="11" radius="7">
-		<monster name="Guilt" x="-4" y="-2" z="11" spawntime="90" />
-		<monster name="Guilt" x="4" y="-2" z="11" spawntime="90" />
-	</monster>
 	<monster centerx="33056" centery="32846" centerz="11" radius="4">
 		<monster name="Skeleton" x="1" y="-3" z="11" spawntime="90" />
 		<monster name="Skeleton" x="2" y="0" z="11" spawntime="90" />
@@ -150785,21 +150781,6 @@
 		<monster name="Ghoul" x="2" y="0" z="12" spawntime="90" />
 		<monster name="Scorpion" x="-2" y="3" z="12" spawntime="90" />
 	</monster>
-	<monster centerx="33456" centery="32847" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-1" z="12" spawntime="90" />
-		<monster name="Despair" x="2" y="1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33463" centery="32847" centerz="12" radius="3">
-		<monster name="Guilt" x="-1" y="0" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33484" centery="32847" centerz="12" radius="3">
-		<monster name="Guilt" x="-3" y="0" z="12" spawntime="90" />
-		<monster name="Guilt" x="2" y="0" z="12" spawntime="90" />
-		<monster name="Despair" x="-2" y="2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33505" centery="32847" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-2" z="12" spawntime="90" />
-	</monster>
 	<monster centerx="33239" centery="32848" centerz="12" radius="3">
 		<monster name="Cave Rat" x="3" y="-1" z="12" spawntime="90" />
 		<monster name="Cave Rat" x="3" y="1" z="12" spawntime="90" />
@@ -150851,28 +150832,6 @@
 		<monster name="Larva" x="4" y="1" z="12" spawntime="90" />
 		<monster name="Larva" x="0" y="4" z="12" spawntime="90" />
 	</monster>
-	<monster centerx="33456" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="-1" y="-1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33463" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33477" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-3" z="12" spawntime="90" />
-		<monster name="Guilt" x="3" y="1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33484" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="0" y="-2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33491" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="0" y="-1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33498" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="-1" y="2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33505" centery="32854" centerz="12" radius="3">
-		<monster name="Guilt" x="1" y="-2" z="12" spawntime="90" />
-	</monster>
 	<monster centerx="33055" centery="32856" centerz="12" radius="2">
 		<monster name="Scarab" x="-1" y="1" z="12" spawntime="90" />
 	</monster>
@@ -150897,27 +150856,6 @@
 		<monster name="Skeleton" x="0" y="-2" z="12" spawntime="90" />
 		<monster name="Skeleton" x="2" y="0" z="12" spawntime="90" />
 		<monster name="Skeleton" x="-2" y="1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33449" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33470" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="-3" y="-3" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33477" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33484" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="2" y="-1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33491" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="1" y="3" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33498" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="-3" y="2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33505" centery="32861" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="0" z="12" spawntime="90" />
 	</monster>
 	<monster centerx="33076" centery="32862" centerz="12" radius="3">
 		<monster name="Scorpion" x="-2" y="0" z="12" spawntime="90" />
@@ -150969,32 +150907,6 @@
 		<monster name="Mummy" x="0" y="-2" z="12" spawntime="90" />
 		<monster name="Mummy" x="1" y="3" z="12" spawntime="90" />
 	</monster>
-	<monster centerx="33449" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="0" y="1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33456" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="-3" y="-3" z="12" spawntime="90" />
-		<monster name="Guilt" x="0" y="2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33463" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="-2" y="-3" z="12" spawntime="90" />
-		<monster name="Guilt" x="1" y="1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33470" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="3" y="-2" z="12" spawntime="90" />
-		<monster name="Guilt" x="-1" y="0" z="12" spawntime="90" />
-		<monster name="Despair" x="0" y="3" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33477" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="1" y="-2" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33484" centery="32868" centerz="12" radius="3">
-		<monster name="Guilt" x="2" y="0" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33498" centery="32868" centerz="12" radius="3">
-		<monster name="Despair" x="-3" y="-1" z="12" spawntime="90" />
-		<monster name="Guilt" x="-1" y="0" z="12" spawntime="90" />
-	</monster>
 	<monster centerx="33091" centery="32869" centerz="12" radius="4">
 		<monster name="Ghoul" x="1" y="-2" z="12" spawntime="90" />
 		<monster name="Ghoul" x="0" y="2" z="12" spawntime="90" />
@@ -151013,9 +150925,6 @@
 	</monster>
 	<monster centerx="33009" centery="32875" centerz="12" radius="2">
 		<monster name="Larva" x="0" y="-1" z="12" spawntime="90" />
-	</monster>
-	<monster centerx="33491" centery="32875" centerz="12" radius="3">
-		<monster name="Guilt" x="2" y="-2" z="12" spawntime="90" />
 	</monster>
 	<monster centerx="33076" centery="32876" centerz="12" radius="3">
 		<monster name="Ghoul" x="0" y="0" z="12" spawntime="90" />
@@ -165297,9 +165206,6 @@
 	<monster centerx="33303" centery="31458" centerz="14" radius="1">
 		<monster name="Grimeleech" x="0" y="0" z="14" spawntime="60" />
 	</monster>
-	<monster centerx="33391" centery="31458" centerz="14" radius="10">
-		<monster name="Void" x="0" y="3" z="14" spawntime="10" />
-	</monster>
 	<monster centerx="32774" centery="31460" centerz="14" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
 	</monster>
@@ -165365,17 +165271,11 @@
 	<monster centerx="32606" centery="31467" centerz="14" radius="1">
 		<monster name="Dwarf" x="1" y="0" z="14" spawntime="90" />
 	</monster>
-	<monster centerx="33379" centery="31467" centerz="14" radius="10">
-		<monster name="Electric Sparks" x="0" y="1" z="14" spawntime="10" />
-	</monster>
 	<monster centerx="32048" centery="31468" centerz="14" radius="1">
 		<monster name="Tremendous Tyrant" x="0" y="0" z="14" spawntime="60" />
 	</monster>
 	<monster centerx="33309" centery="31468" centerz="14" radius="3">
 		<monster name="Grimeleech" x="3" y="-3" z="14" spawntime="60" />
-	</monster>
-	<monster centerx="33405" centery="31468" centerz="14" radius="1">
-		<monster name="Electric Sparks" x="0" y="0" z="14" spawntime="10" />
 	</monster>
 	<monster centerx="33547" centery="31468" centerz="14" radius="3">
 		<monster name="Deathling Spellsinger" x="3" y="1" z="14" spawntime="60" />
@@ -165407,9 +165307,6 @@
 	</monster>
 	<monster centerx="32766" centery="31469" centerz="14" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="14" spawntime="90" />
-	</monster>
-	<monster centerx="33404" centery="31469" centerz="14" radius="10">
-		<monster name="Electric Sparks" x="1" y="9" z="14" spawntime="10" />
 	</monster>
 	<monster centerx="32682" centery="31470" centerz="14" radius="1">
 		<monster name="Dwarf" x="1" y="0" z="14" spawntime="90" />
@@ -165518,9 +165415,6 @@
 	<monster centerx="32571" centery="31478" centerz="14" radius="1">
 		<monster name="Dwarf Guard" x="1" y="0" z="14" spawntime="90" />
 	</monster>
-	<monster centerx="33379" centery="31478" centerz="14" radius="1">
-		<monster name="Electric Sparks" x="0" y="0" z="14" spawntime="10" />
-	</monster>
 	<monster centerx="32541" centery="31479" centerz="14" radius="1">
 		<monster name="Dwarf Soldier" x="1" y="0" z="14" spawntime="90" />
 	</monster>
@@ -165543,14 +165437,6 @@
 	</monster>
 	<monster centerx="32547" centery="31482" centerz="14" radius="1">
 		<monster name="Dwarf Geomancer" x="1" y="0" z="14" spawntime="90" />
-	</monster>
-	<monster centerx="33385" centery="31482" centerz="14" radius="10">
-		<monster name="Electric Sparks" x="-6" y="2" z="14" spawntime="10" />
-		<monster name="Electric Sparks" x="2" y="3" z="14" spawntime="10" />
-	</monster>
-	<monster centerx="33402" centery="31482" centerz="14" radius="10">
-		<monster name="Electric Sparks" x="3" y="2" z="14" spawntime="10" />
-		<monster name="Electric Sparks" x="-5" y="3" z="14" spawntime="10" />
 	</monster>
 	<monster centerx="32064" centery="31483" centerz="14" radius="1">
 		<monster name="Tremendous Tyrant" x="0" y="0" z="14" spawntime="60" />
@@ -171017,9 +170903,6 @@
 	</monster>
 	<monster centerx="33389" centery="32333" centerz="14" radius="1">
 		<monster name="Hellflayer" x="0" y="0" z="14" spawntime="90" />
-	</monster>
-	<monster centerx="33485" centery="32333" centerz="14" radius="1">
-		<monster name="Bone Capsule" x="0" y="0" z="14" spawntime="60" />
 	</monster>
 	<monster centerx="32850" centery="32334" centerz="14" radius="2">
 		<monster name="Plaguesmith" x="0" y="-1" z="14" spawntime="90" />

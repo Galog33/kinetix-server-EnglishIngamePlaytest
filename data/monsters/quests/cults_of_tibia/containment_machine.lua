@@ -2,7 +2,6 @@ monster("Containment Machine", {
 	health = 6500, experience = 0, speed = 0,
 	outfit = { item = 8988 },
 	race = "undead",
-	events = { "MachineDeath" },
 	pushes_creatures = false,
 
 	retarget = { every = 4, chance = 20 },

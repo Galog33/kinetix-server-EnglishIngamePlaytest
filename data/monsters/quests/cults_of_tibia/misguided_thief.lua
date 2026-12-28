@@ -12,7 +12,6 @@ monster("Misguided Thief", {
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
 	avoids = { "fire", "energy" },
-	events = { "GlowingRubbishAmuletDeath" },
 
 	says = { "I spotted you!", "Let me show you your destiny!", "There is no escape now, friend." },
 

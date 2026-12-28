@@ -1,6 +1,6 @@
 monster("The Pale Worm", {
 	description = "The Pale Worm",
-	health = 420000, experience = 30000, speed = 125,
+	health = 435000, experience = 30000, speed = 125,
 	outfit = { look = 1272 },
 	race = "undead",
 	corpse = 32702,
@@ -10,7 +10,6 @@ monster("The Pale Worm", {
 
 	retarget = false,
 	flees_below = 1, steady = 95,
-	events = { "paleWormDeath", "FeasterOfSoulsBossDeath" },
 
 	loot = {
 		{ "crystal coin", chance = 96.08, count = 2 },

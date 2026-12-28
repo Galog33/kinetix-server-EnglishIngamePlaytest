@@ -1,4 +1,5 @@
 monster("Lovely Polar Bear", {
+	name = "Lonely Polar Bear",
 	health = 85, experience = 28, speed = 78,
 	outfit = { look = 42 },
 	corpse = 5987,

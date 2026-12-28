@@ -9,7 +9,6 @@ monster("The Shatterer", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 2500,
-	events = { "TheShattererDeath" },
 
 	says = { "STOMP! SHAKE! SHATTERER!!" },
 

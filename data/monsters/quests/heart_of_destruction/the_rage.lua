@@ -6,7 +6,6 @@ monster("The Rage", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 25 },
-	events = { "HeartMinionDeath" },
 
 	resists = { physical = 10, fire = 15 },
 	immune = { "paralysis", "invisibility" },

@@ -36,16 +36,19 @@ end
 
 ------------------------------------------------ what happens to one creature
 
-local followed = {} -- { hurt, dying, death }, by number of the creature
-local told = { hurt = "hurt", dying = "dying", death = false }
+local followed = {} -- { hurt, healed, dying, death, heard }, by number of the creature
+-- What the engine is asked to tell for each; death is always told.
+local told = { hurt = "hurt", healed = "hurt", dying = "dying", heard = "hears", death = false }
 
 -- Runs a function each time something happens to this creature, until it dies
 -- or leaves; without a function, no more.
 --
 -- "hurt": { creature, by, damage, melee }, before the damage is done. The
 -- number it returns multiplies the damage: 0 for none.
+-- "healed": { creature, by, amount }, before it gets better, with the same answer.
 -- "dying": { creature, by }. With false it does not die.
 -- "death": { creature, corpse, killer, worst }, as in `on.death`.
+-- "heard": { creature, by, text }, as a player says something near a monster.
 function Creature:when(event, run)
 	local tells = told[event]
 	if tells == nil then
@@ -55,10 +58,15 @@ function Creature:when(event, run)
 	if not number then
 		return
 	end
-	followed[number] = followed[number] or {}
-	followed[number][event] = run and needs_function(run, "when") or nil
+	local runs = followed[number] or {}
+	followed[number] = runs
+	runs[event] = run and needs_function(run, "when") or nil
 	if tells then
-		native.heed(self, tells, run ~= nil or parts.follows(number, tells))
+		local wanted = parts.follows(number, tells)
+		for other, what in pairs(told) do
+			wanted = wanted or what == tells and runs[other] ~= nil
+		end
+		native.heed(self, tells, wanted)
 	end
 end
 
@@ -71,10 +79,14 @@ local before_hurt, before_dying, after_death = kinetix.hooks.hurt, kinetix.hooks
 
 function kinetix.hooks.hurt(who, by, one, first, two, second, origin)
 	one, first, two, second = before_hurt(who, by, one, first, two, second, origin)
-	local run = following(who, "hurt")
+	local heals = one == COMBAT_HEALING
+	local run = following(who, heals and "healed" or "hurt")
 	if run and first then
-		local times = run_safely("when hurt", run, {
-			creature = who, by = by, damage = first + (second or 0), melee = origin == ORIGIN_MELEE,
+		local amount = first + (second or 0)
+		local times = run_safely(heals and "when healed" or "when hurt", run, heals and {
+			creature = who, by = by, amount = amount,
+		} or {
+			creature = who, by = by, damage = amount, melee = origin == ORIGIN_MELEE,
 		})
 		if type(times) == "number" and times >= 0 then
 			first, second = first * times, (second or 0) * times
@@ -98,6 +110,15 @@ function kinetix.hooks.death(who, corpse, killer, worst)
 		run_safely("when dead", run, { creature = who, corpse = corpse, killer = killer, worst = worst })
 	end
 	followed[number or 0] = nil
+end
+
+local hear = parts.monsters.hear
+function parts.monsters.hear(who, by, text)
+	hear(who, by, text)
+	local run = following(who, "heard")
+	if run then
+		run_safely("when heard", run, { creature = who, by = by, text = text })
+	end
 end
 
 -- Those that left without dying are forgotten from time to time.

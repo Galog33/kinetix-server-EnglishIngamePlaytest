@@ -1,6 +1,6 @@
 monster("The Blazing Time Guardian", {
 	description = "The Blazing Time Guardian",
-	health = 150000, experience = 50000, speed = 170,
+	health = 290000, experience = 50000, speed = 170,
 	outfit = { look = 944 },
 	race = "undead",
 	corpse = 25085,
@@ -8,7 +8,6 @@ monster("The Blazing Time Guardian", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 5 },
-	events = { "ForgottenKnowledgeBossDeath" },
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
@@ -26,7 +25,7 @@ monster("The Blazing Time Guardian", {
 		{ 22721 }, -- gold token
 	},
 
-	resists = { fire = -100, ice = -1 },
+	resists = { fire = 100, ice = -1 },
 	absorbs = { fire = 100 },
 	immune = { "paralysis", "invisibility" },
 
@@ -42,12 +41,4 @@ monster("The Blazing Time Guardian", {
 	},
 
 	armor = 70, defense = 70,
-	defenses = {
-		{ "time guardian lost time", chance = 10 },
-	},
-
-	summons = {
-		most = 8,
-		{ "time waster", chance = 3 },
-	},
 })

@@ -10,7 +10,6 @@ monster("The Scourge of Oblivion", {
 
 	retarget = { every = 2, chance = 25 },
 	prefers = { nearest = 100 },
-	events = { "SecretLibraryBossDeath" },
 
 	says = {
 		"The Scourge Of Oblivion prepares a devestating attack!",

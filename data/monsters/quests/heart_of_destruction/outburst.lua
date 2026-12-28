@@ -9,7 +9,6 @@ monster("Outburst", {
 	boss = { number = 1227, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 25 },
-	events = { "HeartBossDeath", "OutburstCharge" },
 
 	loot = {
 		{ 3031, count = 200 }, -- gold coin

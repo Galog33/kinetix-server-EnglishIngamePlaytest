@@ -11,7 +11,6 @@ monster("Cult Scholar", {
 
 	retarget = { every = 4, chance = 20 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "CarlinVortexDeath" },
 
 	says = { "The Secrets are ours alone!" },
 

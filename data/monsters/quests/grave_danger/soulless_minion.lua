@@ -17,6 +17,6 @@ monster("Soulless Minion", {
 	armor = 30, defense = 30,
 	defenses = {
 		{ becomes = { monster = "bat", lasts = 5 }, every = 4, chance = 10, effect = "groundshaker" },
-		{ heals = { 350, 550 }, chance = 35, effect = "blue magic" },
+		{ heals = { 0, 545 }, chance = 35, radius = 3, effect = "blue magic" },
 	},
 })

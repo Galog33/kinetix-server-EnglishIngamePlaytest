@@ -1,11 +1,9 @@
 monster("Izcandar Champion of Winter", {
 	description = "Izcandar Champion of Winter",
-	health = 130000, experience = 6900, speed = 200,
+	health = 320000, experience = 6900, speed = 200,
 	outfit = { look = 1137, head = 48, body = 38, legs = 48, feet = 48, addons = 3 },
 	corpse = 25151,
 	reward_boss = true,
-
-	events = { "dreamCourtsDeath", "izcandarThink" },
 
 	says = { "Dream or nightmare?" },
 
@@ -42,7 +40,7 @@ monster("Izcandar Champion of Winter", {
 		{ "Izcandar's Snow Globe", chance = 1.5 },
 	},
 
-	resists = { energy = 5, death = 10 },
+	resists = { energy = 5, fire = -10, ice = 100, death = 10 },
 	immune = { "paralysis", "invisibility", "freezing" },
 
 	attacks = {

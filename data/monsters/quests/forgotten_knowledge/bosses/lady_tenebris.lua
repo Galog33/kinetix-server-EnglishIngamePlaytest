@@ -1,6 +1,6 @@
 monster("Lady Tenebris", {
 	description = "Lady Tenebris",
-	health = 150000, experience = 50000, speed = 185,
+	health = 250000, experience = 50000, speed = 185,
 	outfit = { look = 433, head = 76, body = 95, legs = 38, feet = 94, addons = 2 },
 	corpse = 6560,
 	reward_boss = true,
@@ -9,7 +9,6 @@ monster("Lady Tenebris", {
 
 	retarget = { every = 2, chance = 20 },
 	steady = 98,
-	events = { "ForgottenKnowledgeBossDeath", "HealthForgotten" },
 
 	says = { "May the embrace of darkness kill you!", "I'm the one and only mistress of shadows!", "Blackout!" },
 
@@ -58,7 +57,6 @@ monster("Lady Tenebris", {
 		{ "melee", damage = { 800, 1800 } },
 		{ element = "death", damage = { 1200, 1500 }, every = 6, chance = 13, length = 8, effect = "death area" },
 		{ element = "death", damage = { 400, 600 }, chance = 13, radius = 4, effect = "small clouds", missile = "death", aim = "target" },
-		{ "tenebris summon", chance = 14 },
 		{ "tenebris ultimate", every = 15, chance = 30 },
 	},
 

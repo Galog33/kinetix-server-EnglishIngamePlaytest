@@ -1,6 +1,6 @@
 monster("Brother Worm", {
 	description = "Brother Worm",
-	health = 300000, experience = 30000, speed = 250,
+	health = 290000, experience = 30000, speed = 250,
 	outfit = { look = 295 },
 	race = "undead",
 	corpse = 8119,
@@ -8,9 +8,8 @@ monster("Brother Worm", {
 
 	retarget = false,
 	flees_below = 1, steady = 95,
-	events = { "BrotherWormDeath" },
 
-	resists = { physical = 90, energy = 90, earth = 90, fire = 90, ["life drain"] = 90, ["mana drain"] = 90, drown = 90, ice = 90, holy = 90, death = 90 },
+	-- What The Unwelcome resists, it does not.
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

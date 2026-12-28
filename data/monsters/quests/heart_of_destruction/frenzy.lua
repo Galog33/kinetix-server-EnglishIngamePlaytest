@@ -6,7 +6,6 @@ monster("Frenzy", {
 	reward_boss = true, pushes_creatures = false,
 
 	retarget = { every = 4, chance = 25 },
-	events = { "HeartMinionDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

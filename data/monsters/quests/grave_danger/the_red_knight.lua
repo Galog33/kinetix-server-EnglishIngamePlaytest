@@ -1,5 +1,5 @@
 monster("The Red Knight", {
-	health = 250000, experience = 0, speed = 250,
+	health = 200000, experience = 0, speed = 250,
 	outfit = { look = 1223, head = 94, body = 38, legs = 94, feet = 76, addons = 3 },
 	race = "venom",
 	corpse = 36434,

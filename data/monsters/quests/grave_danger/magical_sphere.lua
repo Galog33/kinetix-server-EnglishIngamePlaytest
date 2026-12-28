@@ -9,7 +9,6 @@ monster("Magical Sphere", {
 	prefers = {},
 	steady = 95,
 	avoids = { "energy", "poison" },
-	events = { "sphere_death" },
 
 	resists = { death = -20 },
 	immune = { "paralysis", "invisibility" },

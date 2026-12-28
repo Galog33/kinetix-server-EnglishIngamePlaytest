@@ -1,6 +1,6 @@
 monster("Sir Baeloc", {
 	description = "Sir Baeloc",
-	health = 75000, experience = 55000, speed = 125,
+	health = 150000, experience = 55000, speed = 125,
 	outfit = { look = 1222, head = 57, body = 81, legs = 3, feet = 93, addons = 1 },
 	race = "venom",
 	corpse = 31599,
@@ -9,7 +9,6 @@ monster("Sir Baeloc", {
 	boss = { number = 1755, rank = "archfoe" },
 
 	prefers = { nearest = 100 },
-	events = { "BossHealthCheck" },
 
 	loot = {
 		{ "platinum coin", count = 5 },

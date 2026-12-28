@@ -8,7 +8,6 @@ monster("Ferumbras Mortal Shell", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 2500,
-	events = { "AscendantBossesDeath" },
 
 	says = { "If you strike me down, I shall become more powerful than you could possibly imagine!" },
 	shouts = {

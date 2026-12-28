@@ -387,8 +387,7 @@ function Game.broadcastMessage(message, kind, sound)
 end
 
 function getTibiaTimerDayOrNight()
-	local time = getWorldTime()
-	return (time < 6 * 60 or time >= 18 * 60) and "night" or "day"
+	return kinetix.environment.world.is_night() and "night" or "day"
 end
 
 ------------------------------------------------------------- tables and text

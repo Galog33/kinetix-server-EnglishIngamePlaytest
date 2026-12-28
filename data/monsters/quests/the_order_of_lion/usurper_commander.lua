@@ -34,9 +34,7 @@ monster("Usurper Commander", {
 			if sum then
 				monster:setSummon(sum)
 				sum:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-				sum:setStorageValue(Storage.TheOrderOfTheLion.Drume.Commander, 1)
 			end
 		end
-		monster:setStorageValue(Storage.TheOrderOfTheLion.Drume.Commander, 1)
 	end,
 })

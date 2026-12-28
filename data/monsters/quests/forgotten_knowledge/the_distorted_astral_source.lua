@@ -1,11 +1,9 @@
 monster("The Distorted Astral Source", {
 	description = "The Distorted Astral Source",
-	health = 10000000, experience = 3000, speed = 0,
+	health = 150000, experience = 3000, speed = 0,
 	outfit = { item = 24229 },
 	race = "venom",
 	reward_boss = true,
-
-	events = { "DistortedSource" },
 
 	immune = { "paralysis", "invisibility" },
 

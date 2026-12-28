@@ -9,7 +9,6 @@ monster("Faceless Bane", {
 
 	retarget = { every = 4, chance = 20 },
 	avoids = { "fire" },
-	events = { "dreamCourtsDeath", "facelessThink" },
 
 	loot = {
 		{ 3039, chance = 16.67 }, -- red gem
@@ -65,14 +64,4 @@ monster("Faceless Bane", {
 	},
 
 	armor = 10, defense = 5,
-
-	on_spawn = function(monster, spawnPosition)
-		if monster:getType():isRewardBoss() then
-			-- reset global storage state to default / ensure sqm's reset for the next team
-			Game.setStorageValue(GlobalStorage.TheDreamCourts.FacelessBane.Deaths, -1)
-			Game.setStorageValue(GlobalStorage.TheDreamCourts.FacelessBane.StepsOn, -1)
-			Game.setStorageValue(GlobalStorage.TheDreamCourts.FacelessBane.ResetSteps, 1)
-			monster:registerEvent("facelessBaneImmunity")
-		end
-	end,
 })

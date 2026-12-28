@@ -7,7 +7,6 @@ monster("Ferumbras Essence", {
 	pushable = true, attackable = false, pushes_creatures = false,
 
 	retarget = { every = 2, chance = 9 },
-	events = { "FerumbrasEssenceImmortal" },
 
 	immune = { "paralysis", "invisibility" },
 

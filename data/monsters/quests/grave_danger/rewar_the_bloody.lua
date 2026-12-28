@@ -4,7 +4,6 @@ monster("Rewar The Bloody", {
 	race = "venom",
 
 	prefers = { nearest = 100 },
-	events = { "blood_death", "rewar_the_bloody" },
 
 	resists = { earth = 100, fire = -20, death = 100 },
 	absorbs = { earth = 100 },

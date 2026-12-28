@@ -5,7 +5,6 @@ monster("Eshtaba the Conjurer", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "EssenceOfMaliceSpawnsDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

@@ -7,7 +7,6 @@ monster("Custodian", {
 
 	boss = { number = 1770, rank = "bane" },
 
-	events = { "grave_danger_death" },
 
 	loot = {
 		{ "throwing star", chance = 65, count = 6 },

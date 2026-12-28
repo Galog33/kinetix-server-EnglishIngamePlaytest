@@ -7,7 +7,6 @@ monster("The Flaming Orchid", {
 
 	prefers = { nearest = 100 },
 	steady = 80,
-	events = { "killingLibrary" },
 
 	shouts = { "I will end your torment. Do not run, little mortal.", "*SNIFF* *SNIFF* BLOOD! I CAN SMELL YOU, MORTAL!!" },
 	speaks = { every = 2, chance = 7 },

@@ -8,7 +8,6 @@ monster("Damage Resonance", {
 	retarget = { every = 2, chance = 40 },
 	distance = 3,
 	avoids = { "energy", "poison" },
-	events = { "HeartMinionDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

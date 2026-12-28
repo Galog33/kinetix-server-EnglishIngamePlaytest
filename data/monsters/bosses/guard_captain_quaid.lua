@@ -8,7 +8,6 @@ monster("Guard Captain Quaid", {
 	boss = { number = 1791, rank = "bane" },
 
 	distance = 4,
-	events = { "UglyMonsterSpawn", "UglyMonsterCleanup", "grave_danger_death" },
 
 	loot = {
 		{ "platinum coin", count = 20 },

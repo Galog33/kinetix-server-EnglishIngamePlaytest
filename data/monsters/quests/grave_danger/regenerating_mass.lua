@@ -1,5 +1,5 @@
 monster("Regenerating Mass", {
-	health = 100000, experience = 0, speed = 160,
+	health = 110000, experience = 0, speed = 160,
 	outfit = { look = 238 },
 	race = "venom",
 	illusionable = true,

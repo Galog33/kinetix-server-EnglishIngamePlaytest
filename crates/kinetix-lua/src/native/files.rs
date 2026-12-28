@@ -3,6 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
+use kinetix_core::Position;
 use kinetix_data::map::BaseMap;
 use mlua::{IntoLua, Lua, Value};
 
@@ -24,15 +25,27 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             .collect::<Vec<_>>())
     })?;
     // Puts a small map in the place of what is there, and tells how many
-    // tiles it has.
-    natives.add("lay_map", |lua, path: String| {
+    // tiles it has. With an area, west, north, east and south, only what the
+    // file has there, so many steps east and south of where it is.
+    type Part = (String, Option<[u16; 4]>, Option<i32>, Option<i32>);
+    natives.add("lay_map", |lua, (path, area, east, south): Part| {
         let context = Context::of(lua)?;
         let mut world = context.world();
         let file = std::fs::File::open(&path);
         let file = file.map_err(|error| mlua::Error::runtime(format!("{path}: {error}")))?;
         let patch = BaseMap::load(std::io::BufReader::new(file), world.item_types());
         let patch = patch.map_err(|error| mlua::Error::runtime(format!("{path}: {error}")))?;
-        Ok(world.lay_map(&patch))
+        let (east, south) = (east.unwrap_or(0), south.unwrap_or(0));
+        Ok(world.lay_part_of_map(&patch, |at| {
+            if let Some([west, north, last, bottom]) = area
+                && !((west..=last).contains(&at.x) && (north..=bottom).contains(&at.y))
+            {
+                return None;
+            }
+            let x = u16::try_from(i32::from(at.x).checked_add(east)?).ok()?;
+            let y = u16::try_from(i32::from(at.y).checked_add(south)?).ok()?;
+            Some(Position { x, y, ..at })
+        }))
     })?;
     // What a file of settings says, as tables. `[[boss]]` becomes a list. One
     // that may be missing is empty then.

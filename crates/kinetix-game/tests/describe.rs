@@ -393,8 +393,11 @@ fn parts_of_the_map_are_replaced() {
         let stack = world.stack(position).unwrap();
         stack.map(|item| item.type_id()).collect::<Vec<_>>()
     };
-    assert_eq!(seen(&world, place), [1, 15]);
-    assert!(world.item_of(sword).is_none(), "what was there is gone");
+    assert_eq!(seen(&world, place), [1, 10, 15]);
+    assert!(
+        world.item_of(sword).is_some(),
+        "what someone left there stays"
+    );
     assert_eq!(world.creature(ana).unwrap().position(), place);
     let replaced = |event: &GameEvent| matches!(event, GameEvent::GroundReplaced { .. });
     assert_eq!(
@@ -402,9 +405,45 @@ fn parts_of_the_map_are_replaced() {
         2
     );
 
+    world.remove_item(sword, None).unwrap();
+
+    // What came with a small map leaves with it, even if it could be taken.
+    let armed = [tile(place, &[1, 10]), tile(other, &[1])];
+    let armed = BaseMap::from_tiles(&armed, &types).unwrap();
+    world.lay_map(&armed);
+    world.lay_map(&armed);
+    assert_eq!(seen(&world, place), [1, 10]);
+
     // Going back to what the map has takes no memory.
     let dry = [tile(place, &[1]), tile(other, &[1])];
     let dry = BaseMap::from_tiles(&dry, &types).unwrap();
     world.lay_map(&dry);
     assert_eq!(seen(&world, place), [1]);
+}
+
+/// A piece of the map lies where one says, and the rest of it stays out.
+#[test]
+fn a_part_of_the_map_lies_elsewhere() {
+    let mut world = world();
+    let tile = |position| RawTile {
+        position,
+        items: [1, 15]
+            .map(|type_id| RawItem {
+                type_id,
+                details: None,
+            })
+            .into(),
+        ..RawTile::default()
+    };
+    let types = world.item_types().clone();
+    let patch = BaseMap::from_tiles(&[tile(at(5, 5)), tile(at(6, 5))], &types).unwrap();
+    let east = |from: Position| (from == at(5, 5)).then(|| at(8, 5));
+    let types_at = |world: &World, position| {
+        let stack = world.stack(position).unwrap();
+        stack.map(|item| item.type_id()).collect::<Vec<_>>()
+    };
+    let before = types_at(&world, at(5, 5));
+    assert_eq!(world.lay_part_of_map(&patch, east), 1);
+    assert_eq!(types_at(&world, at(8, 5)), [1, 15]);
+    assert_eq!(types_at(&world, at(5, 5)), before);
 }

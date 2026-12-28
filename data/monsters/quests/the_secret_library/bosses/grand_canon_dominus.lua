@@ -9,7 +9,6 @@ monster("Grand Canon Dominus", {
 
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "killingLibrary" },
 
 	loot = {
 		{ "platinum coin", count = 5 },

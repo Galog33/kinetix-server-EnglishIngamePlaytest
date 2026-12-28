@@ -2,7 +2,6 @@ monster("Zarcorix Of Yalahar", {
 	description = "Zarcorix Of Yalahar",
 	health = 99999999, experience = 0, speed = 100,
 	outfit = { look = 309 },
-	events = { "YalahariHealth" },
 	corpse = 18269,
 	pushes_creatures = false,
 

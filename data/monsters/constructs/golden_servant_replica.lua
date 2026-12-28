@@ -14,7 +14,6 @@ monster("Golden Servant Replica", {
 	prefers = { nearest = 100 },
 	flees_below = 80,
 	avoids = { "fire" },
-	events = { "ReplicaServantDeath" },
 
 	loot = {
 		{ 3732, chance = 1.45 }, -- green mushroom

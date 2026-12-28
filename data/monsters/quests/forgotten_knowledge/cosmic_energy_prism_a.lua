@@ -8,7 +8,6 @@ monster("Cosmic Energy Prism A", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	flees_below = 15,
-	events = { "EnergyPrismDeath", "EnergyPrismHealthChange" },
 
 	says = { "*Zap!*" },
 

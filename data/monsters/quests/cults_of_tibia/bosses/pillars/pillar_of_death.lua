@@ -6,7 +6,6 @@ monster("Pillar of Death", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "DestroyedPillar" },
 
 	immune = { "paralysis", "invisibility" },
 

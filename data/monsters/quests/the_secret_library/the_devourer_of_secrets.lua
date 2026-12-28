@@ -1,6 +1,6 @@
 monster("The Devourer of Secrets", {
 	description = "The Devourer of Secrets",
-	health = 10000, experience = 0, speed = 175,
+	health = 100000, experience = 0, speed = 175,
 	outfit = { look = 309 },
 	corpse = 18269,
 	reward_boss = true,
@@ -11,7 +11,7 @@ monster("The Devourer of Secrets", {
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
-		{ "melee", damage = { 0, 200 } },
+		{ "melee", damage = { 0, 500 } },
 		{ element = "physical", damage = { 0, 180 }, every = 1, chance = 15, range = 7, effect = "poff", missile = "snowball" },
 		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
 	},

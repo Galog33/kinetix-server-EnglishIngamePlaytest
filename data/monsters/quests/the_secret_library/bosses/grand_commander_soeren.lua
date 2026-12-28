@@ -10,7 +10,6 @@ monster("Grand Commander Soeren", {
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "killingLibrary" },
 
 	says = { "Flinch even once, and I will crush every fiber within you!", "The Falcon reigns supreme!" },
 

@@ -10,7 +10,6 @@ monster("Grand Chaplain Gaunder", {
 	retarget = { every = 3, chance = 10 },
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "killingLibrary" },
 
 	says = { "Witness the might of The Order of the Falcon!", "Suffer, for you are disobedient!" },
 

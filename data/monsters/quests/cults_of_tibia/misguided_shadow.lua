@@ -6,7 +6,6 @@ monster("Misguided Shadow", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "GlowingRubbishAmuletDeath" },
 
 	says = { "Yooooouuuuu..." },
 

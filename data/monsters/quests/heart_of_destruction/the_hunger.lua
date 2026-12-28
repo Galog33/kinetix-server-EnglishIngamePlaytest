@@ -6,7 +6,6 @@ monster("The Hunger", {
 	reward_boss = true,
 
 	retarget = { every = 2, chance = 25 },
-	events = { "HeartMinionDeath" },
 
 	resists = { physical = 10, energy = 10, fire = -10, death = 40 },
 	immune = { "paralysis", "invisibility" },

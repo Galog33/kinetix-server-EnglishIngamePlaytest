@@ -672,6 +672,17 @@ function world.tile(at)
 	end
 end
 
+-- Whether an item type can be eaten.
+function world.is_food(kind)
+	return native.is_food(whole(kind, "kind", 1, 65535))
+end
+
+-- Whether it is night in the game, from six to six.
+function world.is_night()
+	local minutes = native.time_of_day()
+	return minutes < 6 * 60 or minutes >= 18 * 60
+end
+
 -- Creates an item on a tile.
 function world.create(kind, count, at)
 	local x, y, z = place(at)

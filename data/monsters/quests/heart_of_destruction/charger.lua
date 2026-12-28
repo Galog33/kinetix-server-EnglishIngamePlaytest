@@ -5,7 +5,6 @@ monster("Charger", {
 	pushes_creatures = false,
 
 	retarget = { every = 4, chance = 15 },
-	events = { "ChargerSpawn" },
 
 	resists = { energy = 50, earth = -15, ice = -15, death = 50 },
 	immune = { "paralysis", "invisibility" },

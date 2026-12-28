@@ -9,7 +9,6 @@ monster("The Last Lore Keeper", {
 
 	retarget = { every = 2, chance = 8 },
 	flees_below = 340,
-	events = { "ForgottenKnowledgeBossDeath" },
 
 	loot = {
 		{ 16119, chance = 3, count = 3 }, -- blue crystal shard

@@ -5,8 +5,6 @@ monster("The Astral Source", {
 	race = "venom",
 	reward_boss = true,
 
-	events = { "AstralSource" },
-
 	resists = { physical = 45, energy = -5, earth = 20, fire = 15, ice = 45, death = 25 },
 	immune = { "paralysis", "invisibility" },
 

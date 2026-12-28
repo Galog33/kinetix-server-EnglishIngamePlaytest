@@ -6,7 +6,6 @@ monster("Soulcatcher", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "SoulcatcherSummon" },
 
 	immune = { "paralysis", "invisibility" },
 

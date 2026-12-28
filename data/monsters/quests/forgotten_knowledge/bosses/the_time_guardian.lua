@@ -1,6 +1,6 @@
 monster("The Time Guardian", {
 	description = "The Time Guardian",
-	health = 150000, experience = 50000, speed = 170,
+	health = 290000, experience = 50000, speed = 170,
 	outfit = { look = 945 },
 	race = "undead",
 	corpse = 25085,
@@ -9,7 +9,6 @@ monster("The Time Guardian", {
 	boss = { number = 1290, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 5 },
-	events = { "ForgottenKnowledgeBossDeath" },
 
 	says = { "This place is sacred!" },
 

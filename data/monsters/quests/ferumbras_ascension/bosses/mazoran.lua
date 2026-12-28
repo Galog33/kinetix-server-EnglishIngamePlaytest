@@ -9,7 +9,6 @@ monster("Mazoran", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 1,
-	events = { "AscendantBossesDeath" },
 
 	loot = {
 		{ 22516, chance = 1000 }, -- silver token

@@ -8,8 +8,6 @@ monster("Plagueroot", {
 
 	boss = { number = 1695, rank = "nemesis" },
 
-	events = { "dreamCourtsDeath", "facelessHealth" },
-
 	loot = {
 		{ "platinum coin", count = 5 },
 		{ "silver token", count = 3 },
@@ -76,18 +74,19 @@ monster("Plagueroot", {
 	},
 
 	resists = { energy = 1, earth = 100, fire = -10 },
+	absorbs = { earth = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", skill = 210, attack = 560 },
-		-- fire
-		{ over_time = { condition = "fire", total = { 200, 1000 }, every = 1 }, every = 1, chance = 7, range = 2, effect = "blocked hit", missile = "fire" },
+		-- poison
+		{ over_time = { condition = "poison", total = { 200, 1000 }, every = 1 }, every = 1, chance = 7, range = 2, effect = "blocked hit", missile = "poison" },
 		{ element = "physical", damage = { 350, 1050 }, every = 1, chance = 7, radius = 6, effect = "explosion hit" },
-		{ element = "fire", damage = { 20, 100 }, every = 1, chance = 50, radius = 5, effect = "blocked hit" },
-		{ leaves = "fire field", every = 1, chance = 4, radius = 8, effect = "explosion hit" },
-		{ element = "fire", damage = { 350, 650 }, every = 1, chance = 34, range = 7, radius = 7, effect = "fire area", missile = "fire", aim = "target" },
-		{ element = "fire", damage = { 250, 600 }, every = 1, chance = 13, length = 8, effect = "explosion hit" },
-		{ element = "fire", damage = { 350, 600 }, every = 1, chance = 10, length = 8, effect = "fire area" },
+		{ element = "earth", damage = { 20, 100 }, every = 1, chance = 50, radius = 5, effect = "blocked hit" },
+		{ leaves = "poison field", every = 1, chance = 4, radius = 8, effect = "explosion hit" },
+		{ element = "earth", damage = { 350, 650 }, every = 1, chance = 34, range = 7, radius = 7, effect = "small plants", missile = "poison", aim = "target" },
+		{ element = "earth", damage = { 250, 600 }, every = 1, chance = 13, length = 8, effect = "explosion hit" },
+		{ element = "earth", damage = { 350, 600 }, every = 1, chance = 10, length = 8, effect = "small plants" },
 	},
 
 	armor = 60, defense = 60,

@@ -7,8 +7,6 @@ monster("Malofur Mangrinder", {
 
 	boss = { number = 1696, rank = "nemesis" },
 
-	events = { "dreamCourtsDeath" },
-
 	shouts = { "RAAAARGH! I'M MASHING YE TO DUST BOOM!", "BOOOM!", "BOOOOM!!!", "BOOOOOM!!!" },
 
 	loot = {
@@ -54,7 +52,6 @@ monster("Malofur Mangrinder", {
 
 	attacks = {
 		{ element = "physical", damage = { 400, 2500 } }, -- basic attack
-		{ element = "physical", damage = { 400, 5500 }, chance = 10, radius = 4, effect = "groundshaker" }, -- groundshaker
 	},
 
 	armor = 60, defense = 60,

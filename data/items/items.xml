@@ -48501,6 +48501,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="amulets and necklaces"/>
 		<attribute key="description" value="To some it is rubbish, others see it as the most magnificent necklace in the world. This one glows violently"/>
 		<attribute key="weight" value="509"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="decayTo" value="25296"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="necklace"/>
 		</attribute>
@@ -84574,6 +84576,9 @@ Granted by TibiaGoals.com"/>
 	</item>
 	<item id="50308" article="a" name="monk pedestal">
 		<attribute key="primarytype" value="artificial tiles"/>
+	</item>
+	<item id="50311" article="a" name="good remains of a merudri">
+		<attribute key="weight" value="10"/>
 	</item>
 	<item id="50330" article="an" name="monk's apparition soul core">
 		<attribute key="primarytype" value="soul cores"/>

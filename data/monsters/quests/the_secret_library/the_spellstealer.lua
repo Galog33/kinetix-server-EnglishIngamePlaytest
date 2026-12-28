@@ -1,6 +1,6 @@
 monster("The Spellstealer", {
 	description = "The Spellstealer",
-	health = 10000, experience = 0, speed = 175,
+	health = 100000, experience = 0, speed = 175,
 	outfit = { look = 12, head = 81, body = 100 },
 	race = "undead",
 	corpse = 6068,
@@ -12,7 +12,7 @@ monster("The Spellstealer", {
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
-		{ "melee", damage = { 0, 200 } },
+		{ "melee", damage = { 0, 500 } },
 		{ element = "physical", damage = { 0, 180 }, every = 1, chance = 15, range = 7, effect = "poff", missile = "snowball" },
 		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
 	},

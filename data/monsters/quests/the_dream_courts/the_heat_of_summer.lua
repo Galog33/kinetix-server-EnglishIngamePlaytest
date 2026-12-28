@@ -5,6 +5,8 @@ monster("The Heat of Summer", {
 	corpse = 8136,
 	pushes_creatures = false,
 
+	resists = { fire = 100 },
+	absorbs = { fire = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

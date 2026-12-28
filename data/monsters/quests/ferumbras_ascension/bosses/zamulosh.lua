@@ -9,7 +9,6 @@ monster("Zamulosh", {
 	boss = { number = 1181, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	shouts = { "I AM ZAMULOSH!" },
 
@@ -55,11 +54,6 @@ monster("Zamulosh", {
 	defenses = {
 		{ heals = { 220, 535 }, chance = 25, effect = "yellow rings" },
 		{ "zamulosh invisible", chance = 25 },
-		{ "zamulosh tp", chance = 15 },
 	},
 
-	summons = {
-		most = 1,
-		{ "Zamulosh2", every = 1 },
-	},
 })

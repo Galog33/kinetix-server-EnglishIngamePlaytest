@@ -11,7 +11,6 @@ monster("Cult Enforcer", {
 
 	retarget = { every = 4, chance = 20 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "CarlinVortexDeath" },
 
 	says = { "No one will stop us!" },
 

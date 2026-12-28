@@ -1,8 +1,9 @@
 monster("Lovely Deer", {
+	name = "Lonely Deer",
 	health = 25, experience = 0, speed = 98,
 	outfit = { look = 31 },
 	corpse = 5970,
-	mana = 260, hostile = false, pushes_items = false, pushes_creatures = false,
+	mana = 260, pushes_items = false, pushes_creatures = false,
 
 	retarget = false,
 

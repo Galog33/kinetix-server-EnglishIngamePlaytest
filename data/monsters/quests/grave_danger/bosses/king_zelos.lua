@@ -9,7 +9,6 @@ monster("King Zelos", {
 	boss = { number = 1784, rank = "archfoe" },
 
 	prefers = {},
-	events = { "zelos_damage", "zelos_init", "grave_danger_death" },
 
 	says = {
 		"Feel the power of death unleashed!",

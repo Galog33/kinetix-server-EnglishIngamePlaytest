@@ -7,8 +7,6 @@ monster("Alptramun", {
 
 	boss = { number = 1698, rank = "nemesis" },
 
-	events = { "dreamCourtsDeath", "facelessHealth" },
-
 	loot = {
 		{ 23529, chance = 7.5 }, -- ring of blue plasma
 		{ 23531, chance = 8.33 }, -- ring of green plasma
@@ -54,6 +52,7 @@ monster("Alptramun", {
 	},
 
 	resists = { energy = 5, ice = 20, death = 100 },
+	absorbs = { death = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -65,4 +64,7 @@ monster("Alptramun", {
 	},
 
 	armor = 60, defense = 60,
+	defenses = {
+		{ invisible = 6, chance = 15, effect = "blue magic" },
+	},
 })

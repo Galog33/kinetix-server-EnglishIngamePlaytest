@@ -4,7 +4,6 @@ monster("Magnor Mournbringer", {
 	race = "venom",
 
 	prefers = { nearest = 100 },
-	events = { "magnor_death" },
 
 	resists = { earth = 100, fire = -15, death = 100 },
 	absorbs = { earth = 100 },

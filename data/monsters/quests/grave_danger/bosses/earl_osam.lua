@@ -1,6 +1,7 @@
 monster("Earl Osam", {
 	description = "Earl Osam",
-	health = 75000, experience = 55000, speed = 125,
+	-- ASSUMED(15.40): as much as the other lich knights.
+	health = 300000, experience = 55000, speed = 125,
 	outfit = { look = 1223, head = 113, legs = 79, feet = 95 },
 	race = "venom",
 	corpse = 31599,
@@ -9,7 +10,6 @@ monster("Earl Osam", {
 	boss = { number = 1757, rank = "archfoe" },
 
 	prefers = { nearest = 100 },
-	events = { "earl_osam_transform", "grave_danger_death" },
 
 	says = { "I ... will ... get ... you ... all!", "I ... will ... rise ... again!" },
 

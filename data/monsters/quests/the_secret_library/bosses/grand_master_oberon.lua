@@ -9,7 +9,6 @@ monster("Grand Master Oberon", {
 
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "killingLibrary" },
 
 	loot = {
 		{ 3115, chance = 30 }, -- bone
@@ -45,41 +44,4 @@ monster("Grand Master Oberon", {
 	defenses = {
 		{ hastens = { by = 0.18, lasts = 4 }, every = 1, chance = 10, effect = "poff" },
 	},
-
-	on_spawn = function(monster, spawnPosition)
-		monster:setStorageValue(GrandMasterOberonConfig.Storage.Asking, 1)
-		monster:setStorageValue(GrandMasterOberonConfig.Storage.Life, 1)
-	end,
-
-	on_think = function(monster, interval)
-		if monster:getStorageValue(GrandMasterOberonConfig.Storage.Life) <= GrandMasterOberonConfig.AmountLife then
-			local percentageHealth = (monster:getHealth() * 100) / monster:getMaxHealth()
-			if percentageHealth <= 20 then
-				SendOberonAsking(monster)
-			end
-		end
-	end,
-
-	on_say = function(monster, creature, type, message)
-		if type ~= TALKTYPE_SAY then
-			return false
-		end
-		local exhaust = GrandMasterOberonConfig.Storage.Exhaust
-		if creature:isPlayer() and monster:getStorageValue(exhaust) <= os.time() then
-			message = message:lower()
-
-			monster:setStorageValue(exhaust, os.time() + 1)
-			local asking_storage = monster:getStorageValue(GrandMasterOberonConfig.Storage.Asking)
-			local oberonMessagesTable = GrandMasterOberonResponses[asking_storage]
-
-			if oberonMessagesTable then
-				if message == oberonMessagesTable.msg:lower() or message == oberonMessagesTable.msg2:lower() then
-					monster:say("GRRRAAANNGH!", TALKTYPE_MONSTER_SAY)
-					monster:unregisterEvent("OberonImmunity")
-				else
-					monster:say("HAHAHAHA!", TALKTYPE_MONSTER_SAY)
-				end
-			end
-		end
-	end,
 })

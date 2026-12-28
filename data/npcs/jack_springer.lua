@@ -149,8 +149,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				"While you travel and fight the threat where it arises, we will put all our resources into researching the ultimate plans of the legion. Perhaps I can tell you more when you {report} back. ...",
 				"Don't forget that you'll need very potent holy water for your task. If you need some, just ask me for a {trade}.",
 			}, npc, creature)
-			for _, stor in pairs(storages) do
-				player:setStorageValue(stor, 0)
+			for index, stor in ipairs(storages) do
+				-- the first two are not graves; a grave to visit is at 1
+				player:setStorageValue(stor, index > 2 and 1 or 0)
 			end
 			player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Stage, 0)
 			player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Questline, 1)
@@ -217,6 +218,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			"All I can do right now is to wish you good luck and may the gods bless you.",
 		}, npc, creature)
 		player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Stage, 1)
+		player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Bosses.KingZelos.Room, 1) -- opens the door to him
 		player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Questline, 2)
 	end
 

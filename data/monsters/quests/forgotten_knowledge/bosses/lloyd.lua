@@ -10,7 +10,6 @@ monster("Lloyd", {
 
 	retarget = { every = 4, chance = 20 },
 	flees_below = 1,
-	events = { "ForgottenKnowledgeBossDeath", "LloydPrepareDeath" },
 
 	loot = {
 		{ "gold coin", count = 329 },

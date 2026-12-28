@@ -10,7 +10,6 @@ monster("The Lily of Night", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "AsurasMechanic" },
 
 	resists = { death = 100 },
 	immune = { "paralysis", "invisibility" },

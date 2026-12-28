@@ -10,7 +10,6 @@ monster("The Dread Maiden", {
 
 	retarget = false,
 	steady = 95,
-	events = { "FeasterOfSoulsBossDeath" },
 
 	says = { "You will be mine for eternity!" },
 

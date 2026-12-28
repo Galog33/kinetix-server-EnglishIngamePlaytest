@@ -179,7 +179,7 @@ impl World {
         let Some(creature) = self.creatures.get_mut(id) else {
             return false;
         };
-        let (health, most) = (creature.health(), creature.max_health());
+        let most = creature.max_health();
         let Some(monster) = creature.monster_mut() else {
             return false;
         };
@@ -197,7 +197,6 @@ impl World {
             creature.lose_health(kind.missing.min(kind.max_health.saturating_sub(1)));
         } else {
             creature.set_max_health(most);
-            creature.gain_health(health);
         }
         self.begin_fray(id);
         self.refresh_speed(id);

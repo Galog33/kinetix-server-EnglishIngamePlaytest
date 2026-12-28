@@ -11,6 +11,9 @@ use super::{Natives, all, position, things};
 pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.ask("time_of_day", |world, ()| world.time_of_day())?;
     natives.ask("daylight", |world, ()| world.daylight())?;
+    natives.ask("is_food", |world, kind: u16| {
+        world.provisions.foods.contains_key(&kind)
+    })?;
     natives.ask("tile_exists", |world, (x, y, z): (u16, u16, u8)| {
         world.stack(position((x, y, z))).is_some()
     })?;

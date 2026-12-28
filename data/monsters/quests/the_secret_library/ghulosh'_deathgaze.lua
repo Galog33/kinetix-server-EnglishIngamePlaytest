@@ -13,7 +13,6 @@ monster("Ghulosh' Deathgaze", {
 
 	attacks = {
 		{ "melee", damage = { 0, 200 } },
-		{ element = "death", damage = { 1200, 1800 }, chance = 25, length = 7, effect = "death area" }, -- -_death_beam(1200-1800)
 	},
 
 	armor = 28, defense = 33,

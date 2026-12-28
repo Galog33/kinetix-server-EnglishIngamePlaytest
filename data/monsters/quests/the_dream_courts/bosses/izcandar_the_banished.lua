@@ -7,8 +7,6 @@ monster("Izcandar the Banished", {
 
 	boss = { number = 1699, rank = "nemesis" },
 
-	events = { "dreamCourtsDeath", "izcandarThink" },
-
 	loot = {
 		{ 23529, chance = 6.25 }, -- ring of blue plasma
 		{ 23531, chance = 16.67 }, -- ring of green plasma

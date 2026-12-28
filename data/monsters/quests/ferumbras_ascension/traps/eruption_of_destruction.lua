@@ -10,7 +10,6 @@ monster("Eruption of Destruction", {
 
 	attacks = {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 25, radius = 7, effect = "energy loss" },
-		{ "eruption of destruction explosion", damage = { 1800, 2200 }, every = 10 },
 	},
 
 	armor = 30, defense = 30,

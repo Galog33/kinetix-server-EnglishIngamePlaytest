@@ -9,7 +9,6 @@ monster("Soul of Dragonking Zyrtarch", {
 	boss = { number = 1289, rank = "archfoe" },
 
 	retarget = false,
-	events = { "ForgottenKnowledgeBossDeath" },
 
 	says = { "What have you done!?" },
 

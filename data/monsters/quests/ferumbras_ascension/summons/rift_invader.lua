@@ -4,7 +4,6 @@ monster("Rift Invader", {
 	race = "venom",
 
 	retarget = { every = 2, chance = 10 },
-	events = { "RiftInvaderDeath" },
 
 	resists = { ice = 10, holy = -15 },
 	immune = { "paralysis", "invisibility" },

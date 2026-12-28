@@ -5,7 +5,6 @@ monster("Stolen Knowledge of Armor", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "gorzindelDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

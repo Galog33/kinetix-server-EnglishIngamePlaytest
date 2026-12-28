@@ -6,7 +6,6 @@ monster("An Astral Glyph", {
 	reward_boss = true, pushes_items = false,
 
 	retarget = false,
-	events = { "ForgottenKnowledgeBossDeath", "AstralGlyphDeath" },
 
 	resists = { physical = 40, energy = 20, earth = 40, fire = 35, ice = 40, death = 25 },
 	immune = { "paralysis", "invisibility" },

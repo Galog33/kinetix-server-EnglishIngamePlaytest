@@ -6,7 +6,6 @@ monster("Foreshock", {
 	reward_boss = true,
 
 	retarget = { every = 3, chance = 20 },
-	events = { "ShocksDeath", "ForeshockTransform" },
 
 	resists = { energy = -20, earth = 100, fire = 100, ice = -20, holy = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },

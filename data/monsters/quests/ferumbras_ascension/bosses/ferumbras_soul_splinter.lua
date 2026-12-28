@@ -5,7 +5,6 @@ monster("Ferumbras Soul Splinter", {
 	race = "venom",
 
 	retarget = { every = 5, chance = 8 },
-	events = { "FerumbrasSoulSplinterDeath" },
 
 	resists = { energy = 25, ice = 25, holy = 25 },
 	immune = { "paralysis", "outfit", "invisibility" },

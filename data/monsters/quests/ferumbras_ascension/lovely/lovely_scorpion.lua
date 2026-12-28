@@ -1,4 +1,5 @@
 monster("Lovely Scorpion", {
+	name = "Lonely Scorpion",
 	health = 45, experience = 45, speed = 75,
 	outfit = { look = 43 },
 	race = "venom",

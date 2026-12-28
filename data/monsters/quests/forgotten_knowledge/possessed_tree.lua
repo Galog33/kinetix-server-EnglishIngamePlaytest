@@ -4,7 +4,6 @@ monster("Possessed Tree", {
 	race = "undead",
 
 	retarget = false,
-	events = { "PossessedTree" },
 
 	immune = { "paralysis", "invisibility" },
 

@@ -1,11 +1,10 @@
 monster("Shard of Magnor", {
 	description = "a shard of Magnor",
-	health = 20000, experience = 0, speed = 125,
+	health = 205000, experience = 0, speed = 125,
 	outfit = { look = 1221, head = 19, body = 76, legs = 114, feet = 76, addons = 3 },
 	race = "venom",
 
 	prefers = { nearest = 100 },
-	events = { "shard_death" },
 
 	resists = { earth = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },

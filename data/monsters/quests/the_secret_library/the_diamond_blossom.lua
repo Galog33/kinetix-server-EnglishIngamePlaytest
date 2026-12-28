@@ -10,7 +10,6 @@ monster("The Diamond Blossom", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	events = { "AsurasMechanic" },
 
 	resists = { death = 50 },
 	immune = { "paralysis", "invisibility" },

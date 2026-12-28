@@ -5,11 +5,10 @@ monster("The Shielded Thorn Knight", {
 
 	retarget = false,
 	flees_below = 15,
-	events = { "ThornKnightDeath", "HealthForgotten" },
 
 	says = { "Together we are unstoppable!", "You will fall before our might!" },
 
-	resists = { death = -100 },
+	resists = { death = 100 },
 	absorbs = { death = 100 },
 	immune = { "paralysis", "invisibility" },
 

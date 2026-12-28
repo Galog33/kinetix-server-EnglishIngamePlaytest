@@ -7,6 +7,7 @@
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 local old = classes.old
+local members, world = kinetix.members.creature, kinetix.members.world
 
 local hazard = {}
 
@@ -240,8 +241,19 @@ end
 -- Nothing follows the parties: the engine looks at them when it matters.
 function Party:refreshHazard() end
 
+-- Old scripts call it so.
 function createPrimalPod(position)
 	grow_pod(position)
+end
+
+-- A primal pod, which hurts who steps on it too late and opens by itself.
+function world.grow_pod(place)
+	grow_pod(place)
+end
+
+-- The level of hazard it faces; 0 without any.
+function members:hazard_level()
+	return self:is_player() and old(self):getHazardSystemPoints() or 0
 end
 
 function hazard.after_library()

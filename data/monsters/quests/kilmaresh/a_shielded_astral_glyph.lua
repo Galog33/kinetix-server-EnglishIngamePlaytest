@@ -1,6 +1,6 @@
 monster("A Shielded Astral Glyph", {
 	description = "a shielded astral glyph",
-	health = 50000, experience = 0, speed = 235,
+	health = 300000, experience = 0, speed = 235,
 	outfit = { item = 24226 },
 	race = "undead",
 	reward_boss = true,

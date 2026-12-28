@@ -11,7 +11,6 @@ monster("Minotaur Cult Zealot", {
 
 	steady = 95,
 	avoids = { "fire", "energy", "poison" },
-	events = { "MinotaurCultTaskDeath" },
 
 	loot = {
 		{ "gold coin", count = 150 },

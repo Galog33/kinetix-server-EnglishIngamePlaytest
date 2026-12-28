@@ -61,7 +61,7 @@ if #weapons > 0 then
 	on.use({
 		type = weapons,
 		run = function(use)
-			-- The golden axe of The Dream Courts is still in the older scripts.
+			-- Some quests may still be in the older scripts.
 			return quests.serve("weapon", use) or use.older() or breaking(use)
 		end,
 	})

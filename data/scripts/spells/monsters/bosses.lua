@@ -50,27 +50,6 @@ monster_spell("energy pulse explosion", {
 
 monster_spell("sapling explode", { area = areas.circle3, element = "fire", effect = "fire area", vanishes = true })
 
--- Where it blew up comes a demon, and its master heals.
-monster_spell("eruption of destruction explosion", {
-	area = areas.burst6, element = "fire", effect = "fire area", damage = { 4000, 6000 },
-	vanishes = true,
-	cast = function(cast)
-		local caster = cast.caster
-		after(7000, function()
-			if not caster:exists() or caster:health() == 0 then
-				return
-			end
-			local master = caster:master()
-			if master then
-				master:recover(math.random(20000, 30000))
-			end
-			local at = caster:position()
-			cast:strike()
-			world.monster("Demon", at)
-		end)
-	end,
-})
-
 ------------------------------------------------------------------ Rotthing
 
 -- ASSUMED(15.40): the numbers are of Canary, where they healed by mistake.
@@ -294,14 +273,6 @@ monster_spell("doctor marrow explosion", {
 
 ------------------------------------------------------------------------ going away
 
-monster_spell("zamulosh tp", {
-	cast = function(cast)
-		world.effect(cast.at, "poff")
-		cast.caster:teleport({ x = 33644, y = 32757, z = 11 })
-		world.effect(cast.caster:position(), "teleport")
-	end,
-})
-
 monster_spell("maxxenTeleport", {
 	cast = function(cast)
 		world.effect(cast.at, "poff")
@@ -318,23 +289,6 @@ monster_spell("zamulosh invisible", {
 				other:hide(10)
 			end
 		end
-	end,
-})
-
--- It changes places with the capsule of bones below.
-local BONES, BESIDE_BONES = { x = 33485, y = 32333, z = 14 }, { x = 33487, y = 32333, z = 14 }
-
-monster_spell("ragiaz transform", {
-	cast = function(cast)
-		local capsule = world.tile(BONES) and world.tile(BONES):creatures()[1]
-		if cast.at.z ~= 13 or not capsule then
-			return false
-		end
-		world.effect(cast.at, 172)
-		cast.caster:say("Ragiaz encase himself in bones to regenerate.")
-		cast.caster:teleport(BESIDE_BONES)
-		cast.caster:recover(1000)
-		capsule:teleport(cast.at)
 	end,
 })
 
@@ -442,7 +396,7 @@ end
 
 monster_spell("mazoran fire", {
 	summons = {
-		monster = "Rage of Mazoran", most = 4,
+		monster = "Rage of Mazoran", most = 5,
 		within = { { x = 33576, y = 32684, z = 14 }, { x = 33593, y = 32695, z = 14 } },
 	},
 	cast = function(cast)

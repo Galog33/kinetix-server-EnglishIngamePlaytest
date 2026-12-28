@@ -5,7 +5,6 @@ monster("Leiden", {
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,
-	events = { "LeidenHeal" },
 
 	says = { "Bring me the pain! Make me suffer!" },
 

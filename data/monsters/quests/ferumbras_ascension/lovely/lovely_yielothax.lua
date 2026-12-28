@@ -1,4 +1,5 @@
 monster("Lovely Yielothax", {
+	name = "Lonely Yielothax",
 	health = 1500, experience = 1250, speed = 150,
 	outfit = { look = 408 },
 	race = "venom",

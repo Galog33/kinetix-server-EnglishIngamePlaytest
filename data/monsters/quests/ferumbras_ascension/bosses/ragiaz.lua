@@ -9,7 +9,6 @@ monster("Ragiaz", {
 	boss = { number = 1180, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	loot = {
 		{ 22516, chance = 1000 }, -- silver token
@@ -62,6 +61,5 @@ monster("Ragiaz", {
 	defenses = {
 		{ heals = { 1000, 2000 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.6, lasts = 4 }, chance = 20, effect = "green magic" },
-		{ "ragiaz transform", chance = 8 },
 	},
 })

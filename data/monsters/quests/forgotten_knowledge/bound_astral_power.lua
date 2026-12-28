@@ -4,7 +4,6 @@ monster("Bound Astral Power", {
 	race = "venom",
 
 	retarget = { every = 2, chance = 20 },
-	events = { "BoundAstralPowerDeath" },
 
 	resists = { physical = 45, energy = 30, earth = 40, fire = 40, ice = 45, death = 35 },
 	immune = { "paralysis", "invisibility" },

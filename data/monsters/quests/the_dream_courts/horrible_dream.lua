@@ -7,7 +7,6 @@ monster("Horrible Dream", {
 
 	retarget = false,
 	steady = 85,
-	events = { "dreamCourtsDeath" },
 
 	resists = { energy = 10, earth = 80, fire = 30 },
 	immune = { "paralysis", "invisibility" },

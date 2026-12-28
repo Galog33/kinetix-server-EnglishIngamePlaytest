@@ -9,7 +9,6 @@ monster("Plagirath", {
 	boss = { number = 1199, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "AscendantBossesDeath" },
 
 	shouts = { "I CAN SENSE YOUR BODY ROTTING!", "WITHER AND DIE!", "COME AND RECEIVE MY GIFTS!!", "DEATH AND DECAY!" },
 
