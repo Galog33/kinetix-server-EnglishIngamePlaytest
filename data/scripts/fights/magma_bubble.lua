@@ -11,7 +11,6 @@ local FIELD, CHARGED_FLAME, HEATED, COOLED = 39232, 39230, 39168, 39169
 local LEAST_COOLED = 2 -- crystals
 local EACH_FIELD = 5 -- shields
 local BURNS = 0.6 -- of all of its health, each second
-local SECONDS_TO_LEAVE = 60
 local ICON, PICTURE = "magma-bubble", "green shield"
 
 local room = world.region({
@@ -177,7 +176,6 @@ fight = fights.new({
 	region = room,
 	spawns_in = middle,
 	warning = 2,
-	exit = world.position(33659, 32897, 14),
 	every = { { 1, burn }, { 4, change_crystals } },
 	stages = {
 		{ clears = true, says = "You've entered the volcano.", lasts = 1 },
@@ -207,12 +205,14 @@ fight = fights.new({
 		{ lasts = 45, monsters = flames },
 		{ waits = true, monsters = flames },
 	},
-	ended = function(fight, won)
-		if won then
-			room:message(("The Magma Bubble has been defeated. You have %d seconds to leave the room."):format(SECONDS_TO_LEAVE))
-			fight:send_out(SECONDS_TO_LEAVE)
-		end
-	end,
 })
 
-on.fight("Magma Bubble", function() fight:start() end)
+world.boss_room({
+	boss = "Magma Bubble",
+	lever = world.position(33669, 32925, 15),
+	places = world.between(world.position(33669, 32926, 15), world.position(33669, 32930, 15)),
+	arrives = world.position(33655, 32917, 15),
+	region = room, exit = world.position(33659, 32897, 14),
+	level = 500,
+	began = function() fight:start() end,
+})

@@ -92,14 +92,6 @@ TeleportAction = {
 			{ x = 32208, y = 31134, z = 7 },
 		},
 	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(2)-second_seal_pearl.lua
-	[35002] = {
-		itemId = 1949,
-		itemPos = {
-			{ x = 32176, y = 31869, z = 15 },
-			{ x = 32177, y = 31869, z = 15 },
-		},
-	},
 	-- Dangerous Depths Quest
 	[57230] = {
 		itemId = 1949,
@@ -198,54 +190,6 @@ TeleportUnique = {
 	[35010] = {
 		itemId = 1949,
 		itemPos = { x = 32112, y = 31936, z = 8 },
-	},
-	-- Draconia quest
-	-- Exit teleport
-	-- Path: data\scripts\movements\quests\draconia\movement-exit_teleport.lua
-	[35011] = {
-		itemId = 1949,
-		itemPos = { x = 32805, y = 31587, z = 1 },
-	},
-	-- Path: data\scripts\movements\quests\draconia\movement-escape.lua
-	[35012] = {
-		itemId = 1949,
-		itemPos = { x = 32815, y = 31599, z = 9 },
-	},
-	-- The queen of the banshees quest
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(1)-first_seal_flame.lua
-	[35013] = {
-		itemId = 1959,
-		itemPos = { x = 32278, y = 31903, z = 13 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(2)-second_seal_flame.lua
-	[35014] = {
-		itemId = 1959,
-		itemPos = { x = 32171, y = 31853, z = 15 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(3)-third_seal_flame.lua
-	[35015] = {
-		itemId = 1959,
-		itemPos = { x = 32215, y = 31849, z = 15 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(4)-fourth_seal_flame.lua
-	[35016] = {
-		itemId = 1959,
-		itemPos = { x = 32250, y = 31892, z = 14 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(5)-fifth_seal_flame.lua
-	[35017] = {
-		itemId = 1959,
-		itemPos = { x = 32192, y = 31938, z = 14 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(6)-sixth_seal_flame.lua
-	[35018] = {
-		itemId = 1959,
-		itemPos = { x = 32311, y = 31978, z = 13 },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(7)-last_seal_flame.lua
-	[35019] = {
-		itemId = 1949,
-		itemPos = { x = 32219, y = 31913, z = 15 },
 	},
 	-- Path: data\scripts\movements\quests\nightmare_isles\teleport.lua
 	[35020] = {

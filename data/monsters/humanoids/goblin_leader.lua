@@ -12,7 +12,6 @@ monster("Goblin Leader", {
 	prefers = { nearest = 100 },
 	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
-	events = { "GoblinLeaderDeath" },
 
 	says = {
 		"Go go, Gobo attack!!",

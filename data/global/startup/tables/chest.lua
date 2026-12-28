@@ -2885,11 +2885,6 @@ ChestUnique = {
 		itemId = 2478,
 		itemPos = { x = 33618, y = 31015, z = 13 },
 	},
-	-- The shattered isles
-	[14024] = {
-		itemId = 5677,
-		itemPos = { x = 31938, y = 32837, z = 7 },
-	},
 	-- Dawnport vocation rewards
 	-- Path: data\scripts\actions\quests\dawnport\vocation_reward.lua
 	-- Sorcerer
@@ -2912,44 +2907,6 @@ ChestUnique = {
 		itemId = 2472,
 		itemPos = { x = 32068, y = 31882, z = 6 },
 	},
-	-- Explorer Society Missions
-	-- Path: data\scripts\actions\quests\explorer_society\findings.lua
-	-- Uzgod Family Brooch (Dwacatra)
-	[14029] = {
-		itemId = 2473,
-		itemPos = { x = 32598, y = 31934, z = 15 },
-	},
-	-- The Bonelord Secret Chest (Dark Pyramid)
-	[14030] = {
-		itemId = 2469,
-		itemPos = { x = 33308, y = 32279, z = 12 },
-	},
-	-- The Orc Powder (Orc Fortress)
-	[14031] = {
-		itemId = 2473,
-		itemPos = { x = 32967, y = 31719, z = 2 },
-	},
-	-- The Elven Poetry (Hell Gate)
-	[14032] = {
-		itemId = 2472,
-		itemPos = { x = 32704, y = 31605, z = 14 },
-	},
-	-- The Memory Stone (Edron)
-	[14033] = {
-		itemId = 2469,
-		itemPos = { x = 33152, y = 31640, z = 11 },
-	},
-	-- The Spectral Dress (Isle of the Kings)
-	[14034] = {
-		itemId = 2469,
-		itemPos = { x = 32259, y = 31949, z = 14 },
-	},
-	-- The Undersea Kingdom (Calassa)
-	[14035] = {
-		itemId = 2473,
-		itemPos = { x = 31937, y = 32771, z = 13 },
-	},
-	-- Others uniques
 	-- Threatened Dreams Quest
 	[14036] = {
 		itemId = 12764,
@@ -2980,11 +2937,6 @@ ChestUnique = {
 	[14042] = {
 		itemId = 2473,
 		itemPos = { x = 32099, y = 32198, z = 9 },
-	},
-	-- The Outlaw Camp Quest (Bright Sword Quest)
-	[14091] = {
-		itemId = 2472,
-		itemPos = { x = 32620, y = 32198, z = 10 },
 	},
 	-- 14092 used in Wrath of the Emperor Quest
 }

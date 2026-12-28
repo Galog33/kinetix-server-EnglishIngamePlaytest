@@ -12,7 +12,6 @@ monster("Demon Skeleton", {
 
 	prefers = { nearest = 70, most_harmful = 30 },
 	avoids = { "energy" },
-	events = { "UpperSpikeDeath" },
 
 	loot = {
 		{ 2920, chance = 5.27 }, -- torch

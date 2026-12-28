@@ -9,35 +9,11 @@ local function createArmor(id, amount, pos)
 	end
 end
 
-local config = {
-	boss = {
-		name = "Scarlett Etzel",
-		createFunction = function()
-			local scarlett = Game.createMonster("Scarlett Etzel", Position(33396, 32643, 6), true, true)
-			scarlett:setStorageValue(Storage.Quest.U12_20.GraveDanger.CobraBastion.Questline, 1)
-			return scarlett
-		end,
-	},
-	playerPositions = {
-		{ pos = Position(33395, 32661, 6), teleport = Position(33396, 32651, 6) },
-		{ pos = Position(33394, 32662, 6), teleport = Position(33396, 32651, 6) },
-		{ pos = Position(33396, 32662, 6), teleport = Position(33396, 32651, 6) },
-		{ pos = Position(33395, 32662, 6), teleport = Position(33396, 32651, 6) },
-		{ pos = Position(33395, 32663, 6), teleport = Position(33396, 32651, 6) },
-	},
-	specPos = {
-		from = Position(33385, 32638, 6),
-		to = Position(33406, 32660, 6),
-	},
-	onUseExtra = function()
-		SCARLETT_MAY_TRANSFORM = 0
-	end,
-	exit = Position(33395, 32665, 6),
-}
-
-local lever = BossLever(config)
-lever:position(Position(33395, 32660, 6))
-lever:register()
+Game.onBossFight("Scarlett Etzel", function(scarlett)
+	scarlett:setStorageValue(Storage.Quest.U12_20.GraveDanger.CobraBastion.Questline, 1)
+	SCARLETT_MAY_TRANSFORM = 0
+	SCARLETT_MAY_DIE = 0
+end)
 
 local transformTo = {
 	[31474] = 31475,

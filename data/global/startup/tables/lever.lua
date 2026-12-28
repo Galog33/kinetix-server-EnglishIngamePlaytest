@@ -51,17 +51,6 @@ LeverAction = {
 			{ x = 32842, y = 32276, z = 9 },
 		},
 	},
-	-- Children of the Revolution Quest
-	[8013] = {
-		itemId = 9125,
-		itemPos = {
-			{ x = 33349, y = 31123, z = 5 },
-			{ x = 33349, y = 31124, z = 5 },
-			{ x = 33349, y = 31125, z = 5 },
-			{ x = 33349, y = 31126, z = 5 },
-			{ x = 33349, y = 31127, z = 5 },
-		},
-	},
 	-- Dreamer's Challenge Quest
 	[8033] = {
 		itemId = 2772,
@@ -108,25 +97,6 @@ LeverAction = {
 			{ x = 33176, y = 32880, z = 11 },
 			{ x = 33182, y = 32880, z = 11 },
 			{ x = 33176, y = 32889, z = 11 },
-		},
-	},
-	-- The Ape City Quest - levers
-	[12129] = {
-		itemId = 2772,
-		itemPos = {
-			{ x = 32891, y = 32590, z = 11 },
-			{ x = 32843, y = 32649, z = 11 },
-			{ x = 32808, y = 32613, z = 11 },
-			{ x = 32775, y = 32583, z = 11 },
-			{ x = 32756, y = 32494, z = 11 },
-			{ x = 32799, y = 32556, z = 11 },
-		},
-	},
-	-- Secret Service
-	[12574] = {
-		itemId = 2772,
-		itemPos = {
-			{ x = 32576, y = 31862, z = 14 },
 		},
 	},
 	-- Forgotten Knowledge Quest
@@ -196,19 +166,6 @@ LeverAction = {
 		itemId = false,
 		itemPos = {
 			{ x = 32148, y = 32105, z = 11 },
-		},
-	},
-	[30007] = { -- life ring bridge lever
-		itemId = false,
-		itemPos = {
-			{ x = 32414, y = 32252, z = 10 },
-			{ x = 32413, y = 32230, z = 10 },
-		},
-	},
-	[30008] = { -- devil helmet lever
-		itemId = false,
-		itemPos = {
-			{ x = 32600, y = 32105, z = 14 },
 		},
 	},
 	-- Ferumbras' Ascension Quest
@@ -360,15 +317,6 @@ LeverUnique = {
 		itemId = 2772,
 		itemPos = { x = 32800, y = 32339, z = 11 },
 	},
-	-- The Ape City Quest - levers
-	[1040] = {
-		itemId = 2772,
-		itemPos = { x = 32862, y = 32557, z = 11 },
-	},
-	[1041] = {
-		itemId = 2772,
-		itemPos = { x = 32862, y = 32555, z = 11 },
-	},
 	-- Wrath of the Emperor Quest
 	[1053] = {
 		itemId = 2772,
@@ -515,125 +463,7 @@ LeverUnique = {
 		itemId = 2773,
 		itemPos = { x = 33582, y = 31844, z = 10 },
 	},
-	-- Thais lighthouse quest
-	-- Path: data\scripts\quests\thais_lighthouse\action-lever.lua
-	[30004] = {
-		itemId = 2772,
-		itemPos = { x = 32227, y = 32278, z = 8 },
-	},
-	[30005] = {
-		itemId = 2772,
-		itemPos = { x = 32225, y = 32285, z = 10 },
-	},
-	-- Draconia quest
-	-- Path: data\scripts\quests\draconia\action-lever.lua
-	[30006] = {
-		itemId = 2772,
-		itemPos = { x = 32792, y = 31595, z = 7 },
-	},
-	-- Demon helmet quest
-	-- Path: data\scripts\quests\demon_helmet\action-lever.lua
-	[30007] = {
-		itemId = 2772,
-		itemPos = { x = 33330, y = 31574, z = 15 },
-	},
-	-- Alawar's vault quest
-	-- Path: data\scripts\quests\alawars_ault\action-lever.lua
-	[30008] = {
-		itemId = 2772,
-		itemPos = { x = 32180, y = 31633, z = 8 },
-	},
-	-- Behemoth quest
-	-- Path: data\scripts\quests\behemoth\action-lever.lua
-	[30009] = {
-		itemId = 2772,
-		itemPos = { x = 33290, y = 31715, z = 12 },
-	},
-	-- The queen of the banshees quest
-	-- Path: data\scripts\quests\the_queen_of_the_banshees\action(1)-first_seal_lever.lua
-	[30010] = {
-		itemId = 2772,
-		itemPos = { x = 32315, y = 31910, z = 12 },
-	},
-	[30011] = {
-		itemId = 2772,
-		itemPos = { x = 32212, y = 31888, z = 12 },
-	},
-	[30012] = {
-		itemId = 27260,
-		itemPos = { x = 32266, y = 31861, z = 11 },
-	},
-	-- Path: data\scripts\quests\the_queen_of_the_banshees\action(3)-third_seal_lever.lua
-	[30013] = {
-		itemId = 2773,
-		itemPos = { x = 32220, y = 31843, z = 15 },
-	},
-	[30014] = {
-		itemId = 2773,
-		itemPos = { x = 32220, y = 31845, z = 15 },
-	},
-	[30015] = {
-		itemId = 2773,
-		itemPos = { x = 32220, y = 31844, z = 15 },
-	},
-	[30016] = {
-		itemId = 2773,
-		itemPos = { x = 32220, y = 31842, z = 15 },
-	},
-	[30017] = {
-		itemId = 2773,
-		itemPos = { x = 32220, y = 31846, z = 15 },
-	},
-	-- Path: data\scripts\quests\the_queen_of_the_banshees\action(6)-sixth_seal_lever.lua
-	[30018] = {
-		itemId = 2772,
-		itemPos = { x = 32310, y = 31975, z = 13 },
-	},
-	[30019] = {
-		itemId = 2772,
-		itemPos = { x = 32310, y = 31976, z = 13 },
-	},
-	[30020] = {
-		itemId = 2772,
-		itemPos = { x = 32312, y = 31975, z = 13 },
-	},
-	[30021] = {
-		itemId = 2772,
-		itemPos = { x = 32312, y = 31976, z = 13 },
-	},
-	[30022] = {
-		itemId = 2772,
-		itemPos = { x = 32314, y = 31975, z = 13 },
-	},
-	[30023] = {
-		itemId = 2772,
-		itemPos = { x = 32314, y = 31976, z = 13 },
-	},
-	-- Path: data\scripts\quests\giant_smithhammer\lever.lua
-	[30024] = {
-		itemId = 2772,
-		itemPos = { x = 32778, y = 32232, z = 8 },
-	},
-	-- Path: data\scripts\quests\the_annihilator\lever.lua
-	[30025] = {
-		itemId = 2772,
-		itemPos = { x = 33226, y = 31671, z = 13 },
-	},
-	-- Path: data\scripts\quests\the_paradox_tower\action-3-third_floor_lever.lua
-	[30026] = {
-		itemId = 9125,
-		itemPos = { x = 32481, y = 31904, z = 5 },
-	},
-	-- Path: data\scripts\quests\the_paradox_tower\action-4-four_floor_lever.lua
-	[30027] = {
-		itemId = 2772,
-		itemPos = { x = 32479, y = 31905, z = 4 },
-	},
 	-- Path: data\scripts\quests\the_paradox_tower\action-5-fifth_floor_lever.lua
-	[30028] = {
-		itemId = 2772,
-		itemPos = { x = 32478, y = 31904, z = 3 },
-	},
 	-- The Pits of Inferno Quest
 	[50095] = {
 		itemId = 2772,
@@ -771,35 +601,5 @@ LeverUnique = {
 	[30029] = {
 		itemId = 2772,
 		itemPos = { x = 32182, y = 32145, z = 11 },
-	},
-	-- Path: global\scripts\actions\quests\desert_dungeon_quest\desert_dungeon_lever.lua
-	[30030] = {
-		itemId = 2772,
-		itemPos = { x = 32673, y = 32086, z = 8 },
-	},
-	-- Path: global/scripts/actions/quests/the_outlaw_camp/oven.lua
-	[30031] = {
-		itemId = 2772,
-		itemPos = { x = 32614, y = 32173, z = 9 },
-	},
-	-- Path: global/scripts/actions/quests/the_outlaw_camp/power_switch.lua
-	[30032] = {
-		itemId = 2772,
-		itemPos = { x = 32594, y = 32212, z = 9 },
-	},
-	-- Path: global/scripts/actions/quests/the_outlaw_camp/power_burn.lua
-	[30033] = {
-		itemId = 2772,
-		itemPos = { x = 32616, y = 32222, z = 10 },
-	},
-	-- Path: global/scripts/actions/quests/others/triangle_tower_lever.lua
-	[30034] = {
-		itemId = 2772,
-		itemPos = { x = 32573, y = 32121, z = 7 },
-	},
-	-- Path: data\scripts\quests\draconia\action-lever.lua
-	[30035] = {
-		itemId = 2772,
-		itemPos = { x = 32792, y = 31579, z = 7 },
 	},
 }

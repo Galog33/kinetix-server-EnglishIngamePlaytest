@@ -109,8 +109,6 @@ fn all_of_it_is_ready() {
         assert(type(createPrimalPod) == 'function')
         assert(area:isInZone(inside) and not area:isInZone(Position(33495, 32750, 13)))
         assert(not area:isInZone(Position(33640, 32900, 15)), 'the room of the Magma Bubble')
-        local lever = BossLever({ boss = { name = 'The Primal Menace', position = inside } })
-        assert(lever.timeToFightAgain == 20 * 3600)
         ",
     );
 }

@@ -4,7 +4,7 @@
 -- The Monster, of Cradle of Monsters. Doctor Marrow cannot be hurt until the
 -- four antennas are gone; at half of its health it flees and lets the monster
 -- out, which has twenty shields: each puddle it steps on breaks one.
-local fights = include("fights")
+local fights, passages = include("fights"), include("quests/passages")
 
 local BARS, PUDDLE, BROKEN_CONTAINER = 2184, 42075, 39949
 local GATE = world.position(33844, 32591, 12)
@@ -77,8 +77,10 @@ local function bring_containers()
 	end
 end
 
+local room = world.region({ areas = { { 33828, 32584, 33846, 32598, 12 } } })
+
 fight = fights.new({
-	region = world.region({ areas = { { 33828, 32584, 33846, 32598, 12 } } }),
+	region = room,
 	warning = 0,
 	every = { { 10, bring_containers } },
 	stages = {
@@ -118,7 +120,17 @@ fight = fights.new({
 	ended = open_gate,
 })
 
-on.fight("The Monster", function() fight:start() end)
+world.boss_room({
+	boss = "The Monster",
+	lever = world.position(33813, 32584, 12),
+	places = world.between(world.position(33812, 32584, 12), world.position(33808, 32584, 12)),
+	arrives = world.position(33831, 32591, 12),
+	region = room, exit = world.position(33810, 32587, 12),
+	portal = world.position(33829, 32591, 12),
+	level = 250,
+	began = function() fight:start() end,
+})
+
 on.death({ monster = "Alchemist Container", run = container_breaks })
 
 on.step_in({
@@ -136,3 +148,7 @@ on.step_in({
 		end
 	end,
 })
+
+-- In and out of the room of the lever.
+passages.open({ position = world.position(33792, 32581, 12), to = world.position(33806, 32584, 12) })
+passages.open({ position = world.position(33804, 32584, 12), to = world.position(33792, 32579, 12) })

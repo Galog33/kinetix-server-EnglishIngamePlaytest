@@ -65,7 +65,7 @@ monster("Goshnar's Malice", {
 		accumulatedTime = accumulatedTime + interval
 		-- Execute only after 40 seconds
 		if accumulatedTime >= desiredInterval then
-			monster:createSoulWarWhiteTiles(SoulWarQuest.levers.goshnarsMalice.boss.position, zonePositions)
+			monster:createSoulWarWhiteTiles(SoulWarQuest.bossPlaces.malice, zonePositions)
 			accumulatedTime = 0
 		end
 	end,

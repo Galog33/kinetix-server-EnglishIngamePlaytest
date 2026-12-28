@@ -11,7 +11,6 @@ monster("Crystalcrusher", {
 
 	steady = 80,
 	avoids = { "fire", "energy" },
-	events = { "MiddleSpikeDeath" },
 
 	says = { "Creak!", "Crackle!" },
 

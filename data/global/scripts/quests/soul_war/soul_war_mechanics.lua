@@ -1054,7 +1054,7 @@ end
 
 megalomaniaDeath:register()
 
-local megalomaniaZone = ZoneEvent(Zone("boss." .. toKey(SoulWarQuest.levers.goshnarsMegalomania.boss.name:lower())))
+local megalomaniaZone = ZoneEvent(Zone("boss.goshnar's-megalomania-purple"))
 
 function megalomaniaZone.afterLeave(zone, creature)
 	if not creature:getPlayer() then

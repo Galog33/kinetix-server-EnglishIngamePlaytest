@@ -98,3 +98,39 @@ quests.want("pick", {
 		end
 	end,
 })
+
+-- The bridge of the mine: first the beams, then the rails.
+local BEAM_BELOW, BEAMS, RAILS, broken = 4597, 5770, 7122, { 295, 291 }
+local BRIDGE, WOOD, TIES, FITTING, NAIL = 40021, 5901, 9114, 9115, 953
+
+local function spend(player, things)
+	for _, thing in ipairs(things) do
+		if player:carries(thing[1]) < thing[2] then
+			return false
+		end
+	end
+	for _, thing in ipairs(things) do
+		player:take(thing[1], thing[2])
+	end
+	player:say("KLING KLONG!")
+	return true
+end
+
+quests.want("hammer", {
+	position = world.position(32571, 31508, 9),
+	run = function(use, _, tile)
+		if tile:item(BEAMS) then
+			if not tile:item(RAILS) and spend(use.player, { { TIES, 1 }, { FITTING, 2 }, { NAIL, 3 } }) then
+				world.create(RAILS, 1, tile.position)
+			end
+		elseif tile:item(BEAM_BELOW) and spend(use.player, { { WOOD, 3 }, { NAIL, 3 } }) then
+			for _, kind in ipairs(broken) do
+				local item = tile:item(kind)
+				if item then
+					item:remove()
+				end
+			end
+			world.create(BEAMS, 1, tile.position):set_attribute("action_id", BRIDGE)
+		end
+	end,
+})

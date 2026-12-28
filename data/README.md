@@ -4,7 +4,7 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 
 | Pasta | O que tem |
 |---|---|
-| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma luta por etapas: [scripts/fights/README.md](scripts/fights/README.md) |
+| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma sala de chefe ou luta em fases: [scripts/fights/README.md](scripts/fights/README.md) |
 | `systems/` | Regras, preços e prêmios de cada sistema: loja, Task Board, mapa da Cyclopedia, prêmio diário, eventos, calendário de aniversário, conquistas e dificuldade dos chefes: [guia](systems/README.md) |
 | `global/` | Missões, alavancas, chefes e acontecimentos do mundo, com o que elas compartilham em `global/lib/` |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |

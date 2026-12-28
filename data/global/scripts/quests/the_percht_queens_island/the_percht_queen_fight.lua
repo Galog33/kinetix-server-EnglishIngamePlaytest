@@ -4,7 +4,6 @@ local config = {
 	queen = Position(33758, 31050, 9),
 	exit = Position(33790, 31104, 9),
 	exitPortal = Position(33744, 31065, 8),
-	zone = { from = Position(33742, 31048, 8), to = Position(33772, 31076, 9) },
 	coldLine = 31058, -- the snow of the queen is from this row to the north
 	warmBonfire = Position(33743, 31061, 8),
 	torchPosition = Position(33744, 31061, 8),
@@ -232,48 +231,25 @@ local function tick(id)
 	addEvent(tick, 1000, id)
 end
 
-local lever = BossLever({
-	boss = {
-		name = QUEEN_NAME,
-		createFunction = function()
-			local queen = Game.createMonster(QUEEN_NAME, config.queen, false, true)
-			if not queen then
-				return false
-			end
-			queen:registerEvent("PerchtQueenIce")
-			queen:registerEvent("PerchtQueenDeath")
-			resetRoom()
+Game.onBossFight(QUEEN_NAME, function(queen)
+	queen:registerEvent("PerchtQueenIce")
+	queen:registerEvent("PerchtQueenDeath")
+	resetRoom()
 
-			local now = os.time()
-			fight = {
-				id = now,
-				queenId = queen:getId(),
-				players = {},
-				branches = 0,
-				blazingUntil = 0,
-				treeUses = 0,
-				treeAt = now,
-				minionsAt = now + config.minionInterval,
-			}
-			setFrozen(queen, true)
-			addEvent(tick, 1000, fight.id)
-			return queen
-		end,
-	},
-	timeToFightAgain = 20 * 60 * 60,
-	timeToDefeat = 25 * 60,
-	playerPositions = {
-		{ pos = Position(33790, 31098, 9), teleport = Position(33744, 31062, 8) },
-		{ pos = Position(33790, 31099, 9), teleport = Position(33743, 31062, 8) },
-		{ pos = Position(33790, 31100, 9), teleport = Position(33744, 31063, 8) },
-		{ pos = Position(33790, 31101, 9), teleport = Position(33743, 31063, 8) },
-		{ pos = Position(33790, 31102, 9), teleport = Position(33744, 31060, 8) },
-	},
-	specPos = config.zone,
-	exit = config.exit,
-})
-lever:position(Position(33790, 31097, 9))
-lever:register()
+	local now = os.time()
+	fight = {
+		id = queen:getId(),
+		queenId = queen:getId(),
+		players = {},
+		branches = 0,
+		blazingUntil = 0,
+		treeUses = 0,
+		treeAt = now,
+		minionsAt = now + config.minionInterval,
+	}
+	setFrozen(queen, true)
+	addEvent(tick, 1000, fight.id)
+end)
 
 -- Nobody leaves the room as a leaf golem or burning
 local zoneEvent = ZoneEvent(zone)
@@ -460,8 +436,6 @@ end
 
 vortex:position(config.vortex)
 vortex:register()
-
-SimpleTeleport(config.exitPortal, config.exit)
 
 -- She is also an item of the map; the fight puts the creature there
 local startup = GlobalEvent("PerchtQueenRoom")

@@ -1,13 +1,6 @@
 -- Look README.md for see the reserved action/unique numbers
 
 TileAction = {
-	-- The Ape City Quest
-	[12124] = {
-		itemId = 419,
-		itemPos = {
-			{ x = 33305, y = 32861, z = 13 },
-		},
-	},
 	-- Cure poison tiles at dawnport outpost entrances
 	-- Tiles data\scripts\movements\others\dawnport_tiles.lua
 	[20001] = {
@@ -158,74 +151,10 @@ TileAction = {
 		itemId = 409,
 		itemPos = { { x = 32068, y = 31880, z = 6 } },
 	},
-	-- The cursed crystal medusa message
-	[25018] = {
-		itemId = 104,
-		itemPos = {
-			{ x = 32017, y = 32917, z = 10 },
-			{ x = 32017, y = 32918, z = 10 },
-		},
-	},
-	-- The queen of the banshees quest
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(1)-first_seal_teleport_back.lua
-	[25019] = {
-		itemId = 353,
-		itemPos = {
-			{ x = 32265, y = 31898, z = 12 },
-			{ x = 32266, y = 31898, z = 12 },
-			{ x = 32267, y = 31898, z = 12 },
-		},
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(5)-fifth_seal_path.lua
-	[25020] = {
-		itemId = 431,
-		itemPos = {
-			{ x = 32187, y = 31937, z = 14 },
-			{ x = 32188, y = 31937, z = 14 },
-			{ x = 32188, y = 31938, z = 14 },
-			{ x = 32189, y = 31938, z = 14 },
-			{ x = 32189, y = 31939, z = 14 },
-			{ x = 32189, y = 31940, z = 14 },
-			{ x = 32190, y = 31940, z = 14 },
-			{ x = 32191, y = 31939, z = 14 },
-			{ x = 32191, y = 31938, z = 14 },
-		},
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(5)-fifth_seal_path.lua
-	[25021] = {
-		itemId = 431,
-		itemPos = {
-			{ x = 32187, y = 31936, z = 14 },
-			{ x = 32188, y = 31936, z = 14 },
-			{ x = 32189, y = 31936, z = 14 },
-			{ x = 32190, y = 31936, z = 14 },
-			{ x = 32191, y = 31936, z = 14 },
-			{ x = 32189, y = 31937, z = 14 },
-			{ x = 32190, y = 31937, z = 14 },
-			{ x = 32191, y = 31937, z = 14 },
-			{ x = 32187, y = 31938, z = 14 },
-			{ x = 32190, y = 31938, z = 14 },
-			{ x = 32187, y = 31939, z = 14 },
-			{ x = 32188, y = 31939, z = 14 },
-			{ x = 32190, y = 31939, z = 14 },
-			{ x = 32187, y = 31940, z = 14 },
-			{ x = 32188, y = 31940, z = 14 },
-			{ x = 32189, y = 31940, z = 14 },
-			{ x = 32191, y = 31940, z = 14 },
-		},
-	},
 	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(4)-fourth_seal_sacrifice.lua
 	[25022] = {
 		itemId = 430,
 		itemPos = { { x = 32243, y = 31892, z = 14 } },
-	},
-	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(3)-third_seal_warlock_tile.lua
-	[25023] = {
-		itemId = 431,
-		itemPos = {
-			{ x = 32215, y = 31838, z = 15 },
-			{ x = 32216, y = 31838, z = 15 },
-		},
 	},
 	-- Threatened Dreams Quest
 	[25024] = {
@@ -1077,62 +1006,10 @@ TileAction = {
 }
 
 TileUnique = {
-	[25010] = {
-		itemId = 431,
-		itemPos = { x = 32225, y = 32268, z = 9 },
-	},
 	-- The paradox tower quest
-	[25011] = {
-		itemId = 353,
-		itemPos = { x = 32497, y = 31888, z = 7 },
-	},
-	[25012] = {
-		itemId = 10145,
-		itemPos = { x = 32566, y = 31957, z = 1 },
-	},
 	[25013] = {
 		itemId = 431,
 		itemPos = { x = 32481, y = 31905, z = 7 },
-	},
-	[25014] = {
-		itemId = 353,
-		itemPos = { x = 32478, y = 31908, z = 7 },
-	},
-	[25015] = {
-		itemId = 353,
-		itemPos = { x = 32479, y = 31908, z = 7 },
-	},
-	[25016] = {
-		itemId = 2772,
-		itemPos = { x = 32479, y = 31905, z = 6 },
-	},
-	[25017] = {
-		itemId = 431,
-		itemPos = { x = 32476, y = 31900, z = 5 },
-	},
-	-- Explorer Society Astral Portals
-	-- Path: data\scripts\actions\quests\explorer_society\stone.lua
-	-- Path: data\scripts\movements\quests\explorer_society\carvingteleport_port_hope.lua
-	-- Path: data\scripts\movements\quests\explorer_society\carving_teleport_liberty_bay.lua
-	-- Port Hope
-	[25018] = {
-		itemId = 599,
-		itemPos = { x = 32665, y = 32736, z = 6 },
-	},
-	-- Northport
-	[25019] = {
-		itemId = 599,
-		itemPos = { x = 32497, y = 31622, z = 6 },
-	},
-	-- Liberty Bay
-	[25020] = {
-		itemId = 599,
-		itemPos = { x = 32358, y = 32807, z = 6 },
-	},
-	-- Svarground
-	[25021] = {
-		itemId = 599,
-		itemPos = { x = 32321, y = 31137, z = 6 },
 	},
 	-- The Rookie Guard Quest - Mission 05: Web of Terror
 	-- Path: data\scripts\actions\quests\the_rookie_guard\mission05_web_terror.lua
@@ -1175,37 +1052,6 @@ TileUnique = {
 		itemId = 385,
 		itemPos = { x = 32059, y = 32135, z = 9 },
 	},
-	-- Mintwallin Quest (Devil Helmet Quest)
-	[25030] = {
-		itemId = 431,
-		itemPos = { x = 32468, y = 32119, z = 14 },
-	},
-	-- The Paradox Tower Quest
-	[25031] = {
-		itemId = 599,
-		itemPos = { x = 32477, y = 31905, z = 7 },
-	},
-	[25032] = {
-		itemId = 599,
-		itemPos = { x = 32476, y = 31906, z = 7 },
-	},
-	[25034] = {
-		itemId = 599,
-		itemPos = { x = 32486, y = 31927, z = 7 },
-	},
-	[25035] = {
-		itemId = 599,
-		itemPos = { x = 32487, y = 31927, z = 7 },
-	},
-	[25036] = {
-		itemId = 599,
-		itemPos = { x = 32486, y = 31928, z = 7 },
-	},
-	[25037] = {
-		itemId = 599,
-		itemPos = { x = 32487, y = 31928, z = 7 },
-	},
-	-- Remove/create item on stepIn
 	-- Reserved uniques range from 29001/30000
 
 	-- Ornamented shield quest

@@ -76,29 +76,6 @@ function clearForgotten(from, to, exit, storage)
 	Game.setStorageValue(storage, 0)
 end
 
--- Some place where one can stand; the last one tried if there is none.
-local function free_position(from, to, tries, suits)
-	local result
-	for _ = 1, tries do
-		result = Position(math.random(from.x, to.x), math.random(from.y, to.y), math.random(from.z, to.z))
-		local tile = Tile(result)
-		if tile and tile:isWalkable(false, false, false, false, true) and (not suits or suits(tile)) then
-			break
-		end
-	end
-	return result
-end
-
-function Position.getFreePosition(from, to)
-	return free_position(from, to, 20)
-end
-
-function Position.getFreeSand()
-	return free_position(ghost_detector_area.from, ghost_detector_area.to, 50, function(tile)
-		return tile:getGround():getName() == "grey sand"
-	end)
-end
-
 -- Sends away whoever stands there.
 function Position:hasCreature(destination)
 	local tile = Tile(self)

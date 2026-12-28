@@ -16,6 +16,6 @@ monster("Symbol of Hatred", {
 	armor = 55, defense = 55,
 
 	on_think = function(monsterCallback, interval)
-		monsterCallback:onThinkGoshnarTormentCounter(interval, 30, intervalBetweenExecutions, SoulWarQuest.levers.goshnarsHatred.boss.position, "Goshnar's Hatred")
+		monsterCallback:onThinkGoshnarTormentCounter(interval, 30, intervalBetweenExecutions, SoulWarQuest.bossPlaces.hatred, "Goshnar's Hatred")
 	end,
 })

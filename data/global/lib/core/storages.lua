@@ -78,7 +78,6 @@ Reserved player action storage key ranges (const.h)
 Storage = {
 	-- General storages
 	Dragonfetish = 30003,
-	EdronRopeQuest = 30004,
 	OrcKingGreeting = 30006,
 	MarkwinGreeting = 30007,
 	-- EmoteSpells Storage cannot be changed, it is set in source code
@@ -3031,13 +3030,6 @@ GlobalStorage = {
 		GloothWave = 60081,
 		LavaChange = 60082,
 		FastWay = 24867,
-	},
-	TheOrderOfTheLion = {
-		-- Reserved storage from 60170 - 60171
-		Drume = {
-			TotalLionCommanders = 60170, -- Global
-			TotalUsurperCommanders = 60171, -- Global
-		},
 	},
 	HeartOfDestruction = {
 		-- Reserved storage from 60172 - 60190

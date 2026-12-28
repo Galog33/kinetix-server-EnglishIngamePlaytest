@@ -15,7 +15,12 @@ local tools = {
 	kitchen_knife = { 3469 },
 }
 -- These have no work of their own.
-local only_quests = { crowbar = { 3304 }, spoon = { 3468 } }
+local only_quests = {
+	crowbar = { 3304 },
+	spoon = { 3468 },
+	hammer = { 3460 },
+	["botanist's container"] = { 4867 },
+}
 
 -- What strikes from beside: swords, clubs and axes.
 local function is_blade(type)

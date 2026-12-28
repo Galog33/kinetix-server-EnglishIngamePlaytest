@@ -58,7 +58,7 @@ monster("Goshnar's Megalomania Blue", {
 	armor = 55, defense = 55,
 
 	on_think = function(monsterCallback, interval)
-		monsterCallback:onThinkGoshnarTormentCounter(interval, 36, intervalBetweenExecutions, SoulWarQuest.levers.goshnarsMegalomania.boss.position)
+		monsterCallback:onThinkGoshnarTormentCounter(interval, 36, intervalBetweenExecutions, SoulWarQuest.bossPlaces.megalomania)
 		monsterCallback:onThinkMegalomaniaWhiteTiles(interval, zonePositions, 8000)
 		monsterCallback:goshnarsDefenseIncrease("cleansed-sanity-action")
 	end,

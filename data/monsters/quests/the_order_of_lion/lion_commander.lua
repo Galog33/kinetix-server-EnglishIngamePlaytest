@@ -4,7 +4,6 @@ monster("Lion Commander", {
 
 	prefers = { nearest = 100 },
 	side = "lion", fights = { "lion usurper" },
-	events = { "LionCommanderDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

@@ -263,6 +263,10 @@ function npcs.named(name)
 	end
 end
 
+function Npc:turn(direction)
+	return native.turn(self, direction)
+end
+
 function Npc:isNpc()
 	return true
 end

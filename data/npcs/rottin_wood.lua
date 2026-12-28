@@ -41,7 +41,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if Mission 04 is completed and the cooldown has expired
-		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 3) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart) >= 4 then
+		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 3) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart) >= 5 then
 			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say("Ah there you are. So, did you repair all the broken structures?", npc, creature)
 				npcHandler:setTopic(playerId, 5)
@@ -63,7 +63,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if Mission 06 is completed and the cooldown has expired
-		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 5) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse) == 4 then
+		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 5) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse) >= 5 then
 			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say("You did it!! And I assume you took only what you needed? Heh. No, I know it. Because my men took the rest. Thanks for helping us, you did a very good job. In fact I have a little 'extra' for you here, thanks again.", npc, creature)
 				player:addAchievement("Merry Adventures")
@@ -97,6 +97,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			else
 				npcHandler:say("You need to wait some hours to take another mission again or you are still on a mission.", npc, creature)
 			end
+
+		-- The merchants got away: more nets for those who have none left
+		elseif creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 5 and creature:getItemCount(12186) == 0 and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Trap) < 1 then
+			npcHandler:say("You're done if you get at least... let's say 5 of these fools. Here are some more nets.", npc, creature)
+			creature:addItem(12186, 5)
 		end
 		------------------------ FINISH MISSION 03 ------------------------
 	elseif MsgContains(message, "yes") then

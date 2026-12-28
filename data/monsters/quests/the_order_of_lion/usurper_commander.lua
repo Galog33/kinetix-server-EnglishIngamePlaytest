@@ -4,7 +4,6 @@ monster("Usurper Commander", {
 
 	prefers = { nearest = 100 },
 	side = "lion usurper", fights = { "player", "lion" },
-	events = { "UsurperCommanderDeath" },
 
 	shouts = { "FORMATION!" },
 

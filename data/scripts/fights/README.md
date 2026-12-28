@@ -1,17 +1,70 @@
-# Lutas por etapas
+# Salas de chefe e lutas por etapas
 
-Salas em que a luta muda de fase: o chefe foge, chama ajuda ou abre uma porta. Cada arquivo é uma luta.
+Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em algumas, as fases da luta.
 
 | Arquivo | O que é |
 |---|---|
 | `tibiadrome.lua` | A arena do Tibiadrome, onda por onda. Pontos, níveis e prêmios: `../../lib/tibiadrome.lua` |
-| `the_monster.lua` | The Monster, de Cradle of Monsters |
-| `brain_head.lua` | Brain Head, de Feaster of Souls |
-| `timira.lua` | Timira the Many-Headed, de Marapur |
-| `magma_bubble.lua` | Magma Bubble, da Primal Ordeal |
-| `claustrophobic_inferno.lua` | As três invasões do Claustrophobic Inferno, da Soul War |
+| `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Sala com alavanca e luta em fases |
+| `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
+| `cults_of_tibia.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua` | Salas em que algo acontece enquanto se luta |
+| Os outros | Só salas com alavanca |
 
-## Criar uma luta
+O que cada chefe faz ao apanhar ainda está, em parte, em `data/global/scripts/quests`.
+
+## Criar uma sala com alavanca
+
+```lua
+local at = world.position
+
+world.boss_room({
+	boss = "Rat King", at = at(1010, 1007, 7),
+	lever = at(1030, 1007, 7),
+	places = world.between(at(1031, 1007, 7), at(1035, 1007, 7)),
+	arrives = at(1010, 1012, 7),
+	area = { 1000, 1000, 1020, 1015, 7 }, exit = at(1025, 1007, 7), -- oeste, norte, leste, sul, andar
+	level = 100,
+	monsters = {
+		{ "Rat", at = { at(1008, 1007, 7), at(1012, 1007, 7) } },
+		{ "Cave Rat", at = at(1010, 1003, 7), after = 15 }, -- 15 segundos depois
+	},
+})
+```
+
+Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de cada um, diz quem impede a luta, não deixa entrar com a sala ocupada, dá o tempo, avisa quando o chefe cai e tira todo mundo no fim.
+
+| Opção | O que faz | Se não disser |
+|---|---|---|
+| `boss` | Nome do chefe, ou uma função que o diz, para mudar com o dia | obrigatória |
+| `at` | Onde ele nasce | um script o traz com `room:bring` |
+| `lever`, `action_id` ou `unique_id` | A alavanca | uma delas é obrigatória |
+| `places` | Onde o grupo fica | obrigatória |
+| `arrives` | Onde todos chegam, ou um lugar para cada um. Com `scatters = true`, o lugar é sorteado | obrigatória |
+| `area`, `areas` ou `region` | A sala | uma delas é obrigatória |
+| `exit` | Para onde se sai | obrigatória |
+| `portal` | Lugar da sala que leva à saída | nenhum |
+| `monsters` | Quem vem com o chefe: uma lista, ou uma função que a devolve | ninguém |
+| `level`, `least` | Nível mínimo e número mínimo de jogadores | qualquer nível, 1 jogador |
+| `may` | Função que recebe o jogador e devolve se ele pode ir e, se não, o motivo | todos podem |
+| `wait` | Segundos até poder lutar de novo; `0` é sem espera | 20 horas |
+| `time` | Segundos para vencer | 20 minutos |
+| `time_after` | Segundos para sair depois da vitória; `0` mantém o tempo da luta | 60 |
+| `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe | o chefe |
+| `difficulty` | `true` abre a janela de dificuldade | sem janela |
+| `closed` | `true` fecha a sala | aberta |
+| `began(room, fight, team)`, `ended(room, won)` | Suas funções, no começo e no fim | |
+
+| Na sala | O que faz |
+|---|---|
+| `room:bring("Rat", lugar)` | Traz um monstro que some com a luta |
+| `room:later(segundos, função)` | Faz algo depois, só se a mesma luta continuar |
+| `room:leaves_in(segundos)` | Recomeça o tempo para todos saírem |
+| `room:empty()` | Acaba agora e tira todos |
+| `room.region` | A região da sala, como em "Regiões", abaixo |
+
+Um chefe, um monstro ou um lugar escrito errado aparece no console assim que o servidor abre.
+
+## Criar uma luta em fases
 
 ```lua
 local fights = include("fights")
@@ -19,7 +72,6 @@ local fights = include("fights")
 local fight
 fight = fights.new({
 	region = world.region({ areas = { { 1000, 1000, 1020, 1015, 7 } } }), -- oeste, norte, leste, sul, andar
-	exit = world.position(1025, 1007, 7),
 	stages = {
 		{ clears = true, says = "The ground shakes!", lasts = 5 },
 		{ monsters = { { "Rat", amount = 5 } }, lasts = 30 },
@@ -30,15 +82,10 @@ fight = fights.new({
 			},
 		},
 	},
-	ended = function(fight, won)
-		if won then
-			fight:send_out(60)
-		end
-	end,
 })
-
-on.fight("Rat King", function() fight:start() end)
 ```
+
+`fight:start()` começa. Numa sala com alavanca, use a mesma região nas duas e `began = function() fight:start() end`.
 
 Cada etapa faz o que diz e passa para a próxima: na hora, depois de `lasts` segundos ou, com `waits`, só quando você chamar `fight:advance()`. Depois da última, a luta está vencida. Se não sobrar nenhum jogador na sala, ela termina sozinha e os monstros somem.
 
@@ -54,8 +101,6 @@ Cada etapa faz o que diz e passa para a próxima: na hora, depois de `lasts` seg
 | `every = { { 4, função } }` | Roda a cada 4 segundos, só enquanto a luta durar |
 | `warning` | Segundos de aviso no chão antes de cada monstro; o normal é 3 |
 | `fight:spawn(...)`, `fight:count("nome")`, `fight:later(segundos, função)` | Traz mais monstros, conta os que restam, faz algo depois |
-
-`on.fight` é o nome que a alavanca do chefe chama, em `encounter = "Rat King"`.
 
 ## O que acontece a uma criatura
 

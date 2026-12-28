@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 6)
 		elseif npcHandler:getTopic(playerId) == 6 then
 			local nightstalkers, souleaters, ghost = player:getStorageValue(Storage.Quest.U8_7.SpiritHunters.NightstalkerUse), player:getStorageValue(Storage.Quest.U8_7.SpiritHunters.SouleaterUse), player:getStorageValue(Storage.Quest.U8_7.SpiritHunters.GhostUse)
-			if nightstalkers >= 4 and souleaters >= 4 and ghost >= 4 then
+			if nightstalkers >= 5 and souleaters >= 5 and ghost >= 5 then
 				npcHandler:say("Alright, let us see how many ghosts you caught!", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_7.SpiritHunters.Mission01, 6)
 				player:addExperience(10000, true)

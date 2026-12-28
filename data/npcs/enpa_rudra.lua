@@ -1,3 +1,5 @@
+local shrines = include("quests/merudri_shrines")
+
 local monkQuestTotalShrines = math.max(1, configManager.getNumber(configKeys.MONK_QUEST_TOTAL_SHRINES))
 
 local npcHandler = npc("Enpa Rudra", {
@@ -170,8 +172,8 @@ local function creatureSayCallback(npc, creature, msgType, message)
 		if shrinesCount >= monkQuestTotalShrines then
 			npcHandler:say("You are a monk of the Merudri, enlightened and beyond the Three-Fold Path. You have visited all of our ancestral shrines and embraced eternity. The Enpa will see you now.", npc, creature)
 		elseif shrinesCount > 0 and shrinesCount < monkQuestTotalShrines then
-			local currentShrine = TheWayOfTheMonkShrines[shrinesCount]
-			local nextShrine = TheWayOfTheMonkShrines[shrinesCount + 1]
+			local currentShrine = shrines[shrinesCount]
+			local nextShrine = shrines[shrinesCount + 1]
 			local ordinals = { "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth" }
 			local ordinal = ordinals[shrinesCount] or tostring(shrinesCount)
 			local currentShrineName = currentShrine and currentShrine.name or "the current shrine"
@@ -180,7 +182,7 @@ local function creatureSayCallback(npc, creature, msgType, message)
 			npcHandler:say(string.format("The next step, embracing '%s', will lead you to the south of Thais, away from the city.", nextShrineName), npc, creature)
 		else
 			-- shrinesCount is 0, player hasn't started yet
-			local firstShrine = TheWayOfTheMonkShrines[1]
+			local firstShrine = shrines[1]
 			if firstShrine then
 				npcHandler:say(string.format("You are an initiate of the Merudri, ready to begin the Three-Fold Path. Your first step is to embrace '%s'.", firstShrine.name), npc, creature)
 			end

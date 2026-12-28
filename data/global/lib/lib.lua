@@ -15,6 +15,3 @@ dofile(DATA_DIRECTORY .. "/lib/quests/quest.lua")
 
 -- What is on the map: chests, doors, levers, teleports
 dofile(DATA_DIRECTORY .. "/startup/startup.lua")
-
--- Monsters ask for the rooms of these levers.
-RegisterSoulWarBossesLevers()

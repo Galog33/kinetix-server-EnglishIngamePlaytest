@@ -16,7 +16,6 @@ local SHALLOW_WATER = { 1722, 1723, 38125, 38134, 38130, 38126, 38136 }
 
 local BUCKETS_EACH, USES_EACH = 2, 2 -- for each player in the fight
 local SECONDS_BETWEEN_USES = 8
-local SECONDS_TO_LEAVE = 60
 local ICON = "timira-secondStage"
 
 local WATER = world.position(33798, 32689, 10)
@@ -117,12 +116,13 @@ local function bring_nagas()
 	end
 end
 
+local place = world.region({
+	areas = { { 33777, 32673, 33801, 32700, 10 }, { 33784, 32701, 33806, 32716, 9 }, { 33803, 32690, 33828, 32715, 9 } },
+})
+
 fight = fights.new({
-	region = world.region({
-		areas = { { 33777, 32673, 33801, 32700, 10 }, { 33784, 32701, 33805, 32711, 9 }, { 33803, 32690, 33828, 32715, 9 } },
-	}),
+	region = place,
 	warning = 0,
-	exit = world.position(33810, 32699, 8),
 	-- The water sparkles for two seconds of every ten.
 	every = {
 		{ 1, bring_nagas },
@@ -144,17 +144,17 @@ fight = fights.new({
 			},
 		},
 	},
-	ended = function(fight, won)
-		if won then
-			fight.region:message(
-				("Timira the Many-Headed has been defeated. You have %d seconds to leave the room."):format(SECONDS_TO_LEAVE)
-			)
-			fight:send_out(SECONDS_TO_LEAVE)
-		end
-	end,
 })
 
-on.fight("Timira the Many-Headed", function() fight:start() end)
+world.boss_room({
+	boss = "Timira the Many-Headed",
+	lever = world.position(33810, 32702, 8),
+	places = world.between(world.position(33809, 32702, 8), world.position(33805, 32702, 8)),
+	arrives = world.position(33787, 32680, 10),
+	region = place, exit = world.position(33810, 32699, 8),
+	level = 250,
+	began = function() fight:start() end,
+})
 
 ------------------------------------------------------------------ first room
 

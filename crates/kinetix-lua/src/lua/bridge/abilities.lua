@@ -422,8 +422,16 @@ function Creature:disguise_as_item(kind, seconds)
 	return look_like(self, { lookTypeEx = whole(kind, "kind", 1, 65535) }, seconds and milliseconds(seconds) or -1)
 end
 
-function Creature:disguise_as(look, seconds)
-	return look_like(self, { lookType = whole(look, "look", 1, 65535) }, seconds and milliseconds(seconds) or -1)
+-- `colours` are those of the head, body, legs and feet, for looks that have them.
+function Creature:disguise_as(look, seconds, colours)
+	local head, body, legs, feet = unpack(colours or {})
+	return look_like(self, {
+		lookType = whole(look, "look", 1, 65535),
+		lookHead = whole(head or 0, "head", 0, 132),
+		lookBody = whole(body or 0, "body", 0, 132),
+		lookLegs = whole(legs or 0, "legs", 0, 132),
+		lookFeet = whole(feet or 0, "feet", 0, 132),
+	}, seconds and milliseconds(seconds) or -1)
 end
 
 function Creature:end_disguise()
@@ -557,12 +565,65 @@ function Item:start_fading()
 	native.resume_fading(self)
 end
 
+-- Creates something inside a container. Nothing, and the reason, if it does
+-- not fit.
+function Item:put_inside(kind, count)
+	local item = native.create(whole(kind, "kind", 1, 65535), whole(count or 1, "count", 1, 65535))
+	if not item then
+		return nil, "there is no such type"
+	end
+	local ok, reason = native.put_inside(item, self)
+	if not ok then
+		return nil, reason
+	end
+	return native.item_renewed(item)
+end
+
+-- A container with things inside, each { kind, count }: all of it, or nothing
+-- and the reason.
+function Creature:give_filled(container, things)
+	local bag = native.create(whole(container, "container", 1, 65535), 1)
+	if not bag then
+		return nil, "there is no such type"
+	end
+	for _, thing in ipairs(things) do
+		local item, reason = bag:put_inside(thing[1], thing[2])
+		if not item then
+			return nil, reason
+		end
+	end
+	local ok, reason = native.hand_over(bag, self)
+	if not ok then
+		return nil, reason
+	end
+	return native.item_renewed(bag)
+end
+
 -- Says whose it is, such as a field that only helps who made it.
 function Item:belong_to(creature)
 	return native.set_attribute(self, "owner", native.creature(creature, "number"))
 end
 
 --------------------------------------------------------------------- others
+
+-- Learns a spell, by its name.
+function Creature:learn(spell)
+	return old(self):learnSpell(spell)
+end
+
+-- The players who hurt it, by themselves or with a summon, also as it dies.
+function Creature:hurt_by()
+	local found, seen, wounds = {}, {}, native.wounds(self)
+	for index = 1, #wounds, 3 do
+		local creature = own(wounds[index])
+		creature = creature:master() or creature
+		if creature:is_player() and creature:exists() and not seen[creature:number()] then
+			seen[creature:number()] = true
+			found[#found + 1] = creature
+		end
+	end
+	return found
+end
 
 -- Those of its party within some tiles, itself too; none without a party.
 function Creature:party(range)

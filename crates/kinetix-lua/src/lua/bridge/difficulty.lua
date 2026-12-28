@@ -165,6 +165,15 @@ function difficulty.won(player, name, race, level)
 	end
 end
 
+-- For the rooms of bosses.
+kinetix.difficulty = {
+	trial = difficulty.trial,
+	ask = function(...) return difficulty.ask(...) end,
+	won = function(player, name, level)
+		difficulty.won(classes.old(player), name, race_of(name), level)
+	end,
+}
+
 -- For the scripts of quests: the highest level a player won.
 BossDifficulty = {}
 
@@ -288,12 +297,12 @@ local function close(window)
 end
 
 local function same_team(window)
-	local there = window.lever:players()
+	local there = window.room:team()
 	if #there ~= #window.players then
 		return false
 	end
 	for index, player in ipairs(there) do
-		if player:getId() ~= window.players[index] then
+		if player:number() ~= window.players[index] then
 			return false
 		end
 	end
@@ -309,16 +318,19 @@ local function look(window)
 	kinetix.after(LOOKS_EVERY, look, window)
 end
 
--- Opens it for everyone before the lever.
-function difficulty.ask(lever, leader, players)
-	if open[lever.name] then
-		close(open[lever.name])
+-- Opens it for everyone before the lever of a room.
+function difficulty.ask(room, leader, team)
+	local name, players = room:name():lower(), {}
+	if open[name] then
+		close(open[name])
 	end
 	local window = {
-		name = lever.name, boss = bosses[lever.name], race = race_of(lever.name), lever = lever,
-		leader = leader:getId(), players = {}, names = {}, level = FIRST, most = MOST,
+		name = name, boss = bosses[name], race = race_of(name), room = room,
+		leader = leader:number(), players = {}, names = {}, level = FIRST, most = MOST,
 	}
-	for index, player in ipairs(players) do
+	for index, member in ipairs(team) do
+		local player = classes.old(member)
+		players[index] = player
 		if windows[player:getId()] then
 			close(windows[player:getId()])
 		end
@@ -360,7 +372,7 @@ parts.answer_packet(ANSWER, function(player, message)
 		local same = same_team(window)
 		close(window)
 		if same then
-			window.lever:pull(player, level)
+			window.room:pull(native.numbered(player:getId()), level)
 		end
 	end
 end)

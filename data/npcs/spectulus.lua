@@ -63,7 +63,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 12)
 			end
-		elseif qStorage == 1 and tombsStorage >= 2 then
+		elseif qStorage == 1 and tombsStorage >= 3 then
 			npcHandler:say("You are back, how did the measurements go? Did you recognise anything of interest?", npc, creature)
 			npcHandler:setTopic(playerId, 19)
 		elseif qStorage == 2 then

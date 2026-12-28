@@ -61,6 +61,7 @@ function storages.after_library()
 	define(all, "Quest.U9_60.BigfootsBurden.NeedsBeer")
 	define(all, "Quest.U7_8.DruidOutfits.DefaultStart")
 	define(all, "BloodHerbQuest")
+	define(all, "Quest.U5_0.Dragonfetish", known("Dragonfetish"))
 end
 
 local numbers = {} -- by the name of a quest
@@ -85,6 +86,10 @@ storages.number_of = number_of
 -- Asked by the scripts of this server, which know quests by name.
 function kinetix.hooks.quest(who, name)
 	return math.max(0, parts.classes.old(who):getStorageValue(number_of(name)))
+end
+
+function kinetix.hooks.has_begun(who, name)
+	return parts.classes.old(who):getStorageValue(number_of(name)) ~= -1
 end
 
 function kinetix.hooks.set_quest(who, name, value)

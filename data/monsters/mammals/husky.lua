@@ -12,7 +12,6 @@ monster("Husky", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "HuskyDeath" },
 
 	says = { "Yoooohuuuu!", "Grrrrrrr", "Ruff, ruff!" },
 

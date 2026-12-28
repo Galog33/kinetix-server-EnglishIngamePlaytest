@@ -10,7 +10,6 @@ monster("Dragon Lord", {
 	},
 
 	flees_below = 300, steady = 80,
-	events = { "TheGreatDragonHuntDeath" },
 
 	shouts = { "YOU WILL BURN!", "ZCHHHHHHH" },
 

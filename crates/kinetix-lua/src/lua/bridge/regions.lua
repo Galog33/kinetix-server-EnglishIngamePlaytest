@@ -6,7 +6,7 @@
 local kinetix, parts = ...
 local native = kinetix.native
 local Creature = kinetix.members.creature
-local regions, fights = kinetix.regions, kinetix.fights
+local regions = kinetix.regions
 
 local function run_safely(what, run, ...)
 	local ok, answer = pcall(run, ...)
@@ -28,12 +28,10 @@ end
 local zones = kinetix.hooks.region
 function kinetix.hooks.region(who, number, entered)
 	local region = regions[number]
-	if not region then
-		return zones(who, number, entered)
-	end
-	for _, run in ipairs(entered and region.entered or region.left) do
+	for _, run in ipairs(region and (entered and region.entered or region.left) or {}) do
 		run_safely("a region", run, who)
 	end
+	return zones(who, number, entered)
 end
 
 ------------------------------------------------ what happens to one creature
@@ -113,11 +111,3 @@ local function forget()
 	end
 end
 kinetix.listen("startup", forget, function() end)
-
----------------------------------------------------------------------- fights
-
--- For the levers of bosses, which are not rewritten yet.
-function Game.startFight(name)
-	local number = fights[name] or error(("there is no fight named '%s'"):format(tostring(name)), 2)
-	return kinetix.can_run(number) and kinetix.run(number)
-end

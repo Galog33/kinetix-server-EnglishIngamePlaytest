@@ -8,7 +8,6 @@ monster("Black Knight", {
 	boss = { number = 46, rank = "bane" },
 
 	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
-	events = { "BlackKnightDeath" },
 
 	says = { "By Bolg's blood!", "You're no match for me!" },
 	shouts = { "NO PRISONERS!", "NO MERCY!", "MINE!" },

@@ -5,7 +5,6 @@ monster("Renegade Orc", {
 	reward_boss = true,
 
 	avoids = { "fire", "energy", "poison" },
-	events = { "RenegadeOrcDeath" },
 
 	says = { "Harga puchak muhmak!" },
 

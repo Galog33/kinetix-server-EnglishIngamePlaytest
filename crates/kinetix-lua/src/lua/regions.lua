@@ -1,11 +1,11 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- Regions of the map, for rooms of bosses and arenas, and the fights that a
--- lever begins. Part of what scripts have as they load.
+-- Regions of the map, for rooms of bosses and arenas. Part of what scripts have
+-- as they load.
 local kinetix = ...
 local native = kinetix.native
-local world, on = kinetix.members.world, kinetix.environment.on
+local world = kinetix.members.world
 
 local STAFF = 4 -- the least rank of whom monsters do not see
 
@@ -126,19 +126,4 @@ end
 
 function Region:on_leave(run)
 	table.insert(self.left, needs_function(run, "on_leave"))
-end
-
----------------------------------------------------------------------- fights
-
-local fights = {}
-kinetix.fights = fights
-
--- Until the levers of bosses are rewritten, they tell by its name that a fight
--- begins, once everyone is in the room.
-function on.fight(name, run)
-	needs_function(run, "on.fight")
-	if fights[name] then
-		error(("another script answers for the fight '%s'"):format(tostring(name)), 2)
-	end
-	fights[name] = kinetix.keep(run)
 end

@@ -13,7 +13,6 @@ monster("Nomad Blue", {
 	prefers = { nearest = 100 },
 	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
-	events = { "NomadDeath" },
 
 	says = {
 		"I will leave your remains to the vultures!",

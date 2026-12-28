@@ -10,13 +10,23 @@ local old = classes.old
 
 local by_name, by_number = {}, {}
 
+-- The rooms of bosses are zones too: "boss.the-pale-worm".
+local function room_number(name)
+	local boss = name:match("^boss%.(.+)$")
+	for _, room in ipairs(boss and kinetix.boss_rooms or {}) do
+		if type(room.boss) == "string" and room.boss:lower():gsub(" ", "-") == boss then
+			return room.region.number
+		end
+	end
+end
+
 local Zone, zone_meta
 Zone, zone_meta = classes.make("Zone", nil, function(name)
 	if type(name) ~= "string" then
 		error("a zone needs a name", 2)
 	end
 	if not by_name[name] then
-		local zone = setmetatable({ name = name, number = native.region() }, zone_meta)
+		local zone = setmetatable({ name = name, number = room_number(name) or native.region() }, zone_meta)
 		by_name[name], by_number[zone.number] = zone, zone
 	end
 	return by_name[name]
@@ -29,7 +39,7 @@ function Zone:getName()
 end
 
 function Zone.getByName(name)
-	return by_name[name]
+	return by_name[name] or room_number(name) and Zone(name) or nil
 end
 
 local function at(position)

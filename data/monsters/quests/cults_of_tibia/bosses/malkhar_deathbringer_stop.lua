@@ -3,6 +3,7 @@ monster("Malkhar Deathbringer Stop", {
 	description = "Malkhar Deathbringer",
 	health = 15000, experience = 0, speed = 0,
 	outfit = { look = 134, head = 19, body = 94, legs = 41, feet = 57 },
+	events = { "HealthPillar" },
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,

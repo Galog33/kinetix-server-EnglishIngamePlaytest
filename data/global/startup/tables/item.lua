@@ -25,10 +25,6 @@ ItemAction = {
 			{ x = 32354, y = 32131, z = 8 }, -- scale armor quest
 		},
 	},
-	[104] = {
-		itemId = 2819,
-		itemPos = { { x = 33063, y = 31624, z = 15 } },
-	},
 	-- The Inquisition Quest
 	[1004] = {
 		itemId = 5113,
@@ -71,14 +67,6 @@ ItemAction = {
 			{ x = 32791, y = 32333, z = 6 },
 		},
 	},
-	-- The Explorer Society - Jump - Calassa
-	[2070] = {
-		itemId = 470,
-		itemPos = {
-			{ x = 31914, y = 32716, z = 6 },
-			{ x = 31915, y = 32716, z = 6 },
-		},
-	},
 	-- Dreamers Challenge Quest
 	[2245] = {
 		itemId = 431,
@@ -100,16 +88,6 @@ ItemAction = {
 			{ x = 32822, y = 32332, z = 9 },
 		},
 	},
-	-- Griffinclaw flower
-	[3152] = {
-		itemId = 5658,
-		itemPos = { x = 32024, y = 32830, z = 4 },
-	},
-	-- To Blind the Enemy Quest
-	[4001] = {
-		itemId = 132,
-		itemPos = { { x = 32592, y = 31645, z = 2 } },
-	},
 	-- The Pits of Inferno Quest
 	[4002] = {
 		itemId = 353,
@@ -121,14 +99,6 @@ ItemAction = {
 	[4200] = {
 		itemId = 3656,
 		itemPos = { { x = 32349, y = 32361, z = 7 } },
-	},
-	[4202] = {
-		itemId = 5916,
-		itemPos = { { x = 32312, y = 31754, z = 7 } },
-	},
-	[4203] = {
-		itemId = 3520,
-		itemPos = { { x = 33062, y = 32431, z = 2 } },
 	},
 	-- Into The Bone Pit Quest - ectoplasm container
 	[4205] = {
@@ -930,26 +900,6 @@ ItemAction = {
 		},
 	},
 	-- Children of the Revolution Quest
-	[8009] = {
-		itemId = 10180,
-		itemPos = {
-			{ x = 33229, y = 31157, z = 7 },
-			{ x = 33230, y = 31157, z = 7 },
-		},
-	},
-	[8010] = {
-		itemId = 10180,
-		itemPos = {
-			{ x = 33228, y = 31151, z = 8 },
-		},
-	},
-	[8011] = {
-		itemId = 10180,
-		itemPos = {
-			{ x = 33257, y = 31174, z = 7 },
-			{ x = 33258, y = 31174, z = 7 },
-		},
-	},
 	[8012] = {
 		itemId = 10133,
 		itemPos = {
@@ -1070,13 +1020,6 @@ ItemAction = {
 			{ x = 32933, y = 32270, z = 13 },
 		},
 	},
-	-- The Djinn War Quest - Green - Water fountain
-	[12105] = {
-		itemId = 1928,
-		itemPos = {
-			{ x = 33109, y = 32530, z = 3 },
-		},
-	},
 	-- The Ancient Tombs Quest
 	[12106] = {
 		itemId = false,
@@ -1118,37 +1061,10 @@ ItemAction = {
 			{ x = 33187, y = 31205, z = 7 },
 		},
 	},
-	-- Unnatural Selection Quest
-	[12333] = {
-		itemId = 10195,
-		itemPos = {
-			{ x = 32990, y = 31496, z = 1 },
-			{ x = 32990, y = 31497, z = 1 },
-			{ x = 32990, y = 31498, z = 1 },
-			{ x = 32991, y = 31496, z = 1 },
-			{ x = 32991, y = 31497, z = 1 },
-			{ x = 32991, y = 31498, z = 1 },
-			{ x = 32992, y = 31496, z = 1 },
-			{ x = 32992, y = 31497, z = 1 },
-			{ x = 32992, y = 31498, z = 1 },
-		},
-	},
 	-- The Thieves Guild Quest
-	[12501] = {
-		itemId = 7890,
-		itemPos = { { x = 32337, y = 31814, z = 7 } },
-	},
-	[12502] = {
-		itemId = 7891,
-		itemPos = { { x = 32337, y = 31814, z = 6 } },
-	},
 	[12503] = {
 		itemId = 7892,
 		itemPos = { { x = 32337, y = 31812, z = 6 } },
-	},
-	[12509] = {
-		itemId = 1451,
-		itemPos = { { x = 32598, y = 32381, z = 10 } },
 	},
 	-- Secret Service
 	[12550] = {
@@ -1159,20 +1075,9 @@ ItemAction = {
 		itemId = 16485,
 		itemPos = { { x = 32894, y = 32013, z = 6 } },
 	},
-	[12563] = {
-		itemId = 6967,
-		itemPos = { { x = 32020, y = 31439, z = 1 } },
-	},
 	[12566] = {
 		itemId = 2525,
 		itemPos = { { x = 32205, y = 31153, z = 8 } },
-	},
-	-- The Shattered Isles Quest
-	[12585] = {
-		itemId = 1949,
-		itemPos = {
-			{ x = 31919, y = 32600, z = 10 },
-		},
 	},
 	-- The Pits of Inferno Quest
 	[16772] = {
@@ -1462,18 +1367,6 @@ ItemAction = {
 		itemId = 1503,
 		itemPos = { x = 32924, y = 31636, z = 14 },
 	},
-	-- The Cursed Crystal
-	[25018] = {
-		itemId = false,
-		itemPos = {
-			{ x = 31973, y = 32905, z = 11 },
-			{ x = 31973, y = 32905, z = 10 },
-			{ x = 32009, y = 32928, z = 9 },
-			{ x = 32017, y = 32917, z = 10 },
-			{ x = 32017, y = 32918, z = 10 },
-			{ x = 32009, y = 32928, z = 10 },
-		},
-	},
 	-- The Pits of Inferno Quest
 	[28810] = {
 		itemId = 353,
@@ -1625,13 +1518,6 @@ ItemAction = {
 			{ x = 32858, y = 32321, z = 9 },
 		},
 	},
-	-- Hunter Outfits Quest - piano
-	[33216] = {
-		itemId = 6123,
-		itemPos = {
-			{ x = 32406, y = 32794, z = 9 },
-		},
-	},
 	-- Ferumbras' Ascension Quest
 	[34313] = {
 		itemId = 1949,
@@ -1658,10 +1544,6 @@ ItemAction = {
 		itemPos = {
 			{ x = 32739, y = 32392, z = 14 },
 		},
-	},
-	[40002] = { -- The cursed crystal red crystal
-		itemId = 21572,
-		itemPos = { { x = 32022, y = 32918, z = 10 } },
 	},
 	-- Grave danger quest
 	-- data\scripts\actions\quests\grave_danger\cobra_bastion\scarlett.lua
@@ -1911,13 +1793,6 @@ ItemAction = {
 			{ x = 32619, y = 31514, z = 9 },
 		},
 	},
-	-- An Uneasy Alliance
-	[40030] = { -- crystal ball
-		itemId = false,
-		itemPos = {
-			{ x = 33155, y = 31297, z = 3 },
-		},
-	},
 	-- naginata quest
 	[40031] = { -- stone
 		itemId = 1791,
@@ -1991,37 +1866,6 @@ ItemAction = {
 			{ x = 32862, y = 32499, z = 9 },
 			{ x = 32862, y = 32497, z = 9 },
 			{ x = 32862, y = 32495, z = 9 },
-		},
-	},
-	-- Rottin Wood and the Married Men Quest
-	[42501] = {
-		itemId = 12183,
-		itemPos = {
-			{ x = 32647, y = 32216, z = 7 },
-		},
-	},
-	[42502] = {
-		itemId = 12183,
-		itemPos = {
-			{ x = 32660, y = 32213, z = 7 },
-		},
-	},
-	[42503] = {
-		itemId = 12185,
-		itemPos = {
-			{ x = 32644, y = 32183, z = 6 },
-		},
-	},
-	[42504] = {
-		itemId = 12184,
-		itemPos = {
-			{ x = 32660, y = 32201, z = 7 },
-		},
-	},
-	[42505] = {
-		itemId = 12185,
-		itemPos = {
-			{ x = 32652, y = 32200, z = 5 },
 		},
 	},
 	-- Tinder Box Quest - Event Chyllfroests
@@ -2341,11 +2185,6 @@ ItemUnique = {
 		itemId = 4073,
 		itemPos = { x = 33388, y = 31409, z = 14 },
 	},
-	-- The Ice Islands Quest
-	[1061] = {
-		itemId = 2576,
-		itemPos = { x = 32455, y = 31166, z = 12 },
-	},
 	-- The First Dragon
 	[1066] = {
 		itemId = 3657,
@@ -2591,11 +2430,6 @@ ItemUnique = {
 		itemId = 5601,
 		itemPos = { x = 31978, y = 32887, z = 6 },
 	},
-	-- The Explorer Society - The Rune Writings
-	[3010] = {
-		itemId = 2199,
-		itemPos = { x = 32754, y = 32559, z = 9 },
-	},
 	-- Dreamers Challenge Quest
 	[3048] = {
 		itemId = 1949,
@@ -2632,11 +2466,6 @@ ItemUnique = {
 	[3056] = {
 		itemId = 1949,
 		itemPos = { x = 32819, y = 32347, z = 4 },
-	},
-	-- Koshei the Deathless Quest
-	[3070] = {
-		itemId = 7534,
-		itemPos = { x = 33281, y = 32447, z = 8 },
 	},
 	-- In Service of Yalahar Quest
 	[3071] = {
@@ -2715,14 +2544,6 @@ ItemUnique = {
 	[3162] = {
 		itemId = 10194,
 		itemPos = { x = 33281, y = 31219, z = 7 },
-	},
-	[3163] = {
-		itemId = 10180,
-		itemPos = { x = 33177, y = 31193, z = 7 },
-	},
-	[3169] = {
-		itemId = 8288,
-		itemPos = { x = 33265, y = 31116, z = 8 },
 	},
 	[3170] = {
 		itemId = 9874,
@@ -2889,10 +2710,6 @@ ItemUnique = {
 		itemId = 3919,
 		itemPos = { x = 32181, y = 32468, z = 10 },
 	},
-	[9257] = {
-		itemId = 1949,
-		itemPos = { x = 32839, y = 32533, z = 9 },
-	},
 	-- Issavi town teleport
 	[9515] = {
 		itemId = 1949,
@@ -2954,19 +2771,6 @@ ItemUnique = {
 	[23115] = {
 		itemId = 4077,
 		itemPos = { x = 32054, y = 31936, z = 13 },
-	},
-	-- The shattered isles
-	[40001] = {
-		itemId = 6118,
-		itemPos = { x = 31978, y = 32828, z = 2 },
-	},
-	[40002] = {
-		itemId = 6118,
-		itemPos = { x = 31982, y = 32844, z = 2 },
-	},
-	[40003] = {
-		itemId = 6118,
-		itemPos = { x = 31992, y = 32847, z = 2 },
 	},
 	-- Insectoid cell rewards
 	-- data\scripts\actions\quests\others\gooey_mass.lua
@@ -3095,22 +2899,6 @@ ItemUnique = {
 	[40040] = {
 		itemId = 31161,
 		itemPos = { x = 33874, y = 31433, z = 9 },
-	},
-	-- Explorer Society Quest
-	-- Lizard Urn (Chor)
-	[40041] = {
-		itemId = 2904,
-		itemPos = { x = 32957, y = 32834, z = 8 },
-	},
-	-- Frozen Dragon (Okolnir)
-	[40042] = {
-		itemId = 7295,
-		itemPos = { x = 32321, y = 31455, z = 9 },
-	},
-	-- Icicles for Ice Music (Camp / Hrodmir)
-	[40043] = {
-		itemId = 6966,
-		itemPos = { x = 32078, y = 31217, z = 7 },
 	},
 	-- The Rookie Guard Quest - Mission 06: Run Like a Wolf
 	-- Path: data\scripts\actions\quests\the_rookie_guard\mission06_run_like_wolf.lua
@@ -3348,28 +3136,6 @@ ItemUnique = {
 	[40091] = {
 		itemId = 1949,
 		itemPos = { x = 33178, y = 32664, z = 15 },
-	},
-	-- The Ape City Quest - The Large Amphoras
-	[40092] = {
-		itemId = 4995,
-		itemPos = { x = 32792, y = 32527, z = 10 },
-	},
-	[40093] = {
-		itemId = 4995,
-		itemPos = { x = 32823, y = 32525, z = 10 },
-	},
-	[40094] = {
-		itemId = 4995,
-		itemPos = { x = 32876, y = 32584, z = 10 },
-	},
-	[40095] = {
-		itemId = 4995,
-		itemPos = { x = 32744, y = 32586, z = 10 },
-	},
-	-- Druid Outfits Quest - Ceirons Waterskin
-	[40096] = {
-		itemId = 5662,
-		itemPos = { x = 33024, y = 32672, z = 6 },
 	},
 	-- The Hidden City of Beregar Quest
 	[50127] = {

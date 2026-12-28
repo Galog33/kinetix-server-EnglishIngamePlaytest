@@ -8,6 +8,8 @@ local old, all = classes.old, classes.all
 
 local bosses = {}
 
+local FIRST = 1 -- the difficulty of one that scripts of the staff brought
+
 function Monster:setDropLoot(leaves)
 	native.set_barren(self, not leaves)
 	return true
@@ -22,7 +24,7 @@ end
 local function share(who)
 	local monster, rules = old(who), parts.difficulty
 	local kind, name = monster:getType(), monster:getName()
-	local level = kind:isRewardBoss() and rules.knows(name) and parts.levers.level_of(who)
+	local level = kind:isRewardBoss() and rules.knows(name) and (kinetix.level_of_boss(who) or FIRST)
 	if not level or level == 0 then
 		return
 	end
@@ -42,7 +44,7 @@ function bosses.fell(who)
 	if not native.monster_key(who) then
 		return
 	end
-	for _, it in ipairs({ { "share what a boss left", share }, { "end the fight of a boss", parts.levers.fell } }) do
+	for _, it in ipairs({ { "share what a boss left", share }, { "end the fight of a boss", kinetix.boss_fell } }) do
 		local ok, reason = pcall(it[2], who)
 		if not ok then
 			native.log("error", ("could not %s: %s"):format(it[1], tostring(reason)))

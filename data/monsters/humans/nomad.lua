@@ -12,7 +12,6 @@ monster("Nomad", {
 	prefers = { nearest = 100 },
 	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
-	events = { "NomadDeath" },
 
 	says = {
 		"We are the true sons of the desert!",

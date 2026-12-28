@@ -61,6 +61,7 @@ const KINETIX: &str = include_str!("lua/kinetix.lua");
 const EVERYONE: u8 = 1;
 const COMMANDS: &str = include_str!("lua/commands.lua");
 const REGIONS: &str = include_str!("lua/regions.lua");
+const BOSS_ROOMS: &str = include_str!("lua/boss_rooms.lua");
 const SPELLS: &str = include_str!("lua/spells.lua");
 const MONSTER_SPELLS: &str = include_str!("lua/monster_spells.lua");
 const MONSTERS: &str = include_str!("lua/monsters.lua");
@@ -98,7 +99,7 @@ const BRIDGE: [(&str, &str); 54] = [
     ("zones", include_str!("lua/bridge/zones.lua")),
     ("signals", include_str!("lua/bridge/signals.lua")),
     ("difficulty", include_str!("lua/bridge/difficulty.lua")),
-    ("levers", include_str!("lua/bridge/levers.lua")),
+    ("boss_waits", include_str!("lua/bridge/boss_waits.lua")),
     ("bosses", include_str!("lua/bridge/bosses.lua")),
     ("records", include_str!("lua/bridge/records.lua")),
     ("festivals", include_str!("lua/bridge/festivals.lua")),
@@ -148,6 +149,7 @@ impl Engine {
         for (name, source) in [
             ("@commands", COMMANDS),
             ("@regions", REGIONS),
+            ("@boss_rooms", BOSS_ROOMS),
             ("@spells", SPELLS),
             ("@monster_spells", MONSTER_SPELLS),
             ("@monsters", MONSTERS),

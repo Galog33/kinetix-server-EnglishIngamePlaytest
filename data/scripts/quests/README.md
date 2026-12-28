@@ -1,0 +1,100 @@
+# Quests
+
+Cada quest tem um arquivo, com os lugares, as regras e os textos dela. Para mudar uma, abra só o arquivo. Para tirar, apague-o. As que ainda não vieram para cá estão em `data/global/scripts/quests`.
+
+## Até onde o jogador chegou
+
+O andamento é um número com nome, que começa em 0:
+
+```lua
+player:quest("U8_1.TowerDefenceQuest.Questline")
+player:set_quest("U8_1.TowerDefenceQuest.Questline", 3)
+```
+
+Os nomes ficam em `data/global/lib/core/storages.lua`, e o texto do diário em `data/global/lib/core/quests/catalog`. `player:forget_quest(nome)` apaga o valor, como se nunca tivesse começado: as portas de quest se fecham de novo.
+
+## Peças prontas
+
+Ficam em `data/lib/quests`.
+
+| Peça | Para quê |
+|---|---|
+| `quests/places` | Pôr, tirar e trocar um item do mapa: paredes, rochas, pontes, alavancas. `places.gate` é a alavanca que abre um portão por um tempo |
+| `quests/findings` | O que se acha uma vez: baú, ossada, estante. Ou cabe tudo na mochila, ou nada muda |
+| `quests/passages` | Um lugar que leva a outro, com condição e recusa |
+| `quests/hunts` | Uma morte que avança a quest de quem feriu o monstro, com o grupo ou sem |
+| `tools/quests` | Uma ferramenta usada em algo da quest: pá, picareta, faca, martelo, pé de cabra, colher... |
+| `doorway` | Portas: `doorway.restrict` deixa passar só quem pode |
+
+## Exemplos
+
+Uma alavanca que abre e fecha uma parede:
+
+```lua
+local places = include("quests/places")
+local WALL, wall = 1270, world.position(32566, 32119, 7)
+
+on.use({
+	position = world.position(32573, 32121, 7),
+	run = function(use)
+		if use.item:type() == places.LEVER then
+			places.take(WALL, wall)
+			use.item:become(places.PULLED)
+		else
+			places.put(WALL, wall)
+			use.item:become(places.LEVER)
+		end
+	end,
+})
+```
+
+Um portal para quem já fez uma parte:
+
+```lua
+include("quests/passages").open({
+	position = world.position(100, 100, 7),
+	to = world.position(120, 100, 8),
+	may = function(player)
+		return player:quest("MyQuest") >= 2, "Not yet."
+	end,
+})
+```
+
+Um baú que dá uma vez a quem está na missão:
+
+```lua
+include("quests/findings").add({
+	position = world.position(32514, 32248, 8),
+	quest = "MyQuest", from = 1, to = 2,
+	gives = { { 3219, 1 } },
+	found = "You have found a posthorn.",
+	empty = "The dead human is empty.",
+})
+```
+
+Um pé de cabra que conserta algo:
+
+```lua
+include("tools/quests").want("crowbar", {
+	position = world.position(32013, 31562, 4),
+	run = function(use)
+		if use.player:quest("MyQuest") ~= 1 then
+			return false
+		end
+		use.player:set_quest("MyQuest", 2)
+	end,
+})
+```
+
+Um monstro que conta:
+
+```lua
+include("quests/hunts").advance({ monster = "Nomad", quest = "MyQuest", from = 3, to = 4, party = true })
+```
+
+## Cuidados
+
+- Tire primeiro, entregue depois, e só se tirou: `item:remove(1)` responde se conseguiu.
+- O que muda no mapa volta ao normal quando o servidor reabre. O que o script lembra em variáveis também.
+- `return false` quer dizer "não é comigo": outra quest, ou o uso comum do item, responde no lugar.
+- Prefira a posição ao número de marca (`action_id`). O mesmo número pode estar em outro lugar do mapa.

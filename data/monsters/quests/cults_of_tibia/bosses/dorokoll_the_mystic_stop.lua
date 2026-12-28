@@ -3,6 +3,7 @@ monster("Dorokoll The Mystic Stop", {
 	description = "Dorokoll The Mystic",
 	health = 15000, experience = 0, speed = 0,
 	outfit = { look = 154, head = 115, body = 60, legs = 19, feet = 58, addons = 2 },
+	events = { "HealthPillar" },
 
 	retarget = { every = 4, chance = 20 },
 	steady = 95,

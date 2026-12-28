@@ -146,188 +146,11 @@ SoulWarQuest = {
 		rottenWasteland = Zone("zone.rotten-wasteland"),
 	},
 
-	-- Levers configuration
-	levers = {
-		goshnarsMalicePosition = { x = 33678, y = 31599, z = 14 },
-		goshnarsSpitePosition = { x = 33773, y = 31634, z = 14 },
-		goshnarsGreedPosition = { x = 33775, y = 31665, z = 14 },
-		goshnarsHatredPosition = { x = 33772, y = 31601, z = 14 },
-		goshnarsCrueltyPosition = { x = 33853, y = 31854, z = 6 },
-		goshnarsMegalomaniaPosition = { x = 33675, y = 31634, z = 14 },
-
-		-- Levers system
-		goshnarsSpite = {
-			boss = {
-				name = "Goshnar's Spite",
-				position = Position(33743, 31632, 14),
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33774, 31634, 14), teleport = Position(33742, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33775, 31634, 14), teleport = Position(33742, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33776, 31634, 14), teleport = Position(33742, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33777, 31634, 14), teleport = Position(33742, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33778, 31634, 14), teleport = Position(33742, 31639, 14), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33734, 31624, 14),
-				to = Position(33751, 31640, 14),
-			},
-			onUseExtra = function(player)
-				local zone = Zone("boss.goshnar's-spite")
-				if zone then
-					local positions = zone:getPositions()
-					for _, pos in ipairs(positions) do
-						local tile = Tile(pos)
-						if tile then
-							local item = tile:getItemById(SoulWarQuest.weepingSoulCorpseId)
-							if item then
-								logger.debug("Weeping Soul Corpse removed from position: {}", pos)
-								item:remove()
-							end
-						end
-					end
-				end
-			end,
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 20 * 60 * 60, -- 20 hours
-		},
-		goshnarsMalice = {
-			boss = {
-				name = "Goshnar's Malice",
-				position = Position(33709, 31599, 14),
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33679, 31599, 14), teleport = Position(33710, 31605, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33680, 31599, 14), teleport = Position(33710, 31605, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33681, 31599, 14), teleport = Position(33710, 31605, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33682, 31599, 14), teleport = Position(33710, 31605, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33683, 31599, 14), teleport = Position(33710, 31605, 14), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33699, 31590, 14),
-				to = Position(33718, 31607, 14),
-			},
-			onUseExtra = function(player)
-				addEvent(SpawnSoulCage, 23000)
-			end,
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 20 * 60 * 60, -- 20 hours
-		},
-		goshnarsGreed = {
-			boss = {
-				name = "Goshnar's Greed",
-				position = Position(33746, 31666, 14),
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33776, 31665, 14), teleport = Position(33747, 31671, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33777, 31665, 14), teleport = Position(33747, 31671, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33778, 31665, 14), teleport = Position(33747, 31671, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33779, 31665, 14), teleport = Position(33747, 31671, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33780, 31665, 14), teleport = Position(33747, 31671, 14), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33737, 31658, 14),
-				to = Position(33755, 31673, 14),
-			},
-			timeToFightAgain = 0, -- TODO: Remove later
-			onUseExtra = function()
-				CreateGoshnarsGreedMonster("Greedbeast", Position(33744, 31666, 14))
-				CreateGoshnarsGreedMonster("Soulsnatcher", Position(33747, 31668, 14))
-				CreateGoshnarsGreedMonster("Weak Soul", Position(33750, 31666, 14))
-			end,
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 20 * 60 * 60, -- 20 hours
-		},
-		goshnarsHatred = {
-			boss = {
-				name = "Goshnar's Hatred",
-				position = Position(33744, 31599, 14),
-			},
-			monsters = {
-				{ name = "Ashes of Burning Hatred", pos = { x = 33743, y = 31599, z = 14 } },
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33773, 31601, 14), teleport = Position(33743, 31604, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33774, 31601, 14), teleport = Position(33743, 31604, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33775, 31601, 14), teleport = Position(33743, 31604, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33776, 31601, 14), teleport = Position(33743, 31604, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33777, 31601, 14), teleport = Position(33743, 31604, 14), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33735, 31592, 14),
-				to = Position(33751, 31606, 14),
-			},
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 20 * 60 * 60, -- 20 hours
-			onUseExtra = function(player)
-				SoulWarQuest.kvBurning:set("time", 180)
-				logger.trace("Goshnar's Hatred burning change form time set to: {}", 180)
-				player:resetGoshnarSymbolTormentCounter()
-			end,
-		},
-		goshnarsCruelty = {
-			boss = {
-				name = "Goshnar's Cruelty",
-				position = Position(33856, 31866, 7),
-			},
-			monsters = {
-				{ name = "A Greedy Eye", pos = { x = 33856, y = 31858, z = 7 } },
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33854, 31854, 6), teleport = Position(33856, 31872, 7), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33855, 31854, 6), teleport = Position(33856, 31872, 7), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33856, 31854, 6), teleport = Position(33856, 31872, 7), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33857, 31854, 6), teleport = Position(33856, 31872, 7), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33858, 31854, 6), teleport = Position(33856, 31872, 7), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33847, 31858, 7),
-				to = Position(33864, 31874, 7),
-			},
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 20 * 60 * 60, -- 20 hours
-			onUseExtra = function(player)
-				SoulWarQuest.kvSoulWar:remove("greedy-maw-action")
-				SoulWarQuest.kvSoulWar:remove("goshnars-cruelty-defense-drain")
-				player:soulWarQuestKV():scoped("furious-crater"):remove("greedy-maw-action")
-			end,
-		},
-		goshnarsMegalomania = {
-			boss = {
-				name = "Goshnar's Megalomania Purple",
-				position = Position(33710, 31634, 14),
-			},
-			monsters = {
-				{ name = "Aspect of Power", pos = { x = 33710, y = 31635, z = 14 } },
-			},
-			requiredLevel = 250,
-			playerPositions = {
-				{ pos = Position(33676, 31634, 14), teleport = Position(33710, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33677, 31634, 14), teleport = Position(33710, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33678, 31634, 14), teleport = Position(33710, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33679, 31634, 14), teleport = Position(33710, 31639, 14), effect = CONST_ME_TELEPORT },
-				{ pos = Position(33680, 31634, 14), teleport = Position(33710, 31639, 14), effect = CONST_ME_TELEPORT },
-			},
-			specPos = {
-				from = Position(33701, 31626, 14),
-				to = Position(33719, 31642, 14),
-			},
-			exit = Position(33621, 31427, 10),
-			timeToFightAgain = 72 * 60 * 60, -- 72 hours
-			onStart = function(boss, players)
-				SoulWarQuest.startMegalomaniaFight(players)
-			end,
-			onUseExtra = function(player)
-				player:resetGoshnarSymbolTormentCounter()
-				SoulWarQuest.kvSoulWar:remove("cleansed-sanity-action")
-				player:soulWarQuestKV():scoped("furious-crater"):remove("cleansed-sanity-action")
-			end,
-		},
+	-- Where the bosses stand; their rooms are in scripts/fights/soul_war.lua
+	bossPlaces = {
+		malice = Position(33709, 31599, 14),
+		hatred = Position(33744, 31599, 14),
+		megalomania = Position(33710, 31634, 14),
 	},
 
 	-- Goshnar's Greed
@@ -441,7 +264,7 @@ SoulWarQuest = {
 	changeMegalomaniaBlue = function()
 		local boss = Creature("Goshnar's Megalomania")
 		if boss then
-			boss:teleportTo(SoulWarQuest.levers.goshnarsMegalomania.boss.position)
+			boss:teleportTo(SoulWarQuest.bossPlaces.megalomania)
 			boss:say("ENOUGH! I WILL MAKE YOU SUFFER FOR YOUR INSOLENCE! NOW - I - WILL - ANIHILATE - YOU!")
 			boss:setType("Goshnar's Megalomania Blue")
 			local function changeBack()
@@ -714,39 +537,6 @@ SoulWarQuest = {
 		{ register = { x = 33945, y = 31112, z = 8 }, teleportTo = { x = 33941, y = 31112, z = 8 } },
 	},
 }
-
-function RegisterSoulWarBossesLevers()
-	-- Register levers
-	local goshnarsMaliceLever = BossLever(SoulWarQuest.levers.goshnarsMalice)
-	goshnarsMaliceLever:position(SoulWarQuest.levers.goshnarsMalicePosition)
-	goshnarsMaliceLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsMaliceLever:getZone():getName())
-
-	local goshnarsSpiteLever = BossLever(SoulWarQuest.levers.goshnarsSpite)
-	goshnarsSpiteLever:position(SoulWarQuest.levers.goshnarsSpitePosition)
-	goshnarsSpiteLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsSpiteLever:getZone():getName())
-
-	local goshnarsGreedLever = BossLever(SoulWarQuest.levers.goshnarsGreed)
-	goshnarsGreedLever:position(SoulWarQuest.levers.goshnarsGreedPosition)
-	goshnarsGreedLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsGreedLever:getZone():getName())
-
-	local goshnarsHatredLever = BossLever(SoulWarQuest.levers.goshnarsHatred)
-	goshnarsHatredLever:position(SoulWarQuest.levers.goshnarsHatredPosition)
-	goshnarsHatredLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsHatredLever:getZone():getName())
-
-	local goshnarsCrueltyLever = BossLever(SoulWarQuest.levers.goshnarsCruelty)
-	goshnarsCrueltyLever:position(SoulWarQuest.levers.goshnarsCrueltyPosition)
-	goshnarsCrueltyLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsCrueltyLever:getZone():getName())
-
-	local goshnarsMegalomaniaLever = BossLever(SoulWarQuest.levers.goshnarsMegalomania)
-	goshnarsMegalomaniaLever:position(SoulWarQuest.levers.goshnarsMegalomaniaPosition)
-	goshnarsMegalomaniaLever:register()
-	logger.debug("Registering soul war boss lever zone: {}", goshnarsMegalomaniaLever:getZone():getName())
-end
 
 -- Initialize ebb and flow zone area
 SoulWarQuest.ebbAndFlow.zone:addArea({ x = 33869, y = 30991, z = 8 }, { x = 33964, y = 31147, z = 9 })
@@ -1040,7 +830,7 @@ local desiredInterval = 40000
 local bossSayInterval = 38000
 
 function Monster:onThinkMegalomaniaWhiteTiles(interval, zonePositions, revertTime)
-	self:onThinkGoshnarTormentCounter(interval, 36, intervalBetweenExecutions, SoulWarQuest.levers.goshnarsMegalomania.boss.position)
+	self:onThinkGoshnarTormentCounter(interval, 36, intervalBetweenExecutions, SoulWarQuest.bossPlaces.megalomania)
 
 	accumulatedTime = accumulatedTime + interval
 
@@ -1049,7 +839,7 @@ function Monster:onThinkMegalomaniaWhiteTiles(interval, zonePositions, revertTim
 	end
 	-- Execute only after 40 seconds
 	if accumulatedTime >= desiredInterval then
-		self:createSoulWarWhiteTiles(SoulWarQuest.levers.goshnarsMegalomania.boss.position, zonePositions, revertTime)
+		self:createSoulWarWhiteTiles(SoulWarQuest.bossPlaces.megalomania, zonePositions, revertTime)
 		accumulatedTime = 0
 	end
 end
@@ -1543,7 +1333,7 @@ local function delayedCastSpell(cid, var, combat, targetId)
 	local target = Player(targetId)
 	if target then
 		combat:execute(creature, positionToVariant(target:getPosition()))
-		target:removeCondition(conditionOutfit)
+		target:removeCondition(CONDITION_OUTFIT)
 	end
 end
 

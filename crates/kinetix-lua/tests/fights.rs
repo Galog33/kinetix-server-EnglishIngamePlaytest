@@ -299,9 +299,11 @@ fn who_falls_in_the_tibiadrome_does_not_die() {
 #[ignore = "needs the content and the map"]
 fn doctor_marrow_lets_the_monster_out() {
     let mut game = start(Position::new(33_836, 32_594, 12));
-    game.engine
-        .run_old("test", "Game.startFight('The Monster')")
-        .unwrap();
+    check(
+        &game,
+        "local here = me:position()
+        world.boss_room_of('The Monster'):begin({ me }, { here })",
+    );
     pass(&mut game, 1);
     let doctor = "local it
         for _, one in ipairs(Game.getSpectators(Position(33838, 32591, 12), false, false, 10, 10, 10, 10)) do
@@ -391,9 +393,11 @@ fn brain_head_wakes_as_somebody_comes_in() {
 #[ignore = "needs the content and the map"]
 fn timira_waits_behind_two_rooms() {
     let mut game = start(Position::new(33_790, 32_688, 10));
-    game.engine
-        .run_old("test", "Game.startFight('Timira the Many-Headed')")
-        .unwrap();
+    check(
+        &game,
+        "local here = me:position()
+        world.boss_room_of('Timira the Many-Headed'):begin({ me }, { here })",
+    );
     pass(&mut game, 9);
     check(
         &game,
@@ -429,9 +433,11 @@ fn timira_waits_behind_two_rooms() {
 #[ignore = "needs the content and the map"]
 fn the_magma_bubble_goes_through_its_stages() {
     let mut game = start(Position::new(33_654, 32_907, 15));
-    game.engine
-        .run_old("test", "Game.startFight('Magma Bubble')")
-        .unwrap();
+    check(
+        &game,
+        "local here = me:position()
+        world.boss_room_of('Magma Bubble'):begin({ me }, { here })",
+    );
     pass(&mut game, 4);
     check(
         &game,

@@ -55,7 +55,7 @@ local fields = {
 	["wild growth"] = 2130,
 }
 local conditions = {
-	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, invisibility = 8, drowning = 16, freezing = 21, agony = 37, dazzle = 22, curse = 23,
+	poison = 1, fire = 2, energy = 3, bleeding = 4, paralysis = 6, invisibility = 8, drunkenness = 12, drowning = 16, freezing = 21, agony = 37, dazzle = 22, curse = 23,
 }
 
 -- With the wait of each when the spell does not say another, in seconds.

@@ -431,6 +431,16 @@ function Player:set_quest(name, value)
 	return kinetix.hooks.set_quest(self, name, whole(value, "value", 0, 2 ^ 31 - 1))
 end
 
+-- Whether it has any value in a quest, even zero, which `quest` cannot tell.
+function Player:has_begun(name)
+	return kinetix.hooks.has_begun(self, name)
+end
+
+-- As if it never began. The doors of a quest open to whoever has any value.
+function Player:forget_quest(name)
+	return kinetix.hooks.set_quest(self, name, -1)
+end
+
 function Player:gain_experience(amount)
 	return native.add_experience(self, whole(amount, "amount", 0, 2 ^ 53))
 end

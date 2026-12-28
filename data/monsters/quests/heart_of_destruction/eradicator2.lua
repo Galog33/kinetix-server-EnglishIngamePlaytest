@@ -7,7 +7,7 @@ monster("Eradicator2", {
 	corpse = 23564,
 	reward_boss = true,
 
-	boss = { number = 1225, rank = "archfoe" },
+	boss = { number = 1226, rank = "archfoe" },
 
 	retarget = { every = 2, chance = 25 },
 	avoids = { "fire", "energy", "poison" },

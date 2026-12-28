@@ -12,7 +12,6 @@ monster("Drillworm", {
 	retarget = { every = 4, chance = 20 },
 	prefers = { nearest = 100 },
 	avoids = { "fire" },
-	events = { "LowerSpikeDeath" },
 
 	says = { "Krrrk!", "Knarrrk!" },
 
