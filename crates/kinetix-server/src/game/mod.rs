@@ -3,6 +3,7 @@
 
 //! The game thread: the only owner of the world.
 
+mod admin;
 mod atlas;
 mod bazaar;
 mod bestiary;
@@ -102,6 +103,10 @@ pub enum Command {
     },
     Leave {
         session: SessionId,
+    },
+    Admin {
+        action: crate::admin::Action,
+        reply: oneshot::Sender<crate::admin::Reply>,
     },
     Shutdown,
 }
@@ -228,6 +233,8 @@ struct Game {
     /// When to save what scripts keep about the world, if nothing else is
     /// saved before.
     world_saved_at: u64,
+    console: Option<admin::Actor>,
+    console_saves: Vec<oneshot::Sender<crate::admin::Reply>>,
     players: HashMap<SessionId, CreatureId>,
     /// Players without a client who cannot leave yet, because they fight.
     stranded: HashSet<CreatureId>,
@@ -270,6 +277,8 @@ impl Game {
             held_mail: Vec::new(),
             saves: VecDeque::new(),
             world_saved_at: 0,
+            console: None,
+            console_saves: Vec::new(),
             players: HashMap::new(),
             stranded: HashSet::new(),
             dead: HashMap::new(),
@@ -432,6 +441,8 @@ impl Game {
             let goes_on = self.meet_demands();
             pace.end(Part::Telling);
             self.save_due(now);
+            self.console_tick(now);
+            self.console_save(now);
             pace.end(Part::Saving);
             self.flush();
             pace.end(Part::Sending);
@@ -595,6 +606,7 @@ impl Game {
                     }
                 }
             }
+            Command::Admin { action, reply } => self.admin(action, reply),
             Command::Shutdown => {}
         }
         self.scripts.settle(self.now());
@@ -1196,6 +1208,9 @@ impl Game {
             return refuse(&outbox, reason);
         }
         let one_only = "You may only login with one character\nof your account at the same time.";
+        if self.console_blocks_login(session, pass.account) {
+            return refuse(&outbox, one_only);
+        }
         let online = self.everyone().into_iter().find_map(|id| {
             let world = self.world.borrow();
             let player = world.creature(id)?.player()?;

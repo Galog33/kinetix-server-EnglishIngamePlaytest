@@ -292,7 +292,8 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::List { .. }
             | Request::CloseSales { .. }
             | Request::Befriend { .. }
-            | Request::NoteInStore { .. } => None,
+            | Request::NoteInStore { .. }
+            | Request::ConfirmSaves { .. } => None,
         })
         .collect()
 }
@@ -3258,4 +3259,146 @@ async fn sales_are_closed_by_the_clock() {
         requests.try_recv(),
         Ok(Request::CloseSales { .. })
     ));
+}
+
+#[tokio::test]
+async fn local_console_runs_native_god_commands_and_captures_replies_without_a_client() {
+    use crate::admin::Action;
+
+    let (mut game, mut requests) = game();
+    game.scripts
+        .run(
+            "console probe",
+            r#"
+        on.say { words = "/consoleprobe", access = "god", run = function(player)
+            player:message("GOD command executed.")
+            player:refuse("Example validation reply.")
+        end }
+    "#,
+        )
+        .unwrap();
+    let mut god = character(1, 1020);
+    god.rank = 6;
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Attach(pass(&god)),
+        reply,
+    });
+    answer(&mut game, &mut requests, god).await;
+    game.console_tick(game.now());
+    assert!(result.await.unwrap().ok);
+    let id = player(&game, u64::MAX);
+    assert!(game.world.borrow().is_hidden(id));
+
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Execute("/consoleprobe".into()),
+        reply,
+    });
+    let text = result.await.unwrap().message;
+    assert!(text.contains("GOD command executed."));
+    assert!(text.contains("Example validation reply."));
+    game.world.borrow_mut().show_text(id, 102, "Book reply.");
+    game.scripts.settle(game.now());
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Output,
+        reply,
+    });
+    assert!(result.await.unwrap().message.contains("Book reply."));
+
+    game.world
+        .borrow_mut()
+        .announce(kinetix_game::GameEvent::Sent {
+            id,
+            message: vec![0x15, 5, 0, b'H', b'e', b'l', b'l', b'o'].into(),
+        });
+    game.scripts.settle(game.now());
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Output,
+        reply,
+    });
+    assert!(result.await.unwrap().message.contains("Hello"));
+
+    let (reply, confirm) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Save,
+        reply,
+    });
+    game.console_save(game.now());
+    let mut saved_god = false;
+    loop {
+        match requests.recv().await.unwrap() {
+            Request::Save(save) => {
+                saved_god |= save
+                    .characters
+                    .iter()
+                    .any(|character| character.character == 1)
+            }
+            Request::ConfirmSaves { reply } => {
+                reply.send(true).unwrap();
+                break;
+            }
+            _ => {}
+        }
+    }
+    assert!(saved_god);
+    assert!(confirm.await.unwrap().ok);
+
+    let (reply, detached) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Detach,
+        reply,
+    });
+    loop {
+        if let Request::ConfirmSaves { reply } = requests.recv().await.unwrap() {
+            reply.send(true).unwrap();
+            break;
+        }
+    }
+    assert!(detached.await.unwrap().ok);
+    assert!(!game.players.contains_key(&SessionId(u64::MAX)));
+}
+
+#[tokio::test]
+async fn local_console_refuses_to_take_over_an_online_god_account() {
+    use crate::admin::Action;
+    let (mut game, mut requests) = game();
+    let mut god = character(1, 1020);
+    god.rank = 6;
+    let pass = pass(&god);
+    let _client = enter((&mut game, &mut requests), 1, god).await;
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Attach(pass),
+        reply,
+    });
+    assert!(!result.await.unwrap().ok);
+    assert!(game.players.contains_key(&SessionId(1)));
+    assert!(!game.players.contains_key(&SessionId(u64::MAX)));
+}
+
+#[tokio::test]
+async fn online_clients_cannot_replace_the_console_actor() {
+    use crate::admin::Action;
+
+    let (mut game, mut requests) = game();
+    let mut god = character(1, 1020);
+    god.rank = 6;
+    let (reply, result) = oneshot::channel();
+    game.handle(Command::Admin {
+        action: Action::Attach(pass(&god)),
+        reply,
+    });
+    let mut refused = arrive(&mut game, 1, &god);
+    assert!(refused.try_recv().is_ok());
+    answer(&mut game, &mut requests, god.clone()).await;
+    game.console_tick(game.now());
+    assert!(result.await.unwrap().ok);
+    let mut refused = arrive(&mut game, 2, &god);
+    assert!(refused.try_recv().is_ok());
+    assert!(game.players.contains_key(&SessionId(u64::MAX)));
+    assert!(!game.players.contains_key(&SessionId(1)));
+    assert!(!game.players.contains_key(&SessionId(2)));
 }

@@ -64,10 +64,14 @@ pub struct Sessions {
     /// Clients by the creature they control.
     pub by_player: HashMap<CreatureId, Session>,
     pub quotes: super::report::Quotes,
+    pub(super) console: Option<super::admin::Capture>,
 }
 
 impl Sessions {
     pub fn message(&mut self, id: CreatureId, kind: Message, text: &str) {
+        if let Some(capture) = self.console.as_mut().filter(|capture| capture.id == id) {
+            capture.push(text);
+        }
         if let Some(session) = self.by_player.get_mut(&id) {
             session.tell(|writer| protocol::message(writer, kind, text));
         }
@@ -457,6 +461,10 @@ impl Sessions {
                     }
                 }
                 GameEvent::ForgeShown { id } => {
+                    if let Some(capture) = self.console.as_mut().filter(|capture| capture.id == id)
+                    {
+                        capture.push("Forge window opened. Use /getdusts for dust status. Interacting with the forge window requires the game client.");
+                    }
                     if let Some(session) = self.by_player.get_mut(&id) {
                         forge::write_window(session, world, id);
                     }
@@ -836,12 +844,20 @@ impl Sessions {
                 // Shown whole, above.
                 GameEvent::GroundReplaced { .. } => {}
                 GameEvent::PageShown { id, page } => {
+                    if let Some(capture) = self.console.as_mut().filter(|capture| capture.id == id)
+                    {
+                        capture.push(&page.text);
+                    }
                     self.tell_self(world, id, |session, world, _| {
                         view::write_page(session, world, &page);
                         session.page = Some(*page);
                     });
                 }
                 GameEvent::Sent { id, message } => {
+                    if let Some(capture) = self.console.as_mut().filter(|capture| capture.id == id)
+                    {
+                        capture.popup(&message);
+                    }
                     self.tell_self(world, id, |session, _, _| {
                         session.write(|writer| protocol::raw(writer, &message));
                     });

@@ -44,6 +44,29 @@ pub enum LoginError {
 }
 
 impl Database {
+    /// Resolves an existing GOD character for the authenticated local console.
+    /// The caller must enforce local-console authentication before invoking this.
+    pub async fn console_pass(&self, name: &str) -> Result<Option<Pass>, sqlx::Error> {
+        let row = sqlx::query(
+            "SELECT p.id, p.account_id, p.name, a.lastday, a.type
+             FROM players p JOIN accounts a ON a.id = p.account_id
+             WHERE p.name = ? AND p.deletion = 0 AND a.type = 6",
+        )
+        .bind(name)
+        .fetch_optional(&self.website)
+        .await?;
+        row.map(|row| {
+            Ok(Pass {
+                character: number(&row, "id")?,
+                account: number(&row, "account_id")?,
+                name: row.try_get("name")?,
+                premium_until: number(&row, "lastday")?,
+                rank: number(&row, "type")?,
+            })
+        })
+        .transpose()
+    }
+
     /// Asks the website whether a session may play a character.
     ///
     /// `now` is the unix time the session and the bans are checked against.

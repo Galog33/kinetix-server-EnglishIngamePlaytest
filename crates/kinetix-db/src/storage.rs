@@ -147,6 +147,10 @@ pub enum Request {
         reply: oneshot::Sender<Result<Option<Known>, LoadError>>,
     },
     Save(Save),
+    /// Acknowledge only after prior saves have been processed and retries have succeeded.
+    ConfirmSaves {
+        reply: oneshot::Sender<bool>,
+    },
     /// The best characters in something, of these vocations or of all.
     Rank {
         measure: Measure,
@@ -639,6 +643,12 @@ impl Storage {
         self.requests.send(Request::NoteInStore { account, entry });
     }
 
+    pub fn confirm_saves(&self) -> impl Future<Output = bool> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::ConfirmSaves { reply });
+        async move { answer.await.unwrap_or(false) }
+    }
+
     pub fn save(&self, save: Save) {
         if !self.requests.send(Request::Save(save)) {
             error!("a save was lost: the storage is closed");
@@ -955,6 +965,11 @@ impl Worker {
                             warn!("could not note what was bought {entry:?}: {problem}");
                         }
                     });
+                }
+                Request::ConfirmSaves { reply } => {
+                    self.retry(|_| true).await?;
+                    self.pay_coins().await;
+                    let _ = reply.send(self.held.is_empty());
                 }
                 Request::Save(first) => {
                     // What waits behind is written in the same go: the disk

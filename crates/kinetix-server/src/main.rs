@@ -3,6 +3,7 @@
 
 //! Kinetix server executable: configuration, startup and shutdown.
 
+mod admin;
 mod backup;
 mod banner;
 mod client;
@@ -76,6 +77,14 @@ async fn main() -> Result<()> {
     let words: Vec<_> = env::args_os().skip(1).collect();
     let words: Vec<_> = words.iter().map(OsString::as_os_str).collect();
     match words.as_slice() {
+        [word, config, rest @ ..] if *word == "console" => {
+            let config = Config::load(Path::new(config))?;
+            admin::console(
+                config.admin.context("the configuration has no [admin]")?,
+                rest,
+            )
+            .await
+        }
         [word, rest @ ..] if *word == "copy" => {
             let config = Config::load(configuration(rest))?;
             keeper(&config)?.copy().await?;
@@ -167,6 +176,16 @@ async fn run(config: Config) -> Result<()> {
         None => None,
     };
 
+    let administration = match &config.admin {
+        Some(config) => Some((
+            TcpListener::bind(config.listen)
+                .await
+                .context("could not listen for local admin")?,
+            config.token()?,
+        )),
+        None => None,
+    };
+
     // Only now: from here on, another server on the same database has to stop.
     let Opened {
         storage,
@@ -237,6 +256,15 @@ async fn run(config: Config) -> Result<()> {
     if let Some(page) = page {
         info!("how the server is: http://{}/", page.local_addr()?);
         tokio::spawn(status::serve(page, board));
+    }
+    if let Some((listener, token)) = administration {
+        info!("local admin console on {}", listener.local_addr()?);
+        tokio::spawn(admin::serve(
+            listener,
+            token,
+            commands.downgrade(),
+            services.database.clone(),
+        ));
     }
     info!("listening on {}", listener.local_addr()?);
 

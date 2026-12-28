@@ -248,6 +248,13 @@ impl Engine {
         }
     }
 
+    /// None for unknown commands, false for registered commands with missing dependencies.
+    #[must_use]
+    pub fn command_available(&self, word: &str) -> Option<bool> {
+        let command = self.context.registry.borrow().command(word)?;
+        Some(!self.context.is_waiting(command.number))
+    }
+
     /// Lets scripts take something a player said as a command. True if one
     /// did, and no one else should hear it.
     #[must_use]

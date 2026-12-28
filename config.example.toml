@@ -72,6 +72,11 @@ map = "otservbr.otbm"
 # [status]
 # listen = "127.0.0.1:7180"
 
+# Optional authenticated admin console. Use a private token file with 64 hex digits.
+# [admin]
+# listen = "127.0.0.1:7181"
+# token_file = "admin.token"
+
 # Copies of both databases, as they were at the same moment, made while the
 # server runs and before a new version changes the tables. Made by mysqldump,
 # which comes with MySQL.

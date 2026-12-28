@@ -274,9 +274,6 @@ impl Game {
             return;
         };
         let mut clients = self.clients.get();
-        let Some(session) = clients.by_player.get_mut(&id) else {
-            return;
-        };
         let open = desk.open.and_then(|(index, part)| {
             let report = desk.reports.get(index)?;
             Some((report, part))
@@ -295,7 +292,13 @@ impl Game {
                 buttons: &buttons,
                 choices: &[],
             };
-            return session.write(|out| protocol::dialog(out, &details));
+            if let Some(capture) = clients.console.as_mut().filter(|capture| capture.id == id) {
+                capture.show_dialog(&details);
+            }
+            if let Some(session) = clients.by_player.get_mut(&id) {
+                session.write(|out| protocol::dialog(out, &details));
+            }
+            return;
         }
         let choices: Vec<_> = (0..)
             .zip(&desk.reports)
@@ -320,7 +323,12 @@ impl Game {
             buttons: &buttons,
             choices: &choices,
         };
-        session.write(|out| protocol::dialog(out, &list));
+        if let Some(capture) = clients.console.as_mut().filter(|capture| capture.id == id) {
+            capture.show_dialog(&list);
+        }
+        if let Some(session) = clients.by_player.get_mut(&id) {
+            session.write(|out| protocol::dialog(out, &list));
+        }
     }
 
     /// Does what was pressed. False if it was in a window of a script.

@@ -163,6 +163,36 @@ Se um personagem tiver dados estragados, ela diz qual e não grava nada.
 Conserte-o, ou deixe-o de fora com --skip "Nome".
 
 
+CONSOLE LOCAL DA EQUIPE
+
+Opcional. No config.toml, descomente a seção [admin], deixando listen em
+127.0.0.1:7181 e token_file = "admin.token". Gere um segredo aleatório de
+32 bytes, codificado como 64 algarismos hexadecimais, e grave-o nesse arquivo.
+No Linux, por exemplo, umask 077 e openssl rand -hex 32 > admin.token.
+No PowerShell 7, duas instruções na pasta do servidor:
+
+    $bytes = [System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)
+    [Convert]::ToHexString($bytes) | Set-Content -NoNewline admin.token
+
+Restrinja a leitura do arquivo à conta que roda o servidor e aos operadores
+autorizados. Quem tem o segredo pode administrar o mundo, salvar e desligar
+o servidor, mesmo sem um personagem. Não publique o arquivo nem exponha a
+porta por um redirecionamento de rede. Sem a seção, não há listener.
+
+Com o servidor aberto, rode:
+
+    kinetix-server console config.toml /status
+    kinetix-server console config.toml
+
+Na sessão interativa, /help lista os comandos. /save aguarda a confirmação do
+banco. /attach Nome do GOD usa um personagem GOD existente e cuja conta está
+offline; !commands lista os comandos registrados. Nenhum client dessa conta
+pode entrar enquanto o personagem estiver ligado ao console. /detach salva
+e desconecta o personagem; /exit encerra a sessão interativa. Comandos que
+dependem de janelas gráficas podem precisar do client. O servidor desconecta
+o personagem do console depois de 15 minutos sem atividade.
+
+
 ATUALIZAR
 
 Baixe o pacote novo e extraia por cima. O config.toml, o mapa e os arquivos do

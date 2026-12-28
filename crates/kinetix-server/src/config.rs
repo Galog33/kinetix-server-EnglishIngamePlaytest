@@ -18,6 +18,7 @@ pub struct Config {
     #[serde(default)]
     pub rates: Rates,
     pub status: Option<Status>,
+    pub admin: Option<Admin>,
     pub backup: Option<Backup>,
 }
 
@@ -259,6 +260,31 @@ impl Status {
     }
 }
 
+/// Authenticated administration on this computer only. Disabled when absent.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Admin {
+    pub listen: SocketAddr,
+    pub token_file: PathBuf,
+}
+
+impl Admin {
+    pub fn token(&self) -> Result<String> {
+        anyhow::ensure!(
+            self.listen.ip().is_loopback(),
+            "admin must listen on a loopback address"
+        );
+        let text = fs::read_to_string(&self.token_file)
+            .with_context(|| format!("could not read admin token {}", self.token_file.display()))?;
+        let token = text.trim();
+        anyhow::ensure!(
+            token.len() == 64 && token.bytes().all(|byte| byte.is_ascii_hexdigit()),
+            "admin token must contain 64 hexadecimal characters"
+        );
+        Ok(token.to_owned())
+    }
+}
+
 /// Copies of both databases. Without it there are none.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -306,7 +332,8 @@ impl Config {
         let paths = [&mut self.network.rsa_key, &mut self.data.folder];
         let backup = self.backup.iter_mut();
         let backup = backup.flat_map(|it| [&mut it.folder].into_iter().chain(&mut it.programs));
-        for path in paths.into_iter().chain(backup) {
+        let admin = self.admin.iter_mut().map(|it| &mut it.token_file);
+        for path in paths.into_iter().chain(backup).chain(admin) {
             *path = folder.join(&*path);
         }
     }
