@@ -6,9 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regras - Kinetix Server</title>
-<meta name="description" content="As regras do jogo no Kinetix Server e o que é diferente do Canary e do jogo oficial.">
+<meta name="description" content="As regras do jogo no Kinetix Server e de onde veio cada uma.">
 <meta property="og:title" content="Regras - Kinetix Server">
-<meta property="og:description" content="As regras do jogo no Kinetix Server e o que é diferente do Canary e do jogo oficial.">
+<meta property="og:description" content="As regras do jogo no Kinetix Server e de onde veio cada uma.">
 <meta property="og:image" content="https://lucasgiovannibr.github.io/kinetix-server/img/capa.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,10 +27,11 @@
 <a href="regras.html" aria-current="page">Regras</a>
 <a href="changelog.html">Changelog</a>
 <a href="https://github.com/lucasgiovannibr/kinetix-server">GitHub</a>
+<a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </nav>
 <div class="say">
 <h1>Regras do jogo</h1>
-<p>Como cada sistema se comporta aqui e onde ele é diferente do Canary ou do jogo oficial.</p>
+<p>Como cada sistema se comporta aqui e de onde veio cada regra.</p>
 </div>
 </header>
 <main class="band">
@@ -38,7 +39,7 @@
 <p>A meta é seguir o jogo oficial na versão 15.40. Cada regra diz de onde veio:</p>
 <ul class="plain" style="list-style:none;padding:0;margin-bottom:26px">
 <li><span class="s full">Oficial</span>: confirmada no cliente 15.40 ou em anúncio da CipSoft.</li>
-<li><span class="s half">A conferir</span>: vem do Canary ou de medições de jogadores, e ainda pode mudar.</li>
+<li><span class="s half">A conferir</span>: ainda sem confirmação oficial. Vem de medições e relatos de jogadores ou de outros servidores abertos, e pode mudar.</li>
 <li><span class="s own">Nossa</span>: decisão deste projeto.</li>
 </ul>
 <div class="find">
@@ -48,36 +49,36 @@
 <button type="button" data-state="half" aria-pressed="false">A conferir</button>
 <button type="button" data-state="own" aria-pressed="false">Nossa</button>
 </div>
-<nav class="scroll" aria-label="Assuntos"><a href="#diferente">O que é diferente</a><a href="#luta">Combate</a><a href="#pocoes">Poções</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#drome">Tibiadrome</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#janelas">Tarefas e prêmios</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a><a href="#itens">Itens especiais</a></nav>
+<nav class="scroll" aria-label="Assuntos"><a href="#diferente">Pontos de atenção</a><a href="#luta">Combate</a><a href="#pocoes">Poções</a><a href="#pvp">PvP</a><a href="#morte">Morte</a><a href="#crescer">Experiência</a><a href="#party">Party</a><a href="#loot">Loot e chefes</a><a href="#forja">Forja</a><a href="#proficiencia">Proficiência</a><a href="#roda">Roda do Destino</a><a href="#prey">Prey e charms</a><a href="#drome">Tibiadrome</a><a href="#desgaste">Itens que se gastam</a><a href="#casas">Casas</a><a href="#market">Market e NPCs</a><a href="#loja">Loja e moedas</a><a href="#janelas">Tarefas e prêmios</a><a href="#chat">Conversa</a><a href="#mundo">Mundo</a><a href="#ferramentas">Ferramentas</a><a href="#itens">Itens especiais</a></nav>
 <p id="none" hidden>Nada encontrado. Tente outra palavra ou escolha “Todas”.</p>
-<section class="group diff" id="diferente"><h2>O que é diferente</h2>
-<p>Pontos em que o Kinetix não age como o Canary ou ainda não age como o jogo oficial.</p>
-<table class="stack"><thead><tr><th>Assunto</th><th>No Kinetix</th><th>A diferença</th><th>Origem</th></tr></thead><tbody>
-<tr><td>Onslaught com crítico</td><td>Os dois bônus se somam: crítico de 10% e Onslaught de 60% dão 70%.</td><td>O Canary multiplica. O anúncio da forja, da CipSoft, diz que os 60% se somam ao crítico.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Encantar armas</td><td>Não existe.</td><td>No Canary, uma pedra encantada ainda muda armas e flechas. O jogo oficial tirou isso em 2017.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Ruse</td><td>Evita golpes, mas não o dano contínuo de veneno, fogo e parecidos.</td><td>No Canary evita também o dano contínuo. A CipSoft fala em evitar o dano de um ataque, mas nunca disse se o dano contínuo conta.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Dono do corpo</td><td>Por 10 segundos, só o personagem que causou mais dano e a party dele abrem o corpo, e ninguém pode movê-lo.</td><td>No Canary fica reservado até o corpo apodrecer. A regra daqui é a do manual do jogo.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Recompensa de chefe</td><td>Contam o dano feito, o dano sofrido e a cura nos outros, mas só para quem tirou ao menos 1 ponto de vida do chefe.</td><td>No Canary, quem só cura também recebe. A CipSoft mudou isso em 2019.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Sair do jogo durante o chefe</td><td>É preciso estar no jogo quando o chefe cai e ter agido nos últimos 5 minutos.</td><td>No Canary, quem está fora do jogo também recebe. Nossa regra vem de relatos de jogadores do oficial.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Proficiência na caça</td><td>Todos que feriram o monstro aprendem com a arma.</td><td>No Canary só uma pessoa aprende. O anúncio oficial confirma que são todos.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Loot pego com a mão</td><td>Também conta nos analisadores.</td><td>No Canary fica de fora. No oficial, o analisador de loot saiu meses antes da coleta rápida, quando só dava para pegar com a mão.</td><td><span class="s half">A conferir</span></td></tr>
+<section class="group diff" id="diferente"><h2>Pontos de atenção</h2>
+<p>Regras que costumam gerar dúvida, com o motivo de cada uma.</p>
+<table class="stack"><thead><tr><th>Assunto</th><th>No Kinetix</th><th>Por quê</th><th>Origem</th></tr></thead><tbody>
+<tr><td>Onslaught com crítico</td><td>Os dois bônus se somam: crítico de 10% e Onslaught de 60% dão 70%.</td><td>O anúncio da forja, da CipSoft, diz que os 60% se somam ao crítico.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Encantar armas</td><td>Não existe.</td><td>O jogo oficial tirou isso em 2017.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Ruse</td><td>Evita golpes, mas não o dano contínuo de veneno, fogo e parecidos.</td><td>A CipSoft fala em evitar o dano de um ataque, mas nunca disse se o dano contínuo conta.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Dono do corpo</td><td>Por 10 segundos, só o personagem que causou mais dano e a party dele abrem o corpo, e ninguém pode movê-lo.</td><td>É a regra do manual do jogo.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Recompensa de chefe</td><td>Contam o dano feito, o dano sofrido e a cura nos outros, mas só para quem tirou ao menos 1 ponto de vida do chefe.</td><td>Quem só cura não recebe. A CipSoft mudou isso em 2019.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Sair do jogo durante o chefe</td><td>É preciso estar no jogo quando o chefe cai e ter agido nos últimos 5 minutos.</td><td>Vem de relatos de jogadores do oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Proficiência na caça</td><td>Todos que feriram o monstro aprendem com a arma.</td><td>O anúncio oficial confirma que são todos.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Loot pego com a mão</td><td>Também conta nos analisadores.</td><td>No oficial, o analisador de loot saiu meses antes da coleta rápida, quando só dava para pegar com a mão.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Loot contado uma vez</td><td>Devolver um item ao corpo e pegar de novo não conta outra vez nos analisadores.</td><td>Não há informação oficial sobre isso.</td><td><span class="s own">Nossa</span></td></tr>
-<tr><td>Treino nos dummies</td><td>Uma carga vale uma quantia diferente para cada tipo de arma, e a espera para voltar a treinar é de 30 segundos.</td><td>No Canary são 7 pontos por carga em qualquer arma e 10 segundos. Nossos números vêm de contas e guias de jogadores do oficial; a CipSoft não os publicou.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Forja à distância</td><td>Converter dust e slivers e aumentar o limite de dust vale em qualquer lugar. Fundir e transferir, só na forja.</td><td>No Canary tudo continua valendo longe da forja. A regra daqui é a do anúncio da CipSoft de 2024 e a do cliente do jogo.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Afastar-se da forja ou do altar</td><td>A mais de um passo, não dá mais para fundir, transferir nem imbuir.</td><td>No Canary continua valendo. A distância exata do oficial não é conhecida.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Monstros influenciados</td><td>Cada monstro do mapa tem 1% de chance de nascer influenciado, sem limite no mundo.</td><td>O Canary para em 300. A CipSoft disse que não há limite, mas nunca publicou a chance: o 1% é nosso.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Colar que piora um elemento</td><td>Não gasta carga com o elemento que ele piora.</td><td>No Canary gasta. Jogadores do oficial contam que só gasta com o elemento protegido.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Fechar portas</td><td>A porta fica aberta se o que está nela não tiver para onde ir.</td><td>No Canary o item pode sumir ou ser empurrado.</td><td><span class="s own">Nossa</span></td></tr>
-<tr><td>Corda e monstros</td><td>A corda puxa jogadores e itens, mas não monstros.</td><td>No Canary também puxa monstros. No oficial, segundo jogadores, isso acabou em 2010.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Quem está na pedra solta</td><td>Cai junto quando alguém abre o buraco com a pá.</td><td>No Canary só desce quem cavou.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Gelo no The Ice Islands</td><td>É preciso quebrar três rachaduras diferentes.</td><td>No Canary a mesma conta três vezes, e fecha em 1 minuto.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Ingredientes no The Ice Islands</td><td>Têm espera de 5 minutos e, alguns, hora do dia.</td><td>No Canary saem todos em seguida.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Amuleto em Dawnport</td><td>Vem na terceira vez que se cava.</td><td>No Canary é sorteio, com 10% de chance por vez.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Ferramentas de agente</td><td>Não quebram objetos, e avisam de novo se usadas enquanto emperradas.</td><td>No Canary quebram, como o machete.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Quebrar objetos</td><td>Serve qualquer arma corpo a corpo que o cliente deixa usar em algo: são cerca de 500.</td><td>No Canary só servem pouco mais de 70, as mais antigas, e menos objetos quebram.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Ovos de aranha</td><td>Racham ao serem usados. Muitos estão vazios.</td><td>No Canary é preciso bater neles com uma arma, e sempre vem uma Giant Spider.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Treino nos dummies</td><td>Uma carga vale uma quantia diferente para cada tipo de arma, e a espera para voltar a treinar é de 30 segundos.</td><td>Os números vêm de contas e guias de jogadores do oficial; a CipSoft não os publicou.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Forja à distância</td><td>Converter dust e slivers e aumentar o limite de dust vale em qualquer lugar. Fundir e transferir, só na forja.</td><td>É a regra do anúncio da CipSoft de 2024 e a do cliente do jogo.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Afastar-se da forja ou do altar</td><td>A mais de um passo, não dá mais para fundir, transferir nem imbuir.</td><td>A distância exata do oficial não é conhecida.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Monstros influenciados</td><td>Cada monstro do mapa tem 1% de chance de nascer influenciado, sem limite no mundo.</td><td>A CipSoft disse que não há limite, mas nunca publicou a chance: o 1% é nosso.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Colar que piora um elemento</td><td>Não gasta carga com o elemento que ele piora.</td><td>Jogadores do oficial contam que só gasta com o elemento protegido.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Fechar portas</td><td>A porta fica aberta se o que está nela não tiver para onde ir.</td><td>Assim nenhum item some nem é empurrado.</td><td><span class="s own">Nossa</span></td></tr>
+<tr><td>Corda e monstros</td><td>A corda puxa jogadores e itens, mas não monstros.</td><td>No oficial, segundo jogadores, puxar monstros acabou em 2010.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Quem está na pedra solta</td><td>Cai junto quando alguém abre o buraco com a pá.</td><td>Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Gelo no The Ice Islands</td><td>É preciso quebrar três rachaduras diferentes.</td><td>A mesma rachadura não conta duas vezes. Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ingredientes no The Ice Islands</td><td>Têm espera de 5 minutos e, alguns, hora do dia.</td><td>Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Amuleto em Dawnport</td><td>Vem na terceira vez que se cava.</td><td>Não depende de sorte. Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ferramentas de agente</td><td>Não quebram objetos, e avisam de novo se usadas enquanto emperradas.</td><td>Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Quebrar objetos</td><td>Serve qualquer arma corpo a corpo que o cliente deixa usar em algo: são cerca de 500.</td><td>A lista vem do próprio cliente. Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Ovos de aranha</td><td>Racham ao serem usados. Muitos estão vazios.</td><td>Falta confirmar no jogo oficial.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Comprar e transferir casas</td><td>Só pela Cyclopedia.</td><td>Os comandos <i>!buyhouse</i>, <i>!sellhouse</i> e <i>!leavehouse</i> não existem. No oficial também dá para fazer pelo site do jogo.</td><td><span class="s full">Oficial</span></td></tr>
-<tr><td>Itens de moedas e de premium</td><td>O Premium Scroll e a moeda em forma de item não fazem nada.</td><td>No Canary dão premium e moedas. No oficial, o pergaminho saiu do jogo e as moedas são só da conta.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Itens de moedas e de premium</td><td>O Premium Scroll e a moeda em forma de item não fazem nada.</td><td>No oficial, o pergaminho saiu do jogo e as moedas são só da conta.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Transferência no banco</td><td>Para qualquer personagem com vocação, mesmo fora do jogo.</td><td>É o que o próprio banqueiro diz.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Tamanho do grupo anunciado</td><td>Até 200 pessoas.</td><td>O limite oficial não é conhecido.</td><td><span class="s half">A conferir</span></td></tr>
 </tbody></table></section>
@@ -520,7 +521,8 @@
 </div></main>
 <footer>
 <div class="in">
-<p>Criado e mantido por <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Código aberto sob a licença <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. O <a href="https://github.com/opentibiabr/canary">Canary</a>, da OpenTibiaBR, é a referência de protocolo e regras.</p>
+<p>Criado e mantido por <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Código aberto sob a licença <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. A origem do conteúdo de terceiros está nos <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/README.md#créditos">créditos</a>.</p>
+<p>Dúvidas, erros e ideias: <a href="https://discord.gg/guYz4wAeTp">Discord do Kinetix</a>.</p>
 <p>Projeto independente, sem vínculo com a CipSoft. Tibia é marca registrada da CipSoft GmbH. Este site não usa nenhuma arte do jogo.</p>
 </div>
 </footer>
