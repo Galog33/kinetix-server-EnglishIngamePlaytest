@@ -12,6 +12,7 @@ local hazard = {}
 
 local GARDENS = "hazard.gnomprona-gardens"
 local BOSS = "the primal menace"
+local PRIMAL_BAG = 39546
 -- ASSUMED(15.40): the chances of both, for each level, come from Canary.
 local POD_CHANCE, PATRIARCH_CHANCE = 87, 25 -- in 10,000 and in 100,000
 -- In milliseconds: from when a pod hurts who steps on it, and when it opens.
@@ -149,80 +150,112 @@ end
 
 ------------------------------------------------------------------- the areas
 
+local Area = {} -- what a hazard answers
+Hazard = { areas = {} }
+
+function Hazard.new(given)
+	local area = setmetatable({
+		name = given.name,
+		minLevel = given.minLevel or 1,
+		maxLevel = given.maxLevel or math.huge,
+		zone = Zone(given.name),
+	}, { __index = Area })
+	if given.from and given.to then
+		area.zone:addArea(given.from, given.to)
+	end
+	return area
+end
+
+function Hazard.getByName(name)
+	return Hazard.areas[name]
+end
+
+function Area:register()
+	Hazard.areas[self.name] = self
+	if configManager.getBoolean(configKeys.TOGGLE_HAZARDSYSTEM) then
+		native.region_rule(self.zone.number, "is_hazardous", true)
+	end
+end
+
+function Area:isInZone(position)
+	return self.zone:isInZone(position)
+end
+
+local function level_kept(area, player, name)
+	return math.max(area.minLevel, player:kv():scoped(area.name):get(name) or area.minLevel)
+end
+
+function Area:getPlayerCurrentLevel(player)
+	return level_kept(self, player, "current-level")
+end
+
+function Area:getPlayerMaxLevel(player)
+	return level_kept(self, player, "max-level")
+end
+
+function Area:setPlayerMaxLevel(player, level)
+	player:kv():scoped(self.name):set("max-level", math.min(level, self.maxLevel))
+end
+
+function Area:setPlayerCurrentLevel(player, level)
+	if level > self:getPlayerMaxLevel(player) then
+		return false
+	end
+	local kept = player:kv():scoped(self.name)
+	kept:set("current-level", level)
+	if level > level_kept(self, player, "max-level-set") then
+		kept:set("max-level-set", level)
+	end
+	hazard.arrive(player)
+	reward(player, level)
+	return true
+end
+
+-- Who has the lowest level that counts, and that level.
+function Area:getHazardPlayerAndPoints(wounds)
+	local lowest, level
+	for number in pairs(wounds) do
+		local player = Player(number)
+		local its = player and player:getHazardSystemPoints() or 0
+		if its > 0 and (not level or its < level) then
+			lowest, level = player, its
+		end
+	end
+	return lowest, level or self.minLevel
+end
+
 -- Tells the engine what a player chose.
 function hazard.arrive(player)
-	local area = rawget(_G, "Hazard") and Hazard.getByName(GARDENS)
+	local area = Hazard.getByName(GARDENS)
 	if area then
 		player:setHazardSystemPoints(area:getPlayerCurrentLevel(player))
 	end
 end
 
-function hazard.after_library()
-	local Hazard = rawget(_G, "Hazard")
-	if not Hazard or not Hazard.new then
-		return
-	end
-	local function own(class, name, run)
-		class[name] = run
-		classes.own(run)
-	end
-	-- Nothing follows the parties: the engine looks at them when it matters.
-	own(Player, "updateHazard", function(player)
-		hazard.arrive(player)
-		return true
-	end)
-	own(Party, "refreshHazard", function() end)
-	own(Hazard, "register", function(area)
-		Hazard.areas[area.name] = area
-		if configManager.getBoolean(configKeys.TOGGLE_HAZARDSYSTEM) then
-			native.region_rule(area.zone.number, "is_hazardous", true)
-		end
-	end)
-	-- Who has the lowest level that counts, and that level.
-	own(Hazard, "getHazardPlayerAndPoints", function(area, wounds)
-		local lowest, level
-		for number in pairs(wounds) do
-			local player = Player(number)
-			local its = player and player:getHazardSystemPoints() or 0
-			if its > 0 and (not level or its < level) then
-				lowest, level = player, its
-			end
-		end
-		return lowest, level or area.minLevel
-	end)
-	local choose = Hazard.setPlayerCurrentLevel
-	own(Hazard, "setPlayerCurrentLevel", function(area, player, level)
-		local done = choose(area, player, level)
-		if done then
-			hazard.arrive(player)
-			reward(player, level)
-		end
-		return done
-	end)
+function Player:updateHazard()
+	hazard.arrive(self)
+	return true
+end
 
+-- Nothing follows the parties: the engine looks at them when it matters.
+function Party:refreshHazard() end
+
+function createPrimalPod(position)
+	grow_pod(position)
+end
+
+function hazard.after_library()
 	-- Levels have no end: there is one at which monsters avoid every attack.
 	local gardens = Hazard.new({
 		name = GARDENS,
 		from = Position(33502, 32740, 13),
 		to = Position(33796, 32996, 15),
-		maxLevel = math.huge,
 	})
 	-- The fight of the Magma Bubble is the same for everyone.
 	gardens.zone:subtractArea(Position(33633, 32915, 15), Position(33649, 32928, 15))
 	gardens.zone:subtractArea(Position(33630, 32887, 15), Position(33672, 32921, 15))
 	gardens:register()
 	step_on_pod()
-	classes.replace("createPrimalPod", grow_pod)
-
-	-- In the official game this boss has to be waited for as the others.
-	local maker = getmetatable(BossLever)
-	local make = maker.__call
-	maker.__call = function(self, config)
-		if config.boss and config.boss.name:lower() == BOSS then
-			config.disableCooldown = nil
-		end
-		return make(self, config)
-	end
 end
 
 return hazard

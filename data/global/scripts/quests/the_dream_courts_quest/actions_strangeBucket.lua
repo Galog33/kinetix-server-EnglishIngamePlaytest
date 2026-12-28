@@ -24,9 +24,9 @@ function actions_strangeBucket.onUse(player, item, fromPosition, target, toPosit
 	local fullBucket = 29309
 	local filled = false
 	local isInQuest = player:getStorageValue(Storage.Quest.U12_00.TheDreamCourts.HauntedHouse.Questline)
-	local slimeCondition = createConditionObject(CONDITION_OUTFIT)
-	setConditionParam(slimeCondition, CONDITION_PARAM_TICKS, 2 * 60 * 1000)
-	addOutfitCondition(slimeCondition, { lookType = 19 })
+	local slimeCondition = Condition(CONDITION_OUTFIT)
+	slimeCondition:setParameter(CONDITION_PARAM_TICKS, 2 * 60 * 1000)
+	slimeCondition:setOutfit({ lookType = 19 })
 
 	if isInQuest >= 1 then
 		if tId == mutatedEgg then
@@ -64,7 +64,7 @@ function actions_strangeBucket.onUse(player, item, fromPosition, target, toPosit
 					return true
 				else
 					item:transform(emptyBucket)
-					doAddCondition(player, slimeCondition)
+					player:addCondition(slimeCondition)
 					player:getPosition():sendMagicEffect(CONST_ME_POFF)
 					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You pour all of the ectoplasm over yourself. Without the bucket you cannot stabilise it, you need to hurry until it dissolves!")
 				end

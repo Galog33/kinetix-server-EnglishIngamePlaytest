@@ -1,1 +1,2 @@
-return require("base.lib.core.quests.loader").load(DATA_DIRECTORY)
+-- The quests of the log. See `catalog/`.
+Quests = dofile(DATA_DIRECTORY .. "/lib/core/quests/catalog/init.lua")

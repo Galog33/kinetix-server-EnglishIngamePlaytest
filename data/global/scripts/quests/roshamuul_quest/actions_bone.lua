@@ -20,7 +20,7 @@ function lowerRoshamuulBone.onUse(player, item, fromPosition, target, toPosition
 			item:transform(10336, 20179)
 			addEvent(revertBone, 120000, toPosition, 10336, 20179)
 			toPosition:sendMagicEffect(3)
-			doSummonCreature("Guzzlemaw", toPosition)
+			Game.createMonster("Guzzlemaw", toPosition)
 		end
 	end
 end

@@ -154,3 +154,18 @@ on.say({
 		player:open("forge")
 	end,
 })
+
+-- For trying a fight without winning the ones before it.
+on.say({
+	words = "/bossdifficulty",
+	access = "god",
+	about = "Opens the difficulties of a boss up to three above the one you tell.",
+	takes = { { "player", "player" }, { "boss", "monster" }, { "beaten", "number", least = 0, most = 65000 } },
+	run = function(player, given)
+		local highest = given.player:open_difficulty(given.boss, given.beaten)
+		if not highest then
+			return player:refuse("This boss has no difficulties.")
+		end
+		player:message(("%s may choose up to difficulty %d of %s."):format(given.player:name(), highest, given.boss))
+	end,
+})

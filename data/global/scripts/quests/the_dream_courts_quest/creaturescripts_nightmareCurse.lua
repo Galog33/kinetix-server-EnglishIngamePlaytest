@@ -1,11 +1,11 @@
 local spectreTime = 15 * 1000
 local phantasmTime = 10 * 1000
-local spectre = createConditionObject(CONDITION_OUTFIT)
-setConditionParam(spectre, CONDITION_PARAM_TICKS, spectreTime)
-addOutfitCondition(spectre, { lookType = 235 })
-local phantasm = createConditionObject(CONDITION_OUTFIT)
-setConditionParam(phantasm, CONDITION_PARAM_TICKS, phantasmTime)
-addOutfitCondition(phantasm, { lookType = 241 })
+local spectre = Condition(CONDITION_OUTFIT)
+spectre:setParameter(CONDITION_PARAM_TICKS, spectreTime)
+spectre:setOutfit({ lookType = 235 })
+local phantasm = Condition(CONDITION_OUTFIT)
+phantasm:setParameter(CONDITION_PARAM_TICKS, phantasmTime)
+phantasm:setOutfit({ lookType = 241 })
 
 local function resetArea()
 	local spectators = Game.getSpectators(Position(32206, 32045, 15), false, true, 14, 14, 14, 14)
@@ -29,7 +29,7 @@ function creaturescripts_nightmareCurse.onThink(creature, interval)
 	local stage = player:getStorageValue(Storage.Quest.U12_00.TheDreamCourts.NightmareCurse)
 
 	if stage == 1 and not player:getCondition(CONDITION_OUTFIT, spectre) then
-		doAddCondition(player, spectre)
+		player:addCondition(spectre)
 
 		addEvent(function(cid)
 			local p = Player(cid)
@@ -39,7 +39,7 @@ function creaturescripts_nightmareCurse.onThink(creature, interval)
 			end
 		end, spectreTime, player:getId())
 	elseif stage == 2 and not player:getCondition(CONDITION_OUTFIT, phantasm) then
-		doAddCondition(player, phantasm)
+		player:addCondition(phantasm)
 
 		addEvent(function(cid)
 			local p = Player(cid)

@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "mission" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)
@@ -941,6 +941,56 @@ kinetix.events.purchase = kinetix.keep(function(player, name, count)
 	return reason(products[name].run(player, count))
 end)
 
+local trips = {}
+
+-- Runs once an NPC has taken a player somewhere: `run(player, npc, to)`, with
+-- the name of the NPC.
+function on.trip(run)
+	if type(run) ~= "function" then
+		fail("on.trip needs a function")
+	end
+	trips[#trips + 1] = kinetix.keep(run)
+end
+
+kinetix.packets = {} -- by their number
+
+-- For who changed the client: answers a packet that the official one does not
+-- send, by its first byte. `run(player, message)` reads it as the scripts of
+-- Canary do: message:getByte(), getU16(), getU32() and getString().
+function on.packet(opcode, run)
+	if type(opcode) ~= "number" or opcode < 0 or opcode > 255 or type(run) ~= "function" then
+		fail("on.packet needs a number up to 255 and a function")
+	elseif kinetix.packets[opcode] then
+		fail("on.packet: another script answers the packet %d", opcode)
+	end
+	kinetix.packets[opcode] = kinetix.keep(run)
+end
+
+local returns = {}
+local COMES_BACK = 0x0F -- the packet of the button
+
+-- Runs as a player who is not dead closes the window that tells it is, which
+-- some quests show: `run(player)`.
+function on.come_back(run)
+	if type(run) ~= "function" then
+		fail("on.come_back needs a function")
+	end
+	returns[#returns + 1] = kinetix.keep(run)
+end
+
+function before.packet(player, opcode)
+	if opcode == COMES_BACK then
+		each_of(returns, "come_back", player)
+	end
+end
+
+function kinetix.tell_trip(player, npc, to)
+	if kinetix.hooks.travelled then
+		kinetix.hooks.travelled(player, npc)
+	end
+	each_of(trips, "trip", native.as_class(player, PLAYER), npc, position(to.x, to.y, to.z))
+end
+
 local kept = {}
 
 -- Runs as something kept about a player who is here changes, whoever changed
@@ -1074,6 +1124,14 @@ function kinetix.load(folder)
 			shared[name] = chunk() or true
 		end
 		return shared[name]
+	end
+	-- What an owner chooses for a system: `system("achievements/rules")` reads
+	-- `systems/achievements/rules.toml`.
+	environment.system = function(name)
+		if type(name) ~= "string" or name:find("..", 1, true) then
+			error("system needs the name of a file, such as 'achievements/rules'", 2)
+		end
+		return native.read_settings(folder .. "/systems/" .. name .. ".toml", false)
 	end
 	for _, path in ipairs(native.files(folder .. "/scripts")) do
 		local name = path:sub(#folder + 2)

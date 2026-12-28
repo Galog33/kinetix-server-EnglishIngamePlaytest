@@ -1,5 +1,5 @@
 local function furyWebhook(message)
-	Webhook.sendMessage(":fire: " .. message, announcementChannels["serverAnnouncements"])
+	Webhook.sendMessage(":fire: " .. message)
 end
 
 local gates = {

@@ -44,7 +44,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if talkState[playerId] == "worthy" then
 		if MsgContains(message, "basic") then
-			if getPlayerLevel(creature) < 25 then
+			if creature:getLevel() < 25 then
 				talkState[playerId] = nil
 				return npcHandler:say("You do not have enough level yet.", npc, creature)
 			end
@@ -57,7 +57,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			talkState[playerId] = "basic"
 			return npcHandler:say("Do you want to buy the basic outfit for 1000 Gold?", npc, creature)
 		elseif MsgContains(message, "first") then
-			if getPlayerLevel(creature) < 50 then
+			if creature:getLevel() < 50 then
 				talkState[playerId] = nil
 				return npcHandler:say("You do not have enough level yet.", npc, creature)
 			end
@@ -75,7 +75,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			talkState[playerId] = "first"
 			return npcHandler:say("Do you want to buy the first addon for 2000 Gold?", npc, creature)
 		elseif MsgContains(message, "second") then
-			if getPlayerLevel(creature) < 80 then
+			if creature:getLevel() < 80 then
 				talkState[playerId] = nil
 				return npcHandler:say("You do not have enough level yet.", npc, creature)
 			end

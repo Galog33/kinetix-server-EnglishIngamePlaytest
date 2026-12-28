@@ -80,6 +80,8 @@ local function number_of(name)
 	return number
 end
 
+storages.number_of = number_of
+
 -- Asked by the scripts of this server, which know quests by name.
 function kinetix.hooks.quest(who, name)
 	return math.max(0, parts.classes.old(who):getStorageValue(number_of(name)))

@@ -24,6 +24,7 @@ mod parties;
 mod places;
 mod powers;
 mod proficiency;
+mod quests;
 mod regions;
 mod rewards;
 mod staff;
@@ -136,6 +137,7 @@ pub fn table(lua: &Lua) -> mlua::Result<Table> {
     festivals::add(&natives)?;
     rewards::add(&natives)?;
     hirelings::add(&natives)?;
+    quests::add(&natives)?;
     regions::add(&natives)?;
     items::add(&natives)?;
     places::add(&natives)?;

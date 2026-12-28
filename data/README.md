@@ -5,18 +5,12 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 | Pasta | O que tem |
 |---|---|
 | `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma luta por etapas: [scripts/fights/README.md](scripts/fights/README.md) |
-| `store/` | A loja: páginas, produtos, preços e promoções: [guia](store/README.md) |
-| `task-board/` | O Task Board: regras, entregas e loja de pontos: [guia](task-board/README.md) |
-| `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações: [guia](cyclopedia-map/README.md) |
-| `daily-reward/` | O prêmio diário: [guia](daily-reward/README.md) |
-| `events/` | Os eventos do ano, com datas e bônus: [guia](events/README.md) |
-| `anniversary-calendar/` | O calendário de aniversário e a montaria: [guia](anniversary-calendar/README.md) |
-| `base/` | Biblioteca, janelas e comandos que ainda não passaram para `scripts/` |
-| `global/` | Missões, alavancas, chefes e acontecimentos do mundo |
+| `systems/` | Regras, preços e prêmios de cada sistema: loja, Task Board, mapa da Cyclopedia, prêmio diário, eventos, calendário de aniversário, conquistas e dificuldade dos chefes: [guia](systems/README.md) |
+| `global/` | Missões, alavancas, chefes e acontecimentos do mundo, com o que elas compartilham em `global/lib/` |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
 | `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.xml`, o que cada poção faz, em `potions.xml`, e onde a corda e a pá funcionam, em `digging.xml` |
 | `world/` | Mapa e o que nasce nele |
-| `settings.lua` | Opções que os scripts de `base` e `global` consultam |
+| `settings.lua` | Opções que os scripts consultam |
 
 ## Arquivos que você traz
 
@@ -38,7 +32,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 
 ## Créditos
 
-`base`, `global`, `monsters`, `npcs`, `items` e `world` vêm do [Canary](https://github.com/opentibiabr/canary), da OpenTibiaBR e seus colaboradores, sob GPL-2.0. A cópia foi feita em 25 de dezembro de 2026, a partir de uma versão modificada dele. O que mudou aqui:
+`global`, `monsters`, `npcs`, `items` e `world` vêm do [Canary](https://github.com/opentibiabr/canary), da OpenTibiaBR e seus colaboradores, sob GPL-2.0. A cópia foi feita em 25 de dezembro de 2026, a partir de uma versão modificada dele. O que mudou aqui:
 
 - as pastas têm outra organização e os scripts apontam para ela;
 - saiu o que o servidor já faz sozinho ou não usa;
@@ -51,6 +45,7 @@ map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm
 - os pisos, as armas com efeito especial e as rotinas de jogadores e do servidor são os de `scripts/`; os antigos saíram;
 - os comandos dos jogadores e da equipe são os de `scripts/commands` e `scripts/staff`; os antigos saíram, menos os que esperam os seus sistemas;
 - os preparados, os charms, o Tibiadrome e as lutas por etapas são os de `scripts/`; os antigos saíram;
-- a loja, o Task Board, o mapa da Cyclopedia, o prêmio diário e os calendários são do servidor, com os valores nas pastas deles; os scripts antigos saíram.
+- a loja, o Task Board, o mapa da Cyclopedia, o prêmio diário e os calendários são do servidor, com os valores em `systems/`; os scripts antigos saíram;
+- a biblioteca antiga saiu inteira: o diário de missões, as conversas dos NPCs, o banco, as bênçãos e a dificuldade dos chefes são do servidor.
 
 Aos poucos, cada parte passa para `scripts/`, na linguagem do Kinetix.

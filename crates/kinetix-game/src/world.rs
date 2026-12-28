@@ -150,6 +150,9 @@ pub struct World {
     pub rewards: Arc<kinetix_data::rewards::RewardRules>,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
     pub calendar: Arc<kinetix_data::calendar::CalendarRules>,
+    /// The quests of the log, and who has to see its own again.
+    pub(crate) quests: Arc<crate::QuestBook>,
+    pub(crate) quest_news: std::collections::BTreeSet<CreatureId>,
     /// The map of the Cyclopedia.
     pub atlas: Arc<kinetix_data::atlas::Atlas>,
     pub(crate) survey: crate::atlas::Survey,
@@ -171,6 +174,8 @@ pub struct World {
     /// Those that serve each master.
     pub(crate) summons: FxHashMap<CreatureId, Vec<CreatureId>>,
     pub(crate) regions: Vec<Region>,
+    /// Fights on another difficulty than the usual, by region.
+    pub(crate) trials: Vec<(usize, crate::Trial)>,
     /// What there is to know of each spell, by its number.
     pub(crate) spells: std::collections::BTreeMap<u16, crate::SpellFacts>,
     /// The value scripts keep about the shrines of monks, and how much of it

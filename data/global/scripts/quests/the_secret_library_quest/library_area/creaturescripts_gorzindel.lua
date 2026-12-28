@@ -13,12 +13,12 @@ local creaturescripts_gorzindel = CreatureEvent("gorzindelDeath")
 function creaturescripts_gorzindel.onDeath(creature, corpse, killer, mostDamageKiller, unjustified, mostDamageUnjustified)
 	local cPos = creature:getPosition()
 
-	if isInArray(knowledges, creature:getName():lower()) then
+	if table.contains(knowledges, creature:getName():lower()) then
 		addEvent(function()
 			local spectators = Game.getSpectators(middlePosition, false, false, 12, 12, 12, 12)
 			local hasKnowledges = false
 			for _, c in pairs(spectators) do
-				if c and isInArray(knowledges, c:getName():lower()) then
+				if c and table.contains(knowledges, c:getName():lower()) then
 					hasKnowledges = true
 				end
 			end

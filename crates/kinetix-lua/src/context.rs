@@ -258,6 +258,9 @@ impl Context {
             Trigger::Rewarded { id, day, streak } => {
                 self.fire::<()>(lua, "daily_reward", (Who(id), day, streak));
             }
+            Trigger::Gained { id, what } => {
+                self.fire::<()>(lua, "gained", (Who(id), what));
+            }
             Trigger::Explored { id, part, areas } => {
                 let (part, found) = part.unzip();
                 self.fire::<()>(lua, "explored", (Who(id), part, found, areas));

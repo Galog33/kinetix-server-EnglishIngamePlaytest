@@ -109,8 +109,8 @@ fn all_of_it_is_ready() {
         assert(type(createPrimalPod) == 'function')
         assert(area:isInZone(inside) and not area:isInZone(Position(33495, 32750, 13)))
         assert(not area:isInZone(Position(33640, 32900, 15)), 'the room of the Magma Bubble')
-        local lever = BossLever({ boss = { name = 'The Primal Menace', position = inside }, disableCooldown = true })
-        assert(not lever.disableCooldown and lever.timeToFightAgain == 20 * 3600)
+        local lever = BossLever({ boss = { name = 'The Primal Menace', position = inside } })
+        assert(lever.timeToFightAgain == 20 * 3600)
         ",
     );
 }
@@ -159,10 +159,10 @@ fn prizes_come_once_and_at_their_levels() {
         assert(not me:hasMount(202))
         area:setPlayerCurrentLevel(me, 6)
         assert(me:hasMount(202) and me:hasAchievement('Ripp-Ripp Hooray!'))
-        assert(me:getItemCount(PRIMAL_BAG) == 0)
+        assert(me:getItemCount(39546) == 0)
         area:setPlayerCurrentLevel(me, 12)
         area:setPlayerCurrentLevel(me, 12)
-        assert(me:getItemCount(PRIMAL_BAG) == 1)
+        assert(me:getItemCount(39546) == 1)
         ",
     );
 }

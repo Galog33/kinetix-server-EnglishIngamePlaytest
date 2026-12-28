@@ -12,8 +12,8 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "mission") or MsgContains(message, "task") then
 		-- Checks if the mission has not yet started and the cooldown has expired
-		if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) < 1 then
-			if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
+		if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) < 1 then
+			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say("Oh, you want some work? You can help us, alright. Did you know that the people of the city think those rabbit feet are actually lucky charms?", npc, creature)
 				npcHandler:setTopic(playerId, 1)
 			else
@@ -21,13 +21,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if the player is already on the rabbit feet collection mission
-		elseif getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 1 then
+		elseif creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 1 then
 			npcHandler:say("Good to see you back. Now, did you bring us the lucky charms?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 
 		-- Checks if Mission 03 is completed and the cooldown has expired
-		elseif getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 2 then
-			if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
+		elseif creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 2 then
+			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say({
 					"Of course, of course, there is indeed something you can help us with. Remember that we also have some tasks for you. So, are you ready for another quest to help the men of the forest?",
 					"There is a problem with one of our deer stands. Right. Well, there are two problems, our deer stands - and some of the walls of the buildings in the camp are broken. ...",
@@ -41,8 +41,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if Mission 04 is completed and the cooldown has expired
-		elseif (getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 3) and getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart) >= 4 then
-			if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
+		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 3) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart) >= 4 then
+			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say("Ah there you are. So, did you repair all the broken structures?", npc, creature)
 				npcHandler:setTopic(playerId, 5)
 			else
@@ -50,8 +50,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if Mission 05 is completed and the cooldown has expired
-		elseif getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 4 then
-			if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
+		elseif creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 4 then
+			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say({
 					"Oh |PLAYERNAME| my good friend, good to see you! Today you will help us with a very important task. Very important indeed. ...",
 					"You know, a large group of merchants is travelling from Thais to Venore and they are crossing the forest to shorten their way - can you believe it? ...",
@@ -63,25 +63,25 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 		-- Checks if Mission 06 is completed and the cooldown has expired
-		elseif (getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 5) and getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse) == 4 then
-			if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
+		elseif (creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03) == 5) and creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse) == 4 then
+			if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time) <= os.time() then
 				npcHandler:say("You did it!! And I assume you took only what you needed? Heh. No, I know it. Because my men took the rest. Thanks for helping us, you did a very good job. In fact I have a little 'extra' for you here, thanks again.", npc, creature)
 				player:addAchievement("Merry Adventures")
 				-- Checks if this is the first time the quest is completed
-				if getPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.FirstTime) < 1 then
+				if creature:getStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.FirstTime) < 1 then
 					player:addExperience(1000, true) -- Adds 1000 experience on the first time
-					setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.FirstTime, 1) -- Marks the quest as completed for the first time
+					creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.FirstTime, 1) -- Marks the quest as completed for the first time
 				else
 					player:addExperience(100, true) -- Adds 100 experience on subsequent completions
 				end
 				-- Resets storage values to start new missions
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, -1) -- reset storage
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart, -1) -- reset storage
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Trap, -1) -- reset storage
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse, -1) -- reset storage
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, -1) -- reset storage
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.RottinStart, -1) -- reset storage
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Trap, -1) -- reset storage
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Corpse, -1) -- reset storage
 				-- Sets the time to start a new mission
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + configManager.getNumber(configKeys.BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN)) -- set time to start mission again
-				setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 2) -- quest log
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + configManager.getNumber(configKeys.BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN)) -- set time to start mission again
+				creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 2) -- quest log
 				-- Gives a reward item to the player
 				local items = {
 					[0] = { id = 3035, count = 3, chance = 100 },
@@ -110,33 +110,33 @@ local function creatureSayCallback(npc, creature, type, message)
 				"We will need at least seven. And seven is a lucky number, don't you think? Heh. ...",
 				"If you need some more ribbons just come back to me and ask.",
 			}, npc, creature)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 1)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 1) -- quest log
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 1)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 1) -- quest log
 			doPlayerAddItem(creature, 12171, 7)
 			npcHandler:setTopic(playerId, 0)
-		elseif (npcHandler:getTopic(playerId) == 3) and getPlayerItemCount(creature, 12173) >= 7 then
+		elseif (npcHandler:getTopic(playerId) == 3) and creature:getItemCount(12173) >= 7 then
 			npcHandler:say("Good hunt. That will be enough to help us uhm... get through the winter yes. Now if you want to help us getting even more lucky charms, you can always ask.", npc, creature)
-			doPlayerRemoveItem(creature, 12173, 7)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 2)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 4) -- quest log
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + (20 * 3600)) -- 20 hours
+			creature:removeItem(12173, 7)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 2)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 4) -- quest log
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + (20 * 3600)) -- 20 hours
 			npcHandler:setTopic(playerId, 0)
-		elseif (npcHandler:getTopic(playerId) == 3) and getPlayerItemCount(creature, 12173) <= 6 then
+		elseif (npcHandler:getTopic(playerId) == 3) and creature:getItemCount(12173) <= 6 then
 			npcHandler:say("You do not have sufficient rabbit's foot.", npc, creature)
 			------------------------ FINISH MISSION 01 ------------------------
 		elseif npcHandler:getTopic(playerId) == 4 then
 			npcHandler:say("Good, good. Do you remember the old saying? If it ain't broken, it was not made by us. Now, off you go!", npc, creature)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 3)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 3) -- quest log
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 3)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 3) -- quest log
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
 			npcHandler:say({
 				"Mmmmh, I have to say - good workmanship. No doubt. Yes, the person who made that tool you used to fix all this was a pure professional. Something I can't say about your work, though. ...",
 				"The walls look as if they will come off in a matter of hours. Oh well, you can always come back and repair this mess, ask me for a task if you want to. Yeah, yeah and here's your reward for today.",
 			}, npc, creature)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 4)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 6) -- quest log
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + (20 * 3600)) -- 20 hours
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 4)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 6) -- quest log
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + (20 * 3600)) -- 20 hours
 			doPlayerAddItem(creature, 3035, 5)
 			npcHandler:setTopic(playerId, 0)
 			------------------------ FINISH MISSION 02 ------------------------
@@ -159,8 +159,8 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Off you go and - good hunt, heh.",
 			}, npc, creature)
 			doPlayerAddItem(creature, 12186, 5)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 5)
-			setPlayerStorageValue(creature, Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 5) -- quest log
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 5)
+			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 5) -- quest log
 			npcHandler:setTopic(playerId, 0)
 			------------------------ FINISH MISSION 03 ------------------------
 		end

@@ -346,7 +346,7 @@ pub fn for_websites(festivals: &[Festival]) -> Result<String, serde_json::Error>
 mod tests {
     use super::*;
 
-    const REAL: &str = include_str!("../../../data/events/events.toml");
+    const REAL: &str = include_str!("../../../data/systems/events/events.toml");
 
     fn day(text: &str) -> Day {
         Day::read(text).unwrap()

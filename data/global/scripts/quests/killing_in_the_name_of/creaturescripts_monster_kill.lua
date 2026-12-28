@@ -83,22 +83,23 @@ deathEvent:register()
 
 local serverstartup = GlobalEvent("KillingInTheNameOfMonsterDeathStartup")
 function serverstartup.onStartup()
-	local monsters = Set({}, { insensitive = true })
+	local monsters = {}
+	local function note(task)
+		for _, name in ipairs(task.creatures) do
+			monsters[name:lower()] = true
+		end
+	end
 	for _, task in pairs(tasks.GrizzlyAdams) do
-		monsters = monsters:union(task.creatures)
+		note(task)
+	end
+	for _, task in ipairs({ tasks.Budrik[1], tasks.Lugri[1], tasks.Gabel[1], tasks.Malor[1], tasks.RaymondStriker[1] }) do
+		note(task)
+	end
+	for index = 1, 4 do
+		note(tasks.DanielSteelsoul[index])
 	end
 
-	monsters = monsters:union(tasks.Budrik[1].creatures)
-	monsters = monsters:union(tasks.Lugri[1].creatures)
-	monsters = monsters:union(tasks.Gabel[1].creatures)
-	monsters = monsters:union(tasks.Malor[1].creatures)
-	monsters = monsters:union(tasks.RaymondStriker[1].creatures)
-	monsters = monsters:union(tasks.DanielSteelsoul[1].creatures)
-	monsters = monsters:union(tasks.DanielSteelsoul[2].creatures)
-	monsters = monsters:union(tasks.DanielSteelsoul[3].creatures)
-	monsters = monsters:union(tasks.DanielSteelsoul[4].creatures)
-
-	for monster in monsters:iter() do
+	for monster in pairs(monsters) do
 		local mType = MonsterType(monster)
 		if not mType then
 			logger.error("[KillingInTheNameOfMonsterDeathStartup] monster with name {} is not a valid MonsterType", monster)

@@ -111,6 +111,68 @@ only("getPlayers", "player")
 only("getMonsters", "monster")
 only("getNpcs", "npc")
 
+function Zone:getMonstersByName(name)
+	local found = {}
+	for _, monster in ipairs(self:getMonsters()) do
+		if monster:getName():lower() == name:lower() then
+			found[#found + 1] = monster
+		end
+	end
+	return found
+end
+
+function Zone:countMonsters(name)
+	return #(name and self:getMonstersByName(name) or self:getMonsters())
+end
+
+-- How many players are in it, but for those of a group with this flag.
+function Zone:countPlayers(but)
+	local count = 0
+	for _, player in ipairs(self:getPlayers()) do
+		if not but or not player:hasGroupFlag(but) then
+			count = count + 1
+		end
+	end
+	return count
+end
+
+function Zone:isInZone(position)
+	for _, zone in ipairs(at(position)) do
+		if zone == self then
+			return true
+		end
+	end
+	return false
+end
+
+-- Somewhere a creature may stand; nothing if there is no such place.
+function Zone:randomPosition()
+	local free = {}
+	for _, position in ipairs(self:getPositions()) do
+		local tile = Tile(position)
+		if tile and tile:isWalkable(false, false, false, false, true) then
+			free[#free + 1] = position
+		end
+	end
+	return free[1] and free[math.random(#free)]
+end
+
+function Zone:sendTextMessage(...)
+	for _, player in ipairs(self:getPlayers()) do
+		player:sendTextMessage(...)
+	end
+end
+
+-- No creature of a player gets in.
+function Zone:blockFamiliars()
+	return native.region_rule(self.number, "bars_servants", true)
+end
+
+-- No monster gets out.
+function Zone:trapMonsters()
+	return native.region_rule(self.number, "keeps_monsters", true)
+end
+
 function Zone:getItems()
 	local list = {}
 	for _, position in ipairs(self:getPositions()) do
@@ -153,7 +215,7 @@ clear("removeNpcs", "getNpcs")
 
 local called = {
 	zoneAfterCreatureEnter = {}, zoneAfterCreatureLeave = {}, playerOnLoginComplete = {},
-	playerOnRequestQuestLog = {}, playerOnRequestQuestLine = {}, playerOnStorageUpdate = {},
+	playerOnStorageUpdate = {},
 	playerOnKill = {}, playerOnThink = {}, partyOnDisband = {},
 	monsterOnDropLoot = {}, monsterPostDropLoot = {}, creatureOnCombat = {},
 }
@@ -199,9 +261,53 @@ function parts.has_callbacks(kind)
 	return called[kind][1] ~= nil
 end
 
+-- What scripts want of one zone only: `afterEnter(zone, creature)`,
+-- `afterLeave(zone, creature)` and `onSpawn(monster, position)`.
+local watches = {} -- by number of the zone
+
+ZoneEvent = setmetatable({}, {
+	__call = function(self, zone)
+		return setmetatable({ zone = zone }, { __index = self })
+	end,
+})
+
+function ZoneEvent:register()
+	local function keep(name)
+		return self[name] and kinetix.keep(self[name], self[name]) or nil
+	end
+	if self.beforeEnter or self.beforeLeave then
+		error("a zone is told of who came and who left, not of who is about to", 2)
+	end
+	local number = self.zone.number
+	watches[number] = watches[number] or {}
+	table.insert(watches[number], {
+		enter = keep("afterEnter"), leave = keep("afterLeave"), spawn = keep("onSpawn"),
+	})
+	return true
+end
+
+local function answer(number, ...)
+	if number and kinetix.can_run(number) then
+		local ok, reason = pcall(kinetix.run, number, ...)
+		if not ok then
+			native.log("error", "script error in a zone: " .. tostring(reason))
+		end
+	end
+end
+
+local function watched(zone, creature, entered)
+	for _, watch in ipairs(watches[zone.number] or {}) do
+		answer(entered and watch.enter or not entered and watch.leave, zone, creature)
+		if entered and creature:isMonster() then
+			answer(watch.spawn, creature:getMonster(), creature:getPosition())
+		end
+	end
+end
+
 function kinetix.hooks.region(who, number, entered)
 	local zone, creature = by_number[number], old(who)
 	if zone and creature then
+		watched(zone, creature, entered)
 		call(entered and "zoneAfterCreatureEnter" or "zoneAfterCreatureLeave", zone, creature)
 	end
 end
@@ -209,15 +315,3 @@ end
 kinetix.listen("login", function(who)
 	call("playerOnLoginComplete", old(who))
 end, function() end)
-
--- After the library, which has its own way.
-function parts.zone_rules()
-	function Zone:blockFamiliars()
-		return native.region_rule(self.number, "bars_servants", true)
-	end
-	function Zone:trapMonsters()
-		return native.region_rule(self.number, "keeps_monsters", true)
-	end
-	classes.own(Zone.blockFamiliars)
-	classes.own(Zone.trapMonsters)
-end

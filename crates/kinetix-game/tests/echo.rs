@@ -303,7 +303,7 @@ fn atlas() -> Atlas {
     let ground: String = ground.collect();
     Atlas::read(|name| {
         Ok(match name {
-            "map.toml" => include_str!("../../../data/cyclopedia-map/map.toml").into(),
+            "map.toml" => include_str!("../../../data/systems/cyclopedia-map/map.toml").into(),
             "areas.toml" => r#"
                 [[area]]
                 id = 1

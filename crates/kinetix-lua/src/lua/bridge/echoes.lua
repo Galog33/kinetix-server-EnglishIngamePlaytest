@@ -27,7 +27,7 @@ end
 -- Without a race, the player woke one.
 function kinetix.hooks.echo(who, race, points)
 	local player = classes.old(who)
-	if not player or not player.addAchievementProgress then
+	if not player then
 		return
 	end
 	if not race then

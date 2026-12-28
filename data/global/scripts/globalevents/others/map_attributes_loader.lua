@@ -20,7 +20,6 @@ local function loadMapActionsAndUniques()
 	loadLuaMapUnique(TileUnique)
 	loadLuaMapAction(TilePickAction)
 	CreateMapItem(CreateItemOnMap)
-	updateKeysStorage(QuestKeysUpdate)
 end
 
 local function loadMapAttributes()

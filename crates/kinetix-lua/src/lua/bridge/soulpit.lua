@@ -227,7 +227,7 @@ local function win()
 			-- Some prizes ask for how many were won.
 			local kept = player:kv():scoped("soulpit")
 			kept:set("won", (kept:get("won") or 0) + 1)
-			AchievementRules.checkAnimusMastery(player)
+			parts.feats.check_souls(player)
 			count = count + 1
 		end
 	end
@@ -459,6 +459,32 @@ function soulpit.after_library()
 	drop_cores()
 end
 
+-- The 3 is who casts it.
+local FEAR_AREA = {
+	{ 0, 1, 1, 1, 0 },
+	{ 1, 1, 1, 1, 1 },
+	{ 1, 1, 3, 1, 1 },
+	{ 1, 1, 1, 1, 1 },
+	{ 0, 1, 1, 1, 0 },
+}
+local ROOT_AREA = {
+	{ 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 },
+	{ 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 },
+	{ 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0 },
+	{ 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0 },
+	{ 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0 },
+	{ 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0 },
+	{ 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0 },
+	{ 1, 1, 1, 1, 1, 0, 0, 3, 0, 0, 1, 1, 1, 1, 1 },
+	{ 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0 },
+	{ 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0 },
+	{ 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0 },
+	{ 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0 },
+	{ 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0 },
+	{ 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0 },
+	{ 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0 },
+}
+
 -- Rooted, feared and hexed at once. ASSUMED(15.40): areas, times and how
 -- strong the hex is come from Canary, which casts the hex by itself.
 function soulpit.after_scripts()
@@ -467,8 +493,8 @@ function soulpit.after_scripts()
 	end
 	local combats = {}
 	for index, it in ipairs({
-		{ CONST_ME_ROOTS, AREA_ROOT_OPRESSOR, CONDITION_ROOTED },
-		{ CONST_ME_BLUE_GHOST, AREA_FEAR_OPRESSOR, CONDITION_FEARED },
+		{ CONST_ME_ROOTS, ROOT_AREA, CONDITION_ROOTED },
+		{ CONST_ME_BLUE_GHOST, FEAR_AREA, CONDITION_FEARED },
 	}) do
 		local combat = Combat()
 		combat:setParameter(COMBAT_PARAM_EFFECT, it[1])

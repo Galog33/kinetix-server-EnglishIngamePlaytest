@@ -100,7 +100,7 @@ function startup.onStartup()
 		for index, egg in ipairs(config.eggs) do
 			loot[index] = { id = egg, chance = config.eggChance }
 		end
-		WorldQuest.addLoot({ "Rabbit" }, loot)
+		WorldQuest.leaveMore({ "Rabbit" }, loot)
 		for _, position in ipairs(config.lairs) do
 			Game.createItem(config.dragonNest, 1, position)
 		end

@@ -218,7 +218,12 @@ local quest = {
 				[10] = "Spectulus found out that you were convincing the wrong Jack. His real intern was transported \z
 				way back to the past. He left a note years ago which, to your misery, reached Spectulus a little too late.",
 				[11] = function(player)
-					return string.format("%s", getJackLastMissionState(player))
+					if player:getStorageValue(Storage.Quest.U8_7.JackFutureQuest.LastMissionState) == 1 then
+						return "You told Jack the truth about his personality. You also explained that you and Spectulus \z
+						made a mistake by assuming him as the real Jack."
+					end
+					return "You lied to the confused Jack about his true personality. You and Spectulus made him \z
+					believe that he is in fact a completely different person. Now he will never be able to find out the truth."
 				end,
 			},
 		},
@@ -263,7 +268,7 @@ local quest = {
 		},
 		[14] = {
 			name = "To Outfox a Fox",
-			storageId = Storage.Quest.U8_1.ToOutfoxAFoxQuest,
+			storageId = Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline,
 			missionId = 10432,
 			startValue = 1,
 			endValue = 2,

@@ -33,25 +33,14 @@ local function read_settings(folder)
 	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)
 end
 
--- What the library of Canary does in a way that has no place here.
-local function replace()
-	-- Corrects keys that its old versions saved in its own database.
-	classes.replace("updateKeysStorage", function() end)
-	parts.zone_rules()
-	-- The engine knows what each vocation gets back from food.
-	Player.feed = function(player, seconds)
-		return native.feed(player, seconds)
-	end
-	classes.own(Player.feed)
+-- Hands to the engine what the library of the quests says.
+local function follow_library()
 	parts.storages.after_library()
 	parts.quests.after_library()
-	parts.boards.after_library()
-	parts.bosses.after_library()
-	parts.records.after_library()
 	parts.hazard.after_library()
 	parts.soulpit.after_library()
 	parts.taints.after_library()
-	parts.hirelings.after_library()
+	parts.feats.after_library()
 	parts.atlas.after_library()
 end
 
@@ -60,7 +49,7 @@ return function(folder)
 	-- Scripts ask for the events of today as they are read.
 	parts.boards.follow_server_save()
 	parts.folder = folder
-	local core, pack = folder .. "/base", folder .. "/global"
+	local pack = folder .. "/global"
 
 	-- Scripts read what is in the folder and leave it as it is. They have no
 	-- way to run programs.
@@ -147,27 +136,24 @@ return function(folder)
 		end
 	end
 
-	package.path = folder .. "/?.lua;" .. core .. "/?.lua;" .. pack .. "/?.lua"
+	package.path = folder .. "/?.lua;" .. pack .. "/?.lua"
 
+	parts.achievements.read(folder)
+	parts.feats.read(folder)
+	parts.difficulty.read(folder)
 	classes.close()
-	run(core .. "/core.lua")
-	replace()
-	run(core .. "/npclib/load.lua")
-	parts.npcs.keep_library()
-	parts.guild_bank.after_library()
-	parts.answers.after_library()
-	run_folder(core .. "/scripts/lib", true)
-	run_folder(core .. "/scripts")
-	parts.load_modules(core .. "/modules", run)
+	DATA_DIRECTORY = "global"
+	math.randomseed(os.time())
+	run(pack .. "/lib/lib.lua")
+	follow_library()
 	parts.boards.after_modules()
 	run_folder(pack .. "/scripts/lib", true)
 	run_folder(pack .. "/scripts")
-	parts.monsters.take_over()
 	parts.monsters.reading(function()
 		run_folder(folder .. "/monsters")
 	end)
-	parts.npcs.take_over()
 	parts.npcs.reading(function()
+		run_folder(folder .. "/npcs/lib", true)
 		run_folder(folder .. "/npcs")
 	end)
 	parts.records.after_scripts()

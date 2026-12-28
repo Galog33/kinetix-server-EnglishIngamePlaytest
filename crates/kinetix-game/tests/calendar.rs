@@ -66,7 +66,8 @@ fn day(text: &str) -> Day {
 
 fn with_calendar() -> (World, CreatureId) {
     let mut world = world();
-    let rules = include_str!("../../../data/anniversary-calendar/anniversary-calendar.toml");
+    let rules =
+        include_str!("../../../data/systems/anniversary-calendar/anniversary-calendar.toml");
     world.calendar = Arc::new(CalendarRules::read(rules).unwrap());
     let mounts = r#"<mounts><mount id="237" clientid="1500" name="Red Horse" speed="20" premium="no" type="quest" /></mounts>"#;
     world.wardrobe.read(mounts).unwrap();
@@ -247,7 +248,7 @@ fn thirty_rewards_give_one_mount() {
 #[test]
 fn events_of_the_year_begin_and_end_at_the_server_save() {
     let mut world = world();
-    let year = include_str!("../../../data/events/events.toml");
+    let year = include_str!("../../../data/systems/events/events.toml");
     world.festivals = Arc::new(festivals::read(year).unwrap());
     let mut at = |of: &str, hour| {
         world.set_epoch(day(of).at(hour, 0, 0).unix());

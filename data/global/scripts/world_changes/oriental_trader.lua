@@ -25,7 +25,7 @@ local config = {
 }
 
 local function yasirwebhook(message)
-	Webhook.sendMessage(":man_wearing_turban_tone4: " .. message, announcementChannels["serverAnnouncements"])
+	Webhook.sendMessage(":man_wearing_turban_tone4: " .. message)
 end
 
 local function spawnYasir(position)
@@ -58,7 +58,7 @@ function orientalTrader.onStartup()
 			end
 		end
 
-		local mapName = string.removeAllSpaces(randTown.mapName):lower()
+		local mapName = randTown.mapName:gsub("%s+", ""):lower()
 		Game.loadMap("world/world_changes/oriental_trader/" .. mapName .. ".otbm")
 
 		message = string.format("[World Change] Yasir has arrived in %s today!", randTown.mapName)

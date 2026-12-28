@@ -26,7 +26,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	local playerId = player:getId()
 
 	if sleightInfo[message] ~= nil then
-		if getPlayerStorageValue(creature, sleightInfo[message].storageID) ~= -1 then
+		if creature:getStorageValue(sleightInfo[message].storageID) ~= -1 then
 			npcHandler:say("You already have this sleigh!", npc, creature)
 			npcHandler:resetNpc(npc, player)
 		else
@@ -63,7 +63,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			if table.maxn(sleightInfo[rtnt[playerId]].items) > 0 then
 				for i = 1, table.maxn(sleightInfo[rtnt[playerId]].items) do
 					local item = sleightInfo[rtnt[playerId]].items[i]
-					if getPlayerItemCount(creature, item[1]) >= item[2] then
+					if creature:getItemCount(item[1]) >= item[2] then
 						items_number = items_number + 1
 					end
 				end
@@ -72,12 +72,12 @@ local function creatureSayCallback(npc, creature, type, message)
 				if table.maxn(sleightInfo[rtnt[playerId]].items) > 0 then
 					for i = 1, table.maxn(sleightInfo[rtnt[playerId]].items) do
 						local item = sleightInfo[rtnt[playerId]].items[i]
-						doPlayerRemoveItem(creature, item[1], item[2])
+						creature:removeItem(item[1], item[2])
 					end
 				end
-				doPlayerAddMount(creature, sleightInfo[rtnt[playerId]].mount)
+				creature:addMount(sleightInfo[rtnt[playerId]].mount)
 				player:addAchievement("No Horse Open Sleigh")
-				setPlayerStorageValue(creature, sleightInfo[rtnt[playerId]].storageID, 1)
+				creature:setStorageValue(sleightInfo[rtnt[playerId]].storageID, 1)
 				npcHandler:say("Here you are.", npc, creature)
 			else
 				npcHandler:say("You do not have needed items!", npc, creature)

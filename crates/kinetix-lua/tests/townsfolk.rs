@@ -226,7 +226,7 @@ fn gold_for_who_is_away(game: &mut Game) {
         .named(me, "bia the brave", Some((9, "Bia the Brave", 4)), game.now);
     let said = game.talk("transfer 100 to bia the brave").join(" ");
     assert!(
-        said.contains("transfer 100 gold to Bia The Brave"),
+        said.contains("transfer 100 gold to Bia the Brave"),
         "{said}"
     );
     println!("{:?}", game.talk("yes"));

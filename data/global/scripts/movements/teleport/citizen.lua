@@ -62,7 +62,7 @@ function citizen.onStepIn(creature, item, position, fromPosition)
 
 	player:setTown(town)
 	if nomadTowns[townId] then
-		AchievementRules.collect(player, 201, "town-" .. townId, 13)
+		player:addAchievementPart("Nomad Soul", "town-" .. townId, 13)
 	end
 	player:teleportTo(town:getTemplePosition())
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)

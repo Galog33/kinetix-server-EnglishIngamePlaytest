@@ -43,6 +43,15 @@ local npcHandler = npc("Henricus", {
 	},
 })
 
+-- The five of the pilgrimage, all at once for a little more.
+local FIRST, LAST, MORE = 2, 6, 1.1
+
+-- How many the player goes without, for how much, and which.
+local function inquisition(player)
+	local blessings = Blessings.missing(player, FIRST, LAST)
+	return #blessings, math.floor(Blessings.price(player:getLevel()) * #blessings * MORE), blessings
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -51,7 +60,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	local missing, totalBlessPrice = Blessings.getInquisitionPrice(player)
+	local missing, totalBlessPrice, blessings = inquisition(player)
 
 	if MsgContains(message, "inquisitor") then
 		npcHandler:say("The churches of the gods entrusted me with the enormous and responsible task to lead the inquisition. I leave the field work to inquisitors who I recruit from fitting people that cross my way.", npc, creature)
@@ -255,7 +264,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You already have been blessed!", npc, creature)
 			elseif player:removeMoneyBank(totalBlessPrice) then
 				npcHandler:say("You have been blessed by all of five gods!, |PLAYERNAME|.", npc, creature)
-				player:addMissingBless(false, false, Blessings.HistoryType.NPC)
+				for _, blessing in ipairs(blessings) do
+					player:addBlessing(blessing, 1, Blessings.NPC)
+				end
 				player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 			else
 				npcHandler:say("Come back when you have enough money.", npc, creature)

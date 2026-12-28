@@ -255,6 +255,10 @@ pub enum ClientMessage {
     Store(crate::StoreRequest),
     OpenRewards,
     OpenRewardHistory,
+    OpenQuestLog,
+    /// The missions of a quest, by its number.
+    OpenQuest(u16),
+    TrackMissions(crate::TrackRequest),
     TakeReward,
     /// Takes the reward of a day of the Anniversary Calendar, from zero.
     TakeCalendarReward(u8),
@@ -527,6 +531,9 @@ impl ClientMessage {
             0xBA => Self::FightSoul(reader.u16()?),
             0xD8 => Self::OpenRewards,
             0xD9 => Self::OpenRewardHistory,
+            0xF0 => Self::OpenQuestLog,
+            0xF1 => Self::OpenQuest(reader.u16()?),
+            0xD0 => Self::TrackMissions(crate::TrackRequest::read(&mut reader)?),
             // Whether it comes from a shrine follows, which the server knows.
             0xDA => Self::TakeReward,
             0x5E => Self::TakeCalendarReward(reader.u8()?),

@@ -73,7 +73,6 @@ monster("Faceless Bane", {
 			Game.setStorageValue(GlobalStorage.TheDreamCourts.FacelessBane.StepsOn, -1)
 			Game.setStorageValue(GlobalStorage.TheDreamCourts.FacelessBane.ResetSteps, 1)
 			monster:registerEvent("facelessBaneImmunity")
-			monster:setReward(true)
 		end
 	end,
 })

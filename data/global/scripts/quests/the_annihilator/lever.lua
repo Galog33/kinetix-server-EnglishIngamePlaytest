@@ -72,9 +72,7 @@ function lever.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			return true
 		end
 		-- Removes all monsters so that the next team can enter
-		if Position.removeMonster(setting.centerDemonRoomPosition, 4, 4) then
-			return true
-		end
+		clearRoom(setting.centerDemonRoomPosition, 4, 4)
 		item:transform(2772)
 	end
 	return true

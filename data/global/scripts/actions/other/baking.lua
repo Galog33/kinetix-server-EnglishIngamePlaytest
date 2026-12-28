@@ -37,7 +37,7 @@ function baking.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			player:addItem(item.itemid + 1, 1) -- cake / chocolate cake
 			if item.itemid == 8018 then
 				player:addAchievementProgress("Sweet Tooth", 10)
-				AchievementRules.collect(player, 168, "chocolate cake", 2) -- Piece of Cake
+				player:addAchievementPart("Piece of Cake", "chocolate cake", 2)
 			else
 				player:addAchievementProgress("The Cake's the Truth", 30)
 			end

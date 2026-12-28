@@ -3,8 +3,8 @@ local config = {
 		name = "The Last Lore Keeper",
 		position = Position(31987, 32839, 14),
 	},
-	timeToFightAgain = ParseDuration("14d") / 1000,
-	timeToDefeat = ParseDuration("17m") / 1000,
+	timeToFightAgain = 14 * 24 * 60 * 60,
+	timeToDefeat = 17 * 60,
 	requiredLevel = 250,
 	playerPositions = {
 		{ pos = Position(32018, 32844, 14), teleport = Position(31984, 32851, 14) },

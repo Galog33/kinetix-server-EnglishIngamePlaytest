@@ -200,6 +200,21 @@ impl World {
         beast.map_or(0, |beast| beast.stage(kills))
     }
 
+    /// How many monsters a player knows all about, of as many stars or of any.
+    #[must_use]
+    pub fn beasts_known(&self, id: CreatureId, stars: Option<u8>) -> usize {
+        let Some(hunts) = self.hunts(id) else {
+            return 0;
+        };
+        let known = hunts.tallies.iter().filter(|(race, tally)| {
+            let kind = self.beast(**race).and_then(|kind| kind.beast.as_deref());
+            kind.is_some_and(|beast| {
+                stars.is_none_or(|stars| beast.stars == stars) && beast.stage(tally.kills) == 4
+            })
+        });
+        known.count()
+    }
+
     /// Counts monsters a player killed.
     pub fn count_kills(&mut self, id: CreatureId, kind: &MonsterKind, amount: u32) {
         if let Some(boss) = kind.boss {
@@ -226,6 +241,9 @@ impl World {
             let race = beast.race;
             self.emit(GameEvent::BeastLearned { id, race });
             self.celebrate_feat(id, Feat::Beast { race, stage: after });
+            if after == 4 {
+                self.note_gain(id, "beast");
+            }
         }
         if is_first {
             let news = crate::MapNews::Met(beast.race);

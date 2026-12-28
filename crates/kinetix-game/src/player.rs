@@ -96,6 +96,7 @@ pub struct Player {
     /// The reward shrine it used last.
     pub(crate) shrine: crate::daily::Shrine,
     pub(crate) rested: crate::daily::Rested,
+    pub(crate) tracker: crate::quest_log::Tracker,
     /// What it discovered on the map.
     pub(crate) journey: crate::atlas::Journey,
     /// Monsters it hunts for the task board.

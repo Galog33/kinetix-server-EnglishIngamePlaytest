@@ -375,22 +375,25 @@ mod tests {
     use super::*;
 
     const REAL: [(&str, &str); 5] = [
-        (RULES, include_str!("../../../data/cyclopedia-map/map.toml")),
+        (
+            RULES,
+            include_str!("../../../data/systems/cyclopedia-map/map.toml"),
+        ),
         (
             AREAS,
-            include_str!("../../../data/cyclopedia-map/areas.toml"),
+            include_str!("../../../data/systems/cyclopedia-map/areas.toml"),
         ),
         (
             POINTS,
-            include_str!("../../../data/cyclopedia-map/points.toml"),
+            include_str!("../../../data/systems/cyclopedia-map/points.toml"),
         ),
         (
             PASSAGES,
-            include_str!("../../../data/cyclopedia-map/passages.toml"),
+            include_str!("../../../data/systems/cyclopedia-map/passages.toml"),
         ),
         (
             GROUND,
-            include_str!("../../../data/cyclopedia-map/ground.txt"),
+            include_str!("../../../data/systems/cyclopedia-map/ground.txt"),
         ),
     ];
 

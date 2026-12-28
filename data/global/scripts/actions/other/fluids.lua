@@ -86,6 +86,13 @@ function dawnportPoisonCondition(player)
 	-- Otherwise no poison
 end
 
+-- Blood on the altar next to the scimitar opens the way behind Arito.
+local function openWallOfArito(position)
+	if position == Position(33207, 32537, 6) and Position(33205, 32537, 6):hasItem(5858) then
+		Position(33206, 32536, 6):transformItem(1085, 7181)
+	end
+end
+
 local fluid = Action()
 
 function fluid.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -145,7 +152,7 @@ function fluid.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 			if pool then
 				pool:decay()
 				if item.type == 1 then
-					checkWallArito(pool, toPosition)
+					openWallOfArito(toPosition)
 				end
 			end
 			item:transform(item.itemid, 0)
@@ -180,7 +187,7 @@ function fluid.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 				if pool then
 					pool:decay()
 					if item.type == 1 then
-						checkWallArito(pool, toPosition)
+						openWallOfArito(toPosition)
 					end
 				end
 			end

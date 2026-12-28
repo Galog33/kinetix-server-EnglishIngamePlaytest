@@ -68,3 +68,15 @@ for _, part in ipairs(parts) do
 		end,
 	})
 end
+
+-- Mission 3: the pies do not stand any other trip than the steamboat of
+-- Kazordoon.
+local STEAMBOAT = { x = 32660, y = 31957, z = 15 }
+local SPOILED = 1
+
+on.trip(function(player, _, to)
+	local on_steamboat = to.x == STEAMBOAT.x and to.y == STEAMBOAT.y and to.z == STEAMBOAT.z
+	if not on_steamboat and player:quest(FOOL .. "PieBoxTimer") > os.time() then
+		player:set_quest(FOOL .. "PieBoxTimer", SPOILED)
+	end
+end)

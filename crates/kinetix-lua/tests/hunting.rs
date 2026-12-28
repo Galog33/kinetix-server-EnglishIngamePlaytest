@@ -405,13 +405,11 @@ fn every_monster_of_canary_fights() {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn every_spell_of_canary_can_be_cast() {
+fn every_spell_can_be_cast() {
     let mut game = start();
     let place = game.position();
-    let mut spells = quoted("base/scripts/spells", ":words(\"");
-    let ours = quoted("scripts/spells", "words = \"");
-    assert!(ours.contains(&"exura".to_owned()) && !spells.contains(&"exura".to_owned()));
-    spells.extend(ours);
+    let spells = quoted("scripts/spells", "words = \"");
+    assert!(spells.contains(&"exura".to_owned()));
     for words in spells {
         for vocation in [5, 6, 7, 8, 10] {
             println!("casting {words}");

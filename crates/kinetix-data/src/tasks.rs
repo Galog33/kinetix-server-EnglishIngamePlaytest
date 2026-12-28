@@ -337,7 +337,7 @@ impl TaskRules {
 mod tests {
     use super::*;
 
-    const RULES: &str = include_str!("../../../data/task-board/task-board.toml");
+    const RULES: &str = include_str!("../../../data/systems/task-board/task-board.toml");
 
     fn read(main: &str, deliveries: &str, shop: &str) -> Result<TaskRules, String> {
         TaskRules::read(|name| {

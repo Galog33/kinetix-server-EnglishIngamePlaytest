@@ -219,9 +219,6 @@ local function pay_with_bank(self, amount)
 	return true
 end
 
-function money.take_over()
-	Player.removeMoneyBank = pay_with_bank
-	parts.classes.own(pay_with_bank)
-end
+Player.removeMoneyBank = pay_with_bank
 
 return money

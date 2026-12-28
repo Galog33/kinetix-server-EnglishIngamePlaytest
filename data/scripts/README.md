@@ -10,7 +10,8 @@ Cada arquivo `.lua` desta pasta é lido sozinho quando o servidor abre. Para tir
 | `weapons/` | Munição e armas de arremesso com efeito especial |
 | `players/` | O que acontece quando alguém entra, sai ou sobe de nível: itens iniciais, bênçãos, descanso, treino fora do jogo, familiar |
 | `fights/` | Tibiadrome e lutas por etapas: [guia](fights/README.md) |
-| `monsters/` | O que acontece quando certos monstros morrem |
+| `monsters/` | O que acontece quando certos monstros morrem, e o que eles deixam além do loot |
+| `quests/` | O que as missões pedem de itens e ferramentas |
 | `world/` | O servidor: salvamento diário e recorde de jogadores |
 | `doors/` | Portas |
 | `commands/`, `staff/` | Comandos dos jogadores e da equipe |
@@ -100,7 +101,27 @@ end)
 | `on.death` | Um monstro com esse nome morre: `creature`, `corpse`, `killer`, `worst`, `position` |
 | `on.kept(nome, ...)` | Muda algo guardado com `player:set_data(nome, valor)` |
 | `on.every(segundos, ...)` | De tempos em tempos |
+| `on.come_back` | Fecha a janela de morte sem ter morrido, como em certas missões |
+| `on.packet(número, ...)` | Chega um pacote que o cliente oficial não tem. Só para quem mudou o cliente |
 | `on.daily(hora, minuto, ...)` | Todo dia. No lugar da hora pode ir o nome de uma opção de `settings.lua` |
+
+Para um monstro deixar algo a mais, sem mexer no arquivo dele:
+
+```lua
+on.startup(function()
+	world.add_loot({ monster = "Dragon", item = "platinum coin", chance = 1 }) -- in percent
+end)
+```
+
+Sem `monster`, vale para todos. `count = { 1, 10 }` sorteia a quantidade.
+
+## Valores em arquivo
+
+O que se muda sempre pode ficar em `systems/`, em um arquivo simples, e o script o lê:
+
+```lua
+local rules = system("my-event/rules") -- systems/my-event/rules.toml
+```
 
 ## Armas
 

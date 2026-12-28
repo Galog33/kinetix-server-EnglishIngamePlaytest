@@ -38,7 +38,12 @@ on.say({
 	words = "!bless",
 	about = "Buys the blessings you do not have.",
 	run = function(player)
-		player:buy_blessings()
+		local count, price = player:buy_blessings()
+		if not count then
+			return player:refuse(price)
+		end
+		world.effect(player:position(), "holy area")
+		player:message(("You received the remaining %d blesses for a total of %d gold."):format(count, price))
 	end,
 })
 

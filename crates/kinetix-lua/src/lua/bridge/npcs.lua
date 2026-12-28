@@ -43,6 +43,9 @@ local function assign(self, key, value)
 	end
 end
 
+-- What the "hi" of clients means to them.
+local hails = { king = "hail king", queen = "hail queen" }
+
 local function register(self, mask)
 	local name = self.key
 	self.mask, self.shown = mask, mask.name
@@ -59,8 +62,8 @@ local function register(self, mask)
 	if not kinds[name:lower()] then
 		kinds[name:lower()] = self
 	end
-	if NpcDialogProfessionByName and mask.flags and type(mask.flags.profession) == "string" then
-		NpcDialogProfessionByName[self:getName():lower()] = mask.flags.profession:lower()
+	if handler and mask.flags then
+		handler.hail = hails[mask.flags.profession]
 	end
 	return true
 end
@@ -85,9 +88,9 @@ local function npc(name, given)
 	end
 	local options = (told.greets == false or told.trades == false) and { greets = told.greets, trades = told.trades } or nil
 	local handler, words = kind:converse(options)
-	parts.answers.messages(handler, told.messages, told.shop and told.shop.parts)
+	handler.shops, handler.banks = told.shop and told.shop.parts, told.bank or nil
+	parts.answers.messages(handler, told.messages, handler.shops)
 	parts.answers.add(handler, told.answers)
-	handler.shops = told.shop and told.shop.parts
 	register(kind, mask)
 	return handler, words, kind
 end
@@ -114,25 +117,23 @@ function Player:own()
 	return native.as_class(self, 0)
 end
 
--- The library of Canary has its own; this one is put in its place.
-function npcs.take_over()
-	type_meta.__newindex = assign
-	NpcType.register = register
-	classes.own(register)
-	parts.money.take_over()
+type_meta.__newindex = assign
+NpcType.register = register
+
+-- Who pays less to travel, by the name the answers use: what the player has to
+-- have done, up to where, and how much less. See `data/npcs/lib/discounts.lua`.
+local discounts = {}
+
+function NpcType.discount(name, given)
+	if type(given) ~= "table" or type(given.storage) ~= "number" or type(given.value) ~= "number" or type(given.gold) ~= "number" then
+		error("a discount needs a 'storage', a 'value' and the 'gold'", 2)
+	end
+	discounts[name] = given
 end
 
--- The engine tells clients who they talk to, so the windows of the library
--- have nothing to do.
-function npcs.keep_library()
-	if not NpcDialog then
-		return
-	end
-	local function nothing() end
-	classes.own(nothing)
-	for _, name in ipairs({ "add", "remove", "clear", "sendWindow", "closeLostInteractions" }) do
-		NpcDialog[name] = nothing
-	end
+function npcs.discount(player, name)
+	local known = discounts[name]
+	return known and player:getStorageValue(known.storage) >= known.value and known.gold or 0
 end
 
 -- Gives the kinds to the engine, once it is known which scripts can run.
@@ -147,7 +148,7 @@ function npcs.finish()
 		if think then
 			kind.mask.thinks = kinetix.can_run(think.number)
 		else
-			kind.mask.thinks = handler ~= nil and kinetix.can_run(kind.talking) and handler:thinks()
+			kind.mask.thinks = false
 		end
 		local ok, notes = pcall(native.define_npc, name, kind.mask)
 		if ok then

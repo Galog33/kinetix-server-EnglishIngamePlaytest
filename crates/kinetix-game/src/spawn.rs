@@ -152,6 +152,7 @@ impl World {
         let kind = Arc::clone(self.monster_kind(name)?);
         let mut creature = Creature::monster_of(kind, position);
         creature.master = master.map(|master| self.leader(master));
+        self.toughen(&mut creature);
         let id = if anywhere {
             self.traits(position)
                 .has_ground()

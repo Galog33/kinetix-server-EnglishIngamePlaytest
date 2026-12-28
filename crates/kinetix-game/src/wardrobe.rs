@@ -198,6 +198,9 @@ impl World {
                 .filter(|addon| addons & !before & addon != 0)
                 .collect(),
         };
+        if !kinds.is_empty() {
+            self.note_gain(id, "outfit");
+        }
         for kind in kinds {
             let name = name.as_ref().into();
             self.celebrate_feat(id, Feat::Look { look, name, kind });
@@ -224,6 +227,11 @@ impl World {
         true
     }
 
+    /// Scripts are told, as some prizes depend on what a player has.
+    pub(crate) fn note_gain(&mut self, id: CreatureId, what: &'static str) {
+        self.triggers.push_back(crate::Trigger::Gained { id, what });
+    }
+
     /// False if it had it already or there is no such mount.
     pub fn give_mount(&mut self, id: CreatureId, number: u16) -> bool {
         let mut mounts = self.wardrobe.mounts.iter();
@@ -237,6 +245,7 @@ impl World {
             (Some(player), Some(feat)) if !player.closet.mounts.contains(&number) => {
                 player.closet.mounts.push(number);
                 self.celebrate_feat(id, feat);
+                self.note_gain(id, "mount");
                 true
             }
             _ => false,

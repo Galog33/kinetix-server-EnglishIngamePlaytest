@@ -171,10 +171,7 @@ function loot.monsterOnDropLoot(monster, corpse)
 	end
 
 	if math.random(1000) <= taints * RottenBlood.SECOND_LOOT_PER_TAINT * 10 then
-		local monsterType = monster:getType()
-		if monsterType then
-			corpse:addLoot(monsterType:generateLootRoll({ factor = 1.0, gut = false }, {}, player))
-		end
+		RottenBlood.rollAgain(monster, corpse)
 	end
 
 	-- ASSUMED(15.40): the hearts need at least one taint, the chance is not public (0.2% for each taint)

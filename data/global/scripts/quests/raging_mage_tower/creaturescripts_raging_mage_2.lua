@@ -1,6 +1,6 @@
 local ragingMage2 = CreatureEvent("RagingMage2")
 function ragingMage2.onDeath(creature, corpse, killer, mostDamageKiller, unjustified, mostDamageUnjustified)
-	broadcastMessage(
+	Game.broadcastMessage(
 		"The remains of the Raging Mage are scattered on the floor of his Tower. \z
 	The dimensional portal quakes.",
 		MESSAGE_EVENT_ADVANCE
@@ -19,7 +19,7 @@ function ragingMage2.onDeath(creature, corpse, killer, mostDamageKiller, unjusti
 			return true
 		end
 		tilePos:remove()
-		broadcastMessage(
+		Game.broadcastMessage(
 			"With a great bang the dimensional portal in Zao collapsed and \z
 		with it the connection to the other dimension shattered.",
 			MESSAGE_EVENT_ADVANCE

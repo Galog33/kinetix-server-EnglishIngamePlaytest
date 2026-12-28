@@ -9,7 +9,7 @@ local positionByDay = {
 }
 
 local function rashidwebhook(message) -- New local function that runs on delay to send webhook message.
-	Webhook.sendMessage(":man_wearing_turban: " .. message, announcementChannels["serverAnnouncements"])
+	Webhook.sendMessage(":man_wearing_turban: " .. message)
 end
 
 local rashid = GlobalEvent("rashid")

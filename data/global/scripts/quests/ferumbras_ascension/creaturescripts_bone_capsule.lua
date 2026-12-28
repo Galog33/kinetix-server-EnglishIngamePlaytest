@@ -12,6 +12,9 @@ function boneCapsule.onDeath(creature, corpse, lasthitkiller, mostdamagekiller, 
 	end
 
 	local ragiaz = Tile(Position(33487, 32333, 14)):getTopCreature()
+	if not ragiaz then
+		return true
+	end
 	ragiaz:teleportTo(position)
 	ragiaz:addHealth(math.random(25000, 35000), true, true)
 	return true

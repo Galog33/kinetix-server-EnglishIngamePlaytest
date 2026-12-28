@@ -4,13 +4,13 @@
 -- The answers of NPCs, from our tables to what the library of conversations
 -- follows: each answer is a node, found by its words, and those under it are
 -- the ones it listens to next.
-local kinetix = ...
+local kinetix, parts = ...
 
 local answers = {}
 
 local spoken = {
 	greet = "MESSAGE_GREET", farewell = "MESSAGE_FAREWELL", walkaway = "MESSAGE_WALKAWAY", trade = "MESSAGE_SENDTRADE",
-	buy = "MESSAGE_BUY", decline = "MESSAGE_DECLINE", no_shop = "MESSAGE_NOSHOP",
+	decline = "MESSAGE_DECLINE",
 	walkaway_male = "MESSAGE_WALKAWAY_MALE", walkaway_female = "MESSAGE_WALKAWAY_FEMALE",
 }
 
@@ -35,12 +35,16 @@ local function sorted_names(list, without)
 	return names
 end
 
+local function with_shops(text, shops)
+	return type(text) == "string" and (text:gsub("|SHOPS|", in_words(sorted_names(shops)))) or text
+end
+
 -- Those that sell in several lists tell which ones.
 function answers.messages(handler, given, shops)
 	if shops then
 		given = given or {}
 		local text = given.trade or "Of course, just browse through my wares. Or do you want to look only at |SHOPS|."
-		given.trade = type(text) == "string" and text:gsub("|SHOPS|", in_words(sorted_names(shops))) or text
+		given.trade = with_shops(text, shops)
 	end
 	for name, text in pairs(given or {}) do
 		handler:setMessage(_G[spoken[name]], text)
@@ -132,6 +136,9 @@ end
 local add
 
 local function put(handler, parent, words, told, children)
+	if handler.shops then
+		told.text = with_shops(told.text, handler.shops)
+	end
 	if told.teaches then
 		local node = lesson(words, told)
 		parent:addChildKeywordNode(node)
@@ -139,9 +146,7 @@ local function put(handler, parent, words, told, children)
 	end
 	local when, action = told.when, told.action
 	if told.greets or told.parts then
-		local keywords = handler.keywordHandler
-		local teach_word = told.greets and keywords.addGreetKeyword or keywords.addFarewellKeyword
-		local node = teach_word(keywords, words, { npcHandler = handler, text = told.text }, when, action)
+		local node = (told.greets and parts.talk.greeting or parts.talk.parting)(handler, words, told.text, when, action)
 		node.children = children
 		return node
 	end
@@ -205,17 +210,12 @@ end
 
 -- More answers after those of the table, for the ones that need what the file
 -- only has later.
-function answers.after_library()
-	if not NpcHandler then
-		return -- there is no library of conversations
+function NpcHandler:answers(rows)
+	local told, reason = kinetix.read_answers(rows)
+	if not told then
+		error(reason, 2)
 	end
-	function NpcHandler:answers(rows)
-		local told, reason = kinetix.read_answers(rows)
-		if not told then
-			error(reason, 2)
-		end
-		answers.add(self, told)
-	end
+	answers.add(self, told)
 end
 
 return answers

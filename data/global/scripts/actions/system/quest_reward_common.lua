@@ -128,7 +128,7 @@ local function playerAddContainerItem(params, item, rewardIndex)
 		player:addAchievement(achievement)
 	end
 
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. getItemName(params.itemBagName) .. ".")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. ItemType(params.itemBagName):getName() .. ".")
 	if params.useKV then
 		player:questKV(params.questName):set("completed", true)
 		if params.timer then
@@ -157,7 +157,7 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 	end
 
 	if setting.weight then
-		local message = "You have found a " .. getItemName(setting.container) .. "."
+		local message = "You have found a " .. ItemType(setting.container):getName() .. "."
 
 		local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
 		if not backpack or backpack:getEmptySlots(true) < 1 then
@@ -172,20 +172,20 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 
 	if setting.useKV then
 		if player:questKV(setting.questName):get("completed") then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. ItemType(setting.itemId):getName() .. " is empty.")
 			return true
 		end
 		if setting.timerStorage and player:questKV(setting.questName):get("timer") and player:questKV(setting.questName):get("timer") > os.time() then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. ItemType(setting.itemId):getName() .. " is empty.")
 			return true
 		end
 	else
 		if player:getStorageValue(setting.storage) >= 1 then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. ItemType(setting.itemId):getName() .. " is empty.")
 			return true
 		end
 		if setting.timerStorage and player:getStorageValue(setting.timerStorage) > os.time() then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. ItemType(setting.itemId):getName() .. " is empty.")
 			return true
 		end
 	end
@@ -200,9 +200,8 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 	for i = 1, #setting.reward do
 		local itemid = setting.reward[i][1]
 		local count = setting.reward[i][2]
-		local itemDescriptions = getItemDescriptions(itemid)
-		local itemArticle = itemDescriptions.article
-		local itemName = itemDescriptions.name
+		local itemArticle = ItemType(itemid):getArticle()
+		local itemName = ItemType(itemid):getName()
 		local itemBagName = setting.container
 		local itemBag = container
 
@@ -211,7 +210,7 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 				player = player,
 				itemid = itemid,
 				count = count,
-				weight = getItemWeight(itemid) * count,
+				weight = ItemType(itemid):getWeight() / 100 * count,
 				storage = setting.storage,
 				key = setting.isKey,
 				timer = setting.timerStorage,
@@ -221,14 +220,12 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 			}
 
 			if count > 1 and ItemType(itemid):isStackable() then
-				if itemDescriptions.plural then
-					itemName = itemDescriptions.plural
-				end
+				itemName = ItemType(itemid):getPluralName()
 				addItemParams.message = "You have found " .. count .. " " .. itemName
 			elseif ItemType(itemid):getCharges() > 0 then
 				addItemParams.message = "You have found " .. itemArticle .. " " .. itemName
 				if not ItemType(itemid):isRune() then
-					addItemParams.weight = getItemWeight(itemid)
+					addItemParams.weight = ItemType(itemid):getWeight() / 100
 				end
 			else
 				addItemParams.message = "You have found " .. itemArticle .. " " .. itemName

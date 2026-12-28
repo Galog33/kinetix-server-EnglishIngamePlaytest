@@ -141,7 +141,7 @@ function WorldQuest.placeMonsters(name, position, amount, radius)
 	return ids
 end
 
-function WorldQuest.addLoot(monsters, items)
+function WorldQuest.leaveMore(monsters, items)
 	for _, name in ipairs(monsters) do
 		local monsterType = MonsterType(name)
 		if monsterType then

@@ -240,7 +240,6 @@ local lever = BossLever({
 			if not queen then
 				return false
 			end
-			queen:registerEvent("BossLeverOnDeath")
 			queen:registerEvent("PerchtQueenIce")
 			queen:registerEvent("PerchtQueenDeath")
 			resetRoom()
@@ -258,7 +257,7 @@ local lever = BossLever({
 			}
 			setFrozen(queen, true)
 			addEvent(tick, 1000, fight.id)
-			return true
+			return queen
 		end,
 	},
 	timeToFightAgain = 20 * 60 * 60,

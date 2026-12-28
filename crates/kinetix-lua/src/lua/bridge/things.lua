@@ -228,7 +228,9 @@ function Player:setStorageValue(key, value)
 	local before = self:getStorageValue(key)
 	local done = native.set_data(self, ("storage.%d"):format(key), value ~= -1 and value or nil)
 	if done and value ~= before then
+		native.note_quest(self, key, before, not parts.quests.quiet, not QuestBannersMuted)
 		parts.records.note(self, key, value)
+		parts.feats.note(self, key)
 		parts.callbacks("playerOnStorageUpdate", self, key, value, before, native.now())
 	end
 	return done

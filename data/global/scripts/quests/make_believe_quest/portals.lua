@@ -21,7 +21,7 @@ local function mayPass(player, bossName)
 	if not bossName or player:getGroup():getAccess() then
 		return true
 	end
-	return BossDifficulty.getCleared(player, MonsterType(bossName):raceId()) > 0
+	return BossDifficulty.beaten(player, bossName) > 0
 end
 
 for _, portal in ipairs(portals) do

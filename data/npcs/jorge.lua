@@ -81,8 +81,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	if npcHandler:getTopic(playerId) == 1 then
 		for i = 1, #items do
 			if MsgContains(message, items[i].name) then
-				if getPlayerItemCount(creature, 19083) >= 20 then
-					doPlayerRemoveItem(creature, 19083, 20)
+				if creature:getItemCount(19083) >= 20 then
+					creature:removeItem(19083, 20)
 					doPlayerAddItem(creature, items[i].id, 1)
 					npcHandler:say("You just swapped 20 silver raid tokens for 1 " .. items[i].name .. ".", npc, creature)
 				else

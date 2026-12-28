@@ -9,8 +9,8 @@ npc("Kais", {
 		-- Blood of the Mountain
 		{
 			"enhanced",
-			text = "I have the power to grant you the blood of the mountain's blessing. But I must ask of you to sacrifice |BLESSCOST| gold. Are you prepared for that?",
-			yes = { text = "So receive the blood of the mountain, master.", blesses = 8, cost = "|BLESSCOST|" },
+			text = "I have the power to grant you the blood of the mountain's blessing. But I must ask of you to sacrifice |MOUNTAINCOST| gold. Are you prepared for that?",
+			yes = { text = "So receive the blood of the mountain, master.", blesses = 8, cost = "|MOUNTAINCOST|" },
 			otherwise = "Fine. You are free to decline my offer.",
 		},
 		-- Healing

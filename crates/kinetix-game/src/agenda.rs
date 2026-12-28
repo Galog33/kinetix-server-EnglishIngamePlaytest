@@ -44,6 +44,8 @@ pub(crate) enum Due {
     },
     /// The next thing that happens in a raid.
     RaidStep,
+    /// Missions just completed leave the sight of a player.
+    Untrack(CreatureId),
     /// The monsters of a raid have been there for long enough.
     RaidEnd,
     /// Time to see what changed on the map of the Cyclopedia.
@@ -109,6 +111,7 @@ impl World {
             Due::Chase(id) => self.chase(id),
             Due::Swing(id) => self.swing(id),
             Due::Birth { spawn, warnings } => self.birth(spawn, warnings),
+            Due::Untrack(id) => self.untrack(id),
             Due::Daylight => self.days_pass(),
             Due::Market => self.market_clock(),
             Due::Influence => self.renew_influence(),

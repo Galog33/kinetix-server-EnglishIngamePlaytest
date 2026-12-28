@@ -33,8 +33,8 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 then
 			npcHandler:say("Here you go!", npc, creature)
 			local pos = { x = 33660, y = 31936, z = 9 }
-			doTeleportThing(creature, pos)
-			doSendMagicEffect(pos, CONST_ME_TELEPORT)
+			creature:teleportTo(pos)
+			pos:sendMagicEffect(CONST_ME_TELEPORT)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then

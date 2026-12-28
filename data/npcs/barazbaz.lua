@@ -36,7 +36,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			"I should have thought of him right in the beginning when I heard the stuff you mentioned. But I haven't seen him for a while. You should ask Sholley about her friend to learn about his whereabouts.",
 		}, npc, creature, 10)
 		player:setStorageValue(Storage.Quest.U10_50.DarkTrails.Mission12, 1)
-		doPlayerRemoveItem(creature, 11450, 1)
+		creature:removeItem(11450, 1)
 		npcHandler:setTopic(playerId, 0)
 	else
 		npcHandler:say("You need to kill the {The Ravager}, click on statue and then come here say {ritual}, {abandoned sewers}, {notebook} and after this find Roswitha and talk with she.", npc, creature)

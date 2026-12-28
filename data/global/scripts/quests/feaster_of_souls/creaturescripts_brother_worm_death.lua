@@ -12,7 +12,7 @@ function event.onDeath(creature, corpse, killer, mostDamage, unjustified, mostDa
 			local tile = Tile(Position(x, y, centerPos.z))
 			if tile then
 				local creatures = tile:getCreatures()
-				for _, targetCreature in ipairs(creatures) do
+				for _, targetCreature in ipairs(creatures or {}) do
 					if targetCreature:isMonster() and targetCreature:getName():lower() == "the unwelcome" then
 						targetCreature:addHealth(-targetCreature:getMaxHealth())
 						targetCreature:getPosition():sendMagicEffect(CONST_ME_MORTAREA)

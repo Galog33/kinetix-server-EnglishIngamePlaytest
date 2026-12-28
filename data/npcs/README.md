@@ -36,7 +36,11 @@ O que você não escrever fica como na maioria dos NPCs. Um erro de escrita deix
 | `health`, `speed`, `light`, `pushable`, `changes_floor` | Detalhes do corpo | os comuns |
 | `greets`, `trades`, `talks` | `false` tira as saudações prontas, a palavra "trade" ou a conversa inteira | ligados |
 
-`messages` troca as frases prontas: `greet`, `farewell`, `walkaway` (o jogador foi embora), `trade`, `buy`, `decline` e `no_shop`.
+`messages` troca as frases prontas: `greet`, `farewell`, `walkaway` (o jogador foi embora), `trade` e `decline`.
+
+## Banco
+
+`bank = true` faz dele um banqueiro: saldo, depósito, saque, transferência, conta da guilda e troca de moedas. Para tirar uma parte: `bank = { guilds = false }`, com `transfers`, `guilds` ou `changes`.
 
 ## Loja
 
@@ -51,7 +55,7 @@ Dá para dividir em listas. O jogador diz o nome de uma e vê só ela:
 	},
 ```
 
-Na frase `trade`, `|SHOPS|` vira os nomes das listas.
+Na frase `trade` e nas respostas, `|SHOPS|` vira os nomes das listas.
 
 ## Respostas
 
@@ -67,7 +71,7 @@ Cada linha de `answers` começa com as palavras que o jogador diz. Duas palavras
 | `answers` | Outras palavras que ele espera depois desta |
 | `reset`, `goodbye` | Encerra o assunto, ou a conversa |
 | `before_hello` | Responde só a quem ainda não o cumprimentou |
-| `cost`, `discount` | Preço que `\|TRAVELCOST\|` mostra, e quem paga menos: `"postman"` |
+| `cost`, `discount` | Preço que `\|TRAVELCOST\|` mostra, e quem paga menos: `"postman"` ou outro de `lib/discounts.lua` |
 
 Uma linha também pode fazer uma destas coisas:
 
@@ -115,5 +119,7 @@ end)
 | `npcType.onSay` | O jogador fala com ele |
 | `npcType.onCloseChannel` | O jogador fecha a conversa |
 | `npcType.onThink` | A cada segundo, com jogador por perto. Evite: custa tempo do servidor |
+
+O que vários NPCs usam fica em `lib/`: descontos de viagem, dicas de Rookgaard e Yalahar. Um desconto novo é uma linha em `lib/discounts.lua`.
 
 Arquivos de NPC do Canary (`Game.createNpcType`) também funcionam.

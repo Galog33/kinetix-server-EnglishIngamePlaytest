@@ -17,12 +17,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	-- Parse bank
-	npc:parseBank(message, npc, creature, npcHandler)
-	-- Parse guild bank
-	npc:parseGuildBank(message, npc, creature, playerId, npcHandler)
-	-- Normal messages
-	npc:parseBankMessages(message, npc, creature, npcHandler)
+	if npcHandler:bank(npc, player, message) then
+		return true
+	end
 
 	if MsgContains(message, "ticket") then
 		if Player(creature):getStorageValue(Storage.WagonTicket) >= os.time() then
@@ -60,7 +57,5 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	return true
 end
-
-npcHandler:setCallback(CALLBACK_GREET, NpcBankGreetCallback)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

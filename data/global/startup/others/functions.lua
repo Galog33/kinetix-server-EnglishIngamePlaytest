@@ -160,24 +160,3 @@ function loadLuaMapBookDocument(tablename)
 		logger.debug("Loaded {} of {} books and documents in the map", totals[2], totals[1])
 	end
 end
-
-function updateKeysStorage(tablename)
-	-- It updates old storage keys from quests for all players
-	local newUpdate = tablename[0].latest
-	local oldUpdate = getGlobalStorage(GlobalStorage.KeysUpdate)
-	if newUpdate <= oldUpdate then
-		return true
-	end
-
-	logger.info("Updating quest keys storages...")
-	if oldUpdate < 1 then
-		oldUpdate = 1
-	end
-	for u = oldUpdate, newUpdate do
-		for i = 1, #tablename[u] do
-			db.query("UPDATE `player_storage` SET `key` = '" .. tablename[u][i].new .. "' WHERE `key` = '" .. tablename[u][i].old .. "';")
-		end
-	end
-	setGlobalStorage(GlobalStorage.KeysUpdate, newUpdate)
-	logger.info("Storage Keys Updated")
-end

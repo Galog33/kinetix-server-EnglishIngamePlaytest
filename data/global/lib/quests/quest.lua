@@ -1,3 +1,4 @@
+dofile(DATA_DIRECTORY .. "/lib/quests/ascending_ferumbras.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/bigfoot_burden.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/demon_oak.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/grimvale.lua")

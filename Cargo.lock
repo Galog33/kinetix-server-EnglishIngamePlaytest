@@ -851,6 +851,7 @@ dependencies = [
  "memory-stats",
  "mlua",
  "thiserror",
+ "toml",
  "tracing",
  "tracing-subscriber",
 ]

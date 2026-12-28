@@ -3,7 +3,7 @@
 
 -- Who has to change its name stays in the temple, with the store open, until
 -- it buys a new one, which is free. The command that asks for it is in
--- base/scripts/talkactions/gm/namelock.lua.
+-- data/scripts/staff.
 local LOCK = "namelock" -- the reason, kept with the character
 local FIRST, AGAIN = 1000, 30000 -- milliseconds
 

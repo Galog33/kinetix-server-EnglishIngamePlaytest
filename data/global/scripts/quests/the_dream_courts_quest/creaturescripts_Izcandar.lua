@@ -17,7 +17,7 @@ local function transformIzcandar(cid, name, health, position)
 
 	local id = creature:getId()
 
-	if isInArray({ "izcandar champion of winter", "izcandar champion of summer" }, creature:getName():lower()) then
+	if table.contains({ "izcandar champion of winter", "izcandar champion of summer" }, creature:getName():lower()) then
 		creature:remove()
 		local oldIzcandar = Game.createMonster("Izcandar the Banished", position, true, true)
 		if oldIzcandar then
@@ -34,7 +34,7 @@ local function transformIzcandar(cid, name, health, position)
 			return true
 		end
 
-		if isInArray({ "izcandar the banished" }, c:getName():lower()) then
+		if table.contains({ "izcandar the banished" }, c:getName():lower()) then
 			local h_ = c:getHealth()
 			local p_ = c:getPosition()
 

@@ -8,7 +8,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	local playerId = player:getId()
 
 	if MsgContains(message, "flou") then
-		if getPlayerStorageValue(creature, Storage.Navigator) < 1 then
+		if creature:getStorageValue(Storage.Navigator) < 1 then
 			npcHandler:say("Lhnjei gouthn naumpi! I know why you are here. I can {explain} everything.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -78,7 +78,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Then take this one. And remember: DO NOT TELL ANYONE ABOUT ME OR ANYTHING YOU HAVE HEARD HERE TODAY.", npc, creature)
 			player:addOutfitAddon(464, 2)
 			player:addOutfitAddon(463, 2)
-			setPlayerStorageValue(creature, Storage.Navigator, 4)
+			creature:setStorageValue(Storage.Navigator, 4)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end

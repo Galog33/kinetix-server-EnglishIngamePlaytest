@@ -22,7 +22,7 @@ use kinetix_game::{Choice, Creature, CreatureKind, Player, World};
 const HERE: Position = Position::new(100, 100, 7);
 
 fn catalog() -> Catalog {
-    let folder = common::own_scripts().join("store");
+    let folder = common::own_scripts().join("systems/store");
     let main = fs::read_to_string(folder.join("store.toml")).unwrap();
     let page = |name: &str| fs::read_to_string(folder.join(name)).map_err(|it| it.to_string());
     Catalog::read(&main, page).unwrap()

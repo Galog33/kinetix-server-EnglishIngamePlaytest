@@ -1,5 +1,3 @@
-dofile(CORE_DIRECTORY .. "/libs/functions/vocation.lua")
-
 Dawnport = {
 	skillsLimit = {
 		[VOCATION.ID.NONE] = {},

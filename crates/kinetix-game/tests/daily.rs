@@ -67,7 +67,7 @@ fn world() -> World {
     let mut world = World::new(map, types);
     world.set_epoch(NOON);
     world.set_server_save(10 * 3_600);
-    let rules = include_str!("../../../data/daily-reward/daily-reward.toml");
+    let rules = include_str!("../../../data/systems/daily-reward/daily-reward.toml");
     world.rewards = Arc::new(RewardRules::read(rules).unwrap());
     assert!(world.reward_problems().is_empty());
     world.renew_reward_day();

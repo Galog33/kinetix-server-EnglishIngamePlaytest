@@ -192,21 +192,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-local function creatureMoveCallback(npc, player, fromPosition, toPosition)
-	local tile = Tile(config.playerPosition)
-	if tile then
-		local playerTile = tile:getTopCreature()
-		if not playerTile then
-			if npcHandler:checkInteraction(npc, player) then
-				npcHandler:removeInteraction(npc, player)
-			end
-		end
-	end
-	return true
-end
-
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setCallback(CALLBACK_ON_MOVE, creatureMoveCallback)

@@ -103,11 +103,12 @@ impl World {
     pub(crate) fn wound(
         &mut self,
         id: CreatureId,
-        parts: Hurt,
+        mut parts: Hurt,
         by: Option<CreatureId>,
         origin: Origin,
         mark: Mark,
     ) {
+        self.try_harder(id, &mut parts, by, origin);
         let asks = self
             .creature(id)
             .is_some_and(|it| it.health() > 0 && it.heeds.has(Heeds::HURT));

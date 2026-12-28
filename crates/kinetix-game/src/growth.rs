@@ -550,6 +550,13 @@ impl World {
         )
     }
 
+    /// How many times the usual the skills and the magic level grow today.
+    #[must_use]
+    pub fn training_rates(&self) -> (f64, f64) {
+        let today = self.festivity.skill();
+        (self.rates.skill * today, self.rates.magic * today)
+    }
+
     /// What a player learns more for being of a low level, in a hundred.
     #[must_use]
     pub fn head_start(&self, id: CreatureId) -> u16 {

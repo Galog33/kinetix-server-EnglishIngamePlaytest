@@ -52,7 +52,7 @@ on.use({
 -- Poison of dead cobras, for the caldrons of the ritual in Ankrahmun. The
 -- monsters there ask until when they are weak.
 local EMPTY_FLASK, FLASK = 31297, 31296
-local WEAK_UNTIL, HALF_AN_HOUR = "storage.30056", 1800
+local WEAK_UNTIL, HALF_AN_HOUR = 30056, 1800
 
 on.use({
 	type = EMPTY_FLASK,
@@ -70,7 +70,7 @@ on.use({
 		if not is_one_of(use.target, { [31284] = true, [31285] = true, [31286] = true, [31287] = true }) then
 			return false
 		elseif use.item:become(EMPTY_FLASK) then
-			world.set_data(WEAK_UNTIL, time() + HALF_AN_HOUR)
+			world.set_storage(WEAK_UNTIL, time() + HALF_AN_HOUR)
 			world.effect(use.target:position(), "green smoke")
 			use.player:message("You carefully pour just a tiny, little, finely dosed... and there goes the whole content of the bottle. Stand back!")
 		end

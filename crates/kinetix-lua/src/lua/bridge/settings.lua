@@ -49,7 +49,6 @@ return {
 	COMBAT_CHAIN_TARGETS = { "combatChainTargets", 5 },
 	COMPRESSION_LEVEL = { "packetCompressionLevel", 6 },
 	CONVERT_UNSAFE_SCRIPTS = { "convertUnsafeScripts", true },
-	CORE_DIRECTORY = { "coreDirectory", "base" },
 	CREATURE_ASYNC_TASKS_PER_BUCKET = { "creatureAsyncTasksPerBucket", 16 },
 	CRITICALCHANCE = { "criticalChance", 10 },
 	CYCLOPEDIA_HOUSE_AUCTION = { "toggleCyclopediaHouseAuction", true },

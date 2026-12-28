@@ -10,6 +10,10 @@ local hirelings = {}
 
 local LAMP = 29432
 local JOBS, DRESSES = "hireling-skills", "hireling-outfits"
+local ALL_JOBS = { "banker", "cooker", "steward", "trader" }
+local ALL_DRESSES = { "banker", "cooker", "steward", "trader", "servant", "hydra", "ferumbras", "bonelord", "dragon" }
+
+HIRELING_SEX = { FEMALE = 2, MALE = 1 }
 
 ---------------------------------------------------------------------- goods
 
@@ -221,9 +225,7 @@ function answers.lamp(npc, player, talk, message)
 end
 
 function answers.bank(npc, player, _, message)
-	npc:parseBank(message, npc, player, says)
-	npc:parseGuildBank(message, npc, player, player:getId(), says)
-	npc:parseBankMessages(message, npc, player, says)
+	says:bank(npc, player, message)
 end
 
 local function open_shop(npc, player, category)
@@ -436,9 +438,7 @@ local function handle_of(player, number)
 	return setmetatable({ owner = player:getId(), number = number }, handle_meta)
 end
 
-local player_calls = {}
-
-function player_calls:getHirelings()
+function Player:getHirelings()
 	local list = {}
 	for index, facts in ipairs(native.hirelings(self)) do
 		list[index] = handle_of(self, facts.number)
@@ -446,15 +446,15 @@ function player_calls:getHirelings()
 	return list
 end
 
-function player_calls:getHirelingsCount()
+function Player:getHirelingsCount()
 	return #native.hirelings(self)
 end
 
-function player_calls:hasHirelings()
+function Player:hasHirelings()
 	return self:getHirelingsCount() > 0
 end
 
-function player_calls:addNewHireling(name, sex)
+function Player:addNewHireling(name, sex)
 	local number, reason = native.hire(self, tostring(name), sex == HIRELING_SEX.MALE)
 	if not number then
 		self:sendTextMessage(MESSAGE_FAILURE, reason)
@@ -463,7 +463,7 @@ function player_calls:addNewHireling(name, sex)
 	return handle_of(self, number)
 end
 
-function player_calls:findHirelingLamp(id)
+function Player:findHirelingLamp(id)
 	for _, facts in ipairs(native.hirelings(self)) do
 		if facts.number % 2 ^ 32 == id then
 			return classes.old(native.hireling_lamp(self, facts.number))
@@ -471,7 +471,7 @@ function player_calls:findHirelingLamp(id)
 	end
 end
 
-function player_calls:enableHirelingSkill(name)
+function Player:enableHirelingSkill(name)
 	self:kv():scoped(JOBS):set(name, true)
 	native.teach_hirelings(self)
 end
@@ -484,12 +484,12 @@ local function dresses(player, name)
 end
 
 -- Whether there is one for each hireling already.
-function player_calls:hasHirelingOutfit(name)
+function Player:hasHirelingOutfit(name)
 	local owned = dresses(self, name)
 	return owned > 0 and owned >= self:getHirelingsCount()
 end
 
-function player_calls:enableHirelingOutfit(name)
+function Player:enableHirelingOutfit(name)
 	self:kv():scoped(DRESSES):set(name, dresses(self, name) + 1)
 end
 
@@ -503,21 +503,21 @@ local function by_number(id)
 	end
 end
 
-function hirelings.after_library()
-	for name, call in pairs(player_calls) do
-		Player[name] = call
-		classes.own(call)
+function Player:hasHirelingSkill(name)
+	return self:kv():scoped(JOBS):get(name) == true
+end
+
+function Player:clearAllHirelingStats()
+	for scope, names in pairs({ [JOBS] = ALL_JOBS, [DRESSES] = ALL_DRESSES }) do
+		for _, name in ipairs(names) do
+			self:kv():scoped(scope):set(name, false)
+		end
 	end
-	local clear = Player.clearAllHirelingStats
-	function Player:clearAllHirelingStats()
-		clear(self)
-		native.teach_hirelings(self)
-	end
-	classes.own(Player.clearAllHirelingStats)
-	classes.replace("getHirelingById", by_number)
-	-- They are saved along with the house and with the player.
-	classes.replace("SaveHirelings", function() end)
-	classes.replace("HirelingsInit", function() end)
+	native.teach_hirelings(self)
+end
+
+function getHirelingById(id)
+	return by_number(id)
 end
 
 function hirelings.after_scripts()

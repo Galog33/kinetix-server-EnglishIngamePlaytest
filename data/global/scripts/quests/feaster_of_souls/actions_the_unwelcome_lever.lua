@@ -25,7 +25,6 @@ local config = {
 					return
 				end
 
-				local id = os.time()
 				brotherWorm:beginSharedLife(id)
 				brotherWorm:registerEvent("SharedLife")
 				pos1:sendMagicEffect(CONST_ME_TELEPORT)

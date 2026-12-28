@@ -1,0 +1,88 @@
+# The difficulty that the leader of a team chooses at the lever of a boss.
+
+# Beating a level opens the ones up to this many above it.
+opens_ahead = 3
+
+# What each level above the first adds, in percent.
+damage_per_level = 10
+health_per_level = 5
+loot_per_level = 2
+
+# On level 0 the team suffers this much of the usual damage, in percent. It
+# gives no loot and does not count for the bosstiary.
+learning_damage = 50
+
+# Every victory without one of the best pieces raises the chance of them by
+# this much, in percent, until one comes.
+bad_luck_per_victory = 25
+
+# "changes" are only the words of the window: what they tell is in the script
+# of each fight. "items" come from the level on, "titles" are by their number.
+
+[[boss]]
+name = "Mimar Haffar"
+best_pieces = [53229, 53232, 53231]
+changes = [
+    { level = 10, text = "Players may randomly switch positions." },
+    { level = 10, text = "Some minions gain increased movement speed." },
+    { level = 25, text = "Barriers break more frequently." },
+    { level = 25, text = "Custodians explode on death." },
+]
+items = [
+    { level = 10, item = 54651, text = "'Cloud in a Bottle' added to loot pool." },
+    { level = 5, item = 54640, text = "'Radiant attire scraps' added to loot pool." },
+]
+titles = [
+    { level = 1, number = 94, name = "Lamp Breaker" },
+    { level = 20, number = 95, name = "Djinn Dominator" },
+]
+
+[[boss]]
+name = "Maior Domus"
+best_pieces = [53233, 53230]
+changes = [
+    { level = 10, text = "Guardians spawn around soul plates." },
+    { level = 10, text = "Two curses at once, explosion radius increased." },
+    { level = 10, text = "Entering soul plates inflicts rooting." },
+    { level = 25, text = "Guardians gain a death effect." },
+    { level = 25, text = "Entering charged soul plates deals percentage-based damage." },
+]
+items = [
+    { level = 10, item = 54651, text = "'Cloud in a Bottle' added to loot pool." },
+    { level = 7, item = 54640, text = "'Radiant attire scraps' added to loot pool." },
+]
+titles = [
+    { level = 1, number = 96, name = "Pit Fighter" },
+    { level = 20, number = 97, name = "Armor Breaker" },
+]
+
+[[boss]]
+name = "Phosphorus"
+best_pieces = [53209, 53207, 53221, 53219, 53225, 53211, 53213, 53215, 53217, 53223, 53227]
+# The highest level beaten counts for the highscore "Phosphorus Record".
+is_record = true
+changes = [
+    { level = 10, text = "Stage 1: Protectors also spawn during the damage phase." },
+    { level = 10, text = "Stage 1: When a rival spawns, augurs appear at its destination." },
+    { level = 10, text = "Stage 2: Sentinels create storm-boosting fields on death." },
+    { level = 10, text = "Stage 3: Draining fields appear in the boss room." },
+    { level = 25, text = "Stage 3: Area damage spells affect the boss room." },
+    { level = 25, text = "Stage 3: More draining fields appear in the boss room." },
+]
+items = [
+    # Its chance grows with the level: "chance" is the one at the first level
+    # it comes at, "more" what each level after that adds, in percent.
+    { level = 25, item = 54480, chance = 1.25, more = 0.05, text = "Probability to drop 'auric moon sigil' increased by %s%%." },
+    { level = 10, item = 54651, text = "'Cloud in a Bottle' added to loot pool." },
+    { level = 5, item = 54640, text = "'Radiant attire scraps' added to loot pool." },
+]
+titles = [
+    { level = 1, number = 98, name = "Light Reaver" },
+    { level = 20, number = 99, name = "Eclipse Bringer" },
+]
+
+# Without a lever of its own: only the luck counts, until the first piece.
+[[boss]]
+name = "Banner's Nemesis"
+best_pieces = [55131, 55132, 55228, 55229, 55230]
+luck_ends = true

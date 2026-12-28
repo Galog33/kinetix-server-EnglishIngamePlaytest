@@ -113,7 +113,7 @@ function treasureChest.onUse(player, item, fromPosition, target, toPosition, isH
 		player:addItem(setting.name, setting.count, true)
 	elseif setting.itemId then
 		player:addItem(setting.itemId, setting.count, true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You found " .. setting.count .. " " .. getItemName(setting.itemId) .. ".")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You found " .. setting.count .. " " .. ItemType(setting.itemId):getName() .. ".")
 	end
 	return true
 end

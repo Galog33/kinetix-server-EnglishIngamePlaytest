@@ -4,6 +4,7 @@
 //! Regions of the map, for scripts. They are known by number.
 
 use kinetix_core::Position;
+use kinetix_game::Trial;
 
 use super::{Natives, position};
 use crate::object::Who;
@@ -34,6 +35,14 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
                 _ => return false,
             }
             true
+        },
+    )?;
+    // The difficulty of a region, or none for the usual one.
+    natives.change(
+        "region_trial",
+        |world, (region, harm, health): (usize, Option<u32>, Option<u32>)| {
+            let trial = harm.zip(health);
+            world.set_trial(region, trial.map(|(harm, health)| Trial { harm, health }));
         },
     )?;
     natives.ask("regions_at", |world, (x, y, z): Corner| {

@@ -89,14 +89,14 @@ local function grantMasterAchievements(player, itemId)
 	if not id then
 		return
 	end
-	AchievementRules.grant(player, id)
+	player:addAchievement(id)
 	for _, other in pairs(masterAchievements) do
 		-- ASSUMED(15.40): the katar came later (Monk) and is not needed
 		if other ~= 560 and not player:hasAchievement(other) then
 			return
 		end
 	end
-	AchievementRules.grant(player, 340)
+	player:addAchievement(340)
 end
 
 local TYPES = {

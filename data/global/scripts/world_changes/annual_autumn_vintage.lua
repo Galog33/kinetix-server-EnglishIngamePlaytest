@@ -315,7 +315,7 @@ function startup.onStartup()
 	end
 	WorldQuest.placeNpc("Emilie", config.emilie)
 	WorldQuest.placeNpc("Gruffy", config.gruffy)
-	WorldQuest.addLoot(config.monsters, { { id = config.berry, chance = config.berryChance } })
+	WorldQuest.leaveMore(config.monsters, { { id = config.berry, chance = config.berryChance } })
 	return true
 end
 startup:register()

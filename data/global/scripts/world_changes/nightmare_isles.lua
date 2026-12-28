@@ -1,5 +1,5 @@
 local function Nightmarewebhook(message) -- New local function that runs on delay to send webhook message.
-	Webhook.sendMessage(":thought_balloon: " .. message, announcementChannels["serverAnnouncements"])
+	Webhook.sendMessage(":thought_balloon: " .. message)
 end
 
 local nightmareIsleConfig = {

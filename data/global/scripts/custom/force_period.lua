@@ -1,8 +1,7 @@
 local forcePeriodCommand = TalkAction("/forceperiod")
 
 function forcePeriodCommand.onSay(player, words, param)
-	logCommand(player, words, param)
-	param = param:lower():trimSpace()
+	param = param:lower():trim()
 
 	if param == "" then
 		player:sendCancelMessage("Usage: /forceperiod day|night|auto")

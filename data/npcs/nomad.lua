@@ -9,8 +9,8 @@ npc("Nomad", {
 		-- Heart of the Mountain
 		{
 			"enhanced",
-			text = "I am able to grant you the heart of the mountain's blessing. But I must ask of you to sacrifice |BLESSCOST| gold. Are you willing to part with that amount of wealth?",
-			yes = { text = "Receive the heart of the mountain then.", blesses = 7, cost = "|BLESSCOST|" },
+			text = "I am able to grant you the heart of the mountain's blessing. But I must ask of you to sacrifice |MOUNTAINCOST| gold. Are you willing to part with that amount of wealth?",
+			yes = { text = "Receive the heart of the mountain then.", blesses = 7, cost = "|MOUNTAINCOST|" },
 			otherwise = "Fine. You are free to decline my offer.",
 		},
 		-- Healing

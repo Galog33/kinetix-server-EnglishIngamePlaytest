@@ -7,17 +7,26 @@ local native, classes = kinetix.native, parts.classes
 
 local by_id, by_name = {}, {}
 
-function Game.registerAchievement(id, name, description, secret, grade, points)
-	if by_id[id] or by_name[name] then
-		error(("the achievement %s '%s' already exists"):format(id, name), 2)
+local achievements = {}
+
+-- The list of `systems/achievements/achievements.toml`.
+function achievements.read(folder)
+	local list = native.read_settings(folder .. "/systems/achievements/achievements.toml", true).achievement or {}
+	for _, it in ipairs(list) do
+		local id, name = it.number, it.name
+		if type(id) ~= "number" or type(name) ~= "string" then
+			error("achievements.toml: an achievement has no number or no name", 0)
+		elseif by_id[id] or by_name[name] then
+			error(("achievements.toml: the achievement %d '%s' is there twice"):format(id, name), 0)
+		end
+		local achievement = {
+			id = id, name = name, description = it.description or "",
+			secret = it.is_secret == true, grade = it.grade or 0, points = it.points or 0,
+		}
+		by_id[id], by_name[name] = achievement, achievement
+		native.note_achievement(id, name, achievement.description, achievement.secret, achievement.grade,
+			achievement.points)
 	end
-	local achievement = {
-		id = id, name = name, description = description,
-		secret = secret, grade = grade, points = points,
-	}
-	by_id[id], by_name[name] = achievement, achievement
-	native.note_achievement(id, name, description, secret == true, grade or 0, points or 0)
-	return true
 end
 
 local function find(value)
@@ -106,13 +115,12 @@ end
 function kinetix.hooks.counted(who, name, goal)
 	find(name)
 	local player = classes.old(who)
-	-- Defined by the library of Canary.
 	player:addAchievementProgress(name, goal)
 	return true
 end
 
 function kinetix.hooks.collected(who, name, part, goal)
-	AchievementRules.collect(classes.old(who), find(name).id, part, goal)
+	classes.old(who):addAchievementPart(name, part, goal)
 	return true
 end
 
@@ -163,3 +171,5 @@ end
 function Player:setCurrentTitle(id)
 	return native.show_title(self, id)
 end
+
+return achievements

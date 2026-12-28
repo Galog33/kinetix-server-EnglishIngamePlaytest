@@ -6,6 +6,7 @@
 use crate::Writer;
 
 const GAME_EVENT: u8 = 0x75;
+const QUEST: u8 = 8;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Banner<'a> {
@@ -21,6 +22,8 @@ pub enum Banner<'a> {
     /// An outfit, one of its two addons or a mount, by its look.
     Look(u16, &'a str, u8),
     Spell(u16),
+    /// A quest began, or was completed.
+    Quest(&'a str, bool),
     /// A part of the map of the Cyclopedia, or an area.
     Part(u16),
     Area(u16),
@@ -44,6 +47,7 @@ pub fn banner(writer: &mut Writer, banner: Banner<'_>) {
         }
         Banner::Beast(race, stage) => writer.u8(6).u16(race).u8(stage),
         Banner::Boss(race, stage) => writer.u8(7).u16(race).u8(stage),
+        Banner::Quest(name, is_done) => writer.u8(QUEST).text(name).u8(is_done.into()),
         Banner::Look(look, name, kind) => writer.u8(9).u16(look).text(name).u8(kind),
         Banner::Spell(spell) => writer.u8(13).u32(spell.into()),
         Banner::Part(part) => writer.u8(15).u16(part),
@@ -68,6 +72,7 @@ mod tests {
             bytes(Banner::Achievement("ab")),
             [0x75, 2, 2, 0, b'a', b'b']
         );
+        assert_eq!(bytes(Banner::Quest("a", true)), [0x75, 8, 1, 0, b'a', 1]);
         assert_eq!(bytes(Banner::Title("a")), [0x75, 3, 1, 0, b'a']);
         assert_eq!(bytes(Banner::Level(300)), [0x75, 4, 44, 1]);
         assert_eq!(bytes(Banner::Skill(None, 9)), [0x75, 5, 1, 9, 0]);

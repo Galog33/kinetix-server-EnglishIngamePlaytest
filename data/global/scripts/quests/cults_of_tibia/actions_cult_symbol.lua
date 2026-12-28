@@ -32,13 +32,11 @@ function cultsOfTibiaCult.onUse(player, item, fromPosition, target, toPosition, 
 		end
 	end
 	local stgTemp = math.max(player:getStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Temp), 0)
-	local manchaMeta = NewBit(stgTemp)
-	local base = bit.lshift(1, mancha.base)
-	if manchaMeta:hasFlag(base) then
+		local base = bit.lshift(1, mancha.base)
+	if testFlag(stgTemp, base) then
 		return false
 	end
-	manchaMeta:updateFlag(base)
-	player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Temp, manchaMeta:getNumber())
+	player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Temp, setFlag(stgTemp, base))
 	player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Objects, stg + 1)
 	if player:getStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Objects) >= 10 then
 		player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.Barkless.Mission, 4)

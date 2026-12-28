@@ -853,3 +853,34 @@ fn zz_no_script_fails() {
     let wrong: Vec<_> = wrong.take(15).collect();
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
+
+#[test]
+#[ignore = "needs the content of the server"]
+fn every_form_of_goshnar_counts_for_the_highscore() {
+    let game = start();
+    let mut points = 0;
+    for (name, worth) in [
+        ("Greed", 1),
+        ("Megalomania Blue", 10),
+        ("Megalomania Green", 10),
+    ] {
+        let boss = monster(&game, &format!("Goshnar's {name}"), at(7, 5));
+        let strike = Strike {
+            blow: Blow {
+                element: Element::Physical,
+                amount: Some((9_000_000, 9_000_000)),
+                aggressive: true,
+                ..Blow::default()
+            },
+            ..Strike::default()
+        };
+        game.world.borrow_mut().set_health(boss, 1);
+        game.world
+            .borrow_mut()
+            .strike(Some(game.player), Aim::Creature(boss), &strike);
+        game.engine.settle(game.now);
+        points += worth;
+        let had = ask(&game, "me:data('totals.goshnar_taint')");
+        assert_eq!(had, points.to_string(), "{name}");
+    }
+}

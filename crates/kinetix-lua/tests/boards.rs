@@ -42,7 +42,7 @@ fn start() -> Game {
         .collect();
     let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
     world.number_items_from(1_000);
-    let rewards = fs::read_to_string(content.join("daily-reward/daily-reward.toml"));
+    let rewards = fs::read_to_string(content.join("systems/daily-reward/daily-reward.toml"));
     world.rewards = RewardRules::read(&rewards.unwrap()).unwrap().into();
     let mut game = Game::new(world, Position::new(105, 105, 7));
     let folders = Folders {
@@ -53,7 +53,7 @@ fn start() -> Game {
     // The calendar runs once a year: here today is its second day.
     {
         let mut world = game.world.borrow_mut();
-        let path = "anniversary-calendar/anniversary-calendar.toml";
+        let path = "systems/anniversary-calendar/anniversary-calendar.toml";
         let calendar = fs::read_to_string(common::content().join(path)).unwrap();
         world.calendar = CalendarRules::read(&calendar).unwrap().into();
         let today = world.calendar.first.plus(1).at(12, 0, 0).unix();
@@ -165,7 +165,7 @@ fn scripts_open_the_calendar_and_give_its_mounts() {
 #[ignore = "needs the content and the map"]
 fn tasks_mark_their_monsters_and_count_them() {
     let mut game = start();
-    let folder = common::content().join("task-board");
+    let folder = common::content().join("systems/task-board");
     let read = |name: &str| fs::read_to_string(folder.join(name)).map_err(|it| it.to_string());
     let rules = TaskRules::read(read).unwrap();
     {

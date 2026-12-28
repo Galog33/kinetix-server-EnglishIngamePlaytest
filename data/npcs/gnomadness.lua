@@ -36,7 +36,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 1)
 	else
 		if npcHandler:getTopic(playerId) == 1 then
-			local desiredLevel = getMoneyCount(message)
+			local desiredLevel = tonumber(message:match("%d+")) or 0
 			if desiredLevel <= 0 then
 				npcHandler:say("I'm sorry, I don't understand. What hazard level would you like to set?", npc, creature)
 				npcHandler:setTopic(playerId, 2)
@@ -48,7 +48,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:addMount(202)
 					player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Congratulations you received the Noxious Ripptor mount.")
 					player:addAchievement("Ripp-Ripp Hooray!")
-					player:addItem(PRIMAL_BAG, 1)
+					player:addItem(39546, 1)
 					player:kv():scoped("primal-ordeal"):set("received-prize", true)
 					npcHandler:say("You've achieved the necessary hazard level. As a reward, you've received the Noxious Ripptor mount and a primal bag.", npc, creature)
 				end

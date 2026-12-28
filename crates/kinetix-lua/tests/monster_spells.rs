@@ -71,13 +71,10 @@ fn own(name: &str, script: &str) -> Folders {
         ("scripts/test.lua", script),
         ("lib/areas.lua", &areas),
         ("old/settings.lua", "houseBuyLevel = 100"),
-        ("old/base/core.lua", common::OLD_CORE),
-        ("old/base/npclib/load.lua", ""),
-        ("old/base/scripts/lib/none.lua", ""),
         ("old/global/scripts/lib/none.lua", ""),
         ("old/global/lib/lib.lua", ""),
         ("old/monsters/none.lua", ""),
-        ("old/npcs/none.lua", ""),
+        ("old/npcs/lib/none.lua", ""),
     ] {
         let path = root.join(path);
         fs::create_dir_all(path.parent().unwrap()).unwrap();

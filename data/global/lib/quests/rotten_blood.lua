@@ -291,6 +291,22 @@ function RottenBlood.rollEssence(monsterName)
 	return math.random(1000) <= chance * 10 and RottenBlood.essences[bossName] or nil
 end
 
+-- What the monster would leave if it fell once more.
+function RottenBlood.rollAgain(monster, corpse)
+	local name = monster:getName()
+	local luck = math.max(1, configManager.getNumber(configKeys.RATE_LOOT) * Game.getEventBonus("loot")) / 100
+	for _, drop in ipairs(monster:getType():getLoot()) do
+		local chance = drop.itemId == RottenBlood.BAG_YOU_COVET and RottenBlood.getBagChance(name, drop.chance) or drop.chance
+		if math.random(0, 100000) < chance * luck then
+			corpse:addItem(drop.itemId, math.random(drop.minCount, math.max(drop.minCount, drop.maxCount)))
+		end
+	end
+	local essence = RottenBlood.rollEssence(name)
+	if essence then
+		corpse:addItem(essence, 1)
+	end
+end
+
 function RottenBlood.forgetPlayer(playerId)
 	cache[playerId] = nil
 end

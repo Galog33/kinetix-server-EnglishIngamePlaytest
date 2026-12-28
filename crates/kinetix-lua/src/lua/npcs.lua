@@ -270,9 +270,6 @@ local good_options = {
 
 -- As the engine reads them.
 local function one_good(value)
-	if type(value) == "table" and (value.itemName or value.clientId) then
-		return value -- from a list of the library, which has them so already
-	end
 	local told, reason = read(good_options, value)
 	if told and not (told[1] or told.id) then
 		reason = "the name of the item is missing"
@@ -311,10 +308,15 @@ local function shop(value)
 		end
 		told.parts[part:lower()] = list
 	end
-	-- Always in the same order for players.
+	-- Always in the same order for players, and once what is in several.
+	local listed = {}
 	for part in names_in(told.parts):gmatch("[^,]+") do
 		for _, row in ipairs(told.parts[part:match("^%s*(.*)$")]) do
-			table.insert(told.all, row)
+			local key = ("%s %s %s"):format(row.clientId or "", row.itemName or "", row.count or "")
+			if not listed[key] then
+				listed[key] = true
+				table.insert(told.all, row)
+			end
 		end
 	end
 	return told
@@ -329,6 +331,24 @@ local message = function(value)
 	return speech(value)
 end
 
+-- What a banker does and does not do.
+local bank_options = described({
+	transfers = yes_or_no, guilds = yes_or_no, changes = yes_or_no, gift = runs,
+	most = function(value)
+		if type(value) == "function" then
+			return value
+		end
+		return whole(1, MOST_GOLD)(value)
+	end,
+}, setmetatable({}, { __index = function() return true end }))
+
+local function bank(value)
+	if type(value) == "boolean" then
+		return value
+	end
+	return bank_options(value)
+end
+
 local options = {
 	name = text, description = text, health = whole(1, MOST_GOLD), speed = whole(0, 65535), outfit = checks.looks,
 	light = described({ level = whole(1, 255), color = color }), job = one_of(jobs), currency = identity,
@@ -336,10 +356,10 @@ local options = {
 	changes_floor = yes_or_no, pushable = yes_or_no,
 	says = list_of(text, "texts"), shouts = list_of(text, "texts"),
 	speaks = described({ every = seconds, chance = whole(0, 100) }, { every = true, chance = true }), shop = shop,
-	talks = yes_or_no, greets = yes_or_no, trades = yes_or_no,
+	bank = bank, talks = yes_or_no, greets = yes_or_no, trades = yes_or_no,
 	messages = described({
-		greet = message, farewell = message, walkaway = message, trade = message, buy = message, decline = message,
-		no_shop = message, walkaway_male = message, walkaway_female = message,
+		greet = message, farewell = message, walkaway = message, trade = message, decline = message,
+		walkaway_male = message, walkaway_female = message,
 	}, setmetatable({}, { __index = function() return true end })),
 	answers = function(value)
 		local told, reason = read_answers(value)
@@ -359,8 +379,8 @@ function kinetix.read_npc(name, given)
 		return nil, "'still' and 'walks' do not go together"
 	elseif told.speaks and not (told.says or told.shouts) then
 		return nil, "'speaks' goes with 'says' or 'shouts'"
-	elseif told.talks == false and (told.messages or told.answers) then
-		return nil, "'messages' and 'answers' are for those that talk"
+	elseif told.talks == false and (told.messages or told.answers or told.bank) then
+		return nil, "'messages', 'answers' and 'bank' are for those that talk"
 	end
 	local walks, job = told.walks or {}, told.job or told.shop and "trader" or "normal"
 	local mask = {

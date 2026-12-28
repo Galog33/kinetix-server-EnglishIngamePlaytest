@@ -88,7 +88,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					"Anyway. Are you prepared to embark on a dangerous mission for us?",
 				}, npc, creature)
 				npcHandler:setTopic(playerId, 1)
-			elseif isInArray({ 1, 2 }, missionProgress) then
+			elseif table.contains({ 1, 2 }, missionProgress) then
 				npcHandler:say("Did you find the tear of Daraman?", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			else

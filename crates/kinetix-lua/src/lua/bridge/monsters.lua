@@ -259,14 +259,9 @@ function monsters.reading(run)
 	rawset(_G, "monster", before)
 end
 
--- The library of Canary has its own; this one is put in its place.
-function monsters.take_over()
-	type_meta.__newindex = assign
-	MonsterType.register = register
-	MonsterType.createLoot = create_loot
-	classes.own(register)
-	classes.own(create_loot)
-end
+type_meta.__newindex = assign
+MonsterType.register = register
+MonsterType.createLoot = create_loot
 
 -- Kind of a monster that is in the world.
 function monsters.kind_of(monster)

@@ -40,6 +40,7 @@ fn banner_of(feat: &Feat) -> Banner<'_> {
         Feat::Beast { race, stage } => Banner::Beast(*race, *stage),
         Feat::Boss { race, stage } => Banner::Boss(*race, *stage),
         Feat::Look { look, name, kind } => Banner::Look(*look, name, *kind),
+        Feat::Quest { name, is_done } => Banner::Quest(name, *is_done),
         Feat::Spell(spell) => Banner::Spell(*spell),
         Feat::Part(part) => Banner::Part(*part),
         Feat::Area(area) => Banner::Area(*area),

@@ -47,6 +47,11 @@ pub enum Feat {
         kind: u8,
     },
     Spell(u16),
+    /// A quest began, or was completed.
+    Quest {
+        name: Box<str>,
+        is_done: bool,
+    },
     /// A part of the map discovered completely, or a whole area.
     Part(u16),
     Area(u16),

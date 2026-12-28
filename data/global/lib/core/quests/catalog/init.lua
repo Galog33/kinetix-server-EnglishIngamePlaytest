@@ -53,6 +53,10 @@ local questModules = {
 	"052_measuring_tibia",
 }
 
-local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")
-
-return catalog.build(DATA_DIRECTORY .. ".lib.core.quests.catalog", questModules)
+-- In the order the client shows them, which is also how it numbers them: new
+-- ones go to the end.
+local quests = {}
+for index, name in ipairs(questModules) do
+	quests[index] = dofile(DATA_DIRECTORY .. "/lib/core/quests/catalog/" .. name .. ".lua")
+end
+return quests

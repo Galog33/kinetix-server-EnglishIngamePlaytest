@@ -7,7 +7,7 @@ function sewerGrateTeleport.onUse(cid, item, fromPosition, itemEx, toPosition)
 		fromPosition.x = fromPosition.x + 1
 		fromPosition.z = fromPosition.z - 2
 	end
-	doTeleportThing(cid, fromPosition, false)
+	cid:teleportTo(fromPosition)
 	return true
 end
 

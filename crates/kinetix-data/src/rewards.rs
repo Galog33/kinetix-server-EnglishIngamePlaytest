@@ -144,7 +144,7 @@ impl RewardRules {
 mod tests {
     use super::*;
 
-    const REAL: &str = include_str!("../../../data/daily-reward/daily-reward.toml");
+    const REAL: &str = include_str!("../../../data/systems/daily-reward/daily-reward.toml");
 
     #[test]
     fn the_file_of_the_server_is_read() {

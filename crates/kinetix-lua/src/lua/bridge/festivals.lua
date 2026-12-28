@@ -1,8 +1,8 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- The events of the year (data/events) and the Anniversary Calendar
--- (data/anniversary-calendar), as scripts see them.
+-- The events of the year (data/systems/events) and the Anniversary Calendar
+-- (data/systems/anniversary-calendar), as scripts see them.
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 local Player, world = kinetix.members.creature, kinetix.members.world

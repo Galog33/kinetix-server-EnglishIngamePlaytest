@@ -485,6 +485,7 @@ function kinetix.hooks.death(who, corpse, killer, worst)
 			end)
 			-- Only monsters count for tasks, and not those of the soulpit.
 			if native.monster_key(who) and not native.is_soul(who) then
+				parts.feats.killed(old(one), old(who))
 				parts.callbacks("playerOnKill", old(one), old(who), one == lead)
 			end
 		end

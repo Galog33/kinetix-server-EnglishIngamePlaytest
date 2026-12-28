@@ -1,0 +1,516 @@
+# How achievements are earned that ask for a collection, for kills or for a
+# quest. Rules told by players on TibiaWiki, read in December 2026.
+
+# An outfit with these addons: 1 = first, 2 = second, 3 = both, 0 = none.
+# "looks" are the numbers of the outfit, any of them is enough.
+[[outfit]]
+achievement = "Swift Death"
+looks = [152, 156]
+addons = 3
+
+[[outfit]]
+achievement = "Life on the Streets"
+looks = [153, 157]
+addons = 3
+
+[[outfit]]
+achievement = "Exemplary Citizen"
+looks = [128, 136]
+addons = 3
+
+[[outfit]]
+achievement = "Of Wolves and Bears"
+looks = [144, 148]
+addons = 3
+
+[[outfit]]
+achievement = "Hunting with Style"
+looks = [129, 137]
+addons = 3
+
+[[outfit]]
+achievement = "In Shining Armor"
+looks = [131, 139]
+addons = 3
+
+[[outfit]]
+achievement = "Aristocrat"
+looks = [132, 140]
+addons = 3
+
+[[outfit]]
+achievement = "Out in the Snowstorm"
+looks = [251, 252]
+addons = 3
+
+[[outfit]]
+achievement = "One Thousand and One"
+looks = [146, 150]
+addons = 3
+
+[[outfit]]
+achievement = "Swashbuckler"
+looks = [151, 155]
+addons = 3
+
+[[outfit]]
+achievement = "Ritualist"
+looks = [133, 138]
+addons = 3
+
+[[outfit]]
+achievement = "Master of War"
+looks = [335, 336]
+addons = 3
+
+[[outfit]]
+achievement = "Peazzekeeper"
+looks = [366, 367]
+addons = 3
+
+[[outfit]]
+achievement = "Alumni"
+looks = [130, 141]
+addons = 3
+
+[[outfit]]
+achievement = "Mystic Fabric Magic"
+looks = [432, 433]
+addons = 3
+
+[[outfit]]
+achievement = "Spolium Profundis"
+looks = [463, 464]
+addons = 3
+
+[[outfit]]
+achievement = "Bane of the Hive"
+looks = [465, 466]
+addons = 2
+
+[[outfit]]
+achievement = "True Dedication"
+looks = [541, 542]
+addons = 3
+
+[[outfit]]
+achievement = "Cave Completionist"
+looks = [574, 575]
+addons = 3
+
+[[outfit]]
+achievement = "The More the Merrier"
+looks = [745, 746]
+addons = 3
+
+[[outfit]]
+achievement = "Reason to Celebrate"
+looks = [929, 931]
+addons = 3
+
+[[outfit]]
+achievement = "Exalted Battle Mage"
+looks = [1069, 1070]
+addons = 3
+
+[[outfit]]
+achievement = "Raider in the Dark"
+looks = [1161, 1162]
+addons = 3
+
+[[outfit]]
+achievement = "Traditionalist"
+looks = [1251, 1252]
+addons = 3
+
+[[outfit]]
+achievement = "King's Council"
+looks = [1436, 1437]
+addons = 3
+
+[[outfit]]
+achievement = "Sharp Dressed"
+looks = [1460, 1461]
+addons = 3
+
+[[outfit]]
+achievement = "Warrior of the Iks"
+looks = [1597, 1598]
+addons = 3
+
+[[outfit]]
+achievement = "Fully Decayed"
+looks = [1662, 1663]
+addons = 3
+
+[[outfit]]
+achievement = "The Rule of Raccool"
+looks = [1722, 1723]
+addons = 3
+
+[[outfit]]
+achievement = "Dream Catcher"
+looks = [1146, 1147]
+addons = 0
+
+[[outfit]]
+achievement = "The Rootwalker"
+looks = [1774, 1775]
+addons = 3
+
+# Any of these mounts, by number.
+[[mount]]
+achievement = "Fabled Construction"
+mounts = [71]
+
+[[mount]]
+achievement = "Thick-Skinned"
+mounts = [11]
+
+[[mount]]
+achievement = "Icy Glare"
+mounts = [38]
+
+[[mount]]
+achievement = "Running the Rift"
+mounts = [87]
+
+[[mount]]
+achievement = "Do a Barrel Roll!"
+mounts = [156, 157, 158]
+
+[[mount]]
+achievement = "Steppe Elegance"
+mounts = [163]
+
+[[mount]]
+achievement = "You Got Horse Power"
+mounts = [167]
+
+[[mount]]
+achievement = "Shell We Take a Ride"
+mounts = [183]
+
+[[mount]]
+achievement = "Phantastic!"
+mounts = [182]
+
+[[mount]]
+achievement = "Beaver Away"
+mounts = [201]
+
+[[mount]]
+achievement = "Strangest Thing"
+mounts = [206]
+
+[[mount]]
+achievement = "Mystic Predator"
+mounts = [222]
+
+[[mount]]
+achievement = "I Wanna Fly Away"
+mounts = [227]
+
+[[mount]]
+achievement = "Fiend Rider"
+mounts = [232]
+
+# So many monsters known completely in the bestiary, of any stars or only of
+# those with as many.
+[[bestiary]]
+achievement = "Hunting Permit"
+count = 1
+
+[[bestiary]]
+achievement = "Little Adventure"
+stars = 2
+count = 10
+
+[[bestiary]]
+achievement = "Little Big Adventure"
+stars = 2
+count = 100
+
+[[bestiary]]
+achievement = "Contender"
+stars = 3
+count = 10
+
+[[bestiary]]
+achievement = "Serious Contender"
+stars = 3
+count = 100
+
+[[bestiary]]
+achievement = "Skilled Hunter"
+stars = 4
+count = 10
+
+[[bestiary]]
+achievement = "Master Hunter"
+stars = 4
+count = 100
+
+# Kills of any of these monsters, all together. With "quest", only from when
+# the value of the quest is 1 or more; with "hazard", only at that level of it.
+[[kill]]
+achievement = "Royalty of Hazard"
+monsters = ["the primal menace"]
+times = 1
+hazard = 11
+
+[[kill]]
+achievement = "Invader of the Deep"
+monsters = ["deepling scout"]
+times = 300
+
+[[kill]]
+achievement = "Guardian Downfall"
+monsters = ["deepling guard"]
+times = 300
+
+[[kill]]
+achievement = "Death Song"
+monsters = ["deepling spellsinger"]
+times = 300
+
+[[kill]]
+achievement = "Depth Dwellers"
+monsters = ["deepling warrior"]
+times = 300
+
+[[kill]]
+achievement = "Deer Hunt"
+monsters = ["enraged white deer", "desperate white deer"]
+times = 400
+
+[[kill]]
+achievement = "Askarak Nemesis"
+monsters = ["askarak prince"]
+times = 100
+
+[[kill]]
+achievement = "Shaburak Nemesis"
+monsters = ["shaburak prince"]
+times = 100
+
+[[kill]]
+achievement = "Eye of the Deep"
+monsters = ["groam"]
+times = 1
+
+[[kill]]
+achievement = "Breaking the Ice"
+monsters = ["shardhead"]
+times = 1
+
+[[kill]]
+achievement = "Bibby's Bloodbath"
+monsters = ["bibby bloodbath"]
+times = 1
+
+[[kill]]
+achievement = "Never Surrender"
+monsters = ["sight of surrender"]
+times = 100
+
+[[kill]]
+achievement = "Prison Break"
+monsters = ["gaz'haragoth"]
+times = 1
+
+[[kill]]
+achievement = "Noblesse Obliterated"
+monsters = ["prince drazzak"]
+times = 1
+
+[[kill]]
+achievement = "Rumble in the Plant"
+monsters = ["tremor worm"]
+times = 1
+
+[[kill]]
+achievement = "Robo Chop"
+monsters = ["glooth bomb"]
+times = 1
+
+[[kill]]
+achievement = "Library Liberator"
+monsters = ["the scourge of oblivion"]
+times = 1
+
+[[kill]]
+achievement = "Woodcarver"
+monsters = ["megasylvan yselda"]
+times = 1
+
+[[kill]]
+achievement = "Museum Goer"
+monsters = ["mitmah vanguard"]
+times = 1
+
+[[kill]]
+achievement = "Lionheart"
+monsters = ["drume"]
+times = 1
+
+[[kill]]
+achievement = "Some Like It Hot"
+monsters = ["the brainstealer"]
+times = 1
+
+[[kill]]
+achievement = "Champion of Summer"
+monsters = ["plagueroot", "malofur mangrinder", "maxxenius", "alptramun", "izcandar the banished", "izcandar champion of winter", "izcandar champion of summer"]
+times = 20
+quest = "U12_00.TheDreamCourts.Main.TheSummerCourt"
+
+[[kill]]
+achievement = "Champion of Winter"
+monsters = ["plagueroot", "malofur mangrinder", "maxxenius", "alptramun", "izcandar the banished", "izcandar champion of winter", "izcandar champion of summer"]
+times = 20
+quest = "U12_00.TheDreamCourts.Main.TheWinterCourt"
+
+# Each of these monsters once. With "taints", only with as many of Goshnar's.
+[[each]]
+achievement = "Pwned a Lot of Fur"
+monsters = ["the snapper", "hide", "deathbine", "the bloodtusk", "shardhead", "esmeralda", "fleshcrawler", "ribstride", "the bloodweb", "thul", "the old widow", "flameborn", "sulphur scuttler", "the many", "the noxious spawn", "gorgo", "stonecracker", "leviathan", "kerberos", "ethershreck"]
+
+[[each]]
+achievement = "Dungeon Cleaner"
+monsters = ["deathstrike", "gnomevil", "abyssador"]
+
+[[each]]
+achievement = "Soul Mender"
+monsters = ["goshnar's malice", "goshnar's hatred", "goshnar's spite", "goshnar's cruelty", "goshnar's greed"]
+taints = 5
+
+# Trips with any of these NPCs, or with all of them if none is told.
+[[trip]]
+achievement = "Ship's Kobold"
+times = 1250
+
+[[trip]]
+achievement = "Steampunked"
+npcs = ["Brodrosch", "Gurbasch"]
+times = 100
+
+[[trip]]
+achievement = "High-Flyer"
+npcs = ["Chemar", "Gewen", "Iyad", "Melian", "Pino", "Uzon"]
+times = 1000
+
+# Quests as far as these values, and "monster" killed once if there is one.
+# With "is_free", free quests of the server may fill the values: who only comes
+# in does not get it, something has to be finished.
+[[quest]]
+achievement = "Beach Tamer"
+steps = [
+    { quest = "U7_8.FriendsAndTraders.TheMermaidMarina", value = 2 },
+]
+is_free = true
+
+[[quest]]
+achievement = "Explorer"
+steps = [
+    { quest = "U7_6.ExplorerSociety.TheSpectralDress", value = 50 },
+]
+
+[[quest]]
+achievement = "Just in Time"
+steps = [
+    { quest = "U7_6.ExplorerSociety.TheIceDelivery", value = 8 },
+    { quest = "U8_1.TheTravellingTrader.Mission03", value = 3 },
+]
+
+[[quest]]
+achievement = "Razing!"
+steps = [
+    { quest = "U8_2.VampireHunterQuest.Rank", value = 6 },
+]
+
+[[quest]]
+achievement = "Master Thief"
+steps = [
+    { quest = "U8_2.TheThievesGuildQuest.Mission08", value = 3 },
+]
+
+[[quest]]
+achievement = "Amateur Actor"
+steps = [
+    { quest = "U8_2.TheThievesGuildQuest.Mission04", value = 8 },
+]
+is_free = true
+
+[[quest]]
+achievement = "Herbicide"
+steps = [
+    { quest = "U8_2.TheDemonOak.Done", value = 1 },
+]
+
+[[quest]]
+achievement = "Ruthless"
+steps = [
+    { quest = "U7_9.ThePitsOfInferno.RewardChestStaffAvengerArbalest", value = 1 },
+]
+
+[[quest]]
+achievement = "Godslayer"
+steps = [
+    { quest = "U8_6.WrathOfTheEmperor.Mission11", value = 2 },
+]
+
+[[quest]]
+achievement = "Afraid of no Ghost!"
+steps = [
+    { quest = "U8_7.SpiritHunters.Mission01", value = 6 },
+]
+
+[[quest]]
+achievement = "Gnomish Art of War"
+steps = [
+    { quest = "U9_60.BigfootsBurden.Warzone1Access", value = 1 },
+    { quest = "U9_60.BigfootsBurden.Warzone2Access", value = 1 },
+    { quest = "U9_60.BigfootsBurden.Warzone3Access", value = 1 },
+]
+is_free = true
+
+[[quest]]
+achievement = "Lost Palace Raider"
+steps = [
+    { quest = "U10_80.TheLostBrotherQuest", value = 3 },
+]
+monster = "the flaming orchid"
+
+[[quest]]
+achievement = "Sun and Sea"
+steps = [
+    { quest = "U12_20.KilmareshQuest.Fifth.Memories", value = 6 },
+]
+
+[[quest]]
+achievement = "Hope of the Merudri"
+steps = [
+    { quest = "U14_15.TheWayOfTheMonk.ShrinesCount", value = 11 },
+]
+
+# Values of quests that have to change as many times, each of them.
+[[repeated]]
+achievement = "Culinary Master"
+times = 2
+quests = [
+    "U8_5.HotCuisineQuest.LastInteractionDate2",
+    "U8_5.HotCuisineQuest.LastInteractionDate3",
+    "U8_5.HotCuisineQuest.LastInteractionDate4",
+    "U8_5.HotCuisineQuest.LastInteractionDate5",
+    "U8_5.HotCuisineQuest.LastInteractionDate6",
+    "U8_5.HotCuisineQuest.LastInteractionDate7",
+    "U8_5.HotCuisineQuest.LastInteractionDate8",
+    "U8_5.HotCuisineQuest.LastInteractionDate9",
+    "U8_5.HotCuisineQuest.LastInteractionDate10",
+    "U8_5.HotCuisineQuest.LastInteractionDate11",
+    "U8_5.HotCuisineQuest.LastInteractionDate12",
+    "U8_5.HotCuisineQuest.LastInteractionDate13",
+    "U8_5.HotCuisineQuest.LastInteractionDate14",
+    "U8_5.HotCuisineQuest.LastInteractionDate15",
+]

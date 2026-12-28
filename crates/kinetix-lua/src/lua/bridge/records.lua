@@ -156,6 +156,8 @@ local function weddings()
 	end)
 end
 
+weddings()
+
 ----------------------------------------------------------- the others in it
 
 -- How long until a time, in words.
@@ -180,6 +182,8 @@ function Player:getGrindingXpBoost()
 	return native.head_start(self)
 end
 
+Player.getFinalLowLevelBonus = Player.getGrindingXpBoost
+
 function Player:removeIconBakragore()
 	self:removeCondition(CONDITION_BAKRAGORE)
 	return true
@@ -197,12 +201,6 @@ end
 -- Whoever sees a part of the map change is told so as it happens.
 function Player:sendCreatureAppear()
 	return true
-end
-
-function records.after_library()
-	weddings()
-	Player.getFinalLowLevelBonus = Player.getGrindingXpBoost
-	classes.own(Player.getFinalLowLevelBonus)
 end
 
 function records.after_scripts()

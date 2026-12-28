@@ -2,7 +2,7 @@ local teleportWest = Action()
 
 function teleportWest.onUse(cid, item, fromPosition, itemEx, toPosition)
 	fromPosition.z = fromPosition.z - 1
-	doTeleportThing(cid, fromPosition, false)
+	cid:teleportTo(fromPosition)
 	return true
 end
 

@@ -186,7 +186,7 @@ async fn run(config: Config) -> Result<()> {
     follow_festivals(&mut world, &config.world)?;
     let scripts = Folders {
         ported: Some(config.data.folder.clone())
-            .filter(|folder| folder.join("base/core.lua").exists()),
+            .filter(|folder| folder.join("global/lib/lib.lua").exists()),
         own: config.data.folder,
     };
 
@@ -301,7 +301,7 @@ fn load_world(files: &config::Data) -> Result<World> {
     if let Some(folder) = there(files.folder.join("raids")) {
         world.load_raids(read_raids(&folder)?);
     }
-    let store = files.folder.join("store");
+    let store = files.folder.join("systems/store");
     if let Some(path) = there(store.join("store.toml")) {
         let page = |name: &str| {
             fs::read_to_string(store.join(name)).map_err(|error| format!("{name}: {error}"))
@@ -345,7 +345,7 @@ fn load_world(files: &config::Data) -> Result<World> {
             looks.with_context(|| invalid(&path))?;
         }
     }
-    let board = files.folder.join("task-board");
+    let board = files.folder.join("systems/task-board");
     if there(board.join("task-board.toml")).is_some() {
         let file = |name: &str| {
             fs::read_to_string(board.join(name)).map_err(|error| format!("{name}: {error}"))
@@ -353,25 +353,25 @@ fn load_world(files: &config::Data) -> Result<World> {
         let rules = TaskRules::read(file).map_err(anyhow::Error::msg);
         world.task_rules = Arc::new(rules.with_context(|| invalid(&board))?);
     }
-    let rewards = files.folder.join("daily-reward/daily-reward.toml");
+    let rewards = files.folder.join("systems/daily-reward/daily-reward.toml");
     if let Some(rewards) = there(rewards) {
         let read = RewardRules::read(&fs::read_to_string(&rewards)?);
         let read = read.map_err(anyhow::Error::msg);
         world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
     }
-    let festivals = files.folder.join("events/events.toml");
+    let festivals = files.folder.join("systems/events/events.toml");
     if let Some(path) = there(festivals) {
         let read = festivals::read(&fs::read_to_string(&path)?).map_err(anyhow::Error::msg);
         world.festivals = Arc::new(read.with_context(|| invalid(&path))?);
     }
     let calendar = files
         .folder
-        .join("anniversary-calendar/anniversary-calendar.toml");
+        .join("systems/anniversary-calendar/anniversary-calendar.toml");
     if let Some(path) = there(calendar) {
         let read = CalendarRules::read(&fs::read_to_string(&path)?).map_err(anyhow::Error::msg);
         world.calendar = Arc::new(read.with_context(|| invalid(&path))?);
     }
-    let atlas = files.folder.join("cyclopedia-map");
+    let atlas = files.folder.join("systems/cyclopedia-map");
     if there(atlas.join("map.toml")).is_some() {
         let file = |name: &str| {
             fs::read_to_string(atlas.join(name)).map_err(|error| format!("{name}: {error}"))

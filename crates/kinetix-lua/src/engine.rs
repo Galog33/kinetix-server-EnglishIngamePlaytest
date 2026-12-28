@@ -67,7 +67,7 @@ const MONSTERS: &str = include_str!("lua/monsters.lua");
 const NPCS: &str = include_str!("lua/npcs.lua");
 const CHECK: &str = include_str!("lua/check.lua");
 /// In the order they run; each receives what the first one returned.
-const BRIDGE: [(&str, &str); 47] = [
+const BRIDGE: [(&str, &str); 54] = [
     ("constants", include_str!("lua/bridge/constants.lua")),
     ("settings", include_str!("lua/bridge/settings.lua")),
     ("names", include_str!("lua/bridge/names.lua")),
@@ -85,14 +85,20 @@ const BRIDGE: [(&str, &str); 47] = [
     ("money", include_str!("lua/bridge/money.lua")),
     ("parties", include_str!("lua/bridge/parties.lua")),
     ("guilds", include_str!("lua/bridge/guilds.lua")),
+    ("blessings", include_str!("lua/bridge/blessings.lua")),
     ("guild_bank", include_str!("lua/bridge/guild_bank.lua")),
     ("houses", include_str!("lua/bridge/houses.lua")),
     ("npcs", include_str!("lua/bridge/npcs.lua")),
+    ("talk", include_str!("lua/bridge/talk.lua")),
+    ("bank", include_str!("lua/bridge/bank.lua")),
     ("answers", include_str!("lua/bridge/answers.lua")),
     ("achievements", include_str!("lua/bridge/achievements.lua")),
+    ("feats", include_str!("lua/bridge/feats.lua")),
     ("events", include_str!("lua/bridge/events.lua")),
     ("zones", include_str!("lua/bridge/zones.lua")),
     ("signals", include_str!("lua/bridge/signals.lua")),
+    ("difficulty", include_str!("lua/bridge/difficulty.lua")),
+    ("levers", include_str!("lua/bridge/levers.lua")),
     ("bosses", include_str!("lua/bridge/bosses.lua")),
     ("records", include_str!("lua/bridge/records.lua")),
     ("festivals", include_str!("lua/bridge/festivals.lua")),
@@ -120,6 +126,7 @@ const BRIDGE: [(&str, &str); 47] = [
     ("regions", include_str!("lua/bridge/regions.lua")),
     ("quests", include_str!("lua/bridge/quests.lua")),
     ("storages", include_str!("lua/bridge/storages.lua")),
+    ("basics", include_str!("lua/bridge/basics.lua")),
     ("loading", include_str!("lua/bridge/loading.lua")),
 ];
 
@@ -311,6 +318,17 @@ impl Engine {
             Some(Some(problem)) => Err(problem),
             None => Err(String::new()),
         }
+    }
+
+    /// What a mission of the quest log tells a player to do.
+    #[must_use]
+    pub fn mission_text(&self, id: CreatureId, quest: u16, mission: usize, now: u64) -> String {
+        self.context.now.set(now);
+        let answer: Option<String> =
+            self.context
+                .fire(&self.lua, "mission", (Who(id), quest, mission + 1));
+        self.context.settle(&self.lua);
+        answer.unwrap_or_default()
     }
 
     /// Starts a fight of a player against a race in the soulpit.

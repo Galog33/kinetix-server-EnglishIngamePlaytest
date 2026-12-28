@@ -136,16 +136,14 @@ fn own(name: &str, script: &str) -> Folders {
 fn canary(name: &str, script: &str) -> Folders {
     let files = [
         ("settings.lua", "houseBuyLevel = 100"),
-        ("base/core.lua", common::OLD_CORE),
-        ("base/npclib/load.lua", ""),
-        ("base/scripts/lib/none.lua", ""),
+        ("global/lib/lib.lua", ""),
         ("global/scripts/lib/none.lua", ""),
         ("global/scripts/test.lua", script),
     ];
     let canary = folder(&format!("{name}/canary"), &files);
     // There are always both.
     fs::create_dir_all(canary.join("monsters")).unwrap();
-    fs::create_dir_all(canary.join("npcs")).unwrap();
+    fs::create_dir_all(canary.join("npcs/lib")).unwrap();
     Folders {
         own: folder(&format!("{name}/kinetix"), &[("scripts/none.lua", "")]),
         ported: Some(canary),
@@ -538,9 +536,9 @@ fn scripts_of_canary_cannot_reach_the_system() {
          assert(io.open('new.txt', 'w') == nil)
          assert(not pcall(require, 'ffi'))
          assert(require('os').execute == nil and require('io').popen == nil)
-         assert(io.open('../settings.lua') == nil and io.open('base/../settings.lua') == nil)
+         assert(io.open('../settings.lua') == nil and io.open('global/../settings.lua') == nil)
          assert(io.open('C:/Windows/win.ini') == nil and io.open('/etc/hosts') == nil)
-         assert(io.open('base/core.lua'))
+         assert(io.open('global/lib/lib.lua'))
          assert(loadstring(string.dump(function() end)) == nil)
          assert(loadstring('return 5')() == 5)
          assert(not pcall(configManager.getString, 'MYSQL_PASS'))",
@@ -548,22 +546,11 @@ fn scripts_of_canary_cannot_reach_the_system() {
 }
 
 #[test]
-fn modules_of_canary_talk_to_the_client() {
+fn scripts_talk_to_the_client() {
     let game = game();
     let folders = canary(
         "modules",
-        "local log = EventCallback('Log')
-         function log.playerOnRequestQuestLog(player)
-            local message = NetworkMessage()
-            message:addByte(0xF0)
-            message:addU16(1)
-            message:addU16(0x0102)
-            message:addString('ab')
-            message:addByte(1)
-            message:sendToPlayer(player)
-         end
-         log:register()
-         local change = EventCallback('Change')
+        "local change = EventCallback('Change')
          function change.playerOnStorageUpdate(player, key, value, before)
             player:sendCancelMessage(key .. ':' .. before .. '>' .. value)
          end
@@ -585,22 +572,13 @@ fn modules_of_canary_talk_to_the_client() {
          word:groupType('normal')
          word:register()",
     );
-    let modules = folders.ported.as_ref().unwrap().join("base/modules");
-    fs::create_dir_all(modules.join("scripts")).unwrap();
     fs::write(
-        modules.join("modules.xml"),
-        "<modules><!-- <module type=\"recvbyte\" byte=\"9\" script=\"none.lua\"/> -->
-         <module type=\"recvbyte\" byte=\"208\" script=\"track.lua\" delay=\"500\"/></modules>",
-    )
-    .unwrap();
-    fs::write(
-        modules.join("scripts/track.lua"),
-        "function onRecvbyte(player, msg, byte)
-            assert(byte == 208 and msg:getUnreadBytes() == 7)
-            assert(msg:getU16() == 0x0201 and msg:getString() == 'xy' and msg:getByte() == 9)
-            assert(msg:getU32() == 0 and msg:getUnreadBytes() == 0)
-            player:setStorageValue(10, 5)
-         end",
+        folders.own.join("scripts/answers.lua"),
+        "on.packet(208, function(player, message)
+            assert(message:getU16() == 0x0201 and message:getString() == 'xy' and message:getByte() == 9)
+            assert(message:getU32() == 0 and message:getUnreadBytes() == 0)
+            player:set_storage(10, 5)
+         end)",
     )
     .unwrap();
     game.load(&folders);
@@ -614,18 +592,9 @@ fn modules_of_canary_talk_to_the_client() {
         messages.collect::<Vec<_>>()
     };
     let who = game.player;
-    assert!(game.engine.receive(who, 0xF0, &[], 0));
-    assert_eq!(
-        sent(&game),
-        [[0xF0, 1, 0, 2, 1, 2, 0, b'a', b'b', 1].to_vec()]
-    );
-
     let track = [1, 2, 2, 0, b'x', b'y', 9];
     assert!(game.engine.receive(who, 208, &track, 1_000));
     assert_eq!(game.told(), ["10:-1>5"]);
-    // Too soon: it is not even read.
-    assert!(game.engine.receive(who, 208, &[], 1_100));
-    assert!(game.told().is_empty());
     assert!(!game.engine.receive(who, 9, &[], 0));
 
     assert!(game.engine.say(who, "!ask", 0));

@@ -357,7 +357,7 @@ fn learning_leaves_nothing_and_counts_for_nothing() {
     drop(world);
     // Any victory unlocks up to three levels above it, this one too.
     assert_eq!(game.kept("boss-difficulty.cleared.2812"), Some(0));
-    game.old("assert(BossDifficulty.getUnlocked(Game.getPlayers()[1], 2812) == 3)");
+    game.old("assert(BossDifficulty.opened(Game.getPlayers()[1], 'Mimar Haffar') == 3)");
 }
 
 #[test]
@@ -377,11 +377,8 @@ fn there_is_no_last_difficulty() {
     assert_eq!(u64::from(health), usual * 6, "a twentieth more each level");
     // Not even the last number of the packet breaks anything.
     game.old(
-        "local BD = BossDifficulty
-        assert(BD.unlockedFromCleared(65535) == 65535)
-        local boss = Game.createMonster('Mimar Haffar', Game.getPlayers()[1]:getPosition(), true, true)
-        for _ = 1, 3 do BD.scaleMonsterHealth(boss, BD.hpMultiplier(65535)) end
-        assert(boss:getMaxHealth() <= 4294967295 and boss:getMaxHealth() > 1000000000)
-        boss:remove()",
+        "local me = Game.getPlayers()[1]
+        me:kv():scoped('boss-difficulty'):set('cleared.2812', 65535)
+        assert(BossDifficulty.opened(me, 'Mimar Haffar') == 65535)",
     );
 }

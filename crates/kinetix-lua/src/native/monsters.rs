@@ -160,6 +160,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.ask("hunted", |world, (who, race): (Who, u16)| {
         world.hunts(who.0).map_or(0, |hunts| hunts.kills(race))
     })?;
+    natives.ask("beasts_known", |world, (who, stars): (Who, Option<u8>)| {
+        world.beasts_known(who.0, stars)
+    })?;
     natives.ask("beast_stage", |world, (who, race): (Who, u16)| {
         world.beast_stage(who.0, race)
     })?;

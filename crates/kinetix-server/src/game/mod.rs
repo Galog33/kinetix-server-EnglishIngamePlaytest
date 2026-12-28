@@ -27,6 +27,7 @@ mod podium;
 mod prey;
 mod proficiency;
 mod profile;
+mod quests;
 mod rankings;
 mod report;
 mod rewards;
@@ -393,6 +394,7 @@ impl Game {
             }
             self.collect_mail();
             self.scripts.settle(now);
+            self.show_tracked_missions();
             self.start_orders();
             self.collect_names();
             self.hold_court();
@@ -940,6 +942,16 @@ impl Game {
             }
             ClientMessage::Store(request) => self.act_in_store(id, request),
             ClientMessage::OpenRewards => self.world.borrow_mut().open_rewards(id, None),
+            ClientMessage::OpenQuestLog => self.show_quest_log(id),
+            ClientMessage::OpenQuest(quest) => self.show_quest(id, quest),
+            ClientMessage::TrackMissions(request) => {
+                self.world.borrow_mut().track_missions(
+                    id,
+                    &request.missions,
+                    request.track_new,
+                    request.untrack_done,
+                );
+            }
             ClientMessage::OpenRewardHistory => self.world.borrow_mut().open_reward_history(id),
             ClientMessage::TakeReward => self.world.borrow_mut().take_reward(id),
             ClientMessage::TakeCalendarReward(day) => {
@@ -953,7 +965,11 @@ impl Game {
                     debug!("message {opcode:#04x} is not handled yet");
                 }
             }
-            ClientMessage::ComeBack | ClientMessage::PingBack | ClientMessage::About => {}
+            // Some quests show the window of the dead to who is not.
+            ClientMessage::ComeBack => {
+                let _ = self.scripts.receive(id, 0x0F, &[], now);
+            }
+            ClientMessage::PingBack | ClientMessage::About => {}
         }
     }
 
@@ -1276,6 +1292,7 @@ impl Game {
         self.greet_in_store(id);
         self.world.borrow_mut().greet_hunter(id);
         self.world.borrow_mut().greet_explorer(id);
+        self.world.borrow_mut().greet_quester(id);
         self.world.borrow_mut().greet_with_reward(id);
         self.world.borrow_mut().greet_with_calendar(id);
     }

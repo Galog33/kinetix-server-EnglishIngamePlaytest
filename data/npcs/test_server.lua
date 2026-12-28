@@ -123,12 +123,11 @@ local function buildEquipmentShopFromItemsXml()
 		return a._slotOrder < b._slotOrder
 	end)
 
-	for index = 1, #entries do
-		entries[index]._slotOrder = nil
-		entries[index]._isWeapon = nil
+	local shop = {}
+	for index, entry in ipairs(entries) do
+		shop[index] = { entry.itemName, id = entry.clientId, buy = entry.buy }
 	end
-
-	return entries
+	return shop
 end
 
 local function buildOutfitIdsFromXml()
@@ -301,7 +300,6 @@ local function creatureSayCallback(npc, creature, type, message)
 
 		local addAmount = math.min(testConfig.amountTibiaCoin, testConfig.maxTibiaCoins - currentCoins)
 		player:addTransferableCoins(addAmount)
-		sendUpdatedStoreBalances(player:getId()) -- the Store shows the new balance at once
 		npcHandler:say("Here you are, |PLAYERNAME|.", npc, creature)
 		player:sendTextMessage(MESSAGE_STATUS, string.format("Added %d Tibia Coins. Current balance: %d.", addAmount, player:getTransferableCoins()))
 		return true
@@ -439,26 +437,21 @@ local function creatureSayCallback(npc, creature, type, message)
 			return true
 		end
 
-		local hasToF = not Blessings.Config.HasToF or player:hasBlessing(1)
-		local donthavefilter = function(p, b)
-			return not p:hasBlessing(b)
-		end
-		local missingBless = player:getBlessings(nil, donthavefilter)
-		local missingBlessAmt = #missingBless + (hasToF and 0 or 1)
+		local missingBless = Blessings.missing(player)
 
-		if missingBlessAmt == 0 then
+		if #missingBless == 0 then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are already blessed.")
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return true
 		end
 
-		for _, v in ipairs(missingBless) do
-			player:addBlessing(v.id, 1)
+		for _, blessing in ipairs(missingBless) do
+			player:addBlessing(blessing, 1)
 		end
 
 		player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 		npcHandler:say("You have been blessed, |PLAYERNAME|.", npc, creature)
-		player:sendTextMessage(MESSAGE_STATUS, string.format("You received the remaining %d blessings.", missingBlessAmt))
+		player:sendTextMessage(MESSAGE_STATUS, string.format("You received the remaining %d blessings.", #missingBless))
 		return true
 	end
 

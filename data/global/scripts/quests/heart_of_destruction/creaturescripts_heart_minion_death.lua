@@ -1,3 +1,6 @@
+-- The lever sets them as a fight begins.
+rageSummon, destructionSummon, devourerSummon, devourerBossesKilled = 0, 0, 0, 0
+
 local heartMinionDeath = CreatureEvent("HeartMinionDeath")
 function heartMinionDeath.onDeath(creature)
 	if not creature or not creature:isMonster() then -- éMonstro!

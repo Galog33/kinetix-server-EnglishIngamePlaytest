@@ -1,5 +1,6 @@
-local npcHandler = npc("Murim", {
+npc("Murim", {
 	job = "banker",
+	bank = true,
 	outfit = { look = 160, head = 116, body = 24, legs = 21, feet = 39 },
 	still = true,
 	says = { "Don't forget to deposit your money here in the Global Bank before you head out for adventure." },
@@ -14,24 +15,3 @@ local npcHandler = npc("Murim", {
 		walkaway = "Have a nice day.",
 	},
 })
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	-- Parse bank
-	npc:parseBank(message, npc, creature, npcHandler)
-	-- Parse guild bank
-	npc:parseGuildBank(message, npc, creature, playerId, npcHandler)
-	-- Normal messages
-	npc:parseBankMessages(message, npc, creature, npcHandler)
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_GREET, NpcBankGreetCallback)
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

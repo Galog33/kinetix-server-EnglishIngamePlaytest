@@ -668,7 +668,7 @@ local function stands(told)
 			return
 		end
 		local kind = told.leaves
-		if IsExpertPVP() or Game.getWorldType() == WORLD_TYPE_NO_PVP then
+		if native.realm() == "open-pvp" or Game.getWorldType() == WORLD_TYPE_NO_PVP then
 			kind = calm[kind] or kind
 		end
 		local item = Game.createItem(kind, 1)

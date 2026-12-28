@@ -218,9 +218,10 @@ function Creature:receive_in_inbox(kind, units)
 	return true
 end
 
--- Buys the blessings it does not have.
+-- Buys the blessings it does not have. Gives how many and the price of all, or
+-- nothing and why not.
 function Creature:buy_blessings()
-	Blessings.BuyAllBlesses(old(self))
+	return parts.blessings.buy(old(self))
 end
 
 ------------------------------------------------------------- what it is and has
@@ -291,6 +292,34 @@ function Creature:achievements()
 	return names
 end
 
+-- Opens the difficulties of a boss as if the player had beaten one of them.
+-- The highest it may choose now, or nothing if the boss has none.
+function Creature:open_difficulty(boss, beaten)
+	return kinetix.hooks.open_difficulty(self, tostring(boss), whole(beaten, "level", 0, 65000))
+end
+
+-- Something more for all monsters to leave, or for the one in `monster`:
+-- { item = "platinum coin", chance = 1.5, count = { 1, 10 } }, with the chance
+-- in percent. It has to be asked as the server starts.
+function world.add_loot(given)
+	if type(given) ~= "table" or not given.item or type(given.chance) ~= "number" then
+		error("world.add_loot needs an 'item' and a 'chance'", 2)
+	end
+	local count = given.count or { 1, 1 }
+	local row = {
+		name = type(given.item) == "string" and given.item or nil,
+		id = type(given.item) == "number" and given.item or nil,
+		chance = given.chance * 1000, minCount = count[1], maxCount = count[2],
+	}
+	local kind = given.monster and MonsterType(given.monster)
+	if given.monster and not kind then
+		error(("there is no monster '%s'"):format(tostring(given.monster)), 2)
+	end
+	for _, it in pairs(kind and { kind } or Game.getMonsterTypes()) do
+		it:createLoot({ row })
+	end
+end
+
 -- Every spell may be cast again.
 function Creature:end_spell_waits()
 	return old(self):clearSpellCooldowns()
@@ -311,14 +340,23 @@ function Creature:end_boss_wait(boss)
 	return kind ~= nil and old(self):setBossCooldown(boss, 0) ~= false
 end
 
--- For the weapon it holds. False without one, or with nothing more to learn.
-function Creature:study_weapon(experience)
-	return old(self):addWeaponExperience(whole(experience, "experience", 1, 2 ^ 31), 0)
+-- For the weapon it holds, or a kind of weapon. False if that is no weapon or
+-- has nothing more to learn.
+function Creature:study_weapon(experience, kind)
+	if kind and not ItemType(kind):isWeapon() then
+		return false
+	end
+	return old(self):addWeaponExperience(whole(experience, "experience", 1, 2 ^ 31), kind or 0)
 end
 
 -- A number that quests of Canary keep about it.
 function Creature:set_storage(number, value)
 	return old(self):setStorageValue(whole(number, "number", 0, 2 ^ 32), whole(value, "value", -2 ^ 31, 2 ^ 31 - 1))
+end
+
+-- The same for the whole world, until the server stops.
+function world.set_storage(number, value)
+	Game.setStorageValue(whole(number, "number", 0, 2 ^ 32), whole(value, "value", -2 ^ 31, 2 ^ 31 - 1))
 end
 
 -- What is kept about it, by name: those that begin with some letters.
@@ -566,26 +604,43 @@ end
 ----------------------------------------------------------------------- windows
 
 local CHOICES = 255 -- the client counts them in one byte
+local SELECT, CLOSE = 1, 2
+local WINDOWS_FROM = 2 ^ 31 -- away from the numbers that quests choose
+local last_window, asked = 0, {} -- by player: what waits for an answer
 
 -- Asks a player to choose one of a list: { title = "...", text = "...",
 -- options = { "one", "other" }, run = function(player, index) end }. Things may
 -- have changed by the time it answers: check again what matters.
 function Creature:choose(given)
-	local window = ModalWindow({ title = given.title, message = given.text })
+	last_window = last_window % 2 ^ 31 + 1
+	local window = ModalWindow(last_window + WINDOWS_FROM, given.title, given.text)
 	for index = 1, math.min(#given.options, CHOICES) do
-		window:addChoice(given.options[index], function(player, button)
-			if button.name == "Select" then
-				given.run(own(player), index)
-			end
-			return true
-		end)
+		window:addChoice(index, given.options[index])
 	end
-	window:addButton("Select")
-	window:addButton("Close")
-	window:setDefaultEnterButton(0)
-	window:setDefaultEscapeButton(1)
+	window:addButton(SELECT, "Select")
+	window:addButton(CLOSE, "Close")
+	window:setDefaultEnterButton(SELECT)
+	window:setDefaultEscapeButton(CLOSE)
+	asked[native.creature(self, "number")] = { number = window:getId(), count = window:getChoiceCount(), run = given.run }
 	return window:sendToPlayer(old(self))
 end
+
+-- True if this answers what was asked above. Each question has one answer.
+function parts.chosen(player, number, button, choice)
+	local question = asked[native.creature(player, "number")]
+	if not question or question.number ~= number then
+		return false
+	end
+	asked[native.creature(player, "number") or 0] = nil
+	if button == SELECT and choice >= 1 and choice <= question.count then
+		question.run(own(player), choice)
+	end
+	return true
+end
+
+kinetix.listen("logout", function(player)
+	asked[native.creature(player, "number") or 0] = nil
+end)
 
 -- A text in the middle of the screen.
 function Creature:show_notice(text)
@@ -603,12 +658,10 @@ end
 function Creature:rates()
 	local number = configManager.getNumber
 	local rates = { loot = number(configKeys.RATE_LOOT), spawns = number(configKeys.RATE_SPAWN) }
-	local skill, magic = number(configKeys.RATE_SKILL), number(configKeys.RATE_MAGIC)
-	local by_stages = configManager.getBoolean(configKeys.RATE_USE_STAGES)
-	rates.experience = by_stages and getRateFromTable(experienceStages, self:level(), 1) or number(configKeys.RATE_EXPERIENCE)
-	rates.magic = by_stages and getRateFromTable(magicLevelStages, old(self):getBaseMagicLevel(), magic) or magic
-	for name, index in pairs(SKILLS) do
-		rates[name] = by_stages and getRateFromTable(skillsStages, old(self):getSkillLevel(index), skill) or skill
+	local experience, skill, magic = native.learning_rates(self)
+	rates.experience, rates.magic = experience, magic
+	for name in pairs(SKILLS) do
+		rates[name] = skill
 	end
 	return rates
 end

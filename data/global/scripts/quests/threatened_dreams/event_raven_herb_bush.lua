@@ -31,7 +31,7 @@ createRavenHerb:register()
 local ravenHerb = Action()
 
 function ravenHerb.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local message = "You have found a " .. getItemName(config.herbId) .. "."
+	local message = "You have found a " .. ItemType(config.herbId):getName() .. "."
 	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
 
 	if not backpack or backpack:getEmptySlots(true) < 1 then

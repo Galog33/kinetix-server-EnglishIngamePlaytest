@@ -1,22 +1,15 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- What bankers say about the gold of a guild. The conversation of Canary does
--- not understand "guild deposit 500", refuses who has the gold and never tells
--- how much is being withdrawn.
-local _, parts = ...
+-- What bankers say about the gold of a guild. See `bank.lua`.
 local guild_bank = {}
 
--- Where the conversation is. The numbers are those of Canary, so that they
--- are not taken for another one.
-local AMOUNT, YES_DEPOSIT, YES_WITHDRAW, WHICH_GUILD, YES_TRANSFER = 122, 123, 125, 127, 128
+-- Where the conversation is, far from the topics of the files.
+local AMOUNT, YES_DEPOSIT, YES_WITHDRAW, WHICH_GUILD, YES_TRANSFER = 1011, 1012, 1013, 1014, 1015
 local HIGHEST = 2 ^ 32 - 1
 local NOT_ENOUGH = "There is not enough gold on your guild account."
 local RECEIPT, FAILED_RECEIPT = 19598, 19599
 local RECEIPT_TEXT = "Date: %s\nType: %s\nGold Amount: %d\nReceipt Owner: %s\nRecipient: %s\n\n%s"
-
--- What each player is about to do.
-local plans = {}
 
 local kinds = {
 	deposit = {
@@ -90,7 +83,8 @@ local function go_on(player, guild, plan)
 end
 
 -- Tells where the conversation goes and what is answered, if it is about this.
-local function answer(player, topic, message)
+function guild_bank.answer(player, state, message)
+	local topic = state.topic
 	local guild = player:getGuild()
 	local lower = message:lower()
 	local word = MsgContains(message, "guild") and lower:match("guild%s+(%a+)")
@@ -110,11 +104,11 @@ local function answer(player, topic, message)
 				return 0, "This is the account the gold is on."
 			end
 		end
-		plans[player:getId()] = plan
+		state.guild_plan = plan
 		return go_on(player, guild, plan)
 	end
 
-	local plan = plans[player:getId()]
+	local plan = state.guild_plan
 	if not plan or not guild then
 		return nil
 	elseif topic == AMOUNT then
@@ -132,29 +126,13 @@ local function answer(player, topic, message)
 		end
 		return go_on(player, guild, plan)
 	elseif topic == plan.kind.confirm then
-		plans[player:getId()] = nil
+		state.guild_plan = nil
 		if not MsgContains(message, "yes") then
 			return 0, "As you wish. Is there something else I can do for you?"
 		end
 		send_receipt(player, guild, plan, carry_out(player, guild, plan))
 		return 0, plan.kind.done:format(plan.amount, plan.to)
 	end
-end
-
--- The library of conversations was just loaded.
-function guild_bank.after_library()
-	if not Npc.parseGuildBank then
-		return
-	end
-	function Npc:parseGuildBank(message, npc, creature, number, handler)
-		local topic, text = answer(Player(creature), handler:getTopic(number), message)
-		if text then
-			handler:say(text, npc, creature)
-			handler:setTopic(number, topic)
-		end
-		return text ~= nil
-	end
-	parts.classes.own(Npc.parseGuildBank)
 end
 
 return guild_bank

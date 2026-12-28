@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You are not even a recruit of the Bigfoots. Sorry I can't help you.", npc, creature)
 		end
 	elseif npcHandler:getTopic(playerId) == 3 then
-		local amount = getMoneyCount(message)
+		local amount = tonumber(message:match("%d+")) or 0
 		if amount > 0 then
 			npcHandler:say("Do you really want to trade " .. amount .. " minor tokens for " .. amount * 5 .. " renown?", npc, creature)
 			renown[playerId] = amount

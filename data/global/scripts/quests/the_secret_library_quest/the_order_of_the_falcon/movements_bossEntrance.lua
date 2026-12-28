@@ -33,7 +33,7 @@ function movements_falcon_bossEntrance.onStepIn(creature, item, position, fromPo
 			Position(33344, 31348, 7),
 		}
 		if creature then
-			if isInArray(blockedPositions, position) then
+			if table.contains(blockedPositions, position) then
 				return true
 			else
 				if creature:canFightBoss("Grand Master Oberon") then

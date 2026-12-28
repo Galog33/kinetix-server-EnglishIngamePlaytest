@@ -202,7 +202,8 @@ impl CalendarRules {
 mod tests {
     use super::*;
 
-    const REAL: &str = include_str!("../../../data/anniversary-calendar/anniversary-calendar.toml");
+    const REAL: &str =
+        include_str!("../../../data/systems/anniversary-calendar/anniversary-calendar.toml");
 
     #[test]
     fn the_file_of_the_server_is_read() {

@@ -157,24 +157,17 @@ end
 ------------------------------------------------------------------- the client
 
 -- Nothing here talks to a client apart from what the official one knows.
-local function official_only()
-	function Player.sendExtendedOpcode()
-		return false
-	end
-	function Player.isUsingOTCR()
-		return false
-	end
-	classes.own(Player.sendExtendedOpcode)
-	classes.own(Player.isUsingOTCR)
-	-- The server knows what loyalty gives and tells it to who comes in.
-	function Player.initializeLoyaltySystem()
-		return true
-	end
-	classes.own(Player.initializeLoyaltySystem)
+function Player.sendExtendedOpcode()
+	return false
 end
 
-function boards.after_library()
-	official_only()
+function Player.isUsingOTCR()
+	return false
+end
+
+-- The server knows what loyalty gives and tells it to who comes in.
+function Player.initializeLoyaltySystem()
+	return true
 end
 
 function boards.follow_server_save()

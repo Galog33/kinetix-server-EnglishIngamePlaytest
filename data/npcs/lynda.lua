@@ -1,3 +1,6 @@
+local PROPOSED_STATUS, MARRIED_STATUS, PROPACCEPT_STATUS = 1, 2, 3
+local ITEM_WEDDING_RING, ITEM_ENGRAVED_WEDDING_RING = 3004, 9585
+
 local npcHandler, keywordHandler = npc("Lynda", {
 	job = "trader",
 	outfit = { look = 138, head = 79, body = 81, legs = 67, feet = 95 },

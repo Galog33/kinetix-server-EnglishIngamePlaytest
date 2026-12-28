@@ -36,24 +36,19 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "bless") or MsgContains(message, "blessing") then
-		local hasToF = Blessings.Config.HasToF and player:hasBlessing(1) or true
-		donthavefilter = function(p, b)
-			return not p:hasBlessing(b)
-		end
-		local missingBless = player:getBlessings(nil, donthavefilter)
-		local missingBlessAmt = #missingBless + (hasToF and 0 or 1)
+		local missingBless = Blessings.missing(player)
 
-		if missingBlessAmt == 0 then
+		if #missingBless == 0 then
 			player:sendTextMessage(MESSAGE_STATUS, "You are already blessed.")
 			player:getPosition():sendMagicEffect(CONST_ME_POFF)
 			return false
 		end
 
-		for i, v in ipairs(missingBless) do
-			player:addBlessing(v.id, 1)
+		for _, blessing in ipairs(missingBless) do
+			player:addBlessing(blessing, 1)
 		end
 		npcHandler:say("You have been blessed by all gods, |PLAYERNAME|.", npc, creature)
-		player:sendTextMessage(MESSAGE_STATUS, "You received the remaining " .. missingBlessAmt .. " blesses.")
+		player:sendTextMessage(MESSAGE_STATUS, "You received the remaining " .. #missingBless .. " blesses.")
 		player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	end
 

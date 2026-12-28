@@ -42,9 +42,9 @@ end
 
 local function note(player, storage, value, quiet)
 	if player:getStorageValue(storage) ~= value then
-		QuestLogMessageMuted = quiet
+		parts.quests.quiet = quiet
 		player:setStorageValue(storage, value)
-		QuestLogMessageMuted = nil
+		parts.quests.quiet = nil
 	end
 end
 

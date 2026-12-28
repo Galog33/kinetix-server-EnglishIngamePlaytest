@@ -23,7 +23,7 @@ monster("Phosphorus", {
 	shouts = { "MY POWER IS ENDLESS!" },
 
 	-- Cloud in a Bottle (nivel 10+) e Scraps of a Radiant Attire (nivel 5+) pelo texto da janela; auric moon sigil so no
-	-- nivel 25+ com a chance do texto da janela (1,25% + 0,05% por nivel; BossDifficulty.lootItemFactors).
+	-- nivel 25+ com a chance do texto da janela (1,25% + 0,05% por nivel; data/systems/boss-difficulty).
 	loot = {
 		{ "crystal coin", count = { 30, 60 } },
 		{ "ultimate mana potion", chance = 40, count = { 30, 50 } },

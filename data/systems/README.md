@@ -1,0 +1,14 @@
+# Sistemas
+
+O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas. Mude, salve e abra o servidor de novo. Cobrar, contar e entregar é com o servidor.
+
+| Pasta | O que tem | |
+|---|---|---|
+| `store/` | A loja: páginas, produtos, preços e promoções | [guia](store/README.md) |
+| `task-board/` | O Task Board: regras, entregas e loja de pontos | [guia](task-board/README.md) |
+| `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações | [guia](cyclopedia-map/README.md) |
+| `daily-reward/` | O prêmio diário | [guia](daily-reward/README.md) |
+| `events/` | Os eventos do ano, com datas e bônus | [guia](events/README.md) |
+| `anniversary-calendar/` | O calendário de aniversário e a montaria | [guia](anniversary-calendar/README.md) |
+| `achievements/` | As conquistas e como se ganha cada uma | [guia](achievements/README.md) |
+| `boss-difficulty/` | A dificuldade que o líder escolhe em certos chefes | [guia](boss-difficulty/README.md) |

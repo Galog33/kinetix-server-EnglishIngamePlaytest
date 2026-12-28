@@ -119,6 +119,12 @@ pub enum Trigger {
         part: Option<(u16, usize)>,
         areas: usize,
     },
+    /// A player got something that stays: "outfit", "mount", or "beast" for
+    /// all that the bestiary tells of a monster.
+    Gained {
+        id: CreatureId,
+        what: &'static str,
+    },
     /// A creature got into a region, or out of it.
     Region {
         id: CreatureId,

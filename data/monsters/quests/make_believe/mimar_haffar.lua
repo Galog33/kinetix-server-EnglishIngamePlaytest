@@ -15,7 +15,7 @@ monster("Mimar Haffar", {
 	boss = { number = 2812, rank = "archfoe" },
 
 	-- Chances: loot comum pelas estatisticas do Fandom (10 amostras); pecas, figurine e itens do Boss Difficulty ASSUMED(15.30).
-	-- Scraps of a Radiant Attire e Cloud in a Bottle so entram a partir do nivel da janela (BossDifficulty.lootItemFactors).
+	-- Scraps of a Radiant Attire e Cloud in a Bottle so entram a partir do nivel da janela (data/systems/boss-difficulty).
 	loot = {
 		{ "crystal coin", count = { 11, 38 } },
 		{ "platinum coin", count = { 32, 88 } },

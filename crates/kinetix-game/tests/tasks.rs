@@ -33,7 +33,10 @@ fn at(x: u16) -> Position {
 }
 
 fn rules() -> TaskRules {
-    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data/task-board/");
+    let folder = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../data/systems/task-board/"
+    );
     let file = |name: &str| std::fs::read_to_string(format!("{folder}{name}"));
     let mut rules = TaskRules::read(|name| file(name).map_err(|it| it.to_string())).unwrap();
     for difficulty in &mut rules.difficulties {

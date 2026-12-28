@@ -25,13 +25,9 @@ const GOLD: u16 = 3031;
 const BACKPACK: u16 = 2854;
 
 /// What the library of conversations asks for and this folder goes without.
-const NEEDED: &str = "CORE_DIRECTORY = 'base'\n\
+const NEEDED: &str = "\
     Storage = setmetatable({}, { __index = function(self) return self end })\n\
-    Quest = {}\n\
-    Blessings = { getBlessingCost = function() return 1 end, getPvpBlessingCost = function() return 1 end }\n\
-    function getFormattedWorldTime() return '12:00' end\n\
-    function IsRunningGlobalDatapack() return false end\n\
-    function IsTravelFree() return false end\n";
+    Quest = {}\n";
 
 fn at(x: u16, y: u16) -> Position {
     Position::new(100 + x, 100 + y, 7)
@@ -93,34 +89,16 @@ fn folder(name: &str, monster: &str, npc: &str) -> Folders {
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(path, text).unwrap();
     };
-    let core = format!("{NEEDED}{}", common::OLD_CORE);
     for (path, text) in [
         ("scripts/none.lua", ""),
         ("old/settings.lua", "houseBuyLevel = 100"),
-        ("old/base/core.lua", core.as_str()),
-        ("old/base/scripts/lib/none.lua", ""),
         ("old/global/scripts/lib/none.lua", ""),
-        ("old/global/lib/lib.lua", ""),
+        ("old/global/lib/lib.lua", NEEDED),
         ("old/monsters/test.lua", monster),
+        ("old/npcs/lib/none.lua", ""),
         ("old/npcs/test.lua", npc),
     ] {
         write(path, text);
-    }
-    for path in [
-        "npclib/load.lua",
-        "npclib/npc.lua",
-        "npclib/npc_system/npc_handler.lua",
-        "npclib/npc_system/keyword_handler.lua",
-        "npclib/npc_system/modules.lua",
-        "npclib/npc_system/custom_modules.lua",
-        "npclib/npc_system/bank_system.lua",
-        "modules/scripts/npc/npc_dialog.lua",
-    ] {
-        let real = own_scripts().join("base").join(path);
-        write(
-            &format!("old/base/{path}"),
-            &fs::read_to_string(real).unwrap(),
-        );
     }
     Folders {
         ported: Some(root.join("old")),

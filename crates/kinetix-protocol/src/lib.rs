@@ -31,6 +31,7 @@ mod podium;
 mod prey;
 mod proficiency;
 mod profile;
+mod quests;
 mod report;
 mod rewards;
 mod rsa;
@@ -132,6 +133,7 @@ pub use profile::{
     profile_inspection, profile_looks, profile_misc, profile_offence, profile_store,
     profile_titles, profile_victims, ranking,
 };
+pub use quests::{MissionLine, TrackRequest, quest_line, quest_log, tracked_missions};
 pub use report::{Flaw, Offence, ReportRequest, text_to_report};
 pub use rewards::{
     RewardBundle, reward_balance, reward_days, reward_history, reward_today, reward_wall,

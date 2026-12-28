@@ -307,8 +307,7 @@ fn the_store_finds_what_it_asks_for() {
             assert(not me:hasHirelingOutfit('hydra'))
             me:enableHirelingOutfit('hydra')
         end
-        assert(me:hasHirelingOutfit('hydra'))
-        SaveHirelings()",
+        assert(me:hasHirelingOutfit('hydra'))",
     );
     let world = game.world.borrow();
     let player = world.creature(game.player).unwrap().player().unwrap();

@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- What scripts of Canary exchange with the client by themselves: messages they
--- build, windows with a text, and the modules that answer to it.
+-- build and windows with a text.
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 local old, own = classes.old, classes.own
@@ -115,21 +115,22 @@ end
 
 ---------------------------------------------------------------- what comes in
 
-local modules = {} -- by opcode
 local own_answers = {
-	[0xF0] = function(player)
-		parts.callbacks("playerOnRequestQuestLog", player)
-	end,
-	[0xF1] = function(player, message)
-		parts.callbacks("playerOnRequestQuestLine", player, message:getU16())
-	end,
 	[0xF9] = function(player, message)
 		local number, button, choice = message:getU32(), message:getByte(), message:getByte()
+		if parts.chosen and parts.chosen(player, number, button, choice) then
+			return
+		end
 		parts.each_event(player, "modalwindow", function(run)
 			run(player, number, button, choice)
 		end)
 	end,
 }
+
+-- For parts of the bridge: answers a packet of the client with (player, message).
+function parts.answer_packet(opcode, run)
+	own_answers[opcode] = run
+end
 
 function kinetix.hooks.packet(who, opcode, received)
 	local message = NetworkMessage()
@@ -138,54 +139,13 @@ function kinetix.hooks.packet(who, opcode, received)
 		own_answers[opcode](old(who), message)
 		return true
 	end
-	local module = modules[opcode]
-	if not module or not kinetix.can_run(module.number) then
-		return false
+	local number = kinetix.packets[opcode]
+	if number and kinetix.can_run(number) then
+		kinetix.run(number, who, message)
+		return true
 	end
-	-- Those who ask too often are not answered.
-	if module.pause > 0 then
-		local number = native.creature(who, "number")
-		local now = native.now()
-		if (module.heard[number] or 0) > now then
-			return true
-		end
-		module.heard[number] = now + module.pause
-	end
-	kinetix.run(module.number, old(who), message, opcode)
-	return true
+	return false
 end
-
--- Reads the list of modules and runs each of their files once.
-function parts.load_modules(folder, run)
-	local list = native.read(folder .. "/modules.xml")
-	local answers = {}
-	for tag in (list or ""):gsub("<!%-%-.-%-%->", ""):gmatch("<module%s+(.-)/?>") do
-		local opcode, file = tonumber(tag:match('byte="(%d+)"')), tag:match('script="([^"]+)"')
-		-- The engine dresses hirelings itself.
-		local ours = file == "hirelings/hireling_module.lua"
-		if tag:match('type="recvbyte"') and opcode and file and not ours then
-			if answers[file] == nil then
-				onRecvbyte = nil
-				run(folder .. "/scripts/" .. file)
-				local answer = rawget(_G, "onRecvbyte")
-				answers[file] = answer and kinetix.keep(answer) or false
-				onRecvbyte = nil
-			end
-			if answers[file] then
-				modules[opcode] = {
-					number = answers[file], pause = tonumber(tag:match('delay="(%d+)"')) or 0, heard = {},
-				}
-			end
-		end
-	end
-end
-
-kinetix.listen("logout", function(who)
-	local number = native.creature(who, "number")
-	for _, module in pairs(modules) do
-		module.heard[number] = nil
-	end
-end, function() end)
 
 --------------------------------------------------------------------- windows
 
