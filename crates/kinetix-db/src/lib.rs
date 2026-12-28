@@ -15,9 +15,9 @@ mod health;
 mod homecoming;
 mod house;
 mod item;
-mod legacy;
 mod login;
 mod market;
+mod newcomer;
 mod proficiency;
 mod progress;
 mod purchase;
@@ -46,7 +46,6 @@ pub use friends::{StoredFriend, StoredFriends};
 pub use guild::Membership;
 pub use health::{Health, Meter};
 pub use house::Estate;
-pub use legacy::ImportError;
 pub use login::{LoginError, Pass};
 pub use market::MarketState;
 pub use proficiency::{StoredOffer, StoredPerk, StoredWeapon, StoredWeapons};
@@ -110,9 +109,6 @@ pub struct Database {
     website: MySqlPool,
     /// Name of the first one, ready to be put in a query of the second.
     game_name: Box<str>,
-    /// Whether the website still has the tables of the Canary server, with
-    /// what may be brought over from them.
-    has_old_game: bool,
     homecoming_days: u16,
 }
 
@@ -190,18 +186,6 @@ impl Database {
         if !website::prepare(&website).await? {
             return Err(OpenError::NoAccounts);
         }
-        let has_old_game = website::has(&website, "player_items").await?;
-        if !has_old_game {
-            // Nothing to bring over, now or when the website adds its tables.
-            sqlx::query(
-                "UPDATE world SET guilds_imported_at = COALESCE(guilds_imported_at, UTC_TIMESTAMP()), \
-                 data_imported_at = COALESCE(data_imported_at, UTC_TIMESTAMP()), \
-                 houses_imported_at = COALESCE(houses_imported_at, UTC_TIMESTAMP()), \
-                 market_imported_at = COALESCE(market_imported_at, UTC_TIMESTAMP())",
-            )
-            .execute(&game)
-            .await?;
-        }
         let name: String = sqlx::query_scalar("SELECT DATABASE()")
             .fetch_one(&game)
             .await?;
@@ -210,7 +194,6 @@ impl Database {
             game,
             website,
             game_name,
-            has_old_game,
             homecoming_days: 0,
         })
     }

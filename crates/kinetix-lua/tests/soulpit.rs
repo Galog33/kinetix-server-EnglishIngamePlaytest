@@ -420,18 +420,10 @@ fn an_oppressing_one_binds_frightens_and_weakens() {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn masteries_of_the_old_server_are_known_on_arrival() {
+fn coming_back_inside_the_pit_leads_out_of_it() {
     let mut game = start();
-    game.run(
-        r#"world.players()[1]:set_data("soulpit.brought", { "rat", "dragon lord", "nobody at all" })"#,
-    );
-    assert!(!game.mastered(RAT));
-    // Coming back inside the pit leads out of it.
     game.place(Position::new(32_375, 31_145, 8));
     assert!(game.engine.login(game.player, game.now));
     game.wait(3_000);
-    assert!(game.mastered(RAT));
-    assert_eq!(game.world.borrow().animus_count(game.player), 2);
     assert!(!is_in_pit(game.position()));
-    game.run(r#"assert(world.players()[1]:data("soulpit.brought") == nil)"#);
 }

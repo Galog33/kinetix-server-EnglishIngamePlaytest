@@ -6,7 +6,7 @@
 use kinetix_core::Position;
 use sqlx::{MySqlPool, Row, ValueRef};
 
-use crate::{character::number, legacy};
+use crate::{character::number, newcomer};
 
 /// Most reports of mistakes in the game from one character in an hour.
 const MOST_AN_HOUR: i64 = 20;
@@ -90,7 +90,7 @@ pub(crate) async fn file(
                 .await?;
             report.accused = match known {
                 Some(known) => Some(known),
-                None => legacy::find(website, &report.accused_name).await?,
+                None => newcomer::find(website, &report.accused_name).await?,
             };
             if report.accused.is_none() {
                 return Ok(Answer::Nobody);

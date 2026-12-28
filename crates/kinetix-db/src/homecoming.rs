@@ -83,8 +83,8 @@ pub(crate) async fn welcome(
     }))
 }
 
-/// When any character of the account was last in the game, here or before it
-/// was brought over. Zero if none ever was.
+/// When any character of the account was last in the game, here or as the
+/// website knows of other worlds. Zero if none ever was.
 async fn last_seen(database: &Database, account: u32) -> Result<u64, sqlx::Error> {
     let here: i64 = sqlx::query_scalar(
         "SELECT CAST(COALESCE(MAX(GREATEST(\

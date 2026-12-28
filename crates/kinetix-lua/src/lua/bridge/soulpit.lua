@@ -424,13 +424,6 @@ function soulpit.arrive(player)
 	if SoulPit.zone:isInZone(player:getPosition()) then
 		player:teleportTo(SoulPit.exit)
 	end
-	-- Masteries that came from the old database, by name.
-	for _, name in ipairs(native.data(player, "soulpit.brought") or {}) do
-		if not player:addAnimusMastery(name) and not player:hasAnimusMastery(name) then
-			native.log("warn", ("%s had the mastery of an unknown monster: %s"):format(player:getName(), name))
-		end
-	end
-	native.set_data(player, "soulpit.brought", nil)
 end
 
 function soulpit.after_library()

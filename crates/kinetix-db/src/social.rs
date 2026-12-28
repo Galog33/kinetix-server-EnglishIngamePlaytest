@@ -444,7 +444,7 @@ async fn rules(connection: &mut Work, own: u32) -> Result<Social, sqlx::Error> {
 }
 
 /// The characters of an account, the main one first. Those that already
-/// played here are told as they are now, not as the old database had them.
+/// played here are told as they are now, not as the website made them.
 async fn members(database: &Database, account: u32) -> Result<Vec<Member>, sqlx::Error> {
     let game = &*database.game_name;
     let options = website::options(&database.website).await?;

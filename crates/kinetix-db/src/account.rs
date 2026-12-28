@@ -18,8 +18,8 @@ pub struct AccountFacts {
     pub characters: Vec<(u8, u64)>,
 }
 
-/// Those that already played here are told as they are now, not as the old
-/// database had them.
+/// Those that already played here are told as they are now, not as the website
+/// made them.
 pub(crate) async fn facts(database: &Database, account: u32) -> Result<AccountFacts, sqlx::Error> {
     let row = sqlx::query(
         "SELECT creation, GREATEST(premdays_purchased, 0) AS bought FROM accounts WHERE id = ?",

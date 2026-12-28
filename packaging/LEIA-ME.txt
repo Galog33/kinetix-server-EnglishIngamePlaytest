@@ -135,6 +135,33 @@ No Linux, use ./kinetix-server no lugar de kinetix-server. A hora no nome do
 arquivo é a universal, três horas à frente de Brasília.
 
 
+TRAZER PERSONAGENS DO CANARY
+
+Só para quem já tem um servidor Canary. Quem começa do zero pula esta parte.
+A ferramenta tools/from_canary.py copia personagens, itens, casas, guildas e
+market para o banco do jogo. O banco do Canary só é lido.
+
+Faça isto antes de alguém jogar: quem já entrou no jogo novo fica como está.
+
+1. Instale o Python 3.11 ou mais novo e rode:
+
+       pip install pymysql cryptography
+
+2. Faça uma cópia de segurança dos dois bancos.
+3. No config.toml, em [database], website é o banco do Canary.
+4. Abra o servidor uma vez, para ele criar as tabelas, e feche.
+5. Confira o que será trazido. Nada é gravado ainda:
+
+       python tools/from_canary.py config.toml
+
+6. Se estiver tudo certo, faça a cópia:
+
+       python tools/from_canary.py config.toml --write
+
+Se um personagem tiver dados estragados, ela diz qual e não grava nada.
+Conserte-o, ou deixe-o de fora com --skip "Nome".
+
+
 ATUALIZAR
 
 Baixe o pacote novo e extraia por cima. O config.toml, o mapa e os arquivos do

@@ -9,10 +9,7 @@
 
 use std::{
     collections::{HashMap, HashSet},
-    sync::{
-        Arc,
-        atomic::{AtomicU64, Ordering::Relaxed},
-    },
+    sync::Arc,
     time::{Duration, Instant},
 };
 
@@ -29,7 +26,7 @@ use tokio::{
 use tracing::{error, info, warn};
 
 use crate::{
-    Character, Database, ImportError, Pass,
+    Character, Database, Pass,
     chronicle::{self, Measure, Ranked},
     coin_market,
     data::{self, Changes, Owner, Pending},
@@ -37,9 +34,9 @@ use crate::{
     health::Meter,
     homecoming,
     house::{self, Estate},
-    item::{self, attributes_to_json, item_from},
-    legacy,
+    item::{self, attributes_to_json, item_from, unreachable_item},
     market::{self, MarketState},
+    newcomer,
     progress::{self, Progress},
     purchase::{self, Bill, Charge, Gift, GiftAnswer},
     report::{self, Answer, Report, Waiting},
@@ -106,8 +103,6 @@ pub enum LoadError {
     Unsaved,
     #[error("item {0} is not inside anything the character has")]
     LostItem(u64),
-    #[error("could not bring the character over: {0}")]
-    Import(#[from] ImportError),
     #[error("the storage is closed")]
     Closed,
     #[error(transparent)]
@@ -124,8 +119,6 @@ pub enum StorageError {
     /// The log has everything that is missing.
     #[error("{0} saves were refused until the end")]
     Refused(usize),
-    #[error("could not bring the data of the world over: {0}")]
-    Import(#[from] ImportError),
     #[error(transparent)]
     Database(#[from] sqlx::Error),
 }
@@ -304,15 +297,14 @@ impl Storage {
         }
         let (_, owes) = coin_market::settle(&database).await;
         let sales = purchase::sales(&database.website).await?;
-        let data = world_data(&database).await?;
-        let (guilds, wars) = guilds(&database).await?;
+        let mut connection = database.game.acquire().await?;
+        let data = data::read(&mut connection, Owner::World).await?;
+        let (guilds, wars) = guild::read(&mut connection, None).await?;
+        drop(connection);
         let (credits, credited) = mpsc::unbounded_channel();
-        // The upper half is for items brought over from the old database.
-        let next_import = AtomicU64::new(first_item | 1 << (ITEMS_PER_RUN - 1));
         let mut worker = Worker {
-            importer: Importer {
+            loader: Loader {
                 database: database.clone(),
-                next_item: Arc::new(next_import),
             },
             database,
             run,
@@ -328,7 +320,7 @@ impl Storage {
             meter: Arc::default(),
         };
         let estate = worker.open_estate().await?;
-        let market = worker.open_market().await?;
+        let market = market::read(&mut *worker.database.game.acquire().await?).await?;
         let (storage, inbox) = Self::queue(first_item);
         worker.meter = Arc::clone(&storage.requests.meter);
         Ok(Opened {
@@ -616,13 +608,11 @@ struct Saved {
     items: SavedItems,
 }
 
-/// Reads characters and brings over those that are only in the old database.
+/// Reads characters, and takes in those that are only on the website yet.
 /// Different ones may be read at the same time.
 #[derive(Clone)]
-struct Importer {
+struct Loader {
     database: Database,
-    /// Number of the next item that is brought over.
-    next_item: Arc<AtomicU64>,
 }
 
 /// Someone who waits to come in.
@@ -635,7 +625,7 @@ struct Worker {
     database: Database,
     run: u64,
     next_purchase: u64,
-    importer: Importer,
+    loader: Loader,
     /// What the database has of each character in the world.
     saved: HashMap<u32, Saved>,
     /// The same of every house.
@@ -653,23 +643,18 @@ struct Worker {
     meter: Arc<Meter>,
 }
 
-impl Importer {
-    fn next_item(&self) -> u64 {
-        self.next_item.fetch_add(1, Relaxed)
-    }
-
+impl Loader {
     async fn load(&self, pass: Pass) -> Result<(Character, Saved), LoadError> {
         let mut connection = self.database.game.acquire().await?;
         let mut found = read_character(&mut connection, pass.character).await?;
         if let Some((character, _)) = &mut found {
             follow_website(&mut connection, character, &pass).await?;
         }
-        if found.is_none() {
-            self.bring_over(&mut connection, pass.character).await?;
+        if found.is_none() && self.take_in(&mut connection, pass.character).await? {
             found = read_character(&mut connection, pass.character).await?;
         }
         let (mut character, saved) = found.ok_or(sqlx::Error::RowNotFound)?;
-        if let Some(lost) = legacy::unreachable_item(&character.items) {
+        if let Some(lost) = unreachable_item(&character.items) {
             return Err(LoadError::LostItem(lost));
         }
         // These belong to the website, which may have changed them.
@@ -688,50 +673,40 @@ impl Importer {
         Ok((character, saved))
     }
 
-    async fn bring_over(
+    /// Writes a character that the website made. False if there is none.
+    async fn take_in(
         &self,
         connection: &mut MySqlConnection,
         id: u32,
-    ) -> Result<(), ImportError> {
-        let mut character = legacy::read(&self.database, id, || self.next_item()).await?;
-        info!(
-            "bringing {:?} over from the old database, with {} items",
-            character.name,
-            character.items.len()
-        );
-        // Friends come with the first character of the account only: the list
-        // may have changed since.
-        let known: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM characters WHERE account_id = ?")
-            .bind(character.account)
-            .fetch_one(&mut *connection)
-            .await?;
-        if known == 0 && self.database.has_old_game {
-            let friends = legacy::friends(&self.database.website, character.account).await?;
-            character.progress.friends = friends;
-        }
+    ) -> Result<bool, sqlx::Error> {
+        let Some(character) = newcomer::read(&self.database.website, id).await? else {
+            return Ok(false);
+        };
+        info!("{:?} is new here", character.name);
         free_name(connection, id, &character.name).await?;
         let mut tries = 1;
         while let Err(problem) = write_new_character(connection, &character).await {
             // The database undid all of it, for the sake of another.
             if tries == 3 || !is_deadlock(&problem) {
-                return Err(problem.into());
+                return Err(problem);
             }
             tries += 1;
         }
-        Ok(())
+        Ok(true)
     }
 
-    /// Makes sure that a character is in the database of the game.
-    async fn settle_in(&self, id: u32) -> Result<(), ImportError> {
+    /// Makes sure that a character is in the database of the game. False if it
+    /// does not exist.
+    async fn settle_in(&self, id: u32) -> Result<bool, sqlx::Error> {
         let known: Option<u32> = sqlx::query_scalar("SELECT id FROM characters WHERE id = ?")
             .bind(id)
             .fetch_optional(&self.database.game)
             .await?;
-        if known.is_none() {
-            let mut connection = self.database.game.acquire().await?;
-            self.bring_over(&mut connection, id).await?;
+        if known.is_some() {
+            return Ok(true);
         }
-        Ok(())
+        let mut connection = self.database.game.acquire().await?;
+        self.take_in(&mut connection, id).await
     }
 }
 
@@ -940,8 +915,8 @@ impl Worker {
                 let _ = reply.send(Err(LoadError::Unsaved));
                 continue;
             }
-            let importer = self.importer.clone();
-            loads.spawn(async move { (importer.load(pass).await, reply) });
+            let loader = self.loader.clone();
+            loads.spawn(async move { (loader.load(pass).await, reply) });
         }
         let mut entered = Vec::new();
         while let Some(loaded) = loads.join_next().await {
@@ -969,10 +944,10 @@ impl Worker {
         if let Some(known) = self.tenant_named(name).await? {
             return Ok(Some(known));
         }
-        let Some(id) = legacy::find(&self.database.website, name).await? else {
+        let Some(id) = newcomer::find(&self.database.website, name).await? else {
             return Ok(None);
         };
-        self.importer.settle_in(id).await?;
+        self.loader.settle_in(id).await?;
         Ok(self.tenant_named(name).await?)
     }
 
@@ -1078,14 +1053,12 @@ impl Worker {
         const PAUSE: Duration = Duration::from_secs(1);
         let mut deliveries = save.deliveries.clone();
         while let Err(problem) = self.check_receivers(&mut deliveries).await {
-            match problem {
-                ImportError::Database(problem) if is_passing(&problem) => {
-                    warn!("could not save, trying again: {problem}");
-                    self.meter.reached(false);
-                    tokio::time::sleep(PAUSE).await;
-                }
-                problem => return Ok(Err(problem.into())),
+            if !is_passing(&problem) {
+                return Ok(Err(problem.into()));
             }
+            warn!("could not save, trying again: {problem}");
+            self.meter.reached(false);
+            tokio::time::sleep(PAUSE).await;
         }
         let (after, houses) = match self.arrange(save, &deliveries) {
             Ok(after) => after,
@@ -1152,37 +1125,26 @@ impl Worker {
         }
     }
 
-    /// Characters who get something may still be only in the old database, or
-    /// not exist any more.
-    async fn check_receivers(&self, deliveries: &mut Vec<Delivery>) -> Result<(), ImportError> {
+    /// Characters who get something may still be only on the website, or not
+    /// exist any more.
+    async fn check_receivers(&self, deliveries: &mut Vec<Delivery>) -> Result<(), sqlx::Error> {
         let mut gone = HashSet::new();
         for delivery in &*deliveries {
             let id = delivery.character;
             if self.saved.contains_key(&id) || gone.contains(&id) {
                 continue;
             }
-            match self.importer.settle_in(id).await {
-                Ok(()) => {}
-                Err(ImportError::Missing) => {
-                    warn!("character {id} is gone and does not get {delivery:?}");
-                    gone.insert(id);
-                }
-                Err(problem) => return Err(problem),
+            if !self.loader.settle_in(id).await? {
+                warn!("character {id} is gone and does not get {delivery:?}");
+                gone.insert(id);
             }
         }
         deliveries.retain(|delivery| !gone.contains(&delivery.character));
         Ok(())
     }
 
-    /// Reads the houses, brought from the old database once, along with
-    /// everyone who has to do with them.
+    /// Reads the houses, along with everyone who has to do with them.
     async fn open_estate(&mut self) -> Result<Estate, StorageError> {
-        let imported: bool = sqlx::query_scalar("SELECT houses_imported_at IS NOT NULL FROM world")
-            .fetch_one(&self.database.game)
-            .await?;
-        if !imported {
-            self.bring_houses_over().await?;
-        }
         let mut connection = self.database.game.acquire().await?;
         let mut estate = house::read(&mut connection).await?;
         house::read_premium(&mut estate, &self.database.website).await?;
@@ -1211,82 +1173,6 @@ impl Worker {
             state.items = items.remove(&state.record.id).unwrap_or_default();
         }
         Ok(estate)
-    }
-
-    async fn bring_houses_over(&mut self) -> Result<(), StorageError> {
-        legacy::tell_left_behind(&self.database.website)
-            .await
-            .map_err(ImportError::from)?;
-        let next_item = || self.importer.next_item();
-        let houses = legacy::houses(&self.database.website, next_item).await?;
-        for record in houses.iter().map(|house| &house.record) {
-            let owner = record.owner.as_ref();
-            let bidder = record.offer.as_ref().map(|offer| &offer.by);
-            for tenant in owner.into_iter().chain(bidder) {
-                match self.importer.settle_in(tenant.character).await {
-                    // It is dealt with when the houses are settled.
-                    Ok(()) | Err(ImportError::Missing) => {}
-                    Err(problem) => {
-                        // Going on would take the house from its owner.
-                        error!("character {} has to be repaired first", tenant.character);
-                        return Err(problem.into());
-                    }
-                }
-            }
-        }
-        let mut transaction = self.database.game.begin().await?;
-        for state in &houses {
-            house::write(&mut transaction, &state.record).await?;
-            let holder = Holder::House(state.record.id);
-            let items = positioned(&state.items, holder, &HashMap::new());
-            write_items(&mut transaction, items.values(), false).await?;
-        }
-        sqlx::query("UPDATE world SET houses_imported_at = UTC_TIMESTAMP()")
-            .execute(&mut *transaction)
-            .await?;
-        transaction.commit().await?;
-        let items: usize = houses.iter().map(|house| house.items.len()).sum();
-        info!("brought {} houses over, with {items} items", houses.len());
-        Ok(())
-    }
-
-    /// Reads the market, brought from the old database once.
-    async fn open_market(&mut self) -> Result<MarketState, StorageError> {
-        let imported: bool = sqlx::query_scalar("SELECT market_imported_at IS NOT NULL FROM world")
-            .fetch_one(&self.database.game)
-            .await?;
-        if !imported {
-            let mut old = legacy::market(&self.database.website).await?;
-            let mut gone = HashSet::new();
-            let owners = old.offers.iter().filter_map(|(_, offer)| offer.as_ref());
-            let owners: HashSet<u32> = owners.map(|offer| offer.by.character).collect();
-            for character in owners {
-                match self.importer.settle_in(character).await {
-                    Ok(()) => {}
-                    Err(ImportError::Missing) => {
-                        gone.insert(character);
-                    }
-                    Err(problem) => {
-                        // Going on would lose what it has for sale.
-                        error!("character {character} has to be repaired first");
-                        return Err(problem.into());
-                    }
-                }
-            }
-            old.offers.retain(|(_, offer)| {
-                let owner = offer.as_ref().map(|offer| offer.by.character);
-                owner.is_some_and(|owner| !gone.contains(&owner))
-            });
-            let mut transaction = self.database.game.begin().await?;
-            market::write(&mut transaction, &old).await?;
-            sqlx::query("UPDATE world SET market_imported_at = UTC_TIMESTAMP()")
-                .execute(&mut *transaction)
-                .await?;
-            transaction.commit().await?;
-            info!("brought {} offers of the market over", old.offers.len());
-        }
-        let mut connection = self.database.game.acquire().await?;
-        Ok(market::read(&mut connection).await?)
     }
 
     async fn last_written(&self) -> Result<u64, sqlx::Error> {
@@ -1651,44 +1537,6 @@ async fn free_name(
         .execute(&mut *connection)
         .await?;
     Ok(())
-}
-
-/// Every guild and the wars between them, brought from the old database once.
-async fn guilds(database: &Database) -> Result<(Vec<GuildRecord>, Vec<GuildWar>), sqlx::Error> {
-    let mut transaction = database.game.begin().await?;
-    let imported: bool = sqlx::query_scalar("SELECT guilds_imported_at IS NOT NULL FROM world")
-        .fetch_one(&mut *transaction)
-        .await?;
-    if !imported {
-        let count = legacy::bring_guilds_over(&database.website, &mut transaction).await?;
-        info!("brought {count} guilds over");
-        sqlx::query("UPDATE world SET guilds_imported_at = UTC_TIMESTAMP()")
-            .execute(&mut *transaction)
-            .await?;
-    }
-    let guilds = guild::read(&mut transaction, None).await?;
-    transaction.commit().await?;
-    Ok(guilds)
-}
-
-/// What scripts keep about the world, brought from the old database once.
-async fn world_data(database: &Database) -> Result<Vec<(String, Data)>, StorageError> {
-    let mut transaction = database.game.begin().await?;
-    let imported: bool = sqlx::query_scalar("SELECT data_imported_at IS NOT NULL FROM world")
-        .fetch_one(&mut *transaction)
-        .await?;
-    if !imported {
-        let old = legacy::world_data(&database.website).await?;
-        info!("bringing {} values of the world over", old.len());
-        let values = old.iter().map(|(name, value)| (name, Some(value)));
-        data::write(&mut transaction, Owner::World, values).await?;
-        sqlx::query("UPDATE world SET data_imported_at = UTC_TIMESTAMP()")
-            .execute(&mut *transaction)
-            .await?;
-    }
-    let data = data::read(&mut transaction, Owner::World).await?;
-    transaction.commit().await?;
-    Ok(data)
 }
 
 /// The last state of each character. Older ones are already out of date.

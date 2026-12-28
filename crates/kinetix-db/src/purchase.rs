@@ -348,7 +348,7 @@ async fn make_main(
 }
 
 /// The characters of an account, without its main one. Those that already
-/// played here are told as they are now, not as the old database had them.
+/// played here are told as they are now, not as the website made them.
 pub(crate) async fn siblings(
     database: &Database,
     account: u32,

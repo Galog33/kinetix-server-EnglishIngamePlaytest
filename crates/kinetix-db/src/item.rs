@@ -1,6 +1,8 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
+use std::collections::{HashMap, VecDeque};
+
 use kinetix_core::{Attribute, Attributes, ItemPlace, Position, StoredItem};
 use serde_json::{Map, Number, Value};
 use sqlx::{Row, mysql::MySqlRow};
@@ -42,12 +44,33 @@ pub fn item_from(row: &MySqlRow) -> Result<(StoredItem, i32), sqlx::Error> {
     Ok((item, position))
 }
 
+/// An item inside of something that does not exist, if there is one.
+pub fn unreachable_item(items: &[StoredItem]) -> Option<u64> {
+    let mut inside: HashMap<u64, Vec<u64>> = HashMap::new();
+    let mut left: HashMap<u64, ()> = HashMap::with_capacity(items.len());
+    let mut found = VecDeque::new();
+    for item in items {
+        left.insert(item.id, ());
+        match item.place {
+            ItemPlace::Body(_) | ItemPlace::Kept(_) | ItemPlace::Tile(_) => {
+                found.push_back(item.id)
+            }
+            ItemPlace::Inside(container) => inside.entry(container).or_default().push(item.id),
+        }
+    }
+    while let Some(id) = found.pop_front() {
+        left.remove(&id);
+        found.extend(inside.remove(&id).unwrap_or_default());
+    }
+    left.into_keys().next()
+}
+
 pub fn attributes_to_json(attributes: &Attributes) -> Value {
     let entries = attributes.iter().map(|(name, value)| {
         let value = match value {
             Attribute::Flag(flag) => Value::Bool(*flag),
             Attribute::Number(number) => Value::Number((*number).into()),
-            // Infinities never get in: neither JSON nor the import has them.
+            // Infinities never get in: JSON does not have them.
             Attribute::Real(real) => Number::from_f64(*real).map_or(Value::Null, Value::Number),
             Attribute::Text(text) => Value::String(text.to_string()),
         };

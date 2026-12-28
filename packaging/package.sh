@@ -18,6 +18,8 @@ else
 fi
 cp "target/release/$program" "$out/"
 cp -r data LICENSE AUTHORS config.example.toml packaging/LEIA-ME.txt "$out/"
+mkdir -p "$out/tools"
+cp tools/from_canary.py "$out/tools/"
 
 # The GPL asks for the way to the source of this very build.
 cat > "$out/VERSAO.txt" <<EOF

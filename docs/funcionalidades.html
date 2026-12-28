@@ -238,7 +238,8 @@
 <article><div><h3>Começar do zero</h3><span class="s full">Provado em jogo</span></div><div><p>Com dois bancos MySQL vazios, o servidor cria as tabelas do jogo e as de contas. O site completa o resto e cuida de criar a conta e do login.</p>
 <p class="note">Falta: o site mostrar o nível e os itens de agora. Por enquanto, ele mostra o personagem como foi criado.</p>
 </div></article>
-<article><div><h3>Personagens vindos do Canary</h3><span class="s half">Teste automático</span></div><div><p>O servidor lê o banco antigo sem alterar nada nele e copia itens, missões, bestiário, casas e guildas para o banco novo.</p>
+<article><div><h3>Personagens vindos do Canary</h3><span class="s half">Teste automático</span></div><div><p>Uma ferramenta à parte, em Python, copia itens, missões, bestiário, casas e guildas para o banco do jogo, sem alterar nada no antigo. O servidor não faz mais isso.</p>
+<p class="note">Quem começa do zero não precisa dela. Vem na pasta <code>tools</code>; o LEIA-ME explica como usar.</p>
 </div></article>
 <article><div><h3>Proteções da conexão</h3><span class="s half">Teste automático</span></div><div><p>Limite de conexões por endereço, tempo máximo de envio e corte de quem não acompanha o ritmo das mensagens.</p>
 </div></article>

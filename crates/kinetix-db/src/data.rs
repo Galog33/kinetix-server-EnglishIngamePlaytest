@@ -90,7 +90,7 @@ fn to_json(data: &Data) -> Value {
     match data {
         Data::Flag(flag) => Value::Bool(*flag),
         Data::Whole(number) => Value::Number((*number).into()),
-        // Infinities never get in: neither scripts nor the import let them.
+        // Infinities never get in: scripts cannot make them.
         Data::Real(real) => Number::from_f64(*real).map_or(Value::Null, Value::Number),
         Data::Text(text) => Value::String(text.clone()),
         Data::List(list) => Value::Array(list.iter().map(to_json).collect()),

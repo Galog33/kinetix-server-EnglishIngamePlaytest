@@ -275,7 +275,7 @@ impl World {
                     };
                     match of_map {
                         Some(original) => i64::from(type_id) == original,
-                        // Brought from the old database, which does not tell.
+                        // Converted from another server, which did not tell.
                         None => {
                             type_id == item.type_id || is_door(type_id) && is_door(item.type_id)
                         }
