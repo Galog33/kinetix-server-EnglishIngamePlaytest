@@ -7,7 +7,6 @@ monster("Versperoth", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "VersperothDeath" },
 
 	says = { "GrrroaR!", "Waaaah!" },
 	shouts = { "GROWL!" },

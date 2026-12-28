@@ -6,6 +6,7 @@
 
 mod ancient_tombs;
 mod beregar;
+mod bigfoots_burden;
 #[path = "../common/mod.rs"]
 mod common;
 mod cults_of_tibia;
@@ -186,6 +187,8 @@ fn pull_every_fourth(first: i64) {
     let mut game = start();
     game.check(
         "for _, one in ipairs(team) do
+            one:set_max_health(1000000)
+            one:set_health(1000000)
             one:set_quest('U11_80.TheSecretLibrary.LiquidDeath.Questline', 6)
             one:set_quest('U8_2.ElementalSpheres.QuestLine', 1)
             one:set_quest('U10_94.HeartOfDestruction.Charges', 5)

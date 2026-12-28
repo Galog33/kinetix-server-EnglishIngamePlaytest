@@ -8,7 +8,6 @@ monster("Parasite", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	avoids = { "energy" },
-	events = { "ParasiteDeath" },
 
 	resists = { fire = 100, holy = -20 },
 	immune = { "paralysis", "invisibility" },

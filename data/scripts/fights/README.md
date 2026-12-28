@@ -56,7 +56,7 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `difficulty` | `true` abre a janela de dificuldade | sem janela |
 | `closed` | `true` fecha a sala | aberta |
 | `alone` | Em vez da alavanca, o lugar de um portal por onde entra uma pessoa só | sem portal |
-| `door` | Em vez da alavanca, uma passagem que se abre por um tempo: `{ at = lugar, shut = item que a fecha, seconds = 8 }`. Seu script chama `room:open()` | sem passagem |
+| `door` | Em vez da alavanca, uma passagem que se abre por um tempo: `{ at = lugar, shut = item que a fecha, seconds = 8 }`. Sem `shut`, a passagem já está lá e só funciona enquanto aberta. Seu script chama `room:open()` | sem passagem |
 | `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` | Suas funções: no começo, quando o chefe cai e no fim | |
 
 | Na sala | O que faz |

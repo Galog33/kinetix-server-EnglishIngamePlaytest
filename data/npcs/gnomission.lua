@@ -1,3 +1,56 @@
+local bigfoots = include("quests/bigfoots")
+
+local KILLS_TO_TRADE = 20
+
+-- The spoils that open a warzone for good. A warzone is only open to who beat
+-- the one before it, and `WarzoneStatus` is one more than those beaten.
+local SPOILS = {
+	{ "snippet", 16136, "one", "a Deathstrike's snippet" },
+	{ "hat", 16205, "two", "a Gnomevil's hat" },
+	{ "lash", 16206, "three", "an Abyssador's lash" },
+}
+
+local function access(warzone)
+	return ("Warzone%dAccess"):format(warzone)
+end
+
+local function has_rank(player)
+	return bigfoots.rank(player:own()) >= 4
+end
+
+local function trades_spoil(warzone)
+	local word, kind, number, called = unpack(SPOILS[warzone])
+	local function row(when, text, action)
+		return { word, when = when, text = text, action = action, reset = true }
+	end
+	return {
+		row(function(player)
+			return not has_rank(player)
+		end, "It seems you did not even set one big foot into the warzone, I am sorry."),
+		row(function(player)
+			return bigfoots.get(player:own(), access(warzone)) > 0
+		end, "We've already talked about that."),
+		row(function(player)
+			return bigfoots.get(player:own(), "WarzoneStatus") < warzone
+		end, "You need to defeat the boss of the warzone before that one first."),
+		row(function(player)
+			return player:own():carries(kind) > 0
+		end, ("As a war hero you are allowed to use the warzone teleporter %s for free!"):format(number), function(player)
+			if player:own():take(kind, 1) then
+				bigfoots.set(player:own(), { [access(warzone)] = 2 })
+			end
+		end),
+		row(nil, ("I can't let you enter the warzone teleporter %s for free, unless you hand me %s. But you can still always use a red teleport crystal."):format(number, called)),
+	}
+end
+
+local spoils = {}
+for warzone = 1, #SPOILS do
+	for _, row in ipairs(trades_spoil(warzone)) do
+		spoils[#spoils + 1] = row
+	end
+end
+
 local npcHandler = npc("Gnomission", {
 	outfit = { look = 493, head = 41, body = 115, legs = 100, feet = 95 },
 	shop = {
@@ -62,122 +115,50 @@ local npcHandler = npc("Gnomission", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "warzones") then
-		npcHandler:say({
+npcHandler:answers({
+	{
+		"warzones",
+		text = {
 			"There are three warzones. In each warzone you will find fearsome foes. At the end you'll find their mean master. The masters is well protected though. ...",
 			"Make sure to talk to our gnomish agent in there for specifics of its' protection. ...",
 			"Oh, and to be able to enter the second warzone you have to best the first. To enter the third you have to best the second. ...",
 			"And you can enter each one only once every twenty hours. Your normal teleport crystals won't work on these teleporters. You will have to get {mission} crystals from Gnomally.",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "job") then
-		npcHandler:say("I am responsible for our war {missions}, to {trade} with seasoned soldiers and rewarding war {heroes}. You have to be rank 4 to enter the {warzones}.", npc, creature)
-		npcHandler:setTopic(playerId, 2)
-	elseif MsgContains(message, "heroes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say({
-				"You can trade special spoils of war to get a permission to use the war teleporters to the area of the corresponding boss without need of mission crystals. ...",
-				"Which one would you like to trade: the deathstrike's {snippet}, gnomevil's {hat} or the abyssador {lash}?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "snippet") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone1Access) < 1 then
-					if player:removeItem(16136, 1) then
-						player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone1Access, 1)
-						npcHandler:say("As a war hero you are allowed to use the warzone teleporter one for free!", npc, creature)
-						npcHandler:setTopic(playerId, 0)
-					else
-						npcHandler:say("I can't let you enter the warzone teleporter one for free, unless you handle me a Deathstrike's snippet. But can still always use a red teleport crystal.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
-	elseif MsgContains(message, "lash") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone3Access) < 1 then
-					if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus) >= 3 then
-						if player:removeItem(16206, 1) then
-							player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone3Access, 1)
-							npcHandler:say("As a war hero you are allowed to use the warzone teleporter three for free!", npc, creature)
-							npcHandler:setTopic(playerId, 0)
-						else
-							npcHandler:say("I can't let you enter the warzone teleporter two for free, unless you handle me an Abyssador's lash. But can still always use a red teleport crystal.", npc, creature)
-						end
-					else
-						npcHandler:say("You need to defeat the first warzone boss to be able to get free access to the second warzone.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
-	elseif MsgContains(message, "hat") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone2Access) < 1 then
-					if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus) >= 2 then
-						if player:removeItem(16205, 1) then
-							player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone2Access, 1)
-							npcHandler:say("As a war hero you are allowed to use the warzone teleporter second for free!", npc, creature)
-							npcHandler:setTopic(playerId, 0)
-						else
-							npcHandler:say("I can't let you enter the warzone teleporter three for free, unless you handle me a Gnomevil's hat. But can still always use a red teleport crystal.", npc, creature)
-						end
-					else
-						npcHandler:say("You need to defeat the second warzone boss to be able to get free access to the third warzone.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
-	elseif MsgContains(message, "mission") then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) >= 1440 then
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus) < 1 then
-					npcHandler:say("Fine, I grant you the permission to enter the warzones. Be warned though, this will be not a picnic. Better bring some friends with you. Bringing a lot of them sounds like a good idea.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus, 1)
-				else
-					npcHandler:say("You have already accepted this mission.", npc, creature)
-				end
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say("Sorry, you have not yet earned enough renown that we would risk your life in such a dangerous mission.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
+		},
+	},
+	{
+		"job",
+		text = "I am responsible for our war {missions}, to {trade} with seasoned soldiers and rewarding war {heroes}. You have to be rank 4 to enter the {warzones}.",
+	},
+	{
+		"hero",
+		text = {
+			"You can trade special spoils of war to get a permission to use the war teleporters to the area of the corresponding boss without need of mission crystals. ...",
+			"Which one would you like to trade: the deathstrike's {snippet}, gnomevil's {hat} or the abyssador {lash}?",
+		},
+		answers = spoils,
+	},
+	{
+		"mission",
+		when = function(player)
+			return not has_rank(player)
+		end,
+		text = "Sorry, you have not yet earned enough renown that we would risk your life in such a dangerous mission.",
+	},
+	{
+		"mission",
+		when = function(player)
+			return bigfoots.get(player:own(), "WarzoneStatus") < 1
+		end,
+		text = "Fine, I grant you the permission to enter the warzones. Be warned though, this will be not a picnic. Better bring some friends with you. Bringing a lot of them sounds like a good idea.",
+		action = bigfoots.moves({ sets = { WarzoneStatus = 1 } }),
+	},
+	{ "mission", text = "You have already accepted this mission." },
+})
+
+npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, function(npc, player)
+	if bigfoots.get(player:own(), "BossKills") >= KILLS_TO_TRADE then
+		return true
 	end
-	return true
-end
-
-local function onTradeRequest(npc, creature)
-	if Player(creature):getStorageValue(Storage.Quest.U9_60.BigfootsBurden.BossKills) < 20 then
-		npcHandler:say("Only if you have killed 20 of our major enemies in the warzones I am allowed to trade with you.", npc, creature)
-		return false
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
+	npcHandler:say(("Only if you have killed %d of our major enemies in the warzones I am allowed to trade with you."):format(KILLS_TO_TRADE), npc, player)
+	return false
+end)

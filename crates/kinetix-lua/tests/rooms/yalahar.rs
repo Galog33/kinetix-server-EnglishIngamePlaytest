@@ -206,6 +206,7 @@ fn azerus_through_his_four_waves() {
         &game,
         "assert(#world.creatures_named('War Golem') > 0 and #world.creatures_named('Rift Scythe') > 0)",
     );
+    step(&game, "only('Azerus'):teleport(at(32783, 31175, 10))");
     game.hit("Azerus", 300, "COMBAT_HOLYDAMAGE");
     game.live(500);
     step(&game, "none('Azerus') none('War Golem') none('Rift Worm')

@@ -41,6 +41,8 @@ end
 
 local function falls(event)
 	local place = event.creature:position()
+	-- The last row has the way back, which nothing may cover.
+	place = at(place.x, math.min(place.y, INSIDE.y), place.z)
 	local portal = world.create(FORCEFIELD, 1, place)
 	if portal then
 		portal:set_attribute("action_id", WAY)

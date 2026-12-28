@@ -1,32 +1,118 @@
-local topic = {}
-local renown = {}
-local config = {
-	["supply"] = { itemid = 15698, token = { type = "minor", id = 16128, count = 2 } },
-	["muck"] = { itemid = 16101, token = { type = "minor", id = 16128, count = 8 } },
-	["mission"] = { itemid = 16242, token = { type = "minor", id = 16128, count = 10 } },
-	["lamp"] = { itemid = 16094, token = { type = "minor", id = 16128, count = 15 } },
-	["backpack"] = { itemid = 16099, token = { type = "minor", id = 16128, count = 15 } },
-	["addition to the soil guardian outfit"] = { itemid = 16253, token = { type = "minor", id = 16128, count = 70 } },
-	["addition to the crystal warlord armor outfit"] = { itemid = 16256, token = { type = "minor", id = 16128, count = 70 } },
-	["gill gugel"] = { itemid = 16104, token = { type = "major", id = 16129, count = 10 } },
-	["gill coat"] = { itemid = 16105, token = { type = "major", id = 16129, count = 10 } },
-	["gill legs"] = { itemid = 16106, token = { type = "major", id = 16129, count = 10 } },
-	["spellbook"] = { itemid = 16107, token = { type = "major", id = 16129, count = 10 } },
-	["prismatic helmet"] = { itemid = 16109, token = { type = "major", id = 16129, count = 10 } },
-	["prismatic armor"] = { itemid = 16110, token = { type = "major", id = 16129, count = 10 } },
-	["prismatic legs"] = { itemid = 16111, token = { type = "major", id = 16129, count = 10 } },
-	["prismatic boots"] = { itemid = 16112, token = { type = "major", id = 16129, count = 10 } },
-	["prismatic shield"] = { itemid = 16116, token = { type = "major", id = 16129, count = 10 } },
-	["basic soil guardian outfit"] = { itemid = 16252, token = { type = "major", id = 16129, count = 20 } },
-	["basic crystal warlord outfit"] = { itemid = 16255, token = { type = "major", id = 16129, count = 20 } },
-	["iron loadstone"] = { itemid = 16153, token = { type = "major", id = 16129, count = 20 } },
-	["glow wine"] = { itemid = 16154, token = { type = "major", id = 16129, count = 20 } },
+local bigfoots, errands = include("quests/bigfoots"), include("quests/errands")
+
+-- What tokens buy: the word for it, the type, what it is called and the price.
+local MINOR, MAJOR = { kind = bigfoots.MINOR_TOKEN, called = "minor" }, { kind = bigfoots.MAJOR_TOKEN, called = "major" }
+local GOODS = {
+	{ "supply", 15698, "a gnomish supply package", 2, MINOR },
+	{ "muck", 16101, "a muck remover", 8, MINOR },
+	{ "mission", 16242, "a red teleport crystal", 10, MINOR },
+	{ "lamp", 16094, "a crystal lamp", 15, MINOR },
+	{ "backpack", 16099, "a mushroom backpack", 15, MINOR },
+	{ "addition to the soil", 16253, "a voucher for an addition to the soil guardian outfit", 70, MINOR },
+	{ "addition to the crystal", 16256, "a voucher for an addition to the crystal warlord armor outfit", 70, MINOR },
+	{ "gill gugel", 16104, "a gill gugel", 10, MAJOR },
+	{ "gill coat", 16105, "a gill coat", 10, MAJOR },
+	{ "gill legs", 16106, "gill legs", 10, MAJOR },
+	{ "spellbook", 16107, "a spellbook of vigilance", 10, MAJOR },
+	{ "prismatic helmet", 16109, "a prismatic helmet", 10, MAJOR },
+	{ "prismatic armor", 16110, "a prismatic armor", 10, MAJOR },
+	{ "prismatic legs", 16111, "prismatic legs", 10, MAJOR },
+	{ "prismatic boots", 16112, "prismatic boots", 10, MAJOR },
+	{ "prismatic shield", 16116, "a prismatic shield", 10, MAJOR },
+	{ "basic soil", 16252, "a voucher for a basic soil guardian outfit", 20, MAJOR },
+	{ "basic crystal", 16255, "a voucher for a basic crystal warlord outfit", 20, MAJOR },
+	{ "iron loadstone", 16153, "an iron loadstone", 20, MAJOR },
+	{ "glow wine", 16154, "a glow wine", 20, MAJOR },
 }
 
-local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	topic[playerId], renown[playerId] = nil, nil
+-- The three pieces of each statue and the whole of it.
+local STATUES = {
+	{ "deathstrike", { 16233, 16234, 16235 }, 16236 },
+	{ "gnomevil", { 16237, 16238, 16239 }, 16240 },
+	{ "abyssador", { 16229, 16230, 16231 }, 16232 },
+}
+
+local RENOWN = 5 -- for a minor token
+local MOST_TOKENS = 100000 -- at once
+
+local function sells(good)
+	local word, kind, called, price, token = unpack(good)
+	return {
+		word,
+		text = ("Do you want to trade %s for %d %s tokens?"):format(called, price, token.called),
+		answers = errands.deal({
+			takes = { { token.kind, price } },
+			gives = { { kind, 1 } },
+			missing = ("Sorry, you don't have enough %s tokens with you."):format(token.called),
+			thanks = ("Here, have %s."):format(called),
+			refuses = "As you like.",
+		}),
+	}
 end
+
+-- ASSUMED(15.40): what she says of statues; it is only known that she puts
+-- them together.
+local function assembles(statue)
+	local name, pieces, whole = unpack(statue)
+	local takes = {}
+	for _, piece in ipairs(pieces) do
+		takes[#takes + 1] = { piece, 1 }
+	end
+	return {
+		name,
+		text = ("Do you want me to put a statue of %s together? I will need all three pieces of it."):format(name:gsub("^%l", string.upper)),
+		answers = errands.deal({
+			takes = takes,
+			gives = { { whole, 1 } },
+			missing = "You do not have all three pieces with you.",
+			thanks = "Let me see ... this goes here and that goes there. Done!",
+			refuses = "As you like.",
+		}),
+	}
+end
+
+local offers = {} -- by player, how many tokens they want to give away
+
+local function is_member(player)
+	return bigfoots.is_member(player:own())
+end
+
+local function can_give(player)
+	return player:own():carries(bigfoots.MINOR_TOKEN) >= offers[player:getId()]
+end
+
+local gives_tokens = {
+	"%d+",
+	when = function(player, found)
+		local amount = tonumber(found[1])
+		if amount and amount >= 1 and amount <= MOST_TOKENS then
+			offers[player:getId()] = amount
+			return true
+		end
+	end,
+	text = function(player)
+		local amount = offers[player:getId()]
+		return ("Do you really want to trade %d minor tokens for %d renown?"):format(amount, amount * RENOWN)
+	end,
+	answers = {
+		{
+			"yes",
+			when = can_give,
+			text = function(player)
+				return ("As you wish! Your new renown is {%d}."):format(bigfoots.renown(player:own()) + offers[player:getId()] * RENOWN)
+			end,
+			action = function(player)
+				local amount = offers[player:getId()]
+				if player:own():take(bigfoots.MINOR_TOKEN, amount) then
+					bigfoots.gain(player:own(), amount * RENOWN)
+				end
+			end,
+			reset = true,
+		},
+		{ "yes", text = "You don't have these many tokens.", reset = true },
+		{ "no", text = "As you like.", reset = true },
+	},
+}
 
 local npcHandler = npc("Gnomally", {
 	outfit = { look = 507, head = 52, body = 90, legs = 90, feet = 90 },
@@ -35,7 +121,7 @@ local npcHandler = npc("Gnomally", {
 		{ "gnomish crystal package", buy = 1000 },
 		{ "gnomish extraction crystal", buy = 50 },
 		{ "gnomish repair crystal", buy = 50 },
-		{ "gnomish spore gatherer", id = 15821, buy = 50 },
+		{ "gnomish spore gatherer", id = 15817, buy = 50 },
 		{ "little pig", buy = 150 },
 	},
 	messages = {
@@ -43,104 +129,57 @@ local npcHandler = npc("Gnomally", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "equipment") then
-		npcHandler:say({
+local answers = {
+	{
+		"equipment",
+		text = {
 			"You can buy different equipment for minor or for major tokens. So, which is the equipment you are interested in, the one for {minor} or {major} tokens? ...",
 			"By the way, if you want to have a look on the prismatic and gill items first, just head over to the depot and check the market.",
-		}, npc, creature)
-	elseif MsgContains(message, "major") then
-		npcHandler:say({
+		},
+	},
+	{
+		"major",
+		text = {
 			"For ten major tokens, I can offer you a {gill gugel}, a {gill coat}, {gill legs}, a {spellbook} of vigilance, a {prismatic helmet}, a {prismatic armor}, {prismatic legs}, {prismatic boots} or a {prismatic shield} ...",
 			"For twenty major tokens, I can offer you a {basic soil guardian outfit}, a {basic crystal warlord outfit}, an {iron loadstone} or a {glow wine}.",
-		}, npc, creature)
-	elseif MsgContains(message, "minor") then
-		npcHandler:say({
+		},
+	},
+	{
+		"minor",
+		text = {
 			"For two minor tokens, you can buy one gnomish {supply} package! For eight tokens, you can buy a {muck} remover! For ten tokens, you can buy a {mission} crystal. For fifteen tokens, you can buy a crystal {lamp} or a mushroom {backpack}. ...",
 			"For seventy tokens, I can offer you a voucher for an {addition to the soil guardian outfit}, or a voucher for an {addition to the crystal warlord armor outfit}.",
-		}, npc, creature)
-	elseif config[message] then
-		local itemType = ItemType(config[message].itemid)
-		npcHandler:say(string.format("Do you want to trade %s %s for %d %s tokens?", (itemType:getArticle() ~= "" and itemType:getArticle() or ""), itemType:getName(), config[message].token.count, config[message].token.type), npc, creature)
-		npcHandler:setTopic(playerId, 1)
-		topic[playerId] = message
-	elseif MsgContains(message, "relations") then
-		local player = Player(creature)
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) >= 25 then
-			npcHandler:say("Our relations improve with every mission you undertake on our behalf. Another way to improve your relations with us gnomes is to trade in minor crystal tokens. ...", npc, creature)
-			npcHandler:say("Your renown amongst us gnomes is currently {" .. math.max(0, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank)) .. "}. Do you want to improve your standing by sacrificing tokens? One token will raise your renown by 5 points. ", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say("You are not even a recruit of the Bigfoots. Sorry I can't help you.", npc, creature)
-		end
-	elseif npcHandler:getTopic(playerId) == 3 then
-		local amount = tonumber(message:match("%d+")) or 0
-		if amount > 0 then
-			npcHandler:say("Do you really want to trade " .. amount .. " minor tokens for " .. amount * 5 .. " renown?", npc, creature)
-			renown[playerId] = amount
-			npcHandler:setTopic(playerId, 4)
-		end
-	elseif MsgContains(message, "items") then
-		npcHandler:say("Do you need to buy any mission items?", npc, creature)
-		npcHandler:setTopic(playerId, 5)
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			local player, targetTable = Player(creature), config[topic[playerId]]
-			if player:getItemCount(targetTable.token.id) < targetTable.token.count then
-				npcHandler:say("Sorry, you don't have enough " .. targetTable.token.type .. " tokens with you.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-				return true
-			end
-
-			local item = Game.createItem(targetTable.itemid, 1)
-			local weight = 0
-			weight = ItemType(item.itemid):getWeight(item:getCount())
-
-			if player:addItemEx(item) ~= RETURNVALUE_NOERROR then
-				if player:getFreeCapacity() < weight then
-					npcHandler:say("First make sure you have enough capacity to hold it.", npc, creature)
-				else
-					npcHandler:say("First make sure you have enough space in your inventory.", npc, creature)
-				end
-				npcHandler:setTopic(playerId, 0)
-				return true
-			end
-
-			player:removeItem(targetTable.token.id, targetTable.token.count)
-			npcHandler:say("Here have one of our " .. item:getPluralName() .. ".", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("How many tokens do you want to trade?", npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		elseif npcHandler:getTopic(playerId) == 4 then
-			local player = Player(creature)
-			if player:removeItem(16128, renown[playerId]) then
-				player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank, math.max(0, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank)) + renown[playerId] * 5)
-				player:checkGnomeRank()
-				npcHandler:say("As you wish! Your new renown is {" .. player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) .. "}.", npc, creature)
-			else
-				npcHandler:say("You don't have these many tokens.", npc, creature)
-			end
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 5 then
-			npc:openShopWindow(creature)
-			npcHandler:say("Let us see if I have what you need.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "no") and table.contains({ 1, 3, 4, 5 }, npcHandler:getTopic(playerId)) then
-		npcHandler:say("As you like.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
+		},
+	},
+	{
+		"relation",
+		when = is_member,
+		text = function(player)
+			return {
+				"Our relations improve with every mission you undertake on our behalf. Another way to improve your relations with us gnomes is to trade in minor crystal tokens. ...",
+				("Your renown amongst us gnomes is currently {%d}. Do you want to improve your standing by sacrificing tokens? One token will raise your renown by %d points."):format(bigfoots.renown(player:own()), RENOWN),
+			}
+		end,
+		yes = { text = "How many tokens do you want to trade?", answers = { gives_tokens } },
+		no = "As you like.",
+	},
+	{ "relation", text = "You are not even a recruit of the Bigfoots. Sorry I can't help you." },
+	{
+		"items",
+		text = "Do you need to buy any mission items?",
+		yes = { text = "Just ask me for a {trade} and see if I have what you need.", reset = true },
+		no = "As you like.",
+	},
+	{ "statue", text = "I can put the statues of {Deathstrike}, {Gnomevil} and {Abyssador} together, if you have all the pieces." },
+}
+for _, statue in ipairs(STATUES) do
+	answers[#answers + 1] = assembles(statue)
 end
+for _, good in ipairs(GOODS) do
+	answers[#answers + 1] = sells(good)
+end
+npcHandler:answers(answers)
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
-
-npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, onReleaseFocus)
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, function(_, player)
+	offers[player:getId()] = nil
+end)

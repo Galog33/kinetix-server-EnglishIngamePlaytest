@@ -485,11 +485,12 @@ function Room:open()
 		return false
 	end
 	local tile = world.tile(door.at)
-	local shut = tile and tile:item(door.shut)
+	local shut = door.shut and tile and tile:item(door.shut)
 	if shut then
 		shut:remove()
 	end
-	local way = world.create(DOORWAY, 1, door.at)
+	-- What is shut in no way of its own already leads somewhere.
+	local way = door.shut and world.create(DOORWAY, 1, door.at)
 	self.door_open = true
 	kinetix.after(door.seconds * 1000, function()
 		self.door_open = nil

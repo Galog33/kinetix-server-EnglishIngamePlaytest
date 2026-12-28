@@ -1,4 +1,3 @@
-dofile(DATA_DIRECTORY .. "/lib/quests/bigfoot_burden.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/grimvale.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/killing_in_the_name_of.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/svargrond_arena.lua")

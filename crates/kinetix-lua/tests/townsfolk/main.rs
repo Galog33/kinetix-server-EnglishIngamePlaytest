@@ -6,6 +6,7 @@
 //! `cargo test --release -p kinetix-lua --test townsfolk -- --ignored`
 #![allow(clippy::unwrap_used, clippy::panic)]
 
+mod bigfoots_burden;
 mod classics;
 #[path = "../common/mod.rs"]
 mod common;

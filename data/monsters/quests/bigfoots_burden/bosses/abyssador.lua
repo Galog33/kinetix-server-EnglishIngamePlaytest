@@ -8,7 +8,6 @@ monster("Abyssador", {
 	boss = { number = 887, rank = "archfoe" },
 
 	retarget = { every = 5, chance = 10 },
-	events = { "BossesWarzoneDeath" },
 
 	shouts = {
 		"*** STEALTH ***",

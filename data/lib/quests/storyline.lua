@@ -3,6 +3,7 @@
 
 -- Quests that are one long story: a single number, `Questline`, tells how far a
 -- player is, and the other values are for the quest log, for doors and so on.
+-- `storyline.new(prefix, "QuestLine")` is for one that has another name for it.
 --
 --     local story = storyline.new("U8_54.TheNewFrontier.")
 --
@@ -29,11 +30,12 @@ local known = {
 	from = 1, word = 1, also = 1, says = 1, to = 1, sets = 1, when = 1, run = 1, yes = 1, no = 1, answers = 1,
 }
 
-function storyline.new(prefix)
+function storyline.new(prefix, number)
+	number = number or "Questline"
 	local story = { QUEST = prefix }
 
 	function story.at(player)
-		return player:quest(prefix .. "Questline")
+		return player:quest(prefix .. number)
 	end
 
 	function story.get(player, name)
@@ -51,7 +53,7 @@ function storyline.new(prefix)
 		return function(player)
 			player = player:own()
 			if given.to then
-				story.set(player, { Questline = given.to })
+				story.set(player, { [number] = given.to })
 			end
 			if given.sets then
 				story.set(player, given.sets)

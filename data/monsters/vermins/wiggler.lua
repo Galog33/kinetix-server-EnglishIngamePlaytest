@@ -13,7 +13,6 @@ monster("Wiggler", {
 	prefers = { nearest = 70, most_harmful = 30 },
 	flees_below = 359,
 	avoids = { "fire", "energy" },
-	events = { "WigglerDeath" },
 
 	says = { "Zzzrp", "Crick! Crick!" },
 

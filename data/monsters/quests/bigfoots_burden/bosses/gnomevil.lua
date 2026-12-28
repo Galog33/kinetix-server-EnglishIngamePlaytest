@@ -9,7 +9,6 @@ monster("Gnomevil", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 10000, steady = 50,
-	events = { "BossesWarzoneDeath" },
 
 	says = {
 		"I'm feeling grrrreat!",

@@ -1,6 +1,6 @@
 monster("Deathstrike", {
 	description = "Deathstrike",
-	health = 200000, experience = 40000, speed = 235,
+	health = 200000, experience = 400000, speed = 235,
 	outfit = { look = 500 },
 	corpse = 16088,
 	reward_boss = true,
@@ -9,7 +9,6 @@ monster("Deathstrike", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 2000, steady = 50,
-	events = { "BossesWarzoneDeath" },
 
 	says = {
 		"Deeestructiooon!",

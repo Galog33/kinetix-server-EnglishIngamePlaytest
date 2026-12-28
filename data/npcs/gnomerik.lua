@@ -1,270 +1,252 @@
+local bigfoots = include("quests/bigfoots")
+
+-- The gnomish aptitude test. Each right answer is worth the same.
+local WORTH, TO_PASS = 7, 100
+local QUESTIONS = {
+	{
+		asks = {
+			"Imagine, during your travels you come upon a rare and unknown mushroom. Would you {A}) note down its specifics and location and look for a gnome to take care of it. ...",
+			"Or would you {B}) smash it to an unrecognisable pulp. Or would you {C}) pluck it to take it with you for further examination. Or would you {D}) try to become friends with the mushroom by singing questionable bar-room songs?",
+		},
+		right = "a",
+		praise = "Indeed an excellent and smart decision for an ungnomish lifeform.",
+	},
+	{
+		asks = {
+			"Imagine you wake up one morning and discover you have forgotten how to knot your shoelaces. Would you {A}) admit defeat and go to bed once more. ...",
+			"{B}) look for a gnome that can remind you how to do it. {C}) Despite the risk of injuring yourself, try to figure it out on your own. {D}) Use some pottery instead of shoes.",
+		},
+		right = "c",
+		praise = "That's the spirit! Initiative is always a good thing. Well most of the time.",
+	},
+	{
+		asks = {
+			"Now let us assume you see a gnome in danger. Would you {A}) not care because you must be imagining things. {B}) Save the gnome despite all odds and risk to your own life. ...",
+			"{C}) Inspire the gnome by singing the gnomish national anthem. {D}) Hide and loot his corpse if he dies.",
+		},
+		right = "b",
+		praise = "Although chances are the gnome will end up rescuing you instead, it is the attempt that counts.",
+	},
+	{
+		asks = {
+			"Imagine you were participating in a gnome-throwing competition. Would you {A}) do some physical calculations in advance to increase your chances of winning. ...",
+			"{B}) throw the gnome as safely as you can to ensure his safety. {C}) Sabotage the throwing gnomes of your competitors. {D}) Never participate in such an abominable competition.",
+		},
+		right = "d",
+		praise = "Of COURSE you wouldn't! NO ONE would!",
+	},
+	{
+		asks = {
+			"Now imagine you were given the order to guard a valuable and unique mushroom. You guard it for days and no one shows up to release you and you grow hungry. ...",
+			"Would you {A}) eat your boots. {B}) eat the mushroom. {C}) eat a bit of the mushroom. {D}) stick to your duty and continue starving.",
+		},
+		right = "d",
+		praise = "I can only hope that is your honest opinion.",
+	},
+	{
+		asks = "What do you think describes gnomish society best? {A}) Ingenuity {B}) Bravery {C}) Humility {D}) All of the above.",
+		right = "d",
+		praise = "Oh, you silver tongued devil almost made me blush. But of course you're right.",
+	},
+	{
+		asks = {
+			"How many bigfoot does it take to change a light crystal? {A}) Only one since it's a piece of mushroom cake. {B}) Light crystals are delicate products of gnomish science and should only be handled by certified gnomish experts. ...",
+			"{C}) Three. One to hold the crystal and two to turn him around. {D}) Five. A light crystal turner, a light crystal picker, a light crystal exchanger, a light crystal changing manager and finally a light crystal changing manager assistant.",
+		},
+		right = "b",
+		praise = "I knew this question was too easy.",
+	},
+	{
+		asks = {
+			"What is a pollyfluxed quantumresonator? {A}) Something funny. {B}) Something important. {C}) Something to be destroyed. ...",
+			"{D}) Sadly I am not a gnome and lack the intelligence and education to know about even the simplest of gnomish inventions.",
+		},
+		right = "d",
+		praise = "How true. How true. *sigh* But fear not! We gnomes are here to help!",
+	},
+	{
+		asks = {
+			"If your mushroom patch is infested with cave worms, would you {A}) place some green light crystals to drive them away. {B}) place some disharmonic crystals to drive them away. ...",
+			"{C}) burn everything down. {D}) switch your diet to cave worms.",
+		},
+		right = "a",
+		praise = "A well thought out answer I have to admit.",
+	},
+	{
+		asks = "What is the front part of a spear? Is it {A}) the pointed one. {B}) The blunt one. {C}) Whatever causes the most damage {D}) A spear is no weapon but a fruit that grows on surface trees.",
+		right = "a",
+		praise = "Ah, we have a true warrior here I guess.",
+	},
+	{
+		asks = {
+			"On a military campaign what piece of equipment would you need most? ...",
+			"Is it {A}) some tasty mushroom beer to keep the morale high. {B}) A large backpack to carry all the loot. {C}) A mighty weapon to vanquish the foes. {D}) Mushroom earplugs to be spared of the cries of agony of your opponents?",
+		},
+		right = "c",
+		praise = "You have no idea how many answer this question wrong.",
+	},
+	{
+		asks = "What comes first? {A}) safety {B}) I {C}) duty {D}) George",
+		right = "c",
+		praise = "That's the spirit!",
+	},
+	{
+		asks = "In case of emergency {A}) break glass {B}) break a leg {C}) have a break {D}) call a gnome?",
+		right = "d",
+		praise = "That's just what I'd do - if I weren't a gnome already, that is.",
+	},
+	{
+		asks = "The greatest disaster I can imagine is ... {A}) to fail the gnomes {B}) a ruined mushroom pie {C}) accidentally hammering my finger {D}) having some work to do",
+		right = "a",
+		praise = "Fear not. We don't expect too much of you anyway.",
+	},
+	{
+		asks = "What would your favourite pet be? {A}) A Krazzelzak of course. {B}) An Uxmoff to be honest. {C}) Montpiffs were always my favourite. {D}) A Humdrella and nothing else!",
+		right = "a",
+		praise = "Ha! A Krazzelzak would for sure fit someone like you!",
+	},
+	{
+		asks = "Why do you want to become a bigfoot? {A}) To become rich and famous. {B}) To become famous and rich. {C}) To become rich or famous. {D}) To serve the gnomish community in their struggle?",
+		right = "d",
+		praise = "Excellent! Well this concludes the test. Now let us see your {results}.",
+	},
+}
+
+local tests = {} -- by player: the question they are at, whether it was asked, and the points
+
+local function test_of(player)
+	return tests[player:getId()]
+end
+
+local function at(step, rule)
+	return function(player)
+		return bigfoots.at(player:own()) == step and (not rule or rule(player)) and true or false
+	end
+end
+
+local function is_over(player)
+	local test = test_of(player)
+	return test ~= nil and test.question > #QUESTIONS
+end
+
+local function is_asked(player)
+	local test = test_of(player)
+	return test ~= nil and test.asked == true
+end
+
+local function points(player)
+	return bigfoots.get(player:own(), "Test")
+end
+
+-- What he says to one of the four letters.
+local function answers(letter)
+	return {
+		"^%s*" .. letter .. "%W*$",
+		when = at(5, is_asked),
+		text = function(player)
+			local number = test_of(player).question
+			local question, is_last = QUESTIONS[number], number == #QUESTIONS
+			if question.right == letter then
+				return is_last and question.praise or question.praise .. " But let us continue with the {test}."
+			end
+			return is_last and "Wrong answer! The test is over, you can ask me for your {results}."
+				or "Wrong answer! But let us continue with the {test}."
+		end,
+		action = function(player)
+			local test = test_of(player)
+			if QUESTIONS[test.question].right == letter then
+				bigfoots.set(player:own(), { Test = points(player) + WORTH })
+			end
+			test.question, test.asked = test.question + 1, false
+		end,
+	}
+end
+
+local needs_beer = {
+	"recruit",
+	also = { "test", "result" },
+	when = function(player)
+		return bigfoots.get(player:own(), "NeedsBeer") == 1
+	end,
+	text = {
+		"I suggest you relax a bit with a fresh mushroom beer and we can talk after that. ...",
+		"Gnominus... He is the one you need right now, find him.",
+	},
+}
+
 local npcHandler = npc("Gnomerik", {
 	outfit = { look = 493, head = 3, body = 60, legs = 3, feet = 95 },
 	messages = {
 		greet = "Hello and welcome in the gnomish {recruitment} office.",
 	},
-	answers = {
-		{
-			"hi",
-			also = { "hello" },
-			text = "Hello and welcome in the gnomish {recruitment} office.",
-			greets = true,
-			when = function(player)
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 1 then
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine, 3)
-				end
-			end,
-		},
-	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+npcHandler:answers({
+	needs_beer,
+	bigfoots.step({
+		word = "recruit",
+		from = { 1, 4 },
+		says = "We are hiring people to fight in our so called Bigfoot company against the foes of gnomekind. Are you interested in joining?",
+		to = 3,
+		yes = {
+			text = "Excellent! Now let us begin with the gnomish aptitude test. Just tell me when you feel ready for the {test}!",
+			reset = true,
+			action = bigfoots.moves({ to = 5 }),
+		},
+	}),
+	bigfoots.step({
+		word = "recruit",
+		from = 5,
+		says = "Yes... Yes... <sigh>. We already talked about that. I can't remember if you have already tried the {test}, so lets get going.",
+	}),
+	{ "test", when = at(5, is_over), text = "The test is over, you can ask me for your {results}." },
+	{
+		"test",
+		when = at(5),
+		text = function(player)
+			local test = test_of(player)
+			return QUESTIONS[test and test.question or 1].asks
+		end,
+		action = function(player)
+			if not test_of(player) then
+				tests[player:getId()] = { question = 1 }
+				bigfoots.set(player:own(), { Test = 0 })
+			end
+			test_of(player).asked = true
+		end,
+	},
+	answers("a"),
+	answers("b"),
+	answers("c"),
+	answers("d"),
+	{
+		"result",
+		when = at(5, function(player)
+			return is_over(player) and points(player) >= TO_PASS
+		end),
+		text = function(player)
+			return ("You have passed the test with %d of %d possible points. Congratulations. You are ready to proceed with the more physical parts of your examination! Go and talk to Gnomespector about it."):format(points(player), #QUESTIONS * WORTH)
+		end,
+		action = bigfoots.moves({ to = 6 }),
+	},
+	{
+		"result",
+		when = at(5, is_over),
+		text = function(player)
+			return {
+				("You have failed the test with %d of %d possible points. You probably were just too nervous. ..."):format(points(player), #QUESTIONS * WORTH),
+				"I suggest you relax a bit with a fresh mushroom beer and we'll start over after that. Gnominus sells some beer. You should find him somewhere in the central chamber.",
+			}
+		end,
+		action = function(player)
+			tests[player:getId()] = nil
+			bigfoots.set(player:own(), { NeedsBeer = 1 })
+		end,
+	},
+	{ "result", when = at(5), text = "There are no results yet. Tell me when you are ready for the {test}." },
+})
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.NeedsBeer) == 1 then
-		if MsgContains(message, "recruit") or MsgContains(message, "test") or MsgContains(message, "result") then
-			npcHandler:say({ "I suggest you relax a bit with a fresh mushroom beer and we can talk after that. ...", "Gnominus... He is the one you need right now, find him." }, npc, creature)
-		end
-		return
-	end
-
-	if MsgContains(message, "recruit") then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			npcHandler:say("Yes... Yes... <sigh>. We already talked about that. I can't remember if you have already tried the {test}, so lets get going.", npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 3 then
-			npcHandler:say("We are hiring people to fight in our so called Bigfoot company against the foes of gnomekind. Are you interested in joining?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		end
-
-		-- TEST
-	elseif MsgContains(message, "test") then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			if npcHandler:getTopic(playerId) < 1 then
-				player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, 0)
-				npcHandler:say({
-					"Imagine, during your travels you come upon a rare and unknown mushroom. Would you {A}) note down its specifics and location and look for a gnome to take care of it. ...",
-					"Or would you {B}) smash it to an unrecognisable pulp. Or would you {C}) pluck it to take it with you for further examination. Or would you {D}) try to become friends with the mushroom by singing questionable bar-room songs?",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 2)
-			elseif npcHandler:getTopic(playerId) == 3 then
-				npcHandler:say({
-					"Imagine you wake up one morning and discover you have forgotten how to knot your shoelaces. Would you {A}) admit defeat and go to bed once more. ...",
-					"{B}) look for a gnome that can remind you how to do it. {C}) Despite the risk of injuring yourself, try to figure it out on your own. {D}) Use some pottery instead of shoes.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 4)
-			elseif npcHandler:getTopic(playerId) == 5 then
-				npcHandler:say({
-					"Now let us assume you see a gnome in danger. Would you {A}) not care because you must be imagining things. {B}) Save the gnome despite all odds and risk to your own life. ...",
-					"{C}) Inspire the gnome by singing the gnomish national anthem. {D}) Hide and loot his corpse if he dies.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 6)
-			elseif npcHandler:getTopic(playerId) == 7 then
-				npcHandler:say({
-					"Imagine you were participating in a gnome-throwing competition. Would you {A}) do some physical calculations in advance to increase your chances of winning. ...",
-					"{B}) throw the gnome as safely as you can to ensure his safety. {C}) Sabotage the throwing gnomes of your competitors. {D}) Never participate in such an abominable competition.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 8)
-			elseif npcHandler:getTopic(playerId) == 9 then
-				npcHandler:say({
-					"Now imagine you were given the order to guard a valuable and unique mushroom. You guard it for days and no one shows up to release you and you grow hungry. ...",
-					"Would you {A}) eat your boots. {B}) eat the mushroom. {C}) eat a bit of the mushroom. {D}) stick to your duty and continue starving.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 10)
-			elseif npcHandler:getTopic(playerId) == 11 then
-				npcHandler:say("What do you think describes gnomish society best? {A}) Ingenuity {B}) Bravery {C}) Humility {D}) All of the above.", npc, creature)
-				npcHandler:setTopic(playerId, 12)
-			elseif npcHandler:getTopic(playerId) == 13 then
-				npcHandler:say({
-					"How many bigfoot does it take to change a light crystal? {A}) Only one since it's a piece of mushroom cake. {B}) Light crystals are delicate products of gnomish science and should only be handled by certified gnomish experts. ...",
-					"{C}) Three. One to hold the crystal and two to turn him around. {D}) Five. A light crystal turner, a light crystal picker, a light crystal exchanger, a light crystal changing manager and finally a light crystal changing manager assistant.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 14)
-			elseif npcHandler:getTopic(playerId) == 15 then
-				npcHandler:say({
-					"What is a pollyfluxed quantumresonator? {A}) Something funny. {B}) Something important. {C}) Something to be destroyed. ...",
-					"{D}) Sadly I am not a gnome and lack the intelligence and education to know about even the simplest of gnomish inventions.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 16)
-			elseif npcHandler:getTopic(playerId) == 17 then
-				npcHandler:say({
-					"If your mushroom patch is infested with cave worms, would you {A}) place some green light crystals to drive them away. {B}) place some disharmonic crystals to drive them away. ...",
-					"{C}) burn everything down. {D}) switch your diet to cave worms.",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 18)
-			elseif npcHandler:getTopic(playerId) == 19 then
-				npcHandler:say("What is the front part of a spear? Is it {A}) the pointed one. {B}) The blunt one. {C}) Whatever causes the most damage {D}) A spear is no weapon but a fruit that grows on surface trees.", npc, creature)
-				npcHandler:setTopic(playerId, 20)
-			elseif npcHandler:getTopic(playerId) == 21 then
-				npcHandler:say({
-					"On a military campaign what piece of equipment would you need most? ...",
-					"Is it {A}) some tasty mushroom beer to keep the morale high. {B}) A large backpack to carry all the loot. {C}) A mighty weapon to vanquish the foes. {D}) Mushroom earplugs to be spared of the cries of agony of your opponents?",
-				}, npc, creature)
-				npcHandler:setTopic(playerId, 22)
-			elseif npcHandler:getTopic(playerId) == 23 then
-				npcHandler:say("What comes first? {A}) safety {B}) I {C}) duty {D}) George", npc, creature)
-				npcHandler:setTopic(playerId, 24)
-			elseif npcHandler:getTopic(playerId) == 25 then
-				npcHandler:say("In case of emergency {A}) break glass {B}) break a leg {C}) have a break {D}) call a gnome?", npc, creature)
-				npcHandler:setTopic(playerId, 26)
-			elseif npcHandler:getTopic(playerId) == 27 then
-				npcHandler:say("The greatest disaster I can imagine is ... {A}) to fail the gnomes {B}) a ruined mushroom pie {C}) accidentally hammering my finger {D}) having some work to do", npc, creature)
-				npcHandler:setTopic(playerId, 28)
-			elseif npcHandler:getTopic(playerId) == 29 then
-				npcHandler:say("What would your favourite pet be? {A}) A Krazzelzak of course. {B}) An Uxmoff to be honest. {C}) Montpiffs were always my favourite. {D}) A Humdrella and nothing else!", npc, creature)
-				npcHandler:setTopic(playerId, 30)
-			elseif npcHandler:getTopic(playerId) == 31 then
-				npcHandler:say("Why do you want to become a bigfoot? {A}) To become rich and famous. {B}) To become famous and rich. {C}) To become rich or famous. {D}) To serve the gnomish community in their struggle?", npc, creature)
-				npcHandler:setTopic(playerId, 32)
-			end
-		end
-		-- ANSWERS
-	elseif message:lower() == "a" then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			if (npcHandler:getTopic(playerId) % 2) == 0 then
-				if npcHandler:getTopic(playerId) == 2 then
-					npcHandler:say("Indeed an excellent and smart decision for an ungnomish lifeform. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 18 then
-					npcHandler:say("A well thought out answer I have to admit. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 20 then
-					npcHandler:say("Ah, we have a true warrior here I guess. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 28 then
-					npcHandler:say("Fear not. We don't expect too much of you anyway. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 30 then
-					npcHandler:say("Ha! A Krazzelzak would for sure fit someone like you! But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				else
-					if npcHandler:getTopic(playerId) < 33 then
-						npcHandler:say("Wrong answer!", npc, creature)
-						npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-						if npcHandler:getTopic(playerId) >= 33 then
-							npcHandler:say("Stop it! The test is over, you can ask me for your {results}.", npc, creature)
-						end
-					end
-				end
-			end
-		end
-	elseif message:lower() == "b" then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			if (npcHandler:getTopic(playerId) % 2) == 0 then
-				if npcHandler:getTopic(playerId) == 6 then
-					npcHandler:say("Although chances are the gnome will end up rescuing you instead, it is the attempt that counts. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 14 then
-					npcHandler:say("I knew this question was too easy. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				else
-					if npcHandler:getTopic(playerId) < 33 then
-						npcHandler:say("Wrong answer!", npc, creature)
-						npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-						if npcHandler:getTopic(playerId) >= 33 then
-							npcHandler:say("Stop it! The test is over, you can ask me for your {results}.")
-						end
-					end
-				end
-			end
-		end
-	elseif message:lower() == "c" then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			if (npcHandler:getTopic(playerId) % 2) == 0 then
-				if npcHandler:getTopic(playerId) == 4 then
-					npcHandler:say("That's the spirit! Initiative is always a good thing. Well most of the time. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 22 then
-					npcHandler:say("You have no idea how many answer this question wrong. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 24 then
-					npcHandler:say("That's the spirit! But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				else
-					if npcHandler:getTopic(playerId) < 33 then
-						npcHandler:say("Wrong answer!", npc, creature)
-						npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-						if npcHandler:getTopic(playerId) >= 33 then
-							npcHandler:say("Stop it! The test is over, you can ask me for your {results}.", npc, creature)
-						end
-					end
-				end
-			end
-		end
-	elseif message:lower() == "d" then
-		if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine) == 5 then
-			if (npcHandler:getTopic(playerId) % 2) == 0 then
-				if npcHandler:getTopic(playerId) == 8 then
-					npcHandler:say("Of COURSE you wouldn't! NO ONE would! But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 10 then
-					npcHandler:say("I can only hope that is your honest opinion. But let us continue with the test.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 12 then
-					npcHandler:say("Oh, you silver tongued devil almost made me blush. But of course you're right. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 16 then
-					npcHandler:say("How true. How true. *sigh* But fear not! We gnomes are here to help! But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 26 then
-					npcHandler:say("That's just what I'd do - if I weren't a gnome already, that is. But let us continue with the {test}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				elseif npcHandler:getTopic(playerId) == 32 then
-					npcHandler:say("Excellent! Well this concludes the test. Now let us see your {results}.", npc, creature)
-					player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test, player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) + 7)
-					npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-				else
-					if npcHandler:getTopic(playerId) < 33 then
-						npcHandler:say("Wrong answer!", npc, creature)
-						npcHandler:setTopic(playerId, npcHandler:getTopic(playerId) + 1)
-						if npcHandler:getTopic(playerId) >= 33 then
-							npcHandler:say("Stop it! The test is over, you can ask me for your {results}.", npc, creature)
-						end
-					end
-				end
-			end
-		end
-		-- TEST
-	elseif MsgContains(message, "result") then
-		if npcHandler:getTopic(playerId) == 33 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) < 100 then
-				player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.NeedsBeer, 1)
-				npcHandler:say({
-					"You have failed the test with " .. player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) .. " of 112 possible points. You probably were just too nervous. ...",
-					"I suggest you relax a bit with a fresh mushroom beer and we'll start over after that. Gnominus sells some beer. You should find him somewhere in the central chamber.",
-				}, npc, creature)
-			else
-				npcHandler:say("You have passed the test with " .. player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Test) .. " of 112 possible points. Congratulations. You are ready to proceed with the more physical parts of your examination! Go and talk to Gnomespector about it.", npc, creature)
-				player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine, 6)
-			end
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Excellent! Now let us begin with the gnomish aptitude test. Just tell me when you feel ready for the {test}!", npc, creature)
-			player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.QuestLine, 5)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+-- Who leaves in the middle begins again.
+npcHandler:setCallback(CALLBACK_REMOVE_INTERACTION, function(_, player)
+	tests[player:getId()] = nil
+end)
