@@ -168,6 +168,10 @@ Baixe o pacote novo e extraia por cima. O config.toml, o mapa e os arquivos do
 cliente não vêm no pacote, então continuam como estão. Se você mudou algo na
 pasta data, guarde uma cópia antes.
 
+Enquanto o servidor está em desenvolvimento, uma versão nova pode não abrir o
+banco do jogo de uma anterior. Nada nele é apagado: crie outro banco vazio e
+informe o nome dele em name, em [database].
+
 
 PROBLEMAS
 

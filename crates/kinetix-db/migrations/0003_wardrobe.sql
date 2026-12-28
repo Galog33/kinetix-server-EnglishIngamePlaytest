@@ -1,14 +1,3 @@
--- The mount ridden last, by number, with its colors, and the look of the
--- familiar. Zeros for none.
-ALTER TABLE characters
-    ADD COLUMN mount SMALLINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN mount_head TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN mount_body TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN mount_legs TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN mount_feet TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN any_mount TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN familiar SMALLINT UNSIGNED NOT NULL DEFAULT 0;
-
 CREATE TABLE character_outfits (
     character_id INT UNSIGNED NOT NULL,
     look SMALLINT UNSIGNED NOT NULL,

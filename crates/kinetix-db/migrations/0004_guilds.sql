@@ -75,5 +75,3 @@ CREATE TABLE guild_war_kills (
     CONSTRAINT guild_war_kills_war FOREIGN KEY (war_id)
         REFERENCES guild_wars (id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
-
-ALTER TABLE world ADD COLUMN guilds_imported_at DATETIME NULL;

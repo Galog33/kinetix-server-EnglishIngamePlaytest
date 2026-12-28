@@ -1,8 +1,3 @@
--- Dust for the forge and the most of it a character can have.
-ALTER TABLE characters
-    ADD COLUMN dust SMALLINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN dust_limit SMALLINT UNSIGNED NOT NULL DEFAULT 100;
-
 -- The last things a character did at the forge.
 CREATE TABLE character_forgings (
     character_id INT UNSIGNED NOT NULL,

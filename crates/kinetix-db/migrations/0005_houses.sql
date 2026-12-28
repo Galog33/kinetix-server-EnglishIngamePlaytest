@@ -40,18 +40,3 @@ CREATE TABLE house_debts (
     account_id INT UNSIGNED NOT NULL PRIMARY KEY,
     ends_at BIGINT UNSIGNED NOT NULL
 ) ENGINE = InnoDB;
-
--- Items on the floor of a house are in the same table as those of characters:
--- so the number of an item cannot be in both.
-ALTER TABLE items
-    MODIFY COLUMN character_id INT UNSIGNED NULL,
-    ADD COLUMN house_id INT UNSIGNED NULL AFTER character_id,
-    -- The tile, for what lies on the floor.
-    ADD COLUMN x SMALLINT UNSIGNED NULL,
-    ADD COLUMN y SMALLINT UNSIGNED NULL,
-    ADD COLUMN z TINYINT UNSIGNED NULL,
-    ADD KEY items_house (house_id),
-    ADD CONSTRAINT items_house FOREIGN KEY (house_id) REFERENCES houses (id),
-    ADD CONSTRAINT items_one_holder CHECK ((character_id IS NULL) <> (house_id IS NULL));
-
-ALTER TABLE world ADD COLUMN houses_imported_at DATETIME NULL;

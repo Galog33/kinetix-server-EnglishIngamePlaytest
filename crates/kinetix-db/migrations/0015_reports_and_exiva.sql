@@ -21,6 +21,9 @@ CREATE TABLE reports (
     created_at DATETIME NOT NULL DEFAULT (UTC_TIMESTAMP()),
     -- When someone of the staff was done with it.
     handled_at DATETIME NULL,
+    -- Who that was. The name stays even if the character does not.
+    handled_by_id INT UNSIGNED NULL,
+    handled_by_name VARCHAR(29) NULL,
     KEY reports_waiting (handled_at, created_at),
     KEY reports_reporter (reporter_id, created_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

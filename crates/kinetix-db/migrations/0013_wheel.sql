@@ -1,10 +1,3 @@
--- The wheel of destiny: one bit for each scroll read, whether the first gems
--- were given, and seconds of fighting until the gift of life works again.
-ALTER TABLE characters
-    ADD COLUMN wheel_scrolls TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN wheel_began TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    ADD COLUMN gift_left INT UNSIGNED NOT NULL DEFAULT 0;
-
 -- Promotion points in each slice, numbered from 1 as the client does.
 CREATE TABLE character_wheel (
     character_id INT UNSIGNED NOT NULL,

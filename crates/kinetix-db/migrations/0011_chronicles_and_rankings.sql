@@ -36,11 +36,3 @@ CREATE TABLE character_scores (
     CONSTRAINT character_scores_character FOREIGN KEY (character_id)
         REFERENCES characters (id) ON DELETE CASCADE
 ) ENGINE = InnoDB;
-
--- Staff plays but does not compete.
-ALTER TABLE characters
-    ADD COLUMN is_staff TINYINT UNSIGNED NOT NULL DEFAULT 0;
-
--- Rankings of skills read the best ones only.
-CREATE INDEX characters_experience ON characters (experience);
-CREATE INDEX character_skills_ranking ON character_skills (skill, level, tries);
