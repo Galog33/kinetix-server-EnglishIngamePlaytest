@@ -1,3 +1,5 @@
+local interrogation = include("quests/interrogation")
+
 local npcHandler = npc("Walter, The Guard", {
 	outfit = { look = 131, head = 19, body = 19, legs = 38, feet = 38 },
 	messages = {
@@ -58,39 +60,9 @@ local npcHandler = npc("Walter, The Guard", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "trouble") and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.WalterGuard) < 1 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) ~= -1 then
-		npcHandler:say("I think there is a pickpocket in town.", npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "authorities") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Well, sooner or later we will get hold of that delinquent. That's for sure.", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "avoided") then
-		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("You can't tell by a person's appearance who is a pickpocket and who isn't. You simply can't close the city gates for everyone.", npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "gods would allow") then
-		if npcHandler:getTopic(playerId) == 3 then
-			npcHandler:say("If the gods had created the world a paradise, no one had to steal at all.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			if player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.WalterGuard) < 1 then
-				player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.WalterGuard, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01, player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) + 1) -- The Inquisition Questlog- "Mission 1: Interrogation"
-				player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-			end
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers(interrogation.of("Walter", {
+	{ "trouble", "I think there is a pickpocket in town." },
+	{ "authorities", "Well, sooner or later we will get hold of that delinquent. That's for sure." },
+	{ "avoided", "You can't tell by a person's appearance who is a pickpocket and who isn't. You simply can't close the city gates for everyone." },
+	{ "gods would allow", "If the gods had created the world a paradise, no one had to steal at all." },
+}))

@@ -7,27 +7,27 @@ local npcHandler = npc("Tehlim", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) == step
 	end
-
-	if MsgContains(message, "mission") then
-		if Player(creature):getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue) == 5 then
-			npcHandler:say("I warn you, those trolls are WAY more dangerous than the usual kind. Alone, I can't do anything for my brothers. Find a way to the trolls' hideout and rescue my brothers. Are you willing to help me?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			Player(creature):setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 6)
-			npcHandler:say(" Great! I hope you find my brothers. Good luck!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function goes_to(quest, step, starts)
+	return function(player)
+		player:own():set_quest(BEREGAR .. quest, step)
+		if starts then
+			player:own():set_quest(BEREGAR .. "DefaultStart", 1)
+		end
+	end
+end
+
+npcHandler:answers({
+	{
+		"mission", when = at("RoyalRescue", 5),
+		text = "I warn you, those trolls are WAY more dangerous than the usual kind. Alone, I can't do anything for my brothers. Find a way to the trolls' hideout and rescue my brothers. Are you willing to help me?",
+		yes = { text = "Great! I hope you find my brothers. Good luck!", action = goes_to("RoyalRescue", 6), reset = true },
+	},
+})

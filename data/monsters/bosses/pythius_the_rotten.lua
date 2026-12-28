@@ -8,7 +8,6 @@ monster("Pythius The Rotten", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "fire" },
-	events = { "PythiusTheRottenDeath" },
 
 	shouts = {
 		"YOU'LL NEVER GET MY TREASURE!",

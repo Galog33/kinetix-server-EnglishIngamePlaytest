@@ -7,7 +7,7 @@ Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em al
 | `tibiadrome.lua` | A arena do Tibiadrome, onda por onda. Pontos, níveis e prêmios: `../../lib/tibiadrome.lua` |
 | `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Sala com alavanca e luta em fases |
 | `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
-| `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
+| `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
 | Os outros | Só salas com alavanca |
 
 O que alguns dos outros chefes fazem ao apanhar ainda está em `data/global/scripts/quests`.

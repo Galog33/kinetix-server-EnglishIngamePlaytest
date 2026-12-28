@@ -9,7 +9,6 @@ monster("Golgordan", {
 
 	retarget = { every = 7, chance = 10 },
 	steady = 85,
-	events = { "InquisitionBossDeath" },
 
 	says = { "Latrivan, you fool!", "We are the right hand and the left hand of the seven!" },
 

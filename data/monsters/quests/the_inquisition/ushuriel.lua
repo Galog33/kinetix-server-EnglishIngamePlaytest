@@ -10,7 +10,6 @@ monster("Ushuriel", {
 	retarget = { every = 5, chance = 8 },
 	steady = 85,
 	avoids = { "fire", "energy", "poison" },
-	events = { "InquisitionBossDeath" },
 
 	says = {
 		"You can't run or hide forever!",

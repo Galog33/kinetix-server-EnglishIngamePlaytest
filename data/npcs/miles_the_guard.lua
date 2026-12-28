@@ -1,3 +1,5 @@
+local interrogation = include("quests/interrogation")
+
 local npcHandler = npc("Miles, The Guard", {
 	outfit = { look = 131, body = 19, legs = 19, feet = 19 },
 	messages = {
@@ -59,33 +61,9 @@ local npcHandler = npc("Miles, The Guard", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "trouble") and npcHandler:getTopic(playerId) ~= 3 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.MilesGuard) < 1 and player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) ~= -1 then
-		npcHandler:say("I'm fine. There's no trouble at all.", npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "foresight of the authorities") and npcHandler:getTopic(playerId) == 1 then
-		npcHandler:say("Well, of course. We live in safety and peace.", npc, creature)
-		npcHandler:setTopic(playerId, 2)
-	elseif MsgContains(message, "also for the gods") and npcHandler:getTopic(playerId) == 2 then
-		npcHandler:say("I think the gods are looking after us and their hands shield us from evil.", npc, creature)
-		npcHandler:setTopic(playerId, 3)
-	elseif MsgContains(message, "trouble will arise in the near future") and npcHandler:getTopic(playerId) == 3 then
-		npcHandler:say("I think the gods and the government do their best to keep away harm from the citizens.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-		if player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.MilesGuard) < 1 then
-			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.MilesGuard, 1)
-			player:setStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01, player:getStorageValue(Storage.Quest.U8_2.TheInquisitionQuest.Mission01) + 1) -- The Inquisition Questlog- "Mission 1: Interrogation"
-			player:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers(interrogation.of("Miles", {
+	{ "trouble", "I'm fine. There's no trouble at all." },
+	{ "foresight of the authorities", "Well, of course. We live in safety and peace." },
+	{ "also for the gods", "I think the gods are looking after us and their hands shield us from evil." },
+	{ "trouble will arise in the near future", "I think the gods and the government do their best to keep away harm from the citizens." },
+}))

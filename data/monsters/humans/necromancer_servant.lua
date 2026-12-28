@@ -8,7 +8,6 @@ monster("Necromancer Servant", {
 	prefers = { nearest = 100 },
 	distance = 4, flees_below = 10,
 	avoids = { "fire", "energy" },
-	events = { "NecromancerServantDeath" },
 
 	loot = {
 		{ "gold coin", chance = 74.23, count = 70 },

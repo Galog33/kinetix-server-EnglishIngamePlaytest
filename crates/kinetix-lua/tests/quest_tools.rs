@@ -243,6 +243,13 @@ fn picks_break_what_is_in_the_way() {
     // Pythius: steam cools the lava and shows a portal.
     let steam = at(32_551, 31_379, 15);
     game.dig(PICK, steam, 8425);
+    assert!(game.has(steam, 8425), "it asks for level 100");
+    {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(game.player).unwrap();
+        player.player_mut().unwrap().level = 100;
+    }
+    game.dig(PICK, steam, 8425);
     assert_eq!(game.types_at(steam), [5815]);
     assert!(game.has(at(32_551, 31_376, 15), 1949));
 
@@ -327,15 +334,17 @@ fn shovels_do_what_quests_want() {
         game.dig(SHOVEL, tear, 19_099);
     }
     assert_eq!(game.carried(19_084), 3);
-    game.set(&format!("{digger}Mission49"), 1);
-    game.set(&format!("{digger}Mission71"), 1);
-    for grave in [at(32_990, 32_452, 10), at(33_101, 32_428, 11)] {
+    for (step, grave) in [
+        ("49", at(32_990, 32_452, 10)),
+        ("71", at(33_101, 32_428, 11)),
+    ] {
+        game.set(&format!("{digger}Mission{step}"), 1);
         game.dig(SHOVEL, grave, 19_099);
         game.dig(SHOVEL, grave, 19_099);
     }
     game.is_at(&format!("{digger}Mission50"), 1);
     game.is_at(&format!("{digger}Mission71"), 2);
-    assert_eq!(game.carried(18_933), 2);
+    assert_eq!([game.carried(18_933), game.carried(19_146)], [1, 1]);
 
     // Ferumbras' Ascension: once.
     let tomb = at(33_388, 32_358, 11);

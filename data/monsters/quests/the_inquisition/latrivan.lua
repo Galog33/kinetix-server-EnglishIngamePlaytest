@@ -10,7 +10,6 @@ monster("Latrivan", {
 	retarget = { every = 5, chance = 8 },
 	steady = 85,
 	avoids = { "fire", "energy", "poison" },
-	events = { "InquisitionBossDeath" },
 
 	says = { "Colateral damage is so fun!", "Golgordan you fool!", "We are the brothers of fear!" },
 	shouts = { "I might reward you for killing my brother ~ with a swift death!" },

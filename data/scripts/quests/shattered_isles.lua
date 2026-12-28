@@ -85,3 +85,17 @@ on.step_in({
 		world.effect(player:position(), "burning")
 	end,
 })
+
+-- Setting the catapults of Nargor on fire for Raymond Striker.
+include("tools/quests").want("fire_bug", {
+	unique_id = 2273,
+	run = function(use, _, tile)
+		local player = use.player
+		if player:quest(ISLES .. "RaysMission2") ~= 1 or player:quest(ISLES .. "ReputationInSabrehaven") ~= 15 then
+			return false
+		end
+		player:set_quest(ISLES .. "RaysMission2", 2)
+		player:set_quest(ISLES .. "ReputationInSabrehaven", 16)
+		world.effect(tile.position, "burning")
+	end,
+})

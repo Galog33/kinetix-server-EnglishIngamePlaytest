@@ -1,7 +1,11 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- The Hidden City of Beregar.
+-- The Hidden City of Beregar: the way in, the gates of the tavern, the elevator
+-- and the lava before Pythius. The wagons are in beregar_wagons.lua and the
+-- fight in fights/pythius.lua.
+local passages = include("quests/passages")
+local places = include("quests/places")
 local quests = include("tools/quests")
 
 local POFF = 3
@@ -18,60 +22,74 @@ quests.want("pick", {
 	end,
 })
 
--- Rubble on the rails. It holds the tunnel up until there are beams to do it.
-quests.want("pick", {
-	action_id = 40028,
-	run = function(use, rubble, tile)
-		local wall = world.tile(world.position(32617, 31513, 9))
-		local archway = world.tile(world.position(32617, 31514, 9))
-		if wall:item(1272) and archway:item(1624) then
-			rubble:remove()
-			world.effect(tile.position, POFF)
-		else
-			use.player:message("You can't remove this pile since it's currently holding up the tunnel.")
+-- Who finds the first wagon learns to use them all.
+on.step_in({
+	action_id = 50091,
+	run = function(step)
+		local player = step.creature
+		if player:is_player() and player:quest(BEREGAR .. "OreWagon") ~= 1 then
+			player:set_quest(BEREGAR .. "OreWagon", 1)
+			player:message("You have found the entrance to the hidden city of Beregar and may now use the ore wagon.")
 		end
 	end,
 })
 
--- Coal goes from the pile to the wagon, and from there to the crucible.
-local COAL, WAGON, CRUCIBLE = 7921, 7131, 7814
-local RIDES, FILLED = 40023, 50119
+-- The elevator, once Xorlosh has his gear wheels.
+for action, to in pairs({ [50092] = world.position(32612, 31499, 15), [50093] = world.position(32612, 31499, 14) }) do
+	passages.open({
+		action_id = action, to = to,
+		may = function(player)
+			return player:quest(BEREGAR .. "GoingDown") == 2, "You don't know how to use this yet."
+		end,
+	})
+end
 
-quests.want("shovel", {
-	action_id = 50118,
-	run = function(_, _, tile)
-		local rails = world.tile(world.position(32717, 31492, 11))
-		if not rails:item(WAGON) or rails:item(COAL) then
-			return false
+-- The gates beside the tavern: a lever on either side, two fields to shut.
+local GATE = { 1613, 1608 }
+
+on.use({
+	action_id = 30005,
+	run = function(use)
+		local lever = use.item:position()
+		local x = lever.x < 32580 and 32569 or 32600
+		local fields = { world.position(x, 31421, 9), world.position(x, 31422, 9) }
+		for _, at in ipairs(fields) do
+			if #world.tile(at):creatures() > 0 then
+				use.player:refuse("not possible")
+				return
+			end
 		end
-		world.create(COAL, 1, rails.position):set_attribute("action_id", RIDES)
-		world.effect(tile.position, POFF)
+		local shut = world.tile(fields[1]):item(GATE[1]) ~= nil
+		for _, at in ipairs(fields) do
+			for _, kind in ipairs(GATE) do
+				if shut then
+					places.take(kind, at)
+				else
+					world.create(kind, 1, at)
+				end
+			end
+		end
+		use.item:become(use.item:type() == places.LEVER and places.PULLED or places.LEVER)
 	end,
 })
 
-quests.want("shovel", {
-	position = world.position(32699, 31492, 11),
-	run = function(_, _, tile)
-		local coal, wagon = tile:item(COAL), tile:item(WAGON)
-		local crucible = world.tile(world.position(32699, 31494, 11)):item(CRUCIBLE)
-		if not coal or not wagon or not crucible then
-			return false
-		end
-		coal:remove()
-		wagon:set_attribute("action_id", RIDES)
-		crucible:set_attribute("action_id", FILLED)
-		world.effect(tile.position, POFF)
+-- A ladder too broken to be climbed the common way.
+on.use({
+	action_id = 40022,
+	run = function(use)
+		use.player:teleport(world.position(32681, 31507, 10))
+		world.effect(use.player:position(), "teleport")
 	end,
 })
 
 -- Firewalker Boots: letting the steam out cools the lava on the way to
--- Pythius. Stepping into the portal puts everything back.
+-- Pythius. The fight puts everything back.
 local LAVA, COOLED, ROCK, PORTAL, TO_PYTHIUS = 21477, 5815, 1791, 1949, 50126
 
 quests.want("pick", {
 	action_id = 50127,
 	run = function(use, steam, tile)
-		if use.player:quest(BEREGAR .. "FirewalkerBoots") == 1 then
+		if use.player:level() < 100 or use.player:quest(BEREGAR .. "FirewalkerBoots") == 1 then
 			return false
 		end
 		steam:remove()
@@ -99,38 +117,18 @@ quests.want("pick", {
 	end,
 })
 
--- The bridge of the mine: first the beams, then the rails.
-local BEAM_BELOW, BEAMS, RAILS, broken = 4597, 5770, 7122, { 295, 291 }
-local BRIDGE, WOOD, TIES, FITTING, NAIL = 40021, 5901, 9114, 9115, 953
-
-local function spend(player, things)
-	for _, thing in ipairs(things) do
-		if player:carries(thing[1]) < thing[2] then
-			return false
+-- Pythius the living lets those through who gave him something precious.
+passages.open({
+	unique_id = 50127, effect = false,
+	to = function(player)
+		if player:wait_left("the offering to Pythius") > 0 then
+			local to = world.position(32601, 31397, 14)
+			world.effect(player:position(), "teleport")
+			world.effect(to, "teleport")
+			return to
 		end
-	end
-	for _, thing in ipairs(things) do
-		player:take(thing[1], thing[2])
-	end
-	player:say("KLING KLONG!")
-	return true
-end
-
-quests.want("hammer", {
-	position = world.position(32571, 31508, 9),
-	run = function(use, _, tile)
-		if tile:item(BEAMS) then
-			if not tile:item(RAILS) and spend(use.player, { { TIES, 1 }, { FITTING, 2 }, { NAIL, 3 } }) then
-				world.create(RAILS, 1, tile.position)
-			end
-		elseif tile:item(BEAM_BELOW) and spend(use.player, { { WOOD, 3 }, { NAIL, 3 } }) then
-			for _, kind in ipairs(broken) do
-				local item = tile:item(kind)
-				if item then
-					item:remove()
-				end
-			end
-			world.create(BEAMS, 1, tile.position):set_attribute("action_id", BRIDGE)
-		end
+		world.effect(player:position(), "fire area")
+		player:say("OFFER ME SOMETHING IF YOU WANT TO PASS!", world.position(32589, 31407, 15), player)
+		return world.position(32598, 31406, 15)
 	end,
 })

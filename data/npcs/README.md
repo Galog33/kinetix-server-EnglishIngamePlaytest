@@ -59,13 +59,13 @@ Na frase `trade` e nas respostas, `|SHOPS|` vira os nomes das listas.
 
 ## Respostas
 
-Cada linha de `answers` começa com as palavras que o jogador diz. Duas palavras, `{ "comprar", "corda" }`, precisam aparecer nessa ordem. Vale a primeira linha que servir, e maiúsculas não importam.
+Cada linha de `answers` começa com as palavras que o jogador diz. Duas palavras, `{ "comprar", "corda" }`, precisam aparecer nessa ordem. Vale a primeira linha que servir, e maiúsculas não importam. A palavra vazia, `""`, serve para tudo o que nenhuma outra linha entendeu, menos os cumprimentos.
 
 | Opção | O que faz |
 |---|---|
-| `text` | O que responde. Uma lista vira várias falas, uma depois da outra |
+| `text` | O que responde. Uma lista vira várias falas, uma depois da outra. Uma função que recebe o jogador serve para textos que mudam, como "faltam 5" |
 | `also` | Outras palavras para a mesma resposta |
-| `when` | Função que diz se a linha vale para esse jogador. Se não vale, a próxima é tentada |
+| `when` | Função que diz se a linha vale para esse jogador. Se não vale, a próxima é tentada. Recebe o jogador, os números que ele disse e a frase, em minúsculas |
 | `action` | Função que roda junto com a resposta |
 | `yes`, `no`, `otherwise` | O que vem depois: um texto, ou uma tabela com as mesmas opções |
 | `answers` | Outras palavras que ele espera depois desta |
@@ -107,6 +107,9 @@ local npcHandler, keywordHandler, npcType = npc("Maria", { ... })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, message)
 	-- o que nenhuma resposta da tabela entendeu
+end)
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player, message)
+	return player:getLevel() >= 20 -- com false, a conversa não começa
 end)
 ```
 

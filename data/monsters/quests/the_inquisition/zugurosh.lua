@@ -9,7 +9,6 @@ monster("Zugurosh", {
 
 	retarget = { every = 5, chance = 15 },
 	flees_below = 4500, steady = 85,
-	events = { "InquisitionBossDeath" },
 
 	says = {
 		"You will run out of resources soon enough!",

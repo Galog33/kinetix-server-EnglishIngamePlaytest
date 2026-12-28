@@ -8,7 +8,6 @@ monster("Earth Overlord", {
 
 	retarget = { every = 20, chance = 30 },
 	flees_below = 1, steady = 80,
-	events = { "ElementalOverlordDeath" },
 
 	loot = {
 		{ "gold coin", count = 100 },

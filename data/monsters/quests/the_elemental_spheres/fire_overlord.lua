@@ -8,7 +8,6 @@ monster("Fire Overlord", {
 	reward_boss = true,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "ElementalOverlordDeath" },
 
 	loot = {
 		{ "gold coin", chance = 50, count = 75 },

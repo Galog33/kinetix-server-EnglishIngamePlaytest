@@ -11,48 +11,61 @@ local npcHandler = npc("Oblivion", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local drefia = include("quests/drefia")
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(from, to)
+	return function(player)
+		return drefia.between(player:own(), from, to or from)
 	end
-
-	if (MsgContains(message, "scroll") or MsgContains(message, "mission")) and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission44) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission45) < 1 then
-		npcHandler:say("Lost. Hidden. The keys are shadow names. Find them, they will talk to me and reveal what is hidden. Will you go on that quest?", npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission44) == 1 then
-		npcHandler:say({
-			"Then into the vampire crypts, deep down, you must go. ...",
-			"There... three graves where the shadows swirl, unseen. The first one: name the colour of the silent gong. Then ...",
-			"The second: the name that is silent now in the halls of Darkstone ...",
-			"The third: the lost beauty of Dunesea. It must be remembered, the shadows command it. Go now.",
-		}, npc, creature)
-		player:setStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission45, 1)
-		npcHandler:setTopic(playerId, 0)
-	elseif (MsgContains(message, "scroll") or MsgContains(message, "mission")) and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission48) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49) < 1 then
-		npcHandler:say("Yes. Have you gone there and found what you sought?", npc, creature)
-		npcHandler:setTopic(playerId, 2)
-	elseif (MsgContains(message, "yes")) and npcHandler:getTopic(playerId) == 2 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission48) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49) < 1 then
-		npcHandler:say("Tell me. Begin with the colour.", npc, creature)
-		npcHandler:setTopic(playerId, 3)
-	elseif (MsgContains(message, "bronze")) and npcHandler:getTopic(playerId) == 3 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission48) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49) < 1 then
-		npcHandler:say("Yes. The shadows say this is true. The beauty of House Dunesea, name it.", npc, creature)
-		npcHandler:setTopic(playerId, 4)
-	elseif (MsgContains(message, "floating")) and npcHandler:getTopic(playerId) == 4 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission48) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49) < 1 then
-		npcHandler:say("The floating gardens. Too beautiful to lie asleep in the memory of men. Yes. The name that is no more in Darkstone?", npc, creature)
-		npcHandler:setTopic(playerId, 5)
-	elseif (MsgContains(message, "Takesha Antishu")) and npcHandler:getTopic(playerId) == 5 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission48) == 1 and player:getStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49) < 1 then
-		npcHandler:say({
-			"Ah, the Lady of Darkstone. You have done well to remember her name. ...",
-			"Now, the shadows say the thing you seek lies next to Akab, the Quarrelsome. ...",
-			"No coal is burned in his honour. Find his resting place and dig near it. Now go.",
-		}, npc, creature)
-		player:setStorageValue(Storage.Quest.U10_10.TheGravediggerOfDrefia.Mission49, 1)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function goes_to(step)
+	return function(player)
+		drefia.mark(player:own(), step)
+	end
+end
+
+npcHandler:answers({
+	{
+		"scroll", also = { "mission" }, when = at(44),
+		text = "Lost. Hidden. The keys are shadow names. Find them, they will talk to me and reveal what is hidden. Will you go on that quest?",
+		yes = {
+			action = goes_to(45), reset = true,
+			text = {
+				"Then into the vampire crypts, deep down, you must go. ...",
+				"There... three graves where the shadows swirl, unseen. The first one: name the colour of the silent gong. Then ...",
+				"The second: the name that is silent now in the halls of Darkstone ...",
+				"The third: the lost beauty of Dunesea. It must be remembered, the shadows command it. Go now.",
+			},
+		},
+	},
+	{
+		"scroll", also = { "mission" }, when = at(48),
+		text = "Yes. Have you gone there and found what you sought?",
+		yes = {
+			text = "Tell me. Begin with the colour.",
+			answers = {
+				{
+					"bronze",
+					text = "Yes. The shadows say this is true. The beauty of House Dunesea, name it.",
+					answers = {
+						{
+							"floating",
+							text = "The floating gardens. Too beautiful to lie asleep in the memory of men. Yes. The name that is no more in Darkstone?",
+							answers = {
+								{
+									"takesha antishu", action = goes_to(49), reset = true,
+									text = {
+										"Ah, the Lady of Darkstone. You have done well to remember her name. ...",
+										"Now, the shadows say the thing you seek lies next to Akab, the Quarrelsome. ...",
+										"No coal is burned in his honour. Find his resting place and dig near it. Now go.",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+})

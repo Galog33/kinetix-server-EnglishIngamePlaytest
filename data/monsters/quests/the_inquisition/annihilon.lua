@@ -9,7 +9,6 @@ monster("Annihilon", {
 
 	retarget = { every = 5, chance = 8 },
 	steady = 85,
-	events = { "InquisitionBossDeath" },
 
 	says = { "Flee as long as you can!", "Annihilon's might will crush you all!", "I am coming for you!" },
 

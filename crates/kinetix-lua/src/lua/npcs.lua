@@ -55,6 +55,15 @@ local function speech(value)
 	return told
 end
 
+-- The same, or a function that tells it of a player.
+local function answer(value)
+	if type(value) == "function" then
+		return value
+	end
+	local told = speech(value)
+	return told, not told and "a text, a list of texts or a function" or nil
+end
+
 -- Gold, or one of the marks the library changes for an amount.
 local function price(value)
 	if type(value) == "string" and value:match("^|%u+|$") then
@@ -104,7 +113,7 @@ local function words_of(given)
 end
 
 local answer_options = {
-	also = some_table, text = speech, when = runs, action = runs, reset = yes_or_no, goodbye = yes_or_no,
+	also = some_table, text = answer, when = runs, action = runs, reset = yes_or_no, goodbye = yes_or_no,
 	before_hello = yes_or_no, cost = price, discount = speech, premium = yes_or_no, level = whole(0, 65535),
 	yes = anything, no = anything, otherwise = anything, answers = some_table,
 	teaches = text, travel = destination, blesses = whole(1, 8), kicks = places,
@@ -173,6 +182,9 @@ local function read_answer(given)
 			end
 			told.deed = deed
 		end
+	end
+	if told.deed and type(told.text) == "function" then
+		return nil, ("the 'text' of '%s' cannot be a function"):format(told.deed)
 	end
 	if #words == 0 and told.teaches then
 		words[1] = told.teaches:lower():gsub(" rune$", "")

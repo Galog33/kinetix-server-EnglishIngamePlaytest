@@ -14,43 +14,46 @@ local npcHandler = npc("Bolfona", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) == step
 	end
-
-	if MsgContains(message, "chocolate cake") then
-		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake) == 1 and player:getItemCount(8019) >= 1 then
-			npcHandler:say("Is that for me?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake) == 2 then
-			npcHandler:say("So did you tell her that the cake came from me?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeItem(8019, 1) then
-				npcHandler:say("Err, thanks. I doubt it's from you. Who sent it?", npc, creature)
-				npcHandler:setTopic(playerId, 2)
-				player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake, 2)
-			else
-				npcHandler:say("Oh, I thought you have one.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
-	elseif npcHandler:getTopic(playerId) == 2 then
-		if MsgContains(message, "Frafnar") then
-			npcHandler:say("Oh, Frafnar. That's so nice of him. I gotta invite him for a beer.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("Never heard that name. Well, I don't mind, thanks for the cake.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function goes_to(quest, step, starts)
+	return function(player)
+		player:own():set_quest(BEREGAR .. quest, step)
+		if starts then
+			player:own():set_quest(BEREGAR .. "DefaultStart", 1)
+		end
+	end
+end
+
+local errands = include("quests/errands")
+local CAKE = 8019
+
+npcHandler:answers({
+	{
+		"chocolate cake",
+		when = function(player)
+			return at("SweetAsChocolateCake", 1)(player) and errands.carries(player, { { CAKE, 1 } })
+		end,
+		text = "Is that for me?",
+		yes = {
+			text = "Err, thanks. I doubt it's from you. Who sent it?",
+			when = function(player)
+				return errands.carries(player, { { CAKE, 1 } })
+			end,
+			action = function(player)
+				errands.take(player, { { CAKE, 1 } })
+				goes_to("SweetAsChocolateCake", 2)(player)
+			end,
+			answers = {
+				{ "frafnar", text = "Oh, Frafnar. That's so nice of him. I gotta invite him for a beer.", reset = true },
+				{ "", text = "Never heard that name. Well, I don't mind, thanks for the cake.", reset = true },
+			},
+		},
+	},
+})

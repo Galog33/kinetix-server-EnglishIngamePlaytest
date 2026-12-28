@@ -360,20 +360,19 @@ on.use({
 })
 
 -- Everyone lights a basin, and all eight have to burn for the next letter.
-local FIRE_BUG, COLD, BURNING, BURNS = 5467, 22875, 22876, 10 * MINUTE
+local COLD, BURNING, BURNS = 22875, 22876, 10 * MINUTE
 local BASINS = {
 	at(33487, 32788, 11), at(33487, 32789, 11), at(33487, 32792, 11), at(33487, 32793, 11),
 	at(33493, 32788, 11), at(33493, 32789, 11), at(33493, 32792, 11), at(33493, 32793, 11),
 }
 
-on.use({
-	type = FIRE_BUG,
-	run = function(use)
-		local basin = use.target
-		if not basin or not basin:is_item() or basin:action_id() ~= 54387 or basin:type() ~= COLD then
+quests.want("fire_bug", {
+	action_id = 54387,
+	run = function(use, basin, tile)
+		if basin:type() ~= COLD then
 			return false
 		end
-		local place = basin:position()
+		local place = tile.position
 		basin:become(BURNING)
 		world.effect(place, "fire area")
 		set(use.player, "BasinCounter")

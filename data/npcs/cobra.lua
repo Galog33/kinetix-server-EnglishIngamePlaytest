@@ -3,25 +3,21 @@ local npcHandler = npc("Cobra", {
 	still = true,
 })
 
-local function greetCallback(npc, creature)
-	local player = Player(creature)
-	local playerId = player:getId()
+local TREASURE = "U7_4.TheAncientTombs.ThalasTreasure"
 
-	if player:getCondition(CONDITION_POISON) then
-		player:sendTextMessage(MESSAGE_GAME_HIGHLIGHT, "Venture the path of decay!")
-		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		player:teleportTo(Position(33396, 32836, 14))
-		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		if player:getStorageValue(Storage.Quest.U7_4.TheAncientTombs.ThalasTreasure) <= 1 then
-			player:setStorageValue(Storage.Quest.U7_4.TheAncientTombs.ThalasTreasure, 2)
-		end
-
-		return false
-	else
-		npcHandler:say("Begone! Hissssss! You bear not the mark of the cobra!", npc, creature)
+-- It never talks: whoever comes poisoned bears the mark and is let in.
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
+	local own = player:own()
+	if not own:is_ill("poison") then
+		npcHandler:say("Begone! Hissssss! You bear not the mark of the cobra!", npc, player)
 		return false
 	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+	own:message("Venture the path of decay!")
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	player:teleportTo(Position(33396, 32836, 14))
+	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	if own:quest(TREASURE) <= 1 then
+		own:set_quest(TREASURE, 2)
+	end
+	return false
+end)

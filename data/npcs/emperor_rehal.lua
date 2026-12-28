@@ -1,85 +1,84 @@
-local function endConversationWithDelay(npcHandler, npc, creature)
-	addEvent(function()
-		npcHandler:unGreet(npc, creature)
-	end, 1000)
-end
-
 local npcHandler = npc("Emperor Rehal", {
-	job = "trader",
 	outfit = { look = 66 },
 })
 
-local function greetCallback(npc, creature, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
 
-	if not MsgContains(message, "hail emperor") then
-		endConversationWithDelay(npcHandler, npc, creature)
-		return false
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) == step
 	end
-
-	npcHandler:say("May Fire and Earth bless you, stranger. What leads you to Beregar, the dwarven city?", npc, creature)
-	npcHandler:setInteraction(npc, creature)
-
-	return true
 end
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
-
-	if MsgContains(message, "nokmir") then
-		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll) == 1 then
-			npcHandler:say("I always liked him and I still can't believe that he really stole that ring.", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll) == 4 and player:removeItem(8777, 1) then
-			npcHandler:say("Interesting. The fact that you have the ring means that Nokmir can't have stolen it. Combined with the information Grombur gave you, the case appears in a completely different light. ...", npc, creature)
-			npcHandler:say("Let there be justice for all. Nokmir is innocent and acquitted from all charges! And Rerun... I want him in prison for this malicious act!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll, 5)
-		end
-	elseif MsgContains(message, "grombur") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("He's very ambitious and always volunteers for the long shifts.", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll, 2)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue) < 1 and player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.JusticeForAll) > 4 then
-			npcHandler:say("As you have proven yourself trustworthy I'm going to assign you a special mission. Are you interested?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		elseif player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue) == 7 then
-			npcHandler:say("My son was captured by trolls? Doesn't sound like him, but if you say so. Now you want a reward, huh? ...", npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say({
-				"Splendid! My son Rehon set off on an expedition to the deeper mines. He and a group of dwarfs were to search for new veins of crystal. Unfortunately they have been missing for 2 weeks now. ...",
-				"Find my son and if he's alive bring him back. You will find a reactivated ore wagon tunnel at the entrance of the great citadel which leades to the deeper mines. If you encounter problems within the tunnel go ask Xorlosh, he can help you.",
-			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 1)
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 3 then
-			npcHandler:say("Look at these dwarven legs. They were forged years ago by a dwarf who was rather tall for our kind. I want you to have them. Thank you for rescuing my son |PLAYERNAME|.", npc, creature)
-			player:addItem(3398, 1)
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 8)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) == 1 or npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Alright then, come back when you are ready.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
+local function goes_to(quest, step, starts)
+	return function(player)
+		player:own():set_quest(BEREGAR .. quest, step)
+		if starts then
+			player:own():set_quest(BEREGAR .. "DefaultStart", 1)
 		end
 	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function is_new(quest)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) < 1
+	end
+end
 
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
+local errands = include("quests/errands")
+local RING, DWARVEN_LEGS = 8777, 3398
 
 npcHandler:answers({
-	{ "hail emperor", run = greetCallback },
+	{ "hail emperor", text = "May Fire and Earth bless you, stranger. What leads you to Beregar, the dwarven city?", greets = true },
+	{
+		"nokmir", when = at("JusticeForAll", 1),
+		text = "I always liked him and I still can't believe that he really stole that ring.",
+		answers = { {
+			"grombur", text = "He's very ambitious and always volunteers for the long shifts.",
+			action = goes_to("JusticeForAll", 2), reset = true,
+		} },
+	},
+	{
+		"nokmir",
+		when = function(player)
+			return at("JusticeForAll", 4)(player) and errands.carries(player, { { RING, 1 } })
+		end,
+		text = {
+			"Interesting. The fact that you have the ring means that Nokmir can't have stolen it. Combined with the information Grombur gave you, the case appears in a completely different light. ...",
+			"Let there be justice for all. Nokmir is innocent and acquitted from all charges! And Rerun... I want him in prison for this malicious act!",
+		},
+		action = function(player)
+			errands.take(player, { { RING, 1 } })
+			goes_to("JusticeForAll", 5)(player)
+		end,
+	},
+	{
+		"mission",
+		when = function(player)
+			return is_new("RoyalRescue")(player) and player:own():quest(BEREGAR .. "JusticeForAll") > 4
+		end,
+		text = "As you have proven yourself trustworthy I'm going to assign you a special mission. Are you interested?",
+		yes = {
+			text = {
+				"Splendid! My son Rehon set off on an expedition to the deeper mines. He and a group of dwarfs were to search for new veins of crystal. Unfortunately they have been missing for 2 weeks now. ...",
+				"Find my son and if he's alive bring him back. You will find a reactivated ore wagon tunnel at the entrance of the great citadel which leades to the deeper mines. If you encounter problems within the tunnel go ask Xorlosh, he can help you.",
+			},
+			action = goes_to("RoyalRescue", 1), reset = true,
+		},
+		no = "Alright then, come back when you are ready.",
+	},
+	{
+		"mission", when = at("RoyalRescue", 7),
+		text = "My son was captured by trolls? Doesn't sound like him, but if you say so. Now you want a reward, huh? ...",
+		yes = {
+			text = "Look at these dwarven legs. They were forged years ago by a dwarf who was rather tall for our kind. I want you to have them. Thank you for rescuing my son |PLAYERNAME|.",
+			action = function(player)
+				goes_to("RoyalRescue", 8)(player)
+				player:own():hand(DWARVEN_LEGS, 1)
+			end,
+			reset = true,
+		},
+	},
 	{
 		"promot",
 		text = "I can promote you for 20000 gold coins. Do you want me to promote you?",

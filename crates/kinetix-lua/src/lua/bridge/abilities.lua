@@ -288,9 +288,15 @@ function Creature:cure(...)
 	end
 end
 
--- An ill that does nothing but last for some seconds: "roots", "fear",
--- "drunkenness" and the like.
-function Creature:afflict(name, seconds)
+-- An ill that lasts for some seconds: "roots", "fear", "drunkenness" and the
+-- like. "poison", "fire", "bleeding" and what else hurts takes how much each
+-- time: afflict("poison", 6, { 50, 45, 40 }) hurts every six seconds.
+function Creature:afflict(name, seconds, hits)
+	if hits then
+		return native.afflict(self, native.affliction({
+			kind = ills[name] or ill(name), rounds = hits, every = milliseconds(seconds), delayed = true,
+		}))
+	end
 	local condition = Condition(holds[name] or ill(name))
 	condition:setTicks(milliseconds(seconds))
 	return old(self):addCondition(condition)

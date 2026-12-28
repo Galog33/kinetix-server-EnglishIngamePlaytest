@@ -1,5 +1,4 @@
-local npcHandler = npc("Pythius The Rotten", {
-	job = "trader",
+npc("Pythius The Rotten", {
 	outfit = { look = 231 },
 	still = true,
 	messages = {
@@ -32,7 +31,7 @@ local npcHandler = npc("Pythius The Rotten", {
 						end,
 						action = function(player)
 							player:removeItem(2903, 1)
-							player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.PythiusTheRotten, os.time() + 180)
+							player:own():start_wait("the offering to Pythius", 180)
 						end,
 					},
 					{ "golden mug", text = "THIS IS NOT WORTH BEING PART OF MY TREASURE! BRING ME SOMETHING ELSE.", reset = true },
@@ -48,5 +47,3 @@ local npcHandler = npc("Pythius The Rotten", {
 		{ "undead", text = "BOON AND BANE. I HAVE CHOSEN THIS LIFE VOLUNTARILLY AND I NEVER REGRET IT. MY {TREASURE} IS GROWING BIGGER EACH DAY." },
 	},
 })
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

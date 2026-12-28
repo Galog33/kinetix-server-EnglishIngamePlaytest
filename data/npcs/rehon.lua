@@ -1,5 +1,4 @@
 local npcHandler = npc("Rehon", {
-	job = "trader",
 	outfit = { look = 70 },
 	messages = {
 		walkaway = "See you my friend.",
@@ -8,23 +7,36 @@ local npcHandler = npc("Rehon", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) == step
 	end
-
-	if MsgContains(message, "mission") then
-		local player = Player(creature)
-		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue) == 6 and player:removeItem(9172, 1) then
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 7)
-			npcHandler:say("By the Gods! You have the key to the cell! Thank you sooo much, mate. And now leave. I'll wait here until the air is clean and then I'm out of here.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function goes_to(quest, step, starts)
+	return function(player)
+		player:own():set_quest(BEREGAR .. quest, step)
+		if starts then
+			player:own():set_quest(BEREGAR .. "DefaultStart", 1)
+		end
+	end
+end
+
+local errands = include("quests/errands")
+local CELL_KEY = 9172
+
+npcHandler:answers({
+	{
+		"mission",
+		when = function(player)
+			return at("RoyalRescue", 6)(player) and errands.carries(player, { { CELL_KEY, 1 } })
+		end,
+		text = "By the Gods! You have the key to the cell! Thank you sooo much, mate. And now leave. I'll wait here until the air is clean and then I'm out of here.",
+		action = function(player)
+			errands.take(player, { { CELL_KEY, 1 } })
+			goes_to("RoyalRescue", 7)(player)
+		end,
+	},
+})

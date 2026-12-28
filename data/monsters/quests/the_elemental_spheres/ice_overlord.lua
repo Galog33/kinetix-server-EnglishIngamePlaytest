@@ -10,7 +10,6 @@ monster("Ice Overlord", {
 	retarget = { every = 20, chance = 15 },
 	flees_below = 1, steady = 85,
 	avoids = { "energy" },
-	events = { "ElementalOverlordDeath" },
 
 	loot = {
 		{ "gold coin", chance = 50, count = 38 },

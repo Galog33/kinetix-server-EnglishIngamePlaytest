@@ -70,4 +70,23 @@ end
 
 tools.reed = { into = 30624, gives = 30975 }
 
+-- Whether a fire bug catches fire: 7 times in 10. Else it only smokes, is lost
+-- or burns the hand that holds it.
+function tools.strikes_fire(use)
+	local luck = math.random(10)
+	if luck >= 4 then
+		return true
+	end
+	if luck == 1 then
+		use.player:wound({ element = "fire", from = 5, to = 5, effect = "burning" })
+		use.player:say("OUCH!")
+	else
+		world.effect(use.at, "poff")
+	end
+	if luck <= 2 then
+		use.item:remove(1)
+	end
+	return false
+end
+
 return tools

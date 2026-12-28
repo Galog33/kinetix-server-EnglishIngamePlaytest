@@ -11,7 +11,6 @@ monster("Lord of the Elements", {
 
 	retarget = { every = 5, chance = 10 },
 	avoids = { "fire" },
-	events = { "ElementalOverlordDeath" },
 
 	shouts = { "WHO DARES CALLING ME?", "I'LL FREEZE YOU THEN I CRUSH YOU!" },
 

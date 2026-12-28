@@ -13,12 +13,14 @@ local tools = {
 	scythe = { 3453 },
 	sickle = { 3293 },
 	kitchen_knife = { 3469 },
+	fire_bug = { 5467 },
 }
 -- These have no work of their own.
 local only_quests = {
 	crowbar = { 3304 },
 	spoon = { 3468 },
 	hammer = { 3460 },
+	["holy water"] = { 133 },
 	["botanist's container"] = { 4867 },
 }
 

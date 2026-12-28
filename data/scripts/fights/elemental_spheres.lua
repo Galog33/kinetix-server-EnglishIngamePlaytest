@@ -50,7 +50,7 @@ local room = world.boss_room({
 	may = function(player)
 		local element = ELEMENTS[(player:vocation() - 1) % 4 + 1]
 		return player:vocation() > 0 and player:vocation() <= 8 and player:position() == element.stands
-			and player:carries(element.item) and player:quest("U8_2.ElementalSpheres.QuestLine") >= 1, REFUSAL
+			and player:carries(element.item) > 0 and player:quest("U8_2.ElementalSpheres.QuestLine") >= 1, REFUSAL
 	end,
 	began = open_sides,
 	ended = open_sides,

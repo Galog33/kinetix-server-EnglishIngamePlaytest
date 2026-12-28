@@ -72,7 +72,7 @@ local function matches(node, player, message)
 			after = first
 		end
 	end
-	return not node.condition or node.condition(player, found) and true or false
+	return not node.condition or node.condition(player, found, message) and true or false
 end
 
 function KeywordNode:getParent()
@@ -401,14 +401,15 @@ local function common(words, run)
 	return nodes
 end
 
+-- Who refuses in CALLBACK_GREET talks to nobody, whatever is said next.
 local greetings = common({ "hi", "hello" }, function(handler, npc, player, message)
 	if handler:checkInteraction(npc, player) or not npc:isInTalkRange(player:getPosition()) then
 		return
 	end
 	if ask(handler, CALLBACK_GREET, npc, player, message) then
 		handler:say(handler.messages[MESSAGE_GREET], npc, player)
+		handler:setInteraction(npc, player)
 	end
-	handler:setInteraction(npc, player)
 end)
 
 local farewells = common({ "bye", "farewell" }, function(handler, npc, player)
@@ -422,17 +423,25 @@ local trades = common({ "trade", "offers" }, function(handler, npc, player, mess
 	end
 end)
 
--- Adds those words after the ones of its own, which come first. Done as the
--- kind is registered.
+-- Adds those words after the ones of its own, which come first, and before the
+-- answer to anything else, which has "" for a word. Done as the kind is
+-- registered.
 function NpcHandler:complete()
 	local options = self.options or NOTHING
 	self.options = nil
 	if options.greets == false then
 		return
 	end
-	for _, nodes in ipairs({ greetings, farewells, options.trades ~= false and trades or nil }) do
+	local root, others = self.keywordHandler.root, {}
+	for index = #root.children, 1, -1 do
+		local words = root.children[index].keywords
+		if words and words[1] == "" then
+			table.insert(others, 1, table.remove(root.children, index))
+		end
+	end
+	for _, nodes in ipairs({ greetings, farewells, options.trades ~= false and trades or NOTHING, others }) do
 		for _, node in ipairs(nodes) do
-			self.keywordHandler.root:addChildKeywordNode(node)
+			root:addChildKeywordNode(node)
 		end
 	end
 end
@@ -542,8 +551,12 @@ function StdModule.say(npc, player, _, _, told)
 	elseif told.moveup then
 		handler.keywordHandler:moveUp(player, told.moveup)
 	end
-	if told.text then
-		handler:say(with_fare(told.text, player, told), npc, player)
+	local text = told.text
+	if type(text) == "function" then
+		text = text(player)
+	end
+	if text then
+		handler:say(with_fare(text, player, told), npc, player)
 	end
 	return true
 end

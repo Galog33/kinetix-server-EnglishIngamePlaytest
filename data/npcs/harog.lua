@@ -1,4 +1,4 @@
-local npcHandler = npc("Harog", {
+npc("Harog", {
 	outfit = { look = 160, head = 37, body = 16, legs = 54, feet = 114 },
 	shop = {
 		{ id = 9115, buy = 500 },
@@ -11,5 +11,3 @@ local npcHandler = npc("Harog", {
 		trade = "Keep in mind you won't find better offers here. Just browse through my wares.",
 	},
 })
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

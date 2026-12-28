@@ -7,42 +7,53 @@ local npcHandler = npc("Frafnar", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(quest, step)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) == step
 	end
-
-	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake) < 1 then
-			npcHandler:say("There is indeed something you could do for me. You must know, I'm in love with Bolfana. I'm sure she'd have a beer with me if I got her a chocolate cake. Problem is that I can't leave this door as I'm on duty. Would you be so kind and help me?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake) == 2 then
-			npcHandler:say("So did you tell her that the cake came from me?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake, 1)
-			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.DefaultStart, 1)
-			npcHandler:say("Great! She works in the tavern of Beregar. It's situated in the western part of the city. Bring her a chocolate cake and tell her that it was me who sent it.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say({
-				"Great! That's my breakthrough. Now she can't refuse to go out with me. I grant you access to the western part of the mine.",
-				"So did you tell her that the cake came from me?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 3 then
-		npcHandler:say("I hope your kidding 'cause I'll find out WHAT you've told her and I can get reeeeaaaalllly angry. I grant you access to the western part of the mine.....for NOW.", npc, creature)
-		player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake, 3)
-		player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.DoorWestMine, 1)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function goes_to(quest, step, starts)
+	return function(player)
+		player:own():set_quest(BEREGAR .. quest, step)
+		if starts then
+			player:own():set_quest(BEREGAR .. "DefaultStart", 1)
+		end
+	end
+end
+
+local function is_new(quest)
+	return function(player)
+		return player:own():quest(BEREGAR .. quest) < 1
+	end
+end
+
+local function opens(player)
+	goes_to("SweetAsChocolateCake", 3)(player)
+	goes_to("DoorWestMine", 1)(player)
+end
+
+npcHandler:answers({
+	{
+		"mission", when = is_new("SweetAsChocolateCake"),
+		text = "There is indeed something you could do for me. You must know, I'm in love with Bolfana. I'm sure she'd have a beer with me if I got her a chocolate cake. Problem is that I can't leave this door as I'm on duty. Would you be so kind and help me?",
+		yes = {
+			text = "Great! She works in the tavern of Beregar. It's situated in the western part of the city. Bring her a chocolate cake and tell her that it was me who sent it.",
+			action = goes_to("SweetAsChocolateCake", 1, true), reset = true,
+		},
+	},
+	{
+		"mission", when = at("SweetAsChocolateCake", 2),
+		text = "So did you tell her that the cake came from me?",
+		yes = {
+			text = "Great! That's my breakthrough. Now she can't refuse to go out with me. I grant you access to the western part of the mine.",
+			action = opens, reset = true,
+		},
+		no = {
+			text = "I hope your kidding 'cause I'll find out WHAT you've told her and I can get reeeeaaaalllly angry. I grant you access to the western part of the mine.....for NOW.",
+			action = opens, reset = true,
+		},
+	},
+})

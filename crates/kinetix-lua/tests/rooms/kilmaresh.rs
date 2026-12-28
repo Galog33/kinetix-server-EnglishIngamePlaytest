@@ -110,7 +110,10 @@ fn the_riddles_of_the_crypt() {
     );
     // The basins go on and off, and the portal of how many burn leads on.
     let mut seen = [false; 4];
-    for _ in 0..60 {
+    for _ in 0..240 {
+        if seen == [true; 4] {
+            break;
+        }
         stand(&mut game, 1);
         let lit = game.number(
             "(function() local lit = 0 for x = 33830, 33834, 2 do

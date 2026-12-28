@@ -5,7 +5,6 @@ monster("Ungreez", {
 	corpse = 5995,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "UngreezDeath" },
 
 	says = { "I teach you that even heroes can die!", "You will die begging like the others did!" },
 

@@ -9,7 +9,6 @@ monster("Madareth", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 1200, steady = 85,
-	events = { "InquisitionBossDeath" },
 
 	says = {
 		"I am going to play with yourself!",

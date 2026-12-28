@@ -40,6 +40,20 @@ end
 
 --------------------------------------------------------------------- the TBI
 
+quests.want("fire_bug", {
+	action_id = { 12550, 12551 },
+	run = function(use)
+		local mission = SERVICE .. "TBIMission01"
+		if use.player:quest(mission) ~= 1 then
+			return false
+		end
+		if include("tools/common").strikes_fire(use) then
+			world.create(2118, 1, at(32893, 32012, 6))
+			use.player:set_quest(mission, 2)
+		end
+	end,
+})
+
 ambush("TBIMission03", at(32640, 32735, 7), "Pirate Buccaneer", { at(32641, 32733, 7), at(32642, 32733, 7) })
 
 -- Mission 5: a ring left as evidence.

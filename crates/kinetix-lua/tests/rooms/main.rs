@@ -4,17 +4,24 @@
 //! Every room of a boss behind a lever, on the real map.
 #![allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::panic)]
 
+mod ancient_tombs;
+mod beregar;
 #[path = "../common/mod.rs"]
 mod common;
 mod cults_of_tibia;
 mod dangerous_depths;
+mod demon_oak;
 mod dream_courts;
+mod elemental_spheres;
 mod feaster_of_souls;
 mod ferumbras_ascension;
 mod forgotten_knowledge;
 mod grave_danger;
+mod gravedigger;
 mod heart_of_destruction;
+mod inquisition;
 mod kilmaresh;
+mod pits_of_inferno;
 mod rotten_blood;
 mod secret_library;
 mod soul_war;
@@ -22,8 +29,8 @@ mod soul_war;
 use std::sync::{Arc, Mutex};
 
 use common::Game;
-use kinetix_core::Position;
-use kinetix_game::{Creature, CreatureKind, Player, UseOn};
+use kinetix_core::{Position, Spot};
+use kinetix_game::{Creature, CreatureKind, MoveOrder, Player, UseOn};
 use tracing::subscriber::DefaultGuard;
 
 const HALL: Position = Position::new(32_369, 32_241, 7);
@@ -123,6 +130,39 @@ impl Game {
         let top = known.or(there.last()).copied();
         let top = top.unwrap_or_else(|| panic!("no lever at {lever}"));
         self.use_at(lever, top, UseOn::Itself { window: 1 });
+    }
+
+    /// Uses something the player carries, wherever it is, as a hotkey does.
+    fn use_carried(&mut self, item: u16, on: UseOn) {
+        self.now += 2_000;
+        self.use_from(Spot::Body(0), 0, item, on);
+    }
+
+    /// The same, on something that lies on a tile.
+    fn use_with(&mut self, item: u16, place: Position, type_id: u16) {
+        let on = UseOn::Thing {
+            spot: Spot::Tile(place),
+            stack: self.index_of(place, type_id),
+            type_id,
+        };
+        self.use_carried(item, on);
+    }
+
+    /// Lays something under the player and throws it on a tile.
+    fn throw_down(&mut self, type_id: u16, to: Position) {
+        let here = self.position();
+        self.lay(type_id, 1, here);
+        let order = MoveOrder {
+            from: Spot::Tile(here),
+            stack: self.index_of(here, type_id),
+            type_id,
+            to: Spot::Tile(to),
+            count: 1,
+        };
+        let world = &self.world;
+        world.borrow_mut().move_item(self.player, order, self.now);
+        self.engine.settle(self.now);
+        self.live(500);
     }
 
     /// Something a script tells, as a number.
@@ -378,8 +418,10 @@ fn the_four_levers_call_the_lord_of_the_elements() {
         "local room = world.boss_room_of('Lord of the Elements')
         for index, item in ipairs({ 946, 947, 942, 948 }) do
             team[index]:set_quest('U8_2.ElementalSpheres.QuestLine', 1)
-            assert(team[index]:give(item))
         end
+        room:pull(me)
+        assert(#room.region:players() == 0, 'without the items')
+        for index, item in ipairs({ 946, 947, 942, 948 }) do assert(team[index]:give(item)) end
         room:pull(me)
         assert(#room.region:players() == 4)",
     );

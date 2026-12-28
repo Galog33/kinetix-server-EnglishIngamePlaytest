@@ -21,6 +21,19 @@
 -- wants   { kind, count } of each thing, and as a third what is in it, for
 --         vials: { 2874, 5, FLUID_INK }
 -- gives   what it hands over with the errand; may be left out
+--
+-- And what an NPC gives for something, at once and as often as asked. These are
+-- the answers after its question:
+--
+--     { "axe", text = "Shall I bless it for 1,000 gold?", answers = errands.deal({
+--         price = 1000, takes = { { 3274, 1 } }, gives = { { 919, 1 } },
+--         thanks = "Here we go.", missing = "There is no axe with you.",
+--     }) }
+--
+-- price    gold, also from the bank
+-- poor     what it says to who has not that much
+-- refuses  what it says after a "no"
+-- action   run(player), once it was given
 local errands = {}
 
 local known = {
@@ -92,6 +105,55 @@ function errands.fetch(given)
 				{ "no", text = "Then come back when you have it.", reset = true },
 			},
 		},
+	}
+end
+
+local terms = {
+	price = 1, takes = 1, gives = 1, thanks = 1, missing = 1, poor = 1, refuses = 1, action = 1,
+}
+
+function errands.deal(given)
+	for option in pairs(given) do
+		if not terms[option] then
+			error(("a deal has no option '%s'"):format(tostring(option)), 2)
+		end
+	end
+	local takes, price = given.takes or {}, given.price or 0
+	return {
+		{
+			"yes",
+			text = given.missing or "You do not have it with you.",
+			reset = true,
+			when = function(player)
+				return not errands.carries(player, takes)
+			end,
+		},
+		{
+			"yes",
+			text = given.poor or "You do not have enough money.",
+			reset = true,
+			when = function(player)
+				return player:getMoney() + player:getBankBalance() < price
+			end,
+		},
+		{
+			"yes",
+			text = given.thanks,
+			reset = true,
+			action = function(player)
+				if price > 0 and not player:removeMoneyBank(price) then
+					return
+				end
+				errands.take(player, takes)
+				for _, gift in ipairs(given.gives or {}) do
+					player:own():hand(gift[1], gift[2])
+				end
+				if given.action then
+					given.action(player)
+				end
+			end,
+		},
+		{ "no", text = given.refuses or "As you wish.", reset = true },
 	}
 end
 

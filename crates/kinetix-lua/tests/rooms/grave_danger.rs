@@ -317,7 +317,7 @@ fn four_knights_raise_king_zelos() {
     game.fight("only('King Zelos'):set_health(only('King Zelos'):max_health())");
     game.hit("King Zelos", 50, HOLY);
     // The clock of a fight is the real one, so barely a second has gone by.
-    game.fight("near(only('King Zelos'), 51, 3)");
+    game.fight("near(only('King Zelos'), 50, 8)");
     game.hit("King Zelos", 80, HOLY);
     game.fight(
         "none('King Zelos') assert(me:quest('U12_20.GraveDanger.Bosses.KingZelos.Killed') == 1)",

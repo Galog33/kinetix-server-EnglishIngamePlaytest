@@ -8,7 +8,6 @@ monster("Hellgorak", {
 
 	retarget = { every = 5, chance = 8 },
 	steady = 85,
-	events = { "InquisitionBossDeath" },
 
 	says = {
 		"I'll sacrifice yours souls to seven!",
