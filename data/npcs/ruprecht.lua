@@ -1,32 +1,42 @@
-local storeTable = {}
-local itemsTable = {
-	["gingerbreadman"] = { itemId = 6500, count = 1 },
-	["christmas cookie tray"] = { itemId = 20310, count = 1 },
-	["gingerbread recipe"] = { itemId = 174, count = 10 },
-	["jewel case"] = { itemId = 7527, count = 25 },
-	["santa hat"] = { itemId = 6531, count = 50 },
-	["santa backpack"] = { itemId = 10346, count = 75 },
-	["snow flake tapestry"] = { itemId = 20315, count = 75 },
-	["santa doll"] = { itemId = 6511, count = 100 },
-	["snowman doll"] = { itemId = 10339, count = 150 },
-	["snow globe"] = { itemId = 20311, count = 150 },
-	["frazzlemaw santa"] = { itemId = 20308, count = 250 },
-	["leaf golem santa"] = { itemId = 20309, count = 250 },
-	["santa music box"] = { itemId = 20313, count = 250 },
-	["santa teddy"] = { itemId = 10338, count = 500 },
-	["maxxen santa"] = { itemId = 21952, count = 250 },
-	["present bag"] = { itemId = 6496, count = 1 },
-	["ferumbras' teddy santa"] = { itemId = 22879, count = 250 },
-	["nightmare beast santa"] = { itemId = 29947, count = 250 },
-	["orclops santa"] = { itemId = 24394, count = 250 },
-	["raccoon santa"] = { itemId = 35692, count = 250 },
-	["santa fox"] = { itemId = 27591, count = 250 },
-	["santa leech"] = { itemId = 32746, count = 250 },
+local TOKEN, PRESENT_BAG = 6526, 6496
+
+-- What the tokens are worth: name, item and price.
+local prizes = {
+	{ "gingerbreadman", 6500, 1 },
+	{ "christmas cookie tray", 20310, 1 },
+	{ "gingerbread recipe", 174, 10 },
+	{ "jewel case", 7527, 25 },
+	{ "santa hat", 6531, 50 },
+	{ "santa backpack", 10346, 75 },
+	{ "snow flake tapestry", 20315, 75 },
+	{ "santa doll", 6511, 100 },
+	{ "snowman doll", 10339, 150 },
+	{ "snow globe", 20311, 150 },
+	{ "frazzlemaw santa", 20308, 250 },
+	{ "leaf golem santa", 20309, 250 },
+	{ "santa music box", 20313, 250 },
+	{ "maxxen santa", 21952, 250 },
+	{ "ferumbras' teddy santa", 22879, 250 },
+	{ "nightmare beast santa", 29947, 250 },
+	{ "orclops santa", 24394, 250 },
+	{ "raccoon santa", 35692, 250 },
+	{ "santa fox", 27591, 250 },
+	{ "santa leech", 32746, 250 },
+	{ "santa teddy", 10338, 500 },
 }
 
+local by_name, names = {}, {}
+for index, prize in ipairs(prizes) do
+	by_name[prize[1]] = prize
+	names[index] = "{" .. prize[1] .. "}"
+end
+names[#names + 1] = "{present bag}"
+
+-- What each player was asked about: a prize, or nothing for the bags.
+local asked = {}
+
 local function onReleaseFocus(npc, creature)
-	local playerId = creature:getId()
-	storeTable[playerId] = nil
+	asked[creature:getId()] = nil
 end
 
 local npcHandler = npc("Ruprecht", {
@@ -44,62 +54,56 @@ local npcHandler = npc("Ruprecht", {
 	},
 })
 
+-- Gives before it takes, so that nothing is lost without room for it.
+local function swap(player, taken, count, given)
+	if player:getItemCount(taken) < count then
+		return false
+	end
+	return player:addItem(given, 1, false) ~= nil and player:removeItem(taken, count), true
+end
+
+local function answer(player, prize)
+	local done, had
+	if prize then
+		done, had = swap(player, TOKEN, prize[3], prize[2])
+	else
+		done, had = swap(player, PRESENT_BAG, 1, TOKEN)
+	end
+	if done then
+		return prize and ("Thank you, here is your %s."):format(prize[1]) or "Thank you, here is your 1 christmas token."
+	elseif had then
+		return "You have no room for it. Come back when you do!"
+	end
+	return prize and "You don't have enough of tokens." or "You don't have a present bag."
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
-	local playerId = player:getId()
-
+	local id = player:getId()
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
 
+	local name = message:lower():match("^%s*(.-)%s*$")
+	local prize = by_name[name]
 	if MsgContains(message, "offers") then
-		local text = "I have these offers: "
-		for i, v in pairs(itemsTable) do
-			text = text .. "{" .. i .. "}, "
-		end
-		npcHandler:say(text, npc, creature)
+		npcHandler:say("I have these offers: " .. table.concat(names, ", ") .. ".", npc, creature)
+	elseif prize then
+		npcHandler:say(("So you want to exchange %d christmas tokens for a %s?"):format(prize[3], prize[1]), npc, creature)
+		asked[id] = prize
+		npcHandler:setTopic(id, 1)
+	elseif MsgContains(message, "present bag") then
+		npcHandler:say("So you want to exchange a present bag for 1 christmas token?", npc, creature)
+		asked[id] = nil
+		npcHandler:setTopic(id, 1)
+	elseif npcHandler:getTopic(id) == 1 and MsgContains(message, "yes") then
+		npcHandler:setTopic(id, 0)
+		npcHandler:say(answer(player, asked[id]), npc, creature)
+	elseif npcHandler:getTopic(id) == 1 and MsgContains(message, "no") then
+		npcHandler:setTopic(id, 0)
+		npcHandler:say("Come back when you are ready to trade some tokens!", npc, creature)
 	end
 
-	if npcHandler:getTopic(playerId) == 0 then
-		local table = itemsTable[message]
-		if table then
-			if table.itemId ~= 6496 then
-				npcHandler:say("So you want to exchange " .. message .. ", for " .. table.count .. " christmas tokens?", npc, creature)
-				storeTable[playerId] = message
-				npcHandler:setTopic(playerId, 1)
-			else
-				npcHandler:say("So you want to exchange " .. message .. " to " .. table.count .. " christmas token(s)?", npc, creature)
-				storeTable[playerId] = 6526
-				npcHandler:setTopic(playerId, 1)
-			end
-		end
-	elseif npcHandler:getTopic(playerId) == 1 then
-		if MsgContains(message, "yes") then
-			if tonumber(storeTable[playerId]) == 6526 then
-				if player:removeItem(6496, 1) then
-					npcHandler:say("Thank you, here is your 1 christmas token.", npc, creature)
-					player:addItem(6526, 1)
-					npcHandler:setTopic(playerId, 0)
-				else
-					npcHandler:say("You don't have a present bag.", npc, creature)
-					npcHandler:setTopic(playerId, 0)
-				end
-				return false
-			end
-			if player:removeItem(6526, itemsTable[storeTable[playerId]].count) then
-				npcHandler:say("Thank you, here is your " .. storeTable[playerId] .. ".", npc, creature)
-				player:addItem(itemsTable[storeTable[playerId]].itemId, 1)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say("You don't have enough of tokens.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
-	elseif npcHandler:getTopic(playerId) > 0 then
-		if MsgContains(message, "no") then
-			npcHandler:say("Come back when you are ready to trade some tokens!", npc, creature)
-		end
-	end
 	if MsgContains(message, "santa claus") then
 		npcHandler:say({
 			"Well, he does not really like it if someone tells his story ... but I do! A long, long time ago Santa was nothing but a greedy little dwarf. A real miser, I tell ya ...",

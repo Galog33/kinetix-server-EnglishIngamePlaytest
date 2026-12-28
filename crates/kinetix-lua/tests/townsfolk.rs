@@ -391,3 +391,44 @@ fn every_npc_of_canary_answers() {
     );
     assert!(silent.len() * 5 < everyone.len());
 }
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn stolen_presents_become_tokens_and_tokens_become_prizes() {
+    const TOKEN: u16 = 6526;
+    const BAG: u16 = 6496;
+    const HAT: u16 = 6531;
+    let mut game = start();
+    // Tokens only come from the presents, never from any monster.
+    game.engine
+        .run_old(
+            "test",
+            "for _, name in ipairs({ 'Rat', 'Dragon', 'Grynch Clan Goblin' }) do
+                local bags = 0
+                for _, it in ipairs(MonsterType(name):getLoot()) do
+                    assert(it.itemId ~= 6526, name)
+                    bags = bags + (it.itemId == 6496 and 1 or 0)
+                end
+                assert(bags == (name == 'Grynch Clan Goblin' and 1 or 0), name)
+            end",
+        )
+        .unwrap();
+    let ruprecht = game.npc("Ruprecht");
+    game.visit(ruprecht);
+    game.run("local it = world.players()[1]; assert(it:give(2854)); assert(it:give(6496))");
+    game.talk("hi");
+    assert!(hear(&mut game, "Present Bag").contains("1 christmas token?"));
+    assert!(hear(&mut game, "no").contains("Come back"));
+    assert_eq!((game.carries(BAG), game.carries(TOKEN)), (1, 0));
+    hear(&mut game, "present bag");
+    assert!(hear(&mut game, "yes").contains("here is your 1"));
+    assert_eq!((game.carries(BAG), game.carries(TOKEN)), (0, 1));
+    hear(&mut game, "Santa Hat");
+    assert!(hear(&mut game, "yes").contains("enough of tokens"));
+    game.engine
+        .run_old("test", "Player('Tester'):addItem(6526, 50)")
+        .unwrap();
+    hear(&mut game, "santa hat");
+    assert!(hear(&mut game, "yes").contains("here is your santa hat"));
+    assert_eq!((game.carries(HAT), game.carries(TOKEN)), (1, 1));
+}
