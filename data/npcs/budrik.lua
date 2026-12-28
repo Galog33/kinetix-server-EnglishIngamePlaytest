@@ -1,3 +1,5 @@
+local hunting, talk = include("quests/hunting_tasks"), include("quests/hunting_talk")
+
 local npcHandler = npc("Budrik", {
 	job = "trader",
 	outfit = { look = 160, head = 94, body = 95, legs = 58, feet = 114 },
@@ -29,81 +31,88 @@ local npcHandler = npc("Budrik", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local fox = include("quests/storyline").new("U8_1.ToOutfoxAFoxQuest.")
+local TALES = "U8_1.TibiaTales.DefaultStart"
+local MINING_HELMET, MINERS_HELMET = 139, 875
+local HIDEOUT, CROSS = Position(32450, 31987, 9), 4
+local ASK = { "quest", "task" }
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
+npcHandler:answers({
+	fox.step({
+		from = 0, also = ASK,
+		says = {
+			"Funny that you are asking me for a mission! There is indeed something you can do for me. Ever heard about The Horned Fox? Anyway, yesterday his gang has stolen my mining helmet during a raid. ...",
+			"It belonged to my father and before that to my grandfather. That helmet is at least 600 years old! I need it back. Are you willing to help me?",
+		},
+		yes = {
+			reset = true,
+			text = "I knew you have the guts for that task! We presume the hideout of The Horned Fox somewhere in the south-west near the coast. Good luck!",
+			action = fox.moves({
+				to = 1,
+				run = function(player)
+					if player:quest(TALES) == 0 then
+						player:set_quest(TALES, 1)
+					end
+				end,
+			}),
+		},
+		no = "Then no.",
+	}),
+	fox.step({
+		from = 1, also = ASK,
+		when = function(player)
+			return player:carries(MINING_HELMET) == 0
+		end,
+		says = "We presume the hideout of The Horned Fox is somewhere in the south-west near the coast, good luck finding my mining helmet!",
+	}),
+	fox.step({
+		from = 1, also = ASK,
+		says = "As I was just saying to the others, 'this brave fellow will bring me my mining helmet back' and here you are with it!! Here take my spare helmet, I don't need it anymore!",
+		run = function(player)
+			if player:take(MINING_HELMET, 1) then
+				player:hand(MINERS_HELMET)
+				fox.set(player, { Questline = 2 })
+			end
+		end,
+	}),
+})
 
-	if table.contains({ "mission", "quest" }, message:lower()) then
-		if player:getStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline) < 1 then
-			npcHandler:say({
-				"Funny that you are asking me for a mission! There is indeed something you can do for me. Ever heard about The Horned Fox? Anyway, yesterday his gang has stolen my mining helmet during a raid. ...",
-				"It belonged to my father and before that to my grandfather. That helmet is at least 600 years old! I need it back. Are you willing to help me?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline) == 1 then
-			if player:removeItem(139, 1) then
-				player:setStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline, 2)
-				player:addItem(875, 1)
-				npcHandler:say("As I was just saying to the others, 'this brave fellow will bring me my mining helmet back' and here you are with it!! Here take my spare helmet, I don't need it anymore!", npc, creature)
-			else
-				npcHandler:say("We presume the hideout of The Horned Fox is somewhere in the south-west near the coast, good luck finding my mining helmet!", npc, creature)
-			end
-		elseif player:getStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline) == 2 and player:getLevel() <= 40 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) < 0 then
-			npcHandler:say({
-				"I am so angry I could spit grit! That damn {Horned Fox} and his attacks! Let's show those bull-heads that they have messed with the wrong people....",
-				"I want you to kill 5000 minotaurs - no matter where - for me and all the dwarfs of Kazordoon! Are you willing to do that?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) == 0 then
-			if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MinotaurCount) >= 5000 then
-				npcHandler:say({
-					"By all that is holy! You are a truly great warrior! With much patience! I have just found out the location the hideout of The Horned Fox! I have marked the spot on your map so you can find it. Go there and slay him!! ...",
-					"BUT, you will have only this ONE chance to catch him! Good luck!",
-				}, npc, creature)
-				player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos, 1)
-				player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BossKillCount.FoxCount, 0)
-			else
-				npcHandler:say("Come back when you have slain {5000 minotaurs!}", npc, creature)
-			end
-		elseif player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) == 2 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BossKillCount.FoxCount) == 1 then
-			npcHandler:say("It was very decent of you to help me, and I am thankful, really I am, but now I have to get back to my duties as a foreman.", npc, creature)
-		elseif player:getLevel() > 40 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) < 0 then
-			npcHandler:say("Well, I could need help with that damn Horned Fox and his gang, but I guess since you are rather experienced, killing minotaurs would bore you to death. I'll wait for someone else. But thanks!", npc, creature)
-		else
-			npcHandler:say("Hum... what, {task}?", npc, creature)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("I knew you have the guts for that task! We presume the hideout of The Horned Fox somewhere in the south-west near the coast. Good luck!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart) <= 0 then
-				player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
-			end
-			player:setStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline, 1)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Hussah! Let's bring war to those hoof-legged, dirt-necked, bull-headed minotaurs!! Come back to me when you are done with your {mission}.", npc, creature)
-			player:setStorageValue(JOIN_STOR, 1)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos, 0)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MinotaurCount, 0)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.MinotaurCount, 0)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.MinotaurGuardCount, 0)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.MinotaurMageCount, 0)
-			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.MinotaurArcherCount, 0)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("Zzz...", npc, creature)
-		end
-	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) > 1 then
-			npcHandler:say("Then no.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	end
-	return true
-end
+npcHandler:answers(talk.about(hunting.others.minotaurs, {
+	word = "mission", also = ASK,
+	may = function(player)
+		return fox.at(player) >= 2
+	end,
+	asks = {
+		"I am so angry I could spit grit! That damn {Horned Fox} and his attacks! Let's show those bull-heads that they have messed with the wrong people....",
+		"I want you to kill 5000 minotaurs - no matter where - for me and all the dwarfs of Kazordoon! Are you willing to do that?",
+	},
+	agrees = "Hussah! Let's bring war to those hoof-legged, dirt-necked, bull-headed minotaurs!! Come back to me when you are done with your {mission}.",
+	declines = "Then no.",
+	busy = "Come back when you have slain {5000 minotaurs!}",
+	done = {
+		"By all that is holy! You are a truly great warrior! With much patience! I have just found out the location the hideout of The Horned Fox! I have marked the spot on your map so you can find it. Go there and slay him!! ...",
+		"BUT, you will have only this ONE chance to catch him! Good luck!",
+	},
+	to = 1,
+	ran = function(player)
+		player:mark_map(HIDEOUT, CROSS, "The Horned Fox")
+	end,
+}))
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+-- What is left: they were in the lair, or are too strong to begin.
+npcHandler:answers({
+	{
+		"mission", also = ASK, reset = true,
+		text = function(player)
+			player = player:own()
+			local task = hunting.others.minotaurs
+			if hunting.get(player, task.quest) == 2 then
+				return "It was very decent of you to help me, and I am thankful, really I am, but now I have to get back to my duties as a foreman."
+			elseif not hunting.has_begun(player, task.quest) then
+				return "Well, I could need help with that damn Horned Fox and his gang, but I guess since you are rather experienced, killing minotaurs would bore you to death. I'll wait for someone else. But thanks!"
+			end
+			return "The hideout of the {Horned Fox} is marked on your map. Go there and slay him!"
+		end,
+	},
+	{ "yes", text = "Zzz..." },
+})

@@ -5,7 +5,9 @@
 
 use kinetix_core::{Element, Outfit};
 
-use crate::{Creature, CreatureId, GameEvent, World};
+use crate::{
+    Creature, CreatureId, GameEvent, Skill, Vocation, World, growth, vocation::FIRST_SKILL_LEVEL,
+};
 
 impl World {
     /// Sets the health a creature has. It never dies from it.
@@ -111,6 +113,30 @@ impl World {
         }
     }
 
+    /// Changes the vocation of someone still learning: the same training is
+    /// counted again as the new one learns, so the levels of the skills change
+    /// and nothing of the effort is lost.
+    pub fn retrain(&mut self, id: CreatureId, vocation: u8) {
+        let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
+            return;
+        };
+        let (before, after) = (Vocation::get(player.vocation), Vocation::get(vocation));
+        for (index, skill) in player.skills.iter_mut().enumerate() {
+            let tries = growth::worth(*skill, FIRST_SKILL_LEVEL, |level| {
+                before.tries_for(index, level)
+            });
+            *skill = Skill {
+                level: FIRST_SKILL_LEVEL,
+                tries: 0,
+            };
+            growth::climb(skill, tries, |level| after.tries_for(index, level));
+        }
+        let mana = growth::worth(player.magic, 0, |level| before.mana_for(level));
+        player.magic = Skill { level: 0, tries: 0 };
+        growth::climb(&mut player.magic, mana, |level| after.mana_for(level));
+        self.set_vocation(id, vocation);
+    }
+
     /// Which element a stance makes the spells of a player better with.
     pub fn set_stance(&mut self, id: CreatureId, element: Option<Element>) {
         if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
@@ -151,5 +177,45 @@ impl World {
             player.town = town;
         }
         exists
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::indexing_slicing)]
+mod tests {
+    use kinetix_core::Position;
+
+    use super::*;
+    use crate::{CreatureKind, Player};
+
+    #[test]
+    fn training_counts_for_the_next_vocation() {
+        let mut world = World::default();
+        let mut player = Player {
+            vocation: 4,
+            level: 9,
+            ..Player::default()
+        };
+        player.magic = Skill { level: 1, tries: 7 };
+        player.skills[2] = Skill {
+            level: 14,
+            tries: 9,
+        };
+        let mut creature = Creature::new("Novice", Position::new(100, 100, 7), 100);
+        creature.kind = CreatureKind::Player(Box::new(player));
+        let id = world.add_creature(creature);
+        let known = |world: &World| {
+            let player = world.creature(id).unwrap().player().unwrap();
+            (player.vocation, player.skills[2], player.magic)
+        };
+
+        let knight = known(&world);
+        world.retrain(id, 1);
+        let sorcerer = known(&world);
+        assert_eq!(sorcerer.0, 1);
+        assert!(sorcerer.1.level < 14 && sorcerer.1.level > FIRST_SKILL_LEVEL - 1);
+        assert!(sorcerer.2.level >= 1);
+        world.retrain(id, 4);
+        assert_eq!(known(&world), knight); // back to exactly what it was
     }
 }

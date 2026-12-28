@@ -5,7 +5,6 @@ monster("Somewhat Beatable", {
 	retarget = { every = 2, chance = 5 },
 	flees_below = 300,
 	avoids = { "fire", "energy", "poison" },
-	events = { "SomewhatBeatableDeath" },
 
 	resists = { energy = 20, earth = 80, fire = 100, ice = -10 },
 	immune = { "paralysis", "invisibility" },

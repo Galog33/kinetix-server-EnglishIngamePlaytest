@@ -14,7 +14,14 @@ local tools = {
 	sickle = { 3293 },
 	kitchen_knife = { 3469 },
 	fire_bug = { 5467 },
+	obsidian_knife = { 5908 },
+	blessed_stake = { 5942 },
+	juice_squeezer = { 5865 },
+	fishing_rod = { 3483 },
+	mechanical_fishing_rod = { 9306 },
+	watering_can = { 650 },
 }
+local far = { fishing_rod = true, mechanical_fishing_rod = true }
 -- These have no work of their own.
 local only_quests = {
 	crowbar = { 3304 },
@@ -22,6 +29,9 @@ local only_quests = {
 	hammer = { 3460 },
 	["holy water"] = { 133 },
 	["botanist's container"] = { 4867 },
+	rake = { 3452 },
+	["metal file"] = { 27270 },
+	["lock pick"] = { 7889 },
 }
 
 -- What strikes from beside: swords, clubs and axes.
@@ -38,6 +48,7 @@ local function answer(name, types, work)
 		taken[type] = true
 		on.use({
 			type = type,
+			far = far[name],
 			run = function(use)
 				return quests.serve(name, use) or (breaks and breaking(use)) or (work and work(use)) or false
 			end,

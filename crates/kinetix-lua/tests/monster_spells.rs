@@ -183,7 +183,7 @@ fn some_are_hurt_or_healed_by_what_they_are() {
 #[test]
 fn what_stays_on_a_player_is_told_in_the_table() {
     let table = "area = areas.circle3, effect = 'stun', slows = { by = { 0.4, 0.6 }, lasts = 5 },
-        roots = 3, frightens = 3, hexes = 'intense'";
+        roots = 3, frightens = 3, powerless = 3, hexes = 'intense'";
     let mut fight = Fight::new("monster_ailments", table);
     fight.cast((0, 0), 1_000);
     let world = fight.game.world.borrow();
@@ -191,6 +191,7 @@ fn what_stays_on_a_player_is_told_in_the_table() {
         Ailment::Paralyze,
         Ailment::Rooted,
         Ailment::Feared,
+        Ailment::Powerless,
         Ailment::IntenseHex,
     ] {
         assert!(

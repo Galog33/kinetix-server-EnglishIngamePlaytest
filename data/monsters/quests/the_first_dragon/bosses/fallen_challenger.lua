@@ -5,7 +5,6 @@ monster("Fallen Challenger", {
 	corpse = 775,
 
 	retarget = { every = 5, chance = 8 },
-	events = { "FallenDeath" },
 
 	resists = { ice = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },

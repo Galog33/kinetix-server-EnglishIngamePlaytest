@@ -8,7 +8,6 @@ monster("Weakened Frazzlemaw", {
 		places = "Feyrist.",
 	},
 
-	events = { "ThreatenedDreamsNightmareMonstersDeath" },
 
 	says = {
 		"Mwaaahgod! Overmwaaaaah! *gurgle*",

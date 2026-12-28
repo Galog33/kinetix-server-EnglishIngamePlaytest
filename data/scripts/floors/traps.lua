@@ -19,6 +19,15 @@ local traps = {
 -- These open again as who stands there leaves.
 local reopens = { [2146] = 2145, [3945] = 3944 }
 
+-- Someone who sees an open one can close it by hand.
+on.use({
+	type = OPEN_BEAR,
+	run = function(use)
+		use.item:become(CLOSED_BEAR)
+		world.effect(use.item:position(), "poff")
+	end,
+})
+
 local function keys(list)
 	local found = {}
 	for kind in pairs(list) do

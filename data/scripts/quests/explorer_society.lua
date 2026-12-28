@@ -196,3 +196,22 @@ passages.open({
 		player:message("You enter the realm of Calassa.")
 	end,
 })
+
+------------------------------------------------------------- the ectoplasm
+
+local CONTAINER, ECTOPLASM, DEAD_GHOST = 4852, 4853, 4094
+
+quests.use_on(CONTAINER, {
+	type = DEAD_GHOST,
+	run = function(use, ghost)
+		local player = use.player
+		if player:quest(SOCIETY .. "TheEctoplasm") ~= 45 or player:quest(QUESTLINE) ~= 45 then
+			return false
+		end
+		player:set_quest(SOCIETY .. "TheEctoplasm", 46)
+		player:set_quest(QUESTLINE, 46)
+		use.item:become(ECTOPLASM)
+		world.effect(use.at, "blue magic")
+		ghost:remove()
+	end,
+})

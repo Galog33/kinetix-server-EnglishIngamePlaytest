@@ -10,7 +10,6 @@ monster("Dragon", {
 	},
 
 	flees_below = 300, steady = 80,
-	events = { "TheFirstDragonDragonTaskDeath" },
 
 	shouts = { "FCHHHHH", "GROOAAARRR" },
 

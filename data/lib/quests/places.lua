@@ -29,6 +29,16 @@ function places.change(from, into, at)
 	return item ~= nil and item:become(into)
 end
 
+-- Turns an item of the map into another type and, after a while, back.
+function places.turn_for(item, into, seconds)
+	local from, at = item:type(), item:position()
+	if not at or not item:become(into) then
+		return false
+	end
+	after(seconds * 1000, function() places.change(into, from, at) end)
+	return true
+end
+
 -- Moves whoever and whatever lies loose on a tile to another one, for
 -- something that comes back there.
 function places.clear(at, to)

@@ -8,7 +8,6 @@ monster("Frazzlemaw", {
 		places = "Lower Roshamuul, Guzzlemaw Valley, the entrance to Upper Roshamuul.",
 	},
 
-	events = { "RoshamuulKillsDeath" },
 
 	says = {
 		"Mwaaahgod! Overmwaaaaah! *gurgle*",

@@ -1,3 +1,6 @@
+local oramond = include("quests/oramond")
+local HARVESTED, POLLEN = "ThePowderOfTheStars.Harvested", 21089
+
 local npcHandler = npc("Barnabas Dee", {
 	job = "trader",
 	outfit = { look = 432, body = 95, legs = 117, feet = 98, addons = 1 },
@@ -146,23 +149,23 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			if player:getItemCount(21089) >= 15 then
+			if oramond.get(player:own(), HARVESTED) >= oramond.POLLEN then
+				-- It counts what was harvested, and takes what is there.
+				local own = player:own()
+				local doses = math.min(oramond.POLLEN, own:carries(POLLEN))
+				if doses > 0 then
+					own:take(POLLEN, doses)
+				end
 				if player:getStorageValue(Storage.Quest.U10_50.DarkTrails.Mission15) == 1 then
 					npcHandler:say("Ah! Well done! Now we shall proceed with the seance, yes?", npc, creature)
 					player:setStorageValue(Storage.Quest.U10_50.OramondQuest.ThePowderOfTheStars.Mission, -1)
 					player:setStorageValue(Storage.Quest.U10_50.DarkTrails.Mission15, 2)
-					player:removeItem(21089, 15)
+					oramond.add(own, HARVESTED, -oramond.POLLEN)
 					npcHandler:setTopic(playerId, 2)
 				else
 					npcHandler:say("Ah! Well done! These 15 doses will suffice for now. Here, take this vote for your effort.", npc, creature)
 					player:setStorageValue(Storage.Quest.U10_50.OramondQuest.ThePowderOfTheStars.Mission, -1)
-					player:removeItem(21089, 15)
-					local currentVotingPoints = player:getStorageValue(Storage.Quest.U10_50.OramondQuest.VotingPoints)
-					if currentVotingPoints == -1 then
-						player:setStorageValue(Storage.Quest.U10_50.OramondQuest.VotingPoints, 1)
-					else
-						player:setStorageValue(Storage.Quest.U10_50.OramondQuest.VotingPoints, currentVotingPoints + 1)
-					end
+					oramond.vote(own, HARVESTED, oramond.POLLEN)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else

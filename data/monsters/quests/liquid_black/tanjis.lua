@@ -9,7 +9,6 @@ monster("Tanjis", {
 
 	retarget = { every = 2, chance = 50 },
 	flees_below = 60, steady = 95,
-	events = { "DeeplingBossDeath" },
 
 	shouts = { "JAU QJELL, JAKHN JEH KENH!!" },
 

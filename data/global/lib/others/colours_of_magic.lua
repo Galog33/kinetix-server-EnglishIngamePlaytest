@@ -104,7 +104,6 @@ ColoursOfMagic.config = {
 	potionFactor = 1.10,
 	-- Furb of Fun
 	partyBonus = 0.30,
-	sculptFactor = 10,
 	festiveItems = { 6576, 6572, 2992, 6578 }, -- fireworks rocket, party trumpet, snowball, party hat
 	festiveChance = 2000, -- ASSUMED(15.40)
 }

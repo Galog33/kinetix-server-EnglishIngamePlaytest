@@ -8,7 +8,6 @@ monster("Death Priest Shargon", {
 	boss = { number = 1047, rank = "bane" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "DeathPriestShargonDeath" },
 
 	loot = {
 		{ 3031, count = 99 }, -- gold coin

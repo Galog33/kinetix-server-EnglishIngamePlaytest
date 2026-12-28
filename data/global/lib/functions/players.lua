@@ -53,34 +53,6 @@ function Player.sendArrivalHint(self, townId)
 	end
 end
 
--- What each player did in the quests that keep more than a number.
-function Player:questKV(quest)
-	return self:kv():scoped("quests"):scoped(quest)
-end
-
--- Tells why, when it cannot be taken.
-function checkWeightAndBackpackRoom(player, weight, message)
-	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
-	if not backpack or backpack:getEmptySlots(true) < 1 then
-		message = message .. ", but you have no room to take it."
-	elseif player:getFreeCapacity() / 100 < weight then
-		message = message .. ". Weighing " .. weight .. " oz, it is too heavy for you to carry."
-	else
-		return true
-	end
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
-	return false
-end
-
-function Player:canGetReward(id, quest)
-	if self:questKV(quest):get("completed") then
-		self:sendTextMessage(MESSAGE_EVENT_ADVANCE, "It is empty.")
-		return false
-	end
-	local kind = ItemType(id)
-	return checkWeightAndBackpackRoom(self, kind:getWeight() / 100, "You have found a " .. kind:getName())
-end
-
 function Player:hasRookgaardShield()
 	for _, id in ipairs({ 3410, 3411, 3412, 3426, 3430 }) do
 		if self:getItemCount(id) > 0 then

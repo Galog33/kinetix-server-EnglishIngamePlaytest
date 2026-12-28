@@ -1,4 +1,4 @@
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+local dreams = include("quests/threatened_dreams")
 
 local npcHandler = npc("Alkestios", {
 	job = "sailor",
@@ -25,66 +25,63 @@ local npcHandler = npc("Alkestios", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local animals = dreams.animals
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") then
-		if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 1 and player:getStorageValue(ThreatenedDreams.Mission01.PoacherChest) == 1 then
-			npcHandler:say("Uhmn.. Maybe Ahmet in Ankrahmun can help we to fake this book.", npc, creature)
-		elseif player:getStorageValue(ThreatenedDreams.Mission01[1]) == 2 then
-			npcHandler:say("The poachers are still chasing me. Please hurry and find a way to help me.", npc, creature)
-		elseif player:getStorageValue(ThreatenedDreams.Mission01[1]) == 3 then
-			npcHandler:say({
-				"You succeeded! It seems the poachers have read your little faked story about killing white deer and the ensuing doom. They stopped chasing me. Thank you! ...",
-				"You proved yourself trustworthy - at least as far as I am concerned. But as I told you I'm actually not a real animal. If you want to enter our hidden island, you must prove that you are also willing to help real animals. Would you do that?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		elseif player:getStorageValue(ThreatenedDreams.Mission01[1]) == 15 then
-			npcHandler:say({
-				"I'm very happy that you could help fae and animals alike. You earned our trust and may now visit our secret realm. I marked you with an arcane fae seal. Hereby you will be able to use the elemental shrines strewn about Tibia. ...",
-				"There are fire, ice, energy and earth shrines. If you don't know their locations you can also reach them by most temples in this world. The elemental shrines will transport you to Feyrist now that you bear the magical seal.",
-			}, npc, creature)
-			player:setStorageValue(ThreatenedDreams.Mission01[1], 16)
-		end
-	elseif MsgContains(message, "help") and player:getStorageValue(ThreatenedDreams.Mission01[1]) < 1 then
-		npcHandler:say({
-			"I indeed have some troubles since I'm travelling this part of the world. When I took over the body of a white deer I wasn't aware that such an animal is a sought after quarry for hunters and poachers. ...",
-			"Now I'm living in the constant danger of being caught and killed. Of course, I could just take over another animal but this deer has really grown on me. I'd like to help this beautiful stag but I need your assistance. Are you willing to help me?",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getStorageValue(ThreatenedDreams.QuestLine) == 1 then
-				npcHandler:say("You have already started this mission.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say({
-					"Your decision honours you. However, if you consider killing the poachers in question I ask you to halt. We, the fae, are rather peaceful beings and abhor bloodshed. Therefore, we must find another way to solve this problem. ...",
-					"I already have an idea: Some birds told me that poachers are a superstitious lot. Perhaps we can get them with their own misbelief. I know that the poachers have a kind of camp north of the Green Claw Swamps. ...",
-					"Please search it out and examine it closely. Perhaps you will find something you can use against them in order to stop them from hunting white deer.",
-				}, npc, creature)
-				player:setStorageValue(ThreatenedDreams.QuestLine, 1)
-				player:setStorageValue(ThreatenedDreams.Mission01[1], 1)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say({
-				"I heard there is a problem with a wolf mother and her whelps. However, I don't know more about it. One of my sisters, Ikassis, has taken over the body of a snake. ...",
-				"She knows more about the wolf. Seek her out in the north-west of Edron, near a circle of standing stones.",
-			}, npc, creature)
-			player:setStorageValue(ThreatenedDreams.Mission01[1], 4)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "no") then
-		npcHandler:say("Then not.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
+local function has_begun(player)
+	return animals.at(player) >= 1
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	{
+		"mission", also = { "help" }, when = function(player) return not has_begun(player:own()) end,
+		text = {
+			"I indeed have some troubles since I'm travelling this part of the world. When I took over the body of a white deer I wasn't aware that such an animal is a sought after quarry for hunters and poachers. ...",
+			"Now I'm living in the constant danger of being caught and killed. Of course, I could just take over another animal but this deer has really grown on me. I'd like to help this beautiful stag but I need your assistance. Are you willing to help me?",
+		},
+		yes = {
+			reset = true,
+			text = {
+				"Your decision honours you. However, if you consider killing the poachers in question I ask you to halt. We, the fae, are rather peaceful beings and abhor bloodshed. Therefore, we must find another way to solve this problem. ...",
+				"I already have an idea: Some birds told me that poachers are a superstitious lot. Perhaps we can get them with their own misbelief. I know that the poachers have a kind of camp north of the Green Claw Swamps. ...",
+				"Please search it out and examine it closely. Perhaps you will find something you can use against them in order to stop them from hunting white deer.",
+			},
+			action = animals.moves({ to = 1, run = dreams.begin }),
+		},
+		no = "Then not.",
+	},
+	animals.step({
+		from = 1, also = { "book" }, when = function(player) return animals.get(player, "PoacherChest") >= 1 end,
+		says = {
+			"I see, you found a book that contains old myths and legends about the woods and the forest animals. If someone could add a story about how it brings ill luck to kill a white deer, the poachers might stop hunting me. ...",
+			"Maybe Ahmet in Ankrahmun can help us to fake this book.",
+		},
+	}),
+	animals.step({ from = 1, says = "Please search out the camp of the poachers north of the Green Claw Swamps. Perhaps you will find something you can use against them." }),
+	animals.step({ from = 2, says = "The poachers are still chasing me. Please hurry and find a way to help me." }),
+	animals.step({
+		from = 3,
+		says = {
+			"You succeeded! It seems the poachers have read your little faked story about killing white deer and the ensuing doom. They stopped chasing me. Thank you! ...",
+			"You proved yourself trustworthy - at least as far as I am concerned. But as I told you I'm actually not a real animal. If you want to enter our hidden island, you must prove that you are also willing to help real animals. Would you do that?",
+		},
+		yes = {
+			reset = true,
+			text = {
+				"I heard there is a problem with a wolf mother and her whelps. However, I don't know more about it. One of my sisters, {Ikassis}, has taken over the body of a snake. ...",
+				"She knows more about the wolf. Seek her out in the north-west of Edron, near a circle of standing stones.",
+			},
+			action = animals.moves({ to = 4 }),
+		},
+		no = "Then not.",
+	}),
+	animals.step({ from = 4, says = "Seek out my sister {Ikassis} in the north-west of Edron, near a circle of standing stones." }),
+	animals.step({ from = { 5, 14 }, says = "There are still others who need your help. Come back once you have helped the wolf and my sister, the swan." }),
+	animals.step({
+		from = 15, to = 16,
+		says = {
+			"I'm very happy that you could help fae and animals alike. You earned our trust and may now visit our secret realm. I marked you with an arcane fae seal. Hereby you will be able to use the elemental shrines strewn about Tibia. ...",
+			"There are fire, ice, energy and earth shrines. If you don't know their locations you can also reach them by most temples in this world. The elemental shrines will transport you to Feyrist now that you bear the magical seal.",
+		},
+	}),
+	animals.step({ from = 16, says = "You helped fae and animals alike. The elemental shrines will always take you to Feyrist." }),
+})

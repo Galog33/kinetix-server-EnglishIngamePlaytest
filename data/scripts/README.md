@@ -6,13 +6,13 @@ Cada arquivo `.lua` desta pasta é lido sozinho quando o servidor abre. Para tir
 |---|---|
 | `spells/` | Magias e runas: [guia](spells/README.md) |
 | `items/`, `objects/` | Itens de uso e objetos do mapa: [guia](items/README.md) |
-| `floors/` | Pisos: água, armadilhas, placas, neve, forno |
+| `floors/` | Pisos: água, armadilhas, placas, neve, forno, e as passagens de [`data/systems/passages`](../systems/passages/README.md) |
 | `weapons/` | Munição e armas de arremesso com efeito especial |
 | `players/` | O que acontece quando alguém entra, sai ou sobe de nível: itens iniciais, bênçãos, descanso, treino fora do jogo, familiar |
 | `fights/` | Salas de chefe com alavanca, Tibiadrome e lutas em fases: [guia](fights/README.md) |
 | `monsters/` | O que acontece quando certos monstros morrem, e o que eles deixam além do loot |
 | `quests/` | As missões, um arquivo para cada uma ([como escrever](quests/README.md)) |
-| `world/` | O servidor: salvamento diário e recorde de jogadores |
+| `world/` | O servidor (salvamento diário, recorde de jogadores) e os lugares do mapa que não são missão: alavancas, elevadores, vagões, altares, Dawnport |
 | `doors/` | Portas |
 | `commands/`, `staff/` | Comandos dos jogadores e da equipe |
 

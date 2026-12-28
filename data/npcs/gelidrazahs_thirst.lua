@@ -16,6 +16,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	-- Only whoever heard of the descendants is asked.
+	if player:own():quest("U11_02.TheFirstDragon.Questline") < 1 then
+		return false
+	end
+
 	if MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 0 then
 		npcHandler:say({
 			"There are three questions. First: What is the name of the princess who fell in love with a Thaian nobleman during the regency of pharaoh Uthemath? Second: Who is the author of the book ,The Language of the Wolves'? ...",

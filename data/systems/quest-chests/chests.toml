@@ -1,0 +1,896 @@
+# What lies in the chests, corpses and bookcases of the quests, once for each
+# character. Chests that ask for more than that are in the scripts of their
+# quest, in data/scripts/quests.
+#
+#   at           where it stands: x, y and floor
+#   quest        the mission it belongs to, as in the quest log. Taken by who is
+#                at "from", 0 if it does not say, and gets to "to", 1 if it
+#                does not say. Of several with the same quest, only one is given
+#   name         in place of the quest, for those no mission asks about. Each
+#                chest has its own, and it never changes
+#   begun        only for who has begun that mission
+#   gives        [type, count] of each thing. All of it, or nothing
+#   one_of       one of these comes by chance
+#   inside       the type of a bag that all of it comes in
+#   filled       the number of the fluid in its vials and jugs, 0 for none
+#   key          the number of the door that the key inside opens
+#   takes        an item that it is changed for
+#   written      a text of the end of this file, for each of the things
+#   hours        until there is something in it again
+#   fades        what it gives begins to rot at once
+#   says, effect, achievement, also = [another mission, its new value]
+
+chests = [
+	# Deeper fibula quest key 3496
+	{ at = [32219, 32401, 10], quest = "Key.ID3980", key = 3980, gives = [[2972, 1]] },
+
+	# Panpipe quest key 3791
+	{ at = [32652, 32107, 7], quest = "Key.ID4055", key = 4055, gives = [[2969, 1]] },
+
+	# Dawnport quest key 0010 chest
+	{ at = [32068, 31895, 3], quest = "Key.ID0010", key = 103, gives = [[21392, 1]] },
+
+	# Emperor's cookies quest
+	{ at = [32605, 31908, 3], quest = "Key.ID3800", key = 3800, gives = [[2970, 1]] },
+	{ at = [32648, 31905, 3], quest = "U6_1.EmperorsCookies.Rewards.Cookies", inside = 2853, key = 3801, gives = [[2970, 1], [3598, 27]] },
+	{ at = [32599, 31923, 6], quest = "Key.ID3802", key = 3802, gives = [[2970, 1]] },
+
+	# Black knight quest key 5010
+	{ at = [32800, 31959, 7], quest = "Key.ID5010", key = 5010, gives = [[2969, 1]] },
+	{ at = [32813, 31964, 7], quest = "Key.ID5010", key = 5010, gives = [[2969, 1]] },
+	{ at = [32201, 31571, 10], quest = "Key.ID4502", inside = 2853, key = 4502, gives = [[2970, 1], [3031, 23], [3147, 1], [3298, 4], [3384, 1]] },
+	{ at = [32411, 32155, 15], quest = "Key.ID3620", key = 3620, gives = [[2969, 1]] },
+	{ at = [32497, 31887, 7], quest = "Key.ID3899", key = 3899, gives = [[2970, 1]] },
+
+	# The Secret Library Quest
+	{ at = [33377, 31321, 1], quest = "Key.ID0909", key = 909, gives = [[2969, 1]] },
+
+	# Bear Room Quest (rookgaard) key 4601
+	{ at = [32150, 32112, 12], quest = "Key.ID4601", key = 4601, gives = [[2970, 1]] },
+
+	# Katana Quest (rookgaard) key 4603
+	{ at = [32176, 32132, 9], quest = "Key.ID4603", key = 4603, gives = [[2969, 1]] },
+
+	# Key 3600
+	{ at = [32509, 32181, 13], quest = "Key.ID3600", key = 3600, gives = [[2969, 1]] },
+
+	# Key 3667
+	{ at = [32576, 32216, 15], quest = "Key.ID3667", key = 3667, gives = [[2969, 1]] },
+
+	# Key 3610
+	{ at = [32589, 32100, 14], quest = "Key.ID3610", key = 3610, gives = [[2969, 1]] },
+
+	# Key 3520
+	{ at = [32376, 31802, 7], quest = "Key.ID3520", key = 3520, gives = [[2973, 1]] },
+
+	# Key 3301 (outlaw camp key 1)
+	{ at = [32617, 32250, 7], quest = "Key.ID3301", key = 3301, gives = [[2970, 1]] },
+
+	# Key 3302 (outlaw camp key 2)
+	{ at = [32609, 32244, 7], quest = "Key.ID3302", key = 3302, gives = [[2969, 1]] },
+
+	# Key 3303 (outlaw camp key 3)
+	{ at = [32651, 32244, 7], quest = "Key.ID3303", key = 3303, gives = [[2970, 1]] },
+
+	# Key 3304 (outlaw camp key 4)
+	{ at = [32623, 32187, 9], quest = "Key.ID3304", key = 3304, gives = [[2972, 1]] },
+
+	# Key 3008 (Draconia Quest)
+	{ at = [32800, 31582, 2], quest = "Key.ID3008", key = 3008, gives = [[2969, 1]] },
+
+	# The Pits of Inferno - Key 3700
+	{ at = [32842, 32225, 8], quest = "Key.ID3700", key = 3700, gives = [[2971, 1]] },
+
+	# Halls of hope
+	{ at = [32349, 32194, 9], name = "hallsofhope1", gives = [[23986, 1]] },
+	{ at = [32382, 32368, 9], name = "hallsofhope2", gives = [[23986, 1]] },
+	{ at = [32287, 32119, 7], name = "hallsofhope3", gives = [[23986, 1]] },
+	{ at = [32389, 32001, 6], name = "hallsofhope4", gives = [[23986, 1]] },
+	{ at = [32449, 32109, 8], name = "hallsofhope5", gives = [[23986, 1]] },
+
+	# Legion helmet quest (dawnport)
+	{ at = [32143, 31910, 8], name = "legiondawnport", gives = [[3374, 1]] },
+
+	# Torn log book
+	{ at = [32059, 31800, 10], quest = "U10_55.Dawnport.TornLogBook", gives = [[21378, 1]] },
+
+	# Deeper fibula quest
+	{ at = [32239, 32471, 10], name = "deeperfibula1", gives = [[3428, 1]] },
+	{ at = [32239, 32478, 10], name = "deeperfibula2", gives = [[3369, 1]] },
+	{ at = [32233, 32491, 10], name = "deeperfibula3", gives = [[3097, 1]] },
+	{ at = [32245, 32492, 10], name = "deeperfibula4", gives = [[3082, 1]] },
+	{ at = [32256, 32500, 10], name = "deeperfibula5", gives = [[3318, 1]] },
+
+	# Short sword quest
+	{ at = [32171, 32197, 7], name = "shortswordbook", gives = [[2821, 1]], written = "traitors" },
+
+	# Battle hammer
+	{ at = [32225, 32265, 10], name = "lighthouse1", gives = [[3305, 1]] },
+
+	# Dark shield
+	{ at = [32226, 32265, 10], name = "lighthouse2", gives = [[3421, 1]] },
+
+	# Banana free account area
+	{ at = [32172, 32169, 7], name = "bananafree", gives = [[3587, 1]] },
+
+	# Banana premium account area
+	{ at = [31983, 32193, 5], name = "bananapremium", gives = [[3587, 1]] },
+
+	# The Explorer Society - Explorer brooch (kazordoon)
+	{ at = [32636, 31873, 10], name = "explorerbrooch", gives = [[4871, 1]] },
+
+	# Orc fortress quest
+	{ at = [32980, 31727, 9], name = "orcfortress1", gives = [[3318, 1]] },
+	{ at = [32981, 31727, 9], name = "orcfortress2", gives = [[3370, 1]] },
+	{ at = [32985, 31727, 9], name = "orcfortress3", gives = [[3280, 1]] },
+
+	# Draconia quest
+	{ at = [32803, 31582, 2], name = "draconia1", inside = 2853, gives = [[3284, 1], [3297, 1]] },
+	{ at = [32804, 31582, 2], name = "draconia2", inside = 2853, gives = [[3081, 1], [3051, 1]] },
+
+	# Adorned UH rune quest
+	{ at = [33136, 31601, 15], name = "adoreduh", gives = [[11603, 1]] },
+
+	# Barbarian axe quest
+	{ at = [33184, 31945, 11], name = "barbarianaxe1", gives = [[3317, 1]] },
+	{ at = [33185, 31945, 11], name = "barbarianaxe2", gives = [[3307, 1]] },
+
+	# Dark armor quest
+	{ at = [33178, 31870, 12], name = "darkarmor", gives = [[3383, 1]] },
+
+	# Steel boots
+	{ at = [33313, 31574, 15], quest = "U6_4.DemonHelmet.Rewards.SteelBoots", gives = [[3554, 1]] },
+
+	# Demon helmet
+	{ at = [33313, 31575, 15], quest = "U6_4.DemonHelmet.Rewards.DemonHelmet", gives = [[3387, 1]] },
+
+	# Demon shield
+	{ at = [33313, 31576, 15], quest = "U6_4.DemonHelmet.Rewards.DemonShield", gives = [[3420, 1]] },
+
+	# Double hero quest
+	{ at = [33109, 31679, 13], name = "doublehero1", gives = [[3039, 1]] },
+	{ at = [33110, 31679, 13], name = "doublehero2", gives = [[3093, 1]] },
+
+	# Edron goblin quest
+	{ at = [33095, 31800, 10], name = "edrongoblin1", gives = [[3054, 1]] },
+	{ at = [33095, 31801, 10], name = "edrongoblin2", gives = [[3409, 1]] },
+
+	# Fire axe quest
+	{ at = [33084, 31650, 12], name = "fireaxe2", gives = [[3320, 1]] },
+
+	# Ring Quest
+	{ at = [33131, 31624, 15], name = "ringquest1", gives = [[3053, 1]] },
+	{ at = [33134, 31624, 15], name = "ringquest2", gives = [[3091, 1]] },
+
+	# Troll cave quest
+	{ at = [33143, 31719, 10], name = "trollcave1", gives = [[3083, 1]] },
+	{ at = [33143, 31721, 10], name = "trollcave2", gives = [[3372, 1]] },
+
+	# Vampire shield quest
+	{ at = [33189, 31688, 14], name = "vampireshield2", gives = [[3302, 1]] },
+	{ at = [33195, 31688, 14], name = "vampireshield3", gives = [[3434, 1]] },
+
+	# Wedding Ring Quest
+	{ at = [33158, 31621, 15], name = "weddingring1", gives = [[3085, 1]] },
+	{ at = [33158, 31622, 15], name = "weddingring2", gives = [[3004, 1]] },
+
+	# Alawars vault quest
+	{ at = [32105, 31567, 9], name = "AlawarsVault1", gives = [[3026, 3]] },
+	{ at = [32109, 31567, 9], name = "AlawarsVault2", gives = [[3301, 1]] },
+
+	# Black knight quest
+	{ at = [32868, 31955, 11], name = "Blackknight1", gives = [[3381, 1]] },
+	{ at = [32880, 31955, 11], name = "Blackknight2", gives = [[3419, 1]] },
+
+	# Time Ring Quest
+	{ at = [33038, 32171, 9], name = "timering1", gives = [[3076, 1]] },
+	{ at = [33039, 32171, 9], name = "timering2", gives = [[3053, 1]] },
+	{ at = [33040, 32171, 9], name = "timering3", gives = [[3082, 1]] },
+
+	# Behemoth quest
+	{ at = [33295, 31658, 13], name = "behemothquest2", gives = [[3315, 1]] },
+	{ at = [33297, 31658, 13], name = "behemothquest3", gives = [[3420, 1]] },
+	{ at = [33298, 31658, 13], name = "behemothquest4", gives = [[3360, 1]] },
+
+	# Family brooch quest
+	{ at = [32248, 31866, 8], quest = "U7_24.FamilyBrooch.Brooch", gives = [[3205, 1]] },
+
+	# Stone skin amulet
+	{ at = [32212, 31896, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.StoneSkinAmulet", gives = [[3081, 1]] },
+	{ at = [32226, 31896, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.StealthRing", gives = [[3049, 1]] },
+
+	# Tower shield
+	{ at = [32212, 31910, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.TowerShield", gives = [[3428, 1]] },
+
+	# Giant sword
+	{ at = [32226, 31910, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.GiantSword", gives = [[3281, 1]] },
+
+	# Boots of haste
+	{ at = [32218, 31912, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.BootsOfHaste", gives = [[3079, 1]] },
+
+	# 100 platinum coins
+	{ at = [32220, 31912, 15], quest = "U7_2.TheQueenOfTheBanshees.Reward.PlatinumCoin", gives = [[3035, 100]] },
+
+	# Ornamented shield quest
+	{ at = [32778, 32282, 11], quest = "PreU6_0.OrnamentedShield.Rewards.OrnamentedShield", inside = 2853, key = 3702, gives = [[2971, 1], [3509, 1], [3351, 1], [3424, 1], [2821, 1], [3271, 1], [3085, 1], [3048, 1]] },
+	{ at = [32769, 32302, 10], name = "ornamentedshield", inside = 2859, gives = [[2949, 1], [3059, 1], [3083, 1], [3035, 5], [3053, 1]] },
+
+	# [6064] EMPTY
+	{ at = [32644, 32131, 8], name = "panpipe", inside = 2853, gives = [[3033, 2], [3050, 1], [2953, 1]] },
+	{ at = [33199, 31923, 11], quest = "U6_4.BerserkerTreasure.Rewards.WhitePearls", inside = 2853, gives = [[3031, 98], [3031, 77], [3026, 3]] },
+
+	# Fire axe quest
+	{ at = [33078, 31656, 11], name = "fireaxe1", inside = 2853, gives = [[3098, 1], [3085, 1], [3028, 7], [3320, 1]] },
+
+	# Poison daggers quest
+	{ at = [33155, 31880, 11], name = "poisondaggers", inside = 2854, gives = [[3448, 30], [3299, 1]] },
+
+	# Shaman treasure quest
+	{ at = [33127, 31885, 9], name = "shamantreasure", inside = 2853, gives = [[3147, 3]] },
+
+	# Green bag with 5 strong mana potions
+	{ at = [33163, 31603, 15], quest = "U8_1.StrongPotions.Reward", inside = 2857, gives = [[237, 5]] },
+
+	# Vampire shield quest
+	{ at = [33188, 31682, 14], name = "vampireshield1", inside = 2853, gives = [[3058, 1], [3027, 1], [3078, 1]] },
+
+	# Backpack 1
+	{ at = [33072, 32169, 2], quest = "U7_1.DragonTower.Rewards.Backpack1", inside = 2854, gives = [[268, 1], [266, 1], [3449, 30], [3448, 60]] },
+
+	# Backpack 2
+	{ at = [33078, 32169, 2], quest = "U7_1.DragonTower.Rewards.Backpack2", inside = 2854, gives = [[3350, 1], [3029, 2]] },
+
+	# Behemoth quest
+	{ at = [33294, 31658, 13], name = "behemothquest1", inside = 2853, gives = [[3028, 3], [3029, 4], [3007, 1], [3052, 1], [3055, 1]] },
+
+	# Talon
+	{ at = [32774, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.Talon", gives = [[3034, 1]] },
+
+	# Giant smithhammer
+	{ at = [32776, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.Hammer", gives = [[12510, 1]] },
+
+	# 100 gold coin
+	{ at = [32778, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.GoldCoin", gives = [[3031, 100]] },
+
+	# Mad Mage room quest
+	{ at = [32578, 32195, 14], name = "madmageroom1", gives = [[3014, 1]] },
+	{ at = [32575, 32195, 14], name = "madmageroom2", gives = [[3210, 1]] },
+	{ at = [32572, 32195, 14], name = "madmageroom3", gives = [[3081, 1]] },
+
+	# Skull of ratha quest
+	{ at = [32845, 31917, 6], quest = "U7_6.ExplorerSociety.SkullOfRatha.Bag1", inside = 2853, gives = [[3026, 1], [3207, 1]] },
+	{ at = [32847, 31917, 6], quest = "U7_6.ExplorerSociety.SkullOfRatha.Bag2", inside = 2853, gives = [[3012, 1], [3097, 1]] },
+
+	# Demon armor
+	{ at = [33227, 31656, 13], quest = "U7_24.TheAnnihilator.Reward", gives = [[3388, 1]], achievement = "Annihilator" },
+
+	# Magic sword
+	{ at = [33229, 31656, 13], quest = "U7_24.TheAnnihilator.Reward", gives = [[3288, 1]], achievement = "Annihilator" },
+
+	# Stonecutter axe
+	{ at = [33231, 31656, 13], quest = "U7_24.TheAnnihilator.Reward", gives = [[3319, 1]], achievement = "Annihilator" },
+
+	# Present (annihilation bear)
+	{ at = [33233, 31656, 13], quest = "U7_24.TheAnnihilator.Reward", inside = 2856, gives = [[3213, 1]], achievement = "Annihilator" },
+	{ at = [32802, 31576, 7], quest = "Key.ID3002", key = 3002, gives = [[2969, 1]] },
+
+	# Hidden Threats Quest
+	{ at = [33078, 31980, 13], quest = "U11_50.HiddenThreats.Rewards.metalFile", gives = [[27270, 1]] },
+	{ at = [33080, 32014, 13], quest = "U11_50.HiddenThreats.Rewards.keyFragment01", gives = [[27262, 1]] },
+	{ at = [33031, 32050, 13], quest = "U11_50.HiddenThreats.Rewards.keyFragment02", gives = [[27261, 1]] },
+
+	# The New Frontier Quest
+	{ at = [33057, 31029, 7], quest = "U8_54.TheNewFrontier.Reward.Potions", inside = 2854, gives = [[7439, 1], [7440, 1], [7443, 1]] },
+	{ at = [33055, 31029, 7], quest = "U8_54.TheNewFrontier.Reward.GoldIngot", gives = [[9058, 2]] },
+	{ at = [33053, 31029, 7], quest = "U8_54.TheNewFrontier.Reward.PigBank", gives = [[2995, 1]] },
+
+	# Threatened Dreams Quest
+	{ at = [32787, 31975, 11], quest = "U11_40.ThreatenedDreams.Mission01.PoacherChest", gives = [[25235, 1]] },
+	{ at = [33594, 32214, 9], quest = "U11_40.ThreatenedDreams.Mission02.DarkMoonMirror", gives = [[25729, 1]] },
+	{ at = [32782, 32910, 8], quest = "U7_6.WhisperMoss", gives = [[4827, 1]] },
+	{ at = [32935, 32886, 7], quest = "U7_6.OldParchment", gives = [[4831, 1]] },
+	{ at = [33154, 31297, 3], quest = "U8_54.TomesOfKnowledge.TopTower", gives = [[10217, 1]] },
+
+	# The Secret Library Quest
+	{ at = [33352, 31318, 7], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.Coast", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+	{ at = [33384, 31285, 7], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.Island", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+	{ at = [33366, 31323, 5], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.ThroneHall", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+	{ at = [33374, 31340, 4], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.Shortcut", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+	{ at = [33324, 31268, 8], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.LowerBastion", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+	{ at = [33308, 31304, 9], quest = "U11_80.TheSecretLibrary.FalconBastion.ChestsTimer.UndergroundBastion", hours = 24, one_of = [[9081, 1], [28821, 1], [28823, 1], [9058, 1], [6299, 1], [3052, 1], [3035, 10]] },
+
+	# Blood Herb Quest
+	{ at = [32769, 31968, 7], name = "bloodherb", gives = [[3734, 1]] },
+
+	# Present Quest (rookgaard)
+	{ at = [32149, 32105, 11], name = "presentBox", inside = 2854, gives = [[2882, 1], [2856, 1], [2881, 1], [2905, 1]], filled = 0 },
+
+	# Bear Room quest
+	{ at = [32146, 32097, 11], name = "bearChest1", inside = 2853, gives = [[3447, 12], [3031, 40]] },
+	{ at = [32144, 32096, 11], name = "bearChest2", gives = [[3354, 1]] },
+	{ at = [32141, 32097, 11], name = "bearChest3", gives = [[3358, 1]] },
+
+	# Captain Iglues Treasure Quest
+	{ at = [32039, 32121, 13], name = "captainIglues", gives = [[3579, 1]] },
+
+	# Combat Knife Quest
+	{ at = [32102, 32235, 8], name = "combatknife", gives = [[3292, 1]] },
+
+	# Goblin Temple Quest
+	{ at = [31973, 32209, 12], name = "goblintemple", inside = 2853, gives = [[3551, 1], [1781, 5], [3031, 50]] },
+	{ at = [31977, 32209, 12], name = "goblintemple2", inside = 2853, gives = [[3466, 1], [2992, 4], [2874, 1]], filled = 9 },
+
+	# Minotaur Hell Quest
+	{ at = [32130, 32066, 12], name = "minohell1", gives = [[3483, 1]] },
+	{ at = [32127, 32065, 12], name = "minohell2", inside = 2853, gives = [[3447, 10], [3448, 4]] },
+	{ at = [32124, 32064, 12], name = "minohell3", gives = [[3283, 1]] },
+
+	# Circle Room Quest
+	{ at = [32495, 31992, 14], name = "circleroom1", gives = [[3279, 1]] },
+	{ at = [32497, 31992, 14], name = "circleroom2", gives = [[3323, 1]] },
+
+	# Crystal Wand Quest
+	{ at = [32479, 31611, 15], name = "crystalwand1", gives = [[3068, 1]] },
+	{ at = [32481, 31611, 15], name = "crystalwand2", gives = [[11609, 1]] },
+
+	# Demona Ring Quest
+	{ at = [32504, 31596, 14], name = "demonaring1", gives = [[3049, 1]] },
+	{ at = [32515, 31596, 14], name = "demonaring2", gives = [[3051, 1]] },
+
+	# Purple Tome Quest
+	{ at = [32424, 31591, 15], name = "purpletome1", gives = [[2822, 1]] },
+	{ at = [32427, 31591, 15], name = "purpletome2", gives = [[2823, 1]] },
+	{ at = [32421, 31594, 15], name = "purpletome3", gives = [[2848, 1]] },
+
+	# Life Ring Quest
+	{ at = [32443, 32238, 11], name = "lifering", inside = 2853, gives = [[3052, 1], [3085, 1]] },
+
+	# Noble Armor Quest
+	{ at = [32451, 32048, 8], name = "noblearmor1", gives = [[3380, 1]] },
+	{ at = [32455, 32048, 8], name = "noblearmor2", gives = [[3385, 1]] },
+
+	# Geomancer Quest
+	{ at = [32456, 32008, 13], name = "geomancer", inside = 2853, gives = [[3029, 1], [3028, 1], [3097, 1]] },
+
+	# Naginata Quest
+	{ at = [32346, 32063, 12], name = "naginata", gives = [[3314, 1]] },
+
+	# Ghoul Room Quest
+	{ at = [32500, 32175, 14], name = "ghoulroom1", gives = [[3083, 1]] },
+
+	# Mintwallin Cyclops Quest
+	{ at = [32500, 32177, 14], name = "ghoulroom2", gives = [[3093, 1]] },
+	{ at = [32591, 32097, 14], name = "mintwallincyclops", gives = [[3028, 1]] },
+
+	# Devil helmet Quest
+	{ at = [32459, 32144, 15], name = "devilhemet1", gives = [[3029, 4]] },
+	{ at = [32465, 32148, 15], name = "devilhemet2", gives = [[3356, 1]] },
+	{ at = [32466, 32148, 15], name = "devilhemet3", gives = [[3269, 1]] },
+
+	# Fanfare Quest
+	{ at = [32390, 31769, 9], name = "fanfare", gives = [[2955, 1]] },
+
+	# Heaven Blossom Quest
+	{ at = [33104, 32154, 8], name = "heavenblossom", gives = [[5921, 1]] },
+
+	# Iron Ore Quest
+	{ at = [32532, 31873, 8], name = "ironore", gives = [[5880, 1]] },
+
+	# Isle of the Mists Quest
+	{ at = [32852, 32332, 7], name = "isleofthemists", gives = [[3032, 1]] },
+
+	# Longsword Quest
+	{ at = [32649, 31969, 9], name = "longsword1", gives = [[3285, 1]] },
+	{ at = [32650, 31969, 9], name = "longsword2", gives = [[3004, 1]] },
+	{ at = [32651, 31969, 9], name = "longsword3", inside = 2853, gives = [[3147, 3], [2989, 1], [3031, 76], [3463, 1]] },
+
+	# Minotaur Leather Quest
+	{ at = [32302, 32415, 7], name = "minotaurleatherquest", gives = [[5878, 1]] },
+
+	# Orc Shaman Quest
+	{ at = [33089, 32030, 9], name = "orcshaman", inside = 2853, gives = [[3046, 1], [3092, 1], [3147, 1]] },
+
+	# Power Ring Quest
+	{ at = [32599, 31776, 9], name = "powerring1", gives = [[3031, 1]] },
+	{ at = [32601, 31776, 9], name = "powerring2", gives = [[3056, 1]] },
+
+	# Scale Armor Quest
+	{ at = [32357, 32130, 9], name = "scalearmor", inside = 2853, gives = [[3377, 1]] },
+
+	# Silver Amulet Quest
+	{ at = [32506, 32269, 9], name = "silveramulet", gives = [[3054, 1]] },
+
+	# Silver Brooch Quest
+	{ at = [32775, 32006, 11], name = "silverbrooch", inside = 2853, gives = [[3017, 1], [3030, 2], [3028, 3]] },
+
+	# Six Rubies Quest
+	{ at = [32371, 32262, 12], name = "sixrubies", gives = [[3030, 6]] },
+
+	# Desert Quest
+	{ at = [32668, 32069, 8], name = "desert1", gives = [[3035, 100]] },
+	{ at = [32675, 32069, 8], name = "desert2", inside = 2857, gives = [[3084, 1], [3098, 1], [3046, 1], [3077, 1]] },
+
+	# Throwing Star Quest
+	{ at = [32522, 32111, 15], name = "throwingstar", gives = [[3287, 10]] },
+
+	# Triangle Tower Quest
+	{ at = [32565, 32119, 3], name = "triangletower", inside = 2853, gives = [[3083, 1], [3029, 2], [3097, 1]] },
+
+	# Dragon Corpse Quest
+	{ at = [32179, 32224, 9], name = "dragoncorpse", inside = 2853, gives = [[3374, 1], [3430, 1]] },
+
+	# Katana Quest (rookgaard)
+	{ at = [32175, 32145, 11], name = "katanacorpse1", gives = [[3367, 1]] },
+	{ at = [32174, 32149, 11], name = "katanacorpse2", gives = [[3300, 1]] },
+
+	# Crusader Helmet Quest
+	{ at = [32427, 31943, 14], name = "crusaderhelmet", gives = [[3391, 1]] },
+	{ at = [32498, 31721, 15], name = "griffinshield1", gives = [[3433, 1]] },
+	{ at = [32500, 31721, 15], name = "griffinshield2", gives = [[3313, 1]] },
+	{ at = [32503, 31724, 15], name = "griffinshield3", gives = [[3323, 1]] },
+
+	# Iron Helmet Quest
+	{ at = [32769, 32225, 7], name = "ironhelmet", inside = 2854, gives = [[3123, 1], [3155, 3], [3361, 1], [3353, 1], [3285, 1], [3506, 1]] },
+
+	# Dead Archer Quest
+	{ at = [32514, 32303, 10], name = "deadarcher", inside = 2853, gives = [[3350, 1], [3448, 5], [268, 1], [266, 1]] },
+
+	# Power Bolt Quest
+	{ at = [32816, 32279, 8], name = "powerbolt1", inside = 2853, gives = [[3450, 5], [3449, 12]] },
+
+	# Spike Sword Quest
+	{ at = [32568, 32085, 12], name = "spikesword", gives = [[3271, 1]] },
+
+	# Iron Hammer Quest
+	{ at = [32434, 31938, 8], name = "ironhamer", gives = [[3310, 1]] },
+
+	# Plate Armor quest
+	{ at = [33327, 32182, 7], name = "platearmor", gives = [[3357, 1]] },
+
+	# Stealth Ring Quest
+	{ at = [33315, 32277, 11], name = "stealhring1", gives = [[3084, 1]] },
+	{ at = [33315, 32282, 11], name = "stealhring2", gives = [[3049, 1]] },
+
+	# Steel Helmet Quest
+	{ at = [32460, 31951, 5], name = "steelhelmet1", gives = [[3031, 56]] },
+	{ at = [32464, 31957, 5], name = "steelhelmet2", gives = [[3031, 47]] },
+	{ at = [32462, 31947, 4], name = "steelhelmet3", gives = [[3351, 1]] },
+	{ at = [32467, 31962, 4], name = "steelhelmet4", gives = [[2815, 1]] },
+
+	# Battle Axe Quest
+	{ at = [32305, 32254, 9], name = "battleaxe", gives = [[3266, 1]] },
+
+	# Doublet Quest
+	{ at = [32084, 32181, 8], name = "doublet", gives = [[3379, 1]] },
+
+	# Honey Flower Quest
+	{ at = [32005, 32139, 3], name = "honeyflower", gives = [[2984, 1]] },
+
+	# The Medusa Quest
+	{ at = [33049, 32399, 10], quest = "U7_3.TheMedusaQuest", inside = 2853, gives = [[3436, 1], [3567, 1], [3324, 1]] },
+
+	# Serpentine Tower Quest
+	{ at = [33150, 32862, 7], quest = "U7_3.SerpentineTower.WhitePearl", gives = [[3026, 1]] },
+
+	# Elephant Tusk Quest
+	{ at = [32922, 32755, 7], quest = "U7_5.ElephantTusk", gives = [[3044, 2]] },
+
+	# The Explorer Society - Books
+	{ at = [32770, 32245, 8], quest = "U7_6.ExplorerSociety.Books.Cyclops", gives = [[2821, 1]] },
+	{ at = [32786, 32254, 8], quest = "U7_6.ExplorerSociety.Books.Hengis", gives = [[2821, 1]] },
+
+	# Witch House Quest
+	{ at = [32867, 31909, 8], name = "WitchHouseQuest", inside = 2853, gives = [[3027, 2], [3008, 1], [3031, 100]] },
+
+	# Simon The Beggar's Favorite Staff
+	{ at = [33167, 31600, 15], name = "SimonTheBeggarsFavoriteStaff", gives = [[6107, 1]] },
+
+	# Druid Outfit Quest - Wolf Tooth Chain
+	{ at = [32939, 31776, 9], quest = "U7_8.DruidOutfits.WolfToothChain", gives = [[5940, 1]] },
+
+	# Hunter Outfits Quest - Elane Crossbow
+	{ at = [32369, 32795, 10], quest = "U7_8.HunterOutfits.ElaneCrossbow", gives = [[5947, 1]] },
+
+	# Knight Outfits Quest - Ramsay the Reckless Helmet
+	{ at = [32860, 32516, 11], quest = "U7_8.KnightOutfits.RamsaysHelmetChest", gives = [[5924, 1]] },
+
+	# Oriental Outfits Quest - Chest
+	{ at = [32088, 32780, 11], quest = "U7_8.OrientalOutfits.CoralComb", gives = [[5945, 1]] },
+
+	# The Shattered Isles Quest - Dragahs Spellbook
+	{ at = [32093, 32574, 8], quest = "U7_8.TheShatteredIsles.DragahsSpellbook", gives = [[6120, 1]] },
+
+	# Dreamer's Challenge Quest
+	{ at = [32860, 32249, 9], quest = "U7_9.DreamersChallenge.BPLongSword", inside = 2854, gives = [[2816, 1], [3285, 1], [3352, 1], [3558, 1]] },
+	{ at = [32850, 32285, 14], quest = "U7_9.DreamersChallenge.ChestBook", gives = [[2821, 1]] },
+	{ at = [32749, 32341, 14], quest = "U7_9.DreamersChallenge.ChestsWine", inside = 2853, gives = [[6498, 1], [2874, 1], [3602, 1]], filled = 2 },
+	{ at = [32751, 32341, 14], quest = "U7_9.DreamersChallenge.ChestsWine", inside = 2853, gives = [[6498, 1], [2874, 1], [3602, 1]], filled = 2 },
+	{ at = [32753, 32341, 14], quest = "U7_9.DreamersChallenge.ChestsWine", inside = 2853, gives = [[6498, 1], [2874, 1], [3602, 1]], filled = 2 },
+	{ at = [32755, 32341, 14], quest = "U7_9.DreamersChallenge.ChestsWine", inside = 2853, gives = [[6498, 1], [2874, 1], [3602, 1]], filled = 2 },
+	{ at = [32835, 32223, 14], quest = "U7_9.DreamersChallenge.Chests3SmallDiamond", gives = [[3028, 3]] },
+
+	# The Pits of Inferno
+	{ at = [32828, 32340, 7], quest = "U7_9.ThePitsOfInferno.ChestTible", gives = [[2836, 1]] },
+	{ at = [32854, 32325, 11], quest = "U7_9.ThePitsOfInferno.CorpseBook", gives = [[2816, 1]] },
+	{ at = [32832, 32277, 10], quest = "U7_9.ThePitsOfInferno.CorpsePirateBP", inside = 5926, gives = [[6561, 1], [6299, 1], [3052, 1], [5021, 3], [3026, 5], [3035, 11], [5944, 2], [3160, 3], [3155, 2], [3147, 1], [238, 1]] },
+	{ at = [32826, 32232, 11], quest = "U7_9.ThePitsOfInferno.RewardChestBP", inside = 3253, gives = [[11605, 1], [11607, 1], [11609, 1], [11603, 1]] },
+	{ at = [32824, 32232, 11], quest = "U7_9.ThePitsOfInferno.RewardChestPlatinumCoins", gives = [[3035, 100]] },
+	{ at = [32819, 32232, 11], quest = "U7_9.ThePitsOfInferno.RewardChestFrozenStarlight", gives = [[3249, 1]] },
+	{ at = [32814, 32232, 11], quest = "U7_9.ThePitsOfInferno.RewardChestStuffed", gives = [[5791, 1]] },
+	{ at = [32812, 32232, 11], quest = "U7_9.ThePitsOfInferno.RewardChestSoftBoots", gives = [[6529, 1]] },
+	{ at = [32804, 32229, 11], quest = "U7_9.ThePitsOfInferno.RewardChestStaffAvengerArbalest", gives = [[3341, 1]] },
+	{ at = [32806, 32229, 11], quest = "U7_9.ThePitsOfInferno.RewardChestStaffAvengerArbalest", gives = [[6527, 1]] },
+	{ at = [32808, 32229, 11], quest = "U7_9.ThePitsOfInferno.RewardChestStaffAvengerArbalest", gives = [[5803, 1]] },
+
+	# The Ice Island Quest - Skeleton - Formorgar Glacier
+	{ at = [32121, 31106, 12], quest = "U8_0.TheIceIslands.FormorgarGlacierSkeleton", inside = 2853, gives = [[3450, 20], [3349, 1], [7443, 1], [3031, 100], [7290, 1]] },
+	{ at = [32027, 31104, 11], quest = "U8_0.TheIceIslands.FormorgarGlacierChest", gives = [[2820, 1]] },
+
+	# Shards of Ancient Winters Quest
+	{ at = [32483, 31110, 8], quest = "U8_0.ShardsofAncientWinters.Inukaya", inside = 7343, gives = [[7158, 3], [3031, 48], [7290, 1]] },
+	{ at = [32431, 31235, 8], quest = "U8_0.ShardsofAncientWinters.Tyrsung", inside = 2853, gives = [[6525, 1], [3031, 89], [7290, 1]] },
+	{ at = [32146, 31430, 8], quest = "U8_0.ShardsofAncientWinters.Okolnir", inside = 2853, gives = [[7443, 1], [3035, 10], [7290, 1]] },
+	{ at = [32490, 31192, 10], quest = "U8_0.ShardsofAncientWinters.Helheim", inside = 2853, gives = [[7439, 1], [3031, 200], [6499, 3], [7290, 1]] },
+	{ at = [32154, 31116, 9], quest = "U8_0.ShardsofAncientWinters.FormorgarMines", inside = 2853, gives = [[7400, 1], [3035, 2], [7290, 1]] },
+
+	# Barbarian Arena Quest - Greenhorn
+	{ at = [32231, 31065, 7], quest = "U8_0.BarbarianArena.RewardGreenhornPresent", inside = 2856, gives = [[2995, 1], [6570, 1], [6574, 1], [6569, 10], [7377, 1]] },
+	{ at = [32231, 31068, 7], quest = "U8_0.BarbarianArena.RewardGreenhornBP", inside = 7342, gives = [[7364, 100], [7365, 100]] },
+	{ at = [32235, 31068, 7], quest = "U8_0.BarbarianArena.RewardGreenhornWeapons", gives = [[7392, 1]] },
+	{ at = [32235, 31066, 7], quest = "U8_0.BarbarianArena.RewardGreenhornWeapons", gives = [[7380, 1]] },
+	{ at = [32235, 31064, 7], quest = "U8_0.BarbarianArena.RewardGreenhornWeapons", gives = [[7406, 1]] },
+
+	# Barbarian Arena Quest - Scrapper
+	{ at = [32231, 31058, 7], quest = "U8_0.BarbarianArena.RewardScrapperPresent", inside = 2856, gives = [[6569, 10], [7375, 1], [6574, 1], [7183, 1]] },
+	{ at = [32231, 31061, 7], quest = "U8_0.BarbarianArena.RewardScrapperBP", inside = 7342, gives = [[7365, 100], [3450, 200], [11605, 1], [11615, 1]] },
+	{ at = [32235, 31061, 7], quest = "U8_0.BarbarianArena.RewardScrapperWeapons", gives = [[7415, 1]] },
+	{ at = [32235, 31059, 7], quest = "U8_0.BarbarianArena.RewardScrapperWeapons", gives = [[7389, 1]] },
+	{ at = [32235, 31057, 7], quest = "U8_0.BarbarianArena.RewardScrapperWeapons", gives = [[7384, 1]] },
+
+	# Barbarian Arena Quest - Warlord
+	{ at = [32231, 31051, 7], quest = "U8_0.BarbarianArena.RewardWarlordPresent", inside = 2856, gives = [[6569, 10], [6574, 1], [7372, 1], [5080, 1]] },
+	{ at = [32231, 31054, 7], quest = "U8_0.BarbarianArena.RewardWarlordBP", inside = 7342, gives = [[11603, 1], [11609, 1], [7443, 1], [7440, 1], [6528, 100]] },
+	{ at = [32235, 31054, 7], quest = "U8_0.BarbarianArena.RewardWarlordWeapons", gives = [[7429, 1]] },
+	{ at = [32235, 31052, 7], quest = "U8_0.BarbarianArena.RewardWarlordWeapons", gives = [[7434, 1]] },
+	{ at = [32235, 31050, 7], quest = "U8_0.BarbarianArena.RewardWarlordWeapons", gives = [[7390, 1]] },
+
+	# Fishing Box Quest
+	{ at = [32015, 31409, 7], quest = "U8_0.FishingBox", inside = 2853, gives = [[3035, 5], [7158, 3], [7159, 3]] },
+
+	# Koshei The Deathless Quest
+	{ at = [33194, 32458, 7], quest = "U8_1.KosheiTheDeathless.KosheiAmuletPart1", gives = [[7530, 1]] },
+	{ at = [33305, 32277, 10], quest = "U8_1.KosheiTheDeathless.KosheiAmuletPart2", gives = [[7528, 1]] },
+	{ at = [33212, 32593, 7], quest = "U8_1.KosheiTheDeathless.KosheiAmuletPart3", gives = [[7531, 1]] },
+	{ at = [33053, 32468, 11], quest = "U8_1.KosheiTheDeathless.KosheiAmuletPart4", gives = [[7529, 1]] },
+	{ at = [33261, 32444, 12], quest = "U8_1.KosheiTheDeathless.KosheiTheDeathlessLegs", gives = [[645, 1]] },
+	{ at = [33261, 32448, 12], quest = "U8_1.KosheiTheDeathless.KosheiTheDeathlessPlatinum", gives = [[3035, 100]] },
+	{ at = [33273, 32470, 11], quest = "U8_1.KosheiTheDeathless.KosheiTheDeathlessGold", gives = [[3031, 100]] },
+
+	# Secret Service Quest
+	{ at = [32311, 32177, 5], quest = "U8_1.SecretService.AHX17L89", gives = [[403, 1]] },
+	{ at = [32156, 31954, 13], quest = "U8_1.SecretService.FamilySignetRing", gives = [[406, 1]] },
+	{ at = [33271, 31839, 3], quest = "U8_1.SecretService.MagicSpellbook", gives = [[648, 1]] },
+	{ at = [32907, 32012, 6], quest = "U8_1.SecretService.BuildingPlans", gives = [[399, 1]] },
+	{ at = [32598, 32380, 10], quest = "U8_1.SecretService.SuspiciousDocuments", gives = [[400, 1]] },
+	{ at = [32180, 31930, 11], quest = "U8_1.SecretService.Book", gives = [[401, 1]] },
+	{ at = [32876, 31958, 11], quest = "U8_1.SecretService.RottenHeartOfTree", gives = [[652, 1]] },
+	{ at = [32872, 31958, 11], quest = "U8_1.SecretService.LotteryTicket", gives = [[5956, 1]] },
+	{ at = [32643, 32733, 7], quest = "U8_1.SecretService.PoemScroll", gives = [[5952, 1]] },
+	{ at = [32773, 31582, 11], quest = "U8_1.SecretService.IntelligenceReports", gives = [[348, 1]] },
+
+	# To Blind the Enemy Quest
+	{ at = [32591, 31647, 3], quest = "U8_1.ToBlindTheEnemy.DwarvenShield", gives = [[3425, 1]] },
+	{ at = [32590, 31647, 3], quest = "U8_1.ToBlindTheEnemy.MorningStar", gives = [[3282, 1]] },
+	{ at = [32588, 31645, 3], quest = "U8_1.ToBlindTheEnemy.BP1", inside = 2853, gives = [[237, 1], [3147, 1], [3059, 1]] },
+	{ at = [32588, 31644, 3], quest = "U8_1.ToBlindTheEnemy.BP2", inside = 2853, gives = [[3028, 2], [3031, 100]] },
+
+	# To Outfox a Fox Quest
+	{ at = [32467, 31970, 5], quest = "U8_1.ToOutfoxAFoxQuest.MiningHelmet", gives = [[139, 1]] },
+
+	# Waterfall Quest
+	{ at = [32970, 32646, 8], quest = "U8_1.WaterfallQuest", inside = 5926, gives = [[6096, 1], [3097, 1]] },
+
+	# What a Foolish Quest
+	{ at = [32563, 32115, 4], quest = "U8_1.WhatAFoolishQuest.MagicalWatch", gives = [[112, 1]] },
+	{ at = [32661, 31855, 13], quest = "U8_1.WhatAFoolishQuest.BagBookKnife", inside = 2853, gives = [[3469, 1], [2821, 1]] },
+
+	# The Inquisition Quest
+	{ at = [32649, 31932, 1], quest = "U8_2.TheInquisitionQuest.WitchesGrimoire", gives = [[7874, 1]] },
+
+	# The Thieves Guild Quest
+	{ at = [33131, 32661, 7], quest = "U8_2.TheThievesGuildQuest.RewardOasis", gives = [[235, 1]] },
+	{ at = [32367, 31781, 8], quest = "U8_2.TheThievesGuildQuest.RewardBook", gives = [[8117, 1]] },
+	{ at = [32551, 32652, 10], quest = "U8_2.TheThievesGuildQuest.GoldenGoblet", gives = [[7369, 1]] },
+	{ at = [32902, 32143, 4], quest = "U8_2.TheThievesGuildQuest.CompromisingLetter", gives = [[7935, 1]] },
+	{ at = [32309, 32209, 8], quest = "U8_2.TheThievesGuildQuest.RewardEnd", gives = [[8021, 1]] },
+	{ at = [32309, 32211, 8], quest = "U8_2.TheThievesGuildQuest.RewardEnd", gives = [[7404, 1]] },
+	{ at = [32309, 32213, 8], quest = "U8_2.TheThievesGuildQuest.RewardEnd", gives = [[8073, 1]] },
+
+	# Vampire Hunter Quest
+	{ at = [32972, 31461, 10], quest = "U8_2.VampireHunterQuest.BloodSkull", gives = [[8532, 1]] },
+
+	# The Hidden City of Beregar Quest
+	{ at = [32601, 31386, 14], quest = "U8_4.TheHiddenCityOfBeregar.CorpseGoldIngot", gives = [[9058, 1]] },
+	{ at = [32588, 31406, 14], quest = "U8_4.TheHiddenCityOfBeregar.CorpseSmallTopazes", gives = [[9057, 3]] },
+	{ at = [32650, 31467, 15], quest = "U8_4.TheHiddenCityOfBeregar.CorpseRustedArmor", gives = [[8895, 1]] },
+	{ at = [32754, 31462, 15], quest = "U8_4.TheHiddenCityOfBeregar.PrisonCellKey", gives = [[9172, 1]] },
+	{ at = [32546, 31522, 11], quest = "U8_4.TheHiddenCityOfBeregar.BPTheUndeathStare", inside = 2867, gives = [[3035, 13], [3003, 1], [3457, 1], [268, 1], [239, 2]] },
+	{ at = [32582, 31405, 15], quest = "U8_4.TheHiddenCityOfBeregar.FirewalkerBoots", gives = [[9019, 1]] },
+
+	# Darashia Dragon Quest
+	{ at = [33233, 32280, 12], quest = "U8_5.DarashiaDragon", gives = [[3052, 1]] },
+
+	# Lone Medusa Quest
+	{ at = [32406, 32764, 1], quest = "U8_5.LoneMedusa", gives = [[3027, 4]] },
+
+	# The New Frontier Quest
+	{ at = [33164, 31257, 10], quest = "U8_54.TheNewFrontier.ChestTomeOfKnowledge1", gives = [[10217, 1]] },
+	{ at = [33057, 31019, 2], quest = "U8_54.TheNewFrontier.ChestTomeOfKnowledge2", gives = [[10217, 1]] },
+
+	# Children of the Revolution Quest
+	{ at = [33247, 31161, 6], quest = "U8_54.ChildrenOfTheRevolution.ChestTomeOfKnowledge1", gives = [[10217, 1]] },
+	{ at = [33327, 31410, 8], quest = "U8_54.ChildrenOfTheRevolution.FlaskOfExtraGreasyOil", gives = [[10189, 1]] },
+	{ at = [33264, 31130, 7], quest = "U8_54.ChildrenOfTheRevolution.ChestTomeOfKnowledge2", gives = [[10217, 1]] },
+
+	# Tomes of Knowledge Quest
+	{ at = [33009, 31251, 8], quest = "U8_54.TomesOfKnowledge.ChestTomeOfKnowledge1", gives = [[10217, 1]] },
+	{ at = [32978, 31427, 2], quest = "U8_54.TomesOfKnowledge.ChestTomeOfKnowledge2", gives = [[10217, 1]] },
+	{ at = [33306, 31125, 9], quest = "U8_54.TomesOfKnowledge.ChestTomeOfKnowledge3", gives = [[10217, 1]] },
+	{ at = [33157, 31229, 15], quest = "U8_54.TomesOfKnowledge.ChestTomeOfKnowledge4", gives = [[10217, 1]] },
+
+	# An Interest In Botany Quest
+	{ at = [33004, 31530, 10], quest = "U8_6.AnInterestInBotany.BotanyAlmanach", gives = [[11699, 1]] },
+
+	# Wrath of the Emperor Quest
+	{ at = [33073, 31169, 8], quest = "U8_6.WrathOfTheEmperor.Chest100PlatinumCoins", gives = [[3035, 100]] },
+	{ at = [33074, 31169, 8], quest = "U8_6.WrathOfTheEmperor.ChestBag", inside = 2853, gives = [[11695, 1], [10326, 1], [5801, 1], [3041, 1], [3027, 10], [9058, 5], [5882, 10], [3043, 10]] },
+	{ at = [33074, 31170, 8], quest = "U8_6.WrathOfTheEmperor.ChestItems", gives = [[50263, 1]] },
+	{ at = [33076, 31170, 8], quest = "U8_6.WrathOfTheEmperor.ChestItems", gives = [[11687, 1]] },
+	{ at = [33078, 31170, 8], quest = "U8_6.WrathOfTheEmperor.ChestItems", gives = [[11686, 1]] },
+	{ at = [33080, 31170, 8], quest = "U8_6.WrathOfTheEmperor.ChestItems", gives = [[11689, 1]] },
+
+	# 05 Brown Mushrooms
+	{ at = [32138, 32171, 3], name = "Rookgaard05BrownMushrooms", gives = [[3725, 5]] },
+
+	# Dark Trails Quest
+	{ at = [33457, 32073, 8], quest = "U10_50.DarkTrails.RewardSmallNotebook", gives = [[11450, 1]] },
+	{ at = [33468, 32083, 8], quest = "U10_50.DarkTrails.Reward05GlothAndBelongings", inside = 2853, gives = [[21203, 5], [21333, 1]] },
+	{ at = [33487, 32085, 9], quest = "U10_50.DarkTrails.Reward10GlothAndBelongings", inside = 2853, gives = [[21203, 10], [21334, 1]] },
+
+	# Nightmare Teddy Quest
+	{ at = [33444, 32605, 11], name = "NightmareTeddyQuest", gives = [[21982, 1]] },
+
+	# Ferumbras' Ascension Quest
+	{ at = [33384, 32323, 12], quest = "U10_90.FerumbrasAscension.TheRiteOfEternalNight", gives = [[22160, 1]] },
+	{ at = [33393, 32373, 11], quest = "U10_90.FerumbrasAscension.StoneCoffinsBones", gives = [[22158, 1]] },
+	{ at = [33408, 32396, 11], quest = "U10_90.FerumbrasAscension.VampireTeeth", gives = [[9685, 1]] },
+
+	# Forgotten Knowledge Quest
+	{ at = [32825, 31664, 9], name = "GhostsilverLanternQuest", gives = [[23734, 1]] },
+	{ at = [32883, 31686, 10], name = "PaintingOfAGirlQuest", gives = [[23732, 1]] },
+	{ at = [33026, 31662, 14], name = "ImbuingCrystalQuest", gives = [[24964, 1]] },
+
+	# Cults of Tibia Quest
+	{ at = [32739, 31426, 8], name = "PetrifiedScreamQuest", gives = [[10420, 5]] },
+
+	# The Secret Library Quest
+	{ at = [33231, 32017, 8], quest = "U11_80.TheSecretLibrary.MoTA.SampleBlood", gives = [[27874, 1]] },
+	{ at = [33212, 32081, 9], quest = "U11_80.TheSecretLibrary.MoTA.BonyRod", gives = [[27847, 1]] },
+	{ at = [33342, 32120, 10], quest = "U11_80.TheSecretLibrary.MoTA.BrokenCompass", gives = [[25746, 1]] },
+	{ at = [32826, 32772, 10], quest = "U11_80.TheSecretLibrary.Asuras.SkeletonNotes", gives = [[28518, 1]] },
+	{ at = [32828, 32772, 10], quest = "U11_80.TheSecretLibrary.Asuras.StrandHair", gives = [[28490, 1]] },
+	{ at = [32874, 32760, 10], quest = "U11_80.TheSecretLibrary.Asuras.LotusKey", gives = [[28476, 1]] },
+	{ at = [32836, 32820, 10], quest = "U11_80.TheSecretLibrary.Asuras.EyeKey", gives = [[28477, 1]] },
+	{ at = [32872, 32817, 10], quest = "U11_80.TheSecretLibrary.Asuras.ScribbledNotes", gives = [[28515, 1]] },
+	{ at = [32877, 32795, 11], quest = "U11_80.TheSecretLibrary.Asuras.EbonyPiece", gives = [[28491, 1]] },
+	{ at = [32833, 32759, 11], quest = "U11_80.TheSecretLibrary.Asuras.PeacockBallad", gives = [[28710, 1]] },
+	{ at = [32890, 32768, 9], quest = "U11_80.TheSecretLibrary.Asuras.SilverChimes", gives = [[28494, 1]] },
+	{ at = [32852, 32744, 11], quest = "U11_80.TheSecretLibrary.Asuras.BlackSkull", gives = [[28489, 1]] },
+	{ at = [32013, 32447, 8], quest = "U11_80.TheSecretLibrary.SmallIslands.Parchment", gives = [[28650, 1]] },
+	{ at = [32096, 31757, 8], quest = "U11_80.TheSecretLibrary.SmallIslands.Sapphire", gives = [[675, 2]] },
+	{ at = [32460, 32934, 8], quest = "U11_80.TheSecretLibrary.SmallIslands.Fishing", gives = [[3483, 1]] },
+	{ at = [32460, 32940, 7], quest = "U11_80.TheSecretLibrary.SmallIslands.Shovel", gives = [[3457, 1]] },
+	{ at = [32025, 32469, 7], quest = "U11_80.TheSecretLibrary.SmallIslands.Hawser", gives = [[28707, 1]] },
+
+	# The Ice Islands
+	{ at = [32258, 31098, 10], quest = "U8_0.TheIceIslands.Questline", from = 35, to = 36, gives = [[2820, 1]], written = ["tylaf"], also = ["U8_0.TheIceIslands.Mission09", 2] },
+	{ at = [32211, 31273, 10], quest = "U8_0.TheIceIslands.FormorgarMinesHoistSkeleton", gives = [[2822, 1]], written = ["mine-map"] },
+
+	# In Service of Yalahar
+	{ at = [32701, 31082, 8], quest = "U8_4.InServiceOfYalahar.AlchemistFormula", begun = true, gives = [[8818, 1]] },
+	{ at = [32795, 31185, 7], quest = "U8_4.InServiceOfYalahar.NotesAzerus", begun = true, inside = 2853, gives = [[2820, 1], [2820, 1]], written = ["manifest-of-the-yalahari-2", "manifest-of-the-yalahari-1"] },
+	{ at = [32796, 31226, 7], quest = "U8_4.InServiceOfYalahar.NotesPalimuth", begun = true, inside = 2853, gives = [[2820, 1], [2820, 1]], written = ["history-of-the-augur-2", "history-of-the-augur-1"] },
+	{ at = [32869, 31264, 10], quest = "U8_4.InServiceOfYalahar.MatrixReward", gives = [[8829, 1]] },
+	{ at = [32940, 31246, 9], quest = "U8_4.InServiceOfYalahar.MatrixReward", gives = [[8828, 1]] },
+
+	# The Hidden City of Beregar
+	{ at = [32613, 31386, 14], quest = "U8_4.TheHiddenCityOfBeregar.JusticeForAll", from = 3, to = 4, gives = [[8777, 1]] },
+	{ at = [32621, 31404, 10], quest = "U8_4.TheHiddenCityOfBeregar.TunnellingGuide", gives = [[2832, 1]], written = ["tunnelling-guide"] },
+	{ at = [32659, 31493, 13], quest = "U8_4.TheHiddenCityOfBeregar.BrownMushrooms", gives = [[3725, 10]] },
+
+	# Sam's Old Backpack
+	{ at = [32455, 31968, 14], quest = "U7_5.SamsOldBackpack.SamsOldBackpackNpc", from = 2, to = 3, gives = [[3397, 1]] },
+
+	# The Postman Missions
+	{ at = [32567, 32024, 6], quest = "U7_24.ThePostmanMissions.Mission05", from = 1, to = 2, gives = [[3218, 1]] },
+	{ at = [32569, 32024, 6], quest = "U7_24.ThePostmanMissions.Mission09", from = 1, to = 2, gives = [[3217, 1]] },
+
+	# The Travelling Trader
+	{ at = [32661, 32192, 8], quest = "U8_1.TheTravellingTrader.Mission02", from = 3, to = 4, gives = [[145, 1]] },
+
+	# The Ape City: a holy ape's hair, and witches' caps once a day
+	{ at = [32933, 32495, 7], quest = "U7_6.TheApeCity.HolyApeHair", gives = [[4832, 1]] },
+	{ at = [32181, 32468, 10], quest = "U7_6.TheApeCity.WitchesCapSpot", gives = [[4829, 1]], hours = 24, fades = true },
+
+	# Hydra Egg
+	{ at = [32954, 32695, 8], quest = "U7_6.HydraEggQuest", gives = [[4839, 1]] },
+
+	# Children of the Revolution
+	{ at = [33281, 31219, 7], quest = "U8_54.ChildrenOfTheRevolution.Questline", from = 1, to = 2, gives = [[637, 1]], says = "A batch of documents has been stashed in the shelf. These might be of interest to Zalamon.", effect = "poff" },
+
+	# Unnatural Selection
+	{ at = [33054, 31312, 8], quest = "U8_54.UnnaturalSelection.Mission01", from = 1, to = 2, gives = [[10159, 1]], says = "You dig out a skull from the pile of bones. That must be the skull Lazaran talked about." },
+
+	# The Secret Library
+	{ at = [33195, 31765, 1], quest = "U11_80.TheSecretLibrary.FalconBastion.FalconBastionAccess", gives = [[28461, 1]], written = ["falcon-bastion"] },
+
+	# Lion's Rock
+	{ at = [33146, 32341, 8], quest = "U10_70.LionsRock.OuterSanctum.Skeleton", gives = [[21413, 1]], written = ["lions-rock"] },
+
+	# The Djinn War: the lamps
+	{ at = [33094, 32524, 1], quest = "U7_4.DjinnWar.EfreetFaction.Mission03", from = 1, to = 2, takes = 3231, gives = [[3243, 1]], effect = "blue magic" },
+	{ at = [33048, 32630, 1], quest = "U7_4.DjinnWar.MaridFaction.Mission03", from = 1, to = 2, takes = 3231, gives = [[3243, 1]], effect = "red magic" },
+
+	# The Thieves Guild
+	{ at = [32359, 32791, 6], quest = "U8_2.TheThievesGuildQuest.Mission06", from = 2, to = 3, gives = [[7936, 1]], says = "To buy some time you replace the fish with a piece of carrot." },
+
+	# Thais
+	{ at = [32356, 32196, 7], name = "thais65207", gives = [[3551, 1]] },
+
+	# Rookgaard
+	{ at = [32099, 32198, 9], name = "rapier", gives = [[3272, 1]] },
+]
+
+[written.tylaf]
+text = '''
+<the paper is old and tattered, you can only make out a signature:> Tylaf, apprentice of Hjaern'''
+
+[written.mine-map]
+text = '''
+The map shows the original floor plan of this mine. You recognise your position and that the shaft to the south actually would reach much further.
+
+(In the lower right corner someone scribbled a note how to use the hoist on the first mine floor.)'''
+
+[written.manifest-of-the-yalahari-2]
+name = "Manifest of the Yalahari, Part II"
+text = '''
+Manifest of the Yalahari, Part II
+
+It is obvious that such greatness comes not without sacrifices, but we will make sure to keep them to a minimum. All of our decisions serve a greater good, of course. Even if this is not always obvious, in the end things will work out and provide us all with a better life and a bright future.
+
+Based on the ruins of our former glory, it is hard to imagine how magnificent this future will be, but we, the Yalahari, still carry the vision of what we want to accomplish in our hearts. To bring this vision to life is our greatest goal which we all work towards.
+
+There are elements that see their power and influence waning in these days of change. They are afraid of the things to come, and in their ignorance they cling to the rotting reality they know all too well. They created their own little niches of power and influence and feel guilty for neglecting their duties, and with that also for the decay of the city. They are surely already approaching unsuspecting outsiders to poison their minds with selfish lies. For generations the Augur, once the pride of our people, have done things the same way they had known for generations, and everyone can see where it has taken Yalahar.'''
+
+[written.manifest-of-the-yalahari-1]
+name = "Manifest of the Yalahari, Part I"
+text = '''
+Manifest of the Yalahari, Part I
+
+The city has been neglected for far too long. We concentrated on our research and spiritual evolution and have turned a blind eye on the needs of the people that are our subjects. We have too strongly relied on the help of the Augur who in turn did little but the same routines for many generations. We have decided it is time to take initiative. The experiment to give people too much freedom and too little guidance has to be stopped before all is lost. We have a responsibility for this city and the people living here. Only with our help, they will be able to flourish and to overcome the shadows of the past. The city can be rebuilt and restored to at least some of its former glory when we diligently work for it. It will be hard and it will take the help of determined individuals to assist us in our efforts. However, in the long run, order will be completely re-established and Yalahar will once again be the magnificent city it used to be.
+
+Only with drastic decisions and changes, this great goal can be achieved. We will have to get through hard times and prepare for them as good as we can. Most importantly, a good city needs a solid base. For this reason we have to start at the bottom to clean things up. We have to be precise and consequent in our decisions and actions. This way we will be able to create a solid base for the city.
+
+To some extent, we have to work like a gardener. The rotten parts have to be cut off, and the healthy parts have to be cherished. The city has to be retaken. Then order can be restored and the actual rebuilding can begin. In the end, the city will once again be a centre of prosperity and a shining light in a dark world.'''
+
+[written.history-of-the-augur-2]
+name = "History of the Augur, Part II"
+text = '''
+History of the Augur, Part II
+
+They brought more and more people to Yalahar. Not all of them became Augur, a good part of them lived in Yalahar as ordinary citizens. At some point, the city had reached a much larger population than under the rule of the true Yalahari, and it became difficult to provide food and shelter for everyone. Time and overuse took it's toll on the city. Over the years, more and more parts of the city were lost due to ignorance, lack of resources, or catastrophes. The new Yalahari were unable to restore broken machines and devices, and their efforts to retake certain parts of the city with the help of the Augur caused only more disaster. So the new Yalahari decided to stay in the city's centre, letting the Augur care for the rest of the city as well as they could. Still, their image as Yalahari allowed them to claim supremacy and to rule over the whole city. This all did not matter too much to our ancestors. The new Yalahari were neither cruel nor overly abusive, and they still wielded the powerful weapons and armors of the true Yalahari. So they stuck to the status quo and continued to work for the Yalahari despite everything they had found out. This worked quite well although the city was still declining and great parts of it had been lost to chaos and anarchy.
+
+Lately, though, things started to change. It is not a dramatic change but it can be recognised gradually at many places. Some of the known routines in the orders of the Yalahari have altered. There are more and more orders who have a dubious purpose. The most frightening thing is that some orders obviously hint at a person with Yalahari knowledge that had been considered as lost for centuries. The overwhelming majority of the new Yalahari still clings to their ignorant and self-centred ways, but perhaps one of them or a small group has discovered some hidden secrets of their vanished masters. It is also possible that something completely different is happening, we simply don't know. But these new orders that seem to aim at restoring order in the city have some bitter taste. They are somewhat oppressive and destructive, not in an obvious way, though. Taken together, they paint a dark picture of Yalahar's future. A future of oppression, betrayal, and a much stricter rule by the Yalahari.'''
+
+[written.history-of-the-augur-1]
+name = "History of the Augur, Part I"
+text = '''
+History of the Augur, Part I
+
+We, the families of the Augur, have been living here for many generations. In the course of time, we acquired certain insights in the ways of our masters, the Yalahari. Many years ago, things used to be very different in this city. Once it was a marvel to behold, but then it started to decay slowly and steadily. This process of deterioration begun in the far past, long before our ancestors came[ here. At the time they were brought here by the Yalahari as helpers and workers, the city already showed signs of decline. Despite their claim of having great power, the Yalahari could do little to stop the catastrophes that should occur. Neither did they do anything to restore the damaged parts of the city. Still, it took many centuries until the city had reached the pitiful state that you can witness today.
+
+Some decades ago, a group of Augur suspected that we all were lied to by our masters. They started to look for clues that proved their assumptions, and secretly gathered parts of the puzzle one by one. For all we know, there had been indeed a powerful race called the Yalahari that built this city to distance itself from the wars of some capricious gods. So far the tales that our masters had told us, have been true. These Yalahari were served by a group of Augur such as us. They were their helpers and workers, and the Yalahari shared some of their luxuries and achievements with them. The Yalahari concentrated on research and art, and left the more manual work to their servants, who often only knew what they had to do without understanding their tasks. At one far-away point in history, the Yalahari seemingly vanished. Certain clues that our ancestors gathered, hint that they locked themselves in the city's centre and cut off all contact to their helpers. When the Augur sometime later dared to enter the inner city, the Yalahari were all gone - vanished without a trace. After getting over the initial shock, the Augur assumed the role of the Yalahari themselves. For a while they tried to get familiar with some of the secrets of their lost masters, but they were only able to understand the most basic concepts of the Yalahari's knowledge. They stuck to their usual tasks to keep the city running. Still, they were too few to keep the enormous city, of which they understood so little, in shape.
+
+So they decided to recruit Augur on their own. This way most of our forefathers came to Yalahar. In the meanwhile, the former Augur retreated into the inner city.'''
+
+[written.tunnelling-guide]
+name = "Tunnelling Guide"
+text = '''
+Tunnelling guide
+----------------
+by Gromward Hammerfist
+
+'The art of building a tunnel lies in the nature of dwarfes.' That's what my grand grand grandfather used to say. First of all I'd like to give you a small historical review of tunnelling. .....<you skip the first 1000 pages containing dwarfen tunnelling history>.
+
+Repairing collapsed tunnels:
+Equipment: Pick, tree or bricklayers kit
+Before picking away the rubble you need to place a buttress otherwise the tunnel will collapse over and over again. If you don't have a matching tree at hand you could still build a brickwall to stabilize the tunnel. Good luck!
+
+Repairing gaps:
+Equipment: Wood, wooden ties, hammer, nails, metal fitting
+For each missing part (on the basis of a standard rail) I recommend to use three pieces of wood. Lock them in position by at least 6 nails. For the rail itself use a saw on a piece of wood to build your wooden ties. Then place two metal fittings on them and you can make your first ride on your new rail. Congratulations!
+
+Building a rail on lava:
+I advice not to try that until you have at least 20 years experience in rail construction......<Well, seems like you don't match the premises.>
+
+Adventuring old tunnels:
+Be aware that our kind mastered the art of tunnelling. It may take you a whole life to understand the techniques that are used and it takes generations to know all the tunnels of a mine and all their exits. You even may find an exit that you never expected to.
+
+To sum up
+If you are no dwarf don't even try to think that you have a chance of mastering the art of tunnelling. If you are a dwarf I wish you good luck and don't abandon faith. There is a light at the end of the tunnel.
+
+Yours
+
+Gromward Hammerfist'''
+
+[written.falcon-bastion]
+name = "Falcon Bastion Access"
+text = '''
+This page seems to be part of a book about ancient rituals, mystic incantations and far away places. Besides a very prominent symbol, embedded in the text, a spell can be deciphered from the strange script:
+
+~ As daylight fades, mix chalk or bone meal with your own blood and water ~
+~ Draw with it a circle in the middle of the room ~
+~ Stand in this sphere when drawing the symbol "Of Night And Day Intersecting Ostensum Est"
+~ Utter all of the following words loudly with clear voice: CERTAGIA SALABANTHR DANNHE GENT'HO" ~
+~ Looking upward, repeat the incatation and you shall teleport the periphery of your body ~'''
+
+[written.lions-rock]
+text = '''
+"Still it is hard to believe that I finally
+found the mystical rock formations near
+Darashia, known as Lion's Rock.
+According to ancient records there is a
+temple for an unknown, probably long
+forgotten deity, built in the tunnels deep
+below the rock centuries ago. This holy
+site was once guarded by mystical lions
+and they may still be down there. But
+yet I haven't succeeded in entering the
+inner sanctum. The entrance to the
+lower temple areas is protected by an
+old and powerful enchantment. I
+studied the inscriptions on the temple
+walls and thus learned that the key to
+the inner sanctum is the passing of
+three tests. The first test is the Lion's
+Strength. In order to honour the site's
+mystical cats of prey one has to hunt
+and slay a cobra. The cobra's tongue
+must be laid down at a stone statue as
+a sacrifice. The second test is the
+Lion's Beauty. One has to burn the
+petals of a lion's mane flower on a coal
+basin. In the sand at the rock's foot I
+saw some dried lion's mane petals.
+Maybe these flowers grow somewhere
+upwards. The third test is called the
+Lion's Tears. It seems one has to purify
+an ornamented stone pedestal with ..."
+At this point the records end because
+the parchment is destroyed. It seems
+that is was torn by a big paw ...'''
+
+[written.traitors]
+text = '''
+Hardek *
+Bozo *
+Sam ****
+Oswald
+Partos ***
+Quentin *
+Tark ***
+Harsky ***
+Stutch *
+Ferumbras *
+Frodo **
+Noodles ****'''

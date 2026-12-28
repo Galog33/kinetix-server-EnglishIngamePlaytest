@@ -8,7 +8,6 @@ monster("Muglex Clan Footman", {
 	prefers = { nearest = 100 },
 	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
-	events = { "MorrisGoblinDeath" },
 
 	loot = {
 		{ 3115, chance = 1.41 }, -- bone

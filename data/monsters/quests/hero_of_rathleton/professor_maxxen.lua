@@ -9,7 +9,6 @@ monster("Professor Maxxen", {
 	boss = { number = 1093, rank = "bane" },
 
 	retarget = { every = 2, chance = 5 },
-	events = { "RathletonBossDeath" },
 
 	loot = {
 		{ 21901, chance = 1, unique = true }, -- glooth glider casing

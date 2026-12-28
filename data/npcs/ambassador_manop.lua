@@ -1,3 +1,5 @@
+local dawnport = include("dawnport")
+
 local function addMainItems(player)
 	local firstItems = {
 		slots = {
@@ -67,7 +69,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U14_15.TheWayOfTheMonk.DawnportThirdShrine, 0)
 			player:setStorageValue(Storage.Quest.U14_15.TheWayOfTheMonk.DawnportFourthShrine, 0)
 		elseif npcHandler:getTopic(playerId) == 2 and hasAtLeastOneShrine then
-			removeMainlandSmugglingItems(player)
+			dawnport.leave_behind(player:own())
 			local town = Town(TOWNS_LIST.THAIS)
 			player:setTown(town)
 			player:teleportTo(Position(33614, 31494, 7)) -- Teleport to Blue Valley

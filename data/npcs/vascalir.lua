@@ -70,7 +70,7 @@ local npcHandler = npc("Vascalir", {
 			end,
 			action = function(player)
 				player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission02, 5)
-				player:addItemEx(Game.createItem(3426, 1), true, CONST_SLOT_WHEREEVER)
+				player:own():hand(3426, 1)
 			end,
 		},
 		-- Mission 2: Finish - Decline
@@ -291,7 +291,7 @@ npcHandler:answers({
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission03, 2)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission04, 1)
 			player:addExperience(30, true)
-			player:addItemEx(Game.createItem(3273, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3273, 1)
 		end,
 	},
 	-- Mission 3: Finish - Decline
@@ -366,7 +366,7 @@ npcHandler:answers({
 		action = function(player)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission05, 6)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission06, 1)
-			player:addItemEx(Game.createItem(3378, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3378, 1)
 		end,
 	},
 	-- Mission 5: Finish - Reject Reward (Studded armor)
@@ -437,7 +437,7 @@ npcHandler:answers({
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.LibraryDoor, -1)
 			player:removeItem(12675, 1)
 			player:addExperience(100, true)
-			player:addItemEx(Game.createItem(3035, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3035, 1)
 		end,
 	},
 	-- Mission 7: Finish - Decline (Having the book)
@@ -456,7 +456,7 @@ npcHandler:answers({
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.LibraryDoor, -1)
 			player:removeItem(12675, 1)
 			player:addExperience(100, true)
-			player:addItemEx(Game.createItem(3035, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3035, 1)
 		end,
 	},
 	-- Mission 8: Accept
@@ -522,7 +522,7 @@ npcHandler:answers({
 		end,
 		action = function(player)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission09, 10)
-			player:addItemEx(Game.createItem(3354, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3354, 1)
 		end,
 	},
 	-- Mission 9: Finish - Reject Reward (Brass helmet)
@@ -550,7 +550,7 @@ npcHandler:answers({
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission10, 1)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.UnholyCryptDoor, 1)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.UnholyCryptChests, 0)
-			player:addItemEx(Game.createItem(3083, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3083, 1)
 			player:addMapMark({ x = 32131, y = 32201, z = 7 }, MAPMARK_GREENSOUTH, "Unholy Crypt")
 		end,
 	},
@@ -621,7 +621,7 @@ npcHandler:answers({
 		end,
 		action = function(player)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission10, 3)
-			player:addItemEx(Game.createItem(3264, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3264, 1)
 		end,
 	},
 	-- Mission 10: Finish - Reject Reward (Sword)
@@ -649,8 +649,8 @@ npcHandler:answers({
 			goodbye = true,
 			action = function(player)
 				player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11, 1)
-				player:addItemEx(Game.createItem(3054, 1), true, CONST_SLOT_WHEREEVER)
-				player:addItemEx(Game.createItem(12785, 1), true, CONST_SLOT_WHEREEVER)
+				player:own():hand(3054, 1)
+				player:own():hand(12785, 1)
 				player:addMapMark({ x = 32000, y = 32139, z = 7 }, MAPMARK_GREENSOUTH, "Wasps' Nest")
 			end,
 		},
@@ -683,7 +683,7 @@ npcHandler:answers({
 			return (player:getStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11) == 1 or player:getStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11) == 2) and player:getItemCount(12785) == 0
 		end,
 		action = function(player)
-			player:addItemEx(Game.createItem(12785, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(12785, 1)
 		end,
 	},
 	-- Mission 11: Decline - Lost Flask
@@ -710,7 +710,7 @@ npcHandler:answers({
 		action = function(player)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11, 4)
 			player:removeItem(12784, 1)
-			player:addItemEx(Game.createItem(7644, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(7644, 1)
 			player:addExperience(150, true)
 		end,
 	},
@@ -735,7 +735,7 @@ npcHandler:answers({
 			goodbye = true,
 			action = function(player)
 				player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11, 1)
-				player:addItemEx(Game.createItem(12785, 1), true, CONST_SLOT_WHEREEVER)
+				player:own():hand(12785, 1)
 			end,
 		},
 		no = { text = "Great, then please find the wasps' nest, kill one and use the empty flask on its dead body.", goodbye = true },
@@ -750,7 +750,7 @@ npcHandler:answers({
 		end,
 		action = function(player)
 			player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission11, 5)
-			player:addItemEx(Game.createItem(3411, 1), true, CONST_SLOT_WHEREEVER)
+			player:own():hand(3411, 1)
 		end,
 	},
 	-- Mission 11: Finish - Reject Reward (Brass shield)

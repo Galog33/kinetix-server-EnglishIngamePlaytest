@@ -1,5 +1,5 @@
 -- Five seeds and an empty flower pot for a planted one, as often as somebody wants. ASSUMED(15.40): her words
-local SEEDS, EMPTY_POT = 647, 306
+local SEEDS, EMPTY_POT, PLANTED_POT = 647, 306, 316
 
 local npcHandler = npc("Rosemarie", {
 	outfit = { look = 137, head = 63, body = 119, legs = 102, feet = 82, addons = 3 },
@@ -28,7 +28,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		else
 			player:removeItem(SEEDS, 5)
 			player:removeItem(EMPTY_POT, 1)
-			player:addItem(FlowerPots.planted, 1)
+			player:addItem(PLANTED_POT, 1)
 			npcHandler:say("Here you are. Water it every day with a watering can, and you will see what grows in it!", npc, creature)
 		end
 	end

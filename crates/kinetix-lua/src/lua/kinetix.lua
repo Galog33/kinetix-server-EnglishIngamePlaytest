@@ -325,6 +325,12 @@ function Player:set_vocation(vocation)
 	native.set_vocation(self, whole(vocation, "vocation", 0, 10))
 end
 
+-- The same for someone still learning: what was trained counts again as the
+-- new vocation learns, with other levels for the same effort.
+function Player:retrain(vocation)
+	native.retrain(self, whole(vocation, "vocation", 0, 10))
+end
+
 -- Kinds: event, failure, look, status, login, loot, trade, report...
 function Player:message(text, kind)
 	local ok, reason = native.tell(self, kind or "event", text)
@@ -390,8 +396,22 @@ function Player:give(what, count)
 	return native.give(self, what)
 end
 
--- Gives items of a type. What the player cannot carry lies at its feet.
-function Player:hand(kind, count)
+-- Gives items of a type. What the player cannot carry lies at its feet. Vials
+-- and the like are filled with the `fluid` of that number.
+function Player:hand(kind, count, fluid)
+	if fluid then
+		local handed = true
+		for _ = 1, count or 1 do
+			local given = native.give(self, { { kind, 1 } })
+			if given then
+				handed = given[1]:become(kind, fluid) and handed
+			else
+				local item = native.create(kind, fluid)
+				handed = item ~= nil and native.lay_down(item, place(self:position())) and handed
+			end
+		end
+		return handed
+	end
 	local given = native.give(self, { { kind, count or 1 } })
 	if given then
 		return true
@@ -400,13 +420,14 @@ function Player:hand(kind, count)
 	return item ~= nil and (native.lay_down(item, place(self:position())))
 end
 
--- Takes items of a type: all or nothing.
-function Player:take(kind, count)
-	return native.take(self, kind, count or 1)
+-- Takes items of a type: all or nothing. `filled` is the number of the fluid it
+-- must have, 0 for an empty one.
+function Player:take(kind, count, filled)
+	return native.take(self, kind, count or 1, filled)
 end
 
-function Player:carries(kind)
-	return native.carried(self, kind)
+function Player:carries(kind, filled)
+	return native.carried(self, kind, filled)
 end
 
 function Player:worn(slot)

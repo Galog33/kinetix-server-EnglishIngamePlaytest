@@ -8,7 +8,6 @@ monster("The First Dragon", {
 	boss = { number = 1368, rank = "nemesis" },
 
 	retarget = false,
-	events = { "FirstDragonDeath" },
 
 	resists = { ["life drain"] = 100, drown = 100 },
 	immune = { "paralysis", "invisibility" },

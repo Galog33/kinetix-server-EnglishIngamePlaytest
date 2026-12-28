@@ -8,7 +8,6 @@ monster("Deep Terror", {
 	boss = { number = 1087, rank = "bane" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "RathletonBossDeath" },
 
 	loot = {
 		{ 21899, chance = 10, unique = true }, -- glooth glider tubes and wires

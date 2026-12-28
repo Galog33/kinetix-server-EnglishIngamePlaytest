@@ -185,6 +185,9 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("set_vocation", |world, (who, vocation): (Who, u8)| {
         world.set_vocation(who.0, vocation);
     })?;
+    natives.change("retrain", |world, (who, vocation): (Who, u8)| {
+        world.retrain(who.0, vocation);
+    })?;
     natives.change("set_stamina", |world, (who, minutes): (Who, u16)| {
         world.set_stamina(who.0, minutes);
     })?;

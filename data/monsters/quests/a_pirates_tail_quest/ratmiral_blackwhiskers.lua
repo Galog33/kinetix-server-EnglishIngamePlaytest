@@ -9,7 +9,6 @@ monster("Ratmiral Blackwhiskers", {
 
 	prefers = { nearest = 100 },
 	steady = 70,
-	events = { "RatmiralBlackwhiskersDeath" },
 
 	loot = {
 		{ 3043, count = 3 }, -- crystal coin

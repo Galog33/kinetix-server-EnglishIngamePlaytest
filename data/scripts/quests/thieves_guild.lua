@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- The Thieves Guild Quest.
-local places = include("quests/places")
+local places, quests = include("quests/places"), include("tools/quests")
 local at = world.position
 
 local GUILD = "U8_2.TheThievesGuildQuest."
@@ -82,6 +82,27 @@ on.use({
 			after(STAYS_FOR * 1000, function()
 				places.take(NOTE, wall)
 			end)
+		end
+	end,
+})
+
+-- Mission 2: the chest whose lock needs picking.
+local CHEST, VASE, OPENS = 12503, 227, 30 -- times in a hundred
+
+quests.want("lock pick", {
+	action_id = CHEST,
+	run = function(use)
+		local player = use.player
+		if player:quest(GUILD .. "Mission02") ~= 1 then
+			return false
+		elseif math.random(100) > OPENS then
+			use.item:remove(1)
+			player:message("Your lock pick broke.")
+		elseif player:give(VASE) then
+			player:set_quest(GUILD .. "Mission02", 2)
+			player:message("Your lock pick opened this chest!")
+		else
+			player:refuse("You have no room for what is inside.")
 		end
 	end,
 })

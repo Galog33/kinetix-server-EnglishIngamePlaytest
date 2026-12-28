@@ -832,3 +832,26 @@ on.step_in({
 		end
 	end,
 })
+
+-- The falcon shield is forged on one anvil only, with the mould and a patch of
+-- fine cloth.
+local PLAIN_SHIELD, FALCON_SHIELD, MOULD, FINE_CLOTH = 28721, 28722, 28824, 28821
+local ANVIL, SMOKES = world.position(33363, 31342, 7), world.position(33361, 31341, 7)
+
+quests.use_on(PLAIN_SHIELD, {
+	position = ANVIL,
+	run = function(use)
+		local player = use.player
+		if player:carries(MOULD) < 1 or player:carries(FINE_CLOTH) < 1 then
+			return false
+		end
+		local where = player:exchange({
+			item = use.item, carried = { { FINE_CLOTH, 1 } }, gives = { { FALCON_SHIELD, 1 } },
+		})
+		if where then
+			world.effect(ANVIL, "poff")
+			world.effect(ANVIL, "hit area")
+			world.effect(SMOKES, "smoke")
+		end
+	end,
+})

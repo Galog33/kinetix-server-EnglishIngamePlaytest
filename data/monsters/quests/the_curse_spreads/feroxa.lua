@@ -8,9 +8,8 @@ monster("Feroxa", {
 	retarget = { every = 2, chance = 2 },
 	distance = 4,
 	avoids = { "fire", "energy", "poison" },
-	events = { "FeroxaTransform" },
 
-	resists = { physical = 30, energy = 30, earth = 30, fire = 30, ice = 30, holy = 30, death = 30 },
+	resists = { energy = -5, holy = -10 }, -- told by players (TibiaWiki)
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

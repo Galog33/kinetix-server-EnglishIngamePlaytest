@@ -51,7 +51,7 @@ QuestDoorAction = {
 		itemPos = { { x = 32467, y = 31969, z = 5 } },
 	},
 	-- Rathleton quest door
-	[Storage.HeroRathleton.AccessDoor] = {
+	[Storage.Quest.U10_70.HeroOfRathleton.AccessDoor] = {
 		itemId = false,
 		itemPos = {
 			{ x = 33567, y = 31951, z = 14 },
@@ -894,36 +894,9 @@ QuestDoorAction = {
 }
 
 QuestDoorUnique = {
-	--Dawnport
-	-- Vocation doors
-	-- Sorcerer
-	[22001] = {
-		itemId = 11239,
-		itemPos = { x = 32055, y = 31885, z = 6 },
-	},
-	-- Druid
-	[22002] = {
-		itemId = 7040,
-		itemPos = { x = 32073, y = 31885, z = 6 },
-	},
-	-- Paladin
-	[22003] = {
-		itemId = 6898,
-		itemPos = { x = 32059, y = 31885, z = 6 },
-	},
-	-- Knight
-	[22004] = {
-		itemId = 8363,
-		itemPos = { x = 32069, y = 31885, z = 6 },
-	},
 	-- Secret Service
 	[22005] = {
 		itemId = 17709,
 		itemPos = { x = 32908, y = 32112, z = 7 },
-	},
-	-- Katana Quest
-	[22006] = {
-		itemId = 5107,
-		itemPos = { x = 32177, y = 32148, z = 11 },
 	},
 }

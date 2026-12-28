@@ -29,3 +29,16 @@ on.laid({
 		end
 	end,
 })
+
+-- What is laid on the altar appears beside it.
+local ALTAR, BESIDE = world.position(33148, 32864, 7), world.position(33147, 32864, 7)
+
+on.laid({
+	position = ALTAR,
+	run = function(event)
+		world.effect(ALTAR, "green magic")
+		if event.moved:move_to(BESIDE) then
+			world.effect(BESIDE, "green magic")
+		end
+	end,
+})

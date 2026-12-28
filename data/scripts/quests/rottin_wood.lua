@@ -3,6 +3,7 @@
 
 -- Rottin Wood and the Married Men.
 local quests, places, tools = include("tools/quests"), include("quests/places"), include("tools/common")
+local skinning, items = include("tools/skinning"), include("items")
 local at = world.position
 
 local ROTTIN = "U8_7.RottinWoodAndTheMarriedMen."
@@ -118,5 +119,33 @@ on.use({
 			"You take no more gold than you actually need and release the merchant "
 				.. "who makes away the very second you remove the ropes."
 		)
+	end,
+})
+
+----------------------------------------------------------- 3: the lucky charm
+
+-- A knife of either kind gets the foot of a rabbit. ASSUMED(15.40): how often.
+local FOOT, NEXT_CORPSE = 12172, 4302
+local rabbits = {
+	[4173] = { FOOT, NEXT_CORPSE, 25 }, [6017] = { FOOT, NEXT_CORPSE, 25 }, [4301] = { FOOT, NEXT_CORPSE, 25 },
+}
+
+quests.want({ "obsidian_knife", "kitchen_knife" }, {
+	type = items.types(rabbits), carried = true,
+	run = function(use)
+		return skinning.try(use, rabbits, "Skin-Deep", 500)
+	end,
+})
+
+-- With a ribbon around it, it is a present.
+local RIBBON, CHARM = 12171, 12173
+
+quests.use_on(RIBBON, {
+	type = FOOT, carried = true,
+	run = function(use, foot)
+		if use.player:quest(MISSION) ~= 1 then
+			return false
+		end
+		items.trade(use.player, { items = { use.item, foot }, gives = { { CHARM, 1 } } })
 	end,
 })

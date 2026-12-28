@@ -1,7 +1,6 @@
+-- Hearing it once is what the next teleport asks for.
 local function greetCallback(npc, creature)
-	local playerId = creature:getId()
-	local player = Player(creature)
-	player:setStorageValue(Storage.HeroRathleton.AccessTeleport1, 1)
+	Player(creature):own():set_quest("U10_70.HeroOfRathleton.AccessTeleport1", 1)
 	return true
 end
 
@@ -9,8 +8,8 @@ local npcHandler = npc("Strange Pipe (1)", {
 	name = "Strange Pipe",
 	outfit = { look = 668 },
 	still = true,
+	messages = { greet = "Congratulations. Defeating that beast was no small feat. I think it is time to learn more about the {enemy} we are facing." },
 	answers = {
-		-- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
 		{ "importance", text = "I can't reveal much to you right now as time is of the essence. I can tell you though that the glooth plant and the whole town are in danger and we have to act to stop a {madman} and his schemes." },
 		{ "laboratory", text = "I defeated him there in the past. It has been abandoned for many {years}, but I suspected him to return from the dead eventually, as he has done so often before." },
 		{ "plan", text = "The creature is powerful but not very clever. It seems it can be easily {enraged} and then it would likely let slip all caution and would relentlessly attack without regard for its safety." },

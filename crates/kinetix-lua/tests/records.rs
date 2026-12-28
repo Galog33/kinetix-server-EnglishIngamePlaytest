@@ -294,8 +294,6 @@ fn what_only_some_classes_had_is_in_all_of_them() {
     check(
         &game,
         "assert(CreatureIconQuests_YellowShield == 7 and CreatureIconModifications_Fiendish == 5)
-        assert(GlobalStorage.HeroRathleton.AccessTeleport2 == Storage.HeroRathleton.AccessTeleport2)
-        assert(Storage.HeroRathleton.FastWay == GlobalStorage.HeroRathleton.FastWay)
         assert(Storage.TheIceIslands.Questline == Storage.Quest.U8_0.TheIceIslands.Questline)
         assert(Storage.OutfitQuest.GoldenOutfit == Storage.Quest.U12_15.GoldenOutfits)
         assert(GlobalStorage.FerumbrasAscendant.Habitats.Ice > 0)

@@ -6,7 +6,6 @@ monster("Dragon Essence", {
 	retarget = { every = 2, chance = 5 },
 	flees_below = 250,
 	avoids = { "energy", "poison" },
-	events = { "DragonEssenceDeath" },
 
 	resists = { ice = 1 },
 	immune = { "paralysis", "invisibility" },

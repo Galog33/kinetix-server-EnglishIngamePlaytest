@@ -165,8 +165,14 @@ function difficulty.won(player, name, race, level)
 	end
 end
 
--- For the rooms of bosses.
+-- The highest level a player won; zero for none.
+local function beaten(player, name)
+	return kept(player):get("cleared." .. race_of(name)) or 0
+end
+
+-- For the rooms of bosses and for the own API.
 kinetix.difficulty = {
+	beaten = function(player, name) return beaten(classes.old(player), name) end,
 	trial = difficulty.trial,
 	ask = function(...) return difficulty.ask(...) end,
 	won = function(player, name, level)
@@ -174,12 +180,8 @@ kinetix.difficulty = {
 	end,
 }
 
--- For the scripts of quests: the highest level a player won.
+-- For the scripts of quests.
 BossDifficulty = {}
-
-function BossDifficulty.beaten(player, name)
-	return kept(player):get("cleared." .. race_of(name)) or 0
-end
 
 function BossDifficulty.opened(player, name)
 	return opened(player, race_of(name))

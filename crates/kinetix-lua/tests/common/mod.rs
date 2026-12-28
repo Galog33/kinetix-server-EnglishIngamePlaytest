@@ -274,11 +274,16 @@ impl Game {
 impl Game {
     /// Everything the server runs on. Needs the content and the map.
     pub fn on_the_real_map() -> (Self, Report) {
+        Self::on_the_map("otservbr.otbm", Position::new(32_369, 32_241, 7))
+    }
+
+    /// The same, on one of the maps by its file.
+    pub fn on_the_map(name: &str, start: Position) -> (Self, Report) {
         let content = content();
         let read = |path: &str| fs::read(content.join(path)).unwrap();
         let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
         types.apply_xml(&read("items/items.xml")).unwrap();
-        let map = File::open(content.join("world/otservbr.otbm")).unwrap();
+        let map = File::open(content.join("world").join(name)).unwrap();
         let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
         world.number_items_from(1_000);
         world.digging = digging();
@@ -286,7 +291,7 @@ impl Game {
             let list = fs::read_to_string(content.join(format!("items/{looks}.xml")));
             world.wardrobe.read(&list.unwrap()).unwrap();
         }
-        let game = Self::new(world, Position::new(32_369, 32_241, 7));
+        let game = Self::new(world, start);
         let folders = Folders {
             own: own_scripts(),
             ported: Some(content),

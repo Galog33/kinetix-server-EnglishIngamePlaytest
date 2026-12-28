@@ -1,4 +1,5 @@
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+local dreams = include("quests/threatened_dreams")
+local errands = include("quests/errands")
 
 local npcHandler = npc("Ahmet", {
 	outfit = { look = 130, head = 57, body = 116, legs = 97, feet = 114 },
@@ -41,87 +42,78 @@ local npcHandler = npc("Ahmet", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local GUILD = "U8_2.TheThievesGuildQuest."
+local DOCUMENTS, STOLEN_BAG = GUILD .. "Mission04", GUILD .. "StealFromThieves"
+local OLD_BOOK, NEW_BOOK = 25235, 25239
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
+local function at(quest, first, last)
+	return function(player)
+		local value = player:own():quest(quest)
+		return value >= first and value <= (last or first)
 	end
-
-	if MsgContains(message, "documents") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04) == 2 then
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 3)
-			npcHandler:say({
-				"You need some forged documents? But I will only forge something for a friend. ...",
-				"The nomads at the northern oasis killed someone dear to me. Go and kill at least one of them, then we talk about your document.",
-			}, npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.RewardOasis) == 1 then
-			npcHandler:say("The slayer of my enemies is my friend! For a mere 1000 gold I will create the documents you need. Are you interested?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		end
-	elseif MsgContains(message, "mission") or MsgContains(message, "quest") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves) < 1 then
-			npcHandler:say({
-				"What are you talking about?? I was robbed!!!! Someone catch those filthy thieves!!!!! GUARDS! ...",
-				"<nothing happens>....<SIGH> Like usual, they hide at the slightest sign of trouble! YOU! Want to earn some quick money?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves) == 1 or player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves) == 2 then
-			npcHandler:say("Did you find my stuff?", npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		end
-	elseif MsgContains(message, "book") then
-		npcHandler:say("I see: You want me to add an additional story to this book. A legend about how it brings ill luck to kill a white deer. I could do that, yes. It costs 5000 gold, however. Are you still interested?", npc, creature)
-		npcHandler:setTopic(playerId, 5)
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:removeMoneyBank(1000) then
-				player:addItem(7866, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 5)
-				npcHandler:say("And here they are! Now forget where you got them from.", npc, creature)
-			else
-				npcHandler:say("You don't have enough money.", npc, creature)
-			end
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say({
-				"Of course you do! Go hunt down the thieves and bring back the stuff they have stolen from me. ...",
-				" I saw them running out of town and then to the north. Maybe they hide at the oasis.",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves, 1)
-		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:removeItem(235, 1) then
-				npcHandler:say("GREAT! If you ever need a job as my personal security guard, let me know. Here is the reward I promised you.", npc, creature)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.StealFromThieves, 3)
-				player:addItem(3031, 100)
-				player:addItem(3725, 100)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say("Come back when you find my stuff.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif npcHandler:getTopic(playerId) == 5 then
-			if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 1 and player:getStorageValue(ThreatenedDreams.Mission01.PoacherChest) == 1 then
-				if player:getItemCount(25235) >= 1 and player:getMoney() >= 5000 then
-					player:removeMoney(5000)
-					npcHandler:say({
-						"Well then. Here, take the book, I added the story. Oh, just a piece of advice: Not to inflame prejudice but poachers are of rather simple disposition. I doubt they are ardent readers. ...",
-						"So if you want to make sure they read this anytime soon, perhaps don't hide the book in a shelf or chest. Make sure to place it somewhere where they will find it easily, like very obviously on a table or something.",
-					}, npc, creature)
-					player:setStorageValue(ThreatenedDreams.Mission01[1], 2)
-					npcHandler:setTopic(playerId, 0)
-				else
-					npcHandler:say("You need 5000 gps and book with ancient legends.", npc, creature)
-				end
-			else
-				npcHandler:say("You are not in this mission.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
-	end
-	return true
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+local function sets(quest, value)
+	return function(player)
+		player:own():set_quest(quest, value)
+	end
+end
+
+local FRIEND = {
+	"You need some forged documents? But I will only forge something for a friend. ...",
+	"The nomads at the northern oasis killed someone dear to me. Go and kill at least one of them, then we talk about your document.",
+}
+
+npcHandler:answers({
+	-- The forged documents of the Thieves Guild.
+	{ "documents", when = at(DOCUMENTS, 2), text = FRIEND, action = sets(DOCUMENTS, 3), reset = true },
+	{ "documents", when = at(DOCUMENTS, 3), text = FRIEND, reset = true },
+	{
+		"documents", when = at(DOCUMENTS, 4),
+		text = "The slayer of my enemies is my friend! For a mere 1000 gold I will create the documents you need. Are you interested?",
+		answers = errands.deal({
+			price = 1000, gives = { { 7866, 1 } }, action = sets(DOCUMENTS, 5),
+			thanks = "And here they are! Now forget where you got them from.",
+			poor = "You don't have enough money.",
+		}),
+	},
+	-- What the thieves took from him.
+	{
+		"mission", also = { "quest" }, when = at(STOLEN_BAG, 0),
+		text = {
+			"What are you talking about?? I was robbed!!!! Someone catch those filthy thieves!!!!! GUARDS! ...",
+			"<nothing happens>....<SIGH> Like usual, they hide at the slightest sign of trouble! YOU! Want to earn some quick money?",
+		},
+		yes = {
+			text = {
+				"Of course you do! Go hunt down the thieves and bring back the stuff they have stolen from me. ...",
+				"I saw them running out of town and then to the north. Maybe they hide at the oasis.",
+			},
+			action = sets(STOLEN_BAG, 1), reset = true,
+		},
+	},
+	{
+		"mission", also = { "quest" }, when = at(STOLEN_BAG, 1, 2), text = "Did you find my stuff?",
+		answers = errands.deal({
+			takes = { { 235, 1 } }, gives = { { 3031, 100 }, { 3725, 100 } }, action = sets(STOLEN_BAG, 3),
+			thanks = "GREAT! If you ever need a job as my personal security guard, let me know. Here is the reward I promised you.",
+			missing = "Come back when you find my stuff.", refuses = "Come back when you find my stuff.",
+		}),
+	},
+	-- A story about white deer, for Alkestios.
+	{
+		"book",
+		when = function(player)
+			return dreams.animals.at(player:own()) == 1 and player:own():carries(OLD_BOOK) >= 1
+		end,
+		text = "I see: You want me to add an additional story to this book. A legend about how it brings ill luck to kill a white deer. I could do that, yes. It costs 5000 gold, however. Are you still interested?",
+		answers = errands.deal({
+			price = 5000, takes = { { OLD_BOOK, 1 } }, gives = { { NEW_BOOK, 1 } }, action = dreams.animals.moves({ to = 2 }),
+			thanks = {
+				"Well then. Here, take the book, I added the story. Oh, just a piece of advice: Not to inflame prejudice but poachers are of rather simple disposition. I doubt they are ardent readers. ...",
+				"So if you want to make sure they read this anytime soon, perhaps don't hide the book in a shelf or chest. Make sure to place it somewhere where they will find it easily, like very obviously on a table or something.",
+			},
+			poor = "You need 5000 gold for that.", missing = "You do not have the book with you.",
+		}),
+	},
+})

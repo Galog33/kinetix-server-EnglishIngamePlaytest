@@ -273,3 +273,24 @@ portal(33360, 31395, 9, BELOW_THE_CRYSTALS, "AwarnessEmperor")
 portal(33365, 31415, 10, BELOW_THE_CRYSTALS, "AwarnessEmperor")
 portal(33136, 31249, 6, world.position(33360, 31397, 9), "BossRoom")
 portal(33359, 31395, 9, world.position(33138, 31249, 6), "BossRoom")
+
+-- What the bowl of purification is made of: ordinary clay and a chunk of wood.
+local MUD, WOOD = 11366, 11339
+
+quests.want("rake", {
+	type = MUD,
+	run = function(use)
+		if use.player:give(CLAY) then
+			use.player:say("You dig out a handful of ordinary clay.")
+		end
+	end,
+})
+
+quests.want("obsidian_knife", {
+	type = WOOD, carried = true,
+	run = function(use, wood)
+		if wood:become(SACRED_BOWL) then
+			use.player:say("You carve a solid bowl of the chunk of wood.")
+		end
+	end,
+})

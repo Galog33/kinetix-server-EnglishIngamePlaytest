@@ -78,7 +78,7 @@ local npcHandler = npc("Tom", {
 			action = function(player)
 				player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission06, 7)
 				player:removeItem(12740, 1)
-				player:addItemEx(Game.createItem(3552, 1), true, CONST_SLOT_WHEREEVER)
+				player:own():hand(3552, 1)
 			end,
 		},
 		-- Mission 6: Finish - Decline (Give skin)

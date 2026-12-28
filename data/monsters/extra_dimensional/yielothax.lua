@@ -11,7 +11,6 @@ monster("Yielothax", {
 
 	steady = 75,
 	avoids = { "energy" },
-	events = { "YielothaxDeath" },
 
 	shouts = { "IIEEH!! Iiih iih ih iiih!!!", "Bsssssssm Bssssssm Bsssssssssssm!" },
 

@@ -1,5 +1,3 @@
-dofile(DATA_DIRECTORY .. "/startup/tables/chest.lua")
-dofile(DATA_DIRECTORY .. "/startup/tables/corpse.lua")
 dofile(DATA_DIRECTORY .. "/startup/tables/create_item.lua")
 dofile(DATA_DIRECTORY .. "/startup/tables/door_key.lua")
 dofile(DATA_DIRECTORY .. "/startup/tables/door_level.lua")

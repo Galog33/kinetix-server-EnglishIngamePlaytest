@@ -180,7 +180,7 @@ local blow = {
 	effect = numbered(checks.effects, 65535), missile = numbered(checks.missiles, 65535), trail = numbered(checks.effects, 65535),
 	damage = range(0, MOST_HEALTH), over_time = over_time, cures = numbered(checks.conditions, 39),
 	slows = described({ by = range(0, 1, true), lasts = seconds }), weakens = weakening,
-	roots = seconds, frightens = seconds, hexes = one_of({ lesser = true, intense = true, greater = true, worse = true }),
+	roots = seconds, frightens = seconds, powerless = seconds, hexes = one_of({ lesser = true, intense = true, greater = true, worse = true }),
 	chain = checks.chain, hurts = by_name, heals = by_name, reached = runs,
 }
 
@@ -217,7 +217,7 @@ for option, check in pairs(blow) do
 end
 
 local does = {
-	"element", "effect", "cures", "over_time", "slows", "weakens", "roots", "frightens", "hexes", "hurts", "heals", "reached",
+	"element", "effect", "cures", "over_time", "slows", "weakens", "roots", "frightens", "powerless", "hexes", "hurts", "heals", "reached",
 	"either", "summons", "cast",
 }
 

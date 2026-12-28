@@ -30,6 +30,7 @@ monster("Feroxa5", {
 		{ 22104, chance = 12 }, -- trophy of feroxa
 	},
 
+	resists = { earth = 100, energy = 30, fire = 20, ice = 20, holy = -8 }, -- told by players (TibiaWiki)
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {

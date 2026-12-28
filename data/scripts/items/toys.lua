@@ -198,6 +198,56 @@ on.use({
 	end,
 })
 
+-- Turns someone into an animal for a moment. When it breaks, a mad sheep may
+-- come out, for each character only once in twelve hours.
+-- ASSUMED(15.40): how long it lasts and how often it breaks.
+local SPELLWAND, SHAPES = 651, { "Rat", "Green Frog", "Chicken" }
+local SHAPE_LASTS, BREAKS, SHEEP, SHEEP_WAIT = 10, 10, 75, 12 * 3600 -- seconds and percents
+
+on.use({
+	type = SPELLWAND,
+	run = function(use)
+		local player, target = use.player, use.target
+		if not target or target:is_item() then
+			return false
+		elseif world.tile(player:position()):is_protected() or world.tile(use.at):is_protected() then
+			return player:refuse("This action is not permitted in a protection zone.")
+		end
+		if target:is_player() then
+			target:disguise(SHAPES[math.random(#SHAPES)], SHAPE_LASTS)
+		end
+		world.effect(use.at, "blue magic")
+		if math.random(100) > BREAKS or not use.item:remove(1) then
+			return
+		end
+		local at = player:position()
+		world.effect(at, "poff")
+		player:message("Your spellwand broke.")
+		if player:wait_left("spellwand") == 0 and math.random(100) <= SHEEP and world.monster("Mad Sheep", at) then
+			player:start_wait("spellwand", SHEEP_WAIT)
+		end
+	end,
+})
+
+-- A golden fish of the sea fits in a bowl, with some luck.
+local EMPTY_BOWL, GOLDFISH_BOWL, SMALL_FISH = 5928, 5929, 5553
+
+on.use({
+	type = EMPTY_BOWL,
+	run = function(use)
+		local tile = use.at and world.tile(use.at)
+		if not tile or not tile:item(SMALL_FISH) then
+			return false
+		elseif math.random(10) > 1 then
+			return use.player:say("The golden fish escaped.")
+		end
+		use.player:say("You catch a golden fish in the bowl.")
+		use.item:become(GOLDFISH_BOWL)
+		use.player:achieve("Silent Pet")
+		world.effect(tile.position, "blue magic")
+	end,
+})
+
 on.use({
 	type = { 2974, 2980, 21323 }, -- water pipes
 	run = function(use)

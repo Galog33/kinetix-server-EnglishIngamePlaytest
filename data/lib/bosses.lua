@@ -110,15 +110,17 @@ function bosses.lives(monster)
 end
 
 -- Hurts the players on these places, as `wound` tells of one of them, and shows
--- the effect on each place that is no wall. Without a wound it is only seen.
+-- the effect on each place that is no wall. Without a wound it is only seen,
+-- and a function in its place runs with each player there.
 function bosses.strike(places, effect, wound)
+	local run = type(wound) == "function" and wound or function(player) player:wound(wound) end
 	for _, place in ipairs(places) do
 		local tile = world.tile(place)
 		if tile and tile:is_free() then
 			world.effect(place, effect)
 			for _, creature in ipairs(tile:creatures()) do
 				if wound and creature:is_player() then
-					creature:wound(wound)
+					run(creature)
 				end
 			end
 		end

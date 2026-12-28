@@ -117,6 +117,11 @@ function Player:save()
 	native.ask_save(self)
 end
 
+-- One of the lessons that the client shows to who is new, by its number.
+function Player:show_lesson(number)
+	old(self):sendTutorial(whole(number, "number", 1, 255))
+end
+
 -- Where its town takes those who die.
 function Player:temple()
 	local town = old(self):getTown()

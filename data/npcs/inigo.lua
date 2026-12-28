@@ -429,11 +429,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			"Are you {SURE} you want to {LEAVE} Dawnport for ROOKGAARD?",
 		}, npc, creature, 10)
 		npcHandler:setTopic(playerId, 2)
-	elseif npcHandler:getTopic(playerId) == 2 and MsgContains(message, "yes") or MsgContains(message, "sure") or MsgContains(message, "leave") then
+	elseif npcHandler:getTopic(playerId) == 2 and (MsgContains(message, "yes") or MsgContains(message, "sure") or MsgContains(message, "leave")) then
 		local town = Town(TOWNS_LIST.ROOKGAARD)
 		player:setTown(town)
-		-- Change to none vocation, convert magic level and skills and set proper stats
-		player:changeVocation(VOCATION.ID.NONE)
+		player:own():retrain(VOCATION.ID.NONE)
 		player:teleportTo(town:getTemplePosition())
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 

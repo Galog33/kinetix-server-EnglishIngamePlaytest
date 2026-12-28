@@ -11,7 +11,6 @@ monster("Kroazur", {
 	retarget = { every = 2, chance = 20 },
 	steady = 98,
 	avoids = { "fire", "energy", "poison" },
-	events = { "ThreatenedDreamsNightmareMonstersDeath" },
 
 	loot = {
 		{ "fairy wings" },

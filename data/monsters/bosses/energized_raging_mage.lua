@@ -6,7 +6,6 @@ monster("Energized Raging Mage", {
 	reward_boss = true,
 
 	flees_below = 300, steady = 70,
-	events = { "EnergizedRagingMageDeath" },
 
 	says = { "Behold the all permeating powers I draw from this gate!!" },
 	shouts = { "ENERGY!!", "I FEEL, I FEEEEEL... OMNIPOTENCE!!", "MWAAAHAHAAA!! NO ONE!! NO ONE CAN DEFEAT MEEE!!!" },

@@ -6,7 +6,6 @@ monster("Empowered Glooth Horror", {
 
 	retarget = false,
 	flees_below = 200,
-	events = { "RathletonBossDeath", "GloothHorror" },
 
 	loot = {
 		{ 21905, chance = 10 }, -- glooth glider hinge

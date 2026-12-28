@@ -3,7 +3,7 @@
 
 -- Hidden Threats: the forged key of the corym works and the nest of the cave
 -- spider.
-local hunts, passages = include("quests/hunts"), include("quests/passages")
+local hunts, passages, quests = include("quests/hunts"), include("quests/passages"), include("tools/quests")
 local at = world.position
 
 local THREATS = "U11_50.HiddenThreats."
@@ -123,3 +123,15 @@ passages.open({
 })
 
 passages.open({ position = at(33039, 32103, 12), to = outside })
+
+-- The fragments of the key are smoothed with a metal file.
+local POLISHED = { [27261] = 27264, [27262] = 27263 }
+
+quests.want("metal file", {
+	type = { 27261, 27262 }, carried = true,
+	run = function(use, fragment)
+		if fragment:become(POLISHED[fragment:type()]) then
+			world.effect(use.player:position(), "green magic")
+		end
+	end,
+})

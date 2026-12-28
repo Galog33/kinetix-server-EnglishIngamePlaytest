@@ -8,7 +8,6 @@ monster("Raging mage", {
 
 	flees_below = 300, steady = 80,
 	avoids = { "fire", "energy", "poison" },
-	events = { "RagingMageDeath" },
 
 	says = {
 		"Behold the all permeating powers I draw from this gate!!",

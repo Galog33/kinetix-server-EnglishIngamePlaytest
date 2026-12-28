@@ -218,6 +218,18 @@ function Creature:receive_in_inbox(kind, units)
 	return true
 end
 
+-- Turns an item into a decoration kit with a type inside, which the owner of a
+-- house unwraps there.
+function Item:pack(kind)
+	local name = native.type(whole(kind, "kind", 1, 65535), "name") or error("there is no such type", 2)
+	local item = old(self)
+	if not self:become(ITEM_DECORATION_KIT) then
+		return false
+	end
+	item:setCustomAttribute("unWrapId", kind)
+	return item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, ("Unwrap it in your own house to create a <%s>."):format(name))
+end
+
 -- Buys the blessings it does not have. Gives how many and the price of all, or
 -- nothing and why not.
 function Creature:buy_blessings()
@@ -296,6 +308,11 @@ end
 -- The highest it may choose now, or nothing if the boss has none.
 function Creature:open_difficulty(boss, beaten)
 	return kinetix.hooks.open_difficulty(self, tostring(boss), whole(beaten, "level", 0, 65000))
+end
+
+-- The highest difficulty it beat a boss on; zero for none.
+function Creature:difficulty_beaten(boss)
+	return kinetix.difficulty.beaten(self, boss)
 end
 
 -- Something more for all monsters to leave, or for the one in `monster`:

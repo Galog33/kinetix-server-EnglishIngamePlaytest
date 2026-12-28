@@ -12,19 +12,6 @@ ItemAction = {
 			{ x = 32011, y = 31709, z = 7 },
 		},
 	},
-	--Parchment room quest
-	-- data\scripts\quests\parchment_room\movement-parchment.lua
-	[102] = { -- downFloor
-		itemId = false,
-		itemPos = {
-			{ x = 32171, y = 32439, z = 7 }, -- fibula acess
-			{ x = 32172, y = 32439, z = 7 }, -- fibula acess
-			{ x = 32507, y = 32176, z = 13 },
-			{ x = 32508, y = 32176, z = 13 },
-			{ x = 32353, y = 32131, z = 8 }, -- scale armor quest
-			{ x = 32354, y = 32131, z = 8 }, -- scale armor quest
-		},
-	},
 	-- The Inquisition Quest
 	[1004] = {
 		itemId = 5113,
@@ -1049,18 +1036,6 @@ ItemAction = {
 		},
 	},
 	-- Children of the Revolution Quest
-	[12141] = {
-		itemId = 7890,
-		itemPos = {
-			{ x = 33187, y = 31205, z = 6 },
-		},
-	},
-	[12142] = {
-		itemId = 8795,
-		itemPos = {
-			{ x = 33187, y = 31205, z = 7 },
-		},
-	},
 	-- The Thieves Guild Quest
 	[12503] = {
 		itemId = 7892,
@@ -2710,11 +2685,6 @@ ItemUnique = {
 		itemId = 3919,
 		itemPos = { x = 32181, y = 32468, z = 10 },
 	},
-	-- Issavi town teleport
-	[9515] = {
-		itemId = 1949,
-		itemPos = { x = 33926, y = 31477, z = 5 },
-	},
 	-- Threatened Dreams Quest
 	[23102] = {
 		itemId = 4024,
@@ -2841,10 +2811,6 @@ ItemUnique = {
 	},
 	-- The rare herb
 	-- data\scripts\actions\quests\dawnport\the_rare_herb.lua
-	[40027] = {
-		itemId = 21377,
-		itemPos = { x = 32028, y = 31882, z = 7 },
-	},
 	-- Grave danger (cobra bastion)
 	-- data\scripts\actions\quests\grave_danger\cobra_bastion
 	[40028] = {

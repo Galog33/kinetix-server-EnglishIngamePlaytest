@@ -3,7 +3,7 @@
 -- sem empurrar, empurra itens, ve invisivel, loot (Moonsilver Battle Visor, Moonsilver Spirit Mask, figurine,
 -- dirty turban e o loot comum das estatisticas). raceId 2812 e lookType 1953 do staticdata do client 15.40.
 -- ASSUMED(15.30): ataques, defesas, velocidade, corpo, resistencias (wiki: "100%?") e chances do loot.
--- Sala em world/custom/make-believe.otbm; fases da luta em scripts/quests/make_believe_quest/mimar_haffar_fight.lua.
+-- Sala em world/custom/make-believe.otbm; fases da luta em scripts/fights/mimar_haffar.lua.
 -- Tipos de dano (sagrado, fisico e life drain): relato de fansite da estreia; os valores sao ASSUMED(15.30).
 monster("Mimar Haffar", {
 	description = "Mimar Haffar",

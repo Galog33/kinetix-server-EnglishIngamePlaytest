@@ -183,15 +183,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			"And finally an amethyst teleporter in undead-infested caverns underneath Edron allows you to enter the lair of Zorvorax.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
-		if player:getStorageValue(Storage.Quest.U11_02.TheFirstDragon.Questline) < 1 then
-			player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.Questline, 1)
+		-- Whoever is on the way already keeps what they did.
+		local own = player:own()
+		if own:quest("U11_02.TheFirstDragon.Questline") < 1 then
+			for _, trial in ipairs({ "DragonCounter", "ChestCounter", "SecretsCounter", "GelidrazahAccess" }) do
+				own:set_quest("U11_02.TheFirstDragon." .. trial, 0)
+			end
+			own:set_quest("U11_02.TheFirstDragon.Questline", 1)
 		end
-		if player:getStorageValue(Storage.Quest.U11_02.TheFirstDragon.ChestCounter) < 0 then
-			player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.ChestCounter, 0)
-		end
-		player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.DragonCounter, 0)
-		player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.GelidrazahAccess, 0)
-		player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.SecretsCounter, 0)
 	end
 
 	return true

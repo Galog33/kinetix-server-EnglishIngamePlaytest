@@ -6,7 +6,7 @@
 -- fight in fights/pythius.lua.
 local passages = include("quests/passages")
 local places = include("quests/places")
-local quests = include("tools/quests")
+local quests, items = include("tools/quests"), include("items")
 
 local POFF = 3
 local BEREGAR = "U8_4.TheHiddenCityOfBeregar."
@@ -130,5 +130,18 @@ passages.open({
 		world.effect(player:position(), "fire area")
 		player:say("OFFER ME SOMETHING IF YOU WANT TO PASS!", world.position(32589, 31407, 15), player)
 		return world.position(32598, 31406, 15)
+	end,
+})
+
+-- Wood is sawn into ties for the rails.
+local SAW, WOOD, TIES = 3461, 5901, 9114
+
+quests.use_on(SAW, {
+	type = WOOD, carried = true,
+	run = function(use, wood)
+		local at = wood:position()
+		if items.trade(use.player, { item = wood, gives = { { TIES, 1 } } }) then
+			world.effect(at, "poff")
+		end
 	end,
 })

@@ -245,9 +245,9 @@ function Event.give(kind)
 	return true
 end
 
--- A bucket on the vat; called by the script of the fluids
----@return boolean handled
-function Event.pour(player, item, position)
+-- A bucket on the vat: the script of the liquids asks this one first
+local bucket = Action()
+function bucket.onUse(player, item, fromPosition, target, position)
 	if not position or not Event.squares[key(position)] or position.z ~= config.vat.from.z then
 		return false
 	end
@@ -262,6 +262,8 @@ function Event.pour(player, item, position)
 	end
 	return true
 end
+bucket:id(2524, 2873, 2874, 2875, 2876, 2877, 2879, 2880, 2881, 2882, 2885, 2893, 2901, 2902, 2903, 2904, 3465, 3477, 3478, 3479, 3480)
+bucket:register()
 
 -- Sugar thrown into the vat
 WorldQuest.onItemMoved(function(player, item, count, position)

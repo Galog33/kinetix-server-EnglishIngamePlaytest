@@ -7,7 +7,6 @@ monster("Mountain Troll", {
 	retarget = false,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "MorrisTrollDeath" },
 
 	loot = {
 		{ 9689, chance = 0.92 }, -- bunch of troll hair

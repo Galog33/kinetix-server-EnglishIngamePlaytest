@@ -261,7 +261,7 @@ local ills = {
 
 -- They hold or weaken it, and end only by name.
 local holds = {
-	roots = CONDITION_ROOTED, fear = CONDITION_FEARED,
+	roots = CONDITION_ROOTED, fear = CONDITION_FEARED, powerless = CONDITION_POWERLESS,
 	["lesser hex"] = CONDITION_LESSERHEX, ["intense hex"] = CONDITION_INTENSEHEX, ["greater hex"] = CONDITION_GREATERHEX,
 }
 
@@ -274,8 +274,8 @@ function Creature:is_ill(name)
 	return native.condition(self, holds[name] or ill(name)) ~= nil
 end
 
--- Ends what harms it: the ills named, or all of them. What holds it, "roots"
--- and "fear", and the hexes ("lesser hex", "intense hex", "greater hex") end
+-- Ends what harms it: the ills named, or all of them. What holds it, "roots",
+-- "fear" and "powerless", and the hexes ("lesser hex", "intense hex", "greater hex") end
 -- only if named.
 function Creature:cure(...)
 	for _, name in ipairs({ ... }) do
@@ -433,16 +433,16 @@ function Creature:reveal()
 end
 
 -- Damage nobody deals, as of a trap: { element = "earth", from = 15, to = 30,
--- effect = "blood" }. Its defenses count.
+-- effect = "blood" }. Its defenses count. With `by`, that creature deals it.
 function Creature:wound(given)
-	only(given, { element = 1, from = 1, to = 1, effect = 1 }, "wound")
+	only(given, { element = 1, from = 1, to = 1, effect = 1, by = 1 }, "wound")
 	local least = whole(given.from, "from", 0, 2 ^ 31)
 	local most = whole(given.to or least, "to", least, 2 ^ 31)
 	local element = kinetix.checks.elements[given.element or "physical"]
 	if not element then
 		error(("there is no element '%s'"):format(tostring(given.element)), 2)
 	end
-	doTargetCombatHealth(0, old(self), element, -least, -most, kinetix.effects[given.effect] or given.effect or CONST_ME_NONE)
+	doTargetCombatHealth(given.by and old(given.by) or 0, old(self), element, -least, -most, kinetix.effects[given.effect] or given.effect or CONST_ME_NONE)
 end
 
 local weakened = {} -- by number: { till when, share left }
@@ -533,9 +533,22 @@ function Creature:lead(monster)
 	native.set_master(monster, self)
 end
 
--- Changes how it really looks, by the number of an outfit.
-function Creature:set_look(look)
-	native.set_outfit(self, { lookType = whole(look, "look", 1, 65535) })
+-- Changes how it really looks, by the number of an outfit. `colours` are those
+-- of the head, body, legs and feet, for looks that have them.
+function Creature:set_look(look, colours)
+	local head, body, legs, feet = unpack(colours or {})
+	native.set_outfit(self, {
+		lookType = whole(look, "look", 1, 65535),
+		lookHead = whole(head or 0, "head", 0, 132),
+		lookBody = whole(body or 0, "body", 0, 132),
+		lookLegs = whole(legs or 0, "legs", 0, 132),
+		lookFeet = whole(feet or 0, "feet", 0, 132),
+	})
+end
+
+-- The same with an item. A disguise does nothing to those immune to it.
+function Creature:set_look_item(kind)
+	native.set_outfit(self, { lookTypeEx = whole(kind, "kind", 1, 65535) })
 end
 
 -- Makes it as fast as another by nature, if it is slower.
@@ -569,9 +582,16 @@ function abilities.hasten(player, haste)
 	end
 end
 
--- Makes a monster go after it.
+-- Makes a monster go after it, unless what listens to its challenges says no.
 function Creature:challenge(monster)
-	return native.challenge(monster, self)
+	return parts.challenged(monster, self) and native.challenge(monster, self)
+end
+
+-- The next tile of its way to within some tiles of a place, on the same floor.
+-- Nothing if there is no way, or if it is already there.
+function Creature:next_step(to, within)
+	local way = native.way_of(self, to.x, to.y, to.z, 0, within or 0, false)
+	return way and way[1] and self:position():ahead(way[1]) or nil
 end
 
 -- Makes a monster fight from beside who it is after.
@@ -655,6 +675,11 @@ function Item:put_inside(kind, count)
 	return native.item_renewed(item)
 end
 
+-- Moves what already is somewhere into a container, or gives the reason.
+function Item:move_into(container)
+	return native.put_inside(self, container)
+end
+
 -- A container with things inside, each { kind, count }: all of it, or nothing
 -- and the reason.
 function Creature:give_filled(container, things)
@@ -673,6 +698,65 @@ function Creature:give_filled(container, things)
 		return nil, reason
 	end
 	return native.item_renewed(bag)
+end
+
+-- One more of an item with all that is inside, that is nowhere yet.
+local function another(item)
+	local contents = item:contents() or {}
+	if #contents == 0 then
+		local copy = native.copy(item) or native.create(item:type(), 1)
+		if copy then
+			native.set_attribute(copy, "unique_id", nil)
+		end
+		return copy
+	end
+	local copy = native.create(item:type(), 1)
+	-- The last to go in is the first one there.
+	for index = #contents, 1, -1 do
+		local inside = another(contents[index])
+		if not inside or not native.put_inside(inside, copy) then
+			return nil
+		end
+	end
+	return copy
+end
+
+local BAG, BACKPACK = 2853, 2854
+local IN_BAG, IN_BACKPACK = 8, 20
+
+-- Gives one more of everything in a container, or of the item itself if it has
+-- nothing inside, with what is written on each. Several things come in a bag.
+-- All of it, or nothing: returns what it got, or nothing and the reason.
+function Creature:give_copy(of)
+	local contents = of:contents() or {}
+	local given = #contents < 2 and another(contents[1] or of)
+	if not given then
+		if #contents > IN_BACKPACK then
+			return nil, "this is too much for a backpack"
+		end
+		given = native.create(#contents > IN_BAG and BACKPACK or BAG, 1)
+		for index = #contents, 1, -1 do
+			local inside = another(contents[index])
+			if not inside or not native.put_inside(inside, given) then
+				return nil, "Sorry, not possible."
+			end
+		end
+	end
+	if #contents == 0 then
+		-- What marks the thing on the map is not for the one in the backpack.
+		native.set_attribute(given, "action_id", nil)
+	end
+	local ok, reason = native.hand_over(given, self)
+	if not ok then
+		return nil, reason
+	end
+	return native.item_renewed(given)
+end
+
+-- Whether a corpse is kept for someone else for now.
+function Item:is_reserved_from(creature)
+	local owner = native.corpse_owner(self)
+	return owner ~= nil and owner ~= native.creature(creature, "character")
 end
 
 -- Says whose it is, such as a field that only helps who made it.

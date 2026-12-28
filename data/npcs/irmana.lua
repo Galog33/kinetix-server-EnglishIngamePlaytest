@@ -252,14 +252,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Are you trying to mess with me?!", npc, creature)
 		end
 	elseif npcHandler:getTopic(playerId) == 8 then
-		if player:getMoney() >= 1000 then
-			player:removeMoney(1000)
-			player:addItem(25238, 1) -- Fur of a Wolf Whelp
+		if not MsgContains(message, "yes") then
+			npcHandler:say("As you wish.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		elseif player:removeMoneyBank(1000) then
+			player:own():hand(25238, 1) -- Fur of a Wolf Whelp
 			npcHandler:say("Alright. Here is the fur.", npc, creature)
 			player:setStorageValue(ThreatenedDreams.Mission01[1], 8)
 			npcHandler:setTopic(playerId, 0)
 		else
-			npcHandler:say("Are you trying to mess with me?!", npc, creature)
+			npcHandler:say("You do not have enough money.", npc, creature)
 		end
 	elseif MsgContains(message, "red robe") then
 		npcHandler:say("Have you found a {Red Robe} for me?", npc, creature)

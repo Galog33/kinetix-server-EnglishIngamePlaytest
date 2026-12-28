@@ -40,4 +40,14 @@ function items.trade(player, given)
 	return where
 end
 
+-- The tile an item lies on: nothing if it is worn or in a container.
+function items.tile_below(item)
+	local tile = world.tile(item:position())
+	for _, other in ipairs(tile and tile:items() or {}) do
+		if other == item then
+			return tile
+		end
+	end
+end
+
 return items

@@ -168,6 +168,42 @@ function Event.check(now)
 	} or nil)
 end
 
+-- The obsidian knife on what is left of the pumpkin: one of these
+local presents = {
+	{ 8032 }, -- spiderwebs
+	{ 8178 }, -- toy spider
+	{ 6491 }, -- bat decoration
+	{ 6525 }, -- skeleton decoration
+	{ 8177, 20 }, -- yummy gummy worm
+	{ 6571 }, -- surprise bag (red)
+	{ 6570 }, -- surprise bag (blue)
+	{ 6574 }, -- bar of chocolate
+	{ 2977 }, -- pumpkinhead
+	{ 3594 }, -- pumpkin
+	{ 3599, 50 }, -- candy cane
+	{ 6569, 50 }, -- candy
+	{ 6574, 50 }, -- bar of chocolate
+}
+
+local knife = Action()
+function knife.onUse(player, item, fromPosition, target)
+	if not target or not target:isItem() or target:getId() ~= config.remains.item then
+		return false
+	end
+	if not Event.takePresent(player) then
+		player:sendCancelMessage("You already used your knife on the corpse or did not fight the pumpkin.")
+		return true
+	end
+	player:say("Happy Halloween!", TALKTYPE_MONSTER_SAY)
+	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+	player:addAchievement("Mutated Presents")
+	local present = presents[math.random(#presents)]
+	player:addItem(present[1], present[2] or 1)
+	return true
+end
+knife:id(5908)
+knife:register()
+
 local death = CreatureEvent("HalloweenPumpkinDeath")
 function death.onDeath(creature)
 	local killers = {}

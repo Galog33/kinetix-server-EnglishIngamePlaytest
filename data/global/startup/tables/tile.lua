@@ -1,25 +1,6 @@
 -- Look README.md for see the reserved action/unique numbers
 
 TileAction = {
-	-- Cure poison tiles at dawnport outpost entrances
-	-- Tiles data\scripts\movements\others\dawnport_tiles.lua
-	[20001] = {
-		itemId = 416,
-		itemPos = {
-			{ x = 32064, y = 31880, z = 5 },
-			{ x = 32065, y = 31880, z = 5 },
-			{ x = 32066, y = 31880, z = 5 },
-			{ x = 32075, y = 31890, z = 5 },
-			{ x = 32075, y = 31891, z = 5 },
-			{ x = 32075, y = 31892, z = 5 },
-			{ x = 32064, y = 31901, z = 5 },
-			{ x = 32065, y = 31901, z = 5 },
-			{ x = 32066, y = 31901, z = 5 },
-			{ x = 32054, y = 31890, z = 5 },
-			{ x = 32054, y = 31891, z = 5 },
-			{ x = 32054, y = 31892, z = 5 },
-		},
-	},
 	-- Dark trails quest tile
 	-- data\scripts\movements\quests\dark_trails\necrometer_tile_access.lua
 	[25001] = {
@@ -53,103 +34,6 @@ TileAction = {
 			{ x = 32698, y = 31720, z = 7 },
 			{ x = 32691, y = 31724, z = 7 },
 		},
-	},
-	--Dawnport
-	--Sorcerer vocation tile
-	--Vocation trial: data\scripts\movements\others\dawnport_vocation_trial.lua
-	[25005] = {
-		itemId = 44640,
-		itemPos = {
-			{ x = 32063, y = 31900, z = 5 },
-		},
-	},
-	--Druid vocation tile
-	[25006] = {
-		itemId = 44641,
-		itemPos = {
-			{ x = 32063, y = 31881, z = 5 },
-		},
-	},
-	--Paladin vocation tile
-	[25007] = {
-		itemId = 44639,
-		itemPos = {
-			{ x = 32055, y = 31889, z = 5 },
-		},
-	},
-	--Knight vocation tile
-	[25008] = {
-		itemId = 44638,
-		itemPos = {
-			{ x = 32074, y = 31889, z = 5 },
-		},
-	},
-	-- Tiles data\scripts\movements\others\dawnport_tiles.lua
-	--Stairs decided vocation back
-	[25009] = {
-		itemId = 1947,
-		itemPos = {
-			{ x = 32063, y = 31889, z = 6 },
-			{ x = 32064, y = 31889, z = 6 },
-			{ x = 32065, y = 31889, z = 6 },
-			{ x = 32066, y = 31889, z = 6 },
-		},
-	},
-	--Sorcerer door tile
-	[25010] = {
-		itemId = 409,
-		itemPos = {
-			{ x = 32053, y = 31884, z = 6 },
-			{ x = 32054, y = 31884, z = 6 },
-			{ x = 32055, y = 31884, z = 6 },
-		},
-	},
-	--Druid door tile
-	[25011] = {
-		itemId = 409,
-		itemPos = {
-			{ x = 32072, y = 31884, z = 6 },
-			{ x = 32073, y = 31884, z = 6 },
-			{ x = 32074, y = 31884, z = 6 },
-		},
-	},
-	--Paladin door tile
-	[25012] = {
-		itemId = 409,
-		itemPos = {
-			{ x = 32058, y = 31884, z = 6 },
-			{ x = 32059, y = 31884, z = 6 },
-			{ x = 32060, y = 31884, z = 6 },
-		},
-	},
-	--Knight door tile
-	[25013] = {
-		itemId = 409,
-		itemPos = {
-			{ x = 32067, y = 31884, z = 6 },
-			{ x = 32068, y = 31884, z = 6 },
-			{ x = 32069, y = 31884, z = 6 },
-		},
-	},
-	--Sorcerer chest tile
-	[25014] = {
-		itemId = 409,
-		itemPos = { { x = 32054, y = 31880, z = 6 } },
-	},
-	--Druid chest tile
-	[25015] = {
-		itemId = 409,
-		itemPos = { { x = 32073, y = 31880, z = 6 } },
-	},
-	--Paladin chest tile
-	[25016] = {
-		itemId = 409,
-		itemPos = { { x = 32059, y = 31880, z = 6 } },
-	},
-	--Knight chest tile
-	[25017] = {
-		itemId = 409,
-		itemPos = { { x = 32068, y = 31880, z = 6 } },
 	},
 	-- Path: data\scripts\movements\quests\the_queen_of_the_banshees\movement(4)-fourth_seal_sacrifice.lua
 	[25022] = {
@@ -991,18 +875,6 @@ TileAction = {
 			{ x = 31951, y = 32174, z = 10 },
 		},
 	},
-	-- Troll Sabotage Quest
-	[50365] = {
-		itemId = false,
-		itemPos = {
-			{ x = 33234, y = 31748, z = 7 },
-			{ x = 33234, y = 31749, z = 7 },
-			{ x = 33241, y = 31772, z = 8 },
-			{ x = 33231, y = 31765, z = 2 },
-			{ x = 33231, y = 31762, z = 2 },
-			{ x = 33231, y = 31760, z = 2 },
-		},
-	},
 }
 
 TileUnique = {
@@ -1054,24 +926,4 @@ TileUnique = {
 	},
 	-- Reserved uniques range from 29001/30000
 
-	-- Ornamented shield quest
-	[29001] = {
-		itemId = 353,
-		itemPos = { x = 32770, y = 32282, z = 10 },
-		targetPos = { x = 32771, y = 32297, z = 10 },
-		targetItem = 389,
-	},
-	-- Draconia quest
-	[29002] = {
-		itemId = 431,
-		itemPos = { x = 32810, y = 31595, z = 5 },
-		targetPos = { x = 32796, y = 31594, z = 5 },
-		targetItem = 1270,
-	},
-	[29003] = {
-		itemId = 431,
-		itemPos = { x = 32794, y = 31595, z = 5 },
-		targetPos = { x = 32796, y = 31576, z = 5 },
-		targetItem = 1270,
-	},
 }

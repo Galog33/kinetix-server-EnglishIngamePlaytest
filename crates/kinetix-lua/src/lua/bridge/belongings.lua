@@ -216,10 +216,13 @@ local windows = {
 	calendar = function(player)
 		native.open_calendar(player)
 	end,
+	imbuing = function(player)
+		native.open_imbuing(player)
+	end,
 }
 
 -- Opens a window of the game: "market", "stash", "forge", "training",
--- "calendar" or "daily reward". `at` is where the object that opens it is.
+-- "calendar", "imbuing" or "daily reward". `at` is where the object that opens it is.
 function Player:open(window, at)
 	local run = windows[window] or error(("there is no window '%s'"):format(tostring(window)), 2)
 	run(self, at)
@@ -228,6 +231,18 @@ end
 -- Shows a text as if it was written on an item of a type.
 function Player:show_text(kind, text)
 	native.show_text(self, kind, text)
+end
+
+-- Puts what a scroll holds into an item. The scroll is used up. True, or false
+-- and the reason.
+function Player:imbue(item, scroll)
+	local reason = native.use_imbuing_scroll(self, item, scroll)
+	return reason == nil, reason
+end
+
+-- Whether there was something to take out of an item.
+function Player:clear_imbuements(item)
+	return native.clear_imbuements(self, item)
 end
 
 -------------------------------------------------------------------- training

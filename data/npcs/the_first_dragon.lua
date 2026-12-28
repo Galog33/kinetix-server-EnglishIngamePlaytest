@@ -25,9 +25,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		player:addOutfit(929, 0)
 		player:addOutfit(931, 0)
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		if player:getStorageValue(Storage.Quest.U11_02.TheFirstDragon.Feathers) < 2 then
-			player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.Feathers, 2)
-		end
+		player:setStorageValue(Storage.Quest.U11_02.TheFirstDragon.Feathers, 2)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "fight") then
 		npcHandler:say({

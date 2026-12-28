@@ -7,7 +7,6 @@ monster("Feeble Glooth Horror", {
 	retarget = false,
 	flees_below = 200,
 	avoids = { "fire", "energy", "poison" },
-	events = { "GloothHorror" },
 
 	resists = { energy = 10, earth = 100, fire = -20, ["life drain"] = 100, ice = 15, death = 10 },
 	immune = { "paralysis", "invisibility" },

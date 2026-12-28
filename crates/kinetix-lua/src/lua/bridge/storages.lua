@@ -44,13 +44,6 @@ function storages.after_library()
 		return at or 0
 	end
 
-	-- Hero of Rathleton: the pipes open the teleports by one name and the
-	-- teleports ask by another.
-	for gate = 1, 3 do
-		define(world, "HeroRathleton.AccessTeleport" .. gate, known("HeroRathleton.AccessTeleport" .. gate))
-	end
-	define(world, "HeroRathleton.DeepTerrorRunning", world.HeroRathleton and world.HeroRathleton.DeepRunning or 0)
-	define(all, "HeroRathleton.FastWay", world.HeroRathleton and world.HeroRathleton.FastWay or 0)
 	define(world, "FerumbrasAscendant.Habitats", known("Quest.U10_90.FerumbrasAscension.Habitats"))
 	define(all, "TheIceIslands.Questline", known("Quest.U8_0.TheIceIslands.Questline"))
 	define(all, "OutfitQuest.GoldenOutfit", known("Quest.U12_15.GoldenOutfits"))

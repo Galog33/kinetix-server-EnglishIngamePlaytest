@@ -10,7 +10,6 @@ monster("Enfeebled Silencer", {
 
 	retarget = { every = 4, chance = 5 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "ThreatenedDreamsNightmareMonstersDeath" },
 
 	says = { "Prrrroooaaaah!!! PRROAAAH!!", "Hussssssh!!" },
 	shouts = { "PRRRROOOOOAAAAAHHHH!!!", "HUUUSSSSSSSSH!!" },

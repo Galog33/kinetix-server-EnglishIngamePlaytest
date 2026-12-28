@@ -1,4 +1,4 @@
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+local dreams = include("quests/threatened_dreams")
 
 local npcHandler = npc("Aurita", {
 	job = "trader",
@@ -11,69 +11,52 @@ local npcHandler = npc("Aurita", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local couple = dreams.couple
+local NOTES, VIAL = 25782, 25731
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "mission") then
-		if player:getStorageValue(ThreatenedDreams.Mission03[1]) < 1 then
-			npcHandler:say({
-				"Yes, there is something. I'm in love with Taegen, but he is a faun. As such he's inhabiting the forests, dancing with fairies. And I, being a mermaid, am living in the ocean, swimming with the fish between coral reefs. ...",
-				"But I lost my heart to Taegen, I can't help it. We would love to spend some time together, but not just sitting on the beach. ...",
-				"I'd love to show him my homestead beneath the waves. I have an idea but I can't do it alone. Would you help me?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(ThreatenedDreams.Mission03[1]) == 1 then
-			npcHandler:say({
-				"There is a fairy who once told me about this spell. Perhaps she will share her knowledge. You can find her in a small fairy village in the southwest of Feyrist.",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		elseif player:getStorageValue(ThreatenedDreams.Mission03[1]) >= 2 and player:getStorageValue(ThreatenedDreams.Mission03[1]) <= 3 then
-			npcHandler:say({
-				"The spell works! I already took a walk on the beach last night in the moonlight. Please talk to Taegen now, he may have another request.",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say({
-				"Thank you again, friend! Taegen and I we're so happy now.",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "starlight vial") or MsgContains(message, "empty starlight vial") then
-		if player:getStorageValue(ThreatenedDreams.Mission03[1]) == 4 then
-			if player:getStorageValue(ThreatenedDreams.Mission03.EmptyStarlightVial) < 1 then
-				npcHandler:say({
-					"Thank you, friend! Please take the starlight vial. It is made of a very rare kind of enchanted glass and magical metals, so it is able to preserve starlight. ...",
-					"A long time ago a pixie knight of Maelyrra carried it with her. But when she was flying above the waves she accidentally dropped it and it sunk. I found it but now you may take it and use it to help Feyrist.",
-				}, npc, creature)
-				player:addItem(25731, 1)
-				player:setStorageValue(ThreatenedDreams.Mission03.EmptyStarlightVial, 1)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say({
-					"I already gave you the empty starlight vial.",
-				}, npc, creature)
-			end
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say({
-				"That's very kind of you, my friend! Listen: I know there is a spell to transform my fishtail into legs. It is a temporary effect, so I could return to the ocean as soon as the spell ends. Unfortunately I don't know how to cast this spell. ...",
-				"But there is a fairy who once told me about it. Perhaps she will share her knowledge. You can find her in a small fairy village in the southwest of Feyrist.",
-			}, npc, creature)
-			player:setStorageValue(ThreatenedDreams.Mission03[1], 1)
-			player:setStorageValue(ThreatenedDreams.Mission03.UnlikelyCouple, 1)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "no") then
-		npcHandler:say("Then not.", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
+local function wants_the_notes(player)
+	return couple.get(player, "UnlikelyCouple") >= 2
 end
 
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	couple.step({
+		from = 0,
+		says = {
+			"Yes, there is something. I'm in love with {Taegen}, but he is a faun. As such he's inhabiting the forests, dancing with fairies. And I, being a mermaid, am living in the ocean, swimming with the fish between coral reefs. ...",
+			"But I lost my heart to Taegen, I can't help it. We would love to spend some time together, but not just sitting on the beach. ...",
+			"I'd love to show him my homestead beneath the waves. I have an idea but I can't do it alone. Would you help me?",
+		},
+		yes = {
+			reset = true,
+			text = {
+				"That's very kind of you, my friend! Listen: I know there is a spell to transform my fishtail into legs. It is a temporary effect, so I could return to the ocean as soon as the spell ends. Unfortunately I don't know how to cast this spell. ...",
+				"But there is a fairy who once told me about it. Perhaps she will share her knowledge. You can find her in a small fairy village in the southwest of Feyrist.",
+			},
+			action = couple.moves({ to = 1, sets = { UnlikelyCouple = 1 } }),
+		},
+		no = "Then not.",
+	}),
+	couple.step({
+		from = 1, to = 2, sets = { UnlikelyCouple = 4 }, also = { "notes" },
+		when = function(player) return wants_the_notes(player) and player:carries(NOTES) >= 1 end,
+		run = function(player) player:take(NOTES, 1) end,
+		says = "The spell works! At last I can take a walk on the beach in the moonlight. Please talk to {Taegen} now, he may have another request.",
+	}),
+	couple.step({
+		from = 1, when = wants_the_notes,
+		says = "Please play the panpipes near the magical fountain, on the island in the lake, and bring me the music notes before they fade away.",
+	}),
+	couple.step({ from = 1, says = "There is a fairy who once told me about this spell. Perhaps she will share her knowledge. You can find her in a small fairy village in the southwest of Feyrist." }),
+	couple.step({ from = { 2, 3 }, says = "The spell works! I already took a walk on the beach last night in the moonlight. Please talk to {Taegen} now, he may have another request." }),
+	couple.step({ from = 4, says = "Thank you again, friend! Taegen and I we're so happy now." }),
+	couple.step({
+		from = 4, word = "vial", also = { "starlight" }, sets = { EmptyStarlightVial = 1 },
+		when = function(player) return couple.get(player, "EmptyStarlightVial") < 1 end,
+		run = function(player) player:hand(VIAL, 1) end,
+		says = {
+			"Thank you, friend! Please take the starlight vial. It is made of a very rare kind of enchanted glass and magical metals, so it is able to preserve starlight. ...",
+			"A long time ago a pixie knight of Maelyrra carried it with her. But when she was flying above the waves she accidentally dropped it and it sunk. I found it but now you may take it and use it to help Feyrist.",
+		},
+	}),
+	couple.step({ from = 4, word = "vial", also = { "starlight" }, says = "I already gave you the empty starlight vial." }),
+})

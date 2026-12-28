@@ -11,6 +11,14 @@ world.boss_room({
 	arrives = at(33904, 31356, 14),
 	area = { 33888, 31344, 33920, 31376, 14, 15 }, exit = at(33891, 31197, 7),
 	level = 250,
+	fell = function(_, players)
+		for _, player in ipairs(players) do
+			if not player:has_outfit("Rascoohan") then
+				player:give_outfit("Rascoohan")
+				player:message("Congratulations you received the Rascoohan Outfit.")
+			end
+		end
+	end,
 })
 
 world.boss_room({
@@ -20,4 +28,11 @@ world.boss_room({
 	arrives = at(33722, 31186, 7),
 	area = { 33705, 31176, 33736, 31190, 6, 7 }, exit = at(33799, 31356, 7),
 	level = 250,
+	fell = function(_, players)
+		for _, player in ipairs(players) do
+			player:set_quest("U12_60.APiratesTail.TentuglyKilled", 1) -- Captain Jack Rat sails with them
+			player:achieve("Release the Kraken")
+			player:give_mount("Krakoloss")
+		end
+	end,
 })

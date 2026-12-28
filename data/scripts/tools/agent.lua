@@ -13,7 +13,7 @@ local only_quests = { crowbar = true, spoon = true }
 -- The type that follows each is the jammed one.
 local tools = {
 	[9594] = { "kitchen_knife", "spoon" }, -- sneaky stabber of eliteness
-	[9596] = { "scythe", "sickle" }, -- squeezing gear of girlpower
+	[9596] = { "scythe", "sickle", "juice_squeezer" }, -- squeezing gear of girlpower
 	[9598] = { "kitchen_knife", "crowbar" }, -- whacking driller of fate
 }
 

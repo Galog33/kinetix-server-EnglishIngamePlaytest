@@ -6,7 +6,6 @@ monster("Tentacle of the Deep Terror", {
 
 	retarget = { every = 5, chance = 8 },
 	flees_below = 800,
-	events = { "TentacleDeep" },
 
 	resists = { energy = 20, earth = 100, fire = 50, holy = -30 },
 	immune = { "paralysis", "invisibility" },

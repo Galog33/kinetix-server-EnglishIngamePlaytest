@@ -19,13 +19,34 @@
 -- inside  the type of a container that comes with it all inside
 -- found   what the player reads then
 -- empty   what everyone else reads; without it the common use goes on
--- taken   run(player, items), once it was given
+-- taken   run(player, items), once it was given; with `inside`, the container
 local findings = {}
 
 local known = {
 	position = 1, action_id = 1, unique_id = 1, quest = 1, from = 1, to = 1, may = 1, gives = 1, inside = 1,
 	found = 1, empty = 1, taken = 1,
 }
+
+-- What nobody can move away: the mark of the map for that.
+local FASTENED = 100
+
+-- Keeps the chest or corpse of a place where it is, for one can push most of
+-- them. Those with a mark of their own stay anyway.
+function findings.fasten(places)
+	on.startup(function()
+		for _, at in ipairs(places) do
+			local tile = world.tile(at)
+			for _, item in ipairs(tile and tile:items() or {}) do
+				if item:is_movable() then
+					if item:action_id() == 0 and item:unique_id() == 0 then
+						item:set_attribute("action_id", FASTENED)
+					end
+					break
+				end
+			end
+		end
+	end)
+end
 
 -- Tells whether it was given.
 function findings.take(player, given)
@@ -61,6 +82,9 @@ function findings.add(given)
 		end
 	end
 	assert(given.quest or given.may, "a finding needs a quest or a rule")
+	if given.position then
+		findings.fasten(given.position.x and { given.position } or given.position)
+	end
 	on.use({
 		position = given.position,
 		action_id = given.action_id,

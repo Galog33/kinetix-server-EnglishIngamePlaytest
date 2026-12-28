@@ -1,3 +1,5 @@
+local errands = include("quests/errands")
+
 local vocations = {
 	["sorcerer"] = 0,
 	["druid"] = 1,
@@ -130,3 +132,19 @@ end
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+-- She silvers a trap for whoever brings both, as liquid silver on one does.
+local LIQUID_SILVER, SILVERED_TRAP = 22058, 22074
+
+npcHandler:answers({
+	{
+		"liquid silver", also = { "trap" },
+		text = "Silver hurts what the moon has twisted, and most of all what rules them. With a trap and a vial of liquid silver I can make a silvered trap. Do you have both with you?",
+		answers = errands.deal({
+			takes = { { LIQUID_SILVER, 1 }, { 3481, 1 } }, gives = { { SILVERED_TRAP, 1 } },
+			thanks = "There, it is done. Set it where the beast will step on it, and stay clear of its jaws.",
+			missing = "I need a closed trap and a vial of liquid silver for that.",
+			refuses = "Come back if you change your mind.",
+		}),
+	},
+})

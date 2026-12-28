@@ -19,7 +19,7 @@ kinetix.boss_rooms = rooms
 local known = {
 	boss = 1, name = 1, at = 1, brings = 1, monsters = 1, ends_with = 1,
 	lever = 1, action_id = 1, unique_id = 1, places = 1, arrives = 1, scatters = 1,
-	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1, door = 1,
+	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1, door = 1, key = 1, lock = 1,
 	level = 1, least = 1, may = 1, team_may = 1, wait = 1, time = 1, time_after = 1, difficulty = 1, closed = 1,
 	began = 1, fell = 1, ended = 1,
 }
@@ -101,7 +101,9 @@ function world.boss_room(given)
 			error(("a room of a boss has no option '%s'"):format(tostring(option)), 2)
 		end
 	end
-	if given.alone then
+	if (given.key == nil) ~= (given.lock == nil) then
+		error("a 'key' of a room goes with the place of its 'lock'", 2)
+	elseif given.alone then
 		given.places = { given.alone }
 	elseif given.door then
 		given.places = {}
@@ -157,6 +159,16 @@ function world.boss_room(given)
 						player:teleport(step.from)
 					end
 				end
+			end,
+		})
+	elseif given.key then
+		on.use({
+			type = given.key,
+			run = function(use)
+				if use.at ~= given.lock then
+					return false
+				end
+				room:unlock(use.player, use.item)
 			end,
 		})
 	else
@@ -384,6 +396,16 @@ function Room:pull(leader, level)
 	return true
 end
 
+-- The same with a key, that breaks only if they go in.
+function Room:unlock(leader, key)
+	local before = self.fight
+	if not self:pull(leader) then
+		leader:message("You are not standing in the right place.")
+	elseif self.fight and self.fight ~= before then
+		key:remove(1)
+	end
+end
+
 -------------------------------------------------------------------- the fight
 
 -- The boss, or nothing if a script brings it in its own time.
@@ -450,7 +472,6 @@ function Room:begin(team, arrivals, level)
 	if self.began then
 		run_safely("a room of a boss", self.began, self, fight, team)
 	end
-	kinetix.hooks.boss_fight(self, fight, team)
 	-- What a script ran may have ended it already.
 	if self.fight == fight and not self.timer then
 		self:leaves_in(time)
@@ -657,4 +678,3 @@ table.insert(kinetix.after_loading, kinetix.check_boss_rooms)
 function kinetix.hooks.boss_times()
 	return 20 * 3600, 20 * 60
 end
-function kinetix.hooks.boss_fight() end

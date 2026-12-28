@@ -20,7 +20,8 @@ end
 -- `given` has one or more of the marks, each a value or a list of them, and
 -- `run`, which receives the use, the item aimed at and the tile. Returning
 -- false leaves it to another quest that wants the same, and then to the common
--- work of the tool. The item may be nothing when a position is asked for.
+-- work of the tool. The item may be nothing when a position is asked for. With
+-- `carried` it also goes for what is in a backpack, and then there is no tile.
 function quests.want(names, given)
 	assert(type(given.run) == "function", "a quest needs a function in 'run'")
 	local asked = false
@@ -35,7 +36,7 @@ function quests.want(names, given)
 				local key = key_of(mark, value)
 				local list = wanted[name][mark][key] or {}
 				wanted[name][mark][key] = list
-				list[#list + 1] = given.run
+				list[#list + 1] = given
 				asked = true
 			end
 		end
@@ -46,25 +47,35 @@ end
 -- Whether a quest took care of what a tool was used on.
 function quests.serve(name, use)
 	local here, tile = wanted[name], tools.ground_of(use)
-	if not here or not tile then
+	if not here then
 		return false
 	end
 	local target = tools.item_of(use)
 	for _, mark in ipairs(marks) do
 		local value
 		if mark == "position" then
-			value = tile.position
+			value = tile and tile.position
 		else
 			-- One quest may have taken it away and left the rest to others.
 			value = target and target:exists() and target[mark](target)
 		end
-		for _, run in ipairs(value and here[mark][key_of(mark, value)] or {}) do
-			if run(use, target, tile) ~= false then
+		for _, wish in ipairs(value and here[mark][key_of(mark, value)] or {}) do
+			if (tile or wish.carried) and wish.run(use, target, tile) ~= false then
 				return true
 			end
 		end
 	end
 	return false
+end
+
+-- The same for an item that only quests have a use for, by its type: what it
+-- does when used on something.
+function quests.use_on(item, given)
+	assert(type(item) == "number", "it needs the type of the item")
+	if not wanted[item] then
+		on.use({ type = item, run = function(use) return quests.serve(item, use) end })
+	end
+	quests.want(item, given)
 end
 
 return quests

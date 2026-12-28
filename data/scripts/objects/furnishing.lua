@@ -1,7 +1,9 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- Carpets and balloons, which are put up and packed again only inside a house.
+-- Carpets, balloons and small trees, which are put up and packed again only
+-- inside a house.
+local items = include("items")
 
 -- As it is carried, and as it lies there.
 local carpets = {
@@ -115,6 +117,13 @@ local balloons = {
 	{ 39679, 39691 }, -- balloon no.8
 	{ 39680, 39692 }, -- balloon no.9
 }
+-- Crowns, and the magical trees they turn into.
+local trees = {
+	{ 26187, 26191 }, -- leaf crown
+	{ 26188, 26192 }, -- iron crown
+	{ 26189, 26193 }, -- incandescent crown
+	{ 26190, 26194 }, -- reflecting crown
+}
 -- What the carpets of artefacts show turns back into the cloth by itself, or
 -- when it is used.
 local artefacts = {
@@ -139,25 +148,17 @@ for _, row in ipairs(artefacts) do
 	add(row[1], row[2])
 	spread[row[1]] = true
 end
-for _, row in ipairs(balloons) do
-	add(row[1], row[2])
-	add(row[2], row[1])
-end
-
--- The tile an item lies on: nothing if it is worn or in a container.
-local function tile_below(item)
-	local tile = world.tile(item:position())
-	for _, other in ipairs(tile and tile:items() or {}) do
-		if other == item then
-			return tile
-		end
+for _, list in ipairs({ balloons, trees }) do
+	for _, row in ipairs(list) do
+		add(row[1], row[2])
+		add(row[2], row[1])
 	end
 end
 
 on.use({
 	type = types,
 	run = function(use)
-		local tile, other = tile_below(use.item), into[use.item:type()]
+		local tile, other = items.tile_below(use.item), into[use.item:type()]
 		if not tile or not tile:is_house() then
 			return use.player:refuse("You may use this only inside a house.")
 		end

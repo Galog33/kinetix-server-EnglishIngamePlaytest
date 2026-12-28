@@ -24,3 +24,6 @@ monster_spell("root wave", {
 
 -- The one it has now gets worse: lesser, intense and then greater.
 monster_spell("growing hex", { aim = "target", effect = "stun", hexes = "worse" })
+
+-- Taught to the last monster of the Soul Pit as it is oppressive.
+monster_spell("soulpit powerless", { aim = "target", effect = "explosion hit", powerless = 3 })

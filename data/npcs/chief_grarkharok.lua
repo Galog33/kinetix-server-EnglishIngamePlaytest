@@ -1,5 +1,5 @@
-local mission = Storage.Quest.U8_2.TrollSabotageQuest
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
+local dreams = include("quests/threatened_dreams")
+local errands = include("quests/errands")
 
 local npcHandler = npc("Chief Grarkharok", {
 	job = "trader",
@@ -33,75 +33,59 @@ local npcHandler = npc("Chief Grarkharok", {
 	},
 })
 
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	local playerId = player:getId()
+local SABOTAGE = "U8_2.TrollSabotageQuest.Questline"
+local BIG_WORDS = "Hrhrhrhr! Me no fear of human! Me Chief Grarkharok!!"
+local ANGRY = "Grarkharok angry now!! Want throw rock on human cave down hill again!"
+local BURP = "Gimme gimme! Yumyumyum! <BUUUURP>."
 
-	if not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-
-	if MsgContains(message, "cloak") or MsgContains(message, "feather") or MsgContains(message, "swan") or MsgContains(message, "maiden") then
-		if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 12 then
-			npcHandler:say("Hahaha! Grarkharok take cloak from pretty girl. Then ... girl is swan. Grarkharok wants eat but flies away. Grarkharok not understand. Not need cloak, too many feathers. Give cloak to To ... Ta ... Tereban in Edron. Getting shiny coins and meat.", npc, creature)
-		else
-			npcHandler:say("Grarkharok already say everything! Not want talk! Go away!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "kill") or MsgContains(message, "hurt") or MsgContains(message, "pain") then
-		if player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 1 then
-			npcHandler:setTopic(playerId, 1)
-		end
-		npcHandler:say("Hrhrhrhr! Me no fear of human! Me Chief Grarkharok!!", npc, creature)
-	elseif MsgContains(message, "lady") or MsgContains(message, "queen") or MsgContains(message, "woman") or MsgContains(message, "cave") or MsgContains(message, "house") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("You help?? Human know troll lady for Grarkharok??", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		else
-			npcHandler:say("Found lady for Grarkharok?!? Must be good-looking, hairy lady, yknow! Go find!!", npc, creature)
-		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("What name of troll lady??", npc, creature)
-			npcHandler:setTopic(playerId, 3)
-		elseif npcHandler:getTopic(playerId) == 100 then
-			if player:removeItem(5934, 1) then
-				npcHandler:say("Gimme gimme! Yumyumyum! <BUUUURP>.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say("You no have dead frog! Bring dead frog!!! Grarkharok hungry!!", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif npcHandler:getTopic(playerId) == 101 then
-			if player:removeItem(3998, 1) then
-				npcHandler:say("Gimme gimme! Yumyumyum! <BUUUURP>.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			else
-				npcHandler:say("You no have tasty snake! Bring tasty snake!!! Grarkharok hungry!!", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		end
-	elseif npcHandler:getTopic(playerId) == 3 then
-		npcHandler:say("|PLAYERNAME|?!? Sound good! Bring troll lady to Grarkharok!! Here, give troll lady! Take take! Bring lady to Grarkharok for make tribe!! Now GO!", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-		player:setStorageValue(mission.Questline, 2)
-		player:addItem(7754, 1)
-	elseif MsgContains(message, "frog") then
-		npcHandler:say("Have dead frog for Grarkharok??", npc, creature)
-		npcHandler:setTopic(playerId, 100)
-	elseif MsgContains(message, "snake") then
-		npcHandler:say("Have tasty snake for Grarkharok??", npc, creature)
-		npcHandler:setTopic(playerId, 101)
-	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) == 100 or npcHandler:getTopic(playerId) == 101 then
-			npcHandler:say("Grarkharok angry now!! Want throw rock on human cave down hill again!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif npcHandler:getTopic(playerId) == 101 then
-		npcHandler:say("Huh?? No understand!", npc, creature)
-		npcHandler:setTopic(playerId, 0)
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers({
+	dreams.animals.step({
+		from = 12, word = "cloak", also = { "feather", "swan", "maiden" },
+		says = "Hahaha! Grarkharok take cloak from pretty girl. Then ... girl is swan. Grarkharok wants eat but flies away. Grarkharok not understand. Not need cloak, too many feathers. Give cloak to To ... Ta ... Tereban in Edron. Getting shiny coins and meat.",
+	}),
+	{
+		"cloak", also = { "feather", "swan", "maiden" }, reset = true,
+		text = "Grarkharok already say everything! Not want talk! Go away!",
+	},
+	{
+		"kill", also = { "hurt", "pain" }, text = BIG_WORDS,
+		when = function(player) return player:own():quest(SABOTAGE) == 1 end,
+		answers = {
+			{
+				"lady", also = { "queen", "woman", "cave", "house" }, text = "You help?? Human know troll lady for Grarkharok??",
+				yes = {
+					text = "What name of troll lady??",
+					answers = {
+						{
+							"", reset = true, -- whatever the name
+							text = "|PLAYERNAME|?!? Sound good! Bring troll lady to Grarkharok!! Here, give troll lady! Take take! Bring lady to Grarkharok for make tribe!! Now GO!",
+							action = function(player)
+								player:own():set_quest(SABOTAGE, 2)
+								player:own():hand(7754, 1)
+							end,
+						},
+					},
+				},
+			},
+		},
+	},
+	{ "kill", also = { "hurt", "pain" }, text = BIG_WORDS },
+	{
+		"lady", also = { "queen", "woman", "cave", "house" },
+		text = "Found lady for Grarkharok?!? Must be good-looking, hairy lady, yknow! Go find!!",
+	},
+	{
+		"frog", text = "Have dead frog for Grarkharok??",
+		answers = errands.deal({
+			takes = { { 5934, 1 } }, thanks = BURP, refuses = ANGRY,
+			missing = "You no have dead frog! Bring dead frog!!! Grarkharok hungry!!",
+		}),
+	},
+	{
+		"snake", text = "Have tasty snake for Grarkharok??",
+		answers = errands.deal({
+			takes = { { 3998, 1 } }, thanks = BURP, refuses = ANGRY,
+			missing = "You no have tasty snake! Bring tasty snake!!! Grarkharok hungry!!",
+		}),
+	},
+})

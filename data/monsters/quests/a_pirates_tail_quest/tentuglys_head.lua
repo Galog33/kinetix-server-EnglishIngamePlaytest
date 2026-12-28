@@ -10,7 +10,6 @@ monster("Tentugly's Head", {
 	prefers = { nearest = 100 },
 	steady = 70,
 	avoids = { "fire", "energy", "poison" },
-	events = { "TentuglysHeadDeath" },
 
 	loot = {
 		{ 3043, chance = 59.86, count = 3 }, -- crystal coin

@@ -5,7 +5,6 @@ monster("Strong Glooth Horror", {
 
 	retarget = false,
 	flees_below = 200,
-	events = { "GloothHorror" },
 
 	immune = { "paralysis", "invisibility" },
 

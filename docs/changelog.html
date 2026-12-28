@@ -38,11 +38,51 @@
 <div class="in">
 <p>O projeto ainda não tem versões numeradas. Cada item abaixo é uma entrega já publicada no repositório.</p>
 <ol class="log" reversed>
+<li><div><h3>Passagens, alavancas e elevadores</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>O segundo lote dos scripts do mundo tem os lugares que levam a outro lugar e o que se aciona no mapa.</p><ul>
+<li>Portais, poços, cachoeiras e degraus especiais ficam numa lista só, com o destino e quem pode passar.</li>
+<li>Os três elevadores, os vagões de Kazordoon, os altares dos elementos e o bairro dos magos de Yalahar foram refeitos.</li>
+<li>Em Dawnport, experimentar uma vocação troca as armas e as magias, e os prêmios da primeira vez vêm uma vez só.</li>
+<li>Prince Drazzak pede os cinco jogadores diante da fechadura. Se faltar alguém, a chave não é gasta.</li>
+<li>Os jarros da Mummy's Curse podem ser quebrados em qualquer ordem, e o último abre a parede de Horestis.</li>
+<li>Inigo só manda alguém para Rookgaard depois de confirmar, e Oressa volta a responder a quem escolhe ser knight.</li>
+</ul></div></li>
+<li><div><h3>Itens do dia a dia e baús de quests</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Começou a conversão dos scripts do mundo. Este primeiro lote tem o que todo jogador usa: líquidos, comida, pesca, facas, instrumentos, itens que domam montarias e os baús.</p><ul>
+<li>Os 365 baús de quests ficam numa lista só. Mudar um prêmio é mudar uma linha.</li>
+<li>Também dá para montar um baú direto no editor de mapa, com os prêmios dentro dele.</li>
+<li>Sem espaço na mochila, o baú não entrega nada e continua cheio para aquele personagem.</li>
+<li>Os baús que dava para empurrar agora ficam no lugar.</li>
+<li>As chances de pescar e de tirar couro e pó dos corpos seguem o que os jogadores contaram.</li>
+</ul></div></li>
+<li><div><h3>As últimas quests e a arena de Svargrond</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Todas as quests estão agora no formato do Kinetix. Entraram Killing in the Name of..., Make Believe, os Deeplings, a arena de Svargrond, a Percht Queen e mais dez menores. O que ninguém conta com exatidão está marcado como suposição em cada arquivo.</p><ul>
+<li>As tarefas de caça ficam numa tabela só, com o que cada uma pede e paga, e 35 covis de chefes.</li>
+<li>As quatro lutas de Make Believe têm suas dificuldades, das formas de Phosphorus às plantas de Maior Domus.</li>
+<li>O mundo inteiro empurra os Deeplings por três fases. Só na última vêm Jaul, Tanjis e Obujos, um por dia.</li>
+<li>Na arena, cada vitória abre a cova seguinte, e quem vence as dez leva o troféu.</li>
+<li>O Mad Mage só aparece depois que todo o lodo é limpo e vinte ondas de servos caem.</li>
+<li>O Raging Mage aparece uma vez por dia, em hora sorteada.</li>
+</ul></div></li>
 <li><div><h3>Conversão do Canary fora do servidor</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>O servidor não lê mais o banco do Canary. Quem quiser trazer os personagens de lá roda uma ferramenta em Python, antes de abrir o servidor para jogar.</p><ul>
 <li>Primeiro ela só confere e mostra o que encontrou; a cópia acontece quando você pede.</li>
 <li>O banco antigo não é alterado, e quem já está no jogo fica como está.</li>
 <li>Personagens criados no site continuam entrando normalmente.</li>
 <li>As tabelas do jogo já nascem no formato final, sem arquivos que só alteram os anteriores. Um banco do jogo criado por uma versão anterior não abre nesta: comece com um banco novo.</li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/3accfab">Ver no GitHub</a></p></div></li>
+<li><div><h3>Threatened Dreams, The Rookie Guard, Grimvale e peças avulsas</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Mais três quests foram refeitas, com a luta da Feroxa, e seis lugares pequenos: Deeper Banuta, as celas da Hive, The Exterminator, Hellgate, Serpentine Tower e a caverna dos orcs de Edron. O que ninguém conta com exatidão está marcado como suposição em cada arquivo.</p><ul>
+<li>Em Threatened Dreams, os três recipientes de luz se enchem na hora e no lugar certos, e as quinze fontes refazem a barreira de Feyrist. Quem a refaz pode juntar penas de cisne e pedir o manto a Valindara.</li>
+<li>Kroazur é enfrentado por uma pessoa só, em até 10 minutos.</li>
+<li>The Rookie Guard vai das catapultas ao tesouro de Kraknaknork, com guia em cada passo, disfarce de orc, barreiras e a luta final.</li>
+<li>Feroxa vem uma vez por mês, no dia 13. Ela muda de forma, e em uma delas só armadilhas de prata e dano de vida a ferem.</li>
+<li>Os veios de prata de Grimvale, que faltavam no mapa, foram postos. Só na lua cheia dá para tirar prata deles.</li>
+<li>Maeryn, que faltava em Grimvale, está na casa dela e prateia armadilhas.</li>
+</ul></div></li>
+<li><div><h3>The First Dragon, Rathleton, Oramond e Roshamuul</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Mais quatro quests foram refeitas: The First Dragon, Hero of Rathleton, as tarefas de Oramond e as de Lower Roshamuul. O que ninguém conta com exatidão está marcado como suposição em cada arquivo.</p><ul>
+<li>No salão do First Dragon, o espírito que pisa na flor vira a planta, e a tigela dela enfraquece um dragão invencível por vez. O chefe só vem depois dos cinco.</li>
+<li>Os quatro descendentes são enfrentados por uma pessoa só, e cada covil pede a prova dele.</li>
+<li>Em Rathleton, as oito máquinas de cada salão funcionam por dez minutos e abrem o teleporte das quatro lutas. Na lava, o grupo é levado de sala em sala enquanto alimenta o cadinho.</li>
+<li>O prêmio de Maxxen dá os códigos dos atalhos para cada luta.</li>
+<li>Em Oramond, raízes, canos, pólen e sondas contam para os votos, e os NPCs só pagam pelo que foi feito.</li>
+<li>Em Roshamuul, argamassa, trompas, altares e caçadas viram ouro da Inquisição nos livros de Sandomo, sempre somado ao que já havia.</li>
+<li>Os cochos de argamassa ao lado de Mortis, que faltavam no mapa, foram postos.</li>
 </ul></div></li>
 <li><div><h3>Bigfoot's Burden</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>A quest dos gnomos foi refeita por inteiro: o recrutamento, as oito tarefas diárias, as três warzones e os doze NPCs dela. O que ninguém conta com exatidão está marcado como suposição em cada arquivo.</p><ul>
 <li>O corredor da prova de resistência leva de volta 20 vezes e depois deixa passar. Não depende mais de sorte.</li>
@@ -53,7 +93,7 @@
 <li>Versperoth volta sempre com a vida que tinha ao se enterrar. Se todos desistem, ele descansa.</li>
 <li>Gnomally monta as estátuas dos três chefes para quem traz as três partes.</li>
 <li>Deathstrike dá 400.000 de experiência, como os outros dois.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6e5e154">Ver no GitHub</a></p></div></li>
 <li><div><h3>Mais quatro quests clássicas</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>The Dreamer's Challenge, In Service of Yalahar, The New Frontier e Wrath of the Emperor foram refeitas: os caminhos, os enigmas, os NPCs e as lutas. O que ninguém conta com exatidão está marcado como suposição em cada arquivo.</p><ul>
 <li>Azerus só pode ser ferido na quarta onda. Quando cai, o portal fica aberto por dois minutos.</li>
 <li>Na The New Frontier, cada líder se convence com a abordagem certa. Quem erra ganha outra chance.</li>

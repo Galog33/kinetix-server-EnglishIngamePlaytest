@@ -95,7 +95,6 @@ Storage = {
 	-- unused TrainerRoom = 30027,
 	-- unused NpcSpawn = 30028,
 	-- unused ExerciseDummyExhaust = 30029,
-	ChayenneReward = 30033,
 	SwampDiggingTimeout = 30034,
 	Atrad = 30036,
 	WayfarerOutfit = 30041,
@@ -107,40 +106,12 @@ Storage = {
 	Irmana2 = 30047,
 	Navigator = 30048,
 	DwarvenLegs = 30049,
-	PrinceDrazzakTime = 30050,
-	ChayenneKeyTime = 30056,
 	FreeQuests = 30057,
-	ShrineEntrance = 30060,
 	PlayerWeaponReward = 30061,
 	--[[
 	Old storages
 	Over time, this will be dropped and replaced by the table above
 	]]
-	DeeplingsWorldChange = {
-		-- Reserved storage from 50000 - 50009
-		Questline = 50000,
-		FirstStage = 50001,
-		SecondStage = 50002,
-		ThirdStage = 50003,
-		Crystal = 50004,
-	},
-	DeeplingBosses = {
-		-- Reserved storage from 50075 - 50079
-		Jaul = 50075,
-		Tanjis = 50076,
-		Obujos = 50077,
-		DeeplingStatus = 50078,
-	},
-	HeroRathleton = {
-		-- Reserved storage from 50400 - 50419
-		QuestLine = 50400,
-		VotesCasted = 50401,
-		Rank = 50402,
-		AccessDoor = 50403,
-		AccessTeleport1 = 50404,
-		AccessTeleport2 = 50405,
-		AccessTeleport3 = 50406,
-	},
 	SweetyCyclops = {
 		-- Reserved storage from 50520 - 50529
 		AmuletTimer = 50520,
@@ -155,10 +126,6 @@ Storage = {
 	},
 	TheHuntForTheSeaSerpent = {
 		-- Reserved storage from 51410 - 51419
-	},
-	BanutaSecretTunnel = {
-		-- Reserved storage from 51680 - 51689
-		DeeperBanutaShortcut = 51680,
 	},
 	HorestisTomb = {
 		-- Reserved storage from 52020 - 52029
@@ -243,13 +210,6 @@ Storage = {
 		MonkMeat = 52284,
 		Monk = 52285,
 	},
-	TheMummysCurse = {
-		-- Reserved storage from 52350 - 52359
-		Time1 = 52351,
-		Time2 = 52352,
-		Time3 = 52353,
-		Time4 = 52354,
-	},
 	TheOrderOfTheLion = {
 		-- Reserved storage 52360-52395 (TheRookieGuard)
 		-- Reserved storage 52396-52410 (TheOrderOfTheLion)
@@ -261,6 +221,10 @@ Storage = {
 	-- These new structure will reserve ranges for each version. Please use accordingly.
 	-- New storages
 	Quest = {
+		BanutaSecretTunnel = {
+			-- Reserved storage from 51680 - 51689
+			DeeperBanutaShortcut = 51680,
+		},
 		Key = {
 			ID0010 = 103,
 			ID0808 = 808,
@@ -1243,6 +1207,130 @@ Storage = {
 				GoblinTask = 42176,
 				RotwormTask = 42177,
 				CyclopsTask = 42178,
+				Points = 2500, -- for the Paw and Fur - Hunting Elite
+				Joined = 100157, -- took a task of anyone
+				-- Of the tasks of Grizzly Adams: 0 as it goes on, 1 done and 2 done for good
+				Task = {
+					Crocodiles = 65001,
+					Badgers = 65002,
+					Tarantulas = 65003,
+					Carniphilas = 65004,
+					StoneGolems = 65005,
+					Mammoths = 65006,
+					Gnarlhounds = 65007,
+					Terramites = 65008,
+					Apes = 65009,
+					ThornbackTortoises = 65010,
+					Gargoyles = 65011,
+					IceGolems = 65012,
+					QuaraScouts = 65013,
+					MutatedRats = 65014,
+					AncientScarabs = 65015,
+					Wyverns = 65016,
+					LancerBeetles = 65017,
+					WailingWidows = 65018,
+					KillerCaimans = 65019,
+					Bonebeasts = 65020,
+					CrystalSpiders = 65021,
+					MutatedTigers = 65022,
+					UnderwaterQuara = 65023,
+					GiantSpiders = 65024,
+					Werewolves = 65025,
+					Nightmares = 65026,
+					Hellspawns = 65027,
+					HighClassLizards = 65028,
+					Stampors = 65029,
+					BrimstoneBugs = 65030,
+					MutatedBats = 65031,
+					Hydras = 65032,
+					SerpentSpawns = 65033,
+					Medusae = 65034,
+					Behemoths = 65035,
+					SeaSerpents = 65036,
+					Hellhounds = 65037,
+					GhastlyDragons = 65038,
+					Drakens = 65039,
+					Destroyers = 65040,
+					UndeadDragons = 65041,
+					Demons = 65042,
+				},
+				-- How often each was done
+				Times = {
+					Crocodiles = 48951,
+					Badgers = 48952,
+					Tarantulas = 48953,
+					Carniphilas = 48954,
+					StoneGolems = 48955,
+					Mammoths = 48956,
+					Gnarlhounds = 48957,
+					Terramites = 48958,
+					Apes = 48959,
+					ThornbackTortoises = 48960,
+					Gargoyles = 48961,
+					IceGolems = 48962,
+					QuaraScouts = 48963,
+					MutatedRats = 48964,
+					AncientScarabs = 48965,
+					Wyverns = 48966,
+					LancerBeetles = 48967,
+					WailingWidows = 48968,
+					KillerCaimans = 48969,
+					Bonebeasts = 48970,
+					CrystalSpiders = 48971,
+					MutatedTigers = 48972,
+					UnderwaterQuara = 48973,
+					GiantSpiders = 48974,
+					Werewolves = 48975,
+					Nightmares = 48976,
+					Hellspawns = 48977,
+					HighClassLizards = 48978,
+					Stampors = 48979,
+					BrimstoneBugs = 48980,
+					MutatedBats = 48981,
+					Hydras = 48982,
+					SerpentSpawns = 48983,
+					Medusae = 48984,
+					Behemoths = 48985,
+					SeaSerpents = 48986,
+					Hellhounds = 48987,
+					GhastlyDragons = 48988,
+					Drakens = 48989,
+					Destroyers = 48990,
+					UndeadDragons = 48991,
+					Demons = 48992,
+					Pirates = 48993, -- of Raymond Striker
+				},
+				-- 1 may go to its lair, 2 was there and 3 told about it
+				Boss = {
+					Snapper = 34100,
+					Hide = 34101,
+					Deathbine = 34102,
+					Bloodtusk = 34103,
+					Shardhead = 34104,
+					Esmeralda = 34105,
+					Fleshcrawler = 34106,
+					Ribstride = 34107,
+					Bloodweb = 34108,
+					Thul = 34109,
+					OldWidow = 34110,
+					Hemming = 34111,
+					Tormentor = 34112,
+					Flameborn = 34113,
+					Fazzrah = 34114,
+					Tromphonyte = 34115,
+					SulphurScuttler = 34116,
+					BruisePayne = 34117,
+					Many = 34118,
+					NoxiousSpawn = 34119,
+					Gorgo = 34120,
+					Stonecracker = 34121,
+					Leviathan = 34122,
+					Kerberos = 34123,
+					Ethershreck = 34124,
+					PaizThePauperizer = 34125,
+					Bretzecutioner = 34126,
+					Zanakeph = 34127,
+				},
 				MonsterKillCount = {
 					KillCount = 42179,
 					-- Grizzly Adams
@@ -1311,25 +1399,25 @@ Storage = {
 					RibstrideCount = 42357,
 					BloodwebCount = 42358,
 					ThulCount = 42359,
-					WidowCount = 42360,
+					OldWidowCount = 42360,
 					HemmingCount = 42361,
 					TormentorCount = 42362,
 					FlamebornCount = 42363,
 					FazzrahCount = 42364,
 					TromphonyteCount = 42365,
-					ScuttlerCount = 42366,
-					PayneCount = 42367,
+					SulphurScuttlerCount = 42366,
+					BruisePayneCount = 42367,
 					ManyCount = 42368,
-					NoxiousCount = 42369,
+					NoxiousSpawnCount = 42369,
 					GorgoCount = 42370,
 					StonecrackerCount = 42371,
 					LeviathanCount = 42372,
 					KerberosCount = 42373,
 					EthershreckCount = 42374,
-					PauperizerCount = 42375,
+					PaizThePauperizerCount = 42375,
 					BretzecutionerCount = 42376,
 					ZanakephCount = 42377,
-					TiquandasCount = 42378,
+					TiquandasRevengeCount = 42378,
 					DemodrasCount = 42379,
 					-- Others
 					NecropharusCount = 42380,
@@ -1347,7 +1435,7 @@ Storage = {
 					-- Quara Scouts
 					QuaraConstrictorScoutCount = 42453,
 					QuaraHydromancerScoutCount = 42454,
-					QuaramMntassinScoutCount = 42455,
+					QuaraMantassinScoutCount = 42455,
 					QuaraPincherScoutCount = 42456,
 					QuaraPredatorScoutCount = 42457,
 					-- Underwater Quara
@@ -1393,7 +1481,7 @@ Storage = {
 					MaridCount = 42488,
 					-- Pirates
 					PirateMarauderCount = 42489,
-					PirateCutthroadCount = 42490,
+					PirateCutthroatCount = 42490,
 					PirateBuccaneerCount = 42491,
 					PirateCorsairCount = 42492,
 					-- Trolls
@@ -1405,7 +1493,7 @@ Storage = {
 					GoblinAssassinCount = 42497,
 					-- Rotworms
 					RotwormCount = 42498,
-					CarrionWormnCount = 42499,
+					CarrionWormCount = 42499,
 					-- Cyclops
 					CyclopsCount = 42500,
 					CyclopsDroneCount = 42501,
@@ -1712,9 +1800,17 @@ Storage = {
 			TwistedWatersWorldChange = {},
 		},
 		U9_4 = { -- update 9.4 - Reserved Storages 43551 - 43750
+			RealmOfDreams = {
+				Reward = 30033,
+			},
 			BankRobberyMiniWorldChange = {},
 			BoredMiniWorldChange = {},
-			DeeplingsWorldChange = {},
+			DeeplingsWorldChange = {
+				Crates = 50004,
+				Jaul = 50075,
+				Tanjis = 50076,
+				Obujos = 50077,
+			},
 			DownTheDrainMiniWorldChange = {},
 			FireFromTheEarthMiniWorldChange = {},
 			HiveBornWorldChange = {},
@@ -1973,6 +2069,10 @@ Storage = {
 				Roshamuul_Killed_Frazzlemaws = 44402,
 				Roshamuul_Killed_Silencers = 44403,
 				Roshamuul_Gold_Record = 44404,
+				HornsBlown = 44405,
+				ShrinesDesecrated = 44406,
+				ChambersUsed = 44407,
+				SightsKilled = 44408,
 			},
 		},
 		U10_37 = { -- update 10.37 - Reserved Storages 44501 - 44550
@@ -2025,16 +2125,18 @@ Storage = {
 				Probing = {
 					Mission = 44584,
 					MonoDetector = 44585,
+					Favours = 44589,
 				},
 				TheAncientSewers = {
 					Mission = 44586,
 					Door = 44587,
+					Repairs = 44590,
 				},
 				ThePowderOfTheStars = {
 					Mission = 44588,
+					Harvested = 44591,
 				},
 			},
-			Rathleton = {},
 		},
 		U10_55 = { -- update 10.55 - Reserved Storages 44751 - 44800
 			Dawnport = {
@@ -2061,7 +2163,13 @@ Storage = {
 			},
 		},
 		U10_70 = { -- update 10.70 - Reserved Storages 44801 - 44950
-			HeroOfRathleton = {},
+			HeroOfRathleton = {
+				AccessDoor = 50403,
+				AccessTeleport1 = 50404,
+				AccessTeleport2 = 50405,
+				AccessTeleport3 = 50406,
+				Reward = 50407,
+			},
 			LionsRock = {
 				Questline = 44801,
 				OuterSanctum = {
@@ -2920,36 +3028,6 @@ Storage = {
 			},
 		},
 	},
-	-- Reserved storage from 63951 - 63999
-	ThaisExhibition = {
-		FriendshipAmulet = 63951,
-		HandPuppets = 63952,
-		EpaminondasDoll = 63953,
-		NorsemanDoll = 63954,
-		BookwormDoll = 63955,
-		GoldenNewspaper = 63956,
-		TibiacityEncyclopedia = 63957,
-		GoldenFalcon = 63958,
-		DragonGoblet = 63959,
-		FerumbrasDoll = 63960,
-		FrozenHeart = 63961,
-		DrakenDoll = 63962,
-		MusicBox = 63963,
-		DurinTheAlmighty = 63964,
-		DragonEye = 63965,
-		MemoryBox = 63966,
-		NobleSword = 63967,
-		MedusaSkull = 63968,
-		MathmasterShield = 63969,
-		Imortus = 63970,
-		OldRadio = 63971,
-		EpicWisdom = 63972,
-		DreadDoll = 63973,
-		PhoenixStatue = 63974,
-		OrcsJawShredder = 63975,
-		BagOfOrientalSpices = 63976,
-		TibiorasBox = 63977,
-	},
 
 	VipSystem = {
 		OnlineCoinsGain = 150002,
@@ -2962,23 +3040,6 @@ GlobalStorage = {
 		-- Reserved storage from 60020 - 60029
 		Chance = 60020,
 		Active = 60021,
-	},
-	HeroRathleton = {
-		-- Reserved storage from 60070 - 60089
-		FirstMachines = 60070,
-		SecondMachines = 60071,
-		ThirdMachines = 60072,
-		FourthMachines = 60073,
-		DeepRunning = 60074,
-		HorrorRunning = 60075,
-		LavaRunning = 60076,
-		LavaCounter = 60077,
-		MaxxenRunning = 60078,
-		TentacleWave = 60079,
-		DevourerWave = 60080,
-		GloothWave = 60081,
-		LavaChange = 60082,
-		FastWay = 24867,
 	},
 	WorldBoard = {
 		NightmareIsle = {
@@ -2993,10 +3054,7 @@ GlobalStorage = {
 	NaginataStone = 65003,
 	ExpBoost = 65004,
 	SwordOfFury = 65005,
-	GloothFairyTimer = 65006,
-	TheMummysCurse = 65008,
 	OberonEventTime = 65009,
-	PrinceDrazzakEventTime = 65010,
 	ScarlettEtzelEventTime = 65011,
 	Inquisition = 65013,
 	Yasir = 65014,
@@ -3007,14 +3065,5 @@ startupGlobalStorages = {
 	Storage.Quest.U7_4.TheAncientTombs.AshmunrahSwitchesGlobalStorage,
 	Storage.Quest.U7_4.TheAncientTombs.DiprathSwitchesGlobalStorage,
 	Storage.Quest.U7_4.TheAncientTombs.ThalasSwitchesGlobalStorage,
-	GlobalStorage.HeroRathleton.FirstMachines,
-	GlobalStorage.HeroRathleton.SecondMachines,
-	GlobalStorage.HeroRathleton.ThirdMachines,
-	GlobalStorage.HeroRathleton.DeepRunning,
-	GlobalStorage.HeroRathleton.HorrorRunning,
-	GlobalStorage.HeroRathleton.LavaRunning,
-	GlobalStorage.HeroRathleton.MaxxenRunning,
-	GlobalStorage.HeroRathleton.LavaCounter,
-	GlobalStorage.HeroRathleton.FourthMachines,
 	GlobalStorage.Feroxa.Active,
 }

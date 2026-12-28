@@ -11,23 +11,42 @@ mod bigfoots_burden;
 mod common;
 mod cults_of_tibia;
 mod dangerous_depths;
+mod deeplings;
 mod demon_oak;
 mod dream_courts;
 mod dreamers_challenge;
 mod elemental_spheres;
 mod feaster_of_souls;
 mod ferumbras_ascension;
+mod first_dragon;
 mod forgotten_knowledge;
 mod grave_danger;
 mod gravedigger;
+mod grimvale;
 mod heart_of_destruction;
+mod hero_of_rathleton;
+mod hunting_lairs;
 mod inquisition;
 mod kilmaresh;
+mod lions_rock;
+mod make_believe;
 mod new_frontier;
+mod odd_quests;
+mod oramond;
+mod percht_queen;
 mod pits_of_inferno;
+mod rookie_guard;
+mod roshamuul;
 mod rotten_blood;
 mod secret_library;
+mod short_quests;
 mod soul_war;
+mod svargrond_arena;
+mod threatened_dreams;
+mod world_changes;
+mod world_chests;
+mod world_items;
+mod world_passages;
 mod wrath;
 mod yalahar;
 
@@ -83,13 +102,25 @@ impl Complaints {
 
 /// Five players that any room lets in, far from all of them.
 fn start() -> Game {
-    let (mut game, report) = Game::on_the_real_map();
+    start_on("otservbr.otbm", HALL)
+}
+
+fn start_on(map: &str, hall: Position) -> Game {
+    let (mut game, report) = Game::on_the_map(map, hall);
     let left_out = report.broken.iter().chain(&report.waiting);
     let left_out: Vec<_> = left_out
         .filter(|it| {
-            ["fights/", "quests", "tools/"]
-                .iter()
-                .any(|part| it.contains(part))
+            [
+                "fights/",
+                "quests",
+                "tools/",
+                "scripts/items",
+                "scripts/objects",
+                "scripts/floors",
+                "scripts/world",
+            ]
+            .iter()
+            .any(|part| it.contains(part))
         })
         .collect();
     assert!(left_out.is_empty(), "{left_out:#?}");
@@ -97,7 +128,7 @@ fn start() -> Game {
     for (character, name) in (8..).zip(FRIENDS) {
         let mut player = Player::default();
         player.character = character;
-        let mut creature = Creature::new(name, HALL, 100);
+        let mut creature = Creature::new(name, hall, 100);
         creature.kind = CreatureKind::Player(Box::new(player));
         team.push(game.world.borrow_mut().add_creature(creature));
     }
@@ -126,6 +157,27 @@ impl Game {
         for _ in 0..seconds {
             self.wait(1_000);
         }
+    }
+
+    /// Everyone to level 1000 again: a kill gives experience, which sets it anew.
+    fn raise(&self) {
+        for name in std::iter::once("Tester").chain(FRIENDS) {
+            let mut world = self.world.borrow_mut();
+            let id = world.player_named(name).unwrap();
+            world.creature_mut(id).unwrap().player_mut().unwrap().level = 1_000;
+        }
+    }
+
+    /// The clock goes on for the scripts, at once and with nothing in between.
+    fn later(&self, seconds: u32) {
+        self.fight("string.of_ours = string.of_ours or function() end");
+        let source = format!(
+            "string.real_time = string.real_time or os.time
+            string.ahead = (string.ahead or 0) + {seconds}
+            os.time = function(at) return at and string.real_time(at) or string.real_time() + string.ahead end
+            getmetatable(getfenv(string.of_ours)).time = os.time"
+        );
+        self.engine.run_old("the clock", &source).unwrap();
     }
 
     /// Uses the lever, or what lies on top if none does.
@@ -192,6 +244,10 @@ fn pull_every_fourth(first: i64) {
             one:set_quest('U11_80.TheSecretLibrary.LiquidDeath.Questline', 6)
             one:set_quest('U8_2.ElementalSpheres.QuestLine', 1)
             one:set_quest('U10_94.HeartOfDestruction.Charges', 5)
+            one:set_quest('U9_1.TheRookieGuard.Mission12', 11)
+            for name, value in pairs({ Questline = 1, DragonCounter = 200, ChestCounter = 5, SecretsCounter = 3, GelidrazahAccess = 1 }) do
+                one:set_quest('U11_02.TheFirstDragon.' .. name, value)
+            end
             for _, area in ipairs({ 'roots', 'putrefactory', 'pillars', 'core' }) do
                 one:set_data('rotten_blood.charges.' .. area, 100)
             end
@@ -215,9 +271,10 @@ fn pull_every_fourth(first: i64) {
             continue;
         }
         let room = format!("local room = world.boss_rooms()[{index}]\n");
+        game.raise();
         // The lever is beside the first place, wherever the map put it.
         game.check(&format!(
-            "{room}local found = room.lever or room.alone
+            "{room}local found = room.lever or room.alone or room.lock
             local first = room.places[1]
             for x = -5, 5 do for y = -5, 5 do
                 local tile = not found and world.tile(at(first.x + x, first.y + y, first.z))
@@ -241,6 +298,9 @@ fn pull_every_fourth(first: i64) {
                 one:teleport(places[number] or at(32369, 32241, 7))
                 -- The free quests come later and go past the arena of Chazorai.
                 one:set_quest('U8_54.TheNewFrontier.Questline', 25)
+                local hunting = include('quests/hunting_tasks')
+                for _, boss in ipairs(hunting.bosses) do hunting.set(one, boss.quest, 1) end
+                for _, quest in ipairs({{ 'MissionTiquandasRevenge', 'MissionDemodras', 'LugriNecromancers', 'BudrikMinos', 'PirateTask', 'GreenDjinnTask', 'BlueDjinnTask' }}) do hunting.set(one, quest, 1) end
             end"
         ));
         let part = |game: &Game, name: &str| game.number(&format!("me:data('test.{name}')"));
@@ -254,6 +314,15 @@ fn pull_every_fourth(first: i64) {
         assert!(!before.contains("to wait"), "{index}: {before}");
         if game.number("me:data('test.far')") > 1 {
             game.check(&format!("{room}room:pull(me)"));
+        } else if game.number(&format!("world.boss_rooms()[{index}].key or 0")) > 0 {
+            let key = game.number(&format!("world.boss_rooms()[{index}].key"));
+            let key = u16::try_from(key).unwrap();
+            game.check(&format!("me:hand({key})"));
+            let lock = *game.types_at(lever).last().unwrap();
+            game.use_with(key, lever, lock);
+            game.check(&format!(
+                "assert(me:carries({key}) == 0, 'the key is whole')"
+            ));
         } else {
             game.pull(lever);
         }
@@ -516,7 +585,7 @@ fn what_happens_in_the_rooms_as_time_goes() {
         assert(leiden:health() <= leiden:max_health() / 2 + 1)",
     );
     game.check(&begin("The False God"));
-    game.check("assert(world.tile(at(33158, 31910, 15)):item(25300))");
+    game.check("assert(world.tile(at(33158, 31910, 15)):item(25300), 'no wall')");
     pass(&mut game, 32);
     game.check(
         "assert(#world.creatures_named('Minotaur Idol') == 2)
@@ -525,9 +594,9 @@ fn what_happens_in_the_rooms_as_time_goes() {
     game.check(&begin("The Source Of Corruption"));
     game.check("me:teleport(at(33030, 31910, 14))");
     pass(&mut game, 32);
-    game.check("assert(#world.creatures_named('Dark Soul') == 1)");
+    game.check("assert(#world.creatures_named('Dark Soul') == 1, 'dark souls ' .. #world.creatures_named('Dark Soul'))");
     game.check(&begin("The Armored Voidborn"));
-    game.check("assert(world.tile(at(33135, 31856, 15)):item(6116) and world.tile(at(33140, 31860, 15)):item(6117))");
+    game.check("assert(world.tile(at(33135, 31856, 15)):item(6116) and world.tile(at(33140, 31860, 15)):item(6117), 'no torches')");
     game.check(&begin("Sir Nictros"));
     pass(&mut game, 17);
     game.check(
@@ -537,12 +606,12 @@ fn what_happens_in_the_rooms_as_time_goes() {
     );
     game.check(&begin("The Unwelcome"));
     pass(&mut game, 21);
-    game.check("assert(#world.creatures_named('Brother Worm') == 1)");
+    game.check("assert(#world.creatures_named('Brother Worm') == 1, 'worms ' .. #world.creatures_named('Brother Worm'))");
     // Every one of the week, whatever is today.
     game.check(
         "local room
         for _, one in ipairs(world.boss_rooms()) do
-            room = type(one.boss) == 'function' and one or room
+            room = one.region:contains(at(32208, 32048, 14)) and one or room
         end
         me:set_data('test.count', 0)
         for _, name in ipairs({ 'Plagueroot', 'Maxxenius', 'Alptramun', 'Malofur Mangrinder', 'Izcandar the Banished' }) do
@@ -552,9 +621,17 @@ fn what_happens_in_the_rooms_as_time_goes() {
         end",
     );
     pass(&mut game, 16);
-    game.check("assert(#world.creatures_named('The Heat of Summer') == 3)");
+    game.check("assert(#world.creatures_named('The Heat of Summer') == 3, 'heats ' .. #world.creatures_named('The Heat of Summer'))");
     let complained = complaints.take();
     assert!(complained.is_empty(), "{complained}");
+}
+
+/// Stands beside something and uses it.
+fn touch(game: &mut Game, x: u16, y: u16, z: u8, kind: u16) {
+    let place = Position::new(x, y, z);
+    game.stand_beside(place);
+    game.pass(1);
+    game.use_at(place, kind, UseOn::Itself { window: 1 });
 }
 
 const FIRE: &str = "COMBAT_FIREDAMAGE";

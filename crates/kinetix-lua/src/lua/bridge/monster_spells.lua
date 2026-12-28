@@ -112,6 +112,9 @@ local function conditions_of(told, drawn)
 	if told.frightens then
 		add(CONDITION_FEARED, told.frightens)
 	end
+	if told.powerless then
+		add(CONDITION_POWERLESS, told.powerless)
+	end
 	if hex_kinds[told.hexes] then
 		list[#list + 1] = hex(told.hexes)
 	end

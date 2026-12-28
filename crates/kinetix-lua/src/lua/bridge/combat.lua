@@ -668,7 +668,7 @@ end
 function doChallengeCreature(player, monster)
 	player, monster = Creature(player), Creature(monster)
 	if player and monster and monster:isMonster() then
-		return native.challenge(monster, player)
+		return kinetix.members.creature.challenge(native.as_class(player, 0), native.as_class(monster, 0))
 	end
 	return false
 end

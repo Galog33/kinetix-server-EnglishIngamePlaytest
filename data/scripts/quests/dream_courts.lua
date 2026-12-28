@@ -850,3 +850,11 @@ passages.open({ action_id = 3200, to = at(33672, 32228, 7) }) -- into the Summer
 passages.open({ action_id = 3201, to = at(33584, 32208, 7) })
 passages.open({ action_id = 3202, to = at(33675, 32148, 7) }) -- into the Winter Court
 passages.open({ action_id = 3203, to = at(32354, 31248, 3) })
+
+-- The sun fruit is pressed.
+tools.want("juice_squeezer", {
+	type = SUN_FRUIT, carried = true,
+	run = function(_, fruit)
+		fruit:become(JUICE)
+	end,
+})

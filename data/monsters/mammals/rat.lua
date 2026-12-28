@@ -13,7 +13,6 @@ monster("Rat", {
 	prefers = { nearest = 100 },
 	flees_below = 5,
 	avoids = { "fire", "energy", "poison" },
-	events = { "RationalRequestRatDeath" },
 
 	says = { "Meep!" },
 

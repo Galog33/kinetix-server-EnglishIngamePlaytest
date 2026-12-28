@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- The Shattered Isles.
-local findings, places = include("quests/findings"), include("quests/places")
+local findings, places, quests = include("quests/findings"), include("quests/places"), include("tools/quests")
 local at = world.position
 
 local ISLES = "U7_8.TheShatteredIsles."
@@ -97,5 +97,22 @@ include("tools/quests").want("fire_bug", {
 		player:set_quest(ISLES .. "RaysMission2", 2)
 		player:set_quest(ISLES .. "ReputationInSabrehaven", 16)
 		world.effect(tile.position, "burning")
+	end,
+})
+
+-- The ring of the daughter of the governor, which a parrot took to its tree.
+local TREE, RING, DAUGHTER = 6094, 6093, ISLES .. "TheGovernorDaughter"
+
+quests.want("rake", {
+	type = TREE,
+	run = function(use, _, tile)
+		local player = use.player
+		if player:quest(DAUGHTER) ~= 1 then
+			return false
+		elseif world.create(RING, 1, tile.position:offset(1, 0)) then
+			player:set_quest(DAUGHTER, 2)
+			world.effect(tile.position, "poff")
+			player:say("You have found a ring.")
+		end
 	end,
 })

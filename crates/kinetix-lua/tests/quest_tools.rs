@@ -50,6 +50,15 @@ impl Game {
         self.types_at(on).contains(&type_id)
     }
 
+    /// It is this day of the month from now on, for our scripts.
+    fn on_day(&self, day: u8) {
+        self.run("string.of_ours = function() end");
+        let source = format!(
+            "getmetatable(getfenv(string.of_ours)).date = function() return {{ day = {day} }} end"
+        );
+        self.engine.run_old("a day", &source).unwrap();
+    }
+
     /// Whether something was said over a head or a place.
     fn heard(&self, words: &str) -> bool {
         self.events()
@@ -264,34 +273,15 @@ fn picks_break_what_is_in_the_way() {
     assert!(game.has(stone, 20_134));
     assert_eq!(game.alive("Frazzlemaw", stone), 1);
 
-    // Grimvale.
+    // Grimvale, where the silver is only liquid under the full moon.
+    let vein = at(33_420, 31_583, 10);
+    assert!(game.has(vein, 22_075));
+    game.on_day(5);
+    game.told();
+    game.dig(PICK, vein, 22_075);
+    assert!(game.told().iter().any(|text| text.contains("full moon")));
+    game.on_day(14);
     game.draw(41);
-    let vein = {
-        let world = game.world.borrow();
-        let mut found = None;
-        for x in 33_300..33_500 {
-            for y in 31_600..31_800 {
-                for z in 8..14 {
-                    let here = at(x, y, z);
-                    if world
-                        .stack(here)
-                        .into_iter()
-                        .flatten()
-                        .any(|it| it.type_id() == 22_075)
-                    {
-                        found = found.or(Some(here));
-                    }
-                }
-            }
-        }
-        found
-    };
-    // The veins are not on every version of the map.
-    let vein = vein.unwrap_or_else(|| {
-        let here = at(32_369, 32_240, 7);
-        game.lay(22_075, 1, here);
-        here
-    });
     game.told();
     game.dig(PICK, vein, 22_075);
     assert!(game.told().iter().any(|text| text.contains("thorough")));

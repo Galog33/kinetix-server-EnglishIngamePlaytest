@@ -14,6 +14,16 @@ Cada arquivo cuida de um assunto, e quase todos são listas: para mudar um núme
 | Moedas e conversores | `coins.lua` |
 | Lâmpadas, mesas e enfeites que mudam ao usar | `../objects/switching.lua` |
 | Tapetes, balões, janelas e camas de casa | `../objects/furnishing.lua`, `windows.lua`, `beds.lua` |
+| Líquidos: o que cada um faz ao beber e onde derramar importa | `liquids.lua` |
+| Massa, forno, moinho e o que sai deles | `cooking.lua` |
+| Vasos de flores e sementes de gelo | `../../lib/items/flower_pots.lua`, `ice_flower_seeds.lua` |
+| Itens que domam montarias, com a chance de cada um | `taming.lua` |
+| Kits de móveis e rojões | `furniture_kits.lua`, `fireworks.lua` |
+| Instrumentos musicais | `../../lib/items/instruments.lua` |
+| Pergaminho do templo e pedra do aventureiro | `homeward.lua` |
+| Altar, pergaminhos e etcher de imbuement | `imbuing.lua` |
+| Pesca e o que se tira de corpos | `../../lib/tools/fishing.lua`, `obsidian_knife.lua`, `blessed_stake.lua` |
+| Gaiola, aquário, casinhas de fada e a exposição de Thais | `../objects/living.lua`, `thais_exhibition.lua` |
 | Barris de poção e armas de treino | `../objects/casks.lua`, `training.lua` |
 | Objetos que abrem uma janela do jogo | `../objects/services.lua` |
 
@@ -68,6 +78,7 @@ on.use({
 | `player:give_mount("nome")`, `player:give_outfit("nome", 1)` | Pelo nome que está em `data/items` |
 | `player:strengthen({ slot = 5, lasts = 3600, plus = { melee = 10 } })` | Bônus por um tempo; dois da mesma casa (`slot`) não somam |
 | `player:concoct({ item = 36723, lasts = 3600, plus = { melee = 10 } })` | O mesmo, mas aparece na Cyclopedia como preparado e só corre com o jogador no jogo |
+| `player:hand(2874, 1, 14)` | Dá um item já cheio: o terceiro número é o líquido |
 | `player:achieve("nome")`, `player:count_toward("nome", 100)` | Conquista na hora, ou uma vez a mais das que ela pede |
 
 Um item que volta sozinho ao estado de antes, como um boneco que se mexe, tem o tempo em `data/items/items.xml`: `duration` e `decayto`.

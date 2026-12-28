@@ -34,11 +34,14 @@ impl Game {
         assert!(said.contains(answer), "{name}, {words:?}: {said}");
     }
 
-    fn level(&self, level: u32) {
+    pub(super) fn level(&self, level: u32) {
         let mut world = self.world.borrow_mut();
         let player = world.creature_mut(self.player).unwrap();
         let player = player.player_mut().unwrap();
         player.level = level;
+        // As much as it takes, or the next experience would bring it down.
+        let level = u64::from(level);
+        player.experience = (level.pow(3) + 17 * level - 6 * level.pow(2) - 12) * 50 / 3;
         player.premium_until = u32::MAX;
     }
 

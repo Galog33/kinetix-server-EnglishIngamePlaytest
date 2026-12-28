@@ -6,11 +6,13 @@ Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em al
 |---|---|
 | `tibiadrome.lua` | A arena do Tibiadrome, onda por onda. Pontos, níveis e prêmios: `../../lib/tibiadrome.lua` |
 | `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Sala com alavanca e luta em fases |
+| `mimar_haffar.lua`, `maior_domus.lua`, `elite_fanatics.lua`, `phosphorus.lua` | As lutas de Make Believe. O que elas têm em comum: `../../lib/quests/make_believe.lua` |
 | `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
 | `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
+| `percht_queen.lua` | Uma chefe congelada, que só se fere depois de aquecida |
+| `hunting_tasks.lua` | 35 covis em que se entra sozinho, por um portal, numa lista só |
+| `svargrond_arena.lua` | Dez covas seguidas, uma pessoa em cada, sem sala de chefe |
 | Os outros | Só salas com alavanca |
-
-O que alguns dos outros chefes fazem ao apanhar ainda está em `data/global/scripts/quests`.
 
 ## Criar uma sala com alavanca
 
@@ -39,6 +41,7 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `name` | Nome da sala, quando não há chefe. Sem chefe não há espera | |
 | `at` | Onde ele nasce | um script o traz com `room:bring` |
 | `lever`, `action_id` ou `unique_id` | A alavanca | uma delas, ou `alone` |
+| `key`, `lock` | Em vez da alavanca: a chave, pelo número do item, e o lugar da fechadura. Ela só se gasta se alguém entrar | |
 | `alone` | Em vez da alavanca e dos lugares: quem pisa ali entra sozinho | |
 | `places` | Onde o grupo fica | obrigatória, menos com `alone` |
 | `arrives` | Onde todos chegam, ou um lugar para cada um. Com `scatters = true`, o lugar é sorteado | obrigatória |
@@ -120,13 +123,14 @@ end)
 
 | Quando | O que chega | O que devolver |
 |---|---|---|
-| `hurt` | `creature`, `by`, `damage`, `melee` | Quantas vezes o dano: 0 é nenhum. Nada: igual |
+| `hurt` | `creature`, `by`, `damage`, `melee`, `element` | Quantas vezes o dano: 0 é nenhum. Nada: igual |
 | `healed` | `creature`, `by`, `amount` | Quantas vezes a cura |
 | `dying` | `creature`, `by` | `false` para não morrer |
 | `death` | `creature`, `corpse`, `killer`, `worst` | |
 | `heard` | `creature`, `by`, `text` | |
 | `strikes` | `creature`, `target` | |
 | `steps` | `creature`, `from`, `to` | |
+| `challenged` | `creature`, `by` | `false` para não ligar para o desafio |
 
 Cada criatura tem uma função por acontecimento: a segunda toma o lugar da primeira.
 
@@ -150,7 +154,7 @@ Peças prontas, com `local bosses = include("bosses")`:
 | `bosses.sealed({ ... })` | Uma sala com um portão dentro, `gate`, que leva para `beyond` depois da vitória |
 | `bosses.lives(monstro)` | Se ele ainda está vivo |
 | `bosses.circle(lugar, 3)`, `bosses.square(lugar, 3)`, `bosses.ring(lugar, 3)` | Os lugares em volta: círculo, quadrado ou só a borda |
-| `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Mostra o efeito e fere quem está ali |
+| `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Mostra o efeito e fere quem está ali. Com uma função no lugar da tabela, ela recebe cada jogador |
 
 As opções de cada uma estão no começo de `data/lib/bosses.lua`.
 

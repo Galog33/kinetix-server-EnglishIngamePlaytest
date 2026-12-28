@@ -36,6 +36,7 @@ local effects = {
 	["big scratch"] = 215, slash = 216, bite = 217, ["electric spark"] = 221, ["grey teleport"] = 225, ["white smoke"] = 241,
 	["water drop"] = 243, reaper = 264, ["powerful hearts"] = 265, cream = 266, starburst = 268, syrup = 269, cacao = 270,
 	["prismatic spark"] = 203, ferumbras = 235, gazharagoth = 236, ["mad mage"] = 237, horestis = 238, devovorga = 239,
+	["early thunder"] = 171, ["jumping fish"] = 175, dazzling = 233, sparkling = 234,
 	["divine barrage"] = 319, ["ethereal barrage"] = 320, ["death echo"] = 321, ["forked glacier"] = 324,
 	["forked thorns"] = 325, ["thousand fists"] = 326,
 }

@@ -44,7 +44,7 @@ local npcHandler = npc("Lily", {
 				},
 				action = function(player)
 					player:setStorageValue(Storage.Quest.U9_1.TheRookieGuard.Mission04, 2)
-					player:addItemEx(Game.createItem(12671, 1), true, CONST_SLOT_WHEREEVER)
+					player:own():hand(12671, 1)
 					player:addMapMark({ x = 32091, y = 32178, z = 7 }, MAPMARK_GREENNORTH, "North Exit")
 					player:addMapMark({ x = 32139, y = 32176, z = 7 }, MAPMARK_GREENNORTH, "To Hyacinth")
 				end,
@@ -84,7 +84,7 @@ local npcHandler = npc("Lily", {
 					},
 					reset = true,
 					action = function(player)
-						player:addItemEx(Game.createItem(12671, 1), true, CONST_SLOT_WHEREEVER)
+						player:own():hand(12671, 1)
 					end,
 				},
 				no = "Oh. Well, if you change your mind, let me know.",

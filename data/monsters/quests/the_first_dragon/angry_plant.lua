@@ -5,7 +5,6 @@ monster("Angry Plant", {
 	corpse = 2983,
 
 	retarget = { every = 2, chance = 5 },
-	events = { "AngryPlantDeath" },
 
 	immune = { "paralysis", "invisibility" },
 

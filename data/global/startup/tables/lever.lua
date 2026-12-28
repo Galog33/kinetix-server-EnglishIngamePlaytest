@@ -112,15 +112,6 @@ LeverAction = {
 			{ x = 32840, y = 32820, z = 13 },
 		},
 	},
-	-- Dawnport bridge lever
-	-- Path: data\scripts\actions\dawnport\lever.lua
-	[30001] = {
-		itemId = false,
-		itemPos = {
-			{ x = 32107, y = 31901, z = 7 },
-			{ x = 32104, y = 31906, z = 7 },
-		},
-	},
 	-- The New Frontier Quest
 	[30002] = { -- Farmine Elevator Levers
 		itemId = false,
@@ -142,17 +133,6 @@ LeverAction = {
 			{ x = 33079, y = 31014, z = 2 },
 		},
 	},
-	[30004] = { -- Dark catedral
-		itemId = false,
-		itemPos = {
-			{ x = 32645, y = 32465, z = 9 },
-			{ x = 32647, y = 32483, z = 9 },
-			{ x = 32619, y = 32523, z = 9 },
-			{ x = 32610, y = 32523, z = 9 },
-			{ x = 32583, y = 32482, z = 9 },
-			{ x = 32584, y = 32465, z = 9 },
-		},
-	},
 	[30005] = { -- the hidden city of beregar
 		itemId = false,
 		itemPos = {
@@ -160,12 +140,6 @@ LeverAction = {
 			{ x = 32570, y = 31421, z = 9 },
 			{ x = 32599, y = 31421, z = 9 },
 			{ x = 32601, y = 31421, z = 9 },
-		},
-	},
-	[30006] = { -- bear room quest stone
-		itemId = false,
-		itemPos = {
-			{ x = 32148, y = 32105, z = 11 },
 		},
 	},
 	-- Ferumbras' Ascension Quest
@@ -488,118 +462,5 @@ LeverUnique = {
 	[50106] = {
 		itemId = 2772,
 		itemPos = { x = 32915, y = 32215, z = 15 },
-	},
-	[Storage.ThaisExhibition.FriendshipAmulet] = {
-		itemId = 2772,
-		itemPos = { x = 32399, y = 32209, z = 9 },
-	},
-	[Storage.ThaisExhibition.HandPuppets] = {
-		itemId = 2772,
-		itemPos = { x = 32412, y = 32204, z = 9 },
-	},
-	[Storage.ThaisExhibition.EpaminondasDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32414, y = 32201, z = 9 },
-	},
-	[Storage.ThaisExhibition.NorsemanDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32435, y = 32197, z = 9 },
-	},
-	[Storage.ThaisExhibition.BookwormDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32438, y = 32191, z = 9 },
-	},
-	[Storage.ThaisExhibition.GoldenNewspaper] = {
-		itemId = 2772,
-		itemPos = { x = 32430, y = 32191, z = 9 },
-	},
-	[Storage.ThaisExhibition.TibiacityEncyclopedia] = {
-		itemId = 2772,
-		itemPos = { x = 32404, y = 32195, z = 9 },
-	},
-	[Storage.ThaisExhibition.GoldenFalcon] = {
-		itemId = 2772,
-		itemPos = { x = 32399, y = 32200, z = 9 },
-	},
-	[Storage.ThaisExhibition.DragonGoblet] = {
-		itemId = 2772,
-		itemPos = { x = 32440, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.FerumbrasDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32456, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.FrozenHeart] = {
-		itemId = 2772,
-		itemPos = { x = 32468, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.DrakenDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32476, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.MusicBox] = {
-		itemId = 2772,
-		itemPos = { x = 32484, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.DurinTheAlmighty] = {
-		itemId = 2772,
-		itemPos = { x = 32496, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.DragonEye] = {
-		itemId = 2772,
-		itemPos = { x = 32512, y = 32201, z = 10 },
-	},
-	[Storage.ThaisExhibition.MemoryBox] = {
-		itemId = 2772,
-		itemPos = { x = 32517, y = 32197, z = 10 },
-	},
-	[Storage.ThaisExhibition.NobleSword] = {
-		itemId = 2772,
-		itemPos = { x = 32512, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.MedusaSkull] = {
-		itemId = 2772,
-		itemPos = { x = 32504, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.MathmasterShield] = {
-		itemId = 2772,
-		itemPos = { x = 32496, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.Imortus] = {
-		itemId = 2772,
-		itemPos = { x = 32489, y = 32197, z = 10 },
-	},
-	[Storage.ThaisExhibition.OldRadio] = {
-		itemId = 2772,
-		itemPos = { x = 32484, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.EpicWisdom] = {
-		itemId = 2772,
-		itemPos = { x = 32476, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.DreadDoll] = {
-		itemId = 2772,
-		itemPos = { x = 32468, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.PhoenixStatue] = {
-		itemId = 2772,
-		itemPos = { x = 32461, y = 32197, z = 10 },
-	},
-	[Storage.ThaisExhibition.OrcsJawShredder] = {
-		itemId = 2772,
-		itemPos = { x = 32456, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.BagOfOrientalSpices] = {
-		itemId = 2772,
-		itemPos = { x = 32448, y = 32191, z = 10 },
-	},
-	[Storage.ThaisExhibition.TibiorasBox] = {
-		itemId = 2772,
-		itemPos = { x = 32440, y = 32191, z = 10 },
-	},
-	-- Path: data\scripts\rookgaard\katana_quest\katana_quest_lever.lua
-	[30029] = {
-		itemId = 2772,
-		itemPos = { x = 32182, y = 32145, z = 11 },
 	},
 }

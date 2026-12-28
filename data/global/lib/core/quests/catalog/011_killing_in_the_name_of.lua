@@ -1,6 +1,6 @@
 local quest = {
 	name = "Killing in the Name of...",
-	startStorageId = 100157,
+	startStorageId = Storage.Quest.U8_5.KillingInTheNameOf.Joined,
 	startStorageValue = 1,
 	missions = {
 		[1] = {
@@ -10,7 +10,7 @@ local quest = {
 			startValue = 0,
 			endValue = 1,
 			description = function(player)
-				return string.format("You joined the 'Paw and Fur - Hunting Elite'. Ask Grizzly Adams for some hunting tasks. You already gained %d points. You currently have %d boss points.", (math.max(player:getStorageValue(POINTSSTORAGE), 0)), (math.max(player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BossPoints), 0)))
+				return string.format("You joined the 'Paw and Fur - Hunting Elite'. Ask Grizzly Adams for some hunting tasks. You already gained %d points. You currently have %d boss points.", (math.max(player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.Points), 0)), (math.max(player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BossPoints), 0)))
 			end,
 		},
 		[2] = {
@@ -55,7 +55,7 @@ local quest = {
 		},
 		[7] = { -- Grizzly Adams
 			name = "Paw and Fur: Crocodiles",
-			storageId = 65001,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Crocodiles,
 			missionId = 1087,
 			startValue = 0,
 			endValue = 2,
@@ -64,12 +64,12 @@ local quest = {
 					return string.format("You already hunted %d/300 crocodiles.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CrocodileCount))
 				end,
 				[1] = "You successfully hunted 300 crocodiles. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 crocodiles.",
+				[2] = "You successfully hunted 300 crocodiles.",
 			},
 		},
 		[8] = {
 			name = "Paw and Fur: Badgers",
-			storageId = 65002,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Badgers,
 			missionId = 1088,
 			startValue = 0,
 			endValue = 2,
@@ -78,12 +78,12 @@ local quest = {
 					return string.format("You already hunted %d/300 badgers.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.BadgerCount))
 				end,
 				[1] = "You successfully hunted 300 badgers. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 badgers.",
+				[2] = "You successfully hunted 300 badgers.",
 			},
 		},
 		[9] = {
 			name = "Paw and Fur: Tarantulas",
-			storageId = 65003,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Tarantulas,
 			missionId = 1089,
 			startValue = 0,
 			endValue = 2,
@@ -92,12 +92,12 @@ local quest = {
 					return string.format("You already hunted %d/300 tarantulas.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.TarantulaCount))
 				end,
 				[1] = "You successfully hunted 300 tarantulas. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 tarantulas.",
+				[2] = "You successfully hunted 300 tarantulas.",
 			},
 		},
 		[10] = {
 			name = "Paw and Fur: Carniphilas",
-			storageId = 65004,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Carniphilas,
 			missionId = 1090,
 			startValue = 0,
 			endValue = 2,
@@ -106,12 +106,12 @@ local quest = {
 					return string.format("You already hunted %d/150 carniphilas.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CarniphilasCount))
 				end,
 				[1] = "You successfully hunted 150 carniphilas. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 150 carniphilas.",
+				[2] = "You successfully hunted 150 carniphilas.",
 			},
 		},
 		[11] = {
 			name = "Paw and Fur: Stone Golems",
-			storageId = 65005,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.StoneGolems,
 			missionId = 1091,
 			startValue = 0,
 			endValue = 2,
@@ -120,12 +120,12 @@ local quest = {
 					return string.format("You already hunted %d/200 stone golems.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.StoneGolemCount))
 				end,
 				[1] = "You successfully hunted 200 stone golems. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 200 stone golems.",
+				[2] = "You successfully hunted 200 stone golems.",
 			},
 		},
 		[12] = {
 			name = "Paw and Fur: Mammoths",
-			storageId = 65006,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Mammoths,
 			missionId = 1092,
 			startValue = 0,
 			endValue = 2,
@@ -134,12 +134,12 @@ local quest = {
 					return string.format("You already hunted %d/300 mammoths.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MammothCount))
 				end,
 				[1] = "You successfully hunted 300 mammoths. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 mammoths.",
+				[2] = "You successfully hunted 300 mammoths.",
 			},
 		},
 		[13] = {
 			name = "Paw and Fur: Gnarlhounds",
-			storageId = 65007,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Gnarlhounds,
 			missionId = 1093,
 			startValue = 0,
 			endValue = 2,
@@ -148,12 +148,12 @@ local quest = {
 					return string.format("You already hunted %d/300 gnarlhounds.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GnarlhoundCount))
 				end,
 				[1] = "You successfully hunted 300 gnarlhounds. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 gnarlhounds.",
+				[2] = "You successfully hunted 300 gnarlhounds.",
 			},
 		},
 		[14] = {
 			name = "Paw and Fur: Terramites",
-			storageId = 65008,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Terramites,
 			missionId = 1094,
 			startValue = 0,
 			endValue = 2,
@@ -162,12 +162,12 @@ local quest = {
 					return string.format("You already hunted %d/300 terramites.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.TerramiteCount))
 				end,
 				[1] = "You successfully hunted 300 terramites. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 terramites.",
+				[2] = "You successfully hunted 300 terramites.",
 			},
 		},
 		[15] = {
 			name = "Paw and Fur: Apes",
-			storageId = 65009,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Apes,
 			missionId = 1095,
 			startValue = 0,
 			endValue = 2,
@@ -181,12 +181,12 @@ local quest = {
 					)
 				end,
 				[1] = "You successfully hunted 300 apes. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 apes.",
+				[2] = "You successfully hunted 300 apes.",
 			},
 		},
 		[16] = {
 			name = "Paw and Fur: Thornback Tortoises",
-			storageId = 65010,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.ThornbackTortoises,
 			missionId = 1096,
 			startValue = 0,
 			endValue = 2,
@@ -195,26 +195,26 @@ local quest = {
 					return string.format("You already hunted %d/300 thornback tortoises.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.ThornbackTortoiseCount))
 				end,
 				[1] = "You successfully hunted 300 thornback tortoises. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 thornback tortoises.",
+				[2] = "You successfully hunted 300 thornback tortoises.",
 			},
 		},
 		[17] = {
 			name = "Paw and Fur: Gargoyles",
-			storageId = 65011,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Gargoyles,
 			missionId = 1097,
 			startValue = 0,
 			endValue = 2,
 			states = {
 				[0] = function(player)
-					return string.format("You already hunted %d/300 gargoyles.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GargoyleCount))
+					return string.format("You already hunted %d/200 gargoyles.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GargoyleCount))
 				end,
-				[1] = "You successfully hunted 300 gargoyles. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 gargoyles.",
+				[1] = "You successfully hunted 200 gargoyles. If you want to you may complete this task again.",
+				[2] = "You successfully hunted 200 gargoyles.",
 			},
 		},
 		[18] = {
 			name = "Paw and Fur: Ice Golems",
-			storageId = 65012,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.IceGolems,
 			missionId = 1098,
 			startValue = 0,
 			endValue = 2,
@@ -223,12 +223,12 @@ local quest = {
 					return string.format("You already hunted %d/300 ice golems.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.IceGolemCount))
 				end,
 				[1] = "You successfully hunted 300 ice golems. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 ice golems.",
+				[2] = "You successfully hunted 300 ice golems.",
 			},
 		},
 		[19] = {
 			name = "Paw and Fur: Quara Scouts",
-			storageId = 65013,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.QuaraScouts,
 			missionId = 1099,
 			startValue = 0,
 			endValue = 2,
@@ -238,18 +238,18 @@ local quest = {
 						"You already killed %d constrictor scouts, %d hydromancer scouts, %d mantassin scouts, %d pincher scouts and %d predator scouts. You are supposed to kill 400 in total.",
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaraConstrictorScoutCount),
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaraHydromancerScoutCount),
-						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaramMntassinScoutCount),
+						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaraMantassinScoutCount),
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaraPincherScoutCount),
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.QuaraPredatorScoutCount)
 					)
 				end,
 				[1] = "You successfully hunted 400 quara scouts. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 quara scouts.",
+				[2] = "You successfully hunted 400 quara scouts.",
 			},
 		},
 		[20] = {
 			name = "Paw and Fur: Mutated Rats",
-			storageId = 65014,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.MutatedRats,
 			missionId = 10100,
 			startValue = 0,
 			endValue = 2,
@@ -258,12 +258,12 @@ local quest = {
 					return string.format("You already hunted %d/400 mutated rats.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MutatedRatCount))
 				end,
 				[1] = "You successfully hunted 400 mutated rats. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 mutated rats.",
+				[2] = "You successfully hunted 400 mutated rats.",
 			},
 		},
 		[21] = {
 			name = "Paw and Fur: Ancient Scarabs",
-			storageId = 65015,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.AncientScarabs,
 			missionId = 10101,
 			startValue = 0,
 			endValue = 2,
@@ -272,12 +272,12 @@ local quest = {
 					return string.format("You already hunted %d/250 ancient scarabs.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.AncientScarabCount))
 				end,
 				[1] = "You successfully hunted 250 ancient scarabs. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 250 ancient scarabs.",
+				[2] = "You successfully hunted 250 ancient scarabs.",
 			},
 		},
 		[22] = {
 			name = "Paw and Fur: Wyverns",
-			storageId = 65016,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Wyverns,
 			missionId = 10102,
 			startValue = 0,
 			endValue = 2,
@@ -286,12 +286,12 @@ local quest = {
 					return string.format("You already hunted %d/300 wyverns.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.WyvernCount))
 				end,
 				[1] = "You successfully hunted 300 wyverns. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 wyverns.",
+				[2] = "You successfully hunted 300 wyverns.",
 			},
 		},
 		[23] = {
 			name = "Paw and Fur: Lancer Beetles",
-			storageId = 65017,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.LancerBeetles,
 			missionId = 10103,
 			startValue = 0,
 			endValue = 2,
@@ -300,12 +300,12 @@ local quest = {
 					return string.format("You already hunted %d/300 lancer beetles.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.LancerBeetleCount))
 				end,
 				[1] = "You successfully hunted 300 lancer beetles. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 lancer beetles.",
+				[2] = "You successfully hunted 300 lancer beetles.",
 			},
 		},
 		[24] = {
 			name = "Paw and Fur: Wailing Widows",
-			storageId = 65018,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.WailingWidows,
 			missionId = 10104,
 			startValue = 0,
 			endValue = 2,
@@ -314,12 +314,12 @@ local quest = {
 					return string.format("You already hunted %d/400 wailing widows.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.WailingWidowCount))
 				end,
 				[1] = "You successfully hunted 400 wailing widows. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 wailing widows.",
+				[2] = "You successfully hunted 400 wailing widows.",
 			},
 		},
 		[25] = {
 			name = "Paw and Fur: Killer Caimans",
-			storageId = 65019,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.KillerCaimans,
 			missionId = 10105,
 			startValue = 0,
 			endValue = 2,
@@ -328,12 +328,12 @@ local quest = {
 					return string.format("You already hunted %d/250 killer caimans.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.KillerCaimanCount))
 				end,
 				[1] = "You successfully hunted 250 killer caimans. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 250 killer caimans.",
+				[2] = "You successfully hunted 250 killer caimans.",
 			},
 		},
 		[26] = {
 			name = "Paw and Fur: Bonebeasts",
-			storageId = 65020,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Bonebeasts,
 			missionId = 10106,
 			startValue = 0,
 			endValue = 2,
@@ -342,12 +342,12 @@ local quest = {
 					return string.format("You already hunted %d/300 bonebeasts.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.BonebeastCount))
 				end,
 				[1] = "You successfully hunted 300 bonebeasts. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 bonebeasts.",
+				[2] = "You successfully hunted 300 bonebeasts.",
 			},
 		},
 		[27] = {
 			name = "Paw and Fur: Crystal Spiders",
-			storageId = 65021,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.CrystalSpiders,
 			missionId = 10107,
 			startValue = 0,
 			endValue = 2,
@@ -356,26 +356,26 @@ local quest = {
 					return string.format("You already hunted %d/300 crystal spiders.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CrystalSpiderCount))
 				end,
 				[1] = "You successfully hunted 300 crystal spiders. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 crystal spiders.",
+				[2] = "You successfully hunted 300 crystal spiders.",
 			},
 		},
 		[28] = {
 			name = "Paw and Fur: Mutated Tigers",
-			storageId = 65022,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.MutatedTigers,
 			missionId = 10108,
 			startValue = 0,
 			endValue = 2,
 			states = {
 				[0] = function(player)
-					return string.format("You already hunted %d/300 mutated tigers.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MutatedTigerCount))
+					return string.format("You already hunted %d/250 mutated tigers.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MutatedTigerCount))
 				end,
-				[1] = "You successfully hunted 300 mutated tigers. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 mutated tigers.",
+				[1] = "You successfully hunted 250 mutated tigers. If you want to you may complete this task again.",
+				[2] = "You successfully hunted 250 mutated tigers.",
 			},
 		},
 		[29] = {
 			name = "Paw and Fur: Underwater Quara",
-			storageId = 65023,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.UnderwaterQuara,
 			missionId = 10109,
 			startValue = 0,
 			endValue = 2,
@@ -391,12 +391,12 @@ local quest = {
 					)
 				end,
 				[1] = "You successfully hunted 600 underwater quara. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 600 underwater quara.",
+				[2] = "You successfully hunted 600 underwater quara.",
 			},
 		},
 		[30] = {
 			name = "Paw and Fur: Giant Spiders",
-			storageId = 65024,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.GiantSpiders,
 			missionId = 10110,
 			startValue = 0,
 			endValue = 2,
@@ -405,12 +405,12 @@ local quest = {
 					return string.format("You already hunted %d/500 giant spiders.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GiantSpiderCount))
 				end,
 				[1] = "You successfully hunted 500 giant spiders. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 500 giant spiders.",
+				[2] = "You successfully hunted 500 giant spiders.",
 			},
 		},
 		[31] = {
 			name = "Paw and Fur: Werewolves",
-			storageId = 65025,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Werewolves,
 			missionId = 10111,
 			startValue = 0,
 			endValue = 2,
@@ -419,12 +419,12 @@ local quest = {
 					return string.format("You already hunted %d/300 werewolves.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.WerewolveCount))
 				end,
 				[1] = "You successfully hunted 300 werewolves. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 300 werewolves.",
+				[2] = "You successfully hunted 300 werewolves.",
 			},
 		},
 		[32] = {
 			name = "Paw and Fur: Nightmares",
-			storageId = 65026,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Nightmares,
 			missionId = 10112,
 			startValue = 0,
 			endValue = 2,
@@ -433,12 +433,12 @@ local quest = {
 					return string.format("You already hunted %d nightmares and %d nightmare scions. You are supposed to kill 400 in total.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.NightmareCount), player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.NightmareScionCount))
 				end,
 				[1] = "You successfully hunted 400 nightmares. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 nightmares.",
+				[2] = "You successfully hunted 400 nightmares.",
 			},
 		},
 		[33] = {
 			name = "Paw and Fur: Hellspawns",
-			storageId = 65027,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Hellspawns,
 			missionId = 10113,
 			startValue = 0,
 			endValue = 2,
@@ -447,12 +447,12 @@ local quest = {
 					return string.format("You already hunted %d/600 hellspawns.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.HellspawnCount))
 				end,
 				[1] = "You successfully hunted 600 hellspawns. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 600 hellspawns.",
+				[2] = "You successfully hunted 600 hellspawns.",
 			},
 		},
 		[34] = {
 			name = "Paw and Fur: Lizards",
-			storageId = 65028,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.HighClassLizards,
 			missionId = 10114,
 			startValue = 0,
 			endValue = 2,
@@ -468,12 +468,12 @@ local quest = {
 					)
 				end,
 				[1] = "You successfully hunted 800 high class lizards. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 800 high class lizards.",
+				[2] = "You successfully hunted 800 high class lizards.",
 			},
 		},
 		[35] = {
 			name = "Paw and Fur: Stampors",
-			storageId = 65029,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Stampors,
 			missionId = 10115,
 			startValue = 0,
 			endValue = 2,
@@ -482,12 +482,12 @@ local quest = {
 					return string.format("You already hunted %d/600 stampors.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.StamporCount))
 				end,
 				[1] = "You successfully hunted 600 stampors. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 600 stampors.",
+				[2] = "You successfully hunted 600 stampors.",
 			},
 		},
 		[36] = {
 			name = "Paw and Fur: Brimstone Bugs",
-			storageId = 65030,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.BrimstoneBugs,
 			missionId = 10116,
 			startValue = 0,
 			endValue = 2,
@@ -496,12 +496,12 @@ local quest = {
 					return string.format("You already hunted %d/500 brimstone bugs.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.BrimstoneBugCount))
 				end,
 				[1] = "You successfully hunted 500 brimstone bugs. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 500 brimstone bugs.",
+				[2] = "You successfully hunted 500 brimstone bugs.",
 			},
 		},
 		[37] = {
 			name = "Paw and Fur: Mutated Bats",
-			storageId = 65031,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.MutatedBats,
 			missionId = 10117,
 			startValue = 0,
 			endValue = 2,
@@ -510,12 +510,12 @@ local quest = {
 					return string.format("You already hunted %d/400 mutated bats.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MutatedBatCount))
 				end,
 				[1] = "You successfully hunted 400 mutated bats. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 mutated bats.",
+				[2] = "You successfully hunted 400 mutated bats.",
 			},
 		},
 		[38] = {
 			name = "Paw and Fur: Hydras",
-			storageId = 65032,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Hydras,
 			missionId = 10118,
 			startValue = 0,
 			endValue = 2,
@@ -524,12 +524,12 @@ local quest = {
 					return string.format("You already hunted %d/650 hydras.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.HydraCount))
 				end,
 				[1] = "You successfully hunted 650 hydras. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 650 hydras.",
+				[2] = "You successfully hunted 650 hydras.",
 			},
 		},
 		[39] = {
 			name = "Paw and Fur: Serpent Spawns",
-			storageId = 65033,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.SerpentSpawns,
 			missionId = 10119,
 			startValue = 0,
 			endValue = 2,
@@ -538,12 +538,12 @@ local quest = {
 					return string.format("You already hunted %d/800 serpent spawns.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.SerpentSpawnCount))
 				end,
 				[1] = "You successfully hunted 800 serpent spawns. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 800 serpent spawns.",
+				[2] = "You successfully hunted 800 serpent spawns.",
 			},
 		},
 		[40] = {
 			name = "Paw and Fur: Medusae",
-			storageId = 65034,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Medusae,
 			missionId = 10120,
 			startValue = 0,
 			endValue = 2,
@@ -552,12 +552,12 @@ local quest = {
 					return string.format("You already hunted %d/500 medusae.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MedusaCount))
 				end,
 				[1] = "You successfully hunted 500 medusae. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 500 medusae.",
+				[2] = "You successfully hunted 500 medusae.",
 			},
 		},
 		[41] = {
 			name = "Paw and Fur: Behemoths",
-			storageId = 65035,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Behemoths,
 			missionId = 10121,
 			startValue = 0,
 			endValue = 2,
@@ -566,12 +566,12 @@ local quest = {
 					return string.format("You already hunted %d/700 behemoths.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.BehemothCount))
 				end,
 				[1] = "You successfully hunted 700 behemoths. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 700 behemoths.",
+				[2] = "You successfully hunted 700 behemoths.",
 			},
 		},
 		[42] = {
 			name = "Paw and Fur: Sea Serpents",
-			storageId = 65036,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.SeaSerpents,
 			missionId = 10122,
 			startValue = 0,
 			endValue = 2,
@@ -580,12 +580,12 @@ local quest = {
 					return string.format("You already hunted %d sea serpents and %d young sea serpents. You are supposed to kill 900 in total.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.SeaSerpentCount), player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.YoungSeaSerpentCount))
 				end,
 				[1] = "You successfully hunted 900 sea serpents. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 900 sea serpents.",
+				[2] = "You successfully hunted 900 sea serpents.",
 			},
 		},
 		[43] = {
 			name = "Paw and Fur: Hellhounds",
-			storageId = 65037,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Hellhounds,
 			missionId = 10123,
 			startValue = 0,
 			endValue = 2,
@@ -594,12 +594,12 @@ local quest = {
 					return string.format("You already hunted %d/250 hellhounds.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.HellhoundCount))
 				end,
 				[1] = "You successfully hunted 250 hellhounds. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 250 hellhounds.",
+				[2] = "You successfully hunted 250 hellhounds.",
 			},
 		},
 		[44] = {
 			name = "Paw and Fur: Ghastly Dragons",
-			storageId = 65038,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.GhastlyDragons,
 			missionId = 10124,
 			startValue = 0,
 			endValue = 2,
@@ -608,12 +608,12 @@ local quest = {
 					return string.format("You already hunted %d/500 ghastly dragons.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GhastlyDragonCount))
 				end,
 				[1] = "You successfully hunted 500 ghastly dragons. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 500 ghastly dragons.",
+				[2] = "You successfully hunted 500 ghastly dragons.",
 			},
 		},
 		[45] = {
 			name = "Paw and Fur: Drakens",
-			storageId = 65039,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Drakens,
 			missionId = 10125,
 			startValue = 0,
 			endValue = 2,
@@ -628,12 +628,12 @@ local quest = {
 					)
 				end,
 				[1] = "You successfully hunted 900 drakens. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 900 drakens.",
+				[2] = "You successfully hunted 900 drakens.",
 			},
 		},
 		[46] = {
 			name = "Paw and Fur: Destroyers",
-			storageId = 65040,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Destroyers,
 			missionId = 10126,
 			startValue = 0,
 			endValue = 2,
@@ -642,12 +642,12 @@ local quest = {
 					return string.format("You already hunted %d/650 destroyers.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.DestroyerCount))
 				end,
 				[1] = "You successfully hunted 650 destroyers. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 650 destroyers.",
+				[2] = "You successfully hunted 650 destroyers.",
 			},
 		},
 		[47] = {
 			name = "Paw and Fur: Undead Dragons",
-			storageId = 65041,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.UndeadDragons,
 			missionId = 10127,
 			startValue = 0,
 			endValue = 2,
@@ -656,12 +656,12 @@ local quest = {
 					return string.format("You already hunted %d/400 undead dragons.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.UndeadDragonCount))
 				end,
 				[1] = "You successfully hunted 400 undead dragons. If you want to you may complete this task again.",
-				[2] = "You succesfully hunted 400 undead dragons.",
+				[2] = "You successfully hunted 400 undead dragons.",
 			},
 		},
 		[48] = {
 			name = "Paw and Fur: Demons",
-			storageId = 65042,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Task.Demons,
 			missionId = 10128,
 			startValue = 0,
 			endValue = 1,
@@ -674,7 +674,7 @@ local quest = {
 		},
 		[49] = { -- Grizzly Adams Boss
 			name = "Paw and Fur: The Snapper",
-			storageId = 34100,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Snapper,
 			missionId = 10129,
 			startValue = 1,
 			endValue = 3,
@@ -686,7 +686,7 @@ local quest = {
 		},
 		[50] = {
 			name = "Paw and Fur: Hide",
-			storageId = 34101,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Hide,
 			missionId = 10130,
 			startValue = 1,
 			endValue = 3,
@@ -698,7 +698,7 @@ local quest = {
 		},
 		[51] = {
 			name = "Paw and Fur: Deathbine",
-			storageId = 34102,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Deathbine,
 			missionId = 10131,
 			startValue = 1,
 			endValue = 3,
@@ -710,7 +710,7 @@ local quest = {
 		},
 		[52] = {
 			name = "Paw and Fur: The Bloodtusk",
-			storageId = 34103,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Bloodtusk,
 			missionId = 10132,
 			startValue = 1,
 			endValue = 3,
@@ -722,7 +722,7 @@ local quest = {
 		},
 		[53] = {
 			name = "Paw and Fur: Shardhead",
-			storageId = 34104,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Shardhead,
 			missionId = 10133,
 			startValue = 1,
 			endValue = 3,
@@ -733,20 +733,20 @@ local quest = {
 			},
 		},
 		[54] = {
-			name = "Paw and Fur: Esmerelda",
-			storageId = 34105,
+			name = "Paw and Fur: Esmeralda",
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Esmeralda,
 			missionId = 10134,
 			startValue = 1,
 			endValue = 3,
 			states = {
-				[1] = "Grizzly told you about 'Esmerelda', a mutated rat that already killed many citizens. Try find its hideout and kill it.",
-				[2] = "You have found the hideout of Esmerelda. Talk to Grizzly again.",
-				[3] = "You've killed Esmerelda and reported back to Grizzly.",
+				[1] = "Grizzly told you about 'Esmeralda', a mutated rat that already killed many citizens. Try find its hideout and kill it.",
+				[2] = "You have found the hideout of Esmeralda. Talk to Grizzly again.",
+				[3] = "You've killed Esmeralda and reported back to Grizzly.",
 			},
 		},
 		[55] = {
 			name = "Paw and Fur: Fleshcrawler",
-			storageId = 34106,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Fleshcrawler,
 			missionId = 10135,
 			startValue = 1,
 			endValue = 3,
@@ -758,7 +758,7 @@ local quest = {
 		},
 		[56] = {
 			name = "Paw and Fur: Ribstride",
-			storageId = 34107,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Ribstride,
 			missionId = 10136,
 			startValue = 1,
 			endValue = 3,
@@ -770,7 +770,7 @@ local quest = {
 		},
 		[57] = {
 			name = "Paw and Fur: Bloodweb",
-			storageId = 34108,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Bloodweb,
 			missionId = 10137,
 			startValue = 1,
 			endValue = 3,
@@ -782,7 +782,7 @@ local quest = {
 		},
 		[58] = {
 			name = "Paw and Fur: Thul",
-			storageId = 34109,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Thul,
 			missionId = 10138,
 			startValue = 1,
 			endValue = 3,
@@ -794,7 +794,7 @@ local quest = {
 		},
 		[59] = {
 			name = "Paw and Fur: The Old Widow",
-			storageId = 34110,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.OldWidow,
 			missionId = 10139,
 			startValue = 1,
 			endValue = 3,
@@ -806,7 +806,7 @@ local quest = {
 		},
 		[60] = {
 			name = "Paw and Fur: Hemming",
-			storageId = 34111,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Hemming,
 			missionId = 10140,
 			startValue = 1,
 			endValue = 3,
@@ -818,7 +818,7 @@ local quest = {
 		},
 		[61] = {
 			name = "Paw and Fur: Tormentor",
-			storageId = 34112,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Tormentor,
 			missionId = 10141,
 			startValue = 1,
 			endValue = 3,
@@ -830,7 +830,7 @@ local quest = {
 		},
 		[62] = {
 			name = "Paw and Fur: Flameborn",
-			storageId = 34113,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Flameborn,
 			missionId = 10142,
 			startValue = 1,
 			endValue = 3,
@@ -842,7 +842,7 @@ local quest = {
 		},
 		[63] = {
 			name = "Paw and Fur: Fazzrah",
-			storageId = 34114,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Fazzrah,
 			missionId = 10143,
 			startValue = 1,
 			endValue = 3,
@@ -854,7 +854,7 @@ local quest = {
 		},
 		[64] = {
 			name = "Paw and Fur: Tromphonyte",
-			storageId = 34115,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Tromphonyte,
 			missionId = 10144,
 			startValue = 1,
 			endValue = 3,
@@ -866,7 +866,7 @@ local quest = {
 		},
 		[65] = {
 			name = "Paw and Fur: Sulphur Scuttler",
-			storageId = 34116,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.SulphurScuttler,
 			missionId = 10145,
 			startValue = 1,
 			endValue = 3,
@@ -878,7 +878,7 @@ local quest = {
 		},
 		[66] = {
 			name = "Paw and Fur: Bruise Payne",
-			storageId = 34117,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.BruisePayne,
 			missionId = 10146,
 			startValue = 1,
 			endValue = 3,
@@ -890,7 +890,7 @@ local quest = {
 		},
 		[67] = {
 			name = "Paw and Fur: The Many",
-			storageId = 34118,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Many,
 			missionId = 10147,
 			startValue = 1,
 			endValue = 3,
@@ -902,7 +902,7 @@ local quest = {
 		},
 		[68] = {
 			name = "Paw and Fur: The Noxious Spawn",
-			storageId = 34119,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.NoxiousSpawn,
 			missionId = 10148,
 			startValue = 1,
 			endValue = 3,
@@ -914,7 +914,7 @@ local quest = {
 		},
 		[69] = {
 			name = "Paw and Fur: Gorgo",
-			storageId = 34120,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Gorgo,
 			missionId = 10149,
 			startValue = 1,
 			endValue = 3,
@@ -926,7 +926,7 @@ local quest = {
 		},
 		[70] = {
 			name = "Paw and Fur: Stonecracker",
-			storageId = 34121,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Stonecracker,
 			missionId = 10150,
 			startValue = 1,
 			endValue = 3,
@@ -938,7 +938,7 @@ local quest = {
 		},
 		[71] = {
 			name = "Paw and Fur: Leviathan",
-			storageId = 34122,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Leviathan,
 			missionId = 10151,
 			startValue = 1,
 			endValue = 3,
@@ -950,7 +950,7 @@ local quest = {
 		},
 		[72] = {
 			name = "Paw and Fur: Kerberos",
-			storageId = 34123,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Kerberos,
 			missionId = 10152,
 			startValue = 1,
 			endValue = 3,
@@ -962,7 +962,7 @@ local quest = {
 		},
 		[73] = {
 			name = "Paw and Fur: Ethershreck",
-			storageId = 34124,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Ethershreck,
 			missionId = 10153,
 			startValue = 1,
 			endValue = 3,
@@ -974,7 +974,7 @@ local quest = {
 		},
 		[74] = {
 			name = "Paw and Fur: Paiz the Pauperizer",
-			storageId = 34125,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.PaizThePauperizer,
 			missionId = 10154,
 			startValue = 1,
 			endValue = 3,
@@ -986,7 +986,7 @@ local quest = {
 		},
 		[75] = {
 			name = "Paw and Fur: Bretzecutioner",
-			storageId = 34126,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Bretzecutioner,
 			missionId = 10155,
 			startValue = 1,
 			endValue = 3,
@@ -998,7 +998,7 @@ local quest = {
 		},
 		[76] = {
 			name = "Paw and Fur: Zanakeph",
-			storageId = 34127,
+			storageId = Storage.Quest.U8_5.KillingInTheNameOf.Boss.Zanakeph,
 			missionId = 10156,
 			startValue = 1,
 			endValue = 3,
@@ -1073,14 +1073,14 @@ local quest = {
 					return string.format(
 						"Kill 3000 pirates in total to help the rebels on Meriana. So far, you have killed %d Marauders, %d Cutthroats, %d Buccaneers and %d Corsairs.",
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateMarauderCount),
-						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateCutthroadCount),
+						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateCutthroatCount),
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateBuccaneerCount),
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateCorsairCount)
 					)
 				end,
-				[1] = "You succesfully killed 3000 pirates. Striker sent you to find the secret hideout of the pirate leaders on Nargor and vanquish whoever you find inside.",
+				[1] = "You successfully killed 3000 pirates. Striker sent you to find the secret hideout of the pirate leaders on Nargor and vanquish whoever you find inside.",
 				[2] = "You discovered the secret hideout of a pirate leader. Talk to Ray Striker if you like.",
-				[3] = "You succesfully killed 3000 pirates.",
+				[3] = "You successfully killed 3000 pirates.",
 			},
 		},
 		[82] = {
@@ -1145,7 +1145,7 @@ local quest = {
 				[0] = function(player)
 					return string.format("Daniel Steelsoul sent you to kill 100 trolls, preferably west of Edron city. You have killed %d trolls and %d troll champions so far.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.TrollCount), player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.TrollChampionCount))
 				end,
-				[1] = "You succesfully killed 100 trolls. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
+				[1] = "You successfully killed 100 trolls. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
 			},
 		},
 		[85] = {
@@ -1163,7 +1163,7 @@ local quest = {
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.GoblinAssassinCount)
 					)
 				end,
-				[1] = "You succesfully killed 150 goblins. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
+				[1] = "You successfully killed 150 goblins. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
 			},
 		},
 		[86] = {
@@ -1174,9 +1174,9 @@ local quest = {
 			endValue = 1,
 			states = {
 				[0] = function(player)
-					return string.format("Daniel Steelsoul sent you to kill 300 rotworms, preferably in their tunnels south of Edron city. You have killed %d rotworms and %d carrion worms so far.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.RotwormCount), player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CarrionWormnCount))
+					return string.format("Daniel Steelsoul sent you to kill 300 rotworms, preferably in their tunnels south of Edron city. You have killed %d rotworms and %d carrion worms so far.", player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.RotwormCount), player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CarrionWormCount))
 				end,
-				[1] = "You succesfully killed 300 rotworms. As long as you are level 40 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
+				[1] = "You successfully killed 300 rotworms. As long as you are level 40 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
 			},
 		},
 		[87] = {
@@ -1194,7 +1194,7 @@ local quest = {
 						player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CyclopsSmithCount)
 					)
 				end,
-				[1] = "You succesfully killed 500 cyclops. As long as you are level 60 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
+				[1] = "You successfully killed 500 cyclops. As long as you are level 60 or lower, you may repeat this task by talking to Daniel Steelsoul about it.",
 			},
 		},
 	},

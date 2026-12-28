@@ -9,7 +9,6 @@ monster("The Ravager", {
 	boss = { number = 1035, rank = "bane" },
 
 	retarget = { every = 5, chance = 8 },
-	events = { "TheRavagerDeath" },
 
 	loot = {
 		{ 3031, chance = 95, count = 243 }, -- gold coin

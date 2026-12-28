@@ -4,7 +4,7 @@
 -- (Moonsilver Strike Helm, Moonsilver Trail Hood, figurine). raceId 2815 e lookType 1959 do staticdata do client 15.40.
 -- ASSUMED(15.30): vida (wiki em branco; usada a da Mimar Haffar, mesma experiencia), ataques, velocidade, corpo,
 -- loot comum e chances. Sala em world/custom/make-believe.otbm; fases em
--- scripts/quests/make_believe_quest/maior_domus_fight.lua.
+-- scripts/fights/maior_domus.lua.
 monster("Maior Domus", {
 	description = "Maior Domus",
 	health = 460000, experience = 3500000, speed = 250, -- ASSUMED(15.30) -- ASSUMED(15.30)

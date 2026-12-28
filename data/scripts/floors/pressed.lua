@@ -16,6 +16,8 @@ for up, down in pairs(pressed) do
 end
 
 local FROM_LEVEL = 1000
+-- These say no level: the list of passages tells who goes over them.
+local KEPT_ELSEWHERE = { [5555] = true, [50998] = true }
 local KEPT_OUT = "The tile seems to be protected against unwanted intruders."
 
 local function is_beside_depot(position)
@@ -51,7 +53,9 @@ on.step_in({
 		end
 		local mark, kept_out = step.item:action_id() or 0, nil
 		step.item:become(pressed[step.item:type()])
-		if mark >= FROM_LEVEL then
+		if KEPT_ELSEWHERE[mark] then
+			return
+		elseif mark >= FROM_LEVEL then
 			kept_out = player:level() < mark - FROM_LEVEL and "look"
 		elseif world.tile(step.position):is_protected() then
 			if is_beside_depot(step.position) then
@@ -109,6 +113,34 @@ on.step_out({
 		end
 	end,
 })
+
+-------------------------------------------------------------------- held open
+
+-- Plates that keep something away for as long as someone stands on them.
+local at, places = world.position, include("quests/places")
+
+for _, plate in ipairs({
+	{ at = at(32770, 32282, 10), kind = 389, holds = at(32771, 32297, 10) },
+	{ at = at(32810, 31595, 5), kind = 1270, holds = at(32796, 31594, 5) },
+	{ at = at(32794, 31595, 5), kind = 1270, holds = at(32796, 31576, 5) },
+}) do
+	on.step_in({
+		position = plate.at,
+		run = function(step)
+			if step.creature:is_player() then
+				places.take(plate.kind, plate.holds)
+			end
+		end,
+	})
+	on.step_out({
+		position = plate.at,
+		run = function(step)
+			if step.creature:is_player() then
+				places.put(plate.kind, plate.holds)
+			end
+		end,
+	})
+end
 
 ------------------------------------------------------------------------- pillow
 

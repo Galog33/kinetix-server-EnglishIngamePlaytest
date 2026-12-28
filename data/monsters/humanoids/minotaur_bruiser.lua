@@ -6,7 +6,6 @@ monster("Minotaur Bruiser", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	events = { "MorrisMinotaurDeath" },
 
 	loot = {
 		{ 3031, chance = 65.7, count = 15 }, -- gold coin

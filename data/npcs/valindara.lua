@@ -1,10 +1,12 @@
-npc("Valindara", {
+local dreams = include("quests/threatened_dreams")
+
+local npcHandler = npc("Valindara", {
 	outfit = { look = 138, legs = 114, feet = 97 },
-	-- In the official game it is only there at night, which is not done yet.
+	-- In the official game it is only there by day, which is not done yet.
 	says = {
-		"Im eager for a bath in the lake.",
-		"Im interested in shiny precious things, if you have some.",
-		"No, you cant have this cloak.",
+		"I'm eager for a bath in the lake.",
+		"I'm interested in shiny precious things, if you have some.",
+		"No, you can't have this cloak.",
 	},
 	shop = {
 		{ "bounty talisman", buy = 5000 },
@@ -157,8 +159,49 @@ npc("Valindara", {
 		{ "wooden spellbook", sell = 12000 },
 	},
 	messages = {
-		greet = "Greatings, mortal beigin.",
-		trade = "Yes, i have some potions and runes if you are interested. Or do you want to buy only potions or only runes?oh if you want sell or buy gems, your may also ask me.",
+		greet = "Greetings, mortal being!",
+		trade = "Yes, I have some potions and runes if you are interested. Or do you want to buy only potions or only runes? Oh, if you want sell or buy gems, your may also ask me.",
 		farewell = "May enlightenment be your path, |PLAYERNAME|.",
 	},
+})
+
+-- One hundred feathers and a day make a cloak, once the barrier holds.
+-- ASSUMED(15.40): told by players (TibiaWiki); the day is of twenty hours.
+local FEATHER, CLOAK, PRICE, A_DAY = 26181, 25779, 100, 20 * 60 * 60
+local READY = "swan-feather-cloak-ready"
+
+local function is_making(player)
+	return player:own():data(READY) ~= nil
+end
+
+npcHandler:answers({
+	{
+		"cloak", when = function(player) return is_making(player) and player:own():data(READY) <= os.time() end,
+		text = "You came just in time. Here is the cloak I made for you. Thank you again for all your help, mortal being.",
+		action = function(player)
+			player:own():set_data(READY, nil)
+			player:own():hand(CLOAK, 1)
+		end,
+		reset = true,
+	},
+	{ "cloak", when = is_making, text = "I am still working on your cloak. Please return tomorrow.", reset = true },
+	{
+		"cloak", when = function(player) return dreams.intruders.at(player:own()) >= 8 end,
+		text = "You did us a great favour, mortal being! For one hundred swan feathers I will gladly make you a feathery cloak. Do you have that many yet?",
+		answers = {
+			{
+				"yes", when = function(player) return player:own():carries(FEATHER) >= PRICE end,
+				text = "Very good. I will make the cloak for you, but this takes some time. Please return tomorrow.",
+				action = function(player)
+					if player:own():take(FEATHER, PRICE) then
+						player:own():set_data(READY, os.time() + A_DAY)
+					end
+				end,
+				reset = true,
+			},
+			{ "yes", text = "That is not enough. The swans of Feyrist lose some of them by day.", reset = true },
+			{ "no", text = "Then come back once you have them.", reset = true },
+		},
+	},
+	{ "cloak", text = "No, you can't have this cloak.", reset = true },
 })

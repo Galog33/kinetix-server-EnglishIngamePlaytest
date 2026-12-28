@@ -438,6 +438,20 @@ function Player:charmExpansion(on)
 	return native.has_charm_expansion(self)
 end
 
+local CHARM_SCAVENGE = 13
+
+-- How much more often the charm Scavenge lets it make use of a corpse: 1.6 is
+-- 60% more, and 1 is the common chance.
+function kinetix.members.creature:scavenge_factor(corpse)
+	local charm = native.charm_of(self, CHARM_SCAVENGE)
+	local kind = charm and by_race[charm[1]]
+	local fresh = kind and kind:getCorpseId()
+	if not fresh or fresh == 0 or (corpse ~= fresh and corpse ~= native.type(fresh, "decays_into")) then
+		return 1
+	end
+	return 1 + charm[2] / 10000
+end
+
 -- In a hundred.
 function Player:getCharmChance(charm)
 	return native.charm_of(self, charm)[2] / 100

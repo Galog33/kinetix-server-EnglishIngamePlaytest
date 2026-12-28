@@ -60,7 +60,7 @@ one number alone is always the same.
 | `cures` | Ends a condition, such as `paralysis` |
 | `slows` | `{ by = { 0.4, 0.6 }, lasts = 8 }`: how much of its speed the target loses, as a part of 1, and for how many seconds |
 | `weakens` | `{ skills = { "melee", "distance", "shielding", "magic" }, to = { 50, 80 }, lasts = 6 }` leaves the skills at so many percent. `by = 10` takes 10 points instead. For each vocation its own: `skills = { knight = { "melee" }, druid = { "magic" } }` |
-| `roots`, `frightens` | Seconds during which the player cannot move, or runs away |
+| `roots`, `frightens`, `powerless` | Seconds during which the player cannot move, runs away, or cannot attack and cast |
 | `hexes` | `lesser`, `intense` or `greater`. `worse` makes the one the target has worse |
 | `hurts`, `heals` | By name, in lower case: `heals = { ["glooth fairy"] = { 100, 300 } }`. `player` and `monster` stand for all others |
 | `summons` | Calls monsters: see below |
