@@ -1487,3 +1487,17 @@ fn a_crowd_that_comes_at_once_is_answered_one_by_one() {
         "{told:?}"
     );
 }
+
+#[test]
+fn keyword_node_exposes_the_parameters_of_its_parent() {
+    let game = game();
+    game.load(&canary(
+        "keyword_node_parameters",
+        r#"
+        local parent = KeywordNode:new({ "thais" }, nil, { destination = "Thais" })
+        local child = KeywordNode:new({ "yes" }, nil, {})
+        parent:addChildKeywordNode(child)
+        assert(child:getParent():getParameters().destination == "Thais")
+        "#,
+    ));
+}

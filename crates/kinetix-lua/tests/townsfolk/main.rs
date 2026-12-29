@@ -167,6 +167,31 @@ impl Game {
 
 #[test]
 #[ignore = "needs the content and the map"]
+fn captain_dreadnought_sails_to_the_chosen_town() {
+    let mut game = start();
+    game.world.borrow_mut().set_vocation(game.player, 2);
+    let captain = game.npc("Captain Dreadnought");
+    for (name, town, destination) in [
+        ("thais", 8, Position::new(32_310, 32_210, 6)),
+        ("carlin", 6, Position::new(32_387, 31_820, 6)),
+    ] {
+        game.visit(captain);
+        game.talk("hi");
+        game.talk("sail");
+        let question = game.talk(name).join(" ");
+        assert!(question.to_lowercase().contains(name), "{question}");
+        game.talk("yes");
+        assert_eq!(game.position(), destination, "{name}");
+        let world = game.world.borrow();
+        assert_eq!(
+            world.creature(game.player).unwrap().player().unwrap().town,
+            town
+        );
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
 fn npcs_of_canary_talk_trade_and_keep_money() {
     let mut game = start();
     game.run("local it = world.players()[1]; assert(it:give(2854)); assert(it:give(3043, 3))");
