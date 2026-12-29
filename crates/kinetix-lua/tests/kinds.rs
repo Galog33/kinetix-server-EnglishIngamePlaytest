@@ -439,3 +439,19 @@ fn the_examples_of_the_guides_work() {
         2
     );
 }
+
+#[test]
+fn harbinger_and_schiach_leave_fresh_corpses() {
+    let source = |file| fs::read_to_string(own_scripts().join(file)).unwrap();
+    let monsters = format!(
+        "{}\n{}",
+        source("monsters/humanoids/soul-broken_harbinger.lua"),
+        source("monsters/quests/the_percht_queens_island/schiach.lua")
+    );
+    let (game, report) = read("fresh_monster_corpses", &monsters, "");
+    assert_eq!(report.broken, Vec::<String>::new());
+    let world = game.world.borrow();
+    for (name, corpse) in [("Soul-Broken Harbinger", 30134), ("Schiach", 30301)] {
+        assert_eq!(world.monster_kind(name).unwrap().corpse, corpse, "{name}");
+    }
+}
