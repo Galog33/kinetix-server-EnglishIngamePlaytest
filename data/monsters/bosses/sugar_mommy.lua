@@ -2,7 +2,7 @@ monster("Sugar Mommy", {
 	description = "Sugar Mommy",
 	health = 6000, experience = 6800, speed = 250,
 	outfit = { look = 1764, addons = 1 },
-	corpse = 48414,
+	corpse = 48417,
 	reward_boss = true,
 
 	boss = { number = 2580, rank = "bane" },

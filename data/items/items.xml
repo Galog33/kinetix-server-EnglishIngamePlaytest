@@ -80810,6 +80810,26 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="The sickle is extremely sharp and feels warm to the touch. This one is quite brittle."/>
 		<attribute key="weight" value="1050"/>
 	</item>
+	<item id="48414" article="a" name="dead sugar monster">
+		<!-- ASSUMED(15.40): the name of these four, which Sugar Mommy and Sugar Daddy share, and their times and sizes -->
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="48415" article="a" name="dead sugar monster">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="48414"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="48416" article="a" name="dead sugar monster">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="48415"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="48417" article="a" name="dead sugar monster">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="48416"/>
+		<attribute key="duration" value="10"/>
+	</item>
 	<item id="48424" article="a" name="pegasus feather">
 		<attribute key="primarytype" value="taming items"/>
 		<attribute key="weight" value="100"/>

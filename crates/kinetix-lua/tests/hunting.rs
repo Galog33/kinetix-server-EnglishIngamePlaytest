@@ -205,6 +205,62 @@ fn harbinger_and_schiach_corpses_can_be_opened_and_looted() {
     }
 }
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_body_of_sugar_mommy_holds_her_rewards_and_rots() {
+    const STAGES: [u16; 4] = [48417, 48416, 48415, 48414];
+    const REWARD_BAG: u16 = 19202;
+    const PLATINUM: u16 = 3035;
+    let mut game = start();
+    game.become_hunter(KNIGHT, 100);
+    game.change(|player| player.stamina_minutes = 2_000);
+    // Who has belongings has a reward chest too.
+    game.world.borrow_mut().equip(game.player, Vec::new());
+    game.engine.settle(game.now);
+    let boss = game.monster("Sugar Mommy", 1, 0);
+    let position = game.world.borrow().creature(boss).unwrap().position();
+    game.world.borrow_mut().go_on_hurting(
+        boss,
+        [(Element::Physical, 1_000_000), Default::default()],
+        Some(game.player),
+        kinetix_game::Mark::default(),
+    );
+    game.engine.settle(game.now);
+    assert!(game.health(boss).is_none());
+    assert!(game.types_at(position).contains(&STAGES[0]));
+
+    game.use_at(position, STAGES[0], UseOn::Itself { window: 0 });
+    let shown = |game: &Game| -> Vec<u16> {
+        let world = game.world.borrow();
+        let window = world.window(game.player, 0).expect("it opens");
+        let inside = world.container(window).unwrap();
+        inside.items().map(|item| item.type_id()).collect()
+    };
+    assert_eq!(shown(&game), [REWARD_BAG]);
+    assert_eq!(game.world.borrow().rewards(game.player), 1);
+    game.now += 2_000;
+    let bag = Spot::Window {
+        window: 0,
+        index: 0,
+    };
+    game.use_from(bag, 0, REWARD_BAG, UseOn::Itself { window: 0 });
+    assert!(shown(&game).contains(&PLATINUM));
+
+    for (stage, seconds) in STAGES.into_iter().zip([0, 11, 301, 301]) {
+        game.now += seconds * 1_000;
+        while game.world.borrow_mut().take_due(game.now) {}
+        game.engine.settle(game.now);
+        assert!(game.types_at(position).contains(&stage), "{stage}");
+    }
+    let world = game.world.borrow();
+    let types = world.item_types();
+    for (stage, next) in STAGES.into_iter().zip([48416, 48415, 48414, 0]) {
+        let into = types.decay(stage).unwrap().into;
+        assert_eq!(into.unwrap_or(0), next, "{stage}");
+        assert_eq!(types.get(stage).unwrap().is_container(), next != 0);
+    }
+}
+
 fn spells_of_a_sorcerer(game: &mut Game) {
     game.become_hunter(SORCERER, 100);
     let full = game.mana();
