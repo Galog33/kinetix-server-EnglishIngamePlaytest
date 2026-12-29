@@ -84,7 +84,23 @@ impl Game {
             voice.speak(now).map_err(muted_for)?;
         }
         drop(world);
+        // The client lets anyone ask for red letters, which only the staff has.
+        // ASSUMED(15.40): what others get for asking is not known. In a channel
+        // they speak as always, and to everyone they say nothing.
+        let (speech, in_red) = match speech {
+            Speech::RedChannel(number) => (Speech::Channel(number), rank >= STAFF),
+            speech => (speech, false),
+        };
         match speech {
+            Speech::Broadcast => {
+                if rank < STAFF {
+                    return Ok(());
+                }
+                let everyone: Vec<_> = self.clients.get().by_player.keys().copied().collect();
+                for listener in everyone {
+                    self.tell(id, listener, Heard::Broadcast, text);
+                }
+            }
             Speech::Say => {
                 for listener in self.listeners(id, VOICE, false) {
                     self.tell(id, listener, Heard::Say(from), text);
@@ -148,7 +164,7 @@ impl Game {
                 self.tell(id, id, Heard::Say(from), text);
                 self.world.borrow_mut().address(id, text, true);
             }
-            Speech::Channel(number) => {
+            Speech::Channel(number) | Speech::RedChannel(number) => {
                 let channel = Channel::from_number(number).filter(|channel| {
                     let clients = self.clients.get();
                     let session = clients.by_player.get(&id);
@@ -201,7 +217,9 @@ impl Game {
                     Channel::Help => rank >= TUTOR,
                     _ => false,
                 };
-                let heard = if answers {
+                let heard = if in_red {
+                    Heard::Notice(number)
+                } else if answers {
                     Heard::Officer(number)
                 } else {
                     Heard::Channel(number)

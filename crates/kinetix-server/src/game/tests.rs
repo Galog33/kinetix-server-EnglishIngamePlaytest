@@ -850,6 +850,53 @@ async fn tutors_keep_order_in_the_channel_of_help() {
     assert!(heard(tutor, "thank you"));
 }
 
+/// Any client can ask for red letters, and nobody loses the game over it.
+#[tokio::test]
+async fn only_the_staff_speaks_in_red() {
+    const TO_ALL: u8 = 13;
+    const IN_CHANNEL: u8 = 7;
+    const RED_IN_CHANNEL: u8 = 14;
+    let (mut game, mut requests) = game();
+    let mut keeper = character(1, 1005);
+    keeper.rank = 4;
+    let mut keeper = enter((&mut game, &mut requests), 1, keeper).await;
+    let mut guest = enter((&mut game, &mut requests), 2, character(2, 1035)).await;
+    for session in [1, 2] {
+        say(&mut game, session, ClientMessage::OpenChannel(7));
+    }
+    let said = |inbox: &mut Receiver<Vec<u8>>, name: &str, how: &[u8], text: &str| {
+        let bytes = drain(inbox);
+        let size = |text: &str| u16::try_from(text.len()).unwrap().to_le_bytes();
+        // Who, that it is no trial, the level, how and what.
+        let start = [&size(name)[..], name.as_bytes(), &[0]].concat();
+        let end = [how, &size(text), text.as_bytes()].concat();
+        let long = start.len() + 2 + end.len();
+        bytes
+            .windows(long)
+            .any(|part| part.starts_with(&start) && part.ends_with(&end))
+    };
+    drain(&mut keeper);
+    drain(&mut guest);
+    say(&mut game, 1, talk(Speech::Broadcast, "restart soon"));
+    for inbox in [&mut keeper, &mut guest] {
+        assert!(said(inbox, "Tester 1", &[TO_ALL], "restart soon"));
+    }
+    say(&mut game, 1, talk(Speech::RedChannel(7), "be kind"));
+    for inbox in [&mut keeper, &mut guest] {
+        assert!(said(inbox, "Tester 1", &[RED_IN_CHANNEL, 7, 0], "be kind"));
+    }
+
+    say(&mut game, 2, talk(Speech::Broadcast, "free coins"));
+    assert!(!heard(&mut keeper, "free coins") && !heard(&mut guest, "free coins"));
+    say(&mut game, 2, talk(Speech::RedChannel(7), "hello"));
+    for inbox in [&mut keeper, &mut guest] {
+        assert!(said(inbox, "Tester 2", &[IN_CHANNEL, 7, 0], "hello"));
+    }
+    // A channel that is not open stays closed.
+    say(&mut game, 2, talk(Speech::RedChannel(3), "psst"));
+    assert!(!heard(&mut guest, "psst") && !guest.is_closed());
+}
+
 #[tokio::test]
 async fn silence_and_closing_reach_the_clients() {
     let (mut game, mut requests) = game();

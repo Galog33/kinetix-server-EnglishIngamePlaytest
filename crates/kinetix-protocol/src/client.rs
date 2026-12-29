@@ -20,6 +20,10 @@ pub enum Speech {
     Channel(u16),
     /// To the NPCs it talks to.
     Npc,
+    /// To everyone in the world. Any client can ask for it.
+    Broadcast,
+    /// In the channel with this number, in red. Any client can ask for it.
+    RedChannel(u16),
 }
 
 /// What goes to the supply stash.
@@ -394,7 +398,8 @@ impl ClientMessage {
                     5 => Speech::Private(reader.text()?),
                     7 => Speech::Channel(reader.u16()?),
                     12 => Speech::Npc,
-                    // For the staff.
+                    13 => Speech::Broadcast,
+                    14 => Speech::RedChannel(reader.u16()?),
                     _ => return Err(WireError::InvalidValue),
                 },
                 text: reader.text()?,
@@ -706,6 +711,17 @@ mod tests {
                 aim: SpellAim::Unsaid,
             })
         );
+        let spoken = |bytes: &[u8]| {
+            ClientMessage::parse(bytes).map(|message| match message {
+                ClientMessage::Talk { speech, .. } => speech,
+                other => panic!("{other:?}"),
+            })
+        };
+        let everyone = [0x96, 13, 2, 0, b'h', b'i', 0];
+        assert_eq!(spoken(&everyone), Ok(Speech::Broadcast));
+        let red = [0x96, 14, 7, 0, 2, 0, b'h', b'i', 0];
+        assert_eq!(spoken(&red), Ok(Speech::RedChannel(7)));
+        assert!(spoken(&red[..3]).is_err());
         let cast = |aim: &[u8]| {
             let bytes = [&[0x96, 1, 2, 0, b'h', b'i'], aim].concat();
             ClientMessage::parse(&bytes).map(|message| match message {

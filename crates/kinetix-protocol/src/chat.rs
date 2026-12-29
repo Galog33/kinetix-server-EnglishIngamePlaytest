@@ -19,6 +19,8 @@ pub enum Heard {
     Officer(u16),
     /// A notice in a channel, in red.
     Notice(u16),
+    /// The staff to everyone, in red.
+    Broadcast,
     /// Orange letters over the tile, as creatures and things speak.
     Scene(Position),
     Growl(Position),
@@ -37,7 +39,7 @@ impl Heard {
     pub fn is_aloud(self) -> bool {
         !matches!(
             self,
-            Self::Private | Self::Channel(_) | Self::Officer(_) | Self::Notice(_)
+            Self::Private | Self::Channel(_) | Self::Officer(_) | Self::Notice(_) | Self::Broadcast
         )
     }
 }
@@ -60,6 +62,7 @@ pub fn talk(
         Heard::Whisper(from) => writer.u8(2).position(from),
         Heard::Yell(from) => writer.u8(3).position(from),
         Heard::Private => writer.u8(4),
+        Heard::Broadcast => writer.u8(13),
         Heard::Channel(channel) => writer.u8(7).u16(channel),
         Heard::Officer(channel) => writer.u8(8).u16(channel),
         Heard::Notice(channel) => writer.u8(14).u16(channel),
