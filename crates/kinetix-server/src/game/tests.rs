@@ -285,6 +285,9 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::StoreHistory { .. }
             | Request::CoinDetails { .. }
             | Request::Siblings { .. }
+            | Request::SaleOutlook { .. }
+            | Request::List { .. }
+            | Request::CloseSales { .. }
             | Request::Befriend { .. }
             | Request::NoteInStore { .. } => None,
         })
@@ -2946,4 +2949,203 @@ async fn pages_show_what_can_be_bought_and_prices_are_kept() {
     buy(&mut game, "New Name", StoreAnswer::Name("ann north".into()));
     let (bill, _reply) = next_charge(&mut requests).unwrap();
     assert_eq!(bill.goods, Goods::Name("Ann North".into()));
+}
+
+const BAZAAR: u8 = 0x80;
+
+fn seller() -> Character {
+    let mut seller = character(1, 1020);
+    // Where the locker protects.
+    seller.progress.position = Position::new(1020, 1006, 7);
+    seller
+}
+
+fn sells(game: &mut Game) {
+    let mut world = game.world.borrow_mut();
+    let text = include_str!("../../../../data/systems/char-bazaar/char-bazaar.toml");
+    world.bazaar = Some(kinetix_data::bazaar::BazaarRules::read(text).unwrap());
+}
+
+/// Sends a message of the window of the bazaar.
+fn ask(game: &mut Game, bytes: &[u8]) {
+    let whole = [&[0x76], bytes].concat();
+    game.bazaar.rest();
+    say(game, 1, ClientMessage::parse(&whole).unwrap());
+}
+
+fn setup(game: &Game, action: u8, price: u32) -> Vec<u8> {
+    let world = game.world.borrow();
+    let end = world.sale_times(&world.bazaar.unwrap()).ends[0];
+    let end = u32::try_from(end).unwrap();
+    let mut bytes = vec![action];
+    bytes.extend(price.to_le_bytes());
+    bytes.extend(end.to_le_bytes());
+    // A coin and what it says of its blessings.
+    bytes.extend([1, 101, 0, 0, 1, 0, 3]);
+    bytes
+}
+
+/// Answers what the bazaar asked the database.
+async fn tell_outlook(game: &mut Game, requests: &mut Requests, coins: u32) {
+    loop {
+        if let Request::SaleOutlook { reply, .. } = requests.recv().await.unwrap() {
+            let outlook = kinetix_db::Outlook {
+                is_offered: true,
+                coins: Coins {
+                    transferable: coins,
+                    ..Coins::default()
+                },
+                ..kinetix_db::Outlook::default()
+            };
+            reply.send(Ok(outlook)).unwrap();
+            break;
+        }
+    }
+    let news = game.bazaar.next().await;
+    game.hear_of_bazaar(news);
+    game.flush();
+}
+
+fn has_text(bytes: &[u8], text: &str) -> bool {
+    bytes.windows(text.len()).any(|it| it == text.as_bytes())
+}
+
+#[tokio::test]
+async fn the_window_of_the_bazaar_shows_and_checks() {
+    let (mut game, mut requests) = game();
+    sells(&mut game);
+    let mut inbox = enter((&mut game, &mut requests), 1, seller()).await;
+    drain(&mut inbox);
+    // The client asks for both at once.
+    say(&mut game, 1, ClientMessage::parse(&[0x76, 0]).unwrap());
+    say(&mut game, 1, ClientMessage::parse(&[0x76, 1]).unwrap());
+    assert!(!has_text(&drain(&mut inbox), "Tester 1"));
+    tell_outlook(&mut game, &mut requests, 50).await;
+    let shown = drain(&mut inbox);
+    assert_eq!(shown[..2], [BAZAAR, 0]);
+    assert!(has_text(&shown, "Tester 1") && has_text(&shown, "protection zone"));
+    let at = |text: &str| {
+        shown
+            .windows(text.len())
+            .position(|it| it == text.as_bytes())
+    };
+    assert!(at("Tester 1") < at("Blessings active: 0/7"));
+
+    for (price, coins, problem) in [
+        (57, 50, None),
+        (57, 49, Some("Condition not fulfilled: You need to have")),
+        (56, 50, Some("The starting price must be at least 57")),
+    ] {
+        let check = setup(&game, 2, price);
+        ask(&mut game, &check);
+        tell_outlook(&mut game, &mut requests, coins).await;
+        let answer = drain(&mut inbox);
+        match problem {
+            None => assert_eq!(answer, [BAZAAR, 4, 50, 0, 0]),
+            Some(problem) => assert!(has_text(&answer, problem), "{answer:?}"),
+        }
+    }
+    // What is not whole is told at once.
+    ask(&mut game, &[3, 1, 2]);
+    assert!(has_text(&drain(&mut inbox), "not available"));
+    assert!(game.world.borrow().player_named("Tester 1").is_some());
+}
+
+#[tokio::test]
+async fn who_is_sold_leaves_saved_before_it_is_on_sale() {
+    for is_sold in [true, false] {
+        let (mut game, mut requests) = game();
+        sells(&mut game);
+        let mut inbox = enter((&mut game, &mut requests), 1, seller()).await;
+        drain(&mut inbox);
+        let confirm = setup(&game, 3, 57);
+        ask(&mut game, &confirm);
+        tell_outlook(&mut game, &mut requests, 50).await;
+        assert!(game.world.borrow().player_named("Tester 1").is_none());
+        assert!(!inbox.is_closed(), "it waits to hear how it went");
+
+        let Request::Save(save) = requests.recv().await.unwrap() else {
+            panic!("it was not saved first");
+        };
+        assert_eq!(coins(&save.characters[0]), 50);
+        let Request::List { listing, reply } = requests.recv().await.unwrap() else {
+            panic!("it is not on sale");
+        };
+        assert_eq!((listing.account, listing.character), (1, 1));
+        assert_eq!((listing.fee, listing.start_bid), (50, 57));
+        assert_eq!(listing.end_at, listing.start_at + 86_400);
+        let expected = kinetix_db::Highlight::Item {
+            type_id: COIN,
+            tier: 0,
+            amount: 50,
+        };
+        assert_eq!(listing.highlights[0], expected);
+        assert_eq!(listing.highlights.len(), 2);
+        let outcome = match is_sold {
+            true => kinetix_db::Listed::Done,
+            false => kinetix_db::Listed::TooFewCoins,
+        };
+        reply.send(Ok(outcome)).unwrap();
+        let news = game.bazaar.next().await;
+        game.hear_of_bazaar(news);
+        let why = if is_sold { 4 } else { 0 };
+        assert_eq!(drain(&mut inbox), [SESSION_END, why]);
+        assert!(inbox.is_closed());
+
+        let mut again = arrive(&mut game, 2, &seller());
+        if is_sold {
+            loop {
+                if let Request::Load { reply, .. } = requests.recv().await.unwrap() {
+                    reply.send(Err(LoadError::OnSale)).unwrap();
+                    break;
+                }
+            }
+            let loaded = game.loads.join_next().await.unwrap();
+            game.finish_load(loaded);
+            let refusal = drain(&mut again);
+            assert_eq!(refusal[0], REFUSED);
+            assert!(has_text(
+                &refusal,
+                "You cannot log in with an auctioned character!"
+            ));
+        } else {
+            answer(&mut game, &mut requests, seller()).await;
+            assert!(has_text(
+                &drain(&mut again),
+                "Your character is not on sale"
+            ));
+        }
+    }
+}
+
+#[tokio::test]
+async fn sales_are_closed_by_the_clock() {
+    let (mut game, mut requests) = game();
+    let _inbox = enter((&mut game, &mut requests), 1, seller()).await;
+    while requests.try_recv().is_ok() {}
+    game.close_sales(0);
+    game.close_sales(100_000);
+    let Request::CloseSales { reply, .. } = requests.try_recv().unwrap() else {
+        panic!("nobody looked at the sales");
+    };
+    assert!(requests.try_recv().is_err(), "one at a time");
+    let closed = kinetix_db::Closed {
+        sold: vec![9],
+        accounts: vec![1],
+    };
+    reply.send(Ok(closed)).unwrap();
+    let news = game.bazaar.next().await;
+    game.hear_of_bazaar(news);
+    game.start_orders();
+    assert!(matches!(
+        requests.try_recv(),
+        Ok(Request::Coins { account: 1, .. })
+    ));
+    game.close_sales(59_999);
+    assert!(requests.try_recv().is_err(), "once a minute");
+    game.close_sales(60_000);
+    assert!(matches!(
+        requests.try_recv(),
+        Ok(Request::CloseSales { .. })
+    ));
 }

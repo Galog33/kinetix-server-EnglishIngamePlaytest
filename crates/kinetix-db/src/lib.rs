@@ -4,6 +4,7 @@
 //! The game's own database, and what it shares with the website's.
 
 mod account;
+mod auction;
 mod character;
 mod chronicle;
 mod coin_market;
@@ -38,6 +39,7 @@ use storage::LOADS;
 use thiserror::Error;
 
 pub use account::AccountFacts;
+pub use auction::{Closed, Highlight, Listed, Listing, Outlook};
 pub use character::Character;
 pub use chronicle::{Measure, Ranked, StoredChronicle, StoredFall, StoredVictim};
 pub use data::Changes;
@@ -110,6 +112,7 @@ pub struct Database {
     /// Name of the first one, ready to be put in a query of the second.
     game_name: Box<str>,
     homecoming_days: u16,
+    payment_days: u16,
 }
 
 impl Database {
@@ -195,6 +198,7 @@ impl Database {
             website,
             game_name,
             homecoming_days: 0,
+            payment_days: 7,
         })
     }
 
@@ -203,6 +207,14 @@ impl Database {
     #[must_use]
     pub fn welcoming_after(mut self, days: u16) -> Self {
         self.homecoming_days = days;
+        self
+    }
+
+    /// Lets who won a character pay for it during this many days after the
+    /// auction.
+    #[must_use]
+    pub fn awaiting_payment_for(mut self, days: u16) -> Self {
+        self.payment_days = days;
         self
     }
 }

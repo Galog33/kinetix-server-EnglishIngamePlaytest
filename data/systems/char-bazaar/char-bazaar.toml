@@ -1,0 +1,24 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The auctions of characters. README.md tells more. Without this file nobody
+# can create one, and those that exist go on.
+
+# Transferable Tibia Coins it costs to create one.
+fee = 50
+
+# What the server keeps of the price, in a hundred, rounded down.
+commission_percent = 12
+
+# The lowest price an auction may begin with, in Tibia Coins.
+minimum_bid = 57
+
+# How many days it may last, counted from the server save that begins it.
+minimum_days = 1
+maximum_days = 28
+
+# The level a character needs to be sold.
+minimum_level = 8
+
+# For how many days who won with too few coins may still get them.
+payment_days = 7

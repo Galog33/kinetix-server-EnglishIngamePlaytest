@@ -45,7 +45,7 @@ function Game.setGameState(state)
 	return true
 end
 
--- Who sells characters is the website, so no sale waits for the world.
+-- The server closes the sales of characters by itself.
 function Game.processCharacterAuctions()
 	return true
 end

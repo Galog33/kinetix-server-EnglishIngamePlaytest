@@ -6,6 +6,7 @@
 
 mod atlas;
 mod banner;
+mod bazaar;
 mod bestiary;
 mod bosstiary;
 mod calendar;
@@ -52,6 +53,10 @@ pub use atlas::{
     map_donations, map_here, map_part, map_passage, map_raid, map_speed, part_raids,
 };
 pub use banner::{Banner, banner};
+pub use bazaar::{
+    ArgumentGroup, BazaarRequest, BazaarSetup, BazaarView, RawSetup, bazaar, bazaar_arguments,
+    bazaar_checked, bazaar_items,
+};
 pub use bestiary::{
     BeastView, BestiaryAction, CharmTarget, CharmView, LootView, RaceView, TrackedView,
     beast_learned, bestiary_classes, bestiary_page, bestiary_races, charm_funds, charms,
@@ -140,7 +145,7 @@ pub use rewards::{
 };
 pub use rsa::{RsaError, RsaKey};
 pub use server::{
-    Basics, BoostView, Skill, Skills, Stats, basic_data, creature_light, creature_moved,
+    Basics, BoostView, Farewell, Skill, Skills, Stats, basic_data, creature_light, creature_moved,
     creature_turned, enter_world, full_map, map_after_step, ping, ping_back, player_states,
     session_ended, skills, snap_back, stats, tactics, thing_added, thing_removed, tibia_time,
     training_choice, world_light,

@@ -10,7 +10,7 @@
 use std::{
     collections::{HashMap, HashSet},
     sync::Arc,
-    time::{Duration, Instant},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 use kinetix_core::{
@@ -27,6 +27,7 @@ use tracing::{error, info, warn};
 
 use crate::{
     Character, Database, Pass,
+    auction::{self, Closed, Listed, Listing, Outlook},
     chronicle::{self, Measure, Ranked},
     coin_market,
     data::{self, Changes, Owner, Pending},
@@ -101,6 +102,8 @@ pub enum LoadError {
     /// Reading it now would bring back an old state.
     #[error("the last save of the character failed")]
     Unsaved,
+    #[error("the character is on sale")]
+    OnSale,
     #[error("item {0} is not inside anything the character has")]
     LostItem(u64),
     #[error("the storage is closed")]
@@ -222,6 +225,22 @@ pub enum Request {
         account: u32,
         reply: oneshot::Sender<Result<Vec<Sibling>, sqlx::Error>>,
     },
+    /// What has to be known before a character is put on sale.
+    SaleOutlook {
+        account: u32,
+        character: u32,
+        reply: oneshot::Sender<Result<Outlook, sqlx::Error>>,
+    },
+    /// Puts a character that left the world on sale.
+    List {
+        listing: Box<Listing>,
+        reply: oneshot::Sender<Result<Listed, sqlx::Error>>,
+    },
+    /// Begins and closes the sales whose time has come, in Unix time.
+    CloseSales {
+        now: u64,
+        reply: oneshot::Sender<Result<Closed, sqlx::Error>>,
+    },
     /// Something a player does about the friends of its account.
     Befriend {
         by: Asker,
@@ -296,6 +315,13 @@ impl Storage {
             warn!("purchase {purchase} was not delivered: its coins were given back");
         }
         let (_, owes) = coin_market::settle(&database).await;
+        // Before anything is read, as characters change hands. If it does not
+        // work now, nothing is lost and the next server save tries again.
+        let now = SystemTime::now().duration_since(UNIX_EPOCH);
+        let now = now.map_or(0, |now| now.as_secs());
+        if let Err(problem) = auction::run(&database, run, now).await {
+            error!("the auctions of characters wait: {problem}");
+        }
         let sales = purchase::sales(&database.website).await?;
         let mut connection = database.game.acquire().await?;
         let data = data::read(&mut connection, Owner::World).await?;
@@ -560,6 +586,43 @@ impl Storage {
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
+    /// What only the databases know about a character who may be sold.
+    pub fn sale_outlook(
+        &self,
+        account: u32,
+        character: u32,
+    ) -> impl Future<Output = Result<Outlook, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::SaleOutlook {
+            account,
+            character,
+            reply,
+        });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Puts a character on sale, after every save asked before this call. It
+    /// has to be out of the world, and nobody can load it since then.
+    pub fn list(
+        &self,
+        listing: Listing,
+    ) -> impl Future<Output = Result<Listed, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        let listing = Box::new(listing);
+        self.requests.send(Request::List { listing, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Begins and closes the sales whose time has come.
+    pub fn close_sales(
+        &self,
+        now: u64,
+    ) -> impl Future<Output = Result<Closed, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::CloseSales { now, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
     /// Does something about the friends of an account and tells what to show.
     pub fn befriend(
         &self,
@@ -645,6 +708,11 @@ struct Worker {
 
 impl Loader {
     async fn load(&self, pass: Pass) -> Result<(Character, Saved), LoadError> {
+        // Asked here, after whatever put it on sale: at the door it might be
+        // too early.
+        if auction::is_on_sale(&self.database.website, pass.character).await? {
+            return Err(LoadError::OnSale);
+        }
         let mut connection = self.database.game.acquire().await?;
         let mut found = read_character(&mut connection, pass.character).await?;
         if let Some((character, _)) = &mut found {
@@ -844,6 +912,33 @@ impl Worker {
                     let database = self.database.clone();
                     tokio::spawn(async move {
                         let _ = reply.send(purchase::siblings(&database, account).await);
+                    });
+                }
+                Request::SaleOutlook {
+                    account,
+                    character,
+                    reply,
+                } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::outlook(&database, (account, character)).await);
+                    });
+                }
+                // Whoever asks to load it later has to wait for this.
+                Request::List { listing, reply } => {
+                    let character = listing.character;
+                    self.retry(|save| save.concerns(character)).await?;
+                    let is_saved = !self.held.iter().any(|save| save.concerns(character));
+                    let _ = reply.send(if is_saved {
+                        auction::list(&self.database, self.run, &listing).await
+                    } else {
+                        Ok(Listed::Refused)
+                    });
+                }
+                Request::CloseSales { now, reply } => {
+                    let (database, run) = (self.database.clone(), self.run);
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::run(&database, run, now).await);
                     });
                 }
                 Request::Befriend { by, deed, reply } => {
@@ -1614,7 +1709,7 @@ fn is_passing(problem: &sqlx::Error) -> bool {
     }
 }
 
-fn is_deadlock(problem: &sqlx::Error) -> bool {
+pub(crate) fn is_deadlock(problem: &sqlx::Error) -> bool {
     number_of(problem) == Some(1213)
 }
 

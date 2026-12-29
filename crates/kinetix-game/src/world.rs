@@ -149,6 +149,8 @@ pub struct World {
     pub(crate) touched: crate::influence::Touched,
     pub(crate) echoes: crate::echo::Echoes,
     pub rewards: Arc<kinetix_data::rewards::RewardRules>,
+    /// Nothing if this world sells no characters.
+    pub bazaar: Option<kinetix_data::bazaar::BazaarRules>,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
     pub calendar: Arc<kinetix_data::calendar::CalendarRules>,
     /// The quests of the log, and who has to see its own again.

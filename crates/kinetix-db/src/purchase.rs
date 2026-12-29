@@ -98,7 +98,7 @@ pub(crate) async fn coins(website: &MySqlPool, account: u32) -> Result<Coins, sq
     Ok(coins.unwrap_or_default())
 }
 
-async fn read(
+pub(crate) async fn read(
     connection: &mut MySqlConnection,
     account: u32,
     lock: &'static str,
@@ -471,7 +471,8 @@ pub(crate) async fn sales(website: &MySqlPool) -> Result<Vec<(String, u32)>, sql
     let rows = sqlx::query(
         "SELECT description, COUNT(*) AS sold FROM store_history WHERE coin_amount < 0 \
          AND description NOT LIKE 'You transferred this amount to %' \
-         AND description <> 'Transferred via the Market' GROUP BY description",
+         AND description <> 'Transferred via the Market' \
+         AND description NOT LIKE 'Character Auction %' GROUP BY description",
     )
     .fetch_all(website)
     .await?;

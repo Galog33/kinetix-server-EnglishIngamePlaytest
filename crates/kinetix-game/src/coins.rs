@@ -113,6 +113,12 @@ impl Player {
         self.wallet.coins
     }
 
+    /// Whether it has something it bought and was not saved since.
+    #[must_use]
+    pub fn has_unsaved_purchase(&self) -> bool {
+        !self.wallet.delivered.is_empty()
+    }
+
     /// Purchases that are in this player's belongings since the last save.
     pub fn take_delivered(&mut self) -> Vec<u64> {
         std::mem::take(&mut self.wallet.delivered)

@@ -126,7 +126,7 @@ fn fractions(writer: &mut Writer, values: &[i32]) {
 }
 
 /// Without the mount.
-fn dress(writer: &mut Writer, outfit: Outfit) {
+pub(crate) fn dress(writer: &mut Writer, outfit: Outfit) {
     writer.u16(outfit.look);
     if outfit.look == 0 {
         writer.u16(0);

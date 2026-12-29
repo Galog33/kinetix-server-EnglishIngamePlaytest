@@ -140,6 +140,8 @@ pub enum ClientMessage {
     },
     LookAtCreature(u32),
     Market(crate::MarketAction),
+    /// Puts the character on sale.
+    Bazaar(crate::BazaarRequest),
     Bestiary(crate::BestiaryAction),
     Bosstiary(crate::BosstiaryAction),
     Prey(crate::PreyAction),
@@ -440,6 +442,7 @@ impl ClientMessage {
                 stack: reader.u8()?,
             },
             0x8D => Self::LookAtCreature(reader.u32()?),
+            0x76 => Self::Bazaar(crate::BazaarRequest::read(&mut reader)?),
             opcode @ 0xF4..=0xF8 => Self::Market(crate::MarketAction::read(opcode, &mut reader)?),
             opcode @ (0x2A | 0xE1..=0xE4) => {
                 Self::Bestiary(crate::BestiaryAction::read(opcode, &mut reader)?)

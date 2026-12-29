@@ -98,7 +98,7 @@ fn key(offer: OfferId) -> OfferKey {
     }
 }
 
-fn ware(world: &World, type_id: u16, tier: u8) -> Ware {
+pub fn ware(world: &World, type_id: u16, tier: u8) -> Ware {
     let kind = world.item_types().get(type_id);
     Ware {
         type_id,

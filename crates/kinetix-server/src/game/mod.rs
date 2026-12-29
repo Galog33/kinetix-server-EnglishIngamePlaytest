@@ -4,6 +4,7 @@
 //! The game thread: the only owner of the world.
 
 mod atlas;
+mod bazaar;
 mod bestiary;
 mod bosstiary;
 mod calendar;
@@ -104,6 +105,9 @@ pub enum Command {
 /// Time between saves of a player who stays in the world.
 const SAVE_EVERY: u64 = 5 * 60 * 1000;
 
+/// ASSUMED(15.40): seen in the official client of 2021.
+const ON_SALE: &str = "You cannot log in with an auctioned character!";
+
 /// Starts the game thread and waits for its scripts to be loaded. It ends on
 /// [`Command::Shutdown`] or when nobody can send commands anymore.
 ///
@@ -196,6 +200,7 @@ struct Game {
     visits: storefront::Visits,
     court: justice::Court,
     socials: social::Socials,
+    bazaar: bazaar::Bazaar,
     /// Mail for characters who were read and are about to arrive.
     held_mail: Vec<(Posted, u32)>,
     /// When to save each player next, in order.
@@ -240,6 +245,7 @@ impl Game {
             visits: storefront::Visits::default(),
             court: justice::Court::default(),
             socials: social::Socials::default(),
+            bazaar: bazaar::Bazaar::default(),
             held_mail: Vec::new(),
             saves: VecDeque::new(),
             world_saved_at: 0,
@@ -367,6 +373,7 @@ impl Game {
                 Some(done) = self.desks.errands.join_next() => self.finish_errand(done),
                 Some(done) = self.court.trials.join_next() => self.finish_trial(done),
                 Some(done) = self.socials.done.join_next() => self.finish_deed(done),
+                news = self.bazaar.next() => self.hear_of_bazaar(news),
                 Some(made) = self.ranks.join_next() => {
                     match made {
                         Ok(made) => self.finish_ranking(made),
@@ -398,6 +405,7 @@ impl Game {
             self.start_orders();
             self.collect_names();
             self.hold_court();
+            self.close_sales(now);
             self.let_go();
             let goes_on = self.meet_demands();
             pace.end(Part::Telling);
@@ -415,6 +423,7 @@ impl Game {
         self.scripts.shutdown(self.now());
         self.finish_mail().await;
         self.finish_orders().await;
+        self.finish_bazaar().await;
         self.let_go();
         for id in self.everyone() {
             if let Some(session) = self.remove(id) {
@@ -679,6 +688,7 @@ impl Game {
             ClientMessage::Forge(request) => self.act_on_forge(id, request),
             ClientMessage::AskForgeHistory(page) => self.show_forge_history(id, page),
             ClientMessage::Imbuing(request) => self.act_on_imbuing(id, request),
+            ClientMessage::Bazaar(request) => self.act_in_bazaar(id, request),
             ClientMessage::Market(action) => self.act_on_market(id, action),
             ClientMessage::Look {
                 spot,
@@ -1042,6 +1052,7 @@ impl Game {
         self.desks.forget(id);
         self.visits.forget(id);
         self.socials.forget(id);
+        self.bazaar.forget(id);
         let session = self.clients.get().by_player.remove(&id)?;
         self.players.remove(&session.id);
         Some(session)
@@ -1222,6 +1233,7 @@ impl Game {
                 "Your character could not be loaded. Please try again.",
             ),
             Ok(character) => self.enter(character, arrival),
+            Err(LoadError::OnSale) => refuse(&arrival.outbox, ON_SALE),
             Err(error) => {
                 warn!("could not load character {}: {error}", arrival.character);
                 refuse(
@@ -1289,6 +1301,7 @@ impl Game {
             self.world.borrow_mut().welcome_back(id, number);
         }
         self.count_reports(id);
+        self.explain_failed_sale(id, character.id);
         self.greet_in_store(id);
         self.world.borrow_mut().greet_hunter(id);
         self.world.borrow_mut().greet_explorer(id);

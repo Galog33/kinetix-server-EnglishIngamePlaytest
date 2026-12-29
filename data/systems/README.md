@@ -19,3 +19,4 @@ O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas
 | `ambience/` | O som de cada cidade, de dia e de noite | [guia](ambience/README.md) |
 | `achievements/` | As conquistas e como se ganha cada uma | [guia](achievements/README.md) |
 | `boss-difficulty/` | A dificuldade que o líder escolhe em certos chefes | [guia](boss-difficulty/README.md) |
+| `char-bazaar/` | O leilão de personagens: taxa, comissão, preço mínimo e prazos | [guia](char-bazaar/README.md) |

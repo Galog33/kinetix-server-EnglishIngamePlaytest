@@ -298,10 +298,22 @@ pub fn training_choice(writer: &mut Writer) {
     writer.u8(0x1B);
 }
 
-/// Sends the client back to the character list, and tells it whether the
-/// character went to train.
-pub fn session_ended(writer: &mut Writer, trains: bool) {
-    writer.u8(0x18).bool(trains);
+/// Why a session ends well.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Farewell {
+    #[default]
+    Left = 0,
+    /// The character went to train.
+    Trains = 1,
+    /// ASSUMED(15.40): the client has a reason for it; that this is its number
+    /// comes from Canary.
+    OnSale = 4,
+}
+
+/// Sends the client back to the character list.
+pub fn session_ended(writer: &mut Writer, why: Farewell) {
+    writer.u8(0x18).u8(why as u8);
 }
 
 #[cfg(test)]

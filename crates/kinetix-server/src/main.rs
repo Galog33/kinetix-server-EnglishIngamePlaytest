@@ -27,6 +27,7 @@ use std::{
 use anyhow::{Context, Result};
 use kinetix_data::{
     atlas::Atlas,
+    bazaar::BazaarRules,
     calendar::CalendarRules,
     catalog::Catalog,
     digging::Digging,
@@ -146,6 +147,10 @@ async fn run(config: Config) -> Result<()> {
         .with_context(unopened)?
         .welcoming_after(config.world.welcome_back_after);
     let mut world = load_world(&config.data)?;
+    let database = match &world.bazaar {
+        Some(rules) => database.awaiting_payment_for(rules.payment_days),
+        None => database,
+    };
     world.rates = config.rates.check()?;
     world.name = name;
     world.realm = config.world.pvp.into();
@@ -360,6 +365,10 @@ fn load_world(files: &config::Data) -> Result<World> {
         let read = RewardRules::read(&fs::read_to_string(&rewards)?);
         let read = read.map_err(anyhow::Error::msg);
         world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
+    }
+    let bazaar = files.folder.join("systems/char-bazaar/char-bazaar.toml");
+    if let Some(path) = there(bazaar) {
+        world.bazaar = Some(understood(BazaarRules::read(&text(&path)?), &path)?);
     }
     let festivals = files.folder.join("systems/events/events.toml");
     if let Some(path) = there(festivals) {

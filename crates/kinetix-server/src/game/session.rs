@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use kinetix_core::Position;
 use kinetix_game::{Channel, Creature, CreatureId, Page, World};
-use kinetix_protocol::{Knowledge, MAX_PAYLOAD, Writer, sees};
+use kinetix_protocol::{Farewell, Knowledge, MAX_PAYLOAD, Writer, sees};
 use tokio::sync::mpsc;
 
 use super::{SessionId, session_ended, social::Shown};
@@ -85,16 +85,21 @@ impl Session {
 
     /// Sends the client back to the character list and disconnects it.
     pub fn end(self) {
-        self.close(false);
+        self.close(Farewell::Left);
     }
 
     /// The same, for who went to train.
     pub fn end_to_train(self) {
-        self.close(true);
+        self.close(Farewell::Trains);
     }
 
-    fn close(mut self, trains: bool) {
-        self.write(|writer| session_ended(writer, trains));
+    /// The same, for who is on sale now.
+    pub fn end_to_be_sold(self) {
+        self.close(Farewell::OnSale);
+    }
+
+    fn close(mut self, why: Farewell) {
+        self.write(|writer| session_ended(writer, why));
         self.flush();
     }
 }

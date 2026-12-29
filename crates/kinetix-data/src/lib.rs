@@ -4,6 +4,7 @@
 //! Readers for the static files the server loads at startup.
 
 pub mod atlas;
+pub mod bazaar;
 pub mod calendar;
 pub mod catalog;
 pub mod digging;
