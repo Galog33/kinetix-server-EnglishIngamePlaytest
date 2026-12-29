@@ -109,7 +109,7 @@ npc("Brengus", {
 		{ "tarsal arrow", buy = 6 },
 		{ "throwing knife", buy = 25 },
 		{ "throwing star", buy = 42 },
-		{ "tribal mask", sell = 100 },
+		{ "tribal mask", sell = 250 },
 		{ "tusk shield", sell = 850 },
 		{ "two handed sword", buy = 950 },
 		{ "viking helmet", buy = 265 },

@@ -11,7 +11,7 @@ npc("Sessek", {
 		{ "orange", buy = 5 },
 		{ "peas", buy = 3 },
 		{ "pineapple", buy = 14 },
-		{ "roll", buy = 2 },
+		{ "roll", buy = 3 },
 		{ "vial of coconut milk", id = 2874, buy = 6, count = 15 },
 		{ "vial of fruit juice", id = 2874, buy = 6, count = 14 },
 		{ "vial of tea", id = 2874, buy = 6, count = 17 },

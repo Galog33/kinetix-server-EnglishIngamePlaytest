@@ -1,7 +1,7 @@
 monster("Neferi the Spy", {
 	description = "Neferi the Spy",
 	health = 28000, experience = 19650, speed = 115,
-	outfit = { look = 149, head = 95, body = 121, legs = 94, feet = 1 },
+	outfit = { look = 149, head = 95, body = 120, legs = 94, feet = 3 },
 	corpse = 36982,
 
 	boss = { number = 2105, rank = "archfoe" },

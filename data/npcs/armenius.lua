@@ -3,8 +3,8 @@ local BloodBrothers = Storage.Quest.U8_4.BloodBrothers
 local npcHandler = npc("Armenius", {
 	outfit = { look = 132, head = 114, body = 78, legs = 113, feet = 115 },
 	shop = {
-		{ "bread", buy = 3 },
-		{ "cheese", buy = 5 },
+		{ "bread", buy = 4 },
+		{ "cheese", buy = 6 },
 		{ "egg", buy = 2 },
 		{ "ham", buy = 8 },
 		{ "meat", buy = 5 },

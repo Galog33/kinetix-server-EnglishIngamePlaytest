@@ -3,7 +3,7 @@
 monster("Chagorz", {
 	description = "Chagorz",
 	health = 600000, experience = 3250000, speed = 250,
-	outfit = { look = 1666 },
+	outfit = { look = 1666, addons = 3 },
 	race = "undead",
 	corpse = 44024,
 	reward_boss = true,

@@ -2,7 +2,7 @@ npc("Asnarus", {
 	outfit = { look = 104 },
 	shop = {
 		{ "animate dead rune", buy = 375 },
-		{ "arrow", buy = 2 },
+		{ "arrow", buy = 3 },
 		{ "blue quiver", buy = 400 },
 		{ "bolt", buy = 4 },
 		{ "bow", buy = 400, sell = 100 },
@@ -42,7 +42,7 @@ npc("Asnarus", {
 		{ "paralyse rune", buy = 700 },
 		{ "piercing bolt", buy = 5 },
 		{ "poison bomb rune", buy = 85 },
-		{ "pool of chitinous glue", sell = 430 },
+		{ "pool of chitinous glue", sell = 480 },
 		{ "power bolt", buy = 7 },
 		{ "prismatic bolt", buy = 20 },
 		{ "quiver", buy = 400 },

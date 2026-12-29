@@ -1,7 +1,7 @@
 monster("Diblis the Fair", {
 	description = "Diblis The Fair",
 	health = 1500, experience = 1800, speed = 140,
-	outfit = { look = 287 },
+	outfit = { look = 287, addons = 2 },
 	race = "undead",
 	corpse = 8109,
 	reward_boss = true,

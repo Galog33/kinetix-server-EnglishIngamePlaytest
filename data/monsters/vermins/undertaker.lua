@@ -1,6 +1,6 @@
 monster("Undertaker", {
 	health = 20100, experience = 13543, speed = 205,
-	outfit = { look = 1551, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	outfit = { look = 1551 },
 	race = "venom",
 	corpse = 39295,
 

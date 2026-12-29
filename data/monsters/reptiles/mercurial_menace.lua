@@ -1,6 +1,6 @@
 monster("Mercurial Menace", {
 	health = 18500, experience = 12095, speed = 190,
-	outfit = { look = 1561, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	outfit = { look = 1561 },
 	corpse = 39335,
 
 	bestiary = {

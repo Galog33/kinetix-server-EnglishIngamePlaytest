@@ -1,6 +1,6 @@
 monster("Nightfiend", {
 	health = 2700, experience = 2100, speed = 112,
-	outfit = { look = 556 },
+	outfit = { look = 556, addons = 1 },
 	corpse = 18952,
 	prey = false,
 

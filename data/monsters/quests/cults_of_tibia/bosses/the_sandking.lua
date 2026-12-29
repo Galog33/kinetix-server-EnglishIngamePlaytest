@@ -1,7 +1,7 @@
 monster("The Sandking", {
 	description = "The Sandking",
 	health = 50000, experience = 0, speed = 125,
-	outfit = { look = 1013 },
+	outfit = { look = 1013, addons = 1 },
 	race = "venom",
 	corpse = 25866,
 	reward_boss = true, pushes_creatures = false,

@@ -1,7 +1,7 @@
 monster("Zevelon Duskbringer", {
 	description = "Zevelon Duskbringer",
 	health = 1400, experience = 1800, speed = 155,
-	outfit = { look = 287 },
+	outfit = { look = 287, addons = 2 },
 	race = "undead",
 	corpse = 8109,
 	reward_boss = true,

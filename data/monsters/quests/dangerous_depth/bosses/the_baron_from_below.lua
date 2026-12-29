@@ -1,7 +1,7 @@
 monster("The Baron from Below", {
 	description = "The Baron From Below",
 	health = 350000, experience = 300000, speed = 120,
-	outfit = { look = 1045 },
+	outfit = { look = 1045, addons = 3 },
 	corpse = 27633,
 	reward_boss = true,
 

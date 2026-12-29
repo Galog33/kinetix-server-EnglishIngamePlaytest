@@ -1,7 +1,7 @@
 monster("Arbaziloth", {
 	description = "Arbaziloth",
 	health = 360000, experience = 500000, speed = 160,
-	outfit = { look = 1802 },
+	outfit = { look = 1798 },
 	race = "fire",
 	corpse = 50029,
 	reward_boss = true,

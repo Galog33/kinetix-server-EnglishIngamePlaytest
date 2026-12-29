@@ -19,7 +19,7 @@ monster("Ratmiral Blackwhiskers", {
 		{ 238, chance = 30, count = 19 }, -- great mana potion
 		{ 23373, chance = 25, count = 19 }, -- ultimate mana potion
 		{ 7440, chance = 22, count = 9 }, -- mastermind potion
-		{ 51302, chance = 22, count = 9 }, -- transcendence potion
+		{ 49271, chance = 22, count = 9 }, -- transcendence potion
 		{ 7443, chance = 20, count = 9 }, -- bullseye potion
 		{ 35572, chance = 17, count = { 3, 102 } }, -- pirate coin
 		{ 7439, chance = 16, count = 9 }, -- berserk potion

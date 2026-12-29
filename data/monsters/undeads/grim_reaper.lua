@@ -1,6 +1,6 @@
 monster("Grim Reaper", {
 	health = 3900, experience = 5500, speed = 160,
-	outfit = { look = 300 },
+	outfit = { look = 300, addons = 1 },
 	race = "undead",
 	corpse = 8127,
 

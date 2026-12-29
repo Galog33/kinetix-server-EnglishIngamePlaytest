@@ -1,6 +1,6 @@
 monster("Barkless Fanatic", {
 	health = 3200, experience = 2500, speed = 150,
-	outfit = { look = 990 },
+	outfit = { look = 990, addons = 2 },
 	corpse = 6012,
 	mana = 390, pushes_creatures = false, prey = false,
 

@@ -8,6 +8,6 @@ npc("Perac", {
 		{ "crossbow", buy = 500 },
 		{ "quiver", buy = 400 },
 		{ "red quiver", buy = 400 },
-		{ "spear", buy = 10 },
+		{ "spear", buy = 9, sell = 3 },
 	},
 })

@@ -1,8 +1,8 @@
 npc("Clyde", {
 	outfit = { look = 128, head = 116, body = 59, legs = 47, feet = 114 },
 	shop = {
-		{ "bread", buy = 3 },
-		{ "cheese", buy = 5 },
+		{ "bread", buy = 4 },
+		{ "cheese", buy = 6 },
 		{ "cookie", buy = 2 },
 		{ "egg", buy = 2 },
 		{ "ham", buy = 8 },

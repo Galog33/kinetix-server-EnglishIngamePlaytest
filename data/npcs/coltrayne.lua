@@ -19,7 +19,7 @@ npc("Coltrayne", {
 		{ "coat", buy = 8 },
 		{ "copper shield", sell = 50 },
 		{ "crossbow", buy = 500 },
-		{ "dagger", buy = 5, sell = 2 },
+		{ "dagger", buy = 5 },
 		{ "doublet", buy = 16, sell = 3 },
 		{ "hand axe", buy = 8, sell = 4 },
 		{ "hatchet", sell = 25 },

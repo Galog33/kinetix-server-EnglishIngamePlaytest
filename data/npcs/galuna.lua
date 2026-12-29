@@ -9,7 +9,7 @@ npc("Galuna", {
 		{ "crossbow", buy = 500 },
 		{ "quiver", buy = 400 },
 		{ "red quiver", buy = 400 },
-		{ "spear", buy = 10 },
+		{ "spear", buy = 9, sell = 3 },
 	},
 	messages = {
 		greet = "Oh, please come in, |PLAYERNAME|. What do you need? Distance weapons? I sell lots of them.",

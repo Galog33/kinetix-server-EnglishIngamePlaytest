@@ -20,7 +20,7 @@ local npcHandler = npc("The Librarian", {
 		{ "green book", id = 2831, sell = 30 },
 		{ "greeting card", buy = 40 },
 		{ "grey small book", id = 2839, buy = 20 },
-		{ "inkwell", buy = 20, sell = 15 },
+		{ "inkwell", buy = 20, sell = 9 },
 		{ "orange book", id = 2843, sell = 60 },
 		{ "parchment", id = 2833, buy = 15, sell = 10 },
 		{ "parchment", id = 2835, buy = 15 },

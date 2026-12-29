@@ -1,6 +1,6 @@
 monster("Monk's Apparition", {
 	health = 25000, experience = 21130, speed = 235,
-	outfit = { look = 1824, head = 114, body = 48, legs = 114, feet = 95, addons = 1 },
+	outfit = { look = 1824, head = 38, body = 76, legs = 78, feet = 78, addons = 2 },
 	corpse = 6081,
 	pushes_creatures = false,
 

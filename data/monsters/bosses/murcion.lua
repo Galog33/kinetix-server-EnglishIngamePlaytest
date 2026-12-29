@@ -3,7 +3,7 @@
 monster("Murcion", {
 	description = "Murcion",
 	health = 600000, experience = 3250000, speed = 250,
-	outfit = { look = 1664 },
+	outfit = { look = 1664, addons = 3 },
 	race = "undead",
 	corpse = 44015,
 	reward_boss = true,

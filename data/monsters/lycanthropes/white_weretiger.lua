@@ -1,6 +1,6 @@
 monster("White Weretiger", {
 	health = 6100, experience = 5200, speed = 120,
-	outfit = { look = 1646, head = 19, body = 59, legs = 113, feet = 94, addons = 2 },
+	outfit = { look = 1646, body = 40, legs = 113, feet = 124, addons = 2 },
 	corpse = 43762,
 
 	bestiary = {

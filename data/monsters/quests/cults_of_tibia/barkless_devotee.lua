@@ -1,6 +1,6 @@
 monster("Barkless Devotee", {
 	health = 2800, experience = 2200, speed = 150,
-	outfit = { look = 990 },
+	outfit = { look = 990, addons = 2 },
 	corpse = 6012,
 	pushes_creatures = false,
 

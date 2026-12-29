@@ -1,7 +1,7 @@
 monster("Scarlett Etzel", {
 	description = "Scarlett Etzel",
 	health = 30000, experience = 20000, speed = 120,
-	outfit = { look = 1201 },
+	outfit = { look = 1201, addons = 1 },
 	corpse = 31453,
 	reward_boss = true,
 

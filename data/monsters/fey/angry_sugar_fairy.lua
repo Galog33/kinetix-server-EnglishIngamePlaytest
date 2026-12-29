@@ -1,6 +1,6 @@
 monster("Angry Sugar Fairy", {
 	health = 3000, experience = 3100, speed = 120,
-	outfit = { look = 1747, head = 16, body = 5, legs = 54, feet = 93 },
+	outfit = { look = 1747, head = 15, body = 6, legs = 53, feet = 93 },
 	race = "undead",
 	corpse = 48340,
 	pushes_creatures = false,

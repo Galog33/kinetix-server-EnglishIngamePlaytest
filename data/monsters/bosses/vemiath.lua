@@ -3,7 +3,7 @@
 monster("Vemiath", {
 	description = "Vemiath",
 	health = 600000, experience = 3250000, speed = 250,
-	outfit = { look = 1668 },
+	outfit = { look = 1668, addons = 3 },
 	race = "undead",
 	corpse = 44021,
 	reward_boss = true,

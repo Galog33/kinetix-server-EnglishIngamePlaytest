@@ -1,7 +1,7 @@
 monster("Malofur Mangrinder", {
 	description = "Malofur Mangrinder",
 	health = 320000, experience = 55000, speed = 125,
-	outfit = { look = 1120 },
+	outfit = { look = 1120, addons = 2 },
 	corpse = 30017,
 	reward_boss = true,
 

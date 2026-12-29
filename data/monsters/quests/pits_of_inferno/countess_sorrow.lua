@@ -1,7 +1,7 @@
 monster("Countess Sorrow", {
 	description = "Countess Sorrow",
 	health = 6500, experience = 13000, speed = 200,
-	outfit = { look = 241, head = 20 },
+	outfit = { look = 241 },
 	race = "undead",
 	corpse = 6343,
 	light = { level = 3, color = 203 },

@@ -1,7 +1,7 @@
 monster("The Pale Count", {
 	description = "The Pale Count",
 	health = 50000, experience = 28000, speed = 250,
-	outfit = { look = 557 },
+	outfit = { look = 557, addons = 2 },
 	corpse = 18953,
 	reward_boss = true,
 

@@ -3,7 +3,7 @@
 monster("Ichgahal", {
 	description = "Ichgahal",
 	health = 600000, experience = 3250000, speed = 250,
-	outfit = { look = 1665 },
+	outfit = { look = 1665, addons = 3 },
 	race = "undead",
 	corpse = 44018,
 	reward_boss = true,

@@ -1,6 +1,6 @@
 monster("Sulphur Spouter", {
 	health = 19000, experience = 11517, speed = 180,
-	outfit = { look = 1547, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	outfit = { look = 1547 },
 	corpse = 39279,
 
 	bestiary = {

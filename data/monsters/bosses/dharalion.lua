@@ -32,7 +32,7 @@ monster("Dharalion", {
 		{ "great mana potion", chance = 13.43 },
 		{ "life crystal", chance = 13.43 },
 		{ "sling herb", chance = 8.96 },
-		{ 3257, chance = 7.46 }, -- cornucopia
+		{ 3103, chance = 7.46 }, -- cornucopia
 		{ "green tunic", chance = 4.48 },
 		{ "royal spear", chance = 1.49, count = 2 },
 	},

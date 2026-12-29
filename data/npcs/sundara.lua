@@ -28,7 +28,7 @@ npc("Sundara", {
 		runes = {
 			{ "animate dead rune", buy = 375 },
 			{ "avalanche rune", buy = 64 },
-			{ "blank rune", buy = 10 },
+			{ "blank rune", buy = 15 },
 			{ "chameleon rune", buy = 210 },
 			{ "convince creature rune", buy = 80 },
 			{ "cure poison rune", buy = 65 },

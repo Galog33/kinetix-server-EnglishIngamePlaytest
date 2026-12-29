@@ -27,7 +27,7 @@ monster("The Dread Maiden", {
 		{ 32626, chance = 12 }, -- amber
 		{ 7439, chance = 12, count = { 6, 15 } }, -- berserk potion
 		{ 7440, chance = 12, count = { 4, 15 } }, -- mastermind potion
-		{ 51302, chance = 12, count = { 4, 15 } }, -- transcendence potion
+		{ 49271, chance = 12, count = { 4, 15 } }, -- transcendence potion
 		{ 32703, chance = 8, count = 3 }, -- death toll
 		{ 32589, chance = 4 }, -- angel figurine
 		{ 32774, chance = 4 }, -- cursed bone

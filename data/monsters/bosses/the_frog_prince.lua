@@ -1,7 +1,7 @@
 monster("The Frog Prince", {
 	description = "The Frog Prince",
 	health = 55, experience = 1, speed = 115,
-	outfit = { look = 224, head = 69, body = 66, legs = 69, feet = 66 },
+	outfit = { look = 224 },
 	race = "venom",
 	corpse = 6079,
 	reward_boss = true, pushes_items = false, pushes_creatures = false,

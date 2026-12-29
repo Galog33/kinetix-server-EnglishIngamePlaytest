@@ -1,6 +1,6 @@
 monster("Feverish Citizen", {
 	health = 125, experience = 30, speed = 73,
-	outfit = { look = 425 },
+	outfit = { look = 425, addons = 2 },
 	corpse = 18114,
 	pushable = true, pushes_items = false, pushes_creatures = false, prey = false,
 

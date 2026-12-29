@@ -1,7 +1,7 @@
 monster("The Nightmare Beast", {
 	description = "The Nightmare Beast",
 	health = 850000, experience = 75000, speed = 125,
-	outfit = { look = 1144 },
+	outfit = { look = 1144, addons = 3 },
 	corpse = 30159,
 	reward_boss = true,
 

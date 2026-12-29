@@ -1,7 +1,7 @@
 monster("Goshnar's Greed", {
 	description = "Goshnar's Greed",
 	health = 300000, experience = 150000, speed = 200,
-	outfit = { look = 1304 },
+	outfit = { look = 1304, addons = 3 },
 	race = "undead",
 	corpse = 33863,
 	reward_boss = true,

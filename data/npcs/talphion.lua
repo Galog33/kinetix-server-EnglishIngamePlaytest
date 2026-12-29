@@ -1,8 +1,8 @@
 local npcHandler = npc("Talphion", {
 	outfit = { look = 160, head = 27, body = 86, legs = 126, feet = 127 },
 	shop = {
-		{ "bolt", buy = 5 },
-		{ "crossbow", buy = 1150 },
+		{ "bolt", buy = 4 },
+		{ "crossbow", buy = 500 },
 	},
 })
 

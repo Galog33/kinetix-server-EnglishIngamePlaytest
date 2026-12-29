@@ -1,7 +1,7 @@
 monster("The Pale Worm", {
 	description = "The Pale Worm",
 	health = 435000, experience = 30000, speed = 125,
-	outfit = { look = 1272 },
+	outfit = { look = 1272, addons = 1 },
 	race = "undead",
 	corpse = 32702,
 	reward_boss = true, pushes_creatures = false,

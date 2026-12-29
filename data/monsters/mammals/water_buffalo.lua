@@ -1,6 +1,6 @@
 monster("Water Buffalo", {
 	health = 390, experience = 20, speed = 75,
-	outfit = { look = 523 },
+	outfit = { look = 523, addons = 3 },
 	corpse = 17421,
 	pushes_items = false, prey = false,
 

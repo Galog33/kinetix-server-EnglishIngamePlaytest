@@ -1,7 +1,7 @@
 monster("Arachir the Ancient One", {
 	description = "Arachir the Ancient One",
 	health = 1600, experience = 1800, speed = 143,
-	outfit = { look = 287 },
+	outfit = { look = 287, addons = 2 },
 	race = "undead",
 	corpse = 8109,
 	reward_boss = true,

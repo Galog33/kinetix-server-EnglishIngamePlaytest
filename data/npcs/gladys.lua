@@ -27,7 +27,7 @@ npc("Gladys", {
 		{ "werebadger claws", sell = 160 },
 		{ "werebadger skull", sell = 185 },
 		{ "werebear fur", sell = 185 },
-		{ "werebear skull", id = 22057, sell = 195 },
+		{ "werebear skull", id = 22057, sell = 185 },
 		{ "wereboar hooves", sell = 175 },
 		{ "wereboar loincloth", sell = 1500 },
 		{ "wereboar tusk", id = 22054, sell = 165 },

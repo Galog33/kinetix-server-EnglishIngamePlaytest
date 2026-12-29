@@ -3,7 +3,7 @@
 monster("Bakragore", {
 	description = "Bakragore",
 	health = 660000, experience = 15000000, speed = 250,
-	outfit = { look = 1671 },
+	outfit = { look = 1671, addons = 3 },
 	race = "undead",
 	corpse = 44012,
 	reward_boss = true,

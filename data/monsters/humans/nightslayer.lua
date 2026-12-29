@@ -1,7 +1,7 @@
 -- ASSUMED(15.40): the attacks, the defenses and the loot besides the midnight shard
 monster("Nightslayer", {
 	health = 400, experience = 250, speed = 130,
-	outfit = { look = 152, head = 95, body = 95, legs = 95, feet = 95 },
+	outfit = { look = 152, head = 95, body = 95, legs = 95, feet = 95, addons = 3 },
 	corpse = 18174,
 	pushes_items = false, prey = false,
 

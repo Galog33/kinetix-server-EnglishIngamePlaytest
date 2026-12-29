@@ -1,7 +1,7 @@
 monster("Alptramun", {
 	description = "Alptramun",
 	health = 320000, experience = 55000, speed = 125,
-	outfit = { look = 1143 },
+	outfit = { look = 1143, addons = 2 },
 	corpse = 30155,
 	reward_boss = true,
 

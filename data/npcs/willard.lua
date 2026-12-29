@@ -108,7 +108,7 @@ local npcHandler = npc("Willard", {
 		{ "viking helmet", buy = 265, sell = 66 },
 		{ "viking shield", buy = 260, sell = 85 },
 		{ "vortex bolt", buy = 6 },
-		{ "war hammer", buy = 10000, sell = 450 },
+		{ "war hammer", buy = 10000, sell = 470 },
 		{ "wooden shield", buy = 15, sell = 5 },
 	},
 	messages = {

@@ -2,7 +2,7 @@ local npcHandler = npc("Bolfona", {
 	outfit = { look = 160, head = 37, body = 16, legs = 54, feet = 114 },
 	shop = {
 		{ "bread", buy = 4 },
-		{ "cheese", buy = 4 },
+		{ "cheese", buy = 6 },
 		{ "ham", buy = 8 },
 		{ "meat", buy = 5 },
 		{ "mug of beer", id = 2880, buy = 2, count = 3 },

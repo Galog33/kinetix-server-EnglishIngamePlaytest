@@ -1,6 +1,6 @@
 monster("Twisted Shaper", {
 	health = 2500, experience = 2050, speed = 140,
-	outfit = { look = 932, head = 105, feet = 94 },
+	outfit = { look = 932, head = 105, feet = 94, addons = 1 },
 	corpse = 25068,
 	pushes_creatures = false,
 

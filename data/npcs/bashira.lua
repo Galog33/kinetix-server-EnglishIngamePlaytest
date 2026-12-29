@@ -34,7 +34,7 @@ npc("Bashira", {
 		{ "waterskin of water", id = 2901, buy = 10, count = 1 },
 		{ "wooden hammer", sell = 15 },
 		{ "worm", buy = 1 },
-		{ "vial of water", id = 2874, buy = 10, count = 1 },
+		{ "vial of water", id = 2874, buy = 20, count = 1 },
 	},
 	messages = {
 		greet = "Welcome, |PLAYERNAME|.",
