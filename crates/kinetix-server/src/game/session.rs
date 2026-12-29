@@ -14,10 +14,25 @@ use super::{SessionId, session_ended, social::Shown};
 /// ASSUMED(15.40): the limit used by Canary; the official one is unknown.
 const MAX_KNOWN: usize = 1300;
 
+/// Whose eyes a client sees with.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Sight {
+    Own,
+    /// Those of another player, who has the rest of it as a guest. What the
+    /// own body would see is not written.
+    Of(CreatureId),
+    /// The part of the client of this one that shows what another sees.
+    Guest(CreatureId),
+}
+
 /// The game's side of a connected client.
 #[derive(Debug)]
 pub struct Session {
     pub id: SessionId,
+    pub sight: Sight,
+    /// Those of the staff who see what this client sees. Hardly ever anyone,
+    /// and then each message is still made only once.
+    pub guests: Vec<Session>,
     outbox: mpsc::Sender<Vec<u8>>,
     pending: Vec<u8>,
     keeping_up: bool,
@@ -36,6 +51,8 @@ impl Session {
     pub fn new(id: SessionId, outbox: mpsc::Sender<Vec<u8>>) -> Self {
         Self {
             id,
+            sight: Sight::Own,
+            guests: Vec::new(),
             outbox,
             pending: Vec::new(),
             keeping_up: true,
@@ -52,18 +69,73 @@ impl Session {
         self.channels.iter().any(|it| it.number() == channel)
     }
 
-    /// Adds messages to the next frame.
+    /// A second way to the same client, for what `whom` sees there.
+    pub fn guest(&self, whom: CreatureId, known: Known) -> Self {
+        let mut guest = Self::new(self.id, self.outbox.clone());
+        guest.sight = Sight::Guest(whom);
+        guest.known = known;
+        guest
+    }
+
+    /// Adds messages to the next frame that are only for this client. Whoever
+    /// watches it does not get them: private talks, windows, what it owns.
     pub fn write(&mut self, write: impl FnOnce(&mut Writer)) {
+        if matches!(self.sight, Sight::Guest(_)) {
+            return;
+        }
         let mut writer = Writer::default();
         write(&mut writer);
         self.append(&writer);
     }
 
-    /// Like [`write`](Self::write), for messages that show creatures.
-    pub fn write_seen(&mut self, write: impl FnOnce(&mut Writer, &mut Known)) {
+    /// Like [`write`](Self::write), for what is on the screen: also for those
+    /// who watch, and not for who is watching someone else.
+    pub fn show(&mut self, write: impl FnOnce(&mut Writer)) {
+        if matches!(self.sight, Sight::Of(_)) {
+            return;
+        }
+        let mut writer = Writer::default();
+        write(&mut writer);
+        self.append(&writer);
+        for guest in &mut self.guests {
+            guest.append(&writer);
+        }
+    }
+
+    /// Like [`show`](Self::show), for messages that show creatures. Each client
+    /// knows others, so that it is written again for each.
+    pub fn show_seen(&mut self, write: impl Fn(&mut Writer, &mut Known)) {
+        if matches!(self.sight, Sight::Of(_)) {
+            return;
+        }
+        self.append_seen(&write);
+        for guest in &mut self.guests {
+            guest.append_seen(&write);
+        }
+    }
+
+    fn append_seen(&mut self, write: &impl Fn(&mut Writer, &mut Known)) {
         let mut writer = Writer::default();
         write(&mut writer, &mut self.known);
         self.append(&writer);
+    }
+
+    /// Like [`show`](Self::show), only for clients that know this creature.
+    pub fn show_known(&mut self, number: u32, write: impl Fn(&mut Writer)) {
+        self.show_seen(|writer, known| {
+            if known.has(number) {
+                write(writer);
+            }
+        });
+    }
+
+    /// Tells something about what is on the screen, which also reaches who is
+    /// watching someone else: it may be the answer to a command.
+    pub fn tell(&mut self, write: impl FnOnce(&mut Writer)) {
+        match self.sight {
+            Sight::Of(_) => self.write(write),
+            Sight::Own | Sight::Guest(_) => self.show(write),
+        }
     }
 
     fn append(&mut self, writer: &Writer) {
@@ -115,6 +187,11 @@ impl Known {
     #[must_use]
     pub fn has(&self, number: u32) -> bool {
         self.creatures.contains_key(&number)
+    }
+
+    /// The client will be told about it as if for the first time.
+    pub fn forget(&mut self, number: u32) {
+        self.creatures.remove(&number);
     }
 
     /// Registers a creature about to be shown to someone at `viewer`.

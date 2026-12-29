@@ -4,10 +4,7 @@
 -- What the staff sees of players.
 local presence = include("presence")
 
-local BOOK = 6528 -- the texts show as written on it
-local SLOTS = { "Helmet", "Amulet", "Backpack", "Armor", "Right hand", "Left hand", "Legs", "Boots", "Ring", "Arrow" }
 local SKILLS = { "fist", "club", "sword", "axe", "distance", "shielding", "fishing" }
-local MOST_LINES = 400
 
 on.say({
 	words = "/info",
@@ -73,40 +70,22 @@ on.say({
 	end,
 })
 
-local function described(item)
-	local name, count = item:name(), item:count()
-	return count > 1 and ("%s (%dx)"):format(name, count) or name
-end
-
-local function list(lines, item, depth)
-	for _, inside in ipairs(item:contents() or {}) do
-		if #lines >= MOST_LINES then
-			return
-		end
-		lines[#lines + 1] = ("-"):rep(depth) .. "> " .. described(inside)
-		list(lines, inside, depth + 2)
-	end
-end
-
 on.say({
 	words = "/spy",
 	access = "gamemaster",
-	about = "Shows what a player wears and carries.",
-	takes = { { "player", "player", below = true } },
+	about = "Shows live what a player sees, until you say /spy cancel.",
+	takes = { { "player", "player", below = true, word = "cancel" } },
 	run = function(player, given)
-		local lines = { "Equipment of " .. given.player:name() }
-		for slot, name in ipairs(SLOTS) do
-			local item = given.player:worn(slot)
-			lines[#lines + 1] = ""
-			lines[#lines + 1] = name .. ": " .. (item and described(item) or "empty")
-			if item then
-				list(lines, item, 1)
+		if given.player == "cancel" then
+			if not player:stop_watching() then
+				player:refuse("You are not watching anyone.")
 			end
+			return
 		end
-		if #lines >= MOST_LINES then
-			lines[#lines + 1] = "There is more than what fits here."
+		local watches, reason = player:watch(given.player)
+		if not watches then
+			player:refuse(reason)
 		end
-		player:show_text(BOOK, table.concat(lines, "\n"))
 	end,
 })
 

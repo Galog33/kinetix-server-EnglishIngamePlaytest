@@ -4,7 +4,9 @@
 //! The bosstiary: how well a player knows each boss, what this gives and the
 //! bosses that leave more for it.
 
-use std::sync::Arc;
+use std::{collections::BTreeMap, sync::Arc};
+
+use kinetix_core::Data;
 
 use crate::{Creature, CreatureId, Feat, GameEvent, MonsterKind, Refusal, World};
 
@@ -78,6 +80,10 @@ pub struct Boosted {
     pub day: u32,
 }
 
+/// Where the website reads what was chosen for today, as a name and a race.
+const TODAYS_CREATURE: &str = "boosted.creature";
+const TODAYS_BOSS: &str = "boosted.boss";
+
 /// Points that open the second place.
 pub const SECOND_PLACE: u32 = 1500;
 /// What the boss of the day gives more, in a hundred.
@@ -144,6 +150,20 @@ impl World {
             boss: chance.pick(&bosses).copied().unwrap_or(0),
             day,
         };
+        let creature = self.beast(self.boosted.beast).map(|it| it.name.clone());
+        let boss = self.boss(self.boosted.boss).map(|it| it.name.clone());
+        for (place, name, race) in [
+            (TODAYS_CREATURE, creature, self.boosted.beast),
+            (TODAYS_BOSS, boss, self.boosted.boss),
+        ] {
+            let told = name.map(|name| {
+                Data::Map(BTreeMap::from([
+                    ("name".to_owned(), Data::Text(name.to_string())),
+                    ("race".to_owned(), Data::Whole(race.into())),
+                ]))
+            });
+            self.data.set(place, told);
+        }
     }
 
     /// After each server save one boss may leave its place for free.

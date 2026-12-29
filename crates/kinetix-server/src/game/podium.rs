@@ -214,8 +214,10 @@ fn write_creatures(
 /// other closely.
 pub fn write_closeness(session: &mut Session, world: &World, viewer: CreatureId, id: CreatureId) {
     let number = world.creature(id).map(Creature::number);
-    if let Some(number) = number.filter(|&it| viewer != id && session.known.has(it)) {
+    if let Some(number) = number.filter(|_| viewer != id) {
         let state = world.closeness_state(viewer, id);
-        session.write(|writer| protocol::inspection_state(writer, number, state));
+        session.show_known(number, |writer| {
+            protocol::inspection_state(writer, number, state);
+        });
     }
 }

@@ -7,7 +7,7 @@ use kinetix_game::{Creature, Demand, Gate, Silence, Verdict};
 
 use crate::object::Who;
 
-use super::Natives;
+use super::{Natives, outcome};
 
 fn silence(name: &str) -> Option<Silence> {
     match name {
@@ -21,6 +21,12 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("hide", |world, (who, hidden): (Who, bool)| {
         world.hide(who.0, hidden);
         world.is_hidden(who.0) == hidden
+    })?;
+    natives.change("watch", |world, (who, whom): (Who, Who)| {
+        outcome(world.watch(who.0, whom.0))
+    })?;
+    natives.change("stop_watching", |world, who: Who| {
+        world.stop_watching(who.0)
     })?;
     natives.change(
         "give_reward",

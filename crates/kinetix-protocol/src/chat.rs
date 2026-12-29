@@ -31,6 +31,17 @@ pub enum Heard {
     Npc(Position),
 }
 
+impl Heard {
+    /// Whether it is said in the open, for whoever is near.
+    #[must_use]
+    pub fn is_aloud(self) -> bool {
+        !matches!(
+            self,
+            Self::Private | Self::Channel(_) | Self::Officer(_) | Self::Notice(_)
+        )
+    }
+}
+
 /// `statement` identifies what was said, for reports. It is never zero.
 pub fn talk(
     writer: &mut Writer,

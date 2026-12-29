@@ -1,14 +1,14 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! What only the staff does: hide, silence players, close the world and clean
+//! What only the staff does: hide, watch and silence players, close the world and clean
 //! the map.
 
 use kinetix_core::{Attributes, Data, Position};
 use kinetix_data::items::Layer;
 
 use crate::{
-    Creature, CreatureId, GameEvent, World,
+    Creature, CreatureId, GameEvent, Refusal, World,
     item::{Entry, Place},
 };
 
@@ -190,6 +190,55 @@ impl World {
     pub fn has_staff_named(&self, name: &str) -> bool {
         let id = self.player_named(name.trim());
         id.is_some_and(|id| self.has_access(id) && !self.is_hidden(id))
+    }
+
+    /// Someone of the staff asks to see what a player of a lower rank does.
+    /// Its body stays where it is, and nobody can harm it.
+    ///
+    /// # Errors
+    /// Fails for who is not of the staff and for whoever it may not watch.
+    pub fn watch(&mut self, id: CreatureId, whom: CreatureId) -> Result<(), Refusal> {
+        let rank = |id| Some(self.creature(id)?.player()?.rank);
+        let is_below = rank(whom) < rank(id) && rank(whom).is_some();
+        if !self.has_access(id) || !is_below {
+            return Err(Refusal::NotPossible);
+        }
+        self.stop_walking(id);
+        self.attack(id, None);
+        self.close_all(id);
+        self.cancel_trade(id);
+        self.part_from_all(id);
+        self.set_watching(id, true);
+        self.watches.push((id, Some(whom)));
+        Ok(())
+    }
+
+    /// Asks to see through its own eyes again. False if it already does.
+    pub fn stop_watching(&mut self, id: CreatureId) -> bool {
+        let watches = self.is_watching(id);
+        if watches {
+            self.watches.push((id, None));
+        }
+        watches
+    }
+
+    #[must_use]
+    pub fn is_watching(&self, id: CreatureId) -> bool {
+        let player = self.creature(id).and_then(Creature::player);
+        player.is_some_and(|player| player.watches)
+    }
+
+    /// Notes whether the client of a player really shows another one.
+    pub fn set_watching(&mut self, id: CreatureId, watches: bool) {
+        if let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) {
+            player.watches = watches;
+        }
+    }
+
+    /// What was asked with [`watch`](Self::watch) and
+    /// [`stop_watching`](Self::stop_watching), in order.
+    pub fn take_watches(&mut self) -> Vec<(CreatureId, Option<CreatureId>)> {
+        std::mem::take(&mut self.watches)
     }
 
     #[must_use]

@@ -21,7 +21,7 @@ fn small(value: u32) -> u16 {
 
 pub fn write_stats(session: &mut Session, world: &World, id: CreatureId) {
     if let Some(stats) = stats_of(world, id) {
-        session.write(|writer| protocol::stats(writer, &stats));
+        session.show(|writer| protocol::stats(writer, &stats));
     }
 }
 
@@ -90,7 +90,7 @@ pub fn client_element(element: Element) -> u8 {
 pub fn write_skills(session: &mut Session, world: &World, id: CreatureId) {
     if let Some(player) = world.creature(id).and_then(Creature::player) {
         let skills = skills_of(world, id, player);
-        session.write(|writer| protocol::skills(writer, &skills));
+        session.show(|writer| protocol::skills(writer, &skills));
     }
 }
 
@@ -220,7 +220,7 @@ pub fn write_states(session: &mut Session, world: &World, id: CreatureId) {
     if creature.player().is_some_and(Player::is_locked) {
         states = states & !FIGHT | LOCKED;
     }
-    session.write(|writer| {
+    session.show(|writer| {
         protocol::player_states(writer, states, taint);
         protocol::resting(writer, rests);
     });
@@ -237,7 +237,7 @@ pub fn write_monk(session: &mut Session, world: &World, id: CreatureId) {
         Virtue::Sustain => Some(276),
     };
     let (harmony, serene) = (player.harmony, world.is_serene(id));
-    session.write(|writer| {
+    session.show(|writer| {
         protocol::monk(writer, Monk::Harmony(harmony));
         protocol::monk(writer, Monk::Serene(serene));
         protocol::monk(writer, Monk::Virtue(virtue));
@@ -257,14 +257,14 @@ pub fn write_unjustified(session: &mut Session, world: &World, id: CreatureId) {
         0
     };
     let kills = [day, day_left, week, week_left, month, month_left];
-    session.write(|writer| protocol::unjustified(writer, kills, days));
+    session.show(|writer| protocol::unjustified(writer, kills, days));
 }
 
 /// In how many fights with players it is.
 pub fn write_fights(session: &mut Session, world: &World, id: CreatureId) {
     if world.realm.has_stances() {
         let count = world.count_fights(id);
-        session.write(|writer| protocol::open_fights(writer, count));
+        session.show(|writer| protocol::open_fights(writer, count));
     }
 }
 
@@ -288,7 +288,7 @@ pub fn write_tactics(session: &mut Session, world: &World, id: CreatureId) {
             pvp: _,
         } = player.tactics;
         let pvp = world.stance(id) as u8;
-        session.write(|writer| protocol::tactics(writer, chases, secure, pvp));
+        session.show(|writer| protocol::tactics(writer, chases, secure, pvp));
     }
 }
 
@@ -312,7 +312,9 @@ pub fn echo_seen(creature: &Creature) -> Option<EchoView> {
 pub fn write_icons(session: &mut Session, world: &World, viewer: CreatureId, id: CreatureId) {
     if let Some(number) = world.creature(id).map(Creature::number) {
         let icons = icons_seen(world, viewer, id);
-        session.write(|writer| protocol::creature_icons(writer, number, &icons));
+        session.show_known(number, |writer| {
+            protocol::creature_icons(writer, number, &icons);
+        });
     }
 }
 
@@ -398,7 +400,7 @@ pub fn write_blow(session: &mut Session, viewer: CreatureId, dealt: &Dealt) {
         ),
         (Side::Witness, None) => (Counted::DealtByOthers, format!("{victim} loses {lost}.")),
     };
-    session.write(|writer| write_amounts(writer, kind, dealt, &text));
+    session.show(|writer| write_amounts(writer, kind, dealt, &text));
 }
 
 pub fn write_healing(session: &mut Session, viewer: CreatureId, dealt: &Dealt) {
@@ -432,7 +434,7 @@ pub fn write_healing(session: &mut Session, viewer: CreatureId, dealt: &Dealt) {
             format!("{victim} was healed for {gained}."),
         ),
     };
-    session.write(|writer| write_amounts(writer, kind, dealt, &text));
+    session.show(|writer| write_amounts(writer, kind, dealt, &text));
 }
 
 pub fn write_death(session: &mut Session, world: &World, id: CreatureId) {

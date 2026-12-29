@@ -57,6 +57,42 @@ fn world() -> World {
     world
 }
 
+#[test]
+fn who_watches_leaves_a_body_that_nobody_harms() {
+    let mut world = world();
+    let keeper = player(&mut world, "Keeper", 4, 0);
+    let peer = player(&mut world, "Peer", 4, 1);
+    let guest = player(&mut world, "Guest", 1, 2);
+    for id in [keeper, peer, guest] {
+        let creature = world.creature_mut(id).unwrap();
+        creature.player_mut().unwrap().level = 100;
+    }
+    assert!(world.may_harm(guest, keeper).is_ok());
+
+    // Only downwards, and never oneself.
+    for (id, whom) in [
+        (guest, keeper),
+        (guest, guest),
+        (keeper, peer),
+        (keeper, keeper),
+    ] {
+        assert!(world.watch(id, whom).is_err());
+        assert!(!world.is_watching(id));
+    }
+    assert!(!world.stop_watching(keeper));
+    assert!(world.take_watches().is_empty());
+
+    world.watch(keeper, guest).unwrap();
+    assert!(world.is_watching(keeper));
+    assert!(world.may_harm(guest, keeper).is_err());
+    assert!(world.stop_watching(keeper));
+    let asked = world.take_watches();
+    assert_eq!(asked, [(keeper, Some(guest)), (keeper, None)]);
+    world.set_watching(keeper, false);
+    assert!(world.may_harm(guest, keeper).is_ok());
+    assert_eq!(world.creature(keeper).unwrap().position(), at(0));
+}
+
 fn player(world: &mut World, name: &str, rank: u8, x: u16) -> CreatureId {
     let mut player = Player::default();
     player.character = u32::from(x) + 1;

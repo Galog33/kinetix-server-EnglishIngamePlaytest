@@ -139,7 +139,7 @@ local SPANS = { position = 3 }
 
 local options = {
 	optional = "boolean", otherwise = true, below = "boolean", least = "number", most = "number", of = "table",
-	longest = "number",
+	longest = "number", word = "string",
 }
 
 local function prepared(takes)
@@ -179,6 +179,7 @@ local function usage_of(word, takes)
 	local parts = {}
 	for index, told in ipairs(takes or {}) do
 		local shown = told.kind == "choice" and table.concat(told.of, "|") or told.kind == "position" and "x, y, z" or told.shown
+		shown = told.word and shown .. "|" .. told.word or shown
 		parts[index] = told.optional and "[" .. shown .. "]" or shown
 	end
 	return word .. (#parts > 0 and " " or "") .. table.concat(parts, ", ")
@@ -224,7 +225,12 @@ local function understood(player, word, text, takes)
 	for index, told in ipairs(takes) do
 		local part = parts[index]
 		if part and part ~= "" then
-			local value, reason = read[told.kind](player, part, told)
+			local value, reason
+			if told.word and part:lower() == told.word then
+				value = told.word
+			else
+				value, reason = read[told.kind](player, part, told)
+			end
 			if value == nil then
 				return nil, reason
 			end
@@ -250,7 +256,8 @@ local known = { words = true, access = true, about = true, takes = true, run = t
 -- Kinds in `takes`: "text", "number" (`least`, `most`), "choice" (`of`),
 -- "player", "creature", "character", "item", "monster" and "position". Any may
 -- be `optional`, or have in `otherwise` what it is when left out; for a player,
--- "oneself". With `below`, nobody of the same rank or above. Without `takes`,
+-- "oneself". With `below`, nobody of the same rank or above. With `word`, that
+-- word may be said instead, and is what is given. Without `takes`,
 -- whatever comes after the word is in `given.text`.
 function environment.on.say(told)
 	if type(told) ~= "table" or type(told.run) ~= "function" then

@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use kinetix_core::{Direction, Element, Position, Resistances, Spot, StoredItem};
+use kinetix_core::{Data, Direction, Element, Position, Resistances, Spot, StoredItem};
 use kinetix_data::{
     items::{Extra, ItemType, ItemTypes, Layer, Role},
     map::BaseMap,
@@ -1709,6 +1709,18 @@ fn the_boss_of_the_day_counts_three_times_and_changes_at_the_server_save() {
     world.set_time(start + HOUR);
     world.choose_boosted();
     assert_eq!(world.boosted().day, day + 1);
+    // The website reads there which ones they are.
+    let race = |place: &str| match world.data.get(place) {
+        Some(Data::Map(told)) => told.get("race").and_then(Data::whole),
+        _ => None,
+    };
+    let today = world.boosted();
+    assert_eq!(
+        race("boosted.creature").unwrap_or(0),
+        i64::from(today.beast)
+    );
+    assert_eq!(race("boosted.boss").unwrap_or(0), i64::from(today.boss));
+    assert!(race("boosted.creature").is_some() || race("boosted.boss").is_some());
 }
 
 #[test]

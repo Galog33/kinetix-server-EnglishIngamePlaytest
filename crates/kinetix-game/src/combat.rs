@@ -247,6 +247,10 @@ impl World {
         if victim.monster().is_none() && victim.player().is_none() {
             return Err(Refusal::CannotAttackCreature);
         }
+        // Nobody is there to defend it.
+        if victim.player().is_some_and(|player| player.watches) {
+            return Err(Refusal::CannotAttackPlayer);
+        }
         // Monsters leave each other alone, unless they take sides.
         if player(one).is_none() && !self.has_quarrel(one, other) {
             return Err(Refusal::CannotAttackCreature);
@@ -899,7 +903,7 @@ impl World {
         amount: u32,
         by: Option<CreatureId>,
     ) {
-        if self.creature(id).is_some_and(Creature::is_immune) {
+        if self.creature(id).is_some_and(Creature::is_immune) || self.is_watching(id) {
             return;
         }
         let resistance = self.resistance(id, element).min(100);

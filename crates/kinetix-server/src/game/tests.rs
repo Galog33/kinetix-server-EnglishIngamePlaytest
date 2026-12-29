@@ -30,6 +30,8 @@ use kinetix_game::{Choice, CoinSale, MarketOrder, Order, Verdict, Wanted};
 
 use super::*;
 
+mod watching;
+
 const GRASS: u16 = 100;
 const COIN: u16 = 101;
 const TIBIA_COIN: u16 = 22118;

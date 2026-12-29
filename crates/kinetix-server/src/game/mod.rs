@@ -42,6 +42,7 @@ mod tasks;
 mod team;
 mod trade;
 mod view;
+mod watching;
 mod wheel;
 
 use std::{
@@ -79,7 +80,7 @@ pub use line::{RUSH, Room, after_rush};
 pub use pace::Beat;
 use pace::{Pace, Part};
 use rankings::Rankings;
-use session::Session;
+use session::{Session, Sight};
 
 /// One login of one client. A character that logs in again gets another.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -421,6 +422,7 @@ impl Game {
             }
             self.collect_mail();
             self.scripts.settle(now);
+            self.meet_watches();
             self.show_tracked_missions();
             self.start_orders();
             self.collect_names();
@@ -546,6 +548,7 @@ impl Game {
             self.remove(id);
             return;
         }
+        self.end_watching(id);
         self.clients.get().leave_channels(&self.world.borrow(), id);
         let session = self.clients.get().by_player.remove(&id);
         if let Some(session) = session {
@@ -612,6 +615,9 @@ impl Game {
 
     fn input(&mut self, id: CreatureId, message: ClientMessage) {
         let now = self.now();
+        let Some(message) = self.heed_watcher(id, message) else {
+            return;
+        };
         // Only what the client sends by itself says nothing about the player.
         if message != ClientMessage::Ping {
             self.world.borrow_mut().note_activity(id);
@@ -1063,6 +1069,7 @@ impl Game {
         // NPCs forget whoever leaves.
         self.world.borrow_mut().part_from_all(id);
         self.scripts.settle(self.now());
+        self.end_watching(id);
         self.scripts.logout(id, self.now());
         self.save(id, true);
         self.clients.get().leave_channels(&self.world.borrow(), id);
@@ -1199,6 +1206,7 @@ impl Game {
                 return refuse(&outbox, one_only);
             }
             // The newest login takes the character over, as it is now.
+            self.end_watching(id);
             self.clients.get().leave_channels(&self.world.borrow(), id);
             let old = self.clients.get().by_player.remove(&id);
             if let Some(old) = old {
@@ -1392,6 +1400,13 @@ impl Game {
             for (&id, session) in &mut self.clients.get().by_player {
                 if !session.flush() {
                     lost.push(id);
+                }
+                for guest in &mut session.guests {
+                    if let Sight::Guest(watcher) = guest.sight
+                        && !guest.flush()
+                    {
+                        lost.push(watcher);
+                    }
                 }
             }
             if lost.is_empty() {

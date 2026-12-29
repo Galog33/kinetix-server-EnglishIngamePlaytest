@@ -126,7 +126,9 @@ const SAID: &[(&str, &str)] = &[
     // Watching.
     ("/info Bela", ""),
     ("/mc", "Nobody plays more than one"),
+    ("/spy cancel", "You are not watching anyone."),
     ("/spy Bela", ""),
+    ("/spy cancel", ""),
     ("/listplayers all", ""),
     ("/active", ""),
     // Travel.

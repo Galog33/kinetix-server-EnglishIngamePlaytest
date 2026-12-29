@@ -172,6 +172,8 @@ pub struct World {
     /// What the staff did and decided since the server last looked.
     pub(crate) deeds: Vec<crate::StaffDeed>,
     pub(crate) verdicts: Vec<(CreatureId, crate::Verdict)>,
+    /// Who of the staff asked to see what a player does, or to come back.
+    pub(crate) watches: Vec<(CreatureId, Option<CreatureId>)>,
     /// How many times each product of the store was bought.
     pub(crate) sales: FxHashMap<Box<str>, u32>,
     /// Those that serve each master.

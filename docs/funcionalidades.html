@@ -190,6 +190,9 @@
 <article><div><h3>Comandos da equipe</h3><span class="s full">Provado em jogo</span></div><div><p>Ficar invisível para os jogadores (<i>/ghost</i>), silenciar (<i>/mute</i>), ver quem joga do mesmo endereço (<i>/mc</i>), gravar tudo (<i>/save</i>), limpar o chão (<i>/clean</i>), abrir, fechar ou desligar o mundo, criar itens e monstros, viajar e cuidar de personagens. Cada comando confere o que recebe, só existe para quem tem o cargo e fica anotado com o nome de quem usou.</p>
 <p class="note">A maior parte só passou por teste automático, um comando de cada vez, no mapa real. Falta: recarregar scripts com o servidor aberto.</p>
 </div></article>
+<article><div><h3>Assistir a um jogador ao vivo</h3><span class="s full">Provado em jogo</span></div><div><p>Para a equipe: <i>/spy nome</i> mostra na hora o que aquele jogador vê: o mapa em volta, a vida, os itens, as mochilas abertas e o que se fala perto dele. Ele não percebe. <i>/spy cancel</i> traz de volta ao próprio corpo, no lugar exato onde ele ficou. Se o jogador sair, a volta é automática.</p>
+<p class="note">Conversas particulares, canais e janelas como a loja e o market não aparecem. Só foi provado com o OTClient. Falta: abrir a transmissão para os jogadores assistirem.</p>
+</div></article>
 <article><div><h3>Banimentos e contas congeladas</h3><span class="s full">Provado em jogo</span></div><div><p>A equipe bane pelo jogo com <i>/ban</i>, <i>/ipban</i> e <i>/unban</i>. Quem é banido sai na hora e não entra de novo até o prazo acabar. O que é decidido no site também vale: banimento da conta ou do endereço e conta congelada tiram do jogo em até 30 segundos.</p>
 <p class="note">O banimento de endereço e a conta congelada só na economia passaram por teste automático.</p>
 </div></article>
@@ -203,7 +206,8 @@
 </div></article>
 <article><div><h3>Procurar grupo</h3><span class="s full">Provado em jogo</span></div><div><p>Anunciar um grupo com níveis, vocações, vagas e horário, receber pedidos e conversar no canal do grupo.</p>
 </div></article>
-<article><div><h3>Guildas</h3><span class="s full">Provado em jogo</span></div><div><p>Emblemas, canal (com convidados de fora), mensagem do dia, banco da guilda e guerras. Criar a guilda e mudar membros é feito no site.</p>
+<article><div><h3>Guildas</h3><span class="s full">Provado em jogo</span></div><div><p>Emblemas, canal (com convidados de fora), mensagem do dia, banco da guilda e guerras.</p>
+<p class="note">Falta: criar a guilda e mudar membros dentro do jogo. O que é feito pelo site ainda não chega lá.</p>
 </div></article>
 <article><div><h3>Amigos da conta</h3><span class="s full">Provado em jogo</span></div><div><p>Pela janela Social, contas se convidam e viram amigas, em três grupos: contato, amigo e amigo próximo. Cada conta escolhe o que cada grupo e os desconhecidos veem dela, esconde insígnias e bloqueia quem não quer.</p>
 </div></article>
@@ -256,7 +260,7 @@
 <p class="note">Vem desligada: basta ativar <code>[backup]</code> na configuração. Usa os programas que vêm com o MySQL. Falta medir com um banco grande.</p>
 </div></article>
 <article><div><h3>Começar do zero</h3><span class="s full">Provado em jogo</span></div><div><p>Com dois bancos MySQL vazios, o servidor cria as tabelas do jogo e as de contas. O site completa o resto e cuida de criar a conta e do login.</p>
-<p class="note">Falta: o site mostrar o nível e os itens de agora. Por enquanto, ele mostra o personagem como foi criado.</p>
+<p class="note">O site mostra o que acontece no jogo: nível, vocação, rankings, mortes, quem está online e a criatura e o chefe do dia. Isso foi conferido com testes automáticos e abrindo as páginas, ainda sem jogadores dentro. Falta: as guildas.</p>
 </div></article>
 <article><div><h3>Personagens vindos do Canary</h3><span class="s half">Teste automático</span></div><div><p>Uma ferramenta à parte, em Python, copia itens, missões, bestiário, casas e guildas para o banco do jogo, sem alterar nada no antigo. O servidor não faz mais isso.</p>
 <p class="note">Quem começa do zero não precisa dela. Vem na pasta <code>tools</code>; o LEIA-ME explica como usar.</p>

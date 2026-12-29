@@ -27,7 +27,7 @@ pub fn write_time(session: &mut Session, world: &World) {
     let minutes = world.time_of_day();
     let part = |value: u16| u8::try_from(value).unwrap_or(0);
     let (level, color) = world.daylight();
-    session.write(|writer| {
+    session.show(|writer| {
         protocol::tibia_time(writer, part(minutes / 60), part(minutes % 60));
         protocol::world_light(writer, level, color);
     });
@@ -92,6 +92,12 @@ fn has_magic_shield(vocation: u8) -> bool {
 
 /// Everything a client needs to start showing the world.
 pub fn write_entrance(session: &mut Session, world: &World, id: CreatureId) {
+    write_scene(session, world, id, true);
+}
+
+/// Everything about a player and what is around it. `entering` is for a client
+/// that is not in the world yet; any other changes the player it shows.
+pub fn write_scene(session: &mut Session, world: &World, id: CreatureId, entering: bool) {
     let Some(creature) = world.creature(id) else {
         return;
     };
@@ -99,11 +105,11 @@ pub fn write_entrance(session: &mut Session, world: &World, id: CreatureId) {
         return;
     };
     let number = creature.number();
-    session.write(|writer| {
+    session.show(|writer| {
         let stances = world.realm.has_stances();
         protocol::enter_world(writer, number, stances, world.realm.is_peaceful());
     });
-    write_whole_map(session, world, id, creature.position(), true);
+    write_whole_map(session, world, id, creature.position(), entering);
     for slot in 1..=slot::STORE_INBOX {
         write_worn(session, world, id, slot);
     }
@@ -111,7 +117,7 @@ pub fn write_entrance(session: &mut Session, world: &World, id: CreatureId) {
     status::write_skills(session, world, id);
     write_time(session, world);
     let (light, color) = creature.light();
-    session.write(|writer| {
+    session.show(|writer| {
         protocol::creature_light(writer, number, light, color);
     });
     write_basics(session, world, id);
@@ -161,7 +167,7 @@ pub fn write_basics(session: &mut Session, world: &World, id: CreatureId) {
         magic_shield: has_magic_shield(player.vocation),
     };
     let spells = world.known_spells(id);
-    session.write(|writer| {
+    session.show(|writer| {
         protocol::basic_data(writer, basics, &spells);
         protocol::known_spells(writer, &spells);
     });
@@ -170,7 +176,7 @@ pub fn write_basics(session: &mut Session, world: &World, id: CreatureId) {
 /// What a player wears in a slot.
 pub fn write_worn(session: &mut Session, world: &World, id: CreatureId, slot: u8) {
     let worn = world.worn(id, slot);
-    session.write(|writer| match worn {
+    session.show(|writer| match worn {
         Some(look) => protocol::worn_item(writer, slot, item_view(look, world.item_types())),
         None => protocol::empty_slot(writer, slot),
     });
@@ -186,7 +192,7 @@ pub fn write_load(session: &mut Session, world: &World, id: CreatureId) {
         let units = if stackable { u32::from(look.count) } else { 1 };
         *amounts.entry((look.type_id, look.tier)).or_default() += units;
     }
-    session.write(|writer| {
+    session.show(|writer| {
         let amounts = amounts.iter();
         protocol::belongings(
             writer,
@@ -201,7 +207,7 @@ pub fn write_load(session: &mut Session, world: &World, id: CreatureId) {
 pub fn write_places(session: &mut Session, world: &World, id: CreatureId) {
     let near = world.is_near_depot(id);
     // The market is still to come.
-    session.write(|writer| protocol::places_at_hand(writer, near, false));
+    session.show(|writer| protocol::places_at_hand(writer, near, false));
 }
 
 pub fn write_stash(session: &mut Session, world: &World, id: CreatureId) {
@@ -242,7 +248,7 @@ pub fn write_window(session: &mut Session, world: &World, id: CreatureId, window
             .map(|item| item_view(item.look(), types))
             .collect(),
     };
-    session.write(|writer| protocol::container(writer, &view));
+    session.show(|writer| protocol::container(writer, &view));
 }
 
 /// What lies on a tile, shown as if it was in a container.
@@ -275,7 +281,7 @@ fn write_field(
         first,
         items: shown.map(|&look| item_view(look, types)).collect(),
     };
-    session.write(|writer| protocol::container(writer, &view));
+    session.show(|writer| protocol::container(writer, &view));
 }
 
 pub fn write_window_change(
@@ -290,7 +296,7 @@ pub fn write_window_change(
     };
     let place = |index| u16::try_from(index).unwrap_or(u16::MAX);
     let types = world.item_types();
-    session.write(|writer| match change {
+    session.show(|writer| match change {
         Change::Added(index, look) => {
             protocol::added_to_container(writer, window, place(index), item_view(look, types));
         }
@@ -316,13 +322,13 @@ pub fn write_tile_change(
         Change::Added(index, look) => {
             if let Some(index) = is_kept(index) {
                 let item = item_view(world.look_seen(viewer, position, look), types);
-                session.write(|writer| protocol::item_added(writer, position, index, item));
+                session.show(|writer| protocol::item_added(writer, position, index, item));
             }
         }
         Change::Changed(index, look) => {
             if let Some(index) = is_kept(index) {
                 let item = item_view(world.look_seen(viewer, position, look), types);
-                session.write(|writer| protocol::item_changed(writer, position, index, item));
+                session.show(|writer| protocol::item_changed(writer, position, index, item));
             }
         }
         Change::Removed(index) => write_removal(session, position, index),
@@ -339,7 +345,7 @@ pub fn write_whole_tile(
     let Some(center) = world.creature(viewer).map(Creature::position) else {
         return;
     };
-    session.write_seen(|writer, known| {
+    session.show_seen(|writer, known| {
         protocol::whole_tile(writer, position, |writer| {
             write_tile(writer, known, world, viewer, center, position)
         });
@@ -357,7 +363,7 @@ pub fn write_appearance(session: &mut Session, world: &World, viewer: CreatureId
         return;
     };
     let shown = creature_view(world, creature, id, viewer);
-    session.write_seen(|writer, known| {
+    session.show_seen(|writer, known| {
         let knowledge = known.meet(shown.id, id, world, place);
         protocol::thing_added(writer, creature.position(), index, &shown, knowledge);
     });
@@ -365,7 +371,7 @@ pub fn write_appearance(session: &mut Session, world: &World, viewer: CreatureId
 
 pub fn write_removal(session: &mut Session, position: Position, index: usize) {
     if let Some(index) = is_kept(index) {
-        session.write(|writer| protocol::thing_removed(writer, position, index));
+        session.show(|writer| protocol::thing_removed(writer, position, index));
     }
 }
 
@@ -382,7 +388,7 @@ pub fn write_own_move(
     if let Some(index) = kept
         && is_one_step(from, to)
     {
-        session.write_seen(|writer, known| {
+        session.show_seen(|writer, known| {
             protocol::creature_moved(writer, from, index, to);
             protocol::map_after_step(writer, from, to, |writer, position| {
                 write_tile(writer, known, world, id, to, position)
@@ -415,7 +421,7 @@ pub fn write_move(
         && new_index.is_some()
         && is_one_step(from, to)
     {
-        session.write(|writer| protocol::creature_moved(writer, from, index, to));
+        session.show(|writer| protocol::creature_moved(writer, from, index, to));
         return;
     }
     if left {
@@ -431,7 +437,7 @@ pub fn write_turn(session: &mut Session, world: &World, viewer: CreatureId, id: 
         && let Some(index) = world.stack_index(id).and_then(is_kept)
     {
         let shown = creature_view(world, creature, id, viewer);
-        session.write(|writer| {
+        session.show(|writer| {
             protocol::creature_turned(writer, creature.position(), index, &shown);
         });
     }
@@ -439,7 +445,7 @@ pub fn write_turn(session: &mut Session, world: &World, viewer: CreatureId, id: 
 
 pub fn write_stop(session: &mut Session, world: &World, id: CreatureId) {
     if let Some(creature) = world.creature(id) {
-        session.write(|writer| protocol::snap_back(writer, creature.direction()));
+        session.show(|writer| protocol::snap_back(writer, creature.direction()));
     }
 }
 
@@ -454,7 +460,7 @@ fn write_whole_map(
     center: Position,
     entering: bool,
 ) {
-    session.write_seen(|writer, known| {
+    session.show_seen(|writer, known| {
         protocol::full_map(writer, center, entering, |writer, position| {
             write_tile(writer, known, world, viewer, center, position)
         });
@@ -575,7 +581,7 @@ pub fn write_again(session: &mut Session, world: &World, viewer: CreatureId, id:
     if let Some(creature) = world.creature(id) {
         let shown = creature_view(world, creature, id, viewer);
         let knowledge = protocol::Knowledge::New { forget: shown.id };
-        session.write(|writer| protocol::creature_again(writer, &shown, knowledge));
+        session.show(|writer| protocol::creature_again(writer, &shown, knowledge));
     }
 }
 
@@ -596,11 +602,11 @@ pub fn write_attitude(session: &mut Session, world: &World, viewer: CreatureId, 
         return;
     };
     let is_player = world.creature(world.leader(id));
-    if is_player.is_none_or(|it| it.player().is_none()) || !session.known.has(number) {
+    if is_player.is_none_or(|it| it.player().is_none()) {
         return;
     }
     let blocks = !world.lets_pass(id, viewer);
-    session.write(|writer| {
+    session.show_known(number, |writer| {
         protocol::creature_blocks(writer, number, blocks);
         if world.realm.has_stances() {
             let color = status::frame_color(world, viewer, id);
@@ -619,7 +625,7 @@ pub fn write_marks(session: &mut Session, world: &World, viewer: CreatureId) {
     let near = world.creatures_around(here, super::clients::FARTHEST_VIEW, 0..=MAX_FLOOR);
     for id in near {
         let monster = world.creature(id).filter(|it| it.monster().is_some());
-        if monster.is_some_and(|it| session.known.has(it.number())) {
+        if monster.is_some() {
             status::write_icons(session, world, viewer, id);
         }
     }
@@ -631,7 +637,7 @@ pub fn write_companion(
     world: &World,
     viewer: CreatureId,
     id: CreatureId,
-    news: impl FnOnce(&mut Writer, &Creature),
+    news: impl Fn(&mut Writer, &Creature),
 ) {
     let (Some(creature), Some(place)) = (
         world.creature(id),
@@ -640,7 +646,7 @@ pub fn write_companion(
         return;
     };
     let shown = creature_view(world, creature, id, viewer);
-    session.write_seen(|writer, known| {
+    session.show_seen(|writer, known| {
         if !known.has(shown.id) {
             let knowledge = known.meet(shown.id, id, world, place);
             protocol::creature_again(writer, &shown, knowledge);
@@ -651,7 +657,7 @@ pub fn write_companion(
 
 /// Takes from the list of the party someone who is not in the world any more.
 pub fn unlist_companion(session: &mut Session, number: u32) {
-    session.write_seen(|writer, known| {
+    session.show_seen(|writer, known| {
         if known.has(number) {
             protocol::companion(writer, number, Companion::Shown(false));
         }

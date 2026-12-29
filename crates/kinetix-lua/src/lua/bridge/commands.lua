@@ -92,6 +92,17 @@ function Creature:set_hidden(hidden)
 	return native.hide(self, hidden == true)
 end
 
+-- Someone of the staff sees what a player of a lower rank sees, until it stops
+-- or that player leaves. Its body stays where it is and nobody can harm it.
+function Creature:watch(whom)
+	return native.watch(self, whom)
+end
+
+-- False if it was not watching anyone.
+function Creature:stop_watching()
+	return native.stop_watching(self)
+end
+
 ------------------------------------------------------------------------ looks
 
 -- Everything about how it looks: { lookType, lookHead, lookBody, lookLegs,

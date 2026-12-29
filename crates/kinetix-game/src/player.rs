@@ -35,6 +35,8 @@ pub struct Player {
     pub rank: u8,
     /// Whether only the staff sees it.
     pub(crate) hidden: bool,
+    /// Whether it sees what another player does, away from its body.
+    pub(crate) watches: bool,
     /// Where its client is, which only the staff may ask.
     pub address: Option<std::net::IpAddr>,
     pub vocation: u8,

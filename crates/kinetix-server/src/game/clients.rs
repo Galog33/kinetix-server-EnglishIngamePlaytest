@@ -69,7 +69,7 @@ pub struct Sessions {
 impl Sessions {
     pub fn message(&mut self, id: CreatureId, kind: Message, text: &str) {
         if let Some(session) = self.by_player.get_mut(&id) {
-            session.write(|writer| protocol::message(writer, kind, text));
+            session.tell(|writer| protocol::message(writer, kind, text));
         }
     }
 
@@ -97,9 +97,14 @@ impl Sessions {
             None => self.quotes.next(),
         };
         if let Some(session) = self.by_player.get_mut(&listener) {
-            session.write(|writer| {
+            let write = |writer: &mut Writer| {
                 protocol::talk(writer, number, &creature.name, level, heard, text);
-            });
+            };
+            // What is said in private or in a channel is not for who watches.
+            match heard.is_aloud() {
+                true => session.show(write),
+                false => session.write(write),
+            }
         }
     }
 
@@ -255,7 +260,7 @@ impl Sessions {
     ) {
         for id in self.witnesses(world, places, only) {
             if let Some(session) = self.by_player.get_mut(&id) {
-                session.write(&write);
+                session.show(&write);
             }
         }
     }
@@ -372,7 +377,7 @@ impl Sessions {
                 GameEvent::WindowShown { .. } => {}
                 GameEvent::WindowClosed { id, window } => {
                     if let Some(session) = self.by_player.get_mut(&id) {
-                        session.write(|writer| container_closed(writer, window));
+                        session.show(|writer| container_closed(writer, window));
                     }
                 }
                 GameEvent::WornChanged { id, slot } => {
@@ -596,7 +601,7 @@ impl Sessions {
                     effect,
                     only,
                 } => self.tell_self(world, only, |session, _, _| {
-                    session.write(|writer| protocol::effect_ended(writer, position, effect));
+                    session.show(|writer| protocol::effect_ended(writer, position, effect));
                 }),
                 GameEvent::RewardNews { id, news } => {
                     self.tell_self(world, id, |session, world, id| {
@@ -975,7 +980,7 @@ impl Sessions {
                         let (whole, part) = (mastery / 10, mastery % 10);
                         text += &format!(" (animus mastery bonus {whole}.{part}%)");
                     }
-                    session.write(|writer| {
+                    session.show(|writer| {
                         let amounts = [(experience, color), (0, 0)];
                         protocol::counted(writer, kind, position, amounts, &text);
                     });
@@ -1077,7 +1082,7 @@ impl Sessions {
                     let number = creature.number();
                     self.tell_seers(world, id, creature.position(), |session, world, viewer| {
                         let skull = world.skull_seen(viewer, id) as u8;
-                        session.write(|writer| protocol::creature_skull(writer, number, skull));
+                        session.show(|writer| protocol::creature_skull(writer, number, skull));
                     });
                 }
                 self.tell_self(world, id, status::write_unjustified);
@@ -1113,17 +1118,17 @@ impl Sessions {
             GameEvent::MonkChanged { id } => self.tell_monk(world, id),
             GameEvent::TargetLost { id } => {
                 self.tell_self(world, id, |session, _, _| {
-                    session.write(protocol::target_lost)
+                    session.show(protocol::target_lost)
                 });
             }
             GameEvent::SpellWaits { id, spell, time } => {
                 self.tell_self(world, id, |session, _, _| {
-                    session.write(|writer| protocol::spell_waits(writer, spell, time));
+                    session.show(|writer| protocol::spell_waits(writer, spell, time));
                 });
             }
             GameEvent::GroupWaits { id, group, time } => {
                 self.tell_self(world, id, |session, _, _| {
-                    session.write(|writer| protocol::group_waits(writer, group, time));
+                    session.show(|writer| protocol::group_waits(writer, group, time));
                 });
             }
             GameEvent::Died { id } => {
@@ -1247,7 +1252,7 @@ impl Sessions {
     ) {
         if let Some(creature) = world.creature(id) {
             self.tell_seers(world, id, creature.position(), |session, _, _| {
-                session.write(|writer| write(writer, creature));
+                session.show(|writer| write(writer, creature));
             });
         }
     }
