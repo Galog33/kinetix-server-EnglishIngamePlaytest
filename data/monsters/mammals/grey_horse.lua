@@ -5,7 +5,7 @@ monster("Grey Horse", {
 	pushable = true, hostile = false, pushes_items = false, pushes_creatures = false,
 
 	bestiary = {
-		number = 750, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1, occurrence = "rare",
+		number = 750, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1, occurrence = "uncommon",
 		places = "South-east, east and north-east of Thais depending on the Horse Station World Change; one in the Gardens of Night (here, unreachable); one near Roswitha in Rathleton.",
 	},
 

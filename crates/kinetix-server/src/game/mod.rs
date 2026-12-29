@@ -331,6 +331,9 @@ impl Game {
         let (count, unknown) = self.world.borrow_mut().populate(monsters);
         self.world.borrow_mut().start_days();
         self.world.borrow_mut().start_influence();
+        for name in self.world.borrow_mut().settle_draws() {
+            warn!("creature-draws: {name:?} is not in the bestiary");
+        }
         self.world.borrow_mut().choose_boosted();
         self.scripts.settle(self.now());
         if count > 0 {

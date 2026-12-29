@@ -3,6 +3,7 @@ monster("Izcandar Champion of Winter", {
 	health = 320000, experience = 6900, speed = 200,
 	outfit = { look = 1137, head = 48, body = 38, legs = 48, feet = 48, addons = 3 },
 	corpse = 6068, -- ASSUMED(15.40): the body of Izcandar the Banished, whose form this is
+	boss = { number = 1701, rank = "nemesis" },
 	reward_boss = true,
 
 	says = { "Dream or nightmare?" },

@@ -11,7 +11,12 @@ use std::{collections::BTreeSet, fs, fs::File};
 
 use common::Game;
 use kinetix_core::Position;
-use kinetix_data::{items::ItemTypes, map::BaseMap, spawns};
+use kinetix_data::{
+    draws::{Draw, DrawRules},
+    items::ItemTypes,
+    map::BaseMap,
+    spawns,
+};
 use kinetix_game::{Aim, Blow, CreatureId, EchoMark, GameEvent, Strike, UseOn, World};
 use kinetix_lua::Folders;
 
@@ -51,6 +56,38 @@ fn start() -> Game {
         player.premium_until = u32::MAX;
     }
     game
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn nobody_is_sent_after_who_is_not_on_the_map() {
+    let game = start();
+    let file = common::content().join("systems/creature-draws/creature-draws.toml");
+    let rules = DrawRules::read(&fs::read_to_string(file).unwrap()).unwrap();
+    let mut world = game.world.borrow_mut();
+    world.draw_rules = rules.into();
+    assert_eq!(world.settle_draws(), [""; 0]);
+    let race = |name: &str| {
+        let kind = world.monster_kind(name).unwrap();
+        kind.beast.as_ref().unwrap().race
+    };
+    for draw in Draw::ALL {
+        for (name, drawn) in [
+            ("Rat", true),
+            ("Dragon", true),
+            ("Bulltaur Brute", false),
+            ("Muglex Clan Footman", false),
+            ("Knight's Apparition", draw == Draw::Prey),
+        ] {
+            assert_eq!(world.may_draw(draw, race(name)), drawn, "{draw:?}: {name}");
+        }
+        let races = world.beasts().map(|(beast, _)| beast.race);
+        let count = races.filter(|&race| world.may_draw(draw, race)).count();
+        println!("{draw:?}: {count}");
+        assert!(count > 500);
+    }
+    world.choose_boosted();
+    assert!(world.may_draw(Draw::CreatureOfTheDay, world.boosted().beast));
 }
 
 impl Game {

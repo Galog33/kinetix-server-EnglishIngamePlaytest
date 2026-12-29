@@ -1,0 +1,31 @@
+# Which creatures may be drawn. See README.md in this folder.
+# Names are those of the monsters, as in their files.
+
+# Leaves out whatever is not born on the map.
+only_born_on_the_map = true
+
+# `never` and `always` here are for every draw; below, for one of them.
+[everywhere]
+# They live only in Dawnport, where nobody returns to.
+never = ["Muglex Clan Footman", "Muglex Clan Assassin"]
+always = []
+
+# Hunting tasks and those of the week.
+[tasks]
+never = []
+always = []
+
+[prey]
+never = []
+# They come out of the mirrors in the Soul War.
+always = [
+    "Druid's Apparition",
+    "Knight's Apparition",
+    "Monk's Apparition",
+    "Paladin's Apparition",
+    "Sorcerer's Apparition",
+]
+
+[creature_of_the_day]
+never = []
+always = []

@@ -3,6 +3,8 @@
 
 //! Prey: monsters a player chose to be better at hunting for a while.
 
+use kinetix_data::draws::Draw;
+
 use crate::{Creature, CreatureId, GameEvent, MessageKind, Refusal, World};
 
 pub const PREYS: usize = 3;
@@ -260,15 +262,18 @@ impl World {
         }
     }
 
-    /// Gives a list to each open prey that never had one. The next ones are
-    /// asked for.
+    /// Gives a list to each open prey that never had one, or whose list has a
+    /// creature that is no longer drawn. The next ones are asked for.
     pub fn fill_preys(&mut self, id: CreatureId) {
         for slot in 0..PREYS {
+            let listed = self.prey_mut(id, slot).map(|prey| prey.choices.clone());
+            let is_old = listed
+                .is_some_and(|races| races.iter().any(|&race| !self.may_draw(Draw::Prey, race)));
             let empty = self.prey_mut(id, slot).is_some_and(|prey| {
                 let has = prey.is_active() || prey.any || !prey.choices.is_empty();
                 !has && prey.free_at == 0
             });
-            if empty && self.is_prey_open(id, slot) {
+            if (empty || is_old) && self.is_prey_open(id, slot) {
                 self.list_prey(id, slot);
             }
         }
@@ -302,7 +307,7 @@ impl World {
         let mut stars: [Vec<u16>; 4] = Default::default();
         for (beast, kind) in self.beasts() {
             let place = usize::from(beast.stars.clamp(1, 4)) - 1;
-            if kind.preyable
+            if self.may_draw(Draw::Prey, beast.race)
                 && kind.experience > 0
                 && !taken.contains(&beast.race)
                 && let Some(list) = stars.get_mut(place)
@@ -346,8 +351,7 @@ impl World {
     }
 
     fn hunt_prey(&mut self, id: CreatureId, slot: usize, race: u16) -> Result<(), Refusal> {
-        let kind = self.beast(race).ok_or(Refusal::Impossible)?;
-        if !kind.preyable {
+        if !self.may_draw(Draw::Prey, race) {
             return Err(Refusal::Impossible);
         }
         let preys = self.preys_mut(id).ok_or(Refusal::Impossible)?;

@@ -6,6 +6,7 @@ O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas
 |---|---|---|
 | `store/` | A loja: páginas, produtos, preços e promoções | [guia](store/README.md) |
 | `task-board/` | O Task Board: regras, entregas e loja de pontos | [guia](task-board/README.md) |
+| `creature-draws/` | Quais criaturas podem ser sorteadas em tarefas, prey e criatura do dia | [guia](creature-draws/README.md) |
 | `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações | [guia](cyclopedia-map/README.md) |
 | `daily-reward/` | O prêmio diário | [guia](daily-reward/README.md) |
 | `events/` | Os eventos do ano, com datas e bônus, os números das festas e a chance das mudanças do dia | [guia](events/README.md) |

@@ -31,6 +31,7 @@ use kinetix_data::{
     calendar::CalendarRules,
     catalog::Catalog,
     digging::Digging,
+    draws::DrawRules,
     festivals, houses, imbuements,
     items::ItemTypes,
     map::MapBuilder,
@@ -371,6 +372,12 @@ fn load_world(files: &config::Data) -> Result<World> {
         };
         let rules = TaskRules::read(file).map_err(anyhow::Error::msg);
         world.task_rules = Arc::new(rules.with_context(|| invalid(&board))?);
+    }
+    let draws = files
+        .folder
+        .join("systems/creature-draws/creature-draws.toml");
+    if let Some(path) = there(draws) {
+        world.draw_rules = Arc::new(understood(DrawRules::read(&text(&path)?), &path)?);
     }
     let rewards = files.folder.join("systems/daily-reward/daily-reward.toml");
     if let Some(rewards) = there(rewards) {

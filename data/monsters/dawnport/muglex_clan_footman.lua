@@ -4,6 +4,12 @@ monster("Muglex Clan Footman", {
 	corpse = 6002,
 	illusionable = true, pushable = true, pushes_items = false, pushes_creatures = false,
 
+	bestiary = {
+		number = 1067, class = "humanoid", kills = { 10, 100, 250 }, points = 5, stars = 1, occurrence = "uncommon",
+		places = "Dawnport.",
+	},
+	prey = false,
+
 	retarget = false,
 	prefers = { nearest = 100 },
 	flees_below = 15,

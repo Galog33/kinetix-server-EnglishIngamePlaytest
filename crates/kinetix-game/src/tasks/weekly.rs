@@ -5,7 +5,7 @@
 //! are worth is paid when the week ends, on Monday at the server save.
 //! ASSUMED(15.40): the rules are those of Canary and of what players wrote.
 
-use kinetix_data::tasks::Delivery;
+use kinetix_data::{draws::Draw, tasks::Delivery};
 
 use super::TaskDone;
 use crate::{CreatureId, World, item::Place};
@@ -194,7 +194,7 @@ impl World {
         let difficulty = board.week.difficulty;
         let (mut kills, mut deliveries) = (board.week.kills.clone(), board.week.deliveries.clone());
         // One that is finished stays, whatever happened to what it asked for.
-        kills.retain(|it| it.is_done() || self.beast(it.race).is_some());
+        kills.retain(|it| it.is_done() || self.may_draw(Draw::Tasks, it.race));
         deliveries.retain(|it| it.done || rules.deliveries.iter().any(|own| own.item() == it.item));
         kills.truncate(kill_tasks);
         deliveries.truncate(delivery_tasks);
