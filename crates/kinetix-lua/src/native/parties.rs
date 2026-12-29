@@ -17,6 +17,10 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let party = world.party(PartyId(party))?;
         Some(all(party.people().iter().copied()))
     })?;
+    // Not who was just hurt in a war the other is out of.
+    natives.ask("may_help", |world, (by, who): (Who, Who)| {
+        world.may_help(by.0, who.0)
+    })?;
     natives.ask("party_invited", |world, party: u32| {
         let party = world.party(PartyId(party))?;
         Some(all(party.invited().iter().copied()))

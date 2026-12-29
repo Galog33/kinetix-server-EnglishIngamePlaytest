@@ -33,7 +33,6 @@ pub struct SellerFacts {
     pub has_open_auction: bool,
     pub transferable_coins: u32,
     pub is_leaving_for_good: bool,
-    pub applied_to_guild: bool,
     pub awaits_purchase: bool,
 }
 
@@ -156,7 +155,7 @@ impl World {
             ),
             (
                 "The character may not have applied to a guild.".into(),
-                !facts.applied_to_guild,
+                !self.has_applied(own),
             ),
             (
                 "The character may not have any running offers in the Market.".into(),

@@ -209,8 +209,8 @@
 </div></article>
 <article><div><h3>Procurar grupo</h3><span class="s full">Provado em jogo</span></div><div><p>Anunciar um grupo com níveis, vocações, vagas e horário, receber pedidos e conversar no canal do grupo.</p>
 </div></article>
-<article><div><h3>Guildas</h3><span class="s full">Provado em jogo</span></div><div><p>Emblemas, canal (com convidados de fora), mensagem do dia, banco da guilda e guerras.</p>
-<p class="note">Falta: criar a guilda e mudar membros dentro do jogo. O que é feito pelo site ainda não chega lá.</p>
+<article><div><h3>Guildas</h3><span class="s full">Provado em jogo</span></div><div><p>Tudo numa janela do nosso cliente: fundar, procurar guildas, candidatar-se, convidar, dar cargos e títulos, cuidar do banco, ler o registro e montar o emblema. O líder declara guerras com prazo, limite de mortes e taxas em ouro, negocia os termos e pode se render. O canal abre ao entrar no jogo e aceita convidados de fora.</p>
+<p class="note">O dono do servidor liga, desliga e ajusta as regras num <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">arquivo simples</a>. Fundar, candidatura, cargo, título, banco, guerra com taxas, rendição e desfazer foram provados em jogo. Convites, eleição de líder, prazos, exiva, cura e paredes na guerra têm só teste automático. Quem usa outro cliente não tem a janela. O fórum da guilda, que no oficial fica no site, não existe.</p>
 </div></article>
 <article><div><h3>Amigos da conta</h3><span class="s full">Provado em jogo</span></div><div><p>Pela janela Social, contas se convidam e viram amigas, em três grupos: contato, amigo e amigo próximo. Cada conta escolhe o que cada grupo e os desconhecidos veem dela, esconde insígnias e bloqueia quem não quer.</p>
 </div></article>
@@ -263,7 +263,7 @@
 <p class="note">Vem desligada: basta ativar <code>[backup]</code> na configuração. Usa os programas que vêm com o MySQL. Falta medir com um banco grande.</p>
 </div></article>
 <article><div><h3>Começar do zero</h3><span class="s full">Provado em jogo</span></div><div><p>Com dois bancos MySQL vazios, o servidor cria as tabelas do jogo e as de contas. O site completa o resto e cuida de criar a conta e do login.</p>
-<p class="note">O site mostra o que acontece no jogo: nível, vocação, rankings, mortes, quem está online e a criatura e o chefe do dia. Isso foi conferido com testes automáticos e abrindo as páginas, ainda sem jogadores dentro. Falta: as guildas.</p>
+<p class="note">O site mostra o que acontece no jogo: nível, vocação, rankings, mortes, quem está online e a criatura e o chefe do dia. Isso foi conferido com testes automáticos e abrindo as páginas, ainda sem jogadores dentro. As guildas também aparecem lá, só para ver.</p>
 </div></article>
 <article><div><h3>Personagens vindos do Canary</h3><span class="s half">Teste automático</span></div><div><p>Uma ferramenta à parte, em Python, copia itens, missões, bestiário, casas e guildas para o banco do jogo, sem alterar nada no antigo. O servidor não faz mais isso.</p>
 <p class="note">Quem começa do zero não precisa dela. Vem na pasta <code>tools</code>; o LEIA-ME explica como usar.</p>

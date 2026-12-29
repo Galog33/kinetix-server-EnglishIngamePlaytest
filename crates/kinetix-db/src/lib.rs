@@ -45,7 +45,6 @@ pub use chronicle::{Measure, Ranked, StoredChronicle, StoredFall, StoredVictim};
 pub use data::Changes;
 pub use exiva::StoredExiva;
 pub use friends::{StoredFriend, StoredFriends};
-pub use guild::Membership;
 pub use health::{Health, Meter};
 pub use house::Estate;
 pub use login::{LoginError, Pass};

@@ -11,7 +11,7 @@
 
 use std::sync::Arc;
 
-use kinetix_core::{Direction, GuildRank, GuildRecord, GuildSeat, Outfit, Position, Spot};
+use kinetix_core::{Direction, GuildBook, GuildRank, GuildRecord, Outfit, Position, Spot};
 use kinetix_data::{
     items::{Extra, ItemType, ItemTypes, Layer, Wear},
     map::BaseMap,
@@ -349,7 +349,10 @@ fn a_player_chooses_who_finds_it() {
         }],
         ..GuildRecord::default()
     };
-    world.load_guilds(vec![guild(1, "Knights"), guild(2, "Mages")], Vec::new());
+    world.load_guilds(GuildBook {
+        guilds: vec![guild(1, "Knights"), guild(2, "Mages")],
+        ..GuildBook::default()
+    });
     let ana = enter(&mut world, "Ana", 1, at(5, 5));
     let bia = enter(&mut world, "Bia", 2, at(7, 5));
     assert!(world.may_find(ana, bia), "only for optional PvP");
@@ -381,12 +384,7 @@ fn a_player_chooses_who_finds_it() {
     world.unfriend(bia, 1);
 
     let join = |world: &mut World, id, guild| {
-        let seat = GuildSeat {
-            guild,
-            rank: guild * 10,
-            nick: "".into(),
-        };
-        world.set_guild(id, Some(seat));
+        world.join_guild(id, guild, guild * 10).unwrap();
     };
     join(&mut world, ana, 1);
     assert!(!world.may_find(ana, bia));

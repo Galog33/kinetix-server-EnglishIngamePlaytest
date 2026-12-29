@@ -645,9 +645,7 @@ impl World {
         self.picture_death(id, killer, worst);
         self.judge_death(id, killer, worst);
         self.note_fall(id, killer, worst);
-        if let Some(killer) = killer {
-            self.count_war_kill(self.leader(killer), id);
-        }
+        self.count_war_death(id, killer);
         let player = self.creature(id)?.player()?;
         let (before, blessings, skull) = (player.experience, player.protections(), player.skull);
         let has_twist = player.blessings[0] > 0;

@@ -576,7 +576,7 @@ impl World {
             let _ = write!(
                 text,
                 ", which has {}, {} of them online.",
-                some(guild.members.into(), "member"),
+                some(guild.members.len() as u64, "member"),
                 self.guild_members(guild.id).count()
             );
         }

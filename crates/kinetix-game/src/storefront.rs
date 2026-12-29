@@ -98,7 +98,7 @@ pub fn tidy_name(name: &str) -> String {
 }
 
 /// A word that is not allowed in a name, on its own or spelled with spaces.
-fn forbidden<'a>(name: &str, words: &'a [Box<str>]) -> Option<&'a str> {
+pub(crate) fn forbidden<'a>(name: &str, words: &'a [Box<str>]) -> Option<&'a str> {
     let whole: String = name.split_whitespace().collect();
     let is_there = |word: &&str| {
         let mut parts = name.split_whitespace();

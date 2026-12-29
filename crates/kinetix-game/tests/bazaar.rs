@@ -7,7 +7,7 @@
 use std::collections::BTreeMap;
 
 use kinetix_core::{
-    Data, GuildRank, GuildRecord, GuildSeat, HouseOffer, HouseRecord, HouseState, ItemPlace,
+    Data, GuildBook, GuildRank, GuildRecord, HouseOffer, HouseRecord, HouseState, ItemPlace,
     MarketOffer, Position, StoredItem, Tenant,
 };
 use kinetix_data::{
@@ -40,7 +40,6 @@ const RICH: SellerFacts = SellerFacts {
     transferable_coins: 50,
     has_open_auction: false,
     is_leaving_for_good: false,
-    applied_to_guild: false,
     awaits_purchase: false,
 };
 const HERO: u32 = 7;
@@ -258,20 +257,18 @@ fn guilds_places_and_what_the_databases_told_count() {
         transferable_coins: 49,
         has_open_auction: true,
         is_leaving_for_good: true,
-        applied_to_guild: true,
         awaits_purchase: true,
     };
     let found = unmet(&world, id, poor);
     for (found, expected) in found.iter().zip([
         "open character trade auctions",
         "enough transferable Tibia Coins",
-        "applied to a guild",
         "scheduled for deletion",
         "all in sync",
     ]) {
         assert!(found.contains(expected), "{found}");
     }
-    assert_eq!(found.len(), 5);
+    assert_eq!(found.len(), 4);
 
     let rank = GuildRank {
         id: 11,
@@ -284,13 +281,11 @@ fn guilds_places_and_what_the_databases_told_count() {
         ranks: vec![rank],
         ..GuildRecord::default()
     };
-    world.load_guilds(vec![guild], Vec::new());
-    let seat = GuildSeat {
-        guild: 1,
-        rank: 11,
-        nick: "".into(),
-    };
-    world.set_guild(id, Some(seat));
+    world.load_guilds(GuildBook {
+        guilds: vec![guild],
+        ..GuildBook::default()
+    });
+    world.join_guild(id, 1, 11).unwrap();
     let found = unmet(&world, id, RICH);
     assert_eq!(found, ["The character may not be a member of a guild."]);
 

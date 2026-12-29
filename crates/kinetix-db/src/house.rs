@@ -18,8 +18,6 @@ pub struct Estate {
     pub debts: Vec<(u32, u64)>,
     /// What each owner has, and who is to be one.
     pub funds: HashMap<u32, Funds>,
-    /// Who leads each guild.
-    pub leaders: HashMap<u32, Tenant>,
     /// Unix time when anyone was last in this world.
     pub last_visit: Option<u64>,
 }
@@ -89,23 +87,6 @@ pub async fn read(connection: &mut MySqlConnection) -> Result<Estate, sqlx::Erro
     let last_visit = sqlx::query_scalar(AssertSqlSafe(query))
         .fetch_one(&mut *connection)
         .await?;
-    let rows = sqlx::query(
-        "SELECT m.guild_id, c.id, c.account_id, c.name FROM guild_members m \
-         JOIN guild_ranks r ON r.id = m.rank_id AND r.level = 3 \
-         JOIN characters c ON c.id = m.character_id ORDER BY m.joined_at DESC, c.id DESC",
-    )
-    .fetch_all(connection)
-    .await?;
-    let mut leaders = HashMap::with_capacity(rows.len());
-    for row in &rows {
-        let leader = Tenant {
-            character: number(row, "id")?,
-            account: number(row, "account_id")?,
-            name: row.try_get::<String, _>("name")?.into(),
-        };
-        // Of many, the one who has been there for longer comes last.
-        leaders.insert(number(row, "guild_id")?, leader);
-    }
     let houses = houses.into_values().map(|record| HouseState {
         record,
         items: Vec::new(),
@@ -114,7 +95,6 @@ pub async fn read(connection: &mut MySqlConnection) -> Result<Estate, sqlx::Erro
         houses: houses.collect(),
         debts,
         funds,
-        leaders,
         last_visit: seen(last_visit),
     })
 }

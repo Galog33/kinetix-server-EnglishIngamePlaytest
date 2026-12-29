@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Guilds as Canary's scripts know them. An object holds only the number of
--- the guild. Who belongs to one is decided on the website, so scripts cannot
+-- the guild. Who belongs to one is decided by its members, so scripts cannot
 -- change that.
 local kinetix, parts = ...
 local native = kinetix.native
@@ -137,10 +137,12 @@ function Bank.debit(who, amount)
 end
 
 -- Between a player and a guild, it has to be the guild of the player.
-function Bank.transfer(from, to, amount)
+-- Between two guilds, `by` is the player who asks for it.
+function Bank.transfer(from, to, amount, by)
 	local gives, takes = is_guild(from), is_guild(to)
 	if gives and takes then
-		return (native.guild_send(from.number, to.number, parts.money.amount_of(amount)))
+		-- Gold of a guild moves when one who answers for it says so.
+		return by ~= nil and by:getGuild() == from and (native.guild_send(by, to.number, parts.money.amount_of(amount)))
 	elseif gives then
 		to = Player(to)
 		return to ~= nil and to:getGuild() == from and (native.guild_withdraw(to, parts.money.amount_of(amount)))
@@ -151,7 +153,7 @@ function Bank.transfer(from, to, amount)
 	return transfer(from, to, amount)
 end
 
-function Bank.transferToGuild(from, to, amount)
+function Bank.transferToGuild(from, to, amount, by)
 	to = is_guild(to) and to or guild(native.guild_named(to))
-	return to ~= nil and Bank.transfer(from, to, amount)
+	return to ~= nil and Bank.transfer(from, to, amount, by)
 end

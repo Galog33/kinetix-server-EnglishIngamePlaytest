@@ -4,8 +4,8 @@
 //! Drives the game as the network does and looks at what each client gets.
 
 use kinetix_core::{
-    Attribute, Attributes, Coins, Data, Direction, GuildChange, GuildRank, GuildRecord, GuildSeat,
-    ItemPlace, Position, Price, StoredItem, Tenant,
+    Attribute, Attributes, Coins, Data, Direction, GuildBook, GuildChange, GuildMember, GuildRank,
+    GuildRecord, ItemPlace, Position, Price, StoredItem, Tenant,
 };
 use kinetix_data::{
     catalog::Catalog,
@@ -16,8 +16,8 @@ use kinetix_data::{
     otbm::{RawItem, RawTile},
 };
 use kinetix_db::{
-    Answer, Bill, Character, CharacterSave, Charge, Goods, Known, Membership, Present, Progress,
-    Ranked, Request, Ruling, StoredFall, StoredPerk, StoredWeapon,
+    Answer, Bill, Character, CharacterSave, Charge, Goods, Known, Present, Progress, Ranked,
+    Request, Ruling, StoredFall, StoredPerk, StoredWeapon,
 };
 use kinetix_protocol::{
     Assigned, Closeness, ExivaView, ForgeRequest, FriendRequest, Handling, HouseAction, Inspected,
@@ -30,6 +30,7 @@ use kinetix_game::{Choice, CoinSale, MarketOrder, Order, Verdict, Wanted};
 
 use super::*;
 
+mod guilds;
 mod watching;
 
 const GRASS: u16 = 100;
@@ -191,7 +192,6 @@ fn character(id: u32, x: u16) -> Character {
             skills: [skill; 7],
             ..Progress::default()
         },
-        guild: None,
         homecoming: None,
         facts: kinetix_db::AccountFacts::default(),
         circle: kinetix_db::Circle {
@@ -292,6 +292,8 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::List { .. }
             | Request::CloseSales { .. }
             | Request::Befriend { .. }
+            | Request::GuildNews { .. }
+            | Request::PastWars { .. }
             | Request::NoteInStore { .. } => None,
         })
         .collect()
@@ -933,31 +935,56 @@ async fn silence_and_closing_reach_the_clients() {
     assert!(!game.meet_demands());
 }
 
-fn in_guild(id: u32, x: u16, level: u8) -> Character {
+/// The first leads the Knights, and the second is one of them.
+fn found_knights(game: &Game) {
     let rank = |level: u8| GuildRank {
         id: level.into(),
         name: "Rank".into(),
         level,
     };
-    let membership = Membership {
-        seat: GuildSeat {
-            guild: 5,
-            rank: level.into(),
-            nick: "".into(),
-        },
-        guild: GuildRecord {
-            id: 5,
-            name: "Knights".into(),
-            motto: "Meet at noon".into(),
-            ranks: vec![rank(1), rank(3)],
-            ..GuildRecord::default()
-        },
-        wars: Vec::new(),
+    let member = |rank| GuildMember {
+        rank,
+        ..GuildMember::default()
     };
-    Character {
-        guild: Some(membership),
-        ..character(id, x)
+    let guild = GuildRecord {
+        id: 5,
+        name: "Knights".into(),
+        motto: "Meet at noon".into(),
+        ranks: vec![rank(3), rank(1)],
+        members: [(1, member(3)), (2, member(1))].into(),
+        ..GuildRecord::default()
+    };
+    game.world.borrow_mut().load_guilds(GuildBook {
+        guilds: vec![guild],
+        ..GuildBook::default()
+    });
+}
+
+#[tokio::test]
+async fn who_leaves_a_guild_loses_its_channel_at_once() {
+    let (mut game, mut requests) = game();
+    found_knights(&game);
+    let mut leader = enter((&mut game, &mut requests), 1, character(1, 1005)).await;
+    let mut member = enter((&mut game, &mut requests), 2, character(2, 1035)).await;
+    let mut other = enter((&mut game, &mut requests), 3, character(3, 1036)).await;
+    for inbox in [&mut leader, &mut member, &mut other] {
+        drain(inbox);
     }
+    game.world.borrow_mut().dismiss_from_guild(2).unwrap();
+    game.world
+        .borrow_mut()
+        .join_guild(player(&game, 3), 5, 1)
+        .unwrap();
+    game.scripts.settle(game.now());
+    game.flush();
+    let bytes = drain(&mut member);
+    assert!(bytes.windows(3).any(|bytes| bytes == [0xB3, 0, 0]));
+    let bytes = drain(&mut leader);
+    for told in [news(0, 2, 1), news(0, 3, 0)] {
+        assert!(bytes.windows(told.len()).any(|bytes| bytes == told));
+    }
+    let bytes = drain(&mut other);
+    assert!(tells(&bytes, "Knights") && tells(&bytes, "Meet at noon"));
 }
 
 #[tokio::test]
@@ -965,19 +992,25 @@ async fn a_guild_has_its_own_channel_message_and_bank() {
     const EDITOR: u8 = 0xAE;
     const OPENED: u8 = 0xAC;
     let (mut game, mut requests) = game();
+    found_knights(&game);
     let both = (&mut game, &mut requests);
-    let mut leader = enter(both, 1, in_guild(1, 1005, 3)).await;
-    let mut member = enter((&mut game, &mut requests), 2, in_guild(2, 1035, 1)).await;
+    let mut leader = enter(both, 1, character(1, 1005)).await;
+    let mut member = enter((&mut game, &mut requests), 2, character(2, 1035)).await;
     let mut other = enter((&mut game, &mut requests), 3, character(3, 1036)).await;
-    drain(&mut leader);
-    for session in 1..=3 {
-        say(&mut game, session, ClientMessage::OpenChannel(0));
-    }
+    // It opens by itself, with the message.
     let bytes = received(&mut member);
     assert!(bytes.contains(&OPENED) && tells(&bytes, "Knights"));
     assert!(tells(&bytes, "Tester 1"), "who was there already");
-    assert!(received(&mut leader).ends_with(&news(0, 2, 0)));
-    assert!(tells(&bytes, "Meet at noon"));
+    assert!(tells(&bytes, "Guild message") && tells(&bytes, "Meet at noon"));
+    let come = news(0, 2, 0);
+    let bytes = received(&mut leader);
+    assert!(bytes.windows(come.len()).any(|bytes| bytes == come));
+    // The message is not repeated for who only opens the channel again.
+    say(&mut game, 2, ClientMessage::CloseChannel(0));
+    say(&mut game, 2, ClientMessage::OpenChannel(0));
+    let bytes = received(&mut member);
+    assert!(tells(&bytes, "Knights") && !tells(&bytes, "Meet at noon"));
+    say(&mut game, 3, ClientMessage::OpenChannel(0));
     assert!(!tells(&received(&mut other), "Knights"));
     drain(&mut leader);
 
@@ -1032,7 +1065,11 @@ async fn a_guild_has_its_own_channel_message_and_bank() {
         guild: 5,
         text: "Run".into(),
     };
-    assert_eq!(save.guilds, [motto, bank]);
+    let [first, GuildChange::News { news, .. }, last] = &save.guilds[..] else {
+        panic!("{:?}", save.guilds);
+    };
+    assert_eq!((first, last), (&motto, &bank));
+    assert_eq!((&*news.who, news.gold), ("Tester 2", 30));
 }
 
 /// Someone came to a channel, or left it.
@@ -1046,6 +1083,7 @@ fn known(tenant: Tenant) -> Known {
     Known {
         tenant,
         vocation: 4,
+        experience: 4_200,
     }
 }
 
@@ -1445,7 +1483,10 @@ async fn only_otclient_is_told_what_only_it_can_show() {
     assert!(!tells(&told, "C\tZap") && !has(&told, 232));
 
     ask(&mut game, Hello);
-    assert_eq!(received(&mut hunter), [EXTENDED, 0, 0, 0]);
+    let hello = received(&mut hunter);
+    assert_eq!(hello[..4], [EXTENDED, 0, 0, 0]);
+    // Along with whether guilds are run here.
+    assert_eq!(hello[4..6], [EXTENDED, 233]);
     ask(&mut game, Hello);
     assert_eq!(received(&mut hunter), [0; 0], "said once");
     zapped(&mut game);

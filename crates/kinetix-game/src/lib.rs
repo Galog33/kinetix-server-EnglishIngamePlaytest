@@ -160,7 +160,9 @@ pub use forge::{
 pub use friends::{COMMON_GROUPS, Friend, Friends, Presence};
 pub use gathering::{Gathering, MOST_LISTED, Purpose};
 pub use growth::{Prized, Rates};
-pub use guild::Emblem;
+pub use guild::{
+    Emblem, GuildProblem, LONGEST_APPLICATION, LONGEST_COMMENT, LONGEST_DESCRIPTION, LONGEST_NAME,
+};
 pub use handling::{SortKey, Sorting};
 pub use heed::{Heeds, Hurt, Origin};
 pub use hireling::{

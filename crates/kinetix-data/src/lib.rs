@@ -11,6 +11,7 @@ pub mod digging;
 pub mod draws;
 pub mod festivals;
 pub mod gear;
+pub mod guilds;
 pub mod houses;
 pub mod imbuements;
 pub mod items;

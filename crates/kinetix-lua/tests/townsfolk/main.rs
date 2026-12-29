@@ -20,7 +20,7 @@ mod wrath;
 use std::{collections::BTreeMap, fs, fs::File};
 
 use common::{Game, own_scripts};
-use kinetix_core::{GuildRank, GuildRecord, GuildSeat, Position};
+use kinetix_core::{GuildBook, GuildRank, GuildRecord, Position};
 use kinetix_data::{items::ItemTypes, map::BaseMap, spawns};
 use kinetix_game::{Creature, CreatureId, CreatureKind, Deal, GameEvent, Player, World};
 use kinetix_lua::Folders;
@@ -294,27 +294,20 @@ fn gold_of_the_guild(game: &mut Game) {
     let guild = |id, name: &str, level| GuildRecord {
         id,
         name: name.into(),
-        motto: "".into(),
-        bank: 0,
-        members: 1,
         ranks: vec![GuildRank {
             id: id * 10,
             name: "Rank".into(),
             level,
         }],
+        ..GuildRecord::default()
     };
     let sit = |game: &Game, level| {
         let mut world = game.world.borrow_mut();
-        world.load_guilds(
-            vec![guild(1, "Knights", level), guild(2, "Mages", 3)],
-            vec![],
-        );
-        let seat = GuildSeat {
-            guild: 1,
-            rank: 10,
-            nick: "".into(),
-        };
-        world.set_guild(me, Some(seat));
+        world.load_guilds(GuildBook {
+            guilds: vec![guild(1, "Knights", level), guild(2, "Mages", 3)],
+            ..GuildBook::default()
+        });
+        world.join_guild(me, 1, 10).unwrap();
     };
     let bank = |game: &Game, id| game.world.borrow().guild(id).unwrap().bank;
     assert!(hear(game, "guild balance").contains("not a member"));
@@ -353,7 +346,7 @@ fn gold_of_the_guild(game: &mut Game) {
     sit(game, 1);
     assert!(hear(game, "guild withdraw 1").contains("Only guild leaders"));
     assert!(hear(game, "guild transfer 1 to mages").contains("Only guild leaders"));
-    game.world.borrow_mut().set_guild(me, None);
+    game.world.borrow_mut().load_guilds(GuildBook::default());
 }
 
 /// The words that all NPCs know are the same for all of them. Who is talking

@@ -36,7 +36,6 @@ CREATE TABLE coins_transactions (id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, acc
   type TINYINT UNSIGNED NOT NULL, coin_type TINYINT UNSIGNED NOT NULL, amount INT UNSIGNED NOT NULL, description VARCHAR(3500) NOT NULL);
 CREATE TABLE character_options (player_id INT UNSIGNED PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
   hidden TINYINT(1) NOT NULL DEFAULT 0, main TINYINT(1) NOT NULL DEFAULT 0, hide_account TINYINT(1) NOT NULL DEFAULT 0);
-CREATE TABLE guild_applications (id INT AUTO_INCREMENT PRIMARY KEY, player_id INT NOT NULL, status VARCHAR(12) NOT NULL);
 CREATE TABLE account_freezes (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL, level VARCHAR(10) NOT NULL,
   lifted_at TIMESTAMP NULL);
 ";
@@ -246,13 +245,8 @@ async fn who_is_on_sale_stays_out(fixture: &Fixture) {
     let server = fixture.open().await;
     let storage = &server.storage;
     let outlook = storage.sale_outlook(1, 1).await.unwrap();
-    assert!(outlook.is_offered && !outlook.has_open_auction && !outlook.applied_to_guild);
+    assert!(outlook.is_offered && !outlook.has_open_auction);
     assert_eq!(outlook.coins.transferable, 100);
-    fixture
-        .run("INSERT INTO guild_applications (player_id, status) VALUES (1, 'pending')")
-        .await;
-    assert!(storage.sale_outlook(1, 1).await.unwrap().applied_to_guild);
-    fixture.run("DELETE FROM guild_applications").await;
 
     let dear = Listing {
         fee: 101,

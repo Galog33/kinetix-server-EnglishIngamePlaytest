@@ -389,7 +389,7 @@ async fn hand_over(
         .bind(character)
         .execute(&mut *connection)
         .await?;
-    for table in ["guild_members", "guild_invitations"] {
+    for table in ["guild_members", "guild_invitations", "guild_applications"] {
         let left = format!("DELETE FROM {game}.{table} WHERE character_id = ?");
         sqlx::query(AssertSqlSafe(left))
             .bind(character)

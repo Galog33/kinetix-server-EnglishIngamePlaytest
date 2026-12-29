@@ -16,6 +16,8 @@ mod exiva;
 mod extended;
 mod forge;
 mod friends;
+mod guild_pages;
+mod guilds;
 mod handling;
 mod houses;
 mod hunt;
@@ -221,6 +223,8 @@ struct Game {
     visits: storefront::Visits,
     court: justice::Court,
     socials: social::Socials,
+    /// What guilds remember, being read.
+    memoirs: guilds::Memoirs,
     bazaar: bazaar::Bazaar,
     /// Mail for characters who were read and are about to arrive.
     held_mail: Vec<(Posted, u32)>,
@@ -267,6 +271,7 @@ impl Game {
             visits: storefront::Visits::default(),
             court: justice::Court::default(),
             socials: social::Socials::default(),
+            memoirs: JoinSet::new(),
             bazaar: bazaar::Bazaar::default(),
             held_mail: Vec::new(),
             saves: VecDeque::new(),
@@ -398,6 +403,7 @@ impl Game {
                 Some(done) = self.desks.errands.join_next() => self.finish_errand(done),
                 Some(done) = self.court.trials.join_next() => self.finish_trial(done),
                 Some(done) = self.socials.done.join_next() => self.finish_deed(done),
+                Some(done) = self.memoirs.join_next() => self.finish_remembering(done),
                 news = self.bazaar.next() => self.hear_of_bazaar(news),
                 Some(made) = self.ranks.join_next() => {
                     match made {
@@ -433,6 +439,7 @@ impl Game {
             self.hold_court();
             self.close_sales(now);
             self.let_go();
+            self.tell_of_guilds();
             let goes_on = self.meet_demands();
             pace.end(Part::Telling);
             self.save_due(now);
@@ -1360,6 +1367,7 @@ impl Game {
         {
             return session.end();
         }
+        self.clients.get().greet_mate(&self.world.borrow(), id);
         self.world.borrow_mut().greet_loyal(id);
         if let Some(number) = returned {
             self.world.borrow_mut().welcome_back(id, number);

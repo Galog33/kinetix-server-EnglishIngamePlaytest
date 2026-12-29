@@ -166,15 +166,11 @@ pub fn creature_from(character: &Character, now: u64) -> Creature {
     creature
 }
 
-/// Gives back the guild, conditions and waits a character left with. The world
+/// Gives back the conditions and waits a character left with. The world
 /// already knows the character.
 pub fn resume(world: &mut World, id: CreatureId, character: &Character) {
     let stored = &character.progress;
     world.refresh_limits(id);
-    if let Some(membership) = &character.guild {
-        world.refresh_guild(membership.guild.clone(), &membership.wars);
-        world.set_guild(id, Some(membership.seat.clone()));
-    }
     world.resume_waits(id, &stored.spell_waits);
     let Some(conditions) = &stored.conditions else {
         return;

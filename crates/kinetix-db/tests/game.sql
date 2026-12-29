@@ -16,8 +16,8 @@ INSERT INTO guild_ranks (id, guild_id, name, level) VALUES
   (2, 1, 'Second', 2),
   (3, 1, 'Member', 1),
   (4, 2, 'Member', 1);
-INSERT INTO guild_wars (id, guild_id, enemy_id, started_at, kill_limit) VALUES
-  (1, 1, 2, '2023-11-14 22:13:20', 2);
+INSERT INTO guild_wars (id, guild_id, enemy_id, guild_name, enemy_name, is_accepted, started_at, kill_limit) VALUES
+  (1, 1, 2, 'Knights', 'Mages', 1, '2023-11-14 22:13:20', 2);
 INSERT INTO houses (id, owner_id, paid_until, guests, subowners, due, offer_by, offer_price, offer_limit,
   offer_accepted) VALUES
   (1, 5, 1900000000, 'Beto', 'Davi', 0, NULL, 0, 0, 0),

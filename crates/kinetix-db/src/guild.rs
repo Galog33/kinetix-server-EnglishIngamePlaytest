@@ -3,81 +3,351 @@
 
 //! Guilds, their members and their wars.
 
-use std::collections::{BTreeMap, HashMap};
+mod past;
+mod write;
 
-use kinetix_core::{GuildChange, GuildRank, GuildRecord, GuildSeat, GuildWar};
-use sqlx::{MySqlConnection, QueryBuilder, Row};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
-use crate::character::number;
+use kinetix_core::{
+    GuildApplicant, GuildBook, GuildInvitation, GuildMember, GuildPerson, GuildRank, GuildRecord,
+    GuildWar, WarOffer, WarTerms,
+};
+use sqlx::{MySqlConnection, MySqlPool, QueryBuilder, Row, mysql::MySqlRow};
 
-/// The guild of a character, as it was when the character was read.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Membership {
-    pub seat: GuildSeat,
-    pub guild: GuildRecord,
-    pub wars: Vec<GuildWar>,
+use crate::{character::number, website};
+
+pub use past::{news, wars_of};
+pub use write::write;
+
+/// How long guilds remember what happened, says the manual, and for how long
+/// a refused war keeps two of them from another one.
+const NEWS_DAYS: u8 = 30;
+const TRUCE_DAYS: u8 = 7;
+
+fn text(row: &MySqlRow, column: &str) -> Result<Box<str>, sqlx::Error> {
+    Ok(row.try_get::<String, _>(column)?.into())
 }
 
-/// Every guild, or `only` one of them, with the wars that are not over.
+/// Drops what nobody will ask for again. Only while no other server is there.
+async fn tidy(connection: &mut MySqlConnection) -> Result<(), sqlx::Error> {
+    sqlx::query("DELETE FROM guild_log WHERE happened_at < UTC_TIMESTAMP() - INTERVAL ? DAY")
+        .bind(NEWS_DAYS)
+        .execute(&mut *connection)
+        .await?;
+    sqlx::query(
+        "DELETE w FROM guild_wars w LEFT JOIN guilds a ON a.id = w.guild_id \
+         LEFT JOIN guilds b ON b.id = w.enemy_id WHERE a.id IS NULL AND b.id IS NULL",
+    )
+    .execute(connection)
+    .await?;
+    Ok(())
+}
+
+/// Every guild with all its members, and the wars that are not over.
 pub async fn read(
     connection: &mut MySqlConnection,
-    only: Option<u32>,
-) -> Result<(Vec<GuildRecord>, Vec<GuildWar>), sqlx::Error> {
+    website: &MySqlPool,
+) -> Result<GuildBook, sqlx::Error> {
+    tidy(connection).await?;
     let rows = sqlx::query(
-        "SELECT id, name, motto, bank, (SELECT COUNT(*) FROM guild_members \
-         WHERE guild_id = guilds.id) AS members \
-         FROM guilds WHERE ? IS NULL OR id = ? ORDER BY id",
+        "SELECT id, name, motto, bank, description, emblem, takes_applications, is_active, \
+         TIMESTAMPDIFF(SECOND, '1970-01-01', founded_at) AS founded_at, \
+         COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', ends_at), 0) AS ends_at \
+         FROM guilds ORDER BY id",
     )
-    .bind(only)
-    .bind(only)
     .fetch_all(&mut *connection)
     .await?;
     let mut guilds = BTreeMap::new();
     for row in &rows {
         let guild = GuildRecord {
             id: number(row, "id")?,
-            name: row.try_get::<String, _>("name")?.into(),
-            motto: row.try_get::<String, _>("motto")?.into(),
+            name: text(row, "name")?,
+            motto: text(row, "motto")?,
+            description: text(row, "description")?,
+            emblem: number(row, "emblem")?,
+            takes_applications: number::<u8>(row, "takes_applications")? != 0,
             bank: row.try_get("bank")?,
-            members: number(row, "members")?,
-            ranks: Vec::new(),
+            founded_at: number(row, "founded_at")?,
+            is_active: number::<u8>(row, "is_active")? != 0,
+            ends_at: number(row, "ends_at")?,
+            ..GuildRecord::default()
         };
         guilds.insert(guild.id, guild);
     }
     let rows = sqlx::query(
-        "SELECT id, guild_id, name, level FROM guild_ranks \
-         WHERE ? IS NULL OR guild_id = ? ORDER BY level DESC, id",
+        "SELECT id, guild_id, name, level FROM guild_ranks ORDER BY level DESC, place, id",
     )
-    .bind(only)
-    .bind(only)
     .fetch_all(&mut *connection)
     .await?;
     for row in &rows {
         if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
             guild.ranks.push(GuildRank {
                 id: number(row, "id")?,
-                name: row.try_get::<String, _>("name")?.into(),
+                name: text(row, "name")?,
                 level: number(row, "level")?,
             });
         }
     }
-    let wars = read_wars(connection, only).await?;
-    Ok((guilds.into_values().collect(), wars))
+    read_people(connection, website, &mut guilds).await?;
+    let rows = sqlx::query("SELECT character_id, guild_id, chosen_id FROM guild_votes")
+        .fetch_all(&mut *connection)
+        .await?;
+    for row in &rows {
+        if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
+            let (by, chosen) = (number(row, "character_id")?, number(row, "chosen_id")?);
+            guild.votes.insert(by, chosen);
+        }
+    }
+    let last_war: Option<u32> = sqlx::query_scalar("SELECT MAX(id) FROM guild_wars")
+        .fetch_one(&mut *connection)
+        .await?;
+    let last_guild: Option<u32> =
+        sqlx::query_scalar("SELECT GREATEST(MAX(guild_id), MAX(enemy_id)) FROM guild_wars")
+            .fetch_one(&mut *connection)
+            .await?;
+    let offers = read_offers(connection).await?;
+    let truces = read_truces(connection).await?;
+    Ok(GuildBook {
+        guilds: guilds.into_values().collect(),
+        wars: read_wars(connection).await?,
+        offers,
+        truces,
+        next_guild: last_guild.unwrap_or(0).saturating_add(1),
+        next_rank: 0,
+        next_war: last_war.unwrap_or(0).saturating_add(1),
+    })
 }
 
-async fn read_wars(
+/// Members, and who was invited or applied, with what the website knows.
+async fn read_people(
     connection: &mut MySqlConnection,
-    only: Option<u32>,
-) -> Result<Vec<GuildWar>, sqlx::Error> {
+    website: &MySqlPool,
+    guilds: &mut BTreeMap<u32, GuildRecord>,
+) -> Result<(), sqlx::Error> {
+    /// Joined to each of the three tables, which are `m`.
+    const PERSON: &str = "m.character_id, m.guild_id, COALESCE(c.name, '') AS name, \
+         COALESCE(c.account_id, 0) AS account_id, COALESCE(c.vocation, 0) AS vocation, \
+         COALESCE(c.experience, 0) AS experience";
+    let query = |more: &str, table: &str| {
+        let query = format!(
+            "SELECT {PERSON}, {more} FROM {table} m \
+             LEFT JOIN characters c ON c.id = m.character_id"
+        );
+        sqlx::AssertSqlSafe(query)
+    };
+    let members = query(
+        "m.rank_id, m.nick, TIMESTAMPDIFF(SECOND, '1970-01-01', m.joined_at) AS joined_at",
+        "guild_members",
+    );
+    let members = sqlx::query(members).fetch_all(&mut *connection).await?;
+    let invited = query(
+        "TIMESTAMPDIFF(SECOND, '1970-01-01', m.invited_at) AS invited_at",
+        "guild_invitations",
+    );
+    let invited = sqlx::query(invited).fetch_all(&mut *connection).await?;
+    let applicants = query(
+        "m.message, TIMESTAMPDIFF(SECOND, '1970-01-01', m.applied_at) AS applied_at, \
+         COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', m.refused_at), 0) AS refused_at",
+        "guild_applications",
+    );
+    let applicants = sqlx::query(applicants).fetch_all(&mut *connection).await?;
+    let all = members.iter().chain(&invited).chain(&applicants);
+    let wanted: HashSet<u32> = all
+        .map(|row| number(row, "character_id"))
+        .collect::<Result<_, _>>()?;
+    let known = read_accounts(website, wanted.into_iter().collect()).await?;
+    let person = |row: &MySqlRow| {
+        let character = number(row, "character_id")?;
+        let mut who = GuildPerson {
+            name: text(row, "name")?,
+            account: number(row, "account_id")?,
+            premium_until: 0,
+            vocation: number(row, "vocation")?,
+            experience: number(row, "experience")?,
+        };
+        // Nothing is known of who the website has not any more.
+        let leaves_at = match known.get(&character) {
+            Some(known) => {
+                who.premium_until = known.premium_until;
+                if who.name.is_empty() {
+                    // It has not come to this world yet.
+                    (who.name, who.account) = (known.name.clone(), known.account);
+                }
+                known.leaves_at
+            }
+            None => 1,
+        };
+        Ok::<_, sqlx::Error>((character, who, leaves_at))
+    };
+    for row in &members {
+        let (character, who, leaves_at) = person(row)?;
+        let member = GuildMember {
+            who,
+            rank: number(row, "rank_id")?,
+            nick: text(row, "nick")?,
+            joined_at: number(row, "joined_at")?,
+            leaves_at,
+        };
+        if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
+            guild.members.insert(character, member);
+        }
+    }
+    let mut gone = Vec::new();
+    for row in &invited {
+        let (character, who, leaves_at) = person(row)?;
+        let guild = guilds.get_mut(&number(row, "guild_id")?);
+        if let Some(guild) = guild.filter(|_| leaves_at == 0) {
+            let at = number(row, "invited_at")?;
+            guild.invited.insert(character, GuildInvitation { who, at });
+        } else {
+            gone.push(character);
+        }
+    }
+    for row in &applicants {
+        let (character, who, leaves_at) = person(row)?;
+        let guild = guilds.get_mut(&number(row, "guild_id")?);
+        if let Some(guild) = guild.filter(|_| leaves_at == 0) {
+            let applicant = GuildApplicant {
+                who,
+                message: text(row, "message")?,
+                at: number(row, "applied_at")?,
+                refused_at: number(row, "refused_at")?,
+            };
+            guild.applicants.insert(character, applicant);
+        } else {
+            gone.push(character);
+        }
+    }
+    for some in gone.chunks(1_000) {
+        for start in [
+            "DELETE FROM guild_invitations WHERE character_id IN (",
+            "DELETE FROM guild_applications WHERE character_id IN (",
+        ] {
+            let mut query = QueryBuilder::<sqlx::MySql>::new(start);
+            list(&mut query, some);
+            query.build().execute(&mut *connection).await?;
+        }
+    }
+    Ok(())
+}
+
+/// What the website knows about a character.
+struct Known {
+    name: Box<str>,
+    account: u32,
+    premium_until: u64,
+    /// When it is deleted; zero if it stays.
+    leaves_at: u64,
+}
+
+async fn read_accounts(
+    website: &MySqlPool,
+    wanted: Vec<u32>,
+) -> Result<HashMap<u32, Known>, sqlx::Error> {
+    let mut known = HashMap::with_capacity(wanted.len());
+    let has_dates = website::has(website, "character_deletions").await?;
+    for some in wanted.chunks(1_000) {
+        // Staff counts as premium without having paid for it.
+        let mut query = QueryBuilder::<sqlx::MySql>::new(
+            "SELECT p.id, p.name, p.account_id, p.deletion, \
+             CAST(IF(p.group_id >= 4, 4294967295, COALESCE(a.lastday, 0)) AS UNSIGNED) \
+             AS premium_until FROM players p LEFT JOIN accounts a ON a.id = p.account_id \
+             WHERE p.id IN (",
+        );
+        list(&mut query, some);
+        for row in &query.build().fetch_all(website).await? {
+            let person = Known {
+                name: text(row, "name")?,
+                account: number(row, "account_id")?,
+                premium_until: number(row, "premium_until")?,
+                leaves_at: number(row, "deletion")?,
+            };
+            known.insert(number(row, "id")?, person);
+        }
+        if has_dates {
+            let mut query = QueryBuilder::<sqlx::MySql>::new(
+                "SELECT player_id, TIMESTAMPDIFF(SECOND, '1970-01-01', delete_at) AS delete_at \
+                 FROM character_deletions WHERE player_id IN (",
+            );
+            list(&mut query, some);
+            for row in &query.build().fetch_all(website).await? {
+                if let Some(person) = known.get_mut(&number(row, "player_id")?)
+                    && person.leaves_at == 0
+                {
+                    person.leaves_at = number(row, "delete_at")?;
+                }
+            }
+        }
+    }
+    Ok(known)
+}
+
+/// Ends a query that asks for some numbers.
+fn list(query: &mut QueryBuilder<sqlx::MySql>, numbers: &[u32]) {
+    let mut list = query.separated(", ");
+    for number in numbers {
+        list.push_bind(*number);
+    }
+    query.push(")");
+}
+
+/// Wars that were declared and did not begin.
+async fn read_offers(connection: &mut MySqlConnection) -> Result<Vec<WarOffer>, sqlx::Error> {
     let rows = sqlx::query(
-        "SELECT id, guild_id, enemy_id, kill_limit, \
-         COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', ends_at), 0) AS ends_at \
-         FROM guild_wars WHERE started_at IS NOT NULL \
-         AND (ends_at IS NULL OR ends_at > UTC_TIMESTAMP()) \
-         AND (? IS NULL OR ? IN (guild_id, enemy_id)) ORDER BY id",
+        "SELECT w.id, w.guild_id, w.enemy_id, w.turn_id, w.is_accepted, w.days, w.kill_limit, \
+         w.guild_fee, w.enemy_fee, w.comment, \
+         TIMESTAMPDIFF(SECOND, '1970-01-01', w.offered_at) AS offered_at \
+         FROM guild_wars w JOIN guilds a ON a.id = w.guild_id JOIN guilds b ON b.id = w.enemy_id \
+         WHERE w.started_at IS NULL AND w.outcome IS NULL ORDER BY w.id",
     )
-    .bind(only)
-    .bind(only)
+    .fetch_all(connection)
+    .await?;
+    let offers = rows.iter().map(|row| {
+        Ok(WarOffer {
+            id: number(row, "id")?,
+            guilds: [number(row, "guild_id")?, number(row, "enemy_id")?],
+            terms: WarTerms {
+                days: number(row, "days")?,
+                kill_limit: number(row, "kill_limit")?,
+                fees: [row.try_get("guild_fee")?, row.try_get("enemy_fee")?],
+                comment: text(row, "comment")?,
+            },
+            at: number(row, "offered_at")?,
+            turn: number(row, "turn_id")?,
+            is_accepted: number::<u8>(row, "is_accepted")? != 0,
+        })
+    });
+    offers.collect()
+}
+
+/// Guilds that refused a war of each other not long ago.
+async fn read_truces(
+    connection: &mut MySqlConnection,
+) -> Result<Vec<([u32; 2], u64)>, sqlx::Error> {
+    let rows = sqlx::query(
+        "SELECT guild_id, enemy_id, TIMESTAMPDIFF(SECOND, '1970-01-01', ends_at) AS ends_at \
+         FROM guild_wars WHERE outcome = 5 AND ends_at > UTC_TIMESTAMP() - INTERVAL ? DAY",
+    )
+    .bind(TRUCE_DAYS)
+    .fetch_all(connection)
+    .await?;
+    let truces = rows.iter().map(|row| {
+        let guilds = [number(row, "guild_id")?, number(row, "enemy_id")?];
+        Ok((guilds, number(row, "ends_at")?))
+    });
+    truces.collect()
+}
+
+/// Those whose time went by while the server was closed too: the world ends
+/// them and tells who won.
+async fn read_wars(connection: &mut MySqlConnection) -> Result<Vec<GuildWar>, sqlx::Error> {
+    let rows = sqlx::query(
+        "SELECT w.id, w.guild_id, w.enemy_id, w.kill_limit, w.guild_fee, w.enemy_fee, \
+         TIMESTAMPDIFF(SECOND, '1970-01-01', w.started_at) AS started_at, \
+         COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', w.ends_at), 0) AS ends_at \
+         FROM guild_wars w JOIN guilds a ON a.id = w.guild_id JOIN guilds b ON b.id = w.enemy_id \
+         WHERE w.started_at IS NOT NULL AND w.outcome IS NULL ORDER BY w.id",
+    )
     .fetch_all(&mut *connection)
     .await?;
     let mut wars = Vec::with_capacity(rows.len());
@@ -85,24 +355,24 @@ async fn read_wars(
         wars.push(GuildWar {
             id: number(row, "id")?,
             guilds: [number(row, "guild_id")?, number(row, "enemy_id")?],
+            fees: [row.try_get("guild_fee")?, row.try_get("enemy_fee")?],
+            started_at: number(row, "started_at")?,
             kills: [0; 2],
             kill_limit: number(row, "kill_limit")?,
             ends_at: number(row, "ends_at")?,
+            fallen: Vec::new(),
         });
     }
     if wars.is_empty() {
         return Ok(wars);
     }
-    let mut query = QueryBuilder::new(
+    let mut query = of_wars(
         "SELECT war_id, guild_id, COUNT(*) AS kills FROM guild_war_kills WHERE war_id IN (",
+        &wars,
     );
-    let mut list = query.separated(", ");
-    for war in &wars {
-        list.push_bind(war.id);
-    }
     query.push(") GROUP BY war_id, guild_id");
     let mut kills = HashMap::new();
-    for row in &query.build().fetch_all(connection).await? {
+    for row in &query.build().fetch_all(&mut *connection).await? {
         let key: (u32, u32) = (number(row, "war_id")?, number(row, "guild_id")?);
         kills.insert(key, number(row, "kills")?);
     }
@@ -111,70 +381,28 @@ async fn read_wars(
             *count = kills.get(&(war.id, guild)).copied().unwrap_or(0);
         }
     }
+    let mut query = of_wars(
+        "SELECT war_id, victim, TIMESTAMPDIFF(SECOND, '1970-01-01', killed_at) AS killed_at \
+         FROM guild_war_kills WHERE war_id IN (",
+        &wars,
+    );
+    query.push(") AND killed_at > UTC_TIMESTAMP() - INTERVAL 1 DAY ORDER BY id");
+    for row in &query.build().fetch_all(connection).await? {
+        let id: u32 = number(row, "war_id")?;
+        if let Some(war) = wars.iter_mut().find(|war| war.id == id) {
+            let victim = row.try_get::<String, _>("victim")?;
+            war.fallen.push((victim.into(), number(row, "killed_at")?));
+        }
+    }
     Ok(wars)
 }
 
-pub async fn read_membership(
-    connection: &mut MySqlConnection,
-    character: u32,
-) -> Result<Option<Membership>, sqlx::Error> {
-    let row =
-        sqlx::query("SELECT guild_id, rank_id, nick FROM guild_members WHERE character_id = ?")
-            .bind(character)
-            .fetch_optional(&mut *connection)
-            .await?;
-    let Some(row) = row else { return Ok(None) };
-    let seat = GuildSeat {
-        guild: number(&row, "guild_id")?,
-        rank: number(&row, "rank_id")?,
-        nick: row.try_get::<String, _>("nick")?.into(),
-    };
-    let (guilds, wars) = read(connection, Some(seat.guild)).await?;
-    let guild = guilds.into_iter().next();
-    Ok(guild.map(|guild| Membership { seat, guild, wars }))
-}
-
-/// Writes what changed. What the website took away meanwhile is left alone.
-pub async fn write(
-    connection: &mut MySqlConnection,
-    changes: &[GuildChange],
-) -> Result<(), sqlx::Error> {
-    for change in changes {
-        let query = match change {
-            GuildChange::Bank { guild, gold } => {
-                sqlx::query("UPDATE guilds SET bank = ? WHERE id = ?")
-                    .bind(gold)
-                    .bind(guild)
-            }
-            GuildChange::Motto { guild, text } => {
-                sqlx::query("UPDATE guilds SET motto = ? WHERE id = ?")
-                    .bind(text.as_ref())
-                    .bind(guild)
-            }
-            GuildChange::Kill {
-                war,
-                by,
-                killer,
-                victim,
-                at,
-            } => sqlx::query(
-                "INSERT INTO guild_war_kills (war_id, guild_id, killer, victim, killed_at) \
-                 SELECT id, ?, ?, ?, TIMESTAMPADD(SECOND, ?, '1970-01-01') \
-                 FROM guild_wars WHERE id = ?",
-            )
-            .bind(by)
-            .bind(killer.as_ref())
-            .bind(victim.as_ref())
-            .bind(at)
-            .bind(war),
-            GuildChange::WarOver { war, at } => sqlx::query(
-                "UPDATE guild_wars SET ends_at = TIMESTAMPADD(SECOND, ?, '1970-01-01') \
-                 WHERE id = ?",
-            )
-            .bind(at)
-            .bind(war),
-        };
-        query.execute(&mut *connection).await?;
+/// A query about some wars, open for what comes after them.
+fn of_wars(start: &'static str, wars: &[GuildWar]) -> QueryBuilder<sqlx::MySql> {
+    let mut query = QueryBuilder::new(start);
+    let mut list = query.separated(", ");
+    for war in wars {
+        list.push_bind(war.id);
     }
-    Ok(())
+    query
 }

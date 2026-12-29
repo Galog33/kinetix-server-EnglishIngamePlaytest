@@ -94,6 +94,8 @@ impl World {
                 self.triggers.push_back(Trigger::Period(period));
             }
         }
+        self.review_wars();
+        self.review_guilds_daily();
         self.emit(GameEvent::TimePassed);
         self.schedule(self.now + EVERY_MS, Due::Daylight);
     }

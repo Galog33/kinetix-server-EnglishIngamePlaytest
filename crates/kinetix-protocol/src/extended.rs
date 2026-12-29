@@ -5,7 +5,10 @@
 //! the official client does not have. It is never sent to who did not ask for
 //! it, as another client would take the message for something else.
 
-use crate::wire::{Reader, WireError, Writer};
+use crate::{
+    guilds::{GUILDS, GuildRequest},
+    wire::{Reader, WireError, Writer},
+};
 
 /// The number under which a client says what it is, and hears that the others
 /// can be used.
@@ -18,11 +21,13 @@ const POWERS: u8 = 231;
 const BONUSES: u8 = 232;
 
 /// What OTClient asks for.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ExtendedRequest {
     /// That it understands these messages.
     Hello,
     Bonuses,
+    /// Apart, as it is far larger than all others.
+    Guild(Box<GuildRequest>),
     /// Something the server does nothing about, such as its language.
     Unknown(u8),
 }
@@ -34,6 +39,10 @@ impl ExtendedRequest {
         Ok(match number {
             HELLO if text == NAME => Self::Hello,
             BONUSES => Self::Bonuses,
+            GUILDS => match GuildRequest::read(&text) {
+                Some(request) => Self::Guild(Box::new(request)),
+                None => Self::Unknown(number),
+            },
             _ => Self::Unknown(number),
         })
     }
@@ -74,7 +83,7 @@ pub enum BonusLineKind {
     FoodWait,
 }
 
-fn extended(writer: &mut Writer, number: u8, text: &str) {
+pub(crate) fn extended(writer: &mut Writer, number: u8, text: &str) {
     writer.u8(0x32).u8(number).text(text);
 }
 
