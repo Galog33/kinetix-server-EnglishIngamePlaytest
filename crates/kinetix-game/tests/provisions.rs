@@ -333,6 +333,8 @@ fn a_potion_heals_leaves_a_flask_and_makes_one_wait() {
     game.world.give(id, MANA, 3).unwrap();
     let events = game.drink(id, MANA, id);
     assert_eq!(words(&events), ["Aaaah..."]);
+    let waits = GameEvent::UseWaits { id, time: 1000 };
+    assert!(events.contains(&waits), "the client shows it");
     let (health, mana) = game.state(id);
     assert!((110..=120).contains(&health), "{health}");
     assert_eq!(mana, 100);

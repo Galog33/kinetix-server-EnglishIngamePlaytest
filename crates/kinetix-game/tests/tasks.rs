@@ -8,9 +8,11 @@ use std::sync::Arc;
 
 use kinetix_core::{Data, ItemPlace, Position, StoredItem};
 use kinetix_data::{
+    draws::{Draw, DrawRules},
     items::{Extra, ItemType, ItemTypes, Layer},
     map::BaseMap,
     otbm::{RawItem, RawTile, Town},
+    spawns::Spawn,
     tasks::{Delivery, TaskOffer, TaskPrize, TaskRules},
 };
 use kinetix_game::{
@@ -241,6 +243,96 @@ fn a_bounty_is_hunted_and_paid_once() {
     assert_eq!(now.bounty.len(), 3);
     let gained = player(&mut world, id).experience - before;
     assert_eq!(gained, u64::from(task.experience));
+}
+
+/// Ogres 1 to 6 live on the map. Of them, 1 is never drawn and 2 is no prey;
+/// 7 is drawn all the same, and 8 only as the creature of the day.
+fn settle(world: &mut World) -> Vec<String> {
+    let births = (1..=6).map(|race| Spawn {
+        name: format!("Ogre {race}").into(),
+        position: at(10 + race),
+        seconds: 60,
+    });
+    assert_eq!(world.populate(&births.collect::<Vec<_>>()).0, 6);
+    let rules = "only_born_on_the_map = true
+        [everywhere]
+        never = [\"ogre 1\", \"Unicorn\"]
+        always = [\"Ogre 7\"]
+        [prey]
+        never = [\"Ogre 2\"]
+        [creature_of_the_day]
+        always = [\"Ogre 8\"]";
+    world.draw_rules = Arc::new(DrawRules::read(rules).unwrap());
+    world.settle_draws()
+}
+
+#[test]
+fn only_who_can_be_found_is_drawn() {
+    let mut world = world();
+    assert!(world.may_draw(Draw::Tasks, 12), "nobody took a place yet");
+    assert_eq!(settle(&mut world), ["Unicorn"]);
+    let world_now = &world;
+    let drawn = |draw| (1..=12).filter(move |&race| world_now.may_draw(draw, race));
+    assert!(drawn(Draw::Tasks).eq([2, 3, 4, 5, 6, 7]));
+    assert!(drawn(Draw::Prey).eq([3, 4, 5, 6, 7]));
+    assert!(drawn(Draw::CreatureOfTheDay).eq([2, 3, 4, 5, 6, 7, 8]));
+    for _ in 0..20 {
+        let id = hunter(&mut world, 4, Vec::new());
+        let board = board(&world, id);
+        assert_eq!(board.bounty.len(), 3);
+        let races = board.bounty.iter().map(|it| it.race);
+        let mut races = races.chain(board.week.kills.iter().map(|it| it.race));
+        assert!(races.all(|race| (2..=7).contains(&race)));
+    }
+}
+
+#[test]
+fn a_world_without_monsters_leaves_nobody_out() {
+    let mut world = world();
+    let rules = DrawRules::read("only_born_on_the_map = true").unwrap();
+    world.draw_rules = Arc::new(rules);
+    assert!(world.settle_draws().is_empty());
+    assert!((1..=12).all(|race| world.may_draw(Draw::Tasks, race)));
+}
+
+#[test]
+fn a_task_nobody_can_do_is_changed_but_not_one_that_is_done() {
+    for (stage, stays) in [(Stage::Hunted, false), (Stage::Done, true)] {
+        let mut world = world();
+        settle(&mut world);
+        let id = hunter(&mut world, 4, Vec::new());
+        let tasks = &mut player(&mut world, id).tasks;
+        tasks.bounty.truncate(1);
+        tasks.bounty[0].race = 12;
+        tasks.bounty[0].stage = stage;
+        // Any order looks at the whole board first.
+        world.order_task(id, TaskOrder::ClaimReroll);
+        let races: Vec<_> = board(&world, id).bounty.iter().map(|it| it.race).collect();
+        assert_eq!(races == [12], stays, "{races:?}");
+        assert_eq!(races.contains(&12), stays);
+    }
+}
+
+#[test]
+fn a_place_for_a_creature_no_task_asks_for_is_refused_aloud() {
+    let mut world = world();
+    settle(&mut world);
+    let id = hunter(&mut world, 4, Vec::new());
+    for (race, taken) in [(12, 0), (3, 3)] {
+        world.take_events();
+        let fill = TaskOrder::FillPlace {
+            place: 0,
+            race,
+            liked: true,
+        };
+        world.order_task(id, fill);
+        assert_eq!(board(&world, id).places[0].liked, taken);
+        let told = world
+            .take_events()
+            .into_iter()
+            .any(|it| format!("{it:?}").contains("No task asks"));
+        assert_eq!(told, taken == 0);
+    }
 }
 
 #[test]

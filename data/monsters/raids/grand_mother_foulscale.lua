@@ -50,6 +50,6 @@ monster("Grand Mother Foulscale", {
 
 	summons = {
 		most = 4,
-		{ "dragon hatchlings", every = 4, chance = 40 },
+		{ "dragon hatchling", every = 4, chance = 40 },
 	},
 })

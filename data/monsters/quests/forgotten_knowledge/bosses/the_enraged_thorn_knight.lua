@@ -1,7 +1,7 @@
 monster("The Enraged Thorn Knight", {
 	description = "the enraged Thorn Knight",
 	health = 90000, experience = 30000, speed = 175,
-	outfit = { look = 512, head = 81, body = 121, legs = 121, feet = 121, addons = 3 },
+	outfit = { look = 512, head = 80, body = 100, legs = 6, feet = 119, addons = 3 },
 	corpse = 111,
 	reward_boss = true,
 

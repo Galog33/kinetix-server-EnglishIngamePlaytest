@@ -1,6 +1,6 @@
 monster("Elf Overseer", {
 	health = 220, experience = 200, speed = 110,
-	outfit = { look = 159, head = 57, body = 95, legs = 114, feet = 116 },
+	outfit = { look = 159, head = 21, body = 76, legs = 95, feet = 116 },
 	corpse = 6011,
 	pushes_creatures = false, prey = false,
 

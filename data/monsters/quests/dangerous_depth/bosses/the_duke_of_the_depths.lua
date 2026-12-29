@@ -1,7 +1,7 @@
 monster("The Duke of the Depths", {
 	description = "The Duke Of The Depths",
 	health = 350000, experience = 300000, speed = 135,
-	outfit = { look = 1047 },
+	outfit = { look = 1047, addons = 3 },
 	corpse = 27641,
 	reward_boss = true,
 

@@ -505,6 +505,10 @@ impl World {
         };
         if let Some(player) = self.creature_mut(id).and_then(crate::Creature::player_mut) {
             player.may_use_at = now + pause;
+            if !matches!(order.on, UseOn::Itself { .. }) {
+                let time = u32::try_from(pause).unwrap_or(u32::MAX);
+                self.emit(crate::GameEvent::UseWaits { id, time });
+            }
         }
     }
 

@@ -8,6 +8,7 @@ pub mod bazaar;
 pub mod calendar;
 pub mod catalog;
 pub mod digging;
+pub mod draws;
 pub mod festivals;
 pub mod gear;
 pub mod houses;

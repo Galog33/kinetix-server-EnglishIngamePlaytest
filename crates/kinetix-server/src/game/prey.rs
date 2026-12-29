@@ -3,6 +3,7 @@
 
 //! Preys, as their window shows them.
 
+use kinetix_data::draws::Draw;
 use kinetix_game::{
     ANY_CARDS, BONUS_CARDS, Creature, CreatureId, Prey, PreyBonus, PreyOrder, PreyRenewal, World,
 };
@@ -58,8 +59,9 @@ fn state(world: &World, id: CreatureId, slot: usize, prey: &Prey) -> PreyState {
         };
     }
     if prey.any {
-        let beasts = world.beasts().filter(|(_, kind)| kind.preyable);
-        return PreyState::ChoosingAny(beasts.map(|(beast, _)| beast.race).collect());
+        let races = world.beasts().map(|(beast, _)| beast.race);
+        let races = races.filter(|&race| world.may_draw(Draw::Prey, race));
+        return PreyState::ChoosingAny(races.collect());
     }
     // The client answers with a place in this list, so one that is gone must
     // not move the others.

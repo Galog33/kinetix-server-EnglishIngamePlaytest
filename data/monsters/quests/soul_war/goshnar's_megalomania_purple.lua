@@ -2,7 +2,7 @@ monster("Goshnar's Megalomania Purple", {
 	name = "Goshnar's Megalomania",
 	description = "Goshnar's Megalomania",
 	health = 620000, experience = 0, speed = 250,
-	outfit = { look = 1308 },
+	outfit = { look = 1308, addons = 3 },
 	race = "undead",
 	corpse = 6028,
 	reward_boss = true,

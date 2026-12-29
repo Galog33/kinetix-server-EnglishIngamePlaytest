@@ -6,6 +6,7 @@
 |---|---|---|
 | `store/` | The store: pages, products, prices and promotions | [ guide](store/README.md) |
 | `task-board/` | The Task Board: rules, deliveries and points store | [ guide](task-board/README.md) |
+| `creature-draws/` | Which creatures can be drawn for tasks, prey and the creature of the day | [guide](creature-draws/README.md) |
 | `cyclopedia-map/` | The Cyclopedia map: areas, points of interest and donations | [ guide](cyclopedia-map/README.md) |
 | `daily-reward/` | The Daily Prize | [ guide](daily-reward/README.md) |
 | `events/` | Annual events, dates, bonuses, world event quantities and chances of daily changes | [guide](events/README.md) |

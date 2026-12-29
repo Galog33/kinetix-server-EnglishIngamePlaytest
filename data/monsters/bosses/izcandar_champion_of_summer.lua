@@ -2,7 +2,8 @@ monster("Izcandar Champion of Summer", {
 	description = "Izcandar Champion of Summer",
 	health = 320000, experience = 6900, speed = 200,
 	outfit = { look = 1137, head = 43, body = 78, legs = 43, feet = 43, addons = 3 },
-	corpse = 25151,
+	corpse = 6068, -- ASSUMED(15.40): the body of Izcandar the Banished, whose form this is
+	boss = { number = 1700, rank = "nemesis" },
 	reward_boss = true,
 
 	says = { "Dream or nightmare?" },

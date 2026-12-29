@@ -1,6 +1,6 @@
 monster("Werepanther", {
 	health = 4200, experience = 3550, speed = 125,
-	outfit = { look = 1648, head = 114, body = 114, legs = 67, feet = 122, addons = 1 },
+	outfit = { look = 1648, head = 94, body = 95, legs = 86, feet = 81, addons = 1 },
 	corpse = 43758,
 
 	bestiary = {

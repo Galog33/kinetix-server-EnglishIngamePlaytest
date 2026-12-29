@@ -2,7 +2,7 @@ monster("Death Priest Shargon", {
 	description = "Death Priest Shargon",
 	health = 65000, experience = 20000, speed = 170,
 	outfit = { look = 278, addons = 3 },
-	corpse = 21123,
+	corpse = 111, -- ASSUMED(15.40): the dead human drawn like the body of Quandon, which holds nothing
 	reward_boss = true,
 
 	boss = { number = 1047, rank = "bane" },

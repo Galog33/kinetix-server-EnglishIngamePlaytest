@@ -59,6 +59,9 @@ pub struct World {
     pub catalog: Arc<kinetix_data::catalog::Catalog>,
     /// What the task board asks for and gives.
     pub task_rules: Arc<kinetix_data::tasks::TaskRules>,
+    /// Which creatures may be drawn; see `settle_draws`.
+    pub draw_rules: Arc<kinetix_data::draws::DrawRules>,
+    pub(crate) drawable: Option<crate::draws::Drawable>,
     /// How players know it.
     pub name: Box<str>,
     /// Whether players may only fight each other in a war of guilds.
@@ -151,6 +154,7 @@ pub struct World {
     pub rewards: Arc<kinetix_data::rewards::RewardRules>,
     /// Nothing if this world sells no characters.
     pub bazaar: Option<kinetix_data::bazaar::BazaarRules>,
+    pub house_rules: kinetix_data::houses::HouseRules,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
     pub calendar: Arc<kinetix_data::calendar::CalendarRules>,
     /// The quests of the log, and who has to see its own again.

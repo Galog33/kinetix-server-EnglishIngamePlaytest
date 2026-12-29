@@ -1,7 +1,7 @@
 monster("Sister Hetai", {
 	description = "Sister Hetai",
 	health = 25000, experience = 20500, speed = 115,
-	outfit = { look = 1199, head = 114, body = 19, legs = 94, feet = 78 },
+	outfit = { look = 1199, head = 95, legs = 94, feet = 79 },
 	corpse = 31419,
 
 	boss = { number = 2104, rank = "archfoe" },

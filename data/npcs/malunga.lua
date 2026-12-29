@@ -3,7 +3,7 @@ npc("Malunga", {
 	says = { "<mumble>" },
 	shop = {
 		{ "boggy dreads", sell = 200 },
-		{ "bonecarving knife", sell = 140 },
+		{ "bonecarving knife", sell = 190 },
 		{ "centipede leg", sell = 28 },
 		{ "cliff strider claw", sell = 800 },
 		{ "cobra tongue", sell = 15 },

@@ -1,7 +1,7 @@
 monster("The Time Guardian", {
 	description = "The Time Guardian",
 	health = 290000, experience = 50000, speed = 170,
-	outfit = { look = 945 },
+	outfit = { look = 945, addons = 1 },
 	race = "undead",
 	corpse = 25085,
 	reward_boss = true,

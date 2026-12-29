@@ -1,7 +1,7 @@
 monster("Katex Blood Tongue", {
 	description = "Katex Blood Tongue",
 	health = 6300, experience = 5000, speed = 100,
-	outfit = { look = 1300, head = 76, body = 57, legs = 113, feet = 113 },
+	outfit = { look = 1300, head = 38, body = 22, legs = 94, feet = 94 },
 	corpse = 34189,
 	reward_boss = true,
 

@@ -25,12 +25,14 @@ use std::{
 };
 
 use anyhow::{Context, Result};
+use kinetix_core::Data;
 use kinetix_data::{
     atlas::Atlas,
     bazaar::BazaarRules,
     calendar::CalendarRules,
     catalog::Catalog,
     digging::Digging,
+    draws::DrawRules,
     festivals, houses, imbuements,
     items::ItemTypes,
     map::MapBuilder,
@@ -183,6 +185,7 @@ async fn run(config: Config) -> Result<()> {
         .context("could not start saving")?;
     world.number_items_from(storage.first_item());
     world.data = Store::loaded(data);
+    note_towns(&mut world);
     for (product, sold) in sales {
         world.count_sales(&product, sold);
     }
@@ -372,11 +375,20 @@ fn load_world(files: &config::Data) -> Result<World> {
         let rules = TaskRules::read(file).map_err(anyhow::Error::msg);
         world.task_rules = Arc::new(rules.with_context(|| invalid(&board))?);
     }
+    let draws = files
+        .folder
+        .join("systems/creature-draws/creature-draws.toml");
+    if let Some(path) = there(draws) {
+        world.draw_rules = Arc::new(understood(DrawRules::read(&text(&path)?), &path)?);
+    }
     let rewards = files.folder.join("systems/daily-reward/daily-reward.toml");
     if let Some(rewards) = there(rewards) {
         let read = RewardRules::read(&fs::read_to_string(&rewards)?);
         let read = read.map_err(anyhow::Error::msg);
         world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
+    }
+    if let Some(path) = there(files.folder.join("settings.toml")) {
+        world.house_rules = understood(houses::HouseRules::read(&text(&path)?), &path)?;
     }
     let bazaar = files.folder.join("systems/char-bazaar/char-bazaar.toml");
     if let Some(path) = there(bazaar) {
@@ -430,6 +442,15 @@ fn follow_festivals(world: &mut World, config: &config::World) -> anyhow::Result
     Ok(())
 }
 
+/// Leaves the names of the towns where the website finds them: it does not
+/// read the map, and everything else only has their numbers.
+fn note_towns(world: &mut World) {
+    let towns = world.towns();
+    let towns = towns.map(|(id, name, _)| (id.to_string(), Data::Text(name.to_owned())));
+    let towns = Data::Map(towns.collect());
+    world.data.set("map.towns", Some(towns));
+}
+
 /// Gives the houses back what was in them and does what was due since the
 /// server last started.
 fn open_houses(world: &mut World, estate: Estate) {
@@ -440,6 +461,7 @@ fn open_houses(world: &mut World, estate: Estate) {
         warn!("{lost} houses, or parts of the map in them, are not there any more");
     }
     world.set_epoch(game::unix_time());
+    world.note_reopening(estate.last_visit);
     world.settle_houses(estate.funds, &estate.leaders);
     info!("{} houses, {owned} with an owner", world.houses().count());
 }

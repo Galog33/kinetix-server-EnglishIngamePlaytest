@@ -1,6 +1,6 @@
 monster("Grimeleech", {
 	health = 9500, experience = 7216, speed = 170,
-	outfit = { look = 855 },
+	outfit = { look = 855, addons = 1 },
 	race = "undead",
 	corpse = 22780,
 

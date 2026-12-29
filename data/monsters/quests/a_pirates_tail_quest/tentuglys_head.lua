@@ -20,7 +20,7 @@ monster("Tentugly's Head", {
 		{ 3035, chance = 23.24, count = { 2, 19 } }, -- platinum coin
 		{ 7443, chance = 20.42, count = 9 }, -- bullseye potion
 		{ 7440, chance = 16.9, count = { 2, 9 } }, -- mastermind potion
-		{ 51302, chance = 16.9, count = { 2, 9 } }, -- transcendence potion
+		{ 49271, chance = 16.9, count = { 2, 9 } }, -- transcendence potion
 		{ 35572, chance = 13.38, count = { 3, 86 } }, -- pirate coin
 		{ 35508, chance = 7.75 }, -- cheesy key
 		{ 32623, chance = 4.93 }, -- giant topaz

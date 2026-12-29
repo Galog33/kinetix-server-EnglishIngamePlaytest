@@ -9,11 +9,11 @@
 
 use std::collections::HashMap;
 
-use kinetix_core::{Attribute, Attributes, Funds, HouseOffer, ItemPlace, StoredItem, Tenant};
+use kinetix_core::{Attribute, Attributes, Data, Funds, HouseOffer, ItemPlace, StoredItem, Tenant};
 
 use super::{House, by_client_id};
 use crate::{
-    Creature, CreatureId, GameEvent, Player, World,
+    Creature, CreatureId, GameEvent, MessageKind, Player, World,
     item::{Item, Place},
 };
 
@@ -34,6 +34,10 @@ const AUCTION_DAYS: u64 = 7;
 const SAVE_TIME: u64 = 9 * 60 * 60;
 /// Days ahead a house can be left or handed over (manual of the game, houses).
 const FARTHEST_DATE: u64 = 30 * DAY;
+/// A world where nobody came for this long was closed.
+const CLOSED_AFTER: u64 = 7 * DAY;
+/// Since when, in Unix time, days away count again.
+const REOPENED: &str = "houses.reopened";
 const LEADER: u8 = 3;
 const STAMPED_LETTER: u16 = 3506;
 
@@ -156,6 +160,20 @@ impl World {
         Some((tenant, player))
     }
 
+    /// Whether the owner of the server asks for a higher level to get a house.
+    /// The client knows no such reason, so that `may_bid` and `may_accept` leave
+    /// it out: the player can then try, and is told.
+    fn is_too_low_for_houses(&self, id: CreatureId) -> bool {
+        let player = self.creature(id).and_then(Creature::player);
+        player.is_some_and(|player| player.level < self.house_rules.level)
+    }
+
+    fn tell_level_for_houses(&mut self, id: CreatureId) {
+        let level = self.house_rules.level;
+        let text = format!("You need to be level {level} to get a house in this world.");
+        self.tell(id, MessageKind::Failure, &text);
+    }
+
     /// Whether a player could bid for a house now.
     #[must_use]
     pub fn may_bid(&self, id: CreatureId, house: &House) -> BidAnswer {
@@ -231,6 +249,10 @@ impl World {
         let answer = self.may_bid(id, house);
         if answer != BidAnswer::Fine {
             return (answer, false);
+        }
+        if self.is_too_low_for_houses(id) {
+            self.tell_level_for_houses(id);
+            return (BidAnswer::Internal, false);
         }
         if limit > HIGHEST_BID {
             return (BidAnswer::Internal, false);
@@ -537,6 +559,10 @@ impl World {
         if answer != AcceptAnswer::Fine {
             return answer;
         }
+        if self.is_too_low_for_houses(id) {
+            self.tell_level_for_houses(id);
+            return AcceptAnswer::Internal;
+        }
         let number = house.plan.id;
         let offer = self.houses.all.get_mut(&number);
         let Some(offer) = offer.and_then(|house| house.record.offer.as_mut()) else {
@@ -571,7 +597,8 @@ impl World {
     }
 
     /// Does everything that is due: auctions end, houses are left or handed
-    /// over, who has no premium any more loses them, and rents are paid. Call
+    /// over, who has no premium or was away for too long loses them, and rents
+    /// are paid. Call
     /// it before anyone comes in, with what each owner has and who leads each
     /// guild.
     pub fn settle_houses(
@@ -593,6 +620,7 @@ impl World {
             }
             self.follow_leader(house, leaders);
             self.evict_without_premium(house, now, &funds);
+            self.evict_absent(house, now, &funds);
             self.collect_rent(house, now, &mut funds);
         }
         self.events.clear();
@@ -658,6 +686,40 @@ impl World {
         let own = owner.and_then(|owner| funds.get(&owner.character));
         let until = own.and_then(|own| own.premium_until);
         if until.is_some_and(|until| until <= now) {
+            self.set_house_owner(house, None);
+        }
+    }
+
+    /// Takes note of when anyone was last in the world. While it was closed
+    /// nobody could come, which must cost no one a house: the days away count
+    /// from now on. Call it before `settle_houses`.
+    pub fn note_reopening(&mut self, last_visit: Option<u64>) {
+        let now = self.unix_time();
+        if last_visit.is_some_and(|last| now.saturating_sub(last) >= CLOSED_AFTER) {
+            let now = i64::try_from(now).unwrap_or(i64::MAX);
+            self.data.set(REOPENED, Some(Data::Whole(now)));
+        }
+    }
+
+    /// A house is lost if nobody of the account comes for as long as the owner
+    /// of the server says. A guildhall is of the whole guild, whoever leads it.
+    fn evict_absent(&mut self, house: u32, now: u64, funds: &HashMap<u32, Funds>) {
+        let days = u64::from(self.house_rules.days_away);
+        let Some(found) = self.house(house) else {
+            return;
+        };
+        if days == 0 || found.plan.is_guildhall {
+            return;
+        }
+        let own = found.owner().and_then(|owner| funds.get(&owner.character));
+        let Some(seen) = own.and_then(|own| own.last_seen) else {
+            return;
+        };
+        let reopened = match self.data.get(REOPENED) {
+            Some(Data::Whole(at)) => u64::try_from(*at).unwrap_or(0),
+            _ => 0,
+        };
+        if now.saturating_sub(seen.max(reopened)) >= days * DAY {
             self.set_house_owner(house, None);
         }
     }

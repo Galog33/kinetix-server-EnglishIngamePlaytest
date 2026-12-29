@@ -1,7 +1,7 @@
 monster("Amenef the Burning", {
 	description = "Amenef the Burning",
 	health = 26000, experience = 21500, speed = 115,
-	outfit = { look = 541, head = 113, body = 114, legs = 113, feet = 113, addons = 1 },
+	outfit = { look = 541, head = 113, body = 95, legs = 96, feet = 113, addons = 1 },
 	corpse = 31646,
 	reward_boss = true,
 

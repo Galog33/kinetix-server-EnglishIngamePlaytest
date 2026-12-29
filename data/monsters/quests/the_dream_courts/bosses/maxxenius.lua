@@ -1,7 +1,7 @@
 monster("Maxxenius", {
 	description = "Maxxenius",
 	health = 320000, experience = 55000, speed = 125,
-	outfit = { look = 1142 },
+	outfit = { look = 1142, addons = 2 },
 	corpse = 30151,
 	reward_boss = true,
 

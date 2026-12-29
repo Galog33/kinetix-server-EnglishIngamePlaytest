@@ -261,6 +261,75 @@ fn the_body_of_sugar_mommy_holds_her_rewards_and_rots() {
     }
 }
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn bosses_leave_a_body_that_holds_their_rewards() {
+    const REWARD_BAG: u16 = 19202;
+    const PLATINUM: u16 = 3035;
+    let mut game = start();
+    game.become_hunter(KNIGHT, 100);
+    game.change(|player| player.stamina_minutes = 2_000);
+    // Who has belongings has a reward chest too.
+    game.world.borrow_mut().equip(game.player, Vec::new());
+    game.engine.settle(game.now);
+
+    // Izcandar may fall in any of his three forms.
+    for (rewards, (arrives, falls, (dx, dy))) in [
+        ("Death Priest Shargon", "Death Priest Shargon", (1, 0)),
+        (
+            "Izcandar the Banished",
+            "Izcandar Champion of Summer",
+            (-1, 0),
+        ),
+        (
+            "Izcandar the Banished",
+            "Izcandar Champion of Winter",
+            (0, 1),
+        ),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let boss = game.monster(arrives, dx, dy);
+        assert!(game.world.borrow_mut().become_kind(boss, falls, true));
+        let position = game.world.borrow().creature(boss).unwrap().position();
+        let body = game.world.borrow().monster_kind(falls).unwrap().corpse;
+        game.world.borrow_mut().go_on_hurting(
+            boss,
+            [(Element::Physical, 1_000_000), Default::default()],
+            Some(game.player),
+            kinetix_game::Mark::default(),
+        );
+        game.engine.settle(game.now);
+        assert!(game.health(boss).is_none(), "{falls} did not die");
+        assert!(game.types_at(position).contains(&body), "{falls}");
+
+        game.now += 2_000;
+        game.use_at(position, body, UseOn::Itself { window: 0 });
+        let shown = |game: &Game| -> Vec<u16> {
+            let world = game.world.borrow();
+            let window = world.window(game.player, 0);
+            let window = window.unwrap_or_else(|| panic!("the body of {falls} does not open"));
+            let inside = world.container(window).unwrap();
+            inside.items().map(|item| item.type_id()).collect()
+        };
+        assert_eq!(shown(&game), [REWARD_BAG], "{falls}");
+        assert_eq!(game.world.borrow().rewards(game.player), rewards + 1);
+        game.now += 2_000;
+        let bag = Spot::Window {
+            window: 0,
+            index: 0,
+        };
+        game.use_from(bag, 0, REWARD_BAG, UseOn::Itself { window: 0 });
+        assert!(shown(&game).contains(&PLATINUM), "{falls}");
+        let world = game.world.borrow();
+        assert!(world.item_types().decay(body).is_some(), "{falls} rots");
+        drop(world);
+        game.world.borrow_mut().close(game.player, 0);
+        game.engine.settle(game.now);
+    }
+}
+
 fn spells_of_a_sorcerer(game: &mut Game) {
     game.become_hunter(SORCERER, 100);
     let full = game.mana();

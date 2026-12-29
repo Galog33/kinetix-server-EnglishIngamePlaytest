@@ -1,6 +1,6 @@
 monster("Duskbringer", {
 	health = 3550, experience = 2600, speed = 185,
-	outfit = { look = 300 },
+	outfit = { look = 300, addons = 1 },
 	race = "undead",
 	corpse = 8127,
 	prey = false,

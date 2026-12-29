@@ -1,7 +1,7 @@
 monster("Plagueroot", {
 	description = "Plagueroot",
 	health = 320000, experience = 55000, speed = 85,
-	outfit = { look = 1121 },
+	outfit = { look = 1121, addons = 2 },
 	race = "venom",
 	corpse = 30022,
 	reward_boss = true,

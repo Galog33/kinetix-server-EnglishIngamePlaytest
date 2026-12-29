@@ -1,7 +1,7 @@
 monster("Mad Mage", {
 	description = "mad mage",
 	health = 2500, experience = 1800, speed = 120,
-	outfit = { look = 394 },
+	outfit = { look = 394, addons = 1 },
 	corpse = 12079,
 	light = { level = 4, color = 204 },
 	reward_boss = true,

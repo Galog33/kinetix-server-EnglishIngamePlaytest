@@ -48,7 +48,7 @@ npc("Augustin", {
 		{ "gold nugget", sell = 850 },
 		{ "golden figurine", sell = 3000 },
 		{ "golden sickle", sell = 1000 },
-		{ "grant of arms", buy = 950 },
+		{ "grant of arms", sell = 950 },
 		{ "golden amulet", buy = 6600 },
 		{ "golden goblet", buy = 5000 },
 		{ "green crystal fragment", sell = 800 },

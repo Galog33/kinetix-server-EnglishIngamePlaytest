@@ -1,6 +1,6 @@
 monster("Goggle Cake", {
 	health = 2700, experience = 2700, speed = 122,
-	outfit = { look = 1740, body = 10, legs = 115, feet = 54 },
+	outfit = { look = 1740, body = 10, legs = 115, feet = 72 },
 	race = "undead",
 	corpse = 48271,
 	pushes_creatures = false,

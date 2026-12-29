@@ -172,3 +172,93 @@ fn what_scripts_wait_for() {
     }
     println!("{:?}\n{:?}", report.missing, report.unheard);
 }
+
+/// Names told as `kind("Name"` at the start of a line, in every file below.
+fn told_as(kind: &str, folder: &std::path::Path, names: &mut Vec<String>) {
+    let start = format!("{kind}(\"");
+    for entry in fs::read_dir(folder).unwrap() {
+        let path = entry.unwrap().path();
+        if path.is_dir() {
+            told_as(kind, &path, names);
+        } else if path.extension().is_some_and(|it| it == "lua") {
+            let text = fs::read_to_string(&path).unwrap();
+            let told = text.lines().filter_map(|line| {
+                let (_, rest) = line.split_once(&start)?;
+                rest.split_once('"').map(|(name, _)| name.to_owned())
+            });
+            names.extend(told);
+        }
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn monsters_drop_what_can_be_taken_and_call_who_exists() {
+    // What the right item is was not found yet; the last is never opened.
+    const KNOWN: [(&str, u16); 3] = [
+        ("Zamulosh", 22_555),
+        ("Thawing Dragon Lord", 7_741),
+        ("Mechanical Fighter", 4_849),
+    ];
+    let (game, _) = Game::on_the_real_map();
+    let world = game.world.borrow();
+    let mut names = Vec::new();
+    told_as("monster", &own_scripts().join("monsters"), &mut names);
+    assert!(names.len() > 1_700, "{}", names.len());
+
+    let mut wrong = Vec::new();
+    for name in &names {
+        let Some(kind) = world.monster_kind(name) else {
+            wrong.push(format!("{name} is not there"));
+            continue;
+        };
+        for drop in &kind.loot {
+            let taken = world.item_types().get(drop.type_id);
+            let known = KNOWN.contains(&(name.as_str(), drop.type_id));
+            if !known && !taken.is_some_and(|it| it.takeable) {
+                wrong.push(format!("{name} drops {}, never taken", drop.type_id));
+            }
+        }
+        for calling in &kind.callings {
+            if world.monster_kind(&calling.name).is_none() {
+                wrong.push(format!("{name} calls {}, unknown", calling.name));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn nobody_gets_rich_between_two_shops() {
+    const GOLD: u16 = 3_031;
+    let (game, _) = Game::on_the_real_map();
+    let world = game.world.borrow();
+    let mut names = Vec::new();
+    told_as("npc", &own_scripts().join("npcs"), &mut names);
+    let kinds = names.iter().filter_map(|name| world.npc_kind(name));
+    let goods: Vec<_> = kinds
+        // Gives things away to who tries the server; it stands nowhere.
+        .filter(|kind| kind.currency == GOLD && &*kind.name != "Test Server")
+        .flat_map(|kind| kind.goods.iter().map(move |good| (&kind.name, good)))
+        .collect();
+    assert!(goods.len() > 11_000, "{}", goods.len());
+
+    let mut best = std::collections::HashMap::new();
+    for (buyer, good) in goods.iter().filter(|(_, good)| good.offer > 0) {
+        let most = best.entry(good.type_id).or_insert((good.offer, *buyer));
+        if good.offer > most.0 {
+            *most = (good.offer, *buyer);
+        }
+    }
+    let mut wrong = Vec::new();
+    for (seller, good) in goods.iter().filter(|(_, good)| good.price > 0) {
+        if let Some((offer, buyer)) = best.get(&good.type_id)
+            && *offer > good.price
+        {
+            let (item, price) = (good.type_id, good.price);
+            wrong.push(format!("{item}: {price} at {seller}, {offer} at {buyer}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}

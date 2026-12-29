@@ -1,6 +1,6 @@
 monster("Young Goanna", {
 	health = 6200, experience = 6100, speed = 190,
-	outfit = { look = 1196 },
+	outfit = { look = 1196, addons = 1 },
 	corpse = 31409,
 
 	bestiary = {

@@ -1,7 +1,7 @@
 monster("The Last Lore Keeper", {
 	description = "the last lore keeper",
 	health = 750000, experience = 45000, speed = 225,
-	outfit = { look = 939 },
+	outfit = { look = 939, addons = 3 },
 	race = "undead",
 	reward_boss = true,
 

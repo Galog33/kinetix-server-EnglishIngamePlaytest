@@ -1530,6 +1530,68 @@ async fn only_otclient_is_told_what_only_it_can_show() {
     assert_eq!(received(&mut hunter), [0; 0], "not so often");
 }
 
+fn holds(bytes: &[u8], part: &[u8]) -> bool {
+    bytes.windows(part.len()).any(|it| it == part)
+}
+
+#[tokio::test]
+async fn analysers_and_the_action_bar_hear_what_they_need() {
+    let (mut game, mut requests) = game();
+    let mut hunter = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
+    let mut other = enter((&mut game, &mut requests), 2, character(2, 1022)).await;
+    let (rat, id) = (rat(&game, 20), player(&game, 1));
+    let number = game.world.borrow().creature(rat).unwrap().number();
+    let owner = game.world.borrow().creature(id).unwrap().number();
+    game.scripts.settle(game.now());
+    game.flush();
+    received(&mut hunter);
+    received(&mut other);
+
+    // Whoever serves is shown as such at once, to each in its own way.
+    game.world.borrow_mut().set_master(rat, Some(id));
+    game.scripts.settle(game.now());
+    game.flush();
+    let served = [&[0x95][..], &number.to_le_bytes()].concat();
+    let own = [&served[..], &[3], &owner.to_le_bytes()].concat();
+    assert!(holds(&received(&mut hunter), &own));
+    assert!(holds(&received(&mut other), &[&served[..], &[4]].concat()));
+    game.world.borrow_mut().set_master(rat, None);
+    game.scripts.settle(game.now());
+    game.flush();
+    let free = [&served[..], &[1]].concat();
+    assert!(holds(&received(&mut hunter), &free));
+    assert!(holds(&received(&mut other), &free));
+
+    // The rest is only for the one it is about.
+    let experience =
+        |raw: i64, total: i64| [&[0xAF][..], &raw.to_le_bytes(), &total.to_le_bytes()].concat();
+    blow(&mut game, rat, id, 50);
+    assert!(holds(&received(&mut hunter), &experience(5, 5)));
+    assert!(!holds(&received(&mut other), &experience(5, 5)));
+    game.world.borrow_mut().take_experience(id, 2);
+    game.scripts.settle(game.now());
+    game.flush();
+    assert!(holds(&received(&mut hunter), &experience(0, -2)));
+
+    let mut order = kinetix_game::UseOrder {
+        spot: Spot::Body(0),
+        stack: 0,
+        type_id: 1,
+        on: kinetix_game::UseOn::Creature(rat),
+    };
+    let waits = [0xA6, 0xE8, 3, 0, 0];
+    game.world.borrow_mut().note_use(id, &order, 1);
+    game.scripts.settle(game.now());
+    game.flush();
+    assert!(holds(&received(&mut hunter), &waits));
+    assert!(!holds(&received(&mut other), &waits));
+    order.on = kinetix_game::UseOn::Itself { window: 0 };
+    game.world.borrow_mut().note_use(id, &order, 1);
+    game.scripts.settle(game.now());
+    game.flush();
+    assert!(!received(&mut hunter).contains(&0xA6), "only on something");
+}
+
 #[tokio::test]
 async fn a_player_dies_and_comes_back() {
     // Without blessings, a redemption can undo part of it.

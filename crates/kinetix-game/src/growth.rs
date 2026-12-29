@@ -566,20 +566,27 @@ impl World {
 
     /// Gives experience as it is, without any rate.
     pub fn add_experience(&mut self, id: CreatureId, amount: u64) {
-        self.gain_experience(id, amount, 0);
+        self.gain_experience(id, amount);
     }
 
     /// The same, telling what it was for.
     pub(crate) fn reward_experience(&mut self, id: CreatureId, amount: u64, source: &'static str) {
-        self.gain_from(id, amount, 0, source);
+        self.gain_from(id, (amount, amount), 0, source);
     }
 
-    /// Experience with what a mastery added to it, in thousandths.
-    pub(crate) fn gain_experience(&mut self, id: CreatureId, amount: u64, mastery: u16) {
-        self.gain_from(id, amount, mastery, "");
+    pub(crate) fn gain_experience(&mut self, id: CreatureId, amount: u64) {
+        self.gain_from(id, (amount, amount), 0, "");
     }
 
-    fn gain_from(&mut self, id: CreatureId, amount: u64, mastery: u16, source: &'static str) {
+    /// `amount` is what it gets and `raw` what that was before any bonus;
+    /// `mastery` is what a mastery added, in thousandths.
+    fn gain_from(
+        &mut self,
+        id: CreatureId,
+        (amount, raw): (u64, u64),
+        mastery: u16,
+        source: &'static str,
+    ) {
         self.set_experience(id, |experience| experience.saturating_add(amount));
         if amount == 0 {
             return;
@@ -592,6 +599,7 @@ impl World {
                 who: victim,
                 position,
                 experience: amount,
+                raw,
                 mastery,
                 source,
                 color: COLOR,
@@ -635,7 +643,7 @@ impl World {
             }
             player.soul_until = now + SOUL_MS;
         }
-        self.gain_experience(id, gained, mastery);
+        self.gain_from(id, (gained, amount), mastery, "");
         self.tire(id);
     }
 
@@ -658,6 +666,19 @@ impl World {
         player.stamina_minutes = player.stamina_minutes.saturating_sub(minutes);
         self.tell_once(GameEvent::StatsChanged { id });
         self.pass_prey_time(id, minutes * 60);
+    }
+
+    /// Takes experience, and levels with it.
+    pub(crate) fn lose_experience(&mut self, id: CreatureId, amount: u64) {
+        let player = self.creature(id).and_then(Creature::player);
+        let lost = player.map_or(0, |player| player.experience.min(amount));
+        self.set_experience(id, |experience| experience.saturating_sub(lost));
+        if lost > 0 {
+            self.emit(GameEvent::Unlearned {
+                id,
+                experience: lost,
+            });
+        }
     }
 
     pub(crate) fn set_experience(&mut self, id: CreatureId, change: impl FnOnce(u64) -> u64) {
@@ -1055,7 +1076,7 @@ impl World {
         }
         fall_back(&mut player.magic, 0, part, |level| vocation.mana_for(level));
         let lost = times(player.experience, part);
-        self.set_experience(id, |experience| experience.saturating_sub(lost));
+        self.lose_experience(id, lost);
         self.tell_once(GameEvent::SkillsChanged { id });
     }
 

@@ -1,7 +1,7 @@
 monster("Goshnar's Spite", {
 	description = "Goshnar's Spite",
 	health = 300000, experience = 75000, speed = 150,
-	outfit = { look = 1305 },
+	outfit = { look = 1305, addons = 3 },
 	race = "undead",
 	corpse = 33867,
 	reward_boss = true,

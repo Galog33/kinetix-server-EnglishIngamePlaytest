@@ -5,8 +5,10 @@
 //! ASSUMED(15.40): the rules are those of Canary and of what players wrote,
 //! as the client only shows them.
 
+use kinetix_data::draws::Draw;
+
 use super::{TaskBoard, TaskDone, TaskFund};
-use crate::{CreatureId, Favor, World};
+use crate::{CreatureId, Favor, MessageKind, World};
 
 /// Places for creatures a player likes and does not like.
 pub const PLACES: usize = 5;
@@ -129,7 +131,9 @@ impl World {
     /// Races that a difficulty may ask for.
     pub(super) fn game(&self, difficulty: u8) -> Vec<u16> {
         let (least, most) = self.difficulty(difficulty).stars;
-        let beasts = self.beasts().filter(|(_, kind)| !kind.reward_boss);
+        let beasts = self
+            .beasts()
+            .filter(|(beast, kind)| !kind.reward_boss && self.may_draw(Draw::Tasks, beast.race));
         let beasts = beasts.filter(|(beast, _)| (least..=most).contains(&beast.stars));
         beasts.map(|(beast, _)| beast.race).collect()
     }
@@ -138,15 +142,18 @@ impl World {
         (0..=3).any(|difficulty| self.game(difficulty).contains(&race))
     }
 
-    /// New tasks for who has none, or has one of a creature that is gone.
+    /// New tasks for who has none, or has one of a creature that is gone or no
+    /// longer drawn. One that is done stays.
     pub(super) fn fill_bounty(&mut self, id: CreatureId) {
         let Some(board) = self.task_board(id) else {
             return;
         };
         let mut tasks = board.bounty.iter();
-        if tasks.any(|it| self.beast(it.race).is_none() || it.required == 0)
-            || board.bounty.is_empty()
-        {
+        let is_lost = |it: &BountyTask| {
+            let ends = it.stage == Stage::Done || self.may_draw(Draw::Tasks, it.race);
+            !ends || self.beast(it.race).is_none() || it.required == 0
+        };
+        if tasks.any(is_lost) || board.bounty.is_empty() {
             self.draw_bounty(id);
         }
     }
@@ -409,7 +416,11 @@ impl World {
     /// Each creature is in one place only, and leaves it only by being
     /// cleared.
     pub(super) fn fill_place(&mut self, id: CreatureId, index: usize, race: u16, liked: bool) {
-        if race == 0 || !self.is_game(race) {
+        if race == 0 {
+            return;
+        }
+        if !self.is_game(race) {
+            self.tell(id, MessageKind::Event, "No task asks for that creature.");
             return;
         }
         let Some(board) = self.board_mut(id) else {

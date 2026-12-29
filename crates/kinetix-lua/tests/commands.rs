@@ -209,7 +209,8 @@ const SAID: &[(&str, &str)] = &[
     // Characters.
     ("/addskill Bela, level, 5", "gained 5 of level"),
     ("/addskill Bela, magic, 2", "gained 2 of magic"),
-    ("/addskill Bela, sword, 3", "gained 3 of sword"),
+    // Bela comes with no skill at all, and the least there is is 10.
+    ("/addskill Bela, sword, 3", "gained 10 of sword"),
     ("/addmount Bela, all", "new mounts"),
     ("/addmount Bela, no such", "no such mount"),
     ("/addaddon Bela, all, 3", "every outfit"),

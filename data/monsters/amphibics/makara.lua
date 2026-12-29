@@ -1,6 +1,6 @@
 monster("Makara", {
 	health = 5050, experience = 5720, speed = 175,
-	outfit = { look = 1565 },
+	outfit = { look = 1565, addons = 3 },
 	corpse = 39366,
 
 	bestiary = {

@@ -1,6 +1,6 @@
 monster("Werecrocodile", {
 	health = 5280, experience = 4140, speed = 115,
-	outfit = { look = 1647, head = 95, body = 117, legs = 4, feet = 116 },
+	outfit = { look = 1647, head = 95, body = 117, legs = 23, feet = 116, addons = 2 },
 	corpse = 43754,
 
 	bestiary = {

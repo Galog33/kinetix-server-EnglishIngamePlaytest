@@ -64,7 +64,7 @@ pub enum CreatureKind {
 }
 
 impl CreatureKind {
-    fn code(self) -> u8 {
+    pub(crate) fn code(self) -> u8 {
         match self {
             Self::Player(_) => 0,
             Self::Monster => 1,

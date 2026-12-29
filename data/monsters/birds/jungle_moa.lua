@@ -1,6 +1,6 @@
 monster("Jungle Moa", {
 	health = 1300, experience = 1200, speed = 105,
-	outfit = { look = 1534, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	outfit = { look = 1534 },
 	corpse = 39208,
 
 	bestiary = {

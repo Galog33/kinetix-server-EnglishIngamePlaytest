@@ -1,7 +1,7 @@
 monster("Boogey", {
 	description = "Boogey",
 	health = 930, experience = 475, speed = 200,
-	outfit = { look = 300 },
+	outfit = { look = 300, addons = 1 },
 	race = "undead",
 	corpse = 8127,
 	reward_boss = true,

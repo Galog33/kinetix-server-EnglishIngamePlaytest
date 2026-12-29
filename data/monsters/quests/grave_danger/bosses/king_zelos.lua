@@ -1,7 +1,7 @@
 monster("King Zelos", {
 	description = "King Zelos",
 	health = 480000, experience = 75000, speed = 212,
-	outfit = { look = 1224 },
+	outfit = { look = 1224, addons = 3 },
 	race = "venom",
 	corpse = 31611,
 	reward_boss = true, shy = true,

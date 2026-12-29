@@ -4,6 +4,6 @@ npc("Ezean", {
 	shop = {
 		{ "label", buy = 1 },
 		{ "letter", buy = 8 },
-		{ "parcel", id = 3503, buy = 15 },
+		{ "parcel", id = 3503, buy = 10 },
 	},
 })

@@ -28,7 +28,7 @@ local npcHandler = npc("Uzgod", {
 		{ "exercise shield", buy = 434028, count = 500 },
 		{ "exercise sword", buy = 434028, count = 500 },
 		{ "fire sword", sell = 1000 },
-		{ "halberd", sell = 310 },
+		{ "halberd", sell = 400 },
 		{ "hand axe", buy = 8, sell = 4 },
 		{ "hatchet", sell = 25 },
 		{ "katana", sell = 35 },

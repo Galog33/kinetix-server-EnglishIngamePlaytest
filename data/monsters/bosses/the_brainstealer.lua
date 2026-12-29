@@ -1,7 +1,7 @@
 monster("The Brainstealer", {
 	description = "The Brainstealer",
 	health = 300000, experience = 72000, speed = 425,
-	outfit = { look = 1412, head = 94, body = 88, legs = 88, feet = 114 },
+	outfit = { look = 1412 },
 	race = "undead",
 	corpse = 36843,
 	reward_boss = true, shy = true,

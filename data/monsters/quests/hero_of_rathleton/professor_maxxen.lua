@@ -39,7 +39,7 @@ monster("Professor Maxxen", {
 		most = 8,
 		{ "walker", chance = 10, most = 2 },
 		{ "glooth trasher", chance = 10, most = 2 },
-		{ "glooth smasher", chance = 10, most = 2 },
+		{ "glooth masher", chance = 10, most = 2 },
 		{ "glooth slasher", chance = 10, most = 2 },
 	},
 })

@@ -31,6 +31,7 @@ mod decay;
 mod depot;
 mod describe;
 mod digging;
+mod draws;
 mod echo;
 mod event;
 mod exchange;

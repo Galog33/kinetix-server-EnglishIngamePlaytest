@@ -1,6 +1,6 @@
 monster("Broken Shaper", {
 	health = 2200, experience = 1800, speed = 155,
-	outfit = { look = 932, head = 94, body = 76, feet = 82 },
+	outfit = { look = 932, head = 94, body = 76, feet = 82, addons = 1 },
 	corpse = 25068,
 
 	bestiary = {

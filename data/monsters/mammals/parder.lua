@@ -1,6 +1,6 @@
 monster("Parder", {
 	health = 1200, experience = 1100, speed = 115,
-	outfit = { look = 1533, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
+	outfit = { look = 1533 },
 	corpse = 39204,
 
 	bestiary = {

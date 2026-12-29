@@ -335,7 +335,7 @@ impl World {
             // quarters of what the victim lost, as in Canary.
             let gained = u128::from(lost) * 3 / 4 * u128::from(amount) / u128::from(all.max(1));
             let gained = u64::try_from(gained * percent / 100).unwrap_or(u64::MAX);
-            self.gain_experience(who, gained.min(most), 0);
+            self.gain_experience(who, gained.min(most));
         }
     }
 }

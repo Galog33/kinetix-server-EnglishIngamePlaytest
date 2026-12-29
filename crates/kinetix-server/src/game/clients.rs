@@ -967,10 +967,17 @@ impl Sessions {
                 who,
                 position,
                 experience,
+                raw,
                 mastery,
                 source,
                 color,
             } => {
+                let whole = |amount| i64::try_from(amount).unwrap_or(i64::MAX);
+                self.tell_self(world, who.id, |session, _, _| {
+                    session.show(|writer| {
+                        protocol::experience_changed(writer, whole(raw), whole(experience));
+                    });
+                });
                 let points = if experience == 1 { "point" } else { "points" };
                 self.tell_viewers(world, position, |session, _, viewer| {
                     let (kind, name) = if viewer == who.id {
@@ -1109,6 +1116,13 @@ impl Sessions {
                     }
                 }
             }
+            GameEvent::MasterChanged { id } => {
+                if let Some(position) = world.creature(id).map(Creature::position) {
+                    self.tell_seers(world, id, position, |session, world, viewer| {
+                        view::write_kind(session, world, viewer, id);
+                    });
+                }
+            }
             GameEvent::Renewed { id } => {
                 if let Some(position) = world.creature(id).map(Creature::position) {
                     self.tell_seers(world, id, position, |session, world, viewer| {
@@ -1127,6 +1141,18 @@ impl Sessions {
             GameEvent::TargetLost { id } => {
                 self.tell_self(world, id, |session, _, _| {
                     session.show(protocol::target_lost)
+                });
+            }
+            GameEvent::Unlearned { id, experience } => {
+                // ASSUMED(15.40): a loss has nothing raw, as in Canary.
+                let lost = i64::try_from(experience).unwrap_or(i64::MAX);
+                self.tell_self(world, id, |session, _, _| {
+                    session.show(|writer| protocol::experience_changed(writer, 0, -lost));
+                });
+            }
+            GameEvent::UseWaits { id, time } => {
+                self.tell_self(world, id, |session, _, _| {
+                    session.show(|writer| protocol::use_waits(writer, time));
                 });
             }
             GameEvent::SpellWaits { id, spell, time } => {

@@ -1,6 +1,6 @@
 monster("Vicious Manbat", {
 	health = 1700, experience = 1200, speed = 105,
-	outfit = { look = 554 },
+	outfit = { look = 554, addons = 1 },
 	corpse = 18949,
 	prey = false,
 

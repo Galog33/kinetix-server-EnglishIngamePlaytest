@@ -21,7 +21,7 @@ npc("Melfar", {
 	outfit = { look = 69 },
 	shop = {
 		{ "broken crossbow", sell = 30 },
-		{ "flask with beaver bait", sell = 100 },
+		{ "flask with beaver bait", buy = 100 },
 		{ "minotaur horn", sell = 75 },
 		{ "piece of archer armor", sell = 20 },
 		{ "piece of warrior armor", sell = 50 },

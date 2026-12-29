@@ -41,7 +41,7 @@ local npcHandler = npc("Habdel", {
 		{ "short sword", buy = 26 },
 		{ "sickle", buy = 7 },
 		{ "spike sword", buy = 8000 },
-		{ "sword", buy = 25 },
+		{ "sword", buy = 85, sell = 25 },
 		{ "throwing knife", buy = 25 },
 		{ "throwing star", buy = 42 },
 		{ "two handed sword", buy = 950 },

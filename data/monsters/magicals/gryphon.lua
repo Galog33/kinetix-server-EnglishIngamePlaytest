@@ -1,6 +1,6 @@
 monster("Gryphon", {
 	health = 3200, experience = 1000, speed = 160,
-	outfit = { look = 1220 },
+	outfit = { look = 1220, addons = 1 },
 	corpse = 31398,
 	pushes_creatures = false,
 

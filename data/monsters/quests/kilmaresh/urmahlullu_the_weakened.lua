@@ -1,7 +1,7 @@
 monster("Urmahlullu the Weakened", {
 	description = "Urmahlullu the Weakened",
 	health = 512000, born_with = 100000, experience = 55000, speed = 95,
-	outfit = { look = 1197 },
+	outfit = { look = 1197, addons = 3 },
 	corpse = 31413,
 	reward_boss = true,
 

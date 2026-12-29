@@ -43,7 +43,7 @@ npc("Lee'Delle", {
 		{ "sickle", sell = 2 },
 		{ "sickle", buy = 7 },
 		{ "spear", buy = 9, sell = 3 },
-		{ "studded armor", sell = 10 },
+		{ "studded armor", sell = 25 },
 		{ "studded helmet", buy = 58, sell = 20 },
 		{ "studded legs", sell = 15 },
 		{ "studded shield", buy = 47, sell = 16 },

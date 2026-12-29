@@ -47,7 +47,7 @@ local npcHandler = npc("Gamel", {
 		{ "sickle", buy = 7, sell = 3 },
 		{ "soldier helmet", buy = 110 },
 		{ "spike sword", buy = 8000 },
-		{ "staff", buy = 40 },
+		{ "staff", buy = 335 },
 		{ "steel helmet", buy = 580 },
 		{ "studded helmet", buy = 63 },
 		{ "throwing knife", buy = 25 },

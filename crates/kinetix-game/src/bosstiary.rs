@@ -7,6 +7,7 @@
 use std::{collections::BTreeMap, sync::Arc};
 
 use kinetix_core::Data;
+use kinetix_data::draws::Draw;
 
 use crate::{Creature, CreatureId, Feat, GameEvent, MonsterKind, Refusal, World};
 
@@ -141,7 +142,9 @@ impl World {
     pub fn choose_boosted(&mut self) {
         let day = self.server_day();
         let mut chance = crate::chance::Chance::seeded(day.into());
-        let beasts = self.beasts().filter(|(_, kind)| kind.experience > 0);
+        let beasts = self.beasts().filter(|(beast, kind)| {
+            kind.experience > 0 && self.may_draw(Draw::CreatureOfTheDay, beast.race)
+        });
         let beasts: Vec<_> = beasts.map(|(beast, _)| beast.race).collect();
         let bosses = self.bosses().filter(|boss| boss.rank == BossRank::Archfoe);
         let bosses: Vec<_> = bosses.map(|boss| boss.race).collect();

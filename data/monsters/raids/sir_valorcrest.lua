@@ -1,7 +1,7 @@
 monster("Sir Valorcrest", {
 	description = "Sir Valorcrest",
 	health = 1600, experience = 1800, speed = 135,
-	outfit = { look = 287 },
+	outfit = { look = 287, addons = 2 },
 	race = "undead",
 	corpse = 8109,
 	reward_boss = true,

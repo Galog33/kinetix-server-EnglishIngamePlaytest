@@ -38,6 +38,40 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
+<li><div><h3>Level and absence rules for houses</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Two house rules chosen by the server owner, which were already in the settings but had no effect.</p><ul>
+<li>Only characters with the chosen level, 100 by default, can get a house. Anyone who tries earlier gets a notice.</li>
+<li>The house is lost when nobody from the account enters the world for 30 days, and the items go to the inbox. Guildhalls stay.</li>
+<li>Time during which the server was closed does not count against anyone.</li>
+<li>With 0 in either setting, that rule is turned off, as in the official game.</li>
+</ul></div></li>
+<li><div><h3>Draws only use creatures that exist on the map</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Nobody is sent after a creature that cannot be found anywhere.</p><ul>
+<li>This applies to hunting and weekly tasks, prey and the creature of the day. A new creature on the map joins the draw by itself.</li>
+<li>The server owner can block or allow creatures by name in a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/creature-draws/README.md">simple file</a>. The Muglex, which only live in Dawnport, are already blocked.</li>
+<li>Anyone who had such a task gets another one on login. A completed task still counts.</li>
+<li>Choosing as preferred or unwanted a creature that no task currently asks for shows a notice.</li>
+</ul></div></li>
+<li><div><h3>Four more in the bestiary and bosstiary</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Killing these creatures now counts.</p><ul>
+<li>Bestiary: Muglex Clan Footman and Muglex Clan Assassin, from Dawnport.</li>
+<li>Bosstiary: Izcandar Champion of Summer and Izcandar Champion of Winter, in the Nemesis category.</li>
+</ul></div></li>
+<li><div><h3>Prices, loot and looks as in the official game</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Shops, monsters and bosses were compared with the 15.40 client data.</p><ul>
+<li>More than 300 prices from 70 NPCs were corrected. Bed parts cost 10 to 100 gold, and lesser gems are bought for 2,500.</li>
+<li>Yasir buys the single human eye and the little bowl of myrrh. Before, he paid their price for other items.</li>
+<li>Megasylvan Yselda, Ratmiral Blackwhiskers, Tentugly&#x27;s Head and The Dread Maiden can drop transcendence potions, and Dharalion the cornucopia.</li>
+<li>Professor Maxxen and Grand Mother Foulscale summon all of their helpers.</li>
+<li>75 creatures and bosses have the official colors and details, and the three horses appear in the right place in the bestiary.</li>
+</ul></div></li>
+<li><div><h3>Corpses that would not open</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Some monsters left a corpse with no room for loot.</p><ul>
+<li>Death Priest Shargon, Izcandar (in the summer and winter forms) and Sugar Mommy leave a corpse with the reward bag. Before, it only reached the reward chest.</li>
+<li>Soul-Broken Harbinger and Schiach leave a corpse that opens, with the loot inside. Before, the loot was lost.</li>
+<li>Captain Dreadnought takes the player to the chosen city again.</li>
+<li>For staff: <i>/addskill</i> gives exactly the requested levels.</li>
+</ul></div></li>
+<li><div><h3>XP in the analysers, rune cooldown and convinced creatures</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Three things the game already did, but which did not show on screen.</p><ul>
+<li>Hunting and XP Analyser count the XP gained and the raw XP, which is the creature&#x27;s value without any bonus.</li>
+<li>After using a rune, potion or tool on something, the action bar buttons show the one-second wait.</li>
+<li>A convinced creature shows up at once as yours, and to others as another player&#x27;s.</li>
+</ul></div></li>
 <li><div><h3>Red staff chat</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Staff can send announcements to the whole world through chat.</p><ul>
 <li><i>#b text</i> reaches everyone playing, and <i>#c text</i> appears in red in the open channel.</li>
 <li>Fixed: entering either command previously disconnected players, even those who were not staff.</li>

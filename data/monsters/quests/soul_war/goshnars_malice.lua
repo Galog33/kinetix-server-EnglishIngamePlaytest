@@ -1,7 +1,7 @@
 monster("Goshnar's Malice", {
 	description = "Goshnar's Malice",
 	health = 300000, experience = 75000, speed = 150,
-	outfit = { look = 1306 },
+	outfit = { look = 1306, addons = 3 },
 	race = "undead",
 	corpse = 33871,
 	reward_boss = true,

@@ -1,7 +1,7 @@
 -- ASSUMED(15.40): the attacks, the defenses and the loot besides the midnight shard
 monster("Midnight Warrior", {
 	health = 1000, experience = 750, speed = 130,
-	outfit = { look = 268, head = 95, body = 95, legs = 95, feet = 95 },
+	outfit = { look = 268, head = 95, body = 95, legs = 95, feet = 95, addons = 1 },
 	corpse = 18174,
 	pushes_items = false, prey = false,
 

@@ -1,6 +1,6 @@
 monster("Vampire Viscount", {
 	health = 1200, experience = 800, speed = 110,
-	outfit = { look = 555 },
+	outfit = { look = 555, addons = 1 },
 	corpse = 18961,
 
 	bestiary = {

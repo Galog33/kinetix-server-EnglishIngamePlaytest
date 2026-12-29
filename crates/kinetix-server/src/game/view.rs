@@ -585,6 +585,18 @@ pub fn write_again(session: &mut Session, world: &World, viewer: CreatureId, id:
     }
 }
 
+/// Whom a creature serves now, and whether it still blocks the way.
+pub fn write_kind(session: &mut Session, world: &World, viewer: CreatureId, id: CreatureId) {
+    let Some(creature) = world.creature(id) else {
+        return;
+    };
+    let shown = creature_view(world, creature, id, viewer);
+    session.show_known(shown.id, |writer| {
+        protocol::creature_kind(writer, shown.id, shown.kind);
+        protocol::creature_blocks(writer, shown.id, shown.blocks);
+    });
+}
+
 /// Shows again who blocks the way of a player and who fights whom.
 pub fn write_attitudes(session: &mut Session, world: &World, viewer: CreatureId) {
     let Some(here) = world.creature(viewer).map(Creature::position) else {

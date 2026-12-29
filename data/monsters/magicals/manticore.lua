@@ -1,6 +1,6 @@
 monster("Manticore", {
 	health = 6700, experience = 5100, speed = 150,
-	outfit = { look = 1189, head = 116, body = 97, legs = 113, feet = 20 },
+	outfit = { look = 1189, head = 116, body = 97, legs = 113, feet = 20, addons = 1 },
 	corpse = 31390,
 
 	bestiary = {

@@ -234,6 +234,7 @@ impl World {
         let Some(creature) = self.creatures.get_mut(id) else {
             return;
         };
+        let changed = creature.master != master;
         creature.master = master;
         creature.target = None;
         creature.following = master;
@@ -246,6 +247,9 @@ impl World {
         }
         if let Some(master) = master {
             self.note_summon(master, id);
+        }
+        if changed {
+            self.emit(GameEvent::MasterChanged { id });
         }
         self.wake(id);
     }
