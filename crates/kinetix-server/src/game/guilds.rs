@@ -118,6 +118,11 @@ impl Game {
             return self.answer_guild(id, &done(verb, Err(GuildProblem::Disabled)));
         }
         let answer = match request {
+            GuildRequest::Events(_) | GuildRequest::PublicEvents(_)
+                if !self.world.borrow().has_guild_events() =>
+            {
+                Some(done(verb, Err(GuildProblem::Disabled)))
+            }
             GuildRequest::Deed(deed) => {
                 let mut world = self.world.borrow_mut();
                 world.note_activity(id);
@@ -174,6 +179,14 @@ impl Game {
             GuildRequest::Applications(page) => {
                 pages::applications(&world, id, world.guild_of(id)?, *page)
             }
+            GuildRequest::Events(page) => {
+                let guild = world.guild_of(id)?;
+                let events = guild.events.iter().map(|event| (guild, event));
+                pages::events(request.verb(), events.collect(), *page)
+            }
+            GuildRequest::PublicEvents(page) => {
+                pages::events(request.verb(), world.public_events(), *page)
+            }
             GuildRequest::Wars(guild) => pages::wars(&world, id, world.guild(*guild)?),
             GuildRequest::Close
             | GuildRequest::News(_)
@@ -227,6 +240,7 @@ impl Game {
                     premium_until: 0,
                     vocation: known.vocation,
                     experience: known.experience,
+                    achievement_points: 0,
                 };
                 let mut world = self.world.borrow_mut();
                 // It may have come meanwhile.

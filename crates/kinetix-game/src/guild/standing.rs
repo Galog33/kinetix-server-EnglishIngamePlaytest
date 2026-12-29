@@ -110,6 +110,7 @@ impl World {
                 self.set_deadline(guild, (record.is_active, 0));
             }
         }
+        self.promote_members();
         self.review_offers();
     }
 

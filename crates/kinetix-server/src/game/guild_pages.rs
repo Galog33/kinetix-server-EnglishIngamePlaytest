@@ -7,7 +7,8 @@
 use std::{cmp::Reverse, collections::HashMap};
 
 use kinetix_core::{
-    GuildNews, GuildPerson, GuildRecord, LEADER, PastWar, VICE_LEADER, WarOffer, WarTerms,
+    GuildEvent, GuildNews, GuildPerson, GuildRecord, LEADER, PastWar, VICE_LEADER, WarOffer,
+    WarTerms,
 };
 use kinetix_data::guilds::GuildRules;
 use kinetix_game::{Creature, CreatureId, World, level_for_experience};
@@ -15,6 +16,9 @@ use kinetix_protocol::{GuildAnswer, MemberOrder};
 
 /// Lines on a page of any list.
 pub const PAGE: u8 = 50;
+/// Events are longer than what is on any other list, and a message has room
+/// for so much.
+const EVENT_PAGE: u8 = 20;
 /// Invitations of one character and vice leaders that are shown. More are
 /// there only if someone wants to flood the window.
 const MOST_SHOWN: usize = 100;
@@ -22,7 +26,11 @@ const MOST_SHOWN: usize = 100;
 /// The entries on a page, with the page itself, how many pages there are and
 /// how many entries. A page that is not there any more is the last one.
 fn paged<T>(all: Vec<T>, page: u32) -> (Vec<T>, [usize; 3]) {
-    let size = usize::from(PAGE);
+    paged_by(PAGE, all, page)
+}
+
+fn paged_by<T>(size: u8, all: Vec<T>, page: u32) -> (Vec<T>, [usize; 3]) {
+    let size = usize::from(size);
     let total = all.len();
     let pages = total.div_ceil(size).max(1);
     let page = usize::try_from(page).unwrap_or(usize::MAX).min(pages - 1);
@@ -71,6 +79,10 @@ pub fn rules(rules: Option<&GuildRules>) -> GuildAnswer {
         ("maximum-fee", war.maximum_fee),
         ("war-cost", war.cost),
         ("answer-days", war.answer_days.into()),
+        ("promotion", rules.automatic_promotion.into()),
+        ("events", rules.events.into()),
+        ("maximum-events", rules.event.maximum.into()),
+        ("event-days", rules.event.days_ahead.into()),
     ] {
         answer.line(name).field(value);
     }
@@ -193,6 +205,8 @@ pub fn own(world: &World, id: CreatureId) -> Option<GuildAnswer> {
         let line = answer.line("rank").field(rank.id).field(rank.level);
         line.field(held.get(&rank.id).unwrap_or(&0));
         line.field(&rank.name);
+        line.field(rank.goal.map_or(0, |goal| goal.kind as u8));
+        line.field(rank.goal.map_or(0, |goal| goal.amount));
     }
     if is_electing {
         for (character, vice) in guild.members_of(VICE_LEADER).take(MOST_SHOWN) {
@@ -337,6 +351,20 @@ pub fn applications(
         let line = answer.line(character);
         face(world, viewer, character, &applicant.who).write(line);
         line.field(applicant.at).field(&applicant.message);
+    }
+    answer
+}
+
+/// What the own guild announced, or all of them did for everyone.
+pub fn events(kind: &str, found: Vec<(&GuildRecord, &GuildEvent)>, page: u32) -> GuildAnswer {
+    let (some, places) = paged_by(EVENT_PAGE, found, page);
+    let mut answer = GuildAnswer::new(kind);
+    head(&mut answer, places);
+    for (guild, event) in some {
+        let line = answer.line(event.id).field(guild.id);
+        line.field(&guild.name).field(guild.emblem);
+        line.field(event.starts_at).flag(event.is_public);
+        line.field(&event.title).field(&event.by).field(&event.text);
     }
     answer
 }

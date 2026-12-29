@@ -941,6 +941,7 @@ fn found_knights(game: &Game) {
         id: level.into(),
         name: "Rank".into(),
         level,
+        goal: None,
     };
     let member = |rank| GuildMember {
         rank,

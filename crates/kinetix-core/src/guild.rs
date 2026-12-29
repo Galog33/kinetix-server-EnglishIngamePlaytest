@@ -35,6 +35,8 @@ pub struct GuildRecord {
     pub applicants: BTreeMap<u32, GuildApplicant>,
     /// While it has no leader: whom each vice leader wants.
     pub votes: BTreeMap<u32, u32>,
+    /// What it announced, by when it begins.
+    pub events: Vec<GuildEvent>,
 }
 
 impl GuildRecord {
@@ -82,6 +84,47 @@ pub struct GuildRank {
     /// 1 for members, 2 for vice leaders, 3 for the leader. Many ranks may be
     /// for members: which one is higher is up to their order.
     pub level: u8,
+    /// What a member has to reach to get it by itself.
+    pub goal: Option<RankGoal>,
+}
+
+/// What a member is measured by, numbered as it is kept.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum GoalKind {
+    /// Days in the guild.
+    Days = 1,
+    Level = 2,
+    AchievementPoints = 3,
+}
+
+impl GoalKind {
+    #[must_use]
+    pub fn from_number(number: u8) -> Option<Self> {
+        [Self::Days, Self::Level, Self::AchievementPoints]
+            .into_iter()
+            .find(|it| *it as u8 == number)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RankGoal {
+    pub kind: GoalKind,
+    pub amount: u32,
+}
+
+/// Something a guild invites to.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct GuildEvent {
+    pub id: u32,
+    pub title: Box<str>,
+    pub text: Box<str>,
+    /// Unix time.
+    pub starts_at: u64,
+    /// Whether it is for everyone, or only for the members.
+    pub is_public: bool,
+    /// The name of who announced it.
+    pub by: Box<str>,
 }
 
 /// A character that has to do with a guild, as it was when it was last in the
@@ -94,6 +137,7 @@ pub struct GuildPerson {
     pub premium_until: u64,
     pub vocation: u8,
     pub experience: u64,
+    pub achievement_points: u16,
 }
 
 /// A character in a guild.
@@ -233,6 +277,7 @@ pub struct GuildBook {
     pub next_guild: u32,
     pub next_rank: u32,
     pub next_war: u32,
+    pub next_event: u32,
 }
 
 /// What the members of a guild read that happened, numbered as it is kept.
@@ -279,6 +324,13 @@ pub enum GuildNewsKind {
     Deleted = 35,
     /// Other terms for a war.
     WarTerms = 36,
+    /// What it takes to get a rank by itself.
+    RankGoal = 37,
+    EventAnnounced = 38,
+    EventChanged = 39,
+    EventCancelled = 40,
+    /// A member got a rank by itself.
+    Advanced = 41,
 }
 
 impl GuildNewsKind {
@@ -321,6 +373,11 @@ impl GuildNewsKind {
             Self::GotFromGuild,
             Self::Deleted,
             Self::WarTerms,
+            Self::RankGoal,
+            Self::EventAnnounced,
+            Self::EventChanged,
+            Self::EventCancelled,
+            Self::Advanced,
         ]
         .into_iter()
         .find(|it| *it as u8 == number)
@@ -338,6 +395,16 @@ pub struct GuildNews {
     pub gold: u64,
     /// The rank or the title, for example.
     pub detail: Box<str>,
+}
+
+/// An event as someone writes it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct EventPlan {
+    pub title: Box<str>,
+    pub text: Box<str>,
+    /// Unix time.
+    pub starts_at: u64,
+    pub is_public: bool,
 }
 
 /// What one does about guilds in the window for them.
@@ -384,6 +451,17 @@ pub enum GuildDeed {
         place: u8,
     },
     RemoveRank(u32),
+    /// What it takes to get a rank by itself, or that nobody does.
+    SetRankGoal {
+        rank: u32,
+        goal: Option<RankGoal>,
+    },
+    Announce(EventPlan),
+    ChangeEvent {
+        event: u32,
+        plan: EventPlan,
+    },
+    CancelEvent(u32),
     Deposit(u64),
     Withdraw(u64),
     Motto(Box<str>),
@@ -473,6 +551,15 @@ pub enum GuildChange {
     News {
         guild: u32,
         news: Box<GuildNews>,
+    },
+    /// Something was announced, or is another way now.
+    Event {
+        guild: u32,
+        event: Box<GuildEvent>,
+    },
+    EventGone {
+        guild: u32,
+        event: u32,
     },
     /// A war was declared, or has other terms or an answer.
     Offer {

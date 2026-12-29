@@ -9,8 +9,8 @@ mod write;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use kinetix_core::{
-    GuildApplicant, GuildBook, GuildInvitation, GuildMember, GuildPerson, GuildRank, GuildRecord,
-    GuildWar, WarOffer, WarTerms,
+    GoalKind, GuildApplicant, GuildBook, GuildEvent, GuildInvitation, GuildMember, GuildPerson,
+    GuildRank, GuildRecord, GuildWar, RankGoal, WarOffer, WarTerms,
 };
 use sqlx::{MySqlConnection, MySqlPool, QueryBuilder, Row, mysql::MySqlRow};
 
@@ -75,20 +75,26 @@ pub async fn read(
         guilds.insert(guild.id, guild);
     }
     let rows = sqlx::query(
-        "SELECT id, guild_id, name, level FROM guild_ranks ORDER BY level DESC, place, id",
+        "SELECT id, guild_id, name, level, COALESCE(goal_kind, 0) AS goal_kind, \
+         COALESCE(goal_amount, 0) AS goal_amount \
+         FROM guild_ranks ORDER BY level DESC, place, id",
     )
     .fetch_all(&mut *connection)
     .await?;
     for row in &rows {
+        let kind = GoalKind::from_number(number(row, "goal_kind")?);
+        let amount = number(row, "goal_amount")?;
         if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
             guild.ranks.push(GuildRank {
                 id: number(row, "id")?,
                 name: text(row, "name")?,
                 level: number(row, "level")?,
+                goal: kind.map(|kind| RankGoal { kind, amount }),
             });
         }
     }
     read_people(connection, website, &mut guilds).await?;
+    read_events(connection, &mut guilds).await?;
     let rows = sqlx::query("SELECT character_id, guild_id, chosen_id FROM guild_votes")
         .fetch_all(&mut *connection)
         .await?;
@@ -114,6 +120,8 @@ pub async fn read(
         truces,
         next_guild: last_guild.unwrap_or(0).saturating_add(1),
         next_rank: 0,
+        // The world counts on from those it reads.
+        next_event: 0,
         next_war: last_war.unwrap_or(0).saturating_add(1),
     })
 }
@@ -127,11 +135,14 @@ async fn read_people(
     /// Joined to each of the three tables, which are `m`.
     const PERSON: &str = "m.character_id, m.guild_id, COALESCE(c.name, '') AS name, \
          COALESCE(c.account_id, 0) AS account_id, COALESCE(c.vocation, 0) AS vocation, \
-         COALESCE(c.experience, 0) AS experience";
+         COALESCE(c.experience, 0) AS experience, CAST(LEAST(GREATEST(COALESCE( \
+         CAST(d.value AS SIGNED), 0), 0), 65535) AS UNSIGNED) AS achievement_points";
     let query = |more: &str, table: &str| {
         let query = format!(
             "SELECT {PERSON}, {more} FROM {table} m \
-             LEFT JOIN characters c ON c.id = m.character_id"
+             LEFT JOIN characters c ON c.id = m.character_id \
+             LEFT JOIN character_data d ON d.character_id = m.character_id \
+             AND d.name = 'achievements.points' AND JSON_TYPE(d.value) = 'INTEGER'"
         );
         sqlx::AssertSqlSafe(query)
     };
@@ -164,6 +175,7 @@ async fn read_people(
             premium_until: 0,
             vocation: number(row, "vocation")?,
             experience: number(row, "experience")?,
+            achievement_points: number(row, "achievement_points")?,
         };
         // Nothing is known of who the website has not any more.
         let leaves_at = match known.get(&character) {
@@ -226,6 +238,32 @@ async fn read_people(
             let mut query = QueryBuilder::<sqlx::MySql>::new(start);
             list(&mut query, some);
             query.build().execute(&mut *connection).await?;
+        }
+    }
+    Ok(())
+}
+
+async fn read_events(
+    connection: &mut MySqlConnection,
+    guilds: &mut BTreeMap<u32, GuildRecord>,
+) -> Result<(), sqlx::Error> {
+    let rows = sqlx::query(
+        "SELECT id, guild_id, title, text, is_public, announced_by, \
+         TIMESTAMPDIFF(SECOND, '1970-01-01', starts_at) AS starts_at \
+         FROM guild_events ORDER BY starts_at, id",
+    )
+    .fetch_all(connection)
+    .await?;
+    for row in &rows {
+        if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
+            guild.events.push(GuildEvent {
+                id: number(row, "id")?,
+                title: text(row, "title")?,
+                text: text(row, "text")?,
+                starts_at: number(row, "starts_at")?,
+                is_public: number::<u8>(row, "is_public")? != 0,
+                by: text(row, "announced_by")?,
+            });
         }
     }
     Ok(())

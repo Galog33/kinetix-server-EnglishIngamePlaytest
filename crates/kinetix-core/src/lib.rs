@@ -26,9 +26,9 @@ pub use data::Data;
 pub use direction::Direction;
 pub use element::{Element, Resistances};
 pub use guild::{
-    GuildApplicant, GuildBook, GuildChange, GuildDeed, GuildInvitation, GuildMember, GuildNews,
-    GuildNewsKind, GuildPerson, GuildRank, GuildRecord, GuildWar, LEADER, PastWar, VICE_LEADER,
-    WarEnd, WarOffer, WarTerms,
+    EventPlan, GoalKind, GuildApplicant, GuildBook, GuildChange, GuildDeed, GuildEvent,
+    GuildInvitation, GuildMember, GuildNews, GuildNewsKind, GuildPerson, GuildRank, GuildRecord,
+    GuildWar, LEADER, PastWar, RankGoal, VICE_LEADER, WarEnd, WarOffer, WarTerms,
 };
 pub use house::{Funds, HouseOffer, HouseRecord, HouseState, Tenant};
 pub use item::{ItemPlace, SpellAim, Spot, StoredItem};

@@ -10,7 +10,7 @@
 
 use std::fmt::{Display, Write as _};
 
-use kinetix_core::{GuildDeed, WarTerms};
+use kinetix_core::{EventPlan, GoalKind, GuildDeed, RankGoal, WarTerms};
 
 use crate::wire::Writer;
 
@@ -57,6 +57,10 @@ pub enum GuildRequest {
         guild: u32,
         page: u32,
     },
+    /// What the own guild announced.
+    Events(u32),
+    /// What all guilds announced for everyone.
+    PublicEvents(u32),
     /// The only deed about someone who may be known to the database alone.
     Invite(Box<str>),
     Deed(GuildDeed),
@@ -104,6 +108,8 @@ impl GuildRequest {
                 guild: fields.number()?,
                 page: fields.number()?,
             },
+            "events" => Self::Events(fields.number()?),
+            "public-events" => Self::PublicEvents(fields.number()?),
             "invite" => Self::Invite(fields.text()?),
             _ => Self::Deed(read_deed(verb, fields)?),
         })
@@ -124,6 +130,8 @@ impl GuildRequest {
             Self::News(_) => "news",
             Self::Wars(_) => "wars",
             Self::PastWars { .. } => "past-wars",
+            Self::Events(_) => "events",
+            Self::PublicEvents(_) => "public-events",
             Self::Invite(_) => "invite",
             Self::Deed(deed) => verb_of(deed),
         }
@@ -171,6 +179,16 @@ fn read_deed(verb: &str, fields: &mut Fields<'_>) -> Option<GuildDeed> {
             place: fields.number()?,
         },
         "remove-rank" => Deed::RemoveRank(fields.number()?),
+        "rank-goal" => Deed::SetRankGoal {
+            rank: fields.number()?,
+            goal: fields.goal()?,
+        },
+        "announce" => Deed::Announce(fields.event()?),
+        "change-event" => Deed::ChangeEvent {
+            event: fields.number()?,
+            plan: fields.event()?,
+        },
+        "cancel-event" => Deed::CancelEvent(fields.number()?),
         "deposit" => Deed::Deposit(fields.number()?),
         "withdraw" => Deed::Withdraw(fields.number()?),
         "motto" => Deed::Motto(fields.text()?),
@@ -219,6 +237,10 @@ fn verb_of(deed: &GuildDeed) -> &'static str {
         GuildDeed::RenameRank { .. } => "rename-rank",
         GuildDeed::MoveRank { .. } => "move-rank",
         GuildDeed::RemoveRank(_) => "remove-rank",
+        GuildDeed::SetRankGoal { .. } => "rank-goal",
+        GuildDeed::Announce(_) => "announce",
+        GuildDeed::ChangeEvent { .. } => "change-event",
+        GuildDeed::CancelEvent(_) => "cancel-event",
         GuildDeed::Deposit(_) => "deposit",
         GuildDeed::Withdraw(_) => "withdraw",
         GuildDeed::Motto(_) => "motto",
@@ -267,6 +289,26 @@ impl Fields<'_> {
             });
         }
         Some(text.into())
+    }
+
+    /// Its kind and amount, or a zero in the place of the kind for none.
+    #[expect(clippy::option_option, reason = "no goal is not a mistake")]
+    fn goal(&mut self) -> Option<Option<RankGoal>> {
+        let (kind, amount) = (self.number()?, self.number()?);
+        if kind == 0 {
+            return Some(None);
+        }
+        let kind = GoalKind::from_number(kind)?;
+        Some(Some(RankGoal { kind, amount }))
+    }
+
+    fn event(&mut self) -> Option<EventPlan> {
+        Some(EventPlan {
+            starts_at: self.number()?,
+            is_public: self.flag()?,
+            title: self.text()?,
+            text: self.text()?,
+        })
     }
 
     fn terms(&mut self) -> Option<WarTerms> {
@@ -378,6 +420,13 @@ mod tests {
             "rename-rank\t12\tElite",
             "move-rank\t12\t3",
             "remove-rank\t12",
+            "rank-goal\t12\t2\t100",
+            "rank-goal\t12\t0\t0",
+            "events\t0",
+            "public-events\t1",
+            "announce\t1800000000\t1\tHunt\tBring runes",
+            "change-event\t4\t1800000000\t0\tHunt\t",
+            "cancel-event\t4",
             "deposit\t18446744073709551615",
             "withdraw\t1",
             "motto\tHail",
@@ -430,6 +479,10 @@ mod tests {
             "deposit\t",
             "answer\t5\t2",
             "move-rank\t12\t256",
+            "rank-goal\t12\t4\t1",
+            "rank-goal\t12\t1\t-1",
+            "announce\tsoon\t1\tHunt\t",
+            "announce\t1800000000\t2\tHunt\t",
             "members\t7\t0\tgold\t",
         ] {
             assert_eq!(asked(wrong), None, "{wrong:?}");

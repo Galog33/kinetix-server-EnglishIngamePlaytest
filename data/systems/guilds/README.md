@@ -11,6 +11,8 @@ A janela aparece no Kinetix OTC, no botão da guilda. Ela mostra ao jogador os v
 | `enabled = true` | Se guildas são criadas e mudadas dentro do jogo |
 | `applications = true` | Se jogadores podem se candidatar a uma guilda |
 | `wars = true` | Se guildas podem declarar guerras novas |
+| `automatic_promotion = true` | Se o líder pode definir metas para os membros subirem de cargo sozinhos |
+| `events = true` | Se a guilda pode anunciar eventos |
 | `minimum_level = 0` | O nível para criar uma guilda. 0 é qualquer um |
 | `cost = 0` | Quanto custa criar, em ouro do banco do personagem |
 | `premium = true` | Se líder e vice-líderes precisam de Premium |
@@ -37,8 +39,27 @@ Ficam embaixo de `[war]`.
 
 Os números que vêm no arquivo são os do jogo oficial.
 
+## Promoção automática
+
+O líder diz, em cada cargo de membro, o que é preciso para chegar nele: dias na guilda, nível ou pontos de conquista. Uma vez por dia, no server save, quem cumpre a meta de um cargo e as de todos abaixo dele sobe sozinho. Ninguém é rebaixado assim, e os cargos de líder e vice-líder nunca são dados desse jeito.
+
+Quem o líder rebaixar à mão volta a subir no dia seguinte, se ainda cumprir a meta. Para impedir, mude a meta do cargo.
+
+## Eventos
+
+O líder e os vice-líderes anunciam eventos com dia, hora e descrição, só para os membros ou para todos. Os números ficam embaixo de `[event]`.
+
+| Escreva | O que é |
+|---|---|
+| `maximum = 20` | Quantos eventos uma guilda pode ter anunciados ao mesmo tempo |
+| `days_ahead = 180` | Com quantos dias de antecedência, no máximo |
+
+O jogo oficial não diz esses dois números: eles são nossos.
+
 ## Desligar
 
 Escreva `enabled = false`, ou apague o arquivo. O botão some do cliente, e o servidor recusa qualquer pedido. Nada se perde: as guildas que existem continuam com emblema, canal, mensagem, banco e guildhall, e as guerras em andamento vão até o fim. Os prazos para juntar vice-líderes param, e começam de novo quando você ligar.
 
 Com `wars = false`, só as guerras novas param. As declarações que ainda não começaram são canceladas sem custo.
+
+Com `automatic_promotion = false`, ninguém mais sobe sozinho, e com `events = false` os eventos deixam de aparecer no jogo. As metas e os eventos guardados continuam lá para quando você ligar de novo.

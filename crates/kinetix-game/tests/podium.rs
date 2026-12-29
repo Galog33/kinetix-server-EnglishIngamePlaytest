@@ -346,6 +346,7 @@ fn a_player_chooses_who_finds_it() {
             id: id * 10,
             name: "Member".into(),
             level: 1,
+            goal: None,
         }],
         ..GuildRecord::default()
     };

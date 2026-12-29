@@ -4,10 +4,12 @@
 //! Guilds: their members talk, fight and share a bank.
 
 mod deeds;
+mod events;
 mod founding;
 mod newcomers;
 mod offers;
 mod problem;
+mod promotion;
 mod roster;
 mod standing;
 mod war;
@@ -41,6 +43,7 @@ pub(crate) struct Guilds {
     next_guild: u32,
     next_rank: u32,
     next_war: u32,
+    next_event: u32,
     wars: BTreeMap<u32, GuildWar>,
     /// Wars that did not begin yet.
     offers: BTreeMap<u32, WarOffer>,
@@ -50,6 +53,8 @@ pub(crate) struct Guilds {
     reviewed_on: Option<u32>,
     /// Whose bank has to be saved.
     banks: BTreeSet<u32>,
+    /// Events that began until then were told of.
+    told_until: u64,
     changes: Vec<GuildChange>,
     /// Who has no guild and was invited to the channel of one.
     guests: HashMap<CreatureId, u32>,
@@ -105,7 +110,14 @@ impl World {
         let wars = book.wars.iter().map(|war| war.id);
         let wars = wars.chain(book.offers.iter().map(|offer| offer.id));
         self.guilds.next_war = after(wars.max(), book.next_war);
-        let guilds = book.guilds.into_iter().map(|guild| (guild.id, guild));
+        let events = book.guilds.iter().flat_map(|guild| &guild.events);
+        self.guilds.next_event = after(events.map(|event| event.id).max(), book.next_event);
+        let guilds = book.guilds.into_iter().map(|mut guild| {
+            guild
+                .events
+                .sort_by_key(|event| (event.starts_at, event.id));
+            (guild.id, guild)
+        });
         self.guilds.all = guilds.collect();
         self.guilds.wars = book.wars.into_iter().map(|war| (war.id, war)).collect();
         let offers = book.offers.into_iter().map(|offer| (offer.id, offer));

@@ -20,7 +20,7 @@ pub const LONGEST_NAME: usize = 29;
 const SHORTEST_NAME: usize = 3;
 /// How the emblem of a guild may be: a pattern of two colors, which are those
 /// of outfits, with a symbol on it.
-const PATTERNS: u8 = 8;
+const PATTERNS: u8 = 20;
 const LAST_COLOR: u8 = 132;
 const SYMBOLS: u8 = 64;
 
@@ -78,6 +78,7 @@ impl World {
                 id,
                 name: name.into(),
                 level,
+                goal: None,
             });
         let now = self.unix_time();
         let founder = GuildMember {

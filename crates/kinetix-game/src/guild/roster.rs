@@ -288,6 +288,7 @@ impl World {
             id,
             name: name.clone(),
             level: MEMBER,
+            goal: None,
         });
         self.set_ranks(guild, ranks);
         self.note_rank(by, GuildNewsKind::RankAdded, guild, &name);
@@ -354,19 +355,25 @@ impl World {
         Ok(())
     }
 
-    fn note_rank(&mut self, by: CreatureId, kind: GuildNewsKind, guild: u32, name: &str) {
+    pub(super) fn note_rank(
+        &mut self,
+        by: CreatureId,
+        kind: GuildNewsKind,
+        guild: u32,
+        name: &str,
+    ) {
         let who = self.own_name(by);
         self.note_news(guild, kind, &who, "", 0, name);
     }
 
     /// The ranks of the guild a player leads.
-    fn ranks_led(&self, id: CreatureId) -> Result<(u32, Vec<GuildRank>), GuildProblem> {
+    pub(super) fn ranks_led(&self, id: CreatureId) -> Result<(u32, Vec<GuildRank>), GuildProblem> {
         let guild = self.guild(self.led_by(id)?);
         let guild = guild.ok_or(GuildProblem::NoGuild)?;
         Ok((guild.id, guild.ranks.clone()))
     }
 
-    fn set_ranks(&mut self, guild: u32, ranks: Vec<GuildRank>) {
+    pub(super) fn set_ranks(&mut self, guild: u32, ranks: Vec<GuildRank>) {
         if let Some(known) = self.guilds.all.get_mut(&guild)
             && known.ranks != ranks
         {

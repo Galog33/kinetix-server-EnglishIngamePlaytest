@@ -298,6 +298,7 @@ fn gold_of_the_guild(game: &mut Game) {
             id: id * 10,
             name: "Rank".into(),
             level,
+            goal: None,
         }],
         ..GuildRecord::default()
     };

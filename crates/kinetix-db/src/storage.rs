@@ -1548,6 +1548,8 @@ impl Save {
             | GuildChange::News { guild, .. }
             | GuildChange::Motto { guild, .. }
             | GuildChange::Ranks { guild, .. }
+            | GuildChange::Event { guild, .. }
+            | GuildChange::EventGone { guild, .. }
             | GuildChange::Member { guild, .. }
             | GuildChange::Left { guild, .. } => Subject::Guild(*guild),
             GuildChange::Offer { offer, .. } => Subject::War(offer.id),

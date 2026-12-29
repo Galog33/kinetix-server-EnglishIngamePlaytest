@@ -274,6 +274,7 @@ fn guilds_places_and_what_the_databases_told_count() {
         id: 11,
         name: "Member".into(),
         level: 1,
+        goal: None,
     };
     let guild = GuildRecord {
         id: 1,

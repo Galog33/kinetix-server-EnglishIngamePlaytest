@@ -63,6 +63,7 @@ fn guild(id: u32, name: &str, bank: u64) -> GuildRecord {
         id: id * 10 + u32::from(level),
         name: format!("Level {level}").into(),
         level,
+        goal: None,
     };
     GuildRecord {
         id,
