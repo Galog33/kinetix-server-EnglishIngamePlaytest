@@ -36,6 +36,7 @@ const GRASS: u16 = 100;
 const COIN: u16 = 101;
 const TIBIA_COIN: u16 = 22118;
 const BAG: u16 = 102;
+const PLAIN_CORPSE: u16 = 103;
 const BLADE: u16 = 109;
 const BACK: u8 = 3;
 const MAILBOX: u16 = 3501;
@@ -105,6 +106,16 @@ fn game() -> (Game, Requests) {
             ..light
         },
     );
+    types.insert(
+        PLAIN_CORPSE,
+        ItemType {
+            role: Role::Corpse,
+            ..light
+        },
+    );
+    types
+        .apply_xml(b"<items><item id=\"103\" name=\"plain corpse\"/></items>")
+        .unwrap();
     let mailbox = ItemType {
         role: Role::Mailbox,
         fixed: true,
@@ -1354,6 +1365,69 @@ fn marked_blow(
     game.scripts.settle(game.now());
     game.let_go();
     game.flush();
+}
+
+#[tokio::test]
+async fn a_plain_corpse_opens_with_the_original_item_wire_format() {
+    let (mut game, mut requests) = game();
+    let mut inbox = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
+    drain(&mut inbox);
+    let hunter = player(&game, 1);
+    let place = Position::new(1021, 1020, 7);
+    let monster = {
+        let mut world = game.world.borrow_mut();
+        world.define_monster(kinetix_game::MonsterKind {
+            name: "Rat".into(),
+            description: "a rat".into(),
+            max_health: 20,
+            corpse: PLAIN_CORPSE,
+            loot: vec![kinetix_game::Drop {
+                type_id: COIN,
+                chance: kinetix_game::Drop::ALWAYS,
+                count: (25, 25),
+                inside: Vec::new(),
+                action_id: 0,
+                text: None,
+                unique: false,
+            }],
+            ..kinetix_game::MonsterKind::default()
+        });
+        world.create_monster("Rat", place, None, true).unwrap()
+    };
+    blow(&mut game, monster, hunter, 500);
+    received(&mut inbox);
+    say(
+        &mut game,
+        1,
+        ClientMessage::UseItem {
+            spot: Spot::Tile(place),
+            type_id: PLAIN_CORPSE,
+            stack: 1,
+            window: 0,
+        },
+    );
+    let bytes = received(&mut inbox);
+    // 0x6E, window, item ID, name length, name and capacity. The original
+    // appearances specify no container bit, so none may be inserted here.
+    let mut prefix = vec![WINDOW, 0];
+    prefix.extend(PLAIN_CORPSE.to_le_bytes());
+    let name = game
+        .world
+        .borrow()
+        .item_types()
+        .name(PLAIN_CORPSE)
+        .to_owned();
+    assert_eq!(name, "plain corpse");
+    prefix.extend(u16::try_from(name.len()).unwrap().to_le_bytes());
+    prefix.extend(name.as_bytes());
+    prefix.push(8);
+    assert!(
+        bytes.windows(prefix.len()).any(|part| part == prefix),
+        "{bytes:?}"
+    );
+    let world = game.world.borrow();
+    let shown = world.container(world.window(hunter, 0).unwrap()).unwrap();
+    assert_eq!(shown.items().next().unwrap().look().count, 25);
 }
 
 #[tokio::test]

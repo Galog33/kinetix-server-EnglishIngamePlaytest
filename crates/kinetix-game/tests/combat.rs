@@ -37,6 +37,7 @@ const REWARDS: u16 = 19202;
 const CRATE: u16 = 11;
 /// Its blows reach who stands beside the target.
 const CLAYMORE: u16 = 12;
+const PLAIN_CORPSE: u16 = 13;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -55,6 +56,7 @@ const ITEMS: &str = r#"<items>
 <item id="7" name="embers"/>
 <item id="8" name="bow"><attribute key="weaponType" value="distance"/><attribute key="ammoType" value="arrow"/><attribute key="range" value="6"/></item>
 <item id="9" name="arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="90"/></item>
+<item id="13" name="plain corpse"><attribute key="decayTo" value="0"/><attribute key="duration" value="10"/></item>
 <item id="12" name="claymore"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/><attribute key="cleavepercent" value="50"/></item>
 </items>"#;
 
@@ -95,6 +97,13 @@ fn types() -> ItemTypes {
         (SWORD, plain),
         (CLAYMORE, plain),
         (CORPSE, holder),
+        (
+            PLAIN_CORPSE,
+            ItemType {
+                role: Role::Corpse,
+                ..plain
+            },
+        ),
         (
             MALE_CORPSE,
             ItemType {
@@ -552,6 +561,182 @@ fn a_corpse_belongs_to_who_earned_it_and_rots() {
     live(&mut world, 12);
     assert!(!type_ids(&world, at(6, 5)).contains(&CORPSE));
     assert_eq!(world.window(hero, 0), None);
+}
+
+#[test]
+fn a_corpse_without_the_container_flag_keeps_its_loot_and_opens() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        corpse: PLAIN_CORPSE,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let other = world.add_creature(knight("Other", 2, 100, at(7, 5)));
+    for (id, offset) in [(hero, 0), (other, 1)] {
+        let mut backpack = item(BACKPACK, 3, 1);
+        backpack.id += offset;
+        world.equip(id, vec![backpack]);
+        world.set_gathering_fallback(id, true);
+    }
+    let rat = world.create_monster("rat", at(6, 5), None, true).unwrap();
+    world.take_trigger();
+    world.strike(Some(hero), Aim::Creature(rat), &hurt(500));
+    let events = live(&mut world, 1);
+    assert_eq!(
+        told(&events, MessageKind::Loot),
+        ["Loot of a rat: 150 gold coins."]
+    );
+
+    let order = kinetix_game::UseOrder {
+        spot: Spot::Tile(at(6, 5)),
+        stack: 1,
+        type_id: PLAIN_CORPSE,
+        on: kinetix_game::UseOn::Itself { window: 0 },
+    };
+    world.use_by_default(other, order);
+    assert_eq!(world.window(other, 0), None);
+    world.use_by_default(hero, order);
+    let shown = world.window(hero, 0).unwrap();
+    let contents = world.container(shown).unwrap();
+    assert_eq!(contents.capacity(), 8);
+    assert_eq!(
+        contents.items().map(|item| item.look().count).sum::<u16>(),
+        150
+    );
+    // Keep the appearance flags matching the unchanged client.
+    assert!(!world.item_types().get(PLAIN_CORPSE).unwrap().is_container());
+    for id in [other, hero, hero] {
+        let now = world.now();
+        world.quick_loot(id, false, (Spot::Tile(at(6, 5)), 1, PLAIN_CORPSE), now);
+        live(&mut world, 2);
+    }
+    assert_eq!(world.count_carried(other, COIN, None), 0);
+    assert_eq!(world.count_carried(hero, COIN, None), 150);
+    assert_eq!(world.container(shown).unwrap().items().count(), 0);
+    live(&mut world, 12);
+    assert_eq!(world.window(hero, 0), None);
+    assert!(!type_ids(&world, at(6, 5)).contains(&PLAIN_CORPSE));
+}
+
+#[test]
+fn a_preplaced_plain_corpse_with_contents_can_be_opened() {
+    use kinetix_data::otbm::RawDetails;
+
+    let types = types();
+    let ground = || RawItem {
+        type_id: GRASS,
+        details: None,
+    };
+    let tiles = [
+        RawTile {
+            position: at(5, 5),
+            items: vec![ground()],
+            ..RawTile::default()
+        },
+        RawTile {
+            position: at(6, 5),
+            items: vec![
+                ground(),
+                RawItem {
+                    type_id: PLAIN_CORPSE,
+                    details: Some(Box::new(RawDetails {
+                        contents: vec![RawItem {
+                            type_id: COIN,
+                            details: Some(Box::new(RawDetails {
+                                amount: 25,
+                                ..RawDetails::default()
+                            })),
+                        }],
+                        ..RawDetails::default()
+                    })),
+                },
+            ],
+            ..RawTile::default()
+        },
+    ];
+    let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    world.use_by_default(
+        hero,
+        kinetix_game::UseOrder {
+            spot: Spot::Tile(at(6, 5)),
+            stack: 1,
+            type_id: PLAIN_CORPSE,
+            on: kinetix_game::UseOn::Itself { window: 0 },
+        },
+    );
+    let container = world.container(world.window(hero, 0).unwrap()).unwrap();
+    assert_eq!(container.capacity(), 8);
+    assert_eq!(container.items().next().unwrap().look().count, 25);
+}
+
+#[test]
+fn a_plain_boss_corpse_exposes_only_earned_rewards() {
+    let mut world = world(&[]);
+    let mut loot = rat().loot;
+    loot[0].count = (50, 50);
+    world.define_monster(MonsterKind {
+        reward_boss: true,
+        corpse: PLAIN_CORPSE,
+        max_health: 1_000,
+        loot,
+        ..rat()
+    });
+    let boss = world.create_monster("rat", at(6, 5), None, true).unwrap();
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let other = world.add_creature(knight("Other", 2, 100, at(7, 5)));
+    world.equip(hero, vec![item(BACKPACK, 3, 1)]);
+    world.equip(other, Vec::new());
+    world.strike(Some(hero), Aim::Creature(boss), &hurt(5_000));
+    live(&mut world, 1);
+    let order = kinetix_game::UseOrder {
+        spot: Spot::Tile(at(6, 5)),
+        stack: 1,
+        type_id: PLAIN_CORPSE,
+        on: kinetix_game::UseOn::Itself { window: 0 },
+    };
+    world.use_by_default(other, order);
+    assert_eq!(world.window(other, 0), None);
+    world.use_by_default(hero, order);
+    let body = world.container(world.window(hero, 0).unwrap()).unwrap();
+    assert_eq!(
+        body.items().map(|item| item.type_id()).collect::<Vec<_>>(),
+        [REWARDS]
+    );
+    let bag = kinetix_game::UseOrder {
+        spot: Spot::Window {
+            window: 0,
+            index: 0,
+        },
+        stack: 0,
+        type_id: REWARDS,
+        on: kinetix_game::UseOn::Itself { window: 0 },
+    };
+    world.use_by_default(hero, bag);
+    let reward = world.container(world.window(hero, 0).unwrap()).unwrap();
+    assert_eq!(
+        reward.items().map(|item| item.look().count).sum::<u16>(),
+        50
+    );
+}
+
+#[test]
+fn a_plain_corpse_not_created_by_a_death_is_not_a_container() {
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    let corpse = world.create_item(PLAIN_CORPSE, 1).unwrap();
+    assert!(world.item_of(corpse).unwrap().contents().is_none());
+    world.lay_down(at(6, 5), corpse).unwrap();
+    world.use_by_default(
+        hero,
+        kinetix_game::UseOrder {
+            spot: Spot::Tile(at(6, 5)),
+            stack: 1,
+            type_id: PLAIN_CORPSE,
+            on: kinetix_game::UseOn::Itself { window: 0 },
+        },
+    );
+    assert!(world.window(hero, 0).is_none());
 }
 
 #[test]

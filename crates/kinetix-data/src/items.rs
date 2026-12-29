@@ -201,6 +201,9 @@ pub struct ItemType {
 }
 
 impl ItemType {
+    /// Capacity used when a container has no explicit size in items.xml.
+    pub const DEFAULT_CONTAINER_CAPACITY: u8 = 8;
+
     #[must_use]
     pub fn stackable(&self) -> bool {
         self.extra == Extra::Count
@@ -999,9 +1002,7 @@ fn read_flags(id: u16, flags: Fields<'_>) -> Result<ItemType, ItemsError> {
     }
     item.extra = extra.1;
     if item.is_container() {
-        /// For the containers `items.xml` says nothing about.
-        const USUAL_CAPACITY: u8 = 8;
-        item.capacity = USUAL_CAPACITY;
+        item.capacity = ItemType::DEFAULT_CONTAINER_CAPACITY;
     }
     Ok(item)
 }
@@ -1034,6 +1035,21 @@ mod tests {
         ] {
             assert_eq!(plural_of(one), many);
         }
+    }
+
+    #[test]
+    fn a_corpse_flag_does_not_change_its_wire_format() {
+        let mut file = object(10, &[0xD0, 0x02, 0x01]);
+        file.extend(object(11, &[0x28, 0x01, 0xD0, 0x02, 0x01]));
+        let types = ItemTypes::from_appearances(&file).unwrap();
+        let plain = types.get(10).unwrap();
+        assert_eq!(plain.role, Role::Corpse);
+        assert_eq!(plain.extra, Extra::Nothing);
+        assert_eq!(plain.capacity, 0);
+        let flagged = types.get(11).unwrap();
+        assert_eq!(flagged.role, Role::Corpse);
+        assert_eq!(flagged.extra, Extra::Container);
+        assert_eq!(flagged.capacity, ItemType::DEFAULT_CONTAINER_CAPACITY);
     }
 
     #[test]

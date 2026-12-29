@@ -6,6 +6,7 @@
 use std::sync::Arc;
 
 use kinetix_core::{Attribute, Attributes, Position};
+use kinetix_data::items::Role;
 
 use crate::{
     BossRank, Creature, CreatureId, GameEvent, ItemHandle, MessageKind, Player, Realm, Toll,
@@ -274,8 +275,9 @@ impl World {
         for (party, amount) in parties {
             self.split_experience(party, amount, experience, prey);
         }
-        let corpse = self.create_item(kind.corpse, 1)?;
         let earned = owner.is_none_or(|(_, _, stamina)| stamina > TIRED);
+        let needs_container = kind.reward_boss || (earned && !is_barren && !kind.loot.is_empty());
+        let corpse = self.create_corpse(kind.corpse, needs_container)?;
         // Those who fought it get their share once scripts had their say.
         if kind.reward_boss {
             hunters.retain(|&it| self.creature(it).is_some_and(|it| it.player().is_some()));
@@ -339,6 +341,29 @@ impl World {
                 corpse,
                 player,
                 earned,
+            });
+        }
+        Some(corpse)
+    }
+
+    /// A freshly killed creature with loot needs somewhere to hold it, even
+    /// if its appearance lacks the container flag. The wire format still
+    /// follows the original appearance, and empty decorative or decayed bodies
+    /// are not turned into containers just because of their corpse flag.
+    fn create_corpse(&mut self, type_id: u16, needs_container: bool) -> Option<ItemHandle> {
+        let corpse = self.create_item(type_id, 1)?;
+        let item = self.item_of(corpse)?;
+        let type_id = item.type_id();
+        if needs_container
+            && item.contents().is_none()
+            && self
+                .types
+                .get(type_id)
+                .is_some_and(|kind| kind.role == Role::Corpse)
+        {
+            let contents = self.items.new_container(type_id, &self.types, corpse.place);
+            self.edit(corpse.place, corpse.number, |item| {
+                item.contents = Some(contents)
             });
         }
         Some(corpse)
@@ -656,7 +681,7 @@ impl World {
         // On the ground first: what does not fit there must not take the
         // belongings with it.
         let corpse = self
-            .create_item(corpse, 1)
+            .create_corpse(corpse, true)
             .and_then(|corpse| self.lay_body(position, corpse));
         if part > 0 {
             // The twist of fate is used up instead of the other blessings and

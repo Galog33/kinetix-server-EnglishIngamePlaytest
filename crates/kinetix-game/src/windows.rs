@@ -29,6 +29,7 @@ impl World {
     ) -> Result<(), Refusal> {
         let kind = self.types.get(type_id);
         let role = kind.map_or(Role::None, |kind| kind.role);
+        let declared_container = kind.is_some_and(|kind| kind.is_container());
         if matches!(role, Role::Depot | Role::RewardChest)
             && let Spot::Tile(position) = spot
         {
@@ -37,7 +38,7 @@ impl World {
             return self.open_locker(id, position, window, role == Role::RewardChest);
         }
         let (place, number) = self.find(id, spot, stack, type_id, |kind| {
-            if kind.is_container() && !kind.reserved() {
+            if (kind.is_container() || kind.role == Role::Corpse) && !kind.reserved() {
                 Ok(())
             } else {
                 Err(Refusal::CannotUse)
@@ -54,6 +55,15 @@ impl World {
             .contents
             .filter(|_| marks.action_id == 0 && marks.unique_id == 0)
             .ok_or(Refusal::CannotUse)?;
+        // An unflagged corpse must actually have a usable loot container.
+        // Its final decay stage (capacity zero) remains unavailable.
+        if !declared_container
+            && !self
+                .container(contents)
+                .is_some_and(|inside| inside.capacity() > 0)
+        {
+            return Err(Refusal::CannotUse);
+        }
         let contents = self.seen_in_bag(id, number).unwrap_or(Ok(contents))?;
         if let Some(open) = self.window_showing(id, contents) {
             self.close(id, open);
