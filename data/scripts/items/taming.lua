@@ -4,7 +4,7 @@
 -- Items that tame the monster they are used on, which becomes a mount.
 --
 --   of       the monster
---   mount    as its name is in items/mounts.xml
+--   mount    as its name is in items/mounts.toml
 --   chance   how often it works, in a hundred. ASSUMED(15.40): nobody knows them
 --   says     when it works
 --   flees    the monster runs away, breaks: the item is lost, stays: nothing

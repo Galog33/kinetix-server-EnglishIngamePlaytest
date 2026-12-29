@@ -89,7 +89,7 @@ fn waiting(prepare: impl FnOnce(&mut Player)) -> Game {
     let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
     world.number_items_from(1_000);
     for list in ["outfits", "mounts", "familiars"] {
-        let text = String::from_utf8(read(&format!("items/{list}.xml"))).unwrap();
+        let text = String::from_utf8(read(&format!("items/{list}.toml"))).unwrap();
         world.wardrobe.read(&text).unwrap();
     }
     let mut game = Game::new(world, at(5, 5));

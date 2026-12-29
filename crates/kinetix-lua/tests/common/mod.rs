@@ -45,7 +45,7 @@ pub fn content() -> PathBuf {
 
 /// What ropes and shovels work on, as the server has it.
 pub fn digging() -> Digging {
-    let list = fs::read_to_string(own_scripts().join("items/digging.xml"));
+    let list = fs::read_to_string(own_scripts().join("items/digging.toml"));
     Digging::read(&list.unwrap()).unwrap()
 }
 
@@ -297,7 +297,7 @@ impl Game {
         world.number_items_from(1_000);
         world.digging = digging();
         for looks in ["mounts", "outfits"] {
-            let list = fs::read_to_string(content.join(format!("items/{looks}.xml")));
+            let list = fs::read_to_string(content.join(format!("items/{looks}.toml")));
             world.wardrobe.read(&list.unwrap()).unwrap();
         }
         prepare(&mut world);

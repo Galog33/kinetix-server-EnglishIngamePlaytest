@@ -56,11 +56,6 @@ fn start() -> Game {
             .init();
     });
     let (game, _) = Game::on_the_real_map();
-    for list in ["outfits", "mounts"] {
-        let path = common::content().join(format!("items/{list}.xml"));
-        let text = std::fs::read_to_string(path).unwrap();
-        game.world.borrow_mut().wardrobe.read(&text).unwrap();
-    }
     set_rank(&game, game.player, GOD);
     game.world.borrow_mut().equip(game.player, Vec::new());
     game.run("world.players()[1]:give(2854)");

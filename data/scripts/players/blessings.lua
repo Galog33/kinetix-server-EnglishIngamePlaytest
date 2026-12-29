@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Those of low level are blessed each time they enter, up to the level in
--- settings.lua. There is no Twist of Fate in the retro worlds (tibia.com).
+-- settings.toml. There is no Twist of Fate in the retro worlds (tibia.com).
 local TWIST_OF_FATE = 1
 local retro = { ["retro-open-pvp"] = true, ["retro-hardcore-pvp"] = true }
 

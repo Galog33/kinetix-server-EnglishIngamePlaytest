@@ -32,15 +32,18 @@ const BERSERK: u16 = 14;
 const BLOOD: u16 = 15;
 const FLASK: u16 = 20;
 
-const FOODS: &str = r#"<foods><food id="6" seconds="360" says="Chomp."/>
-<food id="7" seconds="0" says="Phew!"/></foods>"#;
-const POTIONS: &str = r#"<potions>
-<potion id="10" health="10-20" mana="100" flask="20"/>
-<potion id="11" level="80" vocations="knight" health="425-575" flask="20"/>
-<potion id="12" cures="poison" flask="20"/>
-<potion id="13" shield="180"/>
-<potion id="14" vocations="knight" skills="sword 5, shielding -10" seconds="600" says="You feel stronger."/>
-<potion id="15" becomes="10, 11"/></potions>"#;
+const FOODS: &str = r#"food = [
+    { id = 6, seconds = 360, says = "Chomp." },
+    { id = 7, seconds = 0, says = "Phew!" },
+]"#;
+const POTIONS: &str = r#"potion = [
+    { id = 10, health = [10, 20], mana = [100, 100], flask = 20 },
+    { id = 11, level = 80, vocations = ["knight"], health = [425, 575], flask = 20 },
+    { id = 12, cures = "poison", flask = 20 },
+    { id = 13, shield = 180 },
+    { id = 14, vocations = ["knight"], skills = { sword = 5, shielding = -10 }, seconds = 600, says = "You feel stronger." },
+    { id = 15, becomes = [10, 11] },
+]"#;
 const ITSELF: UseOn = UseOn::Itself { window: 0 };
 
 fn at(x: u16, y: u16, z: u8) -> Position {

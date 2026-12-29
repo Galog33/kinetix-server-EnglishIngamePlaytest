@@ -329,7 +329,7 @@ function world.announce(text, except)
 	native.log("info", "announcement: " .. text)
 end
 
--- A choice of the owner of the server, in settings.lua. They are read after
+-- A choice of the owner of the server, in settings.toml. They are read after
 -- the scripts of this server: ask while the game runs.
 function kinetix.environment.setting(name)
 	local value = parts.config[name]

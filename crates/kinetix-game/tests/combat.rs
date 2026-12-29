@@ -1162,9 +1162,8 @@ fn players_wear_and_ride_only_what_they_have() {
     world
         .wardrobe
         .read(
-            r#"<all><outfit type="1" looktype="136" name="Citizen" unlocked="yes"/>
-            <outfit type="1" looktype="138" name="Mage" from="store"/>
-            <mount id="4" clientid="371" name="Black Sheep" speed="10"/></all>"#,
+            "male = [{ look = 136, name = 'Citizen', free = true }, { look = 138, name = 'Mage', from = 'store' }]
+            mount = [{ id = 4, look = 371, name = 'Black Sheep', speed = 10 }]",
         )
         .unwrap();
     let hero = world.add_creature(knight("Hero", 1, 20, at(3, 5)));

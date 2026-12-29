@@ -91,7 +91,7 @@ fn folder(name: &str, monster: &str, npc: &str) -> Folders {
     };
     for (path, text) in [
         ("scripts/none.lua", ""),
-        ("old/settings.lua", "houseBuyLevel = 100"),
+        ("old/settings.toml", "houseBuyLevel = 100"),
         ("old/monsters/test.lua", monster),
         ("old/npcs/lib/needed.lua", NEEDED),
         ("old/npcs/test.lua", npc),

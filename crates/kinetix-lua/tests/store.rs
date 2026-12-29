@@ -116,7 +116,7 @@ fn everything_in_the_store_can_be_given() {
     let mut world = World::new(BaseMap::from_tiles(&[tile], &types).unwrap(), types);
     world.number_items_from(1_000);
     for file in ["outfits", "mounts"] {
-        let text = String::from_utf8(read(&format!("items/{file}.xml"))).unwrap();
+        let text = String::from_utf8(read(&format!("items/{file}.toml"))).unwrap();
         world.wardrobe.read(&text).unwrap();
     }
     let catalog = Arc::new(catalog());

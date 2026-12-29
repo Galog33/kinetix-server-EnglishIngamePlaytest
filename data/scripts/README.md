@@ -115,7 +115,7 @@ end)
 | `on.every(segundos, ...)` | De tempos em tempos |
 | `on.come_back` | Fecha a janela de morte sem ter morrido, como em certas missões |
 | `on.packet(número, ...)` | Chega um pacote que o cliente oficial não tem. Só para quem mudou o cliente |
-| `on.daily(hora, minuto, ...)` | Todo dia. No lugar da hora pode ir o nome de uma opção de `settings.lua` |
+| `on.daily(hora, minuto, ...)` | Todo dia. No lugar da hora pode ir o nome de uma opção de `settings.toml` |
 
 Para um monstro deixar algo a mais, sem mexer no arquivo dele:
 

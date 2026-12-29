@@ -135,7 +135,7 @@ fn own(name: &str, script: &str) -> Folders {
 /// A small folder with scripts written for Canary.
 fn canary(name: &str, script: &str) -> Folders {
     let files = [
-        ("settings.lua", "houseBuyLevel = 100"),
+        ("settings.toml", "houseBuyLevel = 100"),
         ("npcs/lib/none.lua", ""),
         ("npcs/test.lua", script),
     ];
@@ -145,6 +145,33 @@ fn canary(name: &str, script: &str) -> Folders {
     Folders {
         own: folder(&format!("{name}/kinetix"), &[("scripts/none.lua", "")]),
         ported: Some(canary),
+    }
+}
+
+#[test]
+fn a_setting_that_cannot_be_is_told() {
+    let load = |name: &str, settings: &str| {
+        let folders = canary(name, "");
+        let own = folders.ported.as_ref().unwrap();
+        fs::write(own.join("settings.toml"), settings).unwrap();
+        game().engine.load(&folders)
+    };
+    assert!(load("settings_right", "houseBuyLevel = 8").is_ok());
+    for (name, settings, told) in [
+        (
+            "settings_name",
+            "houseBuyLevl = 8",
+            "no setting 'houseBuyLevl'",
+        ),
+        (
+            "settings_kind",
+            "houseBuyLevel = 'a'",
+            "is a number, not a string",
+        ),
+        ("settings_text", "houseBuyLevel = ", "settings.toml"),
+    ] {
+        let wrong = load(name, settings).unwrap_err().to_string();
+        assert!(wrong.contains(told), "{wrong}");
     }
 }
 
@@ -534,7 +561,7 @@ fn scripts_of_canary_cannot_reach_the_system() {
          assert(io.open('new.txt', 'w') == nil)
          assert(not pcall(require, 'ffi'))
          assert(require('os').execute == nil and require('io').popen == nil)
-         assert(io.open('../settings.lua') == nil and io.open('npcs/../settings.lua') == nil)
+         assert(io.open('../settings.toml') == nil and io.open('npcs/../settings.toml') == nil)
          assert(io.open('C:/Windows/win.ini') == nil and io.open('/etc/hosts') == nil)
          assert(io.open('npcs/test.lua'))
          assert(loadstring(string.dump(function() end)) == nil)

@@ -1,7 +1,7 @@
 # What hunting task points buy. Each [[offer]] gives one of:
 #   item = 3043              an item, by its number
 #   kit = [100]              something for the house, or two: [100, 101]
-#   mount = 163              a mount, by its number in items/mounts.xml
+#   mount = 163              a mount, by its number in items/mounts.toml
 #   outfit = [1282, 1283]    an outfit, by its looks (male, female)
 #   addon = 1                with `outfit`: only that addon, 1 or 2
 # The promotion points of the wheel and the elite offers are always there.

@@ -73,7 +73,7 @@ fn start() -> Game {
     };
     world.set_house_owner(HOUSE, Some(owner));
     for list in ["outfits", "mounts", "familiars"] {
-        let text = String::from_utf8(read(&format!("items/{list}.xml"))).unwrap();
+        let text = String::from_utf8(read(&format!("items/{list}.toml"))).unwrap();
         world.wardrobe.read(&text).unwrap();
     }
     let mut game = Game::new(world, at(2, 2));

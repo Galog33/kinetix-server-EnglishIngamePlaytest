@@ -255,6 +255,12 @@ async fn run(config: Config) -> Result<()> {
     Ok(())
 }
 
+/// What a list says, or which file has the mistake.
+fn understood<T>(read: Result<T, String>, path: &Path) -> Result<T> {
+    read.map_err(anyhow::Error::msg)
+        .with_context(|| format!("invalid file {}", path.display()))
+}
+
 fn load_world(files: &config::Data) -> Result<World> {
     let start = Instant::now();
     let read =
@@ -310,19 +316,17 @@ fn load_world(files: &config::Data) -> Result<World> {
         info!("the store sells {} products", catalog.products.len());
         world.catalog = Arc::new(catalog);
     }
-    if let Some(path) = there(files.item("imbuements.xml")) {
-        world.imbuements = imbuements::read(&text(&path)?).with_context(|| invalid(&path))?;
+    if let Some(path) = there(files.item("imbuements.toml")) {
+        world.imbuements = understood(imbuements::read(&text(&path)?), &path)?;
     }
-    if let Some(path) = there(files.item("foods.xml")) {
-        let foods = world.provisions.read_foods(&text(&path)?);
-        foods.with_context(|| invalid(&path))?;
+    if let Some(path) = there(files.item("foods.toml")) {
+        understood(world.provisions.read_foods(&text(&path)?), &path)?;
     }
-    if let Some(path) = there(files.item("potions.xml")) {
-        let potions = world.provisions.read_potions(&text(&path)?);
-        potions.with_context(|| invalid(&path))?;
+    if let Some(path) = there(files.item("potions.toml")) {
+        understood(world.provisions.read_potions(&text(&path)?), &path)?;
     }
-    if let Some(path) = there(files.item("digging.xml")) {
-        world.digging = Digging::read(&text(&path)?).with_context(|| invalid(&path))?;
+    if let Some(path) = there(files.item("digging.toml")) {
+        world.digging = understood(Digging::read(&text(&path)?), &path)?;
     }
     for type_id in world.provisions.types().chain(world.digging.types()) {
         if world.item_types().get(type_id).is_none() {
@@ -338,10 +342,9 @@ fn load_world(files: &config::Data) -> Result<World> {
         }
         world.proficiencies = all;
     }
-    for name in ["outfits.xml", "mounts.xml", "familiars.xml"] {
+    for name in ["outfits.toml", "mounts.toml", "familiars.toml"] {
         if let Some(path) = there(files.item(name)) {
-            let looks = world.wardrobe.read(&text(&path)?);
-            looks.with_context(|| invalid(&path))?;
+            understood(world.wardrobe.read(&text(&path)?), &path)?;
         }
     }
     let board = files.folder.join("systems/task-board");

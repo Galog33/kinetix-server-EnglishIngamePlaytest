@@ -20,7 +20,7 @@ fn start() -> Game {
     let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
     types.apply_xml(&read("items/items.xml")).unwrap();
     let mut world = World::new(BaseMap::default(), types);
-    let outfits = fs::read_to_string(content.join("items/outfits.xml")).unwrap();
+    let outfits = fs::read_to_string(content.join("items/outfits.toml")).unwrap();
     world.wardrobe.read(&outfits).unwrap();
     let game = Game::new(world, Position::new(32_369, 32_241, 7));
     game.load(&Folders {

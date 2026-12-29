@@ -70,7 +70,7 @@ fn own(name: &str, script: &str) -> Folders {
     for (path, text) in [
         ("scripts/test.lua", script),
         ("lib/areas.lua", &areas),
-        ("old/settings.lua", "houseBuyLevel = 100"),
+        ("old/settings.toml", "houseBuyLevel = 100"),
         ("old/monsters/none.lua", ""),
         ("old/npcs/lib/none.lua", ""),
     ] {

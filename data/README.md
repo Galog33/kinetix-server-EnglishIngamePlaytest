@@ -7,9 +7,9 @@ Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela est
 | `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma sala de chefe ou luta em fases: [scripts/fights/README.md](scripts/fights/README.md) |
 | `systems/` | Regras, preços e prêmios de cada sistema: loja, Task Board, mapa da Cyclopedia, prêmio diário, eventos, quests e diário, portas e marcas do mapa, Soulpit, conquistas e dificuldade dos chefes: [guia](systems/README.md) |
 | `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
-| `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.xml`, o que cada poção faz, em `potions.xml`, e onde a corda e a pá funcionam, em `digging.xml` |
+| `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.toml`, o que cada poção faz, em `potions.toml`, e onde a corda e a pá funcionam, em `digging.toml` |
 | `world/` | Mapa e o que nasce nele |
-| `settings.lua` | Opções que os scripts consultam |
+| `settings.toml` | Opções que os scripts consultam |
 
 ## Arquivos que você traz
 

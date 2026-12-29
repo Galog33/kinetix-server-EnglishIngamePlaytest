@@ -1,0 +1,837 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The imbuements. Items keep the place of each one in this list: new ones go to
+# the end, and none can leave or change places.
+#
+#   strength   1, 2 or 3, as in [[strength]]
+#   category   what items say they take, in items.xml
+#   icon       the picture in the client
+#   premium    whether it takes premium
+#   storage    what a player has to have done to know it
+#   items      what it is made of
+#   scroll     the scroll that holds it
+#   effect     one of these:
+#                { damage = { element = "fire", percent = 10 } }
+#                { protection = { element = "death", percent = 2 } }
+#                { critical = { damage = 500, chance = 500 } }
+#                { life_leech = 500 }    { mana_leech = 300 }
+#                { skill = { name = "axe", points = 1 } }
+#                { magic = 1 }           { speed = 10 }
+#                { capacity = 3 }        in a hundred
+#                { paralysis = 15 }      how often it is kept away, in a hundred
+#              Critical hits and leeches are in hundredths of a percent.
+
+# These run out all the time they are worn; the others only in fights.
+always_run = ["increase speed", "increase capacity", "paralysis deflection"]
+
+[[strength]]
+number = 1
+name = "Basic"
+price = 5000
+removal_price = 15000
+seconds = 72000 # 20 hours
+
+[[strength]]
+number = 2
+name = "Intricate"
+price = 30000
+removal_price = 15000
+seconds = 72000 # 20 hours
+
+[[strength]]
+number = 3
+name = "Powerful"
+price = 200000
+removal_price = 15000
+seconds = 72000 # 20 hours
+
+[[imbuement]]
+name = "Scorch"
+strength = 1
+category = "elemental damage"
+icon = 13
+description = "Converts 10% of the physical damage to fire damage."
+effect = { damage = { element = "fire", percent = 10 } }
+items = [{ id = 9636, count = 25 }]
+scroll = 53766
+
+[[imbuement]]
+name = "Scorch"
+strength = 2
+category = "elemental damage"
+icon = 13
+premium = true
+description = "Converts 25% of the physical damage to fire damage."
+effect = { damage = { element = "fire", percent = 25 } }
+items = [{ id = 9636, count = 25 }, { id = 5920, count = 5 }]
+scroll = 51739
+
+[[imbuement]]
+name = "Scorch"
+strength = 3
+category = "elemental damage"
+icon = 13
+premium = true
+storage = 50494
+description = "Converts 50% of the physical damage to fire damage."
+effect = { damage = { element = "fire", percent = 50 } }
+items = [{ id = 9636, count = 25 }, { id = 5920, count = 5 }, { id = 5954, count = 5 }]
+scroll = 51459
+
+[[imbuement]]
+name = "Venom"
+strength = 1
+category = "elemental damage"
+icon = 7
+description = "Converts 10% of the physical damage to earth damage."
+effect = { damage = { element = "earth", percent = 10 } }
+items = [{ id = 9686, count = 25 }]
+scroll = 53772
+
+[[imbuement]]
+name = "Venom"
+strength = 2
+category = "elemental damage"
+icon = 7
+premium = true
+description = "Converts 25% of the physical damage to earth damage."
+effect = { damage = { element = "earth", percent = 25 } }
+items = [{ id = 9686, count = 25 }, { id = 9640, count = 20 }]
+scroll = 51745
+
+[[imbuement]]
+name = "Venom"
+strength = 3
+category = "elemental damage"
+icon = 7
+premium = true
+storage = 50492
+description = "Converts 50% of the physical damage to earth damage."
+effect = { damage = { element = "earth", percent = 50 } }
+items = [{ id = 9686, count = 25 }, { id = 9640, count = 20 }, { id = 21194, count = 2 }]
+scroll = 51465
+
+[[imbuement]]
+name = "Frost"
+strength = 1
+category = "elemental damage"
+icon = 19
+description = "Converts 10% of the physical damage to ice damage."
+effect = { damage = { element = "ice", percent = 10 } }
+items = [{ id = 9661, count = 25 }]
+scroll = 53760
+
+[[imbuement]]
+name = "Frost"
+strength = 2
+category = "elemental damage"
+icon = 19
+premium = true
+description = "Converts 25% of the physical damage to ice damage."
+effect = { damage = { element = "ice", percent = 25 } }
+items = [{ id = 9661, count = 25 }, { id = 21801, count = 10 }]
+scroll = 51733
+
+[[imbuement]]
+name = "Frost"
+strength = 3
+category = "elemental damage"
+icon = 19
+premium = true
+storage = 50496
+description = "Converts 50% of the physical damage to ice damage."
+effect = { damage = { element = "ice", percent = 50 } }
+items = [{ id = 9661, count = 25 }, { id = 21801, count = 10 }, { id = 9650, count = 5 }]
+scroll = 51453
+
+[[imbuement]]
+name = "Electrify"
+strength = 1
+category = "elemental damage"
+icon = 10
+description = "Converts 10% of the physical damage to energy damage."
+effect = { damage = { element = "energy", percent = 10 } }
+items = [{ id = 18993, count = 25 }]
+scroll = 53757
+
+[[imbuement]]
+name = "Electrify"
+strength = 2
+category = "elemental damage"
+icon = 10
+premium = true
+description = "Converts 25% of the physical damage to energy damage."
+effect = { damage = { element = "energy", percent = 25 } }
+items = [{ id = 18993, count = 25 }, { id = 21975, count = 5 }]
+scroll = 51730
+
+[[imbuement]]
+name = "Electrify"
+strength = 3
+category = "elemental damage"
+icon = 10
+premium = true
+storage = 50490
+description = "Converts 50% of the physical damage to energy damage."
+effect = { damage = { element = "energy", percent = 50 } }
+items = [{ id = 18993, count = 25 }, { id = 21975, count = 5 }, { id = 23508, count = 1 }]
+scroll = 51450
+
+[[imbuement]]
+name = "Reap"
+strength = 1
+category = "elemental damage"
+icon = 4
+description = "Converts 10% of the physical damage to death damage."
+effect = { damage = { element = "death", percent = 10 } }
+items = [{ id = 11484, count = 25 }]
+scroll = 53765
+
+[[imbuement]]
+name = "Reap"
+strength = 2
+category = "elemental damage"
+icon = 4
+premium = true
+description = "Converts 25% of the physical damage to death damage."
+effect = { damage = { element = "death", percent = 25 } }
+items = [{ id = 11484, count = 25 }, { id = 9647, count = 20 }]
+scroll = 51738
+
+[[imbuement]]
+name = "Reap"
+strength = 3
+category = "elemental damage"
+icon = 4
+premium = true
+storage = 50488
+description = "Converts 50% of the physical damage to death damage."
+effect = { damage = { element = "death", percent = 50 } }
+items = [{ id = 11484, count = 25 }, { id = 9647, count = 20 }, { id = 10420, count = 5 }]
+scroll = 51458
+
+[[imbuement]]
+name = "Vampirism"
+strength = 1
+category = "life leech"
+icon = 46
+description = "Converts 5% of damage to HP with a chance of 100%."
+effect = { life_leech = 500 }
+items = [{ id = 9685, count = 25 }]
+scroll = 53771
+
+[[imbuement]]
+name = "Vampirism"
+strength = 2
+category = "life leech"
+icon = 46
+premium = true
+description = "Converts 10% of damage to HP with a chance of 100%."
+effect = { life_leech = 1000 }
+items = [{ id = 9685, count = 25 }, { id = 9633, count = 15 }]
+scroll = 51744
+
+[[imbuement]]
+name = "Vampirism"
+strength = 3
+category = "life leech"
+icon = 46
+premium = true
+storage = 50488
+description = "Converts 25% of damage to HP with a chance of 100%."
+effect = { life_leech = 2500 }
+items = [{ id = 9685, count = 25 }, { id = 9633, count = 15 }, { id = 9663, count = 5 }]
+scroll = 51464
+
+[[imbuement]]
+name = "Void"
+strength = 1
+category = "mana leech"
+icon = 49
+description = "Converts 3% of damage to MP with a chance of 100%."
+effect = { mana_leech = 300 }
+items = [{ id = 11492, count = 25 }]
+scroll = 53774
+
+[[imbuement]]
+name = "Void"
+strength = 2
+category = "mana leech"
+icon = 49
+premium = true
+description = "Converts 5% of damage to MP with a chance of 100%."
+effect = { mana_leech = 500 }
+items = [{ id = 11492, count = 25 }, { id = 20200, count = 25 }]
+scroll = 51747
+
+[[imbuement]]
+name = "Void"
+strength = 3
+category = "mana leech"
+icon = 49
+premium = true
+storage = 50494
+description = "Converts 8% of damage to MP with a chance of 100%."
+effect = { mana_leech = 800 }
+items = [{ id = 11492, count = 25 }, { id = 20200, count = 25 }, { id = 22730, count = 5 }]
+scroll = 51467
+
+[[imbuement]]
+name = "Strike"
+strength = 1
+category = "critical hit"
+icon = 1
+description = "Raises crit hit damage by 5% and crit hit chance by 5%."
+effect = { critical = { damage = 500, chance = 500 } }
+items = [{ id = 11444, count = 20 }]
+scroll = 53769
+
+[[imbuement]]
+name = "Strike"
+strength = 2
+category = "critical hit"
+icon = 1
+premium = true
+description = "Raises crit hit damage by 15% and crit hit chance by 5%."
+effect = { critical = { damage = 1500, chance = 500 } }
+items = [{ id = 11444, count = 20 }, { id = 10311, count = 25 }]
+scroll = 51742
+
+[[imbuement]]
+name = "Strike"
+strength = 3
+category = "critical hit"
+icon = 1
+premium = true
+storage = 50501
+description = "Raises crit hit damage by 40% and crit hit chance by 5%."
+effect = { critical = { damage = 4000, chance = 500 } }
+items = [{ id = 11444, count = 20 }, { id = 10311, count = 25 }, { id = 22728, count = 5 }]
+scroll = 51462
+
+[[imbuement]]
+name = "Lich Shroud"
+strength = 1
+category = "elemental protection death"
+icon = 25
+description = "Reduces death damage by 2%."
+effect = { protection = { element = "death", percent = 2 } }
+items = [{ id = 11466, count = 25 }]
+scroll = 53761
+
+[[imbuement]]
+name = "Lich Shroud"
+strength = 2
+category = "elemental protection death"
+icon = 25
+premium = true
+description = "Reduces death damage by 5%."
+effect = { protection = { element = "death", percent = 5 } }
+items = [{ id = 11466, count = 25 }, { id = 22007, count = 20 }]
+scroll = 51734
+
+[[imbuement]]
+name = "Lich Shroud"
+strength = 3
+category = "elemental protection death"
+icon = 25
+premium = true
+storage = 50488
+description = "Reduces death damage by 10%."
+effect = { protection = { element = "death", percent = 10 } }
+items = [{ id = 11466, count = 25 }, { id = 22007, count = 20 }, { id = 9660, count = 5 }]
+scroll = 51454
+
+[[imbuement]]
+name = "Snake Skin"
+strength = 1
+category = "elemental protection earth"
+icon = 28
+description = "Reduces earth damage by 3%."
+effect = { protection = { element = "earth", percent = 3 } }
+items = [{ id = 17823, count = 25 }]
+scroll = 53768
+
+[[imbuement]]
+name = "Snake Skin"
+strength = 2
+category = "elemental protection earth"
+icon = 28
+premium = true
+description = "Reduces earth damage by 8%."
+effect = { protection = { element = "earth", percent = 8 } }
+items = [{ id = 17823, count = 25 }, { id = 9694, count = 20 }]
+scroll = 51741
+
+[[imbuement]]
+name = "Snake Skin"
+strength = 3
+category = "elemental protection earth"
+icon = 28
+premium = true
+storage = 50492
+description = "Reduces earth damage by 15%."
+effect = { protection = { element = "earth", percent = 15 } }
+items = [{ id = 17823, count = 25 }, { id = 9694, count = 20 }, { id = 11702, count = 10 }]
+scroll = 51461
+
+[[imbuement]]
+name = "Dragon Hide"
+strength = 1
+category = "elemental protection fire"
+icon = 34
+description = "Reduces fire damage by 3%."
+effect = { protection = { element = "fire", percent = 3 } }
+items = [{ id = 5877, count = 20 }]
+scroll = 53756
+
+[[imbuement]]
+name = "Dragon Hide"
+strength = 2
+category = "elemental protection fire"
+icon = 34
+premium = true
+description = "Reduces fire damage by 8%."
+effect = { protection = { element = "fire", percent = 8 } }
+items = [{ id = 5877, count = 20 }, { id = 16131, count = 10 }]
+scroll = 51729
+
+[[imbuement]]
+name = "Dragon Hide"
+strength = 3
+category = "elemental protection fire"
+icon = 34
+premium = true
+storage = 50494
+description = "Reduces fire damage by 15%."
+effect = { protection = { element = "fire", percent = 15 } }
+items = [{ id = 5877, count = 20 }, { id = 16131, count = 10 }, { id = 11658, count = 5 }]
+scroll = 51449
+
+[[imbuement]]
+name = "Quara Scale"
+strength = 1
+category = "elemental protection ice"
+icon = 40
+description = "Reduces ice damage by 3%."
+effect = { protection = { element = "ice", percent = 3 } }
+items = [{ id = 10295, count = 25 }]
+scroll = 53764
+
+[[imbuement]]
+name = "Quara Scale"
+strength = 2
+category = "elemental protection ice"
+icon = 40
+premium = true
+description = "Reduces ice damage by 8%."
+effect = { protection = { element = "ice", percent = 8 } }
+items = [{ id = 10295, count = 25 }, { id = 10307, count = 15 }]
+scroll = 51737
+
+[[imbuement]]
+name = "Quara Scale"
+strength = 3
+category = "elemental protection ice"
+icon = 40
+premium = true
+storage = 50496
+description = "Reduces ice damage by 15%."
+effect = { protection = { element = "ice", percent = 15 } }
+items = [{ id = 10295, count = 25 }, { id = 10307, count = 15 }, { id = 14012, count = 10 }]
+scroll = 51457
+
+[[imbuement]]
+name = "Cloud Fabric"
+strength = 1
+category = "elemental protection energy"
+icon = 31
+description = "Reduces energy damage by 3%."
+effect = { protection = { element = "energy", percent = 3 } }
+items = [{ id = 9644, count = 20 }]
+scroll = 53754
+
+[[imbuement]]
+name = "Cloud Fabric"
+strength = 2
+category = "elemental protection energy"
+icon = 31
+premium = true
+description = "Reduces energy damage by 8%."
+effect = { protection = { element = "energy", percent = 8 } }
+items = [{ id = 9644, count = 20 }, { id = 14079, count = 15 }]
+scroll = 51727
+
+[[imbuement]]
+name = "Cloud Fabric"
+strength = 3
+category = "elemental protection energy"
+icon = 31
+premium = true
+storage = 50490
+description = "Reduces energy damage by 15%."
+effect = { protection = { element = "energy", percent = 15 } }
+items = [{ id = 9644, count = 20 }, { id = 14079, count = 15 }, { id = 9665, count = 10 }]
+scroll = 51447
+
+[[imbuement]]
+name = "Demon Presence"
+strength = 1
+category = "elemental protection holy"
+icon = 37
+description = "Reduces holy damage by 3%."
+effect = { protection = { element = "holy", percent = 3 } }
+items = [{ id = 9639, count = 25 }]
+scroll = 53755
+
+[[imbuement]]
+name = "Demon Presence"
+strength = 2
+category = "elemental protection holy"
+icon = 37
+premium = true
+description = "Reduces holy damage by 8%."
+effect = { protection = { element = "holy", percent = 8 } }
+items = [{ id = 9639, count = 25 }, { id = 9638, count = 25 }]
+scroll = 51728
+
+[[imbuement]]
+name = "Demon Presence"
+strength = 3
+category = "elemental protection holy"
+icon = 37
+premium = true
+storage = 50498
+description = "Reduces holy damage by 15%."
+effect = { protection = { element = "holy", percent = 15 } }
+items = [{ id = 9639, count = 25 }, { id = 9638, count = 25 }, { id = 10304, count = 20 }]
+scroll = 51448
+
+[[imbuement]]
+name = "Swiftness"
+strength = 1
+category = "increase speed"
+icon = 73
+description = "Raises walking speed by 10."
+effect = { speed = 10 }
+items = [{ id = 17458, count = 15 }]
+scroll = 53770
+
+[[imbuement]]
+name = "Swiftness"
+strength = 2
+category = "increase speed"
+icon = 73
+premium = true
+description = "Raises walking speed by 15."
+effect = { speed = 15 }
+items = [{ id = 17458, count = 15 }, { id = 10302, count = 25 }]
+scroll = 51743
+
+[[imbuement]]
+name = "Swiftness"
+strength = 3
+category = "increase speed"
+icon = 73
+premium = true
+storage = 50490
+description = "Raises walking speed by 30."
+effect = { speed = 30 }
+items = [{ id = 17458, count = 15 }, { id = 10302, count = 25 }, { id = 14081, count = 20 }]
+scroll = 51463
+
+[[imbuement]]
+name = "Vibrancy"
+strength = 1
+category = "paralysis deflection"
+icon = 79
+description = "Removes paralysis with a chance of 15% and always deflects PvP paralysis upon additional paralyse attacks."
+effect = { paralysis = 15 }
+items = [{ id = 22053, count = 20 }]
+scroll = 53773
+
+[[imbuement]]
+name = "Vibrancy"
+strength = 2
+category = "paralysis deflection"
+icon = 79
+premium = true
+description = "Removes paralysis with a chance of 25% and always deflects PvP paralysis upon additional paralyse attacks."
+effect = { paralysis = 25 }
+items = [{ id = 22053, count = 20 }, { id = 23507, count = 15 }]
+scroll = 51746
+
+[[imbuement]]
+name = "Vibrancy"
+strength = 3
+category = "paralysis deflection"
+icon = 79
+premium = true
+description = "Removes paralysis with a chance of 50% and always deflects PvP paralysis upon additional paralyse attacks."
+effect = { paralysis = 50 }
+items = [{ id = 22053, count = 20 }, { id = 23507, count = 15 }, { id = 28567, count = 5 }]
+scroll = 51466
+
+[[imbuement]]
+name = "Chop"
+strength = 1
+category = "skillboost axe"
+icon = 52
+description = "Raises axe fighting skill by 1."
+effect = { skill = { name = "axe", points = 1 } }
+items = [{ id = 10196, count = 20 }]
+scroll = 53753
+
+[[imbuement]]
+name = "Chop"
+strength = 2
+category = "skillboost axe"
+icon = 52
+premium = true
+description = "Raises axe fighting skill by 2."
+effect = { skill = { name = "axe", points = 2 } }
+items = [{ id = 10196, count = 20 }, { id = 11447, count = 25 }]
+scroll = 51726
+
+[[imbuement]]
+name = "Chop"
+strength = 3
+category = "skillboost axe"
+icon = 52
+premium = true
+storage = 50492
+description = "Raises axe fighting skill by 4."
+effect = { skill = { name = "axe", points = 4 } }
+items = [{ id = 10196, count = 20 }, { id = 11447, count = 25 }, { id = 21200, count = 20 }]
+scroll = 51446
+
+[[imbuement]]
+name = "Slash"
+strength = 1
+category = "skillboost sword"
+icon = 70
+description = "Raises sword fighting skill by 1."
+effect = { skill = { name = "sword", points = 1 } }
+items = [{ id = 9691, count = 25 }]
+scroll = 53767
+
+[[imbuement]]
+name = "Slash"
+strength = 2
+category = "skillboost sword"
+icon = 70
+premium = true
+description = "Raises sword fighting skill by 2."
+effect = { skill = { name = "sword", points = 2 } }
+items = [{ id = 9691, count = 25 }, { id = 21202, count = 25 }]
+scroll = 51740
+
+[[imbuement]]
+name = "Slash"
+strength = 3
+category = "skillboost sword"
+icon = 70
+premium = true
+storage = 50492
+description = "Raises sword fighting skill by 4."
+effect = { skill = { name = "sword", points = 4 } }
+items = [{ id = 9691, count = 25 }, { id = 21202, count = 25 }, { id = 9654, count = 5 }]
+scroll = 51460
+
+[[imbuement]]
+name = "Bash"
+strength = 1
+category = "skillboost club"
+icon = 55
+description = "Raises club fighting skill by 1."
+effect = { skill = { name = "club", points = 1 } }
+items = [{ id = 9657, count = 20 }]
+scroll = 53751
+
+[[imbuement]]
+name = "Bash"
+strength = 2
+category = "skillboost club"
+icon = 55
+premium = true
+description = "Raises club fighting skill by 2."
+effect = { skill = { name = "club", points = 2 } }
+items = [{ id = 9657, count = 20 }, { id = 22189, count = 15 }]
+scroll = 51724
+
+[[imbuement]]
+name = "Bash"
+strength = 3
+category = "skillboost club"
+icon = 55
+premium = true
+storage = 50492
+description = "Raises club fighting skill by 4."
+effect = { skill = { name = "club", points = 4 } }
+items = [{ id = 9657, count = 20 }, { id = 22189, count = 15 }, { id = 10405, count = 10 }]
+scroll = 51444
+
+[[imbuement]]
+name = "Precision"
+strength = 1
+category = "skillboost distance"
+icon = 58
+description = "Raises distance fighting skill by 1."
+effect = { skill = { name = "distance", points = 1 } }
+items = [{ id = 11464, count = 25 }]
+scroll = 53762
+
+[[imbuement]]
+name = "Precision"
+strength = 2
+category = "skillboost distance"
+icon = 58
+premium = true
+description = "Raises distance fighting skill by 2."
+effect = { skill = { name = "distance", points = 2 } }
+items = [{ id = 11464, count = 25 }, { id = 18994, count = 20 }]
+scroll = 51735
+
+[[imbuement]]
+name = "Precision"
+strength = 3
+category = "skillboost distance"
+icon = 58
+premium = true
+storage = 50498
+description = "Raises distance fighting skill by 4."
+effect = { skill = { name = "distance", points = 4 } }
+items = [{ id = 11464, count = 25 }, { id = 18994, count = 20 }, { id = 10298, count = 10 }]
+scroll = 51455
+
+[[imbuement]]
+name = "Blockade"
+strength = 1
+category = "skillboost shielding"
+icon = 67
+description = "Raises shielding skill by 1."
+effect = { skill = { name = "shielding", points = 1 } }
+items = [{ id = 9641, count = 20 }]
+scroll = 53752
+
+[[imbuement]]
+name = "Blockade"
+strength = 2
+category = "skillboost shielding"
+icon = 67
+premium = true
+description = "Raises shielding skill by 2."
+effect = { skill = { name = "shielding", points = 2 } }
+items = [{ id = 9641, count = 20 }, { id = 11703, count = 25 }]
+scroll = 51725
+
+[[imbuement]]
+name = "Blockade"
+strength = 3
+category = "skillboost shielding"
+icon = 67
+premium = true
+storage = 50496
+description = "Raises shielding skill by 4."
+effect = { skill = { name = "shielding", points = 4 } }
+items = [{ id = 9641, count = 20 }, { id = 11703, count = 25 }, { id = 20199, count = 25 }]
+scroll = 51445
+
+[[imbuement]]
+name = "Epiphany"
+strength = 1
+category = "skillboost magic level"
+icon = 64
+description = "Raises magic level by 1."
+effect = { magic = 1 }
+items = [{ id = 9635, count = 25 }]
+scroll = 53758
+
+[[imbuement]]
+name = "Epiphany"
+strength = 2
+category = "skillboost magic level"
+icon = 64
+premium = true
+description = "Raises magic level by 2."
+effect = { magic = 2 }
+items = [{ id = 9635, count = 25 }, { id = 11452, count = 15 }]
+scroll = 51731
+
+[[imbuement]]
+name = "Epiphany"
+strength = 3
+category = "skillboost magic level"
+icon = 64
+premium = true
+storage = 50501
+description = "Raises magic level by 4."
+effect = { magic = 4 }
+items = [{ id = 9635, count = 25 }, { id = 11452, count = 15 }, { id = 10309, count = 15 }]
+scroll = 51451
+
+[[imbuement]]
+name = "Punch"
+strength = 1
+category = "skillboost fist"
+icon = 61
+description = "Raises fist fighting skill by 1."
+effect = { skill = { name = "fist", points = 1 } }
+items = [{ id = 9690, count = 20 }]
+scroll = 53763
+
+[[imbuement]]
+name = "Punch"
+strength = 2
+category = "skillboost fist"
+icon = 61
+premium = true
+description = "Raises fist fighting skill by 2."
+effect = { skill = { name = "fist", points = 2 } }
+items = [{ id = 10281, count = 25 }, { id = 11489, count = 20 }]
+scroll = 51736
+
+[[imbuement]]
+name = "Punch"
+strength = 3
+category = "skillboost fist"
+icon = 61
+premium = true
+storage = 50492
+description = "Raises fist fighting skill by 4."
+effect = { skill = { name = "fist", points = 4 } }
+items = [{ id = 10281, count = 25 }, { id = 11489, count = 20 }, { id = 40529, count = 15 }]
+scroll = 51456
+
+[[imbuement]]
+name = "Featherweight"
+strength = 1
+category = "increase capacity"
+icon = 76
+description = "Raises capacity by 3."
+effect = { capacity = 3 }
+items = [{ id = 25694, count = 20 }]
+scroll = 53759
+
+[[imbuement]]
+name = "Featherweight"
+strength = 2
+category = "increase capacity"
+icon = 76
+premium = true
+description = "Raises capacity by 8."
+effect = { capacity = 8 }
+items = [{ id = 25694, count = 20 }, { id = 25702, count = 10 }]
+scroll = 51732
+
+[[imbuement]]
+name = "Featherweight"
+strength = 3
+category = "increase capacity"
+icon = 76
+premium = true
+description = "Raises capacity by 15."
+effect = { capacity = 15 }
+items = [{ id = 25694, count = 20 }, { id = 25702, count = 10 }, { id = 20205, count = 5 }]
+scroll = 51452

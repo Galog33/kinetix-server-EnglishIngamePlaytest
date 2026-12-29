@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Opens loose stone piles and looks for treasures in the sand. The server does
--- it; what there is to dig is said in items/digging.xml.
+-- it; what there is to dig is said in items/digging.toml.
 local tools = include("tools/common")
 
 return function(use)

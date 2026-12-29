@@ -1,0 +1,50 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What ropes and shovels work on. What quests want of them is in scripts/quests.
+#
+# "achievement" is what something counts for, and "times" how many it takes.
+# "name" is only for who reads this file.
+
+# These lead up, by rope or by the spell Magic Rope.
+rope_spots = [
+    386, 421, 7762, 12202, 12935, 12936, 14238, 17238, 21965, 21966,
+    21967, 21968, 23363,
+]
+
+# A rope pulls up who or what is below these.
+holes = [
+    294, 369, 370, 385, 394, 411, 412, 413, 432, 433,
+    435, 482, 483, 594, 595, 607, 609, 610, 615, 868,
+    874, 1156, 4824, 5731, 7515, 7516, 7517, 7518, 7519, 7520,
+    7521, 7522, 7737, 7755, 7762, 7767, 7768, 8144, 8690, 8709,
+    12203, 12961, 17239, 19220, 21342, 23364,
+]
+
+# Loose stones that a shovel opens; they become "into".
+pile = [
+    { id = 593, into = 594, achievement = 134, times = 500 },
+    { id = 606, into = 607, achievement = 134, times = 500 },
+    { id = 608, into = 609, achievement = 134, times = 500 },
+    { id = 867, into = 868, achievement = 134, times = 500 },
+    { id = 21341, into = 21342, achievement = 134, times = 500 },
+]
+
+# Sand to dig in: "chance" in a hundred to find something, and then the square
+# rests for some seconds.
+#
+#   finds   what comes out: an item or a monster. "parts" is how often,
+#           compared to the others
+#   hollow  sand the map marks with this action id: "chance" in a hundred to
+#           open "into" something else
+
+[[sand]]
+id = 231
+chance = 6
+rest = 3600
+# What came out in 2571 finds written down by players of the official game.
+finds = [
+    { item = 3042, name = "scarab coin", parts = 120, achievement = 133, times = 100 },
+    { monster = "Scarab", parts = 2451 },
+]
+hollow = { action_id = 100, chance = 20, into = 615 }

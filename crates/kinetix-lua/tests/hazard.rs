@@ -44,7 +44,7 @@ fn start() -> (Game, Report) {
     let map = BaseMap::from_tiles(&tiles, &types).unwrap();
     let mut world = World::new(map, types);
     world.number_items_from(1_000);
-    let mounts = String::from_utf8(read("items/mounts.xml")).unwrap();
+    let mounts = String::from_utf8(read("items/mounts.toml")).unwrap();
     world.wardrobe.read(&mounts).unwrap();
     let mut game = Game::new(world, OUTSIDE);
     let folders = Folders {

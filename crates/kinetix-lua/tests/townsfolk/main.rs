@@ -40,7 +40,7 @@ fn start() -> Game {
     let mut world = World::new(map, types);
     world.number_items_from(1_000);
     for looks in ["mounts", "outfits"] {
-        let list = fs::read_to_string(content.join(format!("items/{looks}.xml")));
+        let list = fs::read_to_string(content.join(format!("items/{looks}.toml")));
         world.wardrobe.read(&list.unwrap()).unwrap();
     }
     let game = Game::new(world, Position::new(32_369, 32_241, 7));

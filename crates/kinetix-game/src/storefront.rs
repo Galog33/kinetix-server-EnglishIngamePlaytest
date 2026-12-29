@@ -923,7 +923,7 @@ mod tests {
         types.insert(INBOX, holder);
         let mut world = World::new(BaseMap::default(), types);
         world.catalog = Arc::new(catalog);
-        let mounts = r#"<mounts><mount id="7" clientid="70" name="Horse" speed="20" premium="no" type="store"/></mounts>"#;
+        let mounts = "mount = [{ id = 7, look = 70, name = 'Horse', speed = 20, from = 'store' }]";
         world.wardrobe.read(mounts).unwrap();
         let mut creature = Creature::new("Buyer", Position::new(100, 100, 7), 100);
         let mut player = Player {

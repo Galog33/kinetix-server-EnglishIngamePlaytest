@@ -4,8 +4,7 @@
 //! What ropes and shovels work on.
 
 use rustc_hash::{FxHashMap, FxHashSet};
-
-use crate::tag::{ListError, Values, number, only, text, visit};
+use serde::{Deserialize, de::IgnoredAny};
 
 /// The achievement something counts for and how many times it takes.
 pub type Goal = Option<(u16, u32)>;
@@ -57,89 +56,126 @@ pub struct Digging {
     pub sands: FxHashMap<u16, Sand>,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Raw {
+    #[serde(default)]
+    rope_spots: Vec<u16>,
+    #[serde(default)]
+    holes: Vec<u16>,
+    #[serde(default)]
+    pile: Vec<RawPile>,
+    #[serde(default)]
+    sand: Vec<RawSand>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawPile {
+    id: u16,
+    #[serde(rename = "name")]
+    _name: Option<IgnoredAny>,
+    into: u16,
+    achievement: Option<u16>,
+    times: Option<u32>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawSand {
+    id: u16,
+    #[serde(rename = "name")]
+    _name: Option<IgnoredAny>,
+    chance: u32,
+    rest: u32,
+    #[serde(default)]
+    finds: Vec<RawFind>,
+    hollow: Option<RawHollow>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawFind {
+    item: Option<u16>,
+    monster: Option<Box<str>>,
+    #[serde(rename = "name")]
+    _name: Option<IgnoredAny>,
+    parts: u32,
+    achievement: Option<u16>,
+    times: Option<u32>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawHollow {
+    action_id: u16,
+    chance: u32,
+    into: u16,
+}
+
+impl RawSand {
+    fn check(self) -> Result<Sand, String> {
+        let finds = self.finds.into_iter().map(RawFind::check);
+        let hollow = self.hollow.map(|hollow| {
+            Ok::<_, String>(Hollow {
+                action_id: hollow.action_id,
+                chance: chance(hollow.chance)?,
+                into: hollow.into,
+            })
+        });
+        Ok(Sand {
+            chance: chance(self.chance)?,
+            rest: self.rest,
+            finds: finds.collect::<Result<_, _>>()?,
+            hollow: hollow.transpose()?,
+        })
+    }
+}
+
+impl RawFind {
+    fn check(self) -> Result<Find, String> {
+        let what = match (self.item, self.monster) {
+            (Some(item), None) => Found::Item(item),
+            (None, Some(monster)) => Found::Monster(monster),
+            _ => return Err("a find is an item or a monster".to_owned()),
+        };
+        Ok(Find {
+            what,
+            parts: self.parts,
+            goal: goal(self.achievement, self.times)?,
+        })
+    }
+}
+
 impl Digging {
     /// # Errors
-    /// Fails on malformed XML and on what cannot be understood.
-    pub fn read(text: &str) -> Result<Self, ListError> {
+    /// Fails on malformed TOML and on what cannot be understood.
+    pub fn read(text: &str) -> Result<Self, String> {
+        let raw: Raw = toml::from_str(text).map_err(|error| error.to_string())?;
         let mut all = Self::default();
-        let names = ["ropespot", "hole", "pile", "sand", "find", "hollow"];
-        visit(text, &names, |name, values| all.add(name, values))?;
-        Ok(all)
-    }
-
-    fn add(&mut self, name: &str, values: &Values) -> Result<(), String> {
-        let id = || number(values, "id");
-        let is_new = match name {
-            "ropespot" => {
-                only(values, &["id", "name"])?;
-                self.rope_spots.insert(id()?)
-            }
-            "hole" => {
-                only(values, &["id", "name"])?;
-                self.holes.insert(id()?)
-            }
-            "pile" => {
-                only(values, &["id", "name", "into", "achievement", "times"])?;
-                let pile = Pile {
-                    into: number(values, "into")?,
-                    goal: goal(values)?,
-                };
-                self.piles.insert(id()?, pile).is_none()
-            }
-            "sand" => {
-                only(values, &["id", "name", "chance", "rest"])?;
-                let sand = Sand {
-                    chance: chance(values)?,
-                    rest: number(values, "rest")?,
-                    ..Sand::default()
-                };
-                self.sands.insert(id()?, sand).is_none()
-            }
-            "find" => {
-                let known = [
-                    "sand",
-                    "item",
-                    "monster",
-                    "name",
-                    "parts",
-                    "achievement",
-                    "times",
-                ];
-                only(values, &known)?;
-                let what = match (values.get("item"), values.get("monster")) {
-                    (Some(_), None) => Found::Item(number(values, "item")?),
-                    (None, Some(_)) => Found::Monster(self::text(values, "monster")?.into()),
-                    _ => return Err("a find is an item or a monster".to_owned()),
-                };
-                let find = Find {
-                    what,
-                    parts: number(values, "parts")?,
-                    goal: goal(values)?,
-                };
-                self.sand_of(values)?.finds.push(find);
-                true
-            }
-            _ => {
-                only(values, &["sand", "action_id", "chance", "into"])?;
-                let hollow = Hollow {
-                    action_id: number(values, "action_id")?,
-                    chance: chance(values)?,
-                    into: number(values, "into")?,
-                };
-                self.sand_of(values)?.hollow.replace(hollow).is_none()
-            }
-        };
-        if is_new {
-            Ok(())
-        } else {
-            Err(format!("this {name} is there twice"))
+        for id in raw.rope_spots {
+            once(all.rope_spots.insert(id), "rope spot", id)?;
         }
-    }
-
-    fn sand_of(&mut self, values: &Values) -> Result<&mut Sand, String> {
-        let id = number(values, "sand")?;
-        let sand = self.sands.get_mut(&id);
-        sand.ok_or_else(|| format!("there is no sand {id} before this"))
+        for id in raw.holes {
+            once(all.holes.insert(id), "hole", id)?;
+        }
+        for raw in raw.pile {
+            let goal = goal(raw.achievement, raw.times);
+            let pile = Pile {
+                into: raw.into,
+                goal: goal.map_err(|reason| format!("pile {}: {reason}", raw.id))?,
+            };
+            let before = all.piles.insert(raw.id, pile);
+            once(before.is_none(), "pile", raw.id)?;
+        }
+        for raw in raw.sand {
+            let id = raw.id;
+            let sand = raw
+                .check()
+                .map_err(|reason| format!("sand {id}: {reason}"))?;
+            once(all.sands.insert(id, sand).is_none(), "sand", id)?;
+        }
+        Ok(all)
     }
 
     /// Every type named by the list.
@@ -158,21 +194,28 @@ impl Digging {
     }
 }
 
-fn chance(values: &Values) -> Result<u32, String> {
-    match number(values, "chance")? {
-        chance @ 0..=100 => Ok(chance),
-        chance => Err(format!("{chance} in a hundred")),
+fn once(is_new: bool, what: &str, id: u16) -> Result<(), String> {
+    if is_new {
+        Ok(())
+    } else {
+        Err(format!("{what} {id} is there twice"))
     }
 }
 
-fn goal(values: &Values) -> Result<Goal, String> {
-    if !values.contains_key("achievement") {
-        return Ok(None);
+fn chance(chance: u32) -> Result<u32, String> {
+    if chance > 100 {
+        return Err(format!("{chance} in a hundred"));
     }
-    Ok(Some((
-        number(values, "achievement")?,
-        number(values, "times")?,
-    )))
+    Ok(chance)
+}
+
+/// One without the other would do nothing without a word.
+pub(crate) fn goal(achievement: Option<u16>, times: Option<u32>) -> Result<Goal, String> {
+    match (achievement, times) {
+        (None, None) => Ok(None),
+        (Some(achievement), Some(times)) => Ok(Some((achievement, times))),
+        _ => Err("achievement and times go together".to_owned()),
+    }
 }
 
 #[cfg(test)]
@@ -182,7 +225,7 @@ mod tests {
 
     #[test]
     fn the_list_of_the_server_is_read() {
-        let all = Digging::read(include_str!("../../../data/items/digging.xml")).unwrap();
+        let all = Digging::read(include_str!("../../../data/items/digging.toml")).unwrap();
         assert_eq!((all.rope_spots.len(), all.holes.len()), (13, 46));
         assert_eq!((all.piles.len(), all.piles[&606].into), (5, 607));
         assert_eq!(all.piles[&606].goal, Some((134, 500)));
@@ -201,19 +244,22 @@ mod tests {
 
     #[test]
     fn mistakes_are_told() {
-        for tag in [
-            r#"<hole/>"#,
-            r#"<hole id="70000"/>"#,
-            r#"<hole id="1"/><hole id="1"/>"#,
-            r#"<ropespot id="1" in="2"/>"#,
-            r#"<pile id="1"/>"#,
-            r#"<sand id="1" chance="101" rest="1"/>"#,
-            r#"<sand id="1" chance="-1" rest="1"/>"#,
-            r#"<find sand="1" item="2" parts="1"/>"#,
-            r#"<sand id="1" chance="1" rest="1"/><find sand="1" parts="1"/>"#,
-            r#"<sand id="1" chance="1" rest="1"/><find sand="1" item="1" monster="Rat" parts="1"/>"#,
+        for list in [
+            "hole = [1]",
+            "holes = [70000]",
+            "holes = [1, 1]",
+            "rope_spots = ['a']",
+            "pile = [{ id = 1 }]",
+            "pile = [{ id = 1, into = 2, achievement = 3 }]",
+            "pile = [{ id = 1, in = 2, into = 2 }]",
+            "sand = [{ id = 1, chance = 101, rest = 1 }]",
+            "sand = [{ id = 1, chance = -1, rest = 1 }]",
+            "sand = [{ id = 1, chance = 1, rest = 1 }, { id = 1, chance = 1, rest = 1 }]",
+            "sand = [{ id = 1, chance = 1, rest = 1, finds = [{ parts = 1 }] }]",
+            "sand = [{ id = 1, chance = 1, rest = 1, finds = [{ item = 1, monster = 'Rat', parts = 1 }] }]",
+            "sand = [{ id = 1, chance = 1, rest = 1, hollow = { action_id = 1, chance = 101, into = 2 } }]",
         ] {
-            assert!(Digging::read(tag).is_err(), "{tag}");
+            assert!(Digging::read(list).is_err(), "{list}");
         }
     }
 }

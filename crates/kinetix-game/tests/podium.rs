@@ -91,11 +91,9 @@ fn world() -> World {
     world
         .wardrobe
         .read(
-            r#"<all><outfit type="1" looktype="128" name="Citizen" unlocked="yes"/>
-            <outfit type="0" looktype="136" name="Citizen" unlocked="yes"/>
-            <outfit type="1" looktype="132" name="Nobleman"/>
-            <outfit type="0" looktype="140" name="Noblewoman"/>
-            <mount id="4" clientid="371" name="Black Sheep" speed="10"/></all>"#,
+            "male = [{ look = 128, name = 'Citizen', free = true }, { look = 132, name = 'Nobleman' }]
+            female = [{ look = 136, name = 'Citizen', free = true }, { look = 140, name = 'Noblewoman' }]
+            mount = [{ id = 4, look = 371, name = 'Black Sheep', speed = 10 }]",
         )
         .unwrap();
     world

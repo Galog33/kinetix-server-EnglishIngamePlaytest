@@ -40,6 +40,6 @@ O que o servidor guarda e mostra de cada quest. Mude, salve e abra o servidor de
 
 - **`from` e `to`:** a missão aparece a partir de `from` e termina em `to`.
 - **`text`** serve para todos os valores. Com **`texts`**, cada texto vale até o próximo número.
-- **`{nome}`** mostra o número daquela parte; **`{setting.nome}`**, uma opção de `data/settings.lua`.
+- **`{nome}`** mostra o número daquela parte; **`{setting.nome}`**, uma opção de `data/settings.toml`.
 - **`number`** é o número da missão no cliente e não se repete.
 - Novos arquivos vão no fim da lista, para não mudar a ordem dos outros.

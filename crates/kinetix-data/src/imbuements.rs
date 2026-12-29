@@ -6,20 +6,9 @@
 use std::collections::HashMap;
 
 use kinetix_core::Element;
-use quick_xml::{Reader, events::Event};
-use thiserror::Error;
+use serde::Deserialize;
 
-use crate::{
-    gear::{FightSkill, Gear},
-    tag::{Values, number, text, values},
-};
-
-#[derive(Debug, Error)]
-#[error("invalid list of imbuements at byte {position}: {reason}")]
-pub struct ImbuementsError {
-    position: u64,
-    reason: String,
-}
+use crate::gear::{FightSkill, Gear};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Imbuement {
@@ -88,189 +77,207 @@ pub(crate) fn category(name: &str) -> Option<u8> {
     known.find(|(known, _)| *known == name).map(|&(_, it)| it)
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Raw {
+    /// Categories that run out all the time.
+    #[serde(default)]
+    always_run: Vec<String>,
+    strength: Vec<RawStrength>,
+    imbuement: Vec<RawImbuement>,
+}
+
 /// What all imbuements of a strength have in common.
-struct Base {
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawStrength {
+    number: u8,
     name: String,
     price: u32,
     removal_price: u32,
     seconds: u32,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawImbuement {
+    name: String,
+    strength: u8,
+    category: String,
+    icon: u16,
+    #[serde(default)]
+    premium: bool,
+    #[serde(default)]
+    storage: u32,
+    #[serde(default)]
+    description: Box<str>,
+    effect: Effect,
+    #[serde(default)]
+    items: Vec<RawPart>,
+    #[serde(default)]
+    scroll: u16,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawPart {
+    id: u16,
+    count: u16,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+enum Effect {
+    Damage { element: String, percent: u8 },
+    Protection { element: String, percent: i8 },
+    Critical { damage: u16, chance: u16 },
+    LifeLeech(u16),
+    ManaLeech(u16),
+    Skill { name: String, points: i8 },
+    Magic(i8),
+    Speed(i16),
+    Capacity(u8),
+    Paralysis(u8),
+}
+
 /// Reads the list.
 ///
 /// # Errors
-/// Fails on malformed XML and on an imbuement that cannot be understood.
-pub fn read(text: &str) -> Result<Vec<Imbuement>, ImbuementsError> {
-    let mut reader = Reader::from_str(text);
-    let (mut bases, mut always) = (HashMap::new(), HashMap::new());
-    let mut list: Vec<Imbuement> = Vec::new();
-    loop {
-        let event = reader.read_event().map_err(|error| ImbuementsError {
-            position: reader.error_position(),
-            reason: error.to_string(),
-        })?;
-        let (Event::Start(tag) | Event::Empty(tag)) = &event else {
-            if matches!(event, Event::Eof) {
-                return Ok(list);
-            }
-            continue;
-        };
-        let done = values(tag).and_then(|values| match tag.name().as_ref() {
-            "base" => {
-                bases.insert(number::<u8>(&values, "id")?, base(&values)?);
-                Ok(())
-            }
-            "category" => {
-                let runs = values.get("agressive").is_some_and(|it| it == "0");
-                always.insert(number::<u8>(&values, "id")?, runs);
-                Ok(())
-            }
-            "imbuement" => {
-                let place = u16::try_from(list.len() + 1).map_err(|error| error.to_string())?;
-                list.push(imbuement(place, &values, &bases, &always)?);
-                Ok(())
-            }
-            "attribute" => {
-                let last = list.last_mut().ok_or("something about no imbuement")?;
-                attribute(last, &values)
-            }
-            _ => Ok(()),
-        });
-        done.map_err(|reason| ImbuementsError {
-            position: reader.buffer_position(),
-            reason,
-        })?;
+/// Fails on malformed TOML and on an imbuement that cannot be understood.
+pub fn read(text: &str) -> Result<Vec<Imbuement>, String> {
+    let raw: Raw = toml::from_str(text).map_err(|error| error.to_string())?;
+    let mut strengths = HashMap::new();
+    for strength in raw.strength {
+        let number = strength.number;
+        if strengths.insert(number, strength).is_some() {
+            return Err(format!("strength {number} is there twice"));
+        }
     }
+    let always = raw.always_run.iter().map(|name| known_category(name));
+    let always: Vec<u8> = always.collect::<Result<_, _>>()?;
+    let list = raw.imbuement.into_iter().zip(1..).map(|(raw, place)| {
+        let name = format!("{} {}", raw.name, raw.strength);
+        let read = imbuement(place, raw, &strengths, &always);
+        read.map_err(|reason| format!("{name}: {reason}"))
+    });
+    list.collect()
 }
 
-fn base(values: &Values) -> Result<Base, String> {
-    Ok(Base {
-        name: text(values, "name")?.to_owned(),
-        price: number(values, "price")?,
-        removal_price: number(values, "removecost")?,
-        seconds: number(values, "duration")?,
-    })
+fn known_category(name: &str) -> Result<u8, String> {
+    category(name).ok_or_else(|| format!("unknown category {name:?}"))
 }
 
 fn imbuement(
     place: u16,
-    values: &Values,
-    bases: &HashMap<u8, Base>,
-    always: &HashMap<u8, bool>,
+    raw: RawImbuement,
+    strengths: &HashMap<u8, RawStrength>,
+    always: &[u8],
 ) -> Result<Imbuement, String> {
-    let strength = number(values, "base")?;
-    let base = bases.get(&strength).ok_or("an unknown strength")?;
-    let category = number(values, "category")?;
-    Ok(Imbuement {
+    let strength = strengths.get(&raw.strength).ok_or("an unknown strength")?;
+    let category = known_category(&raw.category)?;
+    let mut imbuement = Imbuement {
         number: place,
-        name: format!("{} {}", base.name, text(values, "name")?).into(),
-        strength,
+        name: format!("{} {}", strength.name, raw.name).into(),
+        description: raw.description,
+        strength: raw.strength,
         category,
-        icon: number(values, "iconid")?,
-        premium: values.get("premium").is_some_and(|it| it != "0"),
-        storage: match values.get("storage") {
-            Some(_) => number(values, "storage")?,
-            None => 0,
-        },
-        price: base.price,
-        removal_price: base.removal_price,
-        seconds: base.seconds,
-        always_runs: *always.get(&category).ok_or("an unknown category")?,
+        icon: raw.icon,
+        premium: raw.premium,
+        storage: raw.storage,
+        parts: raw.items.iter().map(|it| (it.id, it.count)).collect(),
+        scroll: raw.scroll,
+        price: strength.price,
+        removal_price: strength.removal_price,
+        seconds: strength.seconds,
+        always_runs: always.contains(&category),
         ..Imbuement::default()
-    })
-}
-
-fn attribute(imbuement: &mut Imbuement, values: &Values) -> Result<(), String> {
-    match text(values, "key")? {
-        "description" => imbuement.description = text(values, "value")?.into(),
-        "scroll" => imbuement.scroll = number(values, "value")?,
-        "item" => {
-            let part = number(values, "value")?;
-            imbuement.parts.push((part, number(values, "count")?));
-        }
-        "effect" => effect(imbuement, values)?,
-        other => return Err(format!("nothing is known about {other:?}")),
-    }
-    Ok(())
-}
-
-fn effect(imbuement: &mut Imbuement, values: &Values) -> Result<(), String> {
-    let element = || {
-        let name = text(values, "combat")?;
-        Element::named(name).ok_or_else(|| format!("unknown element {name:?}"))
     };
-    let gear = &mut imbuement.gear;
-    match text(values, "type")? {
-        "damage" => {
-            let percent: u8 = number(values, "value")?;
-            imbuement.turns = Some((element()?, percent.min(100)));
-        }
-        "reduction" => gear.resistances.set(element()?, number(values, "value")?),
-        "speed" => gear.speed = number(values, "value")?,
-        "capacity" => imbuement.capacity = number(values, "value")?,
-        "paralysis" => imbuement.deflects = number(values, "chance")?,
-        "skill" => {
-            let skill = match text(values, "value")? {
-                "magicpoints" => {
-                    gear.magic = number(values, "bonus")?;
-                    return Ok(());
-                }
-                "critical" => {
-                    gear.edge.critical_damage = number(values, "bonus")?;
-                    gear.edge.critical_chance = number(values, "chance")?;
-                    return Ok(());
-                }
-                "lifeleech" => {
-                    gear.edge.life_leech = number(values, "bonus")?;
-                    return Ok(());
-                }
-                "manaleech" => {
-                    gear.edge.mana_leech = number(values, "bonus")?;
-                    return Ok(());
-                }
-                "fist" => FightSkill::Fist,
-                "club" => FightSkill::Club,
-                "sword" => FightSkill::Sword,
-                "axe" => FightSkill::Axe,
-                "distance" => FightSkill::Distance,
-                "shield" => FightSkill::Shielding,
-                other => return Err(format!("unknown skill {other:?}")),
-            };
-            if let Some(level) = gear.skills.get_mut(skill as usize) {
-                *level = number(values, "bonus")?;
+    raw.effect.apply(&mut imbuement)?;
+    Ok(imbuement)
+}
+
+impl Effect {
+    fn apply(self, imbuement: &mut Imbuement) -> Result<(), String> {
+        let known =
+            |name: &str| Element::named(name).ok_or_else(|| format!("unknown element {name:?}"));
+        let gear = &mut imbuement.gear;
+        match self {
+            Self::Damage { element, percent } => {
+                imbuement.turns = Some((known(&element)?, percent.min(100)));
             }
+            Self::Protection { element, percent } => {
+                gear.resistances.set(known(&element)?, percent);
+            }
+            Self::Critical { damage, chance } => {
+                gear.edge.critical_damage = damage;
+                gear.edge.critical_chance = chance;
+            }
+            Self::LifeLeech(amount) => gear.edge.life_leech = amount,
+            Self::ManaLeech(amount) => gear.edge.mana_leech = amount,
+            Self::Skill { name, points } => {
+                let skill = match name.as_str() {
+                    "fist" => FightSkill::Fist,
+                    "club" => FightSkill::Club,
+                    "sword" => FightSkill::Sword,
+                    "axe" => FightSkill::Axe,
+                    "distance" => FightSkill::Distance,
+                    "shielding" => FightSkill::Shielding,
+                    other => return Err(format!("unknown skill {other:?}")),
+                };
+                if let Some(level) = gear.skills.get_mut(skill as usize) {
+                    *level = points;
+                }
+            }
+            Self::Magic(points) => gear.magic = points,
+            Self::Speed(points) => gear.speed = points,
+            Self::Capacity(percent) => imbuement.capacity = percent,
+            Self::Paralysis(chance) => imbuement.deflects = chance,
         }
-        other => return Err(format!("unknown effect {other:?}")),
+        Ok(())
     }
-    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const START: &str = r#"<imbuements>
-        <base id="3" name="Powerful" price="200000" removecost="15000" duration="72000"/>
-        <category id="0" name="Elemental Damage" agressive="1"/>
-        <category id="3" name="Critical Hit" agressive="1"/>
-        <category id="10" name="Increase Speed" agressive="0"/>"#;
+    const START: &str = r#"
+        always_run = ["increase speed"]
+        [[strength]]
+        number = 3
+        name = "Powerful"
+        price = 200000
+        removal_price = 15000
+        seconds = 72000
+    "#;
 
     #[test]
     fn reads_what_each_one_does() {
         let text = format!(
             r#"{START}
-            <imbuement name="Scorch" base="3" category="0" iconid="13" premium="1" storage="7">
-                <attribute key="description" value="Hot."/>
-                <attribute key="effect" type="damage" combat="fire" value="50"/>
-                <attribute key="item" value="9636" count="25"/>
-                <attribute key="scroll" value="51459"/>
-            </imbuement>
-            <imbuement name="Strike" base="3" category="3" iconid="1" premium="1">
-                <attribute key="effect" type="skill" value="critical" bonus="4000" chance="500"/>
-            </imbuement>
-            <imbuement name="Swiftness" base="3" category="10" iconid="2" premium="1">
-                <attribute key="effect" type="speed" value="30"/>
-            </imbuement></imbuements>"#
+            [[imbuement]]
+            name = "Scorch"
+            strength = 3
+            category = "elemental damage"
+            icon = 13
+            premium = true
+            storage = 7
+            description = "Hot."
+            effect = {{ damage = {{ element = "fire", percent = 50 }} }}
+            items = [{{ id = 9636, count = 25 }}]
+            scroll = 51459
+            [[imbuement]]
+            name = "Strike"
+            strength = 3
+            category = "critical hit"
+            icon = 1
+            effect = {{ critical = {{ damage = 4000, chance = 500 }} }}
+            [[imbuement]]
+            name = "Swiftness"
+            strength = 3
+            category = "increase speed"
+            icon = 2
+            effect = {{ speed = 30 }}"#
         );
         let [scorch, strike, swiftness] = &read(&text).unwrap()[..] else {
             panic!("there are three")
@@ -291,11 +298,26 @@ mod tests {
     #[test]
     fn what_makes_no_sense_is_refused() {
         for wrong in [
-            r#"<imbuement name="A" base="9" category="0" iconid="1"/>"#,
-            r#"<imbuement name="A" base="3" category="0" iconid="1">
-                <attribute key="effect" type="luck" value="1"/></imbuement>"#,
+            "strength = 9\ncategory = 'life leech'\neffect = { life_leech = 1 }",
+            "strength = 3\ncategory = 'luck'\neffect = { life_leech = 1 }",
+            "strength = 3\ncategory = 'life leech'\neffect = { luck = 1 }",
+            "strength = 3\ncategory = 'life leech'",
+            "strength = 3\ncategory = 'life leech'\neffect = { skill = { name = 'luck', points = 1 } }",
         ] {
-            assert!(read(&format!("{START}{wrong}</imbuements>")).is_err());
+            let text = format!("{START}\n[[imbuement]]\nname = 'A'\nicon = 1\n{wrong}");
+            assert!(read(&text).is_err(), "{wrong}");
         }
+    }
+
+    /// Items keep the number of what is on them.
+    #[test]
+    fn the_list_of_the_server_is_read() {
+        let list = read(include_str!("../../../data/items/imbuements.toml")).unwrap();
+        assert_eq!(list.len(), 72);
+        let named = |number: usize| &*list[number - 1].name;
+        assert_eq!(
+            (named(1), named(72)),
+            ("Basic Scorch", "Powerful Featherweight")
+        );
     }
 }

@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- The daily save of the server: warns the players, minute by minute, and then
--- cleans the map, closes or ends as told in settings.lua.
+-- cleans the map, closes or ends as told in settings.toml.
 local MINUTE = 60 * 1000
 local DRUM = 2777 -- sound
 

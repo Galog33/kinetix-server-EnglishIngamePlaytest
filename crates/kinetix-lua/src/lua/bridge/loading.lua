@@ -17,17 +17,19 @@ debug = {
 }
 
 local function read_settings(folder)
-	local path = folder .. "/settings.lua"
-	local source, reason = native.read(path)
-	local chunk = source and loadstring(source, "@settings.lua")
-	if not chunk then
-		error(reason or path .. " has a mistake", 0)
-	end
-	local values = {}
-	setfenv(chunk, setmetatable(values, { __index = { math = math } }))
-	chunk()
+	local path = folder .. "/settings.toml"
+	local kinds = {}
 	for _, setting in pairs(parts.settings) do
-		parts.config[setting[1]] = rawget(values, setting[1])
+		kinds[setting[1]] = type(setting[2])
+	end
+	for name, value in pairs(native.read_settings(path, false)) do
+		local kind = kinds[name]
+		if not kind then
+			error(("%s: there is no setting '%s'"):format(path, name), 0)
+		elseif type(value) ~= kind then
+			error(("%s: '%s' is a %s, not a %s"):format(path, name, kind, type(value)), 0)
+		end
+		parts.config[name] = value
 	end
 	native.keep_potions(parts.config.removeChargesFromPotions == false)
 	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)

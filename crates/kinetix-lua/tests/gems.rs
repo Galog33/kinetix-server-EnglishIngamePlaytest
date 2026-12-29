@@ -374,8 +374,6 @@ fn four_gems_make_the_fountain_of_lions_rock() {
 #[ignore = "needs the content and the map"]
 fn who_rides_the_lion_does_not_find_its_heart() {
     let mut game = start();
-    let mounts = std::fs::read_to_string(common::content().join("items/mounts.xml")).unwrap();
-    game.world.borrow_mut().wardrobe.read(&mounts).unwrap();
     game.read_the_signs();
     for (rides, treasure) in [(false, 21_439), (true, 3037)] {
         if rides {

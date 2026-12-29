@@ -23,8 +23,5 @@ pub mod quests;
 pub mod raids;
 pub mod rewards;
 pub mod spawns;
-mod tag;
 pub mod tasks;
 pub mod wardrobe;
-
-pub use tag::ListError;

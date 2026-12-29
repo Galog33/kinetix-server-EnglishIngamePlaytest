@@ -6,10 +6,11 @@
 use std::sync::Arc;
 
 use rustc_hash::FxHashMap;
+use serde::{Deserialize, de::IgnoredAny};
 
 use crate::{
+    digging::{Goal, goal},
     gear::{FightSkill, Vocations},
-    tag::{ListError, Values, number, only, text, visit},
 };
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -47,7 +48,7 @@ pub struct Potion {
     pub says: Box<str>,
     pub effect: u16,
     /// The achievement it counts for and how many times it takes.
-    pub achievement: Option<(u16, u32)>,
+    pub achievement: Goal,
 }
 
 impl Potion {
@@ -101,34 +102,105 @@ pub struct Provisions {
     pub potions: FxHashMap<u16, Arc<Potion>>,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawFoods {
+    food: Vec<RawFood>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawFood {
+    id: u16,
+    #[serde(rename = "name")]
+    _name: Option<IgnoredAny>,
+    seconds: u32,
+    says: Box<str>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawPotions {
+    potion: Vec<RawPotion>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawPotion {
+    id: u16,
+    #[serde(rename = "name")]
+    _name: Option<IgnoredAny>,
+    #[serde(default)]
+    level: u32,
+    #[serde(default)]
+    vocations: Vec<String>,
+    health: Option<(u32, u32)>,
+    mana: Option<(u32, u32)>,
+    cures: Option<Cure>,
+    #[serde(default)]
+    shield: u32,
+    skills: Option<RawSkills>,
+    seconds: Option<u32>,
+    #[serde(default)]
+    becomes: Vec<u16>,
+    #[serde(default)]
+    flask: u16,
+    says: Option<Box<str>>,
+    effect: Option<u16>,
+    achievement: Option<u16>,
+    times: Option<u32>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Cure {
+    Poison,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(deny_unknown_fields, default)]
+struct RawSkills {
+    magic: i16,
+    fist: i16,
+    club: i16,
+    sword: i16,
+    axe: i16,
+    distance: i16,
+    shielding: i16,
+    fishing: i16,
+}
+
 impl Provisions {
     /// # Errors
-    /// Fails on malformed XML and on a food that cannot be understood.
-    pub fn read_foods(&mut self, text: &str) -> Result<(), ListError> {
-        visit(text, &["food"], |_, values| {
-            let id = number(values, "id")?;
-            only(values, &["id", "name", "seconds", "says"])?;
+    /// Fails on malformed TOML and on a food that cannot be understood.
+    pub fn read_foods(&mut self, text: &str) -> Result<(), String> {
+        let raw: RawFoods = toml::from_str(text).map_err(|error| error.to_string())?;
+        for raw in raw.food {
             let food = Food {
-                seconds: number(values, "seconds")?,
-                says: self::text(values, "says")?.into(),
+                seconds: raw.seconds,
+                says: raw.says,
             };
-            match self.foods.insert(id, food) {
-                Some(_) => Err(format!("{id} is there twice")),
-                None => Ok(()),
+            if self.foods.insert(raw.id, food).is_some() {
+                return Err(format!("food {} is there twice", raw.id));
             }
-        })
+        }
+        Ok(())
     }
 
     /// # Errors
-    /// Fails on malformed XML and on a potion that cannot be understood.
-    pub fn read_potions(&mut self, text: &str) -> Result<(), ListError> {
-        visit(text, &["potion"], |_, values| {
-            let id = number(values, "id")?;
-            match self.potions.insert(id, Arc::new(potion(values)?)) {
-                Some(_) => Err(format!("{id} is there twice")),
-                None => Ok(()),
+    /// Fails on malformed TOML and on a potion that cannot be understood.
+    pub fn read_potions(&mut self, text: &str) -> Result<(), String> {
+        let raw: RawPotions = toml::from_str(text).map_err(|error| error.to_string())?;
+        for raw in raw.potion {
+            let id = raw.id;
+            let potion = raw
+                .check()
+                .map_err(|reason| format!("potion {id}: {reason}"))?;
+            if self.potions.insert(id, Arc::new(potion)).is_some() {
+                return Err(format!("potion {id} is there twice"));
             }
-        })
+        }
+        Ok(())
     }
 
     /// Every type named by the lists.
@@ -142,122 +214,76 @@ impl Provisions {
     }
 }
 
-fn potion(values: &Values) -> Result<Potion, String> {
-    const DRUNK: &str = "Aaaah...";
-    const BLUE: u16 = 13;
-    only(
-        values,
-        &[
-            "id",
-            "name",
-            "level",
-            "vocations",
-            "health",
-            "mana",
-            "cures",
-            "shield",
-            "skills",
-            "seconds",
-            "becomes",
-            "flask",
-            "says",
-            "effect",
-            "achievement",
-            "times",
-        ],
-    )?;
-    let has = |key: &str| values.contains_key(key);
-    let or_zero = |key| if has(key) { number(values, key) } else { Ok(0) };
-    let range = |key| has(key).then(|| range(text(values, key)?)).transpose();
-    let mut vocations = Vocations::default();
-    if has("vocations") {
-        let named = Vocations::parse(text(values, "vocations")?)?;
-        for (base, promoted) in [(1, 5), (2, 6), (3, 7), (4, 8), (9, 10)] {
-            if named.allow(base) || named.allow(promoted) {
-                vocations.add(base);
-                vocations.add(promoted);
+impl RawPotion {
+    fn check(self) -> Result<Potion, String> {
+        const DRUNK: &str = "Aaaah...";
+        const BLUE: u16 = 13;
+        let mut vocations = Vocations::default();
+        for name in &self.vocations {
+            let named = Vocations::parse(name)?;
+            for (base, promoted) in [(1, 5), (2, 6), (3, 7), (4, 8), (9, 10)] {
+                if named.allow(base) || named.allow(promoted) {
+                    vocations.add(base);
+                    vocations.add(promoted);
+                }
             }
         }
-    }
-    let potion = Potion {
-        level: or_zero("level")?,
-        vocations,
-        health: range("health")?,
-        mana: range("mana")?,
-        cures_poison: match values.get("cures").map(String::as_str) {
-            None => false,
-            Some("poison") => true,
-            Some(other) => return Err(format!("nothing cures {other:?}")),
-        },
-        shield: or_zero("shield")?,
-        boost: has("skills").then(|| boost(values)).transpose()?,
-        becomes: match values.get("becomes") {
-            None => Vec::new(),
-            Some(list) => list
-                .split(',')
-                .map(|it| it.trim().parse().map_err(|_| format!("no item {it:?}")))
-                .collect::<Result<_, _>>()?,
-        },
-        flask: number_or(values, "flask", 0)?,
-        says: values.get("says").map_or(DRUNK, String::as_str).into(),
-        effect: number_or(values, "effect", BLUE)?,
-        achievement: has("achievement")
-            .then(|| Ok::<_, String>((number(values, "achievement")?, number(values, "times")?)))
-            .transpose()?,
-    };
-    if !potion.heals() && potion.shield == 0 && potion.boost.is_none() && potion.becomes.is_empty()
-    {
-        return Err("a potion that does nothing".to_owned());
-    }
-    Ok(potion)
-}
-
-fn number_or(values: &Values, key: &str, otherwise: u16) -> Result<u16, String> {
-    if values.contains_key(key) {
-        number(values, key)
-    } else {
-        Ok(otherwise)
-    }
-}
-
-/// "150-250", or only "150".
-fn range(text: &str) -> Result<(u32, u32), String> {
-    let (least, most) = text.split_once('-').unwrap_or((text, text));
-    match (least.trim().parse(), most.trim().parse()) {
-        (Ok(least), Ok(most)) if least <= most => Ok((least, most)),
-        _ => Err(format!("not an amount: {text:?}")),
-    }
-}
-
-/// "sword 5, shielding -10".
-fn boost(values: &Values) -> Result<Boost, String> {
-    let mut boost = Boost {
-        seconds: number(values, "seconds")?,
-        ..Boost::default()
-    };
-    for part in text(values, "skills")?.split(',') {
-        let invalid = || format!("not a skill and how much: {part:?}");
-        let (name, points) = part.trim().split_once(' ').ok_or_else(invalid)?;
-        let points = points.trim().parse().map_err(|_| invalid())?;
-        let skill = match name {
-            "magic" => {
-                boost.magic = points;
-                continue;
-            }
-            "fist" => FightSkill::Fist,
-            "club" => FightSkill::Club,
-            "sword" => FightSkill::Sword,
-            "axe" => FightSkill::Axe,
-            "distance" => FightSkill::Distance,
-            "shielding" => FightSkill::Shielding,
-            "fishing" => FightSkill::Fishing,
-            _ => return Err(invalid()),
+        let boost = match (self.skills, self.seconds) {
+            (None, None) => None,
+            (Some(skills), Some(seconds)) => Some(skills.boost(seconds)),
+            _ => return Err("skills and seconds go together".to_owned()),
         };
-        if let Some(place) = boost.skills.get_mut(skill as usize) {
-            *place = points;
+        let potion = Potion {
+            level: self.level,
+            vocations,
+            health: self.health.map(range).transpose()?,
+            mana: self.mana.map(range).transpose()?,
+            cures_poison: matches!(self.cures, Some(Cure::Poison)),
+            shield: self.shield,
+            boost,
+            becomes: self.becomes,
+            flask: self.flask,
+            says: self.says.unwrap_or_else(|| DRUNK.into()),
+            effect: self.effect.unwrap_or(BLUE),
+            achievement: goal(self.achievement, self.times)?,
+        };
+        let lasts = potion.shield != 0 || potion.boost.is_some();
+        if !potion.heals() && !lasts && potion.becomes.is_empty() {
+            return Err("it does nothing".to_owned());
         }
+        Ok(potion)
     }
-    Ok(boost)
+}
+
+fn range((least, most): (u32, u32)) -> Result<(u32, u32), String> {
+    if least > most {
+        return Err(format!("not an amount: [{least}, {most}]"));
+    }
+    Ok((least, most))
+}
+
+impl RawSkills {
+    fn boost(&self, seconds: u32) -> Boost {
+        let mut boost = Boost {
+            magic: self.magic,
+            seconds,
+            ..Boost::default()
+        };
+        for (skill, points) in [
+            (FightSkill::Fist, self.fist),
+            (FightSkill::Club, self.club),
+            (FightSkill::Sword, self.sword),
+            (FightSkill::Axe, self.axe),
+            (FightSkill::Distance, self.distance),
+            (FightSkill::Shielding, self.shielding),
+            (FightSkill::Fishing, self.fishing),
+        ] {
+            if let Some(place) = boost.skills.get_mut(skill as usize) {
+                *place = points;
+            }
+        }
+        boost
+    }
 }
 
 #[cfg(test)]
@@ -265,8 +291,8 @@ fn boost(values: &Values) -> Result<Boost, String> {
 mod tests {
     use super::*;
 
-    const FOODS: &str = include_str!("../../../data/items/foods.xml");
-    const POTIONS: &str = include_str!("../../../data/items/potions.xml");
+    const FOODS: &str = include_str!("../../../data/items/foods.toml");
+    const POTIONS: &str = include_str!("../../../data/items/potions.toml");
 
     fn all() -> Provisions {
         let mut all = Provisions::default();
@@ -331,26 +357,33 @@ mod tests {
 
     #[test]
     fn mistakes_are_told() {
-        for tag in [
-            r#"<potion id="1"/>"#,
-            r#"<potion id="1" health="5-1"/>"#,
-            r#"<potion id="1" health="-5"/>"#,
-            r#"<potion id="1" heath="5"/>"#,
-            r#"<potion id="1" mana="5" vocations="wizard"/>"#,
-            r#"<potion id="1" skills="sword 5"/>"#,
-            r#"<potion id="1" skills="swords 5" seconds="1"/>"#,
-            r#"<potion id="1" mana="5" achievement="7"/>"#,
-            r#"<potion id="99999" mana="5"/>"#,
-            r#"<potion id="1" mana="5"/><potion id="1" mana="5"/>"#,
+        for potion in [
+            "",
+            "health = [5, 1]",
+            "health = [-5, 1]",
+            "health = 5",
+            "heath = [5, 5]",
+            "mana = [5, 5], vocations = ['wizard']",
+            "mana = [5, 5], cures = 'hunger'",
+            "skills = { sword = 5 }",
+            "skills = { swords = 5 }, seconds = 1",
+            "mana = [5, 5], seconds = 1",
+            "mana = [5, 5], achievement = 7",
         ] {
-            assert!(Provisions::default().read_potions(tag).is_err(), "{tag}");
+            let list = format!("potion = [{{ id = 1, {potion} }}]");
+            assert!(Provisions::default().read_potions(&list).is_err(), "{list}");
         }
-        let twice = r#"<food id="1" seconds="1" says="a"/><food id="1" seconds="1" says="a"/>"#;
-        assert!(Provisions::default().read_foods(twice).is_err());
-        assert!(
-            Provisions::default()
-                .read_foods(r#"<food id="1" seconds="-1" says="a"/>"#)
-                .is_err()
-        );
+        for list in [
+            "potion = [{ id = 99999, mana = [5, 5] }]",
+            "potion = [{ id = 1, mana = [5, 5] }, { id = 1, mana = [5, 5] }]",
+        ] {
+            assert!(Provisions::default().read_potions(list).is_err(), "{list}");
+        }
+        for list in [
+            "food = [{ id = 1, seconds = 1, says = 'a' }, { id = 1, seconds = 1, says = 'a' }]",
+            "food = [{ id = 1, seconds = -1, says = 'a' }]",
+        ] {
+            assert!(Provisions::default().read_foods(list).is_err(), "{list}");
+        }
     }
 }

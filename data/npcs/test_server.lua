@@ -130,61 +130,6 @@ local function buildEquipmentShopFromItemsXml()
 	return shop
 end
 
-local function buildOutfitIdsFromXml()
-	local xmlPath = "items/outfits.xml"
-	local file = io.open(xmlPath, "r")
-	if not file then
-		print(string.format("[Test Server NPC] Could not open %s", xmlPath))
-		return {}
-	end
-
-	local xmlContent = file:read("*a")
-	file:close()
-
-	local entries = {}
-	local seen = {}
-	for attributes in xmlContent:gmatch("<outfit%s+([^>]-)/>") do
-		local paddedAttributes = " " .. attributes
-		local enabled = paddedAttributes:match('%senabled="([^"]+)"')
-		local lookType = tonumber(paddedAttributes:match('%slooktype="(%d+)"'))
-		if lookType and enabled ~= "no" and not seen[lookType] then
-			seen[lookType] = true
-			entries[#entries + 1] = lookType
-		end
-	end
-
-	table.sort(entries)
-	return entries
-end
-
-local function buildMountIdsFromXml()
-	local xmlPath = "items/mounts.xml"
-	local file = io.open(xmlPath, "r")
-	if not file then
-		print(string.format("[Test Server NPC] Could not open %s", xmlPath))
-		return {}
-	end
-
-	local xmlContent = file:read("*a")
-	file:close()
-
-	local entries = {}
-	local seen = {}
-	for attributes in xmlContent:gmatch("<mount%s+([^>]-)/>") do
-		local paddedAttributes = " " .. attributes
-		local mountId = tonumber(paddedAttributes:match('%sid="(%d+)"'))
-		if mountId and not seen[mountId] then
-			seen[mountId] = true
-			entries[#entries + 1] = mountId
-		end
-	end
-
-	table.sort(entries)
-	return entries
-end
-
-local outfitIds = buildOutfitIdsFromXml()
-local mountIds = buildMountIdsFromXml()
 local function messageHasKeyword(message, keyword)
 	return message:lower():find(keyword:lower(), 1, true) ~= nil
 end
@@ -386,23 +331,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if messageHasKeyword(message, "outfit") then
-		if #outfitIds == 0 then
-			npcHandler:say("I could not load outfits right now.", npc, creature)
-			return true
-		end
-
-		local outfitsAdded = 0
-		for _, outfitId in ipairs(outfitIds) do
-			if not player:hasOutfit(outfitId, 3) then
-				if not player:hasOutfit(outfitId, 0) then
-					player:addOutfit(outfitId)
-				end
-				player:addOutfitAddon(outfitId, 1)
-				player:addOutfitAddon(outfitId, 2)
-				outfitsAdded = outfitsAdded + 1
-			end
-		end
-
+		local outfitsAdded = player:receive_outfits(nil, 3) or 0
 		npcHandler:say("Here you are, |PLAYERNAME|.", npc, creature)
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		player:sendTextMessage(MESSAGE_STATUS, string.format("Added/updated %d outfits with full addons.", outfitsAdded))
@@ -410,19 +339,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if messageHasKeyword(message, "mount") then
-		if #mountIds == 0 then
-			npcHandler:say("I could not load mounts right now.", npc, creature)
-			return true
-		end
-
-		local mountsAdded = 0
-		for _, mountId in ipairs(mountIds) do
-			if not player:hasMount(mountId) then
-				player:addMount(mountId)
-				mountsAdded = mountsAdded + 1
-			end
-		end
-
+		local mountsAdded = player:receive_mounts() or 0
 		npcHandler:say("Here you are, |PLAYERNAME|.", npc, creature)
 		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
 		player:sendTextMessage(MESSAGE_STATUS, string.format("Added %d new mounts.", mountsAdded))

@@ -1,0 +1,37 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The familiars, by the number of the vocation. The promoted ones have numbers
+# of their own.
+#
+#   premium  whether it takes premium to use it
+#   from     "quest", if it takes one
+#   enabled  with false, nobody can use it
+
+familiar = [
+    # Sorcerer
+    { vocation = 1, look = 994, name = "Thundergiant", premium = true },
+    { vocation = 5, look = 994, name = "Thundergiant", premium = true },
+    { vocation = 1, look = 1367, name = "Bladespark", premium = true, from = "quest" },
+    { vocation = 5, look = 1367, name = "Bladespark", premium = true, from = "quest" },
+    # Druid
+    { vocation = 2, look = 993, name = "Grovebeast" },
+    { vocation = 6, look = 993, name = "Grovebeast" },
+    { vocation = 2, look = 1364, name = "Mossmasher", from = "quest" },
+    { vocation = 6, look = 1364, name = "Mossmasher", from = "quest" },
+    # Paladin
+    { vocation = 3, look = 992, name = "Emberwing" },
+    { vocation = 7, look = 992, name = "Emberwing", premium = true },
+    { vocation = 3, look = 1366, name = "Sandscourge", from = "quest" },
+    { vocation = 7, look = 1366, name = "Sandscourge", premium = true, from = "quest" },
+    # Knight
+    { vocation = 4, look = 991, name = "Skullfrost", premium = true },
+    { vocation = 8, look = 991, name = "Skullfrost", premium = true },
+    { vocation = 4, look = 1365, name = "Snowbash", premium = true, from = "quest" },
+    { vocation = 8, look = 1365, name = "Snowbash", premium = true, from = "quest" },
+    # Monk
+    { vocation = 9, look = 1818, name = "Omniphant", premium = true },
+    { vocation = 10, look = 1818, name = "Omniphant", premium = true },
+    { vocation = 9, look = 1819, name = "Moonhunter", premium = true, from = "quest" },
+    { vocation = 10, look = 1819, name = "Moonhunter", premium = true, from = "quest" },
+]

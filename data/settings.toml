@@ -1,0 +1,97 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What the scripts ask about the rules of the game. How fast players grow and the
+# kind of world are in config.toml. The server does not open with a name it does
+# not know, or with a value of another kind.
+
+# Bosses
+bossDefaultTimeToDefeat = 1200 # seconds: 20 minutes
+bossDefaultTimeToFightAgain = 72000 # seconds: 20 hours
+rateBossHealth = 1.0
+
+# Monsters, spells and loot
+rateSpawn = 1
+rateSpellCooldown = 1.0
+echoRaidsEnabled = true
+forgeAmountMultiplier = 3
+forgeInfluencedLimit = 300
+toogleHazardSystem = true
+sortLootByChance = false
+partyShareLootBoosts = false
+partyShareLootBoostsDimishingFactor = 0.7
+maxDamageReflection = 200
+maxElementalResistance = 200
+minElementalResistance = -200
+
+# Players
+protectionLevel = 7
+adventurersBlessingLevel = 21
+lowLevelBonusExp = 50
+experienceDisplayRates = true
+familiarTime = 30
+removeChargesFromPotions = true
+timeBetweenExActions = 1000
+teleportPlayerToVocationRoom = true
+freePremium = false
+loyaltyEnabled = true
+loyaltyBonusPercentageMultiplier = 1.0
+bestiaryRateCharmShopPrice = 1.0
+toggleReceiveReward = false
+toggleTravelsFree = false
+toggleImbuementShrineStorage = false
+tibiadromeConcoctionCooldown = 86400 # seconds: 24 hours
+tibiadromeConcoctionDuration = 3600 # seconds: 1 hour
+
+# Skulls and fights between players
+dayKillsToRedSkull = 3
+weekKillsToRedSkull = 5
+monthKillsToRedSkull = 10
+pzLocked = 60000 # milliseconds: 1 minute
+skulledDeathLoseStoreItem = false
+
+# Stamina and training
+staminaSystem = true
+staminaGreenDelay = 5
+staminaPzGain = 1
+staminaTrainer = false
+staminaTrainerDelay = 5
+staminaTrainerGain = 1
+maxAllowedOnADummy = 1
+
+# Depot
+depotBoxes = 20
+freeDepotLimit = 2000
+premiumDepotLimit = 15000
+
+# Houses
+houseBuyLevel = 100
+housePriceEachSQM = 1000
+houseLoseAfterInactivity = 30 # days; 0 = never
+toggleCyclopediaHouseAuction = true
+
+# Quests
+toggleFreeQuest = true
+freeQuestStage = 1
+monkQuestTotalShrines = 11
+rateKillingInTheNameOfPoints = 1
+
+# Commands
+buyAolCommandFee = 0
+buyBlessCommandFee = 0
+
+# The daily server save
+globalServerSaveTime = "06:00:00"
+globalServerSaveNotifyMessage = true
+globalServerSaveNotifyDuration = 5
+globalServerSaveCleanMap = true # once a day, as in the official game
+globalServerSaveClose = false
+globalServerSaveShutdown = true
+
+# VIP
+vipSystemEnabled = false
+vipBonusExp = 0
+vipBonusLoot = 0
+vipBonusSkill = 0
+vipFamiliarTimeCooldownReduction = 0
+vipStayOnline = false

@@ -89,7 +89,7 @@ fn game() -> Game {
     }
     let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
     world.number_items_from(1_000);
-    let ham = r#"<food id="3582" seconds="360" says="Chomp."/>"#;
+    let ham = "food = [{ id = 3582, seconds = 360, says = 'Chomp.' }]";
     world.provisions.read_foods(ham).unwrap();
     Game::new(world, at(3, 3, 7))
 }
@@ -151,11 +151,11 @@ fn the_content_leaves_them_to_the_engine() {
     world.number_items_from(1_000);
     world
         .provisions
-        .read_foods(&list("items/foods.xml"))
+        .read_foods(&list("items/foods.toml"))
         .unwrap();
     world
         .provisions
-        .read_potions(&list("items/potions.xml"))
+        .read_potions(&list("items/potions.toml"))
         .unwrap();
 
     // Each one has somewhere to lead to.

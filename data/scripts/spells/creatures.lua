@@ -55,7 +55,7 @@ spell("Creature Illusion", {
 	end,
 })
 
--- Familiars: each stays for half of the time in settings.lua, and the next one
+-- Familiars: each stays for half of the time in settings.toml, and the next one
 -- comes only after all of it.
 local familiars = include("familiars")
 

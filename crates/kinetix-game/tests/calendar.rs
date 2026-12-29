@@ -69,7 +69,8 @@ fn with_calendar() -> (World, CreatureId) {
     let rules =
         include_str!("../../../data/systems/anniversary-calendar/anniversary-calendar.toml");
     world.calendar = Arc::new(CalendarRules::read(rules).unwrap());
-    let mounts = r#"<mounts><mount id="237" clientid="1500" name="Red Horse" speed="20" premium="no" type="quest" /></mounts>"#;
+    let mounts =
+        "mount = [{ id = 237, look = 1500, name = 'Red Horse', speed = 20, from = 'quest' }]";
     world.wardrobe.read(mounts).unwrap();
     world.add_achievement(Achievement {
         id: 7,

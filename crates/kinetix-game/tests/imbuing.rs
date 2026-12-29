@@ -26,22 +26,42 @@ const ITEMS: &str = r#"<items>
   <attribute key="increase speed" value="3"/><attribute key="increase capacity" value="1"/></attribute></item>
 </items>"#;
 
-const LIST: &str = r#"<imbuements>
-<base id="1" name="Basic" price="5000" removecost="15000" duration="72000"/>
-<base id="3" name="Powerful" price="200000" removecost="15000" duration="3"/>
-<category id="3" name="Critical Hit" agressive="1"/>
-<category id="10" name="Increase Speed" agressive="0"/>
-<category id="17" name="Increase Capacity" agressive="0"/>
-<imbuement name="Swiftness" base="3" category="10" iconid="1" premium="1">
-  <attribute key="description" value="Fast."/><attribute key="effect" type="speed" value="30"/>
-  <attribute key="item" value="4" count="15"/><attribute key="scroll" value="5"/></imbuement>
-<imbuement name="Featherweight" base="1" category="17" iconid="2" premium="0">
-  <attribute key="effect" type="capacity" value="10"/><attribute key="item" value="4" count="5"/></imbuement>
-<imbuement name="Featherweight" base="3" category="17" iconid="2" premium="0">
-  <attribute key="effect" type="capacity" value="30"/></imbuement>
-<imbuement name="Strike" base="1" category="3" iconid="3" premium="0">
-  <attribute key="effect" type="skill" value="critical" bonus="4000" chance="500"/></imbuement>
-</imbuements>"#;
+const LIST: &str = r#"
+always_run = ["increase speed", "increase capacity"]
+strength = [
+    { number = 1, name = "Basic", price = 5000, removal_price = 15000, seconds = 72000 },
+    { number = 3, name = "Powerful", price = 200000, removal_price = 15000, seconds = 3 },
+]
+[[imbuement]]
+name = "Swiftness"
+strength = 3
+category = "increase speed"
+icon = 1
+premium = true
+description = "Fast."
+effect = { speed = 30 }
+items = [{ id = 4, count = 15 }]
+scroll = 5
+[[imbuement]]
+name = "Featherweight"
+strength = 1
+category = "increase capacity"
+icon = 2
+effect = { capacity = 10 }
+items = [{ id = 4, count = 5 }]
+[[imbuement]]
+name = "Featherweight"
+strength = 3
+category = "increase capacity"
+icon = 2
+effect = { capacity = 30 }
+[[imbuement]]
+name = "Strike"
+strength = 1
+category = "critical hit"
+icon = 3
+effect = { critical = { damage = 4000, chance = 500 } }
+"#;
 
 fn world() -> World {
     let plain = ItemType {
