@@ -75,9 +75,9 @@ pub use chat::{
 pub use client::{ClientMessage, Speech, Stowed};
 pub use combat::{
     Companion, Counted, DeathWindow, Monk, companion, counted, creature_again, creature_blocks,
-    creature_echo, creature_frame, creature_health, creature_icons, creature_outfit,
-    creature_shield, creature_skull, creature_speed, dead, group_waits, monk, open_fights, resting,
-    spell_waits, target_lost, unjustified,
+    creature_echo, creature_frame, creature_health, creature_icons, creature_kind, creature_outfit,
+    creature_shield, creature_skull, creature_speed, dead, experience_changed, group_waits, monk,
+    open_fights, resting, spell_waits, target_lost, unjustified, use_waits,
 };
 pub use dialog::{Dialog, DialogAnswer, dialog};
 pub use effects::{effect, effect_ended, missile, sound};

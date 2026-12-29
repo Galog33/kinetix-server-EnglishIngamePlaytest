@@ -232,3 +232,59 @@ fn an_attack_is_taught_to_one_and_a_soul_has_no_master() {
     world.set_master(one, Some(hero));
     assert_eq!(world.creature(one).unwrap().master(), None);
 }
+
+#[test]
+fn bonuses_do_not_count_as_raw_experience() {
+    let mut world = world();
+    let hero = player(&mut world, at(5, 5));
+    world.master_soul(hero, 21);
+    let id = rat(&mut world, at(6, 5));
+    world.take_events();
+    hit(&mut world, hero, id, 100_000);
+    let events = world.take_events();
+    let learned = events.iter().find_map(|event| match event {
+        GameEvent::Learned {
+            raw, experience, ..
+        } => Some((*raw, *experience)),
+        _ => None,
+    });
+    let (raw, experience) = learned.unwrap();
+    assert_eq!(raw, 100, "what the monster is worth");
+    assert!(experience > raw, "{experience}");
+}
+
+#[test]
+fn what_is_lost_is_told_and_never_more_than_there_was() {
+    let mut world = world();
+    let hero = player(&mut world, at(5, 5));
+    let all = kinetix_game::experience_for_level(1_000);
+    let lost = |world: &mut World, amount| {
+        world.take_events();
+        world.take_experience(hero, amount);
+        let events = world.take_events().into_iter();
+        let mut lost = events.filter_map(|event| match event {
+            GameEvent::Unlearned { experience, .. } => Some(experience),
+            _ => None,
+        });
+        (lost.next(), lost.next())
+    };
+    assert_eq!(lost(&mut world, 30), (Some(30), None));
+    assert_eq!(lost(&mut world, u64::MAX), (Some(all - 30), None));
+    assert_eq!(lost(&mut world, 1), (None, None));
+}
+
+#[test]
+fn others_hear_when_a_creature_gets_another_master() {
+    let mut world = world();
+    let hero = player(&mut world, at(5, 5));
+    let id = rat(&mut world, at(6, 5));
+    let changed = |world: &mut World, master| {
+        world.take_events();
+        world.set_master(id, master);
+        let news = GameEvent::MasterChanged { id };
+        world.take_events().contains(&news)
+    };
+    assert!(changed(&mut world, Some(hero)));
+    assert!(!changed(&mut world, Some(hero)), "it already serves");
+    assert!(changed(&mut world, None));
+}

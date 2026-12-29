@@ -154,7 +154,7 @@ impl World {
 
     /// Takes experience, and levels with it.
     pub fn take_experience(&mut self, id: CreatureId, amount: u64) {
-        self.set_experience(id, |experience| experience.saturating_sub(amount));
+        self.lose_experience(id, amount);
     }
 
     /// Changes how many times a player has a blessing, numbered from 1. False

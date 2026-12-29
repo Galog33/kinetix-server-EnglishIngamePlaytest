@@ -566,6 +566,8 @@ pub enum GameEvent {
         who: Named,
         position: Position,
         experience: u64,
+        /// What it was before any bonus.
+        raw: u64,
         /// What animus mastery added, in thousandths.
         mastery: u16,
         /// What gave it, when that is told.
@@ -630,6 +632,10 @@ pub enum GameEvent {
         of: CreatureId,
         is: bool,
     },
+    /// It serves someone else than before, or no one.
+    MasterChanged {
+        id: CreatureId,
+    },
     /// It is something else now, with another name and look.
     Renewed {
         id: CreatureId,
@@ -653,6 +659,16 @@ pub enum GameEvent {
     /// A player no longer attacks or follows anyone.
     TargetLost {
         id: CreatureId,
+    },
+    /// Using something on something else has to wait, in milliseconds.
+    UseWaits {
+        id: CreatureId,
+        time: u32,
+    },
+    /// Experience that was lost.
+    Unlearned {
+        id: CreatureId,
+        experience: u64,
     },
     /// A spell, or a group of them, cannot be cast for some milliseconds.
     SpellWaits {

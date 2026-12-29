@@ -112,6 +112,11 @@ impl Writer {
         self
     }
 
+    pub fn i64(&mut self, value: i64) -> &mut Self {
+        self.bytes.extend(value.to_le_bytes());
+        self
+    }
+
     pub fn u64(&mut self, value: u64) -> &mut Self {
         self.bytes.extend(value.to_le_bytes());
         self

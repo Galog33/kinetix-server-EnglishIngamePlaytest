@@ -6,7 +6,7 @@
 use kinetix_core::{Outfit, Position};
 
 use crate::{
-    thing::{CreatureView, EchoView, IconView, Knowledge},
+    thing::{CreatureKind, CreatureView, EchoView, IconView, Knowledge},
     wire::Writer,
 };
 
@@ -99,6 +99,25 @@ pub fn spell_waits(writer: &mut Writer, spell: u16, time: u32) {
 
 pub fn group_waits(writer: &mut Writer, group: u8, time: u32) {
     writer.u8(0xA5).u8(group).u32(time);
+}
+
+/// Milliseconds until something can be used on something else again.
+pub fn use_waits(writer: &mut Writer, time: u32) {
+    writer.u8(0xA6).u32(time);
+}
+
+/// Experience as it was before any bonus and as it is with them, for the
+/// analysers. What is lost is below zero.
+pub fn experience_changed(writer: &mut Writer, raw: i64, total: i64) {
+    writer.u8(0xAF).i64(raw).i64(total);
+}
+
+/// A creature on the screen serves someone else than before, or no one.
+pub fn creature_kind(writer: &mut Writer, creature: u32, kind: CreatureKind) {
+    writer.u8(0x95).u32(creature).u8(kind.code());
+    if let CreatureKind::OwnServant(master) = kind {
+        writer.u32(master);
+    }
 }
 
 /// Unjustified kills in a day, a week and a month: how far each is from a
@@ -265,5 +284,24 @@ mod tests {
         assert_eq!(window(DeathWindow::Blessed), [0x28, 1, 1]);
         assert_eq!(window(DeathWindow::NoPenalty), [0x28, 2, 1]);
         assert_eq!(bytes(target_lost), [0xA3, 0, 0, 0, 0, 0, 0, 0, 0]);
+    }
+
+    #[test]
+    fn analysers_waits_and_masters_have_the_official_layout() {
+        let written = |write: &dyn Fn(&mut Writer)| {
+            let mut writer = Writer::default();
+            write(&mut writer);
+            writer.as_bytes().to_vec()
+        };
+        assert_eq!(written(&|it| use_waits(it, 1000)), [0xA6, 0xE8, 3, 0, 0]);
+        let gained = [&[0xAF, 5][..], &[0; 7], &[8], &[0; 7]].concat();
+        assert_eq!(written(&|it| experience_changed(it, 5, 8)), gained);
+        let lost = [&[0xAF][..], &[0; 8], &[0xFE], &[0xFF; 7]].concat();
+        assert_eq!(written(&|it| experience_changed(it, 0, -2)), lost);
+        let kind = |kind| written(&|it| creature_kind(it, 9, kind));
+        let own = CreatureKind::OwnServant(7);
+        assert_eq!(kind(own), [0x95, 9, 0, 0, 0, 3, 7, 0, 0, 0]);
+        assert_eq!(kind(CreatureKind::Servant), [0x95, 9, 0, 0, 0, 4]);
+        assert_eq!(kind(CreatureKind::Monster), [0x95, 9, 0, 0, 0, 1]);
     }
 }
