@@ -79,6 +79,10 @@ function KeywordNode:getParent()
 	return self.parent
 end
 
+function KeywordNode:getParameters()
+	return self.parameters
+end
+
 function KeywordNode:addChildKeywordNode(child)
 	if not rawget(self, "children") then
 		self.children = {}
