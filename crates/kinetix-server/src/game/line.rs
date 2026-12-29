@@ -7,6 +7,8 @@
 //! comes back by itself some seconds later. Who does not come back loses the
 //! place.
 
+use super::SessionId;
+
 /// Accounts that keep a place at once. Whoever comes later is told to wait
 /// too, but behind all of them and without a place of its own.
 const LONGEST: usize = 10_000;
@@ -139,6 +141,28 @@ impl Line {
         }
         Err(wait)
     }
+
+    /// Keeps the place, if there is one, of who is told to come back for a
+    /// reason other than a full world.
+    pub fn hold(&mut self, account: u32, seconds: u8, now: u64) {
+        if let Some(it) = self.waiting.iter_mut().find(|it| it.account == account) {
+            it.until = it.until.max(now + u64::from(seconds) * 1000 + GRACE);
+        }
+    }
+}
+
+/// What a client is told while more ask to come in than the server can take at
+/// once, however many places the world has.
+///
+/// Ours: the official text for this, if there is one, is not known.
+pub const RUSH: &str = "Too many players are logging in at the moment.";
+
+/// When to come back from a rush. Different for each client, or all of them
+/// would come back together.
+pub fn after_rush(session: SessionId) -> u8 {
+    const SHORTEST: u8 = 3;
+    const SPREAD: u64 = 6;
+    u8::try_from(session.0 % SPREAD).map_or(SHORTEST, |more| SHORTEST + more)
 }
 
 #[cfg(test)]
@@ -224,5 +248,25 @@ mod tests {
         assert!(only_all.ask(2, FREE, 10, 0).is_err());
         // More for free accounts than for all makes no sense.
         assert!(Line::new(Room::new(5, 9)).ask(1, FREE, 5, 0).is_err());
+    }
+
+    #[test]
+    fn a_rush_does_not_cost_the_place() {
+        let mut line = Line::new(Room::new(1, 0));
+        assert_eq!(line.ask(1, FREE, 1, 0).unwrap_err().place, 1);
+        assert_eq!(line.ask(2, FREE, 1, 0).unwrap_err().place, 2);
+        // Told to come back in 8 seconds, just before the place was lost.
+        line.hold(1, 8, 19_000);
+        line.hold(3, 8, 19_000);
+        assert_eq!(line.ask(3, FREE, 1, 21_000).unwrap_err().place, 3);
+        assert_eq!(line.ask(1, FREE, 1, 28_000).unwrap_err().place, 1);
+    }
+
+    #[test]
+    fn clients_come_back_from_a_rush_at_different_times() {
+        let mut all: Vec<_> = (0..12).map(|n| after_rush(SessionId(n))).collect();
+        all.sort_unstable();
+        all.dedup();
+        assert_eq!(all, [3, 4, 5, 6, 7, 8]);
     }
 }

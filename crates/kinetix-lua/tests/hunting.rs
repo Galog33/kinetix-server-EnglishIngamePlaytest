@@ -10,7 +10,7 @@ mod common;
 use std::{fs, fs::File};
 
 use common::Game;
-use kinetix_core::{Element, Position, Spot};
+use kinetix_core::{Element, Position, SpellAim, Spot};
 use kinetix_data::{items::ItemTypes, map::BaseMap};
 use kinetix_game::{
     Creature, CreatureId, CreatureKind, GameEvent, MoveOrder, Player, STAFF, UseOn, World,
@@ -112,6 +112,23 @@ impl Game {
         self.now += 10_000;
         self.world.borrow_mut().set_time(self.now);
         self.engine.say(self.player, text, self.now)
+    }
+
+    /// Casts with an aim, and says which of these were hit.
+    fn aim(&mut self, words: &str, aim: SpellAim, at: &[CreatureId]) -> Vec<bool> {
+        self.now += 60_000;
+        {
+            let mut world = self.world.borrow_mut();
+            world.set_time(self.now);
+            world.give_mana(self.player, 100_000, None);
+            for &id in at {
+                world.set_health(id, 100_000);
+            }
+        }
+        let before: Vec<_> = at.iter().map(|&id| self.health(id)).collect();
+        assert!(self.engine.say_at(self.player, words, aim, self.now));
+        let hit = at.iter().zip(before);
+        hit.map(|(&id, before)| self.health(id) != before).collect()
     }
 
     fn health(&self, id: CreatureId) -> Option<u32> {
@@ -734,6 +751,65 @@ fn friend(game: &mut Game) -> CreatureId {
     game.wait(3_000);
     game.events();
     id
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn spells_go_where_the_player_points() {
+    const ENERGY_WAVE: &str = "exevo vis hur";
+    const DEATH_ECHO: &str = "exevo mort ora";
+    let mut game = start();
+    game.become_hunter(SORCERER, 300);
+    let here = game.position();
+    let place = |x: i32, y: i32| {
+        SpellAim::Place(Position::new(
+            here.x.checked_add_signed(x.try_into().unwrap()).unwrap(),
+            here.y.checked_add_signed(y.try_into().unwrap()).unwrap(),
+            here.z,
+        ))
+    };
+    // North, east, south and west of the player, which looks to the north.
+    let all = [(0, -2), (2, 0), (0, 2), (-2, 0)].map(|(x, y)| game.monster("Dragon Lord", x, y));
+    game.world
+        .borrow_mut()
+        .turn(game.player, kinetix_core::Direction::North);
+    let (north, east) = ([true, false, false, false], [false, true, false, false]);
+    let (south, west) = ([false, false, true, false], [false, false, false, true]);
+    for (aim, hit) in [
+        (SpellAim::Unsaid, north),
+        (place(5, 1), east),
+        (place(1, 5), south),
+        (place(-3, 0), west),
+        (place(0, -1), north),
+        // On a diagonal it is always one of the sides.
+        (place(3, -3), east),
+        (place(-3, 3), west),
+        // On itself, or without a target, it goes ahead.
+        (place(0, 0), north),
+        (SpellAim::Target, north),
+    ] {
+        assert_eq!(game.aim(ENERGY_WAVE, aim, &all), hit, "{aim:?}");
+    }
+    game.world.borrow_mut().attack(game.player, Some(all[2]));
+    assert_eq!(game.aim(ENERGY_WAVE, SpellAim::Target, &all), south);
+    assert_eq!(game.aim(ENERGY_WAVE, SpellAim::Unsaid, &all), north);
+    let world = game.world.borrow();
+    let looks = world.creature(game.player).unwrap().direction();
+    assert_eq!(looks, kinetix_core::Direction::North, "it does not turn");
+    drop(world);
+    // Those that fall on a place.
+    assert_eq!(game.aim(DEATH_ECHO, place(4, 0), &all), east);
+    assert!(game.aim(DEATH_ECHO, SpellAim::Target, &all)[2]);
+    assert_eq!(game.aim(DEATH_ECHO, SpellAim::Itself, &all), [true; 4]);
+    // Too far: nothing happens and nothing is spent.
+    game.told();
+    assert_eq!(game.aim(DEATH_ECHO, place(9, 0), &all), [false; 4]);
+    assert!(!game.told().is_empty());
+    // The one for beginners has no aim in the official client.
+    game.become_hunter(0, 8);
+    let rats = [(0, -1), (1, 0)].map(|(x, y)| game.monster("Rat", x, y));
+    let hit = game.aim("exevo dis flam hur", place(3, 0), &rats);
+    assert_eq!(hit, [true, false]);
 }
 
 #[test]

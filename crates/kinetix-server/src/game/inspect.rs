@@ -131,7 +131,12 @@ impl Game {
         };
         drop(world);
         // Counted as talk, so that clicks cannot flood the chat.
-        self.talk(id, protocol::Speech::Say, "hi");
+        self.talk(
+            id,
+            protocol::Speech::Say,
+            "hi",
+            kinetix_core::SpellAim::Unsaid,
+        );
         if let Some(wish) = wish {
             self.world.borrow_mut().address(id, wish, true);
         }

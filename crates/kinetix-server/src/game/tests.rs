@@ -430,6 +430,64 @@ async fn a_full_world_makes_clients_wait_in_line() {
 }
 
 #[tokio::test]
+async fn a_rush_makes_clients_come_back() {
+    let (mut game, mut requests) = game();
+    game.started -= std::time::Duration::from_secs(60);
+    let most = u32::try_from(FEW_ARRIVALS).unwrap();
+    let mut coming: Vec<_> = (1..=most)
+        .map(|id| arrive(&mut game, id.into(), &character(id, 1020)))
+        .collect();
+    assert!(coming.iter_mut().all(|inbox| inbox.try_recv().is_err()));
+
+    // One of them waits for too long: the server cannot keep up.
+    assert!(!game.is_rushed());
+    let now = game.now();
+    let first = game.arrivals.values_mut().next().unwrap();
+    first.since = now - LATE - 1000;
+    let late = character(most + 1, 1020);
+    let mut waits = arrive(&mut game, 1001, &late);
+    let told = waits.try_recv().unwrap();
+    assert_eq!(told[0], WAIT);
+    assert!((3..=8).contains(told.last().unwrap()));
+    assert!(String::from_utf8_lossy(&told).contains(RUSH));
+    assert!(waits.is_closed());
+    assert_eq!(game.arrivals.len(), FEW_ARRIVALS);
+
+    // Who is on the way already may connect again, and staff always comes in.
+    let mut again = arrive(&mut game, 1002, &character(1, 1020));
+    assert!(again.try_recv().is_err() && !again.is_closed());
+    let mut staff = pass(&character(most + 2, 1020));
+    staff.rank = kinetix_game::STAFF;
+    let (outbox, _inbox) = mpsc::channel(16);
+    game.handle(Command::Enter {
+        session: SessionId(1003),
+        pass: staff,
+        address: IpAddr::from([127, 0, 0, 1]),
+        outbox,
+    });
+    assert_eq!(game.arrivals.len(), FEW_ARRIVALS + 1);
+
+    // Two came in: there is room for one more.
+    answer(&mut game, &mut requests, character(1, 1020)).await;
+    answer(&mut game, &mut requests, character(2, 1020)).await;
+    let mut comes = arrive(&mut game, 1004, &late);
+    assert!(comes.try_recv().is_err() && !comes.is_closed());
+
+    // However fast they are read, there is a most.
+    for id in 3000.. {
+        if game.arrivals.len() == MOST_ARRIVALS {
+            break;
+        }
+        for reading in game.arrivals.values_mut() {
+            reading.since = u64::MAX;
+        }
+        arrive(&mut game, id.into(), &character(id, 1020));
+    }
+    let mut waits = arrive(&mut game, 9999, &character(9999, 1020));
+    assert_eq!(first_byte(&mut waits), Some(WAIT));
+}
+
+#[tokio::test]
 async fn a_client_that_stops_reading_is_let_go() {
     let (mut game, mut requests) = game();
     let slow = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
@@ -595,6 +653,7 @@ fn talk(speech: Speech, text: &str) -> ClientMessage {
     ClientMessage::Talk {
         speech,
         text: text.into(),
+        aim: kinetix_core::SpellAim::Unsaid,
     }
 }
 

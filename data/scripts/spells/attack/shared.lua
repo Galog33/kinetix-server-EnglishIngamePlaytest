@@ -8,7 +8,7 @@ spell("Practise Fire Wave", {
 	id = 167, words = "exevo dis flam hur", group = "attack",
 	vocations = { "none" }, level = 1, mana = 5,
 	cooldown = 4,
-	aim = "ahead", area = areas.wave3,
+	aim = "only ahead", area = areas.wave3,
 	element = "fire", effect = "burning",
 	damage = function()
 		return 11, 14

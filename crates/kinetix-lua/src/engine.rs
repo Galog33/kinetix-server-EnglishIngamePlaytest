@@ -7,6 +7,7 @@ use std::{
     time::Duration,
 };
 
+use kinetix_core::{Position, SpellAim};
 use kinetix_game::CreatureId;
 use mlua::{Function, IntoLuaMulti, Lua, Table};
 use thiserror::Error;
@@ -251,11 +252,25 @@ impl Engine {
     /// did, and no one else should hear it.
     #[must_use]
     pub fn say(&self, id: CreatureId, text: &str, now: u64) -> bool {
+        self.say_at(id, text, SpellAim::Unsaid, now)
+    }
+
+    /// The same, with where the player points the spell the words may be.
+    #[must_use]
+    pub fn say_at(&self, id: CreatureId, text: &str, aim: SpellAim, now: u64) -> bool {
         self.context.now.set(now);
         let (word, rest) = text.split_once(' ').unwrap_or((text, ""));
         let command = self.context.registry.borrow().command(word);
         let Some(command) = command else {
-            return self.fire("say", (Who(id), text)) == Some(true);
+            let (aim, place) = match aim {
+                SpellAim::Unsaid => (None, None),
+                SpellAim::Place(Position { x, y, z }) => (Some("place"), Some((x, y, z))),
+                SpellAim::Target => (Some("target"), None),
+                SpellAim::Itself => (Some("self"), None),
+            };
+            let (x, y, z) =
+                place.map_or((None, None, None), |(x, y, z)| (Some(x), Some(y), Some(z)));
+            return self.fire("say", (Who(id), text, aim, x, y, z)) == Some(true);
         };
         let rank = {
             let world = self.context.world();

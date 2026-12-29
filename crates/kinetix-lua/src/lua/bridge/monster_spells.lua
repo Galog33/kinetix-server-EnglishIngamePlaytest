@@ -451,7 +451,7 @@ for _, told in ipairs(kinetix.monster_spells) do
 	local spell, cast = Spell("instant"), nil
 	spell.ours = true
 	spell.facts = {
-		name = told.name, isSelfTarget = told.aim == "self", needTarget = told.aim == "target", needDirection = told.aim == "ahead",
+		name = told.name, isSelfTarget = told.aim == "self", needTarget = told.aim == "target", needDirection = told.aim == "ahead" or told.aim == "only ahead",
 	}
 	spell.run = function(caster, variant)
 		cast = cast or runner(told)

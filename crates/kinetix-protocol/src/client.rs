@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-use kinetix_core::{Direction, Position, Spot};
+use kinetix_core::{Direction, Position, SpellAim, Spot};
 
 use crate::{
     wardrobe::Chosen,
@@ -179,6 +179,8 @@ pub enum ClientMessage {
     Talk {
         speech: Speech,
         text: String,
+        /// Where to, if the words are those of a spell.
+        aim: SpellAim,
     },
     ListChannels,
     OpenChannel(u16),
@@ -381,8 +383,6 @@ impl ClientMessage {
             },
             0x87 => Self::CloseWindow(reader.u8()?),
             0x88 => Self::WindowUp(reader.u8()?),
-            // ASSUMED(15.40): the layout from OTClient; the one taken from the
-            // official client has only the opcode.
             0x96 => Self::Talk {
                 speech: match reader.u8()? {
                     1 => Speech::Say,
@@ -395,6 +395,18 @@ impl ClientMessage {
                     _ => return Err(WireError::InvalidValue),
                 },
                 text: reader.text()?,
+                aim: match reader.u8()? {
+                    0 => SpellAim::Unsaid,
+                    // At the crosshair and at the cursor.
+                    1 | 2 => SpellAim::Place(Position {
+                        x: reader.u16()?,
+                        y: reader.u16()?,
+                        z: reader.u8()?,
+                    }),
+                    3 => SpellAim::Target,
+                    4 => SpellAim::Itself,
+                    _ => return Err(WireError::InvalidValue),
+                },
             },
             0x97 => Self::ListChannels,
             0x98 => Self::OpenChannel(reader.u16()?),
@@ -688,8 +700,23 @@ mod tests {
             Ok(ClientMessage::Talk {
                 speech: Speech::Private("Ana".into()),
                 text: "hi".into(),
+                aim: SpellAim::Unsaid,
             })
         );
+        let cast = |aim: &[u8]| {
+            let bytes = [&[0x96, 1, 2, 0, b'h', b'i'], aim].concat();
+            ClientMessage::parse(&bytes).map(|message| match message {
+                ClientMessage::Talk { aim, .. } => aim,
+                other => panic!("{other:?}"),
+            })
+        };
+        let place = SpellAim::Place(Position { x: 258, y: 3, z: 7 });
+        assert_eq!(cast(&[1, 2, 1, 3, 0, 7]), Ok(place));
+        assert_eq!(cast(&[2, 2, 1, 3, 0, 7]), Ok(place));
+        assert_eq!(cast(&[3]), Ok(SpellAim::Target));
+        assert_eq!(cast(&[4]), Ok(SpellAim::Itself));
+        assert_eq!(cast(&[5]), Err(WireError::InvalidValue));
+        assert!(cast(&[2, 2, 1]).is_err() && cast(&[]).is_err());
     }
 
     #[test]

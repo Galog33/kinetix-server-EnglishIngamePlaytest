@@ -241,15 +241,14 @@ end
 -- the cursor, at the target, or at itself, as chosen in the client.
 -- ASSUMED(15.40): seen in the official game for Divine Barrage and Thousand
 -- Fist Blows; the client marks them all alike.
-local THE_PLACE, THE_CURSOR, ITSELF = 1, 2, 4
 local AIM_REACH = 7
 
-local function spot(player, range)
-	local choice, place = player:getSpellAim()
+local function spot(player, range, pointed)
+	local place = pointed.place
 	local here = player:getPosition()
-	if choice == ITSELF then
+	if pointed.at == "self" then
 		return here
-	elseif choice ~= THE_PLACE and choice ~= THE_CURSOR then
+	elseif not place then
 		local target = old(native.target_of(player))
 		if not target then
 			return here
@@ -263,15 +262,40 @@ local function spot(player, range)
 	end
 end
 
+-- Where a wave, a beam or a sweep goes: ahead, unless the player points it at
+-- the cursor or at its target. It does not turn for that.
+-- ASSUMED(15.40): from an article on the announcement (tibiarealm.com), a place
+-- on a diagonal is east or west. That the longer side decides elsewhere, and
+-- that without a target it goes ahead, is ours.
+local function towards(player, pointed)
+	local place = pointed.place
+	if pointed.at == "target" then
+		local target = old(native.target_of(player))
+		place = target and target:getPosition()
+	end
+	local here = player:getPosition()
+	if not place or (place.x == here.x and place.y == here.y) then
+		return ahead(player)
+	end
+	local x, y = place.x - here.x, place.y - here.y
+	local direction
+	if math.abs(x) >= math.abs(y) then
+		direction = x > 0 and DIRECTION_EAST or DIRECTION_WEST
+	else
+		direction = y > 0 and DIRECTION_SOUTH or DIRECTION_NORTH
+	end
+	return Variant(parts.next_to(here, direction))
+end
+
 -- Who or what a spell a player says is for. Nothing when it is not possible.
-local function aim(spell, player, param)
+local function aim(spell, player, param, pointed)
 	local facts = spell.facts
 	if facts.isSelfTarget then
 		local variant = Variant(player:getId())
 		variant.text = param
 		return variant
 	elseif facts.aimed then
-		local place = spot(player, facts.range)
+		local place = spot(player, facts.range, pointed)
 		if not place then
 			fizzle(player, parts.messages[RETURNVALUE_DESTINATIONOUTOFREACH])
 			return
@@ -309,15 +333,15 @@ local function aim(spell, player, param)
 		if not facts.needDirection then
 			return variant
 		end
-		variant.pos = ahead(player).pos
+		variant.pos = (facts.unturned and ahead(player) or towards(player, pointed)).pos
 		return variant
 	elseif facts.needDirection then
-		return ahead(player)
+		return facts.unturned and ahead(player) or towards(player, pointed)
 	end
 	return Variant(player:getPosition())
 end
 
-local function say_spell(spell, player, param, text)
+local function say_spell(spell, player, param, text, pointed)
 	local facts = spell.facts
 	if facts.isEnabled == false then
 		return true
@@ -333,7 +357,7 @@ local function say_spell(spell, player, param, text)
 	if not native.may_cast(player, spell.rules) then
 		return true
 	end
-	local variant = aim(spell, player, param)
+	local variant = aim(spell, player, param, pointed)
 	if variant then
 		cast(spell, player, variant, text)
 	end
@@ -341,8 +365,9 @@ local function say_spell(spell, player, param, text)
 end
 
 -- The words of a spell, with what comes after them for those that take it.
+-- `at` is "place", "target" or "self", if the client says where to.
 -- Says whether it was one.
-function kinetix.hooks.say(who, text)
+function kinetix.hooks.say(who, text, at, x, y, z)
 	local said = text:lower():gsub("%s+", " "):match("^%s*(.-)%s*$")
 	local start, rest = said, nil
 	while start and #start > 0 do
@@ -363,7 +388,8 @@ function kinetix.hooks.say(who, text)
 				native.tell(who, "failure", "This spell is not available yet.")
 				return true
 			end
-			return say_spell(spell, old(who), param, text)
+			local pointed = { at = at, place = at == "place" and Position(x, y, z) or nil }
+			return say_spell(spell, old(who), param, text, pointed)
 		end
 		start = start:match("^(.*) [^ ]+$")
 		rest = start and said:sub(#start + 2)
@@ -901,7 +927,8 @@ for _, told in ipairs(kinetix.spells) do
 		isSelfTarget = told.aim == "self", needTarget = told.aim == "target" or by_name,
 		allowOnSelf = not by_name, hasPlayerNameParam = by_name, hasParams = by_name or told.text,
 		aimed = told.aim == "spot", creature = told.needs_free_tile,
-		needDirection = told.aim == "ahead", needCasterTargetOrDirection = told.aim == "target or ahead",
+		needDirection = told.aim == "ahead" or told.aim == "only ahead", unturned = told.aim == "only ahead",
+		needCasterTargetOrDirection = told.aim == "target or ahead",
 		needWeapon = told.weapon, needLearn = told.learned, monkSpellType = harmonies[told.harmony],
 	}
 	spell.run = makes or runner(told)

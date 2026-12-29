@@ -3,7 +3,7 @@
 
 //! Who hears what.
 
-use kinetix_core::GROUND_FLOOR;
+use kinetix_core::{GROUND_FLOOR, SpellAim};
 use kinetix_game::{Channel, Creature, CreatureId, STAFF, Silence};
 use kinetix_protocol::{self as protocol, Heard, Message, Speech};
 
@@ -33,7 +33,7 @@ fn muted_for(seconds: u64) -> String {
 }
 
 impl Game {
-    pub(super) fn talk(&mut self, id: CreatureId, speech: Speech, text: &str) {
+    pub(super) fn talk(&mut self, id: CreatureId, speech: Speech, text: &str, aim: SpellAim) {
         // Line breaks would let a player imitate messages of the server.
         let text: String = text.chars().filter(|c| !c.is_control()).collect();
         let text = text.trim();
@@ -51,7 +51,7 @@ impl Game {
         if muted > 0 {
             return self.notify(id, &muted_for(muted));
         }
-        if self.scripts.say(id, text, self.now()) {
+        if self.scripts.say_at(id, text, aim, self.now()) {
             return;
         }
         if let Err(reason) = self.try_to_talk(id, speech, text) {

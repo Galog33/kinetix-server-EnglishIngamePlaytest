@@ -51,7 +51,7 @@ spell("Energy Strike", {
 
 | What | Meaning |
 |---|---|
-| `aim` | `self`, `target`, `ahead` or `target or ahead`. `named` is the player whose name is said; `spot` is where the crosshair of the client points |
+| `aim` | `self`, `target`, `ahead` or `target or ahead`. `named` is the player whose name is said; `spot` is where the crosshair of the client points. With `ahead`, the player may send it towards the cursor or the target instead; not with `only ahead` |
 | `range` | How far the target may be |
 | `area` | The tiles it reaches, drawn as in `lib/areas.lua`. Without it, only the target |
 | `wider` | The `area` for who made it larger in the Wheel of Destiny |

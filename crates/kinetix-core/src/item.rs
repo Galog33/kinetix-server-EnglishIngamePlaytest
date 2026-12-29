@@ -35,6 +35,18 @@ pub struct StoredItem {
     pub attributes: Option<Box<Attributes>>,
 }
 
+/// Where a player points a spell, as chosen in its client for each button.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SpellAim {
+    /// Nothing was chosen, as with words written in the chat.
+    #[default]
+    Unsaid,
+    Place(Position),
+    /// At the creature it attacks.
+    Target,
+    Itself,
+}
+
 /// A place as a player points to it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Spot {

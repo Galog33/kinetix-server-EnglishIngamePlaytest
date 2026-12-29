@@ -74,8 +74,8 @@ use tracing::{debug, error, info, warn};
 
 use character::{creature_from, resume, save_of};
 use clients::Clients;
-pub use line::Room;
 use line::{Line, Wait};
+pub use line::{RUSH, Room, after_rush};
 pub use pace::Beat;
 use pace::{Pace, Part};
 use rankings::Rankings;
@@ -107,6 +107,17 @@ pub enum Command {
 
 /// Time between saves of a player who stays in the world.
 const SAVE_EVERY: u64 = 5 * 60 * 1000;
+
+/// Characters on their way in at once. A thousand that came in the same second
+/// were all inside within five (2026-12-29); more would wait for too long
+/// without being told.
+const MOST_ARRIVALS: usize = 1000;
+/// With a slow database far fewer are too many: when the one that waits the
+/// longest does so for more than this, in milliseconds, whoever comes next is
+/// told to come back.
+const LATE: u64 = 5_000;
+/// Fewer than these are no rush, however long one of them takes.
+const FEW_ARRIVALS: usize = 50;
 
 /// ASSUMED(15.40): seen in the official client of 2021.
 const ON_SALE: &str = "You cannot log in with an auctioned character!";
@@ -168,6 +179,7 @@ struct Arrival {
 /// does, someone may come back for it before the answer.
 struct Reading {
     character: u32,
+    since: u64,
     client: Option<Arrival>,
 }
 
@@ -871,7 +883,7 @@ impl Game {
             ClientMessage::Unstow { type_id, amount } => {
                 self.trade(id, |world| world.unstow(id, type_id, amount));
             }
-            ClientMessage::Talk { speech, text } => self.talk(id, speech, &text),
+            ClientMessage::Talk { speech, text, aim } => self.talk(id, speech, &text, aim),
             ClientMessage::Buy {
                 type_id,
                 amount,
@@ -1211,11 +1223,18 @@ impl Game {
             // The answer on its way serves the newest client.
             Some(reading) => reading.client = Some(arrival),
             None => {
+                if pass.rank < STAFF && self.is_rushed() {
+                    let seconds = after_rush(session);
+                    self.line.hold(account, seconds, self.now());
+                    let _ = arrival.outbox.try_send(login_wait(RUSH, seconds));
+                    return;
+                }
                 if let Err(wait) = self.find_room(&pass) {
                     return ask_to_wait(&arrival.outbox, wait);
                 }
                 let reading = Reading {
                     character: arrival.character,
+                    since: self.now(),
                     client: Some(arrival),
                 };
                 self.arrivals.insert(account, reading);
@@ -1223,6 +1242,15 @@ impl Game {
                 self.loads.spawn(async move { (account, load.await) });
             }
         }
+    }
+
+    /// Whether more ask to come in than the server can take now.
+    fn is_rushed(&self) -> bool {
+        let count = self.arrivals.len();
+        let oldest = self.arrivals.values().map(|it| it.since).min();
+        count >= MOST_ARRIVALS
+            || count >= FEW_ARRIVALS
+                && oldest.is_some_and(|since| self.now().saturating_sub(since) > LATE)
     }
 
     /// Whether the world has room for one more, or how long to wait for it.

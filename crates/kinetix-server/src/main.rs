@@ -63,6 +63,8 @@ use guests::Guests;
 const LOGIN_DEADLINE: Duration = Duration::from_secs(10);
 /// Commands waiting for the game thread. When full, connections wait.
 const COMMAND_QUEUE: usize = 4096;
+/// Connections beyond the most there may be, only to tell clients to wait.
+const DOORSTEP: usize = 256;
 /// Time clients have to receive their last message on shutdown.
 const GOODBYE: Duration = Duration::from_secs(3);
 
@@ -215,6 +217,7 @@ async fn run(config: Config) -> Result<()> {
         database,
         game: commands.clone(),
         strangers: Semaphore::new(config.network.max_connections.div_ceil(4)),
+        doorstep: Semaphore::new(DOORSTEP),
     });
     let guests = Guests::new(config.network.max_per_address);
     let slots = Arc::new(Semaphore::new(config.network.max_connections));
@@ -501,17 +504,17 @@ async fn serve(
                 continue;
             }
         };
-        let Ok(slot) = Arc::clone(&slots).try_acquire_owned() else {
-            debug!("{address} refused: too many connections");
-            continue;
-        };
+        let slot = Arc::clone(&slots).try_acquire_owned().ok();
         let Some(place) = guests.welcome(address.ip()) else {
             debug!("{address} refused: too many connections of the same address");
             continue;
         };
         let services = Arc::clone(&services);
         tokio::spawn(async move {
-            let result = client::serve(stream, address, &services).await;
+            let result = match &slot {
+                Some(_) => client::serve(stream, address, &services).await,
+                None => client::turn_away(stream, address, &services).await,
+            };
             match result {
                 Ok(()) => {}
                 // To the player it looks as if the server were down.

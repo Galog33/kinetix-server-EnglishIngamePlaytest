@@ -11,22 +11,24 @@ use std::{
 
 use kinetix_db::{Bar, Database, LoginError, Pass};
 use kinetix_net::{ConnectionError, HandshakeConfig, Incoming, Outgoing, accept};
-use kinetix_protocol::{ClientMessage, GameLogin, Writer, login_refused, ping};
+use kinetix_protocol::{ClientMessage, GameLogin, Writer, login_refused, login_wait, ping};
 use tokio::{
     net::TcpStream,
     sync::{Semaphore, mpsc},
     time::{Instant, MissedTickBehavior, interval, timeout},
 };
-use tracing::{info, warn};
+use tracing::{debug, info, warn};
 
 use crate::{
-    game::{Command, SessionId},
+    game::{Command, RUSH, SessionId, after_rush},
     guests::house_of,
 };
 
 const PING_EVERY: Duration = Duration::from_secs(5);
 /// A live client answers pings, so silence this long means it is gone.
 const SILENCE_LIMIT: Duration = Duration::from_secs(60);
+/// Time a client has to be told that it has to wait.
+const DOORSTEP: Duration = Duration::from_secs(5);
 /// Messages waiting for a slow client before it is dropped.
 const OUTBOX: usize = 256;
 /// Messages accepted from a client in a second; nobody plays that fast.
@@ -40,6 +42,41 @@ pub struct Services {
     pub game: mpsc::Sender<Command>,
     /// Places for who did not say who it is yet, fewer than for players.
     pub strangers: Semaphore,
+    /// Places for who comes when there is no other, only to be told to wait.
+    pub doorstep: Semaphore,
+}
+
+fn next_session() -> SessionId {
+    static NEXT_SESSION: AtomicU64 = AtomicU64::new(1);
+    SessionId(NEXT_SESSION.fetch_add(1, Ordering::Relaxed))
+}
+
+/// Tells a client there is no connection for to come back in a moment, instead
+/// of closing without a word. Who it is is not looked up: the database may be
+/// what everybody waits for.
+///
+/// # Errors
+/// Fails if the connection breaks or the client sends something invalid.
+pub async fn turn_away(
+    stream: TcpStream,
+    address: SocketAddr,
+    services: &Services,
+) -> Result<(), ConnectionError> {
+    let Ok(_place) = services.doorstep.try_acquire() else {
+        debug!("{address} refused: too many are logging in");
+        return Ok(());
+    };
+    debug!("{address} told to wait: too many are logging in");
+    let told = async {
+        let (_, connection) = accept(stream, &services.handshake).await?;
+        let mut outgoing = connection.outgoing;
+        let seconds = after_rush(next_session());
+        outgoing.send(&login_wait(RUSH, seconds)).await?;
+        outgoing.close().await
+    };
+    timeout(DOORSTEP, told)
+        .await
+        .map_err(|_| ConnectionError::TimedOut)?
 }
 
 /// Serves a client until it leaves.
@@ -51,11 +88,8 @@ pub async fn serve(
     address: SocketAddr,
     services: &Services,
 ) -> Result<(), ConnectionError> {
-    static NEXT_SESSION: AtomicU64 = AtomicU64::new(1);
-
     let Ok(stranger) = services.strangers.try_acquire() else {
-        warn!("{address} refused: too many are logging in");
-        return Ok(());
+        return turn_away(stream, address, services).await;
     };
     let (login, connection) = accept(stream, &services.handshake).await?;
     let mut outgoing = connection.outgoing;
@@ -70,7 +104,7 @@ pub async fn serve(
     drop(stranger);
     info!("{address} asks to enter as {:?}", pass.name);
 
-    let session = SessionId(NEXT_SESSION.fetch_add(1, Ordering::Relaxed));
+    let session = next_session();
     let (outbox, messages) = mpsc::channel(OUTBOX);
     let enter = Command::Enter {
         session,

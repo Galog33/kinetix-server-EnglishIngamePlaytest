@@ -38,6 +38,7 @@ const SESSION_ENDED: u8 = 0x18;
 const PING: u8 = 0x1D;
 const PING_BACK: u8 = 0x1E;
 const LOGIN_REFUSED: u8 = 0x14;
+const LOGIN_WAIT: u8 = 0x16;
 /// The first message with the map is larger than any other before it.
 const ENTRANCE: usize = 1000;
 
@@ -45,6 +46,8 @@ const ENTRANCE: usize = 1000;
 struct Seen {
     inside: AtomicUsize,
     deaths: AtomicUsize,
+    /// Times the server told somebody to come back later.
+    waits: AtomicUsize,
     received: AtomicU64,
     /// Milliseconds from connecting until the world is seen.
     entries: Mutex<Vec<u32>>,
@@ -91,12 +94,23 @@ async fn main() {
         tasks.push(tokio::spawn(async move {
             sleep_until((start + gap * number).into()).await;
             let name = bot.name.clone();
-            let mut result = play(&address, &key, &bot, &seen, end).await;
-            // Who died is sent out, and comes back.
-            while result == Ok(true) && Instant::now() < end {
-                seen.deaths.fetch_add(1, Relaxed);
-                seen.inside.fetch_sub(1, Relaxed);
-                result = play(&address, &key, &bot, &seen, end).await;
+            let mut began = Instant::now();
+            let mut result = play(&address, &key, &bot, &seen, (began, end)).await;
+            while Instant::now() < end {
+                match result {
+                    // Who died is sent out, and comes back.
+                    Ok(Left::Dead) => {
+                        seen.deaths.fetch_add(1, Relaxed);
+                        seen.inside.fetch_sub(1, Relaxed);
+                        began = Instant::now();
+                    }
+                    Ok(Left::ToldToWait(seconds)) => {
+                        seen.waits.fetch_add(1, Relaxed);
+                        sleep(Duration::from_secs(seconds.into())).await;
+                    }
+                    _ => break,
+                }
+                result = play(&address, &key, &bot, &seen, (began, end)).await;
             }
             if let Err(reason) = result {
                 let when = start.elapsed().as_secs();
@@ -118,7 +132,12 @@ async fn main() {
         }
     }
     let lost = seen.lost.lock().unwrap();
-    println!("{} deaths, lost {}", seen.deaths.load(Relaxed), lost.len());
+    println!(
+        "{} deaths, {} waits, lost {}",
+        seen.deaths.load(Relaxed),
+        seen.waits.load(Relaxed),
+        lost.len()
+    );
     for line in lost.iter().take(12) {
         println!("  {line}");
     }
@@ -155,15 +174,22 @@ fn millis(since: Instant) -> u32 {
     u32::try_from(since.elapsed().as_millis()).unwrap()
 }
 
-/// True if the server sent it out, as it does with who died.
+/// Why a client is no longer connected.
+#[derive(Debug, PartialEq, Eq)]
+enum Left {
+    Dead,
+    ToldToWait(u8),
+    Done,
+}
+
+/// `began` is when it first asked to come in.
 async fn play(
     address: &str,
     key: &PublicKey,
     bot: &Bot,
     seen: &Seen,
-    end: Instant,
-) -> Result<bool, String> {
-    let began = Instant::now();
+    (began, end): (Instant, Instant),
+) -> Result<Left, String> {
     let failed = |error: std::io::Error| error.to_string();
     let mut stream = TcpStream::connect(address).await.map_err(failed)?;
     stream.set_nodelay(true).map_err(failed)?;
@@ -192,9 +218,12 @@ async fn play(
                 let reason = Reader::new(&payload[1..]).text().unwrap_or_default();
                 return Err(format!("refused: {reason}"));
             }
+            if payload.first() == Some(&LOGIN_WAIT) && entered.is_some() {
+                return Ok(Left::ToldToWait(payload.last().copied().unwrap_or(1)));
+            }
             // The last message of a session comes alone or at the end.
             if entered.is_none() && payload.iter().rev().nth(1) == Some(&SESSION_ENDED) {
-                return Ok(true);
+                return Ok(Left::Dead);
             }
             if payload == [PING_BACK]
                 && let Some(asked) = asked.lock().unwrap().take()
@@ -212,7 +241,7 @@ async fn play(
     };
     let act = async {
         if enters.await.is_err() {
-            return Ok(false);
+            return Ok(Left::Done);
         }
         let mut turn = 0u32;
         while Instant::now() < end {
@@ -241,21 +270,22 @@ async fn play(
         let quit = sealer.seal(&[0x14]).unwrap();
         writer.write_all(&quit).await.map_err(failed)?;
         sleep(Duration::from_secs(2)).await;
-        Ok(false)
+        Ok(Left::Done)
     };
     let result = tokio::select! {
         result = listen => result,
         result = act => result,
     };
     if Instant::now() >= end {
-        Ok(false)
+        Ok(Left::Done)
     } else {
         result
     }
 }
 
 fn say(message: &mut Writer, text: &str) {
-    message.u8(0x96).u8(1).text(text);
+    // Points nowhere, as words written in the chat.
+    message.u8(0x96).u8(1).text(text).u8(0);
 }
 
 async fn read_body(

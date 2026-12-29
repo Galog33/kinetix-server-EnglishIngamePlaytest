@@ -77,7 +77,7 @@ for plain, better in pairs(promoted) do
 	vocations[plain], vocations[better] = { plain, better }, { better }
 end
 
-local aims = { self = true, target = true, ahead = true, ["target or ahead"] = true, named = true, spot = true }
+local aims = { self = true, target = true, ahead = true, ["only ahead"] = true, ["target or ahead"] = true, named = true, spot = true }
 local rune_aims = { target = true, tile = true }
 local harmonies = { gathers = true, spends = true }
 

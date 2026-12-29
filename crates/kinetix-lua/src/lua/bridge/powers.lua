@@ -334,12 +334,3 @@ end
 
 -- Monks that saw the eleven shrines get more points.
 native.set_shrines("storage.49102", 11)
-
--- The aim that came with the words: nothing until the client sends one.
-function Player:getSpellAim()
-	local aim = kinetix.aim
-	if aim and aim.player == self:getId() then
-		return aim.option, aim.x and Position(aim.x, aim.y, aim.z) or nil
-	end
-	return 0, nil
-end
