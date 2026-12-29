@@ -2,7 +2,7 @@ monster("Poor Soul", {
 	health = 500, experience = 0, speed = 140,
 	outfit = { look = 1296 },
 	race = "undead",
-	corpse = 33891,
+	corpse = 33891, -- some mortal essence, which feeds the greedy maw: no body, so the loot below never falls
 
 	retarget = { every = 4, chance = 5 },
 	prefers = { nearest = 60, weakest = 10, most_harmful = 10, random = 20 },
