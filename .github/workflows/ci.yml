@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [server-main]
   pull_request:
 
 permissions:
@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # One release, "dev", always with the last commit of main that passed.
+  # One release, "dev", always with the last commit of server-main that passed.
   publish:
     needs: [lint, test, dependencies, package]
     runs-on: ubuntu-latest
@@ -100,8 +100,8 @@ jobs:
       - name: Replace the packages of the release
         run: |
           # A slow run must not put an older build over a newer one.
-          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
-            echo "main has moved on; its own run publishes"
+          if [ "$(gh api "repos/$GH_REPO/commits/server-main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo "server-main has moved on; its own run publishes"
             exit 0
           fi
           sed "s/@COMMIT@/$GITHUB_SHA/g" packaging/release.md > notes.md
