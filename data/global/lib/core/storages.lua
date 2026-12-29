@@ -3060,10 +3060,3 @@ GlobalStorage = {
 	Yasir = 65014,
 	KeysUpdate = 40000, -- Reserved storage from 40000 - 40000
 }
-
-startupGlobalStorages = {
-	Storage.Quest.U7_4.TheAncientTombs.AshmunrahSwitchesGlobalStorage,
-	Storage.Quest.U7_4.TheAncientTombs.DiprathSwitchesGlobalStorage,
-	Storage.Quest.U7_4.TheAncientTombs.ThalasSwitchesGlobalStorage,
-	GlobalStorage.Feroxa.Active,
-}

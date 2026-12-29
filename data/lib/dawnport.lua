@@ -12,6 +12,17 @@ dawnport.CHOSEN = 52273 -- the vocation chosen for good, or -1
 dawnport.WALKED = 52276 -- 1 and 2 are of Menesto, 0 once told about the stairs
 dawnport.TOLD_TO_ATTACK = 52277
 
+-- By vocation: the most its magic level grows to there. Monks came later, and
+-- nothing is known of a limit for them.
+local MOST_MAGIC = { 20, 20, 9, 4 }
+
+-- To be told as it comes in or changes its vocation. True once it is there.
+function dawnport.limit_magic(player)
+	local most = player:town() == dawnport.TOWN and MOST_MAGIC[player:vocation()] or nil
+	player:limit_magic(most)
+	return most ~= nil and player:magic_level() >= most
+end
+
 -- What comes with a vocation there, and is of no use anywhere else.
 local QUIVER = 35562
 local TRAINING_GEAR = {
@@ -61,6 +72,7 @@ end
 function dawnport.leave_behind(player)
 	dawnport.put_down(player)
 	take_all(player, ALL_GEAR)
+	player:limit_magic()
 end
 
 -- Whether it already chose what to be for good.

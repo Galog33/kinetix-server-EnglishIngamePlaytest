@@ -41,6 +41,13 @@ function Player:openChannel(number)
 	return native.offer_channel(self, number)
 end
 
+local CHANNELS = { guild = 0, world = 3, advertising = 5 }
+
+-- Opens a channel for it. False if it may not be there.
+function kinetix.members.creature:open_channel(name)
+	return native.offer_channel(self, CHANNELS[name] or error(("there is no channel '%s'"):format(tostring(name)), 2))
+end
+
 function Guild:getId()
 	return self.number
 end

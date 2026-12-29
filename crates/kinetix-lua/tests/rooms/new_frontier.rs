@@ -41,7 +41,7 @@ fn lift(game: &mut Game) {
 #[test]
 #[ignore = "needs the content and the map"]
 fn frontier_ways_and_lifts() {
-    let mut game = start();
+    let mut game = start_with_no_quests();
     let (complaints, _guard) = Complaints::listen();
     step(
         &game,

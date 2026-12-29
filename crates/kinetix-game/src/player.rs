@@ -118,6 +118,8 @@ pub struct Player {
     pub(crate) may_use_at: u64,
     /// It fights only for practice: see [`World::practise`](crate::World::practise).
     pub(crate) practises: bool,
+    /// Told by scripts; training does not go beyond it.
+    pub(crate) magic_limit: Option<u16>,
     pub(crate) may_deal_at: u64,
     pub(crate) curiosity: crate::team::Curiosity,
     /// NPCs it talks to, the latest last.

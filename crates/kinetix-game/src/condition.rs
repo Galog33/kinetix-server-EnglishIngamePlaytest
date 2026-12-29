@@ -442,7 +442,14 @@ impl World {
     /// Puts a condition on a creature. False if nothing changed, because it
     /// is immune or already has a stronger one.
     pub fn afflict(&mut self, id: CreatureId, what: &Affliction, by: Option<CreatureId>) -> bool {
-        if self.is_immune(id, what.kind) || self.deflects(id, what, by) {
+        // Whoever is "immune" to invisibility sees through that of others, and
+        // may hide all the same. And no one resists the looks it gives itself.
+        let its_own = match what.kind {
+            Ailment::Invisible => true,
+            Ailment::Outfit => by == Some(id),
+            _ => false,
+        };
+        if (!its_own && self.is_immune(id, what.kind)) || self.deflects(id, what, by) {
             return false;
         }
         let now = self.now;

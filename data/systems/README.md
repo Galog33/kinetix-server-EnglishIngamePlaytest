@@ -12,5 +12,7 @@ O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas
 | `anniversary-calendar/` | O calendário de aniversário e a montaria | [guia](anniversary-calendar/README.md) |
 | `passages/` | Portais, poços e outras passagens: aonde levam e quem pode passar | [guia](passages/README.md) |
 | `quest-chests/` | O que há em cada baú de quest | [guia](quest-chests/README.md) |
+| `free-quests/` | As quests que cada personagem já recebe abertas | [guia](free-quests/README.md) |
+| `ambience/` | O som de cada cidade, de dia e de noite | [guia](ambience/README.md) |
 | `achievements/` | As conquistas e como se ganha cada uma | [guia](achievements/README.md) |
 | `boss-difficulty/` | A dificuldade que o líder escolhe em certos chefes | [guia](boss-difficulty/README.md) |

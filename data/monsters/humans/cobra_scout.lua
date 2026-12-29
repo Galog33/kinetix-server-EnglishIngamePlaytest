@@ -42,8 +42,4 @@ monster("Cobra Scout", {
 	},
 
 	armor = 81, defense = 81, mitigation = 2.16,
-
-	on_spawn = function(monster)
-		monster:handleCobraOnSpawn()
-	end,
 })

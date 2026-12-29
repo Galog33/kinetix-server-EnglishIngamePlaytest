@@ -54,7 +54,6 @@ monster("Zavarash", {
 	defenses = {
 		{ heals = { 400, 600 }, chance = 30, radius = 8, effect = "blue magic" },
 		{ hastens = { by = 0.784, lasts = 7 }, chance = 18, effect = "green magic" },
-		{ invisible = 10, chance = 20, effect = "blue magic" },
 	},
 
 	summons = {

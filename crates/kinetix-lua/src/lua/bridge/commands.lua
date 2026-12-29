@@ -66,6 +66,12 @@ function Creature:pardon(name)
 	return native.pardon(self, name)
 end
 
+-- The most its magic level grows to by training, or nothing for no limit. To be
+-- told again at each login.
+function Creature:limit_magic(level)
+	native.limit_magic(self, level and whole(level, "level", 0, 65535))
+end
+
 -- Out of the game; a monster or an NPC leaves with no corpse.
 function Creature:send_away()
 	return old(self):remove()
@@ -107,6 +113,11 @@ local function looks_of(kind, wanted)
 		end
 	end
 	return found
+end
+
+-- Whether there is one of this name among the "outfits" or the "mounts".
+function world.has_look(kind, name)
+	return #looks_of(kind, name) > 0
 end
 
 -- Gives a mount by its name or number, or all of them without one. How many
@@ -372,6 +383,11 @@ function Creature:set_storage(number, value)
 end
 
 -- The same for the whole world, until the server stops.
+-- What the world keeps by a number, or -1.
+function world.storage(number)
+	return Game.getStorageValue(whole(number, "number", 0, 2 ^ 32)) or -1
+end
+
 function world.set_storage(number, value)
 	Game.setStorageValue(whole(number, "number", 0, 2 ^ 32), whole(value, "value", -2 ^ 31, 2 ^ 31 - 1))
 end

@@ -25,7 +25,7 @@ fn touch(game: &mut Game, x: u16, y: u16, z: u8) {
 #[test]
 #[ignore = "needs the content and the map"]
 fn yalahar_gates_plague_and_mr_west() {
-    let mut game = start();
+    let mut game = start_with_no_quests();
     let (complaints, _guard) = Complaints::listen();
     step(&game, "q('Questline', 19)");
     touch(&mut game, 32_743, 31_164, 5);
@@ -76,7 +76,7 @@ fn yalahar_gates_plague_and_mr_west() {
 #[test]
 #[ignore = "needs the content and the map"]
 fn yalahar_morik_charm_quara_and_factory() {
-    let mut game = start();
+    let mut game = start_with_no_quests();
     let (complaints, _guard) = Complaints::listen();
     step(&game, "q('Questline', 31)");
     touch(&mut game, 32_682, 31_242, 6);

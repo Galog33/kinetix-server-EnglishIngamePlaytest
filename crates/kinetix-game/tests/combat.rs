@@ -852,6 +852,22 @@ fn elements_and_immunities_count() {
 }
 
 #[test]
+fn whoever_sees_the_invisible_may_hide_too() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        immunities: vec![Ailment::Invisible, Ailment::Outfit],
+        ..rat()
+    });
+    let rat = world.create_monster("Rat", at(11, 10), None, true).unwrap();
+    let hidden = Affliction::simple(Ailment::Invisible, Some(3_000));
+    assert!(world.afflict(rat, &hidden, Some(rat)));
+    assert!(world.creature(rat).unwrap().is_invisible());
+    let disguise = Affliction::simple(Ailment::Outfit, Some(3_000));
+    assert!(!world.afflict(rat, &disguise, None));
+    assert!(world.afflict(rat, &disguise, Some(rat)));
+}
+
+#[test]
 fn haste_wears_off() {
     let mut world = world(&[]);
     let hero = world.add_creature(knight("Hero", 1, 20, at(10, 10)));

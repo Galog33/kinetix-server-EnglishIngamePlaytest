@@ -3,6 +3,8 @@
 
 -- What a new level gives.
 local SEASONED = 50
+local READY = 8 -- to leave the island of the beginners
+local DAWNPORT = 2 -- a town that tells of it by itself: world/dawnport.lua
 local SAVES_AFTER = 1000 -- milliseconds
 
 local saving = {} -- by the number of the character
@@ -14,6 +16,9 @@ on.advance(function(event)
 	end
 	player:heal(player:max_health())
 	player:fill_mana(player:max_mana())
+	if event.from < READY and event.to >= READY and player:vocation() == 0 and player:town() ~= DAWNPORT then
+		player:message("Congratulations! You are ready to leave this island and choose a vocation now. Go see the Oracle over the academy in Rookgaard before you advance to level 10!")
+	end
 	if event.to >= SEASONED then
 		player:achieve("Seasoned Adventurer")
 	end

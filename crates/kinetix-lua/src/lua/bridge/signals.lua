@@ -296,6 +296,11 @@ function Player:sendMusicSoundEffect(sound)
 	return send(self, 0x85, char(1), little(sound, 2))
 end
 
+-- Plays the sound of a place again and again, until another one or zero.
+function kinetix.members.creature:hear_around(sound)
+	return send(self, 0x85, char(0), little(sound, 2))
+end
+
 function Position:sendDoubleSoundEffect(first, second)
 	self:sendSingleSoundEffect(first)
 	return self:sendSingleSoundEffect(second)

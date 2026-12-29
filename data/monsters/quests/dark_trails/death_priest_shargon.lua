@@ -37,7 +37,6 @@ monster("Death Priest Shargon", {
 	summons = {
 		most = 2,
 		{ "Lesser Death Minion", chance = 30 },
-		{ "Superior Death Minion", chance = 30 },
 		{ "Greater Death Minion", chance = 30 },
 	},
 })

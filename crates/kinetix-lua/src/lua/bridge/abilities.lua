@@ -776,6 +776,16 @@ function Creature:credit(by, amount)
 	native.credit_wound(self, by, whole(amount, "amount", 0, 2 ^ 31))
 end
 
+-- Who hurt it and how much, as { by, damage }: with `credit`, another one that
+-- takes its place still rewards them.
+function Creature:wounds()
+	local found, wounds = {}, native.wounds(self)
+	for index = 1, #wounds, 3 do
+		found[#found + 1] = { by = own(wounds[index]), damage = wounds[index + 1] }
+	end
+	return found
+end
+
 -- The players who hurt it, by themselves or with a summon, also as it dies.
 function Creature:hurt_by()
 	local found, seen, wounds = {}, {}, native.wounds(self)

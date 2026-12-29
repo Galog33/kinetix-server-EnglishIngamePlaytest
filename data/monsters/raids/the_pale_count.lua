@@ -62,7 +62,7 @@ monster("The Pale Count", {
 	armor = 75, defense = 75,
 
 	summons = {
-		most = 4,
+		most = 1,
 		{ "Nightfiend", chance = 10 },
 	},
 })

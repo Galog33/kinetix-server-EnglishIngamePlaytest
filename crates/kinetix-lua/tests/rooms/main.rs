@@ -46,6 +46,7 @@ mod threatened_dreams;
 mod world_changes;
 mod world_chests;
 mod world_items;
+mod world_monsters;
 mod world_passages;
 mod wrath;
 mod yalahar;
@@ -98,6 +99,20 @@ impl Complaints {
         let told = std::mem::take(&mut *self.0.lock().unwrap());
         String::from_utf8_lossy(&told).into_owned()
     }
+}
+
+/// The same as `start`, without the quests that everyone is given.
+fn start_with_no_quests() -> Game {
+    let game = start();
+    game.check(
+        "local function forget(from, prefix)
+            for name, value in pairs(from) do
+                if type(value) == 'table' then forget(value, prefix .. name .. '.') else me:forget_quest(prefix .. name) end
+            end
+        end
+        forget(system('free-quests/free-quests').quests, '')",
+    );
+    game
 }
 
 /// Five players that any room lets in, far from all of them.

@@ -47,8 +47,4 @@ monster("Cobra Vizier", {
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 5 }, chance = 8, effect = "green magic" },
 	},
-
-	on_spawn = function(monster)
-		monster:handleCobraOnSpawn()
-	end,
 })

@@ -11,12 +11,11 @@ monster("Gaz'Haragoth", {
 	retarget = { every = 10, chance = 20 },
 	steady = 98,
 	avoids = { "fire", "energy", "poison" },
-	events = { "GazHaragothHeal" },
 
 	shouts = {
 		"NO ONE WILL ESCAPE ME!",
 		"I'LL KEEP THE ORDER UP!",
-		"I've beaten tougher demons then you even know!",
+		"I've beaten tougher demons than you even know!",
 		"You puny humans will be my snacks!",
 	},
 

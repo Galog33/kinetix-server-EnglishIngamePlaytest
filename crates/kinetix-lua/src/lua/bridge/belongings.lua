@@ -137,6 +137,11 @@ function Player:give_mount(name)
 	return native.give_mount(self, looks_named("mounts", name)[1].number)
 end
 
+-- Takes a mount away, and it gets off. False if it did not have it.
+function Player:take_mount(name)
+	return native.take_mount(self, looks_named("mounts", name)[1].number)
+end
+
 function Player:has_familiar(name)
 	return native.has_familiar(self, looks_named("familiars", name)[1].look)
 end

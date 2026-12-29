@@ -6,7 +6,6 @@ monster("Egg", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	events = { "TheWelterEgg" },
 
 	immune = { "paralysis", "outfit", "invisibility" },
 

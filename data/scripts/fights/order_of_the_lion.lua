@@ -20,6 +20,26 @@ local room = world.boss_room({
 	end,
 })
 
+-- Each commander comes with five of its own.
+local ESCORT = 5
+
+for commander, soldiers in pairs({
+	["Lion Commander"] = { "Lion Archer", "Lion Knight", "Lion Warlock" },
+	["Usurper Commander"] = { "Hardened Usurper Archer", "Hardened Usurper Warlock", "Hardened Usurper Knight" },
+}) do
+	on.born({
+		monster = commander,
+		run = function(monster)
+			for _ = 1, ESCORT do
+				local soldier = monster:summon(soldiers[math.random(#soldiers)])
+				if soldier then
+					world.effect(soldier:position(), "teleport")
+				end
+			end
+		end,
+	})
+end
+
 -- Whether the one that is dying was the last with its name.
 local function was_last(event)
 	for _, monster in ipairs(room.region:monsters(event.creature:name())) do

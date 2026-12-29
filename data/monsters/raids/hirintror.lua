@@ -10,7 +10,7 @@ monster("Hirintror", {
 
 	retarget = { every = 2, chance = 5 },
 
-	says = { "Srk.", "Krss!", "Chrrk! Krk!", "snirr!" },
+	says = { "Srk.", "Krss!", "Chrrk! Krk!" },
 
 	loot = {
 		{ 19363, chance = 0.2 }, -- runic ice shield

@@ -40,8 +40,4 @@ monster("Cobra Assassin", {
 	},
 
 	armor = 81, defense = 81, mitigation = 2.22,
-
-	on_spawn = function(monster)
-		monster:handleCobraOnSpawn()
-	end,
 })

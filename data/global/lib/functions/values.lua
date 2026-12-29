@@ -3,15 +3,6 @@
 
 -- Short helpers with text, time and numbers.
 
--- One more flag in a number, each flag being a power of two.
-function testFlag(flags, flag)
-	return bit.band(flags, flag) ~= 0
-end
-
-function setFlag(flags, flag)
-	return bit.bor(flags, flag)
-end
-
 -- "1 day, 2 hours and 5 minutes", from a number of seconds.
 function string.diff(seconds)
 	local parts = {}
@@ -29,20 +20,6 @@ end
 function string.toPosition(text)
 	local x, y, z = text:match("(%d+)%D+(%d+)%D+(%d+)")
 	return x and Position(tonumber(x), tonumber(y), tonumber(z)) or nil
-end
-
--- The name of a boss as zones and records have it.
-function toKey(text)
-	return (text:lower():gsub(" ", "-"):gsub("%s+", ""))
-end
-
-function Player:getPossessivePronoun()
-	local pronoun = self:getPronoun()
-	if pronoun == PLAYERPRONOUN_NAME then
-		return self:getName() .. "'s"
-	end
-	local own = { [PLAYERPRONOUN_THEY] = "their", [PLAYERPRONOUN_SHE] = "her", [PLAYERPRONOUN_HE] = "his", [PLAYERPRONOUN_ZE] = "zir" }
-	return own[pronoun] or "their"
 end
 
 -- Where something is, when it is not on the ground.

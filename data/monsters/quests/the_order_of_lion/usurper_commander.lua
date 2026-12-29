@@ -26,15 +26,4 @@ monster("Usurper Commander", {
 		{ "hardened usurper warlock", every = 600, chance = 0, most = 2 },
 		{ "hardened usurper knight", every = 600, chance = 0, most = 2 },
 	},
-
-	on_spawn = function(monster, spawnPosition)
-		local sum
-		for i = 1, 5 do
-			sum = Game.createMonster(monster:getType():getSummonList()[math.random(1, #monster:getType():getSummonList())].name, monster:getPosition(), true)
-			if sum then
-				monster:setSummon(sum)
-				sum:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-			end
-		end
-	end,
 })

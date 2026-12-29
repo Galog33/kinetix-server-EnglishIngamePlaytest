@@ -103,6 +103,9 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
             world.set_skill(who.0, skill, level, tries);
         },
     )?;
+    natives.change("limit_magic", |world, (who, level): (Who, Option<u16>)| {
+        world.limit_magic(who.0, level);
+    })?;
     natives.change(
         "train_away",
         |world, (who, skill, tries, most): (Who, usize, u64, u16)| {

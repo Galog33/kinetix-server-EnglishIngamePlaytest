@@ -89,6 +89,17 @@ on.death({
 	end,
 })
 
+on.born({
+	monster = "Rotworm",
+	run = function(monster)
+		monster:when("hurt", function(event)
+			if event.element == "fire" then
+				return 2 -- twice the damage
+			end
+		end)
+	end,
+})
+
 on.daily(20, 30, function()
 	world.announce("The arena is open!")
 end)
@@ -99,6 +110,7 @@ end)
 | `on.login`, `on.logout` | Um jogador entra ou sai |
 | `on.advance` | Sobe de nível ou de habilidade: `player`, `skill`, `from`, `to` |
 | `on.death` | Um monstro com esse nome morre: `creature`, `corpse`, `killer`, `worst`, `position` |
+| `on.born` | Um monstro com esse nome aparece. A função recebe o monstro |
 | `on.kept(nome, ...)` | Muda algo guardado com `player:set_data(nome, valor)` |
 | `on.every(segundos, ...)` | De tempos em tempos |
 | `on.come_back` | Fecha a janela de morte sem ter morrido, como em certas missões |

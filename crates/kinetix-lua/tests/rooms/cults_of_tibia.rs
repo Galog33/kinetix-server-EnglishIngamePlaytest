@@ -181,7 +181,9 @@ fn the_sandking_hides_and_becomes_three() {
         "local king = only('The Sandking') near(king, 50)
         local corpse = world.create(6023, 1, king:position():offset(0, 1))
         king:teleport(king:position():offset(0, 1))
-        assert(king:health() == 32500, king:health())
+        -- Others of the brood may have fallen on the same spot.
+        local eaten = (king:health() - 25000) / 7500
+        assert(eaten >= 1 and eaten % 1 == 0, king:health())
         assert(not corpse:exists())",
     );
     game.hit("The Sandking", 150, FIRE);

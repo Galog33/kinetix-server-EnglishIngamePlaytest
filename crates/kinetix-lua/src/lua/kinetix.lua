@@ -462,6 +462,14 @@ function Player:has_begun(name)
 	return kinetix.hooks.has_begun(self, name)
 end
 
+-- Gives { name = value } for free: nothing goes back, and no achievement comes.
+function Player:grant_quests(values)
+	for name, value in pairs(values) do
+		whole(value, tostring(name), 0, 2 ^ 31 - 1)
+	end
+	kinetix.hooks.grant_quests(self, values)
+end
+
 -- As if it never began. The doors of a quest open to whoever has any value.
 function Player:forget_quest(name)
 	return kinetix.hooks.set_quest(self, name, -1)
@@ -899,7 +907,7 @@ for name, event in pairs({ worn = "worn", taken_off = "taken_off" }) do
 end
 
 local advances, deaths = {}, {}
-local skill_names = { [0] = "fist", "club", "sword", "axe", "distance", "shielding", "fishing", "magic" }
+local skill_names = { [0] = "fist", "club", "sword", "axe", "distance", "shielding", "fishing", [13] = "magic" }
 
 -- Runs as a player gets better: { player, skill, from, to }. The skill is
 -- "level", "magic", "sword" and the like.
@@ -956,6 +964,31 @@ function before.death(creature, corpse, killer, worst)
 			creature = creature, corpse = corpse, killer = killer, worst = worst,
 			position = position(native.creature_position(creature)),
 		})
+	end
+end
+
+local births = {}
+
+-- Runs as monsters with a name, or with one of several, come to the world:
+-- `run(monster)`. What they do from then on is told with `monster:when`.
+function on.born(given)
+	options(given, { monster = 1, run = 1 }, "on.born")
+	if given.monster == nil then
+		fail("on.born needs the name of a 'monster'")
+	end
+	local number = kinetix.keep(given.run)
+	for _, name in each(given.monster) do
+		local key = tostring(name):lower()
+		births[key] = births[key] or {}
+		table.insert(births[key], number)
+	end
+end
+
+function before.born(creature)
+	local key = next(births) and native.monster_key(creature)
+	local list = key and births[key]
+	if list then
+		each_of(list, "born", creature)
 	end
 end
 
@@ -1063,11 +1096,17 @@ function kinetix.tell_kept(owner, name)
 end
 
 -- Only known once the monsters are there.
-function kinetix.check_deaths()
-	for name in pairs(deaths) do
-		if not native.monster_kind(name, "name") then
-			native.log("warn", ("on.death: there is no monster '%s'"):format(name))
+function kinetix.check_monsters()
+	for event, names in pairs({ death = deaths, born = births }) do
+		for name in pairs(names) do
+			if not native.monster_kind(name, "name") then
+				native.log("warn", ("on.%s: there is no monster '%s'"):format(event, name))
+			end
 		end
+	end
+	-- Only the kinds that are asked for tell of it.
+	for name in pairs(births) do
+		native.heed_kind(name, "born")
 	end
 end
 

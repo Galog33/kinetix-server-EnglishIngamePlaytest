@@ -89,6 +89,24 @@ function kinetix.hooks.set_quest(who, name, value)
 	return parts.classes.old(who):setStorageValue(number_of(name), value)
 end
 
+-- Without a banner for each, and not as if the player had finished them.
+function kinetix.hooks.grant_quests(who, values)
+	local player = parts.classes.old(who)
+	parts.quests.granting = true
+	local ok, reason = pcall(function()
+		for name, value in pairs(values) do
+			local number = number_of(name)
+			if player:getStorageValue(number) < value then
+				player:setStorageValue(number, value)
+			end
+		end
+	end)
+	parts.quests.granting = false
+	if not ok then
+		error(reason, 0)
+	end
+end
+
 function kinetix.hooks.disguise(who, monster, seconds)
 	-- Defined by the library of Canary.
 	return parts.classes.old(who):setMonsterOutfit(monster, seconds * 1000)

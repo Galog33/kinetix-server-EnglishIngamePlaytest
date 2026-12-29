@@ -115,6 +115,7 @@ local function try_out(player, trial)
 		player:message(("You have received the weapons of a %s. %s"):format(trial.name, trial.spells))
 	end
 	player:retrain(trial.vocation)
+	dawnport.limit_magic(player)
 	equip(player, trial)
 	if is_first then
 		player:set_storage(trial.given, 1)
@@ -296,6 +297,52 @@ tell({
 		player:cure("poison")
 		world.effect(player:position(), "red magic")
 		player:message("You are cured.")
+	end
+end)
+
+-------------------------------------------------------------------- growing up
+
+local CHOOSES_AT, HAS_TO_LEAVE_IN = 8, 5 * 60 -- a level; seconds
+local called = {} -- to the temple soon, by the number of the character
+
+on.login(function(player) dawnport.limit_magic(player) end)
+
+on.advance(function(event)
+	local player = event.player
+	if player:town() ~= dawnport.TOWN then
+		return
+	elseif event.skill == "magic" then
+		if dawnport.limit_magic(player) then
+			player:message("You cannot train your magic level any further. If you want to improve it further, you must go to the mainland.")
+		end
+	elseif event.skill ~= "level" then
+		return
+	elseif event.to >= LEAVES_AT then
+		player:message("You have reached the limit level and have to choose your vocation and leave Dawnport.")
+		local character = player:character()
+		if not called[character] then
+			called[character] = true
+			after(HAS_TO_LEAVE_IN * 1000, function()
+				called[character] = nil
+				if player:exists() and player:town() == dawnport.TOWN and not dawnport.has_chosen(player) then
+					go(player, world.town(dawnport.TOWN).temple)
+				end
+			end)
+		end
+	elseif event.from < CHOOSES_AT and event.to >= CHOOSES_AT then
+		player:message("Congratulations! You may now choose your vocation and leave Dawnport. Talk to Oressa in the temple.")
+	end
+end)
+
+-- Lightning over the pedestals.
+local THUNDER = {
+	at(32054, 31889, 5), at(32056, 31889, 5), at(32063, 31880, 5), at(32063, 31882, 5),
+	at(32073, 31889, 5), at(32075, 31889, 5), at(32063, 31899, 5), at(32063, 31901, 5),
+}
+
+on.every(5, function()
+	for _, place in ipairs(THUNDER) do
+		world.effect(place, "thunder")
 	end
 end)
 

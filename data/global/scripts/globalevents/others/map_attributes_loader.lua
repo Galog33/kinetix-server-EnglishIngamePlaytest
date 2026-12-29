@@ -26,17 +26,10 @@ local function loadMapAttributes()
 	logger.debug("Loaded all actions and uniques in the map")
 end
 
-local function resetGlobalStorages()
-	for i = 1, #startupGlobalStorages do
-		Game.setStorageValue(startupGlobalStorages[i], 0)
-	end
-end
-
 local mapAttributesLoader = GlobalEvent("Map Attributes Loader")
 
 function mapAttributesLoader.onStartup()
 	loadMapAttributes()
-	resetGlobalStorages()
 end
 
 mapAttributesLoader:register()

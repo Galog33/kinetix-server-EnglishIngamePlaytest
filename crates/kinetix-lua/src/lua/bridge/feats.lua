@@ -231,7 +231,7 @@ end
 -- A value of a quest changed.
 function feats.note(player, key)
 	-- What the server gives for free is not a finished quest.
-	if QuestBannersMuted then
+	if parts.quests.granting then
 		return
 	end
 	for _, rule in ipairs(steps[key] or {}) do

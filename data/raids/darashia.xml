@@ -146,7 +146,7 @@
 	<raid name="The Pale Count" every="16-29 days" lasts="4:00:00">
 		<warning at="0:00" text="The Pale Count has risen from his crypt deep under Drefia. Blood will flow." />
 		<wave at="4:00">
-			<area at="32969,32420,15" />
+			<area at="32969,32420,14" />
 			<monster name="The Pale Count" amount="1" />
 		</wave>
 	</raid>

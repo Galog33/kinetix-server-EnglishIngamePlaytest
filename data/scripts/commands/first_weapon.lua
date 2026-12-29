@@ -12,6 +12,12 @@ local function may_take(player)
 	return player:storage(TAKEN) <= 0
 end
 
+on.login(function(player)
+	if setting("toggleReceiveReward") and player:town() >= FIRST_TOWN and may_take(player) then
+		player:message("You can receive an exercise weapon using command !reward", "login")
+	end
+end)
+
 on.say({
 	words = "!reward",
 	about = "Lets you choose an exercise weapon, once.",

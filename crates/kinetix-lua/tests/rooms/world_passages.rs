@@ -23,7 +23,7 @@ fn at(x: u16, y: u16, z: u8) -> Position {
 }
 
 fn begin() -> Game {
-    let game = start();
+    let game = start_with_no_quests();
     let mut world = game.world.borrow_mut();
     let player = world.creature_mut(game.player).unwrap();
     let player = player.player_mut().unwrap();

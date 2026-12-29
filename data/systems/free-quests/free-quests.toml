@@ -1,0 +1,423 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What each character has open from the start. README.md tells more.
+
+outfits = ["Norseman", "Norsewoman"]
+
+[quests.BanutaSecretTunnel]
+DeeperBanutaShortcut = 1
+
+[quests.U7_4.DjinnWar]
+Faction.Greeting = 2
+Faction.MaridDoor = 2
+Faction.EfreetDoor = 2
+EfreetFaction.Start = 1
+EfreetFaction.Mission01 = 3
+EfreetFaction.Mission02 = 3
+EfreetFaction.Mission03 = 3
+MaridFaction.Start = 1
+MaridFaction.Mission01 = 2
+MaridFaction.Mission02 = 2
+MaridFaction.RataMari = 2
+MaridFaction.Mission03 = 3
+EfreetFaction.DoorToLamp = 1
+EfreetFaction.DoorToMaridTerritory = 1
+MaridFaction.DoorToLamp = 1
+MaridFaction.DoorToEfreetTerritory = 1
+
+[quests.U7_6.ExplorerSociety]
+QuestLine = 61
+CalassaQuest = 2
+
+[quests.U7_6.TheApeCity]
+Started = 1
+Questline = 18
+
+[quests.U7_8.TheShatteredIsles]
+DefaultStart = 3
+TheGovernorDaughter = 3
+TheErrand = 2
+AccessToMeriana = 1
+APoemForTheMermaid = 3
+ADjinnInLove = 5
+AccessToLagunaIsland = 1
+AccessToGoroma = 1
+Shipwrecked = 2
+DragahsSpellbook = 1
+TheCounterspell = 4
+
+[quests.U7_8.FriendsAndTraders]
+DefaultStart = 1
+TheSweatyCyclops = 2
+TheMermaidMarina = 2
+TheBlessedStake = 12
+
+[quests.U7_8.HunterOutfits]
+HunterMusicSheet01 = 1
+HunterMusicSheet02 = 1
+HunterMusicSheet03 = 1
+HunterMusicSheet04 = 1
+
+[quests.U7_24.TheWhiteRavenMonastery]
+QuestLog = 1
+Passage = 1
+Diary = 2
+Door = 1
+
+[quests.U8_0.BarbarianTest]
+Questline = 8
+Mission01 = 3
+Mission02 = 3
+Mission03 = 3
+
+[quests.U8_0.TheIceIslands]
+Questline = 40
+Mission01 = 3
+Mission02 = 5
+Mission03 = 3
+Mission04 = 2
+Mission05 = 6
+Mission06 = 8
+Mission07 = 3
+Mission08 = 4
+Mission09 = 2
+Mission10 = 2
+Mission11 = 2
+Mission12 = 6
+PickAmount = 3
+yakchalDoor = 1
+NorsemanOutfit = 1
+
+[quests.U8_0.BarbarianArena]
+QuestLogGreenhorn = 1
+
+[quests.U8_1.TheTravellingTrader]
+Mission01 = 2
+Mission02 = 5
+Mission03 = 3
+Mission04 = 3
+Mission05 = 3
+Mission06 = 2
+Mission07 = 1
+
+[quests.U8_1.TibiaTales]
+DefaultStart = 1
+ToAppeaseTheMightyQuest = 1
+
+[quests.U8_1.ToOutfoxAFoxQuest]
+Questline = 2
+
+[quests.U8_2.TheInquisitionQuest]
+Questline = 25
+Mission01 = 7
+Mission02 = 3
+Mission03 = 6
+Mission04 = 3
+Mission05 = 3
+Mission06 = 3
+Mission07 = 1
+GrofGuard = 1
+KulagGuard = 1
+TimGuard = 1
+WalterGuard = 1
+StorkusVampiredust = 1
+
+[quests.U8_2.TheThievesGuildQuest]
+Questline = 1
+Mission01 = 2
+Mission02 = 3
+Mission03 = 3
+Mission04 = 8
+Mission05 = 2
+Mission06 = 4
+Mission07 = 2
+Mission08 = 1
+
+[quests.U8_2.TheHuntForTheSeaSerpent]
+FishForASerpent = 5
+QuestLine = 2
+
+[quests.U8_4.InServiceOfYalahar]
+Questline = 51
+Mission01 = 6
+Mission02 = 8
+Mission03 = 6
+Mission04 = 6
+Mission05 = 8
+Mission06 = 5
+Mission07 = 5
+Mission08 = 4
+Mission09 = 2
+Mission10 = 1
+SewerPipe01 = 1
+SewerPipe02 = 1
+SewerPipe03 = 1
+SewerPipe04 = 1
+DiseasedDan = 1
+DiseasedBill = 1
+DiseasedFred = 1
+AlchemistFormula = 1
+BadSide = 1
+GoodSide = 1
+MrWestDoor = 1
+MrWestStatus = 1
+TamerinStatus = 1
+MorikSummon = 1
+QuaraState = 1
+QuaraSplasher = 1
+QuaraSharptooth = 1
+QuaraInky = 1
+MatrixState = 1
+NotesPalimuth = 1
+NotesAzerus = 1
+DoorToAzerus = 1
+DoorToBog = 1
+DoorToLastFight = 1
+DoorToMatrix = 1
+DoorToQuara = 1
+TheWayToYalahar = 1
+SearoutesAroundYalahar.TownsCounter = 5
+SearoutesAroundYalahar.AbDendriel = 1
+SearoutesAroundYalahar.Darashia = 1
+SearoutesAroundYalahar.Venore = 1
+SearoutesAroundYalahar.Ankrahmun = 1
+SearoutesAroundYalahar.PortHope = 1
+SearoutesAroundYalahar.Thais = 1
+SearoutesAroundYalahar.LibertyBay = 1
+SearoutesAroundYalahar.Carlin = 1
+
+[quests.U8_4.TheHiddenCityOfBeregar]
+DefaultStart = 1
+GoingDown = 1
+WayToBeregar = 1
+
+[quests.U8_4.BloodBrothers]
+VengothAccess = 1
+
+[quests.U8_5.KillingInTheNameOf]
+BudrikMinos = 0
+
+[quests.U8_6.WrathOfTheEmperor]
+Questline = 29
+Mission01 = 3
+Mission02 = 3
+Mission03 = 3
+Mission04 = 3
+Mission05 = 3
+Mission06 = 4
+Mission07 = 6
+Mission08 = 2
+Mission09 = 2
+Mission10 = 1
+TeleportAccess.AwarnessEmperor = 1
+TeleportAccess.BossRoom = 1
+TeleportAccess.InnerSanctum = 1
+TeleportAccess.Rebel = 1
+TeleportAccess.SleepingDragon = 2
+TeleportAccess.Wote10 = 1
+TeleportAccess.Zizzle = 1
+TeleportAccess.Zlak = 1
+
+[quests.U8_54.ChildrenOfTheRevolution]
+Questline = 21
+Mission00 = 2
+Mission01 = 3
+Mission02 = 5
+Mission03 = 3
+Mission04 = 6
+Mission05 = 3
+SpyBuilding01 = 1
+SpyBuilding02 = 1
+SpyBuilding03 = 1
+StrangeSymbols = 1
+
+[quests.U8_54.TheNewFrontier]
+Questline = 29
+Mission01 = 3
+Mission02.1 = 4
+Mission03 = 3
+Mission04 = 2
+Mission05.1 = 2
+Mission06 = 5
+Mission07.1 = 2
+Mission08 = 2
+Mission09.1 = 3
+Mission10.1 = 2
+Mission10.MagicCarpetDoor = 1
+TomeofKnowledge = 12
+Mission02.Beaver1 = 1
+Mission02.Beaver2 = 1
+Mission02.Beaver3 = 1
+Mission05.KingTibianus = 1
+Mission05.Leeland = 1
+Mission05.Angus = 1
+Mission05.Wyrdin = 1
+Mission05.Telas = 1
+Mission05.Humgolf = 1
+SnakeHeadTeleport = 1
+
+[quests.U9_4.LiquidBlackQuest]
+Visitor = 5
+
+[quests.U9_60.BigfootsBurden]
+QuestLine = 30
+Shooting = 5
+QuestLineComplete = 2
+Rank = 1440
+Warzone1Access = 2
+Warzone2Access = 2
+Warzone3Access = 2
+
+[quests.U9_80.AdventurersGuild]
+QuestLine = 1
+
+[quests.U10_50.OramondQuest]
+QuestLine = 1
+ToTakeRoots.Mission = 3000
+
+[quests.U10_55.Dawnport]
+Questline = 1
+GoMain = 1
+
+[quests.U10_70.HeroOfRathleton]
+AccessDoor = 1
+AccessTeleport1 = 1
+AccessTeleport2 = 1
+AccessTeleport3 = 1
+
+[quests.U10_80]
+TheLostBrotherQuest = 3
+
+[quests.U10_80.TheGreatDragonHunt]
+WarriorSkeleton = 2
+
+[quests.U10_80.GrimvaleQuest]
+AncientFeudDoors = 1
+AncientFeudShortcut = 1
+
+[quests.U10_90.FerumbrasAscension]
+FirstDoor = 1
+MonsterDoor = 1
+TarbazDoor = 1
+HabitatsAccess = 1
+TheLordOfTheLiceAccess = 1
+Statue = 1
+
+[quests.U11_02.ForgottenKnowledge]
+Tomes = 1
+LastLoreKilled = 1
+TimeGuardianKilled = 1
+HorrorKilled = 1
+DragonkingKilled = 1
+ThornKnightKilled = 1
+LloydKilled = 1
+LadyTenebrisKilled = 1
+AccessMachine = 1
+AccessLavaTeleport = 1
+AccessDeath = 1
+AccessViolet = 1
+AccessEarth = 1
+AccessFire = 1
+AccessIce = 1
+AccessGolden = 1
+
+[quests.U11_40.CultsOfTibia]
+Questline = 7
+Minotaurs.JamesfrancisTask = 1
+Minotaurs.Mission = 1
+Minotaurs.BossTimer = 1
+MotA.Mission = 1
+MotA.Stone1 = 1
+MotA.Stone2 = 1
+MotA.Stone3 = 1
+MotA.Answer = 1
+MotA.QuestionId = 1
+Barkless.Mission = 1
+Barkless.Sulphur = 4
+Barkless.Tar = 3
+Barkless.Ice = 3
+Barkless.Objects = 1
+Barkless.Temp = 1
+Orcs.Mission = 1
+Orcs.LookType = 1
+Orcs.BossTimer = 1
+Life.Mission = 7
+Life.BossTimer = 1
+Humans.Mission = 1
+Humans.Vaporized = 1
+Humans.Decaying = 1
+Humans.BossTimer = 1
+Misguided.Mission = 1
+Misguided.Monsters = 1
+Misguided.Exorcisms = 1
+Misguided.Time = 1
+Misguided.BossTimer = 1
+Minotaurs.BossAccessDoor = 1
+Minotaurs.AccessDoor = 1
+Barkless.AccessDoor = 1
+Barkless.TrialAccessDoor = 1
+Barkless.TarAccessDoor = 1
+Barkless.BossAccessDoor = 1
+Life.AccessDoor = 1
+Misguided.AccessDoor = 1
+FinalBoss.AccessDoor = 1
+
+[quests.U11_40.ThreatenedDreams]
+QuestLine = 1
+Mission01.1 = 16
+Mission02.KroazurAccess = 1
+
+[quests.U11_50.DangerousDepths]
+Questline = 1
+Access.LavaPumpWarzoneVI = 10
+Access.LavaPumpWarzoneV = 10
+Access.LavaPumpWarzoneIV = 30
+Dwarves.Points = 10
+Scouts.Points = 10
+Gnomes.Points = 10
+Dwarves.Home = 2
+Dwarves.Subterranean = 2
+Gnomes.Measurements = 2
+Gnomes.Ordnance = 3
+Gnomes.Charting = 2
+Scouts.Growth = 2
+Scouts.Diremaw = 2
+
+[quests.U11_80.TheSecretLibrary]
+MoTA.Questline = 8
+MoTA.LeverPermission = 1
+MoTA.FinalBasin = 1
+MoTA.SkullSample = 1
+MoTA.YellowGem = 1
+MoTA.GreenGem = 1
+MoTA.RedGem = 1
+
+[quests.U12_20.KilmareshQuest]
+AccessDoor = 1
+Second.Investigating = 1
+Sixth.GryphonMask = 1
+Sixth.MirrorMask = 1
+Sixth.IvoryMask = 1
+Sixth.SilverMask = 1
+
+[quests.U12_20.GraveDanger]
+Questline = 1
+Bosses.KingZelos.Room = 1
+
+[quests.U12_40.TheOrderOfTheLion]
+AccessEastSide = 1
+AccessSouthernSide = 1
+
+[quests.U12_60.APiratesTail]
+TentuglyDoor = 1
+RascacoonShortcut = 1
+
+[quests.U12_70.AdventuresOfGalthen]
+AccessDoor = 1
+
+[quests.U13_10.CradleOfMonsters]
+Access.Ingol = 1
+Access.LowerIngol = 1
+Access.Monster = 1
+Access.MutatedAbomination = 1

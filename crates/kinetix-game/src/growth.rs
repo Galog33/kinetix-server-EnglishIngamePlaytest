@@ -781,6 +781,10 @@ impl World {
         };
         let vocation = Vocation::get(player.vocation);
         let is_magic = skill == player.skills.len();
+        let most = match player.magic_limit {
+            Some(limit) if is_magic => most.min(limit),
+            _ => most,
+        };
         let known = if is_magic {
             Some(&mut player.magic)
         } else {
@@ -909,6 +913,13 @@ impl World {
         Ok(())
     }
 
+    /// The most the magic level grows to by training, until the player leaves.
+    pub fn limit_magic(&mut self, id: CreatureId, most: Option<u16>) {
+        if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
+            player.magic_limit = most;
+        }
+    }
+
     /// Counts mana as if it had been spent on spells.
     pub fn study(&mut self, id: CreatureId, mana: u64) {
         if self.practises(id) {
@@ -920,9 +931,19 @@ impl World {
         };
         let vocation = Vocation::get(player.vocation);
         let before = player.magic.level;
+        let limit = player.magic_limit.unwrap_or(u16::MAX);
+        if before >= limit {
+            return;
+        }
         climb(&mut player.magic, times(mana, rate), |level| {
             vocation.mana_for(level)
         });
+        if player.magic.level >= limit {
+            player.magic = Skill {
+                level: limit,
+                tries: 0,
+            };
+        }
         let after = player.magic.level;
         self.tell_once(GameEvent::StatsChanged { id });
         self.tell_once(GameEvent::SkillsChanged { id });

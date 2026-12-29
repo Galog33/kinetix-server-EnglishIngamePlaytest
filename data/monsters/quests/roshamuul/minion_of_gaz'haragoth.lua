@@ -6,7 +6,6 @@ monster("Minion of Gaz'haragoth", {
 
 	retarget = { every = 5, chance = 8 },
 	avoids = { "fire", "energy", "poison" },
-	events = { "MinionGazDeath" },
 
 	resists = { physical = 1, energy = 15, fire = -100, holy = 30 },
 	immune = { "invisibility" },

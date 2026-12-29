@@ -1,0 +1,29 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The sound that plays in each city. README.md tells more.
+
+[[places]]
+parts = ["Venore City"]
+day = 23
+night = 28
+
+[[places]]
+parts = ["Thais City", "Carlin City"]
+day = 25
+night = 28
+
+[[places]]
+parts = ["Edron Castle", "Stonehome", "Edron"]
+day = 3
+night = 36
+
+[[places]]
+parts = ["Kazordoon City"]
+day = 15
+night = 41
+
+[[places]]
+parts = ["Port Hope City"]
+day = 11
+night = 8
