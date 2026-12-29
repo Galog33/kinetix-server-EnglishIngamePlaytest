@@ -23,17 +23,17 @@ An open-source MMORPG server for protocol 15.40. The engine is written in Rust, 
 
 ## Independent fork
 
-This repository is the online source code backup for our independent Kinetix development. The original project is maintained by [Lucas Giovanni](https://github.com/lucasgiovannibr/kinetix-server). Our local Git branch is `main`, the remote for this fork is `online-source-code-backup`, and the original project is available as `upstream`.
+This repository is the online source code backup for our independent Kinetix development. The original project is maintained by [Lucas Giovanni](https://github.com/lucasgiovannibr/kinetix-server). Our local Git branch is `main`, the remote for this fork is `online-source-code-backup-server`, and the original project is available as `upstream`.
 
 Clone the fork with its local remote name:
 
 ```sh
-git clone --origin online-source-code-backup https://github.com/Galog33/kinetix-server-V0.2-Galog.git
+git clone --origin online-source-code-backup-server https://github.com/Galog33/kinetix-server-V0.2-Galog.git
 cd kinetix-server-V0.2-Galog
 git remote add upstream https://github.com/lucasgiovannibr/kinetix-server.git
 ```
 
-We develop locally and publish explicit source code checkpoints with `git push online-source-code-backup main`. Upstream updates are integrated deliberately. Our server-specific additions are the `/forceperiod` staff command for ambient day and night sounds and a fallback for fresh corpses that need loot containers. The local deployment, account data, database backups and client assets need their own backups.
+We develop locally and publish explicit source code checkpoints with `git push online-source-code-backup-server main`. Upstream updates are integrated deliberately. Our server-specific additions are the `/forceperiod` staff command for ambient day and night sounds and a fallback for fresh corpses that need loot containers. The local deployment, account data, database backups and client assets need their own backups.
 
 > **In development.** Kinetix can already be installed and played, but it is not yet ready to run as a public server.
 
@@ -89,7 +89,7 @@ Measured on December 24 and 25, 2026 on the same computer. The measurements with
 In addition to the requirements above, you need [Rust](https://rustup.rs) and a C compiler.
 
 ```sh
-git clone --origin online-source-code-backup https://github.com/Galog33/kinetix-server-V0.2-Galog.git
+git clone --origin online-source-code-backup-server https://github.com/Galog33/kinetix-server-V0.2-Galog.git
 cd kinetix-server-V0.2-Galog
 cp config.example.toml config.toml
 ```
