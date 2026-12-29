@@ -1,21 +1,21 @@
-# Dificuldade dos chefes
+# Difficulty of the bosses
 
-A janela que abre quando o líder puxa a alavanca de um chefe. Em `boss-difficulty.toml` ficam os números e os textos de cada nível.
+The window that opens when the leader pulls the lever of a boss. `boss-difficulty.toml` the numbers and texts of each level remain.
 
-| Campo | O que faz |
+| Campo | What it does |
 |---|---|
-| `opens_ahead` | Vencer um nível libera até quantos acima dele |
-| `damage_per_level`, `health_per_level`, `loot_per_level` | Quanto cada nível acima do 1 aumenta, em % |
-| `learning_damage` | Dano recebido no nível 0, em % do normal |
-| `bad_luck_per_victory` | Quanto sobe a chance das melhores peças a cada vitória sem elas, em % |
+| `opens_ahead` |  Winning a level frees up to as many above it |
+| `damage_per_level`, `health_per_level`, `loot_per_level` | As each level above 1 increases, by % |
+| `learning_damage` |  Damage received at level 0 as % of normal |
+| `bad_luck_per_victory` | How much up the chance of the best pieces with each win without them, in % |
 
-Cada `[[boss]]` tem o nome do monstro e, se quiser:
+ Each `[[boss]]` It has the name of the monster and, if you like:
 
-| Campo | O que faz |
+| Campo | What it does |
 |---|---|
-| `changes` | Frases que a janela mostra a partir do nível. O que elas descrevem está no script da luta |
-| `items` | Itens que só caem a partir do nível. Com `chance` e `more`, a chance cresce a cada nível |
-| `titles` | Títulos ganhos ao vencer no nível |
-| `best_pieces` | Itens que contam para o azar acumulado; com `luck_ends`, só até o primeiro |
+| `changes` | Phrases that the window shows from the level. What they describe is in the fight script |
+| `items` | Items that only fall from the level. `chance` e `more`, the chance grows at each level |
+| `titles` |  Securities won when winning at the level |
+| `best_pieces` | Items that count for accumulated unlucky; with `luck_ends`, only until the first |
 
-Para usar a janela em outro chefe, ponha `difficulty = true` na alavanca dele e acrescente um `[[boss]]` aqui.
+To use the window on another boss, put `difficulty = true` on his lever and add one `[[boss]]`  Here.

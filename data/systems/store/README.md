@@ -1,10 +1,10 @@
-# Loja
+# Store
 
-Cada arquivo é uma página da loja, e `store.toml` diz a ordem delas. Mude o preço, salve e abra o servidor de novo. Um valor errado aparece no console com o arquivo e o produto.
+ Every file is a page of the store, and `store.toml`  says their order. Change the price, save and open the server again. Wrong value appears on the console with the file and product.
 
-Cobrar as moedas, entregar, guardar o histórico e mandar presentes é com o servidor, sempre numa operação só: ninguém paga sem receber.
+ Charge the coins, deliver, save the history and send gifts is with the server, always in a single operation: no one pays without receiving.
 
-## Um produto
+## A product
 
 ```toml
 [[product]]
@@ -15,24 +15,24 @@ price = 200
 item = 10327
 ```
 
-Todo produto entrega uma destas coisas: `item`, `unique` (um por personagem), `charged` (com cargas), `kit` (objeto para a casa), `cask`, `outfit`, `addon`, `mount`, `blessing`, `premium` (dias), `hireling_job`, `hireling_dress`, `service`, `bundle` (vários produtos juntos) ou `script`.
+ Every product delivers one of these things: `item`, `unique` (one per character), `charged` (with loads), `kit` (object to the house), `cask`, `outfit`, `addon`, `mount`, `blessing`, `premium` (days), `hireling_job`, `hireling_dress`, `service`, `bundle` (several products together) or `script`.
 
-| Campo | O que faz |
+| Campo | What it does |
 |---|---|
-| `count` | Quantos vêm |
-| `amounts` | Mais de uma quantidade, cada uma com `count` e `price` |
-| `sale` | Promoção: `{ price = 150, until = "2026-12-31" }`, ou `monthly_until = 7` para os dias 1 a 7 de todo mês |
-| `new` | Etiqueta de novidade: `true` ou o último dia, `"2026-12-31"` |
-| `limited` | Etiqueta de tempo limitado |
-| `featured` | Aparece na primeira página |
-| `closed` | Mostra o produto sem vender, com o motivo escrito aqui |
-| `group` | Junta produtos sob um nome |
+| `count` | How many come |
+| `amounts` | More than one quantity, each with `count` e `price` |
+| `sale` |  Promotion: `{ price = 150, until = "2026-12-31" }`, ou `monthly_until = 7` for days 1 to 7 of every month |
+| `new` | Etiqueta de novidade: `true`  or the last day, `"2026-12-31"` |
+| `limited` | Time-limited label |
+| `featured` | Shows on the front page |
+| `closed` | Shows the product without selling, with the reason written here |
+| `group` | Add products under a name |
 
-Para tirar um produto, apague o bloco dele. Página nova: crie o arquivo e escreva o nome dele em `pages`, no `store.toml`.
+To take out a product, delete his block. New page: create the file and write his name on `pages`, no `store.toml`.
 
-## Um produto com regra sua
+## A product with your rule
 
-Escreva `script = "lucky-box"` no produto e, em `data/scripts/`:
+Escreva `script = "lucky-box"` on the product and, on `data/scripts/`:
 
 ```lua
 on.purchase({
@@ -46,4 +46,4 @@ on.purchase({
 })
 ```
 
-`refuses` roda antes de cobrar. Se `run` devolver um texto ou der erro, as moedas voltam: confira tudo o que pode falhar antes de dar algo.
+`refuses`  wheel before charge. `run`  return a text or give error, the coins return: check out everything that may fail before giving something.

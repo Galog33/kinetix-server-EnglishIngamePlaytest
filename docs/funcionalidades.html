@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <!-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
      SPDX-License-Identifier: GPL-2.0-only -->
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Funcionalidades - Kinetix Server</title>
-<meta name="description" content="Tudo o que o Kinetix Server já faz, o que foi provado em jogo e o que ainda falta.">
+<title>Features - Kinetix Server</title>
+<meta name="description" content=" Everything Kinetix Server already does, what has been proven in play and what is still missing.">
 <meta property="og:title" content="Funcionalidades - Kinetix Server">
-<meta property="og:description" content="Tudo o que o Kinetix Server já faz, o que foi provado em jogo e o que ainda falta.">
+<meta property="og:description" content=" Everything Kinetix Server already does, what has been proven in play and what is still missing.">
 <meta property="og:image" content="https://lucasgiovannibr.github.io/kinetix-server/img/capa.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,266 +21,266 @@
 <body>
 <header class="top ">
 <canvas data-seed="9" aria-hidden="true"></canvas>
-<nav aria-label="Páginas">
-<a href="index.html">Início</a>
-<a href="funcionalidades.html" aria-current="page">Funcionalidades</a>
-<a href="regras.html">Regras</a>
+<nav aria-label="Pages">
+<a href="index.html">Home</a>
+<a href="funcionalidades.html" aria-current="page">Features</a>
+<a href="regras.html">Rules</a>
 <a href="changelog.html">Changelog</a>
 <a href="https://github.com/lucasgiovannibr/kinetix-server">GitHub</a>
 <a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </nav>
 <div class="say">
-<h1>Funcionalidades</h1>
-<p>O que o servidor já faz, até onde foi testado e o que ainda falta em cada parte.</p>
+<h1>Features</h1>
+<p> What the server already does, as far as it&#x27;s been tested and what&#x27;s still missing in each part.</p>
 </div>
 </header>
 <main class="band">
 <div class="in">
-<p><b>Provado em jogo</b> quer dizer que o principal foi testado com dois clientes OTClient ligados ao servidor. <b>Teste automático</b> quer dizer que as regras passam nos testes, mas ninguém ainda usou aquilo jogando. Nada foi conferido com o cliente oficial até agora.</p>
+<p><b>Verified in game</b>  That means the main one was tested with two OTClient clients connected to the server. <b>Automated testing</b> It means the rules pass the tests, but no one&#x27;s used that game yet. Nothing&#x27;s been checked with the official client so far.</p>
 <div class="find">
-<input id="find" type="search" placeholder="Buscar funcionalidade" aria-label="Buscar funcionalidade">
-<button type="button" data-state="" aria-pressed="true">Todas</button>
-<button type="button" data-state="full" aria-pressed="false">Provado em jogo</button>
-<button type="button" data-state="half" aria-pressed="false">Teste automático</button>
-<button type="button" data-state="none" aria-pressed="false">Falta fazer</button>
+<input id="find" type="search" placeholder=" Find feature" aria-label=" Find feature">
+<button type="button" data-state="" aria-pressed="true">All</button>
+<button type="button" data-state="full" aria-pressed="false">Verified in game</button>
+<button type="button" data-state="half" aria-pressed="false">Automated testing</button>
+<button type="button" data-state="none" aria-pressed="false">Remaining work</button>
 </div>
-<nav class="scroll" aria-label="Assuntos"><a href="#mundo">Mundo e personagem</a><a href="#combate">Combate e caça</a><a href="#evolucao">Evolução</a><a href="#economia">Cidade e economia</a><a href="#pessoas">Grupos e conversa</a><a href="#conteudo">Conteúdo</a><a href="#base">Servidor</a><a href="#falta">O que falta</a></nav>
-<p id="none" hidden>Nada encontrado. Tente outra palavra ou escolha “Todas”.</p>
-<section class="group" id="mundo"><h2>Mundo e personagem</h2>
-<article><div><h3>Entrar e andar</h3><span class="s full">Provado em jogo</span></div><div><p>O jogador entra com um personagem do site, vê o mapa e os outros jogadores, anda em todas as direções, segue caminhos longos e usa escadas.</p>
+<nav class="scroll" aria-label="Topics"><a href="#mundo">World and character</a><a href="#combate"> Combat and hunting</a><a href="#evolucao"> Progression</a><a href="#economia">Towns and economy</a><a href="#pessoas">Groups and communication</a><a href="#conteudo">Content</a><a href="#base">Server</a><a href="#falta">What remains</a></nav>
+<p id="none" hidden> Nothing found. Try another word or choose “All”.</p>
+<section class="group" id="mundo"><h2>World and character</h2>
+<article><div><h3>In and out</h3><span class="s full">Verified in game</span></div><div><p>The player enters with a character from the site, sees the map and the other players, walks in all directions, follows long paths and uses stairs.</p>
 </div></article>
-<article><div><h3>Fila de espera</h3><span class="s full">Provado em jogo</span></div><div><p>Com o mundo cheio, quem chega vê o seu lugar na fila, e o cliente tenta de novo sozinho até entrar. Contas premium ficam na frente. O dono do servidor escolhe os limites. A mesma janela aparece quando gente demais tenta entrar ao mesmo tempo; essa parte só tem teste automático e medição.</p>
-<p class="note">Esperar e entrar quando alguém sai foi provado em jogo com dois clientes. A vez das contas premium só passou por teste automático.</p>
+<article><div><h3>Login queue</h3><span class="s full">Verified in game</span></div><div><p>When the world is full, new arrivals see their queue position and the client retries automatically until they enter. Premium accounts have priority. The owner sets the limits. The same window appears during login overload; that part has only been tested and measured automatically.</p>
+<p class="note">Waiting and entering when someone logs out were verified in game with two clients. Premium queue priority has only been tested automatically.</p>
 </div></article>
-<article><div><h3>Itens e mochilas</h3><span class="s full">Provado em jogo</span></div><div><p>Pegar, largar, empilhar, dividir e vestir itens, abrir mochilas dentro de mochilas e ver o que os outros mexem no chão. Peso, armas de duas mãos e aljava são respeitados.</p>
+<article><div><h3>Items and backpacks</h3><span class="s full">Verified in game</span></div><div><p>Take, drop, stack, share and wear items, open backpacks inside backpacks and see what others move on the floor. Weight, two-handed weapons and quiver are respected.</p>
 </div></article>
-<article><div><h3>Anéis, colares e botas que se gastam</h3><span class="s full">Provado em jogo</span></div><div><p>Esses itens dão o efeito só enquanto vestidos e acabam por tempo ou por golpes. O tempo que resta fica no item, mesmo depois de sair do jogo.</p>
+<article><div><h3> Rings, necklaces, and worn boots </h3><span class="s full">Verified in game</span></div><div><p> These items only take effect while dressed and end up for time or strokes. The time left remains in the item, even after leaving the game.</p>
 </div></article>
-<article><div><h3>Salvamento</h3><span class="s full">Provado em jogo</span></div><div><p>Posição, vida, itens, experiência, missões e tudo o mais voltam iguais depois de sair ou de reiniciar o servidor.</p>
+<article><div><h3>Saving</h3><span class="s full">Verified in game</span></div><div><p> Position, life, items, experience, missions and everything else come back the same after leaving or restarting the server.</p>
 </div></article>
-<article><div><h3>Roupas, montarias e familiares</h3><span class="s full">Provado em jogo</span></div><div><p>Cada personagem vê só o que serve no sexo e na vocação dele, com cores e acessórios. A montaria desce sozinha em zona de proteção.</p>
+<article><div><h3>Outfits, mounts and familiars</h3><span class="s full">Verified in game</span></div><div><p> Each character sees only what it serves in sex and its vocation, with colors and accessories. The mount goes down alone in a protection zone.</p>
 </div></article>
-<article><div><h3>Pódios</h3><span class="s full">Provado em jogo</span></div><div><p>Mostram roupas e montarias, criaturas completas no bestiário ou chefes que o jogador conhece bem.</p>
-<p class="note">O pódio de chefes só passou por teste automático.</p>
+<article><div><h3> Powders</h3><span class="s full">Verified in game</span></div><div><p> They show clothes and mounts, complete creatures in the bestiary or bosses that the player knows well.</p>
+<p class="note">The boss podium only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Memorial de roupas</h3><span class="s full">Provado em jogo</span></div><div><p>Mostra quem conquistou a Golden Outfit e a Royal Costume e quanto cada parte custou.</p>
+<article><div><h3>Outfit memorial</h3><span class="s full">Verified in game</span></div><div><p>It shows who won the Golden Outfit and the Royal Costume and how much each part cost.</p>
 </div></article>
-<article><div><h3>Atalhos, ordenação e coleta rápida</h3><span class="s full">Provado em jogo</span></div><div><p>Usar e equipar itens por tecla ou pela barra de ações, ordenar mochilas e recolher o loot com um clique para a mochila escolhida de cada categoria.</p>
+<article><div><h3> Shortcuts, sorting and quick collection</h3><span class="s full">Verified in game</span></div><div><p>Use and equip items by key or by the action bar, sort backpacks and collect the loop with one click for the chosen backpack of each category.</p>
 </div></article>
-<article><div><h3>Gold Pouch e Loot Pouch</h3><span class="s full">Provado em jogo</span></div><div><p>A bolsa da loja guarda moedas à vontade, em páginas, e fica sempre no primeiro lugar do inbox da loja. O dono do servidor pode transformá-la em Loot Pouch: a coleta rápida passa a guardar nela qualquer loot, e The Lootmonger compra tudo de uma vez. Dá para trocar de um modo para o outro quando quiser, sem perder o que está guardado.</p>
-<p class="note">Compra, moedas, pagamento, coleta, páginas, venda, morte e troca de modo foram provados em jogo. A bolsa com 2.000 itens passou só por teste automático.</p>
+<article><div><h3>Gold Pouch and Loot Pouch</h3><span class="s full">Verified in game</span></div><div><p>The store pouch holds coins in pages and always occupies the first store inbox slot. The owner can convert it to a Loot Pouch: quick loot stores any eligible loot in it, and The Lootmonger buys the contents together. The modes can be switched at any time without losing stored items.</p>
+<p class="note">Purchases, coins, payments, quick loot, pages, selling, death and mode switching were verified in game. A pouch containing 2,000 items has only been tested automatically.</p>
 </div></article>
-<article><div><h3>Página do personagem e rankings</h3><span class="s full">Provado em jogo</span></div><div><p>Resumo, mortes, conquistas, itens, títulos, inspeção, bênçãos e rankings.</p>
-<p>A página de outro personagem abre pela janela Social, para quem ele permite.</p>
-<p class="note">Os rankings só passaram por teste automático.</p>
+<article><div><h3> Character page and rankings</h3><span class="s full">Verified in game</span></div><div><p> Summary, deaths, achievements, items, titles, inspection, blessings and rankings.</p>
+<p>The page of another character opens through the Social window, for whom it allows.</p>
+<p class="note">The rankings only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Camas e treino offline</h3><span class="s full">Provado em jogo</span></div><div><p>Quem usa uma cama escolhe o que treinar e sai do jogo deitado nela. Volta treinado e recuperado, mesmo depois de o servidor reiniciar.</p>
-<p class="note">O treino pelas estátuas só passou por teste automático.</p>
+<article><div><h3>Beds and offline training</h3><span class="s full">Verified in game</span></div><div><p> Anyone who uses a bed chooses what to train and leaves the game lying in it. He returns trained and recovered even after the server restarts.</p>
+<p class="note">Statue training only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Treino com exercise weapons</h3><span class="s full">Provado em jogo</span></div><div><p>O personagem bate sozinho em um dummy, público ou de casa, e gasta uma carga a cada 2 segundos. Os amigos veem na lista que ele está treinando.</p>
-<p class="note">O aviso aos amigos, as interrupções e o dummy de casa só passaram por teste automático.</p>
+<article><div><h3> Training with exercise weapons</h3><span class="s full">Verified in game</span></div><div><p>The character hits a dummy alone, public or from home, and spends a load every two seconds. Friends see on the list he&#x27;s training.</p>
+<p class="note">The warning to friends, the interruptions and the home dummy only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Inatividade</h3><span class="s half">Teste automático</span></div><div><p>Quem fica parado recebe um aviso e depois sai do jogo.</p>
+<article><div><h3>Inactivity</h3><span class="s half">Automated testing</span></div><div><p> Those who stand still receive a warning and then leave the game.</p>
 </div></article>
-</section><section class="group" id="combate"><h2>Combate e caça</h2>
-<article><div><h3>Armas, magias e runas</h3><span class="s full">Provado em jogo</span></div><div><p>Combate corpo a corpo, à distância e com varinha, com munição da aljava. Magias e runas têm espera própria e por grupo. Há fogo, veneno, pressa, paralisia, invisibilidade, escudo de mana e outras condições. Quem monta um servidor muda todas as magias e runas, dos jogadores e dos monstros, em tabelas simples, com um guia ao lado. As magias podem ser miradas no cursor, na mira ou no alvo.</p>
-<p class="note">Das magias dos jogadores, cura, cura pelo nome, ataque no alvo e em área, pressa, invocação, Magic Wall, uma runa de ataque e um golpe do Monk foram provados em jogo. Das 300 dos monstros, quatro foram provadas em jogo. As demais passaram em teste automático.</p>
+</section><section class="group" id="combate"><h2> Combat and hunting</h2>
+<article><div><h3>Weapons, spells and runes</h3><span class="s full">Verified in game</span></div><div><p>Melee, ranged and wand combat, with ammunition from the quiver. Spells and runes have individual and group cooldowns. Conditions include fire, poison, haste, paralysis, invisibility and magic shield. Owners can configure player and monster spells and runes through simple tables with accompanying guides. Spells can be aimed at the cursor, crosshair or target.</p>
+<p class="note"> Of the players&#x27; magic, cure, cure by name, attack on target and area, haste, invocation, Magic Wall, a rune of attack and a blow from Monk were proved in play. Of the 300 of the monsters, four were proved in play. The others passed in automatic test.</p>
 </div></article>
-<article><div><h3>Comida e poções</h3><span class="s full">Provado em jogo</span></div><div><p>São 147 comidas e 22 poções, com as superior mana potions e as distilled já nas lojas. O próprio servidor cuida delas e das escadas, e quem monta um servidor muda tudo em duas listas simples.</p>
-<p class="note">A recusa por nível e vocação, o antídoto e a poção de escudo só passaram em teste automático.</p>
+<article><div><h3>Food and potions</h3><span class="s full">Verified in game</span></div><div><p> There are 147 food and 22 potions, with the superior mana potions and the distillished already in the stores. The server himself takes care of them and the stairs, and the one who mounts a server changes everything in two simple lists.</p>
+<p class="note">The refusal by level and vocation, the antidote and the potion of shield only passed automatic testing.</p>
 </div></article>
-<article><div><h3>Monstros</h3><span class="s full">Provado em jogo</span></div><div><p>Nascem nos seus lugares, perseguem, atacam, usam magias e deixam loot. Quando perdem o alvo, voltam andando para casa. Monstros sem ninguém por perto dormem e não gastam processamento. Cada um é uma tabela curta, fácil de mudar, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/monsters/README.md">guia</a>.</p>
+<article><div><h3>Monsters</h3><span class="s full">Verified in game</span></div><div><p> They&#x27;re born in their places, they chase, they attack, they use magic and they leave the loot. When they lose the target, they walk home. Monsters with no one around sleep and don&#x27;t spend processing. Each is a short table, easy to change, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/monsters/README.md"> guide</a>.</p>
 </div></article>
-<article><div><h3>Morte e bênçãos</h3><span class="s full">Provado em jogo</span></div><div><p>Quem morre perde experiência e habilidade, pode deixar itens no corpo e volta no templo com a vida cheia. Bênçãos reduzem a perda, luta injusta também, e novatos não perdem nada para outros jogadores.</p>
+<article><div><h3> Death and blessings</h3><span class="s full">Verified in game</span></div><div><p> Those who die lose experience and skill, can leave items in the body and return to the temple with full life. Blessings reduce loss, unfair struggle as well, and novices lose nothing to other players.</p>
 </div></article>
-<article><div><h3>PvP e skulls</h3><span class="s full">Provado em jogo</span></div><div><p>Modos expert, modo seguro, molduras de luta, skulls de todas as cores e mortes divididas entre quem participou. Entrar na luta de um amigo e a vingança têm teste automático.</p>
+<article><div><h3>PvP and skulls</h3><span class="s full">Verified in game</span></div><div><p> Expert modes, safe mode, fighting frames, skulls of all colors and deaths divided between those who participated. Enter a friend’s fight and revenge have automatic testing.</p>
 </div></article>
-<article><div><h3>Analisadores de caçada</h3><span class="s full">Provado em jogo</span></div><div><p>Somam loot, suprimentos, dano e cura de cada um e da party. O líder pode reiniciar a sessão e escolher os preços.</p>
+<article><div><h3>Hunting Analyzers</h3><span class="s full">Verified in game</span></div><div><p>Add loot, supplies, damage and healing of each and the party. The leader can restart the session and choose prices.</p>
 </div></article>
-<article><div><h3>Misc e Bonus Analyser</h3><span class="s full">Provado em jogo</span></div><div><p>Duas janelas do nosso cliente. Uma conta quantas vezes cada charm, imbuement e tier agiu na sessão, e quanto fez. A outra mostra os eventos do dia, as concoctions ativas e quanto falta para comer ou beber cada uma de novo.</p>
-<p class="note">O cliente oficial não tem estas janelas. Os efeitos mais raros têm teste automático.</p>
+<article><div><h3>Misc and Bonus Analyser</h3><span class="s full">Verified in game</span></div><div><p>Two windows in our client. One counts how often each charm, imbuement and tier activated in the session and its effect. The other shows daily events, active concoctions and their food or drink cooldowns.</p>
+<p class="note">The official client does not have these windows. Rarer effects have automated tests.</p>
 </div></article>
-<article><div><h3>Cinco tipos de mundo</h3><span class="s full">Provado em jogo</span></div><div><p>Open, optional, retro open, hardcore e retro hardcore, cada um com as próprias regras de ataque, passagem, campos mágicos e morte.</p>
-<p class="note">Os cinco foram provados em jogo nas lutas entre dois jogadores: quem pode ferir quem, marcas e experiência.</p>
+<article><div><h3> Five kinds of world</h3><span class="s full">Verified in game</span></div><div><p>Open, optional, retro open, hardcore and retro hardcore, each with their own rules of attack, passage, magical fields and death.</p>
+<p class="note">The five were proved in play in the fights between two players: who can hurt who, brands and experience.</p>
 </div></article>
-<article><div><h3>Optional PvP e opções do exiva</h3><span class="s full">Provado em jogo</span></div><div><p>Num mundo optional PvP, jogadores não se atacam fora de guerra de guildas, e cada um escolhe quem pode encontrá-lo com o exiva.</p>
+<article><div><h3> Optional PvP and exiva options</h3><span class="s full">Verified in game</span></div><div><p>In an optional world PvP, players don&#x27;t attack each other out of guild war, and each chooses who can meet the exiva.</p>
 </div></article>
-<article><div><h3>Chefes e baú de recompensa</h3><span class="s full">Provado em jogo</span></div><div><p>Cada pessoa que lutou contra o chefe recebe a própria parte, conforme o que fez na luta. Ela pode ser pega na sacola do corpo ou depois, no baú de recompensa. Chefes raros também deixam gemas da Roda.</p>
-<p class="note">A sacola no corpo do chefe só passou por teste automático. São 82 salas de chefe com alavanca. Dois clientes entraram em 77 delas e viram 68 chefes; as outras cinco, que pedem mais jogadores ou mudam com o dia, só passaram em teste automático. As lutas do Grand Master Oberon e do Faceless Bane foram feitas inteiras, com as regras próprias de cada um. Chefes que só caem depois de uma tarefa na sala, como The Dread Maiden e Anomaly, foram vencidos só em teste automático. Os 18 chefes da Soul War, Rotten Blood, Dangerous Depths e Kilmaresh foram enfrentados no cliente, e 12 caíram; os outros seis pedem a mecânica da sala, conferida só em teste automático.</p>
+<article><div><h3> Bosses and reward chest</h3><span class="s full">Verified in game</span></div><div><p> Every person who fought against the boss gets their own share, as you did in the fight. She can be picked up in the body bag or later, in the reward chest. Rare chiefs also leave the Wheel gems.</p>
+<p class="note">The bag on the boss’s body only went through automatic testing. It’s 82 boss rooms with lever. Two clients entered 77 of them and saw 68 bosses; the other five, who ask for more players or change with the day, have only passed an automatic test. The fights of Grand Master Oberon and Faceless Bane were made whole, with the rules of each one. Chiefs who only fall after a task in the room, such as The Dread Maiden and Anomaly, were won only in automatic testing. The 18 heads of Soul War, Rotten Blood, Dangerous Depths and Kilmaresh were faced in the client, and 12 fell; the other six ask for the mechanics of the room, checked only in automatic testing.</p>
 </div></article>
-<article><div><h3>Dificuldade dos chefes</h3><span class="s full">Provado em jogo</span></div><div><p>Em Mimar Haffar, Maior Domus e Phosphorus, a alavanca abre uma janela para escolher o nível da luta. Vencer um nível libera os próximos.</p>
-<p class="note">As lutas inteiras de Maior Domus e Phosphorus, com o prêmio, foram provadas em jogo no primeiro nível. Em Mimar Haffar, a janela e a entrada.</p>
+<article><div><h3> Difficulty of the bosses</h3><span class="s full">Verified in game</span></div><div><p>In Mimar Haffar, Major Domus and Phosphorus, the lever opens a window to choose the level of the fight. Winning a level releases the next.</p>
+<p class="note">The entire fights of Major Domus and Phosphorus, with the prize, were proved in play on the first level. In Mimar Haffar, the window and the entrance.</p>
 </div></article>
-<article><div><h3>Hazard de Gnomprona</h3><span class="s full">Provado em jogo</span></div><div><p>A Gnomadness deixa cada um escolher o quanto as criaturas dos Gnomprona Gardens são perigosas. O nível aparece ao lado do nome e vale para o grupo todo.</p>
-<p class="note">A conversa, os prêmios, o grupo, a esquiva e a luta inteira contra The Primal Menace foram provados em jogo. O nível que ela libera só passou por teste automático.</p>
+<article><div><h3>Gnomprona Hazard</h3><span class="s full">Verified in game</span></div><div><p>Gnomadness lets each one choose how dangerous the Gnomprona Gardens creatures are. The level appears next to the name and goes for the whole group.</p>
+<p class="note">The conversation, the prizes, the group, the elusive and the entire fight against The Primal Menace were proved in play. The level she releases has only undergone automatic testing.</p>
 </div></article>
-<article><div><h3>Soulpit e Animus Mastery</h3><span class="s full">Provado em jogo</span></div><div><p>Um núcleo de alma no obelisco abre a arena contra a criatura dele, para até cinco jogadores. Quem vencer as quatro ondas ganha a maestria dela, com mais experiência para sempre.</p>
-<p class="note">A luta, a maestria e o bônus foram provados em jogo com dois jogadores. A janela de soulseals também. A troca de núcleos, as quedas e os poderes da última criatura só passaram por teste automático.</p>
+<article><div><h3>Soulpit and Animus Mastery</h3><span class="s full">Verified in game</span></div><div><p>A core of soul in the obelisk opens the arena against his creature, for up to five players. Whoever wins the four waves wins her mastery, with more experience forever.</p>
+<p class="note">The fight, mastery and bonus were proved in play with two players. The soulseals window as well. The exchange of cores, falls and powers of the last creature only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Echo Raids e Echo Wardens</h3><span class="s full">Provado em jogo</span></div><div><p>Ecos parados nas áreas de caça chamam uma pequena raid da mesma criatura quando alguém pisa neles. Algumas vêm com um Echo Warden, que fortalece as outras e deixa prêmios garantidos.</p>
-<p class="note">Um eco com Echo Warden, os prêmios e a marca no bestiário foram provados em jogo com dois jogadores. As outras formações, a volta dos ecos e os que ficam no lugar de criaturas mortas só passaram por teste automático.</p>
+<article><div><h3>Echo Raids and Echo Wardens</h3><span class="s full">Verified in game</span></div><div><p> Echoes stopped in hunting areas call a small raid of the same creature when someone steps on them. Some come with an Echo Warden, which strengthens the others and leaves guaranteed prizes.</p>
+<p class="note">An echo with Echo Warden, the prizes and the mark on the bestiary were proved in play with two players. The other formations, the return of echoes and those who stand in place of dead creatures have only undergone automatic testing.</p>
 </div></article>
-<article><div><h3>Raids</h3><span class="s half">Teste automático</span></div><div><p>Invasões de monstros com avisos e ondas. São 122, cada uma com seu intervalo em dias, e os monstros que sobram vão embora depois de algumas horas. As que têm aviso aparecem no mapa da Cyclopedia uma hora antes, para quem descobriu a área.</p>
-<p class="note">Avisos e ondas foram provados em jogo com dois clientes, antes de as raids serem refeitas. Os intervalos, a saída dos monstros e as raids novas só passaram por teste automático. Falta: confirmar parte dos intervalos e das quantidades, e fazer as raids que têm regras próprias, como a do Nimmersatt, e a entrada da arena do Morshabaal.</p>
+<article><div><h3>Raids</h3><span class="s half">Automated testing</span></div><div><p> Monster invasions with warnings and waves. It is 122, each with its interval in days, and the monsters left leave after a few hours. Those with warning appear on the Cyclopedia map an hour earlier, for those who discovered the area.</p>
+<p class="note"> Warnings and waves were proved in play with two clients before the raids were redone. The intervals, the exit of the monsters and the new raids only passed an automatic test. Missing: confirm part of the intervals and quantities, and make the raids that have their own rules, such as that of the Nimmersatt, and the entrance of the Morshabaal arena.</p>
 </div></article>
-<article><div><h3>Tibiadrome e preparados</h3><span class="s full">Provado em jogo</span></div><div><p>A arena de Thais, com ondas cada vez mais fortes, dois modificadores por rodada, ranking, prêmios e a troca de pontos com o Lorenzo. Os preparados dão resistência, dano, loot em dobro e outros efeitos por uma hora.</p>
-<p class="note">Entrar em grupo, vencer uma onda, sair, trocar pontos com o Lorenzo e beber um preparado foram provados em jogo com dois jogadores. O fim da rodada e o sorteio dos prêmios só passaram por teste automático.</p>
+<article><div><h3>Tibiadrome and concoctions</h3><span class="s full">Verified in game</span></div><div><p>The Thais arena, with increasingly strong waves, two modifiers per round, rankings, prizes and the exchange of points with Lorenzo. The preparations give resistance, damage, double loot and other effects for an hour.</p>
+<p class="note"> Joining a group, winning a wave, going out, exchanging points with Lorenzo and drinking a prepared one were proved in play with two players. The end of the round and the draw of prizes only went by automatic test.</p>
 </div></article>
-<article><div><h3>Bônus de nível baixo</h3><span class="s full">Provado em jogo</span></div><div><p>Quem está começando ganha mais experiência, e o cliente mostra quanto.</p>
+<article><div><h3>Low level bonuses</h3><span class="s full">Verified in game</span></div><div><p> Whoever&#x27;s starting gets more experience, and the client shows how much.</p>
 </div></article>
-</section><section class="group" id="evolucao"><h2>Evolução</h2>
-<article><div><h3>Roda do Destino e gemas</h3><span class="s full">Provado em jogo</span></div><div><p>As 36 fatias, os quatro domínios, as gemas e as melhorias de magia das cinco vocações. Aplicar pontos, revelar, trocar bônus, melhorar grau e desmontar gemas foi testado com o cliente.</p>
-<p class="note">Com a roda cheia e uma gema encaixada, o dano, a vida, o Avatar e o Gift of Life foram vistos numa luta. Falta ver cada bônus sozinho.</p>
+</section><section class="group" id="evolucao"><h2> Progression</h2>
+<article><div><h3> Wheel of Destiny and Gems</h3><span class="s full">Verified in game</span></div><div><p>The 36 slices, the four domains, the gems and the magic enhancements of the five vocations. Apply points, reveal, exchange bonuses, improve grade and disassemble gems has been tested with the client.</p>
+<p class="note"> With the wheel full and a stone attached, the damage, the life, the Avatar and the Gift of Life were seen in a fight. There&#x27;s every bonus left to see alone.</p>
 </div></article>
-<article><div><h3>Proficiência de armas</h3><span class="s full">Provado em jogo</span></div><div><p>Caçar ensina o personagem sobre a arma que ele usa. Cada nível libera um perk, e até dois deles podem ser transformados com dust. Os 36 tipos de perk existem.</p>
-<p class="note">Roubo de vida, roubo de mana e mana por morte foram medidos numa luta com o cliente e deram a conta exata. Os outros efeitos passaram por teste automático.</p>
+<article><div><h3> Weapons proficiency</h3><span class="s full">Verified in game</span></div><div><p>Hunting teaches the character about the weapon he uses. Each level releases a perk, and up to two of them can be turned into dust. The 36 types of perk exist.</p>
+<p class="note">Life theft, mana and mana theft by death were measured in a fight with the client and gave the exact account. The other effects underwent automatic testing.</p>
 </div></article>
-<article><div><h3>Efeitos da forja em combate</h3><span class="s full">Provado em jogo</span></div><div><p>Onslaught, Ruse, Momentum, Transcendence e Amplification acontecem na luta e aparecem na janela de habilidades.</p>
+<article><div><h3> Effects of the forge in combat</h3><span class="s full">Verified in game</span></div><div><p>Onslaught, Ruse, Momentum, Transcendence and Amplification happen in the fight and appear in the skill window.</p>
 </div></article>
-<article><div><h3>Janela da forja</h3><span class="s full">Provado em jogo</span></div><div><p>Fusão, transferência, convergência, conversão de dust em slivers e cores (em qualquer lugar), histórico, e monstros influenciados e fiendish.</p>
+<article><div><h3>Forging Window</h3><span class="s full">Verified in game</span></div><div><p>Fusion, transfer, convergence, conversion of dust to slivers and colors (anywhere), historical, and influenced monsters and fiendish.</p>
 </div></article>
-<article><div><h3>Avisos na tela</h3><span class="s half">Teste automático</span></div><div><p>Faixas e capturas automáticas ao subir de nível ou habilidade, conquistar algo, conhecer uma criatura, vencer um chefe, ganhar roupas e montarias, morrer ou ser atacado por outro jogador.</p>
+<article><div><h3>On-screen Warnings</h3><span class="s half">Automated testing</span></div><div><p> Automatic tracks and captures when rising level or skill, conquering something, meeting a creature, winning a boss, winning clothes and riding, dying or being attacked by another player.</p>
 </div></article>
-<article><div><h3>Bestiário, charms e bosstiário</h3><span class="s full">Provado em jogo</span></div><div><p>Progresso por criatura, 25 charms com três níveis, chefes escolhidos e a criatura e o chefe do dia.</p>
+<article><div><h3>Bestiary, charms and pestiary</h3><span class="s full">Verified in game</span></div><div><p> Progress by creature, 25 charms with three levels, chosen bosses and the creature and the boss of the day.</p>
 </div></article>
-<article><div><h3>Conquistas</h3><span class="s half">Teste automático</span></div><div><p>Ganhas por roupas, montarias, caçadas, viagens, missões e bestiário. A lista e o que cada uma pede ficam em <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/achievements/README.md">arquivos simples</a>.</p>
+<article><div><h3>Achievements</h3><span class="s half">Automated testing</span></div><div><p>You win for clothes, riding, hunting, travel, missions and bestiary. The list and what each asks stay in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/achievements/README.md"> simple files</a>.</p>
 </div></article>
-<article><div><h3>Prey</h3><span class="s full">Provado em jogo</span></div><div><p>Três espaços com bônus de dano, defesa, experiência ou loot contra um monstro escolhido.</p>
+<article><div><h3>Prey</h3><span class="s full">Verified in game</span></div><div><p> Three spaces with damage bonus, defense, experience or loot against a chosen monster.</p>
 </div></article>
-<article><div><h3>Quadro de tarefas</h3><span class="s full">Provado em jogo</span></div><div><p>Tarefas de caça, com a opção de elite, tarefas da semana e a loja de pontos. Só quem tem a tarefa vê a marca no monstro. Dificuldades, prêmios e preços ficam em <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/task-board/README.md">arquivos simples</a>.</p>
-<p class="note">A entrega de itens, a melhoria do talismã e as compras da loja de pontos passaram só por teste automático.</p>
+<article><div><h3>Task Board</h3><span class="s full">Verified in game</span></div><div><p>Hunting tasks, with the elite option, tasks of the week and the point shop. Only those who have the task see the mark on the monster. Difficulties, prizes and prices stay in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/task-board/README.md"> simple files</a>.</p>
+<p class="note">The delivery of items, the improvement of the talisman and the purchases of the dot shop went through only automatic testing.</p>
 </div></article>
-<article><div><h3>Imbuements</h3><span class="s full">Provado em jogo</span></div><div><p>Melhorias temporárias no equipamento, feitas no altar ou com pergaminho.</p>
+<article><div><h3>Imbuements</h3><span class="s full">Verified in game</span></div><div><p> Temporary improvements in equipment, made at the altar or with parchment.</p>
 </div></article>
-<article><div><h3>Mapa da Cyclopedia</h3><span class="s full">Provado em jogo</span></div><div><p>Áreas descobertas pelos pontos de interesse, velocidade para quem explora, doações para os monstros voltarem mais rápido, criaturas de cada lugar e invasões no mapa. Há um <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/cyclopedia-map/README.md">guia</a> para mudar as regras.</p>
+<article><div><h3>Map of Cyclopedia</h3><span class="s full">Verified in game</span></div><div><p> Areas discovered by the points of interest, speed for those exploring, donations for monsters to return faster, creatures from each place and invasions on the map. There&#x27;s one <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/cyclopedia-map/README.md"> guide</a> to change the rules.</p>
 </div></article>
-</section><section class="group" id="economia"><h2>Cidade e economia</h2>
-<article><div><h3>NPCs e lojas</h3><span class="s full">Provado em jogo</span></div><div><p>Conversa em janela própria, compra e venda. Já são 894 nomes de NPC que respondem. Criar um é escrever uma tabela com roupa, loja e respostas, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/npcs/README.md">guia</a>. Banco e descontos de viagem se ligam com uma linha.</p>
-<p class="note">Conversa, loja, lista da loja, banco, viagem paga e resposta antes do cumprimento foram provados em jogo.</p>
+</section><section class="group" id="economia"><h2>Towns and economy</h2>
+<article><div><h3>NPCs and shops</h3><span class="s full">Verified in game</span></div><div><p> Self-window chat, purchase and sale. Already there are 894 NPC names that respond. Creating one is writing a table with clothes, store and answers, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/npcs/README.md"> guide</a>. Bank and travel discounts connect with a line.</p>
+<p class="note">Conversations, shops, shop lists, banking, paid travel and replies before greeting were verified in game.</p>
 </div></article>
-<article><div><h3>Loja</h3><span class="s full">Provado em jogo</span></div><div><p>Montarias, roupas, contratados, bônus de experiência, premium, itens, troca de nome e de personagem principal, pagos com as Tibia Coins da conta. O que é só visual também aceita Cosmetic Tokens. Dá para presentear outro jogador com moedas transferíveis. Se algo não pode ser entregue, as moedas voltam. Mudar um preço ou criar uma promoção é mexer em uma linha, com um <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/store/README.md">guia</a>.</p>
-<p class="note">Falta: mudar de mundo de verdade. A janela já mostra as condições, mas ainda não há outro mundo para onde ir. Em jogo foram comprados montaria, decoração, contratado, bônus de experiência, premium, troca de nome e de personagem principal; os outros tipos passaram por teste automático.</p>
+<article><div><h3>Store</h3><span class="s full">Verified in game</span></div><div><p>Assemblements, clothes, hires, experience bonus, premium, items, name change and main character, paid with the Tibia Coins account. What is only visual also accepts Cosmetic Tokens. You can gift another player with transferable coins. If something cannot be delivered, the coins return. Change a price or create a promotion is to move on a line, with one <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/store/README.md"> guide</a>.</p>
+<p class="note">Missing: change the real world. The window already shows the conditions, but there is still no other world to go to. In game they were bought mount, decoration, hired, experience bonus, premium, name change and main character; the other types went through automatic testing.</p>
 </div></article>
-<article><div><h3>Eventos do ano</h3><span class="s half">Teste automático</span></div><div><p>Experiência, habilidade, loot, nascimento, forja, bestiário e bosstiário em dobro, chefes com espera menor e treino rápido. Cada evento começa e acaba sozinho na hora marcada. Criar um fim de semana de bônus é escrever quatro linhas, com um <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/events/README.md">guia</a>.</p></div></article>
-<article><div><h3>Festas do mundo</h3><span class="s full">Provado em jogo</span></div><div><p>Bruxas, uvas, piras, magos, bolo gigante, bebês demônios, Halloween, Natal e outras. Em várias delas o servidor inteiro junta uma quantidade e ganha dias de experiência, poções mais fortes ou outro prêmio. A quantidade e o prêmio mudam num arquivo só.</p><p class="note">Provadas em jogo com dois clientes: Bewitched, Autumn Vintage, The Lightbearer, The Colours of Magic e A Piece of Cake. As outras passaram só por teste automático. Falta: Orcsoberfest, Chyllfroest e Rise of Devovorga.</p></div></article>
-<article><div><h3>Mudanças do dia</h3><span class="s half">Teste automático</span></div><div><p>Portão de fúria, Yasir e Nightmare Isles são sorteados a cada server save. O quadro da guilda dos aventureiros e os pregoeiros contam o que há. A chance de cada um é do dono do servidor.</p><p class="note">Falta: várias mudanças menores do jogo oficial.</p></div></article>
-<article><div><h3>Recompensa diária e calendário</h3><span class="s full">Provado em jogo</span></div><div><p>Uma recompensa por dia no santuário, com sequência de dias, e os prêmios, os bônus e a montaria do calendário de aniversário. O dono do servidor escolhe o que cada dia dá: <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/daily-reward/README.md">prêmio diário</a> e <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/anniversary-calendar/README.md">calendário</a>.</p>
+<article><div><h3>Annual events</h3><span class="s half">Automated testing</span></div><div><p>Double experience, skill, loot, spawn, forge, bestiary and bosstiary, shorter boss cooldowns and faster training. Each event starts and ends automatically at its scheduled time. A bonus weekend takes four lines of configuration, with a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/events/README.md">guide</a>.</p></div></article>
+<article><div><h3>World events</h3><span class="s full">Verified in game</span></div><div><p>Witches, grapes, basins, wizards, giant cakes, demon babies, Halloween, Christmas and more. In several events, the entire server contributes to a goal and earns days of bonus experience, stronger potions or another reward. The required quantities and rewards are configurable in one file.</p><p class="note">Verified in game with two clients: Bewitched, Autumn Vintage, The Lightbearer, The Colours of Magic and A Piece of Cake. The others have only been tested automatically. Still missing: Orcsoberfest, Chyllfroest and Rise of Devovorga.</p></div></article>
+<article><div><h3>Daily world changes</h3><span class="s half">Automated testing</span></div><div><p>Fury Gate, Yasir and Nightmare Isles are selected randomly at each server save. The Adventurers' Guild board and town criers report which are active. The owner configures each chance.</p><p class="note">Still missing: several smaller changes from the official game.</p></div></article>
+<article><div><h3>Daily Reward and Calendar</h3><span class="s full">Verified in game</span></div><div><p>One reward a day at the shrine, with a sequence of days, and the prizes, bonuses and the montage of the birthday calendar. The server owner chooses what each day gives: <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/daily-reward/README.md"> daily prize</a>and<a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/anniversary-calendar/README.md"> calendar</a>.</p>
 </div></article>
-<article><div><h3>Presente para quem volta</h3><span class="s full">Provado em jogo</span></div><div><p>Quem fica muito tempo fora ganha 7 dias de premium, bônus de experiência e bênçãos ao voltar. Vem desligado; quem cuida do servidor escolhe o prazo.</p>
+<article><div><h3> Gift for those who come back</h3><span class="s full">Verified in game</span></div><div><p> Those who stay long away earn 7 days of premium, experience bonuses and blessings when they come back. It comes off; those who take care of the server chooses the deadline.</p>
 </div></article>
-<article><div><h3>Banco</h3><span class="s full">Provado em jogo</span></div><div><p>Depositar, sacar e trocar moedas. O saldo volta igual depois de reiniciar o servidor.</p>
+<article><div><h3>Database</h3><span class="s full">Verified in game</span></div><div><p>Deposit, withdraw and exchange coins. Balance returns equal after restarting the server.</p>
 </div></article>
-<article><div><h3>Depósito, stash e correio</h3><span class="s full">Provado em jogo</span></div><div><p>Guardar itens nas cidades, ver quantos há ao chegar perto do armário, procurar qualquer um deles, juntar material no supply stash e mandar cartas e pacotes, mesmo para quem está fora do jogo.</p>
+<article><div><h3>Deposit, stash and mail</h3><span class="s full">Verified in game</span></div><div><p>Store items in cities, see how many there are when you get close to the closet, look for any of them, gather material in the supply stash and send letters and packages, even for those who are out of the game.</p>
 </div></article>
-<article><div><h3>Market</h3><span class="s full">Provado em jogo</span></div><div><p>Ofertas de compra e venda que se completam mesmo com o outro jogador fora do jogo. Tibia Coins transferíveis também são vendidas e compradas por ouro, e o histórico da loja mostra os detalhes de cada venda.</p>
-<p class="note">Provado com dois clientes comprando e vendendo itens e moedas.</p>
+<article><div><h3>Market</h3><span class="s full">Verified in game</span></div><div><p> Purchase and sale offers that complete even with the other player out of the game. Tibia Coins transferable are also sold and purchased by gold, and the store&#x27;s history shows the details of each sale.</p>
+<p class="note">Proven with two clients buying and selling items and coins.</p>
 </div></article>
-<article><div><h3>Char Bazaar</h3><span class="s full">Provado em jogo</span></div><div><p>O jogador põe o próprio personagem em leilão pela janela do cliente, escolhe o preço, a data e o que destacar. Os lances são dados no site. No fim, o personagem passa para a conta de quem ganhou e quem vendeu recebe as moedas.</p>
-<p class="note">Criar pela janela, ser impedido de entrar à venda e jogar com o personagem comprado foram provados em jogo. Falta de pagamento e leilão sem lances têm teste automático.</p>
+<article><div><h3>Char Bazaar</h3><span class="s full">Verified in game</span></div><div><p>Players auction their own characters through the client window, choosing the price, date and featured attributes. Bids are placed on the website. At the end, the character is transferred to the winner's account and the seller receives the coins.</p>
+<p class="note">Creating an auction in the client, preventing login with a listed character and playing with a purchased character were verified in game. Payment failure and auctions without bids have automated tests.</p>
 </div></article>
-<article><div><h3>Casas e guildhalls</h3><span class="s full">Provado em jogo</span></div><div><p>Leilão, aluguel, convidados, decoração, saída e transferência. As 993 casas do mapa passaram no teste do banco.</p>
-<p class="note">Leilão, transferência, saída, aluguel, convites e camas foram provados em jogo.</p>
+<article><div><h3>Houses and guildhalls</h3><span class="s full">Verified in game</span></div><div><p>Auction, rent, guests, decoration, exit and transfer. 993 houses on the map passed the bank test.</p>
+<p class="note">Auction, transfer, exit, rent, invitations and beds have been proven in play.</p>
 </div></article>
-<article><div><h3>Contratados (hirelings)</h3><span class="s full">Provado em jogo</span></div><div><p>O dono chama o contratado pela lâmpada, dentro da própria casa. Ele cuida do banco, vende mercadorias, cozinha e abre o stash, conforme as habilidades compradas, e veste as roupas que o dono tiver. Continua no trabalho depois de reiniciar o servidor.</p>
-<p class="note">Os pratos só passaram por teste automático.</p>
+<article><div><h3>Hirelings</h3><span class="s full">Verified in game</span></div><div><p>The owner calls the contractor by the lamp, inside the house itself. He takes care of the bank, sells goods, cooks and opens the stash, as the skills purchased, and wears the clothes the owner has. He continues at work after restarting the server.</p>
+<p class="note">The dishes only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Troca segura</h3><span class="s full">Provado em jogo</span></div><div><p>Dois jogadores oferecem itens e a troca só acontece se os dois aceitarem o que viram. Mudar a oferta encerra a troca.</p>
+<article><div><h3>Secure trading</h3><span class="s full">Verified in game</span></div><div><p> Two players offer items and the exchange only happens if the two accept what they saw. Changing the offer closes the exchange.</p>
 </div></article>
-</section><section class="group" id="pessoas"><h2>Grupos e conversa</h2>
-<article><div><h3>Conversa</h3><span class="s full">Provado em jogo</span></div><div><p>Falar, sussurrar, gritar, mensagem privada e canais públicos, com limite contra excesso de mensagens e contra contas novas que só querem anunciar. Tutores silenciam no canal Help e a equipe silencia em todo lugar; sair do jogo não encurta o tempo. A equipe fala em vermelho para o mundo todo (<i>#b</i>) ou em um canal (<i>#c</i>).</p>
-<p class="note">O silêncio no canal Help só passou por teste automático.</p>
+</section><section class="group" id="pessoas"><h2>Groups and communication</h2>
+<article><div><h3>Chat</h3><span class="s full">Verified in game</span></div><div><p>Speaking, whispering, yelling, private messages and public channels, with limits against spam and newly created advertising accounts. Tutors can mute the Help channel and staff can mute everywhere; logout does not shorten mute duration. Staff can speak in red to the whole world (<i>#b</i>) or a channel (<i>#c</i>).</p>
+<p class="note">The silence on the Help channel only went through automatic testing.</p>
 </div></article>
-<article><div><h3>Comandos da equipe</h3><span class="s full">Provado em jogo</span></div><div><p>Ficar invisível para os jogadores (<i>/ghost</i>), silenciar (<i>/mute</i>), ver quem joga do mesmo endereço (<i>/mc</i>), gravar tudo (<i>/save</i>), limpar o chão (<i>/clean</i>), abrir, fechar ou desligar o mundo, criar itens e monstros, viajar e cuidar de personagens. Cada comando confere o que recebe, só existe para quem tem o cargo e fica anotado com o nome de quem usou.</p>
-<p class="note">A maior parte só passou por teste automático, um comando de cada vez, no mapa real. Falta: recarregar scripts com o servidor aberto.</p>
+<article><div><h3>Team commands</h3><span class="s full">Verified in game</span></div><div><p>Be invisible to the players (<i>/ghost</i>), mute (<i>/mute</i>), see who plays from the same address (<i>/mc</i>), record everything (<i>/save</i>), clean the floor (<i>/clean</i>), open, close or shut down the world, create items and monsters, travel and take care of characters. Each command checks what it receives, exists only for those who have the job and is noted with the name of the person who used it.</p>
+<p class="note"> Most of it only went through automatic testing, one command at a time, on the actual map. Missing: reload scripts with the open server.</p>
 </div></article>
-<article><div><h3>Assistir a um jogador ao vivo</h3><span class="s full">Provado em jogo</span></div><div><p>Para a equipe: <i>/spy nome</i> mostra na hora o que aquele jogador vê: o mapa em volta, a vida, os itens, as mochilas abertas e o que se fala perto dele. Ele não percebe. <i>/spy cancel</i> traz de volta ao próprio corpo, no lugar exato onde ele ficou. Se o jogador sair, a volta é automática.</p>
-<p class="note">Conversas particulares, canais e janelas como a loja e o market não aparecem. Só foi provado com o OTClient. Falta: abrir a transmissão para os jogadores assistirem.</p>
+<article><div><h3>Watching a player live</h3><span class="s full">Verified in game</span></div><div><p>For staff: <i>/spy name</i> shows what the player sees in real time: the surrounding map, health, items, open backpacks and nearby conversations. The player is unaware. <i>/spy cancel</i> returns staff to their body at its original location. If the player logs out, the return is automatic.</p>
+<p class="note">Private conversations, channels and windows such as the store and market are not shown. Verified only with OTClient. Still missing: opening the broadcast to other players.</p>
 </div></article>
-<article><div><h3>Banimentos e contas congeladas</h3><span class="s full">Provado em jogo</span></div><div><p>A equipe bane pelo jogo com <i>/ban</i>, <i>/ipban</i> e <i>/unban</i>. Quem é banido sai na hora e não entra de novo até o prazo acabar. O que é decidido no site também vale: banimento da conta ou do endereço e conta congelada tiram do jogo em até 30 segundos.</p>
-<p class="note">O banimento de endereço e a conta congelada só na economia passaram por teste automático.</p>
+<article><div><h3> Frozen bans and accounts</h3><span class="s full">Verified in game</span></div><div><p>The team bane for the game with <i>/ban</i>, <i>/ipban</i>and<i>/unban</i>. Who is banned leaves on time and does not enter again until the deadline expires. What is decided on the site also applies: banishment of the account or the address and frozen account remove from the game in up to 30 seconds.</p>
+<p class="note">The ban on address and frozen account only in the economy have passed automatic testing.</p>
 </div></article>
-<article><div><h3>Denúncias</h3><span class="s full">Provado em jogo</span></div><div><p>O jogador denuncia uma fala, um texto escrito, um nome ou um erro do jogo. O servidor guarda o que foi dito de verdade, sem confiar no que o cliente envia. A equipe lê e resolve tudo em jogo, com <i>/reports</i>.</p>
-<p class="note">Denunciar bot e erro do jogo só passou por teste automático.</p>
+<article><div><h3>Complaint</h3><span class="s full">Verified in game</span></div><div><p>The player denounces a speech, a written text, a game name or a game error. The server stores what was actually said without relying on what the client sends. The team reads and resolves everything in play, with <i>/reports</i>.</p>
+<p class="note">Report bot and game error only passed automatic testing.</p>
 </div></article>
-<article><div><h3>Inspecionar outro jogador</h3><span class="s full">Provado em jogo</span></div><div><p>Ver o equipamento de alguém depois que essa pessoa permitir.</p>
+<article><div><h3>Inspect another player</h3><span class="s full">Verified in game</span></div><div><p> See someone&#x27;s equipment after that person allows it.</p>
 </div></article>
-<article><div><h3>Party</h3><span class="s full">Provado em jogo</span></div><div><p>Convidar, entrar, ver a vida dos companheiros e conversar no canal do grupo. A experiência já começa dividida. A lista mostra também as invocações, com vida e mana de quem está a até 30 campos.</p>
-<p class="note">Experiência dividida, invocações na lista e a mantra do monk foram provadas em jogo. O bônus por variedade de vocações tem teste automático.</p>
+<article><div><h3>Party</h3><span class="s full">Verified in game</span></div><div><p> Invite, enter, see the lives of the companions and talk on the channel of the group. The experience already begins divided. The list also shows the invocations, with life and mana of those who are up to 30 fields.</p>
+<p class="note">Divided experience, list invocations and the monk mantra have been proven in play. The bonus by variety of vocations has automatic testing.</p>
 </div></article>
-<article><div><h3>Procurar grupo</h3><span class="s full">Provado em jogo</span></div><div><p>Anunciar um grupo com níveis, vocações, vagas e horário, receber pedidos e conversar no canal do grupo.</p>
+<article><div><h3>Group finder</h3><span class="s full">Verified in game</span></div><div><p>Announce a group with levels, vocations, vacancies and hours, receive requests and talk on the group channel.</p>
 </div></article>
-<article><div><h3>Guildas</h3><span class="s full">Provado em jogo</span></div><div><p>Emblemas, canal (com convidados de fora), mensagem do dia, banco da guilda e guerras.</p>
-<p class="note">Falta: criar a guilda e mudar membros dentro do jogo. O que é feito pelo site ainda não chega lá.</p>
+<article><div><h3>Guilds</h3><span class="s full">Verified in game</span></div><div><p>Emblems, channel (with external guests), message of the day, guild bank and wars.</p>
+<p class="note">Still missing: creating guilds and changing membership in game. Changes made through the website do not yet reach the game.</p>
 </div></article>
-<article><div><h3>Amigos da conta</h3><span class="s full">Provado em jogo</span></div><div><p>Pela janela Social, contas se convidam e viram amigas, em três grupos: contato, amigo e amigo próximo. Cada conta escolhe o que cada grupo e os desconhecidos veem dela, esconde insígnias e bloqueia quem não quer.</p>
+<article><div><h3> Friends of the account</h3><span class="s full">Verified in game</span></div><div><p> Through the Social window, accounts invite each other and become friends, in three groups: contact, friend and close friend. Each account chooses what each group and the unknowns see from it, hides insignia and blocks those who do not want.</p>
 </div></article>
-<article><div><h3>Amigos (VIP) e canais privados</h3><span class="s full">Provado em jogo</span></div><div><p>Lista de amigos com grupos e aviso de entrada e saída, válida para a conta inteira, e canal próprio com convidados. Nos canais fechados aparece quem está, quem entra e quem sai.</p>
+<article><div><h3>VIP friends and private channels</h3><span class="s full">Verified in game</span></div><div><p> List of friends with groups and notice of entry and exit, valid for the entire account, and own channel with guests. On closed channels appears who is, who enters and who leaves.</p>
 </div></article>
-</section><section class="group" id="conteudo"><h2>Conteúdo</h2>
-<article><div><h3>Scripts do jogo</h3><span class="s full">Provado em jogo</span></div><div><p>Alavancas, baús, comandos e acontecimentos do mundo ficam em Lua. São cerca de 3 mil arquivos na pasta do próprio servidor, e todos carregam sem erro. As missões já estão no formato do Kinetix, e os eventos do mundo também.</p>
+</section><section class="group" id="conteudo"><h2>Content</h2>
+<article><div><h3>Game scripts</h3><span class="s full">Verified in game</span></div><div><p>Levers, chests, commands and world events are written in Lua. About 3,000 files live in the server's own directory, all loading without errors. Quests and world events now use the Kinetix format.</p>
 </div></article>
-<article><div><h3>Portas</h3><span class="s full">Provado em jogo</span></div><div><p>Portas comuns, trancadas com chave, de nível e de missão. Onde fica cada uma está numa lista simples, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/map/README.md">um guia</a>.</p>
+<article><div><h3>Doors</h3><span class="s full">Verified in game</span></div><div><p>Regular doors, key-locked doors, level doors and quest doors. Their locations are defined in a simple list, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/map/README.md">a guide</a>.</p>
 </div></article>
-<article><div><h3>Ferramentas</h3><span class="s full">Provado em jogo</span></div><div><p>Corda, pá, picareta, machete, foice, faca de cozinha, pé de cabra, colher, vara de pescar, regador, faca de obsidiana, estaca abençoada, espremedor, trituradores de gemas, relógios, as ferramentas de agente, as armas que quebram objetos e o moedor de madeira, com o que 28 missões e lugares pedem delas. A corda e a pá são do próprio servidor, e uma lista simples diz onde funcionam; as outras estão na linguagem de scripts do Kinetix.</p>
-<p class="note">Falta: os móveis dentro de casas, as grades de madeira, cavar a areia comum, cortar cana e parte dos usos em missões só passaram em teste automático. As poções da Feaster of Souls e da Grimvale Quest, feitas com o que se mói, ainda não existem.</p>
+<article><div><h3>Tools</h3><span class="s full">Verified in game</span></div><div><p>Rope, shovel, pickaxe, machete, scythe, kitchen knife, goat&#x27;s foot, spoon, fishing rod, sprinkler, obsidian knife, blessed stake, squeezer, gem grinders, clocks, agent tools, weapons that break objects and wood grinder, with what 28 missions and places ask of them. The rope and shovel are from the server itself, and a simple list tells where they work; the others are in the script language of Kinetix.</p>
+<p class="note">Missing: furniture inside houses, wooden railings, digging the common sand, cutting cane and part of the uses in missions have only passed automatic testing. The potions of the Fester of Souls and Grimvale Quest, made with what they grind, do not yet exist.</p>
 </div></article>
-<article><div><h3>Itens de uso e objetos</h3><span class="s full">Provado em jogo</span></div><div><p>Sacolas, pratos especiais, montarias, roupas e familiares em item, brinquedos, fantasias, moedas e conversores, barris de poção, dados, tapetes, balões, janelas, camas, lâmpadas e enfeites. Também líquidos, massas e forno, vasos de flores, instrumentos, rojões, kits de móveis, o pergaminho do templo, a pedra do aventureiro e os 39 itens que domam ou ligam montarias. Ficam em listas simples, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/items/README.md">um guia</a> para criar os seus.</p>
-<p class="note">Falta: parte dos itens só passou em teste automático, como o elixir que copia anéis, a caixa de música que doma montarias, os kits de cama, a limpeza de ferrugem, o anel de ending e a maioria das montarias domadas. O Foxmouse ainda não existe entre os monstros.</p>
+<article><div><h3>Use items and objects</h3><span class="s full">Verified in game</span></div><div><p>Bags, special dishes, mounts, clothes and familiars as items, toys, costumes, coins and converters, potion barrels, dice, rugs, balloons, windows, beds, lamps and ornaments. Also liquids, pastas and oven, flower pots, instruments, rockets, furniture kits, the temple parchment, the adventurer&#x27;s stone and the 39 items that tame or connect mounts. They are in simple lists, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/items/README.md">a guide</a> to create your own.</p>
+<p class="note">Missing: part of the items only passed automatic testing, such as the elixir that copies rings, the music box that tames mounts, the bed kits, rust cleaning, the ending ring and most tamed mounts. Foxmouse does not yet exist among monsters.</p>
 </div></article>
-<article><div><h3>Passagens, alavancas e elevadores</h3><span class="s full">Provado em jogo</span></div><div><p>Portais, poços e outras passagens ficam numa lista simples, com o destino e quem pode passar: nível, vocação, premium ou missão. Há <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/passages/README.md">um guia</a>. Também os elevadores, os vagões, os altares dos elementos, a guilda dos aventureiros, Dawnport, a prisão de Roshamuul e a Mummy's Curse.</p>
-<p class="note">Falta: a maior parte das passagens, os vagões, os elevadores de Rathleton, a prisão e a Mummy's Curse só passaram em teste automático, no mapa real. Um segundo elevador de Rathleton ainda não se move, e uma corda de Oskayaat não leva a lugar nenhum. A arena de Thais, que o oficial tirou, não voltou.</p>
+<article><div><h3>Passages, levers and elevators</h3><span class="s full">Verified in game</span></div><div><p>Portals, wells and other passages are on a simple list, with the destination and who can pass: level, vocation, premium or mission. There&#x27;s <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/passages/README.md">a guide</a> . . Also the elevators, the wagons, the altars of the elements, the guild of the adventurers, Dawnport, Roshamuul Prison and Mummy&#x27;s Curse.</p>
+<p class="note">It is missing: most of the passages, the wagons, the Rathleton elevators, the prison and the Mummy&#x27;s Curse have only passed automatic testing on the royal map. A second Rathleton elevator still does not move, and an Oskayat rope leads nowhere. Thais arena, which the officer took, has not returned.</p>
 </div></article>
-<article><div><h3>Chefes com truques e rotinas do mundo</h3><span class="s full">Provado em jogo</span></div><div><p>Omrafir, The Pale Count, Zavarash, Gaz'haragoth e outros fazem o que os jogadores contam de cada luta. Rashid troca de cidade a cada dia, os cavalos alugados voltam para a estação e Dawnport avisa a hora de partir. As <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/free-quests/README.md">quests que já vêm abertas</a> e os <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/ambience/README.md">sons das cidades</a> ficam em listas simples.</p>
-<p class="note">Falta: em jogo foram vistos Omrafir, The Pale Count, Zavarash, Rashid, a entrada sem premium e as quests abertas. Os outros só passaram em teste automático, no mapa real. A última forma dos minions de Death Priest Shargon ainda não existe.</p>
+<article><div><h3> Chiefs with tricks and routines of the world</h3><span class="s full">Verified in game</span></div><div><p>Omrafir, The Pale Count, Zavarash, Gaz&#x27;haragoth and others do what players tell of each match. Rashid changes town every day, the rented horses return to the station and Dawnport warns the time to leave. As <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/free-quests/README.md"> questions that are already open</a> and <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/ambience/README.md"> sounds of cities</a>are stored in simple lists.</p>
+<p class="note">Missing: Omrafir, The Pale Count, Zavarash, Rashid, the premium-free entry and open quests were seen. The others have only passed automatic testing on the real map. The last form of Death Priest Shargon minions is not yet available.</p>
 </div></article>
-<article><div><h3>Baús de quests</h3><span class="s full">Provado em jogo</span></div><div><p>São 365 baús, ossadas e estantes numa lista só, com o que cada um dá e a quem. Quem monta o mapa também pode pôr os prêmios dentro do baú no editor, sem escrever nada. Há <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/quest-chests/README.md">um guia</a>.</p>
-<p class="note">Falta: dois foram abertos no cliente. Todos os outros passaram em teste automático, no mapa real.</p>
+<article><div><h3> Chests of quests</h3><span class="s full">Verified in game</span></div><div><p>It&#x27;s 365 chests, boned and shelves on a single list, with what each gives and to whom. Whoever sets up the map can also put the prizes inside the chest in the editor without writing anything. There&#x27;s <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/quest-chests/README.md">a guide</a>.</p>
+<p class="note">Missing: two were opened in the client. All others passed automatic testing on the actual map.</p>
 </div></article>
-<article><div><h3>Pisos e armadilhas</h3><span class="s full">Provado em jogo</span></div><div><p>Água para nadar, água funda onde só se respira com capacete, banheira, armadilhas, placas que pedem nível ou missão, conta do depósito, pegadas na neve, forno e bolo. Tudo em listas curtas, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">um guia</a>.</p>
-<p class="note">Falta: a armadilha de lobo, o capacete de mergulho e a conta do depósito só passaram em teste automático.</p>
+<article><div><h3>Tiles and traps</h3><span class="s full">Verified in game</span></div><div><p>Water to swim, deep water where you only breathe with helmet, bathtub, traps, plates that ask for level or mission, deposit account, footprints in the snow, oven and cake. All in short lists, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">a guide</a>.</p>
+<p class="note">Missing: The wolf trap, the diving helmet and the deposit account only passed an automatic test.</p>
 </div></article>
-<article><div><h3>Rotinas de jogadores e do servidor</h3><span class="s full">Provado em jogo</span></div><div><p>Itens iniciais, bênçãos de iniciante, descanso e treino fora do jogo, familiar que volta com o dono, troca de nome obrigatória, recorde de jogadores e salvamento diário com aviso minuto a minuto.</p>
-<p class="note">Falta: o salvamento diário e a volta do familiar só passaram em teste automático.</p>
+<article><div><h3>Player and server routines</h3><span class="s full">Verified in game</span></div><div><p> Initial items, beginner&#x27;s blessings, rest and training out of the game, family who comes back with the owner, mandatory name change, players&#x27; record and daily save with minute-to-minute warning.</p>
+<p class="note">Missing: the daily rescue and the return of the family only passed an automatic test.</p>
 </div></article>
-<article><div><h3>Pedras encantadas e Feyrist</h3><span class="s full">Provado em jogo</span></div><div><p>Pedras que encantam o Rainbow Shield, as Firewalker Boots, o Helmet of the Ancients e a Dracoyle Statue, os santuários que levam a Feyrist, a máquina das Elemental Spheres, a fonte da Lion’s Rock e a máscara de marfim de Kilmaresh.</p>
-<p class="note">Falta: a esfera do monk nas Elemental Spheres. A máquina, as botas e a volta de Feyrist só passaram em teste automático.</p></div></article>
-<article><div><h3>Missões</h3><span class="s full">Provado em jogo</span></div><div><p>Diário de missões, com as que a pessoa escolhe acompanhar, e o progresso de cada personagem. Os textos ficam em <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/quests/README.md">um arquivo por quest</a>. A The Queen of the Banshees foi feita inteira no cliente, com o servidor reiniciado no meio. Ela e mais de 50 pequenas e médias, além das lutas da Heart of Destruction, Cults of Tibia, Grave Danger, Feaster of Souls, Forgotten Knowledge, The Dream Courts, The Secret Library, Ferumbras' Ascension, Soul War, Rotten Blood, Dangerous Depths, Kilmaresh, The First Dragon, Hero of Rathleton, Threatened Dreams, The Rookie Guard, Grimvale, Make Believe, Percht Queen e Killing in the Name of..., e dos clássicos The Pits of Inferno, The Ancient Tombs, The Gravedigger of Drefia, The Inquisition, Demon Oak, The Hidden City of Beregar, Elemental Spheres, The Dreamer's Challenge, In Service of Yalahar, The New Frontier, Wrath of the Emperor e Bigfoot's Burden, e das tarefas de Oramond e Roshamuul, da arena de Svargrond e dos Deeplings, já estão no formato do Kinetix, um arquivo para cada uma, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/quests/README.md">um guia</a>.</p>
-<p class="note">Falta: fazer as longas do começo ao fim, e algumas partes que ainda não existem, como o ritual de Realm of Dreams, as invasões de A Pirate’s Tail e parte de Grimvale. Das pequenas e médias, algumas partes foram provadas em jogo e quase todas as outras só em teste automático.</p>
+<article><div><h3>Enchanted stones and Feyrist</h3><span class="s full">Verified in game</span></div><div><p>Stones that delight Rainbow Shield, Firewalker Boots, Helmet of the Ancients and Dracoyle Statue, shrines that lead to Feyrist, the Elemental Spheres machine, Lion’s Rock fountain and Kilmaresh’s ivory mask.</p>
+<p class="note">Missing: the sphere of the monk in Elemental Spheres. Feyrist&#x27;s machine, boots and back only passed automatic testing.</p></div></article>
+<article><div><h3>Quests</h3><span class="s full">Verified in game</span></div><div><p>Quest log with player-selected tracked quests and individual character progress. Text is stored in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/quests/README.md">one file per quest</a>. The Queen of the Banshees was completed in the client with a server restart in the middle. It and more than 50 small and medium quests, the fights of Heart of Destruction, Cults of Tibia, Grave Danger, Feaster of Souls, Forgotten Knowledge, The Dream Courts, The Secret Library, Ferumbras' Ascension, Soul War, Rotten Blood, Dangerous Depths, Kilmaresh, The First Dragon, Hero of Rathleton, Threatened Dreams, The Rookie Guard, Grimvale, Make Believe, Percht Queen and Killing in the Name of..., the classics The Pits of Inferno, The Ancient Tombs, The Gravedigger of Drefia, The Inquisition, Demon Oak, The Hidden City of Beregar, Elemental Spheres, The Dreamer's Challenge, In Service of Yalahar, The New Frontier, Wrath of the Emperor and Bigfoot's Burden, as well as Oramond and Roshamuul tasks, the Svargrond arena and the Deeplings, now use the Kinetix format, with one file per quest and <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/quests/README.md">a guide</a>.</p>
+<p class="note"> There are: make the long from beginning to end, and some parts that still do not exist, such as the ritual of Realm of Dreams, the invasions of A Pirate’s Tail and part of Grimvale. Of the small and medium-sized, some parts were proved in play and almost all others only in automatic testing.</p>
 </div></article>
-<article><div><h3>Cartas, placas e livros</h3><span class="s full">Provado em jogo</span></div><div><p>Ler e escrever em itens de texto. As placas e os livros do mapa ficam numa lista simples, com <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/map/README.md">um guia</a>.</p>
+<article><div><h3>Letters, signs and books</h3><span class="s full">Verified in game</span></div><div><p>Reading and writing text items. Map signs and books are defined in a simple list, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/map/README.md">a guide</a>.</p>
 </div></article>
-</section><section class="group" id="base"><h2>Servidor</h2>
-<article><div><h3>Vários mundos</h3><span class="s half">Teste automático</span></div><div><p>Cada mundo é um servidor com banco próprio. Contas, senhas e premium são do site e valem para todos.</p>
-<p class="note">Falta: recusar personagem de outro mundo, o que depende do site.</p>
+</section><section class="group" id="base"><h2>Server</h2>
+<article><div><h3> Various Worlds</h3><span class="s half">Automated testing</span></div><div><p> Each world is a server with its own bank. Accounts, passwords and premiums are from the site and are valid for everyone.</p>
+<p class="note">Missing: Refuse character from another world, which depends on the site.</p>
 </div></article>
-<article><div><h3>Muitos jogadores</h3><span class="s half">Teste automático</span></div><div><p>2.000 jogadores simulados entraram, caçaram e saíram do servidor sem perder nenhum item fora das mortes.</p>
-<p class="note">Falta: testar por horas seguidas, em disco de servidor e com jogadores de verdade.</p>
+<article><div><h3> Many players</h3><span class="s half">Automated testing</span></div><div><p> 2,000 simulated players entered, hunted and exited the server without losing any items outside of the killings.</p>
+<p class="note">Missing: test for hours in a row, on server disk and with real players.</p>
 </div></article>
-<article><div><h3>Página da saúde do servidor</h3><span class="s half">Teste automático</span></div><div><p>Mostra no navegador os jogadores, o ritmo do jogo, a memória e o banco, com a última hora em gráficos e um aviso quando algo vai mal. Só abre no computador do servidor.</p>
-<p class="note">Vem desligada: basta ativar <code>[status]</code> na configuração. Programas de monitoramento podem ler <code>/metrics</code>.</p>
+<article><div><h3>Server health page</h3><span class="s half">Automated testing</span></div><div><p>Shows players, the pace of the game, the memory and the bank in the browser, with the last hour in graphics and a warning when something goes wrong. It only opens on the server computer.</p>
+<p class="note">Comes off: just activate <code>[status]</code> in configuration. Monitoring programs can read <code>/metrics</code>.</p>
 </div></article>
-<article><div><h3>Cópia de segurança</h3><span class="s half">Teste automático</span></div><div><p>De tempos em tempos o servidor copia o banco do jogo e o do site, do mesmo instante e sem parar o jogo. Guarda as últimas e uma por dia, e restaura com um comando que nunca grava por cima de um banco com dados.</p>
-<p class="note">Vem desligada: basta ativar <code>[backup]</code> na configuração. Usa os programas que vêm com o MySQL. Falta medir com um banco grande.</p>
+<article><div><h3>Backup</h3><span class="s half">Automated testing</span></div><div><p> From time to time the server copies the game bank and the website database, from the same instant and without stopping the game. Saves the last and one a day, and restores with a command that never records over a database with data.</p>
+<p class="note">Comes off: just activate <code>[backup]</code> in the configuration. Use the programs that come with MySQL. There is a large bank to measure.</p>
 </div></article>
-<article><div><h3>Começar do zero</h3><span class="s full">Provado em jogo</span></div><div><p>Com dois bancos MySQL vazios, o servidor cria as tabelas do jogo e as de contas. O site completa o resto e cuida de criar a conta e do login.</p>
-<p class="note">O site mostra o que acontece no jogo: nível, vocação, rankings, mortes, quem está online e a criatura e o chefe do dia. Isso foi conferido com testes automáticos e abrindo as páginas, ainda sem jogadores dentro. Falta: as guildas.</p>
+<article><div><h3> Start from scratch</h3><span class="s full">Verified in game</span></div><div><p> With two empty MySQL banks, the server creates the game tables and accounts tables. The site completes the rest and takes care to create the account and login.</p>
+<p class="note">The website shows current game data: level, vocation, rankings, deaths, online players and the creature and boss of the day. This has been checked through automated tests and by opening the pages without players online. Guilds are still missing.</p>
 </div></article>
-<article><div><h3>Personagens vindos do Canary</h3><span class="s half">Teste automático</span></div><div><p>Uma ferramenta à parte, em Python, copia itens, missões, bestiário, casas e guildas para o banco do jogo, sem alterar nada no antigo. O servidor não faz mais isso.</p>
-<p class="note">Quem começa do zero não precisa dela. Vem na pasta <code>tools</code>; o LEIA-ME explica como usar.</p>
+<article><div><h3> Characters from Canary</h3><span class="s half">Automated testing</span></div><div><p>A separate tool, in Python, copies items, missions, bestiary, houses and guilds to the game bank, without changing anything in the old one. The server does not do that anymore.</p>
+<p class="note"> Whoever starts from scratch doesn&#x27;t need it. Comes in the folder <code>tools</code>; READ ME HOW TO USE IT.</p>
 </div></article>
-<article><div><h3>Proteções da conexão</h3><span class="s half">Teste automático</span></div><div><p>Limite de conexões por endereço, tempo máximo de envio e corte de quem não acompanha o ritmo das mensagens.</p>
+<article><div><h3> Connection protections</h3><span class="s half">Automated testing</span></div><div><p> Limit of connections by address, maximum time of sending and cutting of those who do not follow the rhythm of the messages.</p>
 </div></article>
-<article><div><h3>Taxas do servidor</h3><span class="s half">Teste automático</span></div><div><p>Experiência por faixa de nível, habilidade, magia, loot, bestiário e proficiência podem ser ajustados na configuração.</p>
+<article><div><h3>Server fees</h3><span class="s half">Automated testing</span></div><div><p> Experience by level range, skill, magic, loot, bestiary and proficiency can be adjusted in configuration.</p>
 </div></article>
-</section><section class="group" id="falta"><h2>O que falta</h2>
-<article><div><h3>Preparação para abrir ao público</h3><span class="s none">Falta fazer</span></div><div><p>Teste longo com jogadores de verdade e conferência final de cada sistema com o cliente oficial.</p>
+</section><section class="group" id="falta"><h2>What remains</h2>
+<article><div><h3> Preparation to open to the public</h3><span class="s none">Remaining work</span></div><div><p>Long trial with real players and final conference of each system with the official client.</p>
 </div></article>
 </section></div></main>
 <footer>
 <div class="in">
-<p>Criado e mantido por <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Código aberto sob a licença <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. A origem do conteúdo de terceiros está nos <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/README.md#créditos">créditos</a>.</p>
-<p>Dúvidas, erros e ideias: <a href="https://discord.gg/guYz4wAeTp">Discord do Kinetix</a>.</p>
-<p>Projeto independente, sem vínculo com a CipSoft. Tibia é marca registrada da CipSoft GmbH. Este site não usa nenhuma arte do jogo.</p>
+<p> Created and maintained by <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Open source under license <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. The origin of the third party content is in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/README.md#créditos"> credits</a>.</p>
+<p> Questions, mistakes and ideas: <a href="https://discord.gg/guYz4wAeTp">Kinetix Discord</a>.</p>
+<p> Independent project, no link with CipSoft. Tibia is a trademark of CipSoft GmbH. This site uses no art of the game.</p>
 </div>
 </footer>
 <script src="js/map.js"></script>

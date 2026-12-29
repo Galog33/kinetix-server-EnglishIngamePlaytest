@@ -1,35 +1,35 @@
-# Itens de uso e objetos do mapa
+# Use items and map objects
 
-Cada arquivo cuida de um assunto, e quase todos são listas: para mudar um número ou acrescentar um item, basta mexer na linha dele.
+ Each file takes care of a subject, and almost all are lists: to change a number or add an item, just touch on its line.
 
-| O que você quer mudar | Arquivo |
+|  What you want to change | File |
 |---|---|
-| O que sai de sacolas, caixas e embrulhos | `surprises.lua` |
-| Prêmios das sacolas dos grandes chefes | `../../lib/reward_bags.lua` |
+|  What comes out of bags, boxes and packages | `surprises.lua` |
+| Grand Boss Bag Awards | `../../lib/reward_bags.lua` |
 | Pratos especiais e cupcakes | `gourmet.lua` |
-| Preparados do Tibiadrome | `concoctions.lua` |
-| Itens que dão montaria, roupa ou familiar | `mounts.lua`, `outfits.lua`, `familiars.lua` |
+|  Tibiadrome ready | `concoctions.lua` |
+| Items that give mounting, clothing or family | `mounts.lua`, `outfits.lua`, `familiars.lua` |
 | Fantasias e brinquedos | `costumes.lua`, `toys.lua` |
-| Limpar ferrugem e lodo, bilhete, cofrinho e argila | `cleaning.lua`, `luck.lua` |
-| Moedas e conversores | `coins.lua` |
-| Lâmpadas, mesas e enfeites que mudam ao usar | `../objects/switching.lua` |
-| Tapetes, balões, janelas e camas de casa | `../objects/furnishing.lua`, `windows.lua`, `beds.lua` |
-| Líquidos: o que cada um faz ao beber e onde derramar importa | `liquids.lua` |
-| Massa, forno, moinho e o que sai deles | `cooking.lua` |
+|  Clean rust and mud, ticket, piggy bank and clay | `cleaning.lua`, `luck.lua` |
+| Coins and converters | `coins.lua` |
+|  Lamps, tables and ornaments that change when using | `../objects/switching.lua` |
+| Carpets, balloons, windows and beds | `../objects/furnishing.lua`, `windows.lua`, `beds.lua` |
+| Liquids: what each one does when drinking and where spilling matters | `liquids.lua` |
+|  Mass, oven, mill and what comes out of them | `cooking.lua` |
 | Vasos de flores e sementes de gelo | `../../lib/items/flower_pots.lua`, `ice_flower_seeds.lua` |
-| Itens que domam montarias, com a chance de cada um | `taming.lua` |
-| Kits de móveis e rojões | `furniture_kits.lua`, `fireworks.lua` |
+| Items that tame mounts, with the chance of each | `taming.lua` |
+|  Furniture and rocket kits | `furniture_kits.lua`, `fireworks.lua` |
 | Instrumentos musicais | `../../lib/items/instruments.lua` |
-| Pergaminho do templo e pedra do aventureiro | `homeward.lua` |
+| Parchment of the temple and stone of the adventurer | `homeward.lua` |
 | Altar, pergaminhos e etcher de imbuement | `imbuing.lua` |
-| Pesca e o que se tira de corpos | `../../lib/tools/fishing.lua`, `obsidian_knife.lua`, `blessed_stake.lua` |
-| Gaiola, aquário, casinhas de fada e a exposição de Thais | `../objects/living.lua`, `thais_exhibition.lua` |
-| Barris de poção e armas de treino | `../objects/casks.lua`, `training.lua` |
-| Objetos que abrem uma janela do jogo | `../objects/services.lua` |
+|  Fishing and what you take from bodies | `../../lib/tools/fishing.lua`, `obsidian_knife.lua`, `blessed_stake.lua` |
+| Cage, aquarium, fairy houses and Thais exhibition | `../objects/living.lua`, `thais_exhibition.lua` |
+| Potion barrels and training weapons | `../objects/casks.lua`, `training.lua` |
+|  Objects that open a game window | `../objects/services.lua` |
 
-## Acrescentar uma sacola
+## Add a bag
 
-Em `surprises.lua`, uma linha por sacola:
+Em `surprises.lua`, one line per bag:
 
 ```lua
 [8853] = { effect = "gift", draws = {
@@ -39,12 +39,12 @@ Em `surprises.lua`, uma linha por sacola:
 } },
 ```
 
-- `draws` sorteia uma linha, `gives` dá todas e `picks` dá algumas diferentes, tantas quantas `count` disser.
-- `chance` é o peso da linha perto das outras: 10 sai o dobro de 5. Sem `chance`, vale 1.
+- `draws`  draw a line, `gives`  Gives them all and `picks`  gives some different, as many `count` disser.
+- `chance` is the weight of the line near the others: 10 comes out twice as much 5. No `chance`, vale 1.
 
 ## Cobrar e entregar
 
-Um item que vira outro, ou que é pago com outro, usa uma só função. Ou tudo acontece, ou nada acontece: ninguém perde o que pagou nem recebe duas vezes.
+An item that turns to another, or is paid with another, uses one function. Either everything happens, or nothing happens: no one loses what he paid or gets twice.
 
 ```lua
 local items = include("items")
@@ -59,26 +59,26 @@ on.use({
 })
 ```
 
-| Opção | O que é |
+| Option |  What is it? |
 |---|---|
-| `item`, `count` | O item usado e quantas unidades dele |
-| `items` | Vários itens, uma unidade de cada |
-| `carried` | Tipos e quantidades que o jogador tem com ele, como `{ { 285, 10 } }` |
-| `gives` | O que ele recebe, na mesma forma |
-| `overflow` | Para onde vai o que não couber: `"feet"` (o chão, o normal) ou `"store inbox"` |
+| `item`, `count` | The item used and how many units of it |
+| `items` |  Several items, one unit of each |
+| `carried` |  Types and quantities that the player has with him, like `{ { 285, 10 } }` |
+| `gives` |  What he gets, same way |
+| `overflow` |  Where does anything that doesn't fit go: `"feet"` (the floor, the normal) or `"store inbox"` |
 
-`items.trade` já avisa o jogador quando não dá. Para dar outro aviso, use `player:exchange`, que recebe as mesmas opções e devolve o motivo.
+`items.trade`  already warns the player when it is not possible. To give another warning, use `player:exchange`, who gets the same options and returns the motive.
 
-## Outras funções úteis
+## Other useful functions
 
-| Função | O que faz |
+|  Function | What it does |
 |---|---|
-| `player:start_wait("nome", segundos)`, `player:wait_left("nome")` | Espera guardada no personagem. Com `{ food = item }` ou `{ potion = item }` no fim, o Bonus Analyser a mostra |
-| `item:wear_out(n)` | Gasta cargas e devolve quantas restam; na última, o item some |
-| `player:give_mount("nome")`, `player:give_outfit("nome", 1)` | Pelo nome que está em `data/items` |
-| `player:strengthen({ slot = 5, lasts = 3600, plus = { melee = 10 } })` | Bônus por um tempo; dois da mesma casa (`slot`) não somam |
-| `player:concoct({ item = 36723, lasts = 3600, plus = { melee = 10 } })` | O mesmo, mas aparece na Cyclopedia como preparado e só corre com o jogador no jogo |
-| `player:hand(2874, 1, 14)` | Dá um item já cheio: o terceiro número é o líquido |
-| `player:achieve("nome")`, `player:count_toward("nome", 100)` | Conquista na hora, ou uma vez a mais das que ela pede |
+| `player:start_wait("name", seconds)`, `player:wait_left("name")` | Cooldown stored on the character. With `{ food = item }` or `{ potion = item }` as the final argument, the Bonus Analyser displays it |
+| `item:wear_out(n)` |  Spends loads and returns how many left; in the last, the item disappears |
+| `player:give_mount("nome")`, `player:give_outfit("nome", 1)` | ♪ By the name that's on ♪ `data/items` |
+| `player:strengthen({ slot = 5, lasts = 3600, plus = { melee = 10 } })` |  Bonus for a time; two from the same house (`slot`) do not add up |
+| `player:concoct({ item = 36723, lasts = 3600, plus = { melee = 10 } })` | The same, but appears in Cyclopedia as prepared and only runs with the player in the game |
+| `player:hand(2874, 1, 14)` |  Gives an item already full: the third number is the liquid |
+| `player:achieve("nome")`, `player:count_toward("nome", 100)` | Conquer on time, or once more than she asks |
 
-Um item que volta sozinho ao estado de antes, como um boneco que se mexe, tem o tempo em `data/items/items.xml`: `duration` e `decayto`.
+An item that goes back alone to the state of before, like a doll that moves, has time in `data/items/items.xml`: `duration` e `decayto`.

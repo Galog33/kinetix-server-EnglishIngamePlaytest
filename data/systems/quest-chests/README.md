@@ -1,30 +1,30 @@
-# Baús das quests
+# Chests of quests
 
-O que há nos baús, ossadas e estantes das quests, uma vez para cada personagem. Em `chests.toml`, cada linha é um baú:
+ What's in the chests, bones and shelves of the quests, once for each character. `chests.toml`, each line is a trunk:
 
 ```toml
 { at = [32171, 32197, 7], name = "shortswordbook", gives = [[2821, 1]], written = "traitors" },
 ```
 
-| Campo | O que faz |
+| Campo | What it does |
 |---|---|
-| `at` | Onde ele fica no mapa: x, y e andar |
-| `name` | O nome guardado no personagem. Cada baú tem o seu, e ele nunca muda: quem já abriu depende dele |
-| `quest` | No lugar de `name`, a missão do diário. Abre para quem está em `from` (0 se não disser) e leva a `to` (1 se não disser). De vários com a mesma missão, só um dá o prêmio |
-| `begun` | Só para quem já começou a missão |
-| `gives` | O que ele dá: tipo e quantidade de cada coisa. Ou vem tudo, ou nada |
-| `one_of` | No lugar de `gives`, sorteia uma destas |
-| `inside` | O tipo da sacola em que tudo vem |
-| `filled` | O líquido dos frascos e jarros, pelo número. 0 é vazio |
-| `key` | O número da porta que a chave abre |
-| `takes` | Um item que ele pede em troca |
-| `written` | O texto do livro ou bilhete, que fica no fim do arquivo |
-| `hours` | Depois de quantas horas há algo de novo |
-| `fades` | O que ele dá começa a se desfazer na hora |
-| `says`, `effect`, `achievement`, `also` | O que o jogador diz, o efeito, a conquista e outra missão que muda junto |
+| `at` |  Where it is on the map: x, y and walk |
+| `name` | The name saved in the character. Each chest has its own, and it never changes: whoever has opened it depends on it |
+| `quest` | In place of `name`The mission of the diary. Opens for those in `from` (0 if not said) and leads to `to`  Of several with the same mission, only one gives the prize |
+| `begun` |  Only for those who have already begun the mission |
+| `gives` |  What he gives: type and quantity of every thing. Either everything comes, or nothing |
+| `one_of` | In place of `gives`, draw one of these |
+| `inside` | The guy in the bag where everything comes |
+| `filled` | The liquid of the vials and jars by number 0 is empty |
+| `key` | The number of the door the key opens |
+| `takes` | An item he asks for in return |
+| `written` | The text of the book or ticket, which is at the end of the file |
+| `hours` |  After how many hours there's something new |
+| `fades` |  What he gives starts to break up on time |
+| `says`, `effect`, `achievement`, `also` |  What the player says, the effect, the conquest and another mission that changes together |
 
-## Baús feitos no editor de mapa
+## Chests made in the map editor
 
-Quem prefere montar o baú no editor não precisa desta lista: ponha os prêmios dentro dele, a marca de ação (action id) 2000 e um número único (unique id) que nenhum outro use. Cada personagem recebe uma cópia do que está dentro, e o baú continua cheio.
+ Those who prefer to mount the chest in the editor do not need this list: put the prizes inside it, the action id 2000 and a unique number (unique id) that no other uses. Each character gets a copy of what is inside, and the trunk remains full.
 
-Baú que pede mais do que isso tem o próprio script, em `data/scripts/quests`.
+ Chest that asks for more than that has its own script, in `data/scripts/quests`.

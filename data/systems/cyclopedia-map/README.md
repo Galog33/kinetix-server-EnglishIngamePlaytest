@@ -1,34 +1,34 @@
-# Mapa da Cyclopedia
+# Map of Cyclopedia
 
-As áreas que cada personagem descobre, os pontos de interesse e as doações. Mude, salve e abra o servidor de novo. Um valor errado aparece no console com o nome do arquivo e o motivo, e o servidor não abre até ser corrigido.
+The areas that each character discovers, the points of interest and donations. Change, save and open the server again. Wrong value appears on the console with the file name and the reason, and the server does not open until fixed.
 
-| Arquivo | O que tem |
+| File | Contents |
 |---|---|
-| `map.toml` | As regras: pontos por área, velocidade de quem explorou, doações, avisos de invasão |
-| `areas.toml` | As áreas, as partes de cada uma e a conquista de quem descobre tudo |
-| `points.toml` | Onde os pontos de interesse podem aparecer |
-| `passages.toml` | Entradas que o mapa mostra depois que a área está quase toda descoberta |
-| `ground.txt` | A qual parte pertence cada pedaço do mapa. Não é para editar à mão |
+| `map.toml` | The rules: points per area, speed of those who explored, donations, invasion notices |
+| `areas.toml` | The areas, the parts of each one and the conquest of those who discover everything |
+| `points.toml` |  Where points of interest may appear |
+| `passages.toml` | Inputs that the map shows after the area is almost all discovered |
+| `ground.txt` |  Which part belongs to each piece of the map. It is not for editing by hand |
 
-Guardar o progresso, cobrar as doações e acelerar os monstros é com o servidor.
+ Saving progress, charging donations and speeding up monsters is with the server.
 
-## O que se costuma mudar
+## What you usually change
 
-- **Mais fácil ou mais difícil:** `points_to_find` e `find_range`.
-- **Bônus de velocidade:** `[speed]`.
-- **Preço para os monstros voltarem mais rápido:** `price` em `[respawn]`. É de todo o servidor junto: baixe em um servidor pequeno.
-- **Um ponto em lugar ruim:** apague a posição dele em `points.toml`.
-- **Área sem Echo Raids:** `echoes = false` na parte, em `areas.toml`.
+- **Easier or harder:** `points_to_find` e `find_range`.
+- **Speed bonus:** `[speed]`.
+- **Price for monsters to return faster:** `price` em `[respawn]`. It is from all server together: download on a small server.
+- **One point in a bad place:**  Delete his position in `points.toml`.
+- ** Area without Echo Raids:** `echoes = false` in the part, in `areas.toml`.
 
-## Se você usa outro mapa
+## If you use another map
 
-O desenho das áreas e os números delas são do cliente e não mudam. Áreas onde o seu mapa é diferente podem ficar sem pontos: apague a linha da parte em `points.toml`, e ela deixa de contar.
+The design of the areas and their numbers are from the client and do not change. Areas where your map is different may run out of points: delete the line from the part in `points.toml`, e ela deixa de contar.
 
-## Nos seus scripts
+## In your scripts
 
 ```lua
-player:areas_discovered() -- quantas descobriu, e quantas há
-world.map_part(position) -- nome e número da parte onde fica um lugar
+player:areas_discovered() -- discovered and total area counts
+world.map_part(position) -- name and number of the map part containing a location
 world.show_raid("Minha invasão", { at = position, running = true }) -- no mapa
 world.show_raid("Minha invasão") -- tira
 ```

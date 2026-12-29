@@ -1,47 +1,47 @@
 # Quests
 
-Cada quest tem um arquivo, com os lugares, as regras e os textos dela. Para mudar uma, abra só o arquivo. Para tirar, apague-o. As lutas dos chefes ficam em `../fights`.
+ Each quest has a file, with its places, rules and texts. To change one, just open the file. To remove it, delete it. Boss fights stay in `../fights`.
 
-## Até onde o jogador chegou
+## How far the player has come
 
-O andamento é um número com nome, que começa em 0:
+The progress is a number with name, which starts at 0:
 
 ```lua
 player:quest("U8_1.TowerDefenceQuest.Questline")
 player:set_quest("U8_1.TowerDefenceQuest.Questline", 3)
 ```
 
-Os nomes ficam em `data/systems/quests/numbers.toml`, e o texto do diário em `data/systems/quests/log`, um arquivo por quest ([guia](../../systems/quests/README.md)). `player:forget_quest(nome)` apaga o valor, como se nunca tivesse começado: as portas de quest se fecham de novo.
+The names are defined in `data/systems/quests/numbers.toml`, and the quest log text in `data/systems/quests/log`, one file per quest ([guide](../../systems/quests/README.md)). `player:forget_quest(name)` clears the value as if the quest had never started, closing its quest doors again.
 
-## Peças prontas
+## Parts ready
 
 Ficam em `data/lib/quests`.
 
-| Peça | Para quê |
+|  Ask. |  What for? |
 |---|---|
-| `quests/places` | Pôr, tirar e trocar um item do mapa: paredes, rochas, pontes, alavancas. `places.gate` é a alavanca que abre um portão por um tempo, e `places.turn_for` troca um item por alguns segundos |
-| `quests/findings` | O que se acha uma vez: baú, ossada, estante. Ou cabe tudo na mochila, ou nada muda. Os baús simples não precisam de script: ficam em `data/systems/quest-chests` |
-| `quests/passages` | Um lugar que leva a outro, com condição e recusa |
-| `quests/hunts` | Uma morte que avança a quest de quem feriu o monstro, com o grupo ou sem |
-| `quests/errands` | O que um NPC pede para trazer: ele oferece, espera e recebe, tudo ou nada |
-| `quests/storyline` | A linha de uma quest longa: em que passo o jogador está, e o que cada NPC diz e muda nele. Veja `quests/farmine` e `data/npcs/zlak.lua` |
-| `quests/bigfoots` | Tarefas que se fazem uma vez por dia: um NPC dá, espera e paga, e o jogador sobe de posto. Os números de cada uma ficam numa tabela |
-| `quests/oramond` | O que cada voto de Oramond pede e o que os irmãos dos esgotos respondem. Cada tarefa conta sozinha, e o que sobra vale para o próximo voto |
-| `quests/roshamuul` | Quanto vale cada feito em Lower Roshamuul e os livros de Sandomo |
-| `quests/hunting_tasks`, `quests/hunting_talk` | As tarefas de caça de Killing in the Name of...: o que cada uma pede e paga numa tabela, e o que os NPCs respondem a cada passo |
-| `quests/deeplings` | Uma mudança do mundo em três fases: todos juntam pontos, e a próxima começa no dia seguinte |
-| `quests/svargrond_arena` | As três dificuldades da arena: preço, lutadores e prêmio de cada uma |
-| `quests/make_believe` | O que as lutas de Make Believe têm em comum |
-| `quests/interrogation` | As perguntas que os guardas da Inquisition respondem, em ordem |
-| `quests/drefia` | Em que passo do Coveiro de Drefia o jogador está; serve de modelo para quest de muitos passos |
-| `quests/taints` | Marcas que os chefes deixam em quem os vence, e que mudam as áreas da quest. A Soul War e a Rotten Blood usam |
-| `tools/quests` | Uma ferramenta usada em algo da quest: pá, picareta, faca, martelo, pé de cabra, colher, fire bug... |
-| `quests.use_on` | De `tools/quests`: um item que só serve a quests, usado num lugar, numa marca ou num tipo de coisa. Várias quests podem usar o mesmo item. Com `carried = true`, vale também para o que está na mochila |
-| `doorway` | Portas: `doorway.restrict` deixa passar só quem pode |
+| `quests/places` |  Put, take and change an item on the map: walls, rocks, bridges, levers. `places.gate` is the lever that opens a gate for a while, and `places.turn_for`  exchange an item for a few seconds |
+| `quests/findings` |  What you find once: chest, bone, shelf. Either it fits everything in the backpack, or nothing changes. Simple chests do not need script: they stay in `data/systems/quest-chests` |
+| `quests/passages` | A place that leads to another, with condition and refusal |
+| `quests/hunts` | A death that advances the question of who hurt the monster, with the group or without |
+| `quests/errands` |  What a NPC  asks to bring: he offers, waits and receives, all or nothing |
+| `quests/storyline` | The line of a long quest: where I pass the player is, and what each NPC It says and changes in it. `quests/farmine` e `data/npcs/zlak.lua` |
+| `quests/bigfoots` |  Tasks that are done once a day: a NPC  Give, wait and pay, and the player rises from rank. The numbers of each stay on a table |
+| `quests/oramond` |  What each vote of Oramond asks and what the brothers of the sewers answer. Each task counts alone, and what remains is for the next vote |
+| `quests/roshamuul` | How much is worth each done in Lower Roshamuul and the books of Sandomo |
+| `quests/hunting_tasks`, `quests/hunting_talk` | Killing in the Name of... hunting tasks: what each asks and pays on a table, and what the NPCs respond to every step |
+| `quests/deeplings` | A change of the world in three phases: everyone gathers points, and the next begins the next day |
+| `quests/svargrond_arena` | The three difficulties of the arena: price, fighters and prize of each |
+| `quests/make_believe` |  What Make Believe fights have in common |
+| `quests/interrogation` | The questions that the Inquisition guards answer in order |
+| `quests/drefia` | In what step of the Drefia Grave Digger the player is; serves as a model for question of many steps |
+| `quests/taints` | Brands that the bosses leave on who beats them, and that change the areas of the quest. Soul War and Rotten Blood use |
+| `tools/quests` | A tool used in something of the quest: shovel, pick, knife, hammer, crowbar, spoon, fire bug... |
+| `quests.use_on` | From `tools/quests`: a quest-only item used on a location, mark, or kind of object. Multiple quests may use the same item. With `carried = true`, it also works on items in the backpack. |
+| `doorway` | Doors: `doorway.restrict` only allows eligible players through. |
 
-## Exemplos
+## Examples
 
-Uma alavanca que abre e fecha uma parede:
+A lever that opens and closes a wall:
 
 ```lua
 local places = include("quests/places")
@@ -61,7 +61,7 @@ on.use({
 })
 ```
 
-Um portal para quem já fez uma parte:
+A portal for those who have already done a part:
 
 ```lua
 include("quests/passages").open({
@@ -73,7 +73,7 @@ include("quests/passages").open({
 })
 ```
 
-Um baú que dá uma vez a quem está na missão:
+A chest that gives once to those who are on the mission:
 
 ```lua
 include("quests/findings").add({
@@ -85,7 +85,7 @@ include("quests/findings").add({
 })
 ```
 
-Um pé de cabra que conserta algo:
+A crowbar that fixes something:
 
 ```lua
 include("tools/quests").want("crowbar", {
@@ -99,7 +99,7 @@ include("tools/quests").want("crowbar", {
 })
 ```
 
-Um monstro que conta:
+A monster that counts:
 
 ```lua
 include("quests/hunts").advance({ monster = "Nomad", quest = "MyQuest", from = 3, to = 4, party = true })
@@ -107,7 +107,7 @@ include("quests/hunts").advance({ monster = "Nomad", quest = "MyQuest", from = 3
 
 ## Cuidados
 
-- Tire primeiro, entregue depois, e só se tirou: `item:remove(1)` responde se conseguiu.
-- O que muda no mapa volta ao normal quando o servidor reabre. O que o script lembra em variáveis também.
-- `return false` quer dizer "não é comigo": outra quest, ou o uso comum do item, responde no lugar.
-- Prefira a posição ao número de marca (`action_id`). O mesmo número pode estar em outro lugar do mapa.
+- Take it off first, hand it over later, and you only got it out: `item:remove(1)`  Answer if you've got it.
+-  What changes on the map returns to normal when the server reopens. What the script remembers in variables as well.
+- `return false`  means "not with me": another question, or the common use of the item, responds in place.
+- Prefer the position to the mark number (`action_id`). The same number may be elsewhere on the map.

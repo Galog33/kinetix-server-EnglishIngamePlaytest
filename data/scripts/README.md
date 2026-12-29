@@ -1,20 +1,20 @@
-# Scripts do Kinetix
+# Kinetix Scripts
 
-Cada arquivo `.lua` desta pasta é lido sozinho quando o servidor abre. Para tirar algo, apague o arquivo; para criar, faça outro. Os nomes das pastas servem só para você se achar.
+ Each file `.lua` from this folder is read alone when the server opens. To remove something, delete the file; to create, do another. Folder names are only for you to find yourself.
 
-| Pasta | O que tem |
+| Directory | Contents |
 |---|---|
-| `spells/` | Magias e runas: [guia](spells/README.md) |
-| `items/`, `objects/` | Itens de uso e objetos do mapa: [guia](items/README.md) |
-| `floors/` | Pisos: água, armadilhas, placas, neve, forno, e as passagens de [`data/systems/passages`](../systems/passages/README.md) |
-| `weapons/` | Munição e armas de arremesso com efeito especial |
-| `players/` | O que acontece quando alguém entra, sai ou sobe de nível: itens iniciais, bênçãos, descanso, treino fora do jogo, familiar |
-| `fights/` | Salas de chefe com alavanca, Tibiadrome e lutas em fases: [guia](fights/README.md) |
-| `monsters/` | O que acontece quando certos monstros morrem, e o que eles deixam além do loot |
-| `quests/` | As missões, um arquivo para cada uma ([como escrever](quests/README.md)) |
-| `world/` | O servidor (salvamento diário, recorde de jogadores) e os lugares do mapa que não são missão: alavancas, elevadores, vagões, altares, Dawnport |
+| `spells/` | Magic and runes: [ guide](spells/README.md) |
+| `items/`, `objects/` | Use items and map objects: [ guide](items/README.md) |
+| `floors/` |  Floors: water, traps, plates, snow, oven, and the passages of [`data/systems/passages`](../systems/passages/README.md) |
+| `weapons/` | Ammunition and throwing weapons with special effect |
+| `players/` |  What happens when someone enters, exits or rises level: initial items, blessings, rest, training out of the game, family |
+| `fights/` |  Boss rooms with lever, Tibiadrome and fights in stages: [ guide](fights/README.md) |
+| `monsters/` |  What happens when certain monsters die, and what they leave beyond the loot |
+| `quests/` | The missions, one file for each ([ how to write](quests/README.md)) |
+| `world/` | The server (daily saving, player record) and the places on the map that are not mission: levers, elevators, wagons, altars, Dawnport |
 | `doors/` | Portas |
-| `commands/`, `staff/` | Comandos dos jogadores e da equipe |
+| `commands/`, `staff/` | Player and team commands |
 
 ## Comandos
 
@@ -35,22 +35,22 @@ on.say({
 })
 ```
 
-Escreva em `takes` o que o comando recebe, na ordem e separado por vírgulas. O servidor lê, confere e explica ao jogador o que está errado: `run` só começa com tudo certo.
+Escreva em `takes`  what the command receives, in order and separated by commas. The server reads, confers and explains to the player what is wrong: `run` It just starts with everything right.
 
-| Tipo | O que chega |
+|  Type |  What's enough? |
 |---|---|
-| `text` | O que foi escrito; `longest` é o limite de letras. No fim da lista, pode ter vírgulas |
-| `number` | Número inteiro entre `least` e `most` |
-| `choice` | Uma das opções de `of = { "on", "off" }` |
-| `player` | Jogador que está no jogo |
-| `character` | Personagem que pode estar fora: `character` (número), `name` e `vocation` |
-| `creature` | Jogador, monstro ou NPC |
-| `item`, `monster` | Número do item, por nome ou número; nome do monstro |
+| `text` |  What was written; `longest` At the end of the list, you can have commas. |
+| `number` | Entire number between `least` e `most` |
+| `choice` | One of the options of `of = { "on", "off" }` |
+| `player` | Player in the game |
+| `character` |  Character that may be out: `character` (number), `name` e `vocation` |
+| `creature` | Player, monster or NPC |
+| `item`, `monster` | Item number by name or number; monster name |
 | `position` | `100, 200, 7` |
 
-`optional = true` permite deixar de fora, `otherwise` diz o valor quando falta (`"oneself"` é quem falou) e `below = true` recusa alguém do mesmo cargo ou acima. Sem `takes`, o que veio depois da palavra está em `given.text`.
+`optional = true`  allows you to leave it out, `otherwise`  says the value when missing (`"oneself"` It's who said it) and `below = true`  refuses someone from the same position or above. `takes`, what came after the word is in `given.text`.
 
-Para a equipe, ponha `access`: `tutor`, `senior tutor`, `gamemaster`, `community manager` ou `god`. Para os outros o comando nem existe, e cada uso fica anotado no banco, na tabela `staff_deeds`.
+For the team, put `access`: `tutor`, `senior tutor`, `gamemaster`, `community manager` ou `god`. For others the command does not exist, and each use is noted in the bank, in the table `staff_deeds`.
 
 ## Pisos
 
@@ -65,15 +65,15 @@ on.step_in({
 })
 ```
 
-`step` traz `creature`, `item`, `position` e `from`. `on.step_out` é igual, para quem sai. No lugar de `type` pode ir `action_id`, `unique_id` ou `position`.
+`step` traz `creature`, `item`, `position` e `from`. `on.step_out` It's the same for people who go out. `type` You can go. `action_id`, `unique_id` ou `position`.
 
-| Evento | Quando | O que chega |
+|  Event | When |  What's enough? |
 |---|---|---|
-| `on.laid` | Um jogador põe algo sobre o item | `player`, `moved`, `item`, `position` |
-| `on.lifted` | Um jogador tira o item do chão | `player`, `moved`, `position` |
-| `on.worn`, `on.taken_off` | O item é vestido ou tirado | `player`, `item`, `slot` |
+| `on.laid` | A player places something on top of the item | `player`, `moved`, `item`, `position` |
+| `on.lifted` | A player lifts the item from the ground | `player`, `moved`, `position` |
+| `on.worn`, `on.taken_off` | The item is dressed or taken off | `player`, `item`, `slot` |
 
-## Jogadores, monstros e servidor
+## Players, monsters and server
 
 ```lua
 on.advance(function(event)
@@ -105,19 +105,19 @@ on.daily(20, 30, function()
 end)
 ```
 
-| Evento | Quando |
+|  Event | When |
 |---|---|
-| `on.login`, `on.logout` | Um jogador entra ou sai |
-| `on.advance` | Sobe de nível ou de habilidade: `player`, `skill`, `from`, `to` |
-| `on.death` | Um monstro com esse nome morre: `creature`, `corpse`, `killer`, `worst`, `position` |
-| `on.born` | Um monstro com esse nome aparece. A função recebe o monstro |
-| `on.kept(nome, ...)` | Muda algo guardado com `player:set_data(nome, valor)` |
+| `on.login`, `on.logout` | A player enters or leaves |
+| `on.advance` | High level or skill: `player`, `skill`, `from`, `to` |
+| `on.death` | A monster by that name dies: `creature`, `corpse`, `killer`, `worst`, `position` |
+| `on.born` | A monster with that name appears. The function receives the monster |
+| `on.kept(nome, ...)` | It changes something saved with `player:set_data(nome, valor)` |
 | `on.every(segundos, ...)` | De tempos em tempos |
-| `on.come_back` | Fecha a janela de morte sem ter morrido, como em certas missões |
-| `on.packet(número, ...)` | Chega um pacote que o cliente oficial não tem. Só para quem mudou o cliente |
-| `on.daily(hora, minuto, ...)` | Todo dia. No lugar da hora pode ir o nome de uma opção de `settings.toml` |
+| `on.come_back` |  Closes the death window without dying, as in certain missions |
+| `on.packet(número, ...)` |  There's a package that the official client doesn't have, just for those who changed the client. |
+| `on.daily(hour, minute, ...)` | Every day. The hour can be replaced by the name of a setting from `settings.toml` |
 
-Para um monstro deixar algo a mais, sem mexer no arquivo dele:
+So a monster can leave something else without messing with his file:
 
 ```lua
 on.startup(function()
@@ -125,11 +125,11 @@ on.startup(function()
 end)
 ```
 
-Sem `monster`, vale para todos. `count = { 1, 10 }` sorteia a quantidade.
+No `monster`, goes for everyone. `count = { 1, 10 }`  Draw the amount.
 
-## Valores em arquivo
+## Values in archive
 
-O que se muda sempre pode ficar em `systems/`, em um arquivo simples, e o script o lê:
+ What moves can always stay in `systems/`in a simple file, and the script reads it:
 
 ```lua
 local rules = system("my-event/rules") -- systems/my-event/rules.toml
@@ -137,7 +137,7 @@ local rules = system("my-event/rules") -- systems/my-event/rules.toml
 
 ## Armas
 
-As duas do exemplo já estão em `weapons/ammunition.lua`. Ataque, alcance e quem pode usar ficam em `items/items.xml`. Aqui só vai o que foge do comum, e nenhum script roda a cada tiro:
+The two of the example are already in `weapons/ammunition.lua`. Attack, reach and who can use stay in `items/items.xml` Here's just what escapes the common, and no script runs with each shot:
 
 ```lua
 local areas = include("areas")
@@ -146,4 +146,4 @@ weapon(3449, { area = areas.square1, effect = "fire area", black_skull = false }
 weapon(3448, { over_time = { condition = "poison", every = 4, hits = { 3, 3, 2, 2, 1 } } })
 ```
 
-`area` acerta também quem está em volta do alvo e nunca erra. `over_time` é o dano que vem aos poucos. Com `black_skull = false`, quem tem caveira preta não usa.
+`area` You also hit the people around the target and you never miss. `over_time` It's the damage that comes gradually. `black_skull = false`Black skulls don't wear them.

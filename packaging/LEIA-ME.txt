@@ -1,197 +1,195 @@
 KINETIX SERVER
 
-Servidor de MMORPG de código aberto para o protocolo 15.40.
-Ainda em desenvolvimento: serve para experimentar, não para abrir ao público.
-Faça cópia dos seus bancos antes de usar.
+Open-source MMORPG server for protocol 15.40.
+Still in development: intended for experimentation and playtesting, not for public deployment.
+Back up your databases before use.
 
 
-O QUE VEM NESTE PACOTE
+PACKAGE CONTENTS
 
-O servidor já compilado e a pasta data, com itens, monstros, NPCs, missões e
-scripts. Não é preciso instalar o Rust.
+The precompiled server and the data directory, with items, monsters, NPCs,
+quests and scripts. You do not need to install Rust.
 
 
-O QUE VOCÊ PRECISA TER
+REQUIREMENTS
 
-1. MySQL 8 instalado e funcionando.
-2. O site, que cria as contas e faz o login do cliente:
+1. MySQL 8 installed and running.
+2. The website, which creates accounts and handles client login:
    https://github.com/lucasgiovannibr/kinetix-aac
-3. O cliente do jogo:
+3. The game client:
    https://github.com/lucasgiovannibr/kinetix-otc
-   Ele é compilado por você: o endereço explica como e onde colocar os
-   arquivos do jogo.
-4. Dois arquivos do seu cliente 15.40 (pasta assets no oficial,
-   data/things/1540 no Kinetix OTC), copiados para data/items com estes nomes:
+   Build it yourself. The repository explains how and where to place the game files.
+4. Two files from your 15.40 client (assets in the official client,
+   data/things/1540 in Kinetix OTC), copied to data/items with these names:
 
-       appearances-....dat       vira   appearances.dat
-       proficiencies-....json    vira   proficiencies.json
+       appearances-....dat       becomes   appearances.dat
+       proficiencies-....json    becomes   proficiencies.json
 
-5. O mapa, em data/world. O conteúdo que vem no pacote foi feito para este,
-   com cerca de 185 MB:
+5. The map, in data/world. The included game content was created for this map,
+   approximately 185 MB:
    https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
-6. A chave RSA que combina com o cliente, na pasta do servidor, com o nome
-   key.pem. A do Kinetix OTC é a mesma de quase todos os servidores abertos:
+6. The RSA key matching the client, named key.pem in the server directory.
+   Kinetix OTC uses the same key as most open servers:
    https://github.com/opentibiabr/canary/blob/v3.6.1/key.pem
-   Ela é pública: serve para experimentar. Para abrir ao público, crie um par
-   só seu e troque também a chave do cliente.
+   This public key is intended for experimentation. For public deployment,
+   create your own key pair and change the client key as well.
 
-Nada disso vem neste pacote. Cada endereço acima explica como instalar a sua
-parte.
+These requirements are not included in the package. Each repository explains
+how to install its component.
 
 
-COMO USAR
+HOW TO USE
 
-1. No MySQL, entre como administrador (root) e crie dois bancos vazios, um do
-   jogo e um do site, e um usuário para os dois. Troque a senha:
+1. Log in to MySQL as an administrator (root) and create two empty databases,
+   one for the game and one for the website, plus a user for both. Choose a password:
 
        CREATE DATABASE kinetix;
        CREATE DATABASE website;
-       CREATE USER 'kinetix'@'localhost' IDENTIFIED BY 'uma-senha-sua';
+       CREATE USER 'kinetix'@'localhost' IDENTIFIED BY 'your-own-password';
        GRANT ALL ON kinetix.* TO 'kinetix'@'localhost';
        GRANT ALL ON website.* TO 'kinetix'@'localhost';
        SET PERSIST log_bin_trust_function_creators = 1;
 
-   Se o MySQL estiver no Docker, use '%' no lugar de 'localhost'. A última
-   linha deixa esse usuário instalar o site; sem ela, o MySQL recusa.
+   If MySQL is running in Docker, use '%' instead of 'localhost'. The final
+   statement permits this user to install the website; without it MySQL refuses.
 
-   O servidor cria as tabelas do primeiro banco e as de contas do segundo.
-   Já tem um banco do site com contas? Use esse no lugar do segundo.
+   The server creates the game tables in the first database and account tables
+   in the second. If you already have a website database with accounts, use it
+   instead of the second database.
 
-2. Windows: abra o iniciar.bat. Na primeira vez ele cria o config.toml e o
-   abre para você preencher.
+2. Windows: open iniciar.bat. The first run creates config.toml and opens it
+   for editing.
 
-   Linux: copie o exemplo e edite a cópia:
+   Linux: copy the example and edit the copy:
 
        cp config.example.toml config.toml
 
-3. No config.toml, informe:
+3. In config.toml, set:
 
-   [world]      name: o nome do mundo
-                max_players: quantos jogadores cabem (1050 se não disser)
-   [network]    rsa_key: a chave RSA
-   [database]   usuário e senha do MySQL; name: o banco do jogo;
-                website: o banco do site, com as contas
-   [data]       map: o nome do mapa em data/world
+   [world]      name: the world name
+                max_players: player capacity (defaults to 1050)
+   [network]    rsa_key: the RSA key
+   [database]   MySQL user and password; name: the game database;
+                website: the website database with accounts
+   [data]       map: the name of the map in data/world
 
-   Tire o # do começo de uma linha para ativar a opção. No Windows, escreva
-   os caminhos com barra normal, "assim/key.pem". O arquivo
-   data/README.md explica o que há em cada pasta.
+   Remove the # at the beginning of a line to enable the option. On Windows,
+   use forward slashes in paths, for example "path/key.pem". The file
+   data/README.md explains the contents of each directory.
 
-4. Abra o iniciar.bat de novo, ou no Linux:
+4. Open iniciar.bat again, or on Linux run:
 
        ./kinetix-server
 
-   Quando aparecer "listening on", o servidor está pronto.
+   The server is ready when "listening on" appears.
 
-5. Instale o site como o endereço dele explica. No .env do site:
+5. Install the website according to its repository instructions. In its .env:
 
-       DB_DATABASE e CANARY_DB_DATABASE    website
-       DB_USERNAME e CANARY_DB_USERNAME    kinetix
-       DB_PASSWORD e CANARY_DB_PASSWORD    a senha do passo 1
-       OT_WORLD_NAME                       o mesmo nome do mundo do passo 3
+       DB_DATABASE and CANARY_DB_DATABASE    website
+       DB_USERNAME and CANARY_DB_USERNAME    kinetix
+       DB_PASSWORD and CANARY_DB_PASSWORD    the password from step 1
+       OT_WORLD_NAME                         the world name from step 3
 
-   Depois rode "php artisan migrate" e "php artisan serve".
+   Then run "php artisan migrate" and "php artisan serve".
 
-6. Abra o cliente, clique em Create New Account e crie a conta e o
-   personagem. O cliente já procura o site em http://127.0.0.1:8000.
+6. Open the client, click Create New Account and create an account and character.
+   The client already looks for the website at http://127.0.0.1:8000.
 
-7. Para dar todos os comandos do jogo à sua conta, rode no MySQL, com o seu
-   e-mail, e entre de novo:
+7. To grant your account access to all game commands, run this MySQL statement
+   using your email address and log in again:
 
-       UPDATE website.accounts SET type = 6 WHERE email = 'voce@exemplo.com';
+       UPDATE website.accounts SET type = 6 WHERE email = 'you@example.com';
 
-8. Para fechar, aperte Ctrl+C e espere "everything is saved". Fechar pelo X
-   da janela pode perder os últimos minutos de jogo.
+8. To shut down, press Ctrl+C and wait for "everything is saved". Closing the
+   window with the X may lose the last few minutes of play.
 
 
-CÓPIA DE SEGURANÇA
+BACKUPS
 
-O servidor pode copiar sozinho os dois bancos, o do jogo e o do site, enquanto
-funciona. No config.toml, tire o # das linhas [backup] e folder. Ele usa o
-mysqldump e o mysql, que vêm com o MySQL: se não os encontrar, informe a pasta
-deles em programs, ou o nome do contêiner em container, se usar Docker.
+The server can automatically back up both databases while it runs. In
+config.toml, uncomment the [backup] and folder lines. It uses mysqldump and
+mysql, which come with MySQL. If it cannot find them, set their directory in
+programs or the container name in container if you use Docker.
 
-Guarde também uma parte das cópias em outro computador: se o disco estragar,
-o que estiver só nele vai junto. As cópias têm os dados das contas, então não
-as deixe em lugar público.
+Keep some backups on another computer as well. If the disk fails, anything
+stored only on it will be lost. Backups contain account data, so keep them private.
 
-Para copiar agora, abra um terminal nesta pasta:
+To back up now, open a terminal in this directory:
 
     kinetix-server copy
 
-Para voltar uma cópia:
+To restore a backup:
 
-1. Feche o servidor e o site.
-2. No config.toml, troque name e website, em [database], por nomes de bancos
-   novos. O servidor recusa bancos que já tenham algo, para nunca gravar por
-   cima do que existe.
-3. Rode, com o nome do arquivo escolhido:
+1. Shut down the server and website.
+2. In config.toml, change name and website under [database] to new database
+   names. The server refuses non-empty databases to avoid overwriting existing data.
+3. Run the following, using the filename of the selected backup:
 
        kinetix-server restore backups/world-1_2026-12-25_18-00-00.sql.gz
 
-4. Aponte o site para o banco novo dele, também na configuração do site, e
-   abra os dois de novo.
+4. Point the website at its new database in the website configuration and
+   start both services again.
 
-No Linux, use ./kinetix-server no lugar de kinetix-server. A hora no nome do
-arquivo é a universal, três horas à frente de Brasília.
+On Linux, use ./kinetix-server instead of kinetix-server. The time in the
+filename is UTC, three hours ahead of Brasília time.
 
 
-TRAZER PERSONAGENS DO CANARY
+IMPORTING CHARACTERS FROM CANARY
 
-Só para quem já tem um servidor Canary. Quem começa do zero pula esta parte.
-A ferramenta tools/from_canary.py copia personagens, itens, casas, guildas e
-market para o banco do jogo. O banco do Canary só é lido.
+Only for those who already have a Canary server. Skip this section if you are
+starting from scratch. The tools/from_canary.py tool copies characters, items,
+houses, guilds and market data to the game database. The Canary database is
+read-only during the import.
 
-Faça isto antes de alguém jogar: quem já entrou no jogo novo fica como está.
+Do this before anyone plays. Characters who have already entered the new game
+are left as they are.
 
-1. Instale o Python 3.11 ou mais novo e rode:
+1. Install Python 3.11 or later and run:
 
        pip install pymysql cryptography
 
-2. Faça uma cópia de segurança dos dois bancos.
-3. No config.toml, em [database], website é o banco do Canary.
-4. Abra o servidor uma vez, para ele criar as tabelas, e feche.
-5. Confira o que será trazido. Nada é gravado ainda:
+2. Back up both databases.
+3. In config.toml under [database], website refers to the Canary database.
+4. Start the server once so that it creates the tables, then shut it down.
+5. Preview what will be imported. Nothing is written yet:
 
        python tools/from_canary.py config.toml
 
-6. Se estiver tudo certo, faça a cópia:
+6. If everything looks correct, perform the import:
 
        python tools/from_canary.py config.toml --write
 
-Se um personagem tiver dados estragados, ela diz qual e não grava nada.
-Conserte-o, ou deixe-o de fora com --skip "Nome".
+If a character has corrupt data, the tool identifies it and writes nothing.
+Fix the character or exclude it with --skip "Name".
 
 
-ATUALIZAR
+UPDATING
 
-Baixe o pacote novo e extraia por cima. O config.toml, o mapa e os arquivos do
-cliente não vêm no pacote, então continuam como estão. Se você mudou algo na
-pasta data, guarde uma cópia antes.
+Download the new package and extract it over the existing installation.
+config.toml, the map and client files are not included in the package, so they
+remain in place. If you have changed anything in data, back it up beforehand.
 
-Enquanto o servidor está em desenvolvimento, uma versão nova pode não abrir o
-banco do jogo de uma anterior. Nada nele é apagado: crie outro banco vazio e
-informe o nome dele em name, em [database].
-
-
-PROBLEMAS
-
-- "could not read ...": o arquivo citado não está no caminho informado.
-- "could not open the database": confira se o MySQL está ligado, o usuário, a
-  senha e o nome dos bancos.
-- "You do not have the SUPER privilege", ao instalar o site: faltou a última
-  linha do passo 1.
-- O cliente diz que o servidor está offline: confira se ele está aberto e se
-  OT_WORLD_NAME, no site, é igual a name, em [world].
-- O Windows pode avisar que o programa é desconhecido, porque ele não tem
-  assinatura digital.
-- Linux: o pacote é para 64 bits, em Ubuntu 24.04, Debian 13 ou mais novos.
-
-Achou um erro? https://github.com/lucasgiovannibr/kinetix-server/issues
+While the server is in development, a new version may be unable to open the
+previous version's game database. No data is deleted. Create another empty
+database and specify its name in name under [database].
 
 
-LICENÇA
+TROUBLESHOOTING
 
-GPL-2.0, no arquivo LICENSE. O endereço do código-fonte exato deste pacote
-está em VERSAO.txt. As licenças das bibliotecas usadas estão em
-LICENCAS-DE-TERCEIROS.txt.
+- "could not read ...": the named file is not at the configured path.
+- "could not open the database": check that MySQL is running, and verify the
+  username, password and database names.
+- "You do not have the SUPER privilege" while installing the website: the final
+  command from step 1 is missing.
+- The client says the server is offline: verify that it is running and that
+  OT_WORLD_NAME in the website matches name under [world].
+- Windows may warn that the program is unknown because it is not digitally signed.
+- Linux: the package targets 64-bit Ubuntu 24.04, Debian 13 or later.
+
+Found a bug? https://github.com/lucasgiovannibr/kinetix-server/issues
+
+
+LICENSE
+
+GPL-2.0, in the LICENSE file. The exact source code URL for this package is
+in VERSAO.txt. Third-party library licenses are in LICENCAS-DE-TERCEIROS.txt.

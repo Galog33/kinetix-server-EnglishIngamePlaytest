@@ -1,27 +1,27 @@
 # Char Bazaar
 
-O leilão de personagens. O jogador coloca o personagem à venda pelo cliente, os lances são dados no site e o servidor cobra e entrega. Tudo fica em `char-bazaar.toml`: mude, salve e abra o servidor de novo. Um valor errado aparece no console com o motivo, e o servidor não abre até ser corrigido.
+Character auctions. Players list their characters through the client, bids are made on the website, and the server handles payment and delivery. Everything is configured in `char-bazaar.toml`: edit it, save it and restart the server. An invalid value is reported in the console with the reason, and the server will not start until it is corrected.
 
-## O que se costuma mudar
+## Common settings
 
-| Escreva | O que é |
+| Setting | Meaning |
 |---|---|
-| `fee = 50` | Quanto custa criar um leilão, em Tibia Coins transferíveis |
-| `commission_percent = 12` | A parte do preço que fica com o servidor, em porcentagem |
-| `minimum_bid = 57` | O menor preço inicial |
-| `minimum_days = 1` e `maximum_days = 28` | Quantos dias o leilão pode durar |
-| `minimum_level = 8` | O nível mínimo do personagem |
-| `payment_days = 7` | Quantos dias o vencedor sem moedas tem para completar o valor |
+| `fee = 50` | Cost of creating an auction in transferable Tibia Coins |
+| `commission_percent = 12` | Percentage of the sale price retained by the server |
+| `minimum_bid = 57` | Minimum starting price |
+| `minimum_days = 1` and `maximum_days = 28` | Allowed auction duration in days |
+| `minimum_level = 8` | Minimum character level |
+| `payment_days = 7` | Number of days a winning bidder without enough coins has to pay the remainder |
 
-Taxa e comissão valem para os leilões novos: quem já criou o seu fica com as de quando criou.
+Fees and commissions apply to new auctions. Existing auctions retain the values in effect when they were created.
 
-## Como funciona
+## How it works
 
-- O leilão começa no próximo server save. Até o fim, ninguém entra com o personagem.
-- Ao terminar, o servidor cobra do vencedor, paga o vendedor e passa o personagem de conta, com tudo o que ele tem. O casamento acaba e os hirelings ganham outro nome.
-- Se faltarem moedas, a cobrança é tentada de novo até o prazo acabar. Quem não paga perde a reserva do lance, e o personagem volta para o dono.
-- A taxa só volta se o leilão for cancelado no site antes de começar.
+- The auction begins at the next server save. Until it ends, nobody can log in with the character.
+- When it ends, the server charges the winner, pays the seller and transfers the character and all its possessions to the winning account. Any marriage ends, and hirelings are renamed.
+- If the winner lacks coins, payment is retried until the deadline. Failure to pay forfeits the reserved bid amount, and the character returns to its owner.
+- The fee is refunded only if the auction is cancelled on the website before it begins.
 
-## Desligar
+## Disabling the system
 
-Apague ou renomeie `char-bazaar.toml`. Ninguém cria leilões novos, e os que já existem vão até o fim. Sem as tabelas de leilão no banco do site, o cliente avisa que não está disponível.
+Delete or rename `char-bazaar.toml`. New auctions cannot be created, and existing auctions run to completion. If the auction tables are missing from the website database, the client reports that the feature is unavailable.

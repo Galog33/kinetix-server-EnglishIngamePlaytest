@@ -1,35 +1,35 @@
 # Passagens
 
-Os lugares do mapa que levam a outro lugar: portais, cachoeiras, poços, degraus, estátuas de cidadania. Em `passages.toml`, cada linha é uma passagem:
+The places on the map that lead elsewhere: portals, waterfalls, wells, steps, citizenship statues. `passages.toml`, each line is a passage:
 
 ```toml
 { at = [32600, 31866, 9], to = [32600, 31862, 9], level = 250, refusal = "You need level 250 to enter." },
 ```
 
-| Campo | O que faz |
+| Campo | What it does |
 |---|---|
-| `at` | Onde ela fica: x, y e andar. Pode ser uma lista de lugares |
-| `to` | Para onde leva |
-| `town` | No lugar de `to`, o número da cidade: leva ao templo dela |
-| `citizen` | Com `town`: o jogador passa a morar lá |
-| `use` | `true` para algo que se usa, em vez de pisar |
-| `effect` | O efeito que se vê: `"teleport"` se não disser, `"none"` para nenhum |
-| `says`, `tells` | O que aparece sobre a cabeça do jogador, ou como mensagem para ele |
-| `achievement`, `times` | A conquista e quantas passagens ela pede |
+| `at` |  Where it is: x, y and walk. It can be a list of places |
+| `to` |  Where does it lead? |
+| `town` | In place of `to`, the number of the city: leads to her temple |
+| `citizen` |  With `town`: the player starts to live there |
+| `use` | `true` for something you use, instead of stepping on |
+| `effect` | The effect you see: `"teleport"`  If you don't say, `"none"` for none |
+| `says`, `tells` |  What appears on the player's head, or as a message to him |
+| `achievement`, `times` | The conquest and how many passages she asks |
 
-Quem pode passar:
+Who can pass:
 
-| Campo | O que pede |
+| Campo |  What you ask |
 |---|---|
-| `level` | Este nível ou mais |
-| `premium` | Conta premium |
-| `vocations` | Só estas vocações, promovidas ou não: `["sorcerer", "druid"]` |
-| `quest`, `least` | Uma missão e até onde ela precisa ter chegado (1 se não disser) |
-| `refusal` | O que os outros leem |
-| `back` | Para onde os outros vão. Se não disser, voltam de onde vieram |
+| `level` |  This level or more |
+| `premium` | Premium account |
+| `vocations` |  Only these vocations, promoted or not: `["sorcerer", "druid"]` |
+| `quest`, `least` | A mission and how far it needs to have come (1 if not said) |
+| `refusal` |  What others read |
+| `back` |  Where the others go, if you don't tell them, they come back from where they came from. |
 
-Sem `to` nem `town`, a passagem só barra quem não pode entrar.
+No `to` nem `town`, the passage only bar those who cannot enter.
 
-O destino precisa ser um piso livre. Se um campo estiver errado, o servidor avisa ao abrir e diz qual linha é, contando de cima para baixo.
+Fate needs to be a free floor. If a field is wrong, the server warns when opening and tells what line it is, counting from top to bottom.
 
-Passagem que depende de uma missão, de um item ou do dia tem o próprio script, em `data/scripts/quests` ou `data/scripts/world`.
+ Passage that depends on a mission, an item or the day has its own script, in `data/scripts/quests` ou `data/scripts/world`.

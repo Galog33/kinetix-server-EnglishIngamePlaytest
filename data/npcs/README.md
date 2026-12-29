@@ -1,8 +1,8 @@
 # NPCs
 
-Cada arquivo `.lua` desta pasta é um NPC, escrito em uma tabela. Onde ele fica no mundo está no arquivo `-npc.xml` do mapa. Mudanças valem ao reiniciar o servidor.
+ Each file `.lua` of this folder is a NPC, written in a table. Where it stays in the world is in the archive `-npc.xml` Map. Changes are valid when restarting the server.
 
-Saudação, despedida, compra e venda já vêm prontas. O arquivo só diz como o NPC é, o que vende e o que responde:
+Greeting, goodbye, buying and selling are all ready. NPC Yeah, the one who sells and the one who says,
 
 ```lua
 npc("Maria", {
@@ -17,36 +17,36 @@ npc("Maria", {
 	},
 	answers = {
 		{ "trabalho", also = { "emprego" }, text = "Vendo cordas." },
-		{ "segredo", text = "Quer mesmo saber?", yes = "Também não sei.", no = "Melhor assim." },
+		{ "secret", text = "Do you really want to know?", yes = "I do not know either.", no = "Better that way." },
 	},
 })
 ```
 
-O que você não escrever fica como na maioria dos NPCs. Um erro de escrita deixa o arquivo de fora, e o servidor diz o arquivo, a linha e o que está errado.
+ What you don't write looks like most NPCs. A write error leaves the file out, and the server says the file, the line, and what's wrong.
 
 ## O NPC
 
-| Opção | O que faz | Sem ela |
+| Option | What it does |  Without her |
 |---|---|---|
-| `outfit` | `look` (roupa) ou `item`, e `head`, `body`, `legs`, `feet`, `addons`, `mount` | invisível |
-| `job` | Desenho sobre a cabeça: `normal`, `trader`, `banker`, `sailor`, `king`, `queen` | `trader` se tem loja |
-| `still`, `walks` | `still = true` não anda. `walks = { every = 2, squares = 2 }`: segundos entre os passos e até onde vai | anda como no exemplo |
-| `says`, `shouts`, `speaks` | Falas e gritos soltos, e quando: `{ every = 15, chance = 50 }` | como no exemplo |
-| `name`, `description` | Nome mostrado e texto ao olhar, se forem outros | o nome do início |
-| `health`, `speed`, `light`, `pushable`, `changes_floor` | Detalhes do corpo | os comuns |
-| `greets`, `trades`, `talks` | `false` tira as saudações prontas, a palavra "trade" ou a conversa inteira | ligados |
+| `outfit` | `look` (roupa) ou `item`, e `head`, `body`, `legs`, `feet`, `addons`, `mount` |  invisible |
+| `job` |  Drawing on the head: `normal`, `trader`, `banker`, `sailor`, `king`, `queen` | `trader`  If you have a store |
+| `still`, `walks` | `still = true` He's not. `walks = { every = 2, squares = 2 }`: seconds between steps and how far it goes | Walks like in the example |
+| `says`, `shouts`, `speaks` | You talk and scream loosely, and when: `{ every = 15, chance = 50 }` | as in the example |
+| `name`, `description` | Shown name and text when looking, if other | the start name |
+| `health`, `speed`, `light`, `pushable`, `changes_floor` |  Body Details | the common |
+| `greets`, `trades`, `talks` | `false` Takes the greetings ready, the word "trade" or the whole conversation | ligados |
 
-`messages` troca as frases prontas: `greet`, `farewell`, `walkaway` (o jogador foi embora), `trade` e `decline`.
+`messages` Swap ready phrases: `greet`, `farewell`, `walkaway` (the player left), `trade` e `decline`.
 
-## Banco
+## Database
 
-`bank = true` faz dele um banqueiro: saldo, depósito, saque, transferência, conta da guilda e troca de moedas. Para tirar uma parte: `bank = { guilds = false }`, com `transfers`, `guilds` ou `changes`.
+`bank = true`  makes him a banker: balance, deposit, withdrawal, transfer, guild account and exchange of coins. `bank = { guilds = false }`, `transfers`, `guilds` ou `changes`.
 
-## Loja
+## Store
 
-`buy` é quanto o jogador paga, e `sell`, quanto recebe. `count` é a carga ou o líquido, para o que tem isso. Quando dois itens têm o mesmo nome, use `id = 3003`. `needs = { storage, valor }` só mostra o item a quem chegou àquele ponto. `currency = 22118` muda a moeda da loja inteira.
+`buy` is how much the player pays, and `sell`- How much do you get? `count`  When two items have the same name, use it. `id = 3003`. `needs = { storage, valor }` It just shows who it got to that point. `currency = 22118`  changes the currency of the entire store.
 
-Dá para dividir em listas. O jogador diz o nome de uma e vê só ela:
+The player says the name of one and sees it:
 
 ```lua
 	shop = {
@@ -55,37 +55,37 @@ Dá para dividir em listas. O jogador diz o nome de uma e vê só ela:
 	},
 ```
 
-Na frase `trade` e nas respostas, `|SHOPS|` vira os nomes das listas.
+In the phrase `trade` and in the answers, `|SHOPS|` You'll see, you'll see, you'll see.
 
-## Respostas
+## Answers
 
-Cada linha de `answers` começa com as palavras que o jogador diz. Duas palavras, `{ "comprar", "corda" }`, precisam aparecer nessa ordem. Vale a primeira linha que servir, e maiúsculas não importam. A palavra vazia, `""`, serve para tudo o que nenhuma outra linha entendeu, menos os cumprimentos.
+ Each line of `answers` It starts with the words the player says. `{ "comprar", "corda" }`It's worth the first line you serve, and capitals don't matter. `""`It's for everything that no other line has understood, except greetings.
 
-| Opção | O que faz |
+| Option | What it does |
 |---|---|
-| `text` | O que responde. Uma lista vira várias falas, uma depois da outra. Uma função que recebe o jogador serve para textos que mudam, como "faltam 5" |
-| `also` | Outras palavras para a mesma resposta |
-| `when` | Função que diz se a linha vale para esse jogador. Se não vale, a próxima é tentada. Recebe o jogador, os números que ele disse e a frase, em minúsculas |
-| `action` | Função que roda junto com a resposta |
-| `yes`, `no`, `otherwise` | O que vem depois: um texto, ou uma tabela com as mesmas opções |
-| `answers` | Outras palavras que ele espera depois desta |
-| `reset`, `goodbye` | Encerra o assunto, ou a conversa |
-| `before_hello` | Responde só a quem ainda não o cumprimentou |
-| `cost`, `discount` | Preço que `\|TRAVELCOST\|` mostra, e quem paga menos: `"postman"` ou outro de `lib/discounts.lua` |
+| `text` | The answer. A list turns into several lines, one after the other. A function that receives the player serves for changing texts, such as "lack 5" |
+| `also` |  Other words for the same answer |
+| `when` |  Function that says if the line is valid for this player. If not, the next one is attempted. Receives the player, the numbers he said and the phrase, in tiny |
+| `action` |  Function that rotates along with the answer |
+| `yes`, `no`, `otherwise` |  What comes next: a text, or a table with the same options |
+| `answers` |  Other words he expects after this |
+| `reset`, `goodbye` |  Shut it down, or the conversation |
+| `before_hello` |  Answers only to those who have not yet greeted you |
+| `cost`, `discount` | Price which `\|TRAVELCOST\|` Shows, and who pays less: `"postman"`  or other `lib/discounts.lua` |
 
-Uma linha também pode fazer uma destas coisas:
+A line can also do one of these things:
 
-| Opção | O que faz |
+| Option | What it does |
 |---|---|
-| `teaches = "light healing", cost = 0` | Ensina a magia. A palavra e a pergunta já vêm prontas |
-| `travel = Position(32387, 31820, 6)` | Leva o jogador e cobra. Dentro de `yes`, usa o preço da pergunta |
-| `blesses = 1, cost = "\|PVPBLESSCOST\|"` | Dá uma bênção |
-| `cures = "fire"` | Só responde a quem está assim, e cura. `heals_to = 65` completa a vida |
-| `greets = true`, `parts = true` | Começa ou termina a conversa com outras palavras |
-| `kicks = Position(...)` | Manda o jogador embora |
-| `run = função` | Roda uma função da biblioteca de conversas |
+| `teaches = "light healing", cost = 0` | The word and the question are ready |
+| `travel = Position(32387, 31820, 6)` | Take the player and snake. Inside `yes`, use the price of the question |
+| `blesses = 1, cost = "\|PVPBLESSCOST\|"` |  Give a blessing |
+| `cures = "fire"` | It only answers to those who are like this, and it heals. `heals_to = 65` completes life |
+| `greets = true`, `parts = true` |  Start or finish the conversation in other words |
+| `kicks = Position(...)` |  Send the player away |
+| `run = função` | Runs a function from the chat library |
 
-Uma viagem inteira:
+A whole trip:
 
 ```lua
 		{
@@ -98,31 +98,31 @@ Uma viagem inteira:
 		},
 ```
 
-## Quando a tabela não basta
+## When table is not enough
 
-`npc` devolve a conversa, as palavras e o NPC, e o resto do arquivo pode usá-los:
+`npc`  returns the conversation, the words and the NPC, and the rest of the file can use them:
 
 ```lua
 local npcHandler, keywordHandler, npcType = npc("Maria", { ... })
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, player, type, message)
-	-- o que nenhuma resposta da tabela entendeu
+	-- called when no response in the table matches
 end)
 npcHandler:setCallback(CALLBACK_GREET, function(npc, player, message)
-	return player:getLevel() >= 20 -- com false, a conversa não começa
+	return player:getLevel() >= 20 -- false prevents the conversation from starting
 end)
 ```
 
-`npcHandler:answers({ ... })` acrescenta respostas que dependem de algo escrito depois da tabela.
+`npcHandler:answers({ ... })`  adds answers that depend on something written after the table.
 
-| Função | Quando roda |
+|  Function | ♪ When it spins ♪ |
 |---|---|
-| `npcType.onBuyItem` | O jogador compra algo |
-| `npcType.onSellItem` | O jogador vendeu algo |
-| `npcType.onSay` | O jogador fala com ele |
-| `npcType.onCloseChannel` | O jogador fecha a conversa |
-| `npcType.onThink` | A cada segundo, com jogador por perto. Evite: custa tempo do servidor |
+| `npcType.onBuyItem` | The player buys something |
+| `npcType.onSellItem` | The player sold something |
+| `npcType.onSay` | The player talks to him |
+| `npcType.onCloseChannel` | Player closes conversation |
+| `npcType.onThink` |  Every second, with player around. Avoid: costs server time |
 
-O que vários NPCs usam fica em `lib/`: descontos de viagem e dicas de Rookgaard. Um desconto novo é uma linha em `lib/discounts.lua`.
+ What several NPCs use stays in `lib/`: travel discounts and Rookgaard tips. A new discount is a line on `lib/discounts.lua`.
 
-Arquivos de NPC do Canary (`Game.createNpcType`) também funcionam.
+ Files from NPC  Canary (`Game.createNpcType`) also work.

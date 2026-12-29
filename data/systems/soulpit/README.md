@@ -1,8 +1,8 @@
 # Soulpit
 
-O lugar da arena, as ondas da luta e a chance de achar núcleos de alma. Tudo fica em `soulpit.toml`: mude, salve e abra o servidor de novo.
+Arena location, combat waves and soul core chances are configured in `soulpit.toml`: edit, save and restart the server.
 
-- **Outro mapa?** Troque os lugares de `[pit]` e `[obelisk]`.
-- **Luta mais fácil ou mais longa:** mude `waves` e `minutes`. As pilhas (`stacks`) dizem a força do monstro: 1, 5, 15 ou 40.
-- **Sem Soulpit:** apague `soulpit.toml`.
-- As chances são de 0 a 100.
+- **Using another map?** Change the coordinates in `[pit]` and `[obelisk]`.
+- **Easier or longer fights:** change `waves` and `minutes`. The stacks (`stacks`) specify monster strength: 1, 5, 15 or 40.
+- **Disable Soulpit:** delete `soulpit.toml`.
+- Chances range from 0 to 100.

@@ -1,18 +1,18 @@
-Servidor já compilado, refeito a cada mudança na `main` que passa nos testes. Commit: @COMMIT@
+Precompiled server package, rebuilt for every change on `main` that passes the tests. Commit: @COMMIT@
 
-| Sistema | Arquivo |
+| System | File |
 |---|---|
-| Windows 10 ou 11, 64 bits | `kinetix-server-windows-x64.zip` |
-| Linux 64 bits (Ubuntu 24.04, Debian 13 ou mais novos) | `kinetix-server-linux-x64.tar.gz` |
+| Windows 10 or 11, 64-bit | `kinetix-server-windows-x64.zip` |
+| 64-bit Linux (Ubuntu 24.04, Debian 13 or later) | `kinetix-server-linux-x64.tar.gz` |
 
-Extraia e siga o `LEIA-ME.txt`. Não é preciso instalar o Rust: o pacote traz o servidor e a pasta `data`, com o conteúdo do jogo. Você ainda precisa de:
+Extract the package and follow `LEIA-ME.txt`. Rust is not required: the package includes the server and the `data` directory containing game content. You still need:
 
-- um MySQL 8;
-- o [site](https://github.com/lucasgiovannibr/kinetix-aac), que cria as contas e faz o login;
-- o [cliente](https://github.com/lucasgiovannibr/kinetix-otc) para jogar;
-- dois arquivos do seu cliente 15.40;
-- um mapa, como o [do Canary](https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm), com cerca de 185 MB.
+- MySQL 8;
+- the [website](https://github.com/lucasgiovannibr/kinetix-aac), which creates accounts and handles login;
+- the [client](https://github.com/lucasgiovannibr/kinetix-otc) to play;
+- two files from your 15.40 client;
+- a map, such as the [Canary map](https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm), approximately 185 MB.
 
-O `LEIA-ME.txt` diz onde colocar cada arquivo e qual chave RSA usar.
+`LEIA-ME.txt` explains where to place each file and which RSA key to use.
 
-Ainda em desenvolvimento: serve para experimentar, não para abrir ao público.
+Still in development: intended for experimentation, not public deployment.

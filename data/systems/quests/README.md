@@ -1,17 +1,17 @@
 # Quests
 
-O que o servidor guarda e mostra de cada quest. Mude, salve e abra o servidor de novo. Erros aparecem no console, com o arquivo e o motivo.
+What the server stores and displays about each quest. Edit, save and restart the server. Errors appear in the console with the file and reason.
 
-| Arquivo | O que tem |
+| File | Contents |
 |---|---|
-| `numbers.toml` | O número em que fica o progresso de cada parte da quest. Scripts, NPCs, portas e o diário usam só o nome |
-| `log/` | O diário de quests, um arquivo por quest. O número no começo do nome dá a ordem |
+| `numbers.toml` | Storage number recording the progress of each quest stage. Scripts, NPCs, doors and the quest log refer to its name |
+| `log/` | Quest log, one file per quest. The number at the start of the filename determines the order |
 
-**Não troque um número que os jogadores já têm:** eles perderiam o que fizeram.
+**Do not change a storage number players already have:** they would lose their progress.
 
-## Uma quest nova
+## A new quest
 
-1. Em `numbers.toml`, dê os números, de 61000 a 65000:
+1. In `numbers.toml`, assign numbers between 61000 and 65000:
 
    ```toml
    [quests.Minhas.AnelPerdido]
@@ -19,27 +19,27 @@ O que o servidor guarda e mostra de cada quest. Mude, salve e abra o servidor de
    Ratos = 61001
    ```
 
-2. Crie `log/053-anel-perdido.toml`:
+2. Create `log/053-anel-perdido.toml`:
 
    ```toml
-   name = "O Anel Perdido"
+   name = "The Lost Ring"
    starts = { quest = "Minhas.AnelPerdido.Passo", at = 1 }
 
    [[missions]]
    number = 20001
-   name = "O esgoto"
+   name = "The Sewer"
    follows = "Minhas.AnelPerdido.Passo"
    from = 1
    to = 2
    [missions.texts]
-   1 = "Mate 10 ratos. Você já matou {Minhas.AnelPerdido.Ratos}."
-   2 = "Você achou o anel."
+   1 = "Kill 10 rats. You have killed {Minhas.AnelPerdido.Ratos}."
+   2 = "You found the ring."
    ```
 
-3. Num script, `player:set_quest("Minhas.AnelPerdido.Passo", 1)` começa a quest e `player:quest("Minhas.AnelPerdido.Passo")` diz onde ela está.
+3. In a script, `player:set_quest("Minhas.AnelPerdido.Passo", 1)` starts the quest and `player:quest("Minhas.AnelPerdido.Passo")` returns its progress.
 
-- **`from` e `to`:** a missão aparece a partir de `from` e termina em `to`.
-- **`text`** serve para todos os valores. Com **`texts`**, cada texto vale até o próximo número.
-- **`{nome}`** mostra o número daquela parte; **`{setting.nome}`**, uma opção de `data/settings.toml`.
-- **`number`** é o número da missão no cliente e não se repete.
-- Novos arquivos vão no fim da lista, para não mudar a ordem dos outros.
+- **`from` and `to`:** the mission appears from `from` and ends at `to`.
+- **`text`** applies to all values. With **`texts`**, each text applies until the next number.
+- **`{name}`** displays that stage's value; **`{setting.name}`** displays a setting from `data/settings.toml`.
+- **`number`** is the mission number in the client and must be unique.
+- Add new files at the end of the list to preserve the order of existing quests.

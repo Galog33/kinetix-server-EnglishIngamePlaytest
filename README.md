@@ -1,96 +1,110 @@
 <p align="center">
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/"><img src="docs/img/capa.png" alt="Kinetix Server: servidor de MMORPG de código aberto em Rust, para o protocolo 15.40" width="100%"></a>
+  <a href="docs/index.html"><img src="docs/img/capa.png" alt="Kinetix Server: open-source MMORPG server in Rust for protocol 15.40" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Situação dos testes automáticos"></a>
-  <a href="https://discord.gg/guYz4wAeTp"><img src="https://img.shields.io/badge/Discord-entrar-5865F2?logo=discord&logoColor=white" alt="Entrar no Discord"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0-blue" alt="Licença GPL-2.0"></a>
+  <a href="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Upstream automated test status"></a>
+  <a href="https://discord.gg/guYz4wAeTp"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Join the Discord server"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="GPL-2.0 license"></a>
 </p>
 
 <p align="center">
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/"><b>Site</b></a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/funcionalidades.html">Funcionalidades</a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/regras.html">Regras do jogo</a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/changelog.html">Changelog</a> ·
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev">Baixar</a> ·
+  <a href="docs/index.html"><b>Website</b></a> ·
+  <a href="docs/funcionalidades.html">Features</a> ·
+  <a href="docs/regras.html">Game Rules</a> ·
+  <a href="docs/changelog.html">Changelog</a> ·
+  <a href="https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev">Download</a> ·
   <a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </p>
 
 # Kinetix Server
 
-Servidor de MMORPG de código aberto para o protocolo 15.40. O motor é feito em Rust, e o conteúdo do jogo fica em Lua, fácil de ler e de mudar.
+An open-source MMORPG server for protocol 15.40. The engine is written in Rust, and game content is implemented in Lua scripts that are easy to read and modify.
 
-> **Em desenvolvimento.** Já dá para instalar e jogar, mas o Kinetix ainda não está pronto para um servidor aberto ao público.
+## Independent fork
 
-## Destaques
+This repository is the online source code backup for our independent Kinetix development. The original project is maintained by [Lucas Giovanni](https://github.com/lucasgiovannibr/kinetix-server). Our local Git branch is `main`, the remote for this fork is `online-source-code-backup`, and the original project is available as `upstream`.
 
-- **Leve.** Usa 328 MB de memória com o mapa completo e cerca de 83 mil monstros, e abre em até 2,5 segundos.
-- **Cuida do que é do jogador.** Cada item tem um número único, e uma troca é salva para os dois lados ou para nenhum. O progresso é salvo a cada 5 minutos e ao sair.
-- **Conteúdo incluído.** Cerca de 1.700 monstros e 1.000 NPCs, além de missões, chefes, magias e invasões.
-- **Fácil de personalizar.** Monstros, NPCs e magias são tabelas curtas em Lua, com guias em português.
-- **Pronto para administrar.** Página de saúde do servidor, métricas para o Prometheus e cópia de segurança automática. As três são opcionais.
-
-## O que já funciona
-
-| Parte | O que tem |
-|---|---|
-| Mundo e personagem | Mapa completo, itens, mochilas, roupas, títulos e rankings |
-| Combate e caça | Armas, magias, runas, monstros, chefes, PvP, morte e analisadores de caçada |
-| Evolução | Forja, Roda do Destino, proficiência de armas, prey, bestiário, tarefas e imbuements |
-| Cidade e economia | NPCs, loja, recompensa diária, banco, depósito, correio, market, casas e troca segura |
-| Grupos e conversa | Party, guildas, procurar grupo, canais e lista de amigos |
-
-A página de [funcionalidades](https://lucasgiovannibr.github.io/kinetix-server/funcionalidades.html) mostra, item por item, o que foi provado em jogo, o que só passou por teste automático e o que falta.
-
-## Desempenho
-
-| Jogadores | Memória |
-|---|---|
-| Nenhum, com o mundo carregado | 328 MB |
-| 1.000 simulados | 511 MB |
-| 2.000 simulados | 685 MB |
-
-Medido em 24 e 25 de dezembro de 2026, no mesmo computador. Os valores com jogadores são os picos do teste. Ainda falta testar por horas seguidas e com jogadores de verdade.
-
-## Como começar
-
-### O que você precisa
-
-| Item | Para quê |
-|---|---|
-| MySQL 8 | Guardar o jogo e as contas. O servidor cria as próprias tabelas em bancos vazios |
-| [Kinetix AAC](https://github.com/lucasgiovannibr/kinetix-aac) | O site, que cria as contas e faz o login |
-| [Kinetix OTC](https://github.com/lucasgiovannibr/kinetix-otc) | O cliente do jogo |
-| Dois arquivos do cliente 15.40 e um mapa | Não vêm no projeto. O [guia da pasta `data`](data/README.md#arquivos-que-você-traz) diz de onde vêm e onde colocar |
-| Uma chave RSA | Precisa combinar com a do cliente. O `LEIA-ME.txt` explica |
-
-### Baixar pronto
-
-1. Baixe o pacote para Windows ou Linux na [página de downloads](https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev). Ele é refeito a cada mudança que passa nos testes.
-2. Extraia e siga o [`LEIA-ME.txt`](packaging/LEIA-ME.txt), que vai da criação dos bancos até entrar no jogo.
-
-### Compilar
-
-Além da lista acima, você precisa do [Rust](https://rustup.rs) e de um compilador C.
+Clone the fork with its local remote name:
 
 ```sh
-git clone https://github.com/lucasgiovannibr/kinetix-server.git
-cd kinetix-server
+git clone --origin online-source-code-backup https://github.com/Galog33/kinetix-server-V0.2-Galog.git
+cd kinetix-server-V0.2-Galog
+git remote add upstream https://github.com/lucasgiovannibr/kinetix-server.git
+```
+
+We develop locally and publish explicit source code checkpoints with `git push online-source-code-backup main`. Upstream updates are integrated deliberately. Our server-specific additions are the `/forceperiod` staff command for ambient day and night sounds and a fallback for fresh corpses that need loot containers. The local deployment, account data, database backups and client assets need their own backups.
+
+> **In development.** Kinetix can already be installed and played, but it is not yet ready to run as a public server.
+
+## Highlights
+
+- **Lightweight.** Uses 328 MB of memory with the full map and approximately 83,000 monsters, and starts in up to 2.5 seconds.
+- **Protects player data.** Every item has a unique ID, and a trade is saved for both participants or for neither. Progress is saved every five minutes and on logout.
+- **Included content.** Approximately 1,700 monsters and 1,000 NPCs, along with quests, bosses, spells and raids.
+- **Easy to customize.** Monsters, NPCs and spells are defined in short Lua tables, with documentation to guide development.
+- **Administration support.** Optional server health page, Prometheus metrics and automatic backups.
+
+## What already works
+
+| Area | Features |
+|---|---|
+| World and characters | Full map, items, backpacks, outfits, titles and rankings |
+| Combat and hunting | Weapons, spells, runes, monsters, bosses, PvP, death and hunting analyzers |
+| Progression | Forge, Wheel of Destiny, weapon proficiency, Prey, Bestiary, tasks and imbuements |
+| Towns and economy | NPCs, store, daily rewards, bank, depot, mail, market, houses and secure trading |
+| Groups and communication | Parties, guilds, group finder, chat channels and friend list |
+
+The [features page](docs/funcionalidades.html) lists what has been verified in game, what has been covered by automated tests, and what remains to be implemented or verified.
+
+## Performance
+
+| Players | Memory |
+|---|---|
+| None, with the world loaded | 328 MB |
+| 1,000 simulated | 511 MB |
+| 2,000 simulated | 685 MB |
+
+Measured on December 24 and 25, 2026 on the same computer. The measurements with players show peak memory usage during the tests. Extended tests over several hours and tests with real players are still outstanding.
+
+## Getting started
+
+### Requirements
+
+| Item | Purpose |
+|---|---|
+| MySQL 8 | Stores game data and accounts. The server creates its own tables in empty databases. |
+| [Kinetix AAC](https://github.com/lucasgiovannibr/kinetix-aac) | The website, which creates accounts and handles login. |
+| [Kinetix OTC](https://github.com/lucasgiovannibr/kinetix-otc) | The game client. |
+| Two files from the 15.40 client and a map | These are not included. The [data directory guide](data/README.md#files-you-provide) explains where to obtain and install them. |
+| An RSA key | Must match the client's key. See `LEIA-ME.txt` for details. |
+
+### Download a prebuilt package
+
+1. Download the Windows or Linux package from the [upstream releases page](https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev). The package is rebuilt whenever a change passes the upstream tests.
+2. Extract it and follow [`LEIA-ME.txt`](packaging/LEIA-ME.txt), which covers everything from creating the databases to entering the game.
+
+### Build from source
+
+In addition to the requirements above, you need [Rust](https://rustup.rs) and a C compiler.
+
+```sh
+git clone --origin online-source-code-backup https://github.com/Galog33/kinetix-server-V0.2-Galog.git
+cd kinetix-server-V0.2-Galog
 cp config.example.toml config.toml
 ```
 
-Preencha no `config.toml` a chave RSA, o mundo, os bancos e o nome do mapa. Cada opção tem uma explicação em inglês ao lado. Depois:
+In `config.toml`, fill in the RSA key, world, database settings and map name. Every option has an English explanation next to it. Then run:
 
 ```sh
 cargo run --release
 ```
 
-O servidor está pronto quando aparecer `listening on`.
+The server is ready when `listening on` appears.
 
-## Criar conteúdo
+## Creating content
 
-Um comando novo é um arquivo `.lua` em `data/scripts`:
+A new command is a `.lua` file in `data/scripts`:
 
 ```lua
 on.say({
@@ -104,41 +118,41 @@ on.say({
 })
 ```
 
-O servidor lê o arquivo ao abrir, confere o que o jogador digitou e explica o que estiver errado.
+The server reads the file on startup, validates the player's input and explains any errors.
 
-Guias: [scripts](data/scripts/README.md) · [magias](data/scripts/spells/README.md) · [itens e objetos](data/scripts/items/README.md) · [missões](data/scripts/quests/README.md) · [chefes](data/scripts/fights/README.md) · [monstros](data/monsters/README.md) · [NPCs](data/npcs/README.md) · [invasões](data/raids/README.md) · [loja e outros sistemas](data/systems/README.md)
+Guides: [scripts](data/scripts/README.md) · [spells](data/scripts/spells/README.md) · [items and objects](data/scripts/items/README.md) · [quests](data/scripts/quests/README.md) · [bosses](data/scripts/fights/README.md) · [monsters](data/monsters/README.md) · [NPCs](data/npcs/README.md) · [raids](data/raids/README.md) · [store and other systems](data/systems/README.md)
 
-## Como é por dentro
+## Architecture
 
 ```mermaid
 flowchart LR
-    C[Clientes] <--> N[Rede]
-    N <--> G[Jogo<br>mundo e regras]
-    G <--> L[Scripts Lua]
-    G <--> B[Banco]
+    C[Clients] <--> N[Network]
+    N <--> G[Game<br>world and rules]
+    G <--> L[Lua scripts]
+    G <--> B[Database]
     B <--> M[(MySQL)]
 ```
 
-Uma única thread cuida do mundo. Rede e banco trabalham à parte e conversam com ela por mensagens.
+A single thread manages the world. The network and database run separately and communicate with it through messages.
 
-| Pasta | O que faz |
+| Directory | Responsibility |
 |---|---|
-| [`kinetix-server`](crates/kinetix-server) | Executável: configuração e ligação entre as partes |
-| [`kinetix-game`](crates/kinetix-game) | Mundo e regras do jogo |
-| [`kinetix-lua`](crates/kinetix-lua) | Scripts em Lua |
-| [`kinetix-net`](crates/kinetix-net) | Conexões e entrada dos clientes |
-| [`kinetix-protocol`](crates/kinetix-protocol) | Formato das mensagens do protocolo 15.40 |
-| [`kinetix-db`](crates/kinetix-db) | Leitura e gravação no banco |
-| [`kinetix-data`](crates/kinetix-data) | Leitura do mapa, dos itens e de outros arquivos |
-| [`kinetix-core`](crates/kinetix-core) | Tipos básicos usados por todas |
+| [`kinetix-server`](crates/kinetix-server) | Executable, configuration and coordination of components |
+| [`kinetix-game`](crates/kinetix-game) | Game world and rules |
+| [`kinetix-lua`](crates/kinetix-lua) | Lua scripting |
+| [`kinetix-net`](crates/kinetix-net) | Connections and client input |
+| [`kinetix-protocol`](crates/kinetix-protocol) | Protocol 15.40 message formats |
+| [`kinetix-db`](crates/kinetix-db) | Database reads and writes |
+| [`kinetix-data`](crates/kinetix-data) | Loading map, items and other data files |
+| [`kinetix-core`](crates/kinetix-core) | Shared fundamental types |
 
-## Comunidade
+## Community
 
-O [Discord](https://discord.gg/guYz4wAeTp) é o ponto de encontro do projeto: servidor, cliente, site e ideias para os próximos sistemas.
+The project's [Discord server](https://discord.gg/guYz4wAeTp) brings together the server, client, website and ideas for upcoming systems.
 
-Achou um erro ou uma regra diferente do jogo oficial? [Abra uma issue](https://github.com/lucasgiovannibr/kinetix-server/issues/new/choose) e escolha o formulário. Nas regras, um vídeo ou uma página oficial ajuda muito, porque várias ainda estão marcadas como “a conferir”.
+Found a bug or a rule that differs from the official game? [Open an upstream issue](https://github.com/lucasgiovannibr/kinetix-server/issues/new/choose) and choose the appropriate form. For game rules, a video or an official page is particularly helpful because several rules are still marked as needing verification.
 
-Vai mexer no código? Estas são as verificações que rodam a cada mudança:
+If you plan to modify the code, these checks run on each change:
 
 ```sh
 cargo fmt --all --check
@@ -146,10 +160,10 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 ```
 
-## Autoria e licença
+## Authors and license
 
-Criado e mantido por **Lucas Giovanni** ([@lucasgiovannibr](https://github.com/lucasgiovannibr)). Copyright (C) 2026 Lucas Giovanni.
+Created and maintained by **Lucas Giovanni** ([@lucasgiovannibr](https://github.com/lucasgiovannibr)). Copyright (C) 2026 Lucas Giovanni.
 
-Distribuído sob a [GPL-2.0](LICENSE). Você pode usar, alterar e redistribuir; ao redistribuir, mantenha os avisos de autoria e publique o código sob a mesma licença. A origem do conteúdo de terceiros está em [AUTHORS](AUTHORS) e nos [créditos de `data`](data/README.md#créditos).
+Distributed under [GPL-2.0](LICENSE). You may use, modify and redistribute the project. When redistributing it, retain the attribution notices and publish the source under the same license. Third-party content is credited in [AUTHORS](AUTHORS) and in the [data directory credits](data/README.md#credits).
 
-Projeto independente, sem vínculo com a CipSoft. Tibia é marca registrada da CipSoft GmbH.
+An independent project with no affiliation with CipSoft. Tibia is a registered trademark of CipSoft GmbH.

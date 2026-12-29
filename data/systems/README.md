@@ -1,22 +1,22 @@
-# Sistemas
+# Systems
 
-O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas. Mude, salve e abra o servidor de novo. Cobrar, contar e entregar é com o servidor.
+ What the server owner changes on each system: rules, prices, prizes and dates. Change, save and open the server again. Charge, count and deliver is with the server.
 
-| Pasta | O que tem | |
+| Directory | Contents | |
 |---|---|---|
-| `store/` | A loja: páginas, produtos, preços e promoções | [guia](store/README.md) |
-| `task-board/` | O Task Board: regras, entregas e loja de pontos | [guia](task-board/README.md) |
-| `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações | [guia](cyclopedia-map/README.md) |
-| `daily-reward/` | O prêmio diário | [guia](daily-reward/README.md) |
-| `events/` | Os eventos do ano, com datas e bônus, os números das festas e a chance das mudanças do dia | [guia](events/README.md) |
-| `anniversary-calendar/` | O calendário de aniversário e a montaria | [guia](anniversary-calendar/README.md) |
-| `passages/` | Portais, poços e outras passagens: aonde levam e quem pode passar | [guia](passages/README.md) |
-| `quests/` | O diário de quests e o número de cada parte delas | [guia](quests/README.md) |
-| `map/` | Portas de nível, chave e quest, placas, livros e as marcas do mapa | [guia](map/README.md) |
-| `soulpit/` | A arena do Soulpit: lugar, ondas e chance dos núcleos | [guia](soulpit/README.md) |
-| `quest-chests/` | O que há em cada baú de quest | [guia](quest-chests/README.md) |
-| `free-quests/` | As quests que cada personagem já recebe abertas | [guia](free-quests/README.md) |
-| `ambience/` | O som de cada cidade, de dia e de noite | [guia](ambience/README.md) |
-| `achievements/` | As conquistas e como se ganha cada uma | [guia](achievements/README.md) |
-| `boss-difficulty/` | A dificuldade que o líder escolhe em certos chefes | [guia](boss-difficulty/README.md) |
-| `char-bazaar/` | O leilão de personagens: taxa, comissão, preço mínimo e prazos | [guia](char-bazaar/README.md) |
+| `store/` | The store: pages, products, prices and promotions | [ guide](store/README.md) |
+| `task-board/` | The Task Board: rules, deliveries and points store | [ guide](task-board/README.md) |
+| `cyclopedia-map/` | The Cyclopedia map: areas, points of interest and donations | [ guide](cyclopedia-map/README.md) |
+| `daily-reward/` | The Daily Prize | [ guide](daily-reward/README.md) |
+| `events/` | Annual events, dates, bonuses, world event quantities and chances of daily changes | [guide](events/README.md) |
+| `anniversary-calendar/` | The birthday calendar and set it up | [ guide](anniversary-calendar/README.md) |
+| `passages/` | Portals, wells and other passages: where they lead and who can pass | [ guide](passages/README.md) |
+| `quests/` | Quest log and storage number for each quest stage | [guide](quests/README.md) |
+| `map/` | Level, key and quest doors, signs, books and map marks | [guide](map/README.md) |
+| `soulpit/` | The Soulpit arena: location, waves and soul core chances | [guide](soulpit/README.md) |
+| `quest-chests/` |  What's in every chest of quest? | [ guide](quest-chests/README.md) |
+| `free-quests/` | The quests that each character already receives open | [ guide](free-quests/README.md) |
+| `ambience/` | The sound of every city, day and night | [ guide](ambience/README.md) |
+| `achievements/` | The achievements and how one wins each | [ guide](achievements/README.md) |
+| `boss-difficulty/` | The difficulty that the leader chooses in certain bosses | [ guide](boss-difficulty/README.md) |
+| `char-bazaar/` | Character auctions: fee, commission, minimum price and deadlines | [guide](char-bazaar/README.md) |

@@ -1,6 +1,6 @@
-# Monstros
+# Monsters
 
-Cada arquivo `.lua` desta pasta é um monstro, escrito em uma tabela. Onde ele nasce está no arquivo `-monster.xml` do mapa. Mudanças valem ao reiniciar o servidor.
+ Each file `.lua` from this folder is a monster, written in a table. Where it is born is in the file `-monster.xml` Map. Changes are valid when restarting the server.
 
 ```lua
 monster("Rato de Teste", {
@@ -26,64 +26,64 @@ monster("Rato de Teste", {
 })
 ```
 
-O que você não escrever fica como na maioria dos monstros. Só `health` é obrigatório. Um erro de escrita deixa o arquivo de fora, e o servidor diz o arquivo, a linha e o que está errado. Tempos são em segundos e chances, em porcentagem.
+ What you don't write gets like most monsters. `health` is mandatory. A write error leaves the file out, and the server says the file, the line and what is wrong. Time is in seconds and chances, in percentage.
 
-## O monstro
+## The monster.
 
-| Opção | O que faz | Sem ela |
+| Option | What it does |  Without her |
 |---|---|---|
-| `health`, `born_with` | Vida, e com quanta ele nasce, se nasce ferido | nasce com toda |
-| `experience`, `speed` | Experiência que dá e velocidade | 0 e 110 |
+| `health`, `born_with` | Life, and how much it is born, if it is born wounded |  born with all |
+| `experience`, `speed` |  Experience that gives and speed | 0 e 110 |
 | `outfit` | `look` (roupa) ou `item`, e `head`, `body`, `legs`, `feet`, `addons`, `mount` | |
-| `name`, `variant`, `description` | Nome mostrado, etiqueta e texto ao olhar, se forem outros | o nome do início |
+| `name`, `variant`, `description` | Shown name, label and text when looking, if other | the start name |
 | `race` | Sangue: `blood`, `undead`, `venom`, `fire`, `energy`, `ink`, `chocolate`, `candy` | `blood` |
-| `corpse`, `light` | Número do corpo; luz: `{ level = 3, color = 137 }` | nenhum |
-| `mana` | Mana para invocar ou convencer, com `summonable` e `convinceable` | |
-| `says`, `shouts`, `speaks` | Falas, gritos, e de quanto em quanto tempo: `{ every = 5, chance = 10 }` | como no exemplo |
+| `corpse`, `light` |  Body number; light: `{ level = 3, color = 137 }` |  none |
+| `mana` | Mana to invoke or convince, with `summonable` e `convinceable` | |
+| `says`, `shouts`, `speaks` | You talk, you scream, and how long you've been like, `{ every = 5, chance = 10 }` | as in the example |
 | `armor`, `defense`, `mitigation` | Defesas | 0 |
-| `resists` | Dano a menos por elemento. Número negativo é dano a mais; 100 é imune | 0 |
-| `reflects`, `absorbs` | Porcentagem que devolve, ou que o cura, por elemento | nada |
-| `immune` | Condições que não pega: `{ "paralysis", "invisibility" }` | nenhuma |
+| `resists` |  Damage less per element. Negative number is more damage; 100 is immune | 0 |
+| `reflects`, `absorbs` |  Percentage that returns or cures it by element |  Nothing |
+| `immune` |  Conditions that don't take: `{ "paralysis", "invisibility" }` |  none |
 
-## Como ele luta
+## How he fights
 
-| Opção | O que faz | Sem ela |
+| Option | What it does |  Without her |
 |---|---|---|
-| `distance` | A quantos passos fica do alvo | 1 |
-| `flees_below` | Foge com menos vida que isso | nunca |
-| `retarget` | Troca de alvo: `{ every = 4, chance = 10 }`, ou `false` | como no exemplo |
-| `prefers` | Quem escolhe: `{ nearest = 70, weakest = 10, most_harmful = 10, random = 10 }` | como no exemplo |
-| `steady` | Chance de ficar parado enquanto ataca | 90 |
-| `critical` | Chance de golpe crítico | a comum |
-| `avoids` | Não pisa em campo de `fire`, `energy` ou `poison` | pisa |
-| `side`, `fights` | Lado a que pertence, e contra quais lados luta | só contra jogadores |
-| `summons` | `{ most = 2, { "Rat", every = 2, chance = 20, most = 1 } }` | nada |
+| `distance` | How many steps from the target | 1 |
+| `flees_below` | Runs with less life than that | nunca |
+| `retarget` | Troca de alvo: `{ every = 4, chance = 10 }`, ou `false` | as in the example |
+| `prefers` | Who's choosing: `{ nearest = 70, weakest = 10, most_harmful = 10, random = 10 }` | as in the example |
+| `steady` | Chance of standing still while attacking | 90 |
+| `critical` | Chance of critical blow | a comum |
+| `avoids` | Don't step on the field of `fire`, `energy` ou `poison` | pisa |
+| `side`, `fights` | Side to which it belongs, and against which sides it fights |  only against players |
+| `summons` | `{ most = 2, { "Rat", every = 2, chance = 20, most = 1 } }` |  Nothing |
 
-De `true` ou `false`: `attackable`, `hostile`, `pushes_items`, `pushes_creatures`, `prey` e `forgeable` (já ligadas); `summonable`, `convinceable`, `illusionable`, `pushable`, `hides_health`, `shy` (só ataca de longe se puder), `reward_boss` e `familiar` (desligadas).
+De `true` ou `false`: `attackable`, `hostile`, `pushes_items`, `pushes_creatures`, `prey` e `forgeable` (already connected); `summonable`, `convinceable`, `illusionable`, `pushable`, `hides_health`, `shy` (only attacks from a distance if you can), `reward_boss` e `familiar` (desligadas).
 
-## Ataques e defesas
+## Attacks and defenses
 
-`attacks` é o que faz contra os outros, e `defenses`, consigo mesmo. Cada linha é uma coisa só:
+`attacks` It's what you do against others, and `defenses` Each line is one thing:
 
-| Linha | O que é |
+| Linha |  What is it? |
 |---|---|
-| `{ "melee", damage = { 0, 200 } }` | Golpe corpo a corpo. Também com `skill` e `attack` |
-| `{ element = "ice", damage = { 50, 100 } }` | Dano de um elemento |
-| `{ heals = { 20, 40 } }` | Cura |
+| `{ "melee", damage = { 0, 200 } }` |  Body-to-body blow. Also with `skill` e `attack` |
+| `{ element = "ice", damage = { 50, 100 } }` |  Damage of an element |
+| `{ heals = { 20, 40 } }` | Cure |
 | `{ slows = { by = 0.6, lasts = 5 } }` | Deixa lento. `hastens` acelera |
-| `{ over_time = { condition = "poison", total = 100, every = 4 } }` | Veneno, fogo e outros, aos poucos |
-| `{ becomes = { monster = "Rat", lasts = 5 } }` | Transforma. Com `item`, vira um item |
-| `{ invisible = 10 }`, `{ drunk = 5 }`, `{ frightens = 3 }` | Por esses segundos |
-| `{ leaves = "fire field" }` | Deixa um campo no chão |
-| `{ "death wave", damage = { 100, 200 } }` | Uma magia de [scripts/spells/monsters](../scripts/spells/monsters/README.md) |
+| `{ over_time = { condition = "poison", total = 100, every = 4 } }` |  Poison, fire and others, slowly |
+| `{ becomes = { monster = "Rat", lasts = 5 } }` |  Transform. `item`, becomes an item |
+| `{ invisible = 10 }`, `{ drunk = 5 }`, `{ frightens = 3 }` | For those seconds |
+| `{ leaves = "fire field" }` |  Leave a field on the ground |
+| `{ "death wave", damage = { 100, 200 } }` | A magic of [scripts/spells/monsters](../scripts/spells/monsters/README.md) |
 
-Em qualquer linha: `every` (2 segundos, se faltar) e `chance` (sempre, se faltar). Onde acerta: `range` com `missile` para um alvo longe; `radius` para um círculo, em volta dele ou do alvo (`aim = "target"`); `length` e `spread` para uma onda à frente. `effect` é o que se vê.
+Em qualquer linha: `every` (2 seconds if missing) and `chance` (always if you're missing) `range` with `missile` to a far-off target; `radius` to a circle, around it or the target (`aim = "target"`); `length` e `spread` for a wave ahead. `effect`  That's what you see.
 
 ## Loot
 
-`{ "gold coin", chance = 40, count = 4 }`: o nome do item, a chance e até quantos caem. `count = { 2, 4 }` diz também o mínimo. Quando dois itens têm o mesmo nome, use o número: `{ 3031, chance = 40 }`. `unique = true`, em chefes, é só para quem mais lutou.
+`{ "gold coin", chance = 40, count = 4 }`: the name of the item, the chance and even how many fall. `count = { 2, 4 }`  When two items have the same name, use the number: `{ 3031, chance = 40 }`. `unique = true`, in bosses, it's just for the one who fought the most.
 
-## Bestiário e chefes
+## Bestiary and bosses
 
 ```lua
 	bestiary = {
@@ -93,10 +93,10 @@ Em qualquer linha: `every` (2 segundos, se faltar) e `chance` (sempre, se faltar
 	boss = { number = 100, rank = "archfoe" },
 ```
 
-`number` é o número que o cliente conhece. `rank` é `bane`, `archfoe` ou `nemesis`.
+`number`  That's the number the client knows. `rank` Yeah. `bane`, `archfoe` ou `nemesis`.
 
-## Quando a tabela não basta
+## When table is not enough
 
-`on_think`, `on_spawn`, `on_remove`, `on_say` e `on_attacked` recebem uma função. `on_think` roda a cada segundo em cada monstro acordado: evite, porque custa tempo do servidor.
+`on_think`, `on_spawn`, `on_remove`, `on_say` e `on_attacked`  They get a job. `on_think`  rotates every second in every awake monster: avoid, because it costs server time.
 
-Arquivos de monstro do Canary (`Game.createMonsterType`) também funcionam.
+ Canary Monster Files (`Game.createMonsterType`) also work.

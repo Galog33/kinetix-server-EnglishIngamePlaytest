@@ -1,36 +1,36 @@
-# Prêmio diário
+# Daily Prize
 
-Um prêmio por dia para cada personagem. Os sete dias se repetem, e pegar todos os dias faz uma sequência. Tudo fica em `daily-reward.toml`: mude, salve e abra o servidor de novo. Um valor errado aparece no console com o motivo, e o servidor não abre até ser corrigido.
+One prize a day for each character. The seven days repeat, and pick up every day makes a sequence. Everything stays in `daily-reward.toml`: change, save and open the server again. Wrong value appears on the console with motive, and the server does not open until fixed.
 
-O dia muda no server save. Contar a sequência e dar cada prêmio uma vez só é com o servidor. Se ele ficar fechado por vários dias, conta um: ninguém perde a sequência por isso.
+The day changes in the save server. Count the sequence and give each prize once is only with the server. If it stays closed for several days, count one: no one loses the sequence for this.
 
-## O que se costuma mudar
+## What you usually change
 
-- **Os prêmios:** cada `[[day]]` dá uma coisa. São sempre dois números: conta grátis e conta premium.
+- **The prizes:**  each `[[day]]` It's always two numbers: free bill and premium account.
 
-| Escreva | Dá |
+| Escreva |  Give |
 |---|---|
-| `cosmetic_tokens = [2, 4]` | Fichas de aparência |
+| `cosmetic_tokens = [2, 4]` | Appearance chips |
 | `prey_wildcards = [1, 2]` | Cartas de prey |
-| `item = 25718` e `amount = [1, 1]` | Um item, na caixa da loja. Sem espaço ou capacidade, o prêmio espera |
-| `experience = [10, 25]` e `minutes = 30` | Mais experiência, em porcentagem, por alguns minutos de caça |
+| `item = 25718` e `amount = [1, 1]` | An item, in the store box. Without space or capacity, the prize awaits |
+| `experience = [10, 25]` e `minutes = 30` | More experience, in percentage, for a few minutes of hunting |
 
-- **Curingas (`most_jokers`):** cada um paga por um dia perdido. Vem um por mês.
-- **Santuário:** perto dele o prêmio é grátis. Longe, custa uma ficha de coleta.
-- **Descanso (`[resting]`):** quanto stamina e soul voltam nas áreas de descanso para contas premium.
-- **Desligar:** apague todos os `[[day]]`.
+- **Curingas (`most_jokers`):**  Each one pays for a lost day.
+- ** Sanctuary:** It's a free prize near him, and far away, it costs a collection chip.
+- **Descanso (`[resting]`):**  how much stamina and soul come back in the rest areas for premium accounts.
+- **Desligar:**  Delete all `[[day]]`.
 
-O cliente mostra sete dias, nem mais nem menos.
+The client shows seven days, no more, no less.
 
-## Nos seus scripts
+## In your scripts
 
 ```lua
--- depois que alguém pega o prêmio; day vai de 1 a 7
+-- after someone claims a reward; day ranges from 1 to 7
 on.daily_reward(function(player, day, streak)
 	if streak == 30 then
 		player:give(3043, 1)
 	end
 end)
 
-player:open("daily reward", at) -- abre a janela; at é onde está o santuário
+player:open("daily reward", at) -- opens the window; at is the shrine location
 ```

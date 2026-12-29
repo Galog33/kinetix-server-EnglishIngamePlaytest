@@ -1,10 +1,10 @@
-# Eventos do ano
+# Events of the year
 
-Fins de semana de bônus e festas, com as datas de cada um, em `events.toml`. Mude, salve e abra o servidor de novo. Um valor errado aparece no console com o nome do evento e o motivo, e o servidor não abre até ser corrigido.
+Weekends of bonuses and parties, with the dates of each, in `events.toml`. Change, save and open the server again. Wrong value appears on the console with the event name and reason, and the server does not open until fixed.
 
-Os bônus começam e acabam sozinhos, sem reiniciar. As festas que têm script (Natal, Halloween...) preparam o mundo quando o servidor abre: as novidades delas aparecem na primeira vez que ele abrir depois da data.
+ Bonuses start and end on their own, without restarting. The parties that have scripts (Christmas, Halloween...) prepare the world when the server opens: their news appears the first time it opens after the date.
 
-## Criar um evento
+## Create an event
 
 ```toml
 [[event]]
@@ -14,64 +14,64 @@ experience = 200
 days = [["2027-03-12", "2027-03-15"]]
 ```
 
-`days` vai do server save do primeiro dia até o do último: aqui, de sexta até a manhã de segunda. Para repetir, acrescente outros pares.
+`days` It goes from the first day to the last: here, from Friday to Monday morning. To repeat, add other pairs.
 
-Para algumas horas por dia, use `hours`. Aí o último dia também conta:
+For a few hours a day, use `hours` Then the last day also counts:
 
 ```toml
 hours = ["18:00", "22:00"]
 ```
 
-| Bônus | 100 é o normal |
+|  Bonus | 100 is the usual. |
 |---|---|
-| `experience`, `skill` | Experiência; treino, também de magia |
-| `loot`, `boss_loot` | Chance de itens dos monstros; dos chefes com prêmio para cada um |
-| `births` | 200: monstros voltam na metade do tempo |
-| `boss_wait` | 50: metade da espera para enfrentar o chefe de novo |
+| `experience`, `skill` |  Experience; training, also magic |
+| `loot`, `boss_loot` | Chance of monster items; of prize bosses for each |
+| `births` | 200: Monsters come back in half the time |
+| `boss_wait` | 50: half the wait to face the boss again |
 
-| Outros bônus | |
+|  Other bonuses | |
 |---|---|
-| `forge = 20` | Pontos a mais na chance de fusão |
-| `double_bestiary`, `double_bosstiary` | `true`: cada morte conta em dobro |
-| `fast_exercise` | `true`: armas de treino duas vezes mais rápidas |
+| `forge = 20` |  Too many points in the chance of merger |
+| `double_bestiary`, `double_bosstiary` | `true`: each death counts twice as many |
+| `fast_exercise` | `true`: training weapons twice as fast |
 
-Dois eventos no mesmo dia se multiplicam. Se os dois têm o mesmo número, ele conta uma vez.
+ Two events on the same day multiply. If both have the same number, it counts once.
 
-`kind` (`"bonus"`, `"special"`, `"seasonal"`), `priority` e `colors` só mudam como o calendário do cliente mostra o evento.
+`kind` (`"bonus"`, `"special"`, `"seasonal"`), `priority` e `colors`  only change how the client calendar shows the event.
 
-## O calendário do cliente
+## Client calendar
 
-Quem envia os eventos para o cliente é o site, no login. Ponha no `config.toml` onde o site lê o arquivo dele, e o servidor o escreve cada vez que abre:
+ Send the events to the client is the site, in the login. `config.toml`  where the site reads his file, and the server writes it every time it opens:
 
 ```toml
 [world]
 festivals_for_website = "caminho/events.json"
 ```
 
-Para desligar todos os eventos: `festivals = false`, também em `[world]`.
+To turn off all events: `festivals = false`, also in `[world]`.
 
-## Nos seus scripts
+## In your scripts
 
 ```lua
-world.has_event("Halloween") -- acontece agora?
-world.event_bonus("experience") -- 200 quando está em dobro
+world.has_event("Halloween") -- is the event active now?
+world.event_bonus("experience") -- 200 when doubled
 
--- Mais experiência por cima dos eventos, até você acabar com ela pelo nome:
-world.give_experience("minha festa", { percent = 150 })
-world.give_experience("noite dos dragões", { percent = 200, premium = true, monsters = { "Dragon" } })
-world.end_experience("minha festa")
+-- Extra experience on top of events, until ended by name:
+world.give_experience("my party", { percent = 150 })
+world.give_experience("dragon night", { percent = 200, premium = true, monsters = { "Dragon" } })
+world.end_experience("my party")
 
-world.strengthen_potions(133) -- poções 33% mais fortes
-world.favor_parties("minha festa", 10) -- 10% a mais na experiência dividida; 0 acaba
+world.strengthen_potions(133) -- potions are 33% stronger
+world.favor_parties("my party", 10) -- 10% more shared experience; 0 ends it
 ```
 
-Os NPCs usam `Game.hasEvent` e `Game.getEventBonus`.
+NPCs use `Game.hasEvent` and `Game.getEventBonus`.
 
-## As festas com script
+## Scripted world events
 
-| Arquivo | O que tem |
+| File | Contents |
 |---|---|
-| `parties.toml` | Os números de cada festa: quantas uvas, bolos ou bebês o mundo precisa juntar, chances e prêmios. As quantidades são as oficiais, para um mundo cheio: baixe se o seu tem menos gente |
-| `mini-changes.toml` | A chance de cada mudança do dia: portão de fúria, Yasir e Nightmare Isles. Com `0`, ela não vem |
+| `parties.toml` | Quantities, chances and rewards for each event: grapes, cakes or babies the world must collect. The quantities match the official values for a full world. Reduce them for smaller populations |
+| `mini-changes.toml` | Chances of daily changes: Fury Gate, Yasir and Nightmare Isles. A value of `0` disables the change |
 
-O que acontece em cada festa está em `data/scripts/events/`, um arquivo por festa. Para criar a sua, com uma meta do mundo inteiro e prêmio, veja `data/lib/events/world_quest.lua`; o `bewitched.lua` é um bom exemplo.
+Each event is implemented in its own file in `data/scripts/events/`. To create an event with a world-wide goal and reward, see `data/lib/events/world_quest.lua`; `bewitched.lua` is a good example.

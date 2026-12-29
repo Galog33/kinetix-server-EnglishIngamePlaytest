@@ -1,10 +1,10 @@
 # Quests liberadas
 
-As quests que cada personagem já recebe com o acesso aberto, ao entrar no jogo. Tudo fica em `free-quests.toml`: mude, salve e abra o servidor de novo.
+The quests that each character already receives with open access, when entering the game. Everything stays in `free-quests.toml`: change, save and open the server again.
 
-- **Desligar:** `toggleFreeQuest = false` em `data/settings.toml`.
-- **Tirar uma quest:** apague as linhas dela.
-- **Mudou a lista e quer que valha para quem já recebeu?** Aumente `freeQuestStage` em `data/settings.toml`. Cada personagem recebe de novo, uma vez.
-- **`outfits`:** as roupas que vêm junto, pelo nome.
+- **Disable:** set `toggleFreeQuest = false` in `data/settings.toml`.
+- **Take a question:**  Delete her lines.
+- **Changed the list and want it to apply to characters who already received it?** Increase `freeQuestStage` in `data/settings.toml`. Each character receives it again once.
+- **`outfits`:** the clothes that come along, by name.
 
-O número de cada linha é até onde a quest vai. Quem já passou disso não volta atrás, e estas quests não dão conquista nem prêmio: só abrem o caminho.
+The number of each line is as far as the quest goes. Whoever has passed it does not go back, and these questions give no conquest or prize: they only open the way.

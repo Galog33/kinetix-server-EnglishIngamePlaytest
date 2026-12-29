@@ -1,26 +1,26 @@
-# Calendário de aniversário
+# Birthday Calendar
 
-Uma janela com um presente por dia, de 1º de dezembro a 7 de janeiro, e uma montaria para quem pegou muitos. Tudo fica em `anniversary-calendar.toml`: mude, salve e abra o servidor de novo. Um valor errado aparece no console com o dia e o motivo, e o servidor não abre até ser corrigido.
+A window with a gift a day, from December 1st to January 7th, and a mount for those who took many. Everything stays in `anniversary-calendar.toml`: change, save and open the server again. Wrong value appears on the console with the day and the reason, and the server does not open until fixed.
 
-Dar cada presente e a montaria uma vez só é com o servidor. O dia muda no server save.
+ Give each gift and mount it once is only with the server. The day changes in the save server.
 
-## O que se costuma mudar
+## What you usually change
 
-- **As datas:** `first_day` e `until`. Mudar `first_day` começa um calendário novo, do zero para todos. O cliente escreve "December 01" no primeiro dia, seja qual for a data.
-- **Os presentes:** cada `[[day]]` dá uma ou mais coisas:
+- ** Dates:** `first_day` e `until`. Mudar `first_day`  starts a new calendar, from scratch for everyone. The client writes "December 01" on the first day, whatever the date.
+- ** Presents:**  each `[[day]]`  gives one or more things:
 
-| Na hora | Por algum tempo, em porcentagem |
+| On time. | For a while, in percentage |
 |---|---|
 | `cosmetic_tokens`, `prey_wildcards`, `hunting_points`, `bounty_points`, `presents` | `loot`, `bestiary`, `weapon_experience`, `bounty_experience`, `onslaught`, `ruse`, `momentum`, `transcendence`, `amplification` |
 
-- **Quanto os bônus duram:** `favor_minutes`. Só conta o tempo em luta. Um bônus novo troca o anterior, e o cliente pergunta antes.
-- **Experiência:** cada presente pego soma `experience`, até `most_experience`.
-- **A montaria:** quantos presentes ela pede, desde quando e quais são, em `[mount]`. O NPC Desmond Cheers, no depósito de Thais, usa estes valores.
-- **Desligar:** apague a pasta, ou todos os `[[day]]`.
+- **How long the bonuses last:** `favor_minutes`. Just count the time in struggle. A new bonus changes the previous one, and the customer asks first.
+- ** Experience:**  Each gift taken sum `experience`, even `most_experience`.
+- **A montaria:**  how many gifts she asks for, since when and what they are, in `[mount]`. O NPC Desmond Cheers, in Thais' warehouse, uses these values.
+- **Desligar:**  delete the folder, or all `[[day]]`.
 
-O cliente mostra até 40 dias.
+The client shows up to 40 days.
 
-## Nos seus scripts
+## In your scripts
 
 ```lua
 player:open("calendar")

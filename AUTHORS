@@ -1,12 +1,12 @@
-# Autores do Kinetix Server
+# Kinetix Server authors
 
-Lucas Giovanni (https://github.com/lucasgiovannibr) - criador e responsável pelo projeto
+Lucas Giovanni (https://github.com/lucasgiovannibr) - creator and project maintainer
 
-# Referência
+# Reference
 
-Regras, protocolo e parte das tabelas de scripts vêm do Canary, da OpenTibiaBR e
-seus colaboradores (https://github.com/opentibiabr/canary), também sob GPL-2.0.
-Os arquivos gerados a partir dele dizem isso na primeira linha.
+Rules, protocol and some script tables come from Canary, by OpenTibiaBR and
+its contributors (https://github.com/opentibiabr/canary), also under GPL-2.0.
+Files generated from it identify their origin in the first line.
 
-Parte do conteúdo em data/ também vem dele, com mudanças: data/README.md diz
-quais pastas são e o que mudou.
+Some content in data/ also comes from Canary with modifications. data/README.md
+identifies the directories and describes the changes.

@@ -1,38 +1,38 @@
-name: Erro
-description: Algo não funciona, trava ou se perde.
-title: "Erro: "
+name: Bug report
+description: Something is broken, crashes or causes data loss.
+title: "Bug: "
 labels: [bug]
 body:
   - type: textarea
     id: what
     attributes:
-      label: O que aconteceu?
-      description: Conte também o que você esperava que acontecesse.
+      label: What happened?
+      description: Also describe what you expected to happen.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Como repetir
+      label: Steps to reproduce
       placeholder: |
-        1. Entrar com um knight
-        2. Abrir a mochila
+        1. Log in with a knight
+        2. Open the backpack
         3. ...
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Commit do servidor
-      description: O resultado de `git rev-parse --short HEAD`.
+      label: Server commit
+      description: The output of `git rev-parse --short HEAD`.
   - type: input
     id: client
     attributes:
-      label: Cliente usado
-      placeholder: Oficial 15.40, OTClient...
+      label: Client used
+      placeholder: Official 15.40 client, OTClient...
   - type: textarea
     id: log
     attributes:
-      label: Mensagens do servidor
-      description: Antes de colar, apague senhas, chaves e endereços.
+      label: Server messages
+      description: Remove passwords, keys and addresses before pasting.
       render: text

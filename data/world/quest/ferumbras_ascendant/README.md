@@ -1,14 +1,14 @@
 # Ferumbras' Ascension
 
-`habitats.otbm`: as oito salas da passagem de Zamulosh, como são antes de alguém puxar uma alavanca. Quem as usa é `data/scripts/quests/ferumbras_ascension.lua`.
+`habitats.otbm`: the eight rooms of the passage of Zamulosh, before anyone pulls a lever. They are used by `data/scripts/quests/ferumbras_ascension.lua`.
 
-Cada alavanca dá à sala a aparência da sala do outro lado do corredor. O script põe um pedaço do mapa em outro lugar:
+Each lever gives the room the appearance of the room across the hall. The script places a piece of the map in another location:
 
 ```lua
 world.lay_map("world/quest/ferumbras_ascendant/habitats.otbm", {
-	area = { 33634, 32658, 33648, 32673 }, -- que parte do arquivo: oeste, norte, leste, sul
-	by = { -23, 0 }, -- quantos passos para leste e para o sul
+	area = { 33634, 32658, 33648, 32673 }, -- which part of the file: west, north, east, south
+	by = { -23, 0 }, -- how many steps east and south
 })
 ```
 
-Sem a segunda parte, `world.lay_map` põe o arquivo inteiro no lugar de origem.
+Without the second argument, `world.lay_map` places the entire file at its original location.

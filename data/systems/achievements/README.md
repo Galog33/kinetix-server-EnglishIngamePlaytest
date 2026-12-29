@@ -1,21 +1,21 @@
-# Conquistas
+# Achievements
 
-`achievements.toml` tem a lista: nome, texto, pontos e se é secreta. `number` é o que o cliente e o personagem guardam: nunca mude nem use de novo.
+`achievements.toml`  has the list: name, text, dots and is secret. `number` It's what the client and the character keep: never change or use again.
 
-`rules.toml` diz como se ganha. Cada regra tem `achievement`, com o nome da conquista, e o que ela pede:
+`rules.toml` It says how to win. Each rule has `achievement`, with the name of the conquest, and what she asks:
 
-| Regra | O que pede |
+|  Rule |  What you ask |
 |---|---|
-| `[[outfit]]` | Uma das roupas de `looks`, com `addons`: 0 nenhum, 1 o primeiro, 2 o segundo, 3 os dois |
-| `[[mount]]` | Uma das montarias de `mounts` |
-| `[[bestiary]]` | `count` criaturas completas no bestiário; com `stars`, só as dessa dificuldade |
-| `[[kill]]` | Matar `times` vezes os monstros de `monsters`, somados |
-| `[[each]]` | Matar cada um de `monsters` pelo menos uma vez |
-| `[[trip]]` | Viajar `times` vezes com os NPCs de `npcs`, ou com qualquer um |
-| `[[quest]]` | Chegar aos valores de `steps` nas missões; com `monster`, também matar esse monstro |
-| `[[repeated]]` | Cada missão de `quests` feita `times` vezes |
+| `[[outfit]]` | One of the clothes of `looks`, `addons`: 0 none, 1 the first, 2 the second, 3 the two |
+| `[[mount]]` | One of the mounts of `mounts` |
+| `[[bestiary]]` | `count` complete creatures in the bestiary; with `stars`, only those of this difficulty |
+| `[[kill]]` | Matar `times`  times the monsters of `monsters`, somados |
+| `[[each]]` | Kill each one of `monsters`  at least once |
+| `[[trip]]` | Viajar `times`  times with NPCs of `npcs`, or with anyone |
+| `[[quest]]` |  Reaching the values of `steps` on missions; `monster` Also kill this monster. |
+| `[[repeated]]` |  Each mission of `quests`  made `times`  times |
 
-Mais uma, por exemplo:
+One more, for example:
 
 ```toml
 [[kill]]
@@ -24,6 +24,6 @@ monsters = ["rat", "cave rat"]
 times = 500
 ```
 
-A conquista precisa estar em `achievements.toml`. Um nome ou campo errado é avisado ao abrir o servidor.
+The conquest must be in `achievements.toml`. A wrong name or field is warned when opening the server.
 
-As que dependem de um gesto só, como usar um item, ficam no script dele: `player:count_toward("Bluebarian", 500)`.
+The ones that depend on a single gesture, like using an item, stay in his script: `player:count_toward("Bluebarian", 500)`.

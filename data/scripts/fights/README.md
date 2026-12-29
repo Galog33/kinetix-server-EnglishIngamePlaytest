@@ -1,20 +1,20 @@
-# Salas de chefe e lutas por etapas
+# Boss rooms and fights by stages
 
-Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em algumas, as fases da luta.
+ Each file is a quest or a fight. It contains the rooms with lever and, in some, the phases of the struggle.
 
-| Arquivo | O que é |
+| File |  What is it? |
 |---|---|
-| `tibiadrome.lua` | A arena do Tibiadrome, onda por onda. Pontos, níveis e prêmios: `../../lib/tibiadrome.lua` |
-| `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Sala com alavanca e luta em fases |
-| `mimar_haffar.lua`, `maior_domus.lua`, `elite_fanatics.lua`, `phosphorus.lua` | As lutas de Make Believe. O que elas têm em comum: `../../lib/quests/make_believe.lua` |
-| `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
-| `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
-| `percht_queen.lua` | Uma chefe congelada, que só se fere depois de aquecida |
-| `hunting_tasks.lua` | 35 covis em que se entra sozinho, por um portal, numa lista só |
-| `svargrond_arena.lua` | Dez covas seguidas, uma pessoa em cada, sem sala de chefe |
-| Os outros | Só salas com alavanca |
+| `tibiadrome.lua` | The Tibiadrome arena, wave by wave. Points, levels and awards: `../../lib/tibiadrome.lua` |
+| `the_monster.lua`, `timira.lua`, `magma_bubble.lua` | Lever room and phase struggle |
+| `mimar_haffar.lua`, `maior_domus.lua`, `elite_fanatics.lua`, `phosphorus.lua` | Make Believe's fights. `../../lib/quests/make_believe.lua` |
+| `brain_head.lua`, `claustrophobic_inferno.lua` |  Fight in stages, without lever |
+| `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` |  Rooms in which something happens while fighting. The beginning of each file tells what it is |
+| `percht_queen.lua` | A frozen boss, who only gets hurt after being heated. |
+| `hunting_tasks.lua` | 35 covis in which you enter alone, through a portal, in a list only |
+| `svargrond_arena.lua` | Ten graves in a row, one person in each, no boss room. |
+| The others | Lever room only |
 
-## Criar uma sala com alavanca
+## Create a room with lever
 
 ```lua
 local at = world.position
@@ -24,65 +24,65 @@ world.boss_room({
 	lever = at(1030, 1007, 7),
 	places = world.between(at(1031, 1007, 7), at(1035, 1007, 7)),
 	arrives = at(1010, 1012, 7),
-	area = { 1000, 1000, 1020, 1015, 7 }, exit = at(1025, 1007, 7), -- oeste, norte, leste, sul, andar
+	area = { 1000, 1000, 1020, 1015, 7 }, exit = at(1025, 1007, 7), -- west, north, east, south, floor
 	level = 100,
 	monsters = {
 		{ "Rat", at = { at(1008, 1007, 7), at(1012, 1007, 7) } },
-		{ "Cave Rat", at = at(1010, 1003, 7), after = 15 }, -- 15 segundos depois
+		{ "Cave Rat", at = at(1010, 1003, 7), after = 15 }, -- 15 seconds later
 	},
 })
 ```
 
-Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de cada um, diz quem impede a luta, não deixa entrar com a sala ocupada, dá o tempo, avisa quando o chefe cai e tira todo mundo no fim.
+The server checks the level and waits for each one, says who stops the fight, doesn't let in the occupied room, gives the time, warns when the boss falls and takes everyone out at the end.
 
-| Opção | O que faz | Se não disser |
+| Option | What it does | Default |
 |---|---|---|
-| `boss` | Nome do chefe, ou uma função que o diz, para mudar com o dia | ela ou `name` |
-| `name` | Nome da sala, quando não há chefe. Sem chefe não há espera | |
-| `at` | Onde ele nasce | um script o traz com `room:bring` |
-| `lever`, `action_id` ou `unique_id` | A alavanca | uma delas, ou `alone` |
-| `key`, `lock` | Em vez da alavanca: a chave, pelo número do item, e o lugar da fechadura. Ela só se gasta se alguém entrar | |
-| `alone` | Em vez da alavanca e dos lugares: quem pisa ali entra sozinho | |
-| `places` | Onde o grupo fica | obrigatória, menos com `alone` |
-| `arrives` | Onde todos chegam, ou um lugar para cada um. Com `scatters = true`, o lugar é sorteado | obrigatória |
-| `area`, `areas` ou `region` | A sala | uma delas é obrigatória |
-| `exit` | Para onde se sai | obrigatória |
-| `portal` | Lugar da sala que leva à saída | nenhum |
-| `monsters` | Quem vem com o chefe: uma lista, ou uma função que a devolve | ninguém |
-| `level`, `least` | Nível mínimo e número mínimo de jogadores | qualquer nível, 1 jogador |
-| `may` | Função que recebe o jogador e devolve se ele pode ir e, se não, o motivo | todos podem |
-| `team_may` | O mesmo, com a lista de quem vai | qualquer grupo |
-| `wait` | Segundos até poder lutar de novo; `0` é sem espera | 20 horas |
-| `time` | Segundos para vencer | 20 minutos |
-| `time_after` | Segundos para sair depois da vitória; `0` mantém o tempo da luta | 60 |
-| `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe, ou uma lista de nomes, para chefe que cai em mais de uma forma | o chefe |
-| `difficulty` | `true` abre a janela de dificuldade | sem janela |
-| `closed` | `true` fecha a sala | aberta |
-| `alone` | Em vez da alavanca, o lugar de um portal por onde entra uma pessoa só | sem portal |
-| `door` | Em vez da alavanca, uma passagem que se abre por um tempo: `{ at = lugar, shut = item que a fecha, seconds = 8 }`. Sem `shut`, a passagem já está lá e só funciona enquanto aberta. Seu script chama `room:open()` | sem passagem |
-| `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` | Suas funções: no começo, quando o chefe cai e no fim | |
+| `boss` |  Name of the boss, or a function that says so, to change with the day | it or `name` |
+| `name` |  Name of the room when there's no boss. | |
+| `at` |  Where he's born | a script brings you with `room:bring` |
+| `lever`, `action_id` ou `unique_id` | The lever |  one of them, or `alone` |
+| `key`, `lock` |  Instead of the lever: the key, the item number, and the lock place. | |
+| `alone` |  Instead of the lever and the places: whoever steps there comes in alone | |
+| `places` |  Where the group is |  mandatory, less with `alone` |
+| `arrives` |  Where they all come from, or a place for each other. `scatters = true`The place is drawn. |  mandatory |
+| `area`, `areas` ou `region` | A sala |  one of them is mandatory |
+| `exit` |  Where you go |  mandatory |
+| `portal` | Place of the room that leads to the exit |  none |
+| `monsters` | Who comes with the boss: a list, or a function that returns it | No one |
+| `level`, `least` |  Minimum level and minimum number of players |  any level, 1 player |
+| `may` |  Function that receives the player and returns if he can go and, if not, the reason |  Everyone can. |
+| `team_may` | The same, with the list of who goes | qualquer grupo |
+| `wait` |  Seconds until I can fight again; `0` It's without waiting. | 20 hours |
+| `time` |  Seconds to Win | 20 minutes |
+| `time_after` |  Seconds to leave after victory; `0`  Keeps the time of the fight | 60 |
+| `ends_with` |  Name of who ends the fight, when it is not the boss himself, or a list of names, for boss who falls in more than one way | the boss |
+| `difficulty` | `true`  open the difficulty window | no window |
+| `closed` | `true` fecha a sala |  open |
+| `alone` |  Instead of the lever, the place of a portal through which only one person enters | no portal |
+| `door` |  Instead of the lever, a passage that opens for a while: `{ at = lugar, shut = item que a fecha, seconds = 8 }`- No, no, no, no. `shut`, the passage is already there and only works while open. Your script calls `room:open()` | no pass |
+| `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` |  Their functions: at first, when the boss falls and at the end | |
 
-| Na sala | O que faz |
+| In the living room | What it does |
 |---|---|
-| `room:bring("Rat", lugar)` | Traz um monstro que some com a luta |
-| `room:later(segundos, função)` | Faz algo depois, só se a mesma luta continuar |
-| `room:every(segundos, função)` | Repete algo enquanto a luta durar |
-| `room:leaves_in(segundos)` | Recomeça o tempo para todos saírem |
-| `room:clear()` | Tira os monstros da sala |
-| `room:finish(venceu)` | Dá a luta por acabada, com o tempo para sair |
-| `room:empty()` | Acaba agora e tira todos |
-| `room.region` | A região da sala, como em "Regiões", abaixo |
+| `room:bring("Rat", lugar)` | ♪ Brings a monster who disappears with the fight ♪ |
+| `room:later(segundos, função)` | Do something later, only if the same fight continues |
+| `room:every(segundos, função)` |  Repeat something while the fight lasts |
+| `room:leaves_in(segundos)` |  Start the time for everyone to leave. |
+| `room:clear()` | Get the monsters out of the room. |
+| `room:finish(venceu)` |  Gives the fight to finish, in time to get out |
+| `room:empty()` |  Finish now and take them all off. |
+| `room.region` | The region of the room, as in "Regions", below |
 
-Um chefe, um monstro ou um lugar escrito errado aparece no console assim que o servidor abre.
+A boss, a monster or a wrong written place appears on the console as soon as the server opens.
 
-## Criar uma luta em fases
+## Create a fight in stages
 
 ```lua
 local fights = include("fights")
 
 local fight
 fight = fights.new({
-	region = world.region({ areas = { { 1000, 1000, 1020, 1015, 7 } } }), -- oeste, norte, leste, sul, andar
+	region = world.region({ areas = { { 1000, 1000, 1020, 1015, 7 } } }), -- west, north, east, south, floor
 	stages = {
 		{ clears = true, says = "The ground shakes!", lasts = 5 },
 		{ monsters = { { "Rat", amount = 5 } }, lasts = 30 },
@@ -96,80 +96,80 @@ fight = fights.new({
 })
 ```
 
-`fight:start()` começa. Numa sala com alavanca, use a mesma região nas duas e `began = function() fight:start() end`.
+`fight:start()`  Starts. In a room with lever, use the same region in both `began = function() fight:start() end`.
 
-Cada etapa faz o que diz e passa para a próxima: na hora, depois de `lasts` segundos ou, com `waits`, só quando você chamar `fight:advance()`. Depois da última, a luta está vencida. Se não sobrar nenhum jogador na sala, ela termina sozinha e os monstros somem.
+ Each step does what it says and passes to the next: on time, after `lasts`  seconds or, with `waits`, only when you call `fight:advance()` After the last one, the fight is over. If there are no players left in the room, she ends up alone and the monsters disappear.
 
-| Na etapa | O que faz |
+| In the step | What it does |
 |---|---|
-| `clears = true` | Tira os monstros da sala |
-| `says` | Avisa todos que estão nela |
-| `monsters` | Traz monstros: `amount` em lugares sorteados ou `at` com os lugares |
-| `run` | Uma função sua, que recebe a luta |
+| `clears = true` | Get the monsters out of the room. |
+| `says` |  Tell everyone you're in it. |
+| `monsters` | Traz monstros: `amount` in selected places, or `at` with the seats |
+| `run` | A function of yours, which receives the fight |
 
-| Na luta | O que faz |
+| In the fight | What it does |
 |---|---|
-| `every = { { 4, função } }` | Roda a cada 4 segundos, só enquanto a luta durar |
-| `warning` | Segundos de aviso no chão antes de cada monstro; o normal é 3 |
-| `fight:spawn(...)`, `fight:count("nome")`, `fight:later(segundos, função)` | Traz mais monstros, conta os que restam, faz algo depois |
+| `every = { { 4, função } }` | It spins every four seconds, only as long as the fight lasts. |
+| `warning` |  Warning seconds on the ground before each monster; normal is 3 |
+| `fight:spawn(...)`, `fight:count("nome")`, `fight:later(segundos, função)` |  Bring more monsters, count the ones left, do something later |
 
-## O que acontece a uma criatura
+## What happens to a creature
 
 ```lua
 monster:when("hurt", function(event)
-	return 0.5 -- metade do dano
+	return 0.5 -- half the damage
 end)
 ```
 
-| Quando | O que chega | O que devolver |
+| When |  What's enough? |  What to return |
 |---|---|---|
-| `hurt` | `creature`, `by`, `damage`, `melee`, `element` | Quantas vezes o dano: 0 é nenhum. Nada: igual |
-| `healed` | `creature`, `by`, `amount` | Quantas vezes a cura |
-| `dying` | `creature`, `by` | `false` para não morrer |
+| `hurt` | `creature`, `by`, `damage`, `melee`, `element` | How many times the damage: 0 is none. Nothing: equal |
+| `healed` | `creature`, `by`, `amount` | How many times does the cure |
+| `dying` | `creature`, `by` | `false` to not die |
 | `death` | `creature`, `corpse`, `killer`, `worst` | |
 | `heard` | `creature`, `by`, `text` | |
 | `strikes` | `creature`, `target` | |
 | `steps` | `creature`, `from`, `to` | |
-| `challenged` | `creature`, `by` | `false` para não ligar para o desafio |
+| `challenged` | `creature`, `by` | `false` to not care about the challenge |
 
-Cada criatura tem uma função por acontecimento: a segunda toma o lugar da primeira.
+ Each creature has one function per event: the second takes the place of the first.
 
-| Na criatura | O que faz |
+| In the creature | What it does |
 |---|---|
-| `monster:become("Rat King", true)` | Vira outro monstro; com `true`, com a vida que tinha |
-| `monster:credit(jogador, dano)` | Conta como dano dele na hora do prêmio |
-| `player:put_hex("lesser", segundos)` | Uma praga: `lesser`, `intense` ou `greater` |
-| `player:set_blight({ name = "nome", harm = 15, experience = 10, again = 10 })` | O que um lugar faz a ele, em %: dano a mais, experiência a mais e chance de um segundo loot. Sem nada, acaba |
-| `player:hazard_level()` | O nível de hazard que vale para o grupo |
+| `monster:become("Rat King", true)` | He turns into another monster; with `true` With the life he had |
+| `monster:credit(jogador, dano)` |  Counts as damage to him at the time of the prize |
+| `player:put_hex("lesser", segundos)` | A plague: `lesser`, `intense` ou `greater` |
+| `player:set_blight({ name = "nome", harm = 15, experience = 10, again = 10 })` |  What a place does to it, in %: too much damage, too much experience and chance of a second loop. Without anything, it ends |
+| `player:hazard_level()` | The Hazard Level that applies to the group |
 
-Peças prontas, com `local bosses = include("bosses")`:
+ Parts ready, with `local bosses = include("bosses")`:
 
-| Peça | O que faz |
+|  Ask. | What it does |
 |---|---|
-| `bosses.marks` | Faz algo a cada tanto de vida perdida |
-| `bosses.turn(monstro, "Nome")` | Troca de forma e devolve a função que desfaz |
-| `bosses.reflect` | Devolve a quem bate parte do dano |
-| `bosses.share_life({ um, outro }, quando_cair)` | Uma vida só para todos. Quem bate em um conta em todos |
-| `bosses.swap(região, trocas)` | Troca monstros por outros |
-| `bosses.sealed({ ... })` | Uma sala com um portão dentro, `gate`, que leva para `beyond` depois da vitória |
-| `bosses.lives(monstro)` | Se ele ainda está vivo |
-| `bosses.circle(lugar, 3)`, `bosses.square(lugar, 3)`, `bosses.ring(lugar, 3)` | Os lugares em volta: círculo, quadrado ou só a borda |
-| `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Mostra o efeito e fere quem está ali. Com uma função no lugar da tabela, ela recebe cada jogador |
+| `bosses.marks` | Do something with all the life lost |
+| `bosses.turn(monstro, "Nome")` |  Change shape and return the undone function |
+| `bosses.reflect` |  Returns to anyone who hits part of the damage |
+| `bosses.share_life({ um, outro }, quando_cair)` | A life only for everyone, who beats on an account of everyone. |
+| `bosses.swap(região, trocas)` | Swap monsters for others |
+| `bosses.sealed({ ... })` | A room with a gate inside, `gate`, which leads to `beyond`  After the victory |
+| `bosses.lives(monstro)` |  If he's still alive |
+| `bosses.circle(lugar, 3)`, `bosses.square(lugar, 3)`, `bosses.ring(lugar, 3)` | The places around: circle, square or only the edge |
+| `bosses.strike(lugares, "fire area", { element = "fire", from = 100, to = 200 })` | Shows the effect and hurts who is there. With a function in place of the table, it receives each player |
 
-As opções de cada uma estão no começo de `data/lib/bosses.lua`.
+ Each one's options are at the beginning of `data/lib/bosses.lua`.
 
-Para mexer no que os chefes deixam a cada um:
+To touch what the bosses leave each:
 
 ```lua
 on.spoils({
 	monster = "Rat King",
-	odds = function(player, name) return { [3043] = 2 } end, -- duas vezes mais chance deste item
-	run = function(player, name, items) end, -- depois, com o que ele achou
+	odds = function(player, name) return { [3043] = 2 } end, -- double the chance of this item
+	run = function(player, name, items) end, -- afterwards, with the items the player found
 })
 ```
 
-`times = function(name)` multiplica a chance de tudo.
+`times = function(name)` multiplies the chance of everything.
 
-## Regiões
+## Regions
 
-`world.region` também serve sozinha: `region:players()`, `region:monsters("nome")`, `region:message("texto")`, `region:places(3)`, `region:contains(lugar)`, `region:on_enter(função)` e `region:on_leave(função)`. Com `keeps_monsters = true` nenhum monstro sai dela, e com `bars_servants = true` nenhuma invocação de jogador entra.
+`world.region` It also serves alone: `region:players()`, `region:monsters("nome")`, `region:message("texto")`, `region:places(3)`, `region:contains(lugar)`, `region:on_enter(função)` e `region:on_leave(função)`. Com `keeps_monsters = true` No monster comes out of it, and with `bars_servants = true` No player invocation comes in.

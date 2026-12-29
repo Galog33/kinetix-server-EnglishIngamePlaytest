@@ -1,49 +1,49 @@
-# Conteúdo do jogo
+# Game content
 
-Tudo o que o servidor usa fica nesta pasta. O `config.toml` só diz onde ela está e o nome do mapa.
+Everything the server uses is stored in this directory. `config.toml` specifies its location and the map name.
 
-| Pasta | O que tem |
+| Directory | Contents |
 |---|---|
-| `scripts/`, `lib/` | Scripts escritos para o Kinetix. Respondem antes dos outros. Por onde começar: [scripts/README.md](scripts/README.md). Uma magia: [scripts/spells/README.md](scripts/spells/README.md). Um item ou objeto: [scripts/items/README.md](scripts/items/README.md). Uma sala de chefe ou luta em fases: [scripts/fights/README.md](scripts/fights/README.md) |
-| `systems/` | Regras, preços e prêmios de cada sistema: loja, Task Board, mapa da Cyclopedia, prêmio diário, eventos, quests e diário, portas e marcas do mapa, Soulpit, conquistas e dificuldade dos chefes: [guia](systems/README.md) |
-| `monsters/`, `npcs/`, `raids/` | Monstros, NPCs e invasões. Como escrever um monstro: [monsters/README.md](monsters/README.md). Um NPC: [npcs/README.md](npcs/README.md). Uma invasão: [raids/README.md](raids/README.md) |
-| `items/` | Regras dos itens, roupas, montarias, familiares e imbuements. O que se come fica em `foods.toml`, o que cada poção faz, em `potions.toml`, e onde a corda e a pá funcionam, em `digging.toml` |
-| `world/` | Mapa e o que nasce nele |
-| `settings.toml` | Opções que os scripts consultam |
+| `scripts/`, `lib/` | Scripts written for Kinetix. These take precedence over other scripts. Getting started: [scripts/README.md](scripts/README.md). Spells: [scripts/spells/README.md](scripts/spells/README.md). Items or objects: [scripts/items/README.md](scripts/items/README.md). Boss rooms or multi-phase fights: [scripts/fights/README.md](scripts/fights/README.md). |
+| `systems/` | Rules, prices and rewards for each system: store, Task Board, Cyclopedia map, daily reward, events, quests and quest log, doors and map marks, Soulpit, achievements and boss difficulty: [guide](systems/README.md) |
+| `monsters/`, `npcs/`, `raids/` | Monsters, NPCs and raids. See how to write [monsters/README.md](monsters/README.md), [npcs/README.md](npcs/README.md) and [raids/README.md](raids/README.md). |
+| `items/` | Rules for items, outfits, mounts, familiars and imbuements. Food is defined in `foods.toml`, potion effects in `potions.toml`, and rope and shovel locations in `digging.toml` |
+| `world/` | The map and its spawns. |
+| `settings.toml` | Settings used by scripts |
 
-## Arquivos que você traz
+## Files you provide
 
-Estes não estão no repositório:
+These files are not included in the repository:
 
-| Arquivo | De onde vem |
+| File | Source |
 |---|---|
-| `items/appearances.dat` | Pasta `assets` do seu cliente 15.40, com o nome `appearances-….dat` |
-| `items/proficiencies.json` | A mesma pasta, com o nome `proficiencies-….json`. Sem ele, as armas não têm proficiência |
-| `world/<nome>.otbm` | O mapa que você escolher. O conteúdo foi feito para o [otservbr.otbm](https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm), com cerca de 185 MB, grande demais para o GitHub |
+| `items/appearances.dat` | The `assets` directory of your 15.40 client, originally named `appearances-….dat`. |
+| `items/proficiencies.json` | The same directory, originally named `proficiencies-….json`. Without it, weapon proficiency is unavailable. |
+| `world/<name>.otbm` | Your chosen map. The game content was created for [otservbr.otbm](https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm), approximately 185 MB and too large for GitHub. |
 
-O mapa pode trazer junto, com o mesmo nome dele: `-monster.xml` (onde nascem os monstros), `-npc.xml` e `-house.xml`. Para `world.otbm`, por exemplo, `world-monster.xml`.
+The map may be accompanied by files with the same base name ending in `-monster.xml` (monster spawns), `-npc.xml` and `-house.xml`. For `world.otbm`, for example, the monster file is `world-monster.xml`.
 
-Os mapas pequenos, usados por missões e eventos, já vêm nas pastas de `world/`. Os de `world/custom/` são áreas a mais e só entram se estiverem na configuração:
+Small maps used for quests and events are already included in the `world/` directories. The maps in `world/custom/` are additional areas and are only loaded when specified in the configuration:
 
 ```toml
 map = ["otservbr.otbm", "custom/otservbr-custom.otbm", "custom/make-believe.otbm"]
 ```
 
-## Créditos
+## Credits
 
-`monsters`, `npcs`, `items` e `world` vêm do [Canary](https://github.com/opentibiabr/canary), da OpenTibiaBR e seus colaboradores, sob GPL-2.0. A cópia foi feita em 25 de dezembro de 2026, a partir de uma versão modificada dele. O que mudou aqui:
+`monsters`, `npcs`, `items` and `world` come from [Canary](https://github.com/opentibiabr/canary), by OpenTibiaBR and its contributors, under GPL-2.0. They were copied from a modified version on December 25, 2026. Changes made here:
 
-- as pastas têm outra organização e os scripts apontam para ela;
-- saiu o que o servidor já faz sozinho ou não usa;
-- erros encontrados são corrigidos nesta cópia;
-- as invasões (`raids/`) foram refeitas para o Kinetix;
-- os monstros e os NPCs foram reescritos em tabelas, com uma base só;
-- as portas são as de `scripts/doors`; as antigas saíram;
-- escadas, comida, poções, corda e pá são do servidor; os scripts delas saíram;
-- os itens de uso e os objetos do mapa são os de `scripts/items` e `scripts/objects`; os antigos saíram;
-- os pisos, as armas com efeito especial e as rotinas de jogadores e do servidor são os de `scripts/`; os antigos saíram;
-- os comandos dos jogadores e da equipe são os de `scripts/commands` e `scripts/staff`; os antigos saíram, menos os que esperam os seus sistemas;
-- os preparados, os charms, o Tibiadrome e as lutas por etapas são os de `scripts/`; os antigos saíram;
-- a loja, o Task Board, o mapa da Cyclopedia, o prêmio diário e os calendários são do servidor, com os valores em `systems/`; os scripts antigos saíram;
-- a biblioteca antiga saiu inteira: o diário de missões, as conversas dos NPCs, o banco, as bênçãos e a dificuldade dos chefes são do servidor;
-- as quests e o que acontece no mundo são os de `scripts/`; o diário, os números das quests e as marcas do mapa ficam em `systems/`. A pasta `global` não existe mais.
+- The directories have been reorganized and scripts have been updated to reference their new locations.
+- Content the server handles internally or does not use has been removed.
+- Bugs identified in this copy are corrected here.
+- Raids (`raids/`) have been rewritten for Kinetix.
+- Monsters and NPCs have been rewritten as tables using a shared base.
+- Doors are handled by `scripts/doors`; the old implementations have been removed.
+- Stairs, food, potions, ropes and shovels are handled by the server; their old scripts have been removed.
+- Usable items and map objects are handled by `scripts/items` and `scripts/objects`; the old implementations have been removed.
+- Tiles, weapons with special effects, player routines and server routines are handled by `scripts/`; their old implementations have been removed.
+- Player and staff commands are handled by `scripts/commands` and `scripts/staff`; old commands have been removed except those still awaiting their relevant systems.
+- Preparations, Charms, Tibiadrome and multi-phase fights are handled by `scripts/`; their old implementations have been removed.
+- The Store, Task Board, Cyclopedia map, daily rewards and calendars are implemented by the server, with values in `systems/`; the old scripts have been removed.
+- the old library has been removed entirely: the quest log, NPC conversations, bank, blessings and boss difficulty are handled by the server;
+- quests and world events are implemented in `scripts/`; the quest log, quest numbers and map marks are in `systems/`. The `global` folder no longer exists.
