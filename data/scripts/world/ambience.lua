@@ -16,9 +16,10 @@ for index, place in ipairs(places) do
 end
 
 local heard = {} -- the sound each player hears, by its number
+local forced_period
 
-on.every(EVERY, function()
-	local time_of_day = world.is_night() and "night" or "day"
+local function update()
+	local time_of_day = forced_period or (world.is_night() and "night" or "day")
 	for _, player in ipairs(world.players()) do
 		local place = by_part[world.map_part(player:position()) or ""]
 		local sound, number = place and place[time_of_day] or SILENCE, player:number()
@@ -27,6 +28,19 @@ on.every(EVERY, function()
 			player:hear_around(sound)
 		end
 	end
-end)
+end
 
+on.every(EVERY, update)
 on.logout(function(player) heard[player:number()] = nil end)
+
+on.say({
+	words = "/forceperiod",
+	access = "god",
+	about = "Forces city ambient sounds to day or night, or restores automatic selection.",
+	takes = { { "period", "choice", of = { "day", "night", "auto" } } },
+	run = function(player, given)
+		forced_period = given.period ~= "auto" and given.period or nil
+		update()
+		player:message(forced_period and ("Forcing ambient period: " .. forced_period) or "Automatic ambient period restored.")
+	end,
+})
