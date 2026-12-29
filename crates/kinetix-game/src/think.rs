@@ -623,14 +623,20 @@ impl World {
         let Some(creature) = self.creature(id) else {
             return;
         };
-        if creature.speed == 0 || creature.walk.is_stepping(now) {
+        if creature.speed == 0 {
             return;
         }
+        let stepping = creature.walk.is_stepping(now);
         let Some(monster) = creature.monster() else {
             return;
         };
         let kind = monster.kind.clone();
         let attacks = creature.target.is_some();
+        let keeps = if attacks {
+            u16::from(creature.distance_kept(now))
+        } else {
+            1
+        };
         let home = monster.home;
         let summoned = creature.master.is_some();
         let flees = self.has_condition(id, Ailment::Feared)
@@ -641,7 +647,7 @@ impl World {
                     .as_ref()
                     .is_none_or(|mind| mind.held_until <= now);
         let Some(to) = goal.filter(|to| to.z == from.z) else {
-            if summoned {
+            if summoned || stepping {
                 return;
             }
             if self.heads_home(id) {
@@ -651,25 +657,27 @@ impl World {
             let reach = STROLL.max(distance(from, home));
             return self.step_aside(id, from, now, |tile| distance(tile, home) <= reach);
         };
+        let before = self.mind(id).and_then(|mind| mind.goal.replace(to));
+        if stepping && !flees && before == Some(to) {
+            return;
+        }
+        // The steps left lead to where the target was. In the middle of a step
+        // the new ones wait for its end: on a long way there is always one
+        // going on, so waiting to look would mean never turning.
+        self.abandon_walk(id);
         let away = distance(from, to);
         if flees {
             return self.step_aside(id, from, now, |tile| distance(tile, to) > away);
         }
-        let keeps = if attacks {
-            u16::from(creature.distance_kept(now))
-        } else {
-            1
-        };
         let sees = self.can_shoot(from, to);
         if away < keeps {
             return self.step_aside(id, from, now, |tile| distance(tile, to) > away);
         }
         if away == keeps && sees {
-            self.abandon_walk(id);
             if let Some(mind) = self.mind(id) {
                 mind.cut_off = false;
             }
-            if attacks && !self.chance.percent(kind.steady.into()) {
+            if attacks && !stepping && !self.chance.percent(kind.steady.into()) {
                 self.step_aside(id, from, now, |tile| distance(tile, to) == keeps);
             }
             return;

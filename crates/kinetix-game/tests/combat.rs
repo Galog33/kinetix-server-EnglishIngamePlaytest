@@ -665,6 +665,61 @@ fn a_lured_monster_walks_home_the_way_it_came() {
     assert_eq!(world.next_due_at(), None, "at home, it sleeps");
 }
 
+/// A monster far from a hero and already on its way to it.
+fn hunt(rat: Position, hero: Position) -> (World, CreatureId, CreatureId) {
+    let (mut world, hero, rat) = lair(&[], rat, hero);
+    let start = world.creature(rat).unwrap().position();
+    while world.creature(rat).unwrap().position() == start {
+        let when = world.next_due_at().filter(|&when| when < 3000).unwrap();
+        world.take_due(when);
+    }
+    (world, hero, rat)
+}
+
+#[test]
+fn a_monster_turns_at_once_to_where_its_target_went() {
+    let (mut world, hero, rat) = hunt(at(12, 10), at(20, 10));
+    let turned = world.creature(rat).unwrap().position();
+    // To the other side of it, while it is in the middle of a step.
+    world.teleport(hero, at(5, 10)).unwrap();
+    let trail = trail(&mut world, rat, 5);
+    assert!(
+        trail.iter().all(|place| place.x <= turned.x),
+        "it went on to where the hero was: {trail:?}"
+    );
+    assert_eq!(trail.last(), Some(&at(6, 10)));
+}
+
+#[test]
+fn a_monster_does_not_stop_while_its_target_runs() {
+    let (mut world, hero, rat) = hunt(at(3, 3), at(12, 3));
+    let path = world.way_of(hero, at(12, 21), 0, 0, false);
+    assert!(path.is_none(), "too far for a single path");
+    let now = world.now();
+    let path = std::iter::repeat_n(Direction::South, 18);
+    world.follow_path(hero, path, now);
+
+    let mut here = world.creature(rat).unwrap().position();
+    let (mut moved_at, mut longest) = (now, 0);
+    while let Some(when) = world.next_due_at().filter(|&when| when <= now + 20_000) {
+        world.take_due(when);
+        let (rat, hero) = (world.creature(rat).unwrap(), world.creature(hero).unwrap());
+        if rat.position() != here {
+            here = rat.position();
+            longest = longest.max(when - moved_at);
+            moved_at = when;
+        }
+        let (hero, rat) = (hero.position(), rat.position());
+        if hero == at(12, 21) && hero.x.abs_diff(rat.x) <= 1 && hero.y.abs_diff(rat.y) <= 1 {
+            // One straight step of a rat on grass, and no wait in between.
+            let step = kinetix_game::step_duration(200, 150);
+            assert_eq!(longest, step, "it stood still on the way");
+            return;
+        }
+    }
+    panic!("it never got there: {here:?}");
+}
+
 #[test]
 fn a_monster_that_loses_its_target_goes_home_in_front_of_players() {
     let home = at(20, 10);

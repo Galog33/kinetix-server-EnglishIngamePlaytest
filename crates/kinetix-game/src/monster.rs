@@ -284,6 +284,8 @@ pub(crate) struct Mind {
     pub challenged_until: u64,
     /// Whether it found no way to its target.
     pub cut_off: bool,
+    /// Where whoever it is after was when it last looked for a way.
+    pub goal: Option<Position>,
     pub homing: crate::homing::Homing,
 }
 
