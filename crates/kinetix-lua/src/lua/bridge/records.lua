@@ -189,9 +189,8 @@ function Player:removeIconBakragore()
 	return true
 end
 
--- What events add is of the whole world, not of each player.
 function Player:getBaseXpGain()
-	return math.floor(100 * native.experience_today() + 0.5)
+	return math.floor(100 * native.experience_today(self) + 0.5)
 end
 
 function Player:setBaseXpGain()

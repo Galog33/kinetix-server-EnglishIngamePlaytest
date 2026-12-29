@@ -1,0 +1,25 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The White Raven Monastery"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_24.TheWhiteRavenMonastery.QuestLog", at = 1 }
+
+[[missions]]
+number = 10315
+name = "Access to the Isle of Kings"
+follows = "U7_24.TheWhiteRavenMonastery.Passage"
+from = 1
+to = 2
+[missions.texts]
+1 = "You are a friend of Dalbrect. Since you returned his family brooch he will sail you to the Isle of Kings unless you do something stupid."
+
+[[missions]]
+number = 10316
+name = "The Investigation"
+follows = "U7_24.TheWhiteRavenMonastery.Diary"
+from = 1
+to = 2
+[missions.texts]
+1 = "Investigate the catacombs. Abbot Costello should be interested in information about brother Fugio."
+2 = "You returned Fugio's Diary. Costello was very thankful about your help and gave you a blessed ankh as reward."

@@ -3,7 +3,7 @@
 
 //! The events of the year and the Anniversary Calendar, for scripts.
 
-use kinetix_game::MountState;
+use kinetix_game::{Bounty, MountState};
 
 use crate::object::Who;
 
@@ -30,10 +30,22 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         table.set("fast_exercise", now.fast_exercise)?;
         Ok(table)
     })?;
-    natives.change("set_extra_experience", |world, percent: u16| {
-        world.set_extra_experience(percent);
+    natives.change(
+        "give_experience",
+        |world, (name, percent, premium, races): (String, u16, bool, Vec<u16>)| {
+            world.grant_bounty(Bounty {
+                name: name.into(),
+                percent,
+                premium,
+                races: races.into(),
+            });
+        },
+    )?;
+    // In how many times the usual.
+    natives.ask("experience_today", |world, who: Who| world.feast(who.0))?;
+    natives.change("end_experience", |world, name: String| {
+        world.end_bounty(&name)
     })?;
-    natives.ask("experience_today", |world, ()| world.feast())?;
 
     natives.change("open_calendar", |world, who: Who| {
         world.open_calendar(who.0);

@@ -1,0 +1,84 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The numbers of the parties that have scripts of their own. Their dates are in
+# events.toml. README.md tells more.
+#
+# The numbers of what the whole world has to do together are the official ones,
+# for a world full of players: lower them if yours has less.
+# Experience, potions and chances are in percent. For experience and potions,
+# 100 is as usual.
+
+[christmas]
+goblins = 25 # in each of the three waves of a city
+stay_minutes = 60
+
+[aprils_fools]
+jesters = 8 # in each wave
+waves = 6 # one every minute
+stay_minutes = 60
+
+[flower_month]
+dryads = 6 # in each of the five waves
+
+[halloween]
+pumpkin_hours = 4 # from one pumpkin to the next
+remains_minutes = 30
+
+[tibia_anniversary]
+rags = 30 # for a party with the pinata dragons
+rag_chance = 5
+party_minutes = 60
+experience = 115
+
+[spring_into_life]
+experience = 125 # of dragon hatchlings
+egg_chance = 5
+
+[demons_lullaby]
+babies = 500 # to bring back
+experience = 150
+days = 7 # of the reward
+
+[bewitched]
+each = 200 # of the ingredient of every eight hours
+experience = 150
+days = 10
+raven = 1000 # favour points
+
+[annual_autumn_vintage]
+berries = 100 # to fill the vat
+vats = 40
+a_day = 10 # berries of each player
+berry_chance = 5
+potions = 133
+days = 7
+
+[the_lightbearer]
+days = 15
+party_experience = 10 # percent more for each party that shares it
+life_leech = 3
+mana_leech = 1
+gold = 1000 # for a midnight shard
+experience = 300 # for a midnight shard, times the level
+shards_a_year = 80 # that give experience
+
+[the_colours_of_magic]
+envelope_chance = 5
+days = 7
+# Fern of Nature, the green one
+potions = 110
+# Furb of Fun, the orange one
+party_experience = 30
+festive_chance = 2
+# Feiz of Power, the violet one
+potion_points = 2
+caster_experience = 125
+
+[a_piece_of_cake]
+mass = 200 # sugary substances for the bakers
+golems = 200 # to lure into the machines
+golems_in_a_city = 20
+eaten = 100 # percent of a layer that has to be eaten
+experience = 150 # for premium players
+days = 7

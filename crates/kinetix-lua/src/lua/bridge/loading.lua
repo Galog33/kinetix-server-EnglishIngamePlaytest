@@ -1,7 +1,7 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- Loads the content that came from Canary, in the order its scripts expect.
+-- Loads the content of the game, in the order its parts need each other.
 local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 
@@ -33,14 +33,11 @@ local function read_settings(folder)
 	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)
 end
 
--- Hands to the engine what the library of the quests says.
-local function follow_library()
-	parts.storages.after_library()
-	parts.quests.after_library()
+-- What needs the quests and the rules to be known.
+local function follow_rules()
 	parts.hazard.after_library()
 	parts.soulpit.after_library()
 	parts.feats.after_library()
-	parts.atlas.after_library()
 end
 
 return function(folder)
@@ -48,7 +45,6 @@ return function(folder)
 	-- Scripts ask for the events of today as they are read.
 	parts.boards.follow_server_save()
 	parts.folder = folder
-	local pack = folder .. "/global"
 
 	-- Scripts read what is in the folder and leave it as it is. They have no
 	-- way to run programs.
@@ -128,25 +124,27 @@ return function(folder)
 	local function run_folder(path, is_library)
 		for _, file in ipairs(native.files(path)) do
 			local parent, name = file:match("([^/]+)/([^/]+)$")
-			local other = not is_library and (parent == "lib" or parent == "events")
+			local other = not is_library and parent == "lib"
 			if name:sub(1, 1) ~= "#" and not other then
 				run(file)
 			end
 		end
 	end
 
-	package.path = folder .. "/?.lua;" .. pack .. "/?.lua"
+	package.path = folder .. "/?.lua"
 
 	parts.achievements.read(folder)
 	parts.feats.read(folder)
 	parts.difficulty.read(folder)
+	parts.soulpit.read(folder)
+	parts.storages.read(folder)
+	for _, problem in ipairs(native.mark_map(folder .. "/systems")) do
+		native.log("warn", "map: " .. problem)
+	end
 	classes.close()
-	DATA_DIRECTORY = "global"
 	math.randomseed(os.time())
-	run(pack .. "/lib/lib.lua")
-	follow_library()
+	follow_rules()
 	parts.boards.after_modules()
-	run_folder(pack .. "/scripts")
 	parts.monsters.reading(function()
 		run_folder(folder .. "/monsters")
 	end)

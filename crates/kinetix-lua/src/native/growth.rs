@@ -182,6 +182,7 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("add_soul", |world, (who, amount): (Who, i32)| {
         world.add_soul(who.0, amount);
     })?;
+    natives.ask("food_left", |world, who: Who| world.food_left(who.0))?;
     natives.change("feed", |world, (who, seconds): (Who, u32)| {
         world.feed(who.0, seconds)
     })?;

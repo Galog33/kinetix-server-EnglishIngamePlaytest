@@ -1,0 +1,41 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Sea of Light"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_54.SeaOfLight.Questline", at = 1 }
+
+[[missions]]
+number = 10188
+name = "Mission 1: The Plans"
+follows = "U8_54.SeaOfLight.Mission1"
+from = 1
+to = 4
+[missions.texts]
+1 = "Spectulus in Edron has sent you on a mission to find out the whereabouts of a certain inventor. A beggar in Edron seems to know more about this topic than he wants to tell."
+2 = "The beggar turned out to be the inventor himself. You successfully convinced him to give you the only remaining plans of his creation. You should return to Spectulus in Edron to tell him the news."
+3 = "You gave the plans to the astronomer. He began reconstructing the invention as soon as he got ahold of them. It will take a while for him to work out the problem which caused the initial failure."
+4 = "You returned to Speculus who finally worked out the failure of the initial construction. He recapitulated the plans and needs only one item before he can start building the magic device."
+
+[[missions]]
+number = 10189
+name = "Mission 2: The Collector"
+follows = "U8_54.SeaOfLight.Mission2"
+from = 1
+to = 3
+[missions.texts]
+1 = "Spectulus asked you to enter the Lost Mines beneath Edron and recover a rare crystal. In exchange for it you will gain access to the lair of the Collector who guards a vital component of the device."
+2 = "Luckily, you survived the horrors of the Lost Mines and recovered a rare crystal. You should visit Spectulus in Edron to seek counsel on what to do next."
+3 = "You returned to astronomer Spectulus and gave him the rare crystal."
+
+[[missions]]
+number = 10190
+name = "Mission 3: The Mirror Crystal"
+follows = "U8_54.SeaOfLight.Mission3"
+from = 1
+to = 4
+[missions.texts]
+1 = "In order to access the lair of the Collector, you will need to find the creature's well on an ice isle near Carlin. To donate the rare crystal overcome your greed and use it at the well's pedestal."
+2 = "You offered the rare crystal to the creature and can now enter the Collector's lair. Its crystal chamber cannot be accessed by outsiders. You need to find a way to snatch the Mirror Crystal."
+3 = "The Collector has been defeated. You packed the fragile Mirror Crystal into the device Spectulus gave you. All yo have to do now is to return to the astronomer and to present him your acquisition."
+4 = "It may have been the excitement or simple nervousness but as soon as Spectulus removed the crystal, it somehow slipped. Unfinishable for all eternity, the device left yet another scholar in despair."

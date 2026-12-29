@@ -1,0 +1,69 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Forgotten Knowledge"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U11_02.ForgottenKnowledge.Tomes", at = 1 }
+
+[[missions]]
+number = 10361
+name = "Circle of the Black Sphinx"
+follows = "U11_02.ForgottenKnowledge.LadyTenebrisKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You defeated the rogue Lady Tenebris."
+
+[[missions]]
+number = 10362
+name = "Bane of the Cosmic Force"
+follows = "U11_02.ForgottenKnowledge.LloydKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You calmed poor, misguided Lloyd. All he wanted was protection from the outside world. Luckily he seems to have learned his lesson... or has he?"
+
+[[missions]]
+number = 10363
+name = "The Desecrated Glade"
+follows = "U11_02.ForgottenKnowledge.ThornKnightKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You defeated the Thorn Knight and shattered the root of evil with all your might. The honor of being a guardian of the glade indeed comes with pride as well as responsibility."
+
+[[missions]]
+number = 10364
+name = "The Unwary Mage"
+follows = "U11_02.ForgottenKnowledge.DragonkingKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "With help of Ivalisse from the temple of the Astral Shapers in Thais and her father, you averted the Dragon King's menace deep in the Zao Muggy Plains."
+
+[[missions]]
+number = 10365
+name = "Dragon in Distress"
+follows = "U11_02.ForgottenKnowledge.HorrorKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You saved the Dragon Mother's egg and she melted the ice wall that blocked your way."
+
+[[missions]]
+number = 10366
+name = "Time is a Window"
+follows = "U11_02.ForgottenKnowledge.TimeGuardianKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You defeated the Time Guardian and are free to return to your own time. For some creatures in this world, it seems neither past nor future are an obstacle."
+
+[[missions]]
+number = 10367
+name = "Final Fight"
+follows = "U11_02.ForgottenKnowledge.LastLoreKilled"
+from = 1
+to = 1
+[missions.texts]
+1 = "You defeated the Last Lore Keeper and won back the knowledge of the Astral Shapers."

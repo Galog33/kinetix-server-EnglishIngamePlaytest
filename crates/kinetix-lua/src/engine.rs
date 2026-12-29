@@ -321,17 +321,6 @@ impl Engine {
         }
     }
 
-    /// What a mission of the quest log tells a player to do.
-    #[must_use]
-    pub fn mission_text(&self, id: CreatureId, quest: u16, mission: usize, now: u64) -> String {
-        self.context.now.set(now);
-        let answer: Option<String> =
-            self.context
-                .fire(&self.lua, "mission", (Who(id), quest, mission + 1));
-        self.context.settle(&self.lua);
-        answer.unwrap_or_default()
-    }
-
     /// Starts a fight of a player against a race in the soulpit.
     ///
     /// # Errors

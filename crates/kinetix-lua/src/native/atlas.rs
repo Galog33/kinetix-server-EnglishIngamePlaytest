@@ -17,10 +17,6 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let name = part.and_then(|part| world.atlas.parts.get(&part));
         (part, name.map(|part| part.name.to_string()))
     })?;
-    natives.ask("map_part_name", |world, part: u16| {
-        let part = world.atlas.parts.get(&part);
-        part.map(|part| part.name.to_string())
-    })?;
     // Areas that can be discovered.
     natives.ask("map_areas", |world, ()| world.atlas.explorable().count())?;
     natives.ask("areas_discovered", |world, who: Who| {

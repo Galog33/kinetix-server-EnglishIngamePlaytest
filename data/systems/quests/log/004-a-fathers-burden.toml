@@ -1,0 +1,96 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "A Father's Burden"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_6.AFathersBurden.QuestLog", at = 1 }
+
+[[missions]]
+number = 1024
+name = "The Birthday Presents"
+follows = "U8_6.AFathersBurden.Status"
+from = 1
+to = 2
+[missions.texts]
+1 = "Gather the material Tereban listed. Talk to him about your mission when you have given him everything he was looking for."
+2 = "You brought all the required materials to Tereban and guaranteed his sons a great birthday party."
+
+[[missions]]
+number = 1025
+name = "The Magic Bow - Sinew"
+follows = "U8_6.AFathersBurden.Sinew"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the wyvern Heoni in the Edron mountains and take his sinew to Tereban."
+2 = "You delivered Heoni's sinew to Tereban."
+
+[[missions]]
+number = 1026
+name = "The Magic Bow - Wood"
+follows = "U8_6.AFathersBurden.Wood"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the special wood in the barbarian camps of Hrodmir and bring it to Tereban. It might be a good idea to start looking in the northernmost camp."
+2 = "You delivered the Wood to Tereban."
+
+[[missions]]
+number = 1027
+name = "The Magic Robe - Cloth"
+follows = "U8_6.AFathersBurden.Cloth"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the spectral cloth hidden deep in the crypts of the isle of the kings and bring it to Tereban. You might have to look for a secret entrance."
+2 = "You delivered the spectral cloth to Tereban."
+
+[[missions]]
+number = 1028
+name = "The Magic Robe - Silk"
+follows = "U8_6.AFathersBurden.Silk"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find exquisite silk in the spider caves of southern Zao and deliver it to Tereban."
+2 = "You brought Tereban the required silk."
+
+[[missions]]
+number = 1029
+name = "The Magic Rod - Crystal"
+follows = "U8_6.AFathersBurden.Crystal"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find a magic crystal in the tomb buried under the sand east of Ankrahmun and bring it to Tereban."
+2 = "Tereban received the magic crystal he was looking for."
+
+[[missions]]
+number = 1030
+name = "The Magic Rod - Root"
+follows = "U8_6.AFathersBurden.Root"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the mystic root under the city of Banuta and bring it to Tereban."
+2 = "The magic root was delievered to Tereban."
+
+[[missions]]
+number = 1031
+name = "The Magic Shield - Iron"
+follows = "U8_6.AFathersBurden.Iron"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find some old iron in the mines of Kazordoon for Tereban. Don't get lost - start searching close to the city."
+2 = "Tereban got the old iron he required."
+
+[[missions]]
+number = 1032
+name = "The Magic Shield - Scale"
+follows = "U8_6.AFathersBurden.Scale"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the dragon Glitterscale in the caves north of Thais and take its scale to Tereban."
+2 = "You handed the looted scale to Tereban."

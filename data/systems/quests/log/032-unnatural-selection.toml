@@ -1,0 +1,81 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Unnatural Selection"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_54.UnnaturalSelection.Questline", at = 1 }
+
+[[missions]]
+number = 10330
+name = "Mission 1: Skulled"
+follows = "U8_54.UnnaturalSelection.Mission01"
+from = 1
+to = 3
+[missions.texts]
+1 = "Your mission is to find the Holy Skull. It is in a cave in the northern orc settlement, which is located north-west on the Zao Steppe."
+2 = "You found the Holy Skull. Retrieve it to Lazaran in the Zao Mountains."
+3 = "You brought Lazaran the Holy Skull. Ask him for new mission!"
+
+[[missions]]
+number = 10331
+name = "Mission 2: All Around the World"
+follows = "U8_54.UnnaturalSelection.Mission02"
+from = 1
+to = 13
+[missions.texts]
+1 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Edron."
+2 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Ab'dendriel."
+3 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Femor Hills."
+4 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Darashia"
+5 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Ankrahmun"
+6 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Port Hope"
+7 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Liberty Bay"
+8 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Yalahar"
+9 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Svargrond"
+10 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Thais"
+11 = "You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Carlin"
+12 = "You visited all the highest places with the skull. Turn the skull back to Lazaran and report him your mission!"
+13 = "You turned the skull already back to Lazaran. Ask him for new mission!"
+
+[[missions]]
+number = 10332
+name = "Mission 3: Dance Dance Evolution"
+follows = "U8_54.UnnaturalSelection.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Lazaran told you to go to Ulala, who is located above Lazaran."
+2 = "Ulala told you to dance to please their god Krunus. On the south mountain in the camp you will find the Krunus altar, there are lots of leaves on the ground."
+3 = "You solved the dance. Head back to Ulala and report your mission!"
+
+[[missions]]
+number = 10333
+name = "Mission 4: Bits and Pieces"
+follows = "U8_54.UnnaturalSelection.Mission04"
+from = 1
+to = 2
+[missions.texts]
+1 = "Now the god Krunus is pleased, another god called Pandor needs to be pleased. Ulala wants you to collect 5 Orc Teeth, 5 Minotaur leathers and 5 Lizard Leathers. Bring them to her."
+2 = "You brought Ulala 5 Orc Teeth, 5 Minotaur leathers and 5 Lizard Leathers. Ask her for new mission!"
+
+[[missions]]
+number = 10334
+name = "Mission 5: Ray of Light"
+follows = "U8_54.UnnaturalSelection.Mission05"
+from = 1
+to = 3
+[missions.texts]
+1 = "The third god which needs to be pleased is called Fasuon. Find the great crystal on top of mountain of Fasuon and pray there for his support!"
+2 = "You already prayed at the great crystal. Report it to Ulala"
+3 = "You have reported back to Ulala that you have completed the mission."
+
+[[missions]]
+number = 10335
+name = "Mission 6: Firewater Burn"
+follows = "U8_54.UnnaturalSelection.Mission06"
+from = 1
+to = 3
+[missions.texts]
+1 = "Speak with Lazaran and tell the gods are pleased now."
+2 = "Bring Lazaran a Pot of brown water for a party after the great hunt."
+3 = "You brought Lazaran the beer and got a Serpent Crest as reward!"

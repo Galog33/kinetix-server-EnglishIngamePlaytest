@@ -111,9 +111,8 @@ pub struct World {
     pub(crate) epoch: u64,
     pub(crate) chance: Chance,
     pub rates: Rates,
-    /// What everyone learns during an event, in hundredths of the usual.
-    /// What scripts add to what everyone learns, in hundredths.
-    pub(crate) extra_experience: Option<u16>,
+    /// What scripts give more experience for.
+    pub(crate) bounties: Vec<crate::Bounty>,
     pub(crate) festivity: crate::Festivity,
     /// Percent more experience every party shares, for what the world did.
     pub party_favor: u16,

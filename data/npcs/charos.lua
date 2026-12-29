@@ -1,15 +1,16 @@
+local TOWNS = include("towns")
 local config = {
 	towns = {
-		["venore"] = TOWNS_LIST.VENORE,
-		["thais"] = TOWNS_LIST.THAIS,
-		["kazordoon"] = TOWNS_LIST.KAZORDOON,
-		["carlin"] = TOWNS_LIST.CARLIN,
-		["ab'dendriel"] = TOWNS_LIST.AB_DENDRIEL,
-		["liberty bay"] = TOWNS_LIST.LIBERTY_BAY,
-		["port hope"] = TOWNS_LIST.PORT_HOPE,
-		["ankrahmun"] = TOWNS_LIST.ANKRAHMUN,
-		["darashia"] = TOWNS_LIST.DARASHIA,
-		["edron"] = TOWNS_LIST.EDRON,
+		["venore"] = TOWNS.VENORE,
+		["thais"] = TOWNS.THAIS,
+		["kazordoon"] = TOWNS.KAZORDOON,
+		["carlin"] = TOWNS.CARLIN,
+		["ab'dendriel"] = TOWNS.AB_DENDRIEL,
+		["liberty bay"] = TOWNS.LIBERTY_BAY,
+		["port hope"] = TOWNS.PORT_HOPE,
+		["ankrahmun"] = TOWNS.ANKRAHMUN,
+		["darashia"] = TOWNS.DARASHIA,
+		["edron"] = TOWNS.EDRON,
 	},
 }
 

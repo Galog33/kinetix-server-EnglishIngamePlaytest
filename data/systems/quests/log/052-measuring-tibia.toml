@@ -1,0 +1,22 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Measuring Tibia"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U11_80.MeasuringTibia.Questline", at = 1 }
+
+[[missions]]
+number = 10520
+name = "A Speck of Land"
+follows = "U11_80.MeasuringTibia.ASpeckOfLand"
+from = 0
+to = 100000
+text = "{exploring}"
+
+[[missions]]
+number = 10521
+name = "The Wide World"
+follows = "U11_80.MeasuringTibia.TheWideWorld"
+from = 0
+to = 20
+text = "You have completely discovered {areas_discovered} of {areas} areas of Tibia."

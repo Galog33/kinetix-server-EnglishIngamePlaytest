@@ -1,0 +1,17 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Things that lie on the map without being in its file. Each is put there when
+# the server starts, unless one is there already.
+
+# The dwarven pickaxes of the Explorer Society
+[[items]]
+item = 4845
+at = [
+	[32506, 31964, 12], [32427, 31900, 12], [32520, 31929, 10],
+	[32503, 31922, 12], [32447, 31973, 11], [32425, 31948, 12],
+]
+
+[[items]]
+item = 11402
+at = [[33239, 31224, 10]]

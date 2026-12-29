@@ -242,10 +242,7 @@ fn nothing_fails_whatever_is_used_on_whatever() {
     }
     let log = String::from_utf8(LOG.lock().unwrap().clone()).unwrap();
     // Scripts of quests, which also answer to some of these, are not tried here.
-    let ours = |line: &&str| {
-        let line = line.replace("global/scripts/", "");
-        line.contains("ERROR") && line.contains(" scripts/")
-    };
+    let ours = |line: &&str| line.contains("ERROR") && line.contains(" scripts/");
     let wrong: Vec<_> = log.lines().filter(ours).take(15).collect();
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }

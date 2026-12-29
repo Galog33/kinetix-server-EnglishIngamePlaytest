@@ -1,3 +1,4 @@
+local TOWNS = include("towns")
 local hints = {
 	[1] = "If you don't know the meaning of an icon on the minimap, move the mouse cursor on it and wait a moment.",
 	[2] = "If you seek more information, look at or click on objects near you, like wall signs, \z
@@ -430,7 +431,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature, 10)
 		npcHandler:setTopic(playerId, 2)
 	elseif npcHandler:getTopic(playerId) == 2 and (MsgContains(message, "yes") or MsgContains(message, "sure") or MsgContains(message, "leave")) then
-		local town = Town(TOWNS_LIST.ROOKGAARD)
+		local town = Town(TOWNS.ROOKGAARD)
 		player:setTown(town)
 		player:own():retrain(VOCATION.ID.NONE)
 		player:teleportTo(town:getTemplePosition())

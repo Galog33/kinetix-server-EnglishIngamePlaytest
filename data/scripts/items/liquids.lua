@@ -2,6 +2,8 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Vials, cups, buckets and all else that holds a liquid.
+local quests = include("tools/quests")
+
 local NOTHING, WATER, BLOOD, SLIME, MANA, LIFE = 0, 1, 5, 6, 10, 11
 local POOL = 2886
 local BATHTUB, FULL_BATHTUB = 26076, 26077
@@ -124,8 +126,7 @@ end
 on.use({
 	type = containers,
 	run = function(use)
-		-- The vats of the Annual Autumn Vintage are still with their event.
-		if use.older() then
+		if quests.serve("container", use) then
 			return
 		end
 		local player, item, target, fluid = use.player, use.item, use.target, use.item:count()

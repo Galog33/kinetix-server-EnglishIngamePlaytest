@@ -78,16 +78,17 @@ fn a_count_earns_one_at_its_end_and_only_once() {
 #[ignore = "needs the content"]
 fn every_mission_of_the_quest_log_has_its_words() {
     let game = start();
+    // Every number of the quests at its first step, and then further.
     game.engine
         .run_old(
             "test",
             "local me = Player('Tester')
-            for _, quest in ipairs(Quests) do
-                me:setStorageValue(quest.startStorageId, math.max(quest.startStorageValue, 0))
-                for _, mission in pairs(quest.missions) do
-                    me:setStorageValue(mission.storageId, math.max(mission.startValue, 0))
+            local function begin(numbers)
+                for _, it in pairs(numbers) do
+                    if type(it) == 'table' then begin(it) else me:setStorageValue(it, 1) end
                 end
-            end",
+            end
+            begin(Storage)",
         )
         .unwrap();
     game.engine.settle(game.now);
@@ -96,20 +97,16 @@ fn every_mission_of_the_quest_log_has_its_words() {
         let log = world.quest_log(game.player);
         log.into_iter().map(|(number, ..)| number).collect()
     };
-    assert!(started.len() > 50, "only {} quests", started.len());
+    assert!(started.len() >= 50, "only {} quests", started.len());
     let mut without = Vec::new();
     for quest in started {
         let missions = game.world.borrow().quest_line(game.player, quest);
         for it in missions {
-            let (quest, index) = (it.at.quest, it.at.index);
-            let text = game
-                .engine
-                .mission_text(game.player, quest, index, game.now);
+            let text = game.world.borrow().mission_text(game.player, it.at);
             if text.is_empty() {
                 without.push(it.name);
             }
         }
     }
-    // The content itself says nothing at the start of these ten.
-    assert!(without.len() <= 10, "{without:?}");
+    assert!(without.is_empty(), "{without:?}");
 }

@@ -1,108 +1,110 @@
--- ASSUMED(15.40): his words, and that he leads to the hall of the lightbearers and back
--- An event begins, and ends, as the server starts.
-local is_on = Game.hasEvent("The Lightbearer")
-local TOPIC_TORCH, TOPIC_EXPERIENCE, TOPIC_GOLD = 1, 2, 3
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
 
-local npcHandler = npc("Lucius", {
+local lightbearer = include("events/lightbearer")
+local quest = lightbearer.quest
+
+local names = {}
+for index, basin in ipairs(lightbearer.basins) do
+	names[index] = basin.name
+end
+
+-- Another one of his stands in the hall of the prizes.
+local function is_in_hall(player)
+	return player:getPosition().z == lightbearer.HALL.z
+end
+
+local function shards_of(player)
+	return player:own():carries(lightbearer.SHARD)
+end
+
+local function goes_to(place)
+	return function(player)
+		player:own():teleport(place)
+		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+	end
+end
+
+-- ASSUMED(15.40): his words, and that he leads to the hall of the lightbearers
+-- and back.
+npc("Lucius", {
 	outfit = { look = 325, head = 76, body = 79, legs = 117, feet = 114, addons = 3 },
 	messages = {
 		greet = "Greetings, |PLAYERNAME|. Have you come to bear the {light}, for your {reward}, or to trade {shards}?",
 		farewell = "May the light guide you.",
 		walkaway = "May the light guide you.",
 	},
+	answers = {
+		{
+			"experience",
+			when = function(player) return lightbearer.offer(player:own()) > 0 end,
+			text = function(player)
+				return ("Shall I take %d of your shards for %d experience points?"):format(lightbearer.offer(player:own()))
+			end,
+			yes = {
+				text = function(player)
+					return lightbearer.trade_for_experience(player:own()) and "Here. May it light your way." or "You have no shards to trade."
+				end,
+				reset = true,
+			},
+			no = "As you wish.",
+		},
+		{
+			"experience",
+			text = ("I share my experience when all the basins were kept burning, for %d midnight shards of each lightbearer a year."):format(
+				lightbearer.SHARDS_A_YEAR
+			),
+		},
+		{
+			"gold",
+			when = function(player) return shards_of(player) > 0 end,
+			text = function(player)
+				local shards = shards_of(player)
+				return ("Shall I take your %d shards for %d gold coins?"):format(shards, shards * lightbearer.GOLD)
+			end,
+			yes = {
+				text = function(player)
+					return lightbearer.trade_for_gold(player:own()) and "Here is your gold." or "You have no shards to trade."
+				end,
+				reset = true,
+			},
+			no = "As you wish.",
+		},
+		{ "gold", text = "You have no midnight shards with you." },
+		{ "shard", text = "I can give you {gold} for your midnight shards or share some of my {experience} with you." },
+		{ "back", also = { "yalahar" }, when = is_in_hall, text = "Come with me.", action = goes_to(lightbearer.LUCIUS_AT) },
+		{
+			"reward",
+			when = function(player) return not is_in_hall(player) and lightbearer.may_claim(player:own()) end,
+			text = "Fafnar awaits you. Ask me to bring you {back} when you are done.",
+			action = goes_to(lightbearer.HALL),
+		},
+		{ "reward", text = "Rewards are for those who kept the {basins} burning, when everything is over." },
+		{ "basin", text = ("The basins burn in %s."):format(table.concat(names, ", ")) },
+		{
+			"light",
+			also = { "torch" },
+			when = function() return not quest.is_on end,
+			text = "The veil between the worlds is safe for now.",
+		},
+		{ "light", also = { "torch" }, when = lightbearer.has_failed, text = "One of the basins has gone out. We have failed." },
+		{
+			"light",
+			also = { "torch" },
+			text = "Ten basins have to burn day and night to hold back the darkness. Will you be a lightbearer and take a magical torch?",
+			yes = {
+				text = function(player)
+					local own = player:own()
+					if own:carries(lightbearer.TORCH) > 0 then
+						return "You already have a torch. Use it on the {basins}!"
+					end
+					return own:give(lightbearer.TORCH)
+						and "Take this torch and use it on the {basins}. Beware, the darkness will try to stop you!"
+						or "You have no room for the torch."
+				end,
+				reset = true,
+			},
+			no = "May the light be with you anyway.",
+		},
+	},
 })
-
----@return boolean the message was about the midnight shards
-local function tradeShards(npc, player, message)
-	local playerId = player:getId()
-	local topic = npcHandler:getTopic(playerId)
-	if topic == TOPIC_EXPERIENCE or topic == TOPIC_GOLD then
-		npcHandler:setTopic(playerId, 0)
-		if not MsgContains(message, "yes") then
-			npcHandler:say("As you wish.", npc, player)
-		elseif topic == TOPIC_EXPERIENCE and Lightbearer.tradeForExperience(player, os.time()) then
-			npcHandler:say("Here. May it light your way.", npc, player)
-		elseif topic == TOPIC_GOLD and Lightbearer.tradeForGold(player) then
-			npcHandler:say("Here is your gold.", npc, player)
-		else
-			npcHandler:say("You have no shards to trade.", npc, player)
-		end
-		return true
-	end
-	if MsgContains(message, "experience") then
-		local shards, experience = Lightbearer.getExperienceOffer(player, os.time())
-		if shards > 0 then
-			npcHandler:say(string.format("Shall I take %d of your shards for %d experience points?", shards, experience), npc, player)
-			npcHandler:setTopic(playerId, TOPIC_EXPERIENCE)
-		else
-			npcHandler:say(string.format("I share my experience when all the basins were kept burning, for %d midnight shards of each lightbearer a year.", Lightbearer.config.trade.limit), npc, player)
-		end
-		return true
-	elseif MsgContains(message, "gold") then
-		local shards = player:getItemCount(Lightbearer.config.shard)
-		if shards > 0 then
-			npcHandler:say(string.format("Shall I take your %d shards for %d gold coins?", shards, shards * Lightbearer.config.trade.gold), npc, player)
-			npcHandler:setTopic(playerId, TOPIC_GOLD)
-		else
-			npcHandler:say("You have no midnight shards with you.", npc, player)
-		end
-		return true
-	elseif MsgContains(message, "shard") then
-		npcHandler:say("I can give you {gold} for your midnight shards or share some of my {experience} with you.", npc, player)
-		return true
-	end
-	return false
-end
-
-local function creatureSayCallback(npc, creature, type, message)
-	local player = Player(creature)
-	if not player or not npcHandler:checkInteraction(npc, creature) then
-		return false
-	end
-	local playerId = player:getId()
-	local config, inHall = Lightbearer.config, npc:getPosition():isInRange(Lightbearer.config.hall.from, Lightbearer.config.hall.to)
-	if tradeShards(npc, player, message) then
-		return true
-	elseif inHall then
-		if MsgContains(message, "back") or MsgContains(message, "yalahar") then
-			player:teleportTo(config.lucius)
-			config.lucius:sendMagicEffect(CONST_ME_TELEPORT)
-		end
-	elseif MsgContains(message, "light") or MsgContains(message, "torch") then
-		if not is_on then
-			npcHandler:say("The veil between the worlds is safe for now.", npc, creature)
-		elseif Lightbearer.hasFailed() then
-			npcHandler:say("One of the basins has gone out. We have failed.", npc, creature)
-		else
-			npcHandler:say("Ten basins have to burn day and night to hold back the darkness. Will you be a lightbearer and take a magical torch?", npc, creature)
-			npcHandler:setTopic(playerId, TOPIC_TORCH)
-		end
-	elseif MsgContains(message, "basin") then
-		local names = {}
-		for _, basin in ipairs(config.basins) do
-			names[#names + 1] = basin.name
-		end
-		npcHandler:say("The basins burn in " .. table.concat(names, ", ") .. ".", npc, creature)
-	elseif MsgContains(message, "reward") then
-		if Lightbearer.canClaim(player, os.time()) then
-			player:teleportTo(config.hall.entrance)
-			config.hall.entrance:sendMagicEffect(CONST_ME_TELEPORT)
-		else
-			npcHandler:say("Rewards are for those who kept the {basins} burning, when everything is over.", npc, creature)
-		end
-	elseif npcHandler:getTopic(playerId) == TOPIC_TORCH then
-		npcHandler:setTopic(playerId, 0)
-		if not MsgContains(message, "yes") then
-			npcHandler:say("May the light be with you anyway.", npc, creature)
-		elseif player:getItemCount(config.torch) > 0 then
-			npcHandler:say("You already have a torch. Use it on the {basins}!", npc, creature)
-		elseif player:addItem(config.torch, 1, false) then
-			npcHandler:say("Take this torch and use it on the {basins}. Beware, the darkness will try to stop you!", npc, creature)
-		else
-			npcHandler:say("You have no room for the torch.", npc, creature)
-		end
-	end
-	return true
-end
-
-npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)

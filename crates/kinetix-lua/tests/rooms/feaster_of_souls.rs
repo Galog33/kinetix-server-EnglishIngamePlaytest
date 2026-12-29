@@ -8,7 +8,7 @@ use kinetix_core::Direction;
 
 const QUEST: &str = "local Q = 'U12_30.FeasterOfSouls.' ";
 
-fn walk(game: &mut Game, direction: Direction) {
+pub(super) fn walk(game: &mut Game, direction: Direction) {
     let now = game.now;
     game.world
         .borrow_mut()

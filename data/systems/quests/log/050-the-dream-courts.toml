@@ -1,0 +1,57 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Dream Courts"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U12_00.TheDreamCourts.Main.Questline", at = 1 }
+
+[[missions]]
+number = 10457
+name = "The Dream Courts"
+follows = "U12_00.TheDreamCourts.WardStones.Questline"
+from = 1
+to = 3
+[missions.texts]
+1 = "You already got {U12_00.TheDreamCourts.WardStones.Count}/8 energized ward stones."
+2 = "You must kill the Nightmare Beast."
+3 = "By defeating the dreadful Nightmare Beast you did the Winter Court and the Summer Court alike a great favor. From now on, the dream elves will regard you as a friend."
+
+[[missions]]
+number = 10458
+name = "Unsafe Release"
+follows = "U12_00.TheDreamCourts.UnsafeRelease.Questline"
+from = 1
+to = 3
+[missions.texts]
+1 = "Part I"
+2 = "Part II"
+3 = "Andre was happy to hear that the compass works as intendend. From now on it is possible that he will charge your compass again. It can be used to give acess to mystical chests once a day."
+
+[[missions]]
+number = 10459
+name = "Haunted House"
+follows = "U12_00.TheDreamCourts.HauntedHouse.Questline"
+from = 1
+to = 6
+[missions.texts]
+1 = """
+A tormented soul trusted you with the secret of this house: join the passages to the three dungeons it connects to reveal a hidden portal within!
+
+Cellar {U12_00.TheDreamCourts.HauntedHouse.Cellar}/1
+Temple {U12_00.TheDreamCourts.HauntedHouse.Temple}/1
+Tomb {U12_00.TheDreamCourts.HauntedHouse.Tomb}/1"""
+2 = "Part I - burried catedral"
+3 = "Part II - puzzle dos livros"
+4 = "Part III - bosses"
+5 = "Part IV - last stone"
+6 = "Activating the ward stone after defeating the Faceless Bane has gained you acess to the deepest mysteries of the dream courts."
+
+[[missions]]
+number = 10460
+name = "The Seven Keys"
+follows = "U12_00.TheDreamCourts.TheSevenKeys.Questline"
+from = 1
+to = 2
+[missions.texts]
+1 = "You already got {U12_00.TheDreamCourts.TheSevenKeys.Count}/7 secret keys."
+2 = "You found the seven keys to unlock the Seven Dream Doors in the Labyrinth of Summer's and Winter's Dreams."

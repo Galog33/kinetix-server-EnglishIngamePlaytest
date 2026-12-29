@@ -396,7 +396,7 @@ fn an_oppressing_one_binds_frightens_and_weakens() {
     // They stay where they are.
     game.old(
         r#"
-        for _, monster in ipairs(SoulPit.zone:getMonsters()) do
+        for _, monster in ipairs(Zone("soulpit"):getMonsters()) do
             monster:changeSpeed(-monster:getSpeed())
         end
     "#,

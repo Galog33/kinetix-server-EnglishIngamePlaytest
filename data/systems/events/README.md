@@ -55,8 +55,23 @@ Para desligar todos os eventos: `festivals = false`, também em `[world]`.
 ```lua
 world.has_event("Halloween") -- acontece agora?
 world.event_bonus("experience") -- 200 quando está em dobro
-world.set_extra_experience(150) -- mais experiência para todos, por cima dos eventos
-world.set_extra_experience(100) -- volta ao normal
+
+-- Mais experiência por cima dos eventos, até você acabar com ela pelo nome:
+world.give_experience("minha festa", { percent = 150 })
+world.give_experience("noite dos dragões", { percent = 200, premium = true, monsters = { "Dragon" } })
+world.end_experience("minha festa")
+
+world.strengthen_potions(133) -- poções 33% mais fortes
+world.favor_parties("minha festa", 10) -- 10% a mais na experiência dividida; 0 acaba
 ```
 
-Nos scripts de `global` e nos NPCs, os nomes são `Game.hasEvent`, `Game.getEventBonus` e `Game.setExtraExperience`.
+Os NPCs usam `Game.hasEvent` e `Game.getEventBonus`.
+
+## As festas com script
+
+| Arquivo | O que tem |
+|---|---|
+| `parties.toml` | Os números de cada festa: quantas uvas, bolos ou bebês o mundo precisa juntar, chances e prêmios. As quantidades são as oficiais, para um mundo cheio: baixe se o seu tem menos gente |
+| `mini-changes.toml` | A chance de cada mudança do dia: portão de fúria, Yasir e Nightmare Isles. Com `0`, ela não vem |
+
+O que acontece em cada festa está em `data/scripts/events/`, um arquivo por festa. Para criar a sua, com uma meta do mundo inteiro e prêmio, veja `data/lib/events/world_quest.lua`; o `bewitched.lua` é um bom exemplo.

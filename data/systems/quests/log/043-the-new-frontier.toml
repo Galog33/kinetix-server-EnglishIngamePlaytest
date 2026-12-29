@@ -1,0 +1,194 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The New Frontier"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_54.TheNewFrontier.Questline", at = 1 }
+
+[[missions]]
+number = 10409
+name = "Mission 01: New Land"
+follows = "U8_54.TheNewFrontier.Mission01"
+from = 1
+to = 3
+[missions.texts]
+1 = "Explore the new land and reach the bottom of the mountain."
+2 = "You have found a passage from the mountains. You can report back to Ongulf."
+3 = "You have reported the scouted route to Ongulf."
+
+[[missions]]
+number = 10410
+name = "Mission 02: From Kazordoon With Love"
+follows = "U8_54.TheNewFrontier.Mission02.1"
+from = 1
+to = 4
+[missions.texts]
+1 = "Find Melfar of the imperial mining guild close to a mine entrance west of Kazordoon. Ask him to send more miners and wood."
+2 = "Prepare the three trees which Melfar marked on your map with the beaver bait. Once you've marked all three return to Melfar and tell him about your success."
+3 = "Melfar has finally promised to send more miners and wood. Report this to Ongulf in Farmine."
+4 = "You have reported that Melfar will send more miners and wood for Farmine."
+
+[[missions]]
+number = 10411
+name = "Mission 03: Strangers in the Night"
+follows = "U8_54.TheNewFrontier.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Find the unknown stalkers somewhere in the mountains. They apparently climbed up somewhere during their escape. Try to negotiate a peaceful agreement if possible."
+2 = "You have talked to the leader of the primitive humans and have assured their peacefulness. Report this to Ongulf back in the base."
+3 = "You have negotiated a peacful agreement between the dwarfs and the local primitives."
+
+[[missions]]
+number = 10412
+name = "Mission 04: The Mine Is Mine"
+follows = "U8_54.TheNewFrontier.Mission04"
+from = 1
+to = 2
+[missions.texts]
+1 = "Free the mine of the monstrous threat. Use a lift to reach the mines and look for a leader of the stone creatures. Slay this creature and report back to Ongulf."
+2 = "You have slain the monster that terrorised the mines."
+
+[[missions]]
+number = 10413
+name = "Mission 05: Getting Things Busy"
+follows = "U8_54.TheNewFrontier.Mission05.1"
+from = 1
+to = 2
+[missions.texts]
+1 = "Try getting the support of the people mentioned. Talk to them about \"farmine\", then choose the \"flatter\", \"threaten\", \"impress\", \"bluff\", \"reason\" or \"plea\" and report any progress to Ongulf."
+2 = "You have gained the necessary support for Farmine."
+
+[[missions]]
+number = 10414
+name = "Mission 5: Support of Kazordoon's Worm Tamer"
+follows = "U8_54.TheNewFrontier.Mission05.Humgolf"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to the worm tamer in Kazordoon."
+2 = "Find an item that interests Humgolf to get another chance."
+
+[[missions]]
+number = 10415
+name = "Mission 5: Support of the Edron Academy"
+follows = "U8_54.TheNewFrontier.Mission05.Wyrdin"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to the magician Wyrdin in the Edron Academy."
+2 = "Find an item that interests Wyrdin to get another chance."
+
+[[missions]]
+number = 10416
+name = "Mission 5: Support of the Explorer Society"
+follows = "U8_54.TheNewFrontier.Mission05.Angus"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to the representative of the Explorer Society in Port Hope."
+2 = "Find an item that interests Angus to get another chance."
+
+[[missions]]
+number = 10417
+name = "Mission 5: Support of the Inventor Telas"
+follows = "U8_54.TheNewFrontier.Mission05.Telas"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to the inventor Telas in Edron."
+2 = "Find an item that interests Telas to get another chance."
+
+[[missions]]
+number = 10418
+name = "Mission 5: Support of the Thaian King"
+follows = "U8_54.TheNewFrontier.Mission05.KingTibianus"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to King Tibianus in the Thaian Castle."
+2 = "Find an item that interests King Tibianus to get another chance."
+
+[[missions]]
+number = 10419
+name = "Mission 5: Support of the Venorean Traders"
+follows = "U8_54.TheNewFrontier.Mission05.Leeland"
+from = 1
+to = 2
+[missions.texts]
+1 = "Talk to Leeland Slim, the representative of the Venorean Traders."
+2 = "Find an item that interests Leeland Slim to get another chance."
+
+[[missions]]
+number = 10420
+name = "Mission 06: Days Of Doom"
+follows = "U8_54.TheNewFrontier.Mission06"
+from = 1
+to = 5
+[missions.texts]
+1 = "Try to pacify the orcs of the steppe. It is probably necessary to find some leader of the orcish tribes."
+2 = "You have talked to the minotaur leaders of the orcs. They agreed to spare Farmine if you prove your worth in their arena. You will have to survive against Mooh'Tah master for 2 minutes, so prepare!"
+3 = "You have survived the arena. Talk to Curos again about your mission."
+4 = "Your negotiations had moderate success. Your can report back to Ongulf."
+5 = "You have ensured a brittle peace between Farmine and the orcs."
+
+[[missions]]
+number = 10421
+name = "Mission 07: Messengers Of Peace"
+follows = "U8_54.TheNewFrontier.Mission07.1"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find a lizardman somewhere in the north and try to start a negotiation of peace."
+2 = "It seems that the lizardmen are not interested in peace and you will have to focus on other problems at hand."
+
+[[missions]]
+number = 10422
+name = "Mission 08: An Offer You Can't Refuse"
+follows = "U8_54.TheNewFrontier.Mission08"
+from = 1
+to = 2
+[missions.texts]
+1 = "Captured by lizardmen trap you have to find a way out of the prison. Perhaps something in your cell might lead you to an opportunity for freedom."
+2 = "You managed to find a way of the captivity of the lizardmen - but for a price."
+
+[[missions]]
+number = 10423
+name = "Mission 09: Mortal Combat"
+follows = "U8_54.TheNewFrontier.Mission09.1"
+from = 1
+to = 3
+[missions.texts]
+1 = "You are expected to participate in the great tournament of the lizard race. Travel to the Isle of Strife and brave the challenges there."
+2 = "You are the champion of the great tournament! Still the lizardmen are a menace to behold. You should report to Chrak before you leave the isle."
+3 = "You have reported your latest doings to Chrak. It seems you bought the dwarfs some time of peace. Only the dragon kings may know how long though."
+
+[[missions]]
+number = 10424
+name = "Mission 10: New Horizons"
+follows = "U8_54.TheNewFrontier.Mission10.1"
+from = 1
+to = 2
+[missions.texts]
+1 = "Ongulf will be anxious to learn about your latest adventures. Travel back to Farmine for a final report."
+2 = "Ongulf got very satisfied with your journey, this land is yours to be taken. You can find now on top of the mountain a red carpet, it might offer you access to some cities."
+
+[[missions]]
+number = 10425
+name = "Tome of Knowledge Counter"
+follows = "U8_54.TheNewFrontier.TomeofKnowledge"
+from = 1
+to = 12
+[missions.texts]
+1 = "You brought the fist Tome of Knowledge to Cael. He learnt more about the lizard culture. Pompan will sell you dragon tapestries from now on."
+2 = "You brought the second Tome of Knowledge to Cael. He learnt more about the minotaur culture. Pompan will sell you minotaur backpacks from now on."
+3 = "You brought the third Tome of Knowledge to Cael. He learnt more about the last stand of the draken culture. Esrik will sell you lizard weapon rack from now on."
+4 = "You brought the fourth Tome of Knowledge to Cael. He learnt something interesting about a certain food that the lizardmen apparently prepare. Swolt will trade you a bunch of ripe rice for 10 rice balls from now on."
+5 = "You brought the fifth Tome of Knowledge to Cael. He learnt more about the last stand of the lizards in the South, Zzaion. Pompan will sell you lizard backpacks from now on."
+6 = "You brought the sixth Tome of Knowledge to Cael. He learnt a few things about the primitive human culture on this continent. Cael will sell you War Drums and Didgeridoo from now on."
+7 = "You brought the seventh Tome of Knowledge to Cael. He learnt something interesting about the Zao steppe. Now you to use the snake teleport at the peak of the mountain."
+8 = "You brought the eighth Tome of Knowledge to Cael. He learnt a few things about an illness. Now you can enter a corruption hole in the north-eastern end of Zao."
+9 = "You brought the ninth Tome of Knowledge to Cael. He learnt something interesting about the Draken origin. Esrik will buy lizard equipment from you now."
+10 = "You brought the tenth Tome of Knowledge to Cael. He learnt more about the last stand of the lizard dynasty. Now you can enter the Zao Palace. It is situated deep underground, below the mountain base of the Lizards."
+11 = "You brought the eleventh Tome of Knowledge to Cael. He learnt something interesting about dragons and their symbolism. You can buy a Dragon Statue from NPC Cael after you bring him a Red Lantern."
+12 = "You brought the twelfth Tome of Knowledge to Cael. He learnt something about reveals some of the power structures in Zao. Cael will now make a Dragon Throne for you after you bring him a Red Piece of Cloth. He will reward you with 5000 experience points for each extra tome you give to him."

@@ -19,7 +19,7 @@ jobs:
       - name: Every source file states its author and license
         run: |
           # What came from Canary is credited in data/README.md.
-          missing=$(git ls-files '*.rs' '*.lua' ':!data/global' ':!data/monsters' ':!data/npcs' | xargs grep -L -E 'SPDX-License-Identifier|Generated from the C\+\+ of Canary' || true)
+          missing=$(git ls-files '*.rs' '*.lua' ':!data/monsters' ':!data/npcs' | xargs grep -L -E 'SPDX-License-Identifier|Generated from the C\+\+ of Canary' || true)
           test -z "$missing" || { echo "$missing"; exit 1; }
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings

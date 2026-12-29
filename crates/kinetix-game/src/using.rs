@@ -80,13 +80,15 @@ pub enum Trigger {
         origin: Origin,
         mark: Mark,
     },
-    /// Something was put on a tile, or taken from there, as a player wanted.
+    /// A player put something on a tile, or took it from there.
     /// It may be anywhere by now.
     Laid {
+        id: CreatureId,
         item: ItemHandle,
         at: Position,
     },
     Lifted {
+        id: CreatureId,
         item: ItemHandle,
         at: Position,
     },

@@ -279,6 +279,15 @@ impl Game {
 
     /// The same, on one of the maps by its file.
     pub fn on_the_map(name: &str, start: Position) -> (Self, Report) {
+        Self::on_a_day(name, start, |_| ())
+    }
+
+    /// The same, with something done to the world before the server starts.
+    pub fn on_a_day(
+        name: &str,
+        start: Position,
+        prepare: impl FnOnce(&mut World),
+    ) -> (Self, Report) {
         let content = content();
         let read = |path: &str| fs::read(content.join(path)).unwrap();
         let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
@@ -291,6 +300,7 @@ impl Game {
             let list = fs::read_to_string(content.join(format!("items/{looks}.xml")));
             world.wardrobe.read(&list.unwrap()).unwrap();
         }
+        prepare(&mut world);
         let game = Self::new(world, start);
         let folders = Folders {
             own: own_scripts(),

@@ -1,0 +1,945 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Killing in the Name of..."
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_5.KillingInTheNameOf.Joined", at = 1 }
+
+[[missions]]
+number = 1081
+name = "Paw and Fur - Hunting Elite"
+follows = "U8_5.KillingInTheNameOf.QuestLogEntry"
+from = 0
+to = 1
+text = "You joined the 'Paw and Fur - Hunting Elite'. Ask Grizzly Adams for some hunting tasks. You already gained {U8_5.KillingInTheNameOf.Points} points. You currently have {U8_5.KillingInTheNameOf.BossPoints} boss points."
+
+[[missions]]
+number = 1082
+name = "Paw and Fur - Rank: Huntsman"
+follows = "U8_5.KillingInTheNameOf.PawAndFurRank"
+from = 0
+to = 1
+text = "You have been promoted to the rank of a 'Huntsman' in the 'Paw and Fur - Hunting Elite'."
+
+[[missions]]
+number = 1083
+name = "Paw and Fur - Rank: Ranger"
+follows = "U8_5.KillingInTheNameOf.PawAndFurRank"
+from = 2
+to = 3
+text = "You have been promoted to the rank of a 'Ranger' in the 'Paw and Fur - Hunting Elite'."
+
+[[missions]]
+number = 1084
+name = "Paw and Fur - Rank: Big Game Hunter"
+follows = "U8_5.KillingInTheNameOf.PawAndFurRank"
+from = 4
+to = 5
+text = "You have been promoted to the rank of a 'Big Game Hunter' in the 'Paw and Fur - Hunting Elite'."
+
+[[missions]]
+number = 1085
+name = "Paw and Fur - Rank: Trophy Hunter"
+follows = "U8_5.KillingInTheNameOf.PawAndFurRank"
+from = 5
+to = 6
+text = "You have been promoted to the rank of a 'Trophy Hunter' in the 'Paw and Fur - Hunting Elite'."
+
+[[missions]]
+number = 1086
+name = "Paw and Fur - Rank: Elite Hunter"
+follows = "U8_5.KillingInTheNameOf.PawAndFurRank"
+from = 7
+to = 8
+text = "You have been promoted to the rank of a 'Elite Hunter' in the 'Paw and Fur - Hunting Elite'."
+
+[[missions]]
+number = 1087
+name = "Paw and Fur: Crocodiles"
+follows = "U8_5.KillingInTheNameOf.Task.Crocodiles"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.CrocodileCount}/300 crocodiles."
+1 = "You successfully hunted 300 crocodiles. If you want to you may complete this task again."
+2 = "You successfully hunted 300 crocodiles."
+
+[[missions]]
+number = 1088
+name = "Paw and Fur: Badgers"
+follows = "U8_5.KillingInTheNameOf.Task.Badgers"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.BadgerCount}/300 badgers."
+1 = "You successfully hunted 300 badgers. If you want to you may complete this task again."
+2 = "You successfully hunted 300 badgers."
+
+[[missions]]
+number = 1089
+name = "Paw and Fur: Tarantulas"
+follows = "U8_5.KillingInTheNameOf.Task.Tarantulas"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.TarantulaCount}/300 tarantulas."
+1 = "You successfully hunted 300 tarantulas. If you want to you may complete this task again."
+2 = "You successfully hunted 300 tarantulas."
+
+[[missions]]
+number = 1090
+name = "Paw and Fur: Carniphilas"
+follows = "U8_5.KillingInTheNameOf.Task.Carniphilas"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.CarniphilasCount}/150 carniphilas."
+1 = "You successfully hunted 150 carniphilas. If you want to you may complete this task again."
+2 = "You successfully hunted 150 carniphilas."
+
+[[missions]]
+number = 1091
+name = "Paw and Fur: Stone Golems"
+follows = "U8_5.KillingInTheNameOf.Task.StoneGolems"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.StoneGolemCount}/200 stone golems."
+1 = "You successfully hunted 200 stone golems. If you want to you may complete this task again."
+2 = "You successfully hunted 200 stone golems."
+
+[[missions]]
+number = 1092
+name = "Paw and Fur: Mammoths"
+follows = "U8_5.KillingInTheNameOf.Task.Mammoths"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.MammothCount}/300 mammoths."
+1 = "You successfully hunted 300 mammoths. If you want to you may complete this task again."
+2 = "You successfully hunted 300 mammoths."
+
+[[missions]]
+number = 1093
+name = "Paw and Fur: Gnarlhounds"
+follows = "U8_5.KillingInTheNameOf.Task.Gnarlhounds"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.GnarlhoundCount}/300 gnarlhounds."
+1 = "You successfully hunted 300 gnarlhounds. If you want to you may complete this task again."
+2 = "You successfully hunted 300 gnarlhounds."
+
+[[missions]]
+number = 1094
+name = "Paw and Fur: Terramites"
+follows = "U8_5.KillingInTheNameOf.Task.Terramites"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.TerramiteCount}/300 terramites."
+1 = "You successfully hunted 300 terramites. If you want to you may complete this task again."
+2 = "You successfully hunted 300 terramites."
+
+[[missions]]
+number = 1095
+name = "Paw and Fur: Apes"
+follows = "U8_5.KillingInTheNameOf.Task.Apes"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.AltKillCount.KongraCount} kongras, {U8_5.KillingInTheNameOf.AltKillCount.MerlkinCount} merlkins and {U8_5.KillingInTheNameOf.AltKillCount.SibangCount} sibangs. You are supposed to kill 300 apes in total."
+1 = "You successfully hunted 300 apes. If you want to you may complete this task again."
+2 = "You successfully hunted 300 apes."
+
+[[missions]]
+number = 1096
+name = "Paw and Fur: Thornback Tortoises"
+follows = "U8_5.KillingInTheNameOf.Task.ThornbackTortoises"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.ThornbackTortoiseCount}/300 thornback tortoises."
+1 = "You successfully hunted 300 thornback tortoises. If you want to you may complete this task again."
+2 = "You successfully hunted 300 thornback tortoises."
+
+[[missions]]
+number = 1097
+name = "Paw and Fur: Gargoyles"
+follows = "U8_5.KillingInTheNameOf.Task.Gargoyles"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.GargoyleCount}/200 gargoyles."
+1 = "You successfully hunted 200 gargoyles. If you want to you may complete this task again."
+2 = "You successfully hunted 200 gargoyles."
+
+[[missions]]
+number = 1098
+name = "Paw and Fur: Ice Golems"
+follows = "U8_5.KillingInTheNameOf.Task.IceGolems"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.IceGolemCount}/300 ice golems."
+1 = "You successfully hunted 300 ice golems. If you want to you may complete this task again."
+2 = "You successfully hunted 300 ice golems."
+
+[[missions]]
+number = 1099
+name = "Paw and Fur: Quara Scouts"
+follows = "U8_5.KillingInTheNameOf.Task.QuaraScouts"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already killed {U8_5.KillingInTheNameOf.AltKillCount.QuaraConstrictorScoutCount} constrictor scouts, {U8_5.KillingInTheNameOf.AltKillCount.QuaraHydromancerScoutCount} hydromancer scouts, {U8_5.KillingInTheNameOf.AltKillCount.QuaraMantassinScoutCount} mantassin scouts, {U8_5.KillingInTheNameOf.AltKillCount.QuaraPincherScoutCount} pincher scouts and {U8_5.KillingInTheNameOf.AltKillCount.QuaraPredatorScoutCount} predator scouts. You are supposed to kill 400 in total."
+1 = "You successfully hunted 400 quara scouts. If you want to you may complete this task again."
+2 = "You successfully hunted 400 quara scouts."
+
+[[missions]]
+number = 10100
+name = "Paw and Fur: Mutated Rats"
+follows = "U8_5.KillingInTheNameOf.Task.MutatedRats"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.MutatedRatCount}/400 mutated rats."
+1 = "You successfully hunted 400 mutated rats. If you want to you may complete this task again."
+2 = "You successfully hunted 400 mutated rats."
+
+[[missions]]
+number = 10101
+name = "Paw and Fur: Ancient Scarabs"
+follows = "U8_5.KillingInTheNameOf.Task.AncientScarabs"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.AncientScarabCount}/250 ancient scarabs."
+1 = "You successfully hunted 250 ancient scarabs. If you want to you may complete this task again."
+2 = "You successfully hunted 250 ancient scarabs."
+
+[[missions]]
+number = 10102
+name = "Paw and Fur: Wyverns"
+follows = "U8_5.KillingInTheNameOf.Task.Wyverns"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.WyvernCount}/300 wyverns."
+1 = "You successfully hunted 300 wyverns. If you want to you may complete this task again."
+2 = "You successfully hunted 300 wyverns."
+
+[[missions]]
+number = 10103
+name = "Paw and Fur: Lancer Beetles"
+follows = "U8_5.KillingInTheNameOf.Task.LancerBeetles"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.LancerBeetleCount}/300 lancer beetles."
+1 = "You successfully hunted 300 lancer beetles. If you want to you may complete this task again."
+2 = "You successfully hunted 300 lancer beetles."
+
+[[missions]]
+number = 10104
+name = "Paw and Fur: Wailing Widows"
+follows = "U8_5.KillingInTheNameOf.Task.WailingWidows"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.WailingWidowCount}/400 wailing widows."
+1 = "You successfully hunted 400 wailing widows. If you want to you may complete this task again."
+2 = "You successfully hunted 400 wailing widows."
+
+[[missions]]
+number = 10105
+name = "Paw and Fur: Killer Caimans"
+follows = "U8_5.KillingInTheNameOf.Task.KillerCaimans"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.KillerCaimanCount}/250 killer caimans."
+1 = "You successfully hunted 250 killer caimans. If you want to you may complete this task again."
+2 = "You successfully hunted 250 killer caimans."
+
+[[missions]]
+number = 10106
+name = "Paw and Fur: Bonebeasts"
+follows = "U8_5.KillingInTheNameOf.Task.Bonebeasts"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.BonebeastCount}/300 bonebeasts."
+1 = "You successfully hunted 300 bonebeasts. If you want to you may complete this task again."
+2 = "You successfully hunted 300 bonebeasts."
+
+[[missions]]
+number = 10107
+name = "Paw and Fur: Crystal Spiders"
+follows = "U8_5.KillingInTheNameOf.Task.CrystalSpiders"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.CrystalSpiderCount}/300 crystal spiders."
+1 = "You successfully hunted 300 crystal spiders. If you want to you may complete this task again."
+2 = "You successfully hunted 300 crystal spiders."
+
+[[missions]]
+number = 10108
+name = "Paw and Fur: Mutated Tigers"
+follows = "U8_5.KillingInTheNameOf.Task.MutatedTigers"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.MutatedTigerCount}/250 mutated tigers."
+1 = "You successfully hunted 250 mutated tigers. If you want to you may complete this task again."
+2 = "You successfully hunted 250 mutated tigers."
+
+[[missions]]
+number = 10109
+name = "Paw and Fur: Underwater Quara"
+follows = "U8_5.KillingInTheNameOf.Task.UnderwaterQuara"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already killed {U8_5.KillingInTheNameOf.AltKillCount.QuaraConstrictorCount} constrictors, {U8_5.KillingInTheNameOf.AltKillCount.QuaraHydromancerCount} hydromancers, {U8_5.KillingInTheNameOf.AltKillCount.QuaraMantassinCount} mantassins, {U8_5.KillingInTheNameOf.AltKillCount.QuaraPincherCount} pinchers and {U8_5.KillingInTheNameOf.AltKillCount.QuaraPredatorCount} predators. You are supposed to kill 600 in total."
+1 = "You successfully hunted 600 underwater quara. If you want to you may complete this task again."
+2 = "You successfully hunted 600 underwater quara."
+
+[[missions]]
+number = 10110
+name = "Paw and Fur: Giant Spiders"
+follows = "U8_5.KillingInTheNameOf.Task.GiantSpiders"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.GiantSpiderCount}/500 giant spiders."
+1 = "You successfully hunted 500 giant spiders. If you want to you may complete this task again."
+2 = "You successfully hunted 500 giant spiders."
+
+[[missions]]
+number = 10111
+name = "Paw and Fur: Werewolves"
+follows = "U8_5.KillingInTheNameOf.Task.Werewolves"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.WerewolveCount}/300 werewolves."
+1 = "You successfully hunted 300 werewolves. If you want to you may complete this task again."
+2 = "You successfully hunted 300 werewolves."
+
+[[missions]]
+number = 10112
+name = "Paw and Fur: Nightmares"
+follows = "U8_5.KillingInTheNameOf.Task.Nightmares"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.AltKillCount.NightmareCount} nightmares and {U8_5.KillingInTheNameOf.AltKillCount.NightmareScionCount} nightmare scions. You are supposed to kill 400 in total."
+1 = "You successfully hunted 400 nightmares. If you want to you may complete this task again."
+2 = "You successfully hunted 400 nightmares."
+
+[[missions]]
+number = 10113
+name = "Paw and Fur: Hellspawns"
+follows = "U8_5.KillingInTheNameOf.Task.Hellspawns"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.HellspawnCount}/600 hellspawns."
+1 = "You successfully hunted 600 hellspawns. If you want to you may complete this task again."
+2 = "You successfully hunted 600 hellspawns."
+
+[[missions]]
+number = 10114
+name = "Paw and Fur: Lizards"
+follows = "U8_5.KillingInTheNameOf.Task.HighClassLizards"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.AltKillCount.LizardChosenCount} Chosen, {U8_5.KillingInTheNameOf.AltKillCount.LizardDragonPriestCount} Dragon Priest, {U8_5.KillingInTheNameOf.AltKillCount.LizardHighGuardCount} High Guard, {U8_5.KillingInTheNameOf.AltKillCount.LizardLegionnaireCount} Legionnaire and {U8_5.KillingInTheNameOf.AltKillCount.LizardZaogunCount} Zaogun. You are supposed to kill 800 high class lizards in total."
+1 = "You successfully hunted 800 high class lizards. If you want to you may complete this task again."
+2 = "You successfully hunted 800 high class lizards."
+
+[[missions]]
+number = 10115
+name = "Paw and Fur: Stampors"
+follows = "U8_5.KillingInTheNameOf.Task.Stampors"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.StamporCount}/600 stampors."
+1 = "You successfully hunted 600 stampors. If you want to you may complete this task again."
+2 = "You successfully hunted 600 stampors."
+
+[[missions]]
+number = 10116
+name = "Paw and Fur: Brimstone Bugs"
+follows = "U8_5.KillingInTheNameOf.Task.BrimstoneBugs"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.BrimstoneBugCount}/500 brimstone bugs."
+1 = "You successfully hunted 500 brimstone bugs. If you want to you may complete this task again."
+2 = "You successfully hunted 500 brimstone bugs."
+
+[[missions]]
+number = 10117
+name = "Paw and Fur: Mutated Bats"
+follows = "U8_5.KillingInTheNameOf.Task.MutatedBats"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.MutatedBatCount}/400 mutated bats."
+1 = "You successfully hunted 400 mutated bats. If you want to you may complete this task again."
+2 = "You successfully hunted 400 mutated bats."
+
+[[missions]]
+number = 10118
+name = "Paw and Fur: Hydras"
+follows = "U8_5.KillingInTheNameOf.Task.Hydras"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.HydraCount}/650 hydras."
+1 = "You successfully hunted 650 hydras. If you want to you may complete this task again."
+2 = "You successfully hunted 650 hydras."
+
+[[missions]]
+number = 10119
+name = "Paw and Fur: Serpent Spawns"
+follows = "U8_5.KillingInTheNameOf.Task.SerpentSpawns"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.SerpentSpawnCount}/800 serpent spawns."
+1 = "You successfully hunted 800 serpent spawns. If you want to you may complete this task again."
+2 = "You successfully hunted 800 serpent spawns."
+
+[[missions]]
+number = 10120
+name = "Paw and Fur: Medusae"
+follows = "U8_5.KillingInTheNameOf.Task.Medusae"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.MedusaCount}/500 medusae."
+1 = "You successfully hunted 500 medusae. If you want to you may complete this task again."
+2 = "You successfully hunted 500 medusae."
+
+[[missions]]
+number = 10121
+name = "Paw and Fur: Behemoths"
+follows = "U8_5.KillingInTheNameOf.Task.Behemoths"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.BehemothCount}/700 behemoths."
+1 = "You successfully hunted 700 behemoths. If you want to you may complete this task again."
+2 = "You successfully hunted 700 behemoths."
+
+[[missions]]
+number = 10122
+name = "Paw and Fur: Sea Serpents"
+follows = "U8_5.KillingInTheNameOf.Task.SeaSerpents"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.AltKillCount.SeaSerpentCount} sea serpents and {U8_5.KillingInTheNameOf.AltKillCount.YoungSeaSerpentCount} young sea serpents. You are supposed to kill 900 in total."
+1 = "You successfully hunted 900 sea serpents. If you want to you may complete this task again."
+2 = "You successfully hunted 900 sea serpents."
+
+[[missions]]
+number = 10123
+name = "Paw and Fur: Hellhounds"
+follows = "U8_5.KillingInTheNameOf.Task.Hellhounds"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.HellhoundCount}/250 hellhounds."
+1 = "You successfully hunted 250 hellhounds. If you want to you may complete this task again."
+2 = "You successfully hunted 250 hellhounds."
+
+[[missions]]
+number = 10124
+name = "Paw and Fur: Ghastly Dragons"
+follows = "U8_5.KillingInTheNameOf.Task.GhastlyDragons"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.GhastlyDragonCount}/500 ghastly dragons."
+1 = "You successfully hunted 500 ghastly dragons. If you want to you may complete this task again."
+2 = "You successfully hunted 500 ghastly dragons."
+
+[[missions]]
+number = 10125
+name = "Paw and Fur: Drakens"
+follows = "U8_5.KillingInTheNameOf.Task.Drakens"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.AltKillCount.DrakenAbominationCount} draken abomination, {U8_5.KillingInTheNameOf.AltKillCount.DrakenEliteCount} draken elite, {U8_5.KillingInTheNameOf.AltKillCount.DrakenSpellweaverCount} draken spellweaver and {U8_5.KillingInTheNameOf.AltKillCount.DrakenWarmasterCount} draken warmaster. You are supposed to kill 900 drakens in total."
+1 = "You successfully hunted 900 drakens. If you want to you may complete this task again."
+2 = "You successfully hunted 900 drakens."
+
+[[missions]]
+number = 10126
+name = "Paw and Fur: Destroyers"
+follows = "U8_5.KillingInTheNameOf.Task.Destroyers"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.DestroyerCount}/650 destroyers."
+1 = "You successfully hunted 650 destroyers. If you want to you may complete this task again."
+2 = "You successfully hunted 650 destroyers."
+
+[[missions]]
+number = 10127
+name = "Paw and Fur: Undead Dragons"
+follows = "U8_5.KillingInTheNameOf.Task.UndeadDragons"
+from = 0
+to = 2
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.UndeadDragonCount}/400 undead dragons."
+1 = "You successfully hunted 400 undead dragons. If you want to you may complete this task again."
+2 = "You successfully hunted 400 undead dragons."
+
+[[missions]]
+number = 10128
+name = "Paw and Fur: Demons"
+follows = "U8_5.KillingInTheNameOf.Task.Demons"
+from = 0
+to = 1
+[missions.texts]
+0 = "You already hunted {U8_5.KillingInTheNameOf.MonsterKillCount.DemonCount}/6666 demons."
+1 = "You successfully hunted 6666 demons."
+
+[[missions]]
+number = 10129
+name = "Paw and Fur: The Snapper"
+follows = "U8_5.KillingInTheNameOf.Boss.Snapper"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about the Snapper, a crocodile that already killed many citizens of Port Hope. Try find its hideout and kill it."
+2 = "You have found the hideout of Snapper. Talk to Grizzly again."
+3 = "You've killed the Snapper and reported back to Grizzly."
+
+[[missions]]
+number = 10130
+name = "Paw and Fur: Hide"
+follows = "U8_5.KillingInTheNameOf.Boss.Hide"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Hide', a tarantula that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Hide. Talk to Grizzly again."
+3 = "You've killed Hide and reported back to Grizzly."
+
+[[missions]]
+number = 10131
+name = "Paw and Fur: Deathbine"
+follows = "U8_5.KillingInTheNameOf.Boss.Deathbine"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Deathbine', a carniphila that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Deathbine. Talk to Grizzly again."
+3 = "You've killed Deathbine and reported back to Grizzly."
+
+[[missions]]
+number = 10132
+name = "Paw and Fur: The Bloodtusk"
+follows = "U8_5.KillingInTheNameOf.Boss.Bloodtusk"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about the Bloodtusk, a mammoth that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Bloodtusk. Talk to Grizzly again."
+3 = "You've killed the Bloodtusk and reported back to Grizzly."
+
+[[missions]]
+number = 10133
+name = "Paw and Fur: Shardhead"
+follows = "U8_5.KillingInTheNameOf.Boss.Shardhead"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Shardhead', a ice golem that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Shardhead. Talk to Grizzly again."
+3 = "You've killed Shardhead and reported back to Grizzly."
+
+[[missions]]
+number = 10134
+name = "Paw and Fur: Esmeralda"
+follows = "U8_5.KillingInTheNameOf.Boss.Esmeralda"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Esmeralda', a mutated rat that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Esmeralda. Talk to Grizzly again."
+3 = "You've killed Esmeralda and reported back to Grizzly."
+
+[[missions]]
+number = 10135
+name = "Paw and Fur: Fleshcrawler"
+follows = "U8_5.KillingInTheNameOf.Boss.Fleshcrawler"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Fleshcrawler', a ancient scarab that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Fleshcrawler. Talk to Grizzly again."
+3 = "You've killed Fleshcrawler and reported back to Grizzly."
+
+[[missions]]
+number = 10136
+name = "Paw and Fur: Ribstride"
+follows = "U8_5.KillingInTheNameOf.Boss.Ribstride"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Ribstride', a bonebeast that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Ribstride. Talk to Grizzly again."
+3 = "You've killed Ribstride and reported back to Grizzly."
+
+[[missions]]
+number = 10137
+name = "Paw and Fur: Bloodweb"
+follows = "U8_5.KillingInTheNameOf.Boss.Bloodweb"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Bloodweb', a crystal spider that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Bloodweb. Talk to Grizzly again."
+3 = "You've killed Bloodweb and reported back to Grizzly."
+
+[[missions]]
+number = 10138
+name = "Paw and Fur: Thul"
+follows = "U8_5.KillingInTheNameOf.Boss.Thul"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Thul', a quara that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Thul. Talk to Grizzly again."
+3 = "You've killed Thul and reported back to Grizzly."
+
+[[missions]]
+number = 10139
+name = "Paw and Fur: The Old Widow"
+follows = "U8_5.KillingInTheNameOf.Boss.OldWidow"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about the Old Widow, a giant spider that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Old Widow. Talk to Grizzly again."
+3 = "You've killed the Old Widow and reported back to Grizzly."
+
+[[missions]]
+number = 10140
+name = "Paw and Fur: Hemming"
+follows = "U8_5.KillingInTheNameOf.Boss.Hemming"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Hemming', a werewolf that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Hemming. Talk to Grizzly again."
+3 = "You've killed Hemming and reported back to Grizzly."
+
+[[missions]]
+number = 10141
+name = "Paw and Fur: Tormentor"
+follows = "U8_5.KillingInTheNameOf.Boss.Tormentor"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Tormentor', a nightmare that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Tormentor. Talk to Grizzly again."
+3 = "You've killed Tormentor and reported back to Grizzly."
+
+[[missions]]
+number = 10142
+name = "Paw and Fur: Flameborn"
+follows = "U8_5.KillingInTheNameOf.Boss.Flameborn"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Flameborn', a hellspawn that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Flameborn. Talk to Grizzly again."
+3 = "You've killed Flameborn and reported back to Grizzly."
+
+[[missions]]
+number = 10143
+name = "Paw and Fur: Fazzrah"
+follows = "U8_5.KillingInTheNameOf.Boss.Fazzrah"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Fazzrah', a lizard that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Fazzrah. Talk to Grizzly again."
+3 = "You've killed Fazzrah and reported back to Grizzly."
+
+[[missions]]
+number = 10144
+name = "Paw and Fur: Tromphonyte"
+follows = "U8_5.KillingInTheNameOf.Boss.Tromphonyte"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Tromphonyte', a stampor that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Tromphonyte. Talk to Grizzly again."
+3 = "You've killed Tromphonyte and reported back to Grizzly."
+
+[[missions]]
+number = 10145
+name = "Paw and Fur: Sulphur Scuttler"
+follows = "U8_5.KillingInTheNameOf.Boss.SulphurScuttler"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Sulphur Scuttler', a brimstone bug that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Sulphur Scuttler. Talk to Grizzly again."
+3 = "You've killed Sulphur Scuttler and reported back to Grizzly."
+
+[[missions]]
+number = 10146
+name = "Paw and Fur: Bruise Payne"
+follows = "U8_5.KillingInTheNameOf.Boss.BruisePayne"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Bruise Payne', a mutated bat that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Bruise Payne. Talk to Grizzly again."
+3 = "You've killed Bruise Payne and reported back to Grizzly."
+
+[[missions]]
+number = 10147
+name = "Paw and Fur: The Many"
+follows = "U8_5.KillingInTheNameOf.Boss.Many"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about the Many, a hydra that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Many. Talk to Grizzly again."
+3 = "You've killed the Many and reported back to Grizzly."
+
+[[missions]]
+number = 10148
+name = "Paw and Fur: The Noxious Spawn"
+follows = "U8_5.KillingInTheNameOf.Boss.NoxiousSpawn"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about the Noxious Spawn, a serpent spawn that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Noxious Spawn. Talk to Grizzly again."
+3 = "You've killed the Noxious Spawn and reported back to Grizzly."
+
+[[missions]]
+number = 10149
+name = "Paw and Fur: Gorgo"
+follows = "U8_5.KillingInTheNameOf.Boss.Gorgo"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Gorgo', a medusa that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Gorgo. Talk to Grizzly again."
+3 = "You've killed Gorgo and reported back to Grizzly."
+
+[[missions]]
+number = 10150
+name = "Paw and Fur: Stonecracker"
+follows = "U8_5.KillingInTheNameOf.Boss.Stonecracker"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Stonecracker', a behemoth that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Stonecracker. Talk to Grizzly again."
+3 = "You've killed Stonecracker and reported back to Grizzly."
+
+[[missions]]
+number = 10151
+name = "Paw and Fur: Leviathan"
+follows = "U8_5.KillingInTheNameOf.Boss.Leviathan"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Leviathan', a sea serpent that already killed many citizens of Svargrond. Try find its hideout and kill it."
+2 = "You have found the hideout of Leviathan. Talk to Grizzly again."
+3 = "You've killed Leviathan and reported back to Grizzly."
+
+[[missions]]
+number = 10152
+name = "Paw and Fur: Kerberos"
+follows = "U8_5.KillingInTheNameOf.Boss.Kerberos"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Kerberos', a hellhound that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Kerberos. Talk to Grizzly again."
+3 = "You've killed Kerberos and reported back to Grizzly."
+
+[[missions]]
+number = 10153
+name = "Paw and Fur: Ethershreck"
+follows = "U8_5.KillingInTheNameOf.Boss.Ethershreck"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Ethershreck', a ghastly dragon that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Ethershreck. Talk to Grizzly again."
+3 = "You've killed Ethershreck and reported back to Grizzly."
+
+[[missions]]
+number = 10154
+name = "Paw and Fur: Paiz the Pauperizer"
+follows = "U8_5.KillingInTheNameOf.Boss.PaizThePauperizer"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Paiz the Pauperizer', a daunting draken that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Paiz the Pauperizer. Talk to Grizzly again."
+3 = "You've killed Paiz the Pauperizer and reported back to Grizzly."
+
+[[missions]]
+number = 10155
+name = "Paw and Fur: Bretzecutioner"
+follows = "U8_5.KillingInTheNameOf.Boss.Bretzecutioner"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about 'Bretzecutioner', a destroyer that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Bretzecutioner. Talk to Grizzly again."
+3 = "You've killed Bretzecutioner and reported back to Grizzly."
+
+[[missions]]
+number = 10156
+name = "Paw and Fur: Zanakeph"
+follows = "U8_5.KillingInTheNameOf.Boss.Zanakeph"
+from = 1
+to = 3
+[missions.texts]
+1 = "Grizzly told you about Zanakeph, an undead dragon that already killed many citizens. Try find its hideout and kill it."
+2 = "You have found the hideout of Zanakeph. Talk to Grizzly again."
+3 = "You've killed Zanakeph and reported back to Grizzly."
+
+[[missions]]
+number = 10157
+name = "Paw and Fur: Tiquandas Revenge"
+follows = "U8_5.KillingInTheNameOf.MissionTiquandasRevenge"
+from = 1
+to = 3
+[missions.texts]
+1 = "You have the special task to bring down Tiquanda's Revenge."
+2 = "You have fought 'Tiquanda's Revenge'. Report to Grizzly Adams about your special task."
+3 = "You found the hideout of Tiquanda's Revenge and managed to kill it."
+
+[[missions]]
+number = 10158
+name = "Paw and Fur: Demodras"
+follows = "U8_5.KillingInTheNameOf.MissionDemodras"
+from = 1
+to = 3
+[missions.texts]
+1 = "You have the special task to bring down Demodras."
+2 = "You have fought 'Demodras'. Report to Grizzly Adams about your special task."
+3 = "You found the hideout of Demodras and managed to kill it."
+
+[[missions]]
+number = 10159
+name = "The Marid: Green Djinns"
+follows = "U8_5.KillingInTheNameOf.GreenDjinnTask"
+from = 0
+to = 3
+[missions.texts]
+0 = "Gabel sent you to kill 500 green djinns or Efreet. You have killed {U8_5.KillingInTheNameOf.AltKillCount.GreenDjinnCount} green djinns and {U8_5.KillingInTheNameOf.AltKillCount.EfreetCount} Efreet so far."
+1 = "If you dare, you can try finding and fighting Merikh the Slaughterer."
+2 = "You faced Merikh the Slaughterer. Go back to Gabel."
+3 = "You've finished this task. If you want to kill green djinns or Efreet again, talk to Gabel about this task."
+
+[[missions]]
+number = 10160
+name = "The Efreet: Blue Djinns"
+follows = "U8_5.KillingInTheNameOf.BlueDjinnTask"
+from = 0
+to = 3
+[missions.texts]
+0 = "Malor sent you to kill 500 blue djinns or Marid. You have killed {U8_5.KillingInTheNameOf.AltKillCount.BlueDjinnCount} blue djinns and {U8_5.KillingInTheNameOf.AltKillCount.MaridCount} Marid so far."
+1 = "If you dare, you can try finding and fighting Fahim the wise."
+2 = "You faced Fahim the wise. Go back to Malor."
+3 = "You've finished this task. If you want to kill blue djinns or Marid again, talk to Malor about this task."
+
+[[missions]]
+number = 10161
+name = "Meriana Rebels: Pirates"
+follows = "U8_5.KillingInTheNameOf.PirateTask"
+from = 0
+to = 3
+[missions.texts]
+0 = "Kill 3000 pirates in total to help the rebels on Meriana. So far, you have killed {U8_5.KillingInTheNameOf.AltKillCount.PirateMarauderCount} Marauders, {U8_5.KillingInTheNameOf.AltKillCount.PirateCutthroatCount} Cutthroats, {U8_5.KillingInTheNameOf.AltKillCount.PirateBuccaneerCount} Buccaneers and {U8_5.KillingInTheNameOf.AltKillCount.PirateCorsairCount} Corsairs."
+1 = "You successfully killed 3000 pirates. Striker sent you to find the secret hideout of the pirate leaders on Nargor and vanquish whoever you find inside."
+2 = "You discovered the secret hideout of a pirate leader. Talk to Ray Striker if you like."
+3 = "You successfully killed 3000 pirates."
+
+[[missions]]
+number = 10162
+name = "Turmoil of War"
+follows = "U8_5.KillingInTheNameOf.BudrikMinos"
+from = 0
+to = 2
+[missions.texts]
+0 = "Budrik asked you to kill 5000 minotaurs for him. You already killed {U8_5.KillingInTheNameOf.AltKillCount.MinotaurCount} minotaurs, {U8_5.KillingInTheNameOf.AltKillCount.MinotaurGuardCount} minotaur guards, {U8_5.KillingInTheNameOf.AltKillCount.MinotaurMageCount} minotaur mages and {U8_5.KillingInTheNameOf.AltKillCount.MinotaurArcherCount} minotaur archers."
+1 = "Budrik found the hideout of The Horned Fox! You have a single chance of bringing him down. Go for it."
+2 = "You have slain 5000 minotaurs and fought The Horned Fox for Budrik and the whole dwarven kind."
+
+[[missions]]
+number = 10163
+name = "Lugri: Necromancers and Priestesses"
+follows = "U8_5.KillingInTheNameOf.LugriNecromancers"
+from = 0
+to = 4
+[missions.texts]
+0 = "Lugri sent you to kill 4000 necromancers, though he said 'no reward'. So far you killed {U8_5.KillingInTheNameOf.AltKillCount.NecromancerCount} Necromancers, {U8_5.KillingInTheNameOf.AltKillCount.PriestessCount} Priestesses, {U8_5.KillingInTheNameOf.AltKillCount.BloodPriestCount} Blood Priests, {U8_5.KillingInTheNameOf.AltKillCount.BloodHandCount} Blood Hands and {U8_5.KillingInTheNameOf.AltKillCount.ShadowPupilCount} Shadow Pupils."
+1 = "If you dare, you can try finding and fighting Necropharus in his Halls of Sacrifice, deep under Drefia. Note that this will be the only time you're allowed to enter his room, so be well prepared."
+2 = "You faced Necropharus. Go back to Lugri if you like."
+3 = "Lugri sent you to kill 1000 necromancers. So far you killed {U8_5.KillingInTheNameOf.AltKillCount.NecromancerCount} Necromancers, {U8_5.KillingInTheNameOf.AltKillCount.PriestessCount} Priestesses, {U8_5.KillingInTheNameOf.AltKillCount.BloodPriestCount} Blood Priests, {U8_5.KillingInTheNameOf.AltKillCount.BloodHandCount} Blood Hands and {U8_5.KillingInTheNameOf.AltKillCount.ShadowPupilCount} Shadow Pupils."
+4 = "You've finished this task - for now. If you want to kill the different necromancers and priestesses again for an experience and money bonus, talk to Lugri about this task."
+
+[[missions]]
+number = 10164
+name = "Edron City: Trolls"
+follows = "U8_5.KillingInTheNameOf.TrollTask"
+from = 0
+to = 1
+[missions.texts]
+0 = "Daniel Steelsoul sent you to kill 100 trolls, preferably west of Edron city. You have killed {U8_5.KillingInTheNameOf.AltKillCount.TrollCount} trolls and {U8_5.KillingInTheNameOf.AltKillCount.TrollChampionCount} troll champions so far."
+1 = "You successfully killed 100 trolls. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it."
+
+[[missions]]
+number = 10165
+name = "Edron City: Goblins"
+follows = "U8_5.KillingInTheNameOf.GoblinTask"
+from = 0
+to = 1
+[missions.texts]
+0 = "Daniel Steelsoul sent you to kill 150 goblins, preferably west of Edron city. You have killed {U8_5.KillingInTheNameOf.AltKillCount.GoblinCount} goblins so far, {U8_5.KillingInTheNameOf.AltKillCount.GoblinScavengerCount} goblin scavengers and {U8_5.KillingInTheNameOf.AltKillCount.GoblinAssassinCount} goblin assassins."
+1 = "You successfully killed 150 goblins. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it."
+
+[[missions]]
+number = 10166
+name = "Edron City: Rotworms"
+follows = "U8_5.KillingInTheNameOf.RotwormTask"
+from = 0
+to = 1
+[missions.texts]
+0 = "Daniel Steelsoul sent you to kill 300 rotworms, preferably in their tunnels south of Edron city. You have killed {U8_5.KillingInTheNameOf.AltKillCount.RotwormCount} rotworms and {U8_5.KillingInTheNameOf.AltKillCount.CarrionWormCount} carrion worms so far."
+1 = "You successfully killed 300 rotworms. As long as you are level 40 or lower, you may repeat this task by talking to Daniel Steelsoul about it."
+
+[[missions]]
+number = 10167
+name = "Edron City: Cyclops"
+follows = "U8_5.KillingInTheNameOf.CyclopsTask"
+from = 0
+to = 1
+[missions.texts]
+0 = "Daniel Steelsoul sent you to kill 500 cyclops, preferably in Cyclopolis north of Edron city. You have killed {U8_5.KillingInTheNameOf.AltKillCount.CyclopsCount} cyclops, {U8_5.KillingInTheNameOf.AltKillCount.CyclopsDroneCount} drones and {U8_5.KillingInTheNameOf.AltKillCount.CyclopsSmithCount} smiths so far."
+1 = "You successfully killed 500 cyclops. As long as you are level 60 or lower, you may repeat this task by talking to Daniel Steelsoul about it."

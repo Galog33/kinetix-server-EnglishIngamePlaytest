@@ -6,7 +6,7 @@ use std::collections::{HashMap, HashSet};
 use kinetix_core::Data;
 
 /// Values scripts keep under names, remembering which ones have to be saved.
-#[derive(Debug, Default)]
+#[derive(Clone, Debug, Default)]
 pub struct Store {
     values: HashMap<Box<str>, Data>,
     changed: HashSet<Box<str>>,

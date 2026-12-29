@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local npcHandler = npc("Ariella", {
 	outfit = { look = 155, head = 115, body = 3, legs = 1, feet = 76, addons = 2 },
 	says = { "Have a drink in Meriana's only tavern!" },
@@ -67,7 +68,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.Ariella, 1)
-			if player:getCookiesDelivered() == 10 then
+			if fool.cookies(player:own()) == fool.VICTIMS then
 				player:addAchievement("Allow Cookies?")
 			end
 

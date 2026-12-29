@@ -23,13 +23,49 @@ function world.event_bonus(name)
 	return bonus
 end
 
--- What everyone learns on top of the events, where 100 is as usual. It stays
--- until it is changed again or the server closes.
-function world.set_extra_experience(percent)
-	if type(percent) ~= "number" or percent ~= math.floor(percent) or percent < 0 or percent > 10000 then
-		error("the experience has to be a whole number from 0 to 10000", 2)
+local function whole(value, name, least, most)
+	if type(value) ~= "number" or value ~= math.floor(value) or value < least or value > most then
+		error(("'%s' has to be a whole number from %d to %d"):format(name, least, most), 3)
 	end
-	native.set_extra_experience(percent)
+	return value
+end
+
+-- More experience than usual, on top of the events, for what `name` did to the
+-- world: world.give_experience("bewitched", { percent = 150 }), where 100 is as
+-- usual. With `premium = true` only premium players have it, and with
+-- `monsters`, a list of names, only these give it. Those of different names
+-- multiply. It stays until `end_experience` or until the server closes.
+function world.give_experience(name, given)
+	for option in pairs(given) do
+		if option ~= "percent" and option ~= "premium" and option ~= "monsters" then
+			error(("give_experience has no option '%s'"):format(tostring(option)), 2)
+		end
+	end
+	local races = {}
+	for index, monster in ipairs(given.monsters or {}) do
+		local kind = MonsterType(monster)
+		local race = kind and kind:raceId() or 0
+		if race == 0 then
+			error(("the bestiary has no monster '%s'"):format(tostring(monster)), 2)
+		end
+		races[index] = race
+	end
+	if given.monsters and #races == 0 then
+		error("'monsters' has no name", 2)
+	end
+	native.give_experience(tostring(name), whole(given.percent, "percent", 0, 10000), given.premium == true, races)
+end
+
+-- False if there was none with that name.
+function world.end_experience(name)
+	return native.end_experience(tostring(name))
+end
+
+-- Makes every potion better until the server closes: what it gives back, where
+-- 100 is as usual, and points more for each skill it changes. It counts on top
+-- of what others did.
+function world.strengthen_potions(percent, points)
+	native.strengthen_potions(whole(percent, "percent", 1, 10000), whole(points or 0, "points", 0, 100))
 end
 
 -- Whether the Anniversary Calendar is open, until its last mounts are gone.
@@ -60,7 +96,6 @@ local Old = _G.Player
 
 Game.hasEvent = world.has_event
 Game.getEventBonus = world.event_bonus
-Game.setExtraExperience = world.set_extra_experience
 Game.isCalendarOpen = world.calendar_is_on
 Game.getCalendarMounts = world.calendar_mounts
 
@@ -76,7 +111,7 @@ function Old:chooseCalendarMount(kind, color)
 end
 
 for _, run in ipairs({
-	Game.hasEvent, Game.getEventBonus, Game.setExtraExperience, Game.isCalendarOpen, Game.getCalendarMounts,
+	Game.hasEvent, Game.getEventBonus, Game.isCalendarOpen, Game.getCalendarMounts,
 	Old.openCalendar, Old.getCalendarMount, Old.chooseCalendarMount,
 }) do
 	classes.own(run)

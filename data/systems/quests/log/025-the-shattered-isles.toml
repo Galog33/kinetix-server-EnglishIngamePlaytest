@@ -1,0 +1,188 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Shattered Isles"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_8.TheShatteredIsles.DefaultStart", at = 1 }
+
+[[missions]]
+number = 10263
+name = "A Djinn in Love"
+follows = "U7_8.TheShatteredIsles.ADjinnInLove"
+from = 1
+to = 5
+[missions.texts]
+1 = "You need to return to Marina and ask her for a date with Ocelus."
+2 = "You need to return to Ocelus with the bad news."
+3 = "Ocelus told you to get a poem for him, if you didn't buy one already, head to Ab'Dendriel and buy a Love Poem from Elvith."
+4 = "You need to go recite the poem to Marina and impress her with the Djinn's romantic and poetic abilities."
+5 = "After reciting the poem to Marina, she decided to date Ocelus and release Ray Striker from her spell."
+
+[[missions]]
+number = 10264
+name = "A Poem for the Mermaid"
+follows = "U7_8.TheShatteredIsles.APoemForTheMermaid"
+from = 1
+to = 3
+[missions.texts]
+1 = "You need to find the man-stealing mermaid and try to break her spell over poor Raymond, the mermaid Marina is near the northern coast of the island."
+2 = "You discovered that she does in fact have a spell on him, and will not release him unless someone better comes along."
+3 = "You are a true master in reciting love poems now. No mermaid will be able to resist if you ask for a date!"
+
+[[missions]]
+number = 10265
+name = "Access to Goroma"
+follows = "U7_8.TheShatteredIsles.AccessToGoroma"
+from = 1
+to = 1
+text = "After helping Jack Fate to collect the 30 woodpieces, Jack Fate in Liberty Bay will bring you to Goroma."
+
+[[missions]]
+number = 10266
+name = "Access to Laguna Island"
+follows = "U7_8.TheShatteredIsles.AccessToLagunaIsland"
+from = 1
+to = 1
+text = "After arranging a date for Marina and Ocelus, you are allowed to use Marina's sea turtles. They will bring you to the idyllic Laguna Islands."
+
+[[missions]]
+number = 10267
+name = "Access to Meriana"
+follows = "U7_8.TheShatteredIsles.AccessToMeriana"
+from = 1
+to = 1
+text = "After earning the trust of the governor's daughter Eleonore, Captain Waverider in Liberty Bay will bring you to Meriana if you tell him the secret codeword 'peg leg'."
+
+[[missions]]
+number = 10268
+name = "Access to Nargor"
+follows = "U7_8.TheShatteredIsles.AccessToNargor"
+from = 1
+to = 1
+text = "After convincing the people in Sabrehaven that you are a trustworthy hero, Sebastian will sail you to Nargor."
+
+[[missions]]
+number = 10269
+name = "Ray's Mission 1: Fafnar's Fire"
+follows = "U7_8.TheShatteredIsles.RaysMission1"
+from = 1
+to = 3
+[missions.texts]
+1 = "Ray Striker asked you to travel to Edron and pretend to the alchemist Sandra that you are the one whom the other pirates sent to get the fire. When she asks for a payment, tell her 'Your continued existence is payment enough'."
+2 = "Sandra will be enraged and will cut any deals with pirates. Report back to Raymond Striker."
+3 = "Ray Striker was pleased to hear about Sandra's rage. If you haven't done so yet, ask him for other missions."
+
+[[missions]]
+number = 10270
+name = "Ray's Mission 2: Sabotage"
+follows = "U7_8.TheShatteredIsles.RaysMission2"
+from = 1
+to = 3
+[missions.texts]
+1 = "Buy a fire bug at Liberty Bay and infiltrate Nargor. Find the pirates' harbor and use the fire bug to sabotage their catapult there."
+2 = "You were able to sabotage the catapult in the pirate's harbor. Report back to Ray Striker to tell him about mission."
+3 = "Ray Striker was pleased to hear about successful sabotage. If you haven't done so yet, ask him for other missions."
+
+[[missions]]
+number = 10271
+name = "Ray's Mission 3: Spy Mission"
+follows = "U7_8.TheShatteredIsles.RaysMission3"
+from = 1
+to = 2
+[missions.texts]
+1 = "Travel to Nargor and try to enter de pirate's tavern by deceiving the guard in front of it. Read all the plans which you can find in the tavern and report back to Striker."
+2 = "You studied all of the pirate's plans in their tavern which will give insight about their next strikes. If you haven't done so yet, ask Ray for another mission."
+
+[[missions]]
+number = 10272
+name = "Ray's Mission 4: Proof of Death"
+follows = "U7_8.TheShatteredIsles.RaysMission4"
+from = 1
+to = 5
+[missions.texts]
+1 = "Travel to Nargor and try to find out more about the mission Klaus offers. He apparently wants the death of Ray Striker and your task is to convince him that Ray is dead."
+2 = "Klaus told you to kill Ray Striker and bring him his lucky pillow as a proof. Ray should be interested in hearing about this mission."
+3 = "You informed Ray that Klaus needs his lucky pillow as proof of his death. Ray gave it to you, now go convince Klaus that the mission is fulfilled and Ray is Dead!"
+4 = "Klaus belieaves that Ray Striker is dead and will celebrate a big party. You should tell Ray about your successful mission."
+5 = "Ray was very impressed to hear about your successful mission and gave you a ship and a pirate outfit as reward."
+
+[[missions]]
+number = 10273
+name = "Reputation in Sabrehaven: Suspicious"
+follows = "U7_8.TheShatteredIsles.ReputationInSabrehaven"
+from = 2
+to = 13
+[missions.texts]
+2 = "Ariella asked you for a few days of adequate supply. Help her and improve your reputation in Sabrehaven."
+3 = "You have finished one mission. Ask around in Sabrehaven and surroundings whether the people there might have missions for you. This will improve your reputation and earn their trust."
+4 = "Morgan asked you to deliver a letter safely to old Eremo on Cormaya. Help him and improve your reputation in Sabrehaven."
+5 = "You delivered the letter safely to old Eremo. Report back to Morgan and improve your reputation in Sabrehaven."
+6 = "You have finished two missions. Ask around in Sabrehaven and surroundings whether the people there might have missions for you. This will improve your reputation and earn their trust."
+7 = "Duncan requested an atlas of the explorers society. Help him and improve your reputation in Sabrehaven."
+8 = "You have finished three missions. Ask around in Sabrehaven and surroundings whether the people there might have missions for you. This will improve your reputation and earn their trust."
+9 = "Chondur asked at least five pirate voodoo dolls to lift the curse. Help him and improve your reputation in Sabrehaven."
+10 = "You have finished four missions. Ask around in Sabrehaven and surroundings whether the people there might have missions for you. This will improve your reputation and earn their trust."
+11 = "Ariella asked you to bring a sample of whisper beer from a secret whisper bar in Carlin. Help her and improve your reputation in Sabrehaven."
+12 = "Take the sample of whisper beer to Ariella. Help her and improve your reputation in Sabrehaven."
+
+[[missions]]
+number = 10274
+name = "Reputation in Sabrehaven: Friendly"
+follows = "U7_8.TheShatteredIsles.ReputationInSabrehaven"
+from = 14
+to = 17
+[missions.texts]
+14 = "You have finished five missions. People in Sabrehaven seem to start trusting you. Maybe this is a good time for some more difficult missions."
+15 = "You have finished six missions. People in Sabrehaven seem to start trusting you. Maybe this is a good time for some more difficult missions."
+16 = "You have finished seven missions. People in Sabrehaven seem to start trusting you. Maybe this is a good time for some more difficult missions."
+
+[[missions]]
+number = 10275
+name = "Reputation in Sabrehaven: Cordial"
+follows = "U7_8.TheShatteredIsles.ReputationInSabrehaven"
+from = 18
+to = 19
+text = "You have finished eight missions. People in Sabrehaven seem to trust you, but there is still one last mission left."
+
+[[missions]]
+number = 10276
+name = "Reputation in Sabrehaven: Loyal"
+follows = "U7_8.TheShatteredIsles.ReputationInSabrehaven"
+from = 20
+to = 22
+[missions.texts]
+20 = "You have finished nine missions. People in Sabrehaven are considering you as one of them."
+21 = "You have finished all missions. People in Sabrehaven are considering you as one of them and you earned their full trust."
+
+[[missions]]
+number = 10277
+name = "The Counterspell"
+follows = "U7_8.TheShatteredIsles.TheCounterspell"
+from = 1
+to = 4
+[missions.texts]
+1 = "You have begun Chondur's ritual. Bring him a fresh dead chicken so that he can begin to create a counterspell which will allow you to pass the magical barrier on Goroma."
+2 = "You have begun Chondur's ritual. Bring him a fresh dead rat so that he can continue creating a counterspell which will allow you to pass the magical barrier on Goroma."
+3 = "You have begun Chondur's ritual. Bring him a fresh dead black sheep so that he can complete his counterspell which will allow you to pass the magical barrier on Goroma."
+4 = "You may pass the energy barrier on Goroma. The counterspell Chondur created for you with his ritual will allow you to withstand the evil magic of the cultist."
+
+[[missions]]
+number = 10278
+name = "The Errand"
+follows = "U7_8.TheShatteredIsles.TheErrand"
+from = 1
+to = 2
+[missions.texts]
+1 = "You told Eleonore to run a small errand. Deliver the 200 gold pieces she gave to the herbalist Charlotta in the south-western part of Liberty Bay."
+2 = "You delivered the gold to Charlotta. Return to Eleonore and tell her the secret password: peg leg"
+
+[[missions]]
+number = 10279
+name = "The Governor's Daughter"
+follows = "U7_8.TheShatteredIsles.TheGovernorDaughter"
+from = 1
+to = 3
+[missions.texts]
+1 = "You promised to find Eleonore's lost ring. She told you that a parrot stole it from her dressing table and flew to the nearby mountains. You might need a rake to retrieve the ring."
+2 = "You found the ring. Return it to Eleonore."
+3 = "You returned the ring to Eleonore."

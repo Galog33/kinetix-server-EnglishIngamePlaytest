@@ -1,3 +1,4 @@
+local TOWNS = include("towns")
 local dawnport = include("dawnport")
 
 local function addMainItems(player)
@@ -70,7 +71,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U14_15.TheWayOfTheMonk.DawnportFourthShrine, 0)
 		elseif npcHandler:getTopic(playerId) == 2 and hasAtLeastOneShrine then
 			dawnport.leave_behind(player:own())
-			local town = Town(TOWNS_LIST.THAIS)
+			local town = Town(TOWNS.THAIS)
 			player:setTown(town)
 			player:teleportTo(Position(33614, 31494, 7)) -- Teleport to Blue Valley
 			addMainItems(player)

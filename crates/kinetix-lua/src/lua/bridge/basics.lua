@@ -159,9 +159,14 @@ function Player:sendCancelMessage(message)
 	return self:sendTextMessage(MESSAGE_FAILURE, message)
 end
 
--- The engine knows what each vocation gets back from food.
-function Player:feed(seconds)
+-- The engine knows what each vocation gets back from food. False if it is full.
+function kinetix.members.creature:feed(seconds)
 	return native.feed(self, seconds)
+end
+
+-- Seconds for which what it ate still helps it to recover.
+function kinetix.members.creature:food_left()
+	return native.food_left(self)
 end
 
 -- Looks like a monster for a while, in thousandths of a second.

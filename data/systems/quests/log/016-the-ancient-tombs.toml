@@ -1,0 +1,78 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Ancient Tombs"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_4.TheAncientTombs.DefaultStart", at = 1 }
+
+[[missions]]
+number = 10210
+name = "Omruc's Treasure"
+follows = "U7_4.TheAncientTombs.OmrucsTreasure"
+from = 1
+to = 2
+[missions.texts]
+1 = "Now you can start the steps until you reach Omruc's room."
+2 = "You defeated Omruc and received a helmet adornment."
+
+[[missions]]
+number = 10211
+name = "Thalas' Treasure"
+follows = "U7_4.TheAncientTombs.ThalasTreasure"
+from = 1
+to = 2
+[missions.texts]
+1 = "Congratulations, you have pulled all 8 levers and can now continue to the next step."
+2 = "You defeated Thalas and received a Gem Holder"
+
+[[missions]]
+number = 10212
+name = "Diphtrah's Treasure"
+follows = "U7_4.TheAncientTombs.DiphtrahsTreasure"
+from = 1
+to = 3
+[missions.texts]
+1 = "Now you need to pull all 11 levers to be able to continue."
+2 = "Now you need to use all the plaques before accessing Diphtrah's room."
+3 = "Congratulations, this step has been completed."
+
+[[missions]]
+number = 10213
+name = "Mahrdis' Treasure"
+follows = "U7_4.TheAncientTombs.MahrdisTreasure"
+from = 1
+to = 2
+[missions.texts]
+1 = "You need to defeat Mahrdis and receive a Helmet Ornament."
+2 = "You defeated Mahrdis and received a Helmet Ornament."
+
+[[missions]]
+number = 10214
+name = "Vashresamun's Treasure"
+follows = "U7_4.TheAncientTombs.VashresamunsTreasure"
+from = 1
+to = 3
+[missions.texts]
+1 = "Once you've started this quest, you'll need to play the musicals before teleporting."
+2 = "Congratulations, you played the musical correctly, now you can continue."
+3 = "You solved the musical riddles of Vashresamun's Tomb and received a left horn."
+
+[[missions]]
+number = 10215
+name = "Morguthis' Treasure"
+follows = "U7_4.TheAncientTombs.MorguthisTreasure"
+from = 1
+to = 2
+[missions.texts]
+1 = "Now you need to go over the blue fireworks on the path."
+2 = "You defeated Morguthis and received a Right Horn."
+
+[[missions]]
+number = 10216
+name = "Rahemos' Treasure"
+follows = "U7_4.TheAncientTombs.RahemosTreasure"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have started the steps to access Rahemos' room, and you will need to pull some levers to get to Rahemos' room."
+2 = "You defeated Rahemos and received a Helmet Piece."

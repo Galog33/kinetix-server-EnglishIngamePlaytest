@@ -1,0 +1,265 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Doors that ask for something. A place is [east, south, floor], as the map
+# editor shows it. A door of the
+# map that asks for something and is not here stays closed to everyone.
+
+# Doors of a level: only who has at least that level goes in.
+[levels]
+20 = [[32673, 32100, 8]]
+25 = [[32804, 31583, 2]]
+30 = [[33302, 31691, 11], [33302, 31692, 11], [32567, 31969, 3], [32479, 32174, 15]]
+35 = [[32448, 32042, 8]]
+40 = [
+	[32981, 31760, 9], [32353, 32073, 11], [32544, 32179, 14], [33050, 32622, 6],
+	[33050, 32623, 6], [33102, 32537, 6], [33103, 32537, 6],
+]
+45 = [[32612, 32253, 7], [32602, 32207, 10]]
+50 = [[32212, 32435, 10], [32874, 31974, 12], [32875, 31974, 12]]
+60 = [[33085, 31650, 10], [32223, 31869, 14], [32483, 31722, 15]]
+70 = [[33190, 31684, 14], [33195, 31684, 14]]
+80 = [[33297, 31670, 14]]
+100 = [[33211, 31638, 13], [33214, 31671, 13]]
+250 = [[32016, 32023, 13], [32017, 31978, 13], [32041, 31938, 13]]
+
+# Doors with a lock: the number of the key that opens them.
+[keys]
+808 = [[33363, 31360, 3]]
+909 = [[33368, 31331, 7], [33360, 31350, 7]]
+3001 = [[32814, 31597, 7]]
+3002 = [[32796, 31597, 7]]
+3003 = [[32811, 31597, 7]]
+3004 = [[32809, 31593, 6]]
+3005 = [[32794, 31582, 6]]
+3006 = [[32814, 31595, 6]]
+3007 = [[32797, 31592, 4]]
+3008 = [[32804, 31585, 1]]
+3012 = [[32675, 31649, 10], [32676, 31671, 10]]
+3142 = [[32450, 32044, 8]]
+3301 = [[32619, 32241, 8]]
+3302 = [[32619, 32240, 8]]
+3303 = [[32614, 32175, 9]]
+3304 = [[32620, 32199, 10]]
+3520 = [[32400, 31788, 8], [32400, 31789, 8], [32398, 31804, 8]]
+3600 = [[32506, 32175, 14]]
+3610 = [[32462, 32153, 14], [32462, 32151, 15]]
+3620 = [[32393, 32136, 14], [32395, 32117, 15], [32397, 32114, 15], [32400, 32117, 15]]
+3666 = [[32578, 32197, 15]]
+3667 = [[32592, 32102, 14]]
+3700 = [[32827, 32246, 10]]
+3800 = [[32645, 31906, 3]]
+3801 = [[32600, 31926, 6]]
+3802 = [
+	[32450, 31967, 10], [32452, 31972, 10], [32456, 31972, 10], [32457, 31966, 10],
+	[32602, 31975, 14], [32603, 31975, 14], [32624, 31929, 3],
+]
+3899 = [[32479, 31903, 4]]
+3940 = [[32190, 32432, 8]]
+3980 = [[32277, 32420, 10]]
+4055 = [[32643, 32128, 8]]
+4502 = [[32107, 31568, 9]]
+4601 = [[32145, 32100, 11]]
+4603 = [[32179, 32149, 10]]
+5010 = [[32824, 31969, 8]]
+6010 = [[33211, 31634, 13]]
+
+# Doors of a quest: only who has begun this part of it goes in. The names are
+# those of quests/numbers.toml.
+[quests]
+"Key.ID0010" = [[32067, 31896, 3]]
+"U7_2.TheQueenOfTheBanshees.BansheeDoor" = [[32246, 31861, 14], [32246, 31862, 14]]
+"U7_2.TheQueenOfTheBanshees.FifthSealDoor" = [[32223, 31884, 14]]
+"U7_2.TheQueenOfTheBanshees.FirstSealDoor" = [[32223, 31872, 14]]
+"U7_2.TheQueenOfTheBanshees.FourthSealDoor" = [[32223, 31881, 14]]
+"U7_2.TheQueenOfTheBanshees.LastSealDoor" = [[32223, 31890, 14]]
+"U7_2.TheQueenOfTheBanshees.SecondSealDoor" = [[32223, 31875, 14]]
+"U7_2.TheQueenOfTheBanshees.SixthSealDoor" = [[32223, 31887, 14]]
+"U7_2.TheQueenOfTheBanshees.ThirdSealDoor" = [[32223, 31878, 14]]
+"U7_4.DjinnWar.EfreetFaction.DoorToLamp" = [[33097, 32531, 1]]
+"U7_4.DjinnWar.EfreetFaction.DoorToMaridTerritory" = [
+	[33100, 32518, 7], [32821, 31112, 7], [32822, 31112, 7],
+]
+"U7_4.DjinnWar.Faction.EfreetDoor" = [[33047, 32626, 6]]
+"U7_4.DjinnWar.Faction.MaridDoor" = [[33106, 32532, 6]]
+"U7_4.DjinnWar.MaridFaction.DoorToEfreetTerritory" = [
+	[33034, 32620, 6], [32869, 31105, 7], [32869, 31106, 7],
+]
+"U7_4.DjinnWar.MaridFaction.DoorToLamp" = [[33038, 32632, 1]]
+"U7_4.TheAncientTombs.VashresamunsDoor" = [[33184, 32665, 15]]
+"U7_5.SamsOldBackpack.SamsOldBackpackDoor" = [[32455, 31967, 14]]
+"U7_6.ExplorerSociety.BansheeDoor" = [[32259, 31948, 14]]
+"U7_6.ExplorerSociety.BonelordsDoor" = [[33308, 32280, 12]]
+"U7_6.ExplorerSociety.CalassaDoor" = [[31939, 32771, 13]]
+"U7_6.ExplorerSociety.ChorurnDoor" = [[32957, 32835, 8]]
+"U7_6.ExplorerSociety.DwacatraDoor" = [[32598, 31933, 15]]
+"U7_6.ExplorerSociety.ElvenDoor" = [[32703, 31605, 14]]
+"U7_6.ExplorerSociety.IceMusicDoor" = [[32318, 31137, 6], [32360, 32808, 6]]
+"U7_6.ExplorerSociety.MemoryStoneDoor" = [[33151, 31640, 11]]
+"U7_6.ExplorerSociety.OrcDoor" = [[32967, 31720, 2]]
+"U7_6.ExplorerSociety.SpectralStoneDoor" = [[32665, 32734, 6], [32500, 31622, 6]]
+"U7_6.TheApeCity.CasksDoor" = [
+	[32861, 32495, 9], [32861, 32497, 9], [32861, 32499, 9], [32861, 32501, 9], [32861, 32503, 9],
+	[32861, 32505, 9], [32861, 32507, 9],
+]
+"U7_6.TheApeCity.ChorDoor" = [[32934, 32886, 7]]
+"U7_6.TheApeCity.DworcDoor" = [[32781, 32910, 8]]
+"U7_6.TheApeCity.FibulaDoor" = [[32182, 32468, 10]]
+"U7_8.BeggarOutfits.BeggarFirstAddonDoor" = [[33165, 31600, 15]]
+"U7_8.DruidOutfits.DruidAmuletDoor" = [[32939, 31775, 9]]
+"U7_8.HunterOutfits.HunterHatAddon" = [[32369, 32796, 10]]
+"U7_8.KnightOutfits.RamsaysHelmetDoor" = [[32860, 32517, 11]]
+"U7_8.OrientalOutfits.OrientalDoor" = [[32084, 32776, 11]]
+"U7_8.TheShatteredIsles.TortoiseEggNargorDoor" = [[31934, 32838, 7]]
+"U7_8.TheShatteredIsles.YavernDoor" = [[31978, 32856, 3]]
+"U7_9.NightmareOutfits.KnightwatchTowerDoor" = [[32815, 32328, 8], [32817, 32328, 8]]
+"U7_9.ThePitsOfInferno.ShortcutHubDoor" = [[32786, 32328, 6]]
+"U7_9.ThePitsOfInferno.ShortcutLeverDoor" = [[32825, 32331, 11], [32825, 32332, 11]]
+"U7_24.TheAnnihilator.Reward" = [[33216, 31671, 13]]
+"U7_24.ThePostmanMissions.Door" = [
+	[31921, 32652, 8], [32008, 32863, 5], [32059, 32733, 13], [32101, 31264, 7],
+	[32148, 31122, 11], [32386, 32951, 7], [32423, 32096, 15], [32448, 31965, 10],
+	[32453, 31975, 10], [32455, 31975, 10], [32459, 31965, 10], [32524, 32026, 13],
+	[32535, 31970, 7], [32615, 31435, 7], [32962, 31487, 6], [32971, 31778, 7], [32995, 32447, 7],
+	[33076, 31212, 7], [33083, 32185, 8], [33201, 31064, 9], [33271, 31657, 8], [33284, 31791, 13],
+	[33307, 32291, 7],
+]
+"U7_24.ThePostmanMissions.Mission05" = [[32567, 32023, 6]]
+"U7_24.ThePostmanMissions.Mission08" = [[32515, 32248, 8]]
+"U7_24.ThePostmanMissions.Mission09" = [[32569, 32023, 6]]
+"U7_24.TheWhiteRavenMonastery.Door" = [[32171, 31936, 7], [32169, 31933, 7]]
+"U8_0.BarbarianArena.GreenhornDoor" = [[32227, 31066, 7]]
+"U8_0.BarbarianArena.PitDoor" = [[32233, 31098, 7], [32233, 31099, 7], [32233, 31100, 7]]
+"U8_0.BarbarianArena.ScrapperDoor" = [[32227, 31059, 7]]
+"U8_0.BarbarianArena.WarlordDoor" = [[32227, 31052, 7]]
+"U8_0.TheIceIslands.FormorgarMinesDoor" = [[32134, 31095, 6]]
+"U8_0.TheIceIslands.yakchalDoor" = [[32203, 31022, 14], [32204, 31022, 14]]
+"U8_1.KosheiTheDeathless.RewardDoor" = [[33269, 32446, 12]]
+"U8_1.SecretService.AVINMission02" = [[32310, 32178, 5]]
+"U8_1.SecretService.AVINMission05" = [[32156, 31951, 13]]
+"U8_1.SecretService.CGBMission01" = [[33270, 31839, 3]]
+"U8_1.SecretService.CGBMission02" = [[32876, 31957, 11]]
+"U8_1.SecretService.CGBMission04" = [[32906, 32013, 6]]
+"U8_1.SecretService.CGBMission05" = [[32599, 32380, 10]]
+"U8_1.SecretService.CGBMission06" = [[32180, 31933, 11]]
+"U8_1.SecretService.Mission07" = [[32537, 31897, 13]]
+"U8_1.SecretService.TBIMission02" = [[32872, 31957, 11]]
+"U8_1.SecretService.TBIMission03" = [[32639, 32735, 7]]
+"U8_1.SecretService.TBIMission04" = [[32772, 31582, 11]]
+"U8_1.TibiaTales.AritosTaskDoor" = [[33247, 32534, 8]]
+"U8_1.ToOutfoxAFoxQuest.Questline" = [[32467, 31969, 5]]
+"U8_1.TowerDefenceQuest.Door" = [[32600, 31758, 9]]
+"U8_1.WhatAFoolishQuest.QueenEloiseCatDoor" = [[32316, 31757, 9]]
+"U8_1.WhatAFoolishQuest.TriangleTowerDoor" = [[32563, 32116, 4]]
+"U8_2.TheInquisitionQuest.Mission01" = [[32316, 32264, 8]]
+"U8_2.TheInquisitionQuest.RewardDoor" = [[32320, 32258, 9]]
+"U8_2.TheThievesGuildQuest.Door" = [[32314, 32210, 8]]
+"U8_2.TheThievesGuildQuest.Mission04" = [[32359, 32787, 6]]
+"U8_2.TheThievesGuildQuest.Mission05" = [[32550, 32652, 10]]
+"U8_2.TheThievesGuildQuest.TheatreScript" = [[32367, 31782, 8]]
+"U8_2.VampireHunterQuest.Door" = [[32953, 31460, 9]]
+"U8_4.InServiceOfYalahar.AlchemistFormula" = [[32693, 31085, 7]]
+"U8_4.InServiceOfYalahar.DoorToAzerus" = [[32796, 31185, 7]]
+"U8_4.InServiceOfYalahar.DoorToBog" = [
+	[32673, 31121, 7], [32700, 31123, 7], [32705, 31186, 8], [32709, 31186, 8],
+]
+"U8_4.InServiceOfYalahar.DoorToLastFight" = [[32783, 31193, 8]]
+"U8_4.InServiceOfYalahar.DoorToMatrix" = [[32867, 31265, 10], [32940, 31248, 9]]
+"U8_4.InServiceOfYalahar.DoorToQuara" = [[32906, 31209, 14], [32965, 31205, 14], [32975, 31148, 14]]
+"U8_4.InServiceOfYalahar.DoorToReward" = [[32780, 31205, 7], [32780, 31208, 7]]
+"U8_4.InServiceOfYalahar.MatrixReward" = [[32879, 31260, 8]]
+"U8_4.InServiceOfYalahar.Mission03" = [[32801, 31220, 7], [32803, 31220, 7]]
+"U8_4.InServiceOfYalahar.MorikSummon" = [[32690, 31241, 6]]
+"U8_4.InServiceOfYalahar.NotesPalimuth" = [[32797, 31226, 7]]
+"U8_4.InServiceOfYalahar.TamerinStatus" = [[32660, 31222, 8]]
+"U8_4.TheHiddenCityOfBeregar.DoorNorthMine" = [[32606, 31489, 14]]
+"U8_4.TheHiddenCityOfBeregar.DoorSouthMine" = [[32608, 31516, 14]]
+"U8_4.TheHiddenCityOfBeregar.DoorWestMine" = [[32584, 31499, 14]]
+"U8_5.HotCuisineQuest.CookbookDoor" = [[33065, 32529, 5], [33065, 32531, 5]]
+"U8_6.AFathersBurden.QuestLog" = [
+	[31989, 31225, 7], [32124, 31914, 14], [32638, 31985, 14], [32815, 32505, 8],
+	[33216, 31422, 10], [33231, 31756, 5], [33235, 32808, 12],
+]
+"U8_6.AnInterestInBotany.ChestDoor" = [[33007, 31536, 10]]
+"U8_6.WrathOfTheEmperor.Mission02" = [[33242, 31051, 10]]
+"U8_6.WrathOfTheEmperor.Mission06" = [[33080, 31215, 7], [33086, 31199, 7], [33090, 31190, 7]]
+"U8_6.WrathOfTheEmperor.Mission07" = [[33073, 31170, 7], [33074, 31170, 7]]
+"U8_6.WrathOfTheEmperor.Mission08" = [[33080, 31164, 8]]
+"U8_6.WrathOfTheEmperor.Mission09" = [[33083, 31216, 8]]
+"U8_6.WrathOfTheEmperor.Mission12" = [[33076, 31176, 8]]
+"U8_54.AnUneasyAlliance.QuestDoor" = [[33047, 31295, 7]]
+"U8_54.ChildrenOfTheRevolution.Mission03" = [[33330, 31411, 8]]
+"U8_54.TheNewFrontier.Mission01" = [
+	[33060, 31529, 10], [33061, 31529, 10], [33062, 31529, 10], [33060, 31529, 12],
+	[33061, 31529, 12], [33062, 31529, 12], [33060, 31529, 14], [33061, 31529, 14],
+	[33062, 31529, 14],
+]
+"U8_54.TheNewFrontier.Mission04" = [
+	[33055, 31529, 10], [33056, 31529, 10], [33057, 31529, 10], [33055, 31529, 12],
+	[33056, 31529, 12], [33057, 31529, 12], [33055, 31529, 14], [33056, 31529, 14],
+	[33057, 31529, 14],
+]
+"U8_54.TheNewFrontier.Mission07.1" = [[33170, 31260, 10], [33171, 31260, 10]]
+"U8_54.TheNewFrontier.Mission09.ArenaDoor" = [[33080, 31019, 2]]
+"U8_54.TheNewFrontier.Mission09.RewardDoor" = [[33061, 31025, 7]]
+"U8_54.TheNewFrontier.Mission10.MagicCarpetDoor" = [[32990, 31547, 4]]
+"U8_54.TheNewFrontier.ZaoPalaceDoors" = [[33161, 31265, 10], [33161, 31266, 10]]
+"U8_54.UnnaturalSelection.Mission01" = [[33046, 31302, 7]]
+"U8_54.UnnaturalSelection.Mission05" = [[32982, 31439, 3]]
+"U9_1.TheRookieGuard.AcademyDoor" = [[32109, 32189, 8]]
+"U9_1.TheRookieGuard.LibraryDoor" = [[32090, 32156, 9]]
+"U9_1.TheRookieGuard.UnholyCryptDoor" = [[32147, 32186, 9]]
+"U9_60.BigfootsBurden.DoorGoldenFruits" = [[32822, 31745, 10]]
+"U10_50.DarkTrails.DoorHideout" = [[33666, 31924, 7]]
+"U10_50.DarkTrails.DoorQuandon" = [[33573, 31953, 7]]
+"U10_50.OramondQuest.TheAncientSewers.Door" = [[33549, 31974, 10]]
+"U10_50.OramondQuest.ToTakeRoots.Door" = [[33573, 31982, 7]]
+"U10_70.HeroOfRathleton.AccessDoor" = [[33567, 31951, 14], [33569, 31951, 14]]
+"U10_80.GrimvaleQuest.AncientFeudDoors" = [
+	[33124, 32261, 10], [33123, 32230, 12], [33159, 32322, 12],
+]
+"U10_90.FerumbrasAscension.FirstDoor" = [[33479, 32782, 11]]
+"U10_90.FerumbrasAscension.MonsterDoor" = [[33482, 32786, 11]]
+"U10_90.FerumbrasAscension.TarbazDoor" = [[33470, 32786, 11], [33476, 32791, 11]]
+"U11_40.CultsOfTibia.Barkless.AccessDoor" = [
+	[32686, 31430, 8], [32746, 31423, 8], [32754, 31442, 8],
+]
+"U11_40.CultsOfTibia.Barkless.BossAccessDoor" = [[32672, 31543, 9]]
+"U11_40.CultsOfTibia.Barkless.SulphurAccessDoor" = [[32678, 31506, 8]]
+"U11_40.CultsOfTibia.Barkless.TarAccessDoor" = [[32747, 31462, 8]]
+"U11_40.CultsOfTibia.Barkless.TrialAccessDoor" = [[32688, 31543, 9]]
+"U11_40.CultsOfTibia.FinalBoss.AccessDoor" = [[33452, 32241, 7]]
+"U11_40.CultsOfTibia.Life.AccessDoor" = [[33295, 32271, 12]]
+"U11_40.CultsOfTibia.Minotaurs.AccessDoor" = [[31950, 32501, 8]]
+"U11_40.CultsOfTibia.Minotaurs.BossAccessDoor" = [[31957, 32468, 9]]
+"U11_40.CultsOfTibia.Misguided.AccessDoor" = [[32508, 32370, 9]]
+"U11_40.CultsOfTibia.MotA.AccessDoorDenominator" = [[33220, 32149, 9]]
+"U11_40.CultsOfTibia.MotA.AccessDoorGareth" = [[33220, 32147, 9]]
+"U11_40.CultsOfTibia.MotA.AccessDoorInvestigation" = [[33273, 32172, 8]]
+"U11_50.HiddenThreats.CorymWorksDoor01" = [[33025, 32008, 12]]
+"U11_50.HiddenThreats.CorymWorksDoor02" = [[33045, 32007, 12]]
+"U11_50.HiddenThreats.CorymWorksDoor03" = [[33001, 32047, 12]]
+"U11_50.HiddenThreats.RatterDoor" = [[33046, 32066, 12]]
+"U11_50.HiddenThreats.ServantDoor" = [[33036, 32008, 12]]
+"U12_20.GraveDanger.Bosses.KingZelos.Room" = [[32173, 31922, 8]]
+"U12_20.GraveDanger.Questline" = [
+	[33264, 31993, 7], [33197, 31684, 7], [32644, 32388, 8], [32191, 31823, 8], [32543, 31856, 6],
+	[33376, 32798, 8], [32959, 31541, 7], [33288, 32479, 9],
+	[32355, 32163, 11], [32773, 31823, 8], [32012, 31565, 7],
+]
+"U12_20.KilmareshQuest.AccessDoor" = [[33886, 31476, 7]]
+"U12_20.KilmareshQuest.Second.Investigating" = [[33959, 31501, 4]]
+"U12_20.KilmareshQuest.Sixth.GryphonMask" = [[33884, 31536, 9]]
+"U12_20.KilmareshQuest.Sixth.IvoryMask" = [[33911, 31496, 9], [33855, 31496, 9]]
+"U12_20.KilmareshQuest.Sixth.MirrorMask" = [[33884, 31510, 9]]
+"U12_20.KilmareshQuest.Sixth.SilverMask" = [[33855, 31450, 9], [33912, 31466, 9]]
+"U12_40.TheOrderOfTheLion.AccessEastSide" = [[32429, 32461, 7], [32430, 32461, 8]]
+"U12_40.TheOrderOfTheLion.AccessSouthernSide" = [[32422, 32499, 8]]
+"U12_60.APiratesTail.TentuglyDoor" = [[33793, 31388, 6]]
+"U12_70.AdventuresOfGalthen.AccessDoor" = [[32466, 32494, 8]]
+"U13_10.CradleOfMonsters.Access.LowerIngol" = [
+	[33796, 32561, 8], [33796, 32561, 9], [33796, 32573, 9],
+	[33796, 32561, 10], [33796, 32561, 11], [33796, 32573, 11], [33796, 32573, 12],
+]
+"U13_10.CradleOfMonsters.Access.Monster" = [[33791, 32576, 12]]
+"U13_10.CradleOfMonsters.Access.MutatedAbomination" = [[33782, 32576, 12]]

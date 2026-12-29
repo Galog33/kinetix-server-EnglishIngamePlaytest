@@ -24,7 +24,7 @@ const ROPE: u16 = 3003;
 const GOLD: u16 = 3031;
 const BACKPACK: u16 = 2854;
 
-/// What the library of conversations asks for and this folder goes without.
+/// What conversations ask for and this folder goes without.
 const NEEDED: &str = "\
     Storage = setmetatable({}, { __index = function(self) return self end })\n\
     Quest = {}\n";
@@ -92,10 +92,8 @@ fn folder(name: &str, monster: &str, npc: &str) -> Folders {
     for (path, text) in [
         ("scripts/none.lua", ""),
         ("old/settings.lua", "houseBuyLevel = 100"),
-        ("old/global/scripts/lib/none.lua", ""),
-        ("old/global/lib/lib.lua", NEEDED),
         ("old/monsters/test.lua", monster),
-        ("old/npcs/lib/none.lua", ""),
+        ("old/npcs/lib/needed.lua", NEEDED),
         ("old/npcs/test.lua", npc),
     ] {
         write(path, text);

@@ -15,7 +15,7 @@ local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
 
-	if player:getStorageValue(Storage.Dragonfetish) == 1 then
+	if player:getStorageValue(Storage.Quest.U5_0.Dragonfetish) == 1 then
 		npcHandler:say("LEAVE THE DRAGONS' CEMETERY AT ONCE!", npc, creature)
 		return false
 	end
@@ -25,7 +25,7 @@ local function greetCallback(npc, creature)
 		return false
 	end
 
-	player:setStorageValue(Storage.Dragonfetish, 1)
+	player:setStorageValue(Storage.Quest.U5_0.Dragonfetish, 1)
 	player:addItem(3206, 1)
 	npcHandler:say("AHHH MUSHRRROOOMSSS! NOW MY PAIN WILL BE EASSSED FOR A WHILE! TAKE THISS AND LEAVE THE DRAGONSSS' CEMETERY AT ONCE!", npc, creature)
 	return false

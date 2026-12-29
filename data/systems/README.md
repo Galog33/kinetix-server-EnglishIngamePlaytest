@@ -8,9 +8,12 @@ O que o dono do servidor muda em cada sistema: regras, preços, prêmios e datas
 | `task-board/` | O Task Board: regras, entregas e loja de pontos | [guia](task-board/README.md) |
 | `cyclopedia-map/` | O mapa da Cyclopedia: áreas, pontos de interesse e doações | [guia](cyclopedia-map/README.md) |
 | `daily-reward/` | O prêmio diário | [guia](daily-reward/README.md) |
-| `events/` | Os eventos do ano, com datas e bônus | [guia](events/README.md) |
+| `events/` | Os eventos do ano, com datas e bônus, os números das festas e a chance das mudanças do dia | [guia](events/README.md) |
 | `anniversary-calendar/` | O calendário de aniversário e a montaria | [guia](anniversary-calendar/README.md) |
 | `passages/` | Portais, poços e outras passagens: aonde levam e quem pode passar | [guia](passages/README.md) |
+| `quests/` | O diário de quests e o número de cada parte delas | [guia](quests/README.md) |
+| `map/` | Portas de nível, chave e quest, placas, livros e as marcas do mapa | [guia](map/README.md) |
+| `soulpit/` | A arena do Soulpit: lugar, ondas e chance dos núcleos | [guia](soulpit/README.md) |
 | `quest-chests/` | O que há em cada baú de quest | [guia](quest-chests/README.md) |
 | `free-quests/` | As quests que cada personagem já recebe abertas | [guia](free-quests/README.md) |
 | `ambience/` | O som de cada cidade, de dia e de noite | [guia](ambience/README.md) |

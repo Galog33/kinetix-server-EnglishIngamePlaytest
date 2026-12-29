@@ -1,3 +1,14 @@
+local SHIELDS = { 3410, 3411, 3412, 3426, 3430 }
+
+local function has_shield(player)
+	for _, id in ipairs(SHIELDS) do
+		if player:getItemCount(id) > 0 then
+			return true
+		end
+	end
+	return false
+end
+
 local function at_level(level)
 	return function(player)
 		return player:getLevel() >= level
@@ -59,7 +70,7 @@ npc("Zerbrus", {
 			"monster",
 			text = "Hmm, |PLAYERNAME|. I really don't know if you should go into the wilderness without a shield. You should earn some money by hunting rats under the village first until you can afford at least a wooden shield.",
 			when = function(player)
-				return not player:hasRookgaardShield()
+				return not has_shield(player)
 			end,
 		},
 		{ "monster", text = "It looks like you have mastered the drill.", when = at_level(10) },

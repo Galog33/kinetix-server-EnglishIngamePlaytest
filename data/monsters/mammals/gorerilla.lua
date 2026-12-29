@@ -41,4 +41,4 @@ local beast = {
 }
 
 monster("Gorerilla", beast)
-RegisterPrimalPackBeast("Gorerilla", beast)
+monster("Gorerilla (Primal)", include("primal").beast(beast))

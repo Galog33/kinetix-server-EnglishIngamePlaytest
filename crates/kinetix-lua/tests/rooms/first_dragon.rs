@@ -252,7 +252,11 @@ fn first_dragons_hall() {
         step(
             &game,
             "for _, one in ipairs(world.creatures_named('Spirit of Fertility')) do one:vanish() end
-            for _, one in ipairs(world.creatures_named('Unbeatable Dragon')) do one:set_speed(0) end
+            for _, one in ipairs(world.creatures_named('Unbeatable Dragon')) do
+                one:set_speed(0)
+                -- None may be where the bowl comes.
+                if one:position() == at(33613, 31024, 14) then one:teleport(at(33616, 31024, 14)) end
+            end
             local spirit = world.monster('Spirit of Fertility', at(33609, 31022, 14)) spirit:teleport(at(33608, 31022, 14))",
         );
         if round == 0 {

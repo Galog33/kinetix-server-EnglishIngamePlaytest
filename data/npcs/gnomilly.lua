@@ -1,3 +1,5 @@
+local spike = include("quests/spike")
+local words = include("words")
 local talkState = {}
 local levels = { 25, 49 }
 
@@ -52,7 +54,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You have not started that mission.", npc, creature)
 			elseif player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Main) == 7 then
 				npcHandler:say("You have done well. Here, take your reward.", npc, creature)
-				player:addFamePoint()
+				spike.praise(player:own())
 				player:addExperience(1000, true)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Main, -1)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Daily, os.time() + 72000)
@@ -64,7 +66,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You have not started that mission.", npc, creature)
 			elseif player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Main) == 1 then
 				npcHandler:say("You have done well. Here, take your reward.", npc, creature)
-				player:addFamePoint()
+				spike.praise(player:own())
 				player:addExperience(1000, true)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Main, -1)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Daily, os.time() + 72000)
@@ -76,7 +78,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You have not started that mission.", npc, creature)
 			elseif player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Main) == 3 then
 				npcHandler:say("You have done well. Here, take your reward.", npc, creature)
-				player:addFamePoint()
+				spike.praise(player:own())
 				player:addExperience(1000, true)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Main, -1)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Daily, os.time() + 72000)
@@ -88,7 +90,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("You have not started that mission.", npc, creature)
 			elseif player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Main) == 7 then
 				npcHandler:say("You have done well. Here, take your reward.", npc, creature)
-				player:addFamePoint()
+				spike.praise(player:own())
 				player:addExperience(1000, true)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Main, -1)
 				player:setStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Daily, os.time() + 72000)
@@ -107,7 +109,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	/////////////////////]]
 	if MsgContains(message, "pacifiers") then
 		if player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Daily) >= os.time() then
-			return npcHandler:say("Sorry, you have to wait " .. string.diff(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
+			return npcHandler:say("Sorry, you have to wait " .. words.time(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
 		end
 
 		if (player:getLevel() < levels[1]) or (player:getLevel() > levels[2]) then
@@ -139,7 +141,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	/////////////////////]]
 	if MsgContains(message, "release") then
 		if player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Daily) >= os.time() then
-			return npcHandler:say("Sorry, you have to wait " .. string.diff(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
+			return npcHandler:say("Sorry, you have to wait " .. words.time(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
 		end
 
 		if (player:getLevel() < levels[1]) or (player:getLevel() > levels[2]) then
@@ -171,7 +173,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	///////////////////]]
 	if MsgContains(message, "track") then
 		if player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Daily) >= os.time() then
-			return npcHandler:say("Sorry, you have to wait " .. string.diff(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
+			return npcHandler:say("Sorry, you have to wait " .. words.time(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
 		end
 
 		if (player:getLevel() < levels[1]) or (player:getLevel() > levels[2]) then
@@ -207,7 +209,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	///////////]]
 	if MsgContains(message, "kill") then
 		if player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Daily) >= os.time() then
-			return npcHandler:say("Sorry, you have to wait " .. string.diff(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
+			return npcHandler:say("Sorry, you have to wait " .. words.time(player:getStorageValue(Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Daily) - os.time()) .. " before this task gets available again.", npc, creature)
 		end
 
 		if (player:getLevel() < levels[1]) or (player:getLevel() > levels[2]) then

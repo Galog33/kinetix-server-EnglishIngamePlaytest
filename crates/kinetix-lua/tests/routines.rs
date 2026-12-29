@@ -847,9 +847,9 @@ fn zz_no_script_fails() {
     let mut game = start();
     game.live(10_000);
     let log = String::from_utf8(LOG.lock().unwrap().clone()).unwrap();
-    let wrong = log.lines().filter(|line| {
-        line.contains("ERROR") && line.contains("scripts/") && !line.contains("global/")
-    });
+    let wrong = log
+        .lines()
+        .filter(|line| line.contains("ERROR") && line.contains("scripts/"));
     let wrong: Vec<_> = wrong.take(15).collect();
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }

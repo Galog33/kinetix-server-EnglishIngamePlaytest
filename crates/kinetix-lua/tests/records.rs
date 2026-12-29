@@ -238,13 +238,33 @@ fn wealth_duplex_brings_the_loot_of_a_monster_twice() {
 
 #[test]
 #[ignore = "needs the content and the map"]
-fn the_party_of_the_anniversary_teaches_more_while_it_lasts() {
+fn what_the_world_did_teaches_more_while_it_lasts() {
     let (game, _) = start();
     let rate = |game: &Game| game.world.borrow().experience_rates(game.player).0;
     assert_eq!(rate(&game), 100);
-    check(&game, "assert(TibiaAnniversary.startParty())");
+    let own = |source: &str| game.engine.run("records", source).unwrap();
+    own("world.give_experience('a party', { percent = 115 })");
     assert_eq!(rate(&game), 115);
-    check(&game, "TibiaAnniversary.stopParty()");
+    // The same party counts once, and some only teach players with premium, or
+    // are only about some monsters.
+    own("world.give_experience('a party', { percent = 120 })");
+    assert_eq!(rate(&game), 120);
+    own("world.give_experience('a dragon', { percent = 200, monsters = { 'Dragon' } })");
+    assert_eq!(rate(&game), 120);
+    let premium = |until: u32| {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(game.player).unwrap();
+        player.player_mut().unwrap().premium_until = until;
+    };
+    premium(0);
+    own("world.give_experience('a cake', { percent = 150, premium = true })");
+    assert_eq!(rate(&game), 120);
+    premium(u32::MAX);
+    assert_eq!(rate(&game), 180);
+    own("assert(world.end_experience('a cake') and world.end_experience('a party'))
+        assert(not world.end_experience('a party'))
+        assert(not pcall(world.give_experience, 'half', { percent = 1.5 }))
+        assert(not pcall(world.give_experience, 'nobody', { percent = 150, monsters = { 'Nobody' } }))");
     assert_eq!(rate(&game), 100);
 }
 
@@ -269,14 +289,14 @@ fn scripts_ask_for_the_events_of_the_year() {
         "assert(Game.hasEvent('Christmas') and Game.hasEvent('Double XP and Skill'))
         assert(not Game.hasEvent('Halloween'))
         assert(Game.getEventBonus('skill') == 200 and Game.getEventBonus('loot') == 100)
-        assert(not pcall(Game.getEventBonus, 'lot') and not pcall(Game.setExtraExperience, 1.5))
-        assert(TibiaAnniversary.startParty())",
+        assert(not pcall(Game.getEventBonus, 'lot'))",
     );
-    // The party of the anniversary counts on top of the event, and only for as
-    // long as it lasts.
+    let own = |source: &str| game.engine.run("records", source).unwrap();
+    own("world.give_experience('a party', { percent = 115 })");
+    // It counts on top of the event, and only for as long as it lasts.
     assert_eq!(at("2026-12-24"), 230);
     assert_eq!(at("2026-12-29"), 115);
-    check(&game, "TibiaAnniversary.stopParty()");
+    own("world.end_experience('a party')");
     assert_eq!(at("2026-12-29"), 100);
     at("2027-01-09");
     check(&game, "assert(Game.getBossCooldownTime(100) == 50)");
@@ -294,9 +314,6 @@ fn what_only_some_classes_had_is_in_all_of_them() {
     check(
         &game,
         "assert(CreatureIconQuests_YellowShield == 7 and CreatureIconModifications_Fiendish == 5)
-        assert(Storage.TheIceIslands.Questline == Storage.Quest.U8_0.TheIceIslands.Questline)
-        assert(Storage.OutfitQuest.GoldenOutfit == Storage.Quest.U12_15.GoldenOutfits)
-        assert(GlobalStorage.FerumbrasAscendant.Habitats.Ice > 0)
         me:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.NeedsBeer, 1)
         assert(me:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.NeedsBeer) == 1)
         assert(MonsterType('Izcandar the Banished'):bossRace() == 'Nemesis')

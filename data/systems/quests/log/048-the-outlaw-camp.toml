@@ -1,0 +1,14 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Outlaw Camp"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U6_4.OutlawCampQuest", at = 1 }
+
+[[missions]]
+number = 10451
+name = "Outlaw Treasure"
+follows = "U6_4.OutlawCampQuest"
+from = 1
+to = 1
+text = "You made your way through the Outlaw Camp and found the hidden treasure of the bandits."

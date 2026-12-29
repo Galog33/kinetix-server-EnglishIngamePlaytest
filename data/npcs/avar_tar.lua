@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local npcHandler = npc("Avar Tar", {
 	job = "trader",
 	outfit = { look = 73 },
@@ -44,7 +45,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.AvarTar, 1)
-			if player:getCookiesDelivered() == 10 then
+			if fool.cookies(player:own()) == fool.VICTIMS then
 				player:addAchievement("Allow Cookies?")
 			end
 

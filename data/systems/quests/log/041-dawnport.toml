@@ -1,0 +1,83 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Dawnport"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U10_55.Dawnport.Questline", at = 1 }
+
+[[missions]]
+number = 10389
+name = "In the Adventures Outpost"
+follows = "U10_55.Dawnport.GoMain"
+from = 1
+to = 2
+text = "You have reached the Outpost, where young heroes are trained in combat and hunting. When you have reached level 8 at least, you can leave for the Mainland. Talk to Inigo if you have questions."
+
+[[missions]]
+number = 10390
+name = "The Lost Amulet"
+follows = "U10_55.Dawnport.TheLostAmulet"
+from = 1
+to = 3
+[missions.texts]
+1 = "Mr Morris tasked you to find an ancient amulet that was lost somewhere on Dawnport - probably next to a corpse somewhere."
+2 = "Come back to Mr Morris."
+3 = "Mr Morris thanks for you the help."
+
+[[missions]]
+number = 10391
+name = "The Stolen Log Book"
+follows = "U10_55.Dawnport.TheStolenLogBook"
+from = 1
+to = 2
+[missions.texts]
+1 = "Mr Morris urged you to find a log book that was stolen by trolls."
+2 = "Mr Morris thanks you for the help."
+
+[[missions]]
+number = 10392
+name = "The Rare Herb"
+follows = "U10_55.Dawnport.TheRareHerb"
+from = 1
+to = 3
+[missions.texts]
+1 = "Mr Morris needs the rare Dawnfire herb harvested and brought to him. It grows on gray sand only, he said."
+2 = "Come back to Mr Morris."
+3 = "Mr Morris thanks you for the help."
+
+[[missions]]
+number = 10393
+name = "The Dorm Key"
+follows = "U10_55.Dawnport.TheDormKey"
+from = 1
+to = 5
+[missions.texts]
+1 = "The key to the adventurer's dormitory has disappeared. Maybe you can find it. Ask around to find out who was the last to have seen it."
+2 = "Use the fishing rod in the nearby lake to fish Old Nasty."
+3 = "Come back to Woblin with Old Nasty"
+4 = "Come back to Mr Morris with Key 0010"
+5 = "Mr Morris thanks for the help"
+
+[[missions]]
+number = 10394
+name = "Task: A Toll on Trolls"
+follows = "U10_55.Dawnport.MorrisTrollCount"
+from = 0
+to = 20
+text = "You already hunted {U10_55.Dawnport.MorrisTrollCount}/20 Mountain Trolls."
+
+[[missions]]
+number = 10395
+name = "Task: The Goblin Slayer"
+follows = "U10_55.Dawnport.MorrisGoblinCount"
+from = 0
+to = 20
+text = "You already hunted {U10_55.Dawnport.MorrisGoblinCount}/20 Muglex Clan Footman."
+
+[[missions]]
+number = 10396
+name = "Task: Plus Minos a Few"
+follows = "U10_55.Dawnport.MorrisMinosCount"
+from = 0
+to = 20
+text = "You already hunted {U10_55.Dawnport.MorrisMinosCount}/20 Minotaurs Bruisers."

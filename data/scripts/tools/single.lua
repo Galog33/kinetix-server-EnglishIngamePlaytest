@@ -74,8 +74,7 @@ if #weapons > 0 then
 	on.use({
 		type = weapons,
 		run = function(use)
-			-- Some quests may still be in the older scripts.
-			return quests.serve("weapon", use) or use.older() or breaking(use)
+			return quests.serve("weapon", use) or breaking(use)
 		end,
 	})
 end

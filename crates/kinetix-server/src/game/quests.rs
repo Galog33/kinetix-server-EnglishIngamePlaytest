@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! The quest log, whose words come from scripts.
+//! The quest log.
 
 use kinetix_game::{CreatureId, ShownMission};
 use kinetix_protocol::{self as protocol, MissionLine};
@@ -17,12 +17,11 @@ impl Game {
         }
     }
 
-    /// The world must not be held: scripts may look at it to tell the words.
     fn worded(&self, id: CreatureId, missions: Vec<ShownMission>) -> Vec<MissionLine> {
-        let now = self.now();
+        let world = self.world.borrow();
         let line = |it: ShownMission| {
-            let text = self.scripts.mission_text(id, it.at.quest, it.at.index, now);
-            let quest_name = self.world.borrow().quest_name(it.at.quest).to_owned();
+            let text = world.mission_text(id, it.at);
+            let quest_name = world.quest_name(it.at.quest).to_owned();
             let done = if it.is_done { " (completed)" } else { "" };
             MissionLine {
                 number: it.number,

@@ -3,13 +3,17 @@
 
 //! The quest log and the missions that a player keeps in sight.
 //!
-//! Which quests there are, and their words, belong to scripts. Each mission
-//! follows one number kept with the player: when it changes, only the quests
-//! that look at that number are met.
+//! Which quests there are, and their words, are data. Each mission follows one
+//! number kept with the player: when it changes, only the quests that look at
+//! that number are met.
 
-use std::collections::{BTreeSet, HashMap};
+use std::{
+    collections::{BTreeSet, HashMap},
+    fmt::Write,
+};
 
 use kinetix_core::Data;
+use kinetix_data::quests::{NOTHING, Quest, Told};
 
 use crate::{CreatureId, Feat, MessageKind, Player, World, agenda::Due};
 
@@ -25,56 +29,8 @@ const COMPLETED_STAYS: u64 = 5_000;
 /// For so long after entering, what the client says it tracks is added to
 /// what the server knows instead of replacing it.
 const MEETING: u64 = 3_000;
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Mission {
-    /// What the client calls it.
-    pub number: u16,
-    pub name: Box<str>,
-    /// The number it follows, and between which values it is on.
-    pub key: i64,
-    pub from: i64,
-    pub to: i64,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Quest {
-    pub name: Box<str>,
-    /// The number that starts it, and from which value.
-    pub key: i64,
-    pub from: i64,
-    pub missions: Vec<Mission>,
-}
-
-impl Mission {
-    fn is_on(&self, value: i64) -> bool {
-        (self.from..=self.to).contains(&value)
-    }
-
-    fn is_done(&self, value: i64) -> bool {
-        value >= self.to && value != NOTHING
-    }
-}
-
-/// What a number is while it was never set.
-const NOTHING: i64 = -1;
-
-impl Quest {
-    fn is_started(&self, value: &impl Fn(i64) -> i64) -> bool {
-        let now = value(self.key);
-        now != NOTHING && now >= self.from
-    }
-
-    fn is_done(&self, value: &impl Fn(i64) -> i64) -> bool {
-        !self.missions.is_empty() && self.missions.iter().all(|it| it.is_done(value(it.key)))
-    }
-
-    /// Whether a mission is what the player has to do now.
-    fn asks_for(&self, mission: &Mission, value: &impl Fn(i64) -> i64) -> bool {
-        let now = value(mission.key);
-        self.is_started(value) && now != NOTHING && mission.is_on(now) && !mission.is_done(now)
-    }
-}
+/// What the mission of the explorer has once every part was discovered.
+const EVERY_PART: i64 = 100_000;
 
 /// Every quest of the log, in the order the client shows them.
 #[derive(Debug, Default)]
@@ -103,9 +59,6 @@ impl QuestBook {
                         mission.number, quest.name
                     ));
                 }
-                if mission.from > mission.to {
-                    problems.push(format!("{:?} ends before it begins", mission.name));
-                }
             }
         }
         (Self { quests, by_key }, problems)
@@ -133,7 +86,7 @@ pub struct MissionPlace {
     pub index: usize,
 }
 
-/// A mission as a player sees it now. Its words are up to scripts.
+/// A mission as a player sees it now.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ShownMission {
     pub at: MissionPlace,
@@ -249,6 +202,50 @@ impl World {
             })
             .filter_map(|(index, _)| self.shown_mission(player, MissionPlace { quest, index }))
             .collect()
+    }
+
+    /// What a mission tells a player to do.
+    #[must_use]
+    pub fn mission_text(&self, id: CreatureId, at: MissionPlace) -> String {
+        let quest = self.quests.get(at.quest);
+        let mission = quest.and_then(|quest| quest.missions.get(at.index));
+        let Some((player, mission)) = self.quester(id).zip(mission) else {
+            return String::new();
+        };
+        let ask = |key| value_of(player, key);
+        let value = ask(mission.key);
+        mission.words.tell(value, &ask, |it, into| {
+            // Writing to a text cannot fail.
+            let _ = match it {
+                Told::Number(key) => write!(into, "{}", ask(key).max(0)),
+                Told::Areas => write!(into, "{}", self.atlas.explorable().count()),
+                Told::Discovered => write!(into, "{}", self.areas_discovered(id)),
+                Told::Exploring => {
+                    into.push_str(&self.exploring_text(value));
+                    Ok(())
+                }
+            };
+        })
+    }
+
+    /// What the mission that follows the explorer says, by its number: the
+    /// part of the map times ten plus what was found there.
+    fn exploring_text(&self, value: i64) -> String {
+        if value >= EVERY_PART {
+            // ASSUMED(15.40): these words and the ones below.
+            return "You have discovered every subarea of Tibia.".into();
+        }
+        let part = u16::try_from(value / 10)
+            .ok()
+            .and_then(|it| self.atlas.parts.get(&it));
+        match part {
+            Some(part) => format!(
+                "You have found {} points of interest in the subarea {}.",
+                value % 10,
+                part.name
+            ),
+            None => "Explore a subarea of Tibia to find its points of interest.".into(),
+        }
     }
 
     /// The missions a player keeps in sight and how many more it could.

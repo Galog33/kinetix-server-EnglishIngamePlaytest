@@ -1,0 +1,144 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Grave Danger"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U12_20.GraveDanger.Questline", at = 1 }
+
+[[missions]]
+number = 10437
+name = "* Grave Danger - The Lich Knights"
+follows = "U12_20.GraveDanger.Questline"
+from = 1
+to = 2
+[missions.texts]
+1 = "Prevent the raising of twelve lich knights. Sanctify the graves yet untouched and destroy any lich knights that might have been raised. Graves explored: 8400002046/12"
+
+[[missions]]
+number = 10438
+name = "01 The grave in Edron"
+follows = "U12_20.GraveDanger.Graves.Edron"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in Edron's north."
+2 = "The Edron grave was visited."
+
+[[missions]]
+number = 10439
+name = "02 The grave in the dark cathedral"
+follows = "U12_20.GraveDanger.Graves.DarkCathedral"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in the dark cathedral."
+2 = "The grave in the dark cathedral was visited."
+
+[[missions]]
+number = 10440
+name = "03 The grave in Ghostlands"
+follows = "U12_20.GraveDanger.Graves.Ghostlands"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in the ghostlands."
+2 = "The grave in the Ghostlands was visited."
+
+[[missions]]
+number = 10441
+name = "04 The grave in Cormaya"
+follows = "U12_20.GraveDanger.Graves.Cormaya"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in Cormaya."
+2 = "The grave in Cormaya was visited."
+
+[[missions]]
+number = 10442
+name = "05 The grave in the Femor Hills"
+follows = "U12_20.GraveDanger.Graves.FemorHills"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in the Femor Hills."
+2 = "The grave in the Femor Hills was visited."
+
+[[missions]]
+number = 10443
+name = "06 The grave on an isle NE of Ankrahmun"
+follows = "U12_20.GraveDanger.Graves.Ankrahmun"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave on an isle north-east of Ankrahmun."
+2 = "The grave on an isle north-east of Ankrahmun was visited."
+
+[[missions]]
+number = 10444
+name = "07 The grave in Kilmaresh"
+follows = "U12_20.GraveDanger.Graves.Kilmaresh"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in Kilmaresh."
+2 = "The grave in Kilmaresh was visited."
+
+[[missions]]
+number = 10445
+name = "08 The grave in Vengoth"
+follows = "U12_20.GraveDanger.Graves.Vengoth"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in Vengoth."
+2 = "The grave in Vengoth was visited."
+
+[[missions]]
+number = 10446
+name = "09 The grave in Darashia"
+follows = "U12_20.GraveDanger.Graves.Darashia"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in Darashia."
+2 = "The grave in Darashia was visited."
+
+[[missions]]
+number = 10447
+name = "10 The grave in the old Thais temple"
+follows = "U12_20.GraveDanger.Graves.Thais"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave in the old Thais temple."
+2 = "The grave in the old temple of Thais has been visited."
+
+[[missions]]
+number = 10448
+name = "11 The grave at the orclands entrance"
+follows = "U12_20.GraveDanger.Graves.Orclands"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave at the orclands entrance."
+2 = "The grave at the orcland entrance was visited."
+
+[[missions]]
+number = 10449
+name = "12 The grave on the southern ice islands"
+follows = "U12_20.GraveDanger.Graves.IceIslands"
+from = 1
+to = 2
+[missions.texts]
+1 = "Find the grave on the southern ice islands."
+2 = "The grave on the southern ice islands was visited."
+
+[[missions]]
+number = 10450
+name = "The Order of the Cobra"
+follows = "U12_20.GraveDanger.Cobra"
+from = 1
+to = 2
+[missions.texts]
+2 = "Scarlett Etzel once stood proud and righteous. The assassins she rallied around her under the Order of the Cobra, however, were of ill repute and had to be vanquished. And so did she, you prevailed."

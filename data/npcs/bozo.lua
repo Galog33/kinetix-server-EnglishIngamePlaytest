@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local config = {
 	[1] = {
 		text = {
@@ -861,7 +862,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			if targetValue.cookiesDelivery then
-				if player:getCookiesDelivered() ~= 10 then
+				if fool.cookies(player:own()) < fool.VICTIMS then
 					npcHandler:say("No, you aren't! Why do only fools apply for the fools guild?", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 					return true

@@ -1,0 +1,49 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The soulpit: where it is, how its fight goes and how soul cores are found.
+# A place is [east, south, floor], as the map editor shows it.
+
+[pit]
+from = [32362, 31132, 8]
+to = [32390, 31153, 8]
+exit = [32373, 31158, 8]
+# Where the strongest monster of the last wave comes.
+last_monster = [32376, 31144, 8]
+# Who stands on "from" as the fight begins is taken to "to".
+entrances = [
+	{ from = [32375, 31158, 8], to = [32373, 31151, 8] },
+	{ from = [32375, 31159, 8], to = [32374, 31151, 8] },
+	{ from = [32375, 31160, 8], to = [32375, 31151, 8] },
+	{ from = [32375, 31161, 8], to = [32376, 31151, 8] },
+	{ from = [32375, 31162, 8], to = [32377, 31151, 8] },
+]
+
+[obelisk]
+at = [32375, 31157, 8]
+resting = 47367
+burning = 47379
+
+[fight]
+# Everyone is taken out after this long.
+minutes = 10
+# Seconds between a place glowing and its monster coming.
+# ASSUMED(15.40): it is told to be short; its length is from Canary.
+countdown = 4
+# The more stacks, 1, 5, 15 or 40, the stronger the monster.
+waves = [
+	[{ stacks = 1, monsters = 7 }],
+	[{ stacks = 1, monsters = 4 }, { stacks = 5, monsters = 3 }],
+	[{ stacks = 1, monsters = 5 }, { stacks = 15, monsters = 2 }],
+	[{ stacks = 1, monsters = 3 }, { stacks = 5, monsters = 3 }, { stacks = 40, monsters = 1 }],
+]
+
+# In a hundred. The first three are for a fiendish monster.
+# ASSUMED(15.40): players tell of 15 to 20 for its own core, now and then of
+# another one of its class, and of 1 to 5 for a prism.
+[chances]
+own_core = 17
+other_core = 3
+prism = 4
+# For a prism to make an ominous core. ASSUMED(15.40): from Canary.
+ominous_core = 2

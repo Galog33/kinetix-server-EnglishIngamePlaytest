@@ -545,7 +545,7 @@ impl World {
         let hundredths = |rate: f64| u16::try_from(times(100, rate)).unwrap_or(u16::MAX);
         let rest = player.restedness(self.unix_time());
         (
-            hundredths(self.rates.experience_at(player.level) * self.feast()),
+            hundredths(self.rates.experience_at(player.level) * self.feast(id)),
             hundredths(rest),
         )
     }
@@ -609,7 +609,7 @@ impl World {
             return;
         };
         let rest = player.restedness(unix);
-        let rate = self.rates.experience_at(player.level) * self.feast() * rest;
+        let rate = self.rates.experience_at(player.level) * self.feast_for(id, race) * rest;
         let rate = rate * f64::from(100 + prey) / 100.0;
         let more = player.boosts().percent() + u32::from(self.rates.head_start(player.level));
         let rate = rate * f64::from(100 + more) / 100.0;

@@ -185,8 +185,7 @@ async fn run(config: Config) -> Result<()> {
     world.open_the_market(market.offers, market.deals);
     follow_festivals(&mut world, &config.world)?;
     let scripts = Folders {
-        ported: Some(config.data.folder.clone())
-            .filter(|folder| folder.join("global/lib/lib.lua").exists()),
+        ported: Some(config.data.folder.clone()).filter(|folder| folder.join("npcs").exists()),
         own: config.data.folder,
     };
 

@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local npcHandler = npc("Simon The Beggar", {
 	job = "banker",
 	outfit = { look = 153, head = 116, body = 123, legs = 123, feet = 40, addons = 3 },
@@ -215,7 +216,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.SimonTheBeggar, 1)
-			if player:getCookiesDelivered() == 10 then
+			if fool.cookies(player:own()) == fool.VICTIMS then
 				player:addAchievement("Allow Cookies?")
 			end
 			npc:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)

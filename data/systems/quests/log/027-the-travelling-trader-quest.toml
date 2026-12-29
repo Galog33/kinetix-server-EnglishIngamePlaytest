@@ -1,0 +1,81 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Travelling Trader Quest"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_1.TheTravellingTrader.Mission01", at = 1 }
+
+[[missions]]
+number = 10288
+name = "Mission 1: Trophy"
+follows = "U8_1.TheTravellingTrader.Mission01"
+from = 1
+to = 2
+[missions.texts]
+1 = "Your first mission for becoming a recognized trader is to bring the traveling salesman Rashid a Deer Trophy."
+2 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10289
+name = "Mission 2: Delivery"
+follows = "U8_1.TheTravellingTrader.Mission02"
+from = 1
+to = 5
+[missions.texts]
+1 = "Your mission is to get the package from Willard the weapon dealer at Edron."
+2 = "Willard forgot to pick it up from Snake Eye at Outlaw Camp. So he wants you to go and pick it up from Snake Eye."
+3 = "Take the package just next door."
+4 = "Now bring back the package to Rashid."
+5 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10290
+name = "Mission 3: Cheese"
+follows = "U8_1.TheTravellingTrader.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Rashid wants you to pick his special order from Miraia in Darashia. But you have to be quick, Scarab cheese can rot really fast in high temperature."
+2 = "Now quickly bring back the Scarab cheese to Rashid."
+3 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10291
+name = "Mission 4: Vase"
+follows = "U8_1.TheTravellingTrader.Mission04"
+from = 1
+to = 3
+[missions.texts]
+1 = "Rashid have ordered a special elven vase from Briasol in Ab'Dendriel. He asks you to buy it from Briasol and bring it back. But you should be carefully, since the vase is very fragile."
+2 = "Now carefully bring the vase back to Rashid."
+3 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10292
+name = "Mission 5: Make a deal"
+follows = "U8_1.TheTravellingTrader.Mission05"
+from = 1
+to = 3
+[missions.texts]
+1 = "This time, Rashid is testing your trading skills to buy a Crimson Sword from Uzgod. But it have to be less than 400 gold coins and the quality has to be perfect."
+2 = "Now bring the sword back to Rashid."
+3 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10293
+name = "Mission 6: Goldfish"
+follows = "U8_1.TheTravellingTrader.Mission06"
+from = 1
+to = 2
+[missions.texts]
+1 = "Rashid wants you to bring him a Goldfish Bowl."
+2 = "You have completed this mission. Talk with Rashid to continue."
+
+[[missions]]
+number = 10294
+name = "Mission 7: Declare"
+follows = "U8_1.TheTravellingTrader.Mission07"
+from = 1
+to = 1
+[missions.texts]
+1 = "Rashid has declare you as one of his recognized traders, and now you are able to trade with him anytime.."

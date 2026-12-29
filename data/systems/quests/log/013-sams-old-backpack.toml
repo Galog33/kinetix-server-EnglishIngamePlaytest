@@ -1,0 +1,17 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Sam's Old Backpack"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_5.SamsOldBackpack.SamsOldBackpackNpc", at = 1 }
+
+[[missions]]
+number = 10187
+name = "Dwarven Armor Quest"
+follows = "U7_5.SamsOldBackpack.SamsOldBackpackNpc"
+from = 1
+to = 3
+[missions.texts]
+1 = "Sam sends you to see Kroox in Kazordoon to get a special dwarven armor. Just tell him, his old buddy Sam is sending you."
+2 = "You have the permission to retrive a dwarven armor from the mines. The problem is, some giant spiders made the tunnels where the storage is their new home."
+3 = "You have completed Dwarven Armor Quest!"

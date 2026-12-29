@@ -7,7 +7,18 @@
 use kinetix_core::{Day, Moment};
 use kinetix_data::festivals::Changes;
 
-use crate::{GameEvent, World, agenda::Due};
+use crate::{CreatureId, GameEvent, World, agenda::Due};
+
+/// Experience in hundredths of the usual, given by a script until it ends it.
+#[derive(Clone, Debug)]
+pub struct Bounty {
+    pub name: Box<str>,
+    pub percent: u16,
+    /// Only for players with premium.
+    pub premium: bool,
+    /// Numbers of the monsters in the bestiary; none for all monsters.
+    pub races: Box<[u16]>,
+}
 
 const LOOK_EVERY_MS: u64 = 60_000;
 
@@ -69,20 +80,45 @@ impl World {
         }
     }
 
-    /// What everyone learns, in hundredths of the usual, on top of the events
-    /// of the year. Scripts change it.
-    pub fn set_extra_experience(&mut self, percent: u16) {
-        let extra = Some(percent).filter(|&percent| percent != 100);
-        if std::mem::replace(&mut self.extra_experience, extra) != extra {
-            self.tell_experience();
-        }
+    /// More experience for what the world did, on top of the events of the
+    /// year. Another one with the same name takes its place.
+    pub fn grant_bounty(&mut self, bounty: Bounty) {
+        self.bounties.retain(|it| it.name != bounty.name);
+        self.bounties.push(bounty);
+        self.tell_experience();
     }
 
-    /// How much more everyone learns today.
+    /// False if there was none with that name.
+    pub fn end_bounty(&mut self, name: &str) -> bool {
+        let before = self.bounties.len();
+        self.bounties.retain(|it| &*it.name != name);
+        let ended = self.bounties.len() != before;
+        if ended {
+            self.tell_experience();
+        }
+        ended
+    }
+
+    /// How many times the usual a player learns today, whatever it kills.
     #[must_use]
-    pub fn feast(&self) -> f64 {
-        let extra = self.extra_experience.unwrap_or(100);
-        f64::from(self.festivity.experience) * f64::from(extra) / 10_000.0
+    pub fn feast(&self, id: CreatureId) -> f64 {
+        self.feast_with(id, |it| it.races.is_empty())
+    }
+
+    /// The same for a monster of a race, with the bounties on it too.
+    pub(crate) fn feast_for(&self, id: CreatureId, race: u16) -> f64 {
+        self.feast_with(id, |it| it.races.is_empty() || it.races.contains(&race))
+    }
+
+    fn feast_with(&self, id: CreatureId, counts: impl Fn(&Bounty) -> bool) -> f64 {
+        let today = f64::from(self.festivity.experience) / 100.0;
+        if self.bounties.is_empty() {
+            return today;
+        }
+        let premium = self.is_premium(id);
+        let given = self.bounties.iter();
+        let given = given.filter(|it| (premium || !it.premium) && counts(it));
+        given.fold(today, |rate, it| rate * f64::from(it.percent) / 100.0)
     }
 
     fn tell_experience(&mut self) {

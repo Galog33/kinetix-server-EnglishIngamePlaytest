@@ -65,13 +65,14 @@ function Player:learn_away(skill, tries, most)
 	return native.train_away(self, number, math.floor(tries), most or 0xFFFF)
 end
 
--- About a vocation, by its number: { name, base, promotion, mana_every }, the last one the
--- seconds it takes to get mana back.
+-- About a vocation, by its number: { name, base, promotion, health_every,
+-- mana_every }, the last two the seconds it takes a fed one to get some back.
 function world.vocation(number)
 	local vocation = Vocation(number)
 	if vocation then
 		local promotion = vocation:getPromotion()
-		return { name = vocation:getName(), base = vocation:getBaseId(), promotion = promotion and promotion:getId(), mana_every = vocation:getManaGainTicks() / 1000 }
+		return { name = vocation:getName(), base = vocation:getBaseId(), promotion = promotion and promotion:getId(),
+			health_every = vocation:getHealthGainTicks() / 1000, mana_every = vocation:getManaGainTicks() / 1000 }
 	end
 end
 

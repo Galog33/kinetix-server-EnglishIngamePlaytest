@@ -1,0 +1,60 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Hidden City of Beregar"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_4.TheHiddenCityOfBeregar.DefaultStart", at = 1 }
+
+[[missions]]
+number = 10228
+name = "Going Down"
+follows = "U8_4.TheHiddenCityOfBeregar.GoingDown"
+from = 1
+to = 2
+[missions.texts]
+1 = "Deliver 3 Gear Wheels to Xorlosh."
+2 = "You sucessfully helped Xorlosh in repairing the elevator. You can now enter the teleporter to the eastern part of the mine."
+
+[[missions]]
+number = 10229
+name = "Justice for All"
+follows = "U8_4.TheHiddenCityOfBeregar.JusticeForAll"
+from = 1
+to = 6
+[missions.texts]
+1 = "Nokmir told you that he is falsely accused of being a thief. You could help him by talking to Grombur about the case. Furthermore you should try to find that ring which belongs to Rerun."
+2 = "You should talking to Grombur about Nokmir."
+3 = "You should try to find that ring which belongs to Rerun everywhere in the mine."
+4 = "You have found Rerun's ring. Bring the ring to the emperor Rehal and talk to him about Nokmir."
+5 = "You informed emperor Rehal about your recent discoveries and he acquitted Nokmir of being a thief."
+6 = "You told Nokmir about his acquittal and he granted you access to the northern mine."
+
+[[missions]]
+number = 10230
+name = "Pythius the Rotten"
+follows = "U8_4.TheHiddenCityOfBeregar.FirewalkerBoots"
+from = 1
+to = 1
+[missions.texts]
+1 = "You won the battle against the malicious undead dragon Pythius the Rotten. He granted you firewalker boots as a reward."
+
+[[missions]]
+number = 10231
+name = "Sweet as Chocolate Cake"
+follows = "U8_4.TheHiddenCityOfBeregar.SweetAsChocolateCake"
+from = 1
+to = 3
+[missions.texts]
+1 = "Bake a Chocolate Cake and bring it to Bolfona at the bar."
+2 = "Report back to Frafnar by telling him about the mission."
+3 = "You told Frafnar that you did everything he asked you to do. You may now enter the western part of the mine."
+
+[[missions]]
+number = 10232
+name = "The Good Guard"
+follows = "U8_4.TheHiddenCityOfBeregar.TheGoodGuard"
+from = 1
+to = 2
+[missions.texts]
+1 = "Grombur asked you to get him a cask of dwarven brown ale. You heard that Boozer in Venore tried to brew some. Maybe you should pay him a visit."
+2 = "Grombur liked the ale and you are now allowed to enter his part of the mine."

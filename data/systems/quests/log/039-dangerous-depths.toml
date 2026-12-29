@@ -1,0 +1,113 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Dangerous Depths"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U11_50.DangerousDepths.Questline", at = 1 }
+
+[[missions]]
+number = 10380
+name = "Dwarves: Home Improvement"
+follows = "U11_50.DangerousDepths.Dwarves.Home"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+Destroy makeshift homes of the Lost to force them to fight you! Try making some prisoners in the progress and report back to Klom Stonecutter.
+
+Lost Exiles: {U11_50.DangerousDepths.Dwarves.LostExiles}/20
+Prisoners (bonus): {U11_50.DangerousDepths.Dwarves.Prisoners}/3"""
+2 = "You drove off the Lost but more are sure to come. Check back with Klom Stonecutter at a later time."
+
+[[missions]]
+number = 10381
+name = "Dwarves: Subterranean Life"
+follows = "U11_50.DangerousDepths.Dwarves.Subterranean"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+Klome Stonecutter sent you on a grave mission to exterminate large populaces of subterranian life. Looks like the dwarves make short work of the deep intruders.
+
+Subterranean organisms: {U11_50.DangerousDepths.Dwarves.Organisms}/50"""
+2 = "You helped Klom defend the outpost by cutting down a number of vermin from deep down below. The gnomes don't seem to completely approve of this but everyone appreciates the drop in the enemy's ranks."
+
+[[missions]]
+number = 10382
+name = "Gnomes: Gnomal Warming Measurements"
+follows = "U11_50.DangerousDepths.Gnomes.Measurements"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+Gnomus sent you on a mission to measure the rising heat from below.
+
+Location A: {U11_50.DangerousDepths.Gnomes.LocationA}/1
+Location B: {U11_50.DangerousDepths.Gnomes.LocationB}/1
+Location C: {U11_50.DangerousDepths.Gnomes.LocationC}/1
+Location D: {U11_50.DangerousDepths.Gnomes.LocationD}/1
+Location E: {U11_50.DangerousDepths.Gnomes.LocationE}/1"""
+2 = "You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you."
+
+[[missions]]
+number = 10383
+name = "Gnomes: Ordnance"
+follows = "U11_50.DangerousDepths.Gnomes.Ordnance"
+from = 1
+to = 3
+[missions.texts]
+1 = "Gnomus sent you to find and rescue the gnome ordnance the outpost is currently waiting for. Travel to the east of the cave system and find the old gnome trail where reinforcements will arrive."
+2 = """
+You found the old gnome trail where ordnance for the gnome outpost arrive, escort them and their pack animals to safety and return to Gnomus.
+
+Rescued gnomes: {U11_50.DangerousDepths.Gnomes.GnomesCount}/5
+Rescued animals: {U11_50.DangerousDepths.Gnomes.CrawlersCount}/3"""
+3 = "You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you."
+
+[[missions]]
+number = 10384
+name = "Gnomes: Uncharted Territory"
+follows = "U11_50.DangerousDepths.Gnomes.Charting"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+Chart the area around the deep base for Gnomus. Look for especific landmarks: 
+
+Old Gate: {U11_50.DangerousDepths.Gnomes.OldGate}/1
+The Gaze: {U11_50.DangerousDepths.Gnomes.TheGaze}/1
+Lost Ruin: {U11_50.DangerousDepths.Gnomes.LostRuin}/1
+Outpost: {U11_50.DangerousDepths.Gnomes.Outpost}/1
+Bastion: {U11_50.DangerousDepths.Gnomes.Bastion}/1
+Broken Tower: {U11_50.DangerousDepths.Gnomes.BrokenTower}/1"""
+2 = "You helped Gnomus chart the area around the deep base. You found traces of what could have been an old civilisation but there's not enough left to draw any conclusion."
+
+[[missions]]
+number = 10385
+name = "Scouts: Explosive Growth"
+follows = "U11_50.DangerousDepths.Scouts.Growth"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+You found the mine shaft. Burn all the growth and report back to Lardoc Bashsmite! 
+
+First Room: {U11_50.DangerousDepths.Scouts.FirstBarrel}/1
+Second room: {U11_50.DangerousDepths.Scouts.SecondBarrel}/1
+Third room: {U11_50.DangerousDepths.Scouts.ThirdBarrel}/1
+Fourth room: {U11_50.DangerousDepths.Scouts.FourthBarrel}/1
+Fifth room: {U11_50.DangerousDepths.Scouts.FifthBarrel}/1"""
+2 = "You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you."
+
+[[missions]]
+number = 10386
+name = "Scouts: Pesticide"
+follows = "U11_50.DangerousDepths.Scouts.Diremaw"
+from = 1
+to = 2
+[missions.texts]
+1 = """
+Lardoc asked you to follow a plan of the gnomes to stop the deep threat by trying to neutralise diremaw spawn with pesticies. Diremaws lay eggs inside corpses of their skin. 
+
+Neutralised: {U11_50.DangerousDepths.Scouts.DiremawsCount}/20"""
+2 = "You reported back to Lardoc Bashsmite to inform him that the gnome's plan to neutralise diremaw corpses seems to work."

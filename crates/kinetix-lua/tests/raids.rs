@@ -154,9 +154,9 @@ fn the_map_tells_only_about_raids_with_a_warning() {
     assert_eq!(marks(&mut game), 1);
     // One of a script, as those of festivals.
     game.engine
-        .run_old(
+        .run(
             "test",
-            r#"Game.showRaid("Clowns", { position = Position(32369, 32241, 7), running = true })"#,
+            r#"world.show_raid("Clowns", { at = world.position(32369, 32241, 7), running = true })"#,
         )
         .unwrap();
     assert_eq!(marks(&mut game), 1);

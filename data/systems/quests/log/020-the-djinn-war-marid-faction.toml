@@ -1,0 +1,47 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Djinn War - Marid Faction"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_4.DjinnWar.MaridFaction.Start", at = 1 }
+
+[[missions]]
+number = 10224
+name = "Marid Mission 1: The Dwarven Kitchen"
+follows = "U7_4.DjinnWar.MaridFaction.Mission01"
+from = 1
+to = 2
+[missions.texts]
+1 = "Bring a cookbook of the dwarven kitchen to Bo'ques."
+2 = "You have delivered the cookbook. Bo'ques seemed very satisfied and told you that Fa'hradin might have another mission for you."
+
+[[missions]]
+number = 10225
+name = "Marid Mission 2: The Spyreport"
+follows = "U7_4.DjinnWar.MaridFaction.Mission02"
+from = 1
+to = 2
+[missions.texts]
+1 = "Fa'hradin asked you to sneak into the Efreet fortress Mal'ouqhah and find their undercover spy. The codeword is PIEDPIPER."
+2 = "You have delivered the spyreport. Fa'hradin seemed impressed and told you that Gabel himself might have another mission for you."
+
+[[missions]]
+number = 10226
+name = "Rata'Mari and the Cheese"
+follows = "U7_4.DjinnWar.MaridFaction.RataMari"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have promised Rata'Mari cheese. Once you deliver some to him, he will hand over his spyreport."
+2 = "You got Rata'Mari's spyreport. He seems to be quite happy with the cheese you brought him."
+
+[[missions]]
+number = 10227
+name = "Marid Mission 3: The Sleeping Lamp"
+follows = "U7_4.DjinnWar.MaridFaction.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Gabel asked you to find Fa'hradin's sleeping lamp in the orc fortress at Ulderek's Rock. Then, sneak into Mal'ouqhah and exchange Malor's sleeping lamp with Fa'hradin's lamp."
+2 = "You successfully exchanged the lamps. Gabel will be happy to hear about this."
+3 = "The Marid deeply appreciate your help. King Gabel allowed you to trade with Haroun and Nah'bob."

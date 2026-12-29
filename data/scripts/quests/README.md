@@ -11,7 +11,7 @@ player:quest("U8_1.TowerDefenceQuest.Questline")
 player:set_quest("U8_1.TowerDefenceQuest.Questline", 3)
 ```
 
-Os nomes ficam em `data/global/lib/core/storages.lua`, e o texto do diário em `data/global/lib/core/quests/catalog`. `player:forget_quest(nome)` apaga o valor, como se nunca tivesse começado: as portas de quest se fecham de novo.
+Os nomes ficam em `data/systems/quests/numbers.toml`, e o texto do diário em `data/systems/quests/log`, um arquivo por quest ([guia](../../systems/quests/README.md)). `player:forget_quest(nome)` apaga o valor, como se nunca tivesse começado: as portas de quest se fecham de novo.
 
 ## Peças prontas
 

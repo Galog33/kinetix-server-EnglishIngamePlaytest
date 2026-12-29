@@ -1,1 +1,4 @@
-PieceOfCake.registerBaker("Benny The Baker")
+-- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+-- SPDX-License-Identifier: GPL-2.0-only
+
+npc("Benny The Baker", include("events/bakers")("Benny The Baker"))

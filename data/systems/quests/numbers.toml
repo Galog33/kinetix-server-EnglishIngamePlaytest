@@ -1,0 +1,2554 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The number under which the progress of each quest is kept with the character.
+# Scripts, NPCs, the doors of the map and the quest log know it by its name, as
+# in "U7_2.TheQueenOfTheBanshees.FirstSeal".
+#
+# A number that players already have must not change, or they lose what they did.
+# For a quest of your own, make a section with a name of its own and give it
+# numbers from 61000 to 65000, which nothing here uses.
+
+[quests.PreU6_0.OrnamentedShield.Rewards]
+OrnamentedShield = 40006
+
+[quests.U5_0]
+Dragonfetish = 30003
+
+[quests.U6_1.EmperorsCookies.Rewards]
+Cookies = 40031
+
+[quests.U6_1.OrcFortress.Rewards]
+KnightAxe = 40033
+KnightArmor = 40034
+FireSword = 40035
+
+[quests.U6_1.Panpipe.Rewards]
+Panpipe = 40036
+
+[quests.U6_4]
+OutlawCampQuest = 40079
+
+[quests.U6_4.BerserkerTreasure.Rewards]
+WhitePearls = 40074
+
+[quests.U6_4.DemonHelmet.Rewards]
+SteelBoots = 40076
+DemonHelmet = 40077
+DemonShield = 40078
+
+[quests.U7_1.DragonTower.Rewards]
+Backpack1 = 40123
+Backpack2 = 40124
+
+[quests.U7_2.Behemoth]
+Bag = 10061
+GuardianHalberd = 10062
+DemonShield = 10063
+GoldenArmor = 10064
+
+[quests.U7_2.ParchmentRoom]
+Bag = 10065
+
+[quests.U7_2.TheQueenOfTheBanshees]
+QuestLine = 10072
+FirstSeal = 10073
+FirstSealDoor = 10074
+SecondSeal = 10075
+SecondSealDoor = 10076
+ThirdSeal = 10077
+ThirdSealDoor = 10078
+ThirdSealWarlocks = 10079
+FourthSeal = 10080
+FourthSealDoor = 10081
+FifthSeal = 10082
+FifthSealDoor = 10083
+FifthSealTile = 10084
+SixthSeal = 10085
+SixthSealDoor = 10086
+LastSeal = 10087
+LastSealDoor = 10088
+BansheeDoor = 10089
+FinalBattle = 10090
+
+[quests.U7_2.TheQueenOfTheBanshees.Reward]
+StoneSkinAmulet = 10066
+StealthRing = 10067
+TowerShield = 10068
+GiantSword = 10069
+BootsOfHaste = 10070
+PlatinumCoin = 10071
+
+[quests.U7_24.FamilyBrooch]
+Brooch = 9000
+
+[quests.U7_24.MadMageRoom]
+QuestLine = 10095
+APrisoner = 10096
+
+[quests.U7_24.TheAnnihilator]
+Reward = 10102
+
+[quests.U7_24.TheParadoxTower]
+QuestLine = 10103
+TheFearedHugo = 10104
+FirstParadoxAcess = 10105
+FavoriteColour = 10106
+Mathemagics = 10107
+
+[quests.U7_24.TheParadoxTower.Reward]
+Egg = 10108
+Gold = 10109
+Talon = 10110
+Wand = 10111
+
+[quests.U7_24.ThePostmanMissions]
+Mission01 = 10112
+Mission02 = 10113
+Mission03 = 10114
+Mission04 = 10115
+Mission05 = 10116
+Mission06 = 10117
+Mission07 = 10118
+Mission08 = 10119
+Mission09 = 10120
+Mission10 = 10121
+Rank = 10122
+Door = 10123
+MeasurementsBenjamin = 10128
+MeasurementsKroox = 10129
+MeasurementsDove = 10130
+MeasurementsLiane = 10131
+MeasurementsChrystal = 10132
+MeasurementsOlrik = 10133
+
+[quests.U7_24.TheWhiteRavenMonastery]
+QuestLog = 10134
+Passage = 10135
+Diary = 10136
+Door = 10137
+
+[quests.U7_3]
+TheMedusaQuest = 40351
+
+[quests.U7_3.SerpentineTower]
+WhitePearl = 40352
+
+[quests.U7_4.DjinnWar]
+Factions = 40429
+RecievedLamp = 40433
+
+[quests.U7_4.DjinnWar.EfreetFaction]
+Start = 40441
+Mission01 = 40442
+Mission02 = 40443
+Mission03 = 40444
+DoorToLamp = 40445
+DoorToMaridTerritory = 40446
+
+[quests.U7_4.DjinnWar.Faction]
+Greeting = 40430
+MaridDoor = 40431
+EfreetDoor = 40432
+
+[quests.U7_4.DjinnWar.MaridFaction]
+Start = 40434
+Mission01 = 40435
+Mission02 = 40436
+RataMari = 40437
+Mission03 = 40438
+DoorToLamp = 40439
+DoorToEfreetTerritory = 40440
+
+[quests.U7_4.TheAncientTombs]
+DefaultStart = 40401
+VashresamunInstruments = 40402
+VashresamunsDoor = 40403
+MorguthisBlueFlameStorage1 = 40404
+MorguthisBlueFlameStorage2 = 40405
+MorguthisBlueFlameStorage3 = 40406
+MorguthisBlueFlameStorage4 = 40407
+MorguthisBlueFlameStorage5 = 40408
+MorguthisBlueFlameStorage6 = 40409
+MorguthisBlueFlameStorage7 = 40410
+OmrucsTreasure = 40411
+ThalasTreasure = 40412
+DiphtrahsTreasure = 40413
+MahrdisTreasure = 40414
+VashresamunsTreasure = 40415
+MorguthisTreasure = 40416
+RahemosTreasure = 40417
+Diprath_sign1 = 40421
+Diprath_sign2 = 40422
+Diprath_sign3 = 40423
+Diprath_sign4 = 40424
+Diprath_sign5 = 40425
+Diprath_sign6 = 40426
+Diprath_sign7 = 40427
+Diprath_sign8 = 40428
+
+[quests.U7_5]
+ElephantTusk = 40601
+
+[quests.U7_5.SamsOldBackpack]
+SamsOldBackpackNpc = 40602
+SamsOldBackpackDoor = 40603
+
+[quests.U7_6]
+HydraEggQuest = 40611
+OldParchment = 40667
+WhisperMoss = 40668
+
+[quests.U7_6.ExplorerSociety]
+QuestLine = 40629
+SpectralStone = 40630
+JoiningTheExplorers = 40631
+TheIceDelivery = 40632
+TheButterflyHunt = 40633
+ThePlantCollection = 40634
+TheLizardUrn = 40635
+TheBonelordSecret = 40636
+TheOrcPowder = 40637
+CalassaQuest = 40638
+TheMemoryStone = 40639
+TheRuneWritings = 40640
+TheEctoplasm = 40641
+TheSpectralDress = 40642
+TheSpectralStone = 40643
+TheAstralPortals = 40644
+TheIslandofDragons = 40645
+TheIceMusic = 40646
+BansheeDoor = 40647
+BonelordsDoor = 40648
+CalassaDoor = 40649
+MemoryStoneDoor = 40650
+ElvenDoor = 40651
+OrcDoor = 40652
+ChorurnDoor = 40653
+DwacatraDoor = 40654
+FamilyBroochDoor = 40655
+TheElvenPoetry = 40656
+SpectralStoneDoor = 40657
+IceMusicDoor = 40658
+ExplorerBrooch = 40659
+
+[quests.U7_6.ExplorerSociety.Books]
+Cyclops = 40665
+Hengis = 40666
+
+[quests.U7_6.ExplorerSociety.GiantSmithHammer]
+Talon = 40662
+Hammer = 40663
+GoldCoin = 40664
+
+[quests.U7_6.ExplorerSociety.SkullOfRatha]
+Bag1 = 40660
+Bag2 = 40661
+
+[quests.U7_6.TheApeCity]
+Started = 40612
+Questline = 40613
+DworcDoor = 40614
+ChorDoor = 40615
+ParchmentDecyphering = 40616
+FibulaDoor = 40617
+WitchesCapSpot = 40618
+CasksDoor = 40619
+Casks = 40620
+HolyApeHair = 40621
+SnakeDestroyer = 40622
+ShamanOutfit = 40623
+TheLargeAmphoras1 = 40624
+TheLargeAmphoras2 = 40625
+TheLargeAmphoras3 = 40626
+TheLargeAmphoras4 = 40627
+TheLargeAmphorasCooldown = 40628
+
+[quests.U7_8]
+MarlinTrophy = 40808
+ObsidianKnife = 40811
+WizardOutfits = 40853
+
+[quests.U7_8.AssassinOutfits]
+AssassinBaseOutfit = 40761
+AssassinFirstAddon = 40762
+AssassinSecondAddon = 40763
+
+[quests.U7_8.BarbarianOutfits]
+BarbarianAddon = 40764
+BarbarianAddonWaitTimer = 40765
+
+[quests.U7_8.BeggarOutfits]
+BeggarOutfit = 40766
+BeggarOutfitTimer = 40767
+BeggarFirstAddonDoor = 40768
+BeggarSecondAddon = 40769
+BeggarOutfitTimerAddon = 40770
+
+[quests.U7_8.CitizenOutfits]
+MissionHat = 40776
+AddonHat = 40777
+MissionBackpack = 40778
+AddonBackpack = 40779
+AddonBackpackTimer = 40780
+
+[quests.U7_8.CitizenOutfitsRook]
+MissionHatRook = 40771
+AddonHatRook = 40772
+MissionBackpackRook = 40773
+AddonBackpackRook = 40774
+AddonBackpackRookTimer = 40775
+
+[quests.U7_8.DruidOutfits]
+DruidHatAddon = 40782
+DruidBodyAddon = 40783
+DruidAmuletDoor = 40784
+GriffinclawFlower = 40785
+CeironsWaterskin = 40786
+WolfToothChain = 40787
+DefaultStart = 40854
+
+[quests.U7_8.DruidOutfitsRook]
+DruidBodyAddonRook = 40781
+
+[quests.U7_8.FriendsAndTraders]
+DefaultStart = 40822
+TheSweatyCyclops = 40823
+TheMermaidMarina = 40824
+TheBlessedStake = 40825
+TheBlessedStakeWaitTime = 40826
+
+[quests.U7_8.HunterOutfits]
+HunterMusicSheet01 = 40788
+HunterMusicSheet02 = 40789
+HunterMusicSheet03 = 40790
+HunterMusicSheet04 = 40791
+HunterHatAddon = 40793
+ElaneCrossbow = 40796
+
+[quests.U7_8.HunterOutfits.Hunter]
+AddonGlove = 40794
+AddonHat = 40795
+
+[quests.U7_8.KnightOutfits]
+AddonSword = 40797
+MissionHelmet = 40798
+AddonHelmet = 40799
+AddonHelmetTimer = 40800
+RamsaysHelmetDoor = 40801
+RamsaysHelmetChest = 40802
+
+[quests.U7_8.MageAndSummonerOutfits]
+AddonWand = 40803
+AddonBelt = 40804
+MissionHatCloak = 40805
+AddonHatCloak = 40806
+AddonWandTimer = 40807
+
+[quests.U7_8.NoblemanOutfits]
+NoblemanFirstAddon = 40809
+NoblemanSecondAddon = 40810
+
+[quests.U7_8.OrientalOutfits]
+FirstOrientalAddon = 40812
+SecondOrientalAddon = 40813
+OrientalDoor = 40814
+CoralComb = 40815
+
+[quests.U7_8.PirateOutfits]
+PirateBaseOutfit = 40816
+PirateSabreAddon = 40817
+PirateHatAddon = 40818
+
+[quests.U7_8.ShamanOutfits]
+AddonStaffMask = 40819
+MissionStaff = 40820
+MissionMask = 40821
+
+[quests.U7_8.TheShatteredIsles]
+DefaultStart = 40827
+TheGovernorDaughter = 40828
+TheErrand = 40829
+AccessToMeriana = 40830
+APoemForTheMermaid = 40831
+ADjinnInLove = 40832
+AccessToLagunaIsland = 40833
+AccessToGoroma = 40834
+Shipwrecked = 40835
+DragahsSpellbook = 40836
+TheCounterspell = 40837
+ReputationInSabrehaven = 40838
+RaysMission1 = 40839
+RaysMission2 = 40840
+RaysMission3 = 40841
+RaysMission4 = 40842
+AccessToNargor = 40843
+TortoiseEggNargorDoor = 40844
+TortoiseEggNargorTime = 40845
+YavernDoor = 40846
+TavernMap1 = 40847
+TavernMap2 = 40848
+TavernMap3 = 40849
+
+[quests.U7_8.WarriorOutfits]
+WarriorShoulderAddon = 40850
+WarriorSwordAddon = 40851
+WarriorShoulderTimer = 40852
+
+[quests.U7_9.BrotherhoodOutfits]
+Outfits = 41015
+Door = 41016
+
+[quests.U7_9.DreamersChallenge]
+BPLongSword = 41008
+ChestBook = 41009
+ChestsWine = 41010
+Chests3SmallDiamond = 41011
+
+[quests.U7_9.NightmareOutfits]
+Outfits = 41012
+Door = 41013
+KnightwatchTowerDoor = 41014
+
+[quests.U7_9.ThePitsOfInferno]
+ShortcutHubDoor = 41017
+ShortcutLeverDoor = 41018
+Pumin = 41019
+ThroneInfernatil = 41020
+ThroneTafariel = 41021
+ThroneVerminor = 41022
+ThroneApocalypse = 41023
+ThroneBazir = 41024
+ThroneAshfalor = 41025
+ThronePumin = 41026
+ChestTible = 41027
+CorpseBook = 41028
+CorpsePirateBP = 41029
+RewardChestBP = 41030
+RewardChestPlatinumCoins = 41031
+RewardChestFrozenStarlight = 41032
+RewardChestStuffed = 41033
+RewardChestSoftBoots = 41034
+RewardChestStaffAvengerArbalest = 41035
+
+[quests.U8_0]
+FishingBox = 41180
+
+[quests.U8_0.BarbarianArena]
+Arena = 41151
+PitDoor = 41152
+QuestLogGreenhorn = 41153
+QuestLogScrapper = 41154
+QuestLogWarlord = 41155
+RewardGreenhorn = 41156
+RewardGreenhornWeapons = 41157
+RewardGreenhornBP = 41158
+RewardGreenhornPresent = 41159
+RewardScrapper = 41160
+RewardScrapperWeapons = 41161
+RewardScrapperBP = 41162
+RewardScrapperPresent = 41163
+RewardWarlord = 41164
+RewardWarlordWeapons = 41165
+RewardWarlordBP = 41166
+RewardWarlordPresent = 41167
+TrophyGreenhorn = 41168
+TrophyScrapper = 41169
+TrophyWarlord = 41170
+GreenhornDoor = 41171
+ScrapperDoor = 41172
+WarlordDoor = 41173
+
+[quests.U8_0.BarbarianTest]
+Questline = 41174
+Mission01 = 41175
+Mission02 = 41176
+Mission03 = 41177
+MeadTotalSips = 41178
+MeadSuccessSips = 41179
+
+[quests.U8_0.ShardsofAncientWinters]
+Inukaya = 41271
+Tyrsung = 41272
+Okolnir = 41273
+Helheim = 41274
+FormorgarMines = 41275
+
+[quests.U8_0.TheIceIslands]
+Questline = 41276
+Mission01 = 41277
+Mission02 = 41278
+Mission03 = 41279
+Mission04 = 41280
+Mission05 = 41281
+Mission06 = 41282
+Mission07 = 41283
+Mission08 = 41284
+Mission09 = 41285
+Mission10 = 41286
+Mission11 = 41287
+Mission12 = 41288
+PaintSeal = 41289
+SulphurLava = 41290
+SporesMushroom = 41291
+FrostbiteHerb = 41292
+FlowerCactus = 41293
+FlowerBush = 41294
+MemoryCrystal = 41295
+Obelisk01 = 41296
+Obelisk02 = 41297
+Obelisk03 = 41298
+Obelisk04 = 41299
+yakchalDoor = 41300
+HuskyKill = 41301
+HuskyKillStatus = 41302
+FormorgarMinesDoor = 41303
+FormorgarGlacierSkeleton = 41304
+FormorgarGlacierChest = 41305
+NorsemanOutfit = 41306
+NoblemanFirstAddon = 41307
+NoblemanSecondAddon = 41308
+FormorgarMinesHoistSkeleton = 41309
+FormorgarMinesHoistChest = 41310
+PickAmount = 41311
+
+[quests.U8_1]
+WaterfallQuest = 41496
+
+[quests.U8_1.KosheiTheDeathless]
+RewardDoor = 41351
+KosheiTheDeathlessLegs = 41352
+KosheiTheDeathlessGold = 41353
+KosheiTheDeathlessPlatinum = 41354
+KosheiAmuletPart1 = 41355
+KosheiAmuletPart2 = 41356
+KosheiAmuletPart3 = 41357
+KosheiAmuletPart4 = 41358
+
+[quests.U8_1.RestInHallowedGround]
+Questline = 41400
+HolyWater = 41401
+
+[quests.U8_1.RestInHallowedGround.Graves]
+Grave1 = 41402
+Grave2 = 41403
+Grave3 = 41404
+Grave4 = 41405
+Grave5 = 41406
+Grave6 = 41407
+Grave7 = 41408
+Grave8 = 41409
+Grave9 = 41410
+Grave10 = 41411
+Grave11 = 41412
+Grave12 = 41413
+Grave13 = 41414
+Grave14 = 41415
+Grave15 = 41416
+Grave16 = 41417
+
+[quests.U8_1.SecretService]
+Quest = 41440
+TBIMission01 = 41441
+AVINMission01 = 41442
+CGBMission01 = 41443
+TBIMission02 = 41444
+AVINMission02 = 41445
+CGBMission02 = 41446
+TBIMission03 = 41447
+AVINMission03 = 41448
+CGBMission03 = 41449
+TBIMission04 = 41450
+AVINMission04 = 41451
+CGBMission04 = 41452
+TBIMission05 = 41453
+AVINMission05 = 41454
+CGBMission05 = 41455
+TBIMission06 = 41456
+AVINMission06 = 41457
+CGBMission06 = 41458
+Mission07 = 41459
+RottenTree = 41460
+AHX17L89 = 41461
+FamilySignetRing = 41462
+MagicSpellbook = 41463
+BuildingPlans = 41464
+SuspiciousDocuments = 41465
+Book = 41466
+RottenHeartOfTree = 41467
+LotteryTicket = 41468
+PoemScroll = 41469
+IntelligenceReports = 41470
+
+[quests.U8_1.StrongPotions]
+Reward = 41471
+
+[quests.U8_1.TheTravellingTrader]
+Mission01 = 41480
+Mission02 = 41481
+Mission03 = 41482
+Mission04 = 41483
+Mission05 = 41484
+Mission06 = 41485
+Mission07 = 41486
+
+[quests.U8_1.TibiaTales]
+DefaultStart = 41472
+UltimateBoozeQuest = 41473
+AgainstTheSpiderCult = 41474
+AritosTask = 41475
+ToAppeaseTheMightyQuest = 41476
+IntoTheBonePit = 41477
+TheExterminator = 41478
+AritosTaskDoor = 41479
+
+[quests.U8_1.ToBlindTheEnemy]
+Questline = 41487
+DwarvenShield = 41488
+MorningStar = 41489
+BP1 = 41490
+BP2 = 41491
+
+[quests.U8_1.ToOutfoxAFoxQuest]
+Questline = 41492
+MiningHelmet = 41493
+
+[quests.U8_1.TowerDefenceQuest]
+Questline = 41494
+Door = 41495
+
+[quests.U8_1.WhatAFoolishQuest]
+Questline = 41500
+Mission1 = 41501
+Mission2 = 41502
+Mission3 = 41503
+Mission4 = 41504
+Mission5 = 41505
+Mission6 = 41506
+Mission7 = 41507
+Mission8 = 41508
+Mission9 = 41509
+Mission10 = 41510
+Mission11 = 41511
+PieBuying = 41512
+PieBoxTimer = 41513
+TriangleTowerDoor = 41514
+EmperorBeardShave = 41515
+JesterOutfit = 41516
+WhoopeeCushion = 41517
+QueenEloiseCatDoor = 41518
+CatBasket = 41519
+ScaredCarina = 41520
+InflammableSulphur = 41521
+SpecialLeaves = 41522
+Cigar = 41523
+Contract = 41524
+OldWornCloth = 41535
+LostDisguise = 41536
+ScaredKazzan = 41537
+MagicalWatch = 41538
+BagBookKnife = 41539
+
+[quests.U8_1.WhatAFoolishQuest.CookieDelivery]
+SimonTheBeggar = 41525
+Markwin = 41526
+Ariella = 41527
+Hairycles = 41528
+Djinn = 41529
+AvarTar = 41530
+OrcKing = 41531
+Lorbas = 41532
+Wyda = 41533
+Hjaern = 41534
+
+[quests.U8_2.ElementalSpheres]
+QuestLine = 41651
+BossStorage = 41652
+MachineGemCount = 41653
+BossRoom = 41654
+KnightBoss = 41655
+SorcererBoss = 41656
+PaladinBoss = 41657
+DruidBoss = 41658
+Machine1 = 41659
+Machine2 = 41660
+Machine3 = 41661
+Machine4 = 41662
+
+[quests.U8_2.TheBeginningQuest]
+TutorialHintsStorage = 41670
+SantiagoNpcGreetStorage = 41671
+SantiagoQuestLog = 41672
+ZirellaNpcGreetStorage = 41673
+ZirellaQuestLog = 41674
+CarlosNpcTradeStorage = 41675
+CarlosNpcGreetStorage = 41676
+CarlosQuestLog = 41677
+
+[quests.U8_2.TheDemonOak]
+Done = 41678
+Progress = 41679
+AxeBlowsBird = 41681
+AxeBlowsLeft = 41682
+AxeBlowsRight = 41683
+AxeBlowsFace = 41684
+
+[quests.U8_2.TheHuntForTheSeaSerpent]
+QuestLine = 41685
+SuccessSwitch = 41686
+Bait = 41687
+Direction = 41688
+Access = 41689
+FishForASerpent = 41690
+
+[quests.U8_2.TheInquisitionQuest]
+Questline = 41691
+Mission01 = 41692
+Mission02 = 41693
+Mission03 = 41694
+Mission04 = 41695
+Mission05 = 41696
+Mission06 = 41697
+Mission07 = 41698
+RewardDoor = 41699
+GrofGuard = 41700
+KulagGuard = 41701
+MilesGuard = 41702
+TimGuard = 41703
+WalterGuard = 41704
+StorkusVampiredust = 41705
+EnterTeleport = 41706
+Reward = 41707
+RewardRoomText = 41708
+WitchesGrimoire = 41709
+
+[quests.U8_2.TheThievesGuildQuest]
+Questline = 41710
+Mission01 = 41711
+Mission02 = 41712
+Mission03 = 41713
+Mission04 = 41714
+Mission05 = 41715
+Mission06 = 41716
+Mission07 = 41717
+Mission08 = 41718
+Door = 41719
+Reward = 41720
+TheatreScript = 41721
+RewardOasis = 41722
+RewardBook = 41723
+GoldenGoblet = 41724
+CompromisingLetter = 41725
+RewardEnd = 41726
+StealFromThieves = 41727
+
+[quests.U8_2.TrollSabotageQuest]
+Questline = 41728
+
+[quests.U8_2.VampireHunterQuest]
+Rank = 41730
+Door = 41731
+BloodSkull = 41732
+
+[quests.U8_4.BloodBrothers]
+QuestLine = 41901
+Mission01 = 41902
+Mission02 = 41904
+Mission03 = 41910
+Mission04 = 41911
+VengothAccess = 41912
+
+[quests.U8_4.BloodBrothers.Cookies]
+Serafin = 41905
+Lisander = 41906
+Ortheus = 41907
+Maris = 41908
+Armenius = 41909
+
+[quests.U8_4.InServiceOfYalahar]
+TheWayToYalahar = 41950
+Questline = 41951
+Mission01 = 41952
+Mission02 = 41953
+Mission03 = 41954
+Mission04 = 41955
+Mission05 = 41956
+Mission06 = 41957
+Mission07 = 41958
+Mission08 = 41959
+Mission09 = 41960
+Mission10 = 41961
+SewerPipe01 = 41962
+SewerPipe02 = 41963
+SewerPipe03 = 41964
+SewerPipe04 = 41965
+DiseasedDan = 41966
+DiseasedBill = 41967
+DiseasedFred = 41968
+AlchemistFormula = 41969
+BadSide = 41970
+GoodSide = 41971
+MrWestDoor = 41972
+MrWestStatus = 41973
+TamerinStatus = 41974
+MorikSummon = 41975
+QuaraState = 41976
+QuaraSplasher = 41977
+QuaraSharptooth = 41978
+QuaraInky = 41979
+MatrixState = 41980
+SideDecision = 41981
+MatrixReward = 41982
+NotesPalimuth = 41983
+NotesAzerus = 41984
+DoorToAzerus = 41985
+DoorToBog = 41986
+DoorToLastFight = 41987
+DoorToMatrix = 41988
+DoorToQuara = 41989
+DoorToReward = 41990
+LastFight = 41991
+
+[quests.U8_4.InServiceOfYalahar.SearoutesAroundYalahar]
+TownsCounter = 41994
+AbDendriel = 41995
+Darashia = 41996
+Venore = 41997
+Ankrahmun = 41998
+PortHope = 41999
+Thais = 42000
+LibertyBay = 42001
+Carlin = 42002
+
+[quests.U8_4.TheHiddenCityOfBeregar]
+DefaultStart = 42003
+WayToBeregar = 42004
+OreWagon = 42005
+GoingDown = 42006
+JusticeForAll = 42007
+SweetAsChocolateCake = 42009
+RoyalRescue = 42010
+TheGoodGuard = 42011
+DoorNorthMine = 42013
+DoorWestMine = 42014
+DoorSouthMine = 42015
+BrownMushrooms = 42016
+TunnellingGuide = 42017
+CorpseGoldIngot = 42018
+CorpseSmallTopazes = 42019
+CorpseRustedArmor = 42020
+PrisonCellKey = 42021
+BPTheUndeathStare = 42022
+FirewalkerBoots = 42023
+
+[quests.U8_5]
+DarashiaDragon = 42146
+LoneMedusa = 42503
+
+[quests.U8_5.HotCuisineQuest]
+QuestStart = 42147
+CurrentDish = 42148
+QuestLog = 42149
+CookbookDoor = 42150
+LastInteractionDate2 = 42151
+LastInteractionDate3 = 42152
+LastInteractionDate4 = 42153
+LastInteractionDate5 = 42154
+LastInteractionDate6 = 42155
+LastInteractionDate7 = 42156
+LastInteractionDate8 = 42157
+LastInteractionDate9 = 42158
+LastInteractionDate10 = 42159
+LastInteractionDate11 = 42160
+LastInteractionDate12 = 42161
+LastInteractionDate13 = 42162
+LastInteractionDate14 = 42163
+LastInteractionDate15 = 42164
+
+[quests.U8_5.KillingInTheNameOf]
+Points = 2500
+LugriNecromancers = 42165
+BudrikMinos = 42166
+MissionTiquandasRevenge = 42167
+MissionDemodras = 42168
+BossPoints = 42169
+QuestLogEntry = 42170
+PawAndFurRank = 42171
+GreenDjinnTask = 42172
+BlueDjinnTask = 42173
+PirateTask = 42174
+TrollTask = 42175
+GoblinTask = 42176
+RotwormTask = 42177
+CyclopsTask = 42178
+Joined = 100157
+
+[quests.U8_5.KillingInTheNameOf.AltKillCount]
+KongraCount = 42450
+MerlkinCount = 42451
+SibangCount = 42452
+QuaraConstrictorScoutCount = 42453
+QuaraHydromancerScoutCount = 42454
+QuaraMantassinScoutCount = 42455
+QuaraPincherScoutCount = 42456
+QuaraPredatorScoutCount = 42457
+QuaraConstrictorCount = 42458
+QuaraHydromancerCount = 42459
+QuaraMantassinCount = 42460
+QuaraPincherCount = 42461
+QuaraPredatorCount = 42462
+NightmareCount = 42463
+NightmareScionCount = 42464
+LizardChosenCount = 42465
+LizardDragonPriestCount = 42466
+LizardHighGuardCount = 42467
+LizardLegionnaireCount = 42468
+LizardZaogunCount = 42469
+SeaSerpentCount = 42470
+YoungSeaSerpentCount = 42471
+DrakenAbominationCount = 42472
+DrakenEliteCount = 42473
+DrakenSpellweaverCount = 42474
+DrakenWarmasterCount = 42475
+MinotaurCount = 42476
+MinotaurGuardCount = 42477
+MinotaurMageCount = 42478
+MinotaurArcherCount = 42479
+NecromancerCount = 42480
+PriestessCount = 42481
+BloodPriestCount = 42482
+BloodHandCount = 42483
+ShadowPupilCount = 42484
+GreenDjinnCount = 42485
+EfreetCount = 42486
+BlueDjinnCount = 42487
+MaridCount = 42488
+PirateMarauderCount = 42489
+PirateCutthroatCount = 42490
+PirateBuccaneerCount = 42491
+PirateCorsairCount = 42492
+TrollCount = 42493
+TrollChampionCount = 42494
+GoblinCount = 42495
+GoblinScavengerCount = 42496
+GoblinAssassinCount = 42497
+RotwormCount = 42498
+CarrionWormCount = 42499
+CyclopsCount = 42500
+CyclopsDroneCount = 42501
+CyclopsSmithCount = 42502
+
+[quests.U8_5.KillingInTheNameOf.Boss]
+Snapper = 34100
+Hide = 34101
+Deathbine = 34102
+Bloodtusk = 34103
+Shardhead = 34104
+Esmeralda = 34105
+Fleshcrawler = 34106
+Ribstride = 34107
+Bloodweb = 34108
+Thul = 34109
+OldWidow = 34110
+Hemming = 34111
+Tormentor = 34112
+Flameborn = 34113
+Fazzrah = 34114
+Tromphonyte = 34115
+SulphurScuttler = 34116
+BruisePayne = 34117
+Many = 34118
+NoxiousSpawn = 34119
+Gorgo = 34120
+Stonecracker = 34121
+Leviathan = 34122
+Kerberos = 34123
+Ethershreck = 34124
+PaizThePauperizer = 34125
+Bretzecutioner = 34126
+Zanakeph = 34127
+
+[quests.U8_5.KillingInTheNameOf.BossKillCount]
+SnapperCount = 42350
+HideCount = 42351
+DeathbineCount = 42352
+BloodtuskCount = 42353
+ShardheadCount = 42354
+EsmeraldaCount = 42355
+FleshcrawlerCount = 42356
+RibstrideCount = 42357
+BloodwebCount = 42358
+ThulCount = 42359
+OldWidowCount = 42360
+HemmingCount = 42361
+TormentorCount = 42362
+FlamebornCount = 42363
+FazzrahCount = 42364
+TromphonyteCount = 42365
+SulphurScuttlerCount = 42366
+BruisePayneCount = 42367
+ManyCount = 42368
+NoxiousSpawnCount = 42369
+GorgoCount = 42370
+StonecrackerCount = 42371
+LeviathanCount = 42372
+KerberosCount = 42373
+EthershreckCount = 42374
+PaizThePauperizerCount = 42375
+BretzecutionerCount = 42376
+ZanakephCount = 42377
+TiquandasRevengeCount = 42378
+DemodrasCount = 42379
+NecropharusCount = 42380
+FoxCount = 42381
+PiratesCount = 42382
+MerikhCount = 42383
+FahimCount = 42384
+
+[quests.U8_5.KillingInTheNameOf.MonsterKillCount]
+KillCount = 42179
+CrocodileCount = 42180
+BadgerCount = 42181
+TarantulaCount = 42182
+CarniphilasCount = 42183
+StoneGolemCount = 42184
+MammothCount = 42185
+GnarlhoundCount = 42186
+TerramiteCount = 42187
+ApesCount = 42188
+ThornbackTortoiseCount = 42189
+GargoyleCount = 42190
+IceGolemCount = 42191
+QuaraScoutsCount = 42192
+MutatedRatCount = 42193
+AncientScarabCount = 42194
+WyvernCount = 42195
+LancerBeetleCount = 42196
+WailingWidowCount = 42197
+KillerCaimanCount = 42198
+BonebeastCount = 42199
+CrystalSpiderCount = 42200
+MutatedTigerCount = 42201
+UnderwaterQuarasCount = 42202
+GiantSpiderCount = 42203
+WerewolveCount = 42204
+NightmareCount = 42205
+HellspawnCount = 42206
+HighClassLizardCount = 42207
+StamporCount = 42208
+BrimstoneBugCount = 42209
+MutatedBatCount = 42210
+HydraCount = 42211
+SerpentSpawnCount = 42212
+MedusaCount = 42213
+BehemothCount = 42214
+SeaSerpentsCount = 42215
+HellhoundCount = 42216
+GhastlyDragonCount = 42217
+DrakenCount = 42218
+DestroyerCount = 42219
+UndeadDragonCount = 42220
+DemonCount = 42221
+GreenDjinnCount = 42222
+BlueDjinnCount = 42223
+PirateCount = 42224
+MinotaurCount = 42225
+NecromancerCount = 42226
+TrollCount = 42227
+GoblinCount = 42228
+RotwormCount = 42229
+CyclopsCount = 42230
+
+[quests.U8_5.KillingInTheNameOf.Task]
+Crocodiles = 65001
+Badgers = 65002
+Tarantulas = 65003
+Carniphilas = 65004
+StoneGolems = 65005
+Mammoths = 65006
+Gnarlhounds = 65007
+Terramites = 65008
+Apes = 65009
+ThornbackTortoises = 65010
+Gargoyles = 65011
+IceGolems = 65012
+QuaraScouts = 65013
+MutatedRats = 65014
+AncientScarabs = 65015
+Wyverns = 65016
+LancerBeetles = 65017
+WailingWidows = 65018
+KillerCaimans = 65019
+Bonebeasts = 65020
+CrystalSpiders = 65021
+MutatedTigers = 65022
+UnderwaterQuara = 65023
+GiantSpiders = 65024
+Werewolves = 65025
+Nightmares = 65026
+Hellspawns = 65027
+HighClassLizards = 65028
+Stampors = 65029
+BrimstoneBugs = 65030
+MutatedBats = 65031
+Hydras = 65032
+SerpentSpawns = 65033
+Medusae = 65034
+Behemoths = 65035
+SeaSerpents = 65036
+Hellhounds = 65037
+GhastlyDragons = 65038
+Drakens = 65039
+Destroyers = 65040
+UndeadDragons = 65041
+Demons = 65042
+
+[quests.U8_5.KillingInTheNameOf.Times]
+Crocodiles = 48951
+Badgers = 48952
+Tarantulas = 48953
+Carniphilas = 48954
+StoneGolems = 48955
+Mammoths = 48956
+Gnarlhounds = 48957
+Terramites = 48958
+Apes = 48959
+ThornbackTortoises = 48960
+Gargoyles = 48961
+IceGolems = 48962
+QuaraScouts = 48963
+MutatedRats = 48964
+AncientScarabs = 48965
+Wyverns = 48966
+LancerBeetles = 48967
+WailingWidows = 48968
+KillerCaimans = 48969
+Bonebeasts = 48970
+CrystalSpiders = 48971
+MutatedTigers = 48972
+UnderwaterQuara = 48973
+GiantSpiders = 48974
+Werewolves = 48975
+Nightmares = 48976
+Hellspawns = 48977
+HighClassLizards = 48978
+Stampors = 48979
+BrimstoneBugs = 48980
+MutatedBats = 48981
+Hydras = 48982
+SerpentSpawns = 48983
+Medusae = 48984
+Behemoths = 48985
+SeaSerpents = 48986
+Hellhounds = 48987
+GhastlyDragons = 48988
+Drakens = 48989
+Destroyers = 48990
+UndeadDragons = 48991
+Demons = 48992
+Pirates = 48993
+
+[quests.U8_54.AnUneasyAlliance]
+Questline = 42551
+QuestDoor = 42552
+
+[quests.U8_54.ChildrenOfTheRevolution]
+Questline = 42601
+Mission00 = 42602
+Mission01 = 42603
+Mission02 = 42604
+Mission03 = 42605
+Mission04 = 42606
+Mission05 = 42607
+SpyBuilding01 = 42608
+SpyBuilding02 = 42609
+SpyBuilding03 = 42610
+StrangeSymbols = 42611
+teleportAccess = 42612
+ChestTomeOfKnowledge1 = 42613
+FlaskOfExtraGreasyOil = 42614
+ChestTomeOfKnowledge2 = 42615
+
+[quests.U8_54.SeaOfLight]
+Questline = 42616
+Mission1 = 42617
+Mission2 = 42618
+Mission3 = 42619
+StudyTimer = 42620
+
+[quests.U8_54.TheNewFrontier]
+Questline = 42701
+FarmineFirstTravel = 42702
+Mission01 = 42703
+Mission03 = 42708
+Mission04 = 42709
+Mission06 = 42717
+Mission08 = 42720
+TomeofKnowledge = 42729
+ZaoPalaceDoors = 42730
+SnakeHeadTeleport = 42731
+CorruptionHole = 42732
+ChestTomeOfKnowledge1 = 42733
+ChestTomeOfKnowledge2 = 42734
+
+[quests.U8_54.TheNewFrontier.Mission02]
+1 = 42704
+Beaver1 = 42705
+Beaver2 = 42706
+Beaver3 = 42707
+
+[quests.U8_54.TheNewFrontier.Mission05]
+1 = 42710
+KingTibianus = 42711
+Leeland = 42712
+Angus = 42713
+Wyrdin = 42714
+Telas = 42715
+Humgolf = 42716
+
+[quests.U8_54.TheNewFrontier.Mission07]
+1 = 42718
+HiddenNote = 42719
+
+[quests.U8_54.TheNewFrontier.Mission09]
+1 = 42721
+ArenaDoor = 42722
+RewardDoor = 42723
+
+[quests.U8_54.TheNewFrontier.Mission10]
+1 = 42724
+MagicCarpetDoor = 42725
+
+[quests.U8_54.TheNewFrontier.Reward]
+Potions = 42726
+GoldIngot = 42727
+PigBank = 42728
+
+[quests.U8_54.TomesOfKnowledge]
+OrcCamp = 42751
+TheNewFrontier = 42752
+LizardCamp = 42754
+TopTower = 42755
+Hills = 42757
+Arena = 42759
+CobraHead = 42760
+OrcRaid = 42761
+ZaoPalace = 42762
+ChestTomeOfKnowledge1 = 42763
+ChestTomeOfKnowledge2 = 42764
+ChestTomeOfKnowledge3 = 42765
+ChestTomeOfKnowledge4 = 42766
+
+[quests.U8_54.UnnaturalSelection]
+Questline = 42781
+Mission01 = 42782
+Mission02 = 42783
+Mission03 = 42784
+Mission04 = 42785
+Mission05 = 42786
+Mission06 = 42787
+DanceStatus = 42788
+
+[quests.U8_6.AFathersBurden]
+QuestLog = 42951
+Progress = 42952
+Status = 42953
+Sinew = 42954
+Wood = 42955
+Cloth = 42956
+Silk = 42957
+Crystal = 42958
+Root = 42959
+Iron = 42960
+Scale = 42961
+
+[quests.U8_6.AFathersBurden.Corpse]
+Scale = 42962
+Sinew = 42963
+
+[quests.U8_6.AnInterestInBotany]
+Questline = 42964
+ChestDoor = 42965
+BotanyAlmanach = 42966
+
+[quests.U8_6.WrathOfTheEmperor]
+Questline = 43000
+Mission01 = 43001
+Mission02 = 43002
+Mission03 = 43003
+Mission04 = 43004
+Mission05 = 43005
+Mission06 = 43006
+Mission07 = 43007
+Mission08 = 43008
+Mission09 = 43009
+Mission10 = 43010
+Mission11 = 43011
+Mission12 = 43012
+Message = 43013
+GuardcaughtYou = 43014
+ZumtahStatus = 43015
+PrisonReleaseStatus = 43017
+GhostOfAPriest01 = 43018
+GhostOfAPriest02 = 43019
+GhostOfAPriest03 = 43020
+InterdimensionalPotion = 43021
+BossStatus = 43022
+Chest100PlatinumCoins = 43034
+ChestBag = 43035
+ChestItems = 43036
+Light01 = 43037
+Light02 = 43038
+Light03 = 43039
+Light04 = 43040
+
+[quests.U8_6.WrathOfTheEmperor.Bosses]
+Fury = 43041
+Wrath = 43042
+Scorn = 43043
+Spite = 43044
+
+[quests.U8_6.WrathOfTheEmperor.TeleportAccess]
+Rebel = 43026
+Zlak = 43027
+Zizzle = 43028
+SleepingDragon = 43029
+InnerSanctum = 43030
+AwarnessEmperor = 43031
+Wote10 = 43032
+BossRoom = 43033
+
+[quests.U8_7.JackFutureQuest]
+QuestLine = 43300
+Furniture01 = 43301
+Furniture02 = 43302
+Furniture03 = 43303
+Furniture04 = 43304
+Furniture05 = 43305
+Mother = 43306
+Sister = 43307
+Statue = 43308
+LastMissionState = 43309
+
+[quests.U8_7.RottinWoodAndTheMarriedMen]
+Questline = 43310
+RottinStart = 43311
+Trap = 43312
+Corpse = 43313
+Time = 43314
+Mission03 = 43315
+FirstTime = 43316
+
+[quests.U8_7.SpiritHunters]
+Mission01 = 43317
+TombUse = 43318
+CharmUse = 43319
+NightstalkerUse = 43320
+SouleaterUse = 43321
+GhostUse = 43322
+
+[quests.U9_1.ElementalistOutfits]
+Questline = 43351
+Outfit = 43352
+Addon1 = 43353
+Addon2 = 43354
+
+[quests.U9_1.HorseStationWorldChange]
+Timer = 43355
+
+[quests.U9_1.TheRookieGuard]
+Questline = 43356
+Mission01 = 43357
+Mission02 = 43358
+Mission03 = 43359
+Mission04 = 43360
+Mission05 = 43361
+Mission06 = 43362
+Mission07 = 43363
+Mission08 = 43364
+Mission09 = 43365
+Mission10 = 43366
+Mission11 = 43367
+Mission12 = 43368
+StonePileTimer = 43369
+Catapults = 43370
+RatKills = 43371
+PoacherCorpse = 43372
+LibraryChest = 43373
+TrollChests = 43374
+TunnelPillars = 43375
+Sarcophagus = 43376
+AcademyChest = 43377
+KraknaknorkChests = 43378
+LibraryDoor = 43380
+UnholyCryptDoor = 43381
+AcademyDoor = 43382
+AcademyChestTimer = 43383
+WarWolfDenChest = 43384
+UnholyCryptChests = 43385
+OrcFortressChests = 43386
+Level8Warning = 43387
+
+[quests.U9_1.TheirMastersVoiceWorldChange]
+ServantsKilled = 43389
+SlimeGobblerReceived = 43391
+
+[quests.U9_4.DeeplingsWorldChange]
+Crates = 50004
+Jaul = 50075
+Tanjis = 50076
+Obujos = 50077
+
+[quests.U9_4.LiquidBlackQuest]
+Questline = 50010
+Visitor = 50011
+
+[quests.U9_4.RealmOfDreams]
+Reward = 30033
+
+[quests.U9_60.BigfootsBurden]
+QuestLine = 43851
+Test = 43852
+Shooting = 43853
+QuestLineComplete = 43854
+MelodyTone1 = 43855
+MelodyTone2 = 43856
+MelodyTone3 = 43857
+MelodyTone4 = 43858
+MelodyTone5 = 43859
+MelodyTone6 = 43860
+MelodyTone7 = 43861
+MelodyStatus = 43862
+Rank = 43863
+MissionCrystalKeeper = 43864
+CrystalKeeperTimout = 43865
+RepairedCrystalCount = 43866
+MissionRaidersOfTheLostSpark = 43867
+ExtractedCount = 43868
+RaidersOfTheLostSparkTimeout = 43869
+MissionExterminators = 43870
+ExterminatedCount = 43871
+ExterminatorsTimeout = 43872
+MissionMushroomDigger = 43873
+MushroomCount = 43874
+MushroomDiggerTimeout = 43875
+MissionMatchmaker = 43876
+MatchmakerStatus = 43877
+MatchmakerTimeout = 43879
+MissionTinkersBell = 43880
+GolemCount = 43881
+TinkerBellTimeout = 43882
+MissionSporeGathering = 43883
+SporeCount = 43884
+SporeGatheringTimeout = 43885
+MissionGrindstoneHunt = 43886
+GrindstoneStatus = 43887
+GrindstoneTimeout = 43888
+WarzoneStatus = 43889
+Warzone1Access = 43890
+Warzone2Access = 43891
+Warzone3Access = 43892
+Warzone1Reward = 43893
+Warzone2Reward = 43894
+Warzone3Reward = 43895
+BossKills = 43896
+DoorGoldenFruits = 43897
+Warzones = 43899
+Weeper = 43900
+NeedsBeer = 43904
+
+[quests.U9_60.BigfootsBurden.Versperoth]
+Battle = 43901
+Health = 43902
+
+[quests.U9_80.AdventurersGuild]
+Stone = 52130
+MagicDoor = 52131
+CharosTrav = 52132
+QuestLine = 52148
+
+[quests.U9_80.AdventurersGuild.FreeStone]
+Alia = 52133
+Amanda = 52134
+Brewster = 52135
+Isimov = 52136
+Kasmir = 52137
+Kjesse = 52138
+Lorietta = 52139
+Maealil = 52140
+Quentin = 52141
+RockWithASoftSpot = 52142
+Tyrias = 52143
+Yberius = 52144
+Rahkem = 52145
+
+[quests.U10_10.TheGravediggerOfDrefia]
+QuestStart = 44200
+Mission01 = 44201
+Mission02 = 44203
+Mission03 = 44204
+Mission04 = 44205
+Mission05 = 44206
+Mission06 = 44207
+Mission07 = 44208
+Mission08 = 44209
+Mission09 = 44210
+Mission10 = 44211
+Mission11 = 44212
+Mission12 = 44213
+Mission13 = 44214
+Mission14 = 44215
+Mission15 = 44216
+Mission16 = 44217
+Mission17 = 44218
+Mission18 = 44219
+Mission19 = 44220
+Mission20 = 44221
+Mission21 = 44222
+Mission22 = 44223
+Mission23 = 44224
+Mission24 = 44225
+Mission25 = 44226
+Mission26 = 44227
+Mission27 = 44228
+Mission28 = 44229
+Mission29 = 44230
+Mission30 = 44231
+Mission31 = 44232
+Mission32 = 44233
+Mission32a = 44234
+Mission32b = 44235
+Mission33 = 44236
+Mission34 = 44237
+Mission35 = 44238
+Mission36 = 44239
+Mission36a = 44240
+Mission37 = 44241
+Mission38 = 44242
+Mission38a = 44243
+Mission38b = 44244
+Mission38c = 44245
+Mission39 = 44246
+Mission40 = 44247
+Mission41 = 44248
+Mission42 = 44249
+Mission43 = 44250
+Mission44 = 44251
+Mission45 = 44252
+Mission46 = 44253
+Mission47 = 44254
+Mission48 = 44255
+Mission49 = 44256
+Mission50 = 44257
+Mission51 = 44258
+Mission52 = 44259
+Mission53 = 44260
+Mission54 = 44261
+Mission55 = 44262
+Mission56 = 44263
+Mission57 = 44264
+Mission58 = 44265
+Mission59 = 44266
+Mission60 = 44267
+Mission61 = 44268
+Mission62 = 44269
+Mission63 = 44270
+Mission64 = 44271
+Mission65 = 44272
+Mission66 = 44273
+Mission67 = 44274
+Mission68 = 44275
+Mission69 = 44276
+Mission70 = 44277
+Mission71 = 44278
+Mission72 = 44279
+Mission73 = 44280
+Mission74 = 44281
+Mission75 = 44282
+Mission76 = 44283
+Bookcase = 44285
+SmallDragonTears1 = 44286
+SmallDragonTears2 = 44287
+SmallDragonTears3 = 44288
+
+[quests.U10_20.SpikeTaskQuest]
+QuestLine = 44301
+Gnomilly = 44302
+Spike_Fame_Points = 44313
+Spike_Upper_Pacifier_Main = 44314
+Spike_Upper_Pacifier_Daily = 44315
+Spike_Upper_Mound_Main = 44316
+Spike_Upper_Mound_Daily = 44317
+Spike_Upper_Track_Main = 44318
+Spike_Upper_Track_Daily = 44319
+Spike_Upper_Kill_Main = 44320
+Spike_Upper_Kill_Daily = 44321
+Spike_Middle_Charge_Main = 44322
+Spike_Middle_Charge_Daily = 44323
+Spike_Middle_Mushroom_Main = 44324
+Spike_Middle_Mushroom_Daily = 44325
+Spike_Middle_Nest_Main = 44326
+Spike_Middle_Nest_Daily = 44327
+Spike_Middle_Kill_Main = 44328
+Spike_Middle_Kill_Daily = 44329
+Spike_Lower_Parcel_Main = 44330
+Spike_Lower_Parcel_Daily = 44331
+Spike_Lower_Undercover_Main = 44332
+Spike_Lower_Undercover_Daily = 44333
+Spike_Lower_Lava_Main = 44334
+Spike_Lower_Lava_Daily = 44335
+Spike_Lower_Kill_Main = 44336
+Spike_Lower_Kill_Daily = 44337
+
+[quests.U10_20.SpikeTaskQuest.Gnomargery]
+Points = 44308
+Deliver = 44309
+Temperature = 44311
+Kill = 44312
+
+[quests.U10_20.SpikeTaskQuest.Gnombold]
+Points = 44303
+Kill = 44306
+Charges = 44307
+
+[quests.U10_30.RoshamuulQuest]
+Roshamuul_Mortar_Thrown = 44401
+Roshamuul_Killed_Frazzlemaws = 44402
+Roshamuul_Killed_Silencers = 44403
+Roshamuul_Gold_Record = 44404
+HornsBlown = 44405
+ShrinesDesecrated = 44406
+ChambersUsed = 44407
+SightsKilled = 44408
+
+[quests.U10_37.TinderBoxQuestChyllfroest]
+Reward = 44501
+Obedience = 44502
+
+[quests.U10_50.DarkTrails]
+Mission01 = 44551
+Mission02 = 44552
+Mission03 = 44553
+Mission04 = 44554
+Mission05 = 44555
+Mission06 = 44556
+Mission07 = 44557
+Mission08 = 44558
+Mission09 = 44559
+Mission10 = 44560
+Mission11 = 44561
+Mission12 = 44562
+Mission13 = 44563
+Mission14 = 44564
+Mission15 = 44565
+Mission16 = 44567
+Mission17 = 44568
+Mission18 = 44569
+Outfit = 44570
+DoorQuandon = 44571
+DoorHideout = 44572
+RewardSmallNotebook = 44573
+Reward05GlothAndBelongings = 44574
+Reward10GlothAndBelongings = 44575
+OramondTaskProbing = 44576
+
+[quests.U10_50.GloothEngineerOutfits]
+Addon1 = 44577
+Addon2 = 44578
+
+[quests.U10_50.OramondQuest]
+QuestLine = 44579
+VotingPoints = 44580
+
+[quests.U10_50.OramondQuest.Probing]
+Mission = 44584
+Favours = 44589
+
+[quests.U10_50.OramondQuest.TheAncientSewers]
+Mission = 44586
+Door = 44587
+Repairs = 44590
+
+[quests.U10_50.OramondQuest.ThePowderOfTheStars]
+Mission = 44588
+Harvested = 44591
+
+[quests.U10_50.OramondQuest.ToTakeRoots]
+Mission = 44581
+Count = 44582
+Door = 44583
+
+[quests.U10_55.Dawnport]
+VocationReward = 44751
+Questline = 44752
+GoMain = 44753
+TheLostAmulet = 44754
+TheStolenLogBook = 44755
+TheRareHerb = 44756
+TheDormKey = 44757
+TornLogBook = 44759
+HerbFlower = 44760
+MorriskTroll = 44761
+MorrisTrollCount = 44762
+MorrisGoblin = 44763
+MorrisGoblinCount = 44764
+MorrisMinos = 44765
+MorrisMinosCount = 44766
+
+[quests.U10_55.SanctuaryOfTheLizardGod]
+LizardGodTeleport = 44768
+
+[quests.U10_70.HeroOfRathleton]
+AccessDoor = 50403
+AccessTeleport1 = 50404
+AccessTeleport2 = 50405
+AccessTeleport3 = 50406
+Reward = 50407
+
+[quests.U10_70.LionsRock]
+Questline = 44801
+Time = 44811
+
+[quests.U10_70.LionsRock.InnerSanctum]
+SnakeSign = 44806
+LizardSign = 44807
+ScorpionSign = 44808
+HyenaSign = 44809
+Message = 44810
+
+[quests.U10_70.LionsRock.OuterSanctum]
+Skeleton = 44802
+LionsStrength = 44803
+LionsBeauty = 44804
+LionsTears = 44805
+
+[quests.U10_70.TheCursedCrystal]
+Questline = 44813
+Oneeyedjoe = 44814
+MedusaOil = 44815
+Time = 44816
+SheetOfPaper = 44817
+SmallCrystalBell = 44818
+
+[quests.U10_80]
+TheLostBrotherQuest = 45183
+
+[quests.U10_80.GrimvaleQuest]
+AncientFeudDoors = 45150
+AncientFeudShortcut = 45151
+WereHelmetEnchant = 45153
+
+[quests.U10_80.TheGreatDragonHunt]
+WarriorSkeleton = 45180
+DragonCounter = 45181
+Achievement = 45182
+
+[quests.U10_90.FerumbrasAscension]
+Tarbaz = 45202
+Razzagorn = 45203
+Ragiaz = 45204
+Zamulosh = 45205
+Shulgrax = 45206
+Mazoran = 45207
+Plagirath = 45208
+Access = 45209
+TheShatterer = 45210
+BasinCounter = 45212
+TheLordOfTheLiceAccess = 45213
+FirstDoor = 45214
+MonsterDoor = 45215
+TarbazDoor = 45216
+HabitatsAccess = 45217
+TarbazNotes = 45219
+ColorLever = 45220
+BoneFluteWall = 45221
+BoneFlute = 45222
+Ring = 45223
+Statue = 45224
+Vampire = 45226
+Flower = 45227
+Ring2 = 45228
+Bone = 45229
+Reward = 45230
+DesperateSoul = 45244
+TheRiteOfEternalNight = 45270
+StoneCoffinsBones = 45271
+VampireTeeth = 45272
+
+[quests.U10_90.FerumbrasAscension.Elements]
+Active = 45268
+Done = 45269
+
+[quests.U10_90.FerumbrasAscension.Habitats]
+Roshamuul = 45255
+Grass = 45256
+Mushroom = 45257
+Desert = 45258
+Venom = 45259
+Ice = 45260
+Corrupted = 45261
+Dimension = 45262
+
+[quests.U10_94.HeartOfDestruction]
+Chargers = 14320
+Cracklers = 14322
+Sparks = 14324
+Anomaly = 14326
+Rupture = 14327
+Realityquake = 14328
+Eradicator = 14330
+Outburst = 14332
+Reward = 14337
+Charges = 45351
+WorldDevourer = 60835
+
+[quests.U11_02.FestiveOutfits]
+Addon1 = 45451
+Addon2 = 45452
+
+[quests.U11_02.ForgottenKnowledge]
+AccessDeath = 45472
+AccessViolet = 45473
+AccessEarth = 45474
+AccessFire = 45475
+AccessIce = 45476
+AccessGolden = 45477
+AccessLast = 45478
+OldDesk = 45479
+GirlPicture = 45480
+SilverKey = 45481
+Phial = 45482
+BirdCounter = 45483
+PlantCounter = 45484
+GoldenServantCounter = 45485
+DiamondServantCounter = 45486
+AccessMachine = 45488
+LadyTenebrisKilled = 45489
+LloydKilled = 45490
+ThornKnightKilled = 45491
+DragonkingKilled = 45492
+HorrorKilled = 45493
+TimeGuardianKilled = 45494
+LastLoreKilled = 45495
+BirdCage = 45496
+AccessLavaTeleport = 45497
+Ivalisse = 45498
+Chalice = 45499
+Tomes = 45500
+BabyDragon = 45501
+
+[quests.U11_02.TheFirstDragon]
+Questline = 45453
+DragonCounter = 45454
+ChestCounter = 45455
+SecretsCounter = 45456
+GelidrazahAccess = 45457
+DesertTile = 45458
+StoneSculptureTile = 45459
+SuntowerTile = 45460
+Horn = 45461
+Scale = 45462
+Bones = 45463
+Tooth = 45464
+AccessCave = 45465
+FirstDragonTimer = 45467
+RewardFeather = 45468
+RewardMask = 45469
+RewardBackpack = 45470
+Feathers = 45471
+
+[quests.U11_40.CultsOfTibia]
+Questline = 45651
+
+[quests.U11_40.CultsOfTibia.Barkless]
+Mission = 45666
+Sulphur = 45667
+Tar = 45668
+Ice = 45669
+Death = 45670
+Objects = 45671
+Temp = 45672
+BossTimer = 45673
+TrialAccessDoor = 45674
+TarAccessDoor = 45675
+AccessDoor = 45676
+BossAccessDoor = 45677
+SulphurAccessDoor = 45678
+
+[quests.U11_40.CultsOfTibia.FinalBoss]
+Mission = 45696
+BossTimer = 45697
+AccessDoor = 45698
+
+[quests.U11_40.CultsOfTibia.Humans]
+Mission = 45685
+Vaporized = 45686
+Decaying = 45687
+BossTimer = 45688
+
+[quests.U11_40.CultsOfTibia.Life]
+Mission = 45682
+BossTimer = 45683
+AccessDoor = 45684
+
+[quests.U11_40.CultsOfTibia.Minotaurs]
+BossAccessDoor = 45652
+JamesfrancisTask = 45653
+Mission = 45654
+BossTimer = 45655
+AccessDoor = 45656
+
+[quests.U11_40.CultsOfTibia.Misguided]
+Mission = 45690
+Monsters = 45691
+Exorcisms = 45692
+Time = 45693
+BossTimer = 45694
+AccessDoor = 45695
+
+[quests.U11_40.CultsOfTibia.MotA]
+Mission = 45657
+Stone1 = 45658
+Stone2 = 45659
+Stone3 = 45660
+Answer = 45661
+QuestionId = 45662
+AccessDoorInvestigation = 45663
+AccessDoorGareth = 45664
+AccessDoorDenominator = 45665
+
+[quests.U11_40.CultsOfTibia.Orcs]
+Mission = 45679
+LookType = 45680
+BossTimer = 45681
+
+[quests.U11_40.ThreatenedDreams]
+QuestLine = 45751
+Mission05 = 45799
+
+[quests.U11_40.ThreatenedDreams.Mission01]
+1 = 45752
+PoacherChest = 45753
+PoacherNotes = 45754
+FeathersCount = 45755
+Feathers1 = 45756
+Feathers2 = 45757
+Feathers3 = 45758
+Feathers4 = 45759
+Feathers5 = 45760
+
+[quests.U11_40.ThreatenedDreams.Mission02]
+1 = 45761
+FrazzlemawsCount = 45762
+EnfeebledCount = 45763
+KroazurAccess = 45764
+KroazurTimer = 45765
+KroazurKill = 45766
+DarkMoonMirror = 45767
+FairiesCounter = 45768
+Fairy01 = 45769
+Fairy02 = 45770
+Fairy03 = 45771
+Fairy04 = 45772
+Fairy05 = 45773
+MoonMirrorPos01 = 45775
+MoonMirrorPos02 = 45776
+MoonMirrorPos03 = 45777
+MoonMirrorPos04 = 45778
+MoonMirrorPos05 = 45779
+SunCatcherPos01 = 45781
+SunCatcherPos02 = 45782
+SunCatcherPos03 = 45783
+SunCatcherPos04 = 45784
+SunCatcherPos05 = 45785
+StarlightPos01 = 45787
+StarlightPos02 = 45788
+StarlightPos03 = 45789
+StarlightPos04 = 45790
+StarlightPos05 = 45791
+
+[quests.U11_40.ThreatenedDreams.Mission03]
+1 = 45792
+UnlikelyCouple = 45793
+DarkSunCatcher = 45796
+EmptyStarlightVial = 45797
+
+[quests.U11_40.ThreatenedDreams.Mission04]
+1 = 45798
+
+[quests.U11_50.DangerousDepths]
+Questline = 45851
+
+[quests.U11_50.DangerousDepths.Access]
+LavaPumpWarzoneVI = 45899
+TimerWarzoneVI = 45900
+LavaPumpWarzoneV = 45901
+TimerWarzoneV = 45902
+LavaPumpWarzoneIV = 45903
+TimerWarzoneIV = 45904
+
+[quests.U11_50.DangerousDepths.Bosses]
+TheCountOfTheCoreAchiev = 45926
+TheDukeOfTheDepthsAchiev = 45927
+TheBaronFromBelowAchiev = 45928
+LastAchievement = 45929
+
+[quests.U11_50.DangerousDepths.Crystals.WarzoneIV]
+BigCrystal1 = 45917
+BigCrystal2 = 45918
+MediumCrystal1 = 45919
+MediumCrystal2 = 45920
+SmallCrystal1 = 45921
+SmallCrystal2 = 45922
+
+[quests.U11_50.DangerousDepths.Crystals.WarzoneV]
+BigCrystal1 = 45911
+BigCrystal2 = 45912
+MediumCrystal1 = 45913
+MediumCrystal2 = 45914
+SmallCrystal1 = 45915
+SmallCrystal2 = 45916
+
+[quests.U11_50.DangerousDepths.Crystals.WarzoneVI]
+BigCrystal1 = 45905
+BigCrystal2 = 45906
+MediumCrystal1 = 45907
+MediumCrystal2 = 45908
+SmallCrystal1 = 45909
+SmallCrystal2 = 45910
+
+[quests.U11_50.DangerousDepths.Dwarves]
+Points = 45852
+Home = 45853
+Subterranean = 45854
+LostExiles = 45855
+Prisoners = 45856
+Organisms = 45857
+TimeTaskHome = 45858
+TimeTaskSubterranean = 45859
+
+[quests.U11_50.DangerousDepths.Gnomes]
+Points = 45875
+Ordnance = 45876
+Measurements = 45877
+Charting = 45878
+GnomeChartChest = 45879
+GnomeChartPaper = 45880
+GnomesCount = 45881
+CrawlersCount = 45882
+LocationA = 45883
+LocationB = 45884
+LocationC = 45885
+LocationD = 45886
+LocationE = 45887
+LocationCount = 45888
+OldGate = 45889
+TheGaze = 45890
+LostRuin = 45891
+Outpost = 45892
+Bastion = 45893
+BrokenTower = 45894
+ChartingCount = 45895
+TimeTaskOrdnance = 45896
+TimeTaskMeasurements = 45897
+TimeTaskCharting = 45898
+
+[quests.U11_50.DangerousDepths.Scouts]
+Points = 45860
+Diremaw = 45861
+Growth = 45862
+DiremawsCount = 45863
+GnomishChest = 45864
+BarrelCount = 45865
+FirstBarrel = 45866
+SecondBarrel = 45867
+ThirdBarrel = 45868
+FourthBarrel = 45869
+FifthBarrel = 45870
+TimeTaskDiremaws = 45871
+TimeTaskGrowth = 45872
+Barrel = 45873
+BarrelTimer = 45874
+
+[quests.U11_50.HiddenThreats]
+QuestLine = 45971
+RatterDoor = 45972
+ServantDoor = 45973
+CorymWorksDoor01 = 45974
+CorymWorksDoor02 = 45975
+CorymWorksDoor03 = 45976
+CorymRescued01 = 45980
+CorymRescued02 = 45981
+CorymRescued03 = 45982
+CorymRescued04 = 45983
+CorymRescued05 = 45984
+CorymRescued06 = 45985
+CorymRescued07 = 45986
+CorymRescued08 = 45987
+CorymRescueMission = 45988
+
+[quests.U11_50.HiddenThreats.Rewards]
+metalFile = 45977
+keyFragment01 = 45978
+keyFragment02 = 45979
+
+[quests.U11_80.BattleMageOutfits]
+Addon1 = 46098
+Addon2 = 46099
+
+[quests.U11_80.MeasuringTibia]
+Questline = 46100
+ASpeckOfLand = 46101
+TheWideWorld = 46102
+
+[quests.U11_80.TheSecretLibrary]
+Questlog = 46001
+LibraryPermission = 46091
+
+[quests.U11_80.TheSecretLibrary.Asuras]
+Questline = 46002
+FlammingOrchid = 46003
+SkeletonNotes = 46004
+StrandHair = 46005
+LotusKey = 46006
+EyeKey = 46007
+ScribbledNotes = 46008
+EbonyPiece = 46009
+PeacockBallad = 46010
+BlackSkull = 46011
+SilverChimes = 46012
+Fragrance = 46016
+
+[quests.U11_80.TheSecretLibrary.Darashia]
+Questline = 46031
+PuzzleSqm = 46032
+FirstChest = 46033
+SecondChest = 46034
+ThirdChest = 46035
+FourthChest = 46036
+ColorPuzzle = 46040
+EatenFood = 46041
+FirstTotem = 46042
+SecondTotem = 46043
+ThirdTotem = 46044
+FourthTotem = 46045
+FifthChest = 46046
+
+[quests.U11_80.TheSecretLibrary.FalconBastion]
+Questline = 46017
+KillingBosses = 46018
+FalconBastionAccess = 46030
+
+[quests.U11_80.TheSecretLibrary.FalconBastion.ChestsTimer]
+Coast = 46023
+Island = 46024
+ThroneHall = 46025
+Shortcut = 46026
+LowerBastion = 46027
+UndergroundBastion = 46028
+
+[quests.U11_80.TheSecretLibrary.Library]
+Questline = 46092
+Ghulosh = 46097
+
+[quests.U11_80.TheSecretLibrary.LiquidDeath]
+Questline = 46048
+Statue1 = 46049
+Statue2 = 46050
+Statue3 = 46051
+Statue4 = 46052
+Statue5 = 46053
+Statue6 = 46054
+Statue7 = 46055
+Statue8 = 46056
+Statue9 = 46057
+StatueCount = 46058
+
+[quests.U11_80.TheSecretLibrary.MoTA]
+Questline = 46061
+LeverPermission = 46062
+SampleBlood = 46063
+BonyRod = 46064
+BrokenCompass = 46065
+Crystal1 = 46066
+Crystal2 = 46067
+Crystal3 = 46068
+Crystal4 = 46069
+Crystal5 = 46070
+Crystal6 = 46071
+Crystal7 = 46072
+Crystal8 = 46073
+YellowGem = 46074
+GreenGem = 46075
+RedGem = 46076
+FinalBasin = 46077
+SkullSample = 46078
+TakenRod = 46079
+TrialTimer = 46080
+MuseumTimer = 46081
+
+[quests.U11_80.TheSecretLibrary.SmallIslands]
+Questline = 46082
+Parchment = 46083
+Sapphire = 46084
+Shovel = 46085
+Fishing = 46086
+BoatStages = 46088
+Hawser = 46089
+Turtle = 46090
+
+[quests.U12_00.TheDreamCourts]
+NightmareCurse = 46367
+Malofur = 46368
+
+[quests.U12_00.TheDreamCourts.BurriedCatedral]
+FishingRod = 46324
+EstatueWord = 46325
+BarrelWord = 46326
+BedWord = 46327
+LakeWord = 46328
+WordCount = 46329
+SequenceBooks = 46330
+
+[quests.U12_00.TheDreamCourts.DreamScar]
+Permission = 46347
+BossCount = 46348
+MaxxeniusTimer = 46349
+AlptramunTimer = 46350
+IzcandarTimer = 46352
+NightmareTimer = 46354
+
+[quests.U12_00.TheDreamCourts.DreamScarGlobal]
+MaxxeniusTimer = 46358
+AlptramunTimer = 46359
+IzcandarTimer = 46361
+AlptramunSummonsKilled = 46363
+IzcandarOutfit = 46364
+NightmareTimer = 46365
+
+[quests.U12_00.TheDreamCourts.HauntedHouse]
+Questline = 46318
+SkeletonContainer = 46319
+Cellar = 46320
+Temple = 46321
+Tomb = 46322
+IdolCount = 46323
+
+[quests.U12_00.TheDreamCourts.Main]
+Questline = 46301
+CourtChest = 46302
+TheSummerCourt = 46303
+TheWinterCourt = 46304
+
+[quests.U12_00.TheDreamCourts.TheSevenKeys]
+Questline = 46333
+RoseBush = 46334
+MushRoom = 46335
+Book = 46336
+OrcSkull = 46337
+Recipe = 46338
+MinotaurSkull = 46339
+TrollSkull = 46340
+Lock = 46341
+DoorMedusa = 46342
+DoorInvisible = 46343
+Painting = 46344
+SequenceSkulls = 46345
+Count = 46346
+
+[quests.U12_00.TheDreamCourts.UnsafeRelease]
+Questline = 46315
+GotAxe = 46316
+HasBait = 46317
+
+[quests.U12_00.TheDreamCourts.WardStones]
+Questline = 46305
+Count = 46306
+OkolnirStone = 46307
+FoldaStone = 46308
+CalassaStone = 46309
+FeyristStone = 46310
+MerianaStone = 46311
+CormayaStone = 46312
+PortHopeStone = 46313
+CatedralStone = 46314
+
+[quests.U12_15]
+GoldenOutfits = 46801
+
+[quests.U12_20.GraveDanger]
+Questline = 46851
+Stage = 46852
+Cobra = 46853
+GaffirKilled = 46854
+CustodianKilled = 46855
+QuaidKilled = 46856
+ScarlettKilled = 46857
+FireWall = 46858
+
+[quests.U12_20.GraveDanger.Bosses.BaelocNictros]
+Timer = 46881
+Room = 46882
+Killed = 46883
+
+[quests.U12_20.GraveDanger.Bosses.CountVlarkorth]
+Killed = 46875
+Timer = 46876
+Room = 46877
+
+[quests.U12_20.GraveDanger.Bosses.DukeKrule]
+Timer = 46884
+Room = 46885
+Killed = 46887
+
+[quests.U12_20.GraveDanger.Bosses.EarlOsam]
+Killed = 46878
+Timer = 46879
+Room = 46880
+
+[quests.U12_20.GraveDanger.Bosses.KingZelos]
+Killed = 46888
+Timer = 46889
+Room = 46890
+
+[quests.U12_20.GraveDanger.Bosses.LordAzaram]
+Killed = 46872
+Timer = 46873
+Room = 46874
+
+[quests.U12_20.GraveDanger.CobraBastion]
+Questline = 46891
+
+[quests.U12_20.GraveDanger.Graves]
+Progress = 46859
+Edron = 46860
+DarkCathedral = 46861
+Ghostlands = 46862
+Cormaya = 46863
+FemorHills = 46864
+Ankrahmun = 46865
+Kilmaresh = 46866
+Vengoth = 46867
+Darashia = 46868
+Thais = 46869
+Orclands = 46870
+IceIslands = 46871
+
+[quests.U12_20.HandOfTheInquisitionOutfits]
+Outfits = 46892
+Addon1 = 46893
+Addon2 = 46894
+
+[quests.U12_20.KilmareshQuest]
+Questline = 46895
+AccessDoor = 46926
+
+[quests.U12_20.KilmareshQuest.Eighth]
+Yonan = 46911
+Narsai = 46912
+Shimun = 46913
+Tefrit = 46914
+
+[quests.U12_20.KilmareshQuest.Eleven]
+Basin = 46917
+
+[quests.U12_20.KilmareshQuest.Fifth]
+Memories = 46901
+MemoriesShards = 46902
+
+[quests.U12_20.KilmareshQuest.First]
+Title = 46896
+
+[quests.U12_20.KilmareshQuest.Fourteen]
+Remains = 46925
+
+[quests.U12_20.KilmareshQuest.Fourth]
+Moe = 46899
+MoeTimer = 46900
+
+[quests.U12_20.KilmareshQuest.Nine]
+Owl = 46915
+
+[quests.U12_20.KilmareshQuest.Omens]
+Goanna = 46930
+
+[quests.U12_20.KilmareshQuest.Second]
+Investigating = 46897
+
+[quests.U12_20.KilmareshQuest.Set]
+Ritual = 46910
+
+[quests.U12_20.KilmareshQuest.Sixth]
+Favor = 46903
+FourMasks = 46904
+BlessedStatues = 46905
+IvoryMask = 46906
+MirrorMask = 46907
+SilverMask = 46908
+GryphonMask = 46909
+
+[quests.U12_20.KilmareshQuest.Tem]
+Bleeds = 46916
+
+[quests.U12_20.KilmareshQuest.Third]
+Recovering = 46898
+
+[quests.U12_20.KilmareshQuest.Thirteen]
+Fafnar = 46922
+Lyre = 46923
+Presente = 46924
+
+[quests.U12_20.KilmareshQuest.Tomb]
+Labyrinth = 46929
+
+[quests.U12_20.KilmareshQuest.Tools]
+Scissors = 46927
+Peeler = 46928
+
+[quests.U12_20.KilmareshQuest.Twelve]
+Boss = 46918
+Bragrumol = 46919
+Mozradek = 46920
+Xogixath = 46921
+
+[quests.U12_30.FeasterOfSouls]
+UnazKilled = 47008
+VokKilled = 47010
+FearFeasterKilled = 47012
+DreadMaidenKilled = 47014
+UnwelcomeKilled = 47016
+PaleWormKilled = 47019
+
+[quests.U12_30.PoltergeistOutfits]
+Received = 47020
+
+[quests.U12_40.TheOrderOfTheLion]
+QuestLine = 47401
+AccessEastSide = 47402
+AccessSouthernSide = 47403
+
+[quests.U12_60.APiratesTail]
+QuestLine = 47501
+RascacoonShortcut = 47512
+TentuglyKilled = 47513
+TentuglyDoor = 47514
+
+[quests.U12_70.AdventuresOfGalthen]
+AccessDoor = 47601
+
+[quests.U12_90.PrimalOrdeal]
+QuestLine = 47851
+
+[quests.U12_90.PrimalOrdeal.Bosses]
+MagmaBubbleKilled = 47853
+ThePrimalMenaceKilled = 47855
+
+[quests.U13_10.CradleOfMonsters]
+QuestLine = 47901
+
+[quests.U13_10.CradleOfMonsters.Access]
+Ingol = 47902
+LowerIngol = 47903
+Monster = 47904
+MutatedAbomination = 47905
+
+[quests.U13_20.RottenBlood]
+AccessDoor = 47952
+
+[quests.U14_15.TheWayOfTheMonk]
+QuestLine = 49101
+ShrinesCount = 49102
+DawnportFirstShrine = 49103
+DawnportSecondShrine = 49104
+DawnportThirdShrine = 49105
+DawnportFourthShrine = 49106
+
+[quests.U14_15.TheWayOfTheMonk.Missions]
+TreeFoldPath = 49107
+
+[quests.BanutaSecretTunnel]
+DeeperBanutaShortcut = 51680
+
+[quests.Key]
+ID0010 = 103
+ID0909 = 909
+ID3002 = 3002
+ID3008 = 3008
+ID3301 = 3301
+ID3302 = 3302
+ID3303 = 3303
+ID3304 = 3304
+ID3520 = 3520
+ID3600 = 3600
+ID3610 = 3610
+ID3620 = 3620
+ID3666 = 3666
+ID3667 = 3667
+ID3700 = 3700
+ID3800 = 3800
+ID3802 = 3802
+ID3899 = 3899
+ID3980 = 3980
+ID4055 = 4055
+ID4502 = 4502
+ID4601 = 4601
+ID4603 = 4603
+ID5010 = 5010
+
+# What characters did apart from quests.
+
+[others]
+OrcKingGreeting = 30006
+MarkwinGreeting = 30007
+WagonTicket = 30009
+FirstMageWeapon = 30011
+KawillBlessing = 30014
+FountainOfLife = 30016
+Promotion = 30018
+RookgaardHints = 30019
+RookgaardDestiny = 30020
+EruaranGreeting = 30021
+MaryzaCookbook = 30022
+Atrad = 30036
+WayfarerOutfit = 30041
+DreamOutfit = 30042
+Percht1 = 30043
+Percht2 = 30044
+Percht3 = 30045
+Irmana1 = 30046
+Irmana2 = 30047
+Navigator = 30048
+BloodHerbQuest = 30058
+PlayerWeaponReward = 30061
+
+[others.Dawnport]
+SorcererMeat = 52255
+DruidMeat = 52260
+PaladinMeat = 52265
+KnightMeat = 52268
+Sorcerer = 52269
+Druid = 52270
+Paladin = 52271
+Knight = 52272
+DoorVocation = 52273
+DoorVocationFinish = 52274
+ChestRoomFinish = 52275
+Tutorial = 52276
+MessageStair = 52277
+Mainland = 52279
+MonkMeat = 52284
+Monk = 52285
+
+[others.Diapason]
+Lyre = 52120
+LyreTimer = 52121
+Edala = 52122
+EdalaTimer = 52123
+
+[others.OutfitQuest]
+DefaultStart = 50960
+Ref = 50961
+RoyalCostumeOutfit = 51026
+
+[others.TheOrderOfTheLion.Drume]
+Commander = 52396

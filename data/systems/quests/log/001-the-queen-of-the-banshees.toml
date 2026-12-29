@@ -1,0 +1,70 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Queen of the Banshees"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_2.TheQueenOfTheBanshees.FirstSeal", at = 1 }
+
+[[missions]]
+number = 1
+name = "The Hidden Seal"
+follows = "U7_2.TheQueenOfTheBanshees.FirstSeal"
+from = 1
+to = 1
+text = "You broke the first seal."
+
+[[missions]]
+number = 2
+name = "The Plague Seal"
+follows = "U7_2.TheQueenOfTheBanshees.SecondSeal"
+from = 1
+to = 1
+text = "You broke the second seal."
+
+[[missions]]
+number = 3
+name = "The Seal of Demonrage"
+follows = "U7_2.TheQueenOfTheBanshees.ThirdSeal"
+from = 1
+to = 1
+text = "You broke the third seal."
+
+[[missions]]
+number = 4
+name = "The Seal of Sacrifice"
+follows = "U7_2.TheQueenOfTheBanshees.FourthSeal"
+from = 1
+to = 1
+text = "You broke the fourth seal."
+
+[[missions]]
+number = 5
+name = "The Seal of True Path"
+follows = "U7_2.TheQueenOfTheBanshees.FifthSeal"
+from = 1
+to = 1
+text = "You broke the fifth seal."
+
+[[missions]]
+number = 6
+name = "The Seal of Logic"
+follows = "U7_2.TheQueenOfTheBanshees.SixthSeal"
+from = 1
+to = 1
+text = "You broke the sixth seal."
+
+[[missions]]
+number = 7
+name = "The Kiss of the Banshee Queen"
+follows = "U7_2.TheQueenOfTheBanshees.LastSeal"
+from = 1
+to = 1
+text = "The Banshee Queen kissed you. This meant your death, and part of your soul always belongs to her now. You broke the last seal."
+
+[[missions]]
+number = 8
+name = "The Final Battle"
+follows = "U7_2.TheQueenOfTheBanshees.FinalBattle"
+from = 1
+to = 1
+text = "You have braved all dangers of the Banshee Quest and escaped the dungeon alive. The end room is sealed for you from now on."

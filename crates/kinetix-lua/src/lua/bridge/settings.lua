@@ -52,7 +52,6 @@ return {
 	CREATURE_ASYNC_TASKS_PER_BUCKET = { "creatureAsyncTasksPerBucket", 16 },
 	CRITICALCHANCE = { "criticalChance", 10 },
 	CYCLOPEDIA_HOUSE_AUCTION = { "toggleCyclopediaHouseAuction", true },
-	DATA_DIRECTORY = { "dataPackDirectory", "global" },
 	DAYS_TO_CLOSE_BID = { "daysToCloseBid", 7 },
 	DAY_KILLS_TO_RED = { "dayKillsToRedSkull", 3 },
 	DEATH_LOSE_PERCENT = { "deathLosePercent", -1 },

@@ -110,18 +110,18 @@ function Party:shareExperience(amount)
 	return true
 end
 
--- What two of the world changes give to every party while their reward lasts.
--- Their scripts keep it in their own tables, so they are asked now and then.
-local function favor()
-	local percent = 0
-	local colours, light = rawget(_G, "ColoursOfMagic"), rawget(_G, "Lightbearer")
-	if colours and colours.isWinner and colours.isWinner("orange") then
-		percent = percent + colours.config.partyBonus * 100
-	end
-	if light and light.quest and light.quest.reward then
-		percent = percent + light.config.partyBonus * 100
-	end
-	native.party_favor(math.floor(percent + 0.5))
-end
+-- More experience for every party that shares it, in percent, for what `name`
+-- did to the world. Those of different names add up; zero ends it.
+local favors = {}
 
-kinetix.every(60 * 1000, favor, favor)
+function kinetix.members.world.favor_parties(name, percent)
+	if type(name) ~= "string" or type(percent) ~= "number" or percent < 0 or percent ~= math.floor(percent) then
+		error("favor_parties needs a name and a whole percent", 2)
+	end
+	favors[name] = percent
+	local all = 0
+	for _, more in pairs(favors) do
+		all = all + more
+	end
+	native.party_favor(math.min(all, 10000))
+end

@@ -1,0 +1,36 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Ultimate Challenges"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_0.BarbarianArena.QuestLogGreenhorn", at = 1 }
+
+[[missions]]
+number = 10312
+name = "Barbarian Arena - Greenhorn Mode"
+follows = "U8_0.BarbarianArena.QuestLogGreenhorn"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have to defeat all enemies in this mode."
+2 = "You have defeated all enemies in this mode."
+
+[[missions]]
+number = 10313
+name = "Barbarian Arena - Scrapper Mode"
+follows = "U8_0.BarbarianArena.QuestLogScrapper"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have to defeat all enemies in this mode."
+2 = "You have defeated all enemies in this mode."
+
+[[missions]]
+number = 10314
+name = "Barbarian Arena - Warlord Mode"
+follows = "U8_0.BarbarianArena.QuestLogWarlord"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have to defeat all enemies in this mode."
+2 = "You have defeated all enemies in this mode."

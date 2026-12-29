@@ -123,15 +123,6 @@ function BatchUpdate:delete()
 	return true
 end
 
--- What the soulpit may ask for.
-function Game.getSoulCoreItems()
-	local list = {}
-	for index, id in ipairs(native.types_ending(" soul core")) do
-		list[index] = ItemType(id)
-	end
-	return list
-end
-
 -- A boss adds to its totals in the characters of Canary, and another leaves
 -- there the best somebody did. Here they are kept with the player.
 local ADDS = "^UPDATE `players` SET `([%w_]+)` = `%1` %+ (%d+) WHERE `id` = (%d+)$"

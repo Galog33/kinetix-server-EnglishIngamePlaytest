@@ -136,14 +136,12 @@ fn own(name: &str, script: &str) -> Folders {
 fn canary(name: &str, script: &str) -> Folders {
     let files = [
         ("settings.lua", "houseBuyLevel = 100"),
-        ("global/lib/lib.lua", ""),
-        ("global/scripts/lib/none.lua", ""),
-        ("global/scripts/test.lua", script),
+        ("npcs/lib/none.lua", ""),
+        ("npcs/test.lua", script),
     ];
     let canary = folder(&format!("{name}/canary"), &files);
     // There are always both.
     fs::create_dir_all(canary.join("monsters")).unwrap();
-    fs::create_dir_all(canary.join("npcs/lib")).unwrap();
     Folders {
         own: folder(&format!("{name}/kinetix"), &[("scripts/none.lua", "")]),
         ported: Some(canary),
@@ -536,9 +534,9 @@ fn scripts_of_canary_cannot_reach_the_system() {
          assert(io.open('new.txt', 'w') == nil)
          assert(not pcall(require, 'ffi'))
          assert(require('os').execute == nil and require('io').popen == nil)
-         assert(io.open('../settings.lua') == nil and io.open('global/../settings.lua') == nil)
+         assert(io.open('../settings.lua') == nil and io.open('npcs/../settings.lua') == nil)
          assert(io.open('C:/Windows/win.ini') == nil and io.open('/etc/hosts') == nil)
-         assert(io.open('global/lib/lib.lua'))
+         assert(io.open('npcs/test.lua'))
          assert(loadstring(string.dump(function() end)) == nil)
          assert(loadstring('return 5')() == 5)
          assert(not pcall(configManager.getString, 'MYSQL_PASS'))",

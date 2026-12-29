@@ -9,27 +9,40 @@ local native, classes = kinetix.native, parts.classes
 local soulpit = {}
 
 local OMINOUS, PRISM, EXALTED = 49163, 49164, 37110
+-- The stacks of who comes last, alone in its might.
 local LAST = 40
--- Stacks and how many monsters with them.
-local WAVES = {
-	{ { 1, 7 } },
-	{ { 1, 4 }, { 5, 3 } },
-	{ { 1, 5 }, { 15, 2 } },
-	{ { 1, 3 }, { 5, 3 }, { LAST, 1 } },
-}
-local FIGHT_LASTS = 10 * 60 * 1000
--- ASSUMED(15.40): the countdown is told to be short; its seconds, as the look
--- of the place where a monster comes, are from Canary.
-local COUNTDOWN = 4
 local GLOW = {
 	[1] = CONST_ME_TELEPORT, [5] = CONST_ME_ORANGETELEPORT, [15] = CONST_ME_REDTELEPORT, [LAST] = CONST_ME_PURPLETELEPORT,
 }
--- In a hundred, from a fiendish monster. ASSUMED(15.40): players tell of 15
--- to 20 for its own core, now and then of another one of its class, and of 1
--- to 5 for a prism.
-local OWN_CORE, OTHER_CORE, PRISM_CHANCE = 17, 3, 4
--- In a hundred, for a prism to make an ominous core. ASSUMED(15.40): Canary.
-local OMINOUS_CHANCE = 2
+
+local rules, chances -- of `soulpit.toml`, unless the server goes without it
+local place, zone -- the pit
+
+local function at(corner)
+	return Position(corner[1], corner[2], corner[3])
+end
+
+function soulpit.read(folder)
+	local told = native.read_settings(folder .. "/systems/soulpit/soulpit.toml", true)
+	if next(told) == nil then
+		return
+	end
+	rules, chances = told.fight, told.chances
+	for _, wave in ipairs(rules.waves) do
+		for _, band in ipairs(wave) do
+			if not GLOW[band.stacks] or band.monsters < 1 then
+				error("soulpit.toml: a wave needs monsters with 1, 5, 15 or 40 stacks", 0)
+			end
+		end
+	end
+	place = {
+		from = at(told.pit.from), to = at(told.pit.to), exit = at(told.pit.exit), last = at(told.pit.last_monster),
+		obelisk = at(told.obelisk.at), resting = told.obelisk.resting, burning = told.obelisk.burning, entrances = {},
+	}
+	for index, it in ipairs(told.pit.entrances) do
+		place.entrances[index] = { from = at(it.from), to = at(it.to) }
+	end
+end
 
 ---------------------------------------------------------------------- cores
 
@@ -131,7 +144,7 @@ local function change_core(id, step)
 			return true
 		end
 		local result = core_near(kind, step)
-		if id == PRISM and math.random(100) <= OMINOUS_CHANCE then
+		if id == PRISM and math.random(100) <= chances.ominous_core then
 			result = OMINOUS
 		end
 		return turn_into(player, item, target, result)
@@ -152,9 +165,9 @@ local function drop_cores()
 		end
 		local kind, _, core_of = monster:getType(), soulpit.cores()
 		local own, luck = core_of[kind:raceId()], math.random(100)
-		if own and luck <= OWN_CORE then
+		if own and luck <= chances.own_core then
 			corpse:addItem(own, 1)
-		elseif luck > OWN_CORE and luck <= OWN_CORE + OTHER_CORE then
+		elseif luck > chances.own_core and luck <= chances.own_core + chances.other_core then
 			local others = {}
 			for _, other in ipairs(Game.getMonstersByRace(kind:Bestiaryrace())) do
 				local core = core_of[other:raceId()]
@@ -166,7 +179,7 @@ local function drop_cores()
 				corpse:addItem(others[math.random(#others)], 1)
 			end
 		end
-		if math.random(100) <= PRISM_CHANCE then
+		if math.random(100) <= chances.prism then
 			corpse:addItem(PRISM, 1)
 		end
 	end
@@ -181,7 +194,7 @@ local ground -- places a monster may come to
 -- Only what can be reached from where the last one comes: a monster behind a
 -- wall would keep the wave from ending.
 local function find_ground()
-	local found, start = {}, SoulPit.bossPosition
+	local found, start = {}, place.last
 	local seen, waiting = { [start.x * 65536 + start.y] = true }, { Position(start) }
 	while #waiting > 0 do
 		local here = table.remove(waiting)
@@ -189,7 +202,7 @@ local function find_ground()
 		for x = here.x - 1, here.x + 1 do
 			for y = here.y - 1, here.y + 1 do
 				local place = Position(x, y, here.z)
-				local tile = not seen[x * 65536 + y] and SoulPit.zone:isInZone(place) and Tile(place)
+				local tile = not seen[x * 65536 + y] and zone:isInZone(place) and Tile(place)
 				seen[x * 65536 + y] = true
 				if tile and tile:isWalkable(true, false, true, true, true) then
 					waiting[#waiting + 1] = place
@@ -201,27 +214,27 @@ local function find_ground()
 end
 
 local function is_free()
-	return not fight and table.empty(SoulPit.zone:getPlayers())
+	return not fight and table.empty(zone:getPlayers())
 end
 
 local function show_obelisk(active)
-	local from, to = SoulPit.obeliskInactive, SoulPit.obeliskActive
+	local from, to = place.resting, place.burning
 	if not active then
 		from, to = to, from
 	end
-	SoulPit.obeliskPosition:transformItem(from, to)
+	place.obelisk:transformItem(from, to)
 end
 
 local function finish()
 	fight = nil
-	SoulPit.zone:removeMonsters()
-	SoulPit.zone:removePlayers()
+	zone:removeMonsters()
+	zone:removePlayers()
 	show_obelisk(false)
 end
 
 local function win()
 	local race, count = fight.race, 0
-	for _, player in ipairs(SoulPit.zone:getPlayers()) do
+	for _, player in ipairs(zone:getPlayers()) do
 		if fight.fighters[player:getId()] and player:getHealth() > 0 then
 			native.master_soul(player, race)
 			-- Some prizes ask for how many were won.
@@ -240,7 +253,7 @@ local function come(number, place, stacks)
 		return
 	end
 	local monster = Game.createMonster(fight.name, place, true)
-		or Game.createMonster(fight.name, SoulPit.bossPosition, false, true)
+		or Game.createMonster(fight.name, place.last, false, true)
 	if not monster then
 		return
 	end
@@ -258,25 +271,25 @@ end
 
 local function begin_wave(number)
 	fight.wave = fight.wave + 1
-	fight.starts = native.now() + COUNTDOWN * 1000
-	for _, band in ipairs(WAVES[fight.wave]) do
-		local stacks, count = band[1], band[2]
+	fight.starts = native.now() + rules.countdown * 1000
+	for _, band in ipairs(rules.waves[fight.wave]) do
+		local stacks, count = band.stacks, band.monsters
 		for _ = 1, count do
-			local place = stacks == LAST and SoulPit.bossPosition or ground[math.random(#ground)]
-			for second = 1, COUNTDOWN do
+			local place = stacks == LAST and place.last or ground[math.random(#ground)]
+			for second = 1, rules.countdown do
 				kinetix.after(second * 1000, function()
 					if fight and fight.number == number then
 						place:sendMagicEffect(GLOW[stacks])
 					end
 				end)
 			end
-			kinetix.after(COUNTDOWN * 1000, come, number, place, stacks)
+			kinetix.after(rules.countdown * 1000, come, number, place, stacks)
 		end
 	end
 end
 
 local function souls_left()
-	for _, monster in ipairs(SoulPit.zone:getMonsters()) do
+	for _, monster in ipairs(zone:getMonsters()) do
 		if native.is_soul(monster) and monster:getHealth() > 0 then
 			return true
 		end
@@ -291,11 +304,11 @@ local function watch(number)
 		return
 	end
 	local now = native.now()
-	if now >= fight.ends or table.empty(SoulPit.zone:getPlayers()) then
+	if now >= fight.ends or table.empty(zone:getPlayers()) then
 		return finish()
 	end
 	if now > fight.starts + 500 and not souls_left() then
-		if fight.wave == #WAVES then
+		if fight.wave == #rules.waves then
 			return win()
 		end
 		begin_wave(number)
@@ -308,18 +321,18 @@ local last_number = 0
 -- Opens the pit for players, each going to a place of its own.
 local function start(kind, players)
 	ground = ground or find_ground()
-	SoulPit.zone:removeMonsters()
+	zone:removeMonsters()
 	last_number = last_number + 1
 	local fighters = {}
 	for index, player in ipairs(players) do
-		local entrance = SoulPit.playerPositions[index]
-		player:teleportTo(entrance.teleport)
-		entrance.teleport:sendMagicEffect(entrance.effect)
+		local entrance = place.entrances[index]
+		player:teleportTo(entrance.to)
+		entrance.to:sendMagicEffect(CONST_ME_TELEPORT)
 		fighters[player:getId()] = true
 	end
 	fight = {
 		number = last_number, name = kind.key, race = kind:raceId(), wave = 0, fighters = fighters,
-		ends = native.now() + FIGHT_LASTS,
+		ends = native.now() + rules.minutes * 60 * 1000,
 	}
 	show_obelisk(true)
 	begin_wave(last_number)
@@ -333,15 +346,15 @@ local function use_core(player, item, _, target)
 	local cores, id = soulpit.cores(), target:getId()
 	if cores[id] and cores[item:getId()] then
 		return turn_into(player, item, target, any_core())
-	elseif id ~= SoulPit.obeliskInactive and id ~= SoulPit.obeliskActive then
+	elseif id ~= place.resting and id ~= place.burning then
 		return false
-	elseif id == SoulPit.obeliskActive or not is_free() then
+	elseif id == place.burning or not is_free() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Someone is fighting in the soulpit!")
 		return true
 	end
 	local kind, players, is_there = cores[item:getId()], {}, false
-	for _, entrance in ipairs(SoulPit.playerPositions) do
-		local tile = Tile(entrance.pos)
+	for _, entrance in ipairs(place.entrances) do
+		local tile = Tile(entrance.from)
 		local other = tile and tile:getTopCreature()
 		if other and other:isPlayer() then
 			players[#players + 1] = other
@@ -356,7 +369,7 @@ local function use_core(player, item, _, target)
 end
 
 local function use_obelisk(player, item)
-	if item:getId() == SoulPit.obeliskActive or not is_free() then
+	if item:getId() == place.burning or not is_free() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Someone is fighting in the soulpit!")
 	else
 		if not native.open_pit(player) then
@@ -370,7 +383,7 @@ end
 -- No level is needed.
 function kinetix.hooks.pit(who, race)
 	local player = classes.old(who)
-	if not rawget(_G, "SoulPit") then
+	if not rules then
 		return "Soulpit encounters are not available on this server."
 	end
 	local kinds, cores = soulpit.cores()
@@ -378,7 +391,7 @@ function kinetix.hooks.pit(who, race)
 	if not kind then
 		return "That creature is not available in the Soulpit."
 	end
-	local here, there = player:getPosition(), SoulPit.obeliskPosition
+	local here, there = player:getPosition(), place.obelisk
 	if here.z ~= there.z or here:getDistance(there) > 3 then
 		return "The Soulpit entrance is no longer authorized."
 	elseif not is_free() then
@@ -404,38 +417,25 @@ function Player:hasAnimusMastery(name)
 	return kind ~= nil and native.has_animus(self, kind:raceId())
 end
 
-function Monster:soulPit()
-	return native.is_soul(self) or false
-end
-
-function Game.createSoulPitMonster(name, position, stacks, wide, force, master)
-	local monster = Game.createMonster(name, position, wide, force, master)
-	if monster then
-		native.embrace(monster, stacks or 1)
-	end
-	return monster
-end
-
 function soulpit.arrive(player)
-	if not rawget(_G, "SoulPit") then
+	if not rules then
 		return
 	end
 	-- Whoever left during a fight does not come back to it.
-	if SoulPit.zone:isInZone(player:getPosition()) then
-		player:teleportTo(SoulPit.exit)
+	if zone:isInZone(player:getPosition()) then
+		player:teleportTo(place.exit)
 	end
 end
 
 function soulpit.after_library()
-	if not rawget(_G, "SoulPit") then
+	if not rules then
 		return
 	end
-	local function own(name, run)
-		SoulPit[name] = run
-		classes.own(run)
-	end
-	SoulPit.zone:blockFamiliars()
-	SoulPit.zone:trapMonsters()
+	zone = Zone("soulpit")
+	zone:addArea(place.from, place.to)
+	zone:setRemoveDestination(place.exit)
+	zone:blockFamiliars()
+	zone:trapMonsters()
 
 	local action = Action()
 	action.onUse = use_core
@@ -445,7 +445,7 @@ function soulpit.after_library()
 	action:register()
 	local obelisk = Action()
 	obelisk.onUse = use_obelisk
-	obelisk:id(SoulPit.obeliskInactive, SoulPit.obeliskActive)
+	obelisk:id(place.resting, place.burning)
 	obelisk:register()
 	change_core(PRISM, 1)
 	change_core(EXALTED, -1)
@@ -481,7 +481,7 @@ local ROOT_AREA = {
 -- Rooted, feared and hexed at once. ASSUMED(15.40): areas, times and how
 -- strong the hex is come from Canary, which casts the hex by itself.
 function soulpit.after_scripts()
-	if not rawget(_G, "SoulPit") then
+	if not rules then
 		return
 	end
 	local combats = {}

@@ -1,0 +1,38 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The First Dragon"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U11_02.TheFirstDragon.Questline", at = 1 }
+
+[[missions]]
+number = 10368
+name = "Power"
+follows = "U11_02.TheFirstDragon.DragonCounter"
+from = 0
+to = 200
+text = "You already hunted {U11_02.TheFirstDragon.DragonCounter}/200 dragons."
+
+[[missions]]
+number = 10369
+name = "Treasure"
+follows = "U11_02.TheFirstDragon.ChestCounter"
+from = 0
+to = 20
+text = "Treasure is the favorite of the dragon lords. Find and take Kalyassa's treasures spread across the world."
+
+[[missions]]
+number = 10370
+name = "Knowledge"
+follows = "U11_02.TheFirstDragon.GelidrazahAccess"
+from = 0
+to = 1
+text = "You learned that frost dragon's incitement is the thirst for knowledge, perhaps if you bring some to Gelidrazah's you'll meet him."
+
+[[missions]]
+number = 10371
+name = "Life"
+follows = "U11_02.TheFirstDragon.SecretsCounter"
+from = 0
+to = 3
+text = "Undead dragons aspires for life. No better way to see life as it grows around the world, is there?"

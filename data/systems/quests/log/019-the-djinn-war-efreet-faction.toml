@@ -1,0 +1,39 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Djinn War - Efreet Faction"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U7_4.DjinnWar.EfreetFaction.Start", at = 1 }
+
+[[missions]]
+number = 10221
+name = "Efreet Mission 1: The Supply Thief"
+follows = "U7_4.DjinnWar.EfreetFaction.Mission01"
+from = 1
+to = 3
+[missions.texts]
+1 = "Travel to Thais and keep your eyes open for something that might give you a clue on the supply thief."
+2 = "You have found the potential supply thief - Partos in Thais seemed very suspicious. Baa'leal might be interested in this matter."
+3 = "You have reported the case to Baa'leal. He seemed very satisfied and told you that Alesar might have another mission for you."
+
+[[missions]]
+number = 10222
+name = "Efreet Mission 2: The Tear of Daraman"
+follows = "U7_4.DjinnWar.EfreetFaction.Mission02"
+from = 1
+to = 3
+[missions.texts]
+1 = "Sneak into Ashta'daramai and steal a \"Tear of Daraman\". For more information about these gems visit the Efreet library."
+2 = "You have successfully managed to steal a Tear of Daraman from Ashta'daramai. Bring it to Alesar."
+3 = "You have delivered Daraman's Tear. Alesar seemed very satisfied and told you that Malor himself might have another mission for you."
+
+[[missions]]
+number = 10223
+name = "Efreet Mission 3: The Sleeping Lamp"
+follows = "U7_4.DjinnWar.EfreetFaction.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Malor asked you to find Fa'hradin's sleeping lamp in the orc fortress at Ulderek's Rock. Then, sneak into Ashta'daramai and exchange Gabel's sleeping lamp with Fa'hradin's lamp."
+2 = "You successfully exchanged the lamps. Malor will be happy to hear about this."
+3 = "The Efreet are very satisfied with your help. King Malor allowed you to trade with Yaman and Alesar."

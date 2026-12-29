@@ -863,7 +863,7 @@ impl World {
         });
         let moved = moved.map(|number| ItemHandle { number, place: to });
         if let (Place::Ground(at), Some(item)) = (from, moved) {
-            self.triggers.push_back(Trigger::Lifted { item, at });
+            self.triggers.push_back(Trigger::Lifted { id, item, at });
         }
         let worn = |place| match place {
             Place::Body(owner, slot) => Some((owner, slot)),
@@ -884,7 +884,7 @@ impl World {
         wear(to, moved, true);
         wear(from, displaced, true);
         if let (Place::Ground(at), Some(item)) = (to, moved) {
-            self.triggers.push_back(Trigger::Laid { item, at });
+            self.triggers.push_back(Trigger::Laid { id, item, at });
         }
     }
 

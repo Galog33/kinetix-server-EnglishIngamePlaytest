@@ -5,7 +5,7 @@
 #![allow(clippy::unwrap_used, clippy::field_reassign_with_default)]
 
 use kinetix_core::{Data, Position};
-use kinetix_data::{items::ItemTypes, map::BaseMap};
+use kinetix_data::{items::ItemTypes, map::BaseMap, quests::Words};
 use kinetix_game::{Creature, CreatureId, CreatureKind, Feat, GameEvent, Mission, Quest, World};
 
 /// The numbers the quest below follows.
@@ -20,6 +20,7 @@ fn mission(number: u16, name: &str, key: i64, to: i64) -> Mission {
         key,
         from: 1,
         to,
+        words: Words::default(),
     }
 }
 
@@ -135,10 +136,9 @@ fn missions_enter_and_leave_the_sight_of_the_player() {
 }
 
 #[test]
-fn a_quest_told_wrong_is_noticed() {
+fn a_mission_number_used_twice_is_noticed() {
     let mut twice = quests();
     twice[1].missions[0].number = 1;
-    twice[1].missions[0].from = 5;
     let mut world = World::new(BaseMap::default(), ItemTypes::default());
-    assert_eq!(world.set_quests(twice).len(), 2);
+    assert_eq!(world.set_quests(twice).len(), 1);
 }

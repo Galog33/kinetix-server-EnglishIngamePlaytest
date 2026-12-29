@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "stepped", "mission" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "stepped" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)
@@ -819,29 +819,13 @@ end
 
 local on_use = { position = 1, unique_id = 1, action_id = 1, type = 1, far = 1, run = 1 }
 
--- What the bridge has for types of items that a script here answers for.
-local older = {}
-
-function kinetix.keep_older(kind, number)
-	older[kind] = older[kind] or number
-end
-
 -- `run` receives what is used, by whom and on what. Returning false leaves the
--- item to its common use, such as opening. `use.older()` asks the script of
--- Canary for the same type, where quests not rewritten yet are; it tells
--- whether that one took care of it.
+-- item to its common use, such as opening.
 function on.use(given)
 	options(given, on_use, "on.use")
 	local run = given.run
-	local number = kinetix.keep(function(player, item, from_x, from_y, from_z, target, x, y, z)
-		local kind = native.item(item, "type")
+	local number = kinetix.keep(function(player, item, _, _, _, target, x, y, z)
 		return run({
-			older = function()
-				local number = older[kind]
-				return number ~= nil
-					and kinetix.can_run(number)
-					and kinetix.run(number, player, item, from_x, from_y, from_z, target, x, y, z) == true
-			end,
 			player = player,
 			item = item,
 			target = target,
@@ -873,22 +857,24 @@ end
 on.step_in = step("step_in")
 on.step_out = step("step_out")
 
--- Something is laid on an item of a type: `event.moved`, on `event.item`.
+-- A player lays something on an item of a type: `event.player`, `event.moved`,
+-- on `event.item`.
 function on.laid(given)
 	options(given, on_step, "on.laid")
 	local run = given.run
-	answer("laid", given, kinetix.keep(function(moved, item, x, y, z)
-		run({ moved = moved, item = item, position = position(x, y, z) })
+	answer("laid", given, kinetix.keep(function(player, moved, item, x, y, z)
+		run({ player = player, moved = moved, item = item, position = position(x, y, z) })
 		return true
 	end, run), "on.laid")
 end
 
--- An item of a type is taken from a tile: `event.moved`, from `event.position`.
+-- A player takes an item of a type from a tile: `event.player`, `event.moved`,
+-- from `event.position`.
 function on.lifted(given)
 	options(given, on_step, "on.lifted")
 	local run = given.run
-	answer("lifted", given, kinetix.keep(function(moved, _, x, y, z)
-		run({ moved = moved, position = position(x, y, z) })
+	answer("lifted", given, kinetix.keep(function(player, moved, _, x, y, z)
+		run({ player = player, moved = moved, position = position(x, y, z) })
 		return true
 	end, run), "on.lifted")
 end

@@ -1,0 +1,17 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What changes in the world from one day to the next, and how often: `chance` is
+# in percent, for each day. With 0 it never comes. README.md tells more.
+
+[fury_gate]
+chance = 35 # 253 of 729 days, as players counted
+level = 60
+premium = true
+promoted = true
+
+[oriental_trader]
+chance = 33
+
+[nightmare_isle]
+chance = 100

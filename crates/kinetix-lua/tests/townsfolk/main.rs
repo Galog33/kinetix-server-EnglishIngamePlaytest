@@ -379,7 +379,9 @@ fn every_npc_of_canary_answers() {
     };
     let mut silent = Vec::new();
     for (name, npc) in &everyone {
-        let there = game.world.borrow().creature(*npc).unwrap().position();
+        // Some go home when the night falls, or the day breaks.
+        let there = game.world.borrow().creature(*npc).map(Creature::position);
+        let Some(there) = there else { continue };
         let near = (-3_i8..=3).flat_map(|dy| (-3_i8..=3).map(move |dx| (dx, dy)));
         let near = near.filter_map(|(dx, dy)| there.offset(dx, dy, 0));
         let went = near.into_iter().any(|place| {

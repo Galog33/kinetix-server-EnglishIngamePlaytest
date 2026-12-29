@@ -59,6 +59,7 @@ mod inventory;
 mod item;
 mod loyalty;
 mod mail;
+mod map_marks;
 mod market;
 mod money;
 mod monk;
@@ -145,6 +146,7 @@ pub use exchange::Overflow;
 pub use exiva::{ExivaRules, MOST_NAMED};
 pub use faction::Allegiance;
 pub use feat::{Feat, Moment};
+pub use festival::Bounty;
 pub use forge::{
     Forge, ForgeOrder, ForgeStock, Forging, Luck, TierCost, Work as ForgeWork, forge_costs,
 };
@@ -168,7 +170,10 @@ pub use hunt::{HuntView, HunterView, Impact, MOST_HUNTERS, Slain};
 pub use imbuing::{BLANK_SCROLL, Imbuing};
 pub use inventory::slot;
 pub use item::{Container, ContainerId, Item, ItemRef, Look, Place};
-pub use kinetix_data::festivals::Changes as Festivity;
+pub use kinetix_data::{
+    festivals::Changes as Festivity,
+    quests::{Mission, Quest},
+};
 pub use loyalty::{BADGES, Badge, Standing};
 pub use mail::Posted;
 pub use market::{CoinSale, MarketDay, MarketOrder, MarketSum, Step, market_fee};
@@ -192,7 +197,7 @@ pub use proficiency::{
 };
 pub use pvp::{Skull, Tactics};
 pub use quarry::{Elite, Quarry, Talisman};
-pub use quest_log::{Mission, MissionPlace, Quest, QuestBook, ShownMission};
+pub use quest_log::{MissionPlace, QuestBook, ShownMission};
 pub use quirk::{Blight, Icon};
 pub use raid::{RaidNews, RaidRefusal};
 pub use realm::Realm;

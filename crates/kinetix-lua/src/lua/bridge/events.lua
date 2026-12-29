@@ -45,9 +45,7 @@ local function answer(event, object, run, code)
 	for _, key in ipairs(object.keys) do
 		-- Whoever registered first keeps it, such as a script already rewritten
 		-- for this server.
-		if not native.answer(event, key[1], key[2], number, object.far or false) and event == "use" and key[1] == "type" then
-			kinetix.keep_older(key[2], number)
-		end
+		native.answer(event, key[1], key[2], number, object.far or false)
 	end
 	return true
 end
@@ -116,12 +114,12 @@ end
 
 local others = {
 	additem = function(self, run)
-		return answer("laid", self, function(moved, item, x, y, z)
+		return answer("laid", self, function(_, moved, item, x, y, z)
 			return run(old(moved), old(item) or nothing(), place_of(x, y, z))
 		end, run)
 	end,
 	removeitem = function(self, run)
-		return answer("lifted", self, function(moved, _, x, y, z)
+		return answer("lifted", self, function(_, moved, _, x, y, z)
 			return run(old(moved), place_of(x, y, z))
 		end, run)
 	end,

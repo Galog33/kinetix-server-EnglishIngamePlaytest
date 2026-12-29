@@ -1,0 +1,14 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Oramond"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U10_50.OramondQuest.QuestLine", at = 1 }
+
+[[missions]]
+number = 10360
+name = "To Take Roots"
+follows = "U10_50.OramondQuest.ToTakeRoots.Mission"
+from = 1
+to = 3000
+text = "Five Juicy roots from the outskirts of Rathleton may already help feed the poor. Try to find a city official to deliver them to or go to the Rathleton poor house."

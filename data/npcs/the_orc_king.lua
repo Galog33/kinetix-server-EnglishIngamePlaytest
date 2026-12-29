@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local creatures = { "Slime", "Slime", "Slime", "Orc Warlord", "Orc Warlord", "Orc Leader", "Orc Leader", "Orc Leader" }
 
 local npcHandler = npc("The Orc King", {
@@ -101,7 +102,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.OrcKing, 1)
-			if player:getCookiesDelivered() == 10 then
+			if fool.cookies(player:own()) == fool.VICTIMS then
 				player:addAchievement("Allow Cookies?")
 			end
 

@@ -1,3 +1,5 @@
+local lightbearer = include("events/lightbearer")
+
 local normalItems = {
 	{ 7439, 7440, 7443 },
 	{ 3599, 6507 },
@@ -64,7 +66,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "blazebringer") then
 		if player:hasMount(9) then
 			npcHandler:say("You already ride the Blazebringer. Ho-Ho-Ho!", npc, creature)
-		elseif Lightbearer.quest:isDone() and Lightbearer.countLit(player) == #Lightbearer.config.basins then
+		elseif lightbearer.is_true_bearer(player:own()) then
 			player:addMount(9)
 			npcHandler:say("You have lit all ten basins this year. The Blazebringer is yours!", npc, creature)
 		else

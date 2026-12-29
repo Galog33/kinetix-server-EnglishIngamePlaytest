@@ -67155,6 +67155,12 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="primarytype" value="tools"/>
 		<attribute key="weight" value="850"/>
 	</item>
+	<item id="36547" article="a" name="closed door">
+		<attribute key="type" value="door"/>
+	</item>
+	<item id="36548" article="an" name="open door">
+		<attribute key="type" value="door"/>
+	</item>
 	<item fromid="36549" toid="36554" name="sun mosaic">
 		<attribute key="weight" value="1000"/>
 	</item>

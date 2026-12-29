@@ -1,10 +1,19 @@
+local TOWNS = include("towns")
+
+local function greet_arrival(player, town)
+	local hint = TOWNS.arrival_hint(player:getVocation():getBaseId(), town)
+	if hint then
+		player:sendTutorial(hint)
+	end
+end
+
 local vocation = {}
 local town = {}
 local config = {
 	towns = {
-		["venore"] = TOWNS_LIST.VENORE,
-		["thais"] = TOWNS_LIST.THAIS,
-		["carlin"] = TOWNS_LIST.CARLIN,
+		["venore"] = TOWNS.VENORE,
+		["thais"] = TOWNS.THAIS,
+		["carlin"] = TOWNS.CARLIN,
 	},
 	vocations = {
 		["sorcerer"] = {
@@ -114,7 +123,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			player:teleportTo(Town(town[playerId]):getTemplePosition())
 			player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-			player:sendArrivalHint(town[playerId])
+			greet_arrival(player, town[playerId])
 		else
 			npcHandler:say("THEN WHAT? {KNIGHT}, {PALADIN}, {SORCERER}, {DRUID} OR {MONK}?", npc, creature)
 			npcHandler:setTopic(playerId, 2)

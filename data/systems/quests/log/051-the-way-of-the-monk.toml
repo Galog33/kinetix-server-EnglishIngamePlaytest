@@ -1,0 +1,26 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Way of the Monk"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U14_15.TheWayOfTheMonk.QuestLine", at = 1 }
+
+[[missions]]
+number = 10502
+name = "The Three-Fold Path"
+follows = "U14_15.TheWayOfTheMonk.Missions.TreeFoldPath"
+from = 1
+to = 3
+[missions.texts]
+1 = """
+You have learned about the Three-Fold Path from ambassador Manop on Dawnport. Follow the way of Merudri, train hard and you will become a true warrior monk. Start by visiting the four Merudri shrines on Dawnport and report back to Manop.
+
+Visited the first shrine: {U14_15.TheWayOfTheMonk.DawnportFirstShrine}/1
+Visited the second shrine: {U14_15.TheWayOfTheMonk.DawnportSecondShrine}/1
+Visited the third shrine: {U14_15.TheWayOfTheMonk.DawnportThirdShrine}/1
+Visited the fourth shrine: {U14_15.TheWayOfTheMonk.DawnportFourthShrine}/1"""
+2 = """
+You have chosen the path of the monk. Find the Blue Valley and visit the Enpa to learn more about the warrior monks and the way of the Merudri. Visit all {setting.monkQuestTotalShrines} shrines of the Merudri to complete your pilgrimage on the Tree-Fold Path. Consult Enpa-Dela Pema in the Blue Valley to reveal more about this journey.
+
+Most recent visited Merudri shrine: {U14_15.TheWayOfTheMonk.ShrinesCount}/{setting.monkQuestTotalShrines}"""
+3 = "You have visited all {setting.monkQuestTotalShrines} shrines."

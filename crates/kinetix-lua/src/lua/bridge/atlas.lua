@@ -7,8 +7,6 @@ local kinetix, parts = ...
 local native, classes = kinetix.native, parts.classes
 local Player, world = kinetix.members.creature, kinetix.members.world
 
-local atlas = {}
-
 -- What the mission has once every area was discovered.
 local ALL_DONE = 100000
 
@@ -49,9 +47,9 @@ local function note(player, storage, value, quiet)
 end
 
 -- The number of the mission changes with each point, so that who follows it
--- sees it move.
+-- sees it move. The engine has the words.
 function kinetix.hooks.explored(who, part, found, areas)
-	local log = rawget(_G, "Storage") and quest()
+	local log = quest()
 	local player = log and classes.old(who)
 	if not player then
 		return
@@ -65,32 +63,4 @@ function kinetix.hooks.explored(who, part, found, areas)
 	note(player, log.Questline, 1, true)
 end
 
--- What the two missions say. ASSUMED(15.40): the words.
-function atlas.after_library()
-	local Old = rawget(_G, "Player")
-	function Old:getDiscoveredAreas()
-		return native.areas_discovered(self), native.map_areas()
-	end
-
-	function Old:getExploringText()
-		local log = quest()
-		local value = log and self:getStorageValue(log.ASpeckOfLand) or -1
-		if value >= ALL_DONE then
-			return "You have discovered every subarea of Tibia."
-		end
-		local name = value > 0 and native.map_part_name(math.floor(value / 10))
-		if not name then
-			return "Explore a subarea of Tibia to find its points of interest."
-		end
-		return ("You have found %d points of interest in the subarea %s."):format(value % 10, name)
-	end
-
-	function Game.showRaid(name, raid)
-		return world.show_raid(name, raid and { at = raid.position, running = raid.running, starts = raid.startsAt })
-	end
-	classes.own(Old.getDiscoveredAreas)
-	classes.own(Old.getExploringText)
-	classes.own(Game.showRaid)
-end
-
-return atlas
+return {}

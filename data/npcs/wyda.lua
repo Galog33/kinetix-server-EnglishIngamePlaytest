@@ -1,3 +1,4 @@
+local fool = include("quests/fool")
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
 condition:addDamage(60, 2000, -10)
@@ -50,7 +51,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 			player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.Wyda, 1)
 			player:addCondition(condition)
-			if player:getCookiesDelivered() == 10 then
+			if fool.cookies(player:own()) == fool.VICTIMS then
 				player:addAchievement("Allow Cookies?")
 			end
 

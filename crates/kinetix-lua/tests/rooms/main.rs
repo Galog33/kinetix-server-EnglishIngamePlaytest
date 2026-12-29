@@ -45,6 +45,7 @@ mod svargrond_arena;
 mod threatened_dreams;
 mod world_changes;
 mod world_chests;
+mod world_events;
 mod world_items;
 mod world_monsters;
 mod world_passages;
@@ -56,6 +57,7 @@ use std::sync::{Arc, Mutex};
 use common::Game;
 use kinetix_core::{Position, Spot};
 use kinetix_game::{Creature, CreatureKind, MoveOrder, Player, UseOn};
+use kinetix_lua::Report;
 use tracing::subscriber::DefaultGuard;
 
 const HALL: Position = Position::new(32_369, 32_241, 7);
@@ -121,7 +123,11 @@ fn start() -> Game {
 }
 
 fn start_on(map: &str, hall: Position) -> Game {
-    let (mut game, report) = Game::on_the_map(map, hall);
+    let (game, report) = Game::on_the_map(map, hall);
+    with_friends(game, &report, hall)
+}
+
+fn with_friends(mut game: Game, report: &Report, hall: Position) -> Game {
     let left_out = report.broken.iter().chain(&report.waiting);
     let left_out: Vec<_> = left_out
         .filter(|it| {
@@ -133,6 +139,7 @@ fn start_on(map: &str, hall: Position) -> Game {
                 "scripts/objects",
                 "scripts/floors",
                 "scripts/world",
+                "events",
             ]
             .iter()
             .any(|part| it.contains(part))

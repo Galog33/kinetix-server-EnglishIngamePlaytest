@@ -148,8 +148,7 @@ return function(use)
 			use.player:say("You got Neutral matter.")
 		end
 	else
-		-- The pumpkin of Halloween is still with its event.
-		return skinning.try(use, corpses, "Skin-Deep", 500) or use.older()
+		return skinning.try(use, corpses, "Skin-Deep", 500)
 	end
 	return true
 end

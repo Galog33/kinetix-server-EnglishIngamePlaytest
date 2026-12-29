@@ -251,12 +251,14 @@ local function monster(name, given)
 end
 
 -- Files of monsters call it by this name, which scripts may use for something
--- else before and after.
+-- else before and after. They may ask for what the scripts share.
 function monsters.reading(run)
-	local before = rawget(_G, "monster")
+	local before, included = rawget(_G, "monster"), rawget(_G, "include")
 	rawset(_G, "monster", monster)
+	rawset(_G, "include", kinetix.environment.include)
 	run()
 	rawset(_G, "monster", before)
+	rawset(_G, "include", included)
 end
 
 type_meta.__newindex = assign

@@ -145,8 +145,10 @@ impl Context {
     fn answer_life(&self, lua: &Lua, trigger: Trigger) {
         match trigger {
             Trigger::Use { .. } | Trigger::Step { .. } => {}
-            Trigger::Laid { item, at } => self.answer_item(lua, Event::Laid, item, at),
-            Trigger::Lifted { item, at } => self.answer_item(lua, Event::Lifted, item, at),
+            Trigger::Laid { id, item, at } => self.answer_item(lua, Event::Laid, id, (item, at)),
+            Trigger::Lifted { id, item, at } => {
+                self.answer_item(lua, Event::Lifted, id, (item, at));
+            }
             Trigger::Worn { id, item, slot, on } => {
                 let event = if on { Event::Worn } else { Event::TakenOff };
                 if let Some(number) = self.wear_handler(event, item) {
@@ -505,10 +507,20 @@ impl Context {
 
     /// Something was put on a tile, for which the things there answer, or
     /// taken from it, for which it answers itself.
-    fn answer_item(&self, lua: &Lua, event: Event, moved: ItemHandle, at: Position) {
+    fn answer_item(
+        &self,
+        lua: &Lua,
+        event: Event,
+        id: CreatureId,
+        (moved, at): (ItemHandle, Position),
+    ) {
         if event == Event::Lifted {
             if let Some(number) = self.handler_of(event, moved) {
-                self.call(lua, number, (Thing(moved), None::<Thing>, at.x, at.y, at.z));
+                self.call(
+                    lua,
+                    number,
+                    (Who(id), Thing(moved), None::<Thing>, at.x, at.y, at.z),
+                );
             }
             return;
         }
@@ -544,7 +556,7 @@ impl Context {
                 continue;
             }
             let item = item.map(Thing);
-            self.call(lua, number, (Thing(moved), item, at.x, at.y, at.z));
+            self.call(lua, number, (Who(id), Thing(moved), item, at.x, at.y, at.z));
         }
     }
 

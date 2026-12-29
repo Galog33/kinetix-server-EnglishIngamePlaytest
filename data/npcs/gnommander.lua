@@ -1,4 +1,13 @@
+local spike = include("quests/spike")
 local talkState = {}
+
+-- What each part costs in fame, and the rest by the word that asks for it.
+local FAME = 100
+local parts = {
+	basic = { name = "basic outfit", price = 1000, level = 25 },
+	first = { name = "first addon", price = 2000, level = 50, addon = 1 },
+	second = { name = "second addon", price = 3000, level = 80, addon = 2 },
+}
 local speech = {
 	"I'm the operating commander of the Spike, the latest great accomplishment of the gnomish race.",
 	"The Spike is a crystal structure, created by our greatest crystal experts. It has grown from a crystal the size of my fist to the structure you see here and now.",
@@ -34,7 +43,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "worthy") then
-		if player:getFamePoints() < 100 then
+		if spike.fame(player:own()) < FAME then
 			return npcHandler:say("You are not worthy of a special reward yet.", npc, creature)
 		end
 
@@ -42,91 +51,36 @@ local function creatureSayCallback(npc, creature, type, message)
 		return npcHandler:say("You can acquire the {basic} outfit for 1000 Gold, the {first} addon for 2000 gold and the {second} addon for 3000 gold. Which do you want to buy?", npc, creature)
 	end
 
-	if talkState[playerId] == "worthy" then
-		if MsgContains(message, "basic") then
-			if creature:getLevel() < 25 then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have enough level yet.", npc, creature)
-			end
-
-			if player:hasOutfit(player:getSex() == 0 and 575 or 574) then
-				talkState[playerId] = nil
-				return npcHandler:say("You already have that outfit.", npc, creature)
-			end
-
-			talkState[playerId] = "basic"
-			return npcHandler:say("Do you want to buy the basic outfit for 1000 Gold?", npc, creature)
-		elseif MsgContains(message, "first") then
-			if creature:getLevel() < 50 then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have enough level yet.", npc, creature)
-			end
-
-			if not player:hasOutfit(player:getSex() == 0 and 575 or 574) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have the Cave Explorer outfit.", npc, creature)
-			end
-
-			if player:hasOutfit(player:getSex() == 0 and 575 or 574, 1) then
-				talkState[playerId] = nil
-				return npcHandler:say("You already have that addon.", npc, creature)
-			end
-
-			talkState[playerId] = "first"
-			return npcHandler:say("Do you want to buy the first addon for 2000 Gold?", npc, creature)
-		elseif MsgContains(message, "second") then
-			if creature:getLevel() < 80 then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have enough level yet.", npc, creature)
-			end
-
-			if not player:hasOutfit(player:getSex() == 0 and 575 or 574) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have the Cave Explorer outfit.", npc, creature)
-			end
-
-			if player:hasOutfit(player:getSex() == 0 and 575 or 574, 2) then
-				talkState[playerId] = nil
-				return npcHandler:say("You already have that addon.", npc, creature)
-			end
-
-			talkState[playerId] = "second"
-			return npcHandler:say("Do you want to buy the second addon for 3000 Gold?", npc, creature)
-		end
-	end
-
-	if talkState[playerId] == "basic" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(1000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
+	local chosen = talkState[playerId]
+	talkState[playerId] = nil
+	local outfit = player:getSex() == 0 and 575 or 574
+	if chosen == "worthy" then
+		for word, part in pairs(parts) do
+			if MsgContains(message, word) then
+				if creature:getLevel() < part.level then
+					return npcHandler:say("You do not have enough level yet.", npc, creature)
+				elseif part.addon and not player:hasOutfit(outfit) then
+					return npcHandler:say("You do not have the Cave Explorer outfit.", npc, creature)
+				elseif player:hasOutfit(outfit, part.addon or 0) then
+					return npcHandler:say("You already have that " .. (part.addon and "addon" or "outfit") .. ".", npc, creature)
+				end
+				talkState[playerId] = word
+				return npcHandler:say(("Do you want to buy the %s for %d Gold?"):format(part.name, part.price), npc, creature)
 			end
 		end
-		player:removeFamePoints(100)
-		player:addOutfit(player:getSex() == 0 and 575 or 574)
-		talkState[playerId] = nil
-		return npcHandler:say("Here it is.", npc, creature)
-	elseif talkState[playerId] == "first" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(2000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
-			end
+	elseif parts[chosen] and MsgContains(message, "yes") then
+		local part = parts[chosen]
+		if spike.fame(player:own()) < FAME then
+			return npcHandler:say("You are not worthy of a special reward yet.", npc, creature)
+		elseif not player:removeMoney(part.price) then
+			return npcHandler:say("You do not have that money.", npc, creature)
 		end
-		player:removeFamePoints(100)
-		player:addOutfitAddon(player:getSex() == 0 and 575 or 574, 1)
-		talkState[playerId] = nil
-		return npcHandler:say("Here it is.", npc, creature)
-	elseif talkState[playerId] == "second" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(3000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
-			end
+		spike.spend(player:own(), FAME)
+		if part.addon then
+			player:addOutfitAddon(outfit, part.addon)
+		else
+			player:addOutfit(outfit)
 		end
-		player:removeFamePoints(100)
-		player:addOutfitAddon(player:getSex() == 0 and 575 or 574, 2)
-		talkState[playerId] = nil
 		return npcHandler:say("Here it is.", npc, creature)
 	end
 	return true

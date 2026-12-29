@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Anniversary Calendar: opens the calendar and, in its last days, hands out the Anniversary Mounts. What they are and
--- when comes from data/systems/anniversary-calendar. global/scripts/world_changes/anniversary_calendar.lua brings him.
+-- when comes from data/systems/anniversary-calendar. data/scripts/events/visitors.lua brings him.
 -- ASSUMED(15.40): the outfit and the texts, which no source shows; the place (depot of Thais) is from the official news
 local npcHandler = npc("Desmond Cheers", {
 	outfit = { look = 128, head = 77, body = 94, legs = 87, feet = 114 },

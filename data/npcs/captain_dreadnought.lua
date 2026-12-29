@@ -1,7 +1,16 @@
+local TOWNS = include("towns")
+
+local function greet_arrival(player, town)
+	local hint = TOWNS.arrival_hint(player:getVocation():getBaseId(), town)
+	if hint then
+		player:sendTutorial(hint)
+	end
+end
+
 local moneyToNeedDonation = 500 --value in gold coins (ex: 500 = 500gp, 10000 = 10k)
 -- List of all towns to ask about and to sail to
 local towns = {
-	[TOWNS_LIST.AB_DENDRIEL] = {
+	[TOWNS.AB_DENDRIEL] = {
 		name = "Ab'dendriel",
 		about = {
 			"Main city of the elves - lots of trees, bug milk and stuff that easily burns ...",
@@ -12,7 +21,7 @@ local towns = {
 		message = "So it's Ab'Dendriel, the tree city of the elves you chose as your new home?",
 		destination = { x = 32734, y = 31668, z = 6 },
 	},
-	[TOWNS_LIST.ANKRAHMUN] = {
+	[TOWNS.ANKRAHMUN] = {
 		name = "Ankrahmun",
 		about = { "Desert pyramid city close to the ocean, some underground tombs where I heard it's not bad hunting." },
 		canBeSailed = true,
@@ -20,7 +29,7 @@ local towns = {
 		message = "So it's Ankrahmun, the city you chose as your new home?",
 		destination = { x = 33092, y = 32883, z = 6 },
 	},
-	[TOWNS_LIST.CARLIN] = {
+	[TOWNS.CARLIN] = {
 		name = "Carlin",
 		about = {
 			"A city ruled by forthright independent women. \z
@@ -31,7 +40,7 @@ local towns = {
 		message = "So it's Carlin, the city under women's rule, a rival to Thais you chose as your new home?",
 		destination = { x = 32387, y = 31820, z = 6 },
 	},
-	[TOWNS_LIST.DARASHIA] = {
+	[TOWNS.DARASHIA] = {
 		name = "Darashia",
 		about = {
 			"One of the two desert cities. \z
@@ -42,7 +51,7 @@ local towns = {
 		message = "So it's Darashia, the city you chose as your new home?",
 		destination = { x = 33289, y = 32481, z = 6 },
 	},
-	[TOWNS_LIST.EDRON] = {
+	[TOWNS.EDRON] = {
 		name = "Edron",
 		about = {
 			"Quiet little castle city on an island in the north-eastern part of Tibia. \z
@@ -53,12 +62,12 @@ local towns = {
 		message = "So it's Edron, the city you chose as your new home?",
 		destination = { x = 33175, y = 31764, z = 6 },
 	},
-	[TOWNS_LIST.KAZORDOON] = {
+	[TOWNS.KAZORDOON] = {
 		name = "Kazordoon",
 		about = { "The underground dwarven city. Doesn't have a real harbour, so I can't bring you there, sorry." },
 		canBeSailed = false,
 	},
-	[TOWNS_LIST.LIBERTY_BAY] = {
+	[TOWNS.LIBERTY_BAY] = {
 		name = "Liberty Bay",
 		about = {
 			"Liberty Bay is on an island group in the South Seas. Ah, home sweet home. Err. I mean, \z
@@ -69,7 +78,7 @@ local towns = {
 		message = "So it's Liberty Bay, the city you chose as your new home?",
 		destination = { x = 32285, y = 32892, z = 6 },
 	},
-	[TOWNS_LIST.PORT_HOPE] = {
+	[TOWNS.PORT_HOPE] = {
 		name = "Port Hope",
 		about = {
 			"Port Hope is an outpost right in the middle of the jungle. ...",
@@ -81,7 +90,7 @@ local towns = {
 		message = "So it's Port Hope, the city you chose as your new home?",
 		destination = { x = 32527, y = 32784, z = 6 },
 	},
-	[TOWNS_LIST.SVARGROND] = {
+	[TOWNS.SVARGROND] = {
 		name = "Svargrond",
 		about = {
 			"Negative, can't bring you there. You gotta pass some sort of Barbarian test \z
@@ -89,7 +98,7 @@ local towns = {
 		},
 		canBeSailed = false,
 	},
-	[TOWNS_LIST.THAIS] = {
+	[TOWNS.THAIS] = {
 		name = "Thais",
 		about = {
 			"Old-school city. Actually the oldest main city in Tibia. \z
@@ -100,7 +109,7 @@ local towns = {
 		message = "So it's Thais, the oldest of the human kingdoms you chose as your new home?",
 		destination = { x = 32310, y = 32210, z = 6 },
 	},
-	[TOWNS_LIST.VENORE] = {
+	[TOWNS.VENORE] = {
 		name = "Venore",
 		about = {
 			"Hohoh, one of the richest cities, filled with merchants and LOOT! Err. \z
@@ -113,7 +122,7 @@ local towns = {
 			the rich swamp city of traders, recommended for new heroes, that you chose as your new home?",
 		destination = { x = 32954, y = 32022, z = 6 },
 	},
-	[TOWNS_LIST.YALAHAR] = {
+	[TOWNS.YALAHAR] = {
 		name = "Yalahar",
 		about = {
 			"Now that must be one of the biggest cities I've ever seen. \z
@@ -124,7 +133,7 @@ local towns = {
 	},
 }
 
-local defaultTown = TOWNS_LIST.THAIS
+local defaultTown = TOWNS.THAIS
 local townNames = { all = "", free = "", premium = "" }
 local function buildStrings()
 	local townsList = { all = {}, free = {}, premium = {} }
@@ -239,7 +248,7 @@ local function townTravelHandler(npc, creature, message, keywords, parameters, n
 		player:teleportTo(towns[townId].destination)
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		player:setStorageValue(Storage.Dawnport.Mainland, 1)
-		player:sendArrivalHint(townId)
+		greet_arrival(player, townId)
 		npcHandler:say(
 			"Cast off! Don't forget to talk to the guide at the port for directions to nearest bars... err, shops and \z
 			bank and such!",

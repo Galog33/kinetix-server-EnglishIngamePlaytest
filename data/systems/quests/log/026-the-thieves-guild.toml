@@ -1,0 +1,97 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "The Thieves Guild"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_2.TheThievesGuildQuest.Questline", at = 1 }
+
+[[missions]]
+number = 10280
+name = "Mission 1: Ivory Poaching"
+follows = "U8_2.TheThievesGuildQuest.Mission01"
+from = 1
+to = 2
+[missions.texts]
+1 = "Dorian wants you to collect 10 elephant tusks and deliver them to him."
+2 = "You delivered the ten tusks to Dorian."
+
+[[missions]]
+number = 10281
+name = "Mission 2: Burglary"
+follows = "U8_2.TheThievesGuildQuest.Mission02"
+from = 1
+to = 3
+[missions.texts]
+1 = "Dorian wants you to steal a vase from Sarina, the owner of Carlin's general store."
+2 = "You have stolen the vase, report back to Dorian!"
+3 = "You have delivered the stolen vase to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10282
+name = "Mission 3: Invitation"
+follows = "U8_2.TheThievesGuildQuest.Mission03"
+from = 1
+to = 3
+[missions.texts]
+1 = "Your task is to somehow convince Oswald to hand you an invitation to the king's ball."
+2 = "You have received the invitation to the King's ball, report back to Dorian!"
+3 = "You have delivered the invitation to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10283
+name = "Mission 4: Bridge Robbery"
+follows = "U8_2.TheThievesGuildQuest.Mission04"
+from = 1
+to = 8
+[missions.texts]
+1 = "Dorian wants you to find a forger in the outlaw camp, go talk to Snake eye."
+2 = "Snake Eye told you to visit Ahmet in Ankrahmun."
+3 = "Ahmet told you that he will only help a friend and asked you to kill at least one Nomad."
+4 = "You have killed a Nomad, go back to Ahmet!"
+5 = "You have received the forged documents from Ahmet, next is to get a disguise from Percybald in Venore!"
+6 = "You have received the dwarf disguise from Percybald. Now go do the deal with Nurik."
+7 = "You have traded the forged documents for the painting, report back to Dorian."
+8 = "You have delivered the painting to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10284
+name = "Mission 5: Enforcing Debts"
+follows = "U8_2.TheThievesGuildQuest.Mission05"
+from = 1
+to = 2
+[missions.texts]
+1 = "Your mission is to travel to Tiquanda. Fina a hidden smuggler cave to the north of Port Hope and try to retrieve the valuable goblet which Dorian is looking for. Once you got it, bring it to him."
+2 = "You have delivered the golden goblet to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10285
+name = "Mission 6: Fishnapping"
+follows = "U8_2.TheThievesGuildQuest.Mission06"
+from = 1
+to = 4
+[missions.texts]
+1 = "Dorian wants you to fishnap Theodore Loveless' fish, first you need to get the key to his room. Talk to Chantalle in Liberty Bay."
+2 = "You have received the key for Theodore Loveless' room, time to fishnap his fish!"
+3 = "You have fishnapped Theodore Loveless' fish, deliver it to Dorian."
+4 = "You have delivered the fish to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10286
+name = "Mission 7: Blackmail"
+follows = "U8_2.TheThievesGuildQuest.Mission07"
+from = 1
+to = 2
+[missions.texts]
+1 = "Your current task is to find compromising information about one of the Venore city guards, no matter how. A good starting point might be in their barracks."
+2 = "You have delivered the compromising letter to Dorian, ask him for a new mission!"
+
+[[missions]]
+number = 10287
+name = "Mission 8: Message"
+follows = "U8_2.TheThievesGuildQuest.Mission08"
+from = 1
+to = 3
+[missions.texts]
+1 = "Dorian wants you to deliver a message to his competitors in the dark cathedral."
+2 = "You have put up the message, report back to Dorian."
+3 = "You have reported back that you have completed the mission, Dorian now allows you to trade with Black Bert."

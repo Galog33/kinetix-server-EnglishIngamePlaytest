@@ -1,0 +1,36 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Spirithunters Quest"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U8_7.SpiritHunters.Mission01", at = 1 }
+
+[[missions]]
+number = 10426
+name = "Method"
+follows = "U8_7.SpiritHunters.Mission01"
+from = 1
+to = 2
+[missions.texts]
+1 = "Use the item on the tombstones."
+2 = "You have used these item in the tombstones."
+
+[[missions]]
+number = 10427
+name = "First Mission"
+follows = "U8_7.SpiritHunters.Mission01"
+from = 2
+to = 4
+[missions.texts]
+3 = "Talk to Sinclair and take the ghost residue."
+4 = "You got the ghost waste."
+
+[[missions]]
+number = 10428
+name = "Second Mission"
+follows = "U8_7.SpiritHunters.Mission01"
+from = 4
+to = 6
+[missions.texts]
+5 = "You need to get more samples of ghosts."
+6 = "You got all the ghost scraps."
