@@ -378,6 +378,7 @@ impl Complaints {
 /// Someone with the level and the backpack to go anywhere.
 fn veteran() -> Game {
     let mut game = start();
+    game.is_hardy = true;
     let experience = kinetix_game::experience_for_level(100);
     let grow = format!("Game.getPlayers()[1]:addExperience({experience})");
     game.engine.run_old("grow", &grow).unwrap();
@@ -2531,6 +2532,7 @@ fn medium_quests_keep_their_smaller_steps() {
     // The tree of the Paradox Tower holds its trap under a weight.
     let health = |game: &Game| game.world.borrow().creature(game.player).unwrap().health();
     game.put(3031, (32_502, 31_890, 7));
+    game.world.borrow_mut().set_health(game.player, u32::MAX);
     let before = health(&game);
     game.enter(32_497, 31_888, 7);
     assert_eq!(health(&game), before);

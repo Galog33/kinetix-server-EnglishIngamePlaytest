@@ -31,6 +31,9 @@ pub struct Game {
     pub engine: Engine,
     pub player: CreatureId,
     pub now: u64,
+    /// Whether the tester is healed as time goes by, for tests that go to
+    /// places where something waits.
+    pub is_hardy: bool,
 }
 
 pub fn own_scripts() -> PathBuf {
@@ -77,6 +80,7 @@ impl Game {
             engine,
             player,
             now: 1_000,
+            is_hardy: false,
         };
         game.engine.settle(game.now);
         game
@@ -165,6 +169,9 @@ impl Game {
             let timer = self.engine.next_timer_at();
             let when = next.into_iter().chain(timer).min().unwrap_or(end);
             self.now = self.now.max(when.min(end));
+            if self.is_hardy {
+                self.world.borrow_mut().set_health(self.player, u32::MAX);
+            }
             while self.world.borrow_mut().take_due(self.now) {
                 self.engine.settle(self.now);
             }

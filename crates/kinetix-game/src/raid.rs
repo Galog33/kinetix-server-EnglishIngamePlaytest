@@ -315,7 +315,8 @@ impl World {
                 let day = u64::from(DAY);
                 let since = (last + day - self.raids.save_at) % day;
                 let every = u64::from(hours) * HOUR;
-                Some(last - since + ((since / every + 1) * every).min(day))
+                // Added first: a clock near zero has nothing to take from.
+                Some(last + ((since / every + 1) * every).min(day) - since)
             }
         }
     }

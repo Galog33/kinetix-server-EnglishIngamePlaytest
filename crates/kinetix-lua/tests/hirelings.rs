@@ -103,7 +103,9 @@ impl Game {
 
     fn hireling(&self) -> Option<CreatureId> {
         let world = self.world.borrow();
-        world.npcs().map(|(id, _)| id).next()
+        // Others may come to this small map by themselves.
+        let mut all = world.npcs().map(|(id, _)| id);
+        all.find(|&id| world.hireling(id).is_some())
     }
 
     /// Uses the first lamp, as a player does: from the window of its box.
