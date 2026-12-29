@@ -47,7 +47,12 @@ impl Chance {
 
     /// True `times` in `total`.
     pub fn one_in(&mut self, times: u32, total: u32) -> bool {
-        self.0.u32(0..total.max(1)) < times
+        self.below(total) < times
+    }
+
+    /// Any number below `total`, for who has to know by how much.
+    pub fn below(&mut self, total: u32) -> u32 {
+        self.0.u32(0..total.max(1))
     }
 
     pub fn pick<'a, T>(&mut self, options: &'a [T]) -> Option<&'a T> {

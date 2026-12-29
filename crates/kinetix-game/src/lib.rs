@@ -11,6 +11,7 @@ mod barter;
 mod bazaar;
 mod bestiary;
 mod blame;
+mod bonus;
 mod boost;
 mod bosstiary;
 mod browse;
@@ -76,6 +77,7 @@ mod player;
 mod podium;
 mod poise;
 mod pouch;
+mod powers;
 mod presence;
 mod prey;
 mod proficiency;
@@ -125,6 +127,7 @@ pub use atlas::{MapNews, MapRaid, Occurrence, PartView};
 pub use bazaar::{Announcement, Argument, Arguments, Proposal, SaleTimes, SellerFacts};
 pub use bestiary::{Beast, CharmOrder, Funds, Hunts, OwnCharm, Tally};
 pub use blame::Murder;
+pub use bonus::{Bonus, BonusKind, WaitKind};
 pub use boost::{Boosts, Favor};
 pub use bosstiary::{
     BOOSTED_BOSS_BONUS, BOOSTED_BOSS_KILLS, Boosted, Boss, BossPlaces, BossRank, SECOND_PLACE,
@@ -193,6 +196,7 @@ pub use player::{
 pub use podium::{Display, PodiumKind, Shown, podium_name, podium_outfit};
 pub use poise::Poise;
 pub use pouch::{MOST_IN_POUCH, PouchMode};
+pub use powers::{Leech, Power, PowerUse};
 pub use prey::{
     ANY_CARDS, BONUS_CARDS, MOST_CARDS, PREYS, Prey, PreyBonus, PreyOrder, PreyRenewal, Preys,
 };

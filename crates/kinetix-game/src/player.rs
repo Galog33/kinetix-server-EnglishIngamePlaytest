@@ -88,6 +88,8 @@ pub struct Player {
     pub wheel: crate::Wheel,
     pub masteries: crate::Masteries,
     pub(crate) tiers: crate::tier::Moment,
+    /// What its powers did and it was not told yet.
+    pub(crate) powers: Vec<crate::PowerUse>,
     /// What the calendar adds to its experience, in a hundred.
     pub(crate) calendar_percent: u16,
     pub(crate) risk: crate::hazard::Risk,

@@ -167,6 +167,11 @@ impl Charm {
         self.sting().is_some() || self == Self::Carnage
     }
 
+    /// Whether it does damage of its own, and not only helps that of others.
+    pub(crate) fn hurts(self) -> bool {
+        self.sting().is_some() || matches!(self, Self::Parry | Self::Carnage)
+    }
+
     /// Those that hurt by themselves: the element and what it looks like.
     fn sting(self) -> Option<(Element, u16)> {
         Some(match self {
@@ -304,6 +309,7 @@ impl World {
             if !works || !self.happens(strength + luck) {
                 continue;
             }
+            self.note_charm(by, charm, 0);
             if let Some((_, look)) = charm.sting() {
                 let amount = self.sting_of(charm, by, health);
                 if look != 0 {
@@ -384,11 +390,13 @@ impl World {
         if let Some((charm, strength)) = charms.minor {
             match charm {
                 Charm::AdrenalineBurst if self.happens(strength) => {
+                    self.note_charm(target, charm, 0);
                     self.afflict(target, &hurry(Ailment::Haste, (2.5, 40.0)), None);
                     let text = "Your movements were bursted. (adrenaline burst charm)";
                     self.tell_charm(target, text);
                 }
                 Charm::Numb if self.happens(strength) => {
+                    self.note_charm(target, charm, 0);
                     self.halt(by);
                     self.tell_charm(target, "You numbed a monster. (numb charm)");
                 }
@@ -404,12 +412,14 @@ impl World {
             return false;
         }
         if charm == Charm::Dodge {
+            self.note_charm(target, charm, amount);
             if let Some(at) = self.creature(target).map(Creature::position) {
                 self.show_effect(at, effect::POFF);
             }
             self.tell_charm(target, "You dodged an attack. (dodge charm)");
             return true;
         }
+        self.note_charm(target, charm, 0);
         self.tell_charm(target, "You parried an attack. (parry charm)");
         self.sting(target, by, Charm::Parry, amount);
         false
@@ -435,6 +445,7 @@ impl World {
         if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
             player.hunts.cleansed = Some((kind, until));
         }
+        self.note_charm(id, Charm::Cleanse, 0);
         self.tell_charm(id, "You purified an attack. (cleanse charm)");
     }
 
@@ -449,6 +460,7 @@ impl World {
             return;
         };
         let (at, health) = (monster.position(), monster.max_health());
+        self.note_charm(by, Charm::Carnage, 0);
         let level = self.creature(by).and_then(Creature::player);
         let level = level.map_or(0, |player| player.level);
         let amount = share(health, 15).min(level.saturating_mul(6));

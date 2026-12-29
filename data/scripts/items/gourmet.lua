@@ -158,7 +158,8 @@ local dishes = {
 on.use({
 	type = items.types(dishes),
 	run = function(use)
-		local player, dish = use.player, dishes[use.item:type()]
+		local player, kind = use.player, use.item:type()
+		local dish = dishes[kind]
 		local wait = dish.wait or "special-foods-cooldown"
 		if player:wait_left(wait) > 0 then
 			return player:refuse(dish.hireling and "You're still too full to eat any gourmet dishes for a while."
@@ -171,7 +172,7 @@ on.use({
 		if result ~= "keep" and result ~= "paid" then
 			use.item:remove(1)
 		end
-		player:start_wait(wait, 10 * MINUTE)
+		player:start_wait(wait, 10 * MINUTE, { food = kind })
 		if dish.text then
 			player:message(dish.text)
 		end

@@ -55,7 +55,7 @@ local function drink(use)
 	if left > 0 then
 		player:refuse(("You must wait %s before using %s again."):format(words.time(left), name))
 	elseif item:remove(1) then
-		player:start_wait(wait, setting("tibiadromeConcoctionCooldown"))
+		player:start_wait(wait, setting("tibiadromeConcoctionCooldown"), { potion = kind })
 		if once[kind] then
 			return once[kind](player)
 		end

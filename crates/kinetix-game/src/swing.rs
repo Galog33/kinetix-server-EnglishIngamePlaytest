@@ -203,8 +203,10 @@ impl World {
         if shoots && distance <= 1 {
             self.advise(id, Moment::TooClose);
         }
-        if let Some(turns) = self.weapon_turns(id) {
-            turn(&mut attack.strike.blow, turns);
+        if let Some((number, turns)) = self.weapon_turns(id)
+            && turn(&mut attack.strike.blow, turns)
+        {
+            attack.strike.blow.imbued = Some(number);
         }
         if distance > attack.range.into() || !self.can_shoot(from, to) {
             return false;
@@ -458,7 +460,7 @@ impl World {
         };
         let attack = attack.saturating_add(self.perk_attack(id));
         let extra = element.map_or(0, |(_, attack)| attack);
-        if let (0, Some((element, percent))) = (extra, self.weapon_turns(id)) {
+        if let (0, Some((_, (element, percent)))) = (extra, self.weapon_turns(id)) {
             let part = u32::from(attack) * u32::from(percent) / 100;
             return WeaponFacts {
                 kind: skill,
@@ -617,20 +619,21 @@ impl Strike {
 
 /// Turns part of the physical damage into an element. What already has some
 /// of another stays as it is.
-fn turn(blow: &mut Blow, (element, percent): (Element, u8)) {
+fn turn(blow: &mut Blow, (element, percent): (Element, u8)) -> bool {
     let Some(whole) = blow.amount.filter(|_| blow.element == Element::Physical) else {
-        return;
+        return false;
     };
     let before = match blow.second {
         None => (0, 0),
         Some((_, (0, 0))) => (0, 0),
         Some((known, amount)) if known == element => amount,
-        Some(_) => return,
+        Some(_) => return false,
     };
     let part = |amount| crate::combat::share(amount, percent.into());
     let turned = (part(whole.0), part(whole.1));
     blow.amount = Some((whole.0 - turned.0, whole.1 - turned.1));
     blow.second = Some((element, (before.0 + turned.0, before.1 + turned.1)));
+    true
 }
 
 fn blow(

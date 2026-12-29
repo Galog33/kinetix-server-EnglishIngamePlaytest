@@ -70,6 +70,7 @@ impl World {
             // The level or the weapon itself may not be the same any more.
             self.refresh_perks(id);
             self.review_tiers(id);
+            self.tell_powers(id);
             if self
                 .creature(id)
                 .is_some_and(|it| it.heeds.has(Heeds::THINKS))

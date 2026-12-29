@@ -13,6 +13,7 @@ mod chat;
 mod clients;
 mod desk;
 mod exiva;
+mod extended;
 mod forge;
 mod friends;
 mod handling;
@@ -619,7 +620,8 @@ impl Game {
             return;
         };
         // Only what the client sends by itself says nothing about the player.
-        if message != ClientMessage::Ping {
+        let is_automatic = matches!(message, ClientMessage::Ping | ClientMessage::Extended(_));
+        if !is_automatic {
             self.world.borrow_mut().note_activity(id);
         }
         match message {
@@ -1005,6 +1007,7 @@ impl Game {
             ClientMessage::ComeBack => {
                 let _ = self.scripts.receive(id, 0x0F, &[], now);
             }
+            ClientMessage::Extended(request) => self.answer_extended(id, request),
             ClientMessage::PingBack | ClientMessage::About => {}
         }
     }

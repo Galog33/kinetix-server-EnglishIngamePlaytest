@@ -45,6 +45,10 @@ pub struct Session {
     pub shown: HashMap<u32, Shown>,
     /// The last page shown, which may be reported.
     pub page: Option<Page>,
+    /// Whether it is OTClient, which has windows the official one does not.
+    pub extended: bool,
+    /// When what those windows show may be asked for again.
+    pub may_ask_at: u64,
 }
 
 impl Session {
@@ -61,6 +65,8 @@ impl Session {
             tracks_imbuements: false,
             shown: HashMap::new(),
             page: None,
+            extended: false,
+            may_ask_at: 0,
         }
     }
 

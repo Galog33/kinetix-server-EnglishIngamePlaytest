@@ -75,6 +75,10 @@ pub struct Mark {
     pub onslaught: bool,
     /// The charm that dealt it or made it stronger.
     pub charm: Option<crate::Charm>,
+    /// The imbuement that turned the second part of it into its element.
+    pub imbued: Option<u16>,
+    /// For what a blow gives back to who dealt it.
+    pub leech: Option<crate::Leech>,
 }
 
 /// Something that happened and that players nearby may need to know.
@@ -271,6 +275,15 @@ pub enum GameEvent {
     Impact {
         id: CreatureId,
         impact: crate::Impact,
+    },
+    /// What favors a player, or what it waits for, is not as before.
+    BonusesChanged {
+        id: CreatureId,
+    },
+    /// What charms, imbuements and tiers of a player did in the last second.
+    PowersUsed {
+        id: CreatureId,
+        uses: Vec<crate::PowerUse>,
     },
     /// A monster died, for those who hunted it together.
     Slain {

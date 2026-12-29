@@ -90,8 +90,17 @@ function Player:wait_left(name)
 	return math.max(0, (native.data(self, wait_name(name)) or 0) - os.time())
 end
 
-function Player:start_wait(name, seconds)
+-- `shown`, as { food = 28484 } or { potion = 36724 }, tells the player that the
+-- wait is for this item, in the windows of OTClient.
+function Player:start_wait(name, seconds, shown)
 	native.set_data(self, wait_name(name), os.time() + whole(seconds, "seconds", 1, 366 * 86400))
+	if shown then
+		local kind, item = next(shown)
+		if kind ~= "food" and kind ~= "potion" then
+			error("a wait is shown as { food = item } or { potion = item }", 2)
+		end
+		native.show_wait(self, tostring(name), kind, whole(item, kind, 1, 65535), seconds)
+	end
 end
 
 ----------------------------------------------------------------------- looks

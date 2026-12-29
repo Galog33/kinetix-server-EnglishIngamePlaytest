@@ -301,7 +301,7 @@ impl World {
                 .iter()
                 .map(|(more, _)| 1.0 + f64::from(*more) / 10_000.0)
                 .product::<f64>();
-            self.fill(
+            let by_gut = self.fill(
                 container,
                 &kind.loot,
                 0,
@@ -311,6 +311,9 @@ impl World {
                     ..Draw::usual()
                 },
             );
+            if by_gut && let Some((owner, _, _)) = owner {
+                self.note_charm(owner, crate::Charm::Gut, 0);
+            }
             if let Some((type_id, count)) = self.slivers_of(id)
                 && let Some(slivers) = self.create_item(type_id, count)
             {
@@ -439,15 +442,17 @@ impl World {
         player.is_some_and(|player| player.stamina_minutes > TIRED)
     }
 
-    /// Draws each possible item.
+    /// Draws each possible item. Returns whether something is there only
+    /// because of the gut charm.
     pub(crate) fn fill(
         &mut self,
         container: crate::ContainerId,
         loot: &[Drop],
         depth: u8,
         draw: Draw<'_>,
-    ) {
+    ) -> bool {
         const DEEPEST: u8 = 4;
+        let mut by_gut = false;
         for drop in loot {
             let kind = self.types.get(drop.type_id);
             let stackable = kind.is_some_and(|kind| kind.stackable());
@@ -457,14 +462,21 @@ impl World {
             }
             let is_product = self.types.notes(drop.type_id).is_some_and(|it| it.product);
             let gut = if is_product { draw.gut } else { 0 };
-            let more = draw.odds_of(drop.type_id) * f64::from(10_000 + gut) / 10_000.0;
-            let chance = f64::from(drop.chance) * self.rates.loot * more;
-            // Never negative, and the conversion stops at the limits.
-            #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-            let chance = chance as u32;
-            if !self.chance.one_in(chance, Drop::ALWAYS) {
+            let odds = draw.odds_of(drop.type_id);
+            let chance_with = |gut: u32| {
+                let more = odds * f64::from(10_000 + gut) / 10_000.0;
+                let chance = f64::from(drop.chance) * self.rates.loot * more;
+                // Never negative, and the conversion stops at the limits.
+                #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+                let chance = chance as u32;
+                chance
+            };
+            let (chance, without) = (chance_with(gut), chance_with(0));
+            let drawn = self.chance.below(Drop::ALWAYS);
+            if drawn >= chance {
                 continue;
             }
+            by_gut |= drawn >= without;
             let mut left = if stackable {
                 self.chance
                     .between(drop.count.0.max(1).into(), drop.count.1.max(1).into())
@@ -498,10 +510,11 @@ impl World {
                 if let Some(inside) = inside
                     && depth < DEEPEST
                 {
-                    self.fill(inside, &drop.inside, depth + 1, draw);
+                    by_gut |= self.fill(inside, &drop.inside, depth + 1, draw);
                 }
             }
         }
+        by_gut
     }
 
     fn fill_with_gems(

@@ -17,6 +17,8 @@ pub struct Imbuement {
     pub number: u16,
     /// With its strength, as "Powerful Strike".
     pub name: Box<str>,
+    /// The same for every strength, as "Strike".
+    pub family: Box<str>,
     pub description: Box<str>,
     /// From 1, the weakest, to 3.
     pub strength: u8,
@@ -178,6 +180,7 @@ fn imbuement(
     let mut imbuement = Imbuement {
         number: place,
         name: format!("{} {}", strength.name, raw.name).into(),
+        family: raw.name.into(),
         description: raw.description,
         strength: raw.strength,
         category,
@@ -283,6 +286,7 @@ mod tests {
             panic!("there are three")
         };
         assert_eq!((scorch.number, &*scorch.name), (1, "Powerful Scorch"));
+        assert_eq!(&*scorch.family, "Scorch");
         assert_eq!(scorch.turns, Some((Element::Fire, 50)));
         assert_eq!(
             (&scorch.parts[..], scorch.scroll),

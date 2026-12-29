@@ -163,7 +163,8 @@ impl World {
             }
         }
         if healed > 0 {
-            self.finish_healing(id, healed, by);
+            let given = self.finish_healing(id, healed, by);
+            self.note_leech(id, given, mark.leech.unwrap_or_default());
         }
         if parts.iter().all(|part| part.1 == 0) {
             return;

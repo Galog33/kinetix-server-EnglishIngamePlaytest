@@ -344,6 +344,7 @@ fn strike(table: &Table) -> mlua::Result<Strike> {
             natural: flag("natural")?,
             spell: 0,
             rune: false,
+            imbued: None,
             effect: number("effect")?,
             afflictions: afflictions
                 .unwrap_or_default()

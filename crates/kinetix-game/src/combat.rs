@@ -19,7 +19,7 @@ use crate::{
     heed::{Heeds, Hurt, Origin},
     monster::Race,
     pvp::{PROTECTION_LEVEL, Skull},
-    tier::ONSLAUGHT,
+    tier::{ONSLAUGHT, TierPower},
     wheel::Fervor,
 };
 
@@ -49,6 +49,8 @@ pub struct Blow {
     pub spell: u16,
     pub rune: bool,
     pub origin: Origin,
+    /// The imbuement that turned the second part into its element.
+    pub imbued: Option<u16>,
 }
 
 impl Blow {
@@ -77,6 +79,7 @@ impl Default for Blow {
             spell: 0,
             rune: false,
             origin: Origin::Spell,
+            imbued: None,
         }
     }
 }
@@ -535,7 +538,9 @@ impl World {
                 .map(|(element, (least, most))| (element, self.chance.around_middle(least, most)));
             if blow.heals {
                 match blow.element {
-                    Element::ManaDrain => self.give_mana(target, first, by),
+                    Element::ManaDrain => {
+                        self.give_mana(target, first, by);
+                    }
                     _ => {
                         let amount = by.map_or(first, |by| {
                             let amount = self.perk_healing(by, blow, first);
@@ -595,12 +600,18 @@ impl World {
             if force.critical == 0 && chance > 0 && self.chance.between(1, 10_000) <= chance {
                 force.critical = force.fury;
                 helper = Some(Charm::LowBlow);
+                if let Some(by) = by {
+                    self.note_critical(by);
+                }
             }
             if force.critical > 0 {
                 if charms.strength(Charm::SavageBlow) > 0 {
                     helper = Some(Charm::SavageBlow);
                 }
                 force.critical += charms.strength(Charm::SavageBlow) / 100;
+            }
+            if let Some((by, charm)) = by.zip(helper) {
+                self.note_charm(by, charm, 0);
             }
             force.life += charms.strength(Charm::VampiricEmbrace);
             force.mana += charms.strength(Charm::VoidsCall);
@@ -701,7 +712,8 @@ impl World {
                     .charms_between(target, by)
                     .strength(Charm::VoidInversion);
                 if chance > 0 && self.chance.between(1, 10_000) <= chance {
-                    return self.give_mana(target, total, None);
+                    let given = self.give_mana(target, total, None);
+                    return self.note_charm(target, Charm::VoidInversion, given);
                 }
             }
             if self.answer_hit(by, target, total) {
@@ -726,10 +738,12 @@ impl World {
             critical: force.critical > 0,
             onslaught: force.onslaught,
             charm: helper,
+            imbued: blow.imbued,
+            leech: None,
         };
         self.wound(target, parts, by, blow.origin, mark);
         if let Some(by) = by {
-            self.leech(by, taken, force);
+            self.leech(by, taken, force, charms);
             if by != target {
                 self.savor_hit(by, blow);
             }
@@ -804,6 +818,12 @@ impl World {
         let fury = (u32::from(edge.critical_damage) + fervor.critical_damage) / 100;
         let critical = self.chance.between(1, 10_000) <= chance;
         let onslaught = self.onslaught(by);
+        if targets > 0 && critical {
+            self.note_critical(by);
+        }
+        if targets > 0 && onslaught {
+            self.note_tier(by, TierPower::Onslaught);
+        }
         Force {
             fury,
             critical: if critical { fury } else { 0 },
@@ -816,7 +836,7 @@ impl World {
     }
 
     /// Gives back part of the damage dealt, less for each when many are hit.
-    fn leech(&mut self, by: CreatureId, damage: u32, force: Force) {
+    fn leech(&mut self, by: CreatureId, damage: u32, force: Force, charms: Charms) {
         let part = |leech: u32| {
             let whole = u64::from(damage) * u64::from(leech) * u64::from(force.targets + 9);
             let part = whole.div_ceil(100_000 * u64::from(force.targets));
@@ -824,10 +844,16 @@ impl World {
         };
         let (life, mana) = (part(force.life), part(force.mana));
         if life > 0 {
-            self.heal(by, life, None, Origin::Spell);
+            let charm = Charm::VampiricEmbrace;
+            let charm = (charm, charms.strength(charm));
+            let leech = self.sharers(by, force.life, |it| it.gear.edge.life_leech, charm);
+            self.heal_with(by, life, None, Origin::Spell, Some(leech));
         }
         if mana > 0 {
-            self.give_mana(by, mana, None);
+            let charm = (Charm::VoidsCall, charms.strength(Charm::VoidsCall));
+            let leech = self.sharers(by, force.mana, |it| it.gear.edge.mana_leech, charm);
+            let given = self.give_mana(by, mana, None);
+            self.note_leech(by, given, leech);
         }
     }
 
@@ -881,6 +907,7 @@ impl World {
             let mitigated = mitigated.round().max(0.0) as u32;
             left = mitigated;
         }
+        self.note_protections(target, element, left);
         left = share(
             left,
             u32::try_from(100 - resistance + pierce.resistance).unwrap_or(0),
@@ -907,6 +934,7 @@ impl World {
             return;
         }
         let resistance = self.resistance(id, element).min(100);
+        self.note_protections(id, element, amount);
         let left = share(amount, u32::try_from(100 - resistance).unwrap_or(0));
         let left = self.wheel_guard(id, element, left);
         if left > 0 {
@@ -1010,6 +1038,7 @@ impl World {
             && total + drained > 0
         {
             self.note_effort(id, by, total + drained);
+            self.note_damage(by, &lost, mark);
         }
         self.note_blow(id, by, &lost);
         if total == 0 {
@@ -1086,6 +1115,19 @@ impl World {
 
     /// Gives health back.
     pub fn heal(&mut self, id: CreatureId, amount: u32, by: Option<CreatureId>, origin: Origin) {
+        self.heal_with(id, amount, by, origin, None);
+    }
+
+    /// The same, for what a blow gives back: those who have a part in it are
+    /// only noted once it is known how much was really given.
+    fn heal_with(
+        &mut self,
+        id: CreatureId,
+        amount: u32,
+        by: Option<CreatureId>,
+        origin: Origin,
+        leech: Option<crate::Leech>,
+    ) {
         let amount = self.healing(by, id, amount);
         let asks = self
             .creature(id)
@@ -1097,16 +1139,26 @@ impl World {
                 by,
                 parts,
                 origin,
-                mark: Mark::default(),
+                mark: Mark {
+                    leech,
+                    ..Mark::default()
+                },
             });
         } else {
-            self.finish_healing(id, amount, by);
+            let given = self.finish_healing(id, amount, by);
+            self.note_leech(id, given, leech.unwrap_or_default());
         }
     }
 
-    pub(crate) fn finish_healing(&mut self, id: CreatureId, amount: u32, by: Option<CreatureId>) {
+    /// Returns how much was really given.
+    pub(crate) fn finish_healing(
+        &mut self,
+        id: CreatureId,
+        amount: u32,
+        by: Option<CreatureId>,
+    ) -> u32 {
         let Some(creature) = self.creatures.get_mut(id).filter(|it| it.health() > 0) else {
-            return;
+            return 0;
         };
         let given = creature.gain_health(amount);
         if given > 0 {
@@ -1119,12 +1171,13 @@ impl World {
             self.tell_given(id, given, false, by);
             self.note_healing(id, given, by);
         }
+        given
     }
 
-    /// Gives mana back.
-    pub fn give_mana(&mut self, id: CreatureId, amount: u32, by: Option<CreatureId>) {
+    /// Gives mana back, and returns how much of it there was room for.
+    pub fn give_mana(&mut self, id: CreatureId, amount: u32, by: Option<CreatureId>) -> u32 {
         let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
-            return;
+            return 0;
         };
         let given = amount.min(player.max_mana.saturating_sub(player.mana));
         player.mana += given;
@@ -1132,6 +1185,7 @@ impl World {
             self.tell_once(GameEvent::StatsChanged { id });
             self.tell_given(id, given, true, by);
         }
+        given
     }
 
     fn tell_given(&mut self, id: CreatureId, amount: u32, mana: bool, by: Option<CreatureId>) {

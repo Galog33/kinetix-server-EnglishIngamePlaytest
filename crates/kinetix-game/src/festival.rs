@@ -5,7 +5,7 @@
 //! for everyone.
 
 use kinetix_core::{Day, Moment};
-use kinetix_data::festivals::Changes;
+use kinetix_data::festivals::{Changes, Festival};
 
 use crate::{CreatureId, GameEvent, World, agenda::Due};
 
@@ -37,10 +37,28 @@ impl World {
     }
 
     /// The events that take place now.
-    pub fn festivals_now(&self) -> impl Iterator<Item = &kinetix_data::festivals::Festival> {
+    pub fn festivals_now(&self) -> impl Iterator<Item = &Festival> {
         let now = Moment::of(self.unix_time());
         let day = Moment::of(self.last_server_save()).date;
         self.festivals.iter().filter(move |it| it.is_on(now, day))
+    }
+
+    /// When an event that takes place now began and when it ends, in Unix time.
+    /// One with hours is told by those of today.
+    pub(crate) fn span_of(&self, event: &Festival) -> Option<(u64, u64)> {
+        let now = Moment::of(self.unix_time());
+        if let Some([start, end]) = event.hours {
+            // Midnight at the end of a day is the start of the next one.
+            let end = match end {
+                (24, _) => now.date.plus(1).at(0, 0, 0),
+                (hour, minute) => now.date.at(hour, minute, 0),
+            };
+            return Some((now.date.at(start.0, start.1, 0).unix(), end.unix()));
+        }
+        let day = Moment::of(self.last_server_save()).date;
+        let mut days = event.days.iter();
+        let &(first, last) = days.find(|&&(first, last)| first <= day && day < last)?;
+        Some((self.save_of(first), self.save_of(last)))
     }
 
     /// Begins to follow the events of the year.

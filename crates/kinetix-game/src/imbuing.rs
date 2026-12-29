@@ -77,12 +77,13 @@ impl World {
             .map(|(imbuement, _)| imbuement)
     }
 
-    /// The element part of what the weapon does turns into.
-    pub(crate) fn weapon_turns(&self, id: CreatureId) -> Option<(Element, u8)> {
+    /// The element part of what the weapon does turns into, and the number of
+    /// the imbuement that does it.
+    pub(crate) fn weapon_turns(&self, id: CreatureId) -> Option<(u16, (Element, u8))> {
         let (place, _, _) = self.weapon(id)?;
         let weapon = self.body(id)?.get(usize::from(place))?.as_ref()?;
         let mut imbued = self.imbued(weapon).flatten();
-        imbued.find_map(|(imbuement, _)| imbuement.turns)
+        imbued.find_map(|(it, _)| Some((it.number, it.turns?)))
     }
 
     /// The most a player can carry, in hundredths of an ounce.
@@ -105,15 +106,19 @@ impl World {
         what: &Affliction,
         by: Option<CreatureId>,
     ) -> bool {
-        let chance_of = |world: &Self, id| world.worn_imbuements(id).map(|it| it.deflects).max();
+        let chance_of = |world: &Self, id| {
+            let worn = world.worn_imbuements(id);
+            worn.map(|it| (it.deflects, it.number)).max()
+        };
         if what.kind != Ailment::Paralyze || by == Some(id) {
             return false;
         }
-        let Some(chance) = chance_of(self, id).filter(|&chance| chance > 0) else {
+        let Some((chance, number)) = chance_of(self, id).filter(|it| it.0 > 0) else {
             return false;
         };
         if self.chance.percent(chance.into()) {
             self.cure(id, Ailment::Paralyze);
+            self.note_power(id, crate::Power::Imbuement(number), 1, 0);
             self.tell(id, MessageKind::Event, "You are unparalyzed by vibrancy.");
             return true;
         }
@@ -124,7 +129,7 @@ impl World {
         if !self.has_condition(id, Ailment::Paralyze) {
             return false;
         }
-        if chance_of(self, by).is_none_or(|chance| chance == 0) {
+        if chance_of(self, by).is_none_or(|it| it.0 == 0) {
             self.afflict(by, what, None);
         }
         true

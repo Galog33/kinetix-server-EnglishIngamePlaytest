@@ -73,7 +73,7 @@ on.use({
 
 | Função | O que faz |
 |---|---|
-| `player:start_wait("nome", segundos)`, `player:wait_left("nome")` | Espera guardada no personagem |
+| `player:start_wait("nome", segundos)`, `player:wait_left("nome")` | Espera guardada no personagem. Com `{ food = item }` ou `{ potion = item }` no fim, o Bonus Analyser a mostra |
 | `item:wear_out(n)` | Gasta cargas e devolve quantas restam; na última, o item some |
 | `player:give_mount("nome")`, `player:give_outfit("nome", 1)` | Pelo nome que está em `data/items` |
 | `player:strengthen({ slot = 5, lasts = 3600, plus = { melee = 10 } })` | Bônus por um tempo; dois da mesma casa (`slot`) não somam |

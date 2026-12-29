@@ -3,7 +3,7 @@
 
 //! What the store and the calendar change in the game.
 
-use kinetix_game::{Act, Attack, Creature, Might, Player};
+use kinetix_game::{Act, Attack, Creature, Might, Player, WaitKind};
 
 use crate::object::Who;
 
@@ -29,6 +29,21 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let mut known = world.concoctions(who.0).into_iter();
         known.find(|it| it.0 == item).map_or(0, |it| it.1)
     })?;
+    // Both are only for what the player is shown.
+    natives.change(
+        "show_concoction",
+        |world, (who, item, seconds): (Who, u16, u32)| {
+            world.show_concoction(who.0, item, seconds);
+        },
+    )?;
+    natives.change(
+        "show_wait",
+        |world, (who, name, kind, item, seconds): (Who, String, String, u16, u32)| {
+            if let Some(kind) = WaitKind::named(&kind) {
+                world.show_wait(who.0, &name, (kind, item), seconds);
+            }
+        },
+    )?;
     natives.change("practise", |world, (who, practises): (Who, bool)| {
         world.practise(who.0, practises);
     })?;

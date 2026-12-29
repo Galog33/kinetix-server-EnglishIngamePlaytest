@@ -272,6 +272,8 @@ pub enum ClientMessage {
     Tasks(crate::TaskRequest),
     /// Fights a race in the soulpit, for soulseals.
     FightSoul(u16),
+    /// What only OTClient asks for.
+    Extended(crate::ExtendedRequest),
     /// What the client tells about itself, which nothing here depends on.
     About,
     /// Something the server does not handle yet.
@@ -318,6 +320,7 @@ impl ClientMessage {
                     }
                 }
             }
+            0x32 => Self::Extended(crate::ExtendedRequest::read(&mut reader)?),
             0x61 => Self::OpenWheel(reader.u32()?),
             0x62 => Self::ApplyWheel(Box::new(crate::WheelSetup::read(&mut reader)?)),
             0x64 => {

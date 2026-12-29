@@ -175,6 +175,21 @@ impl World {
         chance > 0 && self.chance.one_in(chance, WHOLE)
     }
 
+    /// The same for a tier and the wheel, which share a single draw. Notes
+    /// when it was the tier that did it.
+    fn either_happens(&mut self, id: CreatureId, power: TierPower, wheel: u16) -> bool {
+        let tier = self.whole_tier_chance(id, power);
+        let both = tier + u32::from(wheel);
+        if both == 0 {
+            return false;
+        }
+        let drawn = self.chance.below(WHOLE);
+        if drawn < tier {
+            self.note_tier(id, power);
+        }
+        drawn < both
+    }
+
     /// Whether an attack of a player is an onslaught, for all it hits.
     pub(crate) fn onslaught(&mut self, by: CreatureId) -> bool {
         let now = self.now;
@@ -189,8 +204,7 @@ impl World {
     /// Whether a creature avoids an attack, with its armor or its wheel.
     pub(crate) fn dodges(&mut self, id: CreatureId) -> bool {
         let wheel = self.powers(id).map_or(0, |powers| powers.dodge);
-        let ruse = self.whole_tier_chance(id, TierPower::Ruse);
-        if !self.tier_happens(ruse + u32::from(wheel)) {
+        if !self.either_happens(id, TierPower::Ruse, wheel) {
             return false;
         }
         if let Some(here) = self.creature(id).map(Creature::position) {
@@ -232,8 +246,7 @@ impl World {
             return;
         }
         let wheel = self.powers(id).map_or(0, |powers| powers.momentum);
-        let momentum = self.whole_tier_chance(id, TierPower::Momentum);
-        if self.tier_happens(momentum + u32::from(wheel)) {
+        if self.either_happens(id, TierPower::Momentum, wheel) {
             self.gain_momentum(id);
         }
         // ASSUMED(15.40): who already is an avatar does not become another.
@@ -276,6 +289,7 @@ impl World {
             _ => return,
         };
         player.tiers.avatar_until = until;
+        self.note_tier(id, TierPower::Transcendence);
         let outfit = Outfit {
             look,
             ..Outfit::default()

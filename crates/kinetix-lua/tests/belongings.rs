@@ -675,3 +675,60 @@ fn toys_become_still_again() {
         clear(&game);
     }
 }
+
+#[test]
+#[ignore = "needs the content of the server"]
+fn what_makes_its_eater_wait_is_shown_with_its_item() {
+    use kinetix_game::{BonusKind, GameEvent, WaitKind};
+    const LEMON: u16 = 28_486;
+    const DRAGON: u16 = 9_079;
+    const FIRE: u16 = 36_729;
+    const AID: u16 = 36_723;
+    let (food, potion) = (BonusKind::Wait(WaitKind::Food), WaitKind::Potion);
+    let mut game = start();
+    let player = game.player;
+    let list = |game: &Game| {
+        let world = game.world.borrow();
+        let known = world.bonuses(player).into_iter();
+        // The clock of scripts may be some seconds ahead of the world.
+        let known = known.map(|it| {
+            (
+                it.kind,
+                it.item,
+                (it.left + 5) / 10 * 10,
+                it.whole / 10 * 10,
+            )
+        });
+        known.collect::<Vec<_>>()
+    };
+    let clock = std::time::SystemTime::UNIX_EPOCH.elapsed().unwrap();
+    let now = game.now / 1000;
+    game.world.borrow_mut().set_epoch(clock.as_secs() - now);
+    assert_eq!(list(&game), []);
+    for item in [LEMON, DRAGON, FIRE, AID] {
+        let here = game.position();
+        game.lay(item, 1, here);
+        game.events();
+        game.use_at(here, item, ITSELF);
+        let changed = GameEvent::BonusesChanged { id: player };
+        assert!(game.events().contains(&changed), "{item}");
+    }
+    let day = 86_400;
+    assert_eq!(
+        list(&game),
+        [
+            (BonusKind::Potion, FIRE, 3_600, 3_600),
+            (BonusKind::Wait(potion), AID, day, day),
+            (BonusKind::Wait(potion), FIRE, day, day),
+            (food, DRAGON, 600, 600),
+            (food, LEMON, 600, 600),
+        ]
+    );
+    // Nothing is noted of a wait that is not for the player to see.
+    act(&game, "me:start_wait('something else', 60)");
+    assert_eq!(list(&game).len(), 5);
+    act(
+        &game,
+        "assert(not pcall(me.start_wait, me, 'x', 60, { drink = 5 }))",
+    );
+}

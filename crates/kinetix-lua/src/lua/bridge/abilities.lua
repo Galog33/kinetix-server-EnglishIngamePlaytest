@@ -195,10 +195,14 @@ function Creature:concoct(given)
 	if given.doubles then
 		strength[doubles[given.doubles] or error(("nothing doubles '%s'"):format(tostring(given.doubles)), 2)] = true
 	end
-	return native.afflict(self, native.affliction({
+	local works = native.afflict(self, native.affliction({
 		kind = CONDITION_CONCOCTION, variant = whole(given.item, "item", 1, 65535),
 		lasts = milliseconds(given.lasts, "lasts"), strength = strength,
 	}))
+	if works then
+		native.show_concoction(self, given.item, math.floor(given.lasts))
+	end
+	return works
 end
 
 -- Seconds a concoction still works; zero for one that does not.

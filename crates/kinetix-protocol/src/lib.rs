@@ -16,6 +16,7 @@ mod combat;
 mod dialog;
 mod effects;
 mod exiva;
+mod extended;
 mod forge;
 mod frame;
 mod friends;
@@ -81,6 +82,10 @@ pub use combat::{
 pub use dialog::{Dialog, DialogAnswer, dialog};
 pub use effects::{effect, effect_ended, missile, sound};
 pub use exiva::{ExivaView, exiva_options, exiva_suppressed};
+pub use extended::{
+    BonusLine, BonusLineKind, ExtendedRequest, PowerKind, PowerLine, bonuses, extended_allowed,
+    powers_used,
+};
 pub use forge::{
     ForgeEntry, ForgeGroup, ForgeItem, ForgeRequest, ForgeResult, ForgeView, TierPrice, forge,
     forge_closed, forge_history, forge_prices, forge_result,

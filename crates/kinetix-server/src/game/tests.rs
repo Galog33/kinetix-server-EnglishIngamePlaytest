@@ -1337,6 +1337,7 @@ async fn hunting_is_told_to_all_who_see_it() {
         critical: true,
         onslaught: true,
         charm: Some(kinetix_game::Charm::SavageBlow),
+        ..kinetix_game::Mark::default()
     };
     marked_blow(&mut game, (rat, hunter_id), 1, mark);
     let text = "A rat loses 1 hitpoint due to your critical attack. (savage blow charm, Onslaught)";
@@ -1359,6 +1360,53 @@ async fn hunting_is_told_to_all_who_see_it() {
         "Tester 1 gained 5 experience points."
     ));
     assert!(game.world.borrow().creature(rat).is_none());
+}
+
+#[tokio::test]
+async fn only_otclient_is_told_what_only_it_can_show() {
+    use kinetix_protocol::ExtendedRequest::{Bonuses, Hello, Unknown};
+    const EXTENDED: u8 = 0x32;
+    let (mut game, mut requests) = game();
+    let mut hunter = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
+    let (rat, id) = (rat(&game, 5_000), player(&game, 1));
+    received(&mut hunter);
+    let ask = |game: &mut Game, request| {
+        say(game, 1, ClientMessage::Extended(request));
+        game.flush();
+    };
+    let zapped = |game: &mut Game| {
+        let zap = kinetix_game::Mark {
+            charm: Some(kinetix_game::Charm::Zap),
+            ..kinetix_game::Mark::default()
+        };
+        marked_blow(game, (rat, id), 7, zap);
+        let next = game.world.borrow().now() + 1_100;
+        let mut world = game.world.borrow_mut();
+        while let Some(due) = world.next_due_at().filter(|&due| due <= next) {
+            world.take_due(due);
+        }
+        drop(world);
+        game.scripts.settle(next);
+        game.flush();
+    };
+    let has = |bytes: &[u8], number: u8| bytes.windows(2).any(|part| part == [EXTENDED, number]);
+    // The official client would take these for something else.
+    ask(&mut game, Bonuses);
+    ask(&mut game, Unknown(1));
+    zapped(&mut game);
+    let told = received(&mut hunter);
+    assert!(!tells(&told, "C\tZap") && !has(&told, 232));
+
+    ask(&mut game, Hello);
+    assert_eq!(received(&mut hunter), [EXTENDED, 0, 0, 0]);
+    ask(&mut game, Hello);
+    assert_eq!(received(&mut hunter), [0; 0], "said once");
+    zapped(&mut game);
+    assert!(tells(&received(&mut hunter), "C\tZap\t0\t7"));
+    ask(&mut game, Bonuses);
+    assert_eq!(received(&mut hunter), [EXTENDED, 232, 0, 0]);
+    ask(&mut game, Bonuses);
+    assert_eq!(received(&mut hunter), [0; 0], "not so often");
 }
 
 #[tokio::test]

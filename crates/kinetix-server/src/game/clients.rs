@@ -17,8 +17,8 @@ use kinetix_protocol::{
 };
 
 use super::{
-    forge, friends, handling, houses, hunt, imbuing, inspect, podium, proficiency, profile,
-    session::Session, status, team, trade, view, wheel,
+    extended, forge, friends, handling, houses, hunt, imbuing, inspect, podium, proficiency,
+    profile, session::Session, status, team, trade, view, wheel,
 };
 
 /// Farthest a tile can be from a player who sees it: 9 tiles, plus one for
@@ -863,6 +863,14 @@ impl Sessions {
                     self.tell_self(world, id, |session, _, _| {
                         hunt::write_impact(session, &impact);
                     });
+                }
+                GameEvent::PowersUsed { id, uses } => {
+                    self.tell_self(world, id, |session, world, _| {
+                        extended::write_powers(session, world, &uses);
+                    });
+                }
+                GameEvent::BonusesChanged { id } => {
+                    self.tell_self(world, id, extended::write_bonuses);
                 }
                 GameEvent::Slain { hunters, slain } => {
                     for id in hunters {

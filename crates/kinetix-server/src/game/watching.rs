@@ -218,6 +218,7 @@ impl Game {
             }
             ClientMessage::Talk { .. }
             | ClientMessage::Ping
+            | ClientMessage::Extended(_)
             | ClientMessage::Quit
             | ClientMessage::Dialog(_)
             | ClientMessage::ListChannels
