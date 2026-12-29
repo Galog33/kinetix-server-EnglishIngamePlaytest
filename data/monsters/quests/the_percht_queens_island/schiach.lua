@@ -1,7 +1,7 @@
 monster("Schiach", {
 	health = 600, experience = 580, speed = 140,
 	outfit = { look = 1162, body = 10, legs = 38, feet = 57, addons = 2 },
-	corpse = 30298,
+	corpse = 30301,
 	prey = false,
 
 	bestiary = {

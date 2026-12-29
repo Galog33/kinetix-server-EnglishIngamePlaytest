@@ -153,6 +153,58 @@ fn spells_runes_and_monsters_of_canary_work() {
     scripts_add_to_loot(&mut game);
 }
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn harbinger_and_schiach_corpses_can_be_opened_and_looted() {
+    let mut game = start();
+    game.become_hunter(KNIGHT, 100);
+    game.change(|player| player.stamina_minutes = 2_000);
+
+    for (name, expected_corpse, coin, decay_to, dx) in [
+        ("Soul-Broken Harbinger", 30134, 3035, 30138, 1),
+        ("Schiach", 30301, 3031, 30300, -1),
+    ] {
+        let corpse_type = game.world.borrow().monster_kind(name).unwrap().corpse;
+        let monster = game.monster(name, dx, 0);
+        let position = game.world.borrow().creature(monster).unwrap().position();
+        game.events();
+        let blow = [(Element::Physical, 1_000_000), Default::default()];
+        game.world.borrow_mut().go_on_hurting(
+            monster,
+            blow,
+            Some(game.player),
+            kinetix_game::Mark::default(),
+        );
+        game.engine.settle(game.now);
+        assert!(game.health(monster).is_none(), "{name} did not die");
+        assert!(
+            game.types_at(position).contains(&corpse_type),
+            "{name} corpse missing"
+        );
+        game.use_at(position, corpse_type, UseOn::Itself { window: 0 });
+        let mut world = game.world.borrow_mut();
+        let shown = world
+            .window(game.player, 0)
+            .unwrap_or_else(|| panic!("{name} corpse did not open"));
+        let loot = world.container(shown).unwrap();
+        assert!(
+            loot.items().any(|item| item.type_id() == coin),
+            "{name} coin loot missing"
+        );
+        assert_eq!(corpse_type, expected_corpse, "{name}");
+        let types = world.item_types();
+        assert!(types.get(corpse_type).unwrap().is_container(), "{name}");
+        assert_eq!(
+            types.decay(corpse_type).unwrap().into,
+            Some(decay_to),
+            "{name}"
+        );
+        world.close(game.player, 0);
+        drop(world);
+        game.engine.settle(game.now);
+    }
+}
+
 fn spells_of_a_sorcerer(game: &mut Game) {
     game.become_hunter(SORCERER, 100);
     let full = game.mana();

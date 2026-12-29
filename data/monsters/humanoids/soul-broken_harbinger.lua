@@ -1,7 +1,7 @@
 monster("Soul-Broken Harbinger", {
 	health = 6300, experience = 5800, speed = 210,
 	outfit = { look = 1137, head = 85, body = 10, legs = 16, feet = 83, addons = 3 },
-	corpse = 30137,
+	corpse = 30134,
 
 	bestiary = {
 		number = 1734, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
