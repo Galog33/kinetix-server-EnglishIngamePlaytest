@@ -153,6 +153,67 @@ fn spells_runes_and_monsters_of_canary_work() {
     scripts_add_to_loot(&mut game);
 }
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn sugar_mommy_unflagged_corpse_keeps_personal_rewards() {
+    const CORPSE: u16 = 48414;
+    const REWARD_BAG: u16 = 19202;
+    let mut game = start();
+    game.become_hunter(KNIGHT, 100);
+    game.change(|player| player.stamina_minutes = 2_000);
+    game.world.borrow_mut().equip(game.player, Vec::new());
+    game.engine.settle(game.now);
+    let name = "Sugar Mommy";
+    let monster = game.monster(name, 0, 1);
+    let position = game.world.borrow().creature(monster).unwrap().position();
+    assert_eq!(
+        game.world.borrow().monster_kind(name).unwrap().corpse,
+        CORPSE
+    );
+    assert!(
+        !game
+            .world
+            .borrow()
+            .item_types()
+            .get(CORPSE)
+            .unwrap()
+            .is_container()
+    );
+    game.world.borrow_mut().go_on_hurting(
+        monster,
+        [(Element::Physical, 1_000_000), Default::default()],
+        Some(game.player),
+        kinetix_game::Mark::default(),
+    );
+    game.engine.settle(game.now);
+    assert!(game.health(monster).is_none());
+    game.use_at(position, CORPSE, UseOn::Itself { window: 0 });
+    {
+        let world = game.world.borrow();
+        let body = world
+            .container(world.window(game.player, 0).unwrap())
+            .unwrap();
+        assert!(body.items().any(|item| item.type_id() == REWARD_BAG));
+        assert_eq!(body.capacity(), 8);
+        assert_eq!(world.rewards(game.player), 1);
+    }
+    game.now += 2_000;
+    game.use_from(
+        Spot::Window {
+            window: 0,
+            index: 0,
+        },
+        0,
+        REWARD_BAG,
+        UseOn::Itself { window: 0 },
+    );
+    let world = game.world.borrow();
+    let loot = world
+        .container(world.window(game.player, 0).unwrap())
+        .unwrap();
+    assert!(loot.items().any(|item| item.type_id() == 3035));
+}
+
 fn spells_of_a_sorcerer(game: &mut Game) {
     game.become_hunter(SORCERER, 100);
     let full = game.mana();

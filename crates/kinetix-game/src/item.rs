@@ -225,9 +225,18 @@ impl Items {
 
     /// Makes the inside of a container item, empty.
     pub fn new_container(&mut self, type_id: u16, types: &ItemTypes, place: Place) -> ContainerId {
+        let capacity = types.get(type_id).map_or(0, |item| {
+            // A real corpse may hold loot even if the client marks it only as
+            // a corpse. This is a gameplay capacity, not a change to Extra.
+            if item.role == Role::Corpse && !item.is_container() && item.capacity == 0 {
+                ItemType::DEFAULT_CONTAINER_CAPACITY
+            } else {
+                item.capacity
+            }
+        });
         self.containers.insert(Container {
             type_id,
-            capacity: types.get(type_id).map_or(0, |item| item.capacity),
+            capacity,
             hold: match type_id {
                 crate::pouch::POUCH => Hold::Pouch,
                 _ => Hold::Plain,
