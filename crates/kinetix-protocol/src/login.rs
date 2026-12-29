@@ -16,6 +16,7 @@ const CLIENT_VERSION: u32 = 1540;
 mod opcode {
     pub const LOGIN: u8 = 0x0A;
     pub const LOGIN_REFUSED: u8 = 0x14;
+    pub const LOGIN_WAIT: u8 = 0x16;
     pub const CHALLENGE: u8 = 0x1F;
 }
 
@@ -128,11 +129,21 @@ pub fn login_refused(reason: &str) -> Vec<u8> {
     writer.into_bytes()
 }
 
+/// Tells the client that the world is full; it shows the text, disconnects and
+/// tries again after some seconds.
+#[must_use]
+pub fn login_wait(text: &str, seconds: u8) -> Vec<u8> {
+    let mut writer = Writer::new(opcode::LOGIN_WAIT);
+    writer.text(text).u8(seconds);
+    writer.into_bytes()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    /// Layouts read from the 15.40 client: LOGINCHALLENGE and LOGINERROR.
+    /// Layouts read from the 15.40 client: LOGINCHALLENGE, LOGINERROR
+    /// and LOGINWAIT.
     #[test]
     fn server_messages_have_the_exact_bytes() {
         let challenge = Challenge {
@@ -141,5 +152,6 @@ mod tests {
         };
         assert_eq!(challenge.message(), [0x1F, 1, 2, 3, 4, 5]);
         assert_eq!(login_refused("No"), [0x14, 2, 0, b'N', b'o', 0]);
+        assert_eq!(login_wait("No", 20), [0x16, 2, 0, b'N', b'o', 20]);
     }
 }

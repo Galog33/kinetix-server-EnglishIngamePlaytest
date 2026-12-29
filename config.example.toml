@@ -18,6 +18,13 @@ pvp = "open"
 # and must use the same number. On a world that was closed for longer than
 # this, everybody would get it.
 # welcome_back_after = 180
+# Players in the world at once. Whoever comes later waits in line and comes in
+# by itself when there is room; 0 is no limit. Keep max_connections below well
+# above it: who waits needs a connection now and then.
+# max_players = 1050
+# From this many on, only premium accounts come in, and they also go first in
+# the line; with 0, all accounts have the same places.
+# max_players_for_free = 950
 # The events of the year (data/systems/events/events.toml) begin and
 # end by themselves. False leaves them out.
 # festivals = true

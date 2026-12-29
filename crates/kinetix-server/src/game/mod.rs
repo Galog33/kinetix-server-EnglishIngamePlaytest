@@ -21,6 +21,7 @@ mod hunt;
 mod imbuing;
 mod inspect;
 mod justice;
+mod line;
 mod mail;
 mod market;
 mod pace;
@@ -57,12 +58,12 @@ use kinetix_core::{MarketChanges, Spot};
 use kinetix_data::spawns::Spawn;
 use kinetix_db::{Character, Delivery, LoadError, Pass, Save, Storage};
 use kinetix_game::{
-    Creature, CreatureId, Deal, Demand, Dress, MoveOrder, Posted, Refusal, Stow, Tactics, UseOn,
-    UseOrder, World,
+    Creature, CreatureId, Deal, Demand, Dress, MoveOrder, Posted, Refusal, STAFF, Stow, Tactics,
+    UseOn, UseOrder, World,
 };
 use kinetix_lua::{Engine, Folders, Report, ScriptError, SharedWorld};
 use kinetix_protocol::{
-    Chosen, ClientMessage, MAX_THINGS, Stowed, login_refused, ping_back, session_ended,
+    Chosen, ClientMessage, MAX_THINGS, Stowed, login_refused, login_wait, ping_back, session_ended,
 };
 use tokio::{
     sync::{mpsc, oneshot, watch},
@@ -73,6 +74,8 @@ use tracing::{debug, error, info, warn};
 
 use character::{creature_from, resume, save_of};
 use clients::Clients;
+pub use line::Room;
+use line::{Line, Wait};
 pub use pace::Beat;
 use pace::{Pace, Part};
 use rankings::Rankings;
@@ -118,6 +121,7 @@ pub async fn start(
     (storage, credited): (Storage, mpsc::UnboundedReceiver<u32>),
     scripts: Folders,
     [monsters, npcs]: [Vec<Spawn>; 2],
+    room: Room,
     (commands, beats): (mpsc::Receiver<Command>, watch::Sender<Beat>),
 ) -> anyhow::Result<JoinHandle<()>> {
     let runtime = tokio::runtime::Builder::new_current_thread()
@@ -129,6 +133,7 @@ pub async fn start(
         let game = Game::new(world, storage).and_then(|mut game| {
             game.credited = credited;
             game.beats = beats;
+            game.line = Line::new(room);
             game.load_scripts(&scripts)?;
             game.populate(&monsters, &npcs);
             Ok(game)
@@ -177,6 +182,8 @@ struct Game {
     loads: JoinSet<(u32, Result<Character, LoadError>)>,
     /// Who waits for each load, by account. Nobody, if the client left.
     arrivals: HashMap<u32, Reading>,
+    /// Who waits outside because the world is full.
+    line: Line,
     /// Searches for who gets what was posted.
     finds: JoinSet<mail::Found>,
     /// Searches for new friends and for who gets a house, and how many each player waits for. Nothing
@@ -230,6 +237,7 @@ impl Game {
             storage,
             loads: JoinSet::new(),
             arrivals: HashMap::new(),
+            line: Line::new(Room::new(0, 0)),
             finds: JoinSet::new(),
             seeks: JoinSet::new(),
             seeking: HashMap::new(),
@@ -1203,6 +1211,9 @@ impl Game {
             // The answer on its way serves the newest client.
             Some(reading) => reading.client = Some(arrival),
             None => {
+                if let Err(wait) = self.find_room(&pass) {
+                    return ask_to_wait(&arrival.outbox, wait);
+                }
                 let reading = Reading {
                     character: arrival.character,
                     client: Some(arrival),
@@ -1212,6 +1223,17 @@ impl Game {
                 self.loads.spawn(async move { (account, load.await) });
             }
         }
+    }
+
+    /// Whether the world has room for one more, or how long to wait for it.
+    fn find_room(&mut self, pass: &Pass) -> Result<(), Wait> {
+        if pass.rank >= STAFF {
+            return Ok(());
+        }
+        let coming = self.arrivals.values().filter(|it| it.client.is_some());
+        let online = self.players.len() + self.stranded.len() + coming.count();
+        let premium = u64::from(pass.premium_until) > self.world.borrow().unix_time();
+        self.line.ask(pass.account, premium, online, self.now())
     }
 
     fn finish_load(
@@ -1360,6 +1382,16 @@ impl Game {
 fn refuse(outbox: &mpsc::Sender<Vec<u8>>, reason: &str) {
     // The channel is new and empty, so there is room.
     let _ = outbox.try_send(login_refused(reason));
+}
+
+fn ask_to_wait(outbox: &mpsc::Sender<Vec<u8>>, wait: Wait) {
+    let Wait { place, seconds } = wait;
+    // ASSUMED(15.40): as a player copied it (tibiaqa.com/15938).
+    let text = format!(
+        "There are too many players online.\nYou are at the place {place} on the waiting list."
+    );
+    // The channel is new and empty, so there is room.
+    let _ = outbox.try_send(login_wait(&text, seconds));
 }
 
 /// Whether the client keeps the thing at this place of a stack.

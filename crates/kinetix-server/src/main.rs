@@ -198,7 +198,16 @@ async fn run(config: Config) -> Result<()> {
     let (beat, beats) = watch::channel(game::Beat::default());
     let meter = storage.meter();
     let spawns = [monsters, npcs];
-    let game = game::start(world, (storage, credited), scripts, spawns, (inbox, beat))
+    let (most, connections) = (config.world.max_players, config.network.max_connections);
+    if most >= connections {
+        warn!(
+            "max_connections ({connections}) leaves nobody a connection to wait in line with: \
+             it should be well above max_players ({most})"
+        );
+    }
+    let room = game::Room::new(most, config.world.max_players_for_free);
+    let saved_in = (storage, credited);
+    let game = game::start(world, saved_in, scripts, spawns, room, (inbox, beat))
         .await
         .context("could not start the game")?;
     let services = Arc::new(Services {

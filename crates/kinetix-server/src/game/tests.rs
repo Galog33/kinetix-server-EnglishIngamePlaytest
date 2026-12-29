@@ -53,6 +53,7 @@ const MOVED: u8 = 0x6D;
 const SNAP_BACK: u8 = 0xB5;
 const SESSION_END: u8 = 0x18;
 const REFUSED: u8 = 0x14;
+const WAIT: u8 = 0x16;
 const TALK: u8 = 0xAA;
 const NOTICE: u8 = 0xB4;
 const WINDOW: u8 = 0x6E;
@@ -378,6 +379,54 @@ async fn one_character_per_account_and_only_where_there_is_ground() {
     let mut lost = enter((&mut game, &mut requests), 3, character(3, 50)).await;
     assert_eq!(first_byte(&mut lost), Some(REFUSED));
     assert_eq!(game.clients.get().by_player.len(), 1);
+}
+
+#[tokio::test]
+async fn a_full_world_makes_clients_wait_in_line() {
+    let (mut game, mut requests) = game();
+    game.line = Line::new(Room::new(2, 1));
+    let mut first = enter((&mut game, &mut requests), 1, character(1, 1020)).await;
+    assert_eq!(first_byte(&mut first), Some(LOGIN));
+
+    let mut waits = arrive(&mut game, 2, &character(2, 1022));
+    let told = waits.try_recv().unwrap();
+    assert_eq!((told[0], told.last()), (WAIT, Some(&5)));
+    assert!(String::from_utf8_lossy(&told).contains("place 1 on the waiting list"));
+    assert!(waits.is_closed());
+    assert!(game.loads.is_empty() && game.arrivals.is_empty());
+
+    // The last place is for premium accounts, and is taken as soon as the
+    // character is on its way.
+    let mut noble = pass(&character(3, 1024));
+    noble.premium_until = u32::MAX;
+    let (outbox, mut third) = mpsc::channel(16);
+    game.handle(Command::Enter {
+        session: SessionId(3),
+        pass: noble.clone(),
+        address: IpAddr::from([127, 0, 0, 1]),
+        outbox,
+    });
+    noble.account = 4;
+    noble.character = 4;
+    assert_eq!(game.find_room(&noble).unwrap_err().place, 1);
+    answer(&mut game, &mut requests, character(3, 1024)).await;
+    assert_eq!(first_byte(&mut third), Some(LOGIN));
+
+    // Staff always comes in, and so does who only takes over its character.
+    noble.rank = kinetix_game::STAFF;
+    assert!(game.find_room(&noble).is_ok());
+    let mut again = arrive(&mut game, 5, &character(1, 1020));
+    assert_eq!(first_byte(&mut again), Some(LOGIN));
+
+    // Two leave: the premium account that waits has the first place.
+    say(&mut game, 5, ClientMessage::Quit);
+    say(&mut game, 3, ClientMessage::Quit);
+    let mut waits = arrive(&mut game, 6, &character(2, 1022));
+    assert_eq!(first_byte(&mut waits), Some(WAIT));
+    noble.rank = 1;
+    assert!(game.find_room(&noble).is_ok());
+    let mut comes = enter((&mut game, &mut requests), 7, character(2, 1022)).await;
+    assert_eq!(first_byte(&mut comes), Some(LOGIN));
 }
 
 #[tokio::test]

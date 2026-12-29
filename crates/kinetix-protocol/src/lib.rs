@@ -115,7 +115,7 @@ pub use items::{
     container_closed, empty_slot, item_added, item_changed, page, places_at_hand, raw,
     removed_from_container, stash, whole_tile, worn_item,
 };
-pub use login::{Challenge, GameLogin, LoginError, SessionToken, login_refused};
+pub use login::{Challenge, GameLogin, LoginError, SessionToken, login_refused, login_wait};
 pub use map::{Area, MAX_THINGS, VIEW, sees, visible_floors};
 pub use market::{
     MARKET_DETAILS, MarketAction, MarketDayView, MarketPage, OfferId, OfferState, OfferView, Ware,

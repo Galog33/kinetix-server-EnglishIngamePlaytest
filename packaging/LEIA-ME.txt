@@ -67,6 +67,7 @@ COMO USAR
 3. No config.toml, informe:
 
    [world]      name: o nome do mundo
+                max_players: quantos jogadores cabem (1050 se não disser)
    [network]    rsa_key: a chave RSA
    [database]   usuário e senha do MySQL; name: o banco do jogo;
                 website: o banco do site, com as contas

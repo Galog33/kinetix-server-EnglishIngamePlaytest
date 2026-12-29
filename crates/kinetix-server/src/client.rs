@@ -68,7 +68,7 @@ pub async fn serve(
         }
     };
     drop(stranger);
-    info!("{address} enters as {:?}", pass.name);
+    info!("{address} asks to enter as {:?}", pass.name);
 
     let session = SessionId(NEXT_SESSION.fetch_add(1, Ordering::Relaxed));
     let (outbox, messages) = mpsc::channel(OUTBOX);

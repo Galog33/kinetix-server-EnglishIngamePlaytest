@@ -34,12 +34,29 @@ pub struct World {
     /// gives nothing.
     #[serde(default)]
     pub welcome_back_after: u16,
+    /// Players at once; whoever comes later waits in line. Zero is no limit.
+    #[serde(default = "most_players")]
+    pub max_players: usize,
+    /// From this many players on, only premium accounts come in. Zero makes
+    /// no difference between accounts.
+    #[serde(default = "most_players_for_free")]
+    pub max_players_for_free: usize,
     /// Whether the events of the year take place.
     #[serde(default = "yes")]
     pub festivals: bool,
     /// Where to write them for the website, which shows them in the calendar
     /// of the client.
     pub festivals_for_website: Option<PathBuf>,
+}
+
+/// ASSUMED(15.40): the official game told 1050 for two worlds in 2016.
+const fn most_players() -> usize {
+    1050
+}
+
+/// ASSUMED(15.40): as players tell (tibiaqa.com/11815).
+const fn most_players_for_free() -> usize {
+    950
 }
 
 /// The kind of world, by the names of the official game.
