@@ -262,25 +262,14 @@ end
 
 local SKILLS = { fist = 0, club = 1, sword = 2, axe = 3, distance = 4, shielding = 5, fishing = 6 }
 
--- Gains whole levels of "level", "magic" or a skill.
+-- Gains whole levels of "level", "magic" or a skill, and tells how many.
 function Creature:raise(what, levels)
 	whole(levels, "levels", 1, 1000)
-	local player = old(self)
 	if what == "level" then
-		local wanted = Game.getExperienceForLevel(self:level() + levels)
-		return player:addExperience(wanted - self:experience(), false)
-	elseif what == "magic" then
-		for _ = 1, levels do
-			player:addManaSpent(player:getVocation():getRequiredManaSpent(player:getBaseMagicLevel() + 1) - player:getManaSpent())
-		end
-		return true
+		return native.raise_level(self, levels)
 	end
-	local skill = SKILLS[what] or error(("there is no skill '%s'"):format(tostring(what)), 2)
-	for _ = 1, levels do
-		local needed = player:getVocation():getRequiredSkillTries(skill, player:getSkillLevel(skill) + 1)
-		player:addSkillTries(skill, needed - player:getSkillTries(skill))
-	end
-	return true
+	local skill = what == "magic" and 7 or SKILLS[what] or error(("there is no skill '%s'"):format(tostring(what)), 2)
+	return native.raise_skill(self, skill, levels)
 end
 
 -- False without such a title or badge, for a title that has to be deserved and

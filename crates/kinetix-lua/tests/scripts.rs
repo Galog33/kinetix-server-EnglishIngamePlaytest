@@ -1501,3 +1501,131 @@ fn keyword_node_exposes_the_parameters_of_its_parent() {
         "#,
     ));
 }
+
+#[test]
+fn staff_skill_raise_grants_whole_levels_without_training_rates() {
+    let game = game();
+    game.load(&canary("staff_skill_raise", ""));
+    {
+        let mut world = game.world.borrow_mut();
+        world.set_vocation(game.player, 2);
+        world.set_skill(game.player, 7, 10, 1);
+        world.set_skill(game.player, 2, 20, 3);
+        world.rates.magic = 3.0;
+        world.rates.skill = 0.25;
+    }
+    game.run("assert(world.players()[1]:raise('magic', 2) == 2)");
+    game.run("assert(world.players()[1]:raise('sword', 3) == 3)");
+    let world = game.world.borrow();
+    let player = world.creature(game.player).unwrap().player().unwrap();
+    assert_eq!((player.magic.level, player.magic.tries), (12, 0));
+    assert_eq!((player.skills[2].level, player.skills[2].tries), (23, 0));
+}
+
+#[test]
+fn staff_skill_raise_stops_at_numeric_and_training_limits() {
+    let game = game();
+    game.load(&canary("staff_skill_limits", ""));
+    {
+        let mut world = game.world.borrow_mut();
+        world.set_vocation(game.player, 2);
+        world.set_skill(game.player, 7, 10, 0);
+        world.limit_magic(game.player, Some(12));
+        world.set_skill(game.player, 2, u16::MAX, 42);
+    }
+    game.run("assert(world.players()[1]:raise('magic', 5) == 2)");
+    game.run("assert(world.players()[1]:raise('magic', 1) == 0)");
+    game.run("assert(world.players()[1]:raise('sword', 1) == 0)");
+    {
+        let mut world = game.world.borrow_mut();
+        world.limit_magic(game.player, None);
+        world.set_skill(game.player, 7, 389, u64::MAX);
+    }
+    game.run("assert(world.players()[1]:raise('magic', 1) == 0)");
+    let world = game.world.borrow();
+    let player = world.creature(game.player).unwrap().player().unwrap();
+    assert_eq!((player.magic.level, player.magic.tries), (389, u64::MAX));
+    assert_eq!(
+        (player.skills[2].level, player.skills[2].tries),
+        (u16::MAX, 42)
+    );
+}
+
+#[test]
+fn staff_level_raise_keeps_exact_experience() {
+    let game = game();
+    game.load(&canary("staff_character_levels", ""));
+    let before = 100_000;
+    let experience = kinetix_game::experience_for_level(before);
+    game.world
+        .borrow_mut()
+        .add_experience(game.player, experience);
+    game.run("assert(world.players()[1]:raise('level', 2) == 2)");
+    {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature(game.player).unwrap().player().unwrap();
+        assert_eq!(player.level, before + 2);
+        assert_eq!(
+            player.experience,
+            kinetix_game::experience_for_level(before + 2)
+        );
+        let highest = kinetix_game::level_for_experience(u64::MAX - 1);
+        let player = world
+            .creature_mut(game.player)
+            .unwrap()
+            .player_mut()
+            .unwrap();
+        player.level = highest - 1;
+        player.experience = kinetix_game::experience_for_level(highest - 1);
+    }
+    game.run("assert(world.players()[1]:raise('level', 3) == 1)");
+    game.run("assert(world.players()[1]:raise('level', 1) == 0)");
+    let world = game.world.borrow();
+    let player = world.creature(game.player).unwrap().player().unwrap();
+    assert_eq!(
+        player.experience,
+        kinetix_game::experience_for_level(player.level)
+    );
+}
+
+#[test]
+fn addskill_reports_the_actual_gain_and_refuses_a_zero_gain() {
+    let game = game();
+    let script =
+        fs::read_to_string(common::own_scripts().join("scripts/staff/characters.lua")).unwrap();
+    let mut folders = canary("staff_skill_command", "");
+    folders.own = own("staff_skill_command_own", &script).own;
+    game.load(&folders);
+    {
+        let mut world = game.world.borrow_mut();
+        world
+            .creature_mut(game.player)
+            .unwrap()
+            .player_mut()
+            .unwrap()
+            .rank = 6;
+        world.set_vocation(game.player, 2);
+        world.set_skill(game.player, 7, 10, 0);
+        world.limit_magic(game.player, Some(12));
+    }
+    game.told();
+    assert!(
+        game.engine
+            .say(game.player, "/addskill Tester, magic, 5", game.now)
+    );
+    let told = game.told();
+    assert!(
+        told.iter().any(|text| text == "Tester gained 2 of magic."),
+        "{told:?}"
+    );
+    assert!(
+        game.engine
+            .say(game.player, "/addskill Tester, magic, 1", game.now)
+    );
+    let told = game.told();
+    assert!(
+        told.iter()
+            .any(|text| text.contains("Tester gained no magic levels")),
+        "{told:?}"
+    );
+}

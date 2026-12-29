@@ -14,8 +14,11 @@ on.say({
 		{ "amount", "number", least = 1, most = MOST_LEVELS, otherwise = 1 },
 	},
 	run = function(player, given)
-		given.player:raise(given.skill, given.amount)
-		player:message(("%s gained %d of %s."):format(given.player:name(), given.amount, given.skill))
+		local gained = given.player:raise(given.skill, given.amount)
+		if gained == 0 then
+			return player:refuse(("%s gained no %s levels. The skill may be at its limit or training unavailable."):format(given.player:name(), given.skill))
+		end
+		player:message(("%s gained %d of %s."):format(given.player:name(), gained, given.skill))
 	end,
 })
 
