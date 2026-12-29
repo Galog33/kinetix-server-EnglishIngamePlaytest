@@ -1,0 +1,257 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Svargrond and Hrodmir. How to write a raid: README.md of this folder.
+
+# ASSUMED(15.40): how many come with him.
+[[raid]]
+name = "Ghazbaran"
+every = "162-174 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "An ancient evil is awakening in the mines beneath Hrodmir."
+
+[[raid.warning]]
+at = "10:00"
+text = "Demonic entities are entering the mortal realm in the Hrodmir mines."
+
+[[raid.wave]]
+at = "10:00"
+areas = [{ from = [32194, 30986, 14], to = [32213, 31012, 14] }]
+monsters = [
+    { name = "Deathslicer", amount = 12 },
+    { name = "Juggernaut", amount = 5 },
+    { name = "Fury", amount = 8 },
+    { name = "Demon", amount = 6 },
+]
+
+[[raid.warning]]
+at = "20:00"
+text = "The demonic master has revealed itself in the mines of Hrodmir."
+
+[[raid.wave]]
+at = "20:00"
+areas = [{ at = [32228, 31163, 15] }]
+monsters = [{ name = "Ghazbaran", amount = 1 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Barbarians in Bittermor"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Barbarians are gathering at Bittermor. They seem to be up to something."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [31965, 31245, 7], to = [31995, 31280, 7] }]
+monsters = [
+    { name = "Barbarian Skullhunter", amount = 5 },
+    { name = "Barbarian Bloodwalker", amount = 2 },
+]
+
+[[raid.warning]]
+at = "8:20"
+text = "The barbarian pack is roaming around in Bittermor."
+
+[[raid.wave]]
+at = "8:20"
+areas = [{ from = [31965, 31245, 7], to = [31995, 31280, 7] }]
+monsters = [
+    { name = "Barbarian Skullhunter", amount = 8 },
+    { name = "Barbarian Bloodwalker", amount = 5 },
+    { name = "Barbarian Brutetamer", amount = 4 },
+]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Barbarians in Svargrond"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Scouts report a barbarian army gathering near Svargrond."
+
+[[raid.warning]]
+at = "0:00"
+text = "Some invaders might try to access Svargrond via the ice to the south west."
+
+[[raid.warning]]
+at = "3:00"
+text = "Raiders are attacking Svargrond!"
+
+[[raid.wave]]
+at = "3:00"
+areas = [{ from = [32175, 31178, 7], to = [32207, 31208, 7] }]
+monsters = [
+    { name = "Barbarian Skullhunter", amount = 5 },
+    { name = "Barbarian Headsplitter", amount = 5 },
+]
+
+[[raid.warning]]
+at = "4:00"
+text = "Raiders are attacking Svargrond!"
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [32175, 31178, 7], to = [32207, 31208, 7] }]
+monsters = [
+    { name = "Barbarian Bloodwalker", amount = 5 },
+    { name = "Barbarian Skullhunter", amount = 5 },
+    { name = "Barbarian Headsplitter", amount = 5 },
+    { name = "Barbarian Brutetamer", amount = 5 },
+]
+
+[[raid.warning]]
+at = "7:00"
+text = "The barbarians attacks on Svargrond are becoming more and more fierce!"
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ from = [32175, 31178, 7], to = [32207, 31208, 7] }]
+monsters = [
+    { name = "Barbarian Bloodwalker", amount = 5 },
+    { name = "Barbarian Skullhunter", amount = 5 },
+    { name = "Barbarian Headsplitter", amount = 5 },
+    { name = "Barbarian Brutetamer", amount = 5 },
+]
+
+[[raid.warning]]
+at = "11:00"
+text = "The barbarians are preparing for a final assault on Svargrond. Hide or fight!"
+
+[[raid.wave]]
+at = "11:00"
+areas = [{ from = [32175, 31178, 7], to = [32207, 31208, 7] }]
+monsters = [
+    { name = "Barbarian Bloodwalker", amount = 5 },
+    { name = "Barbarian Skullhunter", amount = 5 },
+    { name = "Barbarian Headsplitter", amount = 5 },
+    { name = "Barbarian Brutetamer", amount = 5 },
+    { name = "Ice Witch", amount = 5 },
+]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Winter Wolves"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Packs of winter wolves have been sighted roaming the area near the barbarian camps in Svargrond!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32042, 31320, 7], radius = 20 }]
+monsters = [{ name = "Winter Wolf", amount = 15 }]
+
+[[raid.warning]]
+at = "3:40"
+text = "The barbarian camp in Svargrond is being attacked by winter wolves!"
+
+[[raid.wave]]
+at = "3:40"
+areas = [{ at = [32042, 31320, 7], radius = 20 }]
+monsters = [{ name = "Winter Wolf", amount = 25 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Ice Golems"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "There is a sudden rise in the ice golem population in Formorgar Mines."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32095, 31055, 9], radius = 50 }]
+monsters = [{ name = "Ice Golem", amount = 15 }]
+
+# ASSUMED(15.40): how many chakoyas.
+[[raid]]
+name = "Ocyakao"
+every = "16-25 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32353, 31052, 7], radius = 5 }]
+monsters = [
+    { name = "Chakoya Toolshaper", amount = 2 },
+    { name = "Chakoya Tribewarden", amount = 2 },
+    { name = "Chakoya Windcaller", amount = 1 },
+]
+
+[[raid.wave]]
+at = "0:05"
+areas = [{ at = [32353, 31052, 7], radius = 5 }]
+monsters = [
+    { name = "Chakoya Toolshaper", amount = 2 },
+    { name = "Chakoya Tribewarden", amount = 2 },
+    { name = "Chakoya Windcaller", amount = 1 },
+]
+
+[[raid.wave]]
+at = "0:10"
+areas = [{ at = [32353, 31052, 7], radius = 5 }]
+monsters = [
+    { name = "Chakoya Toolshaper", amount = 2 },
+    { name = "Chakoya Tribewarden", amount = 2 },
+    { name = "Chakoya Windcaller", amount = 1 },
+]
+
+[[raid.wave]]
+at = "0:15"
+areas = [{ at = [32353, 31052, 7], radius = 5 }]
+monsters = [
+    { name = "Chakoya Toolshaper", amount = 2 },
+    { name = "Chakoya Tribewarden", amount = 2 },
+    { name = "Chakoya Windcaller", amount = 1 },
+]
+
+[[raid.wave]]
+at = "0:20"
+areas = [{ at = [32353, 31052, 7] }]
+monsters = [{ name = "Ocyakao", amount = 1 }]
+
+[[raid]]
+name = "Zushuka"
+every = "19-28 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [31941, 31388, 9] }]
+monsters = [{ name = "Zushuka", amount = 1 }]
+
+[[raid]]
+name = "Hirintror"
+every = "10-29 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [
+    { at = [32101, 31167, 9] },
+    { at = [32366, 31056, 8], radius = 3 },
+    { at = [32145, 31258, 10], radius = 3 },
+]
+monsters = [{ name = "Hirintror", amount = 1 }]
+
+[[raid]]
+name = "Barbaria"
+every = "8-12 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32009, 31416, 7], radius = 4 }]
+monsters = [{ name = "Barbaria", amount = 1 }]

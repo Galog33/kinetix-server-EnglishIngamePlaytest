@@ -431,7 +431,7 @@ fn read_raids(folder: &Path) -> Result<Vec<Raid>> {
     let mut paths = Vec::new();
     for entry in entries {
         let path = entry?.path();
-        if path.extension().is_some_and(|it| it == "xml") {
+        if path.extension().is_some_and(|it| it == "toml") {
             paths.push(path);
         }
     }
@@ -439,7 +439,7 @@ fn read_raids(folder: &Path) -> Result<Vec<Raid>> {
     let mut all: Vec<Raid> = Vec::new();
     for path in paths {
         let read = fs::read_to_string(&path).map_err(anyhow::Error::from);
-        match read.and_then(|text| Ok(raids::read(&text)?)) {
+        match read.and_then(|text| raids::read(&text).map_err(anyhow::Error::msg)) {
             Ok(raids) => all.extend(raids),
             Err(error) => warn!("{} is left out: {error:#}", path.display()),
         }

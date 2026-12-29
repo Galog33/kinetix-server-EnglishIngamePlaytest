@@ -1,0 +1,383 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Darashia and Drefia. How to write a raid: README.md of this folder.
+
+# ASSUMED(15.40): how many.
+[[raid]]
+name = "Lions"
+every = "3-8 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Hungry lions scout the western Darashian desert. Travellers beware!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33137, 32421, 7], radius = 30 }]
+monsters = [{ name = "Lion", amount = 10 }]
+
+[[raid.warning]]
+at = "4:10"
+text = "Packs of hungry lions stalk Darashia's western desert. Be on your guard!"
+
+[[raid.wave]]
+at = "4:10"
+areas = [{ at = [33137, 32421, 7], radius = 30 }]
+monsters = [{ name = "Lion", amount = 10 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "Hear the roar of Zomba, king of the lions, roaming the Darashia desert!"
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [33137, 32421, 7], radius = 30 }]
+monsters = [{ name = "Zomba", amount = 1 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Liches below Darashia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "A necromancer prepares to wake the dead in a crypt below Darashia!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33271, 32473, 10], radius = 5 }]
+monsters = [{ name = "Necromancer", amount = 1 }]
+
+[[raid.wave]]
+at = "3:00"
+areas = [{ at = [33271, 32473, 10], radius = 5 }]
+monsters = [{ name = "Necromancer", amount = 5 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "How terrible! Liches have risen from their graves in the Darashian crypts!"
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [33271, 32470, 11], radius = 10 }]
+monsters = [{ name = "Lich", amount = 4 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Pirates near Darashia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Pillage and plunder! Pirates have been sighted north of Darashia!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33216, 32262, 7], to = [33240, 32276, 7] }]
+monsters = [{ name = "Pirate Marauder", amount = 15 }]
+
+[[raid.wave]]
+at = "1:00"
+areas = [{ from = [33216, 32277, 7], to = [33240, 32290, 7] }]
+monsters = [{ name = "Pirate Marauder", amount = 8 }]
+
+[[raid.wave]]
+at = "2:00"
+areas = [{ from = [33216, 32291, 7], to = [33240, 32306, 7] }]
+monsters = [{ name = "Pirate Cutthroat", amount = 10 }]
+
+[[raid.wave]]
+at = "3:00"
+areas = [{ from = [33216, 32307, 7], to = [33240, 32325, 7] }]
+monsters = [{ name = "Pirate Buccaneer", amount = 10 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Undead of Darashia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Hordes of undead invade from the west of Darashia!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33156, 32414, 7], to = [33182, 32458, 7] }]
+monsters = [{ name = "Skeleton", amount = 15 }]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [33156, 32414, 7], to = [33182, 32458, 7] }]
+monsters = [{ name = "Skeleton", amount = 15 }, { name = "Ghoul", amount = 6 }]
+
+[[raid.wave]]
+at = "6:00"
+areas = [{ from = [33156, 32414, 7], to = [33182, 32458, 7] }]
+monsters = [
+    { name = "Skeleton", amount = 15 },
+    { name = "Ghoul", amount = 15 },
+    { name = "Crypt Shambler", amount = 12 },
+    { name = "Vampire", amount = 3 },
+]
+
+[[raid.warning]]
+at = "8:00"
+text = "The undead are attacking Darashia!"
+
+[[raid.wave]]
+at = "8:00"
+areas = [{ from = [33156, 32414, 7], to = [33182, 32458, 7] }]
+monsters = [
+    { name = "Skeleton", amount = 10 },
+    { name = "Ghoul", amount = 15 },
+    { name = "Crypt Shambler", amount = 13 },
+    { name = "Vampire", amount = 6 },
+    { name = "Bonelord", amount = 8 },
+    { name = "Demon Skeleton", amount = 10 },
+    { name = "Necromancer", amount = 4 },
+    { name = "Bonebeast", amount = 2 },
+]
+
+[[raid.wave]]
+at = "10:00"
+areas = [{ from = [33156, 32414, 7], to = [33182, 32458, 7] }]
+monsters = [
+    { name = "Ghoul", amount = 15 },
+    { name = "Crypt Shambler", amount = 13 },
+    { name = "Mummy", amount = 5 },
+    { name = "Vampire", amount = 6 },
+    { name = "Bonelord", amount = 9 },
+    { name = "Demon Skeleton", amount = 10 },
+    { name = "Necromancer", amount = 5 },
+    { name = "Bonebeast", amount = 2 },
+    { name = "Lich", amount = 1 },
+]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Djinns"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "There is a sudden rise in Djinn population in Kha'zeel!"
+
+[[raid.warning]]
+at = "5:00"
+text = "Djinnvasion in Ashta'daramai!"
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [33132, 32528, 8], radius = 15 }]
+monsters = [{ name = "Blue Djinn", amount = 10 }, { name = "Marid", amount = 4 }]
+
+[[raid.warning]]
+at = "6:40"
+text = "Djinnvasion in Mal'ouquah!"
+
+[[raid.wave]]
+at = "6:40"
+areas = [{ at = [33062, 32623, 8], radius = 15 }]
+monsters = [{ name = "Green Djinn", amount = 10 }, { name = "Efreet", amount = 4 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Minotaurs near Darashia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Minotaurs call to arms in the north of Darashia!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33253, 32295, 7], to = [33294, 32329, 7] }]
+monsters = [{ name = "Minotaur", amount = 10 }]
+
+[[raid.warning]]
+at = "2:00"
+text = "War cries echo from the Minotaurs' retreat in Darashia's north!"
+
+[[raid.wave]]
+at = "2:00"
+areas = [{ from = [33253, 32295, 7], to = [33294, 32329, 7] }]
+monsters = [{ name = "Minotaur", amount = 10 }, { name = "Minotaur Archer", amount = 5 }]
+
+[[raid.warning]]
+at = "3:40"
+text = "Wrathful Minotaurs swarm the northern desert of Darashia!"
+
+[[raid.wave]]
+at = "3:40"
+areas = [{ from = [33253, 32295, 7], to = [33294, 32329, 7] }]
+monsters = [
+    { name = "Minotaur", amount = 10 },
+    { name = "Minotaur Archer", amount = 10 },
+    { name = "Minotaur Guard", amount = 5 },
+]
+
+[[raid.warning]]
+at = "4:40"
+text = "Merciless Minotaurs sally forth from their Darashian retreat!"
+
+[[raid.wave]]
+at = "4:40"
+areas = [{ from = [33253, 32295, 7], to = [33294, 32329, 7] }]
+monsters = [{ name = "Minotaur Archer", amount = 10 }, { name = "Minotaur Guard", amount = 15 }]
+
+[[raid]]
+name = "The Pale Count"
+every = "16-29 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "The Pale Count has risen from his crypt deep under Drefia. Blood will flow."
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ at = [32969, 32420, 14] }]
+monsters = [{ name = "The Pale Count", amount = 1 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Liches in Drefia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Mortals, beware. Liches are being summoned in Drefia's Deeper Vampire Crypts."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32938, 32419, 13], radius = 35 }]
+monsters = [{ name = "Lich", amount = 12 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "Woe and behold! A plague of Liches threatens Drefia's Deeper Vampire Crypts."
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [32938, 32419, 13], radius = 35 }]
+monsters = [{ name = "Lich", amount = 13 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Priestesses"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "The priestesses in Drefia call their sisters to wake dark powers. Fight their evil purpose!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33022, 32365, 10], radius = 40 }]
+monsters = [{ name = "Priestess", amount = 10 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "The priestesses' dark chant in Drefia is almost completed - decimate their numbers to prevent the evils' awakening!"
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [33022, 32365, 10], radius = 40 }]
+monsters = [{ name = "Priestess", amount = 15 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Zombies"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "One of the black rituals in Drefia has succeeded. Dead meat is walking the ritual halls."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33014, 32397, 11], radius = 12 }]
+monsters = [{ name = "Ghoul", amount = 10 }]
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ at = [33014, 32397, 11], radius = 12 }]
+monsters = [{ name = "Zombie", amount = 10 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Undead of Drefia"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32985, 32437, 9], radius = 25 }]
+monsters = [{ name = "Ghost", amount = 8 }, { name = "Demon Skeleton", amount = 5 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "Undead spirits stalk the ruins of Drefia."
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [32985, 32437, 9], radius = 25 }]
+monsters = [{ name = "Tarnished Spirit", amount = 8 }, { name = "Demon Skeleton", amount = 8 }]
+
+[[raid]]
+name = "Arachir the Ancient One"
+every = "6-8 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32964, 32400, 12], radius = 2 }]
+monsters = [
+    { name = "Arachir the Ancient One", amount = 1 },
+    { name = "Vampire", amount = [0, 4] },
+]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Necropharus"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33044, 32401, 10] }]
+monsters = [{ name = "Necropharus", amount = 1 }]
+
+[[raid]]
+name = "Tyrn"
+every = "12-28 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33050, 32382, 14], radius = 3 }, { at = [32436, 32851, 9], radius = 3 }]
+monsters = [{ name = "Tyrn", amount = 1 }]
+
+[[raid]]
+name = "White Pale"
+every = "15-28 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [
+    { at = [33269, 31870, 11], radius = 3 },
+    { at = [33131, 32430, 9], radius = 3 },
+    { at = [32224, 32760, 10], radius = 3 },
+]
+monsters = [{ name = "White Pale", amount = 1 }]

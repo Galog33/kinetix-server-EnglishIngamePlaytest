@@ -26,7 +26,7 @@ const TEMPLE: Position = Position::new(32_369, 32_241, 7);
 fn raids_of_each_file() -> Vec<Raid> {
     let files = fs::read_dir(common::content().join("raids")).unwrap();
     let paths = files.map(|file| file.unwrap().path());
-    let paths = paths.filter(|path| path.extension().is_some_and(|it| it == "xml"));
+    let paths = paths.filter(|path| path.extension().is_some_and(|it| it == "toml"));
     let raids = paths.flat_map(|path| {
         let read = raids::read(&fs::read_to_string(&path).unwrap());
         read.unwrap_or_else(|error| panic!("{}: {error}", path.display()))

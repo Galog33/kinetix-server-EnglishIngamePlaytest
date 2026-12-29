@@ -1,0 +1,282 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Thais. How to write a raid: README.md of this folder.
+
+# ASSUMED(15.40): how often is the usual for raids. TibiaWiki speaks of around
+# 400 rats; fewer on purpose, for the city.
+[[raid]]
+name = "Rats in Thais"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Rat Plague in Thais!"
+
+[[raid.wave]]
+at = "0:15"
+areas = [{ from = [32331, 32182, 7], to = [32426, 32261, 7] }]
+monsters = [{ name = "Rat", amount = 10 }, { name = "Cave Rat", amount = 10 }]
+
+[[raid.wave]]
+at = "0:25"
+areas = [{ from = [32331, 32182, 7], to = [32426, 32261, 7] }]
+monsters = [{ name = "Rat", amount = 10 }, { name = "Cave Rat", amount = 10 }]
+
+[[raid.wave]]
+at = "1:30"
+areas = [{ from = [32331, 32182, 7], to = [32426, 32261, 7] }]
+monsters = [{ name = "Rat", amount = 10 }, { name = "Cave Rat", amount = 10 }]
+
+[[raid.warning]]
+at = "30:00"
+text = "Rat Plague in Thais!"
+
+[[raid.wave]]
+at = "30:00"
+areas = [{ from = [32331, 32182, 7], to = [32426, 32261, 7] }]
+monsters = [{ name = "Rat", amount = 10 }, { name = "Cave Rat", amount = 10 }]
+
+[[raid.wave]]
+at = "32:00"
+areas = [{ from = [32331, 32182, 7], to = [32426, 32261, 7] }]
+monsters = [{ name = "Rat", amount = 20 }, { name = "Cave Rat", amount = 20 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Orcs north of Thais"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Some orcs are assembling north of Thais."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32364, 32024, 7], radius = 18 }]
+monsters = [{ name = "Orc", amount = 40 }, { name = "Orc Spearman", amount = 15 }]
+
+# ASSUMED(15.40): how often, from those near Carlin.
+[[raid]]
+name = "Wasps near Thais"
+every = "5-9 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Buzzing and humming! Wasps south of Thais. Be careful there!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32301, 32338, 7], radius = 20 }]
+monsters = [{ name = "Wasp", amount = 8 }]
+
+[[raid.warning]]
+at = "4:10"
+text = "Even more Wasps south of Thais. Be careful there!"
+
+[[raid.wave]]
+at = "4:10"
+areas = [{ at = [32301, 32338, 7], radius = 20 }]
+monsters = [{ name = "Wasp", amount = 12 }]
+
+# ASSUMED(15.40): how many.
+[[raid]]
+name = "Orcs in Thais"
+every = "14-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Orc activity near Thais reported! Beware!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [32358, 32161, 7], to = [32374, 32173, 7] }]
+monsters = [{ name = "Orc", amount = 3 }, { name = "Orc Spearman", amount = 2 }]
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [32437, 32220, 7], to = [32452, 32235, 7] }]
+monsters = [{ name = "Orc", amount = 3 }, { name = "Orc Spearman", amount = 2 }]
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [32335, 32286, 7], to = [32348, 32297, 7] }]
+monsters = [{ name = "Orc", amount = 3 }, { name = "Orc Spearman", amount = 2 }]
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [32261, 32271, 7], to = [32287, 32297, 7] }]
+monsters = [{ name = "Orc", amount = 3 }, { name = "Orc Spearman", amount = 2 }]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [32358, 32161, 7], to = [32374, 32173, 7] }]
+monsters = [
+    { name = "Orc Warrior", amount = 4 },
+    { name = "War Wolf", amount = 2 },
+    { name = "Orc Rider", amount = 3 },
+]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [32437, 32220, 7], to = [32452, 32235, 7] }]
+monsters = [
+    { name = "Orc Warrior", amount = 4 },
+    { name = "War Wolf", amount = 2 },
+    { name = "Orc Rider", amount = 3 },
+]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [32335, 32286, 7], to = [32348, 32297, 7] }]
+monsters = [
+    { name = "Orc Warrior", amount = 4 },
+    { name = "War Wolf", amount = 2 },
+    { name = "Orc Rider", amount = 3 },
+]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [32261, 32271, 7], to = [32287, 32297, 7] }]
+monsters = [
+    { name = "Orc Warrior", amount = 4 },
+    { name = "War Wolf", amount = 2 },
+    { name = "Orc Rider", amount = 3 },
+]
+
+[[raid.warning]]
+at = "7:00"
+text = "Thais is under attack!"
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ from = [32358, 32161, 7], to = [32374, 32173, 7] }]
+monsters = [
+    { name = "Orc Rider", amount = 3 },
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+]
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ from = [32437, 32220, 7], to = [32452, 32235, 7] }]
+monsters = [
+    { name = "Orc Rider", amount = 3 },
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+]
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ from = [32335, 32286, 7], to = [32348, 32297, 7] }]
+monsters = [
+    { name = "Orc Rider", amount = 3 },
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+]
+
+[[raid.wave]]
+at = "7:00"
+areas = [{ from = [32261, 32271, 7], to = [32287, 32297, 7] }]
+monsters = [
+    { name = "Orc Rider", amount = 3 },
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ from = [32358, 32161, 7], to = [32374, 32173, 7] }]
+monsters = [
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+    { name = "Orc Leader", amount = 2 },
+    { name = "Orc Warlord", amount = 1 },
+]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ from = [32437, 32220, 7], to = [32452, 32235, 7] }]
+monsters = [
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+    { name = "Orc Leader", amount = 2 },
+    { name = "Orc Warlord", amount = 1 },
+]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ from = [32335, 32286, 7], to = [32348, 32297, 7] }]
+monsters = [
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+    { name = "Orc Leader", amount = 2 },
+    { name = "Orc Warlord", amount = 1 },
+]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ from = [32261, 32271, 7], to = [32287, 32297, 7] }]
+monsters = [
+    { name = "Orc Berserker", amount = 3 },
+    { name = "Orc Shaman", amount = 3 },
+    { name = "Orc Leader", amount = 2 },
+    { name = "Orc Warlord", amount = 1 },
+]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ at = [32368, 32162, 7] }]
+monsters = [{ name = "Orc Helmet", amount = 1 }]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ at = [32344, 32287, 7] }]
+monsters = [{ name = "Orc Shield", amount = 1 }]
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ at = [32271, 32282, 7] }]
+monsters = [{ name = "Orc Armor", amount = 1 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Cyclopes"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Let da mashing begin! Cyclops riot east of Thais."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32521, 32064, 9], radius = 45 }]
+monsters = [{ name = "Cyclops", amount = 8 }, { name = "Cyclops Drone", amount = 3 }]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ at = [32521, 32064, 9], radius = 45 }]
+monsters = [
+    { name = "Cyclops", amount = 5 },
+    { name = "Cyclops Drone", amount = 5 },
+    { name = "Cyclops Smith", amount = 3 },
+]
+
+# ASSUMED(15.40): that they are always loose; officially only on some days.
+[[raid]]
+name = "Wild Horses"
+every = "3 hours"
+lasts = "3:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [
+    { from = [32456, 32193, 7], to = [32491, 32261, 7] },
+    { from = [32431, 32240, 7], to = [32464, 32280, 7] },
+]
+monsters = [{ name = "Wild Horse", amount = [1, 3] }]

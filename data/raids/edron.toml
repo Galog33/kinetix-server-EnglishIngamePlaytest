@@ -1,0 +1,222 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Edron. How to write a raid: README.md of this folder.
+
+# ASSUMED(15.40): how many demons.
+[[raid]]
+name = "Orshabaal"
+every = "154-174 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Orshabaal's minions are working on his return to the World. LEAVE Edron at once, mortals."
+
+[[raid.warning]]
+at = "3:20"
+text = "Orshabaal is about to make his way into the mortal realm. Run for your lives!"
+
+[[raid.warning]]
+at = "6:40"
+text = "Orshabaal has been summoned from hell to plague the lands of mortals again."
+
+[[raid.wave]]
+at = "6:40"
+areas = [{ at = [33118, 31699, 7] }]
+monsters = [{ name = "Orshabaal", amount = 1 }]
+
+[[raid.wave]]
+at = "6:40"
+areas = [{ from = [33112, 31694, 7], to = [33123, 31705, 7] }]
+monsters = [{ name = "Demon", amount = 4 }]
+
+# ASSUMED(15.40): officially every 154 to 174 days; he waits to be called
+# because nothing leads into his room yet.
+[[raid]]
+name = "Morshabaal"
+lasts = "24:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Beware mortals! Orshabaal's brother, the infamous Morshabaal is out for revenge and will spread fear for his family once again!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33075, 31665, 15], radius = 3 }]
+monsters = [{ name = "Morshabaal", amount = 1 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Monks and Warlocks"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Some monks have gathered at a stone circle northwest of Edron. They seem to be up to something."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33112, 31694, 7], to = [33123, 31705, 7] }]
+monsters = [{ name = "Monk", amount = 6 }]
+
+[[raid.warning]]
+at = "3:00"
+text = "More monks have gathered at a stone circle northwest of Edron. Something terrible is going to happen!"
+
+[[raid.wave]]
+at = "3:00"
+areas = [{ from = [33112, 31694, 7], to = [33123, 31705, 7] }]
+monsters = [
+    { name = "Monk", amount = 6 },
+    { name = "Necromancer", amount = 3 },
+    { name = "Priestess", amount = 3 },
+]
+
+[[raid.warning]]
+at = "5:20"
+text = "Run! Warlocks northwest of Edron! There seems to be a very unholy gathering!"
+
+[[raid.wave]]
+at = "5:20"
+areas = [{ from = [33112, 31694, 7], to = [33123, 31705, 7] }]
+monsters = [{ name = "Warlock", amount = 4 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Goblins near Edron"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Goblins are converging west of Edron."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33101, 31795, 7], to = [33136, 31836, 7] }]
+monsters = [{ name = "Goblin", amount = 15 }]
+
+[[raid.wave]]
+at = "4:00"
+areas = [{ from = [33101, 31795, 7], to = [33136, 31836, 7] }]
+monsters = [{ name = "Goblin", amount = 15 }, { name = "Goblin Assassin", amount = 7 }]
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ from = [33101, 31795, 7], to = [33136, 31836, 7] }]
+monsters = [{ name = "Goblin", amount = 10 }, { name = "Goblin Assassin", amount = 8 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Hunters near Edron"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Some hunters are roaming the woods north of Edron!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33222, 31727, 7], radius = 20 }]
+monsters = [{ name = "Hunter", amount = 8 }, { name = "Wild Warrior", amount = 4 }]
+
+[[raid.warning]]
+at = "6:00"
+text = "Happy hunting, hunters!"
+
+[[raid.wave]]
+at = "6:00"
+areas = [{ at = [33222, 31727, 7], radius = 20 }]
+monsters = [{ name = "Hunter", amount = 8 }, { name = "Wild Warrior", amount = 4 }]
+
+# ASSUMED(15.40): how often is the usual for raids.
+[[raid]]
+name = "Wyverns near Edron"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Shriiiiiek! What evil intentions do the wyverns have northwest of Edron?"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33120, 31691, 7], radius = 18 }]
+monsters = [{ name = "Wyvern", amount = 20 }]
+
+[[raid.warning]]
+at = "3:40"
+text = "Wyvern attack the northwest of Edron!"
+
+[[raid.wave]]
+at = "3:40"
+areas = [{ at = [33120, 31691, 7], radius = 18 }]
+monsters = [{ name = "Wyvern", amount = 20 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Orc Berserkers"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Deep under Edron, the orc population seems to grow rapidly. Be careful and take a rope with you!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33175, 31920, 11], radius = 45 }]
+monsters = [{ name = "Orc Berserker", amount = 10 }]
+
+[[raid.warning]]
+at = "11:40"
+text = "Orc berserkers deep under Edron!"
+
+[[raid.wave]]
+at = "11:40"
+areas = [{ at = [33175, 31920, 11], radius = 45 }]
+monsters = [{ name = "Orc Berserker", amount = 20 }]
+
+[[raid]]
+name = "Sir Valorcrest"
+every = "5-8 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33264, 31768, 10], radius = 3 }]
+monsters = [{ name = "Sir Valorcrest", amount = 1 }, { name = "Vampire", amount = [0, 4] }]
+
+[[raid]]
+name = "Weakened Shlorg"
+every = "14-28 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33164, 31716, 9] }]
+monsters = [{ name = "Weakened Shlorg", amount = 1 }]
+
+# ASSUMED(15.40): the demons.
+[[raid]]
+name = "Furyosa"
+every = "14-28 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33257, 31784, 14], to = [33342, 31867, 14] }]
+monsters = [{ name = "Demon", amount = 30 }]
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ from = [33257, 31784, 15], to = [33342, 31867, 15] }]
+monsters = [{ name = "Demon", amount = 30 }]
+
+[[raid.wave]]
+at = "1:00"
+areas = [{ at = [33281, 31804, 15] }]
+monsters = [{ name = "Furyosa", amount = 1 }]

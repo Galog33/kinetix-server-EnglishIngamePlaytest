@@ -1,0 +1,207 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Port Hope and Tiquanda. How to write a raid: README.md of this folder.
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Kongras"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "There are some kongras congregating south of Banuta."
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32821, 32591, 7], radius = 25 }]
+monsters = [{ name = "Kongra", amount = 12 }]
+
+[[raid.warning]]
+at = "5:00"
+text = "More furry primates in Banuta."
+
+[[raid.wave]]
+at = "5:00"
+areas = [{ at = [32821, 32591, 7], radius = 25 }]
+monsters = [{ name = "Kongra", amount = 12 }]
+
+[[raid.warning]]
+at = "14:10"
+text = "More ape and fur flurry south of Banuta!"
+
+[[raid.wave]]
+at = "14:10"
+areas = [{ at = [32821, 32591, 7], radius = 25 }]
+monsters = [{ name = "Kongra", amount = 16 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Serpent Spawns"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Something bad is happening deep, deep down under Banuta."
+
+[[raid.warning]]
+at = "9:00"
+text = "Something is sizzling deep under many sheets of soil in Banuta."
+
+[[raid.wave]]
+at = "9:00"
+areas = [{ from = [32748, 32599, 15], to = [32757, 32609, 15] }]
+monsters = [{ name = "Serpent Spawn", amount = 15 }]
+
+[[raid.warning]]
+at = "13:00"
+text = "Hordes of slippery spawns slither in Deeper Banuta!"
+
+[[raid.wave]]
+at = "13:00"
+areas = [{ from = [32759, 32602, 15], to = [32769, 32607, 15] }]
+monsters = [{ name = "Serpent Spawn", amount = 15 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many templars and
+# snakecharmers.
+[[raid]]
+name = "Lizards"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Lizards seem to attack Port Hope from Chor."
+
+[[raid.warning]]
+at = "4:10"
+text = "Lizards are advancing to Port Hope from Chor."
+
+[[raid.wave]]
+at = "10:00"
+areas = [{ at = [32722, 32763, 7], radius = 22 }]
+monsters = [{ name = "Lizard Sentinel", amount = 22 }, { name = "Lizard Templar", amount = 5 }]
+
+[[raid.wave]]
+at = "15:00"
+areas = [{ at = [32722, 32763, 7], radius = 22 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 23 },
+    { name = "Lizard Snakecharmer", amount = 5 },
+]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Lizard Army"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "The lizards of Chor are amassing an army to take over the southern Jungle!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 8 },
+    { name = "Lizard Templar", amount = 6 },
+    { name = "Lizard Snakecharmer", amount = 3 },
+]
+
+[[raid.warning]]
+at = "10:00"
+text = "The army of the lizardmen is growing!"
+
+[[raid.wave]]
+at = "10:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 8 },
+    { name = "Lizard Templar", amount = 6 },
+    { name = "Lizard Snakecharmer", amount = 3 },
+]
+
+[[raid.warning]]
+at = "15:00"
+text = "The lizard army is on its march to Port Hope. The southern jungle is no longer safe!"
+
+[[raid.wave]]
+at = "15:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 8 },
+    { name = "Lizard Templar", amount = 6 },
+    { name = "Lizard Snakecharmer", amount = 3 },
+]
+
+[[raid.warning]]
+at = "20:00"
+text = "The lizard army is marching closer and closer to Port Hope! Beware!"
+
+[[raid.wave]]
+at = "20:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 8 },
+    { name = "Lizard Templar", amount = 6 },
+    { name = "Lizard Snakecharmer", amount = 3 },
+]
+
+[[raid.warning]]
+at = "25:00"
+text = "The army of the lizards is dangerously close to Port Hope! Fight them back for the sake of humanity!"
+
+[[raid.wave]]
+at = "25:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [
+    { name = "Lizard Sentinel", amount = 8 },
+    { name = "Lizard Templar", amount = 6 },
+    { name = "Lizard Snakecharmer", amount = 3 },
+]
+
+[[raid.warning]]
+at = "27:00"
+text = "The serpent god may send one of his children to show his wrath!"
+
+[[raid.wave]]
+at = "27:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [{ name = "Serpent Spawn", amount = 3 }]
+
+[[raid.warning]]
+at = "30:00"
+text = "Beware of the serpent god's wrath!"
+
+[[raid.wave]]
+at = "30:00"
+areas = [{ at = [32914, 32815, 7], radius = 25 }]
+monsters = [{ name = "Hydra", amount = 2 }, { name = "Serpent Spawn", amount = 2 }]
+
+# ASSUMED(15.40): how often is the usual for raids, and how many come.
+[[raid]]
+name = "Terror Birds"
+every = "15-30 days"
+lasts = "4:00:00"
+
+[[raid.warning]]
+at = "0:00"
+text = "Terrorbirds have been sighted in Trapwood south-east of Port Hope!"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32702, 32891, 7], radius = 25 }]
+monsters = [{ name = "Terror Bird", amount = 30 }]
+
+[[raid]]
+name = "Midnight Panther"
+every = "2-3 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32847, 32697, 7] }, { at = [32871, 32717, 7] }, { at = [32856, 32738, 7] }]
+monsters = [{ name = "Midnight Panther", amount = 1 }]
