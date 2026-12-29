@@ -14,7 +14,7 @@ use crate::{
     Creature, CreatureId, Feat, GameEvent, MessageKind, Player, Skill, Vocation, World,
     condition::State,
     inventory::slot,
-    player::{level_for_experience, level_progress},
+    player::{experience_for_level, level_for_experience, level_progress},
     vocation::FIRST_SKILL_LEVEL,
 };
 
@@ -741,10 +741,14 @@ impl World {
 
     /// Counts tries towards the next level of a skill.
     pub fn train(&mut self, id: CreatureId, skill: usize, tries: u64) {
+        let tries = times(tries, self.rates.skill * self.festivity.skill());
+        self.train_tries(id, skill, tries);
+    }
+
+    fn train_tries(&mut self, id: CreatureId, skill: usize, tries: u64) {
         if self.practises(id) {
             return;
         }
-        let tries = times(tries, self.rates.skill * self.festivity.skill());
         let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
             return;
         };
@@ -768,6 +772,80 @@ impl World {
                 to: after.into(),
             });
         }
+    }
+
+    /// Gives whole character levels for a staff command, returning the gain.
+    /// The experience calculation stays exact even for very high levels.
+    pub fn raise_level(&mut self, id: CreatureId, levels: u16) -> u32 {
+        let Some(player) = self.creature(id).and_then(Creature::player) else {
+            return 0;
+        };
+        let before = player.level;
+        let experience = player.experience;
+        let wanted = experience_for_level(before.saturating_add(u32::from(levels)));
+        let wanted = if wanted == u64::MAX {
+            experience_for_level(level_for_experience(u64::MAX - 1))
+        } else {
+            wanted
+        };
+        if wanted <= experience {
+            return 0;
+        }
+        self.add_experience(id, wanted - experience);
+        self.creature(id)
+            .and_then(Creature::player)
+            .map_or(0, |player| player.level.saturating_sub(before))
+    }
+
+    /// Gives whole skill levels for a staff command, returning the gain.
+    /// The tries stay in u64, and the world training rates do not multiply
+    /// a grant of a specified number of levels.
+    pub fn raise_skill(&mut self, id: CreatureId, skill: usize, levels: u16) -> u16 {
+        let read = |world: &Self| {
+            let player = world.creature(id)?.player()?;
+            let magic = skill == player.skills.len();
+            let known = if magic {
+                player.magic
+            } else {
+                *player.skills.get(skill)?
+            };
+            Some((known, Vocation::get(player.vocation), magic))
+        };
+        let Some((initial, _, _)) = read(self) else {
+            return 0;
+        };
+        let mut current = initial.level;
+        for _ in 0..levels {
+            let Some((known, vocation, magic)) = read(self) else {
+                break;
+            };
+            let Some(next) = known.level.checked_add(1) else {
+                break;
+            };
+            let cost = if magic {
+                vocation.mana_for(next)
+            } else {
+                vocation.tries_for(skill, next)
+            };
+            if cost == u64::MAX {
+                break;
+            }
+            let remaining = cost.saturating_sub(known.tries);
+            if magic {
+                self.study_mana(id, remaining);
+            } else {
+                self.train_tries(id, skill, remaining);
+            }
+            let after = read(self).map_or(current, |(known, _, _)| known.level);
+            if after <= current {
+                break;
+            }
+            current = after;
+            if current.saturating_sub(initial.level) >= levels {
+                break;
+            }
+        }
+        current.saturating_sub(initial.level)
     }
 
     /// Counts what was trained while away, up to a level, and tells the
@@ -922,10 +1000,14 @@ impl World {
 
     /// Counts mana as if it had been spent on spells.
     pub fn study(&mut self, id: CreatureId, mana: u64) {
+        let mana = times(mana, self.rates.magic * self.festivity.skill());
+        self.study_mana(id, mana);
+    }
+
+    fn study_mana(&mut self, id: CreatureId, mana: u64) {
         if self.practises(id) {
             return;
         }
-        let rate = self.rates.magic * self.festivity.skill();
         let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) else {
             return;
         };
@@ -935,9 +1017,7 @@ impl World {
         if before >= limit {
             return;
         }
-        climb(&mut player.magic, times(mana, rate), |level| {
-            vocation.mana_for(level)
-        });
+        climb(&mut player.magic, mana, |level| vocation.mana_for(level));
         if player.magic.level >= limit {
             player.magic = Skill {
                 level: limit,

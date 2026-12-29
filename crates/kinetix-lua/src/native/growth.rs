@@ -97,6 +97,13 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("study", |world, (who, mana): (Who, u64)| {
         world.study(who.0, mana);
     })?;
+    natives.change("raise_level", |world, (who, levels): (Who, u16)| {
+        world.raise_level(who.0, levels)
+    })?;
+    natives.change(
+        "raise_skill",
+        |world, (who, skill, levels): (Who, usize, u16)| world.raise_skill(who.0, skill, levels),
+    )?;
     natives.change(
         "set_skill",
         |world, (who, skill, level, tries): (Who, usize, u16, u64)| {
