@@ -69,10 +69,14 @@ depotBoxes = 20
 freeDepotLimit = 2000
 premiumDepotLimit = 15000
 
-# Houses
-houseBuyLevel = 100
+# Houses. The official game asks for no level and takes no house from who is away:
+# 0 in both is like it. Read when the server opens.
+houseBuyLevel = 100 # to bid for a house or accept one; 0 = any
 housePriceEachSQM = 1000
-houseLoseAfterInactivity = 30 # days; 0 = never
+# Days without anyone of the account in this world, and the house is lost; what is
+# in it goes to the inbox. Guildhalls stay. If nobody at all came for a week, the
+# world was closed, and the days count again from its opening. 0 = never.
+houseLoseAfterInactivity = 30
 toggleCyclopediaHouseAuction = true
 
 # Quests

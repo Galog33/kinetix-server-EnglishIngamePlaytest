@@ -752,6 +752,18 @@ async fn houses_are_kept_along_with_who_lives_there(fixture: &Fixture) {
     assert_eq!(estate.funds[&5].bank, 7);
     assert_eq!(estate.funds[&5].premium_until, Some(1_800_086_400));
     assert!(estate.funds.contains_key(&bid.by.character));
+    // Of anyone in the account, here and in the whole world.
+    let seen = |of: &'static str| {
+        let query = "SELECT CAST(MAX(TIMESTAMPDIFF(SECOND, '1970-01-01', \
+             GREATEST(COALESCE(last_login_at, 0), COALESCE(last_logout_at, 0)))) AS UNSIGNED) \
+             FROM characters WHERE ";
+        sqlx::query_scalar::<_, Option<u64>>(AssertSqlSafe(format!("{query}{of}")))
+    };
+    let of_account = seen("account_id = 1").fetch_one(&fixture.game).await;
+    assert_eq!(estate.funds[&5].last_seen, of_account.unwrap());
+    let of_anyone = seen("TRUE").fetch_one(&fixture.game).await.unwrap();
+    assert!(of_anyone.is_some());
+    assert_eq!(estate.last_visit, of_anyone);
     assert_eq!(&*estate.leaders[&1].name, "Ana");
     assert!(estate.houses[3].items.is_empty());
 

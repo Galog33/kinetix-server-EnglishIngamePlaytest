@@ -774,6 +774,98 @@ fn a_house_is_lost_with_the_premium() {
 }
 
 #[test]
+fn a_house_is_lost_when_nobody_of_the_account_comes() {
+    let (mut world, _, _) = two();
+    drop_item(&mut world, COIN, at(13, 13));
+    world.set_house_owner(HALL, Some(tenant(1, "Ana")));
+    let states = world.take_house_changes();
+    // Days since the account and since anyone came, and the days allowed.
+    let start = |away: Option<u64>, closed: u64, days_away| {
+        let mut world = self::world();
+        world.house_rules.days_away = days_away;
+        world.furnish_houses(states.clone(), Vec::new());
+        let own = Funds {
+            last_seen: away.map(|days| NOW - days * DAY),
+            ..Funds::default()
+        };
+        world.note_reopening(Some(NOW - closed * DAY));
+        world.settle_houses(HashMap::from([(1, own)]), &HashMap::new());
+        world
+    };
+    for (away, closed, days) in [
+        (Some(29), 0, 30),
+        (Some(300), 0, 0),
+        (None, 0, 30),
+        (Some(40), 7, 30),
+    ] {
+        let world = start(away, closed, days);
+        assert!(world.house(HOUSE).unwrap().owner().is_some(), "{away:?}");
+    }
+    let mut lost = start(Some(30), 6, 30);
+    assert!(lost.house(HOUSE).unwrap().owner().is_none());
+    assert!(lost.house(HALL).unwrap().owner().is_some());
+    assert_eq!(lost.rent_debt(1), 0);
+    let payments = lost.take_payments();
+    assert_eq!((payments.len(), payments[0].character), (1, 1));
+    assert_eq!(payments[0].items[0].type_id, COIN);
+
+    // After the world was closed, the days count again from its opening.
+    let mut world = start(Some(40), 10, 30);
+    for (later, is_kept) in [(29, true), (30, false)] {
+        world.set_epoch(NOW + later * DAY);
+        world.note_reopening(Some(NOW + later * DAY));
+        let own = Funds {
+            bank: 1_000,
+            last_seen: Some(NOW - 40 * DAY),
+            ..Funds::default()
+        };
+        world.settle_houses(HashMap::from([(1, own)]), &HashMap::new());
+        let owner = world.house(HOUSE).unwrap().owner();
+        assert_eq!(owner.is_some(), is_kept, "{later}");
+    }
+}
+
+#[test]
+fn the_owner_of_the_server_chooses_the_level_for_a_house() {
+    let (mut world, ana, bia) = two();
+    let level = |world: &mut World, id, level| {
+        if let CreatureKind::Player(player) = &mut world.creature_mut(id).unwrap().kind {
+            player.level = level;
+        }
+    };
+    let told = |world: &mut World, id| {
+        let events = world.take_events();
+        let text = "You need to be level 100 to get a house in this world.";
+        events
+            .iter()
+            .any(|event| matches!(event, GameEvent::Told { id: to, text: it, .. } if *to == id && **it == *text))
+    };
+    world.house_rules.level = 100;
+    level(&mut world, bia, 99);
+    let date = NOW + DAY;
+    let to = tenant(2, "Bia");
+    world.transfer_house(ana, 70, to, 700, date).unwrap();
+    world.take_events();
+    assert_eq!(world.accept_house(bia, 70), AcceptAnswer::Internal);
+    assert!(told(&mut world, bia));
+    assert_eq!(bank(&world, bia), 100_000);
+    level(&mut world, bia, 100);
+    assert_eq!(world.accept_house(bia, 70), AcceptAnswer::Fine);
+    assert!(!told(&mut world, bia));
+
+    let mut world = self::world();
+    let ana = player(&mut world, 1, "Ana", at(5, 5));
+    world.house_rules.level = 100;
+    level(&mut world, ana, 99);
+    world.take_events();
+    assert_eq!(world.bid(ana, 70, 500), (BidAnswer::Internal, false));
+    assert!(told(&mut world, ana));
+    assert_eq!(bank(&world, ana), 100_000);
+    level(&mut world, ana, 100);
+    assert_eq!(world.bid(ana, 70, 500), (BidAnswer::Fine, true));
+}
+
+#[test]
 fn an_offer_without_answer_changes_nothing() {
     let (mut world, ana, _) = two();
     let date = NOW + DAY;

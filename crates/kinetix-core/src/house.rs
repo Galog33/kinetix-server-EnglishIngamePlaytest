@@ -67,4 +67,7 @@ pub struct Funds {
     pub guild: u32,
     /// Unix time when premium ends. Nothing if it is not known.
     pub premium_until: Option<u64>,
+    /// Unix time when anyone of the account was last in this world. Nothing if
+    /// it is not known.
+    pub last_seen: Option<u64>,
 }

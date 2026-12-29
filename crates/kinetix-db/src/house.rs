@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, HashMap};
 
 use kinetix_core::{Funds, HouseOffer, HouseRecord, HouseState, Tenant};
-use sqlx::{MySql, MySqlConnection, MySqlPool, QueryBuilder, Row, mysql::MySqlRow};
+use sqlx::{AssertSqlSafe, MySql, MySqlConnection, MySqlPool, QueryBuilder, Row, mysql::MySqlRow};
 
 use crate::character::number;
 
@@ -20,7 +20,14 @@ pub struct Estate {
     pub funds: HashMap<u32, Funds>,
     /// Who leads each guild.
     pub leaders: HashMap<u32, Tenant>,
+    /// Unix time when anyone was last in this world.
+    pub last_visit: Option<u64>,
 }
+
+/// When a character was last in this world, in Unix time; zero if it never was.
+const LAST_SEEN: &str = "CAST(COALESCE(MAX(GREATEST(\
+     COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', last_login_at), 0), \
+     COALESCE(TIMESTAMPDIFF(SECOND, '1970-01-01', last_logout_at), 0))), 0) AS SIGNED)";
 
 /// Every house, still without the items.
 pub async fn read(connection: &mut MySqlConnection) -> Result<Estate, sqlx::Error> {
@@ -53,25 +60,35 @@ pub async fn read(connection: &mut MySqlConnection) -> Result<Estate, sqlx::Erro
         .iter()
         .map(|row| Ok((number(row, "account_id")?, number(row, "ends_at")?)))
         .collect::<Result<_, sqlx::Error>>()?;
-    let rows = sqlx::query(
+    let seen = |at: i64| u64::try_from(at).ok().filter(|at| *at > 0);
+    let query = format!(
         "SELECT h.owner_id, COALESCE(b.balance, 0) AS balance, \
-         COALESCE(m.guild_id, 0) AS guild_id \
+         COALESCE(m.guild_id, 0) AS guild_id, \
+         (SELECT {LAST_SEEN} FROM characters a \
+         WHERE a.account_id = c.account_id) AS last_seen \
          FROM (SELECT owner_id FROM houses WHERE owner_id IS NOT NULL \
          UNION SELECT offer_by FROM houses WHERE offer_by IS NOT NULL) h \
+         LEFT JOIN characters c ON c.id = h.owner_id \
          LEFT JOIN character_banks b ON b.character_id = h.owner_id \
-         LEFT JOIN guild_members m ON m.character_id = h.owner_id",
-    )
-    .fetch_all(&mut *connection)
-    .await?;
+         LEFT JOIN guild_members m ON m.character_id = h.owner_id"
+    );
+    let rows = sqlx::query(AssertSqlSafe(query))
+        .fetch_all(&mut *connection)
+        .await?;
     let mut funds = HashMap::with_capacity(rows.len());
     for row in &rows {
         let own = Funds {
             bank: number(row, "balance")?,
             guild: number(row, "guild_id")?,
             premium_until: None,
+            last_seen: seen(row.try_get("last_seen")?),
         };
         funds.insert(number(row, "owner_id")?, own);
     }
+    let query = format!("SELECT {LAST_SEEN} FROM characters");
+    let last_visit = sqlx::query_scalar(AssertSqlSafe(query))
+        .fetch_one(&mut *connection)
+        .await?;
     let rows = sqlx::query(
         "SELECT m.guild_id, c.id, c.account_id, c.name FROM guild_members m \
          JOIN guild_ranks r ON r.id = m.rank_id AND r.level = 3 \
@@ -98,6 +115,7 @@ pub async fn read(connection: &mut MySqlConnection) -> Result<Estate, sqlx::Erro
         debts,
         funds,
         leaders,
+        last_visit: seen(last_visit),
     })
 }
 

@@ -10,6 +10,7 @@ use quick_xml::{
     Reader,
     events::{BytesStart, Event},
 };
+use serde::Deserialize;
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -35,6 +36,30 @@ pub struct HousePlan {
     pub size: u32,
     pub beds: u8,
     pub is_guildhall: bool,
+}
+
+/// What the owner of the server asks of who has a house, in settings.toml. The
+/// official game asks for neither.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+#[serde(default)]
+pub struct HouseRules {
+    /// To get a house; zero for any.
+    #[serde(rename = "houseBuyLevel")]
+    pub level: u32,
+    /// How many days nobody of an account may be away before it loses its
+    /// houses; zero for ever.
+    #[serde(rename = "houseLoseAfterInactivity")]
+    pub days_away: u32,
+}
+
+impl HouseRules {
+    /// Takes them from among the other settings.
+    ///
+    /// # Errors
+    /// Fails with what is wrong in the text.
+    pub fn read(text: &str) -> Result<Self, String> {
+        toml::from_str(text).map_err(|error| error.to_string())
+    }
 }
 
 /// Reads every house of a file.
@@ -115,6 +140,17 @@ mod tests {
     const HOUSE: &str = r#"<house name="Ab&apos;Dendriel Hall" houseid="7" entryx="100"
         entryy="200" entryz="7" rent="250000" guildhall="true" townid="5" size="326"
         clientid="40111" beds="10" />"#;
+
+    #[test]
+    fn the_rules_are_found_among_the_settings() {
+        const REAL: &str = include_str!("../../../data/settings.toml");
+        let rules = |level, days_away| HouseRules { level, days_away };
+        assert_eq!(HouseRules::read(REAL), Ok(rules(100, 30)));
+        assert_eq!(HouseRules::read("freePremium = false"), Ok(rules(0, 0)));
+        for wrong in ["houseBuyLevel = -1", "houseLoseAfterInactivity = 'a'"] {
+            assert!(HouseRules::read(wrong).is_err(), "{wrong}");
+        }
+    }
 
     #[test]
     fn reads_a_house() {
