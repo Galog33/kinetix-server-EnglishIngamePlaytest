@@ -167,7 +167,17 @@ pub struct Product {
     /// Whether an item can leave the store inbox.
     pub is_movable: bool,
     pub only_transferable: bool,
+    /// What it is called while the pouch of the store takes loot, or while it
+    /// does not if it is called that way now.
+    pub other_pouch: Option<Naming>,
     pub offers: Range<usize>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Naming {
+    pub name: Box<str>,
+    pub description: Box<str>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -303,6 +313,16 @@ impl Catalog {
         let whole = |ware: &Ware| matches!(ware, Ware::Outfit { male, female, .. } if look == *male || look == *female);
         let part = |ware: &Ware| matches!(ware, Ware::Addon { male, female, .. } if look == *male || look == *female);
         self.selling(whole).or_else(|| self.selling(part))
+    }
+
+    /// Changes what the pouch is called, each time that what it takes changes.
+    pub fn swap_pouch_names(&mut self) {
+        for product in &mut self.products {
+            if let Some(other) = &mut product.other_pouch {
+                std::mem::swap(&mut product.name, &mut other.name);
+                std::mem::swap(&mut product.description, &mut other.description);
+            }
+        }
     }
 
     /// Reads the main file and the pages it names, which `file` gives.
@@ -461,6 +481,7 @@ impl Catalog {
             ware,
             is_movable: raw.movable,
             only_transferable,
+            other_pouch: raw.as_loot_pouch,
             offers: start..self.offers.len(),
         });
         Ok(())
@@ -647,6 +668,7 @@ struct RawProduct {
     service: Option<Service>,
     script: Option<Box<str>>,
     bundle: Option<Vec<RawPart>>,
+    as_loot_pouch: Option<Naming>,
 }
 
 struct Amount {

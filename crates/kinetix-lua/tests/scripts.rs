@@ -16,7 +16,7 @@ use kinetix_data::{
     map::BaseMap,
     otbm::{RawDetails, RawItem, RawTile},
 };
-use kinetix_game::{Creature, GameEvent, Silence, UseOn, World};
+use kinetix_game::{Creature, GameEvent, PouchMode, Silence, UseOn, World};
 use kinetix_lua::Folders;
 
 const GRASS: u16 = 100;
@@ -169,9 +169,44 @@ fn a_setting_that_cannot_be_is_told() {
             "is a number, not a string",
         ),
         ("settings_text", "houseBuyLevel = ", "settings.toml"),
+        (
+            "settings_pouch",
+            "goldPouchMode = 'both'",
+            "'goldPouchMode' is",
+        ),
+        (
+            "settings_most",
+            "goldPouchMode = 'loot'\nlootPouchMaxLimit = 0",
+            "'lootPouchMaxLimit' goes from 1",
+        ),
     ] {
         let wrong = load(name, settings).unwrap_err().to_string();
         assert!(wrong.contains(told), "{wrong}");
+    }
+}
+
+#[test]
+fn the_owner_chooses_what_the_pouch_takes() {
+    for (name, settings, mode) in [
+        ("pouch_unsaid", "houseBuyLevel = 8", PouchMode::Gold),
+        ("pouch_gold", "goldPouchMode = 'gold'", PouchMode::Gold),
+        (
+            "pouch_loot",
+            "goldPouchMode = 'loot'",
+            PouchMode::Loot { most: 2000 },
+        ),
+        (
+            "pouch_less",
+            "goldPouchMode = 'loot'\nlootPouchMaxLimit = 50",
+            PouchMode::Loot { most: 50 },
+        ),
+    ] {
+        let folders = canary(name, "");
+        let own = folders.ported.as_ref().unwrap();
+        fs::write(own.join("settings.toml"), settings).unwrap();
+        let game = game();
+        game.engine.load(&folders).unwrap();
+        assert_eq!(game.world.borrow().pouch_mode(), mode, "{name}");
     }
 }
 

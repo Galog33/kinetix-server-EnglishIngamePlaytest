@@ -4,7 +4,7 @@
 //! Icons, being held or immune, and what only monks have, for scripts.
 
 use kinetix_core::{Direction, Element};
-use kinetix_game::{Blight, Creature, Icon, Poise, Virtue, flat_bonus};
+use kinetix_game::{Blight, Creature, Icon, MOST_IN_POUCH, Poise, PouchMode, Virtue, flat_bonus};
 
 use crate::object::Who;
 
@@ -181,5 +181,21 @@ fn add_casting(natives: &Natives<'_>) -> mlua::Result<()> {
     // one more is worth.
     natives.change("share_prey_luck", |world, fade: Option<f64>| {
         world.shared_prey_luck = fade.filter(|fade| (0.0..=10.0).contains(fade));
+    })?;
+    // What the pouch of the store takes. Tells what is wrong with the choice.
+    natives.change("set_pouch", |world, (mode, most): (String, i64)| {
+        let most = usize::try_from(most).unwrap_or(0);
+        let mode = match mode.as_str() {
+            "gold" => PouchMode::Gold,
+            "loot" if (1..=MOST_IN_POUCH).contains(&most) => PouchMode::Loot { most },
+            "loot" => {
+                return Some(format!(
+                    "'lootPouchMaxLimit' goes from 1 to {MOST_IN_POUCH}"
+                ));
+            }
+            _ => return Some("'goldPouchMode' is \"gold\" or \"loot\"".to_owned()),
+        };
+        world.set_pouch_mode(mode);
+        None
     })
 }

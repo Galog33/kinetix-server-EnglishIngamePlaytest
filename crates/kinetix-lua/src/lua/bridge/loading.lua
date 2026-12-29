@@ -16,6 +16,23 @@ debug = {
 	sethook = function() end,
 }
 
+-- One choice in place of the two that Canary has for the pouch of the store.
+parts.settings.TOGGLE_GOLD_POUCH_ALLOW_ANYTHING = nil
+parts.settings.TOGGLE_GOLD_POUCH_QUICKLOOT_ONLY = nil
+parts.settings.GOLD_POUCH_MODE = { "goldPouchMode", "gold" }
+
+local function choose_pouch(path)
+	local function chosen(setting)
+		local value = parts.config[setting[1]]
+		return value == nil and setting[2] or value
+	end
+	local mode, most = chosen(parts.settings.GOLD_POUCH_MODE), chosen(parts.settings.LOOTPOUCH_MAXLIMIT)
+	local problem = native.set_pouch(mode, most)
+	if problem then
+		error(("%s: %s"):format(path, problem), 0)
+	end
+end
+
 local function read_settings(folder)
 	local path = folder .. "/settings.toml"
 	local kinds = {}
@@ -33,6 +50,7 @@ local function read_settings(folder)
 	end
 	native.keep_potions(parts.config.removeChargesFromPotions == false)
 	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)
+	choose_pouch(path)
 end
 
 -- What needs the quests and the rules to be known.

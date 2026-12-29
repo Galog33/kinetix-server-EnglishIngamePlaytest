@@ -248,6 +248,11 @@ end
 function kinetix.hooks.sold(npc, who, kind, amount, count, keeps_worn, price)
 	local player, name = old(who), native.type(kind, "name")
 	if player and not call(npc, "onSellItem", player, kind, amount, count, keeps_worn, name, price) then
+		if kind == ITEM_GOLD_POUCH then
+			local text = ("Sold %i %s from your %s for %i gold."):format(count, count == 1 and "item" or "items", name, price)
+			player:sendTextMessage(MESSAGE_TRADE, text)
+			return
+		end
 		player:sendTextMessage(MESSAGE_TRADE, ("Sold %ix %s for %i gold."):format(count, name, price))
 	end
 end

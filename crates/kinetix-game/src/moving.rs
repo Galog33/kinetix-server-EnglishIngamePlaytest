@@ -12,6 +12,7 @@ use crate::{
     depot::Hold,
     inventory::slot,
     item::{ContainerId, FULL_STACK, Item, ItemRef, Place},
+    pouch::POUCH,
 };
 
 /// What a player asks to move, as the client describes it.
@@ -544,6 +545,10 @@ impl World {
     ) -> Result<(), Refusal> {
         self.check_inside(item, target, grows)?;
         if self.is_store_inbox(Place::Inside(target)) {
+            let hold = self.container(target).map(|it| it.hold);
+            if hold == Some(Hold::Pouch) {
+                return self.check_pouch(id, (place, item, count), target, false);
+            }
             // What the store gave may go back; nothing else.
             return if self.is_bound(item) && self.owner(Place::Inside(target)) == Some(id) {
                 Ok(())
@@ -561,6 +566,14 @@ impl World {
                     return Err(Refusal::ContainerFull);
                 }
                 self.check_depot(owner, place, item, grows, count < item.count)
+            }
+            // What a death left in pages is only to be taken.
+            Place::Ground(_)
+                if self
+                    .container(target)
+                    .is_some_and(|it| it.hold == Hold::Inbox) =>
+            {
+                Err(Refusal::ContainerFull)
             }
             // Opened from the ground, which has to be at hand.
             _ if self.can_reach(id, target) => Ok(()),
@@ -598,6 +611,14 @@ impl World {
                 _ => break,
             }
         }
+        if container.hold == Hold::Pouch {
+            if item.contents.is_some() {
+                return Err(Refusal::NotPossible);
+            }
+            if grows && container.items.len() >= self.most_in_pouch() {
+                return Err(Refusal::TooManyItems);
+            }
+        }
         if into.is_some_and(|into| into.quiver) && kind.weapon != Weapon::Ammunition {
             return Err(Refusal::OnlyAmmunition);
         }
@@ -627,7 +648,7 @@ impl World {
         Ok(())
     }
 
-    fn check_weight(
+    pub(crate) fn check_weight(
         &self,
         id: CreatureId,
         place: Place,
@@ -1097,11 +1118,19 @@ impl World {
             Place::Inside(id) => {
                 let look = ItemRef::Own(&item).look();
                 let (number, type_id) = (item.id, item.type_id);
+                let mut index = 0;
                 if let Some(container) = self.items.containers.get_mut(id) {
-                    container.items.insert(0, item);
+                    // The pouch is always the first of the store inbox.
+                    let first = container.items.first().map(|first| first.type_id);
+                    index = usize::from(first == Some(POUCH) && type_id != POUCH);
+                    container.items.insert(index, item);
                 }
                 self.begin_fading(place, number, type_id);
-                self.tell_container(id, Change::Added(0, look));
+                if index == 0 {
+                    self.tell_container(id, Change::Added(0, look));
+                } else {
+                    self.show_again(id);
+                }
             }
             // Nothing is ever sent straight to a locker.
             Place::Locker(_) | Place::Nowhere => {

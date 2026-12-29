@@ -6,10 +6,13 @@
 
 use std::sync::Arc;
 
+use rustc_hash::FxHashMap;
+
 use crate::{
     Creature, CreatureId, GameEvent, Good, ItemHandle, Refusal, Trigger, World,
     item::{FULL_STACK, Place},
     money::GOLD,
+    pouch::POUCH,
 };
 
 /// The bag things are put in, and what it costs (tibia.com, manual, trading).
@@ -335,6 +338,9 @@ impl World {
             .ok_or(Refusal::NotPossible)?;
         let keeper = self.creature(npc).and_then(Creature::npc);
         let currency = keeper.ok_or(Refusal::NotPossible)?.kind.currency;
+        if deal.type_id == POUCH {
+            return self.sell_pouch(id, (npc, currency), deal);
+        }
         let found = self.sellable(id, deal.type_id, deal.option);
         let mut left = u32::from(deal.count);
         let mut sold = 0;
@@ -359,11 +365,7 @@ impl World {
         }
         self.traders.insert(id);
         let total = u64::from(price) * u64::from(sold);
-        if currency == GOLD {
-            self.earn(id, total);
-        } else {
-            self.hand_currency(id, currency, total);
-        }
+        self.pay_seller(id, currency, total);
         self.tell_load_changed(id);
         self.triggers.push_back(Trigger::Sold {
             id,
@@ -373,6 +375,14 @@ impl World {
             price: total,
         });
         Ok(())
+    }
+
+    pub(crate) fn pay_seller(&mut self, id: CreatureId, currency: u16, total: u64) {
+        if currency == GOLD {
+            self.earn(id, total);
+        } else {
+            self.hand_currency(id, currency, total);
+        }
     }
 
     fn hand_currency(&mut self, id: CreatureId, currency: u16, total: u64) {
@@ -395,17 +405,16 @@ impl World {
         self.types.get(type_id).is_some_and(|kind| kind.stackable())
     }
 
-    /// What a player could sell of a type: nothing improved in any
-    /// way. Bags with things inside are not among what is carried of a type.
+    /// What a player could sell of a type, the pouch at last: nothing improved
+    /// in any way. Bags with things inside are not among what is carried of a
+    /// type.
     fn sellable(&self, id: CreatureId, type_id: u16, keeps_worn: bool) -> Vec<(Place, u64, u16)> {
         self.carried_of(id, type_id, None)
+            .chain(self.in_pouch(id, type_id))
             .filter(|&(place, number, _)| {
                 let worn = matches!(place, Place::Body(..));
-                let improved = self.item(place, number).is_none_or(|item| {
-                    let mut attributes = item.attributes().into_iter();
-                    attributes.any(kinetix_core::Attributes::is_improved) || self.is_bound(item)
-                });
-                !(worn && keeps_worn || improved)
+                let is_common = |item| self.is_common(item);
+                !(worn && keeps_worn) && self.item(place, number).is_some_and(is_common)
             })
             .collect()
     }
@@ -416,18 +425,21 @@ impl World {
         let Some(shop) = self.shop_of(id) else {
             return Vec::new();
         };
-        let mut found: Vec<(u16, u32)> = Vec::new();
+        // Everything is gone through once, and not for each of the goods.
+        let mut held: FxHashMap<u16, u32> = FxHashMap::default();
+        let carried = self.carried_items(id);
+        let kept = self.pouch_items(id).map(|(_, item)| item);
+        for item in carried.chain(kept).filter(|item| self.is_common(item)) {
+            let units = held.entry(item.type_id).or_default();
+            *units = units.saturating_add(self.units_of(item).into());
+        }
+        let mut found = Vec::new();
         for good in shop.goods.iter().filter(|good| good.offer > 0) {
-            if found.iter().any(|&(type_id, _)| type_id == good.type_id) {
-                continue;
-            }
-            let count = self
-                .sellable(id, good.type_id, false)
-                .iter()
-                .map(|&(_, _, units)| u32::from(units))
-                .sum();
-            if count > 0 {
-                found.push((good.type_id, count));
+            // Each type is told once, however many times it is in the list.
+            if let Some(units) = held.remove(&good.type_id) {
+                found.push((good.type_id, units));
+            } else if good.type_id == POUCH && self.has_pouch_to_sell(id) {
+                found.push((POUCH, 1));
             }
         }
         found

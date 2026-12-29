@@ -42,6 +42,11 @@ toggleTravelsFree = false
 toggleImbuementShrineStorage = false
 tibiadromeConcoctionCooldown = 86400 # seconds: 24 hours
 tibiadromeConcoctionDuration = 3600 # seconds: 1 hour
+# The pouch of the store: "gold" takes only coins, as in the official game; "loot"
+# also takes what is looted, and what is in it falls with the backpack at a death.
+# Read when the server opens. Changing it loses nothing of what is in a pouch.
+goldPouchMode = "gold"
+lootPouchMaxLimit = 2000 # things in a loot pouch, from 1 to 4500
 
 # Skulls and fights between players
 dayKillsToRedSkull = 3

@@ -20,7 +20,7 @@ const MOST_CORPSES: usize = 30;
 pub const MOST_LISTED: usize = 2000;
 
 /// Categories as the client numbers them.
-const GOLD: u8 = 30;
+pub(crate) const GOLD: u8 = 30;
 /// For whatever has no container of its own.
 const REST: u8 = 31;
 
@@ -163,7 +163,10 @@ impl World {
             if item.id == number {
                 return Some((inside, item.type_id));
             }
-            let items = self.container(inside).into_iter().flat_map(|it| &it.items);
+            // A pouch holds no containers.
+            let container = self.container(inside);
+            let container = container.filter(|it| it.hold != crate::depot::Hold::Pouch);
+            let items = container.into_iter().flat_map(|it| &it.items);
             pending.extend(items.filter_map(|item| Some((item, item.contents?))));
         }
         None
@@ -224,7 +227,8 @@ impl World {
                 let found = self.carried_at(id, spot, type_id);
                 let found = found.filter(|&(place, number)| {
                     self.owner(place) == Some(id)
-                        && !self.is_store_inbox(place)
+                        && (!self.is_store_inbox(place)
+                            || self.may_gather_in_pouch((place, number), category, purpose))
                         && self
                             .item(place, number)
                             .is_some_and(|item| item.contents.is_some())
@@ -306,7 +310,7 @@ impl World {
         }
         let mut problem = Refusal::NoRoom;
         for target in targets {
-            match self.pour(id, (from, number), target) {
+            match self.pour_as(id, (from, number), target, purpose == Purpose::Loot) {
                 Ok(()) => {}
                 Err(reason) => problem = reason,
             }
@@ -328,11 +332,26 @@ impl World {
         (from, number): (Place, u64),
         target: ContainerId,
     ) -> Result<(), Refusal> {
+        self.pour_as(id, (from, number), target, false)
+    }
+
+    /// The same, telling whether it is loot, which a pouch may take.
+    fn pour_as(
+        &mut self,
+        id: CreatureId,
+        (from, number): (Place, u64),
+        target: ContainerId,
+        is_loot: bool,
+    ) -> Result<(), Refusal> {
         let mut problem = None;
         for container in self.items.tree(target) {
             while let Some(item) = self.item(from, number) {
                 let units = item.count;
-                match self.container_destination(id, from, number, units, container) {
+                let destination = match is_loot {
+                    true => self.loot_destination(id, from, number, units, container),
+                    false => self.container_destination(id, from, number, units, container),
+                };
+                match destination {
                     Ok(Some(destination)) => {
                         self.carry_out(id, from, number, units, destination);
                         let left = self.item(from, number).map_or(0, |item| item.count);

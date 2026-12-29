@@ -440,6 +440,15 @@ impl ItemTypes {
         self.notes.get(&id).map(|notes| &**notes)
     }
 
+    /// Gives a type another name, and other words for who looks at it.
+    pub fn rename(&mut self, id: u16, name: &str, description: &str) {
+        if self.get(id).is_none() {
+            return;
+        }
+        self.names.insert(id, name.into());
+        self.notes.entry(id).or_default().description = description.into();
+    }
+
     /// Sets what is told about a type.
     pub fn set_notes(&mut self, id: u16, notes: Notes) {
         self.notes.insert(id, Box::new(notes));

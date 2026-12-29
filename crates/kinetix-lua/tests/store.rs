@@ -17,7 +17,7 @@ use kinetix_data::{
     map::BaseMap,
     otbm::{RawItem, RawTile},
 };
-use kinetix_game::{Choice, Creature, CreatureKind, Player, World};
+use kinetix_game::{Choice, Creature, CreatureKind, Player, PouchMode, World};
 
 const HERE: Position = Position::new(100, 100, 7);
 
@@ -79,6 +79,27 @@ fn the_catalog_of_the_server_can_be_read() {
         .map(|it| &it.name)
         .collect();
     assert!(bare.is_empty(), "{bare:?}");
+}
+
+#[test]
+fn the_pouch_is_sold_by_the_name_of_what_it_takes() {
+    let mut world = World::new(BaseMap::default(), ItemTypes::default());
+    world.catalog = Arc::new(catalog());
+    let sold = |world: &World, name: &str| {
+        let mut products = world.catalog.products.iter();
+        let found = products.find(|product| &*product.name == name);
+        found.map(|product| product.ware.clone())
+    };
+    let pouch = Some(Ware::Unique(23_721));
+    assert_eq!(sold(&world, "Gold Pouch"), pouch);
+    // Twice is as good as once.
+    for _ in 0..2 {
+        world.set_pouch_mode(PouchMode::Loot { most: 2000 });
+        assert_eq!(sold(&world, "Loot Pouch"), pouch);
+        assert_eq!(sold(&world, "Gold Pouch"), None);
+    }
+    world.set_pouch_mode(PouchMode::Gold);
+    assert_eq!(sold(&world, "Gold Pouch"), pouch);
 }
 
 /// Somebody new, with everything that a character arrives with.

@@ -757,9 +757,12 @@ impl World {
         let loss = BACKPACK_LOSS.get(usize::from(blessings));
         let risk = loss.copied().unwrap_or(0) * part;
         for worn in 1..slot::STORE_INBOX {
-            let Some(item) = self.worn_handle(id, worn) else {
+            let item = self.worn_handle(id, worn);
+            // What a pouch holds falls when the backpack does, or would.
+            let spills = worn == BACKPACK && self.risks_pouch(id);
+            if item.is_none() && !spills {
                 continue;
-            };
+            }
             let risk = if marked {
                 WHOLE
             } else if worn == BACKPACK {
@@ -767,15 +770,17 @@ impl World {
             } else {
                 risk / 10
             };
-            if self.chance.one_in(risk, WHOLE) {
+            if !self.chance.one_in(risk, WHOLE) {
+                continue;
+            }
+            if let Some(item) = item {
                 // A corpse has room for all the slots, whatever its size.
-                self.transfer(
-                    Place::Body(id, worn),
-                    item.number,
-                    u16::MAX,
-                    Place::Inside(container),
-                );
+                let (from, to) = (Place::Body(id, worn), Place::Inside(container));
+                self.transfer_whole(from, item.number, to);
                 self.traders.insert(id);
+            }
+            if spills {
+                self.spill_pouch(id, container);
             }
         }
         if had_backpack

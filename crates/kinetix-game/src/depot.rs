@@ -48,12 +48,14 @@ pub(crate) enum Hold {
     Box,
     /// Players can only take from it.
     Inbox,
+    /// The pouch of the store, which chooses what it takes.
+    Pouch,
 }
 
 impl Hold {
     /// Whether it shows its things in pages, and so is never full.
     pub fn has_pages(self) -> bool {
-        matches!(self, Self::Box | Self::Inbox)
+        matches!(self, Self::Box | Self::Inbox | Self::Pouch)
     }
 }
 

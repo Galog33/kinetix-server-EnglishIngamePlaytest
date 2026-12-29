@@ -74,6 +74,7 @@ mod path;
 mod player;
 mod podium;
 mod poise;
+mod pouch;
 mod presence;
 mod prey;
 mod proficiency;
@@ -189,6 +190,7 @@ pub use player::{
 };
 pub use podium::{Display, PodiumKind, Shown, podium_name, podium_outfit};
 pub use poise::Poise;
+pub use pouch::{MOST_IN_POUCH, PouchMode};
 pub use prey::{
     ANY_CARDS, BONUS_CARDS, MOST_CARDS, PREYS, Prey, PreyBonus, PreyOrder, PreyRenewal, Preys,
 };

@@ -18,13 +18,23 @@ pub(crate) fn worth(type_id: u16) -> u64 {
 }
 
 impl World {
-    /// Gold in the coins a player carries.
+    /// Gold in the coins a player carries, in its pouch too.
     #[must_use]
     pub fn purse(&self, id: CreatureId) -> u64 {
         COINS
             .iter()
-            .map(|&(coin, worth)| u64::from(self.count_carried(id, coin, None)) * worth)
+            .map(|&(coin, worth)| {
+                let (carried, kept) = self.coins_at_hand(id, coin);
+                (u64::from(carried) + u64::from(kept)) * worth
+            })
             .sum()
+    }
+
+    /// Coins of a kind a player carries, and those in its pouch.
+    // ASSUMED(15.40): the coins of the pouch pay too, after those at hand.
+    fn coins_at_hand(&self, id: CreatureId, coin: u16) -> (u32, u32) {
+        let kept = self.in_pouch(id, coin).map(|it| u32::from(it.2)).sum();
+        (self.count_carried(id, coin, None), kept)
     }
 
     /// Gold a player has in the bank.
@@ -55,13 +65,17 @@ impl World {
         let mut left = amount - rest;
         // The small coins go first, so that the purse gets lighter.
         for (coin, worth) in COINS.into_iter().rev() {
-            let carried = self.count_carried(id, coin, None);
+            let (carried, kept) = self.coins_at_hand(id, coin);
             let needed = u32::try_from(left.div_ceil(worth)).unwrap_or(u32::MAX);
-            let taken = carried.min(needed);
+            let taken = carried.saturating_add(kept).min(needed);
             if taken == 0 {
                 continue;
             }
-            self.take_carried(id, coin, taken, None)?;
+            let at_hand = taken.min(carried);
+            if at_hand > 0 {
+                self.take_carried(id, coin, at_hand, None)?;
+            }
+            self.take_from_pouch(id, coin, taken - at_hand);
             let value = u64::from(taken) * worth;
             if value >= left {
                 let change = value - left;

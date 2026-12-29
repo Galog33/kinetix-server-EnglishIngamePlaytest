@@ -187,6 +187,8 @@ pub struct World {
     /// Lets a party that shares experience put its luck with prey together:
     /// how much less each one more is worth.
     pub shared_prey_luck: Option<f64>,
+    /// What the pouch of the store takes.
+    pub(crate) pouch_mode: crate::PouchMode,
     /// What charms cost and how strong they are.
     pub charm_rules: crate::CharmRules,
 }

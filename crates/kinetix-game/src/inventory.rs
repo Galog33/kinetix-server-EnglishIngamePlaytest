@@ -108,6 +108,10 @@ impl World {
 
     /// Everything a player wears and carries, except what the store keeps.
     pub fn carried(&self, id: CreatureId) -> impl Iterator<Item = Look> + '_ {
+        self.carried_items(id).map(|item| ItemRef::Own(item).look())
+    }
+
+    pub(crate) fn carried_items(&self, id: CreatureId) -> impl Iterator<Item = &Item> + '_ {
         let worn = self
             .body(id)
             .into_iter()
@@ -118,7 +122,6 @@ impl World {
             let inside = inside.filter_map(|id| self.items.containers.get(id));
             std::iter::once(item).chain(inside.flat_map(|container| &container.items))
         })
-        .map(|item| ItemRef::Own(item).look())
     }
 
     /// Copies everything a player has, in the depot too, to be saved. Containers come before

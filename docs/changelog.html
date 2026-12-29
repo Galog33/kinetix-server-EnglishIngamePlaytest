@@ -38,17 +38,25 @@
 <div class="in">
 <p>O projeto ainda não tem versões numeradas. Cada item abaixo é uma entrega já publicada no repositório.</p>
 <ol class="log" reversed>
+<li><div><h3>Gold Pouch e Loot Pouch</h3><time datetime="2026-12-29">29 de dezembro de 2026</time></div><div><p>A Gold Pouch da loja agora funciona de verdade e, a pedido dos jogadores, o dono do servidor pode transformá-la em Loot Pouch.</p><ul>
+<li>Correção: a Gold Pouch não aceitava moedas. Agora aceita, tem páginas, pode ser escolhida para o ouro da coleta rápida e paga NPCs e banco.</li>
+<li>Ela fica sempre no primeiro lugar do inbox da loja.</li>
+<li>Loot Pouch: guarda até 2.000 itens da coleta rápida. O dono do servidor pode mudar esse limite.</li>
+<li>The Lootmonger compra tudo o que está nela de uma vez.</li>
+<li>Na morte, o que está na Loot Pouch cai junto com a mochila.</li>
+<li>Dá para voltar para Gold Pouch quando quiser: o loot guardado continua lá, para ser tirado.</li>
+</ul></div></li>
 <li><div><h3>Monstros acompanham quem corre</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Correção a partir do aviso de um jogador: o monstro ia até onde tinha visto a pessoa primeiro e só depois procurava o novo caminho.</p><ul>
 <li>Agora ele muda de direção no passo seguinte, assim que o alvo sai do lugar.</li>
 <li>Não para mais no meio da perseguição enquanto o alvo corre à vista dele.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/85c6409">Ver no GitHub</a></p></div></li>
 <li><div><h3>Invasões no mesmo formato simples</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Para donos de servidor: as 122 invasões passaram para o formato das outras listas, um arquivo por região. Nenhuma mudou no jogo.</p><ul>
 <li>Um nome de campo errado, que antes podia passar em silêncio, agora é apontado com o arquivo e a linha. Só o arquivo com erro fica de fora, e o servidor abre com os outros.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/012cbd1">Ver no GitHub</a></p></div></li>
 <li><div><h3>Listas e opções mais fáceis de mudar</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>Para donos de servidor: as opções gerais, comidas, poções, roupas, montarias, familiares, imbuements e os lugares de corda e pá passaram para o mesmo formato simples da loja e dos eventos. Nenhum valor mudou no jogo.</p><ul>
 <li>As opções gerais estão separadas por assunto, com a unidade ao lado dos tempos.</li>
 <li>Um nome errado ou um valor do tipo errado agora impede o servidor de abrir, com o arquivo e o motivo. Antes, uma opção com o nome errado era ignorada em silêncio.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b9247f0">Ver no GitHub</a></p></div></li>
 <li><div><h3>Diário, portas e placas em listas simples</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>A última pasta de scripts antigos do mundo saiu. O que ela guardava virou listas que qualquer dono de servidor consegue ler e mudar, cada uma com um guia.</p><ul>
 <li>Diário de missões: um arquivo por quest, com o nome e o texto de cada missão.</li>
 <li>Portas de nível e de missão, placas, livros e itens postos no mapa: basta o lugar e o que vai nele.</li>
@@ -57,7 +65,7 @@
 <li>Gnommander cobra a fama e as moedas quando a pessoa confirma a compra.</li>
 <li>Duas portas do mapa que não abriam agora abrem.</li>
 <li>Os scripts ocupam 8% menos memória: de 33,2 para 30,6 MB.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6828087">Ver no GitHub</a></p></div></li>
 <li><div><h3>Festas do ano e mudanças do mundo</h3><time datetime="2026-12-28">28 de dezembro de 2026</time></div><div><p>O último lote dos scripts do mundo tem as festas que o servidor inteiro faz junto e o que muda de um dia para o outro. Os números de cada festa ficam num arquivo só, para baixar num servidor com menos gente.</p><ul>
 <li>Os prêmios de experiência das festas agora são entregues, na próxima vez que o servidor abre.</li>
 <li>Bewitched: ingredientes postos no balcão e lenha contam, e Minzy troca os pontos por poções e corvos o ano todo.</li>

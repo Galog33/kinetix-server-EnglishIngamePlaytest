@@ -228,7 +228,10 @@ impl Items {
         self.containers.insert(Container {
             type_id,
             capacity: types.get(type_id).map_or(0, |item| item.capacity),
-            hold: Hold::Plain,
+            hold: match type_id {
+                crate::pouch::POUCH => Hold::Pouch,
+                _ => Hold::Plain,
+            },
             place,
             items: Vec::new(),
             viewers: Vec::new(),

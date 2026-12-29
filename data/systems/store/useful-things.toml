@@ -93,6 +93,20 @@ description = """
 {useicon} use it to open it
 {info} always placed on the first position of your Store inbox"""
 
+# What it is called while 'goldPouchMode' is "loot" in settings.toml.
+[product.as_loot_pouch]
+name = "Loot Pouch"
+description = """
+<i>Carries your gold, platinum and crystal coins and everything you loot. Choose it in Manage Containers.</i>
+
+{character}
+{storeinbox}
+{once}
+{useicon} use it to open it
+{info} only coins can be put in it by hand, everything else comes with Quick Looting
+{info} its contents are not protected when you die
+{info} always placed on the first position of your Store inbox"""
+
 [[product]]
 name = "Magic Gold Converter"
 charged = 28525
