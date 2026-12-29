@@ -25,6 +25,7 @@ use std::{
 };
 
 use anyhow::{Context, Result};
+use kinetix_core::Data;
 use kinetix_data::{
     atlas::Atlas,
     bazaar::BazaarRules,
@@ -184,6 +185,7 @@ async fn run(config: Config) -> Result<()> {
         .context("could not start saving")?;
     world.number_items_from(storage.first_item());
     world.data = Store::loaded(data);
+    note_towns(&mut world);
     for (product, sold) in sales {
         world.count_sales(&product, sold);
     }
@@ -438,6 +440,15 @@ fn follow_festivals(world: &mut World, config: &config::World) -> anyhow::Result
         fs::write(path, events).with_context(|| format!("could not write {}", path.display()))?;
     }
     Ok(())
+}
+
+/// Leaves the names of the towns where the website finds them: it does not
+/// read the map, and everything else only has their numbers.
+fn note_towns(world: &mut World) {
+    let towns = world.towns();
+    let towns = towns.map(|(id, name, _)| (id.to_string(), Data::Text(name.to_owned())));
+    let towns = Data::Map(towns.collect());
+    world.data.set("map.towns", Some(towns));
 }
 
 /// Gives the houses back what was in them and does what was due since the
