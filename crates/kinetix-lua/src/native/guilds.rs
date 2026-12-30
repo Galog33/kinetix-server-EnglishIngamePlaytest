@@ -30,7 +30,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.ask("guild_named", |world, name: String| {
         world.guild_named(&name).map(|guild| guild.id)
     })?;
-    // Number, level and name of each rank, in order of level.
+    // Number, level and name of each rank, from the highest.
     natives.ask("guild_rank", |world, (guild, index): (u32, usize)| {
         let guild = world.guild(guild);
         let rank = guild.and_then(|guild| guild.ranks.get(index));
@@ -55,10 +55,9 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("guild_withdraw", |world, (who, amount): (Who, u64)| {
         outcome(world.take_from_guild(who.0, amount))
     })?;
-    natives.change(
-        "guild_send",
-        |world, (from, to, amount): (u32, u32, u64)| outcome(world.send_to_guild(from, to, amount)),
-    )?;
+    natives.change("guild_send", |world, (who, to, amount): (Who, u32, u64)| {
+        outcome(world.send_to_guild(who.0, to, amount))
+    })?;
     natives.change("offer_channel", |world, (who, number): (Who, u16)| {
         let channel = Channel::from_number(number);
         let channel = channel.filter(|&channel| world.may_join(who.0, channel));

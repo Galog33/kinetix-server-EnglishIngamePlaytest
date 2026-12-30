@@ -791,6 +791,7 @@ impl World {
         let guild = guild.map(|guild| (guild.id, guild.bank - rent));
         let paid = if let Some((guild, left)) = guild {
             self.set_guild_bank(guild, left);
+            self.note_rent(guild, house, rent);
             true
         } else if own.bank >= rent {
             own.bank -= rent;
@@ -835,6 +836,11 @@ impl World {
              Have it within {days} days or you will lose this house.",
             house.plan.rent, house.plan.name
         );
+        self.send_letter(owner.character, &text);
+    }
+
+    /// Puts a letter in the inbox of a character, in the world or not.
+    pub(crate) fn send_letter(&mut self, character: u32, text: &str) {
         let mut attributes = Attributes::default();
         attributes.set(Attributes::TEXT, Attribute::Text(text.into()));
         let letter = Item {
@@ -846,7 +852,7 @@ impl World {
         };
         let items = self.stored([(ItemPlace::Kept(ItemPlace::INBOX), &letter)]);
         self.houses.payments.push(Payment {
-            character: owner.character,
+            character,
             gold: 0,
             items,
         });

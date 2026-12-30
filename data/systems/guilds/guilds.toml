@@ -1,0 +1,55 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# What it takes to found and run a guild in the game. README.md tells more.
+# The numbers are those of the official game.
+
+# Whether guilds are founded and changed in the game. Those that exist go on
+# without it.
+enabled = true
+
+# Whether players may apply to a guild.
+applications = true
+
+# Whether guilds may declare new wars.
+wars = true
+
+# What a character needs to found one. The cost is in gold, from its bank.
+minimum_level = 0
+cost = 0
+
+# Whether leaders and vice leaders need premium time, and whether an account
+# may have only one of them.
+premium = true
+one_office_per_account = true
+
+# How many vice leaders a guild needs, for how many days it may gather the
+# first ones, and for how many it may go on without enough of them.
+vice_leaders = 4
+days_to_form = 3
+days_to_recover = 14
+
+# Zero for as many as come.
+maximum_members = 0
+
+# For how many days an application is kept, and who was refused has to wait.
+application_days = 30
+
+[war]
+# Wars and declarations of a guild at the same time.
+maximum = 5
+
+minimum_days = 7
+maximum_days = 180
+minimum_kills = 10
+maximum_kills = 1000
+
+# In gold: the most each side may put at stake, and what a war costs besides.
+maximum_fee = 2_000_000_000
+cost = 1_000
+
+# For how many days a declaration waits for an answer.
+answer_days = 7
+
+# How often the death of the same character counts in 24 hours.
+kills_of_same_victim = 5

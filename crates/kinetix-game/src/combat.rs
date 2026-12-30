@@ -487,7 +487,10 @@ impl World {
         let maker = by.map(|by| self.leader(by));
         let maker = maker.filter(|&it| self.creature(it).is_some_and(|it| it.player().is_some()));
         let is_calm = self.realm.is_peaceful() || self.tile_flags(position) & zone::NO_PVP != 0;
-        if maker.is_some() && is_calm {
+        if let Some(maker) = maker
+            && is_calm
+            && !self.raises_real_wall(maker, position, type_id)
+        {
             type_id = crate::stance::harmless(type_id);
         }
         let Some(kind) = self.types.get(type_id).copied() else {
@@ -554,8 +557,10 @@ impl World {
                 self.batter(by, target, blow, first, second, force);
             }
         }
-        for &kind in &blow.cures {
-            self.cure(target, kind);
+        if by.is_none_or(|by| self.may_help(by, target)) {
+            for &kind in &blow.cures {
+                self.cure(target, kind);
+            }
         }
         for affliction in &blow.afflictions {
             if self.afflict(target, affliction, by)
@@ -1037,6 +1042,7 @@ impl World {
         if let Some(by) = by
             && total + drained > 0
         {
+            self.note_war_wound(id, by);
             self.note_effort(id, by, total + drained);
             self.note_damage(by, &lost, mark);
         }
@@ -1128,6 +1134,9 @@ impl World {
         origin: Origin,
         leech: Option<crate::Leech>,
     ) {
+        if by.is_some_and(|by| !self.may_help(by, id)) {
+            return;
+        }
         let amount = self.healing(by, id, amount);
         let asks = self
             .creature(id)
@@ -1241,6 +1250,10 @@ impl World {
 
     /// Skills grow with hits given and stopped, as long as some draw blood.
     fn learn_from_hit(&mut self, by: Option<CreatureId>, target: CreatureId, block: Option<Block>) {
+        // Or friends would train in a war where nobody else may fight.
+        if self.realm.is_peaceful() && by.is_some_and(|by| self.is_pvp(by, target)) {
+            return;
+        }
         if block == Some(Block::Defense)
             && let Some(player) = self
                 .creatures

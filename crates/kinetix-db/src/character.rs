@@ -4,7 +4,7 @@
 use kinetix_core::{Data, StoredItem};
 use sqlx::{Row, mysql::MySqlRow};
 
-use crate::{Membership, Progress};
+use crate::Progress;
 
 /// A character as stored.
 #[derive(Clone, Debug, PartialEq)]
@@ -22,7 +22,6 @@ pub struct Character {
     pub progress: Progress,
     /// Everything worn or carried; containers may come after their contents.
     pub items: Vec<StoredItem>,
-    pub guild: Option<Membership>,
     /// The gift it has to get for coming back after a long time.
     pub homecoming: Option<u64>,
     /// What its account has done.
@@ -46,7 +45,6 @@ impl Character {
             last_logout: number(row, "last_logout")?,
             progress: Progress::from_row(row)?,
             items: Vec::new(),
-            guild: None,
             homecoming: None,
             facts: crate::AccountFacts::default(),
             circle: crate::Circle::default(),

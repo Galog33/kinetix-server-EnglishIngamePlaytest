@@ -115,7 +115,6 @@ fn character_from(row: &MySqlRow) -> Result<Character, sqlx::Error> {
         last_logout: number(row, "lastlogout")?,
         progress,
         items: Vec::new(),
-        guild: None,
         homecoming: None,
         facts: crate::AccountFacts::default(),
         circle: crate::Circle::default(),

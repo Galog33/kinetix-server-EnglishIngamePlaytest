@@ -818,6 +818,12 @@ function Creature:party(range)
 	return found
 end
 
+-- Whether it may heal or strengthen another: not who was just hurt in a war
+-- it is out of.
+function Creature:may_help(other)
+	return native.may_help(self, other)
+end
+
 -- Who leads its party; nobody without one.
 function Creature:party_leader()
 	local party = native.party_of(self)

@@ -21,3 +21,4 @@
 | `achievements/` | The achievements and how one wins each | [ guide](achievements/README.md) |
 | `boss-difficulty/` | The difficulty that the leader chooses in certain bosses | [ guide](boss-difficulty/README.md) |
 | `char-bazaar/` | Character auctions: fee, commission, minimum price and deadlines | [guide](char-bazaar/README.md) |
+| `guilds/` | Guilds: what it takes to found one, vice leaders, applications and war limits | [guide](guilds/README.md) |

@@ -14,8 +14,8 @@ use std::{
 };
 
 use kinetix_core::{
-    CoinDetails, Coins, Data, GuildChange, GuildRecord, GuildWar, HouseState, ItemPlace,
-    MarketChanges, OfferKey, Sibling, StoreEntry, StoredItem, Tenant,
+    CoinDetails, Coins, Data, GuildBook, GuildChange, GuildNews, HouseState, ItemPlace,
+    MarketChanges, OfferKey, PastWar, Sibling, StoreEntry, StoredItem, Tenant,
 };
 use sqlx::{MySql, MySqlConnection, MySqlPool, QueryBuilder, Row};
 use thiserror::Error;
@@ -131,6 +131,7 @@ pub enum StorageError {
 pub struct Known {
     pub tenant: Tenant,
     pub vocation: u8,
+    pub experience: u64,
 }
 
 /// What can be asked of the storage.
@@ -247,6 +248,19 @@ pub enum Request {
         deed: Deed,
         reply: oneshot::Sender<Result<Social, sqlx::Error>>,
     },
+    /// A page of what happened in a guild and its size, after every save asked
+    /// before this.
+    GuildNews {
+        guild: u32,
+        page: (u32, u8),
+        reply: oneshot::Sender<Result<(Vec<GuildNews>, u32), sqlx::Error>>,
+    },
+    /// The same of its wars that are over.
+    PastWars {
+        guild: u32,
+        page: (u32, u8),
+        reply: oneshot::Sender<Result<(Vec<PastWar>, u32), sqlx::Error>>,
+    },
     /// Adds to that something not paid with coins.
     NoteInStore {
         account: u32,
@@ -283,9 +297,7 @@ pub struct Opened {
     pub storage: Storage,
     /// What scripts keep about the world.
     pub data: Vec<(String, Data)>,
-    pub guilds: Vec<GuildRecord>,
-    /// Those that are not over.
-    pub wars: Vec<GuildWar>,
+    pub guilds: GuildBook,
     pub estate: Estate,
     pub market: MarketState,
     /// How many times each thing was bought in the store, by its description.
@@ -325,7 +337,7 @@ impl Storage {
         let sales = purchase::sales(&database.website).await?;
         let mut connection = database.game.acquire().await?;
         let data = data::read(&mut connection, Owner::World).await?;
-        let (guilds, wars) = guild::read(&mut connection, None).await?;
+        let guilds = guild::read(&mut connection, &database.website).await?;
         drop(connection);
         let (credits, credited) = mpsc::unbounded_channel();
         let mut worker = Worker {
@@ -353,7 +365,6 @@ impl Storage {
             storage,
             data,
             guilds,
-            wars,
             estate,
             market,
             sales,
@@ -558,6 +569,30 @@ impl Storage {
             page,
             reply,
         });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// A page of what happened in a guild, from the newest, and how much there
+    /// is in all.
+    pub fn guild_news(
+        &self,
+        guild: u32,
+        page: (u32, u8),
+    ) -> impl Future<Output = Result<(Vec<GuildNews>, u32), LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests
+            .send(Request::GuildNews { guild, page, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// The same of its wars that are over.
+    pub fn past_wars(
+        &self,
+        guild: u32,
+        page: (u32, u8),
+    ) -> impl Future<Output = Result<(Vec<PastWar>, u32), LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::PastWars { guild, page, reply });
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
@@ -947,6 +982,18 @@ impl Worker {
                         let _ = reply.send(social::act(&database, &by, deed).await);
                     });
                 }
+                Request::GuildNews { guild, page, reply } => {
+                    let pool = self.database.game.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(guild::news(&pool, guild, page).await);
+                    });
+                }
+                Request::PastWars { guild, page, reply } => {
+                    let pool = self.database.game.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(guild::wars_of(&pool, guild, page).await);
+                    });
+                }
                 Request::NoteInStore { account, entry } => {
                     let website = self.database.website.clone();
                     tokio::spawn(async move {
@@ -1047,7 +1094,8 @@ impl Worker {
     }
 
     async fn tenant_named(&self, name: &str) -> Result<Option<Known>, sqlx::Error> {
-        let query = "SELECT id, account_id, name, vocation FROM characters WHERE name = ?";
+        let query =
+            "SELECT id, account_id, name, vocation, experience FROM characters WHERE name = ?";
         let row = sqlx::query(query)
             .bind(name)
             .fetch_optional(&self.database.game)
@@ -1060,6 +1108,7 @@ impl Worker {
                 name: row.try_get::<String, _>("name")?.into(),
             },
             vocation: row.try_get("vocation")?,
+            experience: row.try_get("experience")?,
         }))
     }
 
@@ -1470,6 +1519,8 @@ enum Subject<'a> {
     Character(u32),
     House(u32),
     Guild(u32),
+    /// The guild a character is in. It may leave one for another.
+    Member(u32),
     War(u32),
     Debtor(u32),
     Offer(OfferKey),
@@ -1482,11 +1533,41 @@ impl Save {
         let characters = characters.map(|it| Subject::Character(it.character));
         let houses = self.houses.iter().map(|it| Subject::House(it.record.id));
         let guilds = self.guilds.iter().map(|change| match change {
-            GuildChange::Bank { guild, .. } | GuildChange::Motto { guild, .. } => {
-                Subject::Guild(*guild)
-            }
-            GuildChange::Kill { war, .. } | GuildChange::WarOver { war, .. } => Subject::War(*war),
+            GuildChange::Founded(record) => Subject::Guild(record.id),
+            GuildChange::Bank { guild, .. }
+            | GuildChange::Gone { guild }
+            | GuildChange::Page { guild, .. }
+            | GuildChange::Standing { guild, .. }
+            | GuildChange::Invited { guild, .. }
+            | GuildChange::Uninvited { guild, .. }
+            | GuildChange::Applied { guild, .. }
+            | GuildChange::ApplicantRefused { guild, .. }
+            | GuildChange::ApplicationGone { guild, .. }
+            | GuildChange::Vote { guild, .. }
+            | GuildChange::VotesGone { guild }
+            | GuildChange::News { guild, .. }
+            | GuildChange::Motto { guild, .. }
+            | GuildChange::Ranks { guild, .. }
+            | GuildChange::Member { guild, .. }
+            | GuildChange::Left { guild, .. } => Subject::Guild(*guild),
+            GuildChange::Offer { offer, .. } => Subject::War(offer.id),
+            GuildChange::OfferGone { war }
+            | GuildChange::WarBegan { war, .. }
+            | GuildChange::Kill { war, .. }
+            | GuildChange::WarOver { war, .. } => Subject::War(*war),
         });
+        let members = self.guilds.iter().flat_map(|change| {
+            let (one, founders) = match change {
+                GuildChange::Member { character, .. } | GuildChange::Left { character, .. } => {
+                    (Some(*character), None)
+                }
+                GuildChange::Founded(record) => (None, Some(record.members.keys().copied())),
+                _ => (None, None),
+            };
+            let all = one.into_iter().chain(founders.into_iter().flatten());
+            all.map(Subject::Member)
+        });
+        let guilds = guilds.chain(members);
         let debtors = self.debts.iter().map(|&(id, _)| Subject::Debtor(id));
         let offers = self.market.offers.iter();
         let offers = offers.map(|&(key, _)| Subject::Offer(key));
@@ -1796,7 +1877,6 @@ async fn read_character(
     character.data = data::read(&mut *connection, Owner::Character(id)).await?;
     let (items, saved) = read_items(&mut *connection, id).await?;
     character.items = items;
-    character.guild = guild::read_membership(connection, id).await?;
     let saved = Saved {
         progress: character.progress.clone(),
         items: saved,

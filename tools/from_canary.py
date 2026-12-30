@@ -903,14 +903,16 @@ class Copy:
         # Those that are going on. Until it is over, `ended` is when it will
         # end; zero is never.
         wars = self.rows(
-            "SELECT w.* FROM OLD.guild_wars w JOIN OLD.guilds a ON a.id = w.guild1 "
+            "SELECT w.*, LEFT(a.name, 60) AS one, LEFT(b.name, 60) AS other "
+            "FROM OLD.guild_wars w JOIN OLD.guilds a ON a.id = w.guild1 "
             "JOIN OLD.guilds b ON b.id = w.guild2 WHERE w.status = 1"
         )
         self.add(
             "guild_wars",
-            "id guild_id enemy_id started_at ends_at kill_limit",
+            "id guild_id enemy_id guild_name enemy_name is_accepted started_at ends_at kill_limit",
             (
-                (it["id"], it["guild1"], it["guild2"], moment(it["started"]))
+                (it["id"], it["guild1"], it["guild2"], it["one"], it["other"], 1)
+                + (moment(it["started"]),)
                 + (moment(it["ended"]) if it["ended"] > 0 else None, it["frags_limit"])
                 for it in wars
             ),

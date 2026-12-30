@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use kinetix_core::{Direction, Position};
+use kinetix_core::{Direction, GuildBook, GuildRank, GuildRecord, GuildWar, Position};
 use kinetix_data::{
     items::{ItemType, ItemTypes, Layer, Role},
     map::BaseMap,
@@ -304,6 +304,102 @@ fn a_wall_stops_only_some() {
     chooses(&mut world, maker, Stance::RedFist, true);
     assert_eq!(shown(&world, other), SOFT_WALL);
     assert_eq!(steps(&mut world), at(7, 5));
+}
+
+/// Puts each of the first two in a guild, at war with the other.
+fn at_war(world: &mut World, sides: [CreatureId; 2]) {
+    let guilds = [1, 2].map(|id| GuildRecord {
+        id,
+        ranks: vec![GuildRank {
+            id,
+            name: "Member".into(),
+            level: 1,
+        }],
+        ..GuildRecord::default()
+    });
+    let war = GuildWar {
+        id: 1,
+        guilds: [1, 2],
+        ..GuildWar::default()
+    };
+    world.load_guilds(GuildBook {
+        guilds: guilds.into(),
+        wars: vec![war],
+        ..GuildBook::default()
+    });
+    for (guild, id) in (1..).zip(sides) {
+        world.join_guild(id, guild, guild).unwrap();
+    }
+}
+
+#[test]
+fn where_only_wars_let_players_fight_a_wall_stops_only_the_enemy() {
+    let strike = Strike {
+        leaves: Some(WALL),
+        ..Strike::default()
+    };
+    let steps = |world: &mut World, id| {
+        // Or it would stand still for the step before.
+        live(world, 5);
+        world.follow_path(id, [Direction::West], world.now() + 1000);
+        world.creature(id).unwrap().position()
+    };
+    let walls = |world: &World| {
+        let stack = world.stack(at(7, 5)).unwrap();
+        stack.filter(|item| item.type_id() != GRASS).count()
+    };
+    let mut world = world(Realm::Optional);
+    let maker = knight(&mut world, 1, at(5, 5));
+    let enemy = knight(&mut world, 2, at(8, 5));
+    let other = knight(&mut world, 3, at(8, 6));
+    // Without a war it stops nobody.
+    world.strike(Some(maker), Aim::Tile(at(7, 5)), &strike);
+    assert_eq!((walls(&world), steps(&mut world, enemy)), (1, at(7, 5)));
+    assert_eq!(walls(&world), 0);
+    world.teleport(enemy, at(8, 5)).unwrap();
+
+    at_war(&mut world, [maker, enemy]);
+    world.strike(Some(maker), Aim::Tile(at(7, 5)), &strike);
+    let shown = |world: &World, viewer| {
+        let item = world.stack(at(7, 5)).unwrap().last().unwrap();
+        world.type_seen(viewer, &item)
+    };
+    assert_eq!(
+        [enemy, other, maker].map(|viewer| shown(&world, viewer)),
+        [WALL, SOFT_WALL, WALL],
+        "it stops who made it too, as everywhere"
+    );
+    assert_eq!((steps(&mut world, enemy), walls(&world)), (at(8, 5), 1));
+    // It falls when someone else goes through.
+    world.teleport(enemy, at(12, 12)).unwrap();
+    world.teleport(other, at(8, 5)).unwrap();
+    assert_eq!((steps(&mut world, other), walls(&world)), (at(7, 5), 0));
+    // Who is out of the war still stops nobody with one.
+    world.teleport(other, at(3, 3)).unwrap();
+    world.teleport(enemy, at(8, 5)).unwrap();
+    world.strike(Some(other), Aim::Tile(at(7, 5)), &strike);
+    assert_eq!(steps(&mut world, enemy), at(7, 5));
+    // Nor does the wall of someone who left the world.
+    world.teleport(enemy, at(8, 5)).unwrap();
+    world.strike(Some(maker), Aim::Tile(at(7, 5)), &strike);
+    assert_eq!(steps(&mut world, enemy), at(8, 5));
+    world.remove_creature(maker);
+    assert_eq!(steps(&mut world, enemy), at(7, 5));
+}
+
+#[test]
+fn a_war_teaches_no_skill_where_only_wars_let_players_fight() {
+    for (realm, learns) in [(Realm::Optional, false), (Realm::Open, true)] {
+        let mut world = world(realm);
+        let one = knight(&mut world, 1, at(5, 5));
+        let other = knight(&mut world, 2, at(6, 5));
+        at_war(&mut world, [one, other]);
+        world.attack(one, Some(other));
+        live(&mut world, 60);
+        let hurt = world.creature(other).unwrap().health() < 1_000;
+        let tries = seen(&world, one).skills[0].tries;
+        assert_eq!((hurt, tries > 0), (true, learns), "{realm:?}");
+    }
 }
 
 #[test]

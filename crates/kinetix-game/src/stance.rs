@@ -242,12 +242,23 @@ impl World {
             return;
         };
         let hard = WALLS.iter().find(|pair| pair.1 == type_id);
-        if let Some(&(hard, _)) = hard.filter(|_| self.realm.has_stances())
+        let real = self.realm.has_stances()
+            || self.realm.is_peaceful() && self.is_in_a_war(self.leader(by));
+        if let Some(&(hard, _)) = hard.filter(|_| real)
             && self.become_type(item, hard, None).is_err()
         {
             return;
         }
         self.note_maker(item, by, !self.realm.is_peaceful());
+    }
+
+    /// Whether a wall stops the enemies of who makes it even in a world where
+    /// only guilds at war fight.
+    pub(crate) fn raises_real_wall(&self, by: CreatureId, at: Position, type_id: u16) -> bool {
+        self.realm.is_peaceful()
+            && self.tile_flags(at) & zone::NO_PVP == 0
+            && WALLS.iter().any(|pair| pair.0 == type_id)
+            && self.is_in_a_war(by)
     }
 
     /// Whether the magic field of a player harms another.
@@ -258,12 +269,13 @@ impl World {
     /// Who made a magic wall that lets some players through.
     fn wall_maker(&self, item: &ItemRef<'_>) -> Option<Maker> {
         let is_wall = WALLS.iter().any(|pair| pair.0 == item.type_id());
-        if !is_wall || !self.realm.has_stances() {
+        if !is_wall || !(self.realm.has_stances() || self.realm.is_peaceful()) {
             return None;
         }
         let maker = self.maker_of(item)?;
         let made = self.creature(maker.id).and_then(Creature::player);
-        made.is_some().then_some(maker)
+        // Where only wars let players fight, that of who left stops nobody.
+        (made.is_some() || self.realm.is_peaceful()).then_some(maker)
     }
 
     /// The type a player sees instead of the real one: a wall that would let
@@ -320,6 +332,11 @@ impl World {
         }
         for (_, soft) in WALLS {
             self.remove_of_type(position, soft);
+        }
+        // That of a war falls too, unlike wild growth.
+        if self.realm.is_peaceful() {
+            let [(magic, _), _] = WALLS;
+            self.remove_of_type(position, magic);
         }
     }
 

@@ -65,7 +65,7 @@ struct Visit {
 pub struct Bazaar {
     visits: HashMap<CreatureId, Visit>,
     asked: JoinSet<Asked>,
-    leaving: JoinSet<Farewell>,
+    leaving: JoinSet<Box<Farewell>>,
     closing: JoinSet<Result<Closed, LoadError>>,
     close_at: u64,
     /// Why a character is not on sale after all, to be told when it is back.
@@ -75,7 +75,7 @@ pub struct Bazaar {
 /// Something of the bazaar came to an end.
 pub enum News {
     Asked(Result<Asked, JoinError>),
-    Left(Result<Farewell, JoinError>),
+    Left(Result<Box<Farewell>, JoinError>),
     Closed(Result<Result<Closed, LoadError>, JoinError>),
 }
 
@@ -111,7 +111,6 @@ fn facts(outlook: &Outlook) -> SellerFacts {
         has_open_auction: outlook.has_open_auction,
         transferable_coins: outlook.coins.transferable,
         is_leaving_for_good: outlook.is_leaving_for_good,
-        applied_to_guild: outlook.applied_to_guild,
         awaits_purchase: outlook.awaits_purchase,
     }
 }
@@ -219,7 +218,7 @@ impl Game {
     pub(super) fn hear_of_bazaar(&mut self, news: News) {
         match news {
             News::Asked(Ok(asked)) => self.answer_in_bazaar(asked),
-            News::Left(Ok(farewell)) => self.finish_farewell(farewell),
+            News::Left(Ok(farewell)) => self.finish_farewell(*farewell),
             News::Closed(Ok(Ok(closed))) => self.note_sales(&closed),
             News::Closed(Ok(Err(problem))) => {
                 warn!("the sales of characters could not be looked at: {problem}");
@@ -338,12 +337,12 @@ impl Game {
         let session = self.remove(id);
         let listed = self.storage.list(listing);
         self.bazaar.leaving.spawn(async move {
-            Farewell {
+            Box::new(Farewell {
                 account,
                 character,
                 session,
                 listed: listed.await,
-            }
+            })
         });
     }
 
@@ -404,7 +403,9 @@ impl Game {
 
     fn note_sales(&mut self, closed: &Closed) {
         for &character in &closed.sold {
-            self.world.borrow_mut().divorce(character);
+            let mut world = self.world.borrow_mut();
+            world.divorce(character);
+            world.forget_sold_character(character);
         }
         for &account in &closed.accounts {
             self.look_again(account);

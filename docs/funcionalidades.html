@@ -209,8 +209,8 @@
 </div></article>
 <article><div><h3>Group finder</h3><span class="s full">Verified in game</span></div><div><p>Announce a group with levels, vocations, vacancies and hours, receive requests and talk on the group channel.</p>
 </div></article>
-<article><div><h3>Guilds</h3><span class="s full">Verified in game</span></div><div><p>Emblems, channel (with external guests), message of the day, guild bank and wars.</p>
-<p class="note">Still missing: creating guilds and changing membership in game. Changes made through the website do not yet reach the game.</p>
+<article><div><h3>Guilds</h3><span class="s full">Verified in game</span></div><div><p>Everything in a window of our client: found, search guilds, apply, invite, give ranks and titles, manage the bank, read the log and build the emblem. The leader declares wars with a duration, kill limit and gold fees, negotiates the terms and can surrender. The channel opens on login and accepts outside guests.</p>
+<p class="note">The server owner turns the rules on, off and adjusts them in a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. Founding, application, rank, title, bank, war with fees, surrender and disbanding were verified in game. Invitations, leader election, deadlines, exiva, healing and walls in war have only automated tests. Players with other clients do not have the window. The guild forum, which in the official game is on the website, does not exist.</p>
 </div></article>
 <article><div><h3> Friends of the account</h3><span class="s full">Verified in game</span></div><div><p> Through the Social window, accounts invite each other and become friends, in three groups: contact, friend and close friend. Each account chooses what each group and the unknowns see from it, hides insignia and blocks those who do not want.</p>
 </div></article>
@@ -263,7 +263,7 @@
 <p class="note">Comes off: just activate <code>[backup]</code> in the configuration. Use the programs that come with MySQL. There is a large bank to measure.</p>
 </div></article>
 <article><div><h3> Start from scratch</h3><span class="s full">Verified in game</span></div><div><p> With two empty MySQL banks, the server creates the game tables and accounts tables. The site completes the rest and takes care to create the account and login.</p>
-<p class="note">The website shows current game data: level, vocation, rankings, deaths, online players and the creature and boss of the day. This has been checked through automated tests and by opening the pages without players online. Guilds are still missing.</p>
+<p class="note">The website shows current game data: level, vocation, rankings, deaths, online players and the creature and boss of the day. This has been checked through automated tests and by opening the pages without players online. Guilds also appear there, view only.</p>
 </div></article>
 <article><div><h3> Characters from Canary</h3><span class="s half">Automated testing</span></div><div><p>A separate tool, in Python, copies items, missions, bestiary, houses and guilds to the game bank, without changing anything in the old one. The server does not do that anymore.</p>
 <p class="note"> Whoever starts from scratch doesn&#x27;t need it. Comes in the folder <code>tools</code>; READ ME HOW TO USE IT.</p>

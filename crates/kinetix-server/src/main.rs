@@ -33,7 +33,9 @@ use kinetix_data::{
     catalog::Catalog,
     digging::Digging,
     draws::DrawRules,
-    festivals, houses, imbuements,
+    festivals,
+    guilds::GuildRules,
+    houses, imbuements,
     items::ItemTypes,
     map::MapBuilder,
     proficiency::Proficiencies,
@@ -174,7 +176,6 @@ async fn run(config: Config) -> Result<()> {
         storage,
         data,
         guilds,
-        wars,
         estate,
         market,
         sales,
@@ -189,7 +190,7 @@ async fn run(config: Config) -> Result<()> {
     for (product, sold) in sales {
         world.count_sales(&product, sold);
     }
-    world.load_guilds(guilds, wars);
+    world.load_guilds(guilds);
     open_houses(&mut world, estate);
     info!("{} offers in the market", market.offers.len());
     world.open_the_market(market.offers, market.deals);
@@ -394,6 +395,10 @@ fn load_world(files: &config::Data) -> Result<World> {
     if let Some(path) = there(bazaar) {
         world.bazaar = Some(understood(BazaarRules::read(&text(&path)?), &path)?);
     }
+    let guilds = files.folder.join("systems/guilds/guilds.toml");
+    if let Some(path) = there(guilds) {
+        world.guild_rules = Some(understood(GuildRules::read(&text(&path)?), &path)?);
+    }
     let festivals = files.folder.join("systems/events/events.toml");
     if let Some(path) = there(festivals) {
         let read = festivals::read(&fs::read_to_string(&path)?).map_err(anyhow::Error::msg);
@@ -462,7 +467,10 @@ fn open_houses(world: &mut World, estate: Estate) {
     }
     world.set_epoch(game::unix_time());
     world.note_reopening(estate.last_visit);
-    world.settle_houses(estate.funds, &estate.leaders);
+    // First, as a guildhall follows whoever leads its guild.
+    world.review_guilds();
+    let leaders = world.guild_leaders();
+    world.settle_houses(estate.funds, &leaders);
     info!("{} houses, {owned} with an owner", world.houses().count());
 }
 

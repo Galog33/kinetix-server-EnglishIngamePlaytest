@@ -15,7 +15,12 @@ local function party_spell(name, given)
 	given.aim, given.area, given.effect = "self", areas.circle5, "blue magic"
 	given.cast = function(cast)
 		local player = cast.player
-		local members = player:party(RANGE)
+		local members = {}
+		for _, member in ipairs(player:party(RANGE)) do
+			if player:may_help(member) then
+				members[#members + 1] = member
+			end
+		end
 		if #members < 2 then
 			return cast:refuse("No party members in range.")
 		end

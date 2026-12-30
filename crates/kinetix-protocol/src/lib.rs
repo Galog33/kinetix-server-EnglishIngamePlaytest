@@ -20,6 +20,7 @@ mod extended;
 mod forge;
 mod frame;
 mod friends;
+mod guilds;
 mod handling;
 mod house;
 mod hunt;
@@ -95,6 +96,7 @@ pub use frame::{
     seal_plain,
 };
 pub use friends::{FriendRequest, FriendStatus, FriendView, friend, friend_groups, friend_moved};
+pub use guilds::{GuildAnswer, GuildRequest, MemberOrder, guild_answer};
 pub use handling::{
     Assigned, FoundView, Handling, assigned_containers, depot_list, depot_search_closed,
     found_in_depot, looted,

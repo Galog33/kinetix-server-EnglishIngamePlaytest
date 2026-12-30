@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 
 use kinetix_core::{
-    Funds, GuildRank, GuildRecord, GuildSeat, HouseRecord, HouseState, ItemPlace, Position, Spot,
+    Funds, GuildBook, GuildRank, GuildRecord, HouseRecord, HouseState, ItemPlace, Position, Spot,
     StoredItem, Tenant,
 };
 use kinetix_data::{
@@ -652,7 +652,6 @@ fn knights(world: &mut World, leader: CreatureId, bank: u64) {
         id: 1,
         name: "Knights".into(),
         bank,
-        members: 1,
         ranks: vec![GuildRank {
             id: 3,
             name: "Leader".into(),
@@ -660,13 +659,11 @@ fn knights(world: &mut World, leader: CreatureId, bank: u64) {
         }],
         ..GuildRecord::default()
     };
-    world.load_guilds(vec![guild], Vec::new());
-    let seat = GuildSeat {
-        guild: 1,
-        rank: 3,
-        nick: "".into(),
-    };
-    world.set_guild(leader, Some(seat));
+    world.load_guilds(GuildBook {
+        guilds: vec![guild],
+        ..GuildBook::default()
+    });
+    world.join_guild(leader, 1, 3).unwrap();
 }
 
 #[test]

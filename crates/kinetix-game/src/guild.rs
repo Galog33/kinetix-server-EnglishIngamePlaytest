@@ -1,18 +1,33 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! Guilds as the world knows them. Who belongs to one is decided on the
-//! website; here they talk, fight and share a bank.
+//! Guilds: their members talk, fight and share a bank.
+
+mod deeds;
+mod founding;
+mod newcomers;
+mod offers;
+mod problem;
+mod roster;
+mod standing;
+mod war;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use kinetix_core::{GuildChange, GuildRank, GuildRecord, GuildSeat, GuildWar};
+use kinetix_core::{
+    Data, GuildBook, GuildChange, GuildMember, GuildNews, GuildNewsKind, GuildRank, GuildRecord,
+    GuildWar, WarOffer,
+};
 
-use crate::{Channel, ChannelNews, Creature, CreatureId, GameEvent, MessageKind, Refusal, World};
+pub use founding::{LONGEST_DESCRIPTION, LONGEST_NAME};
+pub use newcomers::LONGEST_APPLICATION;
+pub use offers::LONGEST_COMMENT;
+pub use problem::GuildProblem;
 
-/// Ranks from this level on answer for the guild.
-/// ASSUMED(15.40): leaders and vice leaders, as in Canary.
-const OFFICER: u8 = 2;
+use crate::{Channel, ChannelNews, CreatureId, GameEvent, MessageKind, Refusal, World};
+
+/// Where the world keeps the last number a guild got.
+const LAST_GUILD: &str = "guilds.last";
 /// Longest message of a guild, in characters.
 const LONGEST_MOTTO: usize = 255;
 
@@ -20,12 +35,38 @@ const LONGEST_MOTTO: usize = 255;
 #[derive(Debug, Default)]
 pub(crate) struct Guilds {
     all: BTreeMap<u32, GuildRecord>,
+    /// The guild of each character that has one.
+    homes: HashMap<u32, u32>,
+    /// Numbers for the next new ones.
+    next_guild: u32,
+    next_rank: u32,
+    next_war: u32,
     wars: BTreeMap<u32, GuildWar>,
+    /// Wars that did not begin yet.
+    offers: BTreeMap<u32, WarOffer>,
+    /// The guilds of wars that were refused, and when.
+    truces: Vec<([u32; 2], u64)>,
+    /// The day of the server when deadlines were looked at.
+    reviewed_on: Option<u32>,
     /// Whose bank has to be saved.
     banks: BTreeSet<u32>,
     changes: Vec<GuildChange>,
     /// Who has no guild and was invited to the channel of one.
     guests: HashMap<CreatureId, u32>,
+    /// Who was hurt by an enemy in each war, and when.
+    sore: HashMap<(CreatureId, u32), u64>,
+    /// Guilds, and characters without one, whose window shows something old.
+    stirred: BTreeSet<u32>,
+    stirred_people: BTreeSet<u32>,
+}
+
+/// A text of a player as it is kept: no longer than it may be, and without
+/// what would break the line but the end of one.
+fn clean(text: &str, longest: usize) -> String {
+    let letters = text.trim().chars();
+    let letters = letters.filter(|&letter| letter == '\n' || !letter.is_control());
+    let text: String = letters.take(longest).collect();
+    text.trim().to_owned()
 }
 
 /// The mark beside the name of who is in a guild, numbered as the client does.
@@ -44,39 +85,99 @@ pub enum Emblem {
 }
 
 impl World {
-    /// Tells the world which guilds there are.
-    pub fn load_guilds(&mut self, guilds: Vec<GuildRecord>, wars: Vec<GuildWar>) {
-        let guilds = guilds.into_iter().map(|guild| (guild.id, guild));
+    /// Tells the world which guilds there are. Call it before anyone comes.
+    pub fn load_guilds(&mut self, book: GuildBook) {
+        let homes = book.guilds.iter().flat_map(|guild| {
+            let characters = guild.members.keys();
+            characters.map(|&character| (character, guild.id))
+        });
+        self.guilds.homes = homes.collect();
+        let after = |known: Option<u32>, next: u32| known.unwrap_or(0).saturating_add(1).max(next);
+        let ranks = book.guilds.iter().flat_map(|guild| &guild.ranks);
+        self.guilds.next_rank = after(ranks.map(|rank| rank.id).max(), book.next_rank);
+        let guilds = book.guilds.iter().map(|guild| guild.id);
+        // Also of those that are over: something may still tell of them.
+        let used = match self.data.get(LAST_GUILD) {
+            Some(Data::Whole(last)) => u32::try_from(*last).ok(),
+            _ => None,
+        };
+        self.guilds.next_guild = after(guilds.chain(used).max(), book.next_guild);
+        let wars = book.wars.iter().map(|war| war.id);
+        let wars = wars.chain(book.offers.iter().map(|offer| offer.id));
+        self.guilds.next_war = after(wars.max(), book.next_war);
+        let guilds = book.guilds.into_iter().map(|guild| (guild.id, guild));
         self.guilds.all = guilds.collect();
-        self.guilds.wars = wars.into_iter().map(|war| (war.id, war)).collect();
-    }
-
-    /// What was read about the guild of a character along with it: the
-    /// website may have changed it since. The gold is only changed here.
-    pub fn refresh_guild(&mut self, news: GuildRecord, wars: &[GuildWar]) {
-        let id = news.id;
-        match self.guilds.all.get_mut(&id) {
-            Some(known) => {
-                let bank = known.bank;
-                *known = GuildRecord { bank, ..news };
-            }
-            None => {
-                self.guilds.all.insert(id, news);
-            }
-        }
-        for war in wars {
-            // The kills are counted here.
-            self.guilds.wars.entry(war.id).or_insert(*war);
+        self.guilds.wars = book.wars.into_iter().map(|war| (war.id, war)).collect();
+        let offers = book.offers.into_iter().map(|offer| (offer.id, offer));
+        self.guilds.offers = offers.collect();
+        self.guilds.truces = book.truces;
+        for id in self.players().map(|(id, _)| id).collect::<Vec<_>>() {
+            self.find_own_guild(id);
         }
     }
 
-    /// Gives a player a place in a guild, or takes it away.
-    pub fn set_guild(&mut self, id: CreatureId, seat: Option<GuildSeat>) {
-        let seat = seat.filter(|seat| self.guilds.all.contains_key(&seat.guild));
-        if let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) {
-            player.guild = seat;
+    /// Every guild, by its number.
+    pub fn guilds(&self) -> impl Iterator<Item = &GuildRecord> {
+        self.guilds.all.values()
+    }
+
+    /// Who leads each guild.
+    #[must_use]
+    pub fn guild_leaders(&self) -> HashMap<u32, kinetix_core::Tenant> {
+        let leaders = self.guilds().filter_map(|guild| {
+            let (character, member) = guild.members_of(kinetix_core::LEADER).next()?;
+            let leader = kinetix_core::Tenant {
+                character,
+                account: member.who.account,
+                name: member.who.name.clone(),
+            };
+            Some((guild.id, leader))
+        });
+        leaders.collect()
+    }
+
+    /// The name of a guild, empty if it is over.
+    fn guild_called(&self, guild: u32) -> Box<str> {
+        self.guild(guild)
+            .map_or_else(Box::default, |guild| guild.name.clone())
+    }
+
+    /// Keeps what happened in a guild for its members to read.
+    fn note_news(
+        &mut self,
+        guild: u32,
+        kind: GuildNewsKind,
+        who: &str,
+        whom: &str,
+        gold: u64,
+        detail: &str,
+    ) {
+        if self.guild(guild).is_none() {
+            return;
         }
-        self.guilds.guests.remove(&id);
+        self.guilds.stirred.insert(guild);
+        let news = GuildNews {
+            at: self.unix_time(),
+            kind,
+            who: who.into(),
+            whom: whom.into(),
+            gold,
+            detail: detail.into(),
+        };
+        let news = Box::new(news);
+        self.guilds.changes.push(GuildChange::News { guild, news });
+    }
+
+    /// The windows of a character about guilds show something old.
+    fn stir_character(&mut self, character: u32) {
+        self.guilds.stirred_people.insert(character);
+    }
+
+    /// The guilds and characters that something changed for since the last
+    /// call.
+    pub fn take_guild_stir(&mut self) -> (BTreeSet<u32>, BTreeSet<u32>) {
+        let guilds = std::mem::take(&mut self.guilds.stirred);
+        (guilds, std::mem::take(&mut self.guilds.stirred_people))
     }
 
     #[must_use]
@@ -90,29 +191,28 @@ impl World {
         guilds.find(|guild| guild.name.eq_ignore_ascii_case(name.trim()))
     }
 
+    /// The number of the guild of a player.
     #[must_use]
-    pub fn guild_seat(&self, id: CreatureId) -> Option<&GuildSeat> {
-        self.creature(id)?.player()?.guild.as_ref()
+    pub fn guild_number(&self, id: CreatureId) -> Option<u32> {
+        self.creature(id)?.player()?.guild
+    }
+
+    /// The place of a player in its guild.
+    #[must_use]
+    pub fn guild_seat(&self, id: CreatureId) -> Option<&GuildMember> {
+        let character = self.creature(id)?.player()?.character;
+        self.guild_of(id)?.members.get(&character)
     }
 
     /// The guild of a player.
     #[must_use]
     pub fn guild_of(&self, id: CreatureId) -> Option<&GuildRecord> {
-        self.guild(self.guild_seat(id)?.guild)
+        self.guild(self.guild_number(id)?)
     }
 
     #[must_use]
     pub fn guild_rank(&self, id: CreatureId) -> Option<&GuildRank> {
-        let seat = self.guild_seat(id)?;
-        let mut ranks = self.guild(seat.guild)?.ranks.iter();
-        ranks.find(|rank| rank.id == seat.rank)
-    }
-
-    /// Whether a player answers for its guild.
-    #[must_use]
-    pub fn is_officer(&self, id: CreatureId) -> bool {
-        self.guild_rank(id)
-            .is_some_and(|rank| rank.level >= OFFICER)
+        self.guild_of(id)?.rank(self.guild_seat(id)?.rank)
     }
 
     /// The name a player sees on a channel.
@@ -163,7 +263,7 @@ impl World {
     /// The guild whose channel a player may be in: its own, or the one that
     /// invited it.
     fn guild_heard(&self, id: CreatureId) -> Option<u32> {
-        let own = self.guild_seat(id).map(|seat| seat.guild);
+        let own = self.guild_number(id);
         own.or_else(|| self.guilds.guests.get(&id).copied())
     }
 
@@ -173,14 +273,13 @@ impl World {
     /// ASSUMED(15.40): the manual only says that leaders may do it. Vice leaders
     /// too, and only for who has no guild: all have the same number.
     pub(crate) fn invite_to_guild_channel(&mut self, id: CreatureId, other: CreatureId) {
-        let (Some(guild), Some((_, who))) = (self.guild_seat(id), self.guest(other)) else {
+        let (Some(guild), Some((_, who))) = (self.guild_number(id), self.guest(other)) else {
             return;
         };
-        let guild = guild.guild;
         if !self.is_officer(id) || self.guild_heard(other) == Some(guild) {
             return;
         }
-        if self.guild_seat(other).is_some() {
+        if self.guild_number(other).is_some() {
             return self.refuse(id, crate::Refusal::NotPossible);
         }
         self.leave_guild_channel(other);
@@ -199,7 +298,7 @@ impl World {
     }
 
     pub(crate) fn exclude_from_guild_channel(&mut self, id: CreatureId, other: CreatureId) {
-        let guild = self.guild_seat(id).map(|seat| seat.guild);
+        let guild = self.guild_number(id);
         let guest = self.guilds.guests.get(&other).copied();
         let Some((_, who)) = self.guest(other).filter(|_| guest.is_some()) else {
             return;
@@ -242,8 +341,8 @@ impl World {
     pub fn guild_members(&self, guild: u32) -> impl Iterator<Item = CreatureId> + '_ {
         self.players()
             .filter(move |(_, creature)| {
-                let seat = creature.player().and_then(|player| player.guild.as_ref());
-                seat.is_some_and(|seat| seat.guild == guild)
+                let player = creature.player();
+                player.is_some_and(|player| player.guild == Some(guild))
             })
             .map(|(id, _)| id)
     }
@@ -251,35 +350,15 @@ impl World {
     /// Whether two players are in the same guild.
     #[must_use]
     pub fn are_mates(&self, one: CreatureId, other: CreatureId) -> bool {
-        let guild = |id| self.guild_seat(id).map(|seat| seat.guild);
-        guild(one).is_some_and(|one| guild(other) == Some(one))
-    }
-
-    /// The war between two guilds, in any order.
-    fn war_between(&self, one: u32, other: u32) -> Option<&GuildWar> {
-        self.current_wars()
-            .find(|war| war.guilds == [one, other] || war.guilds == [other, one])
-    }
-
-    fn current_wars(&self) -> impl Iterator<Item = &GuildWar> {
-        let now = self.unix_time();
-        let wars = self.guilds.wars.values();
-        wars.filter(move |war| war.ends_at == 0 || war.ends_at > now)
-    }
-
-    /// Whether the guilds of two players are at war with each other.
-    #[must_use]
-    pub fn are_at_war(&self, one: CreatureId, other: CreatureId) -> bool {
-        let guild = |id| self.guild_seat(id).map(|seat| seat.guild);
-        let guilds = guild(one).zip(guild(other));
-        guilds.is_some_and(|(one, other)| self.war_between(one, other).is_some())
+        let guild = self.guild_number(one);
+        guild.is_some() && guild == self.guild_number(other)
     }
 
     /// The emblem one player sees beside the name of another.
     /// ASSUMED(15.40): when each one is shown is as in Canary.
     #[must_use]
     pub fn emblem_seen(&self, viewer: CreatureId, id: CreatureId) -> Emblem {
-        let Some(guild) = self.guild_seat(id).map(|seat| seat.guild) else {
+        let Some(guild) = self.guild_number(id) else {
             return Emblem::None;
         };
         let mates = self.are_mates(viewer, id);
@@ -301,7 +380,7 @@ impl World {
         if !self.is_officer(id) {
             return Err(Refusal::NotPossible);
         }
-        let guild = self.guild_seat(id).ok_or(Refusal::NotPossible)?.guild;
+        let guild = self.guild_number(id).ok_or(Refusal::NotPossible)?;
         self.set_motto(guild, text);
         Ok(())
     }
@@ -310,14 +389,10 @@ impl World {
         let Some(known) = self.guilds.all.get_mut(&guild) else {
             return;
         };
-        let text: String = text
-            .chars()
-            .filter(|&letter| letter == '\n' || !letter.is_control())
-            .take(LONGEST_MOTTO)
-            .collect();
-        let text: Box<str> = text.trim().into();
+        let text: Box<str> = clean(text, LONGEST_MOTTO).into();
         known.motto.clone_from(&text);
         self.guilds.changes.push(GuildChange::Motto { guild, text });
+        self.guilds.stirred.insert(guild);
         self.emit(GameEvent::MottoChanged { guild });
     }
 
@@ -331,6 +406,7 @@ impl World {
         let gold = gold.checked_add(amount).ok_or(Refusal::NotPossible)?;
         self.withdraw_from_bank(id, amount)?;
         self.set_guild_bank(guild, gold);
+        self.note_gold(guild, GuildNewsKind::Deposited, id, amount);
         Ok(())
     }
 
@@ -344,24 +420,44 @@ impl World {
         let bank = bank.ok_or(Refusal::NotPossible)?;
         self.set_guild_bank(guild, left);
         self.set_bank(id, bank);
+        self.note_gold(guild, GuildNewsKind::Withdrew, id, amount);
         Ok(())
     }
 
-    /// Moves gold from the bank of a guild to the one of another. Whoever asks
-    /// for it has to [answer](Self::is_officer) for the first.
+    fn note_gold(&mut self, guild: u32, kind: GuildNewsKind, by: CreatureId, amount: u64) {
+        if amount > 0 {
+            let who = self.own_name(by);
+            self.note_news(guild, kind, &who, "", amount, "");
+        }
+    }
+
+    /// The rent of a guildhall was paid.
+    pub(crate) fn note_rent(&mut self, guild: u32, house: u32, gold: u64) {
+        let name = self.house(house).map(|house| house.plan.name.clone());
+        let name = name.as_deref().unwrap_or_default().to_owned();
+        self.note_news(guild, GuildNewsKind::RentPaid, "", "", gold, &name);
+    }
+
+    /// Moves gold from the bank of the guild of a player to that of another.
     ///
     /// # Errors
-    /// Fails without that much gold.
-    pub fn send_to_guild(&mut self, from: u32, to: u32, amount: u64) -> Result<(), Refusal> {
-        let bank = |guild| self.guild(guild).map(|guild| guild.bank);
-        let (here, there) = bank(from).zip(bank(to)).ok_or(Refusal::NotPossible)?;
-        let left = here.checked_sub(amount).ok_or(Refusal::NotEnoughMoney)?;
+    /// Fails for who does not answer for its guild and without that much gold.
+    pub fn send_to_guild(&mut self, by: CreatureId, to: u32, amount: u64) -> Result<(), Refusal> {
+        let (from, left) = self.guild_funds(by, amount)?;
+        let there = self.guild(to).ok_or(Refusal::NotPossible)?.bank;
         let there = there.checked_add(amount).ok_or(Refusal::NotPossible)?;
         if from == to {
             return Err(Refusal::NotPossible);
         }
         self.set_guild_bank(from, left);
         self.set_guild_bank(to, there);
+        if amount > 0 {
+            let who = self.own_name(by);
+            let (giver, taker) = (self.guild_called(from), self.guild_called(to));
+            let (sent, got) = (GuildNewsKind::SentToGuild, GuildNewsKind::GotFromGuild);
+            self.note_news(from, sent, &who, &taker, amount, "");
+            self.note_news(to, got, "", &giver, amount, "");
+        }
         Ok(())
     }
 
@@ -379,81 +475,8 @@ impl World {
         if let Some(known) = self.guilds.all.get_mut(&guild) {
             known.bank = gold;
             self.guilds.banks.insert(guild);
+            self.guilds.stirred.insert(guild);
             self.emit(GameEvent::GuildBankChanged { guild });
-        }
-    }
-
-    /// Counts the death of a player for the war between two guilds.
-    pub(crate) fn count_war_kill(&mut self, killer: CreatureId, victim: CreatureId) {
-        let guild = |id| self.guild_seat(id).map(|seat| seat.guild);
-        let Some((by, of)) = guild(killer).zip(guild(victim)) else {
-            return;
-        };
-        let Some(war) = self.war_between(by, of).map(|war| war.id) else {
-            return;
-        };
-        let at = self.unix_time();
-        let name = |id| self.creature(id).map(|creature| creature.name.clone());
-        let Some((killer, victim)) = name(killer).zip(name(victim)) else {
-            return;
-        };
-        let guild_name = |id| self.guild(id).map(|guild| guild.name.clone());
-        let Some((winners, losers)) = guild_name(by).zip(guild_name(of)) else {
-            return;
-        };
-        let Some(war) = self.guilds.wars.get_mut(&war) else {
-            return;
-        };
-        let mut counts = war.guilds.iter().zip(&mut war.kills);
-        if let Some((_, count)) = counts.find(|(guild, _)| **guild == by) {
-            *count = count.saturating_add(1);
-        }
-        let war = *war;
-        let kills = |guild| {
-            let mut counts = war.guilds.iter().zip(war.kills);
-            counts
-                .find(|(known, _)| **known == guild)
-                .map_or(0, |(_, count)| count)
-        };
-        let limit = match war.kill_limit {
-            0 => String::new(),
-            limit => format!(" (frags limit: {limit})"),
-        };
-        let text = format!(
-            "{victim} was killed by {killer}. The new score is: {losers} {}:{} {winners}{limit}",
-            kills(of),
-            kills(by),
-        );
-        self.guilds.changes.push(GuildChange::Kill {
-            war: war.id,
-            by,
-            killer: killer.as_ref().into(),
-            victim: victim.as_ref().into(),
-            at,
-        });
-        for guild in war.guilds {
-            let members: Vec<_> = self.guild_members(guild).collect();
-            for member in members {
-                self.tell(member, MessageKind::Guild, &text);
-            }
-        }
-        if war.kill_limit > 0 && kills(by) >= war.kill_limit {
-            self.end_war(war.id, at);
-            let text = format!("{winners} has just won the war against {losers}.");
-            let everyone: Vec<_> = self.players().map(|(id, _)| id).collect();
-            for id in everyone {
-                self.tell(id, MessageKind::Event, &text);
-            }
-        }
-    }
-
-    fn end_war(&mut self, war: u32, at: u64) {
-        let Some(over) = self.guilds.wars.remove(&war) else {
-            return;
-        };
-        self.guilds.changes.push(GuildChange::WarOver { war, at });
-        for guild in over.guilds {
-            self.emit(GameEvent::EmblemsChanged { guild });
         }
     }
 

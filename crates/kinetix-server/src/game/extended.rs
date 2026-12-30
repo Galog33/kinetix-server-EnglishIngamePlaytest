@@ -16,7 +16,11 @@ use super::{Game, session::Session};
 const ANSWER_EVERY: u64 = 300;
 
 impl Game {
-    pub(super) fn answer_extended(&self, id: CreatureId, request: ExtendedRequest) {
+    pub(super) fn answer_extended(&mut self, id: CreatureId, request: ExtendedRequest) {
+        let request = match request {
+            ExtendedRequest::Guild(request) => return self.act_on_guild(id, *request),
+            request => request,
+        };
         let now = self.now();
         let mut clients = self.clients.get();
         let Some(session) = clients.by_player.get_mut(&id) else {
@@ -26,13 +30,14 @@ impl Game {
             ExtendedRequest::Hello => {
                 if !std::mem::replace(&mut session.extended, true) {
                     session.write(protocol::extended_allowed);
+                    self.greet_guild_window(id, session);
                 }
             }
             ExtendedRequest::Bonuses if session.extended && now >= session.may_ask_at => {
                 session.may_ask_at = now + ANSWER_EVERY;
                 write_bonuses(session, &self.world.borrow(), id);
             }
-            ExtendedRequest::Bonuses | ExtendedRequest::Unknown(_) => {}
+            _ => {}
         }
     }
 }

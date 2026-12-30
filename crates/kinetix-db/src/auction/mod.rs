@@ -61,7 +61,6 @@ pub struct Outlook {
     pub has_open_auction: bool,
     pub coins: Coins,
     pub is_leaving_for_good: bool,
-    pub applied_to_guild: bool,
     /// Something of the store that was paid and not delivered.
     pub awaits_purchase: bool,
 }
@@ -114,12 +113,6 @@ pub(crate) async fn outlook(
             character,
         )
         .await?;
-    let applied_to_guild = website::has(website, "guild_applications").await?
-        && exists(
-            "SELECT COUNT(*) FROM guild_applications WHERE player_id = ? AND status = 'pending'",
-            character,
-        )
-        .await?;
     let paid: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM store_purchases WHERE account_id = ? AND state = 0",
     )
@@ -131,7 +124,6 @@ pub(crate) async fn outlook(
         has_open_auction,
         coins,
         is_leaving_for_good,
-        applied_to_guild,
         awaits_purchase: paid > 0,
     })
 }

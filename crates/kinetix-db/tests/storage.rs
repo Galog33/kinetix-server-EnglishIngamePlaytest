@@ -6,12 +6,17 @@
 //! `KINETIX_TEST_DATABASE=mysql://user:password@host cargo test -p kinetix-db -- --ignored`
 #![allow(clippy::unwrap_used, clippy::indexing_slicing, clippy::panic)]
 
-use std::{env, sync::Arc};
+use std::{
+    env,
+    sync::Arc,
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 use kinetix_core::{
-    Attribute, Attributes, CoinPayment, CoinTrade, Coins, Data, DealEnd, GuildChange, HouseOffer,
-    HouseState, ItemPlace, MarketChanges, MarketDeal, MarketOffer, OfferKey, Position, Price,
-    Sibling, StoredItem, Tenant,
+    Attribute, Attributes, CoinPayment, CoinTrade, Coins, Data, DealEnd, GuildApplicant, GuildBook,
+    GuildChange, GuildInvitation, GuildMember, GuildNews, GuildNewsKind, GuildPerson, GuildRank,
+    GuildRecord, HouseOffer, HouseState, ItemPlace, MarketChanges, MarketDeal, MarketOffer,
+    OfferKey, PastWar, Position, Price, Sibling, StoredItem, Tenant, WarEnd, WarOffer, WarTerms,
 };
 use kinetix_db::{
     Answer, Ban, Bar, Bill, Character, CharacterSave, Charge, Database, Deed, Delivery, Gift,
@@ -234,6 +239,8 @@ async fn scenarios(fixture: Arc<Fixture>) {
     the_staff_bans_and_forgives(&fixture).await;
     a_delivery_waits_for_who_is_away(&fixture).await;
     guilds_change_with_who_changes_them(&fixture).await;
+    guilds_come_back_as_they_were_left(&fixture).await;
+    a_guild_lives_on_in_the_database(&fixture).await;
     houses_are_kept_along_with_who_lives_there(&fixture).await;
     the_market_goes_along_with_who_deals(&fixture).await;
     reports_and_exiva_rules_are_kept(&fixture).await;
@@ -661,11 +668,15 @@ async fn a_delivery_waits_for_who_is_away(fixture: &Fixture) {
 }
 
 async fn guilds_change_with_who_changes_them(fixture: &Fixture) {
+    // A death of today, beside the old one.
+    let today = "INSERT INTO guild_war_kills (war_id, guild_id, killer, victim, killed_at) \
+                 VALUES (1, 1, 'Ana', 'Davi', UTC_TIMESTAMP())";
+    let done = sqlx::query(today).execute(&fixture.game).await;
+    done.unwrap();
     let Opened {
         storage,
         task,
-        guilds,
-        wars,
+        guilds: GuildBook { guilds, wars, .. },
         ..
     } = Storage::start(fixture.database().await).await.unwrap();
     let knights = &guilds[0];
@@ -673,17 +684,32 @@ async fn guilds_change_with_who_changes_them(fixture: &Fixture) {
         (guilds.len(), &*knights.name, knights.bank),
         (2, "Knights", 900)
     );
-    assert_eq!((&*knights.motto, knights.members), ("Hail!", 2));
+    assert_eq!((&*knights.motto, knights.members.len()), ("Hail!", 2));
+    assert_eq!(
+        (knights.is_active, knights.founded_at, knights.ends_at),
+        (true, 1_700_000_000, 0)
+    );
+    let chief = &knights.members[&1];
+    assert_eq!(
+        (chief.rank, &*chief.nick, &*chief.who.name),
+        (1, "Chief", "Ana")
+    );
+    assert_eq!((chief.who.account, chief.who.experience), (1, 98_800));
+    assert_eq!(
+        (chief.who.premium_until, chief.leaves_at),
+        (1_800_086_400, 0)
+    );
+    assert_eq!(&*knights.invited[&5].who.name, "Eva");
     let levels: Vec<_> = knights.ranks.iter().map(|rank| rank.level).collect();
     assert_eq!(levels, [3, 2, 1]);
-    let war = wars[0];
-    assert_eq!((wars.len(), war.guilds, war.kills), (1, [1, 2], [1, 0]));
+    let war = &wars[0];
+    assert_eq!((wars.len(), war.guilds, war.kills), (1, [1, 2], [2, 0]));
+    // Only those of the last day.
+    let fallen: Vec<_> = war.fallen.iter().map(|(name, _)| &**name).collect();
+    assert_eq!(fallen, ["Davi"]);
     assert_eq!((war.kill_limit, war.ends_at), (2, 0));
 
     let ana = storage.load(pass(1)).await.unwrap();
-    let membership = ana.guild.clone().unwrap();
-    assert_eq!((membership.seat.rank, &*membership.seat.nick), (1, "Chief"));
-    assert_eq!((&membership.guild, &membership.wars), (knights, &wars));
 
     let mut save = save_of(&ana, false);
     save.progress.bank += 100;
@@ -707,6 +733,9 @@ async fn guilds_change_with_who_changes_them(fixture: &Fixture) {
     let over = GuildChange::WarOver {
         war: 1,
         at: 1_700_000_900,
+        winner: Some(1),
+        how: WarEnd::Kills,
+        prize: 30,
     };
     // One that is refused changes nothing, and is written with the next.
     let mut refused = save.clone();
@@ -716,14 +745,337 @@ async fn guilds_change_with_who_changes_them(fixture: &Fixture) {
     let read = "SELECT CAST(bank AS SIGNED) FROM guilds WHERE id = 1";
     assert_eq!(fixture.count(read).await, 900);
     storage.save(change(save, vec![bank(800), motto, over]));
-    let ana = storage.load(pass(1)).await.unwrap();
-    let membership = ana.guild.unwrap();
-    assert_eq!((membership.guild.bank, membership.wars), (800, Vec::new()));
-    assert_eq!(&*membership.guild.motto, "Peace");
+    let ended = "SELECT COUNT(*) FROM guild_wars WHERE id = 1 AND outcome = 1 AND winner_id = 1 \
+                 AND ends_at = '2023-11-14 22:28:20'";
+    storage.load(pass(1)).await.unwrap();
+    assert_eq!(fixture.count(ended).await, 1);
     let kills = "SELECT COUNT(*) FROM guild_war_kills WHERE war_id = 1";
-    assert_eq!(fixture.count(kills).await, 2);
+    assert_eq!(fixture.count(kills).await, 3);
     drop(storage);
     task.await.unwrap().unwrap();
+}
+
+async fn guilds_come_back_as_they_were_left(fixture: &Fixture) {
+    let mut opened = Storage::start(fixture.database().await).await.unwrap();
+    let [knights, mages] = &mut opened.guilds.guilds[..] else {
+        panic!("two guilds");
+    };
+    let lines = [(1, "Boss", 3), (3, "Member", 1), (9, "Elite", 1)];
+    let ranks = |order: &[usize]| -> Vec<_> {
+        let ranks = order.iter().map(|&at| lines[at]);
+        let ranks = ranks.map(|(id, name, level)| GuildRank {
+            id,
+            name: name.into(),
+            level,
+        });
+        ranks.collect()
+    };
+    let member = |guild, character, rank| GuildChange::Member {
+        guild,
+        character,
+        rank,
+        nick: "Fox".into(),
+        joined_at: 1_750_000_000,
+    };
+    let left = |guild, character| GuildChange::Left { guild, character };
+    let change = |guilds| Save {
+        guilds,
+        ..Save::default()
+    };
+    // The one between members and vice leaders goes, and a new one comes.
+    let ordered = GuildChange::Ranks {
+        guild: 1,
+        ranks: ranks(&[0, 2, 1]),
+    };
+    opened.storage.save(change(vec![ordered, member(1, 5, 9)]));
+    // Beto goes from one guild to the other.
+    opened
+        .storage
+        .save(change(vec![left(2, 2), member(1, 2, 3)]));
+    // Late news of the old one, a rank of another and a guild that is not
+    // there change nothing, and stop nothing.
+    let nothing = GuildChange::Ranks {
+        guild: 99,
+        ranks: ranks(&[0]),
+    };
+    let late = vec![left(2, 2), member(2, 6, 1), member(99, 6, 1), nothing];
+    opened.storage.save(change(late));
+    drop(opened.storage);
+    opened.task.await.unwrap().unwrap();
+
+    knights.ranks = ranks(&[0, 2, 1]);
+    for (character, name, account, rank) in [(2, "Beto", 2, 3), (5, "Eva", 1, 9)] {
+        let mut new = knights.members[&1].clone();
+        (new.who.name, new.who.account, new.rank) = (name.into(), account, rank);
+        (new.nick, new.joined_at) = ("Fox".into(), 1_750_000_000);
+        new.who.experience = 4200;
+        if account == 2 {
+            new.who.premium_until = 0;
+        }
+        knights.members.insert(character, new);
+    }
+    mages.members.clear();
+    let again = Storage::start(fixture.database().await).await.unwrap();
+    assert_eq!(again.guilds, opened.guilds);
+    drop(again.storage);
+    again.task.await.unwrap().unwrap();
+
+    // A war whose time went by while the server was closed is still told.
+    let late = "INSERT INTO guild_wars (id, guild_id, enemy_id, started_at, ends_at) \
+                VALUES (8, 1, 2, '2024-01-01', '2024-02-01'), (9, 1, 2, NULL, NULL), \
+                (12, 1, 99, NULL, NULL), (13, 98, 99, '2024-01-01', '2024-02-01')";
+    sqlx::query(late).execute(&fixture.game).await.unwrap();
+    let last = Storage::start(fixture.database().await).await.unwrap();
+    let ids: Vec<_> = last.guilds.wars.iter().map(|war| war.id).collect();
+    assert_eq!(ids, [8]);
+    // Nor is one that did not begin lost, unless a guild is over.
+    let ids: Vec<_> = last.guilds.offers.iter().map(|war| war.id).collect();
+    assert_eq!(ids, [9]);
+    // Nobody remembers one of two guilds that are over.
+    assert_eq!((last.guilds.next_guild, last.guilds.next_war), (100, 13));
+    drop(last.storage);
+    last.task.await.unwrap().unwrap();
+}
+
+/// Everything that happens to a guild and has to be there after a restart.
+async fn a_guild_lives_on_in_the_database(fixture: &Fixture) {
+    let person = |name: &str, account, premium_until| GuildPerson {
+        name: name.into(),
+        account,
+        premium_until,
+        vocation: 4,
+        experience: 4200,
+    };
+    let opened = Storage::start(fixture.database().await).await.unwrap();
+    let rank = |id, name: &str, level| GuildRank {
+        id,
+        name: name.into(),
+        level,
+    };
+    let founder = GuildMember {
+        who: person("Beto", 2, 0),
+        rank: 50,
+        joined_at: 1_800_000_000,
+        ..GuildMember::default()
+    };
+    let mut guild = GuildRecord {
+        id: 30,
+        name: "Red Rose".into(),
+        motto: "Hail".into(),
+        description: "We hunt".into(),
+        emblem: 0x0105_4F03,
+        takes_applications: true,
+        founded_at: 1_800_000_000,
+        ranks: vec![rank(50, "Leader", 3), rank(51, "Leader", 1)],
+        members: [(2, founder)].into(),
+        ..GuildRecord::default()
+    };
+    let news = |guild, kind, at, detail: &str| GuildChange::News {
+        guild,
+        news: Box::new(GuildNews {
+            at,
+            kind,
+            who: "Beto".into(),
+            whom: "Eva".into(),
+            gold: 70,
+            detail: detail.into(),
+        }),
+    };
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
+    let now = now.as_secs();
+    let offer = |id, guilds, turn| WarOffer {
+        id,
+        guilds,
+        terms: WarTerms {
+            days: 7,
+            kill_limit: 10,
+            fees: [1000, 600],
+            comment: "Hm".into(),
+        },
+        at: now,
+        turn,
+        is_accepted: false,
+    };
+    let names = || ["Red Rose".into(), "Knights".into()];
+    let offered = |offer: &WarOffer| GuildChange::Offer {
+        offer: Box::new(offer.clone()),
+        names: names(),
+    };
+    let (guild_id, applied) = (30, GuildNewsKind::Applied);
+    let apply = |character, at| GuildChange::Applied {
+        guild: 30,
+        character,
+        message: "Hi".into(),
+        at,
+    };
+    let [first, mut second, third] =
+        [(20, 1), (21, 1), (22, 30)].map(|(id, turn)| offer(id, [30, 1], turn));
+    let mut changes = vec![
+        GuildChange::Left {
+            guild: 1,
+            character: 2,
+        },
+        GuildChange::Founded(Box::new(guild.clone())),
+        GuildChange::Page {
+            guild: 30,
+            description: "We rest".into(),
+            emblem: 7,
+            takes_applications: false,
+        },
+        GuildChange::Standing {
+            guild: 30,
+            is_active: true,
+            ends_at: 1_900_000_000,
+        },
+        GuildChange::Invited {
+            guild: 30,
+            character: 6,
+            at: 1_800_000_001,
+        },
+        GuildChange::Invited {
+            guild: 30,
+            character: 1,
+            at: 1_800_000_001,
+        },
+        GuildChange::Uninvited {
+            guild: 30,
+            character: 1,
+        },
+        apply(5, 1_800_000_002),
+        apply(6, 1_800_000_003),
+        apply(1, 1_800_000_003),
+        // This one does not exist, on the website either.
+        apply(77, 1_800_000_003),
+        GuildChange::ApplicantRefused {
+            guild: 30,
+            character: 6,
+            at: 1_800_000_004,
+        },
+        GuildChange::ApplicationGone {
+            guild: 30,
+            character: 1,
+        },
+        GuildChange::Vote {
+            guild: 30,
+            by: 2,
+            for_whom: 5,
+        },
+        news(guild_id, applied, now - 31 * 86_400, "old"),
+        news(guild_id, applied, now - 60, &"x".repeat(300)),
+        news(guild_id, GuildNewsKind::Deposited, now, "last"),
+        // Of a guild that is not there.
+        news(99, applied, now, ""),
+        offered(&first),
+        offered(&third),
+        GuildChange::WarOver {
+            war: 20,
+            at: now,
+            winner: None,
+            how: WarEnd::Refused,
+            prize: 0,
+        },
+        GuildChange::OfferGone { war: 22 },
+        offered(&second),
+    ];
+    second.terms.fees = [5, 6];
+    (second.turn, second.is_accepted) = (30, true);
+    changes.push(offered(&second));
+    opened.storage.save(Save {
+        guilds: changes,
+        ..Save::default()
+    });
+    // Read after what was asked to be saved before.
+    let (page, total) = opened.storage.guild_news(30, (0, 1)).await.unwrap();
+    assert_eq!((page.len(), total, &*page[0].detail), (1, 2, "last"));
+    assert_eq!((page[0].gold, page[0].kind), (70, GuildNewsKind::Deposited));
+    let (page, _) = opened.storage.guild_news(30, (1, 1)).await.unwrap();
+    assert_eq!((page[0].kind, page[0].detail.len()), (applied, 60));
+    drop(opened.storage);
+    opened.task.await.unwrap().unwrap();
+
+    guild.description = "We rest".into();
+    (guild.emblem, guild.takes_applications) = (7, false);
+    (guild.is_active, guild.ends_at) = (true, 1_900_000_000);
+    let premium = 1_800_086_400;
+    let invitation = GuildInvitation {
+        who: person("Davi", 1, premium),
+        at: 1_800_000_001,
+    };
+    guild.invited = [(6, invitation)].into();
+    let applicant = |name: &str, at, refused_at| GuildApplicant {
+        who: person(name, 1, premium),
+        message: "Hi".into(),
+        at,
+        refused_at,
+    };
+    guild.applicants = [
+        (5, applicant("Eva", 1_800_000_002, 0)),
+        (6, applicant("Davi", 1_800_000_003, 1_800_000_004)),
+    ]
+    .into();
+    guild.votes = [(2, 5)].into();
+    let again = Storage::start(fixture.database().await).await.unwrap();
+    assert_eq!(again.guilds.guilds.last(), Some(&guild));
+    let book = &again.guilds;
+    let here = |it: &&WarOffer| it.id >= 20;
+    let offers: Vec<_> = book.offers.iter().filter(here).collect();
+    assert_eq!(offers, [&second]);
+    assert_eq!(book.truces, [([30, 1], now)]);
+    let kept = "SELECT COUNT(*) FROM guild_log WHERE guild_id = 30";
+    assert_eq!(fixture.count(kept).await, 2, "old news are dropped");
+    let gone = "SELECT COUNT(*) FROM guild_applications WHERE character_id = 77";
+    assert_eq!(fixture.count(gone).await, 0);
+
+    // The war is fought and one of them ends, which the other remembers.
+    let changes = vec![
+        GuildChange::WarBegan {
+            war: 21,
+            at: now,
+            ends_at: now + 86_400,
+        },
+        GuildChange::Kill {
+            war: 21,
+            by: 1,
+            killer: "Ana".into(),
+            victim: "Beto".into(),
+            at: now,
+        },
+        GuildChange::WarOver {
+            war: 21,
+            at: now + 1,
+            winner: Some(1),
+            how: WarEnd::Disbanded,
+            prize: 5,
+        },
+        GuildChange::VotesGone { guild: 30 },
+        GuildChange::Gone { guild: 30 },
+    ];
+    again.storage.save(Save {
+        guilds: changes,
+        ..Save::default()
+    });
+    let (wars, total) = again.storage.past_wars(1, (0, 1)).await.unwrap();
+    let past = PastWar {
+        id: 21,
+        guilds: [30, 1],
+        names: names(),
+        kills: [0, 1],
+        started_at: now,
+        ended_at: now + 1,
+        how: WarEnd::Disbanded,
+        winner: Some(1),
+        prize: 5,
+    };
+    assert_eq!((&wars[0], total), (&past, 2));
+    for table in [
+        "SELECT COUNT(*) FROM guild_members WHERE guild_id = 30",
+        "SELECT COUNT(*) FROM guild_applications WHERE guild_id = 30",
+        "SELECT COUNT(*) FROM guild_log WHERE guild_id = 30",
+    ] {
+        assert_eq!(fixture.count(table).await, 0, "{table}");
+    }
+    drop(again.storage);
+    again.task.await.unwrap().unwrap();
 }
 
 async fn houses_are_kept_along_with_who_lives_there(fixture: &Fixture) {
@@ -764,7 +1116,6 @@ async fn houses_are_kept_along_with_who_lives_there(fixture: &Fixture) {
     let of_anyone = seen("TRUE").fetch_one(&fixture.game).await.unwrap();
     assert!(of_anyone.is_some());
     assert_eq!(estate.last_visit, of_anyone);
-    assert_eq!(&*estate.leaders[&1].name, "Ana");
     assert!(estate.houses[3].items.is_empty());
 
     // The bag, a coin inside it and the sword over it.

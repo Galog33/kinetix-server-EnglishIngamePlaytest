@@ -480,6 +480,15 @@ pub enum GameEvent {
     EmblemsChanged {
         guild: u32,
     },
+    /// A player in the world came to a guild.
+    GuildJoined {
+        id: CreatureId,
+        guild: u32,
+    },
+    GuildLeft {
+        id: CreatureId,
+        guild: u32,
+    },
     /// A player is shown a list of a house, to change it.
     HouseListShown {
         id: CreatureId,

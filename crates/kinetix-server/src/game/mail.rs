@@ -19,6 +19,8 @@ pub enum Sought {
     Heir(Bequest),
     /// A player wants it in the list of friends.
     Friend(CreatureId),
+    /// A player invites it to its guild.
+    Mate(CreatureId),
     /// A player lets it find it with a spell.
     Listed(CreatureId),
     /// A script a player deals with has to know if it exists.
@@ -49,12 +51,14 @@ impl Game {
             Ok(found) => found,
             Err(error) => return error!("a search crashed: {error}"),
         };
-        if let Sought::Named(id, name) = sought {
-            return self.finish_naming(id, &name, result);
-        }
+        let sought = match sought {
+            Sought::Named(id, name) => return self.finish_naming(id, &name, result),
+            Sought::Mate(id) => return self.finish_inviting(id, result),
+            sought => sought,
+        };
         let result = result.map(|found| found.map(|found| found.tenant));
         let posted = match sought {
-            Sought::Named(..) => return,
+            Sought::Named(..) | Sought::Mate(_) => return,
             Sought::Receiver(posted) => posted,
             Sought::Heir(bequest) => {
                 self.sought_one(bequest.by());

@@ -130,9 +130,6 @@ impl Sessions {
             session.channels.push(channel);
         }
         friends::write_channel(session, world, id, channel, &present);
-        if channel == Channel::Guild {
-            self.show_motto(world, id);
-        }
     }
 
     /// The others who hear a player in a private channel.
@@ -222,8 +219,51 @@ impl Sessions {
         }
     }
 
+    /// Who came to a guild, or left it, sees other emblems and is seen with
+    /// another.
+    fn show_guild_anew(&mut self, world: &World, guild: u32, id: CreatureId) {
+        let others = world.guild_members(guild).filter(|&other| other != id);
+        for other in others.collect::<Vec<_>>() {
+            self.show_again(world, other);
+        }
+        self.show_again(world, id);
+        self.tell_self(world, id, trade::write_money);
+    }
+
+    /// `id` is no longer in a guild, nor in its channel.
+    fn tell_guild_of_who_left(&mut self, world: &World, guild: u32, id: CreatureId) {
+        let channel = Channel::Guild;
+        let was_there = self
+            .by_player
+            .get(&id)
+            .is_some_and(|session| session.channels.contains(&channel));
+        let who = world.creature(id).filter(|_| was_there);
+        self.close_channel(Some(id), channel.number());
+        let Some(who) = who else {
+            return;
+        };
+        for member in world.guild_members(guild) {
+            if let Some(session) = self.by_player.get_mut(&member)
+                && session.channels.contains(&channel)
+            {
+                let news = ChannelNews::Left as u8;
+                session.write(|writer| {
+                    protocol::channel_news(writer, channel.number(), &who.name, news);
+                });
+            }
+        }
+    }
+
+    /// Opens the channel of its guild for who comes to the world. Only then is
+    /// the message of the guild shown, says the manual.
+    pub fn greet_mate(&mut self, world: &World, id: CreatureId) {
+        if world.guild_number(id).is_some() {
+            self.open_channel(world, id, Channel::Guild);
+            self.show_motto(world, id);
+        }
+    }
+
     /// The message of the guild, in its channel.
-    /// ASSUMED(15.40): shown as Canary does.
     fn show_motto(&mut self, world: &World, id: CreatureId) {
         let motto = world.guild_of(id).map_or("", |guild| &guild.motto);
         let session = self.by_player.get_mut(&id);
@@ -234,7 +274,7 @@ impl Sessions {
             let number = self.quotes.next();
             let heard = Heard::Notice(Channel::Guild.number());
             session.write(|writer| {
-                let speaker = "Message of the Day";
+                let speaker = "Guild message";
                 protocol::talk(writer, number, speaker, 0, heard, motto);
             });
         }
@@ -719,6 +759,14 @@ impl Sessions {
                     for id in world.guild_members(guild) {
                         self.show_again(world, id);
                     }
+                }
+                GameEvent::GuildJoined { id, guild } => {
+                    self.show_guild_anew(world, guild, id);
+                    self.greet_mate(world, id);
+                }
+                GameEvent::GuildLeft { id, guild } => {
+                    self.tell_guild_of_who_left(world, guild, id);
+                    self.show_guild_anew(world, guild, id);
                 }
                 GameEvent::ChannelOffered { id, channel } => self.open_channel(world, id, channel),
                 GameEvent::DepotReached { id, .. } => {

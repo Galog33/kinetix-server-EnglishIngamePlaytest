@@ -164,6 +164,23 @@ impl World {
         hurt
     }
 
+    /// The same, with who gave the last blow.
+    pub(crate) fn killers(
+        &self,
+        victim: CreatureId,
+        killer: Option<CreatureId>,
+    ) -> Vec<(CreatureId, u64)> {
+        let mut hurt = self.hurt_by_players(victim);
+        if let Some(killer) = killer.map(|it| self.leader(it))
+            && killer != victim
+            && self.is_pvp(killer, victim)
+            && hurt.iter().all(|it| it.0 != killer)
+        {
+            hurt.push((killer, 1));
+        }
+        hurt
+    }
+
     /// Those who keep a player from getting away, if every tile around it is
     /// taken.
     fn trappers(&self, victim: CreatureId) -> Vec<CreatureId> {
@@ -208,14 +225,7 @@ impl World {
             }
             return;
         }
-        let mut hurt = self.hurt_by_players(victim);
-        if let Some(killer) = killer
-            && killer != victim
-            && self.is_pvp(killer, victim)
-            && hurt.iter().all(|it| it.0 != killer)
-        {
-            hurt.push((killer, 1));
-        }
+        let hurt = self.killers(victim, killer);
         if hurt.is_empty() {
             return;
         }

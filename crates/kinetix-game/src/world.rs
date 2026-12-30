@@ -155,6 +155,8 @@ pub struct World {
     /// Nothing if this world sells no characters.
     pub bazaar: Option<kinetix_data::bazaar::BazaarRules>,
     pub house_rules: kinetix_data::houses::HouseRules,
+    /// Nothing if guilds are not founded nor changed in this world.
+    pub guild_rules: Option<kinetix_data::guilds::GuildRules>,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
     pub calendar: Arc<kinetix_data::calendar::CalendarRules>,
     /// The quests of the log, and who has to see its own again.
@@ -260,6 +262,7 @@ impl World {
         let is_player = creature.player().is_some();
         let id = self.place(creature);
         if is_player {
+            self.find_own_guild(id);
             self.open_board(id);
             self.refresh_wheel(id);
             self.refresh_perks(id);
@@ -403,6 +406,8 @@ impl World {
         self.part_from_party(id);
         self.close_own_channel(id);
         self.forget_guest(id);
+        self.note_member(id);
+        self.forget_war_wounds(id);
         self.unlist_team(id);
         // Not if another player already came for the same character.
         let number = self.creature(id).map(Creature::number);

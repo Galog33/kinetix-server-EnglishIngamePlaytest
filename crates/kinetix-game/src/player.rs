@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use kinetix_core::{Element, GuildSeat, Position, StoredItem};
+use kinetix_core::{Element, Position, StoredItem};
 
 use crate::{
     Closet, CreatureId, PartyId, Shop, Skull, Store, Tactics, Virtue, Voice,
@@ -180,7 +180,7 @@ pub struct Player {
     pub(crate) stash_at: Option<Position>,
     /// Units of each type in the supply stash.
     pub(crate) stash: BTreeMap<u16, u32>,
-    pub(crate) guild: Option<GuildSeat>,
+    pub(crate) guild: Option<u32>,
     /// The list of a house shown to be changed.
     pub(crate) edits: Option<(u32, crate::HouseList)>,
     /// What was shown to be written on, and how many pages were shown.

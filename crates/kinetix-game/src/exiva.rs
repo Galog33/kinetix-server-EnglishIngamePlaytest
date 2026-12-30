@@ -60,11 +60,13 @@ impl World {
             let mut friends = sought.friends.list.iter();
             friends.any(|friend| friend.character == seeker.character)
         };
-        let guild = self.guild_seat(id).map(|seat| seat.guild);
+        let guild = self.guild_number(id);
         let has = |list: &[(u32, Box<str>)], number| list.iter().any(|it| it.0 == number);
         id == other
             || self.has_access(id)
             || rules.everyone
+            // The client says so where these rules are chosen.
+            || self.are_at_war(id, other)
             || rules.guild && self.are_mates(id, other)
             || rules.party && party
             || rules.friends && is_friend()

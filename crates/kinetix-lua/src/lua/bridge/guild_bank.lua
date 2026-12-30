@@ -65,7 +65,7 @@ local function carry_out(player, guild, plan)
 	elseif plan.kind == kinds.withdraw then
 		return Bank.transfer(guild, player, plan.amount)
 	end
-	return Bank.transferToGuild(guild, plan.to, plan.amount)
+	return Bank.transferToGuild(guild, plan.to, plan.amount, player)
 end
 
 -- Goes on with a plan: asks for what is missing, or whether it is right.
