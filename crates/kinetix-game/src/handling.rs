@@ -71,16 +71,29 @@ impl World {
         let type_id = self.types.kept_form(type_id);
         let worn_type = self.types.worn_form(type_id);
         let kind = *self.types.get(type_id).ok_or(Refusal::NotPossible)?;
-        let worn_in = match kind.wear {
-            Some(Wear::BothHands) => slot::LEFT_HAND,
-            Some(Wear::Slot(slot)) => slot,
-            None if kind.weapon == Weapon::Ammunition => slot::EXTRA,
-            None => return Err(Refusal::CannotWearThere),
-        };
         let is_it = |item: &Item| {
             let own = item.attributes().and_then(|it| it.number(Attributes::TIER));
             [type_id, worn_type].contains(&item.type_id())
                 && tier.is_none_or(|tier| own.unwrap_or(0) == i64::from(tier))
+        };
+        // A refill hotkey takes ammo from outside the equipped quiver, including
+        // ammo saved in the obsolete extra slot. Never rearrange the same quiver.
+        if kind.weapon == Weapon::Ammunition {
+            let quiver = self.equipped_quiver(id).ok_or(Refusal::CannotWearThere)?;
+            let (from, number, _) = self
+                .carried_of(id, type_id, None)
+                .find(|&(place, number, _)| {
+                    matches!(place, Place::Inside(_) | Place::Body(_, slot::EXTRA))
+                        && self.items.root(place) != Place::Body(id, slot::RIGHT_HAND)
+                        && self.item(place, number).is_some_and(is_it)
+                })
+                .ok_or(Refusal::NotPossible)?;
+            return self.pour(id, (from, number), quiver);
+        }
+        let worn_in = match kind.wear {
+            Some(Wear::BothHands) => slot::LEFT_HAND,
+            Some(Wear::Slot(slot)) => slot,
+            None => return Err(Refusal::CannotWearThere),
         };
         let worn = self.worn_item(id, worn_in, None);
         if let Some(worn) = worn.filter(|worn| is_it(worn)) {
@@ -93,14 +106,6 @@ impl World {
                 matches!(place, Place::Inside(_)) && self.item(place, number).is_some_and(is_it)
             });
         let (from, number, _) = found.ok_or(Refusal::NotPossible)?;
-        // Arrows go to the quiver, if there is one.
-        if kind.weapon == Weapon::Ammunition {
-            let quiver = self.worn_item(id, slot::RIGHT_HAND, None);
-            let quiver = quiver.filter(|it| self.types.get(it.type_id).is_some_and(|it| it.quiver));
-            if let Some(inside) = quiver.and_then(Item::contents) {
-                return self.pour(id, (from, number), inside);
-            }
-        }
         // What stands in the way in the other hand goes first.
         let other = match worn_in {
             slot::LEFT_HAND => slot::RIGHT_HAND,

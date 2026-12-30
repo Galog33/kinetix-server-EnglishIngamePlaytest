@@ -135,6 +135,8 @@ struct Force {
     life: u32,
     mana: u32,
     fervor: Fervor,
+    /// A secondary target of an area-ammunition auto-attack.
+    secondary_ammunition: bool,
 }
 
 /// Whether mantra helps against it: all direct damage that is magic, as the
@@ -337,7 +339,7 @@ impl World {
         let Some(area) = &strike.area else {
             return match aim {
                 Aim::Creature(target) => self.strike_one(by, target, strike),
-                Aim::Tile(position) => self.strike_tiles(by, position, &[position], strike),
+                Aim::Tile(position) => self.strike_tiles(by, position, &[position], strike, None),
             };
         };
         if let Some(from) = from {
@@ -363,7 +365,13 @@ impl World {
                     && !(strike.blow.aggressive && self.is_safe_zone(tile))
             })
             .collect();
-        let struck = self.strike_tiles(by, center, &tiles, strike);
+        // CipSoft news 8833 restricts offensive auto-attack charm procs to the
+        // selected creature. Spells and runes still proc on all their targets.
+        let main_target = match aim {
+            Aim::Creature(target) if strike.blow.origin == Origin::Ranged => Some(target),
+            _ => None,
+        };
+        let struck = self.strike_tiles(by, center, &tiles, strike, main_target);
         if let Some(by) = by {
             self.strike_beside(by, &struck, strike);
         }
@@ -428,6 +436,7 @@ impl World {
         center: Position,
         tiles: &[Position],
         strike: &Strike,
+        main_target: Option<CreatureId>,
     ) -> Struck {
         if strike.area.is_none()
             && let Some(from) = by.and_then(|by| self.creature(by)).map(Creature::position)
@@ -463,6 +472,10 @@ impl World {
         }
         let force = self.force(by, &strike.blow, struck.creatures.len());
         for &target in &struck.creatures {
+            let force = Force {
+                secondary_ammunition: main_target.is_some_and(|main| main != target),
+                ..force
+            };
             self.land(by, target, &strike.blow, force);
         }
         struck
@@ -620,7 +633,17 @@ impl World {
         if let Some(by) = by {
             self.weaken_with_aura(by, target);
         }
-        let charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
+        let mut charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
+        if force.secondary_ammunition {
+            // Low Blow remains a per-target critical chance modifier according
+            // to post-rebalance player tests. Passive leech bonuses are not
+            // additional offensive charm procs. Savage Blow and attack-triggered
+            // damage/control charms require the main target.
+            charms.major = charms.major.filter(|(charm, _)| *charm == Charm::LowBlow);
+            charms.minor = charms
+                .minor
+                .filter(|(charm, _)| matches!(charm, Charm::VampiricEmbrace | Charm::VoidsCall));
+        }
         let mut helper = None;
         if charms.major.is_some() || charms.minor.is_some() {
             let chance = charms.strength(Charm::LowBlow);
@@ -860,6 +883,7 @@ impl World {
             life: u32::from(edge.life_leech) + fervor.life_leech,
             mana: u32::from(edge.mana_leech) + fervor.mana_leech,
             fervor,
+            secondary_ammunition: false,
         }
     }
 

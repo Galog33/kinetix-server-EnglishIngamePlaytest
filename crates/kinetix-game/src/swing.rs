@@ -203,7 +203,12 @@ impl World {
         if shoots && distance <= 1 {
             self.advise(id, Moment::TooClose);
         }
-        if let Some((number, turns)) = self.weapon_turns(id)
+        let converts = self.types.gear(attack.type_id).is_none_or(|gear| {
+            !matches!(gear.arm, Arm::Ammunition(_))
+                || self.ammunition_allows_conversion(attack.type_id, gear)
+        });
+        if converts
+            && let Some((number, turns)) = self.weapon_turns(id)
             && turn(&mut attack.strike.blow, turns)
         {
             attack.strike.blow.imbued = Some(number);
@@ -369,10 +374,9 @@ impl World {
             Arm::Launcher(kind) => {
                 let (place, number, ammunition, shot) = self.ammunition(id, kind)?;
                 let strength = strength.min(self.strength_with(id, shot)?);
-                let attack = shot.attack.saturating_add(gear.attack).saturating_add(more);
+                let (attack, element) = launcher_damage(gear, shot, more);
                 let skill = self.skill_level(id, FightSkill::Distance as usize);
                 let chance = configured_hit_chance(Shot::of(shot.missile), shot, skill, distance);
-                let element = shot.element.or(gear.element);
                 Some(Attack {
                     strike: common(attack, element, skill, level, strength, Origin::Ranged)
                         .flying(shot.missile),
@@ -447,23 +451,33 @@ impl World {
         let Some((_, _, gear)) = self.weapon(id) else {
             return bare;
         };
-        let (skill, attack, element) = match gear.arm {
-            Arm::Melee(skill) => (skill, gear.attack, gear.element),
+        let more = self.perk_attack(id);
+        let (skill, attack, element, converts) = match gear.arm {
+            Arm::Melee(skill) => (skill, gear.attack.saturating_add(more), gear.element, true),
             Arm::Launcher(kind) => {
-                let shot = self.ammunition(id, kind).map(|(_, _, _, shot)| shot);
-                (
-                    FightSkill::Distance,
-                    gear.attack
-                        .saturating_add(shot.map_or(0, |shot| shot.attack)),
-                    shot.and_then(|shot| shot.element).or(gear.element),
-                )
+                let (attack, element, converts) = match self.ammunition(id, kind) {
+                    Some((_, _, type_id, shot)) => {
+                        let (attack, element) = launcher_damage(gear, shot, more);
+                        (
+                            attack,
+                            element,
+                            self.ammunition_allows_conversion(type_id, shot),
+                        )
+                    }
+                    None => (gear.attack.saturating_add(more), gear.element, false),
+                };
+                (FightSkill::Distance, attack, element, converts)
             }
-            Arm::Thrown => (FightSkill::Distance, gear.attack, gear.element),
+            Arm::Thrown => (
+                FightSkill::Distance,
+                gear.attack.saturating_add(more),
+                gear.element,
+                true,
+            ),
             _ => return bare,
         };
-        let attack = attack.saturating_add(self.perk_attack(id));
         let extra = element.map_or(0, |(_, attack)| attack);
-        if let (0, Some((_, (element, percent)))) = (extra, self.weapon_turns(id)) {
+        if converts && let (0, Some((_, (element, percent)))) = (extra, self.weapon_turns(id)) {
             let part = u32::from(attack) * u32::from(percent) / 100;
             return WeaponFacts {
                 kind: skill,
@@ -531,32 +545,29 @@ impl World {
         })
     }
 
-    /// The first ammunition of a kind, in the quiver or in its slot.
+    /// The first usable ammunition of the correct kind in the equipped quiver.
+    /// Bows and crossbows no longer shoot from the extra slot (news 5836).
     fn ammunition(&self, id: CreatureId, kind: Ammunition) -> Option<(Place, u64, u16, &Gear)> {
-        let fits = |item: &crate::Item| {
-            self.types
+        let quiver = self.equipped_quiver(id)?;
+        self.container(quiver)?.items.iter().find_map(|item| {
+            let gear = self
+                .types
                 .gear(item.type_id)
-                .filter(|gear| gear.arm == Arm::Ammunition(kind))
-        };
-        let body = self.body(id)?;
-        let quiver = body
-            .get(usize::from(slot::RIGHT_HAND))?
-            .as_ref()
-            .filter(|item| self.types.get(item.type_id).is_some_and(|kind| kind.quiver))
-            .and_then(|quiver| quiver.contents);
-        if let Some(quiver) = quiver {
-            let found = self.container(quiver)?.items.iter().find_map(|item| {
-                let gear = fits(item)?;
-                self.strength_with(id, gear)?;
-                Some((Place::Inside(quiver), item.id, item.type_id, gear))
-            });
-            if found.is_some() {
-                return found;
-            }
-        }
-        let worn = body.get(usize::from(slot::EXTRA))?.as_ref()?;
-        let gear = fits(worn)?;
-        Some((Place::Body(id, slot::EXTRA), worn.id, worn.type_id, gear))
+                .filter(|gear| gear.arm == Arm::Ammunition(kind))?;
+            self.strength_with(id, gear)?;
+            Some((Place::Inside(quiver), item.id, item.type_id, gear))
+        })
+    }
+
+    /// Conversion imbuements do not change elemental or area ammunition.
+    /// CipSoft news 5836 specifies elemental and diamond arrows; the current
+    /// community guides also exclude other area ammunition.
+    fn ammunition_allows_conversion(&self, type_id: u16, gear: &Gear) -> bool {
+        gear.element.is_none_or(|(_, amount)| amount == 0)
+            && self
+                .special_attacks
+                .get(&type_id)
+                .is_none_or(|special| special.area.is_none())
     }
 
     /// Since Tibia 8.0, surviving throwing weapons stay equipped rather than
@@ -652,6 +663,18 @@ fn blow(
     }
 }
 
+/// Pure elemental ammunition carries the launcher attack bonus in its own element.
+/// Ordinary elemental arrows retain their configured physical/elemental split.
+fn launcher_damage(gear: &Gear, shot: &Gear, more: u16) -> (u16, Option<(Element, u16)>) {
+    let attack = shot.attack.saturating_add(gear.attack).saturating_add(more);
+    if shot.attack == 0
+        && let Some((element, amount)) = shot.element.filter(|(_, amount)| *amount > 0)
+    {
+        return (0, Some((element, amount.saturating_add(attack))));
+    }
+    (attack, shot.element.or(gear.element))
+}
+
 /// A common attack, whose element takes its part of the damage.
 fn common(
     attack: u16,
@@ -664,7 +687,18 @@ fn common(
     let extra = element.map_or(0, |(_, attack)| attack);
     let total = attack.saturating_add(extra);
     let whole = halve(damage_range(total, skill, level), strength);
-    let mut strike = blow(Element::Physical, whole, None, 0);
+    let mut strike = if attack == 0
+        && origin == Origin::Ranged
+        && let Some((element, _)) = element.filter(|(_, extra)| *extra > 0)
+    {
+        let mut strike = blow(element, whole, None, 0);
+        strike.blow.defended = false;
+        strike.blow.armored = false;
+        strike.blow.origin = origin;
+        return strike;
+    } else {
+        blow(Element::Physical, whole, None, 0)
+    };
     if let Some((element, extra)) = element
         && extra > 0
     {

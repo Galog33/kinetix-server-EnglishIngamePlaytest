@@ -11,7 +11,7 @@ use kinetix_data::items::{Weapon, Wear};
 use crate::{
     Creature, CreatureId, GameEvent, Look, Refusal, World,
     depot::Hold,
-    item::{Item, ItemRef, Place},
+    item::{ContainerId, Item, ItemRef, Place},
 };
 
 /// Body slots, as the client numbers them.
@@ -52,6 +52,48 @@ impl World {
             .filter(|_| apart != Some(slot))
     }
 
+    /// Only paladins (and Dawnport novices with permitted starter gear) use quivers.
+    pub(crate) fn may_use_quiver(&self, id: CreatureId, type_id: u16) -> bool {
+        self.creature(id)
+            .and_then(Creature::player)
+            .is_some_and(|player| {
+                matches!(player.vocation, 0 | 3 | 7)
+                    && self
+                        .types
+                        .gear(type_id)
+                        .is_none_or(|gear| player.meets(gear))
+            })
+    }
+
+    /// A usable quiver actually equipped in the shield hand. Saved legacy
+    /// equipment is preserved, but cannot provide ammunition when ineligible.
+    pub(crate) fn equipped_quiver(&self, id: CreatureId) -> Option<ContainerId> {
+        let item = self.worn_item(id, slot::RIGHT_HAND, None)?;
+        self.types.get(item.type_id).filter(|kind| kind.quiver)?;
+        self.may_use_quiver(id, item.type_id)
+            .then_some(item.contents?)
+    }
+
+    /// Damage augment of an eligible worn quiver for a named spell.
+    #[must_use]
+    pub fn quiver_spell_damage_bonus(&self, id: CreatureId, spell: &str) -> u32 {
+        let Some(item) = self
+            .worn_item(id, slot::RIGHT_HAND, None)
+            .filter(|_| self.equipped_quiver(id).is_some())
+        else {
+            return 0;
+        };
+        self.types
+            .notes(item.type_id)
+            .into_iter()
+            .flat_map(|notes| &notes.augments)
+            .filter(|augment| {
+                augment.what.as_ref() == "base damage" && augment.spell.eq_ignore_ascii_case(spell)
+            })
+            .filter_map(|augment| u32::try_from(augment.amount?).ok())
+            .sum()
+    }
+
     /// Whether a type of item can be worn in a slot, taking the slot itself
     /// and `apart` as empty.
     pub(crate) fn can_wear(
@@ -62,6 +104,9 @@ impl World {
         apart: Option<u8>,
     ) -> Result<(), Refusal> {
         let kind = self.types.get(type_id).ok_or(Refusal::NotPossible)?;
+        if kind.weapon == Weapon::Ammunition || (kind.quiver && !self.may_use_quiver(id, type_id)) {
+            return Err(Refusal::CannotWearThere);
+        }
         let other = |slot| {
             self.worn_item(id, slot, apart)
                 .and_then(|item| self.types.get(item.type_id))

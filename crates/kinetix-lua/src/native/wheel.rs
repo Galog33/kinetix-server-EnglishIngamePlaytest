@@ -47,6 +47,10 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             u32::from(boost.lasts),
         ])
     })?;
+    natives.ask(
+        "quiver_spell_damage_bonus",
+        |world, (who, spell): (Who, String)| world.quiver_spell_damage_bonus(who.0, &spell),
+    )?;
     // Nothing for spells that no wheel teaches.
     natives.ask("taught_by_wheel", |world, (who, spell): (Who, u16)| {
         world.taught_by_wheel(who.0, spell)

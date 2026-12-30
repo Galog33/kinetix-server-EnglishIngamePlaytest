@@ -29,5 +29,14 @@ local DIAMOND_ARROWS = { 25757, 35901 }
 
 weapon(BURST_ARROWS, { area = areas.square1, effect = "fire area", black_skull = false })
 weapon(DIAMOND_ARROWS, { area = areas.circle2, effect = "energy hit", black_skull = false })
+
+-- 15.25 release-state: 13 tiles (https://www.tibia.com/news/?id=8833&subtopic=newsarchive).
+-- Impact effect mappings follow the community Crystal Server weapon scripts.
+local storm_area = areas.diamond(2)
+weapon(53168, { area = storm_area, effect = "groundshaker", black_skull = false })
+weapon(53169, { area = storm_area, effect = "fire attack", black_skull = false })
+weapon(53170, { area = storm_area, effect = "plant attack", black_skull = false })
+weapon(53171, { area = storm_area, effect = "ice attack", black_skull = false })
+weapon(53172, { area = storm_area, effect = "energy area", black_skull = false })
 weapon(POISON_ARROW, { over_time = poison({ 4, 3 }, { 9, 2 }, { 20, 1 }) })
 weapon(VIPER_STAR, { over_time = poison({ 10, 2 }, { 20, 1 }) })

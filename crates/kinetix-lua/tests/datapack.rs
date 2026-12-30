@@ -47,7 +47,7 @@ fn ranged_weapons_and_special_ammunition_load_from_the_real_assets() {
         (7368, 33),
         (7378, 3),
         (17110, 3),
-        (21158, 2),
+        (21158, 18),
         (25735, 40),
         (25759, 30),
     ] {
@@ -90,6 +90,95 @@ fn ranged_weapons_and_special_ammunition_load_from_the_real_assets() {
     for id in [3448, 7366] {
         assert!(!world.special_attacks[&id].afflictions.is_empty());
     }
+    use kinetix_core::{Direction, Element};
+    for (id, missile, level, physical, element, effect) in [
+        (53168, 64, 50, 27, None, 35),
+        (53169, 65, 125, 0, Some((Element::Fire, 21)), 37),
+        (53170, 66, 125, 0, Some((Element::Earth, 21)), 55),
+        (53171, 67, 125, 0, Some((Element::Ice, 21)), 44),
+        (53172, 68, 125, 0, Some((Element::Energy, 21)), 38),
+    ] {
+        let gear = types.gear(id).unwrap();
+        assert_eq!(gear.arm, Arm::Ammunition(Ammunition::Arrow));
+        assert_eq!(
+            (gear.attack, gear.element, gear.level, gear.missile),
+            (physical, element, level, missile)
+        );
+        assert_eq!(gear.max_hit_chance, 100);
+        assert!(gear.remove_count && types.get(id).unwrap().stackable());
+        assert_eq!(types.get(id).unwrap().weight, 80);
+        let special = &world.special_attacks[&id];
+        let area = special.area.as_ref().unwrap();
+        assert_eq!(area.facing(Direction::North).count(), 13);
+        assert_eq!(special.effect, effect);
+        assert!(special.needs_honor);
+    }
+    for (id, capacity, level, weight, bonus) in [
+        (55494, 8, 150, 1750, 0),
+        (55495, 8, 150, 1750, 4),
+        (55496, 8, 150, 1750, 8),
+        (55497, 8, 150, 1750, 12),
+        (55498, 8, 150, 1750, 20),
+        (55750, 6, 0, 1850, 0),
+    ] {
+        let kind = types.get(id).unwrap();
+        assert!(kind.quiver && kind.is_container());
+        assert_eq!((kind.capacity, kind.weight), (capacity, weight));
+        let gear = types.gear(id).unwrap();
+        assert_eq!(gear.level, level);
+        assert!(gear.vocations.allow(3) && gear.vocations.allow(7) && !gear.vocations.allow(4));
+        let augment = types
+            .notes(id)
+            .into_iter()
+            .flat_map(|notes| &notes.augments)
+            .find(|augment| augment.spell.as_ref() == "ethereal spear");
+        assert_eq!(
+            augment.and_then(|augment| augment.amount).unwrap_or(0),
+            bonus
+        );
+    }
+    for (id, attack, hit, level) in [(51760, 0, 1, 0), (52332, 8, 5, 450)] {
+        let gear = types.gear(id).unwrap();
+        assert_eq!(gear.arm, Arm::Launcher(Ammunition::Arrow));
+        assert_eq!(
+            (gear.attack, gear.hit_chance, gear.level, gear.range),
+            (attack, hit, level, 6)
+        );
+    }
+    drop(world);
+    use kinetix_core::{ItemPlace, StoredItem};
+    use kinetix_game::slot;
+    let mut world = game.world.borrow_mut();
+    let player = game.player;
+    world
+        .creature_mut(player)
+        .unwrap()
+        .player_mut()
+        .unwrap()
+        .level = 150;
+    world.set_vocation(player, 3);
+    let stored = |id, place, type_id, count| StoredItem {
+        id,
+        place,
+        type_id,
+        count,
+        attributes: None,
+    };
+    world.equip(
+        player,
+        vec![
+            stored(9_000_001, ItemPlace::Body(slot::LEFT_HAND), 51760, 1),
+            stored(9_000_002, ItemPlace::Body(slot::RIGHT_HAND), 55498, 1),
+            stored(9_000_003, ItemPlace::Inside(9_000_002), 53169, 20),
+        ],
+    );
+    let facts = world.weapon_facts(player);
+    assert_eq!(facts.attack, 21);
+    assert_eq!(facts.element, Some((Element::Fire, 21)));
+    assert_eq!(
+        world.quiver_spell_damage_bonus(player, "Ethereal Spear"),
+        20
+    );
 }
 
 /// Position of the first door of a type with nothing special about it.

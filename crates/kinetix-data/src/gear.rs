@@ -337,6 +337,12 @@ impl Gear {
 fn missile_named(name: &str) -> u16 {
     match name {
         "arrow" => 3,
+        // 15.25 projectile IDs, documented in Crystal Server issue #773.
+        "shatterstormarrow" => 64,
+        "firestormarrow" => 65,
+        "terrastormarrow" => 66,
+        "froststormarrow" => 67,
+        "thunderstormarrow" => 68,
         "bolt" => 2,
         "burstarrow" => 7,
         "cake" => 42,

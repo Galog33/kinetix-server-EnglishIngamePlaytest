@@ -560,6 +560,15 @@ local function formula(told)
 	local amount = told.damage or told.heal
 	local sign = told.damage and -1 or 1
 	local spends = told.harmony == "spends"
+	-- Base-damage augments scale a spell's own damage, before the flat bonus
+	-- from character level. CipSoft news 7880 describes the percentage bonus.
+	local function augmented(player, least, most)
+		if not told.damage or told.rune then return least, most end
+		local percent = native.quiver_spell_damage_bonus(player, told.name or "")
+		if percent == 0 then return least, most end
+		local base = native.flat_bonus(player:getLevel())
+		return least + math.max(0, least - base) * percent / 100, most + math.max(0, most - base) * percent / 100
+	end
 	if type(amount) == "function" then
 		local function by_function(player, level, magic, skill, attack)
 			local least, most = amount({
@@ -569,6 +578,7 @@ local function formula(told)
 			if type(least) ~= "number" or type(most) ~= "number" then
 				error(("the amount of '%s' must be two numbers"):format(told.name), 0)
 			end
+			least, most = augmented(player, least, most)
 			least, most = math.max(0, least) * share, math.max(0, most) * share
 			if spends then
 				least, most = player:getHarmonyDamage(least, most)
@@ -587,6 +597,7 @@ local function formula(told)
 	end
 	local plus, times, at_least = amount.plus or NOTHING, amount.times or 1, amount.at_least or NOTHING
 	local function finished(player, least, most)
+		least, most = augmented(player, least, most)
 		least, most = math.max(at_least[1], least * times) * share, math.max(at_least[2], most * times) * share
 		if spends then
 			least, most = player:getHarmonyDamage(least, most)

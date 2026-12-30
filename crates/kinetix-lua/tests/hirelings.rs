@@ -193,6 +193,43 @@ fn a_hireling_serves_what_it_learned() {
     assert_eq!(game.told().len(), 1, "it was sold");
     assert!(game.world.borrow().bank(game.player) < 1_000_000);
 
+    assert!(game.talk("distance").contains("browse through my wares"));
+    {
+        let world = game.world.borrow();
+        let shop = world.shop_of(game.player).unwrap();
+        for (type_id, price) in [
+            (53168, 45),
+            (53169, 75),
+            (53170, 75),
+            (53171, 75),
+            (53172, 75),
+        ] {
+            assert!(
+                shop.goods
+                    .iter()
+                    .any(|good| good.type_id == type_id && good.price == price)
+            );
+        }
+    }
+    game.now += 1_000;
+    game.world
+        .borrow_mut()
+        .buy(
+            game.player,
+            Deal {
+                type_id: 53169,
+                count: 10,
+                ..deal
+            },
+        )
+        .unwrap();
+    game.engine.settle(game.now);
+    assert_eq!(
+        game.world.borrow().count_carried(game.player, 53169, None),
+        10
+    );
+    game.told();
+
     assert!(game.talk("bank").contains("bank business, Tester?"));
     game.world.borrow_mut().set_bank(game.player, 500);
     assert!(game.talk("balance").contains("500 gold"));

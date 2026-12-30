@@ -797,7 +797,7 @@ fn augments(notes: &Notes) -> String {
 }
 
 fn attack_of(gear: &Gear) -> String {
-    if matches!(gear.arm, Arm::Launcher(_) | Arm::Thrown) {
+    if matches!(gear.arm, Arm::Launcher(_)) {
         let mut parts = List::default();
         if gear.attack != 0 {
             parts.add(format_args!("attack +{}", gear.attack));
@@ -876,7 +876,7 @@ fn properties(gear: &Gear, notes: &Notes, volume: Option<u8>) -> String {
         list.add(format_args!("Vol:{volume}"));
     }
     let shows = match gear.arm {
-        Arm::Launcher(_) | Arm::Thrown => {
+        Arm::Launcher(_) => {
             if gear.range != 0 {
                 list.add(format_args!("Range: {}", gear.range));
             }
@@ -888,7 +888,23 @@ fn properties(gear: &Gear, notes: &Notes, volume: Option<u8>) -> String {
             }
             true
         }
-        Arm::None | Arm::Ammunition(Ammunition::Arrow | Ammunition::Bolt) => {
+        Arm::Thrown | Arm::Ammunition(Ammunition::Arrow | Ammunition::Bolt) => {
+            let attack = attack_of(gear);
+            if !attack.is_empty() {
+                list.add(format_args!("Atk:{attack}"));
+            }
+            if gear.range != 0 {
+                list.add(format_args!("Range: {}", gear.range));
+            }
+            if gear.hit_chance > 0 {
+                list.add(format_args!("Hit%:{}", gear.hit_chance));
+            }
+            if matches!(gear.arm, Arm::Thrown) {
+                list.add(format_args!("Def:{}", gear.defense));
+            }
+            true
+        }
+        Arm::None => {
             if gear.armor != 0 {
                 list.add(format_args!("Arm:{}", gear.armor));
             }
