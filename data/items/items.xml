@@ -19241,6 +19241,8 @@
 		</attribute>
 	</item>
 	<item id="7366" article="a" name="viper star">
+		<!-- Community test estimate: https://www.tibiawiki.com.br/index.php?stableid=78120&amp;title=Viper_Star -->
+		<attribute key="breakChance" value="9"/>
 		<attribute key="primarytype" value="distance weapons"/>
 		<attribute key="weaponType" value="distance"/>
 		<attribute key="shootType" value="greenstar"/>

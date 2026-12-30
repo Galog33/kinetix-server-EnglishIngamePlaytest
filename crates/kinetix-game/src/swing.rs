@@ -56,7 +56,7 @@ struct Attack {
     spends: Option<(Place, u64)>,
     /// Lost now and then, in a hundred.
     breaks: u8,
-    /// Flies to where it was aimed.
+    /// A hand-thrown weapon, also spent during Tibiadrome practice.
     thrown: bool,
     /// Types with a script of their own.
     type_id: u16,
@@ -233,7 +233,7 @@ impl World {
         if let Some((place, item)) = attack.spends
             && (attack.thrown || !self.practises(id))
         {
-            self.spend(place, item, attack.breaks, attack.thrown, to);
+            self.spend(place, item, attack.breaks);
         }
         if let Some(chance) = attack.hit_chance
             && !self.chance.percent(chance)
@@ -405,8 +405,12 @@ impl World {
                     hit_chance: aim(chance),
                     mana: 0,
                     spends: Some((place, number)),
-                    breaks: gear.break_chance,
-                    thrown: gear.break_chance > 0,
+                    breaks: if gear.remove_count {
+                        100
+                    } else {
+                        gear.break_chance
+                    },
+                    thrown: true,
                     type_id,
                 })
             }
@@ -556,22 +560,14 @@ impl World {
         Some((Place::Body(id, slot::EXTRA), worn.id, worn.type_id, gear))
     }
 
-    /// Uses up one unit, or drops it where it was thrown.
-    fn spend(
-        &mut self,
-        place: Place,
-        number: u64,
-        breaks: u8,
-        thrown: bool,
-        to: kinetix_core::Position,
-    ) {
-        if breaks == 0 {
+    /// Since Tibia 8.0, surviving throwing weapons stay equipped rather than
+    /// falling onto the target tile (https://www.tibia.com/news/?id=528&subtopic=newsarchive).
+    fn spend(&mut self, place: Place, number: u64, breaks: u8) {
+        if breaks == 0 || (breaks < 100 && !self.chance.percent(breaks.into())) {
             return;
         }
         let owner = self.owner(place);
-        if thrown && !self.chance.percent(breaks.into()) {
-            self.transfer(place, number, 1, Place::Ground(to));
-        } else if let Some(item) = self.take(place, number, 1) {
+        if let Some(item) = self.take(place, number, 1) {
             let type_id = item.type_id;
             self.destroy(item);
             if let Some(owner) = owner {
