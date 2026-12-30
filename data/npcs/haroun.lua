@@ -12,7 +12,7 @@ local npcHandler = npc("Haroun", {
 		{ "club ring", buy = 500, sell = 100 },
 		{ "elven amulet", buy = 500, sell = 100, count = 50 },
 		{ "garlic necklace", buy = 100, sell = 50 },
-		{ "greater garlic necklace", sell = 10000 },
+		{ "greater garlic necklace", sell = 500 },
 		{ "life crystal", sell = 50 },
 		{ "magic light wand", buy = 120, sell = 35 },
 		{ "mind stone", sell = 100 },
