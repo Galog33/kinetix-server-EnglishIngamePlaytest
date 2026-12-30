@@ -4,13 +4,28 @@
 -- Spells that heal and cure. How to write one: scripts/spells/README.md.
 local areas = include("areas")
 
+-- Knights heal by the magic level and the shielding (tibia.com, news 8783 and
+-- 8833; base powers of the client 15.40).
+-- ASSUMED(15.40): CipSoft does not say how much the shielding counts. With five
+-- for one, Wound Cleansing does for magic level 12 and shielding 100 what it did
+-- before the change, and more for who trained more.
+local SHIELDING = 5
+
+local function of_knight(power)
+	return function(caster)
+		local magic = caster.magic + caster.player:skill("shielding") / SHIELDING
+		local amount = caster.base + power * (magic + 6) / 25
+		return amount * 0.75, amount * 1.25
+	end
+end
+
 spell("Bruise Bane", {
 	id = 175, words = "exura infir ico", group = "healing",
 	vocations = { "knight" }, level = 1, mana = 10,
 	cooldown = 2, group_cooldown = 2,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 1.795, 1.795 }, plus = { 0, 5 } },
+	heal = of_knight(15),
 })
 
 spell("Magic Patch", {
@@ -19,9 +34,7 @@ spell("Magic Patch", {
 	cooldown = 1,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = function(caster)
-		return caster.magic * 0.1614 + 8, caster.magic * 0.2468 + 15
-	end,
+	heal = { magic_power = 20, spread = 0.23 },
 })
 
 spell("Practise Healing", {
@@ -49,7 +62,7 @@ spell("Wound Cleansing", {
 	cooldown = 2, group_cooldown = 2,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 4, 7.95 }, plus = { 25, 51 } },
+	heal = of_knight(70),
 })
 
 spell("Cure Poison", {
@@ -66,7 +79,7 @@ spell("Intense Healing", {
 	cooldown = 1,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 3.184, 5.59 }, plus = { 20, 35 } },
+	heal = { magic_power = 120, spread = 0.27 },
 })
 
 spell("Cure Electrification", {
@@ -145,7 +158,7 @@ spell("Intense Wound Cleansing", {
 	cooldown = 120, group_cooldown = 2,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 70, 92 }, plus = { 438, 544 } },
+	heal = of_knight(500),
 })
 
 spell("Spirit Mend", {
@@ -172,7 +185,7 @@ spell("Fair Wound Cleansing", {
 	cooldown = 2, group_cooldown = 2,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 4, 7.95 }, plus = { 25, 51 }, times = 2 },
+	heal = of_knight(225),
 })
 
 spell("Restoration", {
@@ -181,10 +194,7 @@ spell("Restoration", {
 	cooldown = 6,
 	aim = "self",
 	effect = "blue magic", cures = "paralysis",
-	heal = function(caster)
-		local base = caster.level / 5
-		return (base + caster.magic * 9.22 + 44) * 1.4, (base + caster.magic * 10.79 + 79) * 1.4
-	end,
+	heal = { magic_power = 375, spread = 0.1 },
 })
 
 spell("Heal Friend", {
@@ -193,7 +203,7 @@ spell("Heal Friend", {
 	cooldown = 1,
 	aim = "named",
 	effect = "green magic", cures = "paralysis",
-	heal = { magic = { 10, 14 }, plus = { 3, 5 } },
+	heal = { magic_power = 260, spread = 0.17 },
 	cast = function(cast)
 		world.effect(cast.player:position(), "blue magic")
 	end,
@@ -205,11 +215,7 @@ spell("Nature's Embrace", {
 	cooldown = 60,
 	aim = "named",
 	effect = "blue magic", cures = "paralysis",
-	heal = function(caster)
-		-- The level counts more than in others, and the power is 2000 where it was 650.
-		local power = 2000 / 650
-		return caster.level / 2.5 + caster.magic * 20 * power, caster.level / 2.5 + caster.magic * 28 * power
-	end,
+	heal = { magic_power = 2000, spread = 0.17 },
 })
 
 spell("Restore Balance", {
@@ -218,9 +224,7 @@ spell("Restore Balance", {
 	cooldown = 2,
 	aim = "named", range = 7,
 	effect = "green magic", cures = "paralysis",
-	heal = function(caster)
-		return caster.level * 0.5 + caster.magic * 10 + 3, caster.level * 0.5 + caster.magic * 14 + 5
-	end,
+	heal = { magic_power = 425, spread = 0.17 },
 })
 
 -- Monsters that players have to keep alive, or heal to death.
@@ -248,7 +252,7 @@ spell("Mass Spirit Mend", {
 		if caster.on_self then
 			return caster.base + caster.magic * 7.22 + 44, caster.base + caster.magic * 12.79 + 79
 		end
-		local average = caster.base + caster.magic * 800 / 26 -- a power of 800
+		local average = caster.base + 800 * (caster.magic + 6) / 25 -- a power of 800
 		return average * 0.9, average * 1.1
 	end,
 })

@@ -23,8 +23,7 @@ monster("The Moonsnow Magnolia", {
 		{ element = "energy", damage = { 550, 1100 }, chance = 14, radius = 4, effect = "energy area" },
 	},
 
-	-- TibiaGG's Moonsnow Magnolia loot statistics record nature and balance at 2%.
-	-- ASSUMED(15.40): the same chance for the other three rare amulets.
+	-- ASSUMED(15.40): the chances; they are only told to be rare.
 	loot = {
 		{ 53197, chance = 2 }, -- enchanted flamingo amulet of valor
 		{ 53199, chance = 2 }, -- enchanted flamingo amulet of precision

@@ -609,6 +609,15 @@ impl World {
         }
     }
 
+    /// The number of a spell, whatever the case of its name.
+    #[must_use]
+    pub fn spell_named(&self, name: &str) -> Option<u16> {
+        let mut spells = self.spells.iter();
+        spells
+            .find(|(_, facts)| facts.name.eq_ignore_ascii_case(name))
+            .map(|(&number, _)| number)
+    }
+
     /// The spells a player can cast, once its level allows it.
     #[must_use]
     pub fn known_spells(&self, id: CreatureId) -> Vec<u16> {
@@ -652,9 +661,7 @@ impl World {
         if rules.number == 0 {
             return rules;
         }
-        let mut sooner = self
-            .perk_cooldown(id, rules.number)
-            .saturating_add(self.spell_equipment_augment(id, rules.number, "cooldown"));
+        let mut sooner = self.perk_cooldown(id, rules.number);
         if let Some(powers) = self.powers(id) {
             let boost = powers.boost(rules.number);
             rules.mana = rules.mana.saturating_sub(boost.mana);
@@ -687,17 +694,11 @@ impl World {
         let mut changes = Vec::new();
         for (&spell, SpellFacts { rules, .. }) in &self.spells {
             let (before, after) = (base_rules(*rules), self.altered(id, rules));
-            // Familiar cooldowns are assigned by their scripts at cast time.
-            // Report the equipment reduction even though the static rule is zero.
-            if before.cooldown == 0 {
-                let sooner = self.spell_equipment_augment(id, spell, "cooldown");
-                if sooner > 0 {
-                    changes.push(SpellChange {
-                        spell,
-                        kind: 1,
-                        by: -i32::try_from(sooner).unwrap_or(i32::MAX),
-                    });
-                }
+            // Familiars wait what their script says, but sooner all the same.
+            let sooner = self.perk_cooldown(id, spell);
+            if before.cooldown == 0 && sooner > 0 {
+                let by = i32::try_from(sooner).map_or(i32::MIN, |sooner| -sooner);
+                changes.push(SpellChange { spell, kind: 1, by });
             }
             for (kind, old, new) in [
                 (0, before.mana, after.mana),

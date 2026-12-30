@@ -1203,6 +1203,7 @@ fn a_spell_written_wrong_says_what_is_wrong() {
         hurt("{ magic_power = 90 }, chain = { targets = 6, reach = 4, effect = 40 }"),
         hurt("{ magic_power = 90 }, area = { 'x o' }, wider = { 'x x o' }"),
         hurt("{ magic_power = 90 }, area = { 'x o' }, reached = function() end"),
+        hurt("{ magic_power = 90, spread = 0.3 }"),
         SHARD.replace(
             "cooldown",
             "needs_free_tile = true, leaves = 'magic wall', lasts = { 16, 24 }, cooldown",
@@ -1256,6 +1257,11 @@ fn a_spell_written_wrong_says_what_is_wrong() {
             "'soul' must be a whole number",
         ),
         (hurt("{ power = -1 }"), "'damage' must be"),
+        (hurt("{ power = 9, spread = 2 }"), "'damage' must be"),
+        (
+            hurt("{ magic = { 1, 2 }, spread = 0.1 }"),
+            "'damage' must be",
+        ),
         (hurt("{ plus = { 1, 2 } }"), "'damage' must be"),
         (hurt("{ magic = { 1, 2 }, times = 0 }"), "'damage' must be"),
         (

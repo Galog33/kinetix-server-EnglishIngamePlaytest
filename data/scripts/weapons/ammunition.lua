@@ -26,17 +26,18 @@ end
 local POISON_ARROW, VIPER_STAR = 3448, 7366
 local BURST_ARROWS = { 3449, 22119 }
 local DIAMOND_ARROWS = { 25757, 35901 }
+-- The arrows of storms, and what is seen where they hit.
+local STORMS = {
+	[53168] = "groundshaker", [53169] = "fire attack", [53170] = "plant attack",
+	[53171] = "ice attack", [53172] = "energy area",
+}
 
 weapon(BURST_ARROWS, { area = areas.square1, effect = "fire area", black_skull = false })
 weapon(DIAMOND_ARROWS, { area = areas.circle2, effect = "energy hit", black_skull = false })
-
--- 15.25 release-state: 13 tiles (https://www.tibia.com/news/?id=8833&subtopic=newsarchive).
--- Impact effect mappings follow the community Crystal Server weapon scripts.
-local storm_area = areas.diamond(2)
-weapon(53168, { area = storm_area, effect = "groundshaker", black_skull = false })
-weapon(53169, { area = storm_area, effect = "fire attack", black_skull = false })
-weapon(53170, { area = storm_area, effect = "plant attack", black_skull = false })
-weapon(53171, { area = storm_area, effect = "ice attack", black_skull = false })
-weapon(53172, { area = storm_area, effect = "energy area", black_skull = false })
+for arrow, effect in pairs(STORMS) do
+	-- ASSUMED(15.40): the effects, and that a black skull cannot shoot them, as
+	-- with the others that reach an area.
+	weapon(arrow, { area = areas.diamond(2), effect = effect, black_skull = false })
+end
 weapon(POISON_ARROW, { over_time = poison({ 4, 3 }, { 9, 2 }, { 20, 1 }) })
 weapon(VIPER_STAR, { over_time = poison({ 10, 2 }, { 20, 1 }) })

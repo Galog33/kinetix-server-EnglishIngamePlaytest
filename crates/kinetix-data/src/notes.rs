@@ -12,8 +12,8 @@ pub struct Augment {
     pub spell: Box<str>,
     /// What gets better, such as "base damage".
     pub what: Box<str>,
-    /// Hundredths, or milliseconds for "cooldown". Nothing when only the name
-    /// is told.
+    /// Hundredths of a percent, or milliseconds for "cooldown". Nothing when
+    /// only the name is told.
     pub amount: Option<i32>,
 }
 
@@ -54,33 +54,18 @@ pub struct Notes {
     pub product: bool,
 }
 
-/// All that spells can get from items.
-const AUGMENTS: [&str; 7] = [
-    "base damage",
-    "base healing",
-    "cooldown",
-    "life leech",
-    "mana leech",
-    "critical extra damage",
-    "critical hit chance",
-];
-
-/// Parses equipment percentage bonuses, retaining up to two decimal places.
-fn percent_hundredths(value: &str) -> Result<i32, String> {
-    let value = value.trim();
-    let negative = value.starts_with('-');
-    let digits = value.trim_start_matches(['-', '+']);
-    let (whole, fraction) = digits.split_once('.').unwrap_or((digits, ""));
-    if fraction.len() > 2 || !fraction.bytes().all(|digit| digit.is_ascii_digit()) {
-        return Err(format!("invalid augment percentage {value:?}"));
+/// A percentage such as "6.5", in hundredths.
+fn percentage(value: &str) -> Result<i32, String> {
+    let wrong = || format!("{value:?} is no percentage");
+    let (whole, part) = value.trim().split_once('.').unwrap_or((value, "0"));
+    let is_number = |text: &str| !text.is_empty() && text.bytes().all(|it| it.is_ascii_digit());
+    if !is_number(whole) || !is_number(part) || part.len() > 2 {
+        return Err(wrong());
     }
+    let part: u8 = parse(&format!("{part:0<2}"))?;
     let whole: i32 = parse(whole)?;
-    let fraction: i32 = parse(&format!("{fraction:0<2}"))?;
-    let amount = whole
-        .checked_mul(100)
-        .and_then(|whole| whole.checked_add(fraction))
-        .ok_or_else(|| format!("augment percentage out of range {value:?}"))?;
-    Ok(if negative { -amount } else { amount })
+    let whole = whole.checked_mul(100).ok_or_else(wrong)?;
+    whole.checked_add(part.into()).ok_or_else(wrong)
 }
 
 /// The number of a fluid, as clients and scripts know it.
@@ -148,10 +133,11 @@ impl Notes {
             // The amount comes in a line of its own, after the spell.
             "value" => {
                 if let Some(last) = self.augments.last_mut().filter(|it| it.amount.is_none()) {
-                    last.amount = Some(if last.what.as_ref() == "cooldown" {
+                    let is_time = &*last.what == "cooldown";
+                    last.amount = Some(if is_time {
                         parse(value)?
                     } else {
-                        percent_hundredths(value)?
+                        percentage(value)?
                     });
                 }
             }
@@ -159,11 +145,13 @@ impl Notes {
                 self.imbuable
                     .extend(crate::imbuements::category(key).zip(parse(value).ok()));
             }
-            _ if AUGMENTS.contains(&value) => self.augments.push(Augment {
-                spell: key.into(),
-                what: value.into(),
-                amount: None,
-            }),
+            _ if crate::proficiency::Augment::named(value).is_some() => {
+                self.augments.push(Augment {
+                    spell: key.into(),
+                    what: value.into(),
+                    amount: None,
+                })
+            }
             _ => {}
         }
         Ok(())
@@ -217,9 +205,11 @@ mod tests {
         }
         assert_eq!(notes.augments.len(), 1);
         assert_eq!(notes.augments[0].amount, Some(400));
-        assert_eq!(percent_hundredths("6.5"), Ok(650));
-        assert_eq!(percent_hundredths("-0.25"), Ok(-25));
-        assert!(percent_hundredths("1.234").is_err());
+        assert_eq!(percentage("6.5"), Ok(650));
+        assert_eq!(percentage("6.05"), Ok(605));
+        for wrong in ["", "x", "-1", "1.", "1.234", "1.+5", "99999999"] {
+            assert!(percentage(wrong).is_err(), "{wrong}");
+        }
         assert!(notes.read("mantra", "x").is_err());
     }
 }

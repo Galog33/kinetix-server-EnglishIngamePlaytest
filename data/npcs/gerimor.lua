@@ -329,9 +329,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
+			npcHandler:setTopic(playerId, 0)
 			local mission = Storage.Quest.U11_40.CultsOfTibia.FinalBoss.Mission
 			if player:getStorageValue(mission) ~= 2 then
-				npcHandler:setTopic(playerId, 0)
 				return true
 			end
 			local vocationRewards = {
@@ -341,16 +341,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				[VOCATION.BASE_ID.KNIGHT] = { itemId = 26188, itemName = "iron crown" },
 				[VOCATION.BASE_ID.MONK] = { itemId = 50313, itemName = "sensing crown" },
 			}
-			local vocationId = player:getVocation():getBaseId()
-			local reward = vocationRewards[vocationId]
-			if not reward then
-				npcHandler:say("Choose a vocation before claiming your reward.", npc, creature)
-				return true
-			end
-			-- Give both rewards together. An unsuccessful claim leaves the mission
-			-- complete and available for another attempt after making room.
-			if not player:own():give({ { reward.itemId, 1 }, { 26186, 1 } }) then
-				npcHandler:say("Make room for both rewards and try again.", npc, creature)
+			local reward = vocationRewards[player:getVocation():getBaseId()]
+			-- Both or none, so nothing of the only reward there is gets lost.
+			-- ASSUMED(15.40): what he says when there is no room for them.
+			if not reward or not player:own():give({ { reward.itemId, 1 }, { 26186, 1 } }) then
+				npcHandler:say("You must have two free slots for your reward. Come back when you are ready to receive it.", npc, creature)
 				return true
 			end
 			player:setStorageValue(mission, 3)
@@ -360,7 +355,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a mystery box.")
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a " .. reward.itemName .. ".")
 			npcHandler:say("Here's your reward. Thank you and farewell!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then
 		npcHandler:say("What a pitty! You can come back, when ever you want, if you have changed your opinion.", npc, creature)

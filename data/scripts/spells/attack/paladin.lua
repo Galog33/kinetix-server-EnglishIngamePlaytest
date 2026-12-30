@@ -32,14 +32,13 @@ spell("Divine Missile", {
 })
 
 -- TibiaWiki "Updates/15.25.3a4a52" (Vocation Adjustments Update 2026, June 16) and the spell page: base power 140 -> 150 (160 in June, 150 since the patch of July 7, 2026).
--- ASSUMED(15.40): the official base power formula is not public; the previous formula is scaled by the ratio.
 spell("Divine Caldera", {
 	id = 124, words = "exevo mas san", group = "attack",
 	vocations = { "paladin" }, level = 50, mana = 160, premium = true,
 	cooldown = 4,
 	aim = "self", area = areas.circle3,
 	element = "holy", effect = "holy area",
-	damage = { magic = { 4 * 150 / 140, 6 * 150 / 140 } },
+	damage = { magic_power = 150, spread = 0.2 },
 })
 
 spell("Holy Flash", {
@@ -85,7 +84,7 @@ spell("Divine Grenade", {
 	cooldown = 26,
 	aim = "spot", range = 4, area = areas.circle2,
 	element = "holy", effect = "holy",
-	damage = { magic = { 4, 6 } },
+	damage = { magic_power = 190, spread = 0.2 },
 	cast = function(cast)
 		world.effect(cast.at, "divine grenade")
 		after(3000, function()

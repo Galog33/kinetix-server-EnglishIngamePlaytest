@@ -424,7 +424,7 @@ fn spells_cost_less_and_come_back_sooner() {
     };
     for (number, vocation) in [(105, 8), (80, 8), (57, 7), (DEATH, 8)] {
         world.note_spell(SpellFacts {
-            name: "berserk".into(),
+            name: format!("spell {number}").into(),
             rules: SpellRules { number, ..berserk },
             vocations: vec![vocation],
             lesson: (number == 80).then(|| "spell.berserk".into()),

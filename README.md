@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Upstream automated test status"></a>
+  <a href="https://github.com/kinetix-hub/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/kinetix-hub/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Upstream automated test status"></a>
   <a href="https://discord.gg/guYz4wAeTp"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Join the Discord server"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="GPL-2.0 license"></a>
 </p>
@@ -13,7 +13,7 @@
   <a href="docs/funcionalidades.html">Features</a> ·
   <a href="docs/regras.html">Game Rules</a> ·
   <a href="docs/changelog.html">Changelog</a> ·
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev">Download</a> ·
+  <a href="https://github.com/kinetix-hub/kinetix-server/releases/tag/dev">Download</a> ·
   <a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </p>
 
@@ -23,14 +23,14 @@ An open-source MMORPG server for protocol 15.40. The engine is written in Rust, 
 
 ## Independent fork
 
-This repository is the online source code backup for our independent Kinetix development. The original project is maintained by [Lucas Giovanni](https://github.com/lucasgiovannibr/kinetix-server). Our default development branch is `server-main`, the remote for this fork is `online-source-code-backup-server`, and the original project is available as `upstream`.
+This repository is the online source code backup for our independent Kinetix development. The original project is maintained by [Lucas Giovanni](https://github.com/kinetix-hub/kinetix-server). Our default development branch is `server-main`, the remote for this fork is `online-source-code-backup-server`, and the original project is available as `upstream`.
 
 Clone the fork with its local remote name:
 
 ```sh
 git clone --branch server-main --origin online-source-code-backup-server https://github.com/Galog33/kinetix-server-V0.2-Galog.git
 cd kinetix-server-V0.2-Galog
-git remote add upstream https://github.com/lucasgiovannibr/kinetix-server.git
+git remote add upstream https://github.com/kinetix-hub/kinetix-server.git
 ```
 
 We develop locally and publish explicit source code checkpoints with `git push online-source-code-backup-server server-main`. Upstream updates are integrated deliberately. Our server-specific additions are the `/forceperiod` staff command for ambient day and night sounds and a fallback for fresh corpses that need loot containers. The local deployment, account data, database backups and client assets need their own backups.
@@ -74,14 +74,14 @@ Measured on December 24 and 25, 2026 on the same computer. The measurements with
 | Item | Purpose |
 |---|---|
 | MySQL 8 | Stores game data and accounts. The server creates its own tables in empty databases. |
-| [Kinetix AAC](https://github.com/lucasgiovannibr/kinetix-aac) | The website, which creates accounts and handles login. |
-| [Kinetix OTC](https://github.com/lucasgiovannibr/kinetix-otc) | The game client. |
+| [Kinetix AAC](https://github.com/kinetix-hub/kinetix-aac) | The website, which creates accounts and handles login. |
+| [Kinetix OTC](https://github.com/kinetix-hub/kinetix-otc) | The game client. |
 | Two files from the 15.40 client and a map | These are not included. The [data directory guide](data/README.md#files-you-provide) explains where to obtain and install them. |
 | An RSA key | Must match the client's key. See `LEIA-ME.txt` for details. |
 
 ### Download a prebuilt package
 
-1. Download the Windows or Linux package from the [upstream releases page](https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev). The package is rebuilt whenever a change passes the upstream tests.
+1. Download the Windows or Linux package from the [upstream releases page](https://github.com/kinetix-hub/kinetix-server/releases/tag/dev). The package is rebuilt whenever a change passes the upstream tests.
 2. Extract it and follow [`LEIA-ME.txt`](packaging/LEIA-ME.txt), which covers everything from creating the databases to entering the game.
 
 ### Build from source
@@ -150,7 +150,7 @@ A single thread manages the world. The network and database run separately and c
 
 The project's [Discord server](https://discord.gg/guYz4wAeTp) brings together the server, client, website and ideas for upcoming systems.
 
-Found a bug or a rule that differs from the official game? [Open an upstream issue](https://github.com/lucasgiovannibr/kinetix-server/issues/new/choose) and choose the appropriate form. For game rules, a video or an official page is particularly helpful because several rules are still marked as needing verification.
+Found a bug or a rule that differs from the official game? [Open an upstream issue](https://github.com/kinetix-hub/kinetix-server/issues/new/choose) and choose the appropriate form. For game rules, a video or an official page is particularly helpful because several rules are still marked as needing verification.
 
 If you plan to modify the code, these checks run on each change:
 

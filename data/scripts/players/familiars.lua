@@ -5,14 +5,14 @@
 local familiars = include("familiars")
 
 on.login(function(player)
-	local left = familiars.left(player)
+	local left = familiars.resume(player)
 	if familiars.check(player) and left > 0 then
 		familiars.call(player, left)
 	end
 end)
 
 on.logout(function(player)
-	familiars.forget(player)
+	familiars.rest(player)
 end)
 
 on.advance(function(event)

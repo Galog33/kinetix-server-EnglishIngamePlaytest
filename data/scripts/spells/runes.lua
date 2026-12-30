@@ -83,7 +83,7 @@ rune("Stalagmite Rune", {
 	cooldown = 2,
 	aim = "target",
 	element = "earth", effect = "stones", missile = "small earth",
-	damage = { magic = { 0.4, 1.59 }, plus = { 2, 10 } },
+	damage = { magic_power = 30, spread = 0.6 },
 })
 
 rune("Heavy Magic Missile Rune", {
@@ -92,7 +92,7 @@ rune("Heavy Magic Missile Rune", {
 	cooldown = 2,
 	aim = "target",
 	element = "energy", effect = "energy hit", missile = "energy",
-	damage = { magic = { 0.4, 1.59 }, plus = { 2, 10 } },
+	damage = { magic_power = 30, spread = 0.6 },
 })
 
 rune("Poison Bomb Rune", {
@@ -199,9 +199,7 @@ rune("Explosion Rune", {
 	cooldown = 2,
 	aim = "tile", area = areas.square1, needs_open_tile = true,
 	element = "physical", effect = "explosion", missile = "explosion",
-	damage = function(caster)
-		return 0, caster.base + caster.magic * 4.8
-	end,
+	damage = { magic_power = 60, spread = 1 },
 })
 
 rune("Fire Wall Rune", {
@@ -254,7 +252,7 @@ rune("Intense Healing Rune", {
 	level = 15, magic_level = 1,
 	cooldown = 1,
 	aim = "target", effect = "blue magic", cures = "paralysis",
-	heal = { magic = { 3.2, 5.4 }, plus = { 20, 40 } },
+	heal = { magic_power = 120, spread = 0.26 },
 	cast = oneself_or_summon,
 })
 
@@ -393,7 +391,7 @@ rune("Wild Growth Rune", {
 	vocations = { "druid" }, level = 27, magic_level = 8,
 	cooldown = 2,
 	aim = "tile", needs_open_tile = true, needs_free_tile = true,
-	missile = "energy", leaves = "wild growth", lasts = 30,
+	missile = "energy", leaves = "wild growth", lasts = { 30, 60 },
 })
 
 rune("Paralyse Rune", {

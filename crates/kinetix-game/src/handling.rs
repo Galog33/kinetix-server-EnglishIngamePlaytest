@@ -79,7 +79,7 @@ impl World {
         // A refill hotkey takes ammo from outside the equipped quiver, including
         // ammo saved in the obsolete extra slot. Never rearrange the same quiver.
         if kind.weapon == Weapon::Ammunition {
-            let quiver = self.equipped_quiver(id).ok_or(Refusal::CannotWearThere)?;
+            let quiver = self.quiver_of(id).ok_or(Refusal::CannotWearThere)?;
             let (from, number, _) = self
                 .carried_of(id, type_id, None)
                 .find(|&(place, number, _)| {

@@ -89,8 +89,9 @@ At least one of these:
 | `attack = { 0.5, 1.5 }` | The attack of the weapon |
 | `skill_attack = { 0.02, 0.04 }` | The skill times the attack |
 | `plus = { 8, 13 }` | Nothing: it is only added |
-| `power = 40` | The base power of monks, 10% more or less |
-| `magic_power = 90` | The base power of who fights with magic, 10% more or less |
+| `power = 40` | The base power of who fights with the skill and the weapon in hand |
+| `magic_power = 90` | The base power of who fights with magic |
+| `spread = 0.3` | How far a base power goes from its average: 30% more or less. 10% if left out |
 | `at_least = { 5, 10 }` | Nothing: it is never less than this |
 | `times = 1.28` | Multiplies everything |
 

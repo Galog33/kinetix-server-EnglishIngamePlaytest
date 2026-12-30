@@ -155,6 +155,23 @@ fn a_monster_is_what_its_table_says() {
 }
 
 #[test]
+fn a_shield_helps_against_what_a_monster_throws() {
+    let kind = beast(
+        "kind_shots",
+        "{ health = 20, outfit = { look = 21 }, attacks = {
+            { element = 'physical', damage = 9, range = 7, missile = 'arrow' },
+            { element = 'fire', damage = 9, range = 7, missile = 'fire' },
+            { element = 'physical', damage = 9, range = 7, radius = 3, missile = 'large rock', aim = 'target' },
+        } }",
+    );
+    let defended = kind.attacks.iter().map(|attack| match &attack.act {
+        kinetix_game::Act::AtTarget(strike) => strike.blow.defended,
+        other => panic!("{other:?}"),
+    });
+    assert_eq!(defended.collect::<Vec<_>>(), [true, false, false]);
+}
+
+#[test]
 fn a_monster_says_only_what_is_unusual() {
     let kind = beast("kind_usual", "{ health = 20, outfit = { look = 21 } }");
     assert!(kind.hostile && kind.attackable);

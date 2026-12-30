@@ -615,7 +615,7 @@ impl World {
         });
         for type_id in [scroll, catalyst.map_or(0, |it| it.0)] {
             if let Some(item) = self.create_item(type_id, 1) {
-                let _ = self.put_inside(corpse, item);
+                let _ = self.leave_inside(corpse, item);
             }
         }
     }

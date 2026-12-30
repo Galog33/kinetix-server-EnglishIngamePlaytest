@@ -7,6 +7,7 @@
 use kinetix_core::Element;
 use kinetix_data::{
     gear::{Arm, Edge, FightSkill, Gear, Gift},
+    notes::Notes,
     proficiency::Gain,
 };
 
@@ -185,15 +186,30 @@ impl World {
 
     /// The same, without what was put on it.
     fn bare_gear(&self, id: CreatureId) -> impl Iterator<Item = &Gear> + '_ {
-        let player = self.creature(id).and_then(Creature::player);
         (1..=slot::EXTRA)
             .filter_map(move |slot| self.gear_in(id, slot))
             .map(|(_, gear)| gear)
-            .filter(move |gear| {
-                player.is_some_and(|player| player.meets(gear))
-                    && self.gear_here(id, gear)
-                    && !matches!(gear.arm, Arm::Ammunition(_))
-            })
+            .filter(move |gear| self.helps(id, gear) && !matches!(gear.arm, Arm::Ammunition(_)))
+    }
+
+    /// Whether something gives what it promises to a player who wears it, there
+    /// where it is.
+    pub(crate) fn helps(&self, id: CreatureId, gear: &Gear) -> bool {
+        self.creature(id).is_some_and(|creature| {
+            creature.player().is_some_and(|player| player.meets(gear))
+                && (gear.map_part == 0 || self.map_part(creature.position()) == Some(gear.map_part))
+        })
+    }
+
+    /// What is told about everything worn that helps the player.
+    pub(crate) fn worn_notes(&self, id: CreatureId) -> impl Iterator<Item = &Notes> + '_ {
+        let body = self.body(id).into_iter().flatten();
+        let worn = body.take(usize::from(slot::STORE_INBOX)).flatten();
+        worn.filter(move |item| {
+            let gear = self.types.gear(item.type_id);
+            gear.is_none_or(|gear| self.helps(id, gear))
+        })
+        .filter_map(|item| self.types.notes(item.type_id))
     }
 
     /// The weapon in either hand.
@@ -414,30 +430,36 @@ impl World {
     pub fn armor(&self, id: CreatureId) -> u32 {
         match self.creature(id).and_then(Creature::monster) {
             Some(monster) => crate::combat::share(monster.kind.armor, self.forge_defense(id)),
-            None => {
-                let player = self.creature(id).and_then(Creature::player);
-                ARMOR_SLOTS
-                    .into_iter()
-                    .filter_map(|slot| self.gear_in(id, slot))
-                    .filter(|(_, gear)| {
-                        player.is_some_and(|player| player.meets(gear)) && self.gear_here(id, gear)
-                    })
-                    .map(|(_, gear)| u32::from(gear.armor))
-                    .sum()
-            }
+            None => ARMOR_SLOTS
+                .into_iter()
+                .filter_map(|slot| self.gear_in(id, slot))
+                // ASSUMED(15.40): players tell that what is worn without its
+                // level gives nothing.
+                .filter(|(_, gear)| self.helps(id, gear))
+                .map(|(_, gear)| u32::from(gear.armor))
+                .sum(),
         }
     }
 
-    /// Shield defense after the level penalty recorded by players (TibiaQA 36399).
-    /// A shield of the wrong vocation or insufficient magic level supplies none.
-    fn shield_value(&self, id: CreatureId, gear: &Gear) -> u32 {
+    /// The defense of a shield: one less for each level its owner lacks.
+    ///
+    /// ASSUMED(15.40): as players tell, and none for another vocation.
+    fn shield_defense(&self, id: CreatureId, shield: &Gear) -> u32 {
         let Some(player) = self.creature(id).and_then(Creature::player) else {
             return 0;
         };
-        if !gear.vocations.allow(player.vocation) || player.magic.level < gear.magic_level {
+        if !shield.vocations.allow(player.vocation) || player.magic.level < shield.magic_level {
             return 0;
         }
-        u32::from(gear.defense).saturating_sub(u32::from(gear.level).saturating_sub(player.level))
+        let missing = u32::from(shield.level).saturating_sub(player.level);
+        u32::from(shield.defense).saturating_sub(missing)
+    }
+
+    /// What the weapon adds to the defense of a shield.
+    fn extra_defense(&self, id: CreatureId) -> i32 {
+        self.weapon(id)
+            .filter(|(_, _, gear)| self.helps(id, gear))
+            .map_or(0, |(_, _, gear)| gear.extra_defense.into())
     }
 
     /// The most a block can stop.
@@ -456,14 +478,8 @@ impl World {
         let weapon = self.weapon(id).map(|(_, _, gear)| gear);
         // What a weapon adds counts only beside a shield.
         let (value, skill) = if let Some(shield) = self.shield(id) {
-            let more = weapon
-                .filter(|gear| {
-                    self.creature(id)
-                        .and_then(Creature::player)
-                        .is_some_and(|player| player.meets(gear))
-                })
-                .map_or(0, |gear| gear.extra_defense.into());
-            let value = self.shield_value(id, shield).saturating_add_signed(more);
+            let value = self.shield_defense(id, shield);
+            let value = value.saturating_add_signed(self.extra_defense(id));
             (value, FightSkill::Shielding)
         } else if let Some(weapon) = weapon {
             let skill = match weapon.arm {
@@ -507,12 +523,9 @@ impl World {
         let ranged = weapon.is_some_and(|gear| matches!(gear.arm, Arm::Launcher(_)))
             || shield.is_some_and(|gear| gear.arm == Arm::Spellbook);
         let (factor, defense) = match (shield, weapon) {
-            (Some(shield), weapon) => (
+            (Some(shield), _) => (
                 rules.shield,
-                f64::from(self.shield_value(id, shield))
-                    + weapon
-                        .filter(|gear| player.meets(gear))
-                        .map_or(0.0, |gear| f64::from(gear.extra_defense)),
+                f64::from(self.shield_defense(id, shield)) + f64::from(self.extra_defense(id)),
             ),
             (None, Some(weapon)) => (
                 rules.weapon,
@@ -730,6 +743,7 @@ impl World {
             return;
         }
         self.outgrow_blessing(id, before, level);
+        self.after_wearing(id);
         self.refresh_limits(id);
         if let Some(creature) = self.creatures.get_mut(id) {
             let speed = BASE_SPEED + level - 1;

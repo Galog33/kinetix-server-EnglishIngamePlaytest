@@ -162,9 +162,7 @@ impl World {
         if crate::Powers::lesson(spell).is_some() {
             return;
         }
-        // Familiar spells set their cooldown dynamically, so equipment
-        // reductions must also apply to this explicit wait.
-        let sooner = self.spell_equipment_augment(id, spell, "cooldown");
+        let sooner = self.perk_cooldown(id, spell);
         let time = time.saturating_sub(sooner).max(time / 2);
         let now = self.now;
         self.make_wait(id, Wait::Spell(spell), time, now);

@@ -10,7 +10,7 @@ local npcHandler = npc("Dread Guardian", {
 		walkaway = "Leave fast.",
 	},
 	answers = {
-		essence.bursa_offer(),
+		essence.bursa(),
 		{ "realm", text = "This is the realm of {Devovorga}." },
 		{ "devovorga", text = "She slumbers, and she dreams... at least what is left of her {essence}." },
 		{ "name", text = "Your body is not made for pronouncing it." },

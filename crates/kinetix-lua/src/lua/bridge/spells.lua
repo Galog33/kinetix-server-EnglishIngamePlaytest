@@ -537,7 +537,7 @@ function Spell:register()
 		for name in pairs(facts.vocations or {}) do
 			who[#who + 1] = name
 		end
-		native.note_spell(self.rules, facts.name, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
+		native.note_spell(facts.name, self.rules, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
 	end
 	local said = facts.words and facts.words:lower()
 	-- Those of monsters have words nobody can say.
@@ -560,15 +560,6 @@ local function formula(told)
 	local amount = told.damage or told.heal
 	local sign = told.damage and -1 or 1
 	local spends = told.harmony == "spends"
-	-- Base-damage augments scale a spell's own damage, before the flat bonus
-	-- from character level. CipSoft news 7880 describes the percentage bonus.
-	local function augmented(player, least, most)
-		if told.rune or not (told.damage or told.heal) then return least, most end
-		local percent = native.equipment_spell_augment(player, told.name or "", told.damage and "base damage" or "base healing")
-		if percent == 0 then return least, most end
-		local base = native.flat_bonus(player:getLevel())
-		return least + math.max(0, least - base) * percent / 10000, most + math.max(0, most - base) * percent / 10000
-	end
 	if type(amount) == "function" then
 		local function by_function(player, level, magic, skill, attack)
 			local least, most = amount({
@@ -578,7 +569,6 @@ local function formula(told)
 			if type(least) ~= "number" or type(most) ~= "number" then
 				error(("the amount of '%s' must be two numbers"):format(told.name), 0)
 			end
-			least, most = augmented(player, least, most)
 			least, most = math.max(0, least) * share, math.max(0, most) * share
 			if spends then
 				least, most = player:getHarmonyDamage(least, most)
@@ -597,7 +587,6 @@ local function formula(told)
 	end
 	local plus, times, at_least = amount.plus or NOTHING, amount.times or 1, amount.at_least or NOTHING
 	local function finished(player, least, most)
-		least, most = augmented(player, least, most)
 		least, most = math.max(at_least[1], least * times) * share, math.max(at_least[2], most * times) * share
 		if spends then
 			least, most = player:getHarmonyDamage(least, most)
@@ -605,27 +594,30 @@ local function formula(told)
 		return sign * least, sign * most
 	end
 	local by_magic = amount.magic or NOTHING
-	-- What the client tells as the power of a spell: on average, this much for
-	-- each 26 magic levels.
-	-- ASSUMED(15.40): the formula is not public; it fits the spells measured.
-	local mean = (amount.magic_power or 0) / 26
+	-- What the client tells as the base power of a spell is what it does on
+	-- average with magic level 19, before what the level gives.
+	-- ASSUMED(15.40): the formula is not public. This one gives, within 3%, the
+	-- averages players measured of some thirty spells and runes, from 15 to 2000.
+	local magic_power, wide = amount.magic_power or 0, amount.spread or 0.1
 	if not (amount.distance or amount.skill or amount.attack or amount.skill_attack or amount.power) then
 		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
-			local base = native.flat_bonus(level) + magic * mean
-			local spread = mean > 0 and base / 10 or 0
+			local base = native.flat_bonus(level) + (magic_power > 0 and magic_power * (magic + 6) / 25 or 0)
+			local spread = magic_power > 0 and base * wide or 0
 			return finished(player, base - spread + magic * by_magic[1] + plus[1], base + spread + magic * by_magic[2] + plus[2])
 		end
 	end
 	local by_skill, by_attack = amount.skill or NOTHING, amount.attack or NOTHING
-	local by_both, power = amount.skill_attack or NOTHING, (amount.power or 0) / 1000
+	-- ASSUMED(15.40): not public either. It is what players found for knights and
+	-- monks; the client only says that the skill and the weapon count.
+	local by_both, power = amount.skill_attack or NOTHING, amount.power or 0
 	local by_distance = amount.distance or NOTHING
 	return CALLBACK_PARAM_SKILLVALUE, function(player, skill, attack)
-		local base = native.flat_bonus(player:getLevel()) + skill * attack * power
+		local base = native.flat_bonus(player:getLevel()) + power * (skill * attack / 1000 + 1 / 6)
 		local magic = amount.magic and player:getMagicLevel() or 0
 		-- Of distance fighting, whatever is in hand.
 		local distance = amount.distance and player:getEffectiveSkillLevel(SKILL_DISTANCE) or 0
 		-- A power is told as it is on average.
-		local spread = power > 0 and base / 10 or 0
+		local spread = power > 0 and base * wide or 0
 		return finished(player,
 			base - spread + skill * by_skill[1] + attack * by_attack[1] + skill * attack * by_both[1] + magic * by_magic[1] + distance * by_distance[1] + plus[1],
 			base + spread + skill * by_skill[2] + attack * by_attack[2] + skill * attack * by_both[2] + magic * by_magic[2] + distance * by_distance[2] + plus[2])

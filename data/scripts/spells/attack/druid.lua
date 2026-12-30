@@ -10,7 +10,7 @@ spell("Chill Out", {
 	cooldown = 4,
 	aim = "ahead", range = 1, area = areas.wave3,
 	element = "ice", effect = "ice area",
-	damage = { magic = { 0.3, 0.6 }, plus = { 2, 4 } },
+	damage = { magic_power = 10, spread = 0.33 },
 })
 
 spell("Mud Attack", {
@@ -28,7 +28,7 @@ spell("Physical Strike", {
 	cooldown = 2,
 	aim = "target or ahead", range = 3,
 	element = "physical", effect = "explosion", missile = "explosion",
-	damage = { magic = { 1.403, 2.203 }, plus = { 8, 13 } },
+	damage = { magic_power = 50, spread = 0.22 },
 })
 
 spell("Ice Wave", {
@@ -46,18 +46,17 @@ spell("Terra Wave", {
 	cooldown = 4,
 	aim = "ahead", area = areas.narrow_wave,
 	element = "earth", effect = "small plants",
-	damage = { magic = { 3.5, 7 } },
+	damage = { magic_power = 120, spread = 0.33 },
 })
 
--- Patch of July 7, 2026 (news 8872): base power 150 -> 140.
--- ASSUMED(15.40): the official base power formula is not public; the previous formula is scaled by the ratio.
+-- Base power 140 instead of 150 (tibia.com, news 8872; the spells of the client 15.40).
 spell("Strong Ice Wave", {
 	id = 43, words = "exevo gran frigo hur", group = "attack",
 	vocations = { "druid" }, level = 40, mana = 170, premium = true,
 	cooldown = 4,
 	aim = "ahead", area = areas.short_wave,
 	element = "ice", effect = "ice area",
-	damage = { magic = { 4.5 * 140 / 150, 7.6 * 140 / 150 }, plus = { 20 * 140 / 150, 48 * 140 / 150 } },
+	damage = { magic_power = 140, spread = 0.26 },
 })
 
 spell("Envenom", {
@@ -70,14 +69,13 @@ spell("Envenom", {
 })
 
 -- TibiaWiki "Updates/15.25.3a4a52" (Vocation Adjustments Update 2026, June 16) and the spell page: base power 150 -> 175 ("more consistent" damage: spread not published).
--- ASSUMED(15.40): the official base power formula is not public; the previous formula is scaled by the ratio.
 spell("Wrath of Nature", {
 	id = 56, words = "exevo gran mas tera", group = "attack", second_group = "focus",
 	vocations = { "druid" }, level = 55, mana = 700, premium = true,
 	cooldown = 40, group_cooldown = 4, second_cooldown = 40,
 	aim = "self", area = areas.circle6,
 	element = "earth", effect = "small plants",
-	damage = { magic = { 5 * 175 / 150, 10 * 175 / 150 } },
+	damage = { magic_power = 175, spread = 0.33 },
 })
 
 spell("Eternal Winter", {
@@ -86,7 +84,7 @@ spell("Eternal Winter", {
 	cooldown = 40, group_cooldown = 4, second_cooldown = 40,
 	aim = "self", range = 5, area = areas.circle5,
 	element = "ice", effect = "ice tornado",
-	damage = { magic = { 6, 12 } },
+	damage = { magic_power = 200, spread = 0.33 },
 })
 
 -- TibiaWiki "Updates/15.25.3a4a52" (Vocation Adjustments Update 2026, June 16) and the spell page: base power 90 -> 115, range 3 -> 7.
@@ -142,11 +140,12 @@ spell("Forked Thorns", {
 	damage = { magic_power = 97 },
 })
 
+-- The target and up to six others, one more than the thorns (tibia.com, news 8833).
 spell("Forked Glacier", {
 	id = 317, words = "exevo fur frigo", group = "attack",
 	vocations = { "druid" }, level = 90, mana = 180, premium = true,
 	cooldown = 6,
-	aim = "target", range = 7, chain = { targets = 6, reach = 4, effect = "forked glacier" },
+	aim = "target", range = 7, chain = { targets = 7, reach = 4, effect = "forked glacier" },
 	element = "ice",
 	damage = { magic_power = 90 },
 })
@@ -157,7 +156,7 @@ spell("Terra Burst", {
 	cooldown = 22, second_group = "burstsofnature", second_cooldown = 22,
 	aim = "self", area = areas.ring,
 	element = "earth", effect = "small plants",
-	damage = { magic = { 7, 10.5 } },
+	damage = { magic_power = 115, spread = 0.2 },
 })
 
 spell("Ice Burst", {
@@ -166,5 +165,5 @@ spell("Ice Burst", {
 	cooldown = 22, second_group = "burstsofnature", second_cooldown = 22,
 	aim = "self", area = areas.ring,
 	element = "ice", effect = "ice attack",
-	damage = { magic = { 7, 10.5 } },
+	damage = { magic_power = 115, spread = 0.2 },
 })

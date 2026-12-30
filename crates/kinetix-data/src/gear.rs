@@ -162,6 +162,8 @@ pub struct Gear {
     pub missile: u16,
     /// Of wands, least and most.
     pub damage: (u16, u16),
+    /// What each attack of a wand or rod gives back; they took it until June
+    /// of 2026 (tibia.com, news 8849).
     pub mana: u16,
     /// In a hundred, for what is thrown.
     pub break_chance: u8,
@@ -169,9 +171,10 @@ pub struct Gear {
     pub remove_count: bool,
     pub level: u16,
     pub magic_level: u16,
-    /// A Cyclopedia map part where this gear works; zero means everywhere.
-    pub map_part: u16,
     pub vocations: Vocations,
+    /// The only part of the map it works in, by its number in the Cyclopedia;
+    /// zero for everywhere.
+    pub map_part: u16,
     /// Whoever lacks the level still uses it, at half strength.
     pub unproperly: bool,
     pub resistances: Resistances,
@@ -340,14 +343,13 @@ impl Gear {
 fn missile_named(name: &str) -> u16 {
     match name {
         "arrow" => 3,
-        // 15.25 projectile IDs, documented in Crystal Server issue #773.
+        "bolt" => 2,
+        "burstarrow" => 7,
         "shatterstormarrow" => 64,
         "firestormarrow" => 65,
         "terrastormarrow" => 66,
         "froststormarrow" => 67,
         "thunderstormarrow" => 68,
-        "bolt" => 2,
-        "burstarrow" => 7,
         "cake" => 42,
         "crystallinearrow" => 49,
         "death" => 11,

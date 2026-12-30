@@ -9,7 +9,7 @@
 <meta name="description" content="The one that got into the Kinetix Server, from the youngest delivery to the oldest.">
 <meta property="og:title" content="Changelog - Kinetix Server">
 <meta property="og:description" content="The one that got into the Kinetix Server, from the youngest delivery to the oldest.">
-<meta property="og:image" content="https://lucasgiovannibr.github.io/kinetix-server/img/capa.png">
+<meta property="og:image" content="https://kinetix-hub.github.io/kinetix-server/img/capa.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 <a href="funcionalidades.html">Features</a>
 <a href="regras.html">Rules</a>
 <a href="changelog.html" aria-current="page">Changelog</a>
-<a href="https://github.com/lucasgiovannibr/kinetix-server">GitHub</a>
+<a href="https://github.com/kinetix-hub/kinetix-server">GitHub</a>
 <a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </nav>
 <div class="say">
@@ -38,6 +38,8 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
+<li><div><h3>Spell power and combat rules</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>About forty spells and runes were compared with the base power in the 15.40 client. The damage formula is an estimate based on player measurements. Knight spells account for weapon attack and skill, and Knight healing includes shielding.</p><ul><li>Shields stop physical ranged attacks against players. Spells, wands and elemental ammunition bypass them.</li><li>Party spells reach 37 tiles on the same floor; Heal Party requires food. Wild Growth lasts 30–60 seconds. Sorcerer auras last 10 seconds, and familiar timers pause offline.</li><li>Monk weapons now use updated attacks and minimum levels.</li></ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3ba7e82c">View on GitHub</a></p></div></li>
+<li><div><h3>Ranged combat and equipment</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Bows and crossbows take ammunition from the quiver, thrown weapons remain in the hand unless consumed, wands return mana, equipment applies supported spell augments and loot overflows without being lost. The upstream item catalogue adds 79 items including Storm Arrows and Crypt, Stag, Rat and Ink equipment. Bursa Obscura exchanges, Adlerauge loot and Gerimor and Cledwyn rewards were corrected.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/feb64ff7">View on GitHub</a></p></div></li>
 <li><div><h3>Quests and world changes tested in game</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The new quests and world changes were played with two clients in a test world. Long counters started near completion, and the world change of the day was selected directly. The issues revealed by those tests were fixed.</p><ul>
 <li>Passages that perform an action before transporting the character, including those that require a quest, now work everywhere.</li>
 <li>Corpses thrown into the Port Hope lake now count.</li>
@@ -54,7 +56,7 @@
 <li>Many previously unobtainable achievements can now be earned. 56 remain unavailable.</li>
 <li>New mounts and outfits in the Store.</li>
 <li>The client can fade the effects of other players and creatures, and indicates when a character was recently sold in the Char Bazaar.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
 <li><div><h3>NPC shops match the official game</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Shops were compared item by item against the official 15.40 client. An automated test now detects discrepancies.</p><ul>
 <li>More than 1,000 missing items were added and nearly 200 incorrect item variants were replaced.</li>
 <li>15 NPCs who previously did not buy or sell anything now have their shops, including Raffael, Inigo and Tefrit.</li>
@@ -62,7 +64,7 @@
 <li>Postmen pay less for letters and parcels.</li>
 <li>Some trades require saying the item name, such as magic plate armor with Sam and Explorer Society requests.</li>
 <li>Crystal pedestals no longer disappear after a few seconds.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
 <li><div><h3>Char Bazaar in an in-game window</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Our client now has a window for browsing, buying and tracking characters at auction. The website continues to work alongside it.</p><ul>
 <li>For Sale and History, with name or item search, vocation, level, skill and price filters, and selectable sorting.</li>
 <li>Character details in 19 sections: items, outfits, mounts, blessings, charms, Bestiary, gems, quests, achievements and more.</li>
@@ -72,8 +74,8 @@
 <li>The footer shows the account's transferable and reserved Tibia Coins, with a button to sell your own character.</li>
 <li>Icons and tooltips explain filters, items, skills and each character section.</li>
 <li>Furniture packed into house packages, such as beds and exercise dummies, appears with its own image in the game and on the website, and can be found through item search.</li>
-<li>The server owner can disable the window or just bidding through it in the <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/char-bazaar/README.md">Char Bazaar configuration file</a>.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/8228eb4">View on GitHub</a></p></div></li>
+<li>The server owner can disable the window or just bidding through it in the <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/char-bazaar/README.md">Char Bazaar configuration file</a>.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/8228eb4">View on GitHub</a></p></div></li>
 <li><div><h3>Char Bazaar reviewed against the official game</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Auction rules were compared with official pages and real auctions.</p><ul>
 <li>If the winner does not pay within 7 days, the seller receives the fee back.</li>
 <li>If staff freeze the account of the seller or highest bidder, the auction is voided and the fee and reserve are returned.</li>
@@ -81,23 +83,23 @@
 <li>Highlights use official terminology. Added level, Store decorations, hirelings, quests, Bestiary, discovered areas, daily reward streak and more.</li>
 <li>Featured outfits and mounts count only those from the Store.</li>
 <li>Creating an auction and placing a bid concurrently is now safer.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/540fa47">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/540fa47">View on GitHub</a></p></div></li>
 <li><div><h3>Guild events and automatic promotions</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>The two official features missing from the guild window.</p><ul>
 <li>Leaders and vice-leaders can announce events with a date, time and description, for members or everyone. They can edit and cancel them.</li>
 <li>Public events from all guilds appear in the window, including for players without a guild, and on the guild page on the website.</li>
 <li>The leader sets the required days, level or achievement points for each rank. Eligible members are automatically promoted at server save.</li>
-<li>The server owner can enable or disable each feature in the <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">guild configuration file</a>.</li>
+<li>The server owner can enable or disable each feature in the <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/guilds/README.md">guild configuration file</a>.</li>
 <li>The window now has icons on tabs, buttons and lists.</li>
 <li>The emblem has 20 patterns instead of 8 and 14 new symbols, including a lion, dragon, wolf and phoenix. The leader can still choose both colours.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/05f7cc4">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/05f7cc4">View on GitHub</a></p></div></li>
 <li><div><h3>Guilds in game</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Our client gained a window to found and run a guild, following the official rules.</p><ul>
 <li>Without a guild: found one, search by name, apply and answer invitations.</li>
 <li>With a guild: members, ranks in order, titles, applicants, bank, a 30-day log and an emblem assembled from a gallery.</li>
 <li>Wars with a duration, kill limit, comment and gold fees. The other guild accepts, declines or proposes other terms, and either side can surrender.</li>
 <li>A new guild has 3 days to gather 4 vice leaders with premium. If the leader is deleted, the vice leaders elect another.</li>
-<li>The server owner turns the window, applications and wars on or off, and changes level, cost, deadlines and limits in a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. With everything off, the button disappears from the client.</li>
+<li>The server owner turns the window, applications and wars on or off, and changes level, cost, deadlines and limits in a <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. With everything off, the button disappears from the client.</li>
 <li>The website shows guilds, members, wars and the log, without changing anything.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6cf5328">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6cf5328">View on GitHub</a></p></div></li>
 <li><div><h3>Guild war with the official rules</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Kill counting, the end of the war and the guild channel were rebuilt.</p><ul>
 <li>A death counts when only enemies hurt the victim. The same person counts at most 5 times a day, a number the server owner can change.</li>
 <li>When the time runs out, whoever killed more wins. The result appears in both guild channels and is kept, even if the deadline passed while the server was closed.</li>
@@ -115,7 +117,7 @@
 </ul></div></li>
 <li><div><h3>Draws only use creatures that exist on the map</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Nobody is sent after a creature that cannot be found anywhere.</p><ul>
 <li>This applies to hunting and weekly tasks, prey and the creature of the day. A new creature on the map joins the draw by itself.</li>
-<li>The server owner can block or allow creatures by name in a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/creature-draws/README.md">simple file</a>. The Muglex, which only live in Dawnport, are already blocked.</li>
+<li>The server owner can block or allow creatures by name in a <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/creature-draws/README.md">simple file</a>. The Muglex, which only live in Dawnport, are already blocked.</li>
 <li>Anyone who had such a task gets another one on login. A completed task still counts.</li>
 <li>Choosing as preferred or unwanted a creature that no task currently asks for shows a notice.</li>
 </ul></div></li>
@@ -165,20 +167,20 @@
 <li>Waves and beams can be aimed at the cursor or the target without turning the character.</li>
 <li>Divine Grenade, Thousand Fist Blows, Divine Barrage, Ethereal Barrage and Death Echo land at the selected location.</li>
 <li>When too many people attempt to log in at once, the client displays the waiting window and retries in 3 to 8 seconds.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/074833d">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/074833d">View on GitHub</a></p></div></li>
 <li><div><h3>Login queue</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>When the world is full, new arrivals wait their turn and receive a response.</p><ul>
 <li>The client shows their position in the queue and retries automatically.</li>
 <li>Premium accounts can log in up to a higher limit and have priority in the queue.</li>
 <li>Players disconnected during combat can reconnect without waiting.</li>
 <li>The owner sets the player limit or disables it. The defaults are 1,050 players in total and 950 for free accounts.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/5c0dc4b">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/5c0dc4b">View on GitHub</a></p></div></li>
 <li><div><h3>Char Bazaar</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Characters can now be bought and sold.</p><ul>
 <li>Auctions are created through the client window, with up to 4 featured items and 5 featured attributes.</li>
 <li>A character listed for sale cannot enter the game.</li>
 <li>When the auction ends, the entire character goes to the winner and the seller receives the price minus 12%.</li>
 <li>Payment and delivery are atomic: a server crash cannot leave the transaction half completed.</li>
 <li>The owner can configure the fee, commission, minimum bid and deadlines.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/59ed265">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/59ed265">View on GitHub</a></p></div></li>
 <li><div><h3>Gold Pouch and Loot Pouch</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>The store's Gold Pouch now works, and at players' request the owner may turn it into a Loot Pouch.</p><ul>
 <li>Fixed: Gold Pouches now accept coins, have pages, support quick-looted gold, and can be used to pay NPCs and the bank.</li>
 <li>The pouch always occupies the first slot in the store inbox.</li>
@@ -186,18 +188,18 @@
 <li>The Lootmonger buys the eligible contents in one transaction.</li>
 <li>On death, Loot Pouch contents drop along with the backpack.</li>
 <li>A switch back to Gold Pouch is possible at any time: stored loot remains available for removal.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/2fbeb2c">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/2fbeb2c">View on GitHub</a></p></div></li>
 <li><div><h3>Monsters follow moving targets</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Fixed following a player's report: monsters used to walk to the first location where they saw the player before finding a new path.</p><ul>
 <li>They now change direction on the next step as soon as the target moves.</li>
 <li>They no longer stop mid-pursuit while the target remains in sight.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/85c6409">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/85c6409">View on GitHub</a></p></div></li>
 <li><div><h3>Raids in a consistent simple format</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>For server owners: the 122 raids have been converted to the same format as the other lists, with one file per region. Gameplay is unchanged.</p><ul>
 <li>An incorrect field name is now reported with the file and line. Only the invalid file is skipped, and the server loads the others.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/012cbd1">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/012cbd1">View on GitHub</a></p></div></li>
 <li><div><h3>Easier-to-edit lists and settings</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>For server owners: general settings, food, potions, outfits, mounts, familiars, imbuements and rope and shovel locations now use the same simple format as the store and events. Gameplay values are unchanged.</p><ul>
 <li>General settings are grouped by topic, with time units indicated.</li>
 <li>An invalid name or value type now prevents startup and reports the file and reason. Previously, a misspelled setting was silently ignored.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b9247f0">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b9247f0">View on GitHub</a></p></div></li>
 <li><div><h3>Quest log, doors and signs in simple lists</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The last folder of legacy world scripts has been removed. Its data is now stored in editable lists, each with a guide.</p><ul>
 <li>Quest log: one file per quest, containing mission names and text.</li>
 <li>Level and quest doors, signs, books and items placed on the map: specify their location and contents.</li>
@@ -206,7 +208,7 @@
 <li>Gnommander charges fame and coins when the player confirms the purchase.</li>
 <li>Two map doors that failed to open now work.</li>
 <li>Scripts use 8% less memory, falling from 33.2 to 30.6 MB.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6828087">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6828087">View on GitHub</a></p></div></li>
 <li><div><h3>Annual events and world changes</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The final batch of world scripts includes server-wide events and daily changes. Each event's quantities are in one file so owners can reduce them for smaller populations.</p><ul>
 <li>Event experience rewards are now granted at the next server startup.</li>
 <li>Bewitched: ingredients placed on the counter and firewood count, and Minzy exchanges points for potions and crows all year.</li>
@@ -229,7 +231,7 @@
 <li> Ninety-four monsters who know how to be invisible now are really, among them Zavarash.</li>
 <li>Raising the level of magic no longer fills life: this is just for the level of the character.</li>
 <li>Rented horses go back to every player&#x27;s station, not just the first on the list.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/bd9a42f">View on GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/bd9a42f">View on GitHub</a></p></div></li>
 <li><div><h3>Passages, levers and elevators</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The second batch of scripts in the world has places that lead elsewhere and what is triggered on the map.</p><ul>
 <li>Portals, wells, waterfalls and special steps are on a list of all, with destination and who can pass.</li>
 <li>The three elevators, the Kazordoon wagons, the altars of the elements and the Yalahar Magi neighborhood were remade.</li>
@@ -237,14 +239,14 @@
 <li>Prince Drazzak asks the five players in front of the lock. If someone is missing, the key is not spent.</li>
 <li> Mummy&#x27;s Curse jars can be broken in any order, and the last one opens the Horestis wall.</li>
 <li>Inigo only sends someone to Rookgaard after confirming, and Oressa returns to answer to whoever chooses to be Knight.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
 <li><div><h3>Daily items and chests of quests</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The conversion of the scripts of the world began. This first batch has what every player uses: liquids, food, fishing, knives, instruments, items that tame mounts and trunks.</p><ul>
 <li>The 365 chests of quests are on one list only. Changing a prize is changing a line.</li>
 <li>You can also assemble a chest directly into the map editor, with the prizes inside it.</li>
 <li>No room in the backpack, the trunk delivers nothing and remains full to that character.</li>
 <li>The trunks you could push now are in place.</li>
 <li>The chances of fishing and stripping leather and dust from the bodies follow what the players told them.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
 <li><div><h3>The last quests and the arena of Svargrond</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>All the questions are now in Kinetix format. Killing in the Name of..., Make Believe, the Deeplings, the Svargrond arena, Percht Queen and ten smaller ones have entered. Which no one accurately counts is marked as supposition in each file.</p><ul>
 <li>Hunting tasks are on a single table, with what each asks and pays, and 35 chiefs&#x27; dens.</li>
 <li>The four fights of Make Believe have their difficulties, from the forms of Phosphorus to the plants of Major Domus.</li>
@@ -252,13 +254,13 @@
 <li>In the arena, each victory opens the next pit, and whoever wins the ten takes the trophy.</li>
 <li>Mad Mage only appears after all the mud is clean and twenty waves of servants fall.</li>
 <li> Raging Mage shows up once a day, at a drawn time.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
 <li><div><h3>Canary conversion off server</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The server no longer reads the Canary database. Anyone who wants to bring the characters from there runs a Python tool before opening the server to play.</p><ul>
 <li>First it only checks and shows what it found; the copy happens when you ask.</li>
 <li>The old bank isn&#x27;t changed, and whoever&#x27;s already in the game stays the way it is.</li>
 <li> Characters created on the site continue to enter normally.</li>
 <li>The tables of the game are already born in the final format, without files that only change the previous ones. A database of the game created by an earlier version does not open in this: start with a new bank.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/3accfab"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3accfab"> See in GitHub</a></p></div></li>
 <li><div><h3> Threatened Dreams, The Rookie Guard, Grimvale and Singles</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p> Three more quests were remade, with the fight of the Feroxa, and six small places: Deeper Banuta, the cells of Hive, The Terminator, Hellgate, Serpentine Tower and the cave of the Orcs of Edron. Which no one rightly counts on is marked as supposition in each archive.</p><ul>
 <li>In Threatened Dreams, the three light containers fill up at the right time and place, and the fifteen fountains redo Feyrist&#x27;s barrier. Whoever redoes it can gather swan feathers and ask Valindara for the cloak.</li>
 <li>Kroazur is faced by one person in up to 10 minutes.</li>
@@ -266,7 +268,7 @@
 <li>Ferocious comes once a month, on the 13th. It changes shape, and in one of them only traps of silver and harm of life hurt her.</li>
 <li> Grimvale&#x27;s silver veins, which were missing on the map, were laid. Only on the full moon can silver be drawn from them.</li>
 <li>Maeryn, who was missing in Grimvale, is at her house and is a silver trapper.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
 <li><div><h3>The First Dragon, Rathleton, Oramond and Roshamuul</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Four more quests have been redone: The First Dragon, Hero of Rathleton, the tasks of Oramond and the tasks of Lower Roshamuul. Which no one accurately counts on is marked as supposition in each file.</p><ul>
 <li>In the First Dragon hall, the spirit that treads on the flower becomes the plant, and her bowl weakens an invincible dragon at a time. The boss won&#x27;t be here until after five.</li>
 <li>The four descendants are faced by one person, and each lair asks for proof from him.</li>
@@ -275,7 +277,7 @@
 <li>In Oramond, roots, pipes, pollen and probes count for the votes, and the NPCs only pay for what was done.</li>
 <li>In Roshamuul, mortar, horns, altars and hunts became gold of the Inquisition in the books of Sandomo, always added to what was already there.</li>
 <li>The mortar troughs next to Mortis, which were missing on the map, were placed.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9111fb0"> See in GitHub</a></p></div></li>
 <li><div><h3>Bigfoot's Burden</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The gnomes quest was completely remade: recruitment, eight daily tasks, three warzones and her twelve NPCs. Which no one accurately counts on is marked as supposition in each file.</p><ul>
 <li>The resistance test runner takes back 20 times and then lets it go. It doesn&#x27;t depend on luck anymore.</li>
 <li>In the matchmaker&#x27;s task, the crystal in the package is drawn, and only his pair will do.</li>
@@ -285,7 +287,7 @@
 <li>Versperoth always comes back with the life he had when he buried himself. If everyone gives up, he rests.</li>
 <li>Gnomally mounts the statues of the three chiefs for those who bring the three parts.</li>
 <li> Deathstrike gives 400,000 experience, like the other two.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6e5e154"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6e5e154"> See in GitHub</a></p></div></li>
 <li><div><h3>Four more classic quests</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The Dreamer&#x27;s Challenge, In Service of Yalahar, The New Frontier and Wrath of the Emperor have been redone: the paths, the puzzles, the NPCs and the fights. Which no one accurately counts on is marked as an assumption in each file.</p><ul>
 <li> Azerus can only be injured in the fourth wave. When it falls, the portal is open for two minutes.</li>
 <li>At The New Frontier, each leader is convinced of the right approach. Whoever makes a mistake gets another chance.</li>
@@ -293,7 +295,7 @@
 <li>At Lion&#x27;s Den, the box only hides those who pass with their doors closed and away from the lamps.</li>
 <li>The dream of the dragon has all the steps, including the statue of Bastesh, and continues from where it left off to those who turn away.</li>
 <li>The emperor&#x27;s four crystals return to the place when everyone leaves the room, and no one enters the middle of another&#x27;s fight.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/19b83ed"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/19b83ed"> See in GitHub</a></p></div></li>
 <li><div><h3> Seven classical quests</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>The Pits of Hell, The Ancient Tombs, The Gravedigger of Drephia, The Inquisition, Demon Oak, The Hidden City of Beregar and Elemental Spheres have been remade: the paths, the riddles, the NPCs and the fights. Which no one accurately counts on is marked as supposition in each file.</p><ul>
 <li>In Beregar, the wagons take the bridge, the tunnel, the crane and the maze of rails, and Pythius receives those who bring an offering.</li>
 <li>Omrabas asks for the five parts of the parchment, one mission after another, and Drefia responds at every step.</li>
@@ -301,7 +303,7 @@
 <li>In Elemental Spheres, it only passes to the Lord of the Elements who brings the item of his element.</li>
 <li>A NPC who refuses to talk to someone doesn&#x27;t start the conversation anymore, and anyone who responds to any word continues to understand &quot;hi&quot; and &quot;bye&quot;.</li>
 <li>The fire bug works the same everywhere you ask. Whoever has a server adds yours with few lines.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/0b8ea63"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/0b8ea63"> See in GitHub</a></p></div></li>
 <li><div><h3>Soul War, Rotten Blood, Dangerous Depths and Kilmaresh</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Four more great questions have been remade: the paths, riddles and struggle of each boss. What no one counts with accuracy is marked as supposition in each file.</p><ul>
 <li>The six chiefs of Goshnar each have their own mechanics, from the Malice cage to the three forms of Megalomania.</li>
 <li> Soul War and Rotten Blood taints work in the areas and rooms: monsters jump or switch places with you, and the prize improves to the same extent.</li>
@@ -311,7 +313,7 @@
 <li>In Kilmaresh, the NPCs give the queen&#x27;s missions every step, the crypt&#x27;s riddles change every time and Urmahlullu passes through the five forms.</li>
 <li>Rotten Blood&#x27;s bosses have 600,000 lives, and Bakragore, 660,000, as players say.</li>
 <li> Rules of an area have been valid for all of her monsters since the server opened, even with thousands born together.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/a7642e2"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/a7642e2"> See in GitHub</a></p></div></li>
 <li><div><h3>Ferumbras&#x27; Ascension and three more big questions</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Ferumbras&#x27; Ascension, Forgotten Knowledge, The Dream Courts and The Secret Library have been redone: the paths, enigmas and the struggle of each boss. Which no one tells you exactly, how much time something happens, is marked as an assumption in each file.</p><ul>
 <li>Ferumbras fall in stages: crystals carry with the death of the Rift Invaders, the pieces of his soul rejoin him and only in the end can the mortal shell be overcome.</li>
 <li>The Shatterer only lets loose when the four levers are pulled, Tarbaz sends everyone on the path of despair, and Ragiaz hides in a capsule of bones to heal himself.</li>
@@ -319,8 +321,8 @@
 <li>The doors of Tarbaz&#x27;s path open with the riddles. First, talking to Mazarius would open them all.</li>
 <li>Faceless Bane is only wounded after someone steps on every iron floor, and for a minute.</li>
 <li>Shulgrax has 290,000 lives, as players say.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9ab7abe"> See in GitHub</a></p></div></li>
-<li><div><h3>The fights of the great chiefs</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Heart of Destruction, Cults of Tibia, Grave Danger, Fester of Souls, The Primal Menace and Order of the Lion have been redone from what players tell of each fight. What each boss does stays in one file, and <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/fights/README.md">the guide</a> Shows you how to create your own.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9ab7abe"> See in GitHub</a></p></div></li>
+<li><div><h3>The fights of the great chiefs</h3><time datetime="2026-12-28">December 28, 2026</time></div><div><p>Heart of Destruction, Cults of Tibia, Grave Danger, Fester of Souls, The Primal Menace and Order of the Lion have been redone from what players tell of each fight. What each boss does stays in one file, and <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/fights/README.md">the guide</a> Shows you how to create your own.</p><ul>
 <li>The World Devourer can be faced, with all three rooms at the same time.</li>
 <li>The way to King Zelos opens when the four riders fall, and Red Knight can be defeated.</li>
 <li>The Dread Maiden weakens when the souls she stole enter the vortex of its color.</li>
@@ -328,45 +330,45 @@
 <li>The Pale Worm casts its plague, and the hole left by a Hunger Worm leads to his weak point.</li>
 <li> Grave Danger&#x27;s clothes need to be taken, and the graves appear right in the diary.</li>
 <li> When a part of the map changes, what someone left on the floor is still there.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9ab7abe"> See in GitHub</a></p></div></li>
-<li><div><h3>Headrooms with lever</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The 82 rooms where a group pulls a lever to confront a boss now use the same piece, from Ghulosh to Goshnar. Whoever has a server creates theirs with few lines, following <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/fights/README.md">the guide</a>.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9ab7abe"> See in GitHub</a></p></div></li>
+<li><div><h3>Headrooms with lever</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The 82 rooms where a group pulls a lever to confront a boss now use the same piece, from Ghulosh to Goshnar. Whoever has a server creates theirs with few lines, following <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/fights/README.md">the guide</a>.</p><ul>
 <li>The lever says who in the group can&#x27;t fight yet and why.</li>
 <li> Bosses who aren&#x27;t in the prison have each one waiting for you. First, fighting one would arrest everyone.</li>
 <li> Whoever comes out of the game inside the room only comes back to her if the same fight continues. If not, show up on the way out.</li>
 <li> What a fight brings with it, including the statues and souls of the Cults of Tibia.</li>
 <li>Bakragore and Ichgahal&#x27;s exits lead to the right place.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
-<li><div><h3> Average quests in new format</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The second batch brought the average questions, including The Ape City, The Ice Islands, The Explorer Society, The Paradox Tower, Children of the Revolution, What a Foolish Quest and Spike&#x27;s tasks. <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/quests/README.md">The Guide</a> You&#x27;ve earned ready pieces for chests, gates and tools.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
+<li><div><h3> Average quests in new format</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The second batch brought the average questions, including The Ape City, The Ice Islands, The Explorer Society, The Paradox Tower, Children of the Revolution, What a Foolish Quest and Spike&#x27;s tasks. <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/quests/README.md">The Guide</a> You&#x27;ve earned ready pieces for chests, gates and tools.</p><ul>
 <li>Koshei gets back the amulet and opens the door to the prize.</li>
 <li>At Thieves Guild, the door and key to the fish house work.</li>
 <li>At What the Foolish Quest, Darashia&#x27;s guards take the pies, and the queen&#x27;s cat appears.</li>
 <li>At Rottin Wood and the Married Men, you can fix the walls and lock the merchants to the end.</li>
 <li>In Demon Helmet and Draconia, the wall that closes puts aside who&#x27;s in the way.</li>
 <li>The treasure of the Great Dragon Hunt comes in one piece or not: without room in the backpack, nothing is lost.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
-<li><div><h3>First quests in new format</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The quests began to move to Kinetix format: a file for each one, with the places, the rules and the texts together, and <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/quests/README.md">a guide</a> to create your own. In this first batch came the whole Queen of the Banshees and more than 30 small ones, such as Annihilator, Behemoth, Desert Quest, Parchment Room and Thais Lighthouse. The others continue as they were and will gradually come.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
+<li><div><h3>First quests in new format</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The quests began to move to Kinetix format: a file for each one, with the places, the rules and the texts together, and <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/quests/README.md">a guide</a> to create your own. In this first batch came the whole Queen of the Banshees and more than 30 small ones, such as Annihilator, Behemoth, Desert Quest, Parchment Room and Thais Lighthouse. The others continue as they were and will gradually come.</p><ul>
 <li>At Queen of the Banshees, the first lever of the third seal is already on the first pull.</li>
 <li>At Desert Quest, the lever works every pull. It used to be a yes, a no.</li>
 <li>At Spirit Hunters, each body serves once, and Sinclair accepts the delivery with the five of each he asks for.</li>
 <li>At Triangle Tower, the wall that returns is the same wall that came out, and at To Blind the Enemy the lens returns to the next player.</li>
 <li>The two levers of the Life Ring bridge, below Thais, get along.</li>
 <li>In the quests that await the death of a monster, what your invocation has wounded counts for you.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6298713"> See in GitHub</a></p></div></li>
 <li><div><h3> Christmas Tokens only at Christmas</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The Christmas tokens now only come from the event: recover the gifts stolen by the goblins of the Grynch clan and take them to the Ruprecht in Vega.</p><ul>
 <li> There were two examples of loot that were linked: tokens in every monster, all year long, and an extra platinum coin in the Dragon.</li>
 <li>Ruprecht understands names with capitals, accepts a “no” and does not charge if you do not have room for the prize.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/428feb9"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/428feb9"> See in GitHub</a></p></div></li>
 <li><div><h3> Missions, banks, achievements and difficulty of the bosses</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The old library, from which came the functions used by all the other scripts, came out in one piece. The mission log, the NPC talk, the bank, the blessings and the difficulty of the bosses were redone on the server itself.</p><ul>
-<li>A NPC becomes banker with a line, and travel discounts stay in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/npcs/README.md"> one file only</a>.</li>
-<li>The achievements and what each asks stay in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/achievements/README.md"> simple files</a>, as well <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/boss-difficulty/README.md">the difficulty of the bosses</a>.</li>
+<li>A NPC becomes banker with a line, and travel discounts stay in <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/npcs/README.md"> one file only</a>.</li>
+<li>The achievements and what each asks stay in <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/achievements/README.md"> simple files</a>, as well <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/boss-difficulty/README.md">the difficulty of the bosses</a>.</li>
 <li>The postman with the right post will pay less on the trips. Ask for the trip twice in a row does not charge no more without traveling.</li>
 <li> Changing coins in the bank is one step.</li>
 <li>To Outfox a Fox appears in the mission log.</li>
 <li>The present from Rottin Wood and the Married Men, her trap and poison in the cauldrons of snakes work.</li>
 <li>The deaths of Glooth Horror and Heart of Destruction bosses never fail again, and whoever freezes in Barkless&#x27;s fight at Cults of Tibia comes to his senses.</li>
 <li>Proficiency catalysts refuse items that have nothing more to learn, rather than being lost.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/21b1c8b"> See in GitHub</a></p></div></li>
-<li><div><h3>Shop, Task Board, map, daily prize and calendar</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The five large windows have been redone. Charge, count and deliver now is with the server itself, and what each owner wants to change has remained in simple files, a guide for each: <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/store/README.md"> shop</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/task-board/README.md">Task Board</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/cyclopedia-map/README.md">map</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/daily-reward/README.md"> daily prize</a>, <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/events/README.md"> events of the year</a>and<a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/anniversary-calendar/README.md"> Birthday calendar</a>.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/21b1c8b"> See in GitHub</a></p></div></li>
+<li><div><h3>Shop, Task Board, map, daily prize and calendar</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The five large windows have been redone. Charge, count and deliver now is with the server itself, and what each owner wants to change has remained in simple files, a guide for each: <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/store/README.md"> shop</a>, <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/task-board/README.md">Task Board</a>, <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/cyclopedia-map/README.md">map</a>, <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/daily-reward/README.md"> daily prize</a>, <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/events/README.md"> events of the year</a>and<a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/anniversary-calendar/README.md"> Birthday calendar</a>.</p><ul>
 <li>A wrong written price or prize is warned when opening the server, with the file and the reason.</li>
 <li> Products with your rule can still call a script, and coins come back if it fails.</li>
 <li>The week&#x27;s deliveries draw between 287 items. Before it was 9.</li>
@@ -375,8 +377,8 @@
 <li> Opening the store in a quick connection no longer shows “You are exhausted”.</li>
 <li>The stopped server uses about 14 MB less, and 28 MB less at peak when opening, measured before and after.</li>
 <li>Scripts may ask if an event is happening and how much it gives.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/fd5b662"> See in GitHub</a></p></div></li>
-<li><div><h3> Tibiadrome, prepared, charms and fights by stages</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The Tibiadrome was redone from the game manual, and boss fights that change phase won a short format, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/fights/README.md">a guide</a> to create your own.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/fd5b662"> See in GitHub</a></p></div></li>
+<li><div><h3> Tibiadrome, prepared, charms and fights by stages</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The Tibiadrome was redone from the game manual, and boss fights that change phase won a short format, with <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/fights/README.md">a guide</a> to create your own.</p><ul>
 <li>In the arena, potions of life and mana, runes and ammunition do not end, and there is no experience or training.</li>
 <li> Trading points with Lorenzo is one step: no room for the prize, nothing is charged. Prepared winnings that cannot fit wait for you.</li>
 <li>Awards that are mobile, such as the plushs and the Badge Arena, arrive in a decoration kit.</li>
@@ -386,17 +388,17 @@
 <li> If everyone leaves or falls, the fight ends and the room is free.</li>
 <li>The preparation of physical damage has gone from 8% to 16%, and the one of charms only strengthens those who give elemental or physical damage.</li>
 <li>The numbers of each charm stay on a line, easy to change.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6bd77be"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6bd77be"> See in GitHub</a></p></div></li>
 <li><div><h3>Bans and controls</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The commands of the players and the team were rewritten in the language of Kinetix, one by one, with security review. And now you can banish the game.</p><ul>
 <li>A ban would only be on the next entrance.</li>
 <li>Bans add up, as in the officer, and there&#x27;s an address ban on serious cases.</li>
 <li>The server also respects what was decided on the site: banned address and frozen account, whole or only in the economy.</li>
 <li>No one on the team decides on anyone in the same position or above, and every command of it is noted.</li>
 <li>The commands explain how they are used when something is missing, and <i>!commands</i> Shows only what you can use.</li>
-<li> Creating a command is short: you write what it receives, and the server reads and checks. There&#x27;s <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">a guide</a>.</li>
+<li> Creating a command is short: you write what it receives, and the server reads and checks. There&#x27;s <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/README.md">a guide</a>.</li>
 <li> They&#x27;re out. <i>!autoloot</i>, <i>!emote</i>and<i>!hiddenshop</i>, which had no effect, and the commands that only served for testing.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/35a07a3"> See in GitHub</a></p></div></li>
-<li><div><h3>Server floors, weapons and routines</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>Water, traps, level plates, snow, oven, blasting arrows, initial items, beginner blessings, rest, training out of the game, family members, mandatory name change and daily rescue were rewritten in Kinetix language, with <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/scripts/README.md">a guide</a> to create your own.</p><ul>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/35a07a3"> See in GitHub</a></p></div></li>
+<li><div><h3>Server floors, weapons and routines</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>Water, traps, level plates, snow, oven, blasting arrows, initial items, beginner blessings, rest, training out of the game, family members, mandatory name change and daily rescue were rewritten in Kinetix language, with <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/scripts/README.md">a guide</a> to create your own.</p><ul>
 <li>Four postures that did nothing in the fights now work: Divine Defiance, Shared Conservation and the two auras of the Sorcerer.</li>
 <li>Special arrows don&#x27;t call each shot a script anymore, and the shot with them went back to training skill.</li>
 <li>The double loot of the creature of the day, the prey and the Wheel gems are drawn by the server itself.</li>
@@ -405,8 +407,8 @@
 <li>The relative always appears: before he could be invisible to those who had not chosen his appearance.</li>
 <li> Those who lose the premium also lose the familiar appearance of the vocation, and receive it back when renewing.</li>
 <li>Fifty-one old files came out. Part of them repeated what the server already does on its own.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f8ef8e1"> See in GitHub</a></p></div></li>
-<li><div><h3>Slide show on console</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p> When opened, the server first shows the name Kinetix Server, the version, the author, Lucas Giovanni, the license and the project address. Opening messages come right below.</p><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/953c16d"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f8ef8e1"> See in GitHub</a></p></div></li>
+<li><div><h3>Slide show on console</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p> When opened, the server first shows the name Kinetix Server, the version, the author, Lucas Giovanni, the license and the project address. Opening messages come right below.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/953c16d"> See in GitHub</a></p></div></li>
 <li><div><h3>Use items and map objects</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>Bags, special dishes, mounts and clothing in item, toys, coins, potion barrels, carpets, windows, beds and lamps were rewritten in short lists: 1,112 types of item. To create a new bag or change a chance, just move on a line, with a guide next door.</p><ul>
 <li>Charging and delivering now is one step: if something goes wrong, nobody loses what they paid for or gets twice.</li>
 <li>Mounts, clothes and family members that the player already has no longer spend the item.</li>
@@ -416,12 +418,12 @@
 <li> Opening a carpet from a pile spends one, not the whole pile. The bed kit only changes the bed if both parts are there.</li>
 <li> Surprise bags, rust, slime, ticket, cuckoo and clay follow the chances counted by officers&#x27; players.</li>
 <li>The fantasy lasts 5 hours, and the Demonic Candy Ball has the effects that players count on.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/953c16d"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/953c16d"> See in GitHub</a></p></div></li>
 <li><div><h3> Monsters come walking home</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>A monster lured away now returns on foot by the way he did, as soon as he lost the target, as CipSoft announced in 2010. Before he was taken straight when no one saw.</p><ul>
 <li> Monster away from home and untargeted no longer stands in front of the players.</li>
 <li> Anyone who can&#x27;t reach the target starts attacking another player who can reach.</li>
 <li> Finding the way to the player costs about 40% less time from the server, measured with 60 monsters around a person.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b11ca1c"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b11ca1c"> See in GitHub</a></p></div></li>
 <li><div><h3>Monster and NPC tables</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The 1,699 monsters and almost all NPCs have been rewritten in a short format, made for those who want to create their own: life, clothing, speech, loot, attacks, shop, trips and answers stay in sight, and only write what escapes the common. The files have 166,000 lines less, there is a guide to each folder, and a write error is warned with the file and the line.</p><ul>
 <li> Each was compared to the old version, so that it would only change what was wrong.</li>
 <li> Seven items that never fell now fall, in Morgaroth, The Scourge of Oblivion, Brokul, Grand Master Oberon, Scarlett Etzel and other bosses.</li>
@@ -431,7 +433,7 @@
 <li>The NPC from Rock in a Hard Place store now has something to sell, and Pydar cures whoever&#x27;s burning.</li>
 <li>Stores divided into lists show the names always in the same order, and words that were never understood now are.</li>
 <li> Files made for Canary are still working.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/8859871"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/8859871"> See in GitHub</a></p></div></li>
 <li><div><h3> Tabled Monster Magics</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The 300 magics that monsters use have been rewritten in the same short format as players&#x27; magic: area, element, effect, slowness, curse, invocation and speech are in sight. A guide explains each option, and a write error is warned with the file and the line.</p><ul>
 <li>Plaguesmith&#x27;s wave, Souleter&#x27;s wave, and Gorella&#x27;s ring blow now hurt.</li>
 <li>The blows that should lower the shielding skills are now dropping.</li>
@@ -442,7 +444,7 @@
 <li>An aide named is born next door if the seat is taken.</li>
 <li>296 old magics that no monster ever used came out.</li>
 <li> Other than that, the damage and the areas continue as before.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/120c156"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/120c156"> See in GitHub</a></p></div></li>
 <li><div><h3>All the magic and runes of players in table</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The missing ones were rewritten in the same format as the others: postures, avatars, family members, invocations, group magic, home magic, chains of blows, magical walls and more. The one who assembles a server finds them all in a single folder, with a guide next door.</p><ul>
 <li>Magic Wall and Wild Growth now block the way. They&#x27;d show up before, but we could get through.</li>
 <li>You can&#x27;t put one wall on top of another anymore. Rune is not worn out.</li>
@@ -450,39 +452,39 @@
 <li>The aim magics, like Divine Grenade and Death Echo, warn when the place is too far away, without spending mana.</li>
 <li>Monk&#x27;s physical blows in current and in area pass through the target&#x27;s armor.</li>
 <li>Rune Ultimate Healing isn&#x27;t good enough for Monk, like the official client.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/be29e81"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/be29e81"> See in GitHub</a></p></div></li>
 <li><div><h3> Less memory with open server</h3><time datetime="2026-12-27">December 27, 2026</time></div><div><p>The full server, stopped and without players, has gone from 295 to about 272 MB. It now cleans what scripts leave behind while loading, and not only at the end.</p><ul>
 <li> Opening the server takes 0.3 seconds more.</li>
 <li> Nothing changes in the game.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/7c69d62"> See in GitHub</a></p></div></li>
-<li><div><h3> Blank rune only purchased or found</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The magic that created blank runes came out, because it doesn&#x27;t exist in the official client. The rune is still on sale in the NPCs, and several monsters drop it.</p><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/26efbf9"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/7c69d62"> See in GitHub</a></p></div></li>
+<li><div><h3> Blank rune only purchased or found</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The magic that created blank runes came out, because it doesn&#x27;t exist in the official client. The rune is still on sale in the NPCs, and several monsters drop it.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/26efbf9"> See in GitHub</a></p></div></li>
 <li><div><h3> Create table runes and arrows</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The 39 magics that create runes, arrows, Enchanted Spear and Wand of Darkness now remain in one file. The one who assembles a server changes there the created item, the quantity, the mana, the soul and the waiting.</p><ul>
 <li> If the item written does not exist, the player does not lose the blank rune, the mana or soul.</li>
 <li> Creating the Practice Magic Missile Rune no longer leaves the player in a fight and works in a protection zone, like the others.</li>
 <li> Other than that, it&#x27;s all still the same as before.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/0f1f157"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/0f1f157"> See in GitHub</a></p></div></li>
 <li><div><h3>Magic by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The players&#x27; magic and runes were compared with the official client&#x27;s data.</p><ul>
 <li>The spells that create runes now appear on the client&#x27;s magic list and show the wait.</li>
 <li> Seventeen spells began to ask for a promoted vocation, such as Blood Rage, Protector, Sharpshooter and Monk&#x27;s virtues.</li>
 <li>The Paralyse rune counts as an attack, no longer as a support.</li>
 <li>The Magic Practice Missile Rune created by magic is the right rune. Light Stone Shower and Lightest Missile can no longer be created by magic.</li>
 <li>The visual effects of 25 spells and runes were corrected, such as Ignite, Curse and Icicle.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/89d6ee5"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/89d6ee5"> See in GitHub</a></p></div></li>
 <li><div><h3>Magic and runes easy to change</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Those who mount a server now change 80 spells and 26 runes in short tables: level, mana, wait, damage, area and effect are in sight, one below the other.</p><ul>
 <li>A guide explains each option. If something is written wrong, the server says the file, the line and the reason.</li>
 <li>Monk&#x27;s attack spells healed the target instead of hurting. Now they hurt.</li>
 <li>Light Stone Shower Rune, Lightest Missile Rune and Practice Magic Missile Rune now serve the same vocations as in the official client.</li>
 <li> Other than that, damage, healing, area and waiting continue as before.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/bc27b01"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/bc27b01"> See in GitHub</a></p></div></li>
 <li><div><h3>Lighter deposit</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Stepping in front of the closet shows how many items are in the warehouse. Before, with 2,000 items stored, this account held the server for 19 milliseconds of second at each step; now it takes 0.05.</p><ul>
 <li>The message shows the limit that the deposit actually has and appears only once, even between two cabinets.</li>
 <li>The old door scripts came out: only those of Kinetix himself.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/1e6908a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1e6908a"> See in GitHub</a></p></div></li>
 <li><div><h3>Rope and shovel</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The common work of the rope and the shovel now belongs to the server himself. What missions ask of them continues in scripts, easy to change.</p><ul>
 <li>Rope points, holes, loose stones and sand are on an editable list.</li>
 <li>Magic Rope magic works in the same places as the rope and no longer leads to the protection zone who is prevented from entering.</li>
 <li>The rope doesn&#x27;t bring bodies yet reserved to anyone who killed or items trapped by a mission.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/a9d3c62"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/a9d3c62"> See in GitHub</a></p></div></li>
 <li><div><h3>Stairs, food and potions</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Every server needs them, so now Kinetix himself takes care of it, no scripts.</p><ul>
 <li> Drinking a potion became about 13 times lighter for the server.</li>
 <li>Foods and potions are in two easy to edit lists. A script can still change what an item does.</li>
@@ -491,30 +493,30 @@
 <li>Stairs of garnish, with no free space on top, lead nowhere.</li>
 <li> Correction: Jean Pierre&#x27;s dishes counted each for themselves again.</li>
 <li> Correction: squares of water inside houses disappeared from the map.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f3a447d"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f3a447d"> See in GitHub</a></p></div></li>
 <li><div><h3>Lighter NPCs</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The more than a thousand NPCs now use one base only. For the player, they talk and sell as before.</p><ul>
 <li>The memory used by scripts dropped from about 40 MB to 32.5 MB.</li>
 <li> With one player near each NPC, the server&#x27;s work with them fell to about a third.</li>
-<li> Creating an NPC made it easier: the file only says what it is, what it sells and what it answers. One <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/npcs/README.md">short guide</a> It shows how.</li>
+<li> Creating an NPC made it easier: the file only says what it is, what it sells and what it answers. One <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/npcs/README.md">short guide</a> It shows how.</li>
 <li>Old format NPC files continue to work.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b6fa28f"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b6fa28f"> See in GitHub</a></p></div></li>
 <li><div><h3> Lion’s Rock and Kilmaresh Stones</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> What these two missions ask for from stones was rewritten in Kinetix&#x27;s language, with the rules conferred on the officer&#x27;s player guides.</p><ul>
 <li>The four Lion’s Rock stones can be put in any order, and by more than one player. Before, the order was fixed.</li>
 <li> If a flame goes out, just put another stone in it.</li>
 <li>The source&#x27;s prizes have the odds counted by the officer&#x27;s players, and Green Gem is off the list.</li>
 <li>The journal shows the correct inscription as it reads.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/d793d0a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/d793d0a"> See in GitHub</a></p></div></li>
 <li><div><h3>Enchanted stones and Feyrist</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> What the stones do is rewritten in Kinetix&#x27;s language, with the rules conferred on the officer&#x27;s player guides.</p><ul>
 <li>Guns, arrows and stones are no longer enchanted, as in the officer since 2017.</li>
 <li>Rainbow Shield, Firewalker Boots, Helmet of the Ancients and Dracoyle Statue still accept stones.</li>
 <li>The enchanted Rainbow Shield lasts 15 minutes, no more 20, and the Dracoyle Statue 8 days, no more 7.</li>
 <li>Spin Dracoyle Statue no longer changes if it&#x27;s lit.</li>
 <li>The Elemental Spheres machine warns when it already has the 20 stones and does not spend the ones left over.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/e1a306a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/e1a306a"> See in GitHub</a></p></div></li>
 <li><div><h3>Wood grinder</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Moer mission items was rewritten in the language of Kinetix, with the rules conferred on the officer&#x27;s player guides.</p><ul>
 <li>The grinder also accepts skulls and nuggets of gold and silver. Rather, only the enchanted sapphire and green crystal chip.</li>
 <li>The powder that doesn&#x27;t fit in the backpack is at the player&#x27;s feet.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/da8ff8e"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/da8ff8e"> See in GitHub</a></p></div></li>
 <li><div><h3> Breaking objects with weapons</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Breaking furniture, crates and webs was rewritten in the language of Kinetix, with the rules conferred on the officer&#x27;s player guides.</p><ul>
 <li>All the hand-to-hand weapons that the client allows are used to break down. It&#x27;s about 500. Before, just over 70, the older ones.</li>
 <li> Another 90 objects break, like statues, chimneys, shelves and Venore furniture.</li>
@@ -523,7 +525,7 @@
 <li> Spider eggs crack when used, they may be empty and come back after a while.</li>
 <li>At Against the Spider Cult Quest you have to break all four eggs.</li>
 <li>The nomad cave of Arito’s Task closes after someone enters.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/e24a87f"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/e24a87f"> See in GitHub</a></p></div></li>
 <li><div><h3>Mission Tools</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> What missions ask of rope, shovel, pick, crowbar, spoon, scythe and knife was rewritten in Kinetix&#x27;s language, a file per mission, and checked on the officer&#x27;s player guides.</p><ul>
 <li>At The Ice Islands, each of the three cracks counts once, and the ingredients have been waiting and time of day.</li>
 <li>The museum&#x27;s seven crystals at The Secret Library work first, only part of them.</li>
@@ -531,7 +533,7 @@
 <li>The three dragon tears of The Gravedigger of Drefia each have their own text.</li>
 <li>Yalahar&#x27;s pipes and the Emperor&#x27;s beard only respond to those who are in this part of the mission.</li>
 <li>The monsters and the disguise these missions bring appear as they should.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6e18277"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/6e18277"> See in GitHub</a></p></div></li>
 <li><div><h3> Tools in Kinetix language</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Rope, shovel, pickaxe, machete, scythe, kitchen knife, crushers, clocks and agent tools were rewritten, with the rules conferred on official player guides.</p><ul>
 <li>The rope doesn&#x27;t pull monsters anymore, and now it also pulls from the open holes with the shovel.</li>
 <li> Whoever&#x27;s on the loose rock falls when it&#x27;s opened.</li>
@@ -539,7 +541,7 @@
 <li> Agent tools don&#x27;t break objects anymore, and they warn you when they&#x27;re stuck.</li>
 <li> What doesn&#x27;t fit in the backpack stays at the player&#x27;s feet.</li>
 <li> Clicking on those who are on the loose stone also opens the stone.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/7bdbd8f"> See in GitHub</a>and the<a href="https://github.com/lucasgiovannibr/kinetix-server/commit/ff5c650"> correction</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/7bdbd8f"> See in GitHub</a>and the<a href="https://github.com/kinetix-hub/kinetix-server/commit/ff5c650"> correction</a></p></div></li>
 <li><div><h3> Chiefs by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The rules of loot and bosses were checked with CipSoft&#x27;s manual, client, and news.</p><ul>
 <li> Every death of the boss of the day counts as three, before counting as four.</li>
 <li>The boss and creature of the day change in the save server, even with the server on. Before they only changed when restarting.</li>
@@ -547,13 +549,13 @@
 <li>The first change of the chosen boss is free again for every save server. Before the price just went up.</li>
 <li>The difficulty of the bosses is no longer limited. It used to stop at 30.</li>
 <li> Winning in difficulty 0 also releases up to 3.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b21c84a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b21c84a"> See in GitHub</a></p></div></li>
 <li><div><h3>Party by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The experience division was checked with the manual, client texts and CipSoft news.</p><ul>
 <li> Every party already starts sharing the experience, before the leader had to call.</li>
 <li>It only counts how to participate in hurting an aggressive monster or curing someone from party. It was better to hurt another player or heal a stranger.</li>
 <li>The part of the experience that lies with the invocation of a member leaves before the division.</li>
 <li>In the hunting session, using the leader&#x27;s prices requires premium.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/3f86a5a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3f86a5a"> See in GitHub</a></p></div></li>
 <li><div><h3> Death by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> What is lost at death was checked with the game manual.</p><ul>
 <li> Twist of Fate also protects the Amulet of Loss, and you only spend it when there&#x27;s something to protect.</li>
 <li>Losers get an empty bag instead.</li>
@@ -562,7 +564,7 @@
 <li> Each blessing saves 8% at any level. Rather, five blessings were worth 50% up to level 23.</li>
 <li>On level 7 you also lose experience.</li>
 <li>The chance of losing each item dressed was exact: 4.5% with two blessings and 2.5% with three, not 4% and 2%.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/50f9865"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/50f9865"> See in GitHub</a></p></div></li>
 <li><div><h3> Fighting for official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Damage, defense and critical hits were checked with the manual, client texts and CipSoft news.</p><ul>
 <li> From level 500, the level adds less damage and less healing. Before it added 1 point every 5 levels forever, in weapons and almost all magics and runes.</li>
 <li>Weapons away use the same account as the others. They used to beat a little harder.</li>
@@ -571,7 +573,7 @@
 <li> Shields defend 30% more and spellbooks 60% more. Defense no longer drops by half while player attacks.</li>
 <li>Magic and runes no longer spend the two blocks of each shift.</li>
 <li>The weapons have lost their own critical hit chance, which now comes from proficiency and imbuements. The common blows of the monsters have won 1%.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/af0b78a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/af0b78a"> See in GitHub</a></p></div></li>
 <li><div><h3>Prey, charms and imbuements by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>The three systems were checked with the client&#x27;s manual and texts.</p><ul>
 <li>Free account can buy the second prey space. Before the purchase only opened the third.</li>
 <li> When the prey is over, the new list needs to be requested. I used to have one for free.</li>
@@ -580,11 +582,11 @@
 <li> Charm Expansion takes the charm limit off the free account as well.</li>
 <li> Returning all charms is free the first time.</li>
 <li>Item dress no longer gets imbuement: you have to take it off first.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f550f94"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f550f94"> See in GitHub</a></p></div></li>
 <li><div><h3>World rules conferred</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Day and night, walking, player standing still and items on the ground were compared to the official Tibia.</p><ul>
 <li> What stays on the ground disappears once a day, in the save server. Before cleaning went by every hour.</li>
 <li>The sun sets at 6 p.m. from the game clock, not 5:30 p.m. NPCs and missions that depend on the night follow.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9371e61"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9371e61"> See in GitHub</a></p></div></li>
 <li><div><h3>Conversation and complaints by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Conversation, complaints, inspection and friends were checked with the client&#x27;s manual and texts.</p><ul>
 <li>Free account only screams and talks in World Chat and English Chat from level 20. Before the limit was only for ads, and a expired Premium still counted.</li>
 <li> After four messages in a row, it will fit one every 2.5 seconds, not every 1.5.</li>
@@ -593,13 +595,13 @@
 <li>The scream reaches 31 paces, measured by players on the officer. Before it was 18 by 14.</li>
 <li> Each account can have up to 20 complaints waiting for an answer.</li>
 <li>Premium accounts only invite friends.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/afb2d26"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/afb2d26"> See in GitHub</a></p></div></li>
 <li><div><h3>Market by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Market, purchases in NPC and bank were checked with the official manual.</p><ul>
 <li>A new offer closes business on time with those who already ask for the same price or better.</li>
 <li>The market only uses the bank&#x27;s money.</li>
 <li> History keeps the last 600 offers, not just the last 30 days.</li>
 <li>Price statistics change once a day.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/0fec0cb"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/0fec0cb"> See in GitHub</a></p></div></li>
 <li><div><h3>Houses by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p>Houses, hires and beds were checked with the client&#x27;s manual, support and texts.</p><ul>
 <li>In the transfer, what is in the house is for the new owner. Before everything went to the old inbox; now only the items of the store and the hired ones.</li>
 <li>The lists of doors continue after the transfer, and the rent expires the same day as before.</li>
@@ -607,11 +609,11 @@
 <li>The house lists understand <code>*</code>and<code>?</code> in the middle of the names, <code>*@Guilda</code>and<code>!</code> to exclude.</li>
 <li>Subdono only opens the doors on the list, and only changes the guest list with Premium.</li>
 <li>The date of the lease is no longer running when the server opens a few seconds earlier.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b04209c"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b04209c"> See in GitHub</a></p></div></li>
 <li><div><h3> Charm price and rhythm of the faithful</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Three CipSoft ads were compared to the server, number by number.</p><ul>
 <li> Returning all charms was too expensive above level 100. At level 500 is 4,500,000 gold, not 5,600,000.</li>
 <li>A new fiendish appears every 2 minutes and 15 seconds, not every 4 and a half minutes.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/e2a11ad"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/e2a11ad"> See in GitHub</a></p></div></li>
 <li><div><h3>Forge, monsters influenced and houses influenced by official rules</h3><time datetime="2026-12-26">December 26, 2026</time></div><div><p> Eight more rules were checked with CipSoft&#x27;s manual, ads and replies. What was different was fixed.</p><ul>
 <li> Each accumulation of an influenced monster gives 10% more experience. The faithful give 150% more; before giving 100%.</li>
 <li>Up to 4 fiendish monsters in the world, and not 3. A new one appears every 4 1/2 minutes while there is vacancy.</li>
@@ -621,21 +623,21 @@
 <li> Convert dust and slivers and increase the limit of dust valley anywhere. Fusing and transferring remain only in the forge.</li>
 <li>The date to leave a house or transfer it goes up to 30 days, not 31.</li>
 <li> Necklaces don&#x27;t waste any cargo on blows that don&#x27;t cause any damage.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/4a19efb"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/4a19efb"> See in GitHub</a></p></div></li>
 <li><div><h3>Loot and bosses by official rules</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>Four rules were checked with the manual and the CipSoft ads. Three now have official origin.</p><ul>
 <li>The body can&#x27;t be moved in the first 10 seconds, and it&#x27;s from the character who did the most damage, adding up to his creatures.</li>
 <li>Healing the others counts for the boss&#x27; reward, as long as the boss has been hurt at least once.</li>
 <li> Whoever dies against a boss and comes back to the game doesn&#x27;t lose what he did in the fight anymore.</li>
 <li>The chief&#x27;s body now brings the bag in which everyone sees and takes their own part, without having to go to the trunk.</li>
 <li>Onslaught and critical add up, as it was here.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/8f20ac1"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/8f20ac1"> See in GitHub</a></p></div></li>
 <li><div><h3>Raids at the pace of the officer</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The raids would come back in a few hours or days, and the countdown would start again every time. Now each one has its own break, and the date will be saved.</p><ul>
 <li> Most come back after 15 to 30 days. Every boss has his break.</li>
 <li> Several raids can happen at the same time.</li>
 <li>The remaining monsters leave a few hours later, always before the save server.</li>
 <li> Warnings and waves were redone based on TibiaWiki, and raids were missing. That&#x27;s 122 in total, and two of them only come when the team calls.</li>
 <li>For the team: <code>/listraid</code> shows when each raid comes, and the raids are in simple files, one per region.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b02155e"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b02155e"> See in GitHub</a></p></div></li>
 <li><div><h3>Dummie and statues on carpets</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The dummy of Adventurers&#x27; Guild replied that the object could not be used, because the carpet underneath it was taken by the target.</p><ul>
 <li> Using something on a fixed object now goes for him, not the carpet.</li>
 <li> Looking at a statue, wall or dummy shows the object, not the floor.</li>
@@ -783,10 +785,10 @@
 <li>The present is given only once, even if the server falls in the middle.</li>
 <li>The site learns when each character entered and left for the last time.</li>
 <li> Those who take care of the server choose how many days are needed. At first, it comes off.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/94d7ff1"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/94d7ff1"> See in GitHub</a></p></div></li>
 <li><div><h3>Server ready to download</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>Now there are packages for Windows and Linux, without having to compile anything.</p><ul>
-<li>The page of <a href="https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev">downloads</a>  There&#x27;s always the younger version that passed the tests.</li>
-<li>The package brings only the server. MySQL, Canary with the map and bank, the <a href="https://github.com/lucasgiovannibr/kinetix-aac">website</a> and <a href="https://github.com/lucasgiovannibr/kinetix-otc"> client</a>  They&#x27;re installed separately.</li>
+<li>The page of <a href="https://github.com/kinetix-hub/kinetix-server/releases/tag/dev">downloads</a>  There&#x27;s always the younger version that passed the tests.</li>
+<li>The package brings only the server. MySQL, Canary with the map and bank, the <a href="https://github.com/kinetix-hub/kinetix-aac">website</a> and <a href="https://github.com/kinetix-hub/kinetix-otc"> client</a>  They&#x27;re installed separately.</li>
 <li>The file <i> READ ME.txt</i> It explains every step.</li>
 </ul></div></li>
 <li><div><h3>Tibia Coins on the market</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p> Players now buy and sell transferable coins for gold, right on the market.</p><ul>
@@ -794,13 +796,13 @@
 <li> Whoever buys gets paid in the account, even out of the game. If the server falls in the middle, nothing is lost or paid twice.</li>
 <li> Non-premium accounts can also offer coins.</li>
 <li>The details button in the store history shows the price, the gold and how much of the offer has already been sold.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/47ca318"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/47ca318"> See in GitHub</a></p></div></li>
 <li><div><h3> Death windows and unfair fight</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The window of death now changes as it happened, as in the official client.</p><ul>
 <li>Who gets killed by players who add up more levels loses less, up to 80% less.</li>
 <li>Newbies have Adventurer&#x27;s Blessing: they don&#x27;t lose anything when another player kills them.</li>
 <li>Dying in an arena shows the window of death without penalty.</li>
 <li>The window of blessings warns those who are protected by it.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/c822ee1"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/c822ee1"> See in GitHub</a></p></div></li>
 <li><div><h3>Shop with Tibia Coins</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The game store now charges the coins from the player&#x27;s account.</p><ul>
 <li> Accepts common and transferable Tibia Coins. What is only visual continues to accept Cosmetic Tokens.</li>
 <li> Sells mounts, clothes, contractors, experience bonuses, premium, items, name change and other services.</li>
@@ -808,20 +810,20 @@
 <li> If the purchase cannot be delivered, the coins return, even if the server falls in the middle.</li>
 <li>The experience bonus is more expensive with each purchase on the same day.</li>
 <li> Those who died without blessings can recover part of the loss until 24 hours later.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/85443d0"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/85443d0"> See in GitHub</a></p></div></li>
 <li><div><h3> Hired from the house (hirelings)</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The owner of a house now can call his contractors to work on it.</p><ul>
 <li>Use the lamp inside the house itself calls the hired one; he returns to it when the owner asks.</li>
 <li> According to the skills purchased, he&#x27;s a banker, merchant, cook or opens the stash.</li>
 <li>House guests are also attended, but only the owner changes his clothes or sends him away.</li>
 <li> Whoever loses the house gets the hires back in the inbox at the store.</li>
 <li>Old character contractors come along.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/c912fb6"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/c912fb6"> See in GitHub</a></p></div></li>
 <li><div><h3>Echo Raids and Echo Wardens</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p> Echoes now appear in the hunting grounds and call small raids.</p><ul>
 <li> Stepping on an echo, or using it, brings eight normal creatures, four influenced or one Echo Warden with four more.</li>
 <li>Warden makes the creatures around him stronger and always gives dust, a basic scroll and a catalyst.</li>
 <li>The first victory over each creature&#x27;s Warden gives charm points and is marked in the bestiary.</li>
 <li> Dead creatures can also leave an echo.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/a1c3a69"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/a1c3a69"> See in GitHub</a></p></div></li>
 <li><div><h3>Soulpit and Animus Mastery</h3><time datetime="2026-12-25">December 25, 2026</time></div><div><p>The Soulpit obelisk now accepts soul cores and opens the arena.</p><ul>
 <li>That&#x27;s four waves, for up to five players, with 10 minutes. The last one brings a much stronger creature with one of three powers.</li>
 <li> Whoever wins wins wins the mastery of the creature: more experience in it, shown in the message and in the bestiary.</li>
@@ -829,14 +831,14 @@
 <li> Faithful creatures leave nuclei and prisms.</li>
 <li>The maestrias of ancient characters come together.</li>
 <li> Correction: use items by shortcut or by the action bar was refused.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/08c7935"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/08c7935"> See in GitHub</a></p></div></li>
 <li><div><h3>Hazard in Gnomprona</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>Gnomadness now changes the danger level of the Gnomprona Gardens.</p><ul>
 <li> Each level gives more experience, and the creatures beat harder and dodge more.</li>
 <li>In group, it is worth the lowest level among all, shown next to the name.</li>
 <li> Winning The Primal Menace at the highest level released opens the next, without stopping at 12.</li>
 <li> Pods and Plunder Patriarch appear according to the level.</li>
 <li> There are no loot bonuses, as in the official since September 2026.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/aa8ada2"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/aa8ada2"> See in GitHub</a></p></div></li>
 <li><div><h3>More scripts working</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The missing script functions fell from 102 to 67. Those who read the bank directly and locked the Tibiadrome were remade.</p><ul>
 <li> Tibiadrome holds the ranking and delivers each prize once.</li>
 <li>The preparations (concoctions) work, appear in Cyclopedia and continue after restarting the server.</li>
@@ -844,68 +846,68 @@
 <li>The clothing memorial shows who has every part.</li>
 <li> Experience bonus for low levels, and birth of monsters faster in the improved areas.</li>
 <li> Correction: some functions counted as ready would fail in use. The conference now finds them.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/1e09774"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1e09774"> See in GitHub</a></p></div></li>
 <li><div><h3> Bosses in difficulty</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The three-boss lever now opens the window where the leader chooses the difficulty of the fight, from 0 to 30.</p><ul>
 <li>Life, damage and loot follow the chosen level, and win releases higher levels.</li>
 <li> Anyone in front of the lever can cancel, and the window closes if anyone leaves the place.</li>
 <li> Correction: The chief prize did not reach the reward chest with the actual items of the game.</li>
 <li>The server can load more than one map file.</li>
 <li>New ranking with the greatest difficulty won against Phosphorus.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/e57a94a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/e57a94a"> See in GitHub</a></p></div></li>
 <li><div><h3>The team reads the complaints in the game</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The command <i>/reports</i>  opens the list of what the players denounced on their own client.</p><ul>
 <li> Each complaint shows who denounced, against whom, the rule, the words spoken and the place.</li>
 <li>You can go to the place and score as settled. Keep your mind on who did it.</li>
 <li>The team is warned when they enter and when a new report arrives.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/726838f"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/726838f"> See in GitHub</a></p></div></li>
 <li><div><h3>Beds and offline training</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p> Sleeping in a bed now takes the character out of the game to train and rest.</p><ul>
 <li>The client window asks what skill to train.</li>
 <li>The bed shows who sleeps in it, and the owner of the house can release it.</li>
 <li>The sleeper stays in bed if the server restarts, and comes back recovered.</li>
 <li>Bedlined houses now accept her two halves.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f869433"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f869433"> See in GitHub</a></p></div></li>
 <li><div><h3> Podiums, complaints, inspection and exiva options</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The server meets several requests from the client that were previously unanswered.</p><ul>
 <li> Podiums show clothes, creatures and bosses that the player has or knows.</li>
 <li>Complaints guard what was actually said.</li>
 <li>A world can be optional PvP, and in it each chooses who meets the exiva.</li>
 <li>You can see another player&#x27;s equipment, with his permission.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/3d53e65"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3d53e65"> See in GitHub</a></p></div></li>
 <li><div><h3>A long mission from beginning to end</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The Queen of the Banshees was made whole in the client: the seven stamps, the conversation with the Queen, the doors and the six trunks.</p><ul>
 <li>The progress remained correct after rebooting the server in the middle of it.</li>
 <li> Whoever didn&#x27;t do the mission doesn&#x27;t get past the doors, and every trunk only delivers once.</li>
 <li>Items without an article in the name, such as &quot;steel boots&quot;, no longer appear as &quot;steel boots&quot;.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/9d193fc"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9d193fc"> See in GitHub</a></p></div></li>
 <li><div><h3>Store, daily reward, tasks and calendar</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The four windows now respond and were used in play.</p><ul>
 <li>The store sells for Cosmetic Tokens. Tibia Coins are not yet accepted.</li>
 <li>The store, reward and calendar experience bonuses are worth on the hunt.</li>
 <li> Tasks mark your monsters, and elites make the fight harder.</li>
 <li>The food started working in the rest areas of the cities, double for premium.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/a058d73"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/a058d73"> See in GitHub</a></p></div></li>
 <li><div><h3> Rings, necklaces, and worn boots </h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>Items that only effect dresses now change when wearing and taking off.</p><ul>
 <li> They last for time or for blows, and what remains is saved in the item itself.</li>
 <li> They give skill, speed, regeneration, invisibility and mana shield.</li>
 <li>The mission warning on the screen began to show the mission name.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/1cd9a2a"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1cd9a2a"> See in GitHub</a></p></div></li>
 <li><div><h3>Search group and hunting analyzers</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>It made it easier to find company and see the result of the hunt.</p><ul>
 <li> List of groups with requests to enter and own channel.</li>
 <li>Loot, supplies, damage and healing of party, with market price or chosen by the leader.</li>
 <li> Correction: the potions healed without being spent.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/cd241f1"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/cd241f1"> See in GitHub</a></p></div></li>
 <li><div><h3> Weapons proficiency</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>Hunting teaches the character about the weapon he holds.</p><ul>
 <li> Each level releases a perk, which is worth while the gun is in hand.</li>
 <li>Up to two perks can be transformed and refined with dust.</li>
 <li> What the characters learned at Canary comes along.</li>
 <li>The Dust appears right since the entry into the game.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/8c20821"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/8c20821"> See in GitHub</a></p></div></li>
 <li><div><h3> Effects of the forge in combat</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The equipment levels began to act in the struggle.</p><ul>
 <li>Onslaught, Ruse, Momentum, Transcendence and Amplification.</li>
 <li>The damage messages warn when there was critical or Onslaught.</li>
 <li> Changing equipment updates the skill window.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/f8799bd"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f8799bd"> See in GitHub</a></p></div></li>
 <li><div><h3> Wheel of Destiny</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The full wheel, with gems, bonuses in combat and the magic she teaches.</p><ul>
 <li>It works for the five vocations.</li>
 <li>The Canary character wheel is imported.</li>
 <li>All the files in the code came to bring author and license.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b3352a1"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b3352a1"> See in GitHub</a></p></div></li>
 <li><div><h3>First publication</h3><time datetime="2026-12-24">December 24, 2026</time></div><div><p>The server reached GitHub already playable after the first stages of development.</p><ul>
 <li>Enter the world, walk, items, talk and save.</li>
 <li> Fight, magic, monsters, death and PvP.</li>
@@ -913,11 +915,11 @@
 <li>Party, guilds, friends and safe trade.</li>
 <li>Bestiary, prey, imbuements and the forge window.</li>
 <li>Lua scripts, supported by Canary.</li>
-</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/3084b5d"> See in GitHub</a></p></div></li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3084b5d"> See in GitHub</a></p></div></li>
 </ol></div></main>
 <footer>
 <div class="in">
-<p> Created and maintained by <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Open source under license <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. The origin of the third party content is in <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/README.md#créditos"> credits</a>.</p>
+<p> Created and maintained by <a href="https://github.com/lucasgiovannibr">Lucas Giovanni</a>. Open source under license <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/LICENSE">GPL-2.0</a>. The origin of the third party content is in <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/README.md#créditos"> credits</a>.</p>
 <p> Questions, mistakes and ideas: <a href="https://discord.gg/guYz4wAeTp">Kinetix Discord</a>.</p>
 <p> Independent project, no link with CipSoft. Tibia is a trademark of CipSoft GmbH. This site uses no art of the game.</p>
 </div>

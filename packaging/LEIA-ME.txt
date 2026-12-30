@@ -15,9 +15,9 @@ REQUIREMENTS
 
 1. MySQL 8 installed and running.
 2. The website, which creates accounts and handles client login:
-   https://github.com/lucasgiovannibr/kinetix-aac
+   https://github.com/kinetix-hub/kinetix-aac
 3. The game client:
-   https://github.com/lucasgiovannibr/kinetix-otc
+   https://github.com/kinetix-hub/kinetix-otc
    Build it yourself. The repository explains how and where to place the game files.
 4. Two files from your 15.40 client (assets in the official client,
    data/things/1540 in Kinetix OTC), copied to data/items with these names:
@@ -186,7 +186,7 @@ TROUBLESHOOTING
 - Windows may warn that the program is unknown because it is not digitally signed.
 - Linux: the package targets 64-bit Ubuntu 24.04, Debian 13 or later.
 
-Found a bug? https://github.com/lucasgiovannibr/kinetix-server/issues
+Found a bug? https://github.com/kinetix-hub/kinetix-server/issues
 
 
 LICENSE

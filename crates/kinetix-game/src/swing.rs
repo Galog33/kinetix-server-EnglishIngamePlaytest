@@ -46,17 +46,21 @@ pub struct SpecialAttack {
 /// What a player attacks with, worked out from what it holds.
 struct Attack {
     strike: Strike,
-    skill: FightSkill,
+    /// What it trains; nothing for wands and rods.
+    skill: Option<FightSkill>,
     range: u8,
     /// In a hundred; `None` never misses.
     hit_chance: Option<u32>,
+    /// What it gives back to who attacks.
     mana: u32,
     /// What is spent: slot, or the quiver, and the item type.
     spends: Option<(Place, u64)>,
     /// Lost now and then, in a hundred.
     breaks: u8,
-    /// A hand-thrown weapon, also spent during Tibiadrome practice.
+    /// Leaves the hand itself, and not a bow.
     thrown: bool,
+    /// An imbuement may turn part of it into an element.
+    turns: bool,
     /// Types with a script of their own.
     type_id: u16,
 }
@@ -202,11 +206,7 @@ impl World {
         if shoots && distance <= 1 {
             self.advise(id, Moment::TooClose);
         }
-        let converts = self.types.gear(attack.type_id).is_none_or(|gear| {
-            !matches!(gear.arm, Arm::Ammunition(_))
-                || self.ammunition_allows_conversion(attack.type_id, gear)
-        });
-        if converts
+        if attack.turns
             && let Some((number, turns)) = self.weapon_turns(id)
             && turn(&mut attack.strike.blow, turns)
         {
@@ -230,8 +230,8 @@ impl World {
                 attack.strike.area = Some(Arc::clone(area));
             }
         }
-        if attack.mana > 0 && self.spend_mana(id, attack.mana).is_err() {
-            return false;
+        if attack.mana > 0 {
+            self.give_mana(id, attack.mana, None);
         }
         // Only what is thrown is used up for practice.
         if let Some((place, item)) = attack.spends
@@ -258,14 +258,10 @@ impl World {
             .creature(id)
             .and_then(Creature::player)
             .is_some_and(|player| player.hit_counts);
-        if counts && attack.mana == 0 {
+        if let Some(skill) = attack.skill.filter(|_| counts) {
             // A shot that lands teaches as much as two blows.
-            let tries = if attack.skill == FightSkill::Distance {
-                2
-            } else {
-                1
-            };
-            self.train(id, attack.skill as usize, tries);
+            let tries = if skill == FightSkill::Distance { 2 } else { 1 };
+            self.train(id, skill as usize, tries);
         }
         if let Some((beside, percent)) = cleave {
             attack.strike.blow.lessen(percent);
@@ -288,10 +284,8 @@ impl World {
         from: Position,
         to: Position,
     ) -> Option<(Vec<CreatureId>, u32)> {
-        let percent: i32 = self
-            .worn_notes(id)
-            .map(|notes| i32::from(notes.cleave))
-            .sum();
+        let worn = self.worn_notes(id);
+        let percent: i32 = worn.map(|notes| i32::from(notes.cleave)).sum();
         let percent = u32::try_from(percent).ok().filter(|&it| it > 0)?;
         if crate::path::distance(from, to) != 1 {
             return None;
@@ -328,13 +322,14 @@ impl World {
             let skill = self.skill_level(id, 0);
             return Some(Attack {
                 strike: common(BARE_HANDS, None, skill, level, 100, Origin::Melee),
-                skill: FightSkill::Fist,
+                skill: Some(FightSkill::Fist),
                 range: 1,
                 hit_chance: None,
                 mana: 0,
                 spends: None,
                 breaks: 0,
                 thrown: false,
+                turns: false,
                 type_id: 0,
             });
         };
@@ -343,8 +338,9 @@ impl World {
         let reach = u8::try_from(self.perk(id, Gain::Range)).unwrap_or(0);
         let range = gear.range.max(1).saturating_add(reach);
         let sharp = self.perfect_shot(id, target) > 0;
-        let aim = |chance: u32, launcher_bonus: i8| {
-            let chance = chance.saturating_add_signed(launcher_bonus.into());
+        // Only bows and crossbows have a hit chance to add.
+        let aim = |chance: u32, more: i8| {
+            let chance = chance.saturating_add_signed(more.into());
             let chance = chance.saturating_add(self.perk(id, Gain::HitChance) / 100);
             Some(if sharp { 100 } else { chance.min(100) })
         };
@@ -357,32 +353,34 @@ impl World {
                 let from = Origin::Melee;
                 Some(Attack {
                     strike: common(attack, gear.element, known, level, strength, from),
-                    skill,
+                    skill: Some(skill),
                     range,
                     hit_chance: None,
-                    mana: gear.mana.into(),
+                    mana: 0,
                     spends: None,
                     breaks: 0,
                     thrown: false,
+                    turns: true,
                     type_id,
                 })
             }
             Arm::Launcher(kind) => {
                 let (place, number, ammunition, shot) = self.ammunition(id, kind)?;
                 let strength = strength.min(self.strength_with(id, shot)?);
-                let (attack, element) = launcher_damage(gear, shot, more);
+                let (attack, element) = shot_attack(gear, shot, more);
                 let skill = self.skill_level(id, FightSkill::Distance as usize);
                 let chance = configured_hit_chance(Shot::of(shot.missile), shot, skill, distance);
                 Some(Attack {
                     strike: common(attack, element, skill, level, strength, Origin::Ranged)
                         .flying(shot.missile),
-                    skill: FightSkill::Distance,
+                    skill: Some(FightSkill::Distance),
                     range,
                     hit_chance: aim(chance, gear.hit_chance),
                     mana: 0,
                     spends: Some((place, number)),
                     breaks: 100,
                     thrown: false,
+                    turns: self.is_plain_shot(ammunition, shot),
                     type_id: ammunition,
                 })
             }
@@ -399,7 +397,7 @@ impl World {
                         Origin::Ranged,
                     )
                     .flying(gear.missile),
-                    skill: FightSkill::Distance,
+                    skill: Some(FightSkill::Distance),
                     range,
                     hit_chance: aim(chance, 0),
                     mana: 0,
@@ -410,6 +408,7 @@ impl World {
                         gear.break_chance
                     },
                     thrown: true,
+                    turns: true,
                     type_id,
                 })
             }
@@ -418,18 +417,19 @@ impl World {
                 let damage = (gear.damage.0.into(), gear.damage.1.into());
                 let mut strike = blow(element, halve(damage, strength), None, 0);
                 strike.blow.defended = false;
-                // The physical Crypt wands have armor-penetration proficiencies.
-                // Their damage must actually pass through the target's armor.
+                // ASSUMED(15.40): armor stops the physical ones, whose perks
+                // pierce it.
                 strike.blow.armored = element == Element::Physical;
                 Some(Attack {
                     strike: strike.flying(gear.missile),
-                    skill: FightSkill::Fist,
+                    skill: None,
                     range,
                     hit_chance: None,
                     mana: gear.mana.into(),
                     spends: None,
                     breaks: 0,
                     thrown: false,
+                    turns: false,
                     type_id,
                 })
             }
@@ -450,32 +450,22 @@ impl World {
             return bare;
         };
         let more = self.perk_attack(id);
-        let (skill, attack, element, converts) = match gear.arm {
-            Arm::Melee(skill) => (skill, gear.attack.saturating_add(more), gear.element, true),
-            Arm::Launcher(kind) => {
-                let (attack, element, converts) = match self.ammunition(id, kind) {
-                    Some((_, _, type_id, shot)) => {
-                        let (attack, element) = launcher_damage(gear, shot, more);
-                        (
-                            attack,
-                            element,
-                            self.ammunition_allows_conversion(type_id, shot),
-                        )
-                    }
-                    None => (gear.attack.saturating_add(more), gear.element, false),
-                };
-                (FightSkill::Distance, attack, element, converts)
-            }
-            Arm::Thrown => (
-                FightSkill::Distance,
-                gear.attack.saturating_add(more),
-                gear.element,
-                true,
-            ),
+        let own = gear.attack.saturating_add(more);
+        let (skill, (attack, element), turns) = match gear.arm {
+            Arm::Melee(skill) => (skill, (own, gear.element), true),
+            Arm::Launcher(kind) => match self.ammunition(id, kind) {
+                Some((_, _, type_id, shot)) => (
+                    FightSkill::Distance,
+                    shot_attack(gear, shot, more),
+                    self.is_plain_shot(type_id, shot),
+                ),
+                None => (FightSkill::Distance, (own, gear.element), true),
+            },
+            Arm::Thrown => (FightSkill::Distance, (own, gear.element), true),
             _ => return bare,
         };
         let extra = element.map_or(0, |(_, attack)| attack);
-        if converts && let (0, Some((_, (element, percent)))) = (extra, self.weapon_turns(id)) {
+        if turns && let (0, Some((_, (element, percent)))) = (extra, self.weapon_turns(id)) {
             let part = u32::from(attack) * u32::from(percent) / 100;
             return WeaponFacts {
                 kind: skill,
@@ -543,35 +533,39 @@ impl World {
         })
     }
 
-    /// The first usable ammunition of the correct kind in the equipped quiver.
-    /// Bows and crossbows no longer shoot from the extra slot (news 5836).
+    /// The first ammunition of a kind in the quiver, the only place bows and
+    /// crossbows take it from. Only who has the vocation of the quiver gets
+    /// any (tibia.com, news 5836).
     fn ammunition(&self, id: CreatureId, kind: Ammunition) -> Option<(Place, u64, u16, &Gear)> {
-        let quiver = self.equipped_quiver(id)?;
+        let quiver = self.quiver_of(id)?;
         self.container(quiver)?.items.iter().find_map(|item| {
-            let gear = self
-                .types
-                .gear(item.type_id)
-                .filter(|gear| gear.arm == Arm::Ammunition(kind))?;
+            let gear = self.types.gear(item.type_id)?;
+            if gear.arm != Arm::Ammunition(kind) {
+                return None;
+            }
             self.strength_with(id, gear)?;
             Some((Place::Inside(quiver), item.id, item.type_id, gear))
         })
     }
 
-    /// Conversion imbuements do not change elemental or area ammunition.
-    /// CipSoft news 5836 specifies elemental and diamond arrows; the current
-    /// community guides also exclude other area ammunition.
-    fn ammunition_allows_conversion(&self, type_id: u16, gear: &Gear) -> bool {
-        gear.element.is_none_or(|(_, amount)| amount == 0)
-            && self
-                .special_attacks
-                .get(&type_id)
-                .is_none_or(|special| special.area.is_none())
+    /// The inside of the quiver a player wears, if its vocation can use it.
+    pub(crate) fn quiver_of(&self, id: CreatureId) -> Option<crate::ContainerId> {
+        self.equipped_quiver(id)
     }
 
-    /// Since Tibia 8.0, surviving throwing weapons stay equipped rather than
-    /// falling onto the target tile (https://www.tibia.com/news/?id=528&subtopic=newsarchive).
+    /// Whether elemental imbuements change what this ammunition does. They do
+    /// nothing to what has an element already nor to diamond arrows (tibia.com,
+    /// news 5836), and the wiki tells the same of all that reach an area.
+    fn is_plain_shot(&self, type_id: u16, shot: &Gear) -> bool {
+        let special = self.special_attacks.get(&type_id);
+        shot.element.is_none_or(|(_, attack)| attack == 0)
+            && special.is_none_or(|special| special.area.is_none())
+    }
+
+    /// Uses up one unit, if it breaks. What does not stays in the hand: nothing
+    /// falls to the ground since the summer of 2007.
     fn spend(&mut self, place: Place, number: u64, breaks: u8) {
-        if breaks == 0 || (breaks < 100 && !self.chance.percent(breaks.into())) {
+        if !self.chance.percent(breaks.into()) {
             return;
         }
         let owner = self.owner(place);
@@ -661,19 +655,24 @@ fn blow(
     }
 }
 
-/// Pure elemental ammunition carries the launcher attack bonus in its own element.
-/// Ordinary elemental arrows retain their configured physical/elemental split.
-fn launcher_damage(gear: &Gear, shot: &Gear, more: u16) -> (u16, Option<(Element, u16)>) {
-    let attack = shot.attack.saturating_add(gear.attack).saturating_add(more);
-    if shot.attack == 0
-        && let Some((element, amount)) = shot.element.filter(|(_, amount)| *amount > 0)
-    {
-        return (0, Some((element, amount.saturating_add(attack))));
+/// The attack of a bow with some ammunition, and how much more it has of an
+/// element. All of it is of the element for what has no physical attack.
+///
+/// ASSUMED(15.40): that of the bow too, since the arrows of storms are told to
+/// cause damage of their element only.
+fn shot_attack(bow: &Gear, shot: &Gear, more: u16) -> (u16, Option<(Element, u16)>) {
+    let attack = shot.attack.saturating_add(bow.attack).saturating_add(more);
+    match shot.element {
+        Some((element, own)) if own > 0 && shot.attack == 0 => {
+            (0, Some((element, own.saturating_add(attack))))
+        }
+        element => (attack, element.or(bow.element)),
     }
-    (attack, shot.element.or(gear.element))
 }
 
 /// A common attack, whose element takes its part of the damage.
+///
+/// ASSUMED(15.40): no shield stops what comes from a distance, as players tell.
 fn common(
     attack: u16,
     element: Option<(Element, u16)>,
@@ -685,19 +684,17 @@ fn common(
     let extra = element.map_or(0, |(_, attack)| attack);
     let total = attack.saturating_add(extra);
     let whole = halve(damage_range(total, skill, level), strength);
-    let mut strike = if attack == 0
-        && origin == Origin::Ranged
-        && let Some((element, _)) = element.filter(|(_, extra)| *extra > 0)
-    {
-        let mut strike = blow(element, whole, None, 0);
-        strike.blow.defended = false;
-        strike.blow.armored = false;
-        strike.blow.origin = origin;
-        return strike;
-    } else {
-        blow(Element::Physical, whole, None, 0)
-    };
+    let mut strike = blow(Element::Physical, whole, None, 0);
     if let Some((element, extra)) = element
+        && origin == Origin::Ranged
+        && attack == 0
+        && extra > 0
+    {
+        // ASSUMED(15.40): armor stops only what is physical.
+        strike.blow.element = element;
+        strike.blow.armored = false;
+        strike.blow.defended = false;
+    } else if let Some((element, extra)) = element
         && extra > 0
     {
         let part = |amount: u32| {

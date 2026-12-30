@@ -135,8 +135,8 @@ struct Force {
     life: u32,
     mana: u32,
     fervor: Fervor,
-    /// A secondary target of an area-ammunition auto-attack.
-    secondary_ammunition: bool,
+    /// Whoever it hits only stands beside the target of a shot.
+    aside: bool,
 }
 
 /// Whether mantra helps against it: all direct damage that is magic, as the
@@ -365,13 +365,11 @@ impl World {
                     && !(strike.blow.aggressive && self.is_safe_zone(tile))
             })
             .collect();
-        // CipSoft news 8833 restricts offensive auto-attack charm procs to the
-        // selected creature. Spells and runes still proc on all their targets.
-        let main_target = match aim {
+        let main = match aim {
             Aim::Creature(target) if strike.blow.origin == Origin::Ranged => Some(target),
             _ => None,
         };
-        let struck = self.strike_tiles(by, center, &tiles, strike, main_target);
+        let struck = self.strike_tiles(by, center, &tiles, strike, main);
         if let Some(by) = by {
             self.strike_beside(by, &struck, strike);
         }
@@ -430,13 +428,14 @@ impl World {
         }
     }
 
+    /// `main` is who a shot was meant for; the others get less of it.
     fn strike_tiles(
         &mut self,
         by: Option<CreatureId>,
         center: Position,
         tiles: &[Position],
         strike: &Strike,
-        main_target: Option<CreatureId>,
+        main: Option<CreatureId>,
     ) -> Struck {
         if strike.area.is_none()
             && let Some(from) = by.and_then(|by| self.creature(by)).map(Creature::position)
@@ -472,11 +471,8 @@ impl World {
         }
         let force = self.force(by, &strike.blow, struck.creatures.len());
         for &target in &struck.creatures {
-            let force = Force {
-                secondary_ammunition: main_target.is_some_and(|main| main != target),
-                ..force
-            };
-            self.land(by, target, &strike.blow, force);
+            let aside = main.is_some_and(|main| main != target);
+            self.land(by, target, &strike.blow, Force { aside, ..force });
         }
         struck
     }
@@ -634,15 +630,8 @@ impl World {
             self.weaken_with_aura(by, target);
         }
         let mut charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
-        if force.secondary_ammunition {
-            // Low Blow remains a per-target critical chance modifier according
-            // to post-rebalance player tests. Passive leech bonuses are not
-            // additional offensive charm procs. Savage Blow and attack-triggered
-            // damage/control charms require the main target.
-            charms.major = charms.major.filter(|(charm, _)| *charm == Charm::LowBlow);
-            charms.minor = charms
-                .minor
-                .filter(|(charm, _)| matches!(charm, Charm::VampiricEmbrace | Charm::VoidsCall));
+        if force.aside {
+            charms = charms.beside();
         }
         let mut helper = None;
         if charms.major.is_some() || charms.minor.is_some() {
@@ -670,16 +659,16 @@ impl World {
         // By CipSoft, an onslaught adds to what a critical hit does (tibia.com,
         // news 6427). Canary multiplies them.
         let fatal = if force.onslaught { ONSLAUGHT } else { 0 };
-        let percent = share(percent, (100 + fatal) * 100 + force.critical);
+        // In hundredths of a percent from here on.
+        let percent = share(percent * 100, 100 + fatal) + share(percent, force.critical);
         let percent = by.map_or(percent, |by| share(percent, self.prey_damage(by, target)));
         let (quarry, leech) = by.map_or((10_000, 0), |by| self.quarry_fight(by, target));
         force.life += leech;
         let mut parts = [(blow.element, amount), second.unwrap_or_default()];
         for (_, amount) in &mut parts {
-            // Critical damage can have fractional percentage points (e.g. 6.5%).
-            let boosted = (u64::from(*amount) * u64::from(percent) + 5000) / 10000;
-            let boosted = u32::try_from(boosted).unwrap_or(u32::MAX);
-            *amount = share(boosted, quarry) / 100;
+            let whole = (u64::from(*amount) * u64::from(percent) + 5_000) / 10_000;
+            let whole = u32::try_from(whole).unwrap_or(u32::MAX);
+            *amount = share(whole, quarry) / 100;
             if by.is_some_and(|by| by != target && self.is_pvp(by, target)) {
                 // Who has a black skull suffers the whole of it.
                 let other = self
@@ -707,6 +696,11 @@ impl World {
             }
         }
         let (mut block, mut wards) = (None, 0);
+        // The defence of a character is against physical attacks from afar too
+        // (client 15.40, "Defence Value"; the manual handles them as those in
+        // melee). ASSUMED(15.40): that of a monster is not, as players tell.
+        let stops_shots = blow.origin != Origin::Ranged
+            || self.creature(target).and_then(Creature::player).is_some();
         let mantra = match blow.origin {
             Origin::Condition => 0,
             _ => self.shared_mantra(target),
@@ -719,7 +713,7 @@ impl World {
                 continue;
             }
             // A shield stops only the first part.
-            let defended = blow.defended && order == 0;
+            let defended = blow.defended && order == 0 && stops_shots;
             let pierce = by.map_or_else(Pierce::default, |by| Pierce {
                 resistance: self.pierce(by, *element)
                     + self.perk_pierce(by, *element)
@@ -738,7 +732,7 @@ impl World {
         }
         self.spend_wards(target, wards);
         if let Some(by) = by {
-            self.perk_damage(by, target, blow, &mut parts);
+            self.perk_damage(by, target, blow, force.aside, &mut parts);
         }
         self.temper(by, target, blow, force.fervor, &mut parts);
         if let Some(by) = by {
@@ -849,13 +843,6 @@ impl World {
         let targets = u32::try_from(targets).unwrap_or(u32::MAX);
         let mut fervor = self.fervor(by, blow, targets);
         self.perk_fervor(by, blow, &mut fervor);
-        if blow.origin == Origin::Spell && !blow.rune && blow.spell != 0 {
-            let bonus = |what| self.spell_equipment_augment(by, blow.spell, what);
-            fervor.critical_chance += bonus("critical hit chance");
-            fervor.critical_damage += bonus("critical extra damage");
-            fervor.life_leech += bonus("life leech");
-            fervor.mana_leech += bonus("mana leech");
-        }
         let mut edge = self.edge(by);
         // The common attacks of monsters have 1% (tibia.com, news 8421).
         // ASSUMED(15.40): for as much more as those of characters.
@@ -891,7 +878,7 @@ impl World {
             life: u32::from(edge.life_leech) + fervor.life_leech,
             mana: u32::from(edge.mana_leech) + fervor.mana_leech,
             fervor,
-            secondary_ammunition: false,
+            aside: false,
         }
     }
 

@@ -13,13 +13,14 @@ use kinetix_data::{
     gear::{Ammunition, Arm, FightSkill, Gear, Vocations},
     items::{ItemType, ItemTypes, Layer, Wear},
     map::BaseMap,
+    notes,
     otbm::{RawItem, RawTile},
     proficiency::{Augment, Gain, Perk, Proficiencies, Talent, Use},
 };
 use kinetix_game::{
     Achievement, Aim, Beast, Blow, Boss, BossRank, Creature, CreatureId, CreatureKind, GameEvent,
     Masteries, MonsterKind, Origin, PerkOffer as Offer, Player, Refusal, ShapeAct, ShapeOrder,
-    SpellRules, Strike, World, slot,
+    SpellFacts, SpellRules, Strike, World, slot,
 };
 
 const GRASS: u16 = 1;
@@ -38,6 +39,10 @@ fn perk(gain: Gain, amount: u32) -> Perk {
 /// Grass whose first column is a protection zone, and a sword with these
 /// perks, one level for each group.
 fn world(levels: &[&[Perk]]) -> World {
+    world_of(types(), levels)
+}
+
+fn types() -> ItemTypes {
     let mut types = ItemTypes::default();
     let ground = ItemType {
         layer: Layer::Ground,
@@ -75,6 +80,10 @@ fn world(levels: &[&[Perk]]) -> World {
     types.set_gear(KNIFE, knife);
     types.set_proficiency(SWORD, 1);
     types.set_proficiency(CROSSBOW, 1);
+    types
+}
+
+fn world_of(types: ItemTypes, levels: &[&[Perk]]) -> World {
     let tiles: Vec<_> = (0..60)
         .map(|n| RawTile {
             position: Position::new(SAFE + n % 12, 98 + n / 12, 7),
@@ -567,6 +576,48 @@ fn spells_come_back_sooner_without_any_wheel() {
     assert_eq!(world.altered(id, &rules(SPELL, 6_000)).cooldown, 4_000);
     assert_eq!(world.altered(id, &rules(SPELL, 3_000)).cooldown, 1_500);
     assert_eq!(world.altered(id, &rules(81, 6_000)).cooldown, 6_000);
+}
+
+#[test]
+fn what_is_worn_makes_spells_better_with_the_level_it_asks() {
+    for (level, cooldown, health) in [(200, 6_000, 100), (100, 4_000, 150)] {
+        let mut types = types();
+        let gear = Gear {
+            level,
+            ..types.gear(SWORD).unwrap().clone()
+        };
+        types.set_gear(SWORD, gear);
+        let augment = |what: &str, amount| notes::Augment {
+            spell: "berserk".into(),
+            what: what.into(),
+            amount: Some(amount),
+        };
+        let told = notes::Notes {
+            augments: vec![augment("cooldown", 2_000), augment("base damage", 5_000)],
+            ..notes::Notes::default()
+        };
+        types.set_notes(SWORD, told);
+        let mut world = world_of(types, &[]);
+        let rules = SpellRules {
+            number: SPELL,
+            cooldown: 6_000,
+            ..SpellRules::default()
+        };
+        world.note_spell(SpellFacts {
+            name: "Berserk".into(),
+            rules,
+            vocations: vec![8],
+            lesson: None,
+        });
+        let id = knight(&mut world, 102, SWORD);
+        assert_eq!(world.altered(id, &rules).cooldown, cooldown, "{level}");
+        let target = monster(&mut world, 103, dummy());
+        let blow = Blow {
+            spell: SPELL,
+            ..Blow::default()
+        };
+        assert_eq!(hit_with(&mut world, id, target, blow), health, "{level}");
+    }
 }
 
 #[test]

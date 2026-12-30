@@ -74,28 +74,6 @@ impl World {
             .then_some(item.contents?)
     }
 
-    /// Notes of eligible worn equipment. The store inbox is not equipment.
-    pub(crate) fn worn_notes(
-        &self,
-        id: CreatureId,
-    ) -> impl Iterator<Item = &kinetix_data::notes::Notes> + '_ {
-        let player = self.creature(id).and_then(Creature::player);
-        self.body(id)
-            .into_iter()
-            .flatten()
-            .take(usize::from(slot::EXTRA) + 1)
-            .flatten()
-            .filter(move |item| {
-                self.types.gear(item.type_id).is_none_or(|gear| {
-                    player.is_some_and(|player| player.meets(gear)) && self.gear_here(id, gear)
-                }) && self
-                    .types
-                    .get(item.type_id)
-                    .is_none_or(|kind| !kind.quiver || self.equipped_quiver(id).is_some())
-            })
-            .filter_map(|item| self.types.notes(item.type_id))
-    }
-
     /// Augments of eligible worn equipment, in hundredths of a percent or
     /// milliseconds for cooldown. Spell names are matched case-insensitively.
     #[must_use]
@@ -107,12 +85,6 @@ impl World {
             })
             .filter_map(|augment| u32::try_from(augment.amount?).ok())
             .sum()
-    }
-
-    pub(crate) fn spell_equipment_augment(&self, id: CreatureId, spell: u16, what: &str) -> u32 {
-        self.spells.get(&spell).map_or(0, |facts| {
-            self.equipment_spell_augment(id, &facts.name, what)
-        })
     }
 
     /// Whether a type of item can be worn in a slot, taking the slot itself
