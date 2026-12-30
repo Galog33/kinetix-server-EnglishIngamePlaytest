@@ -577,6 +577,18 @@ fn the_familiar_comes_back_for_the_time_left() {
     game.live(60_000);
     assert_eq!(ask(&game, "#me:summons()"), "0");
 
+    // The time stands still while its player is away.
+    act(&game, "me:set_data('familiar-summon-time', time() + 100)");
+    game.engine.logout(game.player, game.now);
+    act(&game, "me:set_data('familiar-summon-time', time() - 500)");
+    enter(&game);
+    assert_eq!(ask(&game, "#me:summons()"), "1");
+    assert_eq!(ask(&game, "me:data('familiar-time-left')"), "nil");
+    let left = ask(&game, "me:data('familiar-summon-time') - time()");
+    assert!((95..=100).contains(&left.parse::<i64>().unwrap()), "{left}");
+    game.live(101_000);
+    assert_eq!(ask(&game, "#me:summons()"), "0");
+
     // Its death is the end of the time too.
     act(&game, "me:set_data('familiar-summon-time', time() + 100)");
     enter(&game);

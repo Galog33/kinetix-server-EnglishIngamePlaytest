@@ -2,8 +2,7 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Attack spells of the knight. How to write one: scripts/spells/README.md.
--- ASSUMED(15.40): the official formulas are not public; `times` comes from the
--- scripts of Canary, which had it as an estimate.
+-- The base powers are those of the client 15.40.
 local areas = include("areas")
 
 spell("Lesser Front Sweep", {
@@ -12,7 +11,7 @@ spell("Lesser Front Sweep", {
 	cooldown = 6,
 	aim = "ahead", area = areas.front,
 	element = "physical", effect = "hit area",
-	damage = { skill_attack = { 0.02, 0.04 }, plus = { 7, 14 }, times = 1.1 },
+	damage = { power = 14, spread = 0.33 },
 })
 
 spell("Brutal Strike", {
@@ -21,7 +20,7 @@ spell("Brutal Strike", {
 	cooldown = 6,
 	aim = "target", range = 1,
 	element = "physical", effect = "hit area", missile = "weapon",
-	damage = { skill_attack = { 0.02, 0.04 }, plus = { 4, 9 }, times = 1.28 },
+	damage = { power = 39, spread = 0.33 },
 })
 
 spell("Whirlwind Throw", {
@@ -30,7 +29,7 @@ spell("Whirlwind Throw", {
 	cooldown = 6,
 	aim = "target", range = 5,
 	element = "physical", effect = "hit area", missile = "weapon",
-	damage = { skill = { 1 / 3, 1 }, attack = { 1 / 3, 1 }, times = 1.28 },
+	damage = { power = 32, spread = 0.5 },
 })
 
 spell("Groundshaker", {
@@ -39,7 +38,7 @@ spell("Groundshaker", {
 	cooldown = 8,
 	aim = "self", area = areas.circle3,
 	element = "physical", effect = "groundshaker",
-	damage = { skill = { 0.5, 1.1 }, attack = { 0.5, 1.1 }, times = 1.28 },
+	damage = { power = 32, spread = 0.37 },
 })
 
 spell("Berserk", {
@@ -48,18 +47,17 @@ spell("Berserk", {
 	cooldown = 4,
 	aim = "self", area = areas.square1,
 	element = "physical", effect = "hit area",
-	damage = { skill = { 0.5, 1.5 }, attack = { 0.5, 1.5 }, times = 1.1 },
+	damage = { power = 44, spread = 0.5 },
 })
 
 -- TibiaWiki "Updates/15.25.3a4a52" (Vocation Adjustments Update 2026, June 16) and the spell page: base power 72 -> 80.
--- ASSUMED(15.40): the official base power formula is not public; the previous formula is scaled by the ratio.
 spell("Front Sweep", {
 	id = 59, words = "exori min", group = "attack",
 	vocations = { "knight" }, level = 70, mana = 200, premium = true, weapon = true,
 	cooldown = 6,
 	aim = "ahead", area = areas.front,
 	element = "physical", effect = "hit area",
-	damage = { skill_attack = { 0.04 * 80 / 72, 0.08 * 80 / 72 }, plus = { 31 * 80 / 72, 45 * 80 / 72 }, times = 1.1 },
+	damage = { power = 80, spread = 0.33 },
 })
 
 spell("Fierce Berserk", {
@@ -68,7 +66,7 @@ spell("Fierce Berserk", {
 	cooldown = 6,
 	aim = "self", area = areas.square1,
 	element = "physical", effect = "hit area",
-	damage = { skill = { 1.1, 3 }, attack = { 2.2, 6 }, times = 1.1 },
+	damage = { power = 92, spread = 0.46 },
 })
 
 spell("Annihilation", {
@@ -77,7 +75,7 @@ spell("Annihilation", {
 	cooldown = 30,
 	aim = "target", range = 1,
 	element = "physical", effect = "hit area", missile = "weapon",
-	damage = { skill_attack = { 0.17, 0.20 }, plus = { 13, 34 }, times = 1.28 },
+	damage = { power = 125 },
 })
 
 -- Those that hit with the shield: by the shielding of the knight and the
@@ -87,7 +85,7 @@ local WEAK_FOR = 10 -- seconds
 local function by_shield(power)
 	return function(caster)
 		local defense = caster.player:shield_defense() or 0
-		local amount = power * caster.player:skill("shielding") / 100 * defense / 10 + caster.base
+		local amount = power * caster.player:skill("shielding") / 100 * defense / 10 + power / 6 + caster.base
 		return amount * 0.9, amount * 1.1
 	end
 end
@@ -132,7 +130,7 @@ spell("Executioner's Throw", {
 	cooldown = 18,
 	aim = "target", range = 5, chain = { targets = 3, reach = 3 },
 	element = "physical", missile = "weapon",
-	damage = { skill_attack = { 0.17, 0.2 }, plus = { 17, 40 }, times = 1.28 },
+	damage = { power = 60 },
 	cast = function(cast)
 		-- One more with each stage of the Wheel.
 		cast:strike({ targets = 2 + cast.stage })

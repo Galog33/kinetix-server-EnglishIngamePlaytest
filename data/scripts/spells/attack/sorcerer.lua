@@ -19,7 +19,7 @@ spell("Scorch", {
 	cooldown = 4,
 	aim = "ahead", area = areas.wave3,
 	element = "fire", effect = "burning",
-	damage = { magic = { 0.3, 0.6 }, plus = { 2, 4 } },
+	damage = { magic_power = 10, spread = 0.33 },
 })
 
 spell("Death Strike", {
@@ -64,7 +64,7 @@ spell("Great Fire Wave", {
 	cooldown = 4,
 	aim = "ahead", area = areas.wave4,
 	element = "fire", effect = "burning",
-	damage = { magic = { 2.8, 4.4 }, plus = { 16, 28 } },
+	damage = { magic_power = 100, spread = 0.23 },
 })
 
 spell("Rage of the Skies", {
@@ -73,7 +73,7 @@ spell("Rage of the Skies", {
 	cooldown = 40, group_cooldown = 4, second_cooldown = 40,
 	aim = "self", area = areas.circle6,
 	element = "energy", effect = "big clouds",
-	damage = { magic = { 7, 14 } },
+	damage = { magic_power = 200, spread = 0.33 },
 })
 
 spell("Hell's Core", {
@@ -82,7 +82,7 @@ spell("Hell's Core", {
 	cooldown = 40, group_cooldown = 4, second_cooldown = 40,
 	aim = "self", area = areas.circle5,
 	element = "fire", effect = "fire area",
-	damage = { magic = { 10, 14 } },
+	damage = { magic_power = 250, spread = 0.17 },
 })
 
 -- TibiaWiki "Updates/15.25.3a4a52" (Vocation Adjustments Update 2026, June 16) and the spell page: base power 90 -> 125, range 3 -> 7.
@@ -155,17 +155,13 @@ spell("Energy Beam", {
 	damage = { magic = { 1.8, 3 }, plus = { 11, 19 } },
 })
 
--- ASSUMED(15.40): the power went from 170 to 155 and the formula is not public,
--- so the old one is made smaller by as much. The same for the Great Death Beam.
-local WEAKER = 155 / 170
-
 spell("Great Energy Beam", {
 	id = 23, words = "exevo gran vis lux", group = "attack",
 	vocations = { "sorcerer" }, level = 29, mana = 110,
 	cooldown = 6, second_group = "greatbeams", second_cooldown = 6,
 	aim = "ahead", area = areas.beam[8], wider = areas.beam[10],
 	element = "energy", effect = "energy area",
-	damage = { magic = { 4 * WEAKER, 7 * WEAKER } },
+	damage = { magic_power = 155, spread = 0.27 },
 })
 
 spell("Great Death Beam", {
@@ -174,7 +170,7 @@ spell("Great Death Beam", {
 	cooldown = 6, second_group = "greatbeams", second_cooldown = 6,
 	aim = "ahead", area = areas.beam[6],
 	element = "death", effect = "death area",
-	damage = { magic = { 5.5 * WEAKER, 9 * WEAKER } },
+	damage = { magic_power = 155, spread = 0.24 },
 	cast = function(cast)
 		-- One tile longer with each stage of the Wheel.
 		cast:strike({ area = areas.beam[5 + math.max(1, cast.stage)] })
@@ -187,7 +183,7 @@ spell("Energy Wave", {
 	cooldown = 8,
 	aim = "ahead", area = areas.narrow_wave, wider = areas.wave4,
 	element = "energy", effect = "energy area", missile = "energy",
-	damage = { magic = { 4.5, 9 } },
+	damage = { magic_power = 150, spread = 0.33 },
 })
 
 -- ASSUMED(15.40): the power went from 70 to 110; the old formula is made

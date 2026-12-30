@@ -5,8 +5,7 @@
 //! that only change skills are common conditions, and which ones go together
 //! is up to scripts. The stance of a player towards others is in `stance.rs`.
 //!
-//! ASSUMED(15.40): the client tells what each does, but only Canary tells how
-//! much and for how long.
+//! How much each does comes from CipSoft (tibia.com, news 8783, 8833 and 8872).
 
 use kinetix_core::Element;
 
@@ -18,7 +17,9 @@ use crate::{
 /// Chance to dodge who is not beside, in a hundred.
 const DODGE: u32 = 12;
 /// How long what a stance does to a monster stays after each hit.
-const HOLD_MS: u32 = 16_000;
+/// ASSUMED(15.40): news 8783 says it of the test server, and those of the
+/// release do not say another.
+const HOLD_MS: u32 = 10_000;
 /// Damage left to a weakened monster, in a hundred.
 const SAPPED: u16 = 90;
 /// Resistance to the elements an exposed monster loses, in hundredths.
@@ -27,8 +28,8 @@ const EXPOSED: i32 = 8;
 /// heals a friend that goes to another one, in a hundred.
 const KEPT: u32 = 110;
 const SHARED: u32 = 30;
-/// How far the other friend may be.
-const REACH: u16 = 7;
+/// How far the other friend may be: within what the game window shows.
+const REACH: (u16, u16) = (7, 5);
 /// These keep the two apart from other conditions.
 const SAP_MARK: u32 = 77_001;
 const EXPOSE_MARK: u32 = 77_002;
@@ -157,8 +158,10 @@ impl World {
         let friends = self.companions(id).filter(|&friend| friend != except);
         let friends = friends.filter_map(|friend| {
             let it = self.creature(friend).filter(|it| it.health() > 0)?;
-            let is_near =
-                it.position.z == here.z && crate::path::distance(here, it.position) <= REACH;
+            let there = it.position;
+            let is_near = there.z == here.z
+                && there.x.abs_diff(here.x) <= REACH.0
+                && there.y.abs_diff(here.y) <= REACH.1;
             let left = u64::from(it.health()) * 1_000 / u64::from(it.max_health().max(1));
             is_near.then_some((left, friend))
         });

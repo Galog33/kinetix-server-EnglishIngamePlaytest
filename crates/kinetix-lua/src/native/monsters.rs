@@ -859,7 +859,7 @@ fn read_act(
 }
 
 /// Puts a blow where the script wants it.
-fn aimed(name: &str, row: &Table, blow: Blow, leaves: Option<u16>) -> mlua::Result<Act> {
+fn aimed(name: &str, row: &Table, mut blow: Blow, leaves: Option<u16>) -> mlua::Result<Act> {
     let length: u8 = row.small("length", 0)?;
     let radius: u8 = row.small("radius", 0)?;
     let area = if length > 0 {
@@ -869,10 +869,15 @@ fn aimed(name: &str, row: &Table, blow: Blow, leaves: Option<u16>) -> mlua::Resu
     } else {
         None
     };
+    let missile = row.small("shootEffect", 0)?;
+    // Arrows, spears and stones are physical attacks from afar.
+    // ASSUMED(15.40): not those that hit an area.
+    let is_shot = missile != 0 && area.is_none() && name == "combat";
+    blow.defended |= is_shot && blow.element == Element::Physical;
     let strike = Strike {
         blow,
         area: area.map(Arc::new),
-        missile: row.small("shootEffect", 0)?,
+        missile,
         leaves,
         only_top: false,
     };

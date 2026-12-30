@@ -256,7 +256,8 @@ end
 
 -- How much, from the least to the most. Each part is multiplied by what it is
 -- named after, but for `plus`. What the level gives is always added, and
--- `times` multiplies it all. A function may tell the amounts too.
+-- `times` multiplies it all. `spread` is how far from the average a base power
+-- goes, as a part of it. A function may tell the amounts too.
 local by_range = { magic = true, skill = true, attack = true, skill_attack = true, plus = true, at_least = true }
 
 local function amount(value)
@@ -270,6 +271,8 @@ local function amount(value)
 	local told = {}
 	for part, given in pairs(value) do
 		if by_range[part] and range_of(given) or (part == "power" or part == "magic_power" or part == "times") and type(given) == "number" and given > 0 then
+			told[part] = given
+		elseif part == "spread" and type(given) == "number" and given >= 0 and given <= 1 and (value.power or value.magic_power) then
 			told[part] = given
 		else
 			return nil, wanted

@@ -595,6 +595,13 @@ fn stances_change_dodges_and_healing() {
     assert_eq!(gained(&mut world, friend, 84), [0, 100, 30]);
     assert_eq!(gained(&mut world, druid, 84), [110, 0, 0]);
     assert_eq!(gained(&mut world, druid, 0), [100, 0, 0]);
+    // The other has to be within the game window: less far down than aside.
+    for (x, y, part) in [(5, 10, 30), (5, 11, 0), (12, 5, 30), (13, 5, 0)] {
+        world.teleport(other, at(x, y)).unwrap();
+        assert_eq!(world.creature(other).unwrap().position(), at(x, y));
+        assert_eq!(gained(&mut world, friend, 84), [0, 100, part], "{x} {y}");
+    }
+    world.teleport(other, at(7, 5)).unwrap();
     world.set_poise(druid, Poise::SHARES, false);
     assert_eq!(gained(&mut world, druid, 84), [100, 0, 0]);
 
@@ -613,6 +620,17 @@ fn stances_change_dodges_and_healing() {
         assert!(dodged.contains(&told.len()), "{} from {place}", told.len());
         world.remove_creature(rat);
     }
+
+    // What an aura does to a monster ends ten seconds after the last hit.
+    world.set_poise(druid, Poise::SAPS, true);
+    let rat = world.create_monster("Rat", at(5, 9), None, true).unwrap();
+    world.strike(Some(druid), Aim::Creature(rat), &hurt(1));
+    let weak = |world: &World| world.creature(rat).unwrap().conditions().len();
+    assert_eq!(weak(&world), 1);
+    live(&mut world, 9);
+    assert_eq!(weak(&world), 1);
+    live(&mut world, 2);
+    assert_eq!(weak(&world), 0);
 }
 
 #[test]
@@ -1185,6 +1203,47 @@ fn a_shield_defends_one_less_for_each_level_missing() {
         defense[0] > defense[1] && defense[1] > defense[2],
         "{defense:?}"
     );
+}
+
+#[test]
+fn a_shield_stops_arrows_for_characters_only() {
+    // The skill to defend, whether it wears a shield, and the ammunition.
+    let hurt = |shielding, shield: bool, arrow| {
+        let mut world = world(&[]);
+        let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+        world.equip(hero, archery(arrow, 100));
+        let mut other = knight("Other", 2, 100, at(9, 5));
+        let CreatureKind::Player(player) = &mut other.kind else {
+            unreachable!()
+        };
+        player.skills[5].level = shielding;
+        let other = world.add_creature(other);
+        let items = shield.then(|| item(SHIELD, slot::RIGHT_HAND, 1));
+        world.equip(other, items.into_iter().collect());
+        world.set_health(other, u32::MAX);
+        let before = world.creature(other).unwrap().health();
+        world.attack(hero, Some(other));
+        live(&mut world, 10);
+        before - world.creature(other).unwrap().health()
+    };
+    assert!(hurt(10, false, ARROW) > 0);
+    assert_eq!(hurt(2_000, true, ARROW), 0);
+    // Ice is not physical.
+    assert!(hurt(2_000, true, FROST) > 0);
+
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        defense: 10_000,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    world.equip(hero, archery(ARROW, 100));
+    let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    live(&mut world, 20);
+    assert!(world.creature(rat).unwrap().health() < 10_000);
 }
 
 #[test]

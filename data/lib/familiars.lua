@@ -28,6 +28,8 @@ end
 
 -- Until when it stays. Looking at a familiar tells it too.
 local UNTIL = "familiar-summon-time"
+-- Seconds it still had when its player left the game.
+local RESTS = "familiar-time-left"
 local timers = {} -- by the number of the character
 
 local function forget(player)
@@ -38,8 +40,6 @@ local function forget(player)
 	timers[character] = nil
 end
 
-familiars.forget = forget
-
 function familiars.of(player)
 	return by_vocation[player:vocation()]
 end
@@ -47,6 +47,22 @@ end
 -- Seconds the last one would still be here.
 function familiars.left(player)
 	return math.max(0, (player:data(UNTIL) or 0) - time())
+end
+
+-- Its time does not run while the player is away.
+-- ASSUMED(15.40): told by players; CipSoft does not say it.
+function familiars.rest(player)
+	local left = familiars.left(player)
+	player:set_data(RESTS, left > 0 and left or nil)
+	forget(player)
+end
+
+-- Seconds left for who comes back. Without a proper way out, as when the
+-- server stops at once, the clock went on.
+function familiars.resume(player)
+	local left = player:data(RESTS) or familiars.left(player)
+	player:set_data(RESTS, nil)
+	return left
 end
 
 function familiars.gone(player)

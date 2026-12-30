@@ -594,24 +594,27 @@ local function formula(told)
 		return sign * least, sign * most
 	end
 	local by_magic = amount.magic or NOTHING
-	-- What the client tells as the power of a spell: on average, this much for
-	-- each 26 magic levels.
-	-- ASSUMED(15.40): the formula is not public; it fits the spells measured.
-	local mean = (amount.magic_power or 0) / 26
+	-- What the client tells as the base power of a spell is what it does on
+	-- average with magic level 19, before what the level gives.
+	-- ASSUMED(15.40): the formula is not public. This one gives, within 3%, the
+	-- averages players measured of some thirty spells and runes, from 15 to 2000.
+	local magic_power, wide = amount.magic_power or 0, amount.spread or 0.1
 	if not (amount.skill or amount.attack or amount.skill_attack or amount.power) then
 		return CALLBACK_PARAM_LEVELMAGICVALUE, function(player, level, magic)
-			local base = native.flat_bonus(level) + magic * mean
-			local spread = mean > 0 and base / 10 or 0
+			local base = native.flat_bonus(level) + (magic_power > 0 and magic_power * (magic + 6) / 25 or 0)
+			local spread = magic_power > 0 and base * wide or 0
 			return finished(player, base - spread + magic * by_magic[1] + plus[1], base + spread + magic * by_magic[2] + plus[2])
 		end
 	end
 	local by_skill, by_attack = amount.skill or NOTHING, amount.attack or NOTHING
-	local by_both, power = amount.skill_attack or NOTHING, (amount.power or 0) / 1000
+	-- ASSUMED(15.40): not public either. It is what players found for knights and
+	-- monks; the client only says that the skill and the weapon count.
+	local by_both, power = amount.skill_attack or NOTHING, amount.power or 0
 	return CALLBACK_PARAM_SKILLVALUE, function(player, skill, attack)
-		local base = native.flat_bonus(player:getLevel()) + skill * attack * power
+		local base = native.flat_bonus(player:getLevel()) + power * (skill * attack / 1000 + 1 / 6)
 		local magic = amount.magic and player:getMagicLevel() or 0
 		-- A power is told as it is on average.
-		local spread = power > 0 and base / 10 or 0
+		local spread = power > 0 and base * wide or 0
 		return finished(player,
 			base - spread + skill * by_skill[1] + attack * by_attack[1] + skill * attack * by_both[1] + magic * by_magic[1] + plus[1],
 			base + spread + skill * by_skill[2] + attack * by_attack[2] + skill * attack * by_both[2] + magic * by_magic[2] + plus[2])

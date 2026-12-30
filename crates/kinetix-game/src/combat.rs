@@ -696,6 +696,11 @@ impl World {
             }
         }
         let (mut block, mut wards) = (None, 0);
+        // The defence of a character is against physical attacks from afar too
+        // (client 15.40, "Defence Value"; the manual handles them as those in
+        // melee). ASSUMED(15.40): that of a monster is not, as players tell.
+        let stops_shots = blow.origin != Origin::Ranged
+            || self.creature(target).and_then(Creature::player).is_some();
         let mantra = match blow.origin {
             Origin::Condition => 0,
             _ => self.shared_mantra(target),
@@ -708,7 +713,7 @@ impl World {
                 continue;
             }
             // A shield stops only the first part.
-            let defended = blow.defended && order == 0;
+            let defended = blow.defended && order == 0 && stops_shots;
             let pierce = by.map_or_else(Pierce::default, |by| Pierce {
                 resistance: self.pierce(by, *element)
                     + self.perk_pierce(by, *element)

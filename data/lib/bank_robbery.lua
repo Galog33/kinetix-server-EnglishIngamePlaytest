@@ -17,6 +17,10 @@ function robbery.rob(city)
 	closed[city], back[city] = true, nil
 end
 
+function robbery.give_back(city)
+	closed[city], back[city] = nil, true
+end
+
 function robbery.is_closed(city)
 	return closed[city] == true
 end
@@ -53,7 +57,7 @@ function robbery.guard(handler, city, words)
 			handler:say(words.robbed, npc, creature)
 			return true
 		end
-		closed[city], back[city] = nil, true
+		robbery.give_back(city)
 		player:hand(REWARD, COINS)
 		player:achieve("Honest Finder")
 		player:count_toward("Goldhunter", GOLDHUNTER)

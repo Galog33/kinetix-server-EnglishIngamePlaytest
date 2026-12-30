@@ -8600,14 +8600,17 @@
 		</attribute>
 	</item>
 	<item id="3289" article="a" name="staff">
-		<attribute key="primarytype" value="club weapons"/>
-		<attribute key="weaponType" value="club"/>
+		<attribute key="primarytype" value="fist weapons"/>
+		<attribute key="weaponType" value="fist"/>
 		<attribute key="slotType" value="two-handed"/>
-		<attribute key="attack" value="10"/>
-		<attribute key="defense" value="25"/>
+		<attribute key="attack" value="22"/>
+		<attribute key="defense" value="14"/>
 		<attribute key="weight" value="3800"/>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="weaponType" value="club"/>
+			<attribute key="level" value="15"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="weaponType" value="fist"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
 		</attribute>
 	</item>
 	<item id="3290" article="a" name="silver dagger">
@@ -27195,22 +27198,22 @@
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weaponType" value="fist"/>
 		<attribute key="slotType" value="two-handed"/>
-		<attribute key="attack" value="28"/>
+		<attribute key="attack" value="27"/>
 		<attribute key="defense" value="15"/>
 		<attribute key="weight" value="5000"/>
 		<attribute key="elementalbond" value="physical"/>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="50"/>
+			<attribute key="level" value="30"/>
 			<attribute key="unproperly" value="true"/>
-			<attribute key="weaponType" value="sword"/>
-			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="weaponType" value="fist"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
 		</attribute>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="elemental damage" value="3"/>
 			<attribute key="life leech" value="3"/>
 			<attribute key="mana leech" value="3"/>
 			<attribute key="critical hit" value="3"/>
-			<attribute key="skillboost axe" value="3"/>
+			<attribute key="skillboost fist" value="3"/>
 		</attribute>
 	</item>
 	<item id="10390" article="a" name="Zaoan sword">
@@ -27239,11 +27242,11 @@
 		<attribute key="weaponType" value="fist"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="elementalbond" value="energy"/>
-		<attribute key="attack" value="33"/>
-		<attribute key="defense" value="15"/>
+		<attribute key="attack" value="39"/>
+		<attribute key="defense" value="16"/>
 		<attribute key="weight" value="6000"/>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="40"/>
+			<attribute key="level" value="90"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="fist"/>
 			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
@@ -32761,6 +32764,10 @@
 		<attribute key="absorbpercentdrown" value="100"/>
 		<attribute key="armor" value="8"/>
 		<attribute key="weight" value="4600"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="slot" value="head"/>
+		</attribute>
 	</item>
 	<item id="14259" name="Eighty outfit"/>
 	<item fromid="14260" toid="14669" name="RESERVED SPRITE"/>
@@ -36055,8 +36062,8 @@
 		<attribute key="weaponType" value="fist"/>
 		<attribute key="slotType" value="dualwielding"/>
 		<attribute key="elementalbond" value="physical"/>
-		<attribute key="attack" value="23"/>
-		<attribute key="defense" value="14"/>
+		<attribute key="attack" value="38"/>
+		<attribute key="defense" value="15"/>
 		<attribute key="weight" value="4500"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="elemental damage" value="3"/>
@@ -36066,7 +36073,7 @@
 			<attribute key="skillboost fist" value="3"/>
 		</attribute>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="10"/>
+			<attribute key="level" value="80"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="fist"/>
 			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
@@ -83245,7 +83252,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50157" article="a" name="sanguine claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="47"/>
+		<attribute key="attack" value="45"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="5"/>
 		<attribute key="magiclevelpoints" value="2"/>
@@ -83275,7 +83282,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50158" article="a" name="grand sanguine claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="47"/>
+		<attribute key="attack" value="45"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="5"/>
 		<attribute key="magiclevelpoints" value="2"/>
@@ -83305,7 +83312,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50159" name="soulkamas">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="46"/>
+		<attribute key="attack" value="44"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="5"/>
 		<attribute key="elementalbond" value="energy"/>
@@ -83330,7 +83337,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50160" article="a" name="naga katar">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="44"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="3"/>
 		<attribute key="magiclevelpoints" value="1"/>
@@ -83355,7 +83362,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50161" article="a" name="falcon sai">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="skillfist" value="4"/>
 		<attribute key="lifeleechamount" value="1400"/>
@@ -83380,7 +83387,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50162" article="a" name="lion claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="19"/>
 		<attribute key="skillfist" value="4"/>
 		<attribute key="criticalhitchance" value="500"/>
@@ -83422,7 +83429,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50164" article="an" name="umbral katar">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="42"/>
+		<attribute key="attack" value="40"/>
 		<attribute key="defense" value="17"/>
 		<attribute key="skillfist" value="2"/>
 		<attribute key="elementalbond" value="physical"/>
@@ -83446,7 +83453,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50165" article="an" name="umbral master katar">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="43"/>
+		<attribute key="attack" value="41"/>
 		<attribute key="defense" value="18"/>
 		<attribute key="skillfist" value="3"/>
 		<attribute key="elementalbond" value="physical"/>
@@ -83487,7 +83494,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50167" article="a" name="cobra bo">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="44"/>
+		<attribute key="attack" value="42"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="skillfist" value="4"/> 
 		<attribute key="elementalbond" value="earth"/>
@@ -83536,7 +83543,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50169" article="a" name="eldritch crescent moon spade">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="44"/>
+		<attribute key="attack" value="42"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="skillfist" value="2"/> 
 		<attribute key="magiclevelpoints" value="2"/>
@@ -83562,7 +83569,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50170" article="an" name="gilded eldritch crescent moon spade">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="44"/>
+		<attribute key="attack" value="42"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="skillfist" value="2"/>
 		<attribute key="magiclevelpoints" value="2"/> 
@@ -83609,7 +83616,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50176" article="a" name="depth claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="42"/>
+		<attribute key="attack" value="40"/>
 		<attribute key="defense" value="18"/>
 		<attribute key="skillfist" value="2"/> 
 		<attribute key="magiclevelpoints" value="1"/>
@@ -83634,7 +83641,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50181" article="a" name="pair of monk fists">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="22"/>
+		<attribute key="attack" value="21"/>
 		<attribute key="defense" value="14"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="physical"/>
@@ -83651,7 +83658,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50182" article="a" name="nunchaku">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="32"/>
+		<attribute key="attack" value="31"/>
 		<attribute key="defense" value="15"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="earth"/>
@@ -83668,7 +83675,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50183" name="sais">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="38"/>
+		<attribute key="attack" value="36"/>
 		<attribute key="defense" value="16"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="energy"/>
@@ -83856,7 +83863,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="skillboost magic level" value="2"/>
 		</attribute>
 		<attribute key="script" value="moveevent">
-			<attribute key="level" value="35"/>
+			<attribute key="level" value="110"/>
 			<attribute key="slot" value="head"/>
 			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
 		</attribute>
@@ -83923,7 +83930,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50239" article="an" name="amber kusarigama">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="46"/>
+		<attribute key="attack" value="44"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="skillfist" value="5"/>
@@ -83974,7 +83981,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50250" article="a" name="inferniarch claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/>
 		<attribute key="elementalbond" value="energy"/>
@@ -83998,7 +84005,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50251" article="a" name="rending inferniarch claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/> 
 		<attribute key="elementalbond" value="energy"/>
@@ -84006,7 +84013,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="imbuementslot" value="1"/>
 		<attribute key="weight" value="8400"/> 
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="level" value="330"/>
+			<attribute key="level" value="300"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="fist"/>
 			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
@@ -84023,7 +84030,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50252" article="a" name="draining inferniarch claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/> 
 		<attribute key="lifeleechchance" value="10000"/>
@@ -84049,7 +84056,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50253" name="siphoning inferniarch claws">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="45"/>
+		<attribute key="attack" value="43"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/>
 		<attribute key="manaleechchance" value="100"/>
@@ -84384,7 +84391,7 @@ Granted by TibiaGoals.com"/>
 	<item id="50270" name="bambus jo">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="42"/>
+		<attribute key="attack" value="40"/>
 		<attribute key="defense" value="19"/>
 		<attribute key="skillfist" value="2"/>
 		<attribute key="elementalbond" value="earth"/>
@@ -84409,7 +84416,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="description" value="Traditional wraps worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths."/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="24"/>
+		<attribute key="attack" value="23"/>
 		<attribute key="defense" value="14"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="energy"/>
@@ -84432,7 +84439,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
 		<attribute key="description" value="Traditional sais worn by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths."/>
-		<attribute key="attack" value="42"/>
+		<attribute key="attack" value="40"/>
 		<attribute key="defense" value="16"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="earth"/>
@@ -84462,7 +84469,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="description" value="Traditional nunchaku used by pilgrims of the Three-Fold Path. Its design features elements of the natural appearance of moths."/>
 		<attribute key="weapontype" value="fist"/>
-		<attribute key="attack" value="34"/>
+		<attribute key="attack" value="33"/>
 		<attribute key="defense" value="15"/>
 		<attribute key="skillfist" value="1"/>
 		<attribute key="elementalbond" value="physical"/>

@@ -696,6 +696,7 @@ fn common(
         // ASSUMED(15.40): armor stops only what is physical.
         strike.blow.element = element;
         strike.blow.armored = false;
+        strike.blow.defended = false;
     } else if let Some((element, extra)) = element
         && extra > 0
     {
@@ -708,7 +709,6 @@ fn common(
         strike.blow.second = Some((element, second));
     }
     strike.blow.origin = origin;
-    strike.blow.defended = origin == Origin::Melee;
     strike
 }
 

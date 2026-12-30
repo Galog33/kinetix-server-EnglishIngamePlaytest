@@ -232,6 +232,8 @@ fn npcs_of_canary_talk_trade_and_keep_money() {
     assert!(game.world.borrow().shop_of(me).is_none());
     assert_eq!(game.world.borrow().topic(shopkeeper, me), None);
 
+    // The day may have drawn the bank robbery.
+    game.run("include('bank_robbery').give_back('Thais')");
     let banker = game.npc("Naji");
     game.visit(banker);
     println!("{:?}", game.talk("hi"));
@@ -361,6 +363,7 @@ fn gold_of_the_guild(game: &mut Game) {
 #[ignore = "needs the content and the map"]
 fn two_talks_at_once_do_not_mix() {
     let mut game = start();
+    game.run("include('bank_robbery').give_back('Thais')");
     let (shopkeeper, banker) = (game.npc("Al Dee"), game.npc("Naji"));
     let first = game.player;
     let mut creature = Creature::new("Other", Position::new(32_369, 32_241, 7), 100);

@@ -131,8 +131,8 @@ fn oramonds_probe() {
         (10_u8, 33_612..33_680, 31_867..31_984),
         (11, 33_607..33_665, 31_905..31_954),
     ] {
-        for y in ys.step_by(10) {
-            for x in xs.clone().step_by(10) {
+        for y in ys.step_by(5) {
+            for x in xs.clone().step_by(5) {
                 let place = Position::new(x, y, z);
                 if game.number(&format!("world.tile(at({x}, {y}, {z})) and world.tile(at({x}, {y}, {z})):is_free() and 1 or 0")) == 0 {
                     continue;

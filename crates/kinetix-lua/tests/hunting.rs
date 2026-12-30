@@ -452,6 +452,12 @@ fn spells_of_a_knight(game: &mut Game) {
         .borrow_mut()
         .move_item(game.player, order, game.now);
     game.engine.settle(game.now);
+    // Without any skill a rat may be left with a little.
+    game.change(|player| {
+        for skill in &mut player.skills {
+            skill.level = 60;
+        }
+    });
     let around = [game.monster("Rat", 1, 0), game.monster("Rat", -1, 0)];
     game.say("exori");
     for rat in around {
@@ -932,6 +938,65 @@ fn friend(game: &mut Game) -> CreatureId {
 
 #[test]
 #[ignore = "needs the content and the map"]
+fn a_base_power_is_what_the_client_says() {
+    const CASTS: u32 = 80;
+    const SHIELDING: usize = 5;
+    let mut game = start();
+    // With magic level 19 a spell does its base power, over the 40 of level 200.
+    // The machine has nothing against energy and fire, and is two steps ahead.
+    for (vocation, words, power, heals) in [
+        (SORCERER, "exevo gran vis lux", 155, false),
+        (SORCERER, "exevo vis hur", 150, false),
+        (SORCERER, "exevo gran mas flam", 250, false),
+        (SORCERER, "exevo gran mas vis", 200, false),
+        (SORCERER, "exori gran vis", 125, false),
+        (SORCERER, "exura gran", 120, true),
+        // Shielding helps a knight: 100 of it is like 20 magic levels.
+        (KNIGHT, "exura ico", 70 * 45 / 25, true),
+    ] {
+        game.become_hunter(vocation, 200);
+        game.change(|player| player.skills[SHIELDING].level = 100);
+        let foe = (!heals).then(|| game.monster("Training Machine", 0, -2));
+        game.world
+            .borrow_mut()
+            .turn(game.player, kinetix_core::Direction::North);
+        let mut total = 0;
+        for _ in 0..CASTS {
+            game.now += 60_000;
+            // The mana it spends would raise it.
+            game.change(|player| player.magic.level = 19);
+            {
+                let mut world = game.world.borrow_mut();
+                world.set_time(game.now);
+                world.give_mana(game.player, 100_000, None);
+                world.set_health(game.player, 100);
+                if let Some(foe) = foe {
+                    world.set_health(foe, 100_000);
+                    world.set_target(game.player, Some(foe));
+                }
+            }
+            let whole = foe.and_then(|foe| game.health(foe)).unwrap_or(0);
+            assert!(game.say(words));
+            total += match foe {
+                Some(foe) => whole - game.health(foe).unwrap(),
+                None => game.health(game.player).unwrap() - 100,
+            };
+        }
+        let average = total / CASTS;
+        let wanted = power + 40;
+        assert!(
+            average.abs_diff(wanted) * 10 <= wanted,
+            "{words}: {average}, not {wanted}"
+        );
+        if let Some(foe) = foe {
+            game.world.borrow_mut().remove_creature(foe);
+            game.engine.settle(game.now);
+        }
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
 fn spells_go_where_the_player_points() {
     const ENERGY_WAVE: &str = "exevo vis hur";
     const DEATH_ECHO: &str = "exevo mort ora";
@@ -1018,7 +1083,38 @@ fn spells_help_who_they_name_and_the_party() {
         world.invite(game.player, other);
         world.join_party(other, game.player);
     }
+    // Three to a side and one ahead is the farthest it reaches; two is not.
+    let me = game.position();
+    let stand = |game: &Game, x, y| {
+        let to = Position::new(me.x - x, me.y + y, me.z);
+        game.world.borrow_mut().teleport(other, to).unwrap();
+        assert_eq!(game.world.borrow().creature(other).unwrap().position(), to);
+    };
+    stand(&game, 3, 2);
+    game.told();
+    game.wait(3_000);
+    let before = game.mana();
+    assert!(game.say("utura mas sio"));
+    let told = game.told();
+    assert_eq!(
+        told.last().map(String::as_str),
+        Some("No party members in range.")
+    );
+    assert_eq!(game.mana(), before);
+    stand(&game, 3, 1);
+    // Who is hungry gets nothing from it, and costs nothing.
+    game.world.borrow_mut().feed(game.player, 600);
+    assert_eq!(game.world.borrow().food_left(other), 0);
+    game.world.borrow_mut().set_health(other, 100);
+    let before = game.mana();
+    assert!(game.say("utura mas sio"));
+    assert!(game.mana() >= before - 120, "{:?}", game.told());
+    assert!(game.mana() < before - 100, "{:?}", game.told());
+    game.live(10_000);
+    assert_eq!(game.health(other), Some(100));
     // For two: nine tenths of 120 times two.
+    game.world.borrow_mut().feed(other, 600);
+    let before = game.mana();
     assert!(game.say("utura mas sio"));
     assert_eq!(game.mana(), before - 216, "{:?}", game.told());
     game.world.borrow_mut().set_health(other, 100);
@@ -1029,7 +1125,10 @@ fn spells_help_who_they_name_and_the_party() {
 #[test]
 #[ignore = "needs the content and the map"]
 fn walls_of_runes_stand_for_a_while() {
-    const RUNES: [(u16, u16, u64); 2] = [(3180, 2128, 25_000), (3156, 2130, 31_000)];
+    const RUNES: [(u16, u16, (u64, u64)); 2] = [
+        (3180, 2128, (15_000, 25_000)),
+        (3156, 2130, (29_000, 61_000)),
+    ];
     let mut game = start();
     game.become_hunter(6, 200);
     let me = game.position();
@@ -1058,7 +1157,13 @@ fn walls_of_runes_stand_for_a_while() {
             game.types_at(at),
             game.events()
         );
-        game.live(lasts);
+        // Nine seconds passed until here, with those of each use.
+        game.live(lasts.0 - 10_000);
+        assert!(
+            game.types_at(at).contains(&wall),
+            "{wall} stays for a while"
+        );
+        game.live(lasts.1);
         assert!(!game.types_at(at).contains(&wall), "it goes away");
     }
 }
