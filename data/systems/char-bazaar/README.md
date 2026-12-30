@@ -1,6 +1,6 @@
 # Char Bazaar
 
-O leilão de personagens. O jogador coloca o personagem à venda pelo cliente, os lances são dados no site e o servidor cobra e entrega. Tudo fica em `char-bazaar.toml`: mude, salve e abra o servidor de novo. Um valor errado aparece no console com o motivo, e o servidor não abre até ser corrigido.
+O leilão de personagens. O jogador coloca o personagem à venda pelo cliente, os lances são dados no site ou na janela do nosso cliente, e o servidor cobra e entrega. Tudo fica em `char-bazaar.toml`: mude, salve e abra o servidor de novo. Um valor errado aparece no console com o motivo, e o servidor não abre até ser corrigido.
 
 ## O que se costuma mudar
 
@@ -12,6 +12,8 @@ O leilão de personagens. O jogador coloca o personagem à venda pelo cliente, o
 | `minimum_days = 1` e `maximum_days = 29` | Quantos dias o leilão pode durar |
 | `minimum_level = 8` | O nível mínimo do personagem |
 | `payment_days = 7` | Quantos dias o vencedor sem moedas tem para completar o valor |
+| `window = true` | A janela de leilões do nosso cliente. Com `false`, ela some, e os leilões ficam só no site |
+| `bids = true` | Dar lances por essa janela. Com `false`, ela só mostra, e os lances ficam só no site |
 
 Taxa e comissão valem para os leilões novos: quem já criou o seu fica com as de quando criou.
 

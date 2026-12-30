@@ -12,7 +12,7 @@ use kinetix_core::{
 };
 use kinetix_data::guilds::GuildRules;
 use kinetix_game::{Creature, CreatureId, World, level_for_experience};
-use kinetix_protocol::{GuildAnswer, MemberOrder};
+use kinetix_protocol::{MemberOrder, WindowAnswer};
 
 /// Lines on a page of any list.
 pub const PAGE: u8 = 50;
@@ -38,7 +38,7 @@ fn paged_by<T>(size: u8, all: Vec<T>, page: u32) -> (Vec<T>, [usize; 3]) {
     (some, [page, pages, total])
 }
 
-fn head(answer: &mut GuildAnswer, places: [usize; 3]) {
+fn head(answer: &mut WindowAnswer, places: [usize; 3]) {
     for place in places {
         answer.field(place);
     }
@@ -51,8 +51,8 @@ fn contains(name: &str, search: &str) -> bool {
 
 /// What the owner of the server decided, which the window tells before anyone
 /// tries. Without rules guilds are not for this window.
-pub fn rules(rules: Option<&GuildRules>) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("rules");
+pub fn rules(rules: Option<&GuildRules>) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("rules");
     let Some(rules) = rules.filter(|rules| rules.enabled) else {
         answer.line("enabled").field(0);
         return answer;
@@ -113,8 +113,8 @@ pub fn waiting(world: &World, id: CreatureId) -> [usize; 3] {
     ]
 }
 
-pub fn notice(waiting: [usize; 3]) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("notice");
+pub fn notice(waiting: [usize; 3]) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("notice");
     head(&mut answer, waiting);
     answer
 }
@@ -137,7 +137,7 @@ fn present_in(world: &World, viewer: CreatureId, guild: u32) -> usize {
 }
 
 /// The page of a guild, which everyone may read.
-fn write_page(answer: &mut GuildAnswer, world: &World, viewer: CreatureId, guild: &GuildRecord) {
+fn write_page(answer: &mut WindowAnswer, world: &World, viewer: CreatureId, guild: &GuildRecord) {
     let line = answer.line("guild");
     line.field(guild.id).field(&guild.name).field(guild.emblem);
     line.field(guild.founded_at);
@@ -155,17 +155,17 @@ fn write_page(answer: &mut GuildAnswer, world: &World, viewer: CreatureId, guild
     }
 }
 
-pub fn page(world: &World, viewer: CreatureId, guild: &GuildRecord) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("page");
+pub fn page(world: &World, viewer: CreatureId, guild: &GuildRecord) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("page");
     write_page(&mut answer, world, viewer, guild);
     answer
 }
 
 /// Where a player stands: its guild, or those it may come to.
-pub fn own(world: &World, id: CreatureId) -> Option<GuildAnswer> {
+pub fn own(world: &World, id: CreatureId) -> Option<WindowAnswer> {
     let creature = world.creature(id)?;
     let player = creature.player()?;
-    let mut answer = GuildAnswer::new("own");
+    let mut answer = WindowAnswer::new("own");
     answer.line("now").field(world.unix_time());
     let me = answer.line("me").field(player.character);
     me.field(&creature.name).flag(world.is_premium(id));
@@ -221,7 +221,7 @@ pub fn own(world: &World, id: CreatureId) -> Option<GuildAnswer> {
     Some(answer)
 }
 
-pub fn list(world: &World, viewer: CreatureId, wanted: (u32, bool, &str)) -> GuildAnswer {
+pub fn list(world: &World, viewer: CreatureId, wanted: (u32, bool, &str)) -> WindowAnswer {
     let (page, is_open, search) = wanted;
     let mut found: Vec<_> = world
         .guilds()
@@ -231,7 +231,7 @@ pub fn list(world: &World, viewer: CreatureId, wanted: (u32, bool, &str)) -> Gui
     found.sort_by_cached_key(|guild| guild.name.to_lowercase());
     let (some, places) = paged(found, page);
     let present = present(world, viewer);
-    let mut answer = GuildAnswer::new("list");
+    let mut answer = WindowAnswer::new("list");
     head(&mut answer, places);
     for guild in some {
         let line = answer.line(guild.id).field(&guild.name);
@@ -261,7 +261,7 @@ fn face(world: &World, viewer: CreatureId, character: u32, who: &GuildPerson) ->
 }
 
 impl Face {
-    fn write(&self, line: &mut GuildAnswer) {
+    fn write(&self, line: &mut WindowAnswer) {
         line.field(&self.person.name);
         line.field(self.person.vocation).field(self.level);
         line.flag(self.is_here);
@@ -273,7 +273,7 @@ pub fn members(
     viewer: CreatureId,
     guild: &GuildRecord,
     wanted: (u32, MemberOrder, &str),
-) -> GuildAnswer {
+) -> WindowAnswer {
     let (page, order, search) = wanted;
     let mut found: Vec<_> = guild
         .members
@@ -298,7 +298,7 @@ pub fn members(
     });
     let (some, places) = paged(found, page);
     let is_mate = world.guild_number(viewer) == Some(guild.id);
-    let mut answer = GuildAnswer::new("members");
+    let mut answer = WindowAnswer::new("members");
     answer.field(guild.id);
     head(&mut answer, places);
     for (character, member, _, face) in some {
@@ -321,11 +321,11 @@ pub fn invitations(
     viewer: CreatureId,
     guild: &GuildRecord,
     page: u32,
-) -> GuildAnswer {
+) -> WindowAnswer {
     let mut found: Vec<_> = guild.invited.iter().collect();
     found.sort_by_key(|(_, it)| Reverse(it.at));
     let (some, places) = paged(found, page);
-    let mut answer = GuildAnswer::new("invitations");
+    let mut answer = WindowAnswer::new("invitations");
     head(&mut answer, places);
     for (&character, invitation) in some {
         let line = answer.line(character);
@@ -340,12 +340,12 @@ pub fn applications(
     viewer: CreatureId,
     guild: &GuildRecord,
     page: u32,
-) -> GuildAnswer {
+) -> WindowAnswer {
     let found = guild.applicants.iter();
     let mut found: Vec<_> = found.filter(|(_, it)| it.refused_at == 0).collect();
     found.sort_by_key(|(_, it)| it.at);
     let (some, places) = paged(found, page);
-    let mut answer = GuildAnswer::new("applications");
+    let mut answer = WindowAnswer::new("applications");
     head(&mut answer, places);
     for (&character, applicant) in some {
         let line = answer.line(character);
@@ -356,9 +356,9 @@ pub fn applications(
 }
 
 /// What the own guild announced, or all of them did for everyone.
-pub fn events(kind: &str, found: Vec<(&GuildRecord, &GuildEvent)>, page: u32) -> GuildAnswer {
+pub fn events(kind: &str, found: Vec<(&GuildRecord, &GuildEvent)>, page: u32) -> WindowAnswer {
     let (some, places) = paged_by(EVENT_PAGE, found, page);
-    let mut answer = GuildAnswer::new(kind);
+    let mut answer = WindowAnswer::new(kind);
     head(&mut answer, places);
     for (guild, event) in some {
         let line = answer.line(event.id).field(guild.id);
@@ -369,8 +369,8 @@ pub fn events(kind: &str, found: Vec<(&GuildRecord, &GuildEvent)>, page: u32) ->
     answer
 }
 
-pub fn news(news: &[GuildNews], (page, total): (u32, u32)) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("news");
+pub fn news(news: &[GuildNews], (page, total): (u32, u32)) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("news");
     answer.field(page);
     answer
         .field(total.div_ceil(PAGE.into()).max(1))
@@ -401,7 +401,7 @@ fn turned<T>([first, second]: [T; 2], side: usize) -> [T; 2] {
     }
 }
 
-fn write_offer(line: &mut GuildAnswer, offer: &WarOffer, guild: u32, side: usize) {
+fn write_offer(line: &mut WindowAnswer, offer: &WarOffer, guild: u32, side: usize) {
     let WarTerms {
         days,
         kill_limit,
@@ -416,9 +416,9 @@ fn write_offer(line: &mut GuildAnswer, offer: &WarOffer, guild: u32, side: usize
 }
 
 /// The wars of a guild and, for its members, those that did not begin.
-pub fn wars(world: &World, viewer: CreatureId, guild: &GuildRecord) -> GuildAnswer {
+pub fn wars(world: &World, viewer: CreatureId, guild: &GuildRecord) -> WindowAnswer {
     let name = |guild: u32| world.guild(guild).map_or("", |guild| &guild.name);
-    let mut answer = GuildAnswer::new("wars");
+    let mut answer = WindowAnswer::new("wars");
     answer.field(guild.id);
     for war in world.wars_of(guild.id) {
         let Some((side, enemy)) = sides(war.guilds, guild.id) else {
@@ -450,8 +450,8 @@ pub fn wars(world: &World, viewer: CreatureId, guild: &GuildRecord) -> GuildAnsw
     answer
 }
 
-pub fn past_wars(guild: u32, wars: &[PastWar], (page, total): (u32, u32)) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("past-wars");
+pub fn past_wars(guild: u32, wars: &[PastWar], (page, total): (u32, u32)) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("past-wars");
     answer.field(guild).field(page);
     answer
         .field(total.div_ceil(PAGE.into()).max(1))

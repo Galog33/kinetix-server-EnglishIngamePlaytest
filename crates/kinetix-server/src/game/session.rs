@@ -8,7 +8,7 @@ use kinetix_game::{Channel, Creature, CreatureId, Page, World};
 use kinetix_protocol::{Farewell, Knowledge, MAX_PAYLOAD, Writer, sees};
 use tokio::sync::mpsc;
 
-use super::{SessionId, guilds::GuildWindow, session_ended, social::Shown};
+use super::{SessionId, guilds::GuildWindow, sales::SaleWindow, session_ended, social::Shown};
 
 /// Creatures the client remembers at once.
 /// ASSUMED(15.40): the limit used by Canary; the official one is unknown.
@@ -50,6 +50,7 @@ pub struct Session {
     /// When what those windows show may be asked for again.
     pub may_ask_at: u64,
     pub guild_window: GuildWindow,
+    pub sale_window: SaleWindow,
 }
 
 impl Session {
@@ -69,6 +70,7 @@ impl Session {
             extended: false,
             may_ask_at: 0,
             guild_window: GuildWindow::default(),
+            sale_window: SaleWindow::default(),
         }
     }
 

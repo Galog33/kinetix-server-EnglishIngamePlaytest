@@ -125,13 +125,13 @@ pub enum TaskDone {
 
 /// What a level of the talisman adds, in hundredths of a percent.
 /// ASSUMED(15.40): as in Canary: 2.5% at first, and less for each level.
-fn talisman_power(level: u16) -> u32 {
+pub(crate) fn talisman_power(level: u16) -> u32 {
     let (first, second, rest) = steps(level);
     250 + first * 50 + second * 25 + rest * 10
 }
 
 /// The chance of a kill counting twice, in tenths of a percent.
-fn twice_chance(level: u16) -> u32 {
+pub(crate) fn twice_chance(level: u16) -> u32 {
     let (first, second, rest) = steps(level);
     50 + first * 10 + second * 5 + rest * 2
 }

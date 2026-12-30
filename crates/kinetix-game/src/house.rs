@@ -959,6 +959,18 @@ impl World {
         Ok(())
     }
 
+    /// What an item is once it is put up. Anything but a kit is itself.
+    pub(crate) fn unpacked(&self, item: &Item) -> u16 {
+        let inside = (item.type_id == DECORATION_KIT)
+            .then(|| item.attributes()?.number(PACKED))
+            .flatten()
+            .and_then(|inside| u16::try_from(inside).ok());
+        // One that is written wrong stays a kit.
+        inside
+            .filter(|&inside| self.types.get(inside).is_some())
+            .unwrap_or(item.type_id)
+    }
+
     pub(crate) fn pack(&mut self, handle: ItemHandle) {
         let Some(item) = self.item_of(handle) else {
             return;

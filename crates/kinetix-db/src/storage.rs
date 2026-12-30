@@ -27,7 +27,10 @@ use tracing::{error, info, warn};
 
 use crate::{
     Character, Database, Pass,
-    auction::{self, Closed, Listed, Listing, Outlook},
+    auction::{
+        self, Asked, Bid, BidAnswer, Closed, Listed, Listing, OpenSales, Outlook, SalePage, Shelf,
+        Watched, Withdrawal,
+    },
     chronicle::{self, Measure, Ranked},
     coin_market,
     data::{self, Changes, Owner, Pending},
@@ -241,6 +244,47 @@ pub enum Request {
     CloseSales {
         now: u64,
         reply: oneshot::Sender<Result<Closed, sqlx::Error>>,
+    },
+    /// Bids for a character on sale.
+    Bid {
+        bid: Bid,
+        asked: Asked,
+        reply: oneshot::Sender<Result<BidAnswer, sqlx::Error>>,
+    },
+    /// Gives up the sale of a character, by account and auction.
+    Withdraw {
+        sale: (u32, u32),
+        asked: Asked,
+        reply: oneshot::Sender<Result<Withdrawal, sqlx::Error>>,
+    },
+    /// Who is on sale now, against those that are known.
+    OpenSales {
+        known: Vec<u32>,
+        now: u64,
+        reply: oneshot::Sender<Result<Option<OpenSales>, sqlx::Error>>,
+    },
+    /// A page of the sales an account asks about.
+    SaleShelf {
+        of: (u32, Shelf),
+        page: (u32, u8),
+        now: u64,
+        reply: oneshot::Sender<Result<Option<SalePage>, sqlx::Error>>,
+    },
+    /// The character of an auction that is not over, only to be looked at.
+    SaleCharacter {
+        auction: u32,
+        reply: oneshot::Sender<Result<Option<Character>, sqlx::Error>>,
+    },
+    /// The auctions that an account watches.
+    WatchedSales {
+        account: u32,
+        reply: oneshot::Sender<Result<Option<Vec<u32>>, sqlx::Error>>,
+    },
+    /// Begins or ends to watch one, by account and auction.
+    WatchSale {
+        sale: (u32, u32),
+        watches: bool,
+        reply: oneshot::Sender<Result<Watched, sqlx::Error>>,
     },
     /// Something a player does about the friends of its account.
     Befriend {
@@ -658,6 +702,98 @@ impl Storage {
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
+    /// Bids for a character on sale, at a Unix time.
+    pub fn bid(
+        &self,
+        bid: Bid,
+        now: u64,
+    ) -> impl Future<Output = Result<BidAnswer, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        let asked = Asked::at(now);
+        self.requests.send(Request::Bid { bid, asked, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Gives up an auction of an account, at a Unix time.
+    pub fn withdraw(
+        &self,
+        account: u32,
+        auction: u32,
+        now: u64,
+    ) -> impl Future<Output = Result<Withdrawal, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        let (sale, asked) = ((account, auction), Asked::at(now));
+        self.requests.send(Request::Withdraw { sale, asked, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Who is on sale at a Unix time. Those that are known are not read again.
+    /// Nothing if the website sells no characters.
+    pub fn open_sales(
+        &self,
+        known: Vec<u32>,
+        now: u64,
+    ) -> impl Future<Output = Result<Option<OpenSales>, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::OpenSales { known, now, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// A page of the sales an account asks about, with its size, and how many
+    /// there are in all. Nothing if the website has no such thing.
+    pub fn sale_shelf(
+        &self,
+        of: (u32, Shelf),
+        page: (u32, u8),
+        now: u64,
+    ) -> impl Future<Output = Result<Option<SalePage>, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::SaleShelf {
+            of,
+            page,
+            now,
+            reply,
+        });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// The character of an auction that is not over, only to be looked at: it
+    /// does not come to play. Nothing if there is none.
+    pub fn sale_character(
+        &self,
+        auction: u32,
+    ) -> impl Future<Output = Result<Option<Character>, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests
+            .send(Request::SaleCharacter { auction, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// The auctions that an account watches. Nothing if the website keeps none.
+    pub fn watched_sales(
+        &self,
+        account: u32,
+    ) -> impl Future<Output = Result<Option<Vec<u32>>, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::WatchedSales { account, reply });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
+    /// Begins or ends to watch an auction, for an account.
+    pub fn watch_sale(
+        &self,
+        sale: (u32, u32),
+        watches: bool,
+    ) -> impl Future<Output = Result<Watched, LoadError>> + Send + 'static {
+        let (reply, answer) = oneshot::channel();
+        self.requests.send(Request::WatchSale {
+            sale,
+            watches,
+            reply,
+        });
+        async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
+    }
+
     /// Does something about the friends of an account and tells what to show.
     pub fn befriend(
         &self,
@@ -974,6 +1110,58 @@ impl Worker {
                     let (database, run) = (self.database.clone(), self.run);
                     tokio::spawn(async move {
                         let _ = reply.send(auction::run(&database, run, now).await);
+                    });
+                }
+                Request::Bid { bid, asked, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::place(&database, bid, asked).await);
+                    });
+                }
+                Request::Withdraw { sale, asked, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::withdraw(&database, sale, asked).await);
+                    });
+                }
+                Request::OpenSales { known, now, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::open_sales(&database, &known, now).await);
+                    });
+                }
+                Request::SaleShelf {
+                    of,
+                    page,
+                    now,
+                    reply,
+                } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ =
+                            reply.send(auction::shelf(&database, (of.0, &of.1), page, now).await);
+                    });
+                }
+                Request::SaleCharacter { auction, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(read_for_sale(&database, auction).await);
+                    });
+                }
+                Request::WatchedSales { account, reply } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::watched(&database.website, account).await);
+                    });
+                }
+                Request::WatchSale {
+                    sale,
+                    watches,
+                    reply,
+                } => {
+                    let database = self.database.clone();
+                    tokio::spawn(async move {
+                        let _ = reply.send(auction::watch(&database.website, sale, watches).await);
                     });
                 }
                 Request::Befriend { by, deed, reply } => {
@@ -1884,6 +2072,19 @@ async fn read_character(
         items: saved,
     };
     Ok(Some((character, saved)))
+}
+
+async fn read_for_sale(
+    database: &Database,
+    auction: u32,
+) -> Result<Option<Character>, sqlx::Error> {
+    let Some(id) = auction::character_on_sale(&database.website, auction).await? else {
+        return Ok(None);
+    };
+    let mut connection = database.game.acquire().await?;
+    // What was saved is of no use: nobody saves it again.
+    let found = read_character(&mut connection, id).await?;
+    Ok(found.map(|(character, _)| character))
 }
 
 async fn read_items(

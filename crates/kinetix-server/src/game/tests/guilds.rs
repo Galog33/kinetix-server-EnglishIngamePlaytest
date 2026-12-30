@@ -30,7 +30,7 @@ fn answers(inbox: &mut Receiver<Vec<u8>>) -> Vec<String> {
 fn ask(game: &mut Game, session: u64, request: GuildRequest) {
     let id = player(game, session);
     if let Some(session) = game.clients.get().by_player.get_mut(&id) {
-        session.guild_window.rest();
+        session.guild_window.allowance.rest();
     }
     say_guild(game, session, request);
     game.tell_of_guilds();

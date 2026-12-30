@@ -7,8 +7,10 @@
 
 use std::{env, sync::Arc};
 
+use kinetix_core::{SaleEnding, SaleFilter, SaleHighlight, SaleLead, SaleOrder};
 use kinetix_db::{
-    Database, Highlight, Listed, Listing, LoadError, Opened, Pass, Storage, StorageError,
+    Bid, BidAnswer, Closed, Database, Highlight, Listed, Listing, LoadError, Opened, Pass, Past,
+    Placed, SaleEvent, Shelf, Storage, StorageError, Watched, Withdrawal,
 };
 use sqlx::{AssertSqlSafe, MySqlPool, mysql::MySqlConnectOptions};
 use tokio::task::JoinHandle;
@@ -17,6 +19,12 @@ const DAY: u64 = 86_400;
 const START: u64 = 2_000_000_000;
 const END: u64 = START + 2 * DAY;
 const NOBODY: [u32; 0] = [];
+
+/// Who hears of what became of a sale.
+fn events(closed: &Closed) -> Vec<(u32, SaleEvent)> {
+    let notices = closed.notices.iter();
+    notices.map(|it| (it.account, it.event)).collect()
+}
 
 /// The tables of the website, as its migrations make them.
 const AUCTIONS: &str = "
@@ -229,6 +237,13 @@ async fn scenarios(fixture: &Fixture) {
         Listed::Refused
     );
     assert_eq!(server.storage.close_sales(END).await.unwrap().sold, NOBODY);
+    assert_eq!(
+        server.storage.open_sales(Vec::new(), START).await.unwrap(),
+        None
+    );
+    let shelf = server.storage.sale_shelf((1, Shelf::Mine), (0, 25), START);
+    assert_eq!(shelf.await.unwrap(), None);
+    assert_eq!(server.storage.sale_character(1).await.unwrap(), None);
     server.close().await;
     fixture.run(AUCTIONS).await;
 
@@ -240,6 +255,14 @@ async fn scenarios(fixture: &Fixture) {
     a_frozen_account_calls_the_sale_off(fixture).await;
     bids_and_sales_do_not_wait_for_each_other(fixture).await;
     only_the_latest_server_sells(fixture).await;
+    bids_move_coins_as_the_website_does(fixture).await;
+    what_may_not_be_bid_changes_nothing(fixture).await;
+    bids_at_once_lose_no_coin(fixture).await;
+    a_sale_is_given_up_before_the_first_bid(fixture).await;
+    who_is_on_sale_is_shown(fixture).await;
+    each_shelf_has_its_sales(fixture).await;
+    past_sales_are_looked_through(fixture).await;
+    a_star_is_kept(fixture).await;
 }
 
 async fn who_is_on_sale_stays_out(fixture: &Fixture) {
@@ -339,6 +362,20 @@ async fn a_sale_moves_everything(fixture: &Fixture) {
     let (one, other) = (one.unwrap(), other.unwrap());
     assert_eq!([&*one.sold, &*other.sold].concat(), [1]);
     assert_eq!(one.accounts.len() + other.accounts.len(), 3);
+    let (price, payout) = (200, 176);
+    assert_eq!(
+        [events(&one), events(&other)].concat(),
+        [
+            (1, SaleEvent::Sold { price, payout }),
+            (2, SaleEvent::Bought { price }),
+        ]
+    );
+    // Whoever looked first saw the bids as they were.
+    let seen = [&*one.contests, &*other.contests].concat();
+    assert!(
+        seen.iter()
+            .any(|it| (it.leader, it.price, &*it.name) == (2, 200, "Ana"))
+    );
     assert_eq!(fixture.state().await, 3);
     // 24 of 200 are the commission.
     assert_eq!(fixture.coins(1).await, (50 + 176, 0));
@@ -392,6 +429,9 @@ async fn a_sale_without_bids_costs_the_fee(fixture: &Fixture) {
     server.storage.list(listing()).await.unwrap();
     // Closed for so long that it begins and ends at once.
     let closed = server.storage.close_sales(END + 9 * DAY).await.unwrap();
+    assert_eq!(events(&closed), [(1, SaleEvent::Unsold)]);
+    let seen = closed.contests.iter().map(|it| (it.leader, it.price));
+    assert_eq!(seen.collect::<Vec<_>>(), [(0, 0)]);
     assert_eq!((closed.sold.len(), closed.accounts), (0, vec![1]));
     assert_eq!(fixture.state().await, 3);
     assert_eq!(fixture.coins(1).await, (50, 0));
@@ -408,7 +448,15 @@ async fn who_cannot_pay_has_some_days(fixture: &Fixture) {
         storage.list(listing()).await.unwrap();
         storage.close_sales(START).await.unwrap();
         fixture.bid(2, (500, 300, 51)).await;
-        storage.close_sales(END).await.unwrap();
+        let price = 300;
+        let closed = storage.close_sales(END).await.unwrap();
+        assert_eq!(
+            events(&closed),
+            [
+                (1, SaleEvent::AwaitsPayment { price }),
+                (2, SaleEvent::MustPay { price, days: 7 }),
+            ]
+        );
         assert_eq!(fixture.state().await, 2);
         assert_eq!(fixture.coins(2).await, (49, 51), "nothing left yet");
         assert_eq!(fixture.coins(1).await, (50, 50));
@@ -416,7 +464,8 @@ async fn who_cannot_pay_has_some_days(fixture: &Fixture) {
             storage.load(pass(1, 1)).await,
             Err(LoadError::OnSale)
         ));
-        storage.close_sales(END + 7 * DAY - 1).await.unwrap();
+        let closed = storage.close_sales(END + 7 * DAY - 1).await.unwrap();
+        assert_eq!(events(&closed), [], "said once");
         assert_eq!(fixture.state().await, 2);
         if pays {
             fixture
@@ -427,7 +476,9 @@ async fn who_cannot_pay_has_some_days(fixture: &Fixture) {
             assert_eq!(fixture.coins(2).await, (0, 0));
             assert_eq!(fixture.coins(1).await, (50 + 264, 0));
         } else {
-            storage.close_sales(END + 7 * DAY).await.unwrap();
+            let closed = storage.close_sales(END + 7 * DAY).await.unwrap();
+            let told = [(1, SaleEvent::NotPaid), (2, SaleEvent::Forfeited)];
+            assert_eq!(events(&closed), told);
             assert_eq!(fixture.state().await, 5);
             assert_eq!(fixture.coins(2).await, (49, 0), "the reserve is lost");
             assert_eq!(fixture.coins(1).await, (100, 0), "the fee is not");
@@ -507,6 +558,10 @@ async fn a_frozen_account_calls_the_sale_off(fixture: &Fixture) {
                 .await;
             let closed = storage.close_sales(now).await.unwrap();
             assert_eq!(closed.sold, NOBODY);
+            // Before it began nobody had bid.
+            let hear = 1..=if state > 0 { 2 } else { 1 };
+            let told: Vec<_> = hear.map(|it| (it, SaleEvent::CalledOff)).collect();
+            assert_eq!(events(&closed), told);
             assert_eq!(fixture.state().await, 5, "account {frozen} at {now}");
             assert_eq!(fixture.coins(1).await, (100, 0));
             for account in [2, 3] {
@@ -567,4 +622,581 @@ async fn only_the_latest_server_sells(fixture: &Fixture) {
     assert_eq!(fixture.state().await, 1);
     old.close().await;
     new.close().await;
+}
+
+/// The auction, who leads it, the price and the limit.
+async fn lead(fixture: &Fixture) -> (u32, u64, u32, u32) {
+    sqlx::query_as(
+        "SELECT id, CAST(COALESCE(bidder_account_id, 0) AS UNSIGNED), current_bid, bid_limit \
+         FROM character_auctions ORDER BY id DESC LIMIT 1",
+    )
+    .fetch_one(&fixture.website)
+    .await
+    .unwrap()
+}
+
+/// A sale that runs, with 1000 coins for each of who may buy.
+async fn running(fixture: &Fixture) -> (Server, u32) {
+    fixture.begin(1000).await;
+    let server = fixture.open().await;
+    let listed = server.storage.list(listing()).await.unwrap();
+    assert_eq!(listed, Listed::Done);
+    server.storage.close_sales(START).await.unwrap();
+    let (auction, ..) = lead(fixture).await;
+    (server, auction)
+}
+
+fn placed(leads: bool, price: u32, reserved: u32, outbid: Option<u32>) -> BidAnswer {
+    BidAnswer::Placed(Placed {
+        leads,
+        price,
+        reserved,
+        outbid,
+    })
+}
+
+async fn bids_move_coins_as_the_website_does(fixture: &Fixture) {
+    let (server, auction) = running(fixture).await;
+    let storage = &server.storage;
+    let bid = async |account, limit| {
+        let bid = Bid {
+            account,
+            auction,
+            limit,
+        };
+        storage.bid(bid, START).await.unwrap()
+    };
+    assert_eq!(bid(2, 900).await, placed(true, 57, 90, None));
+    assert_eq!(fixture.coins(2).await, (910, 90));
+    // Somebody offers less than the limit: only the price goes up.
+    assert_eq!(bid(3, 800).await, placed(false, 801, 0, None));
+    assert_eq!(fixture.coins(3).await, (1000, 0));
+    // Of two that offer the same, the first one leads.
+    assert_eq!(bid(3, 900).await, placed(false, 900, 0, None));
+    assert_eq!(bid(3, 1000).await, placed(true, 901, 100, Some(2)));
+    assert_eq!(fixture.coins(2).await, (1000, 0));
+    assert_eq!(fixture.coins(3).await, (900, 100));
+    // Who leads raises the limit, and only the difference is kept aside. The
+    // same bid sent twice does nothing more.
+    assert_eq!(bid(3, 2000).await, placed(true, 901, 100, None));
+    assert_eq!(bid(3, 2000).await, BidAnswer::TooLow { lowest: 2001 });
+    assert_eq!(fixture.coins(3).await, (800, 200));
+    assert_eq!(lead(fixture).await, (auction, 3, 901, 2000));
+    // Changed by hand: what is not there cannot be given back.
+    fixture
+        .run("UPDATE accounts SET coins_reserved = 30 WHERE id = 3")
+        .await;
+    assert_eq!(bid(2, 2001).await, placed(true, 2001, 201, Some(3)));
+    assert_eq!(fixture.coins(3).await, (830, 0));
+    for account in [2, 3] {
+        let (coins, _) = fixture.coins(account).await;
+        assert_eq!(fixture.explained(account).await, i64::from(coins) - 1000);
+    }
+    // The sale ends with what was bid here.
+    fixture
+        .run("UPDATE accounts SET coins_transferable = 1800 WHERE id = 2")
+        .await;
+    assert_eq!(storage.close_sales(END).await.unwrap().sold, [1]);
+    assert_eq!(fixture.coins(2).await, (0, 0));
+    assert_eq!(fixture.coins(1).await, (50 + 1761, 0));
+    server.close().await;
+}
+
+async fn what_may_not_be_bid_changes_nothing(fixture: &Fixture) {
+    let (server, auction) = running(fixture).await;
+    let storage = &server.storage;
+    fixture
+        .run("INSERT INTO account_freezes (account_id, level) VALUES (3, 'economy')")
+        .await;
+    let few = BidAnswer::TooFewCoins { needed: 1001 };
+    for (account, auction, limit, now, expected) in [
+        (2, auction, 57, START - 1, BidAnswer::Closed),
+        (2, auction, 57, END, BidAnswer::Closed),
+        (2, auction + 1, 57, START, BidAnswer::Unknown),
+        (9, auction, 57, START, BidAnswer::Unknown),
+        (1, auction, 57, START, BidAnswer::Own),
+        (3, auction, 57, START, BidAnswer::Frozen),
+        (2, auction, 0, START, BidAnswer::TooLow { lowest: 57 }),
+        (2, auction, 56, START, BidAnswer::TooLow { lowest: 57 }),
+        (2, auction, 1_000_000_000, START, BidAnswer::TooHigh),
+        (2, auction, u32::MAX, START, BidAnswer::TooHigh),
+        (2, auction, 10_001, START, few),
+    ] {
+        let bid = Bid {
+            account,
+            auction,
+            limit,
+        };
+        let answer = storage.bid(bid, now).await.unwrap();
+        assert_eq!(answer, expected, "{bid:?} at {now}");
+    }
+    assert_eq!(lead(fixture).await, (auction, 0, 0, 0));
+    assert_eq!(fixture.coins(2).await, (1000, 0));
+    let bids: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM character_auction_bids")
+        .fetch_one(&fixture.website)
+        .await
+        .unwrap();
+    assert_eq!(bids, 0);
+    fixture.run("DELETE FROM account_freezes").await;
+    server.close().await;
+}
+
+/// Two accounts bid from several places while the sales are looked at.
+async fn bids_at_once_lose_no_coin(fixture: &Fixture) {
+    let (server, auction) = running(fixture).await;
+    let storage = &server.storage;
+    let mut asked = Vec::new();
+    for step in 0..40 {
+        let bid = Bid {
+            account: 2 + step % 2,
+            auction,
+            limit: 60 + step * 7 % 90,
+        };
+        asked.push(tokio::spawn(storage.bid(bid, START)));
+        if step % 10 == 0 {
+            storage.close_sales(START).await.unwrap();
+        }
+    }
+    let mut best = 0;
+    for (step, asked) in (0..).zip(asked) {
+        if let BidAnswer::Placed(placed) = asked.await.unwrap().unwrap()
+            && placed.leads
+        {
+            best = best.max(60 + step * 7 % 90);
+        }
+    }
+    let (_, leader, price, limit) = lead(fixture).await;
+    assert_eq!(limit, best);
+    assert!((57..=limit).contains(&price));
+    for account in [2, 3] {
+        let kept = if u64::from(account) == leader { 51 } else { 0 };
+        assert_eq!(fixture.coins(account).await, (1000 - kept, kept));
+        assert_eq!(fixture.explained(account).await, -i64::from(kept));
+    }
+    storage.close_sales(END).await.unwrap();
+    // Only the commission is gone, and the fee.
+    let mut left = 0;
+    for account in [1, 2, 3] {
+        let (coins, reserved) = fixture.coins(account).await;
+        assert_eq!(reserved, 0);
+        left += coins;
+    }
+    assert_eq!(left, 2100 - 50 - price * 12 / 100);
+    server.close().await;
+}
+
+async fn a_sale_is_given_up_before_the_first_bid(fixture: &Fixture) {
+    fixture.begin(1000).await;
+    let server = fixture.open().await;
+    let storage = &server.storage;
+    storage.list(listing()).await.unwrap();
+    let (auction, ..) = lead(fixture).await;
+    let withdraw = async |account, now| storage.withdraw(account, auction, now).await.unwrap();
+    assert_eq!(withdraw(2, START - 1).await, Withdrawal::Unknown);
+    fixture
+        .run("INSERT INTO account_freezes (account_id, level) VALUES (1, 'economy')")
+        .await;
+    assert_eq!(withdraw(1, START - 1).await, Withdrawal::Frozen);
+    fixture.run("DELETE FROM account_freezes").await;
+    // Asked twice at once, the fee comes back once.
+    let (one, other) = tokio::join!(withdraw(1, START - 1), withdraw(1, START - 1));
+    let answers = [one, other];
+    assert!(answers.contains(&Withdrawal::Done { returned: 50 }));
+    assert!(answers.contains(&Withdrawal::TooLate));
+    assert_eq!(fixture.state().await, 4);
+    assert_eq!(fixture.coins(1).await, (100, 0));
+    assert_eq!(fixture.explained(1).await, 0);
+    storage.load(pass(1, 1)).await.unwrap();
+    server.close().await;
+
+    let (server, auction) = running(fixture).await;
+    let done = server.storage.withdraw(1, auction, START).await.unwrap();
+    assert_eq!(done, Withdrawal::Done { returned: 0 });
+    assert_eq!(fixture.coins(1).await, (50, 0));
+    assert_eq!(fixture.explained(1).await, -50);
+    server.close().await;
+
+    // A bid that comes at the same moment is taken, or the sale is over.
+    for _ in 0..5 {
+        let (server, auction) = running(fixture).await;
+        let bid = Bid {
+            account: 2,
+            auction,
+            limit: 100,
+        };
+        let (bid, done) = tokio::join!(
+            server.storage.bid(bid, START),
+            server.storage.withdraw(1, auction, START)
+        );
+        match (bid.unwrap(), done.unwrap()) {
+            (BidAnswer::Placed(_), Withdrawal::TooLate) => {
+                assert_eq!(fixture.coins(2).await, (949, 51));
+            }
+            (BidAnswer::Closed, Withdrawal::Done { returned: 0 }) => {
+                assert_eq!(fixture.coins(2).await, (1000, 0));
+            }
+            other => panic!("{other:?}"),
+        }
+        server.close().await;
+    }
+}
+
+async fn who_is_on_sale_is_shown(fixture: &Fixture) {
+    fixture
+        .run_in_game(
+            "UPDATE characters SET experience = 4200, vocation = 8, sex = 0, look = 136, look_head = 1, look_body = 2,
+               look_legs = 3, look_feet = 4, look_addons = 3, charm_points = 700 WHERE id = 1;
+             REPLACE INTO character_skills (character_id, skill, level, tries) VALUES (1, 0, 9, 0), (1, 3, 95, 0);
+             REPLACE INTO character_scores (character_id, ranking, points) VALUES (1, 14, 250), (1, 5, 9);
+             DELETE FROM items WHERE character_id = 1;
+             INSERT INTO items (id, character_id, container_id, kept_in, position, type_id, count)
+               VALUES (900001, 1, NULL, NULL, 3, 2853, 1), (900002, 1, 900001, NULL, 0, 3031, 5),
+                      (900003, 1, 900001, NULL, 1, 3031, 7), (900004, 2, NULL, NULL, 3, 2854, 1),
+                      (900005, 1, 900001, NULL, 2, 23398, 1), (900006, 1, 900001, NULL, 3, 23398, 1),
+                      (900007, 1, 900001, NULL, 4, 23398, 1);
+             UPDATE items SET attributes = '{\"custom.unWrapId\": 28559, \"amount\": 1}' WHERE id = 900005;
+             UPDATE items SET attributes = '{\"custom.unWrapId\": 70000}' WHERE id = 900006;
+             UPDATE items SET attributes = '{\"custom.unWrapId\": true}' WHERE id = 900007;
+             REPLACE INTO character_stash (character_id, type_id, amount) VALUES (1, 281, 40)",
+        )
+        .await;
+    fixture.begin(1000).await;
+    let server = fixture.open().await;
+    let storage = &server.storage;
+    storage.list(listing()).await.unwrap();
+    let open = async |known, now| storage.open_sales(known, now).await.unwrap().unwrap();
+    // It did not begin.
+    assert_eq!(open(Vec::new(), START).await.leads, []);
+    storage.close_sales(START).await.unwrap();
+    let (auction, ..) = lead(fixture).await;
+
+    let found = open(Vec::new(), START).await;
+    assert_eq!(found.leads, [(auction, SaleLead::default())]);
+    let [(sale, traits)] = &found.fresh[..] else {
+        panic!("{found:?}");
+    };
+    assert_eq!((sale.auction, &*sale.name, sale.state), (auction, "Ana", 1));
+    assert_eq!((sale.experience, sale.vocation, sale.sex), (4200, 8, 0));
+    assert_eq!((sale.outfit.look, sale.outfit.addons), (136, 3));
+    assert_eq!(sale.outfit.colors, [1, 2, 3, 4]);
+    assert_eq!(
+        (sale.start_bid, sale.start_at, sale.end_at),
+        (57, START, END)
+    );
+    let shown = [
+        SaleHighlight::Item {
+            type_id: 3366,
+            tier: 2,
+            amount: 1,
+        },
+        SaleHighlight::Text {
+            category: 1,
+            text: "300 dust".into(),
+        },
+    ];
+    assert_eq!(sale.highlights, shown);
+    assert_eq!((traits.skills[0], traits.skills[3]), (9, 95));
+    assert_eq!((traits.charm_points, traits.boss_points), (700, 250));
+    // Also what is in the stash, each once, and nothing of others.
+    // Packed furniture is what is in the kit, unless that makes no sense.
+    assert_eq!(*traits.items, [281, 2853, 3031, 23398, 28559]);
+
+    // Who is known is not read again, but for the bids.
+    fixture.bid(2, (500, 57, 51)).await;
+    let found = open(vec![auction], START).await;
+    let leads = SaleLead {
+        account: 2,
+        price: 57,
+    };
+    assert_eq!(found.leads, [(auction, leads)]);
+    assert!(found.fresh.is_empty());
+    assert_eq!(open(vec![auction], END).await.leads, []);
+
+    // Its details come from what was stored, and only while nobody plays it.
+    let details = async |auction| storage.sale_character(auction).await.unwrap();
+    let shown = details(auction).await.unwrap();
+    assert_eq!((shown.id, &*shown.name), (1, "Ana"));
+    assert_eq!((shown.items.len(), shown.progress.experience), (6, 4200));
+    assert_eq!(details(auction + 1).await, None);
+    for (state, is_shown) in [(0, false), (2, true), (3, false), (4, false), (1, true)] {
+        fixture
+            .run(&format!(
+                "UPDATE character_auctions SET status = {state} WHERE id = {auction}"
+            ))
+            .await;
+        assert_eq!(details(auction).await.is_some(), is_shown, "{state}");
+    }
+    // Another world has other characters.
+    fixture
+        .run(&format!(
+            "UPDATE character_auctions SET player_id = 99 WHERE id = {auction}"
+        ))
+        .await;
+    assert_eq!(open(Vec::new(), START).await.leads, []);
+    assert_eq!(details(auction).await, None);
+    server.close().await;
+}
+
+fn history(past: Past) -> Shelf {
+    Shelf::History(Box::new(past))
+}
+
+async fn each_shelf_has_its_sales(fixture: &Fixture) {
+    let (server, auction) = running(fixture).await;
+    let storage = &server.storage;
+    let shelf = async |account, shelf, page, now| {
+        let found = storage.sale_shelf((account, shelf), (page, 1), now);
+        let (shown, total) = found.await.unwrap().unwrap();
+        let shown = shown.into_iter();
+        let shown: Vec<_> = shown
+            .map(|it| (it.sale.auction, it.limit, it.kept))
+            .collect();
+        (shown, total)
+    };
+    fixture.bid(2, (900, 57, 90)).await;
+    assert_eq!(
+        shelf(1, Shelf::Mine, 0, START).await,
+        (vec![(auction, 0, 0)], 1)
+    );
+    assert_eq!(shelf(2, Shelf::Mine, 0, START).await, (vec![], 0));
+    assert_eq!(
+        shelf(2, Shelf::Bids, 0, START).await,
+        (vec![(auction, 900, 90)], 1)
+    );
+    // Nobody else hears of the limit.
+    assert_eq!(shelf(3, Shelf::Bids, 0, START).await, (vec![], 0));
+    assert_eq!(
+        shelf(3, Shelf::One(auction), 0, START).await,
+        (vec![(auction, 0, 0)], 1)
+    );
+    assert_eq!(
+        shelf(3, Shelf::One(auction + 1), 0, START).await,
+        (vec![], 0)
+    );
+    // One that ended waits a moment until it is closed.
+    assert_eq!(shelf(3, history(Past::default()), 0, START).await.1, 0);
+    assert_eq!(shelf(3, history(Past::default()), 0, END).await.1, 1);
+    assert_eq!(
+        shelf(3, history(Past::default()), 0, END + 31 * DAY)
+            .await
+            .1,
+        0
+    );
+    assert_eq!(shelf(1, Shelf::Mine, 0, END + 31 * DAY).await.1, 0);
+
+    // One on each page, the last to end first. A page beyond is the last.
+    fixture
+        .run(&format!(
+            "INSERT INTO character_auctions (player_id, seller_account_id, status, start_bid, fee, commission_percent,
+               created_at, start_at, end_at) VALUES (3, 1, 4, 60, 50, 12, 0, {START}, {})",
+            END - 5
+        ))
+        .await;
+    for (page, id) in [
+        (0, auction),
+        (1, auction + 1),
+        (7, auction + 1),
+        (u32::MAX, auction + 1),
+    ] {
+        let (shown, total) = shelf(1, Shelf::Mine, page, START).await;
+        assert_eq!((shown, total), (vec![(id, 0, 0)], 2), "{page}");
+    }
+    server.close().await;
+}
+
+async fn past_sales_are_looked_through(fixture: &Fixture) {
+    let (server, first) = running(fixture).await;
+    // Ana again was sold for 300, was not wanted, and waits for the payment;
+    // the other two were given up and annulled.
+    fixture
+        .run(&format!(
+            "UPDATE character_auctions SET status = 3, current_bid = 300, start_bid = 100, bidder_account_id = 2 WHERE id = {first};
+             INSERT INTO character_auctions (player_id, seller_account_id, status, start_bid, current_bid, fee,
+               commission_percent, created_at, start_at, end_at) VALUES
+               (1, 1, 3, 500, 0, 50, 12, 0, {START} + 1, {END} + 1), (1, 1, 2, 60, 70, 50, 12, 0, {START} + 2, {END} + 2),
+               (3, 1, 4, 80, 0, 50, 12, 0, {START} - 3, {END} + 3), (3, 1, 5, 90, 0, 50, 12, 0, {START} + 4, {END} + 4)"
+        ))
+        .await;
+    fixture
+        .run_in_game(
+            "UPDATE characters SET experience = 4200, vocation = 8, charm_points = 700 WHERE id = 1;
+             UPDATE characters SET experience = 100, vocation = 1, charm_points = 0 WHERE id = 3;
+             DELETE FROM character_skills WHERE character_id IN (1, 3);
+             DELETE FROM character_scores WHERE character_id IN (1, 3);
+             INSERT INTO character_skills (character_id, skill, level, tries) VALUES (1, 0, 9, 0), (1, 3, 95, 0);
+             INSERT INTO character_scores (character_id, ranking, points) VALUES (1, 14, 250), (3, 5, 900)",
+        )
+        .await;
+    let look = async |past: Past| {
+        let found = server
+            .storage
+            .sale_shelf((2, history(past)), (0, 25), END + 9);
+        let (shown, total) = found.await.unwrap().unwrap();
+        assert_eq!(shown.len(), usize::try_from(total).unwrap());
+        let places = shown.iter().map(|it| it.sale.auction - first);
+        places.collect::<Vec<_>>()
+    };
+    let ended = |ending| Past {
+        ending: Some(ending),
+        ..Past::default()
+    };
+    assert_eq!(look(Past::default()).await, [0, 1, 2, 3, 4]);
+    assert_eq!(look(ended(SaleEnding::Sold)).await, [0]);
+    assert_eq!(look(ended(SaleEnding::Unsold)).await, [1]);
+    assert_eq!(look(ended(SaleEnding::Processing)).await, [2]);
+    assert_eq!(look(ended(SaleEnding::Cancelled)).await, [3, 4]);
+
+    let leveled = |experience| Past {
+        experience,
+        ..Past::default()
+    };
+    assert_eq!(look(leveled([4200, 0])).await, [0, 1, 2]);
+    assert_eq!(look(leveled([4201, 0])).await, NOBODY);
+    assert_eq!(look(leveled([0, 4200])).await, [3, 4]);
+    let any = SaleFilter::default;
+    for (filter, wanted) in [
+        (
+            SaleFilter {
+                order: SaleOrder::Price,
+                is_descending: true,
+                ..any()
+            },
+            &[1, 0, 4, 3, 2][..],
+        ),
+        (
+            SaleFilter {
+                order: SaleOrder::Start,
+                ..any()
+            },
+            &[3, 0, 1, 2, 4],
+        ),
+        (
+            SaleFilter {
+                order: SaleOrder::Level,
+                ..any()
+            },
+            &[3, 4, 0, 1, 2],
+        ),
+        (
+            SaleFilter {
+                vocation: Some(4),
+                ..any()
+            },
+            &[0, 1, 2],
+        ),
+        (
+            SaleFilter {
+                vocation: Some(1),
+                ..any()
+            },
+            &[3, 4],
+        ),
+        (
+            SaleFilter {
+                price: [80, 300],
+                ..any()
+            },
+            &[0, 3, 4],
+        ),
+        (
+            SaleFilter {
+                skill: Some((3, [95, 95])),
+                ..any()
+            },
+            &[0, 1, 2],
+        ),
+        // Who never trained it has none of it.
+        (
+            SaleFilter {
+                skill: Some((3, [0, 94])),
+                ..any()
+            },
+            &[3, 4],
+        ),
+        (
+            SaleFilter {
+                magic: [9, 0],
+                ..any()
+            },
+            &[0, 1, 2],
+        ),
+        (
+            SaleFilter {
+                charm_points: [1, 700],
+                ..any()
+            },
+            &[0, 1, 2],
+        ),
+        (
+            SaleFilter {
+                boss_points: [0, 249],
+                ..any()
+            },
+            &[3, 4],
+        ),
+        (
+            SaleFilter {
+                search: " ANA ".into(),
+                ..any()
+            },
+            &[0, 1, 2],
+        ),
+        (
+            SaleFilter {
+                search: "%".into(),
+                ..any()
+            },
+            &[],
+        ),
+        (
+            SaleFilter {
+                search: "' OR 1 = 1 -- ".into(),
+                ..any()
+            },
+            &[],
+        ),
+    ] {
+        let past = Past {
+            filter: filter.clone(),
+            ..Past::default()
+        };
+        assert_eq!(look(past).await, wanted, "{filter:?}");
+    }
+    server.close().await;
+}
+
+async fn a_star_is_kept(fixture: &Fixture) {
+    let (server, auction) = running(fixture).await;
+    let storage = &server.storage;
+    let watch = async |account, auction, watches| {
+        let done = storage.watch_sale((account, auction), watches).await;
+        done.unwrap()
+    };
+    // The website may not have them.
+    assert_eq!(storage.watched_sales(2).await.unwrap(), None);
+    assert_eq!(watch(2, auction, true).await, Watched::Unavailable);
+    fixture
+        .run(
+            "CREATE TABLE bazaar_watches (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
+               auction_id INT UNSIGNED NOT NULL, created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+               UNIQUE (account_id, auction_id))",
+        )
+        .await;
+    assert_eq!(watch(2, auction, true).await, Watched::Done);
+    assert_eq!(watch(2, auction, true).await, Watched::Done);
+    assert_eq!(watch(2, auction + 9, true).await, Watched::Unknown);
+    assert_eq!(storage.watched_sales(2).await.unwrap(), Some(vec![auction]));
+    assert_eq!(storage.watched_sales(3).await.unwrap(), Some(vec![]));
+    let found = storage.sale_shelf((2, Shelf::Watched), (0, 25), START);
+    assert_eq!(found.await.unwrap().unwrap().1, 1);
+    assert_eq!(watch(2, auction, false).await, Watched::Done);
+    assert_eq!(storage.watched_sales(2).await.unwrap(), Some(vec![]));
+    // So many and no more, but those that are there stay.
+    let many = (1000..1100).map(|it| format!("(2, {it})"));
+    let many: Vec<_> = many.collect();
+    let sql = "INSERT INTO bazaar_watches (account_id, auction_id) VALUES ";
+    fixture.run(&format!("{sql}{}", many.join(", "))).await;
+    assert_eq!(watch(2, auction, true).await, Watched::TooMany);
+    assert_eq!(watch(3, auction, true).await, Watched::Done);
+    server.close().await;
 }

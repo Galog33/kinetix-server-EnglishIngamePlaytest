@@ -15,6 +15,7 @@ mod item;
 mod market;
 mod outfit;
 mod position;
+mod sale;
 mod stand;
 
 pub use attributes::{Attribute, Attributes};
@@ -35,4 +36,8 @@ pub use item::{ItemPlace, SpellAim, Spot, StoredItem};
 pub use market::{DealEnd, MarketChanges, MarketDeal, MarketOffer, OfferKey};
 pub use outfit::Outfit;
 pub use position::{GROUND_FLOOR, MAX_FLOOR, Position};
+pub use sale::{
+    Range, Sale, SaleEnding, SaleFilter, SaleHighlight, SaleLead, SaleOrder, SaleSection,
+    SaleTraits,
+};
 pub use stand::Stand;

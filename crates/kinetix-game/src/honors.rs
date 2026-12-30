@@ -9,8 +9,8 @@ use std::collections::BTreeMap;
 use kinetix_core::{Data, ItemPlace};
 
 use crate::{
-    BossRank, ContainerId, Creature, CreatureId, GameEvent, MessageKind, Player, Refusal, World,
-    player::STAFF, slot,
+    BossRank, ContainerId, Creature, CreatureId, GameEvent, Item, MessageKind, Player, Refusal,
+    World, player::STAFF, slot,
 };
 
 const DAY: u64 = 24 * 60 * 60;
@@ -1171,6 +1171,12 @@ impl World {
     /// Everything a player has, by where it is.
     #[must_use]
     pub fn riches(&self, id: CreatureId) -> Belongings {
+        self.riches_as(id, |item| item.type_id)
+    }
+
+    /// The same, with each item counted as the type that is given for it.
+    pub(crate) fn riches_as(&self, id: CreatureId, type_of: impl Fn(&Item) -> u16) -> Belongings {
+        let type_of = &type_of;
         let mut own = Belongings {
             stash: self
                 .stash(id)
@@ -1184,43 +1190,53 @@ impl World {
             let Some(item) = item else { continue };
             // What the store sold is a list of its own.
             if place == slot::STORE_INBOX {
-                own.store = self.amounts(item.contents.into_iter(), BTreeMap::new());
+                own.store = self.amounts_as(item.contents.into_iter(), BTreeMap::new(), type_of);
                 continue;
             }
-            self.count_item(item, &mut held);
+            self.count_item(item, &mut held, type_of);
             for container in item
                 .contents
                 .map(|id| self.items.tree(id))
                 .into_iter()
                 .flatten()
             {
-                self.count_inside(container, &mut held);
+                self.count_inside(container, &mut held, type_of);
             }
         }
         own.carried = listed(held);
         let of = |wanted: fn(u8) -> bool| {
             let kept = self.kept(id).filter(move |&(number, _)| wanted(number));
-            self.amounts(kept.map(|(_, kept)| kept), BTreeMap::new())
+            self.amounts_as(kept.map(|(_, kept)| kept), BTreeMap::new(), type_of)
         };
         own.inbox = of(|number| number == ItemPlace::INBOX);
         own.depot = of(|number| number != ItemPlace::INBOX && number != ItemPlace::REWARDS);
         own
     }
 
-    fn count_item(&self, item: &crate::Item, held: &mut BTreeMap<(u16, u8), u32>) {
+    fn count_item(
+        &self,
+        item: &Item,
+        held: &mut BTreeMap<(u16, u8), u32>,
+        type_of: &impl Fn(&Item) -> u16,
+    ) {
         let units = held
-            .entry((item.type_id, Self::tier_of_item(item)))
+            .entry((type_of(item), Self::tier_of_item(item)))
             .or_default();
         *units = units.saturating_add(self.pieces_of(item));
     }
 
-    fn count_inside(&self, container: ContainerId, held: &mut BTreeMap<(u16, u8), u32>) {
+    fn count_inside(
+        &self,
+        container: ContainerId,
+        held: &mut BTreeMap<(u16, u8), u32>,
+        type_of: &impl Fn(&Item) -> u16,
+    ) {
         for item in self
             .container(container)
             .into_iter()
             .flat_map(|it| &it.items)
         {
-            self.count_item(item, held);
+            self.count_item(item, held, type_of);
         }
     }
 
@@ -1228,10 +1244,19 @@ impl World {
     pub(crate) fn amounts(
         &self,
         containers: impl Iterator<Item = ContainerId>,
+        held: BTreeMap<(u16, u8), u32>,
+    ) -> Amounts {
+        self.amounts_as(containers, held, &|item: &Item| item.type_id)
+    }
+
+    fn amounts_as(
+        &self,
+        containers: impl Iterator<Item = ContainerId>,
         mut held: BTreeMap<(u16, u8), u32>,
+        type_of: &impl Fn(&Item) -> u16,
     ) -> Amounts {
         for container in containers.flat_map(|id| self.items.tree(id)) {
-            self.count_inside(container, &mut held);
+            self.count_inside(container, &mut held, type_of);
         }
         listed(held)
     }

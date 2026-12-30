@@ -211,7 +211,8 @@ impl World {
     /// The items of a character, and those from the store, by type and tier.
     #[must_use]
     pub fn sale_items(&self, id: CreatureId) -> [Amounts; 2] {
-        let own = self.riches(id);
+        // Who looks wants to know which furniture it is, not that it is packed.
+        let own = self.riches_as(id, |item| self.unpacked(item));
         let mut all = BTreeMap::<_, u32>::new();
         for (type_id, tier, amount) in [own.carried, own.stash, own.depot, own.inbox]
             .into_iter()
@@ -384,7 +385,7 @@ impl World {
         vec![charms, counted("Monsters in Bestiary completed", beasts)]
     }
 
-    fn gold_everywhere(&self, id: CreatureId) -> u64 {
+    pub(crate) fn gold_everywhere(&self, id: CreatureId) -> u64 {
         let own = self.riches(id);
         let coins = own.carried.iter().chain(&own.depot).chain(&own.inbox);
         let sum = coins.map(|&(type_id, _, amount)| u64::from(amount) * worth(type_id));

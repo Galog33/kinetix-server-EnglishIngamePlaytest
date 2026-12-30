@@ -31,6 +31,7 @@ use kinetix_game::{Choice, CoinSale, MarketOrder, Order, Verdict, Wanted};
 use super::*;
 
 mod guilds;
+mod sales;
 mod watching;
 
 const GRASS: u16 = 100;
@@ -291,6 +292,13 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::SaleOutlook { .. }
             | Request::List { .. }
             | Request::CloseSales { .. }
+            | Request::Bid { .. }
+            | Request::Withdraw { .. }
+            | Request::OpenSales { .. }
+            | Request::SaleShelf { .. }
+            | Request::SaleCharacter { .. }
+            | Request::WatchedSales { .. }
+            | Request::WatchSale { .. }
             | Request::Befriend { .. }
             | Request::GuildNews { .. }
             | Request::PastWars { .. }
@@ -3441,6 +3449,7 @@ async fn sales_are_closed_by_the_clock() {
     let closed = kinetix_db::Closed {
         sold: vec![9],
         accounts: vec![1],
+        ..kinetix_db::Closed::default()
     };
     reply.send(Ok(closed)).unwrap();
     let news = game.bazaar.next().await;

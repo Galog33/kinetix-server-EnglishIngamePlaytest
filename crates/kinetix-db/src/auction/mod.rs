@@ -2,16 +2,23 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 //! Characters on sale. The auctions are in the database of the website, which
-//! shows them and takes the bids. The server puts characters there, keeps them
-//! out of the world meanwhile, and closes the sales.
+//! shows them. The server puts characters there, keeps them out of the world
+//! meanwhile, and closes the sales. Both take bids.
 
+mod bid;
 mod cycle;
 mod rules;
+mod shelf;
 
 use kinetix_core::{Coins, StoreEntry};
 use sqlx::{AssertSqlSafe, MySqlConnection, MySqlPool, Row};
 
+pub(crate) use bid::{Asked, place, withdraw};
+pub use bid::{Bid, BidAnswer, Placed, Withdrawal};
 pub(crate) use cycle::run;
+pub use rules::{HIGHEST_BID, LEAST_RESERVE, RESERVE_PERCENT};
+pub use shelf::{MOST_WATCHED, OpenSales, Past, SalePage, Shelf, Shown, Watched};
+pub(crate) use shelf::{character_on_sale, open_sales, shelf, watch, watched};
 
 use crate::{Database, character::number, purchase, staff, storage::is_deadlock, website};
 
@@ -76,6 +83,51 @@ pub struct Closed {
     pub sold: Vec<u32>,
     /// Accounts whose coins changed.
     pub accounts: Vec<u32>,
+    /// Every auction that was open before, with the bids of the website too.
+    pub contests: Vec<Contest>,
+    pub notices: Vec<SaleNotice>,
+}
+
+/// Who leads an open auction. Without bids there is no leader and no price.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Contest {
+    pub auction: u32,
+    pub name: Box<str>,
+    pub leader: u32,
+    pub price: u32,
+}
+
+/// What an account may want to hear about a character on sale.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SaleNotice {
+    pub account: u32,
+    pub name: Box<str>,
+    pub event: SaleEvent,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SaleEvent {
+    Bought {
+        price: u32,
+    },
+    /// Won with too few coins.
+    MustPay {
+        price: u32,
+        days: u16,
+    },
+    /// Won and never paid.
+    Forfeited,
+    Sold {
+        price: u32,
+        payout: u32,
+    },
+    AwaitsPayment {
+        price: u32,
+    },
+    Unsold,
+    NotPaid,
+    /// For the one who sells and the one who led.
+    CalledOff,
 }
 
 /// Whether a character is on sale, and so out of the world.

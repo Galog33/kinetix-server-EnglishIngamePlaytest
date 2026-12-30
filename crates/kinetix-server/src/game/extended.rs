@@ -19,6 +19,7 @@ impl Game {
     pub(super) fn answer_extended(&mut self, id: CreatureId, request: ExtendedRequest) {
         let request = match request {
             ExtendedRequest::Guild(request) => return self.act_on_guild(id, *request),
+            ExtendedRequest::Sale(request) => return self.act_on_sale(id, *request),
             request => request,
         };
         let now = self.now();
@@ -31,6 +32,7 @@ impl Game {
                 if !std::mem::replace(&mut session.extended, true) {
                     session.write(protocol::extended_allowed);
                     self.greet_guild_window(id, session);
+                    self.greet_sale_window(session);
                 }
             }
             ExtendedRequest::Bonuses if session.extended && now >= session.may_ask_at => {
