@@ -257,7 +257,7 @@ end
 -- How much, from the least to the most. Each part is multiplied by what it is
 -- named after, but for `plus`. What the level gives is always added, and
 -- `times` multiplies it all. A function may tell the amounts too.
-local by_range = { magic = true, skill = true, attack = true, skill_attack = true, plus = true, at_least = true }
+local by_range = { distance = true, magic = true, skill = true, attack = true, skill_attack = true, plus = true, at_least = true }
 
 local function amount(value)
 	if type(value) == "function" then
@@ -275,7 +275,7 @@ local function amount(value)
 			return nil, wanted
 		end
 	end
-	if not (told.magic or told.skill or told.attack or told.skill_attack or told.power or told.magic_power) then
+	if not (told.distance or told.magic or told.skill or told.attack or told.skill_attack or told.power or told.magic_power) then
 		return nil, wanted
 	end
 	return told
@@ -324,8 +324,9 @@ end
 
 local over_time = described({
 	condition = numbered(conditions, 39), every = seconds, times = whole(1, MOST_HITS), each = whole(1, 65535),
+	fewest = whole(1, MOST_HITS),
 	hits = hits,
-}, { times = true, each = true, hits = true })
+}, { times = true, each = true, hits = true, fewest = true })
 
 -- Told by a list of hits or by many that are alike.
 local function hurting(value)
@@ -334,6 +335,8 @@ local function hurting(value)
 		return nil, wanted
 	elseif (told.hits ~= nil) == (told.times ~= nil or told.each ~= nil) or (told.times == nil) ~= (told.each == nil) then
 		return nil, "a table with either 'hits' or 'times' and 'each'"
+	elseif told.fewest and not (told.times and told.fewest <= told.times) then
+		return nil, "a table where 'fewest' is no more than 'times'"
 	elseif told.every < 1000 then
 		return nil, "a table where 'every' is 1 second or more"
 	end

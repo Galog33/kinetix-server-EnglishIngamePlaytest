@@ -10,7 +10,7 @@ spell("Lesser Ethereal Spear", {
 	cooldown = 8,
 	aim = "target", range = 7,
 	element = "physical", effect = "hit area", missile = "ethereal spear",
-	damage = { skill = { 1 / 3, 1 }, plus = { 9 / 3, 9 } },
+	damage = { distance = { 1 / 3, 1 }, plus = { 9 / 3, 9 } },
 })
 
 spell("Ethereal Spear", {
@@ -19,7 +19,7 @@ spell("Ethereal Spear", {
 	cooldown = 2,
 	aim = "target", range = 7,
 	element = "physical", effect = "hit area", missile = "ethereal spear",
-	damage = { skill = { 1 / 3, 1 }, plus = { 25 / 3, 25 } },
+	damage = { distance = { 1 / 3, 1 }, plus = { 25 / 3, 25 } },
 })
 
 spell("Divine Missile", {
@@ -48,7 +48,7 @@ spell("Holy Flash", {
 	cooldown = 40,
 	aim = "target", range = 3,
 	element = "holy", effect = "holy", missile = "small holy",
-	over_time = { condition = "dazzle", every = 3, times = math.random(7, 11), each = 20 },
+	over_time = { condition = "dazzle", every = 3, fewest = 7, times = 11, each = 20 },
 })
 
 spell("Strong Ethereal Spear", {
@@ -57,7 +57,7 @@ spell("Strong Ethereal Spear", {
 	cooldown = 8,
 	aim = "target", range = 7,
 	element = "physical", effect = "hit area", missile = "ethereal spear",
-	damage = { skill = { 4.6, 6.6 }, plus = { 7, 13 } },
+	damage = { distance = { 4.6, 6.6 }, plus = { 7, 13 } },
 })
 
 spell("Ethereal Barrage", {

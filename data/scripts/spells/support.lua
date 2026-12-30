@@ -93,10 +93,9 @@ spell("Magic Shield", {
 	aim = "self", effect = "blue magic",
 	cast = function(cast)
 		local player = cast.player
-		local amount = 300 + 7.6 * player:level() + 7 * player:magic_level()
-		if cast.upgrades >= 1 then
-			amount = amount * 1.25
-		end
+		-- TibiaWiki "Magic Shield", rounded up. Its Wheel augment was replaced in 2026.
+		local level = player:level()
+		local amount = math.ceil(7 * player:magic_level() + 7.6 * level + math.max(300, 0.4 * level))
 		player:shield(math.min(player:max_mana(), amount), 180)
 	end,
 })

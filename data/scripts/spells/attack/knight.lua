@@ -58,6 +58,12 @@ spell("Front Sweep", {
 	vocations = { "knight" }, level = 70, mana = 200, premium = true, weapon = true,
 	cooldown = 6,
 	aim = "ahead", area = areas.front,
+	-- The second augment of the Wheel adds the tiles beside the knight (TibiaWiki "Updates/15.25.3a4a52").
+	wider = {
+		". . . . .",
+		". x o x .",
+		". x . x .",
+	},
 	element = "physical", effect = "hit area",
 	damage = { skill_attack = { 0.04 * 80 / 72, 0.08 * 80 / 72 }, plus = { 31 * 80 / 72, 45 * 80 / 72 }, times = 1.1 },
 })
