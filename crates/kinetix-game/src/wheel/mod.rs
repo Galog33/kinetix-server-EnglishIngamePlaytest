@@ -632,6 +632,12 @@ impl World {
     /// wheel teaches.
     #[must_use]
     pub fn taught_by_wheel(&self, id: CreatureId, spell: u16) -> Option<bool> {
+        // A common spell since CipSoft news 8849, though the wheel still has
+        // stages of it.
+        const GREAT_DEATH_BEAM: u16 = 260;
+        if spell == GREAT_DEATH_BEAM {
+            return None;
+        }
         Powers::lesson(spell)?;
         Some(
             self.powers(id)
