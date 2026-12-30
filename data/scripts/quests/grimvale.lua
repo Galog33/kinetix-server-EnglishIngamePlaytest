@@ -15,8 +15,9 @@ local MINUTE = 60
 
 local VEIN, SPENT_VEIN, SPENT_FOR = 22075, 4464, 10 * MINUTE
 local LIQUID_SILVER = 22058
--- ASSUMED(15.40): the chance, from Canary; the rest was told by players.
-local FINDS, REST = 40, 2 * MINUTE
+-- ASSUMED(15.40): the chance, as players counted it (26.67%); they told the
+-- rest too.
+local FINDS, REST = 27, 2 * MINUTE
 local READY_AT, MAY_USE_MARK = "quests.grimvale.silver_at", "quests.grimvale.mark"
 
 -- ASSUMED(15.40): where they are. Players only tell that it is the third floor

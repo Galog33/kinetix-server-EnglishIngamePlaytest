@@ -3,14 +3,17 @@
 
 -- The Mummy's Curse: five jars, one on each floor, hold the curse in the tomb
 -- of Horestis. The day after a jar is broken its floor has lost its undead. Once
--- all are broken the wall of bones falls and he rises. The day after he is
+-- all are broken the wall of bones falls and he rises in his crypt. Only those
+-- who broke a jar can face him there, once for each jar, and what they did not
+-- use stays theirs (tibia.com, October 2013). The day after he is
 -- killed the whole tomb is in the hands of robbers and vermin, and his Honour
 -- Guards walk the desert; once enough of them have fallen, all is as before.
 -- ASSUMED(15.40): that one try in ten breaks a jar; players tell of ten to
 -- eighty tries. Also how many guards it takes, or else how many days, and who
--- takes the place of whom. The other rules are those told on TibiaWiki.
+-- takes the place of whom, and that he rises again for whoever comes after he
+-- fell, while the wall is open. The other rules are those told on TibiaWiki.
 local changes = include("world_changes")
-local places = include("quests/places")
+local places, passages = include("quests/places"), include("quests/passages")
 local at = world.position
 
 local WHOLE, BROKEN, BONES = 12511, 12506, 1603
@@ -23,6 +26,13 @@ local jars = {
 }
 local wall = world.between(at(32941, 32754, 12), at(32944, 32754, 12))
 local BEFORE_WALL, RISES_AT = at(32943, 32753, 12), at(32943, 32791, 12)
+
+-- The portals into his crypt and out of it, and where they lead.
+local WAYS_IN, WAYS_OUT = { at(32942, 32782, 12), at(32943, 32782, 12) }, { at(32942, 32784, 12), at(32943, 32784, 12) }
+local INSIDE, OUTSIDE = at(32943, 32786, 12), at(32943, 32780, 12)
+local PORTAL, NOWHERE = 1949, at(0, 0, 0)
+local crypt = world.region({ areas = { { 32928, 32785, 32952, 32800, 12 } } })
+local CHANCES, STAYS = "mummys_curse.chances", 10 * 60 -- of each player; and seconds in there
 local horestis
 
 -- Each bit is a jar that was broken.
@@ -92,15 +102,19 @@ on.death({
 
 ------------------------------------------------------------ the jars and the king
 
+local function awaken()
+	if not (horestis and horestis:exists()) then
+		horestis = world.monster("Horestis", RISES_AT)
+	end
+end
+
 local function rise()
 	for _, place in ipairs(wall) do
 		if places.take(BONES, place) then
 			world.effect(place, "poff")
 		end
 	end
-	if not (horestis and horestis:exists()) then
-		horestis = world.monster("Horestis", RISES_AT)
-	end
+	awaken()
 end
 
 local function close()
@@ -112,7 +126,61 @@ local function close()
 		horestis:vanish()
 	end
 	horestis = nil
+	for _, player in ipairs(crypt:players()) do
+		player:teleport(BEFORE_WALL)
+	end
 end
+
+local entered = {} -- when each player did, by its number
+
+on.startup(function()
+	-- The map lets everyone through; these ask first.
+	for _, ways in ipairs({ WAYS_IN, WAYS_OUT }) do
+		for _, place in ipairs(ways) do
+			local tile = world.tile(place)
+			local portal = tile and tile:item(PORTAL)
+			if portal then
+				portal:lead_to(NOWHERE)
+			end
+		end
+	end
+end)
+
+passages.open({
+	position = WAYS_IN, to = INSIDE,
+	may = function(player)
+		return broken.get() == ALL and (player:data(CHANCES) or 0) > 0,
+			"Only those who destroyed a canopic jar can face Horestis, once for each of them."
+	end,
+	passed = function(player)
+		local left, now, number = player:data(CHANCES) - 1, time(), player:number()
+		player:set_data(CHANCES, left > 0 and left or nil)
+		entered[number] = now
+		awaken()
+		after(STAYS * 1000, function()
+			if entered[number] ~= now then
+				return
+			end
+			entered[number] = nil
+			if player:exists() and crypt:contains(player:position()) then
+				player:teleport(OUTSIDE)
+				world.effect(OUTSIDE, "teleport")
+			end
+		end)
+	end,
+})
+
+passages.open({
+	position = WAYS_OUT, to = OUTSIDE,
+	passed = function(player) entered[player:number()] = nil end,
+})
+
+-- Who logged out in there comes back before the wall.
+on.login(function(player)
+	if crypt:contains(player:position()) and not entered[player:number()] then
+		player:teleport(BEFORE_WALL)
+	end
+end)
 
 on.use({
 	position = jars,
@@ -134,6 +202,7 @@ on.use({
 			end
 		end
 		jar:become(BROKEN)
+		player:set_data(CHANCES, (player:data(CHANCES) or 0) + 1)
 		player:count_toward("Fearless", 50)
 		if broken.get() == ALL then
 			rise()

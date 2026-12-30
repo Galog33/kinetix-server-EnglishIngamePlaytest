@@ -12,9 +12,13 @@ local SLIME, CLEAN = { 12059, 12060, 12061, 12062, 12063 }, 12065
 local GOBBLER, RESTS, REST = 12077, "their_masters_voice.gobbler", 5
 local ENOUGH = 25 -- pieces for a good grip
 local WAVES = 20
--- ASSUMED(15.40): the time to beat the mage and that until an empty dungeon is
--- covered again.
-local MAGE_STAYS, EMPTY_FOR = 30 * MINUTE, 10 * MINUTE
+-- Once it is clean, only who took enough of it away may stay, and it all begins
+-- again if the mage does not fall in two hours (tibia.com, October 2013).
+local ENDS_AFTER = 120 * MINUTE
+-- ASSUMED(15.40): the time until an empty dungeon that is not clean yet is
+-- covered again, and where the others wait.
+local EMPTY_FOR = 10 * MINUTE
+local HALLWAY = world.position(33313, 31846, 8)
 
 local MAGE = "Mad Mage"
 -- How many of a hundred, as players counted them.
@@ -41,6 +45,7 @@ local slime = {} -- every place with slime and its type
 local left, wave, alive, mage = 0, 0, 0, nil
 local gobbled = {} -- by the number of the player
 local empty_since
+local ending -- the timer of the two hours
 
 on.startup(function()
 	for _, place in ipairs(DUNGEON:tiles()) do
@@ -55,6 +60,10 @@ on.startup(function()
 end)
 
 local function cover_again()
+	if ending then
+		cancel(ending)
+		ending = nil
+	end
 	DUNGEON:remove_monsters()
 	for _, piece in ipairs(slime) do
 		local tile = world.tile(piece[1])
@@ -83,18 +92,30 @@ local function send_mage()
 		cover_again()
 		return
 	end
-	local this = mage
-	this:when("death", function()
+	mage:when("death", function()
 		mage = nil
 		after(1000, cover_again)
 	end)
-	after(MAGE_STAYS * 1000, function()
-		if mage == this and this:exists() then
-			DUNGEON:message("The mage has escaped, better start gobbling to face him again!")
-			cover_again()
-		end
-	end)
 end
+
+-- Whether the servants or the mage are there.
+local function is_answered()
+	return wave > 0
+end
+
+local function send_away(player)
+	if (gobbled[player:number()] or 0) < ENOUGH then
+		player:teleport(HALLWAY)
+		world.effect(HALLWAY, "teleport")
+		player:message("The floor is too slippery for you. Only those who gobbled enough slime can face the Mad Mage.")
+	end
+end
+
+DUNGEON:on_enter(function(creature)
+	if is_answered() and creature:is_player() then
+		send_away(creature)
+	end
+end)
 
 function next_wave()
 	if wave == WAVES then
@@ -146,6 +167,14 @@ quests.use_on(GOBBLER, {
 		if left <= 0 and wave == 0 then
 			player:say("COME! My servants! RISE!")
 			next_wave()
+			ending = after(ENDS_AFTER * 1000, function()
+				ending = nil
+				DUNGEON:message("The mage has escaped, better start gobbling to face him again!")
+				cover_again()
+			end)
+			for _, one in ipairs(DUNGEON:players()) do
+				send_away(one)
+			end
 		end
 	end,
 })
@@ -153,7 +182,7 @@ quests.use_on(GOBBLER, {
 -- Left alone, the dungeon is covered again.
 local function look()
 	after(MINUTE * 1000, look)
-	if #DUNGEON:players() > 0 or left == #slime then
+	if #DUNGEON:players() > 0 or left == #slime or is_answered() then
 		empty_since = nil
 	else
 		empty_since = empty_since or time()

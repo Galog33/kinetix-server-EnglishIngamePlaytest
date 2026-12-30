@@ -84,6 +84,14 @@ fn masters_voice_waves() {
         game.later(6);
         game.use_with(12_077, here, kind);
     }
+    // Who did not help is out, and does not get in while they fight.
+    step(
+        &game,
+        "local region = world.region({ areas = { { 33300, 31840, 33375, 31925, 9 } } })
+        assert(region:contains(me:position()), 'the one who gobbled')
+        team[2]:teleport(at(33313, 31850, 9)) assert(team[2]:position() == at(33313, 31846, 8), tostring(team[2]:position()))
+        assert(world.tile(at(33313, 31846, 8)):is_free(), 'hallway')",
+    );
     for wave in 1..=20 {
         step(
             &game,

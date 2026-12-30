@@ -6,8 +6,8 @@
 local deeplings = {}
 
 deeplings.WANTED = 200 -- points for the next stage
--- ASSUMED(15.40): the days of the last stage; players tell that it is some.
-deeplings.LAST_STAGE_DAYS = 7
+-- ASSUMED(15.40): the days of the last stage, as players counted them.
+deeplings.LAST_STAGE_DAYS = 5
 
 local STAGE, POINTS, SINCE, TODAY, CYCLE = "deeplings.stage", "deeplings.points", "deeplings.since", "deeplings.day", "deeplings.cycle"
 

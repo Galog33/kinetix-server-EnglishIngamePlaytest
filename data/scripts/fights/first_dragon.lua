@@ -101,7 +101,7 @@ local room = world.boss_room({
 	},
 	area = { 33566, 31006, 33626, 31036, 14 }, exit = at(33597, 30994, 14),
 	monsters = with_dragons,
-	wait = 20 * HOUR,
+	wait = 20 * HOUR, time = 45 * MINUTE,
 	began = tidy,
 	ended = tidy,
 	fell = function(_, players)

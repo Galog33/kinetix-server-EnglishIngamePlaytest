@@ -8,7 +8,7 @@
 local goshnar = include("quests/goshnar")
 
 local LEAPS, COMES, HEALS = 10, 0.5, 10 -- percent, for the first, second and fourth
-local FADES, FADES_EVERY = 10, 10 -- percent of what is left, and seconds
+local FADES, FADES_EVERY = 10, 5 -- percent of what is left, and seconds, as the client tells
 local BAG = 34109
 
 ------------------------------------------------- the first: monsters leap
