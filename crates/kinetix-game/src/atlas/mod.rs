@@ -410,6 +410,11 @@ impl World {
     }
 
     fn enter_part(&mut self, id: CreatureId, part: Option<u16>, place: Position) {
+        // Some things work only in one part of the map.
+        let mut worn = (1..=crate::slot::EXTRA).filter_map(|slot| self.gear_in(id, slot));
+        if worn.any(|(_, gear)| gear.map_part != 0) {
+            self.after_wearing(id);
+        }
         self.hide_points(id);
         let Some(player) = self.traveller(id) else {
             return;

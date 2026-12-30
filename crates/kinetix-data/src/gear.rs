@@ -162,12 +162,17 @@ pub struct Gear {
     pub missile: u16,
     /// Of wands, least and most.
     pub damage: (u16, u16),
+    /// What each attack of a wand or rod gives back; they took it until June
+    /// of 2026 (tibia.com, news 8849).
     pub mana: u16,
     /// In a hundred, for what is thrown.
     pub break_chance: u8,
     pub level: u16,
     pub magic_level: u16,
     pub vocations: Vocations,
+    /// The only part of the map it works in, by its number in the Cyclopedia;
+    /// zero for everywhere.
+    pub map_part: u16,
     /// Whoever lacks the level still uses it, at half strength.
     pub unproperly: bool,
     pub resistances: Resistances,
@@ -245,6 +250,7 @@ impl Gear {
             "mana" => self.mana = parse(&value)?,
             "breakchance" => self.break_chance = parse(&value)?,
             "level" => self.level = parse(&value)?,
+            "mappart" => self.map_part = parse(&value)?,
             "maglevel" | "magiclevel" => self.magic_level = parse(&value)?,
             "vocation" => self.vocations = Vocations::parse(&value)?,
             "unproperly" => self.unproperly = matches!(value.as_str(), "true" | "1"),
@@ -336,6 +342,11 @@ fn missile_named(name: &str) -> u16 {
         "arrow" => 3,
         "bolt" => 2,
         "burstarrow" => 7,
+        "shatterstormarrow" => 64,
+        "firestormarrow" => 65,
+        "terrastormarrow" => 66,
+        "froststormarrow" => 67,
+        "thunderstormarrow" => 68,
         "cake" => 42,
         "crystallinearrow" => 49,
         "death" => 11,

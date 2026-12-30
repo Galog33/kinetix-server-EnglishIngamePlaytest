@@ -57,6 +57,21 @@ pub enum Augment {
 }
 
 impl Augment {
+    /// As items call it.
+    #[must_use]
+    pub fn named(name: &str) -> Option<Self> {
+        Some(match name {
+            "base damage" => Self::Damage,
+            "base healing" => Self::Healing,
+            "cooldown" => Self::Cooldown,
+            "life leech" => Self::LifeLeech,
+            "mana leech" => Self::ManaLeech,
+            "critical extra damage" => Self::CriticalDamage,
+            "critical hit chance" => Self::CriticalChance,
+            _ => return None,
+        })
+    }
+
     /// As the client numbers it.
     #[must_use]
     pub fn number(self) -> u8 {

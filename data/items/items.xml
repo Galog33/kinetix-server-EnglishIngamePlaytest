@@ -6582,6 +6582,7 @@
 		<attribute key="weaponType" value="distance"/>
 		<attribute key="shootType" value="snowball"/>
 		<attribute key="range" value="6"/>
+		<attribute key="breakChance" value="100"/>
 		<attribute key="weight" value="80"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecount"/>
@@ -7034,7 +7035,7 @@
 		<attribute key="description" value="Small stones are flying from its tip"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallearth"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="26"/>
@@ -7052,7 +7053,7 @@
 		<attribute key="description" value="It seems to twitch and quiver as if trying to escape your grip"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallearth"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="6"/>
@@ -7070,7 +7071,7 @@
 		<attribute key="description" value="It grants you the power of striking your foes with furious hailstorms"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2700"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="33"/>
@@ -7092,7 +7093,7 @@
 		<attribute key="description" value="It was brought up from hell to deliver death"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="death"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2300"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="19"/>
@@ -7110,7 +7111,7 @@
 		<attribute key="description" value="Icecold rays of moonlight shimmer on its tip"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2100"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="13"/>
@@ -7127,7 +7128,7 @@
 		<attribute key="description" value="It unleashes the very fires of hell"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2700"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="33"/>
@@ -7144,7 +7145,7 @@
 		<attribute key="description" value="It is half-rotten itself and reeks terribly"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="death"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2300"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="19"/>
@@ -7161,7 +7162,7 @@
 		<attribute key="description" value="The energy of a radiant star is trapped inside its globe"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="26"/>
@@ -7178,7 +7179,7 @@
 		<attribute key="description" value="Surges of energy rush through the tip of this wand"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="6"/>
@@ -7195,7 +7196,7 @@
 		<attribute key="description" value="Legends say that this wand holds the soul of a young dragon"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2300"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -19248,6 +19249,7 @@
 		<attribute key="hitchance" value="80"/>
 		<attribute key="range" value="4"/>
 		<attribute key="attack" value="28"/>
+		<attribute key="breakChance" value="9"/>
 		<attribute key="weight" value="200"/>
 		<attribute key="script" value="moveevent">
 			<attribute key="slot" value="hand"/>
@@ -22111,7 +22113,7 @@
 		<attribute key="description" value="No one knows which hell this unholy rod comes from"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="death"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -22134,7 +22136,7 @@
 		<attribute key="description" value="It was made by one of the shamans in Svargrond and symbolises an icy mammoth"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -22157,7 +22159,7 @@
 		<attribute key="description" value="It is filled with the energy of growing plants"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallearth"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2700"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="37"/>
@@ -22191,7 +22193,7 @@
 		<attribute key="description" value="It is sparkling with universal energy"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2550"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -22213,7 +22215,7 @@
 		<attribute key="description" value="This wand holds the spirit and soul of a dragon lord"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2700"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -22235,7 +22237,7 @@
 		<attribute key="description" value="It is filled with the dark hatred and rage of a tormented demonic being"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="death"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2850"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -30518,7 +30520,7 @@
 		<attribute key="description" value="This wand controls the rift between time and space"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2800"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="37"/>
@@ -35092,7 +35094,7 @@
 		<attribute key="description" value="It can only be wielded properly by players without vocation."/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="1"/>
@@ -41795,7 +41797,7 @@
 		<attribute key="attack" value="55"/>
 		<attribute key="weight" value="2600"/>
 		<attribute key="script" value="moveevent;weapon">
-			<attribute key="breakChance" value="2"/>
+			<attribute key="breakChance" value="18"/>
 			<attribute key="level" value="60"/>
 			<attribute key="unproperly" value="true"/>
 			<attribute key="weaponType" value="missile"/>
@@ -42314,7 +42316,7 @@
 		<attribute key="description" value="It's warm to the touch"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="1"/>
@@ -42332,7 +42334,7 @@
 		<attribute key="description" value="It is a little, well, chilly to the touch"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="1500"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="1"/>
@@ -44369,7 +44371,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="primarytype" value="rods"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallearth"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -45445,7 +45447,7 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="shootType" value="energy"/>
 		<attribute key="duration" value="86400"/>
 		<attribute key="decayTo" value="22764"/>
-		<attribute key="range" value="3"/>
+		<attribute key="range" value="4"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="level" value="65"/>
@@ -53183,6 +53185,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="weaponType" value="wand"/>
+		<attribute key="range" value="4"/>
 			<attribute key="slot" value="hand"/>
 		</attribute>
 	</item>
@@ -53221,6 +53224,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="28479" article="a" name="wand of destruction TEST">
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="weaponType" value="wand"/>
+		<attribute key="range" value="4"/>
 			<attribute key="slot" value="hand"/>
 		</attribute>
 	</item>
@@ -67622,6 +67626,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	<item id="36668" article="a" name="eldritch wand">
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="weaponType" value="wand"/>
+		<attribute key="range" value="4"/>
 		<attribute key="shootType" value="fire"/>
 		<attribute key="absorbpercentenergy" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
@@ -67650,6 +67655,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="primarytype" value="wands"/>
 		<attribute key="description" value="Refined by the legendary artisan Gnomaurum"/>
 		<attribute key="weaponType" value="wand"/>
+		<attribute key="range" value="4"/>
 		<attribute key="shootType" value="fire"/>
 		<attribute key="absorbpercentenergy" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
@@ -76026,7 +76032,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="avatar of steel" value="cooldown">
 				<attribute key="value" value="900000" />
 			</attribute>
-			<attribute key="fierce beserk" value="critical extra damage">
+			<attribute key="fierce berserk" value="critical extra damage">
 				<attribute key="value" value="8" />
 			</attribute>
 		</attribute>
@@ -76551,6 +76557,19 @@ Granted by TibiaGoals.com"/>
 		<attribute key="showCharges" value="1"/>
 		<attribute key="charges" value="14400"/>
 		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="44072" article="a" name="snowball">
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="distance"/>
+		<attribute key="shootType" value="snowball"/>
+		<attribute key="range" value="6"/>
+		<attribute key="breakChance" value="100"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="weaponType" value="missile"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
 	</item>
 	<item id="44175" article="a" name="dead albino dragon">
 		<attribute key="decayTo" value="0"/>
@@ -81619,6 +81638,14 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Offers a soul to the Soulpit. Combine with an exalted core to turn it into a lesser soul core."/>
 		<attribute key="weight" value="100"/>
 	</item>
+	<item id="49160" article="a" name="bursa obscura">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="1"/>
+		<attribute key="weight" value="150"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase capacity" value="3"/>
+		</attribute>
+	</item>
 	<item id="49161" article="a" name="stairs">
 		<attribute key="floorchange" value="down"/>
 	</item>
@@ -83440,7 +83467,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="skillboost fist" value="3"/>
 		</attribute>
 	</item>
-	<item id="50166" article="a" name="simple jo staff">
+	<item id="50166" article="a" name="light jo staff">
 		<attribute key="primarytype" value="fist weapons"/>
 		<attribute key="weapontype" value="fist"/>
 		<attribute key="attack" value="10"/>
@@ -83602,11 +83629,6 @@ Granted by TibiaGoals.com"/>
 			<attribute key="mana leech" value="3"/>
 			<attribute key="critical hit" value="3"/>
 			<attribute key="skillboost fist" value="3"/>
-		</attribute>
-		<attribute key="augments" value="1">
-			<attribute key="depth claws" value="base damage">
-				<attribute key="value" value="14"/>
-			</attribute>
 		</attribute>
 	</item>
 	<item id="50181" article="a" name="pair of monk fists">
@@ -84680,10 +84702,33 @@ Granted by TibiaGoals.com"/>
 	<item id="50311" article="a" name="good remains of a merudri">
 		<attribute key="weight" value="10"/>
 	</item>
+	<item id="50313" article="a" name="sensing crown">
+		<attribute key="primarytype" value="helmets"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="50314" article="a" name="your magical tree">
+		<attribute key="primarytype" value="decoration"/>
+	</item>
 	<item id="50330" article="an" name="monk's apparition soul core">
 		<attribute key="primarytype" value="soul cores"/>
 		<attribute key="description" value="Offers a soul to the Soulpit. Combine with an exalted core to turn it into a lesser soul core."/>
 		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51119" article="a" name="simple jo staff">
+		<attribute key="primarytype" value="fist weapons"/>
+		<attribute key="weight" value="1800"/>
+		<attribute key="weaponType" value="fist"/>
+		<attribute key="attack" value="12"/>
+		<attribute key="defense" value="8"/>
+		<attribute key="skillfist" value="1"/>
+		<attribute key="elementalbond" value="earth"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="weaponType" value="fist"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
 	</item>
 	<item id="51259" article="a" name="reality splinter">
 		<attribute key="primarytype" value="creature products"/>
@@ -84927,6 +84972,76 @@ Granted by TibiaGoals.com"/>
 			<attribute key="slot" value="feet"/>
 			<attribute key="level" value="270"/>
 			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+		</attribute>
+	</item>
+	<item id="51270" article="an" name="ink blade">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="350"/>
+		<attribute key="absorbpercentenergy" value="2"/>
+		<attribute key="augments" value="1">
+			<attribute key="summon knight familiar" value="cooldown">
+				<attribute key="value" value="300000"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="51271" article="an" name="ink quill">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="220"/>
+		<attribute key="absorbpercentenergy" value="2"/>
+		<attribute key="augments" value="1">
+			<attribute key="summon paladin familiar" value="cooldown">
+				<attribute key="value" value="300000"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="51272" article="an" name="ink claw">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="310"/>
+		<attribute key="absorbpercentenergy" value="2"/>
+		<attribute key="augments" value="1">
+			<attribute key="summon sorcerer familiar" value="cooldown">
+				<attribute key="value" value="300000"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="51273" article="an" name="ink vine">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="230"/>
+		<attribute key="absorbpercentenergy" value="2"/>
+		<attribute key="augments" value="1">
+			<attribute key="summon druid familiar" value="cooldown">
+				<attribute key="value" value="300000"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="51274" article="an" name="ink brush">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="280"/>
+		<attribute key="absorbpercentenergy" value="2"/>
+		<attribute key="augments" value="1">
+			<attribute key="summon monk familiar" value="cooldown">
+				<attribute key="value" value="300000"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="ammo"/>
 		</attribute>
 	</item>
 	<item id="51275" article="a" name="greater garlic necklace">
@@ -85673,6 +85788,21 @@ Granted by TibiaGoals.com"/>
 		<attribute key="description" value="Offers a soul to the Soulpit. Combine with an exalted core to turn it into a lesser soul core."/>
 		<attribute key="weight" value="100"/>
 	</item>
+	<item id="51666" article="an" name="ink sword">
+		<attribute key="primarytype" value="sword weapons"/>
+		<attribute key="weight" value="3510"/>
+		<attribute key="weaponType" value="sword"/>
+		<attribute key="attack" value="14"/>
+		<attribute key="defense" value="12"/>
+		<attribute key="extradef" value="1"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost sword" value="3"/>
+		</attribute>
+	</item>
 	<item id="51721" article="an" name="ink splash soul core">
 		<attribute key="primarytype" value="soul cores"/>
 		<attribute key="description" value="Offers a soul to the Soulpit. Combine with an exalted core to turn it into a lesser soul core."/>
@@ -85774,9 +85904,434 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="imbuement scrolls"/>
 		<attribute key="weight" value="250"/>
 	</item>
+	<item id="51760" article="a" name="refined bow">
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="distance"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="range" value="6"/>
+		<attribute key="hitchance" value="1"/>
+		<attribute key="weight" value="3250"/>
+	</item>
 	<item id="51978" article="a" name="bounty talisman">
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>
+	</item>
+	<item id="52332" article="a" name="crypt spine">
+		<attribute key="primarytype" value="distance weapons"/>
+		<attribute key="weaponType" value="distance"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="range" value="6"/>
+		<attribute key="hitchance" value="5"/>
+		<attribute key="weight" value="4400"/>
+		<attribute key="attack" value="8"/>
+		<attribute key="skilldist" value="3"/>
+		<attribute key="absorbpercentice" value="5"/>
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost distance" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="weaponType" value="distance"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52333" article="a" name="crypt splitter">
+		<attribute key="primarytype" value="axe weapons"/>
+		<attribute key="weight" value="8000"/>
+		<attribute key="weaponType" value="axe"/>
+		<attribute key="attack" value="58"/>
+		<attribute key="defense" value="33"/>
+		<attribute key="skillaxe" value="4"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost axe" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="weaponType" value="axe"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52334" article="a" name="crypt breaker">
+		<attribute key="primarytype" value="club weapons"/>
+		<attribute key="weight" value="8500"/>
+		<attribute key="weaponType" value="club"/>
+		<attribute key="attack" value="58"/>
+		<attribute key="defense" value="33"/>
+		<attribute key="skillclub" value="4"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost club" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="weaponType" value="club"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52335" article="a" name="crypt strike">
+		<attribute key="primarytype" value="fist weapons"/>
+		<attribute key="weight" value="6800"/>
+		<attribute key="weaponType" value="fist"/>
+		<attribute key="attack" value="45"/>
+		<attribute key="defense" value="20"/>
+		<attribute key="skillfist" value="4"/>
+		<attribute key="magiclevelpoints" value="1"/>
+		<attribute key="elementalbond" value="physical"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost fist" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="weaponType" value="fist"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52336" article="a" name="crypt bile">
+		<attribute key="primarytype" value="wands"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="largerock"/>
+		<attribute key="range" value="7"/>
+		<attribute key="fromDamage" value="85"/>
+		<attribute key="toDamage" value="135"/>
+		<attribute key="wandType" value="physical"/>
+		<attribute key="mana" value="10"/>
+		<attribute key="magiclevelpoints" value="4"/>
+		<attribute key="absorbpercentfire" value="6"/>
+		<attribute key="weight" value="2000"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost magic level" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52337" article="a" name="crypt jaw">
+		<attribute key="primarytype" value="rods"/>
+		<attribute key="weaponType" value="wand"/>
+		<attribute key="shootType" value="largerock"/>
+		<attribute key="range" value="7"/>
+		<attribute key="fromDamage" value="85"/>
+		<attribute key="toDamage" value="135"/>
+		<attribute key="wandType" value="physical"/>
+		<attribute key="mana" value="10"/>
+		<attribute key="magiclevelpoints" value="4"/>
+		<attribute key="absorbpercentenergy" value="6"/>
+		<attribute key="weight" value="2000"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost magic level" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="weaponType" value="wand"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52338" article="a" name="crypt slicer">
+		<attribute key="primarytype" value="sword weapons"/>
+		<attribute key="weight" value="8000"/>
+		<attribute key="weaponType" value="sword"/>
+		<attribute key="attack" value="58"/>
+		<attribute key="defense" value="33"/>
+		<attribute key="skillsword" value="4"/>
+		<attribute key="slotType" value="two-handed"/>
+		<attribute key="imbuementslot" value="3">
+			<attribute key="elemental damage" value="3"/>
+			<attribute key="life leech" value="3"/>
+			<attribute key="mana leech" value="3"/>
+			<attribute key="critical hit" value="3"/>
+			<attribute key="skillboost sword" value="3"/>
+		</attribute>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="level" value="450"/>
+			<attribute key="unproperly" value="true"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="weaponType" value="sword"/>
+			<attribute key="slot" value="hand"/>
+		</attribute>
+	</item>
+	<item id="52348" article="a" name="stag helmet">
+		<attribute key="primarytype" value="helmets"/>
+		<attribute key="weight" value="1400"/>
+		<attribute key="armor" value="8"/>
+		<attribute key="magiclevelpoints" value="2"/>
+		<attribute key="firemagiclevelpoints" value="2"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="absorbpercentenergy" value="8"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="mana leech" value="3"/>
+			<attribute key="skillboost magic level" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="great fire wave" value="critical extra damage">
+				<attribute key="value" value="6.5"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="head"/>
+		</attribute>
+	</item>
+	<item id="52349" article="a" name="stag robe">
+		<attribute key="primarytype" value="armors"/>
+		<attribute key="weight" value="8000"/>
+		<attribute key="armor" value="10"/>
+		<attribute key="skillfist" value="4"/>
+		<attribute key="mantra" value="17"/>
+		<attribute key="absorbpercentphysical" value="4"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="life leech" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="spiritual outburst" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="armor"/>
+		</attribute>
+	</item>
+	<item id="52350" article="a" name="stag plate">
+		<attribute key="primarytype" value="armors"/>
+		<attribute key="weight" value="13000"/>
+		<attribute key="armor" value="17"/>
+		<attribute key="skilldist" value="3"/>
+		<attribute key="skillshield" value="3"/>
+		<attribute key="absorbpercentphysical" value="3"/>
+		<attribute key="absorbpercentice" value="8"/>
+		<attribute key="imbuementslot" value="2">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="life leech" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="divine grenade" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="armor"/>
+		</attribute>
+	</item>
+	<item id="52351" article="a" name="stag legs">
+		<attribute key="primarytype" value="legs"/>
+		<attribute key="weight" value="1150"/>
+		<attribute key="armor" value="10"/>
+		<attribute key="skillsword" value="3"/>
+		<attribute key="skillclub" value="3"/>
+		<attribute key="skillaxe" value="3"/>
+		<attribute key="skillshield" value="2"/>
+		<attribute key="absorbpercentphysical" value="7"/>
+		<attribute key="absorbpercentfire" value="7"/>
+		<attribute key="augments" value="1">
+			<attribute key="berserk" value="critical extra damage">
+				<attribute key="value" value="10"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="legs"/>
+		</attribute>
+	</item>
+	<item id="52352" article="a" name="stag shinguards">
+		<attribute key="primarytype" value="boots"/>
+		<attribute key="weight" value="1700"/>
+		<attribute key="armor" value="2"/>
+		<attribute key="skilldist" value="1"/>
+		<attribute key="speed" value="10"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="absorbpercentenergy" value="5"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="paralysis deflection" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="divine grenade" value="critical extra damage">
+				<attribute key="value" value="8"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="feet"/>
+		</attribute>
+	</item>
+	<item id="52353" article="a" name="stag boots">
+		<attribute key="primarytype" value="boots"/>
+		<attribute key="weight" value="1400"/>
+		<attribute key="armor" value="2"/>
+		<attribute key="magiclevelpoints" value="1"/>
+		<attribute key="earthmagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentenergy" value="8"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase speed" value="3"/>
+			<attribute key="paralysis deflection" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="terra wave" value="critical extra damage">
+				<attribute key="value" value="6.5"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="feet"/>
+		</attribute>
+	</item>
+	<item id="52354" article="a" name="stag footwraps">
+		<attribute key="primarytype" value="boots"/>
+		<attribute key="weight" value="1400"/>
+		<attribute key="armor" value="2"/>
+		<attribute key="skillfist" value="2"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="absorbpercentdeath" value="3"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase speed" value="3"/>
+			<attribute key="paralysis deflection" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="spiritual outburst" value="critical extra damage">
+				<attribute key="value" value="8"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="feet"/>
+		</attribute>
+	</item>
+	<item id="52355" article="a" name="stag spellbook">
+		<attribute key="primarytype" value="spellbooks"/>
+		<attribute key="weaponType" value="spellbook"/>
+		<attribute key="defense" value="34"/>
+		<attribute key="weight" value="2000"/>
+		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="absorbpercentenergy" value="6"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="great fire wave" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="52356" article="a" name="stag scrolls">
+		<attribute key="primarytype" value="spellbooks"/>
+		<attribute key="weaponType" value="spellbook"/>
+		<attribute key="defense" value="34"/>
+		<attribute key="weight" value="2000"/>
+		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="absorbpercentdeath" value="5"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="terra wave" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="52357" article="a" name="stag shield">
+		<attribute key="primarytype" value="shields"/>
+		<attribute key="weaponType" value="shield"/>
+		<attribute key="defense" value="52"/>
+		<attribute key="weight" value="6000"/>
+		<attribute key="absorbpercentphysical" value="5"/>
+		<attribute key="absorbpercentice" value="10"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="berserk" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
 	</item>
 	<item id="52548" article="a" name="dead cyclursus">
 		<attribute key="decayTo" value="0"/>
@@ -85907,6 +86462,35 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="others"/>
 		<attribute key="description" value="This sturgeon has been prepared in a tasty marinade and a special and rare delicacy."/>
 		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52649" article="a" name="refined stag shield">
+		<attribute key="primarytype" value="shields"/>
+		<attribute key="weaponType" value="shield"/>
+		<attribute key="defense" value="54"/>
+		<attribute key="weight" value="6200"/>
+		<attribute key="skillsword" value="2"/>
+		<attribute key="skillclub" value="2"/>
+		<attribute key="skillaxe" value="2"/>
+		<attribute key="absorbpercentphysical" value="5"/>
+		<attribute key="absorbpercentice" value="12"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="berserk" value="critical hit chance">
+				<attribute key="value" value="1"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="350"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
 	</item>
 	<item id="52662" article="a" name="silver poniard">
 		<attribute key="loottype" value="creature products"/>
@@ -86047,10 +86631,18 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="1000"/>
 	</item>
+	<item id="52732" article="a" name="guardian ring">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="90"/>
+		<attribute key="armor" value="1"/>
+	</item>
 	<item id="52745" article="a" name="bottle of Raubritter Lager">
 		<attribute key="primarytype" value="others"/>
 		<attribute key="description" value="A sealed bottle of &quot;Raubritter Lager&quot;. Bottled by brewmaster Bhaan of the Order of the Stag on the Isle of Ada."/>
 		<attribute key="weight" value="500"/>
+	</item>
+	<item id="52781" name="stag shield refinement plans">
+		<attribute key="weight" value="3000"/>
 	</item>
 	<item id="52838" article="a" name="dead stag">
 		<attribute key="decayTo" value="0"/>
@@ -86098,6 +86690,11 @@ Granted by TibiaGoals.com"/>
 		<!-- ASSUMED(15.40): object of the Skill Trainer (All); only object of the client with the flags of the other trainers -->
 		<attribute key="description" value="Use this statue to train one of your skills and shielding offline."/>
 	</item>
+	<item id="52964" article="a" name="charred mask">
+		<attribute key="primarytype" value="helmets"/>
+		<attribute key="weight" value="850"/>
+		<attribute key="absorbpercentfire" value="2"/>
+	</item>
 	<item id="53002" article="a" name="gold tooth">
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
@@ -86117,6 +86714,14 @@ Granted by TibiaGoals.com"/>
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="120"/>
+	</item>
+	<item id="53074" article="an" name="adventurer backpack">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="22"/>
+		<attribute key="weight" value="1800"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase capacity" value="3"/>
+		</attribute>
 	</item>
 	<item id="53075" article="a" name="dead lizard henchman">
 		<attribute key="decayTo" value="0"/>
@@ -86418,6 +87023,250 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="documents and papers"/>
 		<attribute key="description" value="A sail pass that can be obtained from monsters in and around Targuna. It can be redeemed with Captain Indigo for a free trip to Thais"/>
 		<attribute key="weight" value="50"/>
+	</item>
+	<item id="53168" article="a" name="shatterstorm arrow">
+		<attribute key="primarytype" value="ammunition"/>
+		<attribute key="weaponType" value="ammunition"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="shootType" value="shatterstormarrow"/>
+		<attribute key="maxhitchance" value="100"/>
+		<attribute key="attack" value="27"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="50"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="53169" article="a" name="firestorm arrow">
+		<attribute key="primarytype" value="ammunition"/>
+		<attribute key="weaponType" value="ammunition"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="shootType" value="firestormarrow"/>
+		<attribute key="maxhitchance" value="100"/>
+		<attribute key="attack" value="0"/>
+		<attribute key="elementfire" value="21"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="125"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="53170" article="a" name="terrastorm arrow">
+		<attribute key="primarytype" value="ammunition"/>
+		<attribute key="weaponType" value="ammunition"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="shootType" value="terrastormarrow"/>
+		<attribute key="maxhitchance" value="100"/>
+		<attribute key="attack" value="0"/>
+		<attribute key="elementearth" value="21"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="125"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="53171" article="a" name="froststorm arrow">
+		<attribute key="primarytype" value="ammunition"/>
+		<attribute key="weaponType" value="ammunition"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="shootType" value="froststormarrow"/>
+		<attribute key="maxhitchance" value="100"/>
+		<attribute key="attack" value="0"/>
+		<attribute key="elementice" value="21"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="125"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="53172" article="a" name="thunderstorm arrow">
+		<attribute key="primarytype" value="ammunition"/>
+		<attribute key="weaponType" value="ammunition"/>
+		<attribute key="ammoType" value="arrow"/>
+		<attribute key="shootType" value="thunderstormarrow"/>
+		<attribute key="maxhitchance" value="100"/>
+		<attribute key="attack" value="0"/>
+		<attribute key="elementenergy" value="21"/>
+		<attribute key="weight" value="80"/>
+		<attribute key="script" value="moveevent;weapon">
+			<attribute key="action" value="removecount"/>
+			<attribute key="level" value="125"/>
+			<attribute key="weaponType" value="ammo"/>
+			<attribute key="slot" value="ammo"/>
+		</attribute>
+	</item>
+	<item id="53192" article="a" name="sailor's backpack">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="24"/>
+		<attribute key="weight" value="1500"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase capacity" value="3"/>
+		</attribute>
+	</item>
+	<item id="53197" article="an" name="enchanted flamingo amulet of valor">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="510"/>
+		<attribute key="transformEquipTo" value="53198"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53198" article="an" name="enchanted flamingo amulet of valor">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="510"/>
+		<attribute key="armor" value="4"/>
+		<attribute key="skillsword" value="4"/>
+		<attribute key="skillclub" value="4"/>
+		<attribute key="skillaxe" value="4"/>
+		<attribute key="skillshield" value="1"/>
+		<attribute key="absorbpercentphysical" value="7"/>
+		<attribute key="absorbpercentfire" value="12"/>
+		<attribute key="transformDeEquipTo" value="53197"/>
+		<attribute key="duration" value="10800"/>
+		<attribute key="decayTo" value="54510"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53199" article="an" name="enchanted flamingo amulet of precision">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="460"/>
+		<attribute key="transformEquipTo" value="53200"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53200" article="an" name="enchanted flamingo amulet of precision">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="460"/>
+		<attribute key="armor" value="4"/>
+		<attribute key="skilldist" value="4"/>
+		<attribute key="holymagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentphysical" value="5"/>
+		<attribute key="absorbpercentfire" value="14"/>
+		<attribute key="transformDeEquipTo" value="53199"/>
+		<attribute key="duration" value="10800"/>
+		<attribute key="decayTo" value="54511"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53201" article="an" name="enchanted flamingo amulet of destruction">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="470"/>
+		<attribute key="transformEquipTo" value="53202"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53202" article="an" name="enchanted flamingo amulet of destruction">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="470"/>
+		<attribute key="armor" value="3"/>
+		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="energymagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentphysical" value="3"/>
+		<attribute key="absorbpercentfire" value="11"/>
+		<attribute key="transformDeEquipTo" value="53201"/>
+		<attribute key="duration" value="10800"/>
+		<attribute key="decayTo" value="54512"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53203" article="an" name="enchanted flamingo amulet of nature">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="430"/>
+		<attribute key="transformEquipTo" value="53204"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53204" article="an" name="enchanted flamingo amulet of nature">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="430"/>
+		<attribute key="armor" value="3"/>
+		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="icemagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentphysical" value="3"/>
+		<attribute key="absorbpercentfire" value="11"/>
+		<attribute key="transformDeEquipTo" value="53203"/>
+		<attribute key="duration" value="10800"/>
+		<attribute key="decayTo" value="54513"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53205" article="an" name="enchanted swan amulet of balance">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="530"/>
+		<attribute key="transformEquipTo" value="53206"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="53206" article="an" name="enchanted swan amulet of balance">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="530"/>
+		<attribute key="skillfist" value="4"/>
+		<attribute key="magiclevelpoints" value="2"/>
+		<attribute key="mantra" value="4"/>
+		<attribute key="absorbpercentphysical" value="4"/>
+		<attribute key="absorbpercentice" value="12"/>
+		<attribute key="transformDeEquipTo" value="53205"/>
+		<attribute key="duration" value="10800"/>
+		<attribute key="decayTo" value="54514"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
 	</item>
 	<item id="53207" article="a" name="moonsilver epee">
 		<attribute key="primarytype" value="sword weapons"/>
@@ -86845,6 +87694,17 @@ Granted by TibiaGoals.com"/>
 			<attribute key="skillboost fist" value="3"/>
 		</attribute>
 	</item>
+	<item id="53288" article="a" name="mariner's anchor">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="250"/>
+		<attribute key="suppressdrunk" value="1"/>
+	</item>
+	<item id="53423" article="a" name="cursed coin">
+		<attribute key="primarytype" value="extra slot"/>
+		<attribute key="weight" value="750"/>
+		<attribute key="criticalhitchance" value="100"/>
+		<attribute key="absorbpercentphysical" value="-20"/>
+	</item>
 	<item id="53778" name="catnip">
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
@@ -87127,6 +87987,51 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidsource" value="blood"/>
 	</item>
+	<item id="54510" article="a" name="flamingo amulet of valor">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="510"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="54511" article="a" name="flamingo amulet of precision">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="460"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="54512" article="a" name="flamingo amulet of destruction">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="470"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="54513" article="a" name="flamingo amulet of nature">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="430"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="54514" article="a" name="swan amulet of balance">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="530"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="270"/>
+			<attribute key="vocation" value="Monk;true, Exalted Monk"/>
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
 	<item id="54639" article="a" name="pyrophyte seed pod">
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
@@ -87216,6 +88121,87 @@ Granted by TibiaGoals.com"/>
 		<attribute key="decayTo" value="0"/>
 		<attribute key="duration" value="60"/>
 	</item>
+	<item id="55236" article="a" name="draining ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="transformEquipTo" value="55237"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55237" article="a" name="draining ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="mapPart" value="547"/>
+		<attribute key="lifeleechchance" value="100"/>
+		<attribute key="lifeleechamount" value="1000"/>
+		<attribute key="transformDeEquipTo" value="55236"/>
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="-1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55242" article="a" name="siphoning ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="transformEquipTo" value="55243"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55243" article="a" name="siphoning ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="mapPart" value="547"/>
+		<attribute key="manaleechchance" value="100"/>
+		<attribute key="manaleechamount" value="500"/>
+		<attribute key="transformDeEquipTo" value="55242"/>
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="-1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55244" article="a" name="rending ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="transformEquipTo" value="55245"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55245" article="a" name="rending ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="mapPart" value="547"/>
+		<attribute key="criticalhitchance" value="200"/>
+		<attribute key="criticalhitdamage" value="2000"/>
+		<attribute key="transformDeEquipTo" value="55244"/>
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="-1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
 	<item id="55335" article="a" name="piece of red gullet metal">
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
@@ -87295,6 +88281,198 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidsource" value="blood"/>
 	</item>
+	<item id="55494" article="a" name="black rat quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="1750"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
+	</item>
+	<item id="55495" article="a" name="soil rat quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="1750"/>
+		<attribute key="augments" value="1">
+			<attribute key="ethereal spear" value="base damage">
+				<attribute key="value" value="4"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
+	</item>
+	<item id="55496" article="a" name="verdant rat quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="1750"/>
+		<attribute key="augments" value="1">
+			<attribute key="ethereal spear" value="base damage">
+				<attribute key="value" value="8"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
+	</item>
+	<item id="55497" article="a" name="dusk rat quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="1750"/>
+		<attribute key="augments" value="1">
+			<attribute key="ethereal spear" value="base damage">
+				<attribute key="value" value="12"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
+	</item>
+	<item id="55498" article="a" name="pearl rat quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="8"/>
+		<attribute key="weight" value="1750"/>
+		<attribute key="augments" value="1">
+			<attribute key="ethereal spear" value="base damage">
+				<attribute key="value" value="20"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
+	</item>
+	<item id="55504" article="a" name="ratguard">
+		<attribute key="primarytype" value="shields"/>
+		<attribute key="weaponType" value="shield"/>
+		<attribute key="defense" value="50"/>
+		<attribute key="weight" value="6200"/>
+		<attribute key="absorbpercentphysical" value="3"/>
+		<attribute key="absorbpercentdeath" value="3"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="2">
+			<attribute key="shield bash" value="critical hit chance">
+				<attribute key="value" value="10"/>
+			</attribute>
+			<attribute key="shield bash" value="critical extra damage">
+				<attribute key="value" value="20"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Knight;true, Elite Knight"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="55505" article="a" name="verdant ratbook">
+		<attribute key="primarytype" value="spellbooks"/>
+		<attribute key="weaponType" value="spellbook"/>
+		<attribute key="defense" value="30"/>
+		<attribute key="weight" value="1800"/>
+		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="earthmagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="forked thorns" value="critical extra damage">
+				<attribute key="value" value="5"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Druid;true, Elder Druid"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="55506" article="an" name="arcane ratbook">
+		<attribute key="primarytype" value="spellbooks"/>
+		<attribute key="weaponType" value="spellbook"/>
+		<attribute key="defense" value="30"/>
+		<attribute key="weight" value="1800"/>
+		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="deathmagiclevelpoints" value="1"/>
+		<attribute key="absorbpercentphysical" value="2"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="elemental protection death" value="3"/>
+			<attribute key="elemental protection earth" value="3"/>
+			<attribute key="elemental protection fire" value="3"/>
+			<attribute key="elemental protection ice" value="3"/>
+			<attribute key="elemental protection energy" value="3"/>
+			<attribute key="elemental protection holy" value="3"/>
+			<attribute key="skillboost shielding" value="3"/>
+		</attribute>
+		<attribute key="augments" value="1">
+			<attribute key="death echo" value="critical extra damage">
+				<attribute key="value" value="5"/>
+			</attribute>
+		</attribute>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="150"/>
+			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
+			<attribute key="slot" value="shield"/>
+		</attribute>
+	</item>
+	<item id="55555" article="a" name="warding ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="transformEquipTo" value="55556"/>
+		<attribute key="stopduration" value="1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
+	<item id="55556" article="a" name="warding ring of the gullet">
+		<attribute key="primarytype" value="rings"/>
+		<attribute key="weight" value="95"/>
+		<attribute key="mapPart" value="547"/>
+		<attribute key="absorbpercentphysical" value="5"/>
+		<attribute key="absorbpercentfire" value="5"/>
+		<attribute key="absorbpercentearth" value="5"/>
+		<attribute key="absorbpercentenergy" value="5"/>
+		<attribute key="absorbpercentice" value="5"/>
+		<attribute key="absorbpercentholy" value="5"/>
+		<attribute key="absorbpercentdeath" value="5"/>
+		<attribute key="transformDeEquipTo" value="55555"/>
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="-1"/>
+		<attribute key="showduration" value="1"/>
+		<attribute key="showattributes" value="1"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="level" value="300"/>
+			<attribute key="slot" value="ring"/>
+		</attribute>
+	</item>
 	<item id="55632" article="a" name="rat teeth">
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
@@ -87355,6 +88533,20 @@ Granted by TibiaGoals.com"/>
 		<attribute key="loottype" value="creature products"/>
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55749" article="a" name="piece of ratwear">
+		<attribute key="primarytype" value="helmets"/>
+		<attribute key="weight" value="666"/>
+	</item>
+	<item id="55750" article="a" name="rodent quiver">
+		<attribute key="primarytype" value="quivers"/>
+		<attribute key="slotType" value="right-hand"/>
+		<attribute key="containersize" value="6"/>
+		<attribute key="weight" value="1850"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="vocation" value="Paladin;true, Royal Paladin"/>
+			<attribute key="slot" value="right-hand"/>
+		</attribute>
 	</item>
 	<item id="55759" article="a" name="dead omega rampart">
 		<attribute key="containerSize" value="20"/>
@@ -87797,6 +88989,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="snowball"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="25"/>
+		<attribute key="breakChance" value="100"/>
 		<attribute key="weight" value="94"/>
 		<attribute key="script" value="moveevent;weapon">
 			<attribute key="action" value="removecount"/>
@@ -88073,5 +89266,28 @@ Granted by TibiaGoals.com"/>
 		<attribute key="decayTo" value="55859"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55894" article="a" name="bag">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="12"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="55895" article="a" name="rat dusk bag">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="12"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="55896" article="a" name="rat pearl bag">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="12"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="56183" article="a" name="greed backpack">
+		<attribute key="primarytype" value="containers"/>
+		<attribute key="containersize" value="24"/>
+		<attribute key="weight" value="2000"/>
+		<attribute key="imbuementslot" value="1">
+			<attribute key="increase capacity" value="3"/>
+		</attribute>
 	</item>
 </items>

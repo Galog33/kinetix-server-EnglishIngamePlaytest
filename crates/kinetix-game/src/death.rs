@@ -317,7 +317,7 @@ impl World {
             if let Some((type_id, count)) = self.slivers_of(id)
                 && let Some(slivers) = self.create_item(type_id, count)
             {
-                let _ = self.put_inside(container, slivers);
+                let _ = self.leave_inside(container, slivers);
             }
             self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
             if let Some((owner, _, _)) = owner {
@@ -442,6 +442,20 @@ impl World {
         player.is_some_and(|player| player.stamina_minutes > TIRED)
     }
 
+    /// Puts loot in a corpse, or in a bag of it, which gets a place more when it
+    /// is full: no loot is lost for being too much.
+    pub(crate) fn leave_inside(
+        &mut self,
+        container: crate::ContainerId,
+        item: ItemHandle,
+    ) -> Result<(), crate::Refusal> {
+        if let Some(inside) = self.items.containers.get_mut(container) {
+            let taken = u8::try_from(inside.items.len()).unwrap_or(u8::MAX);
+            inside.capacity = inside.capacity.max(taken.saturating_add(1));
+        }
+        self.put_inside(container, item)
+    }
+
     /// Draws each possible item. Returns whether something is there only
     /// because of the gut charm.
     pub(crate) fn fill(
@@ -504,7 +518,7 @@ impl World {
                     let _ = self.set_attribute(item, Attributes::TEXT, Some(text));
                 }
                 let inside = self.item_of(item).and_then(crate::Item::contents);
-                if self.put_inside(container, item).is_err() {
+                if self.leave_inside(container, item).is_err() {
                     break;
                 }
                 if let Some(inside) = inside
@@ -533,7 +547,7 @@ impl World {
         };
         for gem in gems {
             if let Some(gem) = self.create_item(gem, 1) {
-                let _ = self.put_inside(container, gem);
+                let _ = self.leave_inside(container, gem);
             }
         }
     }

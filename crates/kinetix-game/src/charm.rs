@@ -251,6 +251,27 @@ impl Charms {
         let mut found = both.into_iter().flatten().filter(|it| it.0 == charm);
         found.next().map_or(0, |(_, strength)| strength)
     }
+
+    /// Those that work on who is only near the target of a shot: the shots
+    /// that reach an area start charms on their target alone (tibia.com, news
+    /// 8849). Low blow is the exception by CipSoft, for it was well balanced.
+    ///
+    /// ASSUMED(15.40): what those that give health and mana add stays too, as
+    /// they start nothing.
+    pub fn beside(self) -> Self {
+        let kept = |charm: Option<(Charm, u32)>| {
+            charm.filter(|(charm, _)| {
+                matches!(
+                    charm,
+                    Charm::LowBlow | Charm::VampiricEmbrace | Charm::VoidsCall
+                )
+            })
+        };
+        Self {
+            major: kept(self.major),
+            minor: kept(self.minor),
+        }
+    }
 }
 
 /// How long most of them last.

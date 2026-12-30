@@ -107,6 +107,7 @@ pub enum GemOrder {
 /// A spell with words, as scripts describe it.
 #[derive(Clone, Debug, Default)]
 pub struct SpellFacts {
+    pub name: Box<str>,
     pub rules: SpellRules,
     /// Who may learn it.
     pub vocations: Vec<u8>,
@@ -608,6 +609,15 @@ impl World {
         }
     }
 
+    /// The number of a spell, whatever the case of its name.
+    #[must_use]
+    pub fn spell_named(&self, name: &str) -> Option<u16> {
+        let mut spells = self.spells.iter();
+        spells
+            .find(|(_, facts)| facts.name.eq_ignore_ascii_case(name))
+            .map(|(&number, _)| number)
+    }
+
     /// The spells a player can cast, once its level allows it.
     #[must_use]
     pub fn known_spells(&self, id: CreatureId) -> Vec<u16> {
@@ -681,6 +691,12 @@ impl World {
         let mut changes = Vec::new();
         for (&spell, SpellFacts { rules, .. }) in &self.spells {
             let (before, after) = (base_rules(*rules), self.altered(id, rules));
+            // Familiars wait what their script says, but sooner all the same.
+            let sooner = self.perk_cooldown(id, spell);
+            if before.cooldown == 0 && sooner > 0 {
+                let by = i32::try_from(sooner).map_or(i32::MIN, |sooner| -sooner);
+                changes.push(SpellChange { spell, kind: 1, by });
+            }
             for (kind, old, new) in [
                 (0, before.mana, after.mana),
                 (1, before.cooldown, after.cooldown),

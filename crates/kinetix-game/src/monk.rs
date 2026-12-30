@@ -130,6 +130,8 @@ impl World {
         if crate::Powers::lesson(spell).is_some() {
             return;
         }
+        let sooner = self.perk_cooldown(id, spell);
+        let time = time.saturating_sub(sooner).max(time / 2);
         let now = self.now;
         self.make_wait(id, Wait::Spell(spell), time, now);
     }

@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 
 use kinetix_data::{
     gear::{Ammunition, Arm, FightSkill},
-    proficiency::{Level, MOST_LEVELS, Perk},
+    proficiency::{Augment, Gain, Level, MOST_LEVELS, Perk},
 };
 
 pub use shaping::{MOST_SHAPED, Offer, Shape, ShapeAct, ShapeOrder};
@@ -323,7 +323,8 @@ impl World {
         self.tell_once(GameEvent::ProficiencyChanged { id, weapon });
     }
 
-    /// Finds out again what the weapon held gives, after anything it depends
+    /// Finds out again what the weapon held and the augments of what is worn
+    /// give, after anything it depends
     /// on changed.
     pub(crate) fn refresh_perks(&mut self, id: CreatureId) {
         let Some(player) = self.creature(id).and_then(Creature::player) else {
@@ -334,6 +335,11 @@ impl World {
         let able = weapon.is_some_and(|(_, _, gear)| player.meets(gear));
         let perks = held.filter(|_| able);
         let perks = perks.map_or_else(Box::default, |weapon| self.perks_of(id, weapon));
+        let perks: Box<[Perk]> = perks
+            .iter()
+            .copied()
+            .chain(self.worn_augments(id))
+            .collect();
         let Some(masteries) = self.masteries_mut(id) else {
             return;
         };
@@ -348,6 +354,18 @@ impl World {
             self.tell_once(GameEvent::SkillsChanged { id });
             self.tell_once(GameEvent::SpellsAltered { id });
         }
+    }
+
+    /// What the things worn make better in spells.
+    fn worn_augments(&self, id: CreatureId) -> impl Iterator<Item = Perk> + '_ {
+        let augments = self.worn_notes(id).flat_map(|notes| &notes.augments);
+        augments.filter_map(|it| {
+            let spell = self.spell_named(&it.spell)?;
+            Some(Perk {
+                gain: Gain::Spell(spell, Augment::named(&it.what)?),
+                amount: u32::try_from(it.amount?).ok()?,
+            })
+        })
     }
 
     /// What the perks picked for a weapon give.

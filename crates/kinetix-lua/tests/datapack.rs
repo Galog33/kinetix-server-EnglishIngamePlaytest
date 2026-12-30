@@ -376,3 +376,27 @@ fn the_bestiary_holds_what_the_official_client_lists() {
     let preys = beasts.iter().filter(|(_, preyable)| *preyable).count();
     assert_eq!((beasts.len(), preys, sum), (BEASTS, PREYS, SUM));
 }
+
+/// An item that promises to make better a spell nobody knows does nothing.
+#[test]
+#[ignore = "needs the content and the map"]
+fn items_make_better_spells_that_exist() {
+    let content = common::content();
+    let read = |path: &str| fs::read(content.join(path)).unwrap();
+    let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
+    types.apply_xml(&read("items/items.xml")).unwrap();
+    let (game, _) = Game::on_the_real_map();
+    let world = game.world.borrow();
+    let (mut count, mut wrong) = (0, BTreeSet::new());
+    for notes in (1..=u16::MAX).filter_map(|id| types.notes(id)) {
+        for augment in &notes.augments {
+            count += 1;
+            let known = kinetix_data::proficiency::Augment::named(&augment.what).is_some();
+            if augment.amount.is_some() && (!known || world.spell_named(&augment.spell).is_none()) {
+                wrong.insert((augment.spell.clone(), augment.what.clone()));
+            }
+        }
+    }
+    assert!(count > 100, "{count}");
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}

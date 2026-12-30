@@ -63,6 +63,7 @@ local starts = {
 			{ 5710, 1 }, -- light shovel
 			{ 266, 10 }, -- health potion
 			{ 3350, 1 }, -- bow
+			{ 35562, 1 }, -- quiver
 			{ 3447, 50 }, -- arrow
 		},
 	},

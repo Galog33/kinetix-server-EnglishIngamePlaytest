@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! What the perks of the weapon held do.
+//! What the perks of the weapon held do, and the augments of what is worn.
 
 use kinetix_core::Element;
 use kinetix_data::{
@@ -174,13 +174,16 @@ impl World {
         by: CreatureId,
         target: CreatureId,
         blow: &Blow,
+        aside: bool,
         parts: &mut Hurt,
     ) {
         let attacks = matches!(blow.origin, Origin::Melee | Origin::Ranged | Origin::Spell);
         let Some(victim) = self.creature(target).filter(|_| attacks && by != target) else {
             return;
         };
+        // Only the target of a shot, and not those near it, suffers this.
         if blow.origin == Origin::Ranged
+            && !aside
             && let Some((_, amount)) = parts.iter_mut().find(|it| it.1 > 0)
         {
             *amount = amount.saturating_add(self.perfect_shot(by, target));
@@ -227,14 +230,7 @@ impl World {
     /// The same for one distance.
     #[must_use]
     pub fn perfect_shot_at(&self, by: CreatureId, range: u8) -> u32 {
-        let Some(player) = self.creature(by).and_then(Creature::player) else {
-            return 0;
-        };
-        let worn = player.body.iter().flatten().filter(|item| {
-            let gear = self.types.gear(item.type_id);
-            gear.is_none_or(|gear| player.meets(gear))
-        });
-        let worn = worn.filter_map(|item| self.types.notes(item.type_id));
+        let worn = self.worn_notes(by);
         let worn = worn.filter(|notes| notes.perfect_shot.1 == range);
         let worn: u32 = worn.map(|notes| u32::from(notes.perfect_shot.0)).sum();
         worn + self.perk(by, Gain::PerfectShot(range))

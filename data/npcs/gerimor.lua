@@ -329,28 +329,32 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
+			npcHandler:setTopic(playerId, 0)
+			local mission = Storage.Quest.U11_40.CultsOfTibia.FinalBoss.Mission
+			if player:getStorageValue(mission) ~= 2 then
+				return true
+			end
 			local vocationRewards = {
 				[VOCATION.BASE_ID.SORCERER] = { itemId = 26190, itemName = "reflecting crown" },
 				[VOCATION.BASE_ID.DRUID] = { itemId = 26187, itemName = "leaf crown" },
 				[VOCATION.BASE_ID.PALADIN] = { itemId = 26189, itemName = "incandescent crown" },
 				[VOCATION.BASE_ID.KNIGHT] = { itemId = 26188, itemName = "iron crown" },
+				[VOCATION.BASE_ID.MONK] = { itemId = 50313, itemName = "sensing crown" },
 			}
-			local vocationId = player:getVocation():getBaseId()
-			local reward = vocationRewards[vocationId]
-			local item = ""
-			if reward then
-				player:addItem(reward.itemId)
-				item = reward.itemName
+			local reward = vocationRewards[player:getVocation():getBaseId()]
+			-- Both or none, so nothing of the only reward there is gets lost.
+			-- ASSUMED(15.40): what he says when there is no room for them.
+			if not reward or not player:own():give({ { reward.itemId, 1 }, { 26186, 1 } }) then
+				npcHandler:say("You must have two free slots for your reward. Come back when you are ready to receive it.", npc, creature)
+				return true
 			end
+			player:setStorageValue(mission, 3)
 			player:addExperience(50000)
-			player:addItem(26186)
 			player:addAchievement("Corruption Contained")
 			player:sendTextMessage(MESSAGE_EXPERIENCE, "You gained 50000 experience points.")
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a mystery box.")
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a " .. item .. ".")
-			player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.FinalBoss.Mission, 3)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a " .. reward.itemName .. ".")
 			npcHandler:say("Here's your reward. Thank you and farewell!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then
 		npcHandler:say("What a pitty! You can come back, when ever you want, if you have changed your opinion.", npc, creature)

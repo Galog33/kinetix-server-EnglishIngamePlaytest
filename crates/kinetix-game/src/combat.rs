@@ -123,9 +123,9 @@ enum Block {
 /// What makes all the hits of a blow better.
 #[derive(Clone, Copy, Debug, Default)]
 struct Force {
-    /// Hundredths a critical hit would add.
+    /// Hundredths of a percent a critical hit would add.
     fury: u32,
-    /// Hundredths added by a critical hit; zero without one.
+    /// Hundredths of a percent added by a critical hit; zero without one.
     critical: u32,
     /// The weapon made it much stronger.
     onslaught: bool,
@@ -135,6 +135,8 @@ struct Force {
     life: u32,
     mana: u32,
     fervor: Fervor,
+    /// Whoever it hits only stands beside the target of a shot.
+    aside: bool,
 }
 
 /// Whether mantra helps against it: all direct damage that is magic, as the
@@ -337,7 +339,7 @@ impl World {
         let Some(area) = &strike.area else {
             return match aim {
                 Aim::Creature(target) => self.strike_one(by, target, strike),
-                Aim::Tile(position) => self.strike_tiles(by, position, &[position], strike),
+                Aim::Tile(position) => self.strike_tiles(by, position, &[position], strike, None),
             };
         };
         if let Some(from) = from {
@@ -363,7 +365,11 @@ impl World {
                     && !(strike.blow.aggressive && self.is_safe_zone(tile))
             })
             .collect();
-        let struck = self.strike_tiles(by, center, &tiles, strike);
+        let main = match aim {
+            Aim::Creature(target) if strike.blow.origin == Origin::Ranged => Some(target),
+            _ => None,
+        };
+        let struck = self.strike_tiles(by, center, &tiles, strike, main);
         if let Some(by) = by {
             self.strike_beside(by, &struck, strike);
         }
@@ -422,12 +428,14 @@ impl World {
         }
     }
 
+    /// `main` is who a shot was meant for; the others get less of it.
     fn strike_tiles(
         &mut self,
         by: Option<CreatureId>,
         center: Position,
         tiles: &[Position],
         strike: &Strike,
+        main: Option<CreatureId>,
     ) -> Struck {
         if strike.area.is_none()
             && let Some(from) = by.and_then(|by| self.creature(by)).map(Creature::position)
@@ -463,7 +471,8 @@ impl World {
         }
         let force = self.force(by, &strike.blow, struck.creatures.len());
         for &target in &struck.creatures {
-            self.land(by, target, &strike.blow, force);
+            let aside = main.is_some_and(|main| main != target);
+            self.land(by, target, &strike.blow, Force { aside, ..force });
         }
         struck
     }
@@ -620,7 +629,10 @@ impl World {
         if let Some(by) = by {
             self.weaken_with_aura(by, target);
         }
-        let charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
+        let mut charms = by.map_or_else(Charms::default, |by| self.charms_between(by, target));
+        if force.aside {
+            charms = charms.beside();
+        }
         let mut helper = None;
         if charms.major.is_some() || charms.minor.is_some() {
             let chance = charms.strength(Charm::LowBlow);
@@ -635,7 +647,7 @@ impl World {
                 if charms.strength(Charm::SavageBlow) > 0 {
                     helper = Some(Charm::SavageBlow);
                 }
-                force.critical += charms.strength(Charm::SavageBlow) / 100;
+                force.critical += charms.strength(Charm::SavageBlow);
             }
             if let Some((by, charm)) = by.zip(helper) {
                 self.note_charm(by, charm, 0);
@@ -647,13 +659,16 @@ impl World {
         // By CipSoft, an onslaught adds to what a critical hit does (tibia.com,
         // news 6427). Canary multiplies them.
         let fatal = if force.onslaught { ONSLAUGHT } else { 0 };
-        let percent = share(percent, 100 + force.critical + fatal);
+        // In hundredths of a percent from here on.
+        let percent = share(percent * 100, 100 + fatal) + share(percent, force.critical);
         let percent = by.map_or(percent, |by| share(percent, self.prey_damage(by, target)));
         let (quarry, leech) = by.map_or((10_000, 0), |by| self.quarry_fight(by, target));
         force.life += leech;
         let mut parts = [(blow.element, amount), second.unwrap_or_default()];
         for (_, amount) in &mut parts {
-            *amount = share(share(*amount, percent), quarry) / 100;
+            let whole = (u64::from(*amount) * u64::from(percent) + 5_000) / 10_000;
+            let whole = u32::try_from(whole).unwrap_or(u32::MAX);
+            *amount = share(whole, quarry) / 100;
             if by.is_some_and(|by| by != target && self.is_pvp(by, target)) {
                 // Who has a black skull suffers the whole of it.
                 let other = self
@@ -712,7 +727,7 @@ impl World {
         }
         self.spend_wards(target, wards);
         if let Some(by) = by {
-            self.perk_damage(by, target, blow, &mut parts);
+            self.perk_damage(by, target, blow, force.aside, &mut parts);
         }
         self.temper(by, target, blow, force.fervor, &mut parts);
         if let Some(by) = by {
@@ -810,9 +825,7 @@ impl World {
 
     /// What the equipment of a player gives back of each blow.
     fn flat_reflection(&self, id: CreatureId) -> u32 {
-        let body = self.body(id).into_iter().flatten();
-        let worn = body.take(usize::from(crate::slot::STORE_INBOX)).flatten();
-        worn.filter_map(|item| self.types.notes(item.type_id))
+        self.worn_notes(id)
             .map(|notes| u32::from(notes.reflect))
             .sum()
     }
@@ -843,7 +856,7 @@ impl World {
             }
         }
         let chance = u32::from(edge.critical_chance) + fervor.critical_chance;
-        let fury = (u32::from(edge.critical_damage) + fervor.critical_damage) / 100;
+        let fury = u32::from(edge.critical_damage) + fervor.critical_damage;
         let critical = self.chance.between(1, 10_000) <= chance;
         let onslaught = self.onslaught(by);
         if targets > 0 && critical {
@@ -860,6 +873,7 @@ impl World {
             life: u32::from(edge.life_leech) + fervor.life_leech,
             mana: u32::from(edge.mana_leech) + fervor.mana_leech,
             fervor,
+            aside: false,
         }
     }
 

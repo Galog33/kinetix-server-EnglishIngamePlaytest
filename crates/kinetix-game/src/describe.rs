@@ -789,7 +789,10 @@ fn augments(notes: &Notes) -> String {
             Some(time) if &*augment.what == "cooldown" => {
                 format!("{spell} -> {:+}s cooldown", -time / 1000)
             }
-            Some(amount) => format!("{spell} -> {amount:+}% {}", augment.what),
+            Some(amount) => {
+                let amount = f64::from(amount) / 100.0;
+                format!("{spell} -> {amount:+}% {}", augment.what)
+            }
             None => format!("{spell} -> {}", capitalized(&augment.what)),
         }
     });

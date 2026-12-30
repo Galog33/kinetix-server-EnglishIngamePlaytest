@@ -69,7 +69,6 @@ impl World {
 
     /// Every imbuement at work on what a player wears.
     pub(crate) fn worn_imbuements(&self, id: CreatureId) -> impl Iterator<Item = &Imbuement> + '_ {
-        let player = self.creature(id).and_then(Creature::player);
         let body = self.body(id).into_iter();
         let worn = body.flat_map(|body| body.iter().take(usize::from(slot::EXTRA) + 1));
         worn.flatten()
@@ -78,7 +77,7 @@ impl World {
                     && self
                         .types
                         .gear(item.type_id)
-                        .is_none_or(|gear| player.is_some_and(|player| player.meets(gear)))
+                        .is_none_or(|gear| self.helps(id, gear))
             })
             .flat_map(|item| self.imbued(item))
             .flatten()
@@ -88,7 +87,10 @@ impl World {
     /// The element part of what the weapon does turns into, and the number of
     /// the imbuement that does it.
     pub(crate) fn weapon_turns(&self, id: CreatureId) -> Option<(u16, (Element, u8))> {
-        let (place, _, _) = self.weapon(id)?;
+        let (place, _, gear) = self.weapon(id)?;
+        if !self.helps(id, gear) {
+            return None;
+        }
         let weapon = self.body(id)?.get(usize::from(place))?.as_ref()?;
         let mut imbued = self.imbued(weapon).flatten();
         imbued.find_map(|(it, _)| Some((it.number, it.turns?)))

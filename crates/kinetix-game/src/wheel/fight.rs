@@ -12,7 +12,6 @@ use crate::{
     Ailment, Creature, CreatureId, GameEvent, MessageKind, Virtue, World,
     combat::{Blow, Strike, direction_between, effect},
     heed::{Hurt, Origin},
-    inventory::slot,
     path::distance,
     spell::Wait,
 };
@@ -517,9 +516,7 @@ impl World {
 
     /// Mantra of everything a player wears.
     pub(crate) fn mantra(&self, id: CreatureId) -> u32 {
-        let body = self.body(id).into_iter().flatten();
-        let worn = body.take(usize::from(slot::STORE_INBOX)).flatten();
-        worn.filter_map(|item| self.types.notes(item.type_id))
+        self.worn_notes(id)
             .map(|notes| u32::from(notes.mantra))
             .sum()
     }

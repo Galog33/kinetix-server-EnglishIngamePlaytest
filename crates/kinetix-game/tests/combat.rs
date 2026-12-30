@@ -38,6 +38,14 @@ const REWARDS: u16 = 19202;
 const CRATE: u16 = 11;
 /// Its blows reach who stands beside the target.
 const CLAYMORE: u16 = 12;
+const QUIVER: u16 = 13;
+/// An arrow whose damage is all of ice, and one that reaches an area.
+const FROST: u16 = 14;
+const BURST: u16 = 15;
+const SPEAR: u16 = 16;
+const WAND: u16 = 17;
+/// Asks for level 50.
+const SHIELD: u16 = 18;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -58,6 +66,12 @@ const ITEMS: &str = r#"<items>
 <item id="8" name="bow"><attribute key="weaponType" value="distance"/><attribute key="ammoType" value="arrow"/><attribute key="range" value="6"/></item>
 <item id="9" name="arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="90"/></item>
 <item id="12" name="claymore"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/><attribute key="cleavepercent" value="50"/></item>
+<item id="13" name="quiver"><attribute key="primarytype" value="quivers"/><attribute key="containersize" value="6"/></item>
+<item id="14" name="frost arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="elementice" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="100"/></item>
+<item id="15" name="burst arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="100"/></item>
+<item id="16" name="spear"><attribute key="weaponType" value="distance"/><attribute key="attack" value="25"/><attribute key="range" value="4"/><attribute key="shootType" value="spear"/><attribute key="breakChance" value="0"/></item>
+<item id="17" name="wand"><attribute key="weaponType" value="wand"/><attribute key="wandType" value="fire"/><attribute key="fromDamage" value="8"/><attribute key="toDamage" value="18"/><attribute key="mana" value="2"/><attribute key="range" value="4"/><attribute key="shootType" value="fire"/></item>
+<item id="18" name="shield"><attribute key="weaponType" value="shield"/><attribute key="defense" value="30"/><attribute key="level" value="50"/></item>
 </items>"#;
 
 fn types() -> ItemTypes {
@@ -130,6 +144,12 @@ fn types() -> ItemTypes {
         (EMBERS, plain),
         (BOW, plain),
         (ARROW, pile),
+        (FROST, pile),
+        (BURST, pile),
+        (SPEAR, pile),
+        (WAND, plain),
+        (SHIELD, plain),
+        (QUIVER, holder),
         (
             CRATE,
             ItemType {
@@ -1077,8 +1097,18 @@ fn boots_that_take_the_heat_count_each_step_on_fire() {
     assert_eq!(steps(&world), Some(Data::Whole(1)));
 }
 
+/// A bow in one hand and a quiver with this ammunition in the other.
+fn archery(ammunition: u16, count: u16) -> Vec<StoredItem> {
+    let quiver = item(QUIVER, slot::RIGHT_HAND, 1);
+    let inside = StoredItem {
+        place: kinetix_core::ItemPlace::Inside(quiver.id),
+        ..item(ammunition, 0, count)
+    };
+    vec![item(BOW, slot::LEFT_HAND, 1), quiver, inside]
+}
+
 #[test]
-fn shooting_spends_arrows() {
+fn bows_shoot_only_what_is_in_the_quiver() {
     let mut world = world(&[]);
     world.define_monster(MonsterKind {
         max_health: 10_000,
@@ -1088,6 +1118,107 @@ fn shooting_spends_arrows() {
     let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
     let items = vec![item(BOW, slot::LEFT_HAND, 1), item(ARROW, slot::EXTRA, 20)];
     world.equip(hero, items);
+    let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    let events = live(&mut world, 10);
+    let shot = |event: &GameEvent| matches!(event, GameEvent::Missile { .. });
+    assert!(!events.iter().any(shot));
+    assert_eq!(world.count_carried(hero, ARROW, None), 20);
+}
+
+#[test]
+fn spears_that_do_not_break_stay_in_the_hand() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    world.equip(hero, vec![item(SPEAR, slot::LEFT_HAND, 3)]);
+    let rat = world.create_monster("Rat", at(8, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    live(&mut world, 20);
+    assert!(world.creature(rat).unwrap().health() < 10_000);
+    assert_eq!(world.count_carried(hero, SPEAR, None), 3);
+}
+
+#[test]
+fn wands_give_mana_and_teach_nothing() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        ..rat()
+    });
+    let mut hero = knight("Hero", 1, 100, at(5, 5));
+    if let CreatureKind::Player(player) = &mut hero.kind {
+        player.mana = 0;
+    }
+    let hero = world.add_creature(hero);
+    world.equip(hero, vec![item(WAND, slot::LEFT_HAND, 1)]);
+    let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
+    let before = world.creature(hero).unwrap().player().unwrap().skills;
+    world.attack(hero, Some(rat));
+    let events = live(&mut world, 20);
+    let shots = events
+        .iter()
+        .filter(|event| matches!(event, GameEvent::Missile { .. }))
+        .count();
+    let player = world.creature(hero).unwrap().player().unwrap();
+    assert!(
+        shots > 5 && u64::from(player.mana) >= shots as u64 * 2,
+        "{shots}"
+    );
+    assert_eq!(player.skills, before);
+}
+
+#[test]
+fn a_shield_defends_one_less_for_each_level_missing() {
+    let defense = [50, 40, 10].map(|level| {
+        let mut world = world(&[]);
+        let hero = world.add_creature(knight("Hero", 1, level, at(5, 5)));
+        world.equip(hero, vec![item(SHIELD, slot::RIGHT_HAND, 1)]);
+        world.defense(hero)
+    });
+    assert!(
+        defense[0] > defense[1] && defense[1] > defense[2],
+        "{defense:?}"
+    );
+}
+
+#[test]
+fn an_arrow_of_ice_hurts_with_ice_alone() {
+    for (arrow, hurt) in [(FROST, false), (ARROW, true)] {
+        let mut world = world(&[]);
+        let mut resistances = Resistances::default();
+        resistances.set(Element::Ice, 100);
+        world.define_monster(MonsterKind {
+            max_health: 10_000,
+            speed: 0,
+            resistances,
+            ..rat()
+        });
+        let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+        world.equip(hero, archery(arrow, 20));
+        let rat = world.create_monster("Rat", at(8, 5), None, true).unwrap();
+        world.attack(hero, Some(rat));
+        live(&mut world, 20);
+        assert_eq!(world.creature(rat).unwrap().health() < 10_000, hurt);
+        assert!(world.count_carried(hero, arrow, None) < 20);
+    }
+}
+
+#[test]
+fn shooting_spends_arrows() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    world.equip(hero, archery(ARROW, 20));
     let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
     world.attack(hero, Some(rat));
     let events = live(&mut world, 20);
@@ -2407,8 +2538,7 @@ fn practice_teaches_nothing_and_spends_no_arrows() {
     kind.max_health = 100_000;
     world.define_monster(kind);
     let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
-    let items = vec![item(BOW, slot::LEFT_HAND, 1), item(ARROW, slot::EXTRA, 20)];
-    world.equip(hero, items);
+    world.equip(hero, archery(ARROW, 20));
     let prey = world.create_monster("Rat", at(8, 5), None, true).unwrap();
     let skills = |world: &World| world.creature(hero).unwrap().player().unwrap().skills;
     let before = skills(&world);

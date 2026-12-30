@@ -537,7 +537,7 @@ function Spell:register()
 		for name in pairs(facts.vocations or {}) do
 			who[#who + 1] = name
 		end
-		native.note_spell(self.rules, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
+		native.note_spell(facts.name, self.rules, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
 	end
 	local said = facts.words and facts.words:lower()
 	-- Those of monsters have words nobody can say.

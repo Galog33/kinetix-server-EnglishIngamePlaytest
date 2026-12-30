@@ -87,19 +87,24 @@ impl World {
             let number = worn.id;
             return self.take_off(id, worn_in, number);
         }
+        // Arrows go to the quiver, from anywhere but itself.
+        let quiver = self
+            .quiver_of(id)
+            .filter(|_| kind.weapon == Weapon::Ammunition);
+        let inside_of = |place| match place {
+            Place::Inside(container) => Some(container),
+            _ => None,
+        };
         let found = self
             .carried_of(id, type_id, None)
             .find(|&(place, number, _)| {
-                matches!(place, Place::Inside(_)) && self.item(place, number).is_some_and(is_it)
+                matches!(place, Place::Inside(_))
+                    && (quiver.is_none() || quiver != inside_of(place))
+                    && self.item(place, number).is_some_and(is_it)
             });
         let (from, number, _) = found.ok_or(Refusal::NotPossible)?;
-        // Arrows go to the quiver, if there is one.
-        if kind.weapon == Weapon::Ammunition {
-            let quiver = self.worn_item(id, slot::RIGHT_HAND, None);
-            let quiver = quiver.filter(|it| self.types.get(it.type_id).is_some_and(|it| it.quiver));
-            if let Some(inside) = quiver.and_then(Item::contents) {
-                return self.pour(id, (from, number), inside);
-            }
+        if let Some(quiver) = quiver {
+            return self.pour(id, (from, number), quiver);
         }
         // What stands in the way in the other hand goes first.
         let other = match worn_in {

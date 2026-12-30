@@ -11,6 +11,7 @@ mod classics;
 #[path = "../common/mod.rs"]
 mod common;
 mod deeds;
+mod exchanges;
 mod fairies;
 mod farmine;
 mod feyrist;

@@ -12,8 +12,8 @@ pub struct Augment {
     pub spell: Box<str>,
     /// What gets better, such as "base damage".
     pub what: Box<str>,
-    /// Hundredths, or milliseconds for "cooldown". Nothing when only the name
-    /// is told.
+    /// Hundredths of a percent, or milliseconds for "cooldown". Nothing when
+    /// only the name is told.
     pub amount: Option<i32>,
 }
 
@@ -54,16 +54,19 @@ pub struct Notes {
     pub product: bool,
 }
 
-/// All that spells can get from items.
-const AUGMENTS: [&str; 7] = [
-    "base damage",
-    "base healing",
-    "cooldown",
-    "life leech",
-    "mana leech",
-    "critical extra damage",
-    "critical hit chance",
-];
+/// A percentage such as "6.5", in hundredths.
+fn percentage(value: &str) -> Result<i32, String> {
+    let wrong = || format!("{value:?} is no percentage");
+    let (whole, part) = value.trim().split_once('.').unwrap_or((value, "0"));
+    let is_number = |text: &str| !text.is_empty() && text.bytes().all(|it| it.is_ascii_digit());
+    if !is_number(whole) || !is_number(part) || part.len() > 2 {
+        return Err(wrong());
+    }
+    let part: u8 = parse(&format!("{part:0<2}"))?;
+    let whole: i32 = parse(whole)?;
+    let whole = whole.checked_mul(100).ok_or_else(wrong)?;
+    whole.checked_add(part.into()).ok_or_else(wrong)
+}
 
 /// The number of a fluid, as clients and scripts know it.
 fn fluid(name: &str) -> Result<u8, String> {
@@ -130,18 +133,25 @@ impl Notes {
             // The amount comes in a line of its own, after the spell.
             "value" => {
                 if let Some(last) = self.augments.last_mut().filter(|it| it.amount.is_none()) {
-                    last.amount = Some(parse(value)?);
+                    let is_time = &*last.what == "cooldown";
+                    last.amount = Some(if is_time {
+                        parse(value)?
+                    } else {
+                        percentage(value)?
+                    });
                 }
             }
             _ if crate::imbuements::category(key).is_some() => {
                 self.imbuable
                     .extend(crate::imbuements::category(key).zip(parse(value).ok()));
             }
-            _ if AUGMENTS.contains(&value) => self.augments.push(Augment {
-                spell: key.into(),
-                what: value.into(),
-                amount: None,
-            }),
+            _ if crate::proficiency::Augment::named(value).is_some() => {
+                self.augments.push(Augment {
+                    spell: key.into(),
+                    what: value.into(),
+                    amount: None,
+                })
+            }
             _ => {}
         }
         Ok(())
@@ -194,7 +204,12 @@ mod tests {
             notes.read(key, value).unwrap();
         }
         assert_eq!(notes.augments.len(), 1);
-        assert_eq!(notes.augments[0].amount, Some(4));
+        assert_eq!(notes.augments[0].amount, Some(400));
+        assert_eq!(percentage("6.5"), Ok(650));
+        assert_eq!(percentage("6.05"), Ok(605));
+        for wrong in ["", "x", "-1", "1.", "1.234", "1.+5", "99999999"] {
+            assert!(percentage(wrong).is_err(), "{wrong}");
+        }
         assert!(notes.read("mantra", "x").is_err());
     }
 }

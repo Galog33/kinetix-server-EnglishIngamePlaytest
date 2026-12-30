@@ -14,7 +14,7 @@ local npcHandler = npc("Enpa-Deia Pema", {
 		{ "legs of enlightenment", buy = 40000, sell = 400 },
 		{ "nunchaku of enlightenment", buy = 50000, sell = 500 },
 		{ "plain monk robe", buy = 450 },
-		{ "simple jo staff", id = 50166, buy = 250 },
+		{ "light jo staff", id = 50166, buy = 250 },
 		{ "robe of enlightenment", buy = 150000, sell = 150 },
 		{ "sais of enlightenment", id = 50272, buy = 100000, sell = 100 },
 		{ "simple jo staff", id = 51119, sell = 10 },

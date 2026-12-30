@@ -14,13 +14,20 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     // value that tells who did when that is needed.
     natives.change(
         "note_spell",
-        |world, (rules, who, lesson): (Held<SpellRules>, Vec<String>, Option<String>)| {
+        |world,
+         (name, rules, who, lesson): (
+            String,
+            Held<SpellRules>,
+            Vec<String>,
+            Option<String>,
+        )| {
             const LAST: u8 = 10;
             let named = |&number: &u8| {
                 let name = Vocation::name_of(number);
                 who.iter().any(|it| it.eq_ignore_ascii_case(name))
             };
             world.note_spell(SpellFacts {
+                name: name.into(),
                 rules: rules.0,
                 vocations: (0..=LAST).filter(named).collect(),
                 lesson: lesson.map(Into::into),

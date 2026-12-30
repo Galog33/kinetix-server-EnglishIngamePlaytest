@@ -1,4 +1,3 @@
--- ASSUMED(15.40): it drops nothing yet; the enchanted amulets it is known for are not items here.
 -- ASSUMED(15.40): how it attacks, its speed, armor, like the True Midnight Asura.
 monster("The Moonsnow Magnolia", {
 	description = "The Moonsnow Magnolia",
@@ -22,6 +21,15 @@ monster("The Moonsnow Magnolia", {
 		{ element = "holy", damage = { 600, 1200 }, chance = 16, range = 7, radius = 3, effect = "holy area", missile = "holy", aim = "target" },
 		{ element = "ice", damage = { 600, 1200 }, chance = 14, length = 6, spread = 3, effect = "ice area" },
 		{ element = "energy", damage = { 550, 1100 }, chance = 14, radius = 4, effect = "energy area" },
+	},
+
+	-- ASSUMED(15.40): the chances; they are only told to be rare.
+	loot = {
+		{ 53197, chance = 2 }, -- enchanted flamingo amulet of valor
+		{ 53199, chance = 2 }, -- enchanted flamingo amulet of precision
+		{ 53201, chance = 2 }, -- enchanted flamingo amulet of destruction
+		{ 53203, chance = 2 }, -- enchanted flamingo amulet of nature
+		{ 53205, chance = 2 }, -- enchanted swan amulet of balance
 	},
 
 	armor = 75, defense = 75, mitigation = 3.45,

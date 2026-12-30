@@ -25,8 +25,18 @@ end
 
 local BURST_ARROW, POISON_ARROW, VIPER_STAR = 3449, 3448, 7366
 local DIAMOND_ARROWS = { 25757, 35901 }
+-- The arrows of storms, and what is seen where they hit.
+local STORMS = {
+	[53168] = "groundshaker", [53169] = "fire attack", [53170] = "plant attack",
+	[53171] = "ice attack", [53172] = "energy area",
+}
 
-weapon(BURST_ARROW, { area = areas.square1, effect = "fire area", black_skull = false })
+weapon({ BURST_ARROW, 22119 }, { area = areas.square1, effect = "fire area", black_skull = false })
 weapon(DIAMOND_ARROWS, { area = areas.circle2, effect = "energy hit", black_skull = false })
+for arrow, effect in pairs(STORMS) do
+	-- ASSUMED(15.40): the effects, and that a black skull cannot shoot them, as
+	-- with the others that reach an area.
+	weapon(arrow, { area = areas.diamond(2), effect = effect, black_skull = false })
+end
 weapon(POISON_ARROW, { over_time = poison({ 4, 3 }, { 9, 2 }, { 20, 1 }) })
 weapon(VIPER_STAR, { over_time = poison({ 10, 2 }, { 20, 1 }) })
