@@ -14,18 +14,18 @@ monster("Nightfiend", {
 	distance = 4,
 
 	loot = {
-		{ "platinum coin", chance = 50 },
-		{ "gold coin", chance = 50, count = 148 },
-		{ 3030, chance = 1.052, count = 3 },
-		{ "tooth file", chance = 0.564 },
-		{ "blood preservation", chance = 1 },
-		{ "emerald bangle", chance = 0.12 },
+		{ "gold coin", chance = 98.7, count = 148 },
+		{ "platinum coin", chance = 32 },
 		{ "vampire teeth", chance = 10 },
-		{ "vampire shield", chance = 0.05 },
-		{ "strong health potion", chance = 4.761 },
+		{ 3030, chance = 8.28, count = 3 },
+		{ "tooth file", chance = 7.64 },
+		{ "blood preservation", chance = 6.05 },
 		{ "strong mana potion", chance = 5 },
-		{ 3039, chance = 0.055 }, -- red gem
+		{ "strong health potion", chance = 4.761 },
 		{ 3098, chance = 1 }, -- ring of healing
+		{ "emerald bangle", chance = 0.12 },
+		{ 3039, chance = 0.055 }, -- red gem
+		{ "vampire shield", chance = 0.05 },
 	},
 
 	resists = { physical = 10, energy = 10, earth = 100, fire = -5, ice = 20, holy = -8, death = 100 },
@@ -36,5 +36,5 @@ monster("Nightfiend", {
 		{ element = "physical", damage = { 5, 40 }, every = 1, chance = 10, range = 7, missile = "throwing knife" },
 	},
 
-	armor = 46, defense = 11, mitigation = 1.43,
+	armor = 46, defense = 11, mitigation = 2.27,
 })

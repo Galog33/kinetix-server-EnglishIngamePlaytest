@@ -4,6 +4,9 @@ local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
 npc("Iyad", {
 	job = "sailor",
 	outfit = { look = 146, head = 75, body = 94, legs = 106, feet = 76, addons = 3 },
+	shop = {
+		{ "pair of earmuffs", sell = 1500 },
+	},
 	says = {
 		"A... aargh. I wish I had some e... earmuffs to put over this useless t... turban.",
 		"Oh p.. please. P... lease let me fly us out of this c... cold.",

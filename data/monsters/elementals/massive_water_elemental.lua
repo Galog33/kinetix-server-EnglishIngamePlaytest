@@ -13,17 +13,18 @@ monster("Massive Water Elemental", {
 	avoids = { "energy" },
 
 	loot = {
-		{ "small diamond", chance = 1.9, count = 2 },
-		{ "gold coin", chance = 50, count = 100 },
-		{ "small emerald", chance = 1, count = 2 },
-		{ "platinum coin", chance = 20, count = 2 },
-		{ 3051, chance = 0.91 }, -- energy ring
-		{ 3052, chance = 1 }, -- life ring
+		{ "gold coin", chance = 99.7, count = 100 },
 		{ 3578, chance = 40, count = 2 }, -- fish
-		{ "rainbow trout", chance = 1.34 },
-		{ "green perch", chance = 1.59 },
+		{ "platinum coin", chance = 29.2, count = 2 },
 		{ "great mana potion", chance = 10.4 },
 		{ "great health potion", chance = 10 },
+		{ "small diamond", chance = 5.75, count = 2 },
+		{ "small emerald", chance = 4.39, count = 2 },
+		{ "green perch", chance = 1.59 },
+		{ "rainbow trout", chance = 1.34 },
+		{ 3052, chance = 1 }, -- life ring
+		{ 3051, chance = 0.91 }, -- energy ring
+		{ "might ring", chance = 0.601 },
 	},
 
 	resists = { physical = 40, energy = -25, earth = 100, fire = 100, drown = 100, ice = 100, holy = 50, death = 50 },
@@ -37,7 +38,7 @@ monster("Massive Water Elemental", {
 		{ over_time = { condition = "poison", total = { 355, 420 }, every = 2 }, chance = 20, radius = 5, effect = "poison area" },
 	},
 
-	armor = 45, defense = 25, mitigation = 1.32,
+	armor = 45, defense = 25, mitigation = 2.09,
 	defenses = {
 		{ heals = { 120, 250 }, chance = 5, effect = "blue magic" },
 	},

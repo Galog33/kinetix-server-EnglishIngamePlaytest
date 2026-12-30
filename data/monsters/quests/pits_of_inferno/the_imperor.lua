@@ -16,18 +16,20 @@ monster("The Imperor", {
 		{ 6499 }, -- demonic essence
 		{ 3031, count = 150 }, -- gold coin
 		{ 6534 }, -- imperor's trident
-		{ 3451, chance = 53.85 }, -- pitchfork
-		{ 3320, chance = 11 }, -- fire axe
-		{ 3035, chance = 46.15, count = 3 }, -- platinum coin
 		{ 5944 }, -- soul orb
+		{ 3451, chance = 53.85 }, -- pitchfork
+		{ 3035, chance = 46.15, count = 3 }, -- platinum coin
 		{ 3382, chance = 30.77 }, -- crown legs
-		{ 3364, chance = 7.69 }, -- golden legs
-		{ 3019, chance = 15.38 }, -- demonbone amulet
-		{ 3442, chance = 7.69 }, -- tempest shield
-		{ 3415, chance = 15.4 }, -- guardian shield
-		{ 826, chance = 15.38 }, -- magma coat
 		{ 3033, chance = 30.77, count = 4 }, -- small amethyst
+		{ 3415, chance = 15.4 }, -- guardian shield
+		{ 3019, chance = 15.38 }, -- demonbone amulet
+		{ 826, chance = 15.38 }, -- magma coat
+		{ 3320, chance = 11 }, -- fire axe
+		{ "small sapphire", chance = 8, count = 4 }, -- ASSUMED(15.40): the chance
+		{ 3364, chance = 7.69 }, -- golden legs
+		{ 3442, chance = 7.69 }, -- tempest shield
 		{ 3030, chance = 7.69, count = 4 }, -- small ruby
+		{ 6299, chance = 1.8 }, -- death ring. ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = 100 },

@@ -8,12 +8,14 @@ monster("Scar Tribe Warrior", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ 11453, chance = 6.74 }, -- broken helmet
-		{ 3358, chance = 5.62 }, -- chain armor
 		{ 3031, count = 8 }, -- gold coin
 		{ 3577, chance = 13.48 }, -- meat
+		{ "studded legs", chance = 7.86 },
+		{ 11453, chance = 6.74 }, -- broken helmet
+		{ 3358, chance = 5.62 }, -- chain armor
 		{ 11479, chance = 5.62 }, -- orc leather
 		{ 11480, chance = 1.12 }, -- skull belt
+		{ "plate shield", chance = 0.962 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -22,5 +24,5 @@ monster("Scar Tribe Warrior", {
 		{ "melee", skill = 10, attack = 25 },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.33,
+	armor = 7, defense = 10, mitigation = 0.53,
 })

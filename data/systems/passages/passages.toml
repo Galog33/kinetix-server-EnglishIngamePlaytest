@@ -245,4 +245,33 @@ passages = [
 	{ at = [33513, 32364, 7], town = 21, citizen = true }, # Roshamuul
 	{ at = [33587, 31899, 6], town = 20, citizen = true }, # Rathleton
 	{ at = [33926, 31477, 5], town = 22, citizen = true }, # Issavi
+
+	# The cistern of Roshamuul: its stairs lead anywhere but down. The map lacks a
+	# room in the north-east, so two of them come out beside it.
+	{ at = [33669, 32268, 8], to = [33668, 32274, 10], effect = "none" },
+	{ at = [33672, 32257, 8], to = [33665, 32298, 10], effect = "none" },
+	{ at = [33680, 32257, 8], to = [33669, 32274, 9], effect = "none" },
+	{ at = [33703, 32288, 8], to = [33666, 32279, 8], effect = "none" },
+	{ at = [33698, 32284, 8], to = [33680, 32258, 8], effect = "none" },
+	{ at = [33671, 32291, 8], to = [33664, 32285, 10], effect = "none" },
+	{ at = [33665, 32279, 8], to = [33670, 32279, 11], effect = "none" },
+	{ at = [33666, 32275, 8], to = [33666, 32281, 11], effect = "none" },
+	{ at = [33669, 32273, 9], to = [33710, 32270, 10], effect = "none" },
+	{ at = [33668, 32273, 10], to = [33666, 32281, 11], effect = "none" },
+	{ at = [33663, 32285, 10], to = [33709, 32270, 10], effect = "none" },
+	{ at = [33676, 32279, 10], to = [33679, 32257, 8], effect = "none" },
+	{ at = [33724, 32267, 10], to = [33673, 32282, 11], effect = "none" },
+	{ at = [33708, 32270, 10], to = [33672, 32303, 10], effect = "none" },
+	{ at = [33700, 32292, 10], to = [33676, 32280, 10], effect = "none" },
+	{ at = [33692, 32288, 10], to = [33673, 32277, 11], effect = "none" },
+	{ at = [33672, 32295, 10], to = [33698, 32285, 8], effect = "none" },
+	{ at = [33721, 32277, 10], to = [33666, 32276, 11], effect = "none" },
+	{ at = [33724, 32277, 10], to = [33691, 32290, 10], effect = "none" },
+	{ at = [33666, 32274, 11], to = [33722, 32277, 10], effect = "none" },
+	{ at = [33665, 32276, 11], to = [33701, 32292, 10], effect = "none" },
+	{ at = [33665, 32281, 11], to = [33690, 32287, 8], effect = "none" },
+	{ at = [33670, 32278, 11], to = [33669, 32270, 8], effect = "none" },
+	{ at = [33671, 32276, 11], to = [33699, 32261, 8], effect = "none" },
+	{ at = [33672, 32277, 11], to = [33723, 32268, 10], effect = "none" },
+	{ at = [33672, 32282, 11], to = [33680, 32258, 8], effect = "none" },
 ]

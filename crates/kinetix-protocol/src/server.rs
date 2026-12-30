@@ -229,8 +229,6 @@ pub fn skills(writer: &mut Writer, skills: &Skills) {
     // Magic level bonuses by element.
     writer.u8(0);
     // Total and base capacity.
-    // ASSUMED(15.40): the layout taken from the official client stops at the
-    // first of these; the rest was only seen in OTClient and Canary.
     writer.u32(skills.capacity).u32(skills.capacity);
     writer.u16(skills.flat_bonus);
     writer.u16(skills.attack.0).u8(skills.attack.1);

@@ -602,8 +602,8 @@ impl World {
             })
             .collect();
         let landed = self.chance.pick(&around).copied().unwrap_or(to);
-        self.shoot(from, landed, missile);
-        self.show_effect(landed, effect::POFF);
+        self.shoot(Some(id), from, landed, missile);
+        self.show_effect_of(Some(id), landed, effect::POFF);
         if let Some(target) = self.creature(id).and_then(Creature::target) {
             self.begin_fight(id, target);
         }

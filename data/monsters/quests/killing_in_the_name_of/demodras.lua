@@ -39,7 +39,7 @@ monster("Demodras", {
 		{ element = "fire", damage = { 250, 550 }, every = 4, chance = 20, length = 8, spread = 3, effect = "fire area" },
 	},
 
-	armor = 45, defense = 25, mitigation = 1.99,
+	armor = 45, defense = 25, mitigation = 3.17,
 	defenses = {
 		{ heals = { 400, 700 }, every = 1, chance = 25, effect = "blue magic" },
 	},

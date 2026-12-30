@@ -10,6 +10,7 @@ monster("Spirit Overlord", {
 	flees_below = 1, steady = 80,
 
 	loot = {
+		{ "reality splinter" }, -- ASSUMED(15.40): the chance
 		{ "gold coin", chance = 44, count = 120 },
 		{ "platinum coin", chance = 29, count = 3 },
 		{ "holy ash", chance = 10.8 },

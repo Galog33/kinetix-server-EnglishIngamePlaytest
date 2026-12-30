@@ -12,10 +12,11 @@ monster("Roaring Water Elemental", {
 	shouts = { "BLUB BLUB", "SWASHHH" },
 
 	loot = {
-		{ "small sapphire", chance = 4.125, count = 2 },
 		{ "gold coin", chance = 27, count = 90 },
 		{ "gold coin", chance = 27, count = 87 },
 		{ "iced soil", chance = 9 },
+		{ "small sapphire", chance = 4.125, count = 2 },
+		{ 281, chance = 2.1 }, -- giant shimmering pearl
 		{ "northwind rod", chance = 0.75 },
 	},
 

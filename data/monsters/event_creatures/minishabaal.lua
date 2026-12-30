@@ -24,19 +24,22 @@ monster("Minishabaal", {
 
 	loot = {
 		{ 3031, count = 20 }, -- gold coin
-		{ 3033, chance = 1.428, count = 2 }, -- small amethyst
-		{ 3451, chance = 2.857 }, -- pitchfork
-		{ 3320, chance = 0.666 }, -- fire axe
-		{ 5944, chance = 0.909 }, -- soul orb
-		{ 3420, chance = 0.2 }, -- demon shield
-		{ 6499, chance = 1, count = 2 }, -- demonic essence
-		{ 3364, chance = 0.18 }, -- golden legs
 		{ 3031, count = 20 }, -- gold coin
-		{ 5944, chance = 0.909 }, -- soul orb
-		{ 3382, chance = 0.8 }, -- crown legs
+		{ 3451, chance = 2.857 }, -- pitchfork
+		{ 6299, chance = 1.8 }, -- death ring. ASSUMED(15.40): the chance
+		{ 6571, chance = 1.5, count = 5 }, -- surprise bag. ASSUMED(15.40): the chance
+		{ 3033, chance = 1.428, count = 2 }, -- small amethyst
 		{ 3415, chance = 1.333 }, -- guardian shield
+		{ 6499, chance = 1, count = 2 }, -- demonic essence
+		{ 5944, chance = 0.909 }, -- soul orb
+		{ 5944, chance = 0.909 }, -- soul orb
 		{ 3019, chance = 0.909 }, -- demonbone amulet
+		{ 3382, chance = 0.8 }, -- crown legs
+		{ 3320, chance = 0.666 }, -- fire axe
 		{ 3442, chance = 0.5 }, -- tempest shield
+		{ "demon helmet", chance = 0.3 }, -- ASSUMED(15.40): the chance
+		{ 3420, chance = 0.2 }, -- demon shield
+		{ 3364, chance = 0.18 }, -- golden legs
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -47,7 +50,7 @@ monster("Minishabaal", {
 		{ element = "fire", damage = { 120, 500 }, every = 3, chance = 34, range = 7, radius = 2, effect = "fire area", missile = "fire", aim = "target" },
 	},
 
-	armor = 25, defense = 25, mitigation = 1.6,
+	armor = 25, defense = 25, mitigation = 2.55,
 	defenses = {
 		{ heals = { 155, 255 }, every = 1, chance = 50, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 4 }, every = 1, chance = 12, effect = "red magic" },

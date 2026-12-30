@@ -1,5 +1,5 @@
 local beast = {
-	health = 16300, experience = 12026, speed = 217,
+	health = 16300, experience = 12930, speed = 217,
 	outfit = { look = 1557, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39319,
 
@@ -10,6 +10,8 @@ local beast = {
 
 	retarget = { every = 4, chance = 70 },
 	prefers = { nearest = 100 },
+
+	says = { "PICK!!!" },
 
 	loot = {
 		{ "Crystal Coin", chance = 35.16 },
@@ -36,7 +38,7 @@ local beast = {
 		{ "headpecker explosion", damage = { 700, 850 }, every = 3.5, chance = 35 },
 	},
 
-	armor = 68, defense = 100, mitigation = 2.05,
+	armor = 68, defense = 100, mitigation = 3.26,
 }
 
 monster("Headpecker", beast)

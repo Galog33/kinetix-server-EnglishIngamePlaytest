@@ -17,16 +17,16 @@ monster("Cyclops Drone", {
 
 	loot = {
 		{ "gold coin", chance = 82, count = 30 },
-		{ 3093, chance = 0.09 }, -- club ring
-		{ "halberd", chance = 0.68 },
+		{ "meat", chance = 50.43 },
 		{ "short sword", chance = 8 },
-		{ "dark helmet", chance = 0.19 },
+		{ "cyclops toe", chance = 6.75 },
 		{ "plate shield", chance = 2 },
 		{ "battle shield", chance = 1.6 },
-		{ "meat", chance = 50.43, count = 2 },
-		{ 7398, chance = 0.12 }, -- cyclops trophy
+		{ "halberd", chance = 0.68 },
 		{ "strong health potion", chance = 0.52 },
-		{ "cyclops toe", chance = 6.75 },
+		{ "dark helmet", chance = 0.19 },
+		{ 7398, chance = 0.12 }, -- cyclops trophy
+		{ 3093, chance = 0.09 }, -- club ring
 	},
 
 	resists = { energy = 10, earth = -10, ice = 20, holy = 20, death = -5 },
@@ -36,5 +36,5 @@ monster("Cyclops Drone", {
 		{ element = "physical", damage = { 0, 80 }, chance = 35, range = 7, missile = "large rock" },
 	},
 
-	armor = 25, defense = 20, mitigation = 0.72,
+	armor = 25, defense = 20, mitigation = 1.14,
 })

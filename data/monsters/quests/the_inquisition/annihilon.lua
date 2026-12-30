@@ -13,45 +13,51 @@ monster("Annihilon", {
 	says = { "Flee as long as you can!", "Annihilon's might will crush you all!", "I am coming for you!" },
 
 	loot = {
-		{ "emerald bangle", chance = 20 },
 		{ "gold coin", count = 100 },
-		{ "platinum coin", chance = 16.666, count = 30 },
-		{ "violet gem", chance = 16.666 },
+		{ 8896, chance = 50 }, -- slightly rusted armor
+		{ 281, chance = 33.333, count = 2 }, -- giant shimmering pearl (green)
+		{ "heavy mace", chance = 25 },
+		{ "emerald bangle", chance = 20 },
 		{ "yellow gem", chance = 20 },
-		{ "green gem", chance = 12.5 },
 		{ 3039, chance = 20 }, -- red gem
 		{ "blue gem", chance = 20 },
 		{ "halberd", chance = 20 },
 		{ "guardian halberd", chance = 20 },
-		{ "heavy mace", chance = 25 },
-		{ "mastermind shield", chance = 4.166 },
-		{ "guardian shield", chance = 7.692 },
-		{ "crown shield", chance = 11.111 },
-		{ "demon shield", chance = 4.166 },
-		{ "tower shield", chance = 9.09 },
-		{ "power bolt", chance = 16.666, count = 94 },
 		{ "soul orb", chance = 20, count = 5 },
-		{ "demon horn", chance = 12.5, count = 2 },
 		{ "infernal bolt", chance = 20, count = 46 },
+		{ "flaming arrow", chance = 20, count = 46 },
+		{ "gold ingot", chance = 20 },
+		{ "platinum coin", chance = 16.666, count = 30 },
+		{ "violet gem", chance = 16.666 },
+		{ "power bolt", chance = 16.666, count = 94 },
 		{ "viper star", chance = 16.666, count = 70 },
 		{ "assassin star", chance = 16.666, count = 50 },
-		{ "diamond sceptre", chance = 7.142 },
-		{ "onyx flail", chance = 14.285 },
-		{ "demonbone", chance = 1.234 },
 		{ "berserk potion", chance = 16.666 },
+		{ "onyx flail", chance = 14.285 },
 		{ "mastermind potion", chance = 14.285 },
-		{ "great mana potion", chance = 11.111 },
 		{ "great health potion", chance = 14.285 },
-		{ 281, chance = 33.333, count = 2 }, -- giant shimmering pearl (green)
-		{ "flaming arrow", chance = 20, count = 46 },
 		{ "great spirit potion", chance = 14.285 },
 		{ "ultimate health potion", chance = 14.285 },
-		{ "lavos armor", chance = 1.851 },
+		{ "green gem", chance = 12.5 },
+		{ "demon horn", chance = 12.5, count = 2 },
+		{ "crown shield", chance = 11.111 },
+		{ "great mana potion", chance = 11.111 },
 		{ "paladin armor", chance = 10 },
+		{ "tower shield", chance = 9.09 },
+		{ "guardian shield", chance = 7.692 },
+		{ "diamond sceptre", chance = 7.142 },
+		{ "mastermind shield", chance = 4.166 },
+		{ "demon shield", chance = 4.166 },
+		{ "lavos armor", chance = 1.851 },
+		{ "demonbone", chance = 1.234 },
 		{ "obsidian truncheon", chance = 1.234 },
 		{ 8894, chance = 1.234 }, -- heavily rusted armor
-		{ 8896, chance = 50 }, -- slightly rusted armor
-		{ "gold ingot", chance = 20 },
+		{ 8101, chance = 0.533 }, -- the stomper
+		{ "skullcracker armor", chance = 0.267 },
+		{ 3098, chance = 0.13 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ 3049, chance = 0.13 }, -- stealth ring. ASSUMED(15.40): the chance
+		{ "silver amulet", chance = 0.13 }, -- ASSUMED(15.40): the chance
+		{ "small amethyst", chance = 0.13, count = 20 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 95, ice = 20, holy = -5, death = 95 },

@@ -13,28 +13,30 @@ monster("Blemished Spawn", {
 	distance = 4, steady = 80,
 	avoids = { "fire" },
 
+	says = { "hisss hisss", "Gzzzz gzzzz" },
+
 	loot = {
-		{ "platinum coin", chance = 63, count = 25 },
+		{ "platinum coin", chance = 100, count = 25 },
 		{ "terra rod", chance = 23.877 },
 		{ "blemished spawn abdomen", chance = 8.721 },
-		{ "cyan crystal fragment", chance = 7.578, count = 3 },
-		{ "violet crystal shard", chance = 6.642, count = 3 },
+		{ "cyan crystal fragment", chance = 7.578 },
+		{ "violet crystal shard", chance = 6.642 },
+		{ "blue crystal shard", chance = 5.67 },
 		{ "hailstorm rod", chance = 4.995 },
-		{ "blue crystal shard", chance = 5.67, count = 3 },
-		{ "knight axe", chance = 4.275 },
-		{ "dragonbone staff", chance = 3.555 },
-		{ "violet gem", chance = 4.194 },
-		{ "yellow gem", chance = 4.104 },
-		{ "wand of starstorm", chance = 3.771 },
 		{ "northwind rod", chance = 4.788 },
 		{ "blemished spawn head", chance = 4.356 },
-		{ "sacred tree amulet", chance = 3.6 },
+		{ "knight axe", chance = 4.275 },
+		{ "violet gem", chance = 4.194 },
 		{ "springsprout rod", chance = 4.149 },
+		{ "yellow gem", chance = 4.104 },
+		{ "wand of starstorm", chance = 3.771 },
+		{ "sacred tree amulet", chance = 3.6 },
+		{ "dragonbone staff", chance = 3.555 },
 		{ "diamond sceptre", chance = 3.555 },
-		{ 281, chance = 3.213 }, -- giant shimmering pearl (green)
 		{ "ice rapier", chance = 3.555 },
 		{ 3289, chance = 3.384 }, -- staff
 		{ "wand of cosmic energy", chance = 3.258 },
+		{ 281, chance = 3.213 }, -- giant shimmering pearl (green)
 		{ "blemished spawn tail", chance = 3.177 },
 		{ "fur armor", chance = 1.224 },
 	},
@@ -48,7 +50,7 @@ monster("Blemished Spawn", {
 		{ element = "earth", damage = { 700, 750 }, chance = 40, radius = 4, effect = "poison hit" },
 	},
 
-	armor = 61, defense = 61, mitigation = 1.6,
+	armor = 61, defense = 61, mitigation = 2.54,
 	defenses = {
 		{ heals = { 225, 380 }, chance = 10, effect = "blue magic" },
 	},

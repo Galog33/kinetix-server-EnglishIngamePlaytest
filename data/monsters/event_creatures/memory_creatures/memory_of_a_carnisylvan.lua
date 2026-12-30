@@ -7,9 +7,17 @@ monster("Memory of a Carnisylvan", {
 	distance = 4,
 
 	loot = {
-		{ "gold coin", chance = 70, count = 75 },
-		{ "emerald bangle", chance = 4.97 },
+		{ "gold coin", chance = 98.9, count = 75 },
+		{ "great spirit potion", chance = 12 },
+		{ "fire mushroom", chance = 8.27, count = 3 },
 		{ "small topaz", chance = 6.81, count = 2 },
+		{ "emerald bangle", chance = 4.97 },
+		{ 3135, chance = 4.89 }, -- wooden trash
+		{ 281, chance = 3.29 }, -- giant shimmering pearl
+		{ "mushroom pie", chance = 2.82 },
+		{ "bottle of champagne", chance = 0.752 },
+		{ "gemmed figurine", chance = 0.706 },
+		{ "special fx box", chance = 0.376 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -20,7 +28,7 @@ monster("Memory of a Carnisylvan", {
 		{ element = "earth", damage = { 0, 100 }, chance = 20, range = 5, effect = "poison area", missile = "small earth" },
 	},
 
-	armor = 37, defense = 37, mitigation = 1.3,
+	armor = 37, defense = 37, mitigation = 2.07,
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 5 }, chance = 8, effect = "green magic" },
 	},

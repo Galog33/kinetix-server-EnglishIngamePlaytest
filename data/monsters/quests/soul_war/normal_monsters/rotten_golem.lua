@@ -1,5 +1,5 @@
 monster("Rotten Golem", {
-	health = 28000, experience = 17860, speed = 200,
+	health = 28000, experience = 17324, speed = 200,
 	outfit = { look = 1312 },
 	race = "venom",
 	corpse = 33897,
@@ -12,22 +12,25 @@ monster("Rotten Golem", {
 
 	retarget = false,
 
+	says = { "Groooooaargh" },
+
 	loot = {
-		{ "crystal coin", chance = 60.59 },
-		{ "great spirit potion", chance = 31.18, count = 5 },
+		{ "crystal coin", chance = 80.5 },
+		{ "great spirit potion", chance = 41.2, count = 5 },
+		{ "titan axe", chance = 4.03 },
 		{ "sacred tree amulet", chance = 3.59 },
+		{ "giant sword", chance = 3.22 },
+		{ "terra amulet", chance = 3.17 },
 		{ "underworld rod", chance = 3.03 },
 		{ 281, chance = 2.69 }, -- giant shimmering pearl
-		{ "titan axe", chance = 2.5 },
-		{ "terra amulet", chance = 1.9 },
 		{ "mercenary sword", chance = 1.9 },
 		{ "war axe", chance = 1.56 },
-		{ "giant sword", chance = 1.54 },
 		{ "fur armor", chance = 0.99 },
 		{ "wood cape", chance = 0.92 },
 		{ "stone skin amulet", chance = 0.74 },
 		{ "terra mantle", chance = 0.51 },
 		{ "rubber cap", chance = 0.43 },
+		{ "bag you desire", chance = 0.0025 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 20, energy = -15, earth = 40, fire = -25, holy = 50, death = -20 },
@@ -42,5 +45,5 @@ monster("Rotten Golem", {
 		{ "root", chance = 1 },
 	},
 
-	armor = 108, defense = 108, mitigation = 3.04,
+	armor = 108, defense = 108, mitigation = 4.87,
 })

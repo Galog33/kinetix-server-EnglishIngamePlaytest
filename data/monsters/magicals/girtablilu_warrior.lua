@@ -8,18 +8,20 @@ monster("Girtablilu Warrior", {
 		places = "Ruins of Nuur.",
 	},
 
+	says = { "We won't give entrance to the land of darkness.", "Our glance is death!", "This is no place for mortals! Get thee gone!" },
+
 	loot = {
-		{ "platinum coin", chance = 70, count = 25 },
+		{ "platinum coin", chance = 70, count = 16 },
 		{ "ultimate health potion", chance = 15.36, count = 4 },
-		{ "gold ingot", chance = 14.13, count = 2 },
-		{ "green crystal shard", chance = 6.42, count = 3 },
-		{ "red crystal fragment", chance = 5.83, count = 3 },
+		{ "gold ingot", chance = 14.13 },
+		{ "green crystal shard", chance = 6.42 },
+		{ "red crystal fragment", chance = 5.83 },
 		{ "girtablilu warrior carapace", chance = 4.65 },
-		{ "cyan crystal fragment", chance = 4.53, count = 3 },
+		{ "cyan crystal fragment", chance = 4.53 },
 		{ "scorpion charm", chance = 4.24 },
 		{ "green gem", chance = 4.06 },
 		{ "violet gem", chance = 3.41 },
-		{ "blue crystal shard", chance = 2.88, count = 3 },
+		{ "blue crystal shard", chance = 2.88 },
 		{ "crowbar", chance = 2.83 },
 		{ "diamond sceptre", chance = 2.59 },
 		{ "violet crystal shard", chance = 2.47 },
@@ -49,7 +51,7 @@ monster("Girtablilu Warrior", {
 		{ element = "earth", damage = { 200, 400 }, chance = 40, length = 3, spread = 2, effect = "green rings" },
 	},
 
-	armor = 76, defense = 76, mitigation = 2.22,
+	armor = 76, defense = 76, mitigation = 3.54,
 	defenses = {
 		{ heals = { 150, 550 }, chance = 10, effect = "blue magic" },
 	},

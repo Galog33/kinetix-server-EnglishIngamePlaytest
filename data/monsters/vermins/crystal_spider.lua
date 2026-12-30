@@ -48,7 +48,7 @@ monster("Crystal Spider", {
 		{ slows = { by = 0.6, lasts = 10 }, chance = 20, range = 7, missile = "snowball" },
 	},
 
-	armor = 43, mitigation = 1.6,
+	armor = 43, mitigation = 2.54,
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

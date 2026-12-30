@@ -19,5 +19,5 @@ monster("Swarmer Hatchling", {
 		{ element = "drown", damage = { 15, 100 }, every = 1, chance = 11, range = 5, effect = "energy loss", missile = "spear" },
 	},
 
-	armor = 12, defense = 20, mitigation = 0.07,
+	armor = 12, defense = 20, mitigation = 0.11,
 })

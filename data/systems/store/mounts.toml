@@ -1399,3 +1399,123 @@ description = """
 {speedboost}
 
 <i>Born from the buzzing chaos of nature's most untamed corners, the Night Locust, Leaf Locust, and Pearl Locust are said to be harbingers of fortune for their allies and heralds of despair for their foes. With their vibrant wings and shimmering shells, these eerie yet majestic creatures are exceptional mounts for adventurers who thrive in the wilds.</i>"""
+
+[[product]]
+name = "Pallbearer"
+mount = 247
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A hearse for occasions that nobody forgets. Your enemies will know whom it comes for.</i>"""
+
+[[product]]
+name = "Satin Moth"
+mount = 249
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Soft wings, a quiet flight and always a light to follow.</i>"""
+
+[[product]]
+name = "Corpse Phoenix"
+mount = 250
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>It has died more often than any warrior, and it carries you wherever you want to go.</i>"""
+
+[[product]]
+name = "Death Phoenix"
+mount = 251
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>Its fire burns cold, and so does the look that it gives to your enemies.</i>"""
+
+[[product]]
+name = "Soul Phoenix"
+mount = 252
+price = 750
+description = """
+{character}
+{speedboost}
+
+<i>A messenger of another world that chose you to ride it in this one.</i>"""
+
+[[product]]
+name = "Battle Werewolf"
+mount = 253
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>It howls before the battle and has little left to do after it.</i>"""
+
+[[product]]
+name = "Tidal Predator"
+mount = 255
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>It comes with the tide and does not leave with it.</i>"""
+
+[[product]]
+name = "Ashen Predator"
+mount = 256
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Pale as ash, and as quiet, until it jumps.</i>"""
+
+[[product]]
+name = "Crimson Predator"
+mount = 257
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>Red scales, so that nobody sees whose blood it is.</i>"""
+
+[[product]]
+name = "Flame Bear"
+mount = 258
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>A bear of fire and embers. Hold on, but not too tight.</i>"""
+
+[[product]]
+name = "Guardian Lion"
+mount = 259
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>It guards who rides it, and it likes to play when nobody watches.</i>"""
+
+[[product]]
+name = "Djinntaur"
+mount = 264
+price = 870
+description = """
+{character}
+{speedboost}
+
+<i>As strong as a bull, as proud as a djinn, and sure that it is you who serves.</i>"""

@@ -618,3 +618,80 @@ description = """
 {info} colours can be changed using the Outfit dialog
 
 <i>You are fearless and strong as a behemoth but have problems finding the right outfit for your adventures? The Retro Warrior outfit is a must-have for all fashion-conscious old-school Tibians out there.</i>"""
+
+[[product]]
+name = "Full Field Surgeon Outfit"
+outfit = { male = 1814, female = 1815, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Heals who can still be healed. For the others, it has tools as well.</i>"""
+
+[[product]]
+name = "Full Necromancer Outfit"
+outfit = { male = 1845, female = 1846, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>No blood, no warmth and many friends below the ground.</i>"""
+
+[[product]]
+name = "Full Bat Knight Outfit"
+outfit = { male = 1874, female = 1875, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>A knight of the night, whose sword knows no mercy.</i>"""
+
+[[product]]
+name = "Full Phoenix Evoker Outfit"
+outfit = { male = 1920, female = 1921, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>What it burns comes back, and what comes back obeys.</i>"""
+
+[[product]]
+name = "Full Aerial Disciple Outfit"
+outfit = { male = 1936, female = 1937, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Calm as the sky before the storm, and as patient.</i>"""
+
+[[product]]
+name = "Full Vampire Noble Outfit"
+outfit = { male = 1948, female = 1949, addons = 3 }
+price = 750
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>The best manners of the whole night, right until dinner.</i>"""
+
+[[product]]
+name = "Full Moon Guardian Outfit"
+outfit = { male = 1976, female = 1977, addons = 3 }
+price = 870
+description = """
+{character}
+{info} colours can be changed using the Outfit dialog
+{info} includes basic outfit and 2 addons which can be selected individually
+
+<i>Armour of moonsilver for who keeps the watch while others sleep.</i>"""

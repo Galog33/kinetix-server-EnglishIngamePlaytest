@@ -14,40 +14,52 @@ monster("The Enraged Thorn Knight", {
 	shouts = { "NOOOOO!" },
 
 	loot = {
+		{ "knight axe" },
+		{ 3098 }, -- ring of healing
+		{ 22721 }, -- gold token
+		{ 22516 }, -- silver token
 		{ 3031, chance = 50.32, count = 165 }, -- gold coin
 		{ 3035, chance = 50.32, count = 30 }, -- platinum coin
+		{ 238, chance = 22.12, count = 3 }, -- great mana potion
+		{ "green piece of cloth", chance = 20.5 },
+		{ 3295, chance = 20 }, -- bright sword
+		{ 7643, chance = 19.5, count = 3 }, -- ultimate health potion
+		{ 7642, chance = 18.25, count = 3 }, -- great spirit potion
+		{ "rusted armor", chance = 17.8 },
+		{ "small diamond", chance = 16.4, count = 10 },
+		{ 6499, chance = 14.46 }, -- demonic essence
+		{ 7439, chance = 14.46 }, -- berserk potion
+		{ 7443, chance = 14.46 }, -- bullseye potion
 		{ 16119, chance = 9.66, count = 5 }, -- blue crystal shard
 		{ 16120, chance = 9.66, count = 5 }, -- violet crystal shard
 		{ 16121, chance = 9.66, count = 5 }, -- green crystal shard
 		{ 3032, chance = 9.66, count = 5 }, -- small emerald
+		{ "spiked squelcher", chance = 8.05 },
+		{ "violet gem", chance = 7.47 },
 		{ 3030, chance = 7.36, count = 5 }, -- small ruby
 		{ 9057, chance = 7.35, count = 5 }, -- small topaz
 		{ 3033, chance = 7.15, count = 5 }, -- small amethyst
+		{ 281, chance = 7 }, -- giant shimmering pearl (green)
 		{ 5887, chance = 5.909, count = 2 }, -- piece of royal steel
-		{ 238, chance = 22.12, count = 3 }, -- great mana potion
-		{ 7643, chance = 19.5, count = 3 }, -- ultimate health potion
-		{ 7642, chance = 18.25, count = 3 }, -- great spirit potion
+		{ "royal helmet", chance = 5.75 },
+		{ "haunted blade", chance = 5.17 },
 		{ 3041, chance = 5 }, -- blue gem
-		{ 3039, chance = 2.2 }, -- red gem
 		{ 3038, chance = 5 }, -- green gem
 		{ 3037, chance = 5 }, -- yellow gem
-		{ 6499, chance = 14.46 }, -- demonic essence
-		{ 7439, chance = 14.46 }, -- berserk potion
-		{ 7443, chance = 14.46 }, -- bullseye potion
-		{ 281, chance = 7 }, -- giant shimmering pearl (green)
-		{ 3295, chance = 20 }, -- bright sword
-		{ 7453, chance = 0.1 }, -- executioner
-		{ 24966, chance = 0.1 }, -- forbidden fruit
-		{ 5014, chance = 0.5 }, -- mandrake
+		{ "flask of warrior's sweat", chance = 2.87 },
+		{ "thorn seed", chance = 2.36 },
+		{ 3039, chance = 2.2 }, -- red gem
+		{ "ruthless axe", chance = 1.57 },
 		{ 3436, chance = 1 }, -- medusa shield
-		{ 9302, chance = 0.5 }, -- sacred tree amulet
 		{ 5875, chance = 1 }, -- sniper gloves
 		{ 5884, chance = 1 }, -- spirit container
-		{ 8052, chance = 0.5 }, -- swamplair armor
 		{ 20203, chance = 1 }, -- trapped bad dream monster
+		{ 5014, chance = 0.5 }, -- mandrake
+		{ 9302, chance = 0.5 }, -- sacred tree amulet
+		{ 8052, chance = 0.5 }, -- swamplair armor
 		{ 24954, chance = 0.5, unique = true }, -- part of a rune
-		{ 22721 }, -- gold token
-		{ 22516 }, -- silver token
+		{ 7453, chance = 0.1 }, -- executioner
+		{ 24966, chance = 0.1 }, -- forbidden fruit
 	},
 
 	resists = { death = 100 },

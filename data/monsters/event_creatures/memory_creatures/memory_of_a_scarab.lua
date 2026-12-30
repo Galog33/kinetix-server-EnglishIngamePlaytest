@@ -8,15 +8,20 @@ monster("Memory of a Scarab", {
 	steady = 80,
 
 	loot = {
-		{ "scarab amulet", chance = 3.41 },
-		{ "gold coin", chance = 50, count = 155 },
-		{ "small emerald", chance = 4.81, count = 3 },
-		{ "small amethyst", chance = 5, count = 4 },
-		{ "scarab coin", chance = 7.692, count = 2 },
+		{ "gold coin", chance = 100, count = 155 },
 		{ 3046, chance = 11.48 }, -- magic light wand
 		{ "plate armor", chance = 10.3 },
+		{ "scarab coin", chance = 7.692, count = 2 },
+		{ "small amethyst", chance = 5, count = 4 },
+		{ "small emerald", chance = 4.81, count = 3 },
+		{ "scarab amulet", chance = 3.41 },
 		{ "special fx box", chance = 1.5 },
+		{ 3025, chance = 1.39 }, -- ancient amulet
+		{ "springsprout rod", chance = 0.955 },
+		{ "bottle of champagne", chance = 0.697 },
 		{ "strong health potion", chance = 0.66 },
+		{ "scarab shield", chance = 0.637 },
+		{ "daramian waraxe", chance = 0.348 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -29,7 +34,7 @@ monster("Memory of a Scarab", {
 		{ over_time = { condition = "poison", total = { 70, 150 }, every = 2 }, chance = 30, radius = 5, effect = "poison area" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.1,
+	armor = 30, defense = 30, mitigation = 1.75,
 	defenses = {
 		{ hastens = { by = 0.38, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

@@ -20,7 +20,7 @@ monster("Renegade Quara Predator", {
 		{ "great health potion", chance = 6.68, count = 2 },
 		{ "mind stone", chance = 6.44 },
 		{ "assassin star", chance = 5.233, count = 10 },
-		{ "shrimp", chance = 4.51, count = 5 },
+		{ "shrimp", chance = 4.51, count = 3 },
 		{ "small diamond", chance = 3.14, count = 3 },
 		{ "fish fin", chance = 2.101 },
 		{ "blue crystal shard", chance = 1.29 },
@@ -33,13 +33,13 @@ monster("Renegade Quara Predator", {
 	},
 
 	resists = { energy = -25, earth = -10, fire = 100, drown = 100, ice = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", skill = 100, attack = 82, effect = "blood" },
 	},
 
-	armor = 40, defense = 45, mitigation = 1.46,
+	armor = 40, defense = 45, mitigation = 2.31,
 	defenses = {
 		{ hastens = { by = 0.03, lasts = 5 }, chance = 15, effect = "green magic" },
 		{ heals = { 50, 100 }, chance = 10, effect = "blue magic" },

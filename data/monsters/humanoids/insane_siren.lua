@@ -15,7 +15,7 @@ monster("Insane Siren", {
 		{ "ultimate health potion", chance = 14.97 },
 		{ "miraculum", chance = 13.09 },
 		{ "dream essence egg", chance = 11.98 },
-		{ "wand of draconia", chance = 7.7 },
+		{ "wand of draconia", chance = 7.7, count = 2 },
 		{ "holy orchid", chance = 5.65 },
 		{ "magma amulet", chance = 5.13 },
 		{ "wand of inferno", chance = 4.36 },
@@ -41,5 +41,5 @@ monster("Insane Siren", {
 		{ "sparks chain", damage = { 100, 200 }, every = 4.1, chance = 17, range = 3 },
 	},
 
-	armor = 76, defense = 20, mitigation = 2.11,
+	armor = 76, defense = 20, mitigation = 3.36,
 })

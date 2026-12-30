@@ -25,5 +25,5 @@ monster("Undead Minion", {
 		{ element = "life drain", damage = { 100, 160 }, every = 1, chance = 13, radius = 4, effect = "death area" },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.9,
+	armor = 25, defense = 25, mitigation = 1.43,
 })

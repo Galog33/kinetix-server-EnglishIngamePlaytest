@@ -5,7 +5,7 @@ monster("Quara Looter", {
 	corpse = 48277,
 
 	bestiary = {
-		number = 2543, class = "aquatic", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2543, class = "aquatic", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Podzilla Bottom, Podzilla Underwater",
 	},
 
@@ -32,7 +32,7 @@ monster("Quara Looter", {
 		{ "Preserved Violet Seed", chance = 0.11 },
 	},
 
-	resists = { physical = 5, energy = -15, earth = -10, fire = 20, holy = 10, death = 5 },
+	resists = { energy = -15, earth = -10, fire = 20, ice = 100, holy = 10, death = 5 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -42,7 +42,7 @@ monster("Quara Looter", {
 		{ "podzillaphyschain", chance = 15 },
 	},
 
-	armor = 95, defense = 95, mitigation = 2.75,
+	armor = 92, defense = 95, mitigation = 4.39,
 	defenses = {
 		{ heals = { 600, 800 }, chance = 7, effect = "blue magic" },
 	},

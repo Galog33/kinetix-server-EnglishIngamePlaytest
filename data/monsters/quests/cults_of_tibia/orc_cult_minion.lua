@@ -15,13 +15,13 @@ monster("Orc Cult Minion", {
 
 	loot = {
 		{ "gold coin", count = 166 },
-		{ "strong health potion", chance = 15.93 },
-		{ "small topaz", chance = 1.238, count = 3 },
-		{ "orcish axe", chance = 9.19 },
 		{ "cultish robe", chance = 19.36 },
-		{ "red mushroom", chance = 6.25, count = 3 },
-		{ "berserk potion", chance = 0.86, count = 2 },
+		{ "strong health potion", chance = 15.93 },
+		{ "small topaz", chance = 13.7, count = 3 },
+		{ "orcish axe", chance = 9.19 },
+		{ "red mushroom", chance = 8.02, count = 3 },
 		{ "meat", chance = 4.78 },
+		{ "berserk potion", chance = 0.86, count = 2 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 20, death = -10 },
@@ -32,5 +32,5 @@ monster("Orc Cult Minion", {
 		{ element = "physical", damage = { 120, 170 }, chance = 20, range = 7, missile = "spear" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.18,
+	armor = 30, defense = 30, mitigation = 1.87,
 })

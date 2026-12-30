@@ -55,6 +55,21 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             .map(Who)
             .collect::<Vec<_>>()
     })?;
+    // Where monsters are born in it: numbers, and names in the same order.
+    natives.ask("region_births", |world, region: usize| {
+        let births = world.births_in(region).into_iter();
+        births
+            .map(|(number, name)| (number, name.to_string()))
+            .unzip::<_, _, Vec<_>, Vec<_>>()
+    })?;
+    // Who is born there from now on; an empty name is nobody.
+    natives.change(
+        "change_births",
+        |world, (numbers, names): (Vec<u32>, Vec<String>)| {
+            let names = names.into_iter().map(|it| (!it.is_empty()).then_some(it));
+            world.change_births(&numbers.into_iter().zip(names).collect::<Vec<_>>())
+        },
+    )?;
     // Coordinates of each tile, one after the other.
     natives.ask("region_tiles", |world, region: usize| {
         listed(&world.tiles_of(region))

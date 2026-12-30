@@ -21,5 +21,5 @@ monster("The Primal Menace", {
 		{ element = "earth", damage = { 600, 1800 }, every = 2.7, chance = 35, range = 4, effect = "red fireworks", missile = "poison" },
 	},
 
-	armor = 100, defense = 80, mitigation = 3.72,
+	armor = 100, defense = 80, mitigation = 5.93,
 })

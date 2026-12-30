@@ -11,10 +11,5 @@ npc("Satsu", {
 		{ "cocktail glass of tea", id = 9232, buy = 52, count = 17 },
 		{ "cocktail glass of water", id = 9232, buy = 52, count = 1 },
 		{ "cocktail glass of wine", id = 9232, buy = 52, count = 2 },
-		{ "vial of beer", id = 2874, buy = 52, count = 3 },
-		{ "vial of wine", id = 2874, buy = 52, count = 2 },
-		{ "vial of milk", id = 2874, buy = 52, count = 9 },
-		{ "vial of mead", id = 2874, buy = 52, count = 16 },
-		{ "vial of water", id = 2874, buy = 52, count = 1 },
 	},
 })

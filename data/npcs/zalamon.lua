@@ -46,13 +46,15 @@ local function brings(kind)
 	return function(player) return player:own():carries(kind) > 0 end
 end
 
-npc("Zalamon", {
+local zalamon = npc("Zalamon", {
 	job = "sailor",
 	outfit = { look = 115 },
 	messages = {
 		greet = "Not many travellerzz zzezze dayzz. I hope you bring good newzz.",
 	},
-}):answers({
+})
+
+zalamon:answers({
 	------------------------------------------ Children of the Revolution
 	revolution.step({
 		from = 0,
@@ -391,3 +393,7 @@ npc("Zalamon", {
 		"Zzizz way you will be able to enter zze zzity of zze dragon emperor and meet our contact zzere in zze imperial offizze. He will give you zze next inzztructionzz.",
 	}, to = 13, sets = { Mission05 = 1 } }),
 })
+
+zalamon:answers(include("quests/rebel_talk").answers("zalamon", function(player)
+	return player:quest("U8_54.ChildrenOfTheRevolution.Questline") >= 21 and player:quest("U8_6.WrathOfTheEmperor.Mission11") < 2
+end))

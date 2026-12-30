@@ -9,7 +9,7 @@ npc("Clyde", {
 		{ "meat", buy = 5 },
 		{ "mug of beer", id = 2880, buy = 2, count = 3 },
 		{ "mug of lemonade", id = 2880, buy = 2, count = 12 },
-		{ "mug of water", id = 2880, buy = 2, count = 1 },
+		{ "mug of water", id = 2880, buy = 1, count = 1 },
 		{ "mug of wine", id = 2880, buy = 3, count = 2 },
 		{ "tomato", buy = 3 },
 	},

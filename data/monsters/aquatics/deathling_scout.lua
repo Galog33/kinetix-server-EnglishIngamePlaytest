@@ -8,6 +8,7 @@ monster("Deathling Scout", {
 		places = "Deepling Ancestorial Grounds and Sunken Temple.",
 	},
 
+	flees_below = 20,
 	prefers = { nearest = 100 },
 	avoids = { "energy", "poison" },
 	side = "deathling", fights = { "player", "deepling" },
@@ -18,7 +19,7 @@ monster("Deathling Scout", {
 		{ "crystalline arrow", chance = 25.26, count = 25 },
 		{ "vortex bolt", chance = 21.34, count = 25 },
 		{ "small emerald", chance = 20.91, count = 12 },
-		{ "deepling warts", chance = 20.28 },
+		{ "deepling warts", chance = 20.28, count = 4 },
 		{ "deeptags", chance = 15.1 },
 		{ "deepling filet", chance = 14.63 },
 		{ "small enchanted sapphire", chance = 13, count = 8 },
@@ -35,7 +36,7 @@ monster("Deathling Scout", {
 	},
 
 	resists = { energy = -10, earth = -10, fire = 100, drown = 100, ice = 100, death = 10 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 300 }, effect = "blood" },
@@ -44,5 +45,5 @@ monster("Deathling Scout", {
 		{ element = "earth", damage = { 350, 550 }, every = 4, chance = 10, radius = 3, effect = "poff" },
 	},
 
-	armor = 72, defense = 72,
+	armor = 72, defense = 72, mitigation = 2.99,
 })

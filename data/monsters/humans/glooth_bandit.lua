@@ -16,30 +16,31 @@ monster("Glooth Bandit", {
 		{ 3031, count = 100 }, -- gold coin
 		{ 3035, count = 3 }, -- platinum coin
 		{ 21816, chance = 9.09 }, -- tainted glooth capsule
-		{ 238, chance = 7.142 }, -- great mana potion
+		{ 239, chance = 8.08 }, -- great health potion
+		{ 238, chance = 7.142, count = 2 }, -- great mana potion
 		{ 21203, chance = 5.555 }, -- glooth bag
-		{ 9057, chance = 5.555, count = 2 }, -- small topaz
-		{ 7642, chance = 5 }, -- great spirit potion
-		{ 239, chance = 4.545 }, -- great health potion
-		{ 21143, chance = 4 }, -- glooth sandwich
+		{ 7642, chance = 3.47 }, -- great spirit potion
+		{ 7643, chance = 3.43 }, -- ultimate health potion
 		{ 21814, chance = 3.03 }, -- glooth capsule
-		{ 21179, chance = 2.5 }, -- glooth blade
-		{ 21178, chance = 2.5 }, -- glooth club
-		{ 21165, chance = 2 }, -- rubber cap
-		{ 3032, chance = 1.492, count = 2 }, -- small emerald
-		{ 21158, chance = 1.492 }, -- glooth spear
-		{ 7643, chance = 1.492 }, -- ultimate health potion
-		{ 21146, chance = 1 }, -- glooth steak
-		{ 3324, chance = 1 }, -- skull staff
-		{ 21164, chance = 1 }, -- glooth cape
-		{ 3038, chance = 1 }, -- green gem
+		{ 21146, chance = 2.6 }, -- glooth steak
+		{ 9057, chance = 2.53, count = 2 }, -- small topaz
+		{ 21143, chance = 2.46 }, -- glooth sandwich
+		{ 3032, chance = 2.04, count = 2 }, -- small emerald
+		{ 21158, chance = 1.01 }, -- glooth spear
+		{ 21179, chance = 1 }, -- glooth blade
+		{ 21178, chance = 1 }, -- glooth club
 		{ 21180, chance = 1 }, -- glooth axe
-		{ 3342, chance = 1 }, -- war axe
-		{ 811, chance = 1 }, -- terra mantle
 		{ 3344, chance = 1 }, -- beastslayer axe
-		{ 21183, chance = 0.5 }, -- glooth amulet
+		{ 21183, chance = 0.999 }, -- glooth amulet
+		{ 21165, chance = 0.727 }, -- rubber cap
+		{ "terra hood", chance = 0.608 },
+		{ 811, chance = 0.606 }, -- terra mantle
+		{ 21164, chance = 0.586 }, -- glooth cape
 		{ 813, chance = 0.5 }, -- terra boots
 		{ 812, chance = 0.5 }, -- terra legs
+		{ 3324, chance = 0.415 }, -- skull staff
+		{ 3038, chance = 0.156 }, -- green gem
+		{ 3342, chance = 0.0996 }, -- war axe
 	},
 
 	resists = { physical = 15, energy = 20, earth = 100, fire = -5, ice = 10, death = 20 },
@@ -50,7 +51,7 @@ monster("Glooth Bandit", {
 		{ element = "physical", damage = { 60, 200 }, chance = 50, range = 8, missile = "arrow" },
 	},
 
-	armor = 46, defense = 32, mitigation = 1.65,
+	armor = 46, defense = 32, mitigation = 2.63,
 	defenses = {
 		{ heals = { 200, 250 }, every = 3, chance = 35, effect = "blue magic" },
 	},

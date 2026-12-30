@@ -6,9 +6,12 @@ monster("Memory of a Hydra", {
 	flees_below = 300,
 
 	loot = {
-		{ "small sapphire", chance = 5 },
-		{ "gold coin", chance = 34, count = 148 },
+		{ 3582, chance = 63.5 }, -- ham
 		{ "platinum coin", chance = 48, count = 3 },
+		{ "gold coin", chance = 34, count = 148 },
+		{ "small sapphire", chance = 5 },
+		{ "cucumber", chance = 4.8 },
+		{ "bottle of champagne", chance = 2.61 },
 		{ "knight armor", chance = 1 },
 		{ "stone skin amulet", chance = 0.9 },
 	},
@@ -23,7 +26,7 @@ monster("Memory of a Hydra", {
 		{ element = "earth", damage = { 66, 100 }, chance = 10, length = 8, spread = 3, effect = "biting plant" },
 	},
 
-	armor = 35, defense = 35, mitigation = 1.5,
+	armor = 35, defense = 35, mitigation = 2.39,
 	defenses = {
 		{ heals = { 260, 407 }, chance = 25, effect = "blue magic" },
 	},

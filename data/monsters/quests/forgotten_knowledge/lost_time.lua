@@ -13,5 +13,5 @@ monster("Lost Time", {
 		{ "white shade paralyze", chance = 18 },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.5,
+	armor = 10, defense = 10, mitigation = 0.8,
 })

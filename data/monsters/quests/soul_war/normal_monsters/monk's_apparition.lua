@@ -29,7 +29,7 @@ monster("Monk's Apparition", {
 		{ 23544, chance = 0.44 }, -- collar of red plasma
 	},
 
-	resists = { physical = 20, fire = -10, holy = 40, death = -20 },
+	resists = { physical = 20, fire = -11, ice = 30, holy = 40, death = -20 },
 	immune = { "paralysis", "outfit", "invisibility" },
 
 	attacks = {
@@ -40,5 +40,5 @@ monster("Monk's Apparition", {
 		{ element = "holy", damage = { 1250, 1400 }, every = 3, chance = 23, radius = 4, effect = "holy area" },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.04,
+	armor = 100, defense = 100, mitigation = 4.87,
 })

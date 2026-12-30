@@ -15,5 +15,5 @@ monster("Weak Soul", {
 		{ element = "life drain", damage = { 500, 1000 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 90, defense = 80, mitigation = 0.51,
+	armor = 90, defense = 80, mitigation = 0.81,
 })

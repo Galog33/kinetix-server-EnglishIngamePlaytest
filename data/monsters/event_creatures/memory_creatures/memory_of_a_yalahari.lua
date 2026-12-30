@@ -8,11 +8,13 @@ monster("Memory of a Yalahari", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ "platinum coin", chance = 15, count = 3 },
-		{ 37531, chance = 5.155 }, -- candy floss
-		{ "bottle of champagne", chance = 7.28 },
+		{ "platinum coin", chance = 83.2, count = 3 },
+		{ "bottle of champagne", chance = 2.14 },
+		{ "violet gem", chance = 1.95 },
 		{ "special fx box", chance = 1.5 },
-		{ "violet crystal shard", chance = 5 },
+		{ 3040, chance = 1.05 }, -- gold nugget
+		{ "green gem", chance = 0.78 },
+		{ "violet crystal shard", chance = 0.585 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -21,5 +23,5 @@ monster("Memory of a Yalahari", {
 		{ "melee", damage = { 0, 160 } },
 	},
 
-	mitigation = 1.3,
+	mitigation = 2.07,
 })

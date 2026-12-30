@@ -216,8 +216,9 @@
 "U10_50.OramondQuest.ToTakeRoots.Door" = [[33573, 31982, 7]]
 "U10_70.HeroOfRathleton.AccessDoor" = [[33567, 31951, 14], [33569, 31951, 14]]
 "U10_80.GrimvaleQuest.AncientFeudDoors" = [
-	[33124, 32261, 10], [33123, 32230, 12], [33159, 32322, 12],
+	[33124, 32261, 10], [33123, 32230, 12],
 ]
+"U10_80.GrimvaleQuest.AncientFeudShortcut" = [[33159, 32322, 12]]
 "U10_90.FerumbrasAscension.FirstDoor" = [[33479, 32782, 11]]
 "U10_90.FerumbrasAscension.MonsterDoor" = [[33482, 32786, 11]]
 "U10_90.FerumbrasAscension.TarbazDoor" = [[33470, 32786, 11], [33476, 32791, 11]]

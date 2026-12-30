@@ -12,10 +12,10 @@ monster("Green Frog", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	distance = 6,
+	distance = 6, flees_below = 25,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "Ribbit!", "Ribbit! Ribbit!" },
 
-	armor = 2, defense = 5, mitigation = 0.15,
+	armor = 2, defense = 5, mitigation = 0.24,
 })

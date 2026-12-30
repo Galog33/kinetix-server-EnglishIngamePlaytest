@@ -8,8 +8,11 @@ monster("Reflection of Obujos", {
 
 	loot = {
 		{ 13998 }, -- depth scutum
+		{ "eye of a deepling", chance = 5.4 }, -- ASSUMED(15.40): the chance
+		{ 281, chance = 5.3 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
 		{ 13991, chance = 1.285 }, -- deepling axe
 		{ 13999, chance = 1.285, unique = true }, -- ornate legs
+		{ "obujos' shell", chance = 0.3 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

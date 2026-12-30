@@ -25,7 +25,7 @@ monster("Son of Verminor", {
 		{ element = "death", damage = { 220, 270 }, chance = 15, radius = 3, effect = "small clouds" },
 	},
 
-	armor = 48, mitigation = 1.32,
+	armor = 48, mitigation = 2.09,
 	defenses = {
 		{ heals = { 250, 350 }, chance = 20, effect = "blue magic" },
 		{ becomes = { monster = "rat", lasts = 6 }, every = 5, chance = 10, effect = "blue magic" },

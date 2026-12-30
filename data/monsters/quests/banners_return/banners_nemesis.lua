@@ -55,7 +55,7 @@ monster("Banner's Nemesis", {
 		{ element = "physical", damage = { 1500, 2600 }, chance = 15, length = 5, effect = "explosion hit" },
 	},
 
-	armor = 140, defense = 140, mitigation = 3.69,
+	armor = 140, defense = 140, mitigation = 5.88,
 	defenses = {
 		{ heals = { 1500, 3000 }, every = 3, chance = 10, effect = "blue magic" },
 	},

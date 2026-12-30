@@ -21,6 +21,8 @@ monster("Thul", {
 		{ 7383, chance = 35 }, -- relic sword
 		{ 3391, chance = 16 }, -- crusader helmet
 		{ 3381, chance = 10 }, -- crown armor
+		{ "skull helmet", chance = 3.2 }, -- ASSUMED(15.40): the chance
+		{ "wand of cosmic energy", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -15, earth = 100, ["life drain"] = 100, ice = 100 },
@@ -34,7 +36,7 @@ monster("Thul", {
 		{ slows = { by = 0.36, lasts = 5 }, chance = 18, range = 7, missile = "snowball" },
 	},
 
-	armor = 25, defense = 25, mitigation = 1.46,
+	armor = 25, defense = 25, mitigation = 2.33,
 	defenses = {
 		{ heals = { 25, 75 }, chance = 10, effect = "blue magic" },
 	},

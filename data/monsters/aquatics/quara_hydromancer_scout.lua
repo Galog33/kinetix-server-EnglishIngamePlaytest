@@ -43,7 +43,7 @@ monster("Quara Hydromancer Scout", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 30, defense = 15, mitigation = 1.04,
+	armor = 30, defense = 15, mitigation = 1.65,
 	defenses = {
 		{ heals = { 100, 120 }, chance = 15, effect = "blue magic" },
 	},

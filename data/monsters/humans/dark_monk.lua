@@ -40,7 +40,7 @@ monster("Dark Monk", {
 		{ element = "life drain", damage = { 20, 50 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 22, defense = 25, mitigation = 1.13,
+	armor = 22, defense = 25, mitigation = 1.78,
 	defenses = {
 		{ heals = { 25, 49 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.3, lasts = 6 }, chance = 15, effect = "red magic" },

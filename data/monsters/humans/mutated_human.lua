@@ -24,17 +24,17 @@ monster("Mutated Human", {
 	loot = {
 		{ "gold coin", chance = 44, count = 80 },
 		{ "gold coin", chance = 44, count = 50 },
-		{ "strange talisman", chance = 4.98 },
-		{ "silver amulet", chance = 0.07 },
+		{ "mutated flesh", chance = 19.94 },
 		{ "fishbone", chance = 10.05 },
-		{ 3264, chance = 5.03 }, -- sword
 		{ "scale armor", chance = 8.08 },
 		{ 3607, chance = 8 }, -- cheese
-		{ "fern", chance = 0.42 },
 		{ "worm", chance = 7.11, count = 2 },
+		{ 3264, chance = 5.03 }, -- sword
+		{ "strange talisman", chance = 4.98 },
+		{ 8894, chance = 2.01 }, -- heavily rusted armor
 		{ "peanut", chance = 0.58 },
-		{ 8894, chance = 0.19 }, -- heavily rusted armor
-		{ "mutated flesh", chance = 19.94 },
+		{ "fern", chance = 0.42 },
+		{ "silver amulet", chance = 0.07 },
 	},
 
 	resists = { earth = 100, ["life drain"] = 100, drown = 100, ice = 20, holy = -25, death = 100 },
@@ -48,7 +48,7 @@ monster("Mutated Human", {
 		{ slows = { by = 0.6, lasts = 30 }, chance = 10, range = 7, effect = "stun" },
 	},
 
-	armor = 14, defense = 15, mitigation = 0.59,
+	armor = 14, defense = 15, mitigation = 0.93,
 	defenses = {
 		{ hastens = { by = 0.22, lasts = 5 }, chance = 15, effect = "green rings" },
 	},

@@ -19,7 +19,9 @@ monster("Smuggler Baron Silvertoe", {
 
 	loot = {
 		{ 3031, chance = 80, count = 30 }, -- gold coin
+		{ "meat", chance = 25, count = 2 }, -- ASSUMED(15.40): the chance
 		{ 3294, chance = 10 }, -- short sword
+		{ "mace", chance = 4.8 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

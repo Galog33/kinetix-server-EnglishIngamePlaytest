@@ -41,7 +41,7 @@ monster("Spidris", {
 		{ element = "earth", damage = { 150, 310 }, chance = 20, range = 7, radius = 3, effect = "green rings", missile = "poison", aim = "target" },
 	},
 
-	armor = 53, defense = 30, mitigation = 1.62,
+	armor = 53, defense = 30, mitigation = 2.58,
 	defenses = {
 		{ hastens = { by = 0.45, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

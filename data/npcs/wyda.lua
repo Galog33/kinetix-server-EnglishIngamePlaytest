@@ -1,4 +1,6 @@
 local fool = include("quests/fool")
+local mini_changes = include("mini_changes")
+local REWARDS, TEDDIES = 390, 14 -- what players counted
 local condition = Condition(CONDITION_FIRE)
 condition:setParameter(CONDITION_PARAM_DELAYED, 1)
 condition:addDamage(60, 2000, -10)
@@ -25,13 +27,18 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif MsgContains(message, "mission") or MsgContains(message, "quest") then
+		if mini_changes.now("bored") then
+			npcHandler:say("To be honest, I'm drowning in blood herbs by now.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
 		npcHandler:say({
 			"A quest? Well, if you're so keen on doing me a favour... Why don't you try to find a {blood herb}?",
 			"To be honest, I'm drowning in blood herbs by now.",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "bloodherb") or MsgContains(message, "blood herb") then
-		if player:getStorageValue(Storage.BloodHerbQuest) == 1 then
+		if mini_changes.now("bored") or player:getStorageValue(Storage.BloodHerbQuest) == 1 then
 			npcHandler:say("Arrr... here we go again.... do you have a #$*§# blood herb for me?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		else
@@ -63,13 +70,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3734, 1) then
 				player:setStorageValue(Storage.BloodHerbQuest, 2)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-				local TornTeddyRand = math.random(1, 100)
-				if TornTeddyRand <= 70 then
+				if math.random(REWARDS) > TEDDIES then
 					player:addItem(3454, 1) -- witchesbroom
 					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Here, let me give you a reward...", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				else
 					player:addItem(12617, 1) -- torn teddy
+					player:addAchievement("Torn Treasures")
 					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Ah, you know what, you can have this old thing...", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
@@ -88,3 +95,10 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+npcHandler:setCallback(CALLBACK_GREET, function()
+	local bored = mini_changes.now("bored") ~= nil
+	npcHandler:setMessage(MESSAGE_GREET, bored and "I'm bored! Bored bored bored! Nothing ever happens here!" or "What? A mundane talking to me? Amusing.")
+	npcHandler:setMessage(MESSAGE_FAREWELL, bored and "NO! Don't go! I need someone to entertain me!" or "Good bye, |PLAYERNAME|.")
+	return true
+end)

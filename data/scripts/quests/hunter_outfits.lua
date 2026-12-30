@@ -17,6 +17,7 @@ on.use({
 			player:set_quest(HYMN .. verse, 1)
 			player:message(("You have learned the %s part of a hymn."):format(ordinals[verse]), "look")
 			world.effect(player:position(), "red magic")
+			player:collect_toward("Chorister", ordinals[verse], #ordinals)
 		end
 	end,
 })

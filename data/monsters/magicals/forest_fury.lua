@@ -34,5 +34,5 @@ monster("Forest Fury", {
 		{ "forest fury skill reducer", chance = 20, range = 5 },
 	},
 
-	armor = 19, defense = 20, mitigation = 0.8,
+	armor = 19, defense = 20, mitigation = 1.26,
 })

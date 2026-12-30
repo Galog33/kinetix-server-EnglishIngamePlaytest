@@ -22,7 +22,7 @@ monster("Cerebellum", {
 		{ "heal brain head", chance = 10 },
 	},
 
-	armor = 78, defense = 78, mitigation = 3.27,
+	armor = 78, defense = 78, mitigation = 5.21,
 	defenses = {
 		{ heals = { 50, 200 }, chance = 15, effect = "blue magic" },
 	},

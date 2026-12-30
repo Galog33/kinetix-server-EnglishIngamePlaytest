@@ -9,7 +9,7 @@ monster("Deathling Spellsinger", {
 	},
 
 	prefers = { nearest = 100 },
-	flees_below = 20, steady = 60,
+	steady = 60,
 	avoids = { "energy", "poison" },
 	side = "deathling", fights = { "player", "deepling" },
 
@@ -21,18 +21,18 @@ monster("Deathling Spellsinger", {
 		{ "small emerald", chance = 14.04, count = 14 },
 		{ "deepling filet", chance = 12.47 },
 		{ "deeptags", chance = 12.47 },
+		{ "deepling ridge", chance = 11.2 },
 		{ "great health potion", chance = 9.13 },
-		{ "deepling ridge", chance = 8.84 },
 		{ "deepling warts", chance = 8.54 },
 		{ "great mana potion", chance = 8.2 },
 		{ "vortex bolt", chance = 6.38, count = 25 },
 		{ "eye of a deepling", chance = 4.76 },
+		{ "warrior's shield", chance = 4.24 },
 		{ "heavy trident", chance = 4.12 },
-		{ "warrior's shield", chance = 3.09 },
+		{ 3052, chance = 3.01 }, -- life ring
 		{ "fish fin", chance = 2.99 },
 		{ "warrior's axe", chance = 2.95 },
 		{ "small enchanted sapphire", chance = 2.22, count = 4 },
-		{ 3052, chance = 2.01 }, -- life ring
 		{ "necklace of the deep", chance = 0.2 },
 	},
 
@@ -46,5 +46,5 @@ monster("Deathling Spellsinger", {
 		{ element = "holy", damage = { 400, 700 }, chance = 14, length = 8, effect = "holy area" },
 	},
 
-	armor = 72, defense = 72, mitigation = 1.88,
+	armor = 72, defense = 72, mitigation = 2.99,
 })

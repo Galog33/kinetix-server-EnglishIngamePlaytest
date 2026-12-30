@@ -72,6 +72,6 @@ Os NPCs usam `Game.hasEvent` e `Game.getEventBonus`.
 | Arquivo | O que tem |
 |---|---|
 | `parties.toml` | Os números de cada festa: quantas uvas, bolos ou bebês o mundo precisa juntar, chances e prêmios. As quantidades são as oficiais, para um mundo cheio: baixe se o seu tem menos gente |
-| `mini-changes.toml` | A chance de cada mudança do dia: portão de fúria, Yasir e Nightmare Isles. Com `0`, ela não vem |
+| `mini-changes.toml` | A chance de cada mudança do dia: portão de fúria, Yasir, Nightmare Isles, nômades, elefantes, ninho de aranhas, assalto ao banco, enchentes, vulcão e as outras. Com `0`, ela não vem. O que cada uma faz está em `data/scripts/world/` |
 
 O que acontece em cada festa está em `data/scripts/events/`, um arquivo por festa. Para criar a sua, com uma meta do mundo inteiro e prêmio, veja `data/lib/events/world_quest.lua`; o `bewitched.lua` é um bom exemplo.

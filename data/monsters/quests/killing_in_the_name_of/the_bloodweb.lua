@@ -14,6 +14,7 @@ monster("The Bloodweb", {
 
 	loot = {
 		{ 237 }, -- strong mana potion
+		{ "platinum coin", chance = 82, count = 9 }, -- ASSUMED(15.40): the chance
 		{ 5879, chance = 50 }, -- spider silk
 		{ 829, chance = 33.333 }, -- glacier mask
 		{ 823, chance = 33.333 }, -- glacier kilt
@@ -22,6 +23,7 @@ monster("The Bloodweb", {
 		{ 5801, chance = 7.692 }, -- jewelled backpack
 		{ 3370, chance = 7.692 }, -- knight armor
 		{ 3371, chance = 5.555 }, -- knight legs
+		{ 7441, chance = 5.1 }, -- ice cube. ASSUMED(15.40): the chance
 		{ 7290, chance = 3.703 }, -- shard
 		{ 3053, chance = 3.703 }, -- time ring
 	},
@@ -36,7 +38,7 @@ monster("The Bloodweb", {
 		{ element = "energy", damage = { 60, 150 }, every = 1, chance = 25, range = 7, effect = "energy hit", missile = "energy" },
 	},
 
-	armor = 25, defense = 20, mitigation = 1.8,
+	armor = 25, defense = 20, mitigation = 2.87,
 	defenses = {
 		{ hastens = { by = 0.38, lasts = 80 }, every = 3, chance = 40, effect = "red magic" },
 	},

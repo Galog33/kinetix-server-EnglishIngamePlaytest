@@ -18,13 +18,16 @@ monster("Thornfire Wolf", {
 	loot = {
 		{ "gold coin", chance = 64, count = 53 },
 		{ "meat", chance = 34 },
-		{ "wolf paw", chance = 7.9 },
 		{ "flaming arrow", chance = 15, count = 8 },
+		{ "wolf paw", chance = 7.9 },
 		{ "fiery heart", chance = 7.9 },
+		{ "small diamond", chance = 6.9 }, -- ASSUMED(15.40): the chance
+		{ "fire sword", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "wand of inferno", chance = 2.2 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 10, earth = 5, fire = 100, ice = -5 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "paralysis" },
 
 	attacks = {
 		{ "melee", damage = { 0, 68 } },
@@ -33,7 +36,7 @@ monster("Thornfire Wolf", {
 		{ leaves = "fire field", chance = 10, range = 7, radius = 2, aim = "target" },
 	},
 
-	armor = 18, defense = 15, mitigation = 0.64,
+	armor = 18, defense = 15, mitigation = 1.01,
 	defenses = {
 		{ heals = { 100, 220 }, every = 1, chance = 20, effect = "blue magic" },
 	},

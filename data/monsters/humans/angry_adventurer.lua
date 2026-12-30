@@ -12,5 +12,5 @@ monster("Angry Adventurer", {
 		{ "melee", damage = { 0, 25 } },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.35,
+	armor = 15, defense = 15, mitigation = 0.56,
 })

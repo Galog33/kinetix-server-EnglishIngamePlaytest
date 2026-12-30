@@ -65,8 +65,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			"At full moon, humans transform into wild beasts: wolves, boars, bears and others. Some call it the {curse} of the Full Moon, others think it is a kind of sickness. .",
 			"During this time, we try to not leave the house, we shut the windows and hope it will pass. The curse will weaken a bit after that but it returns. Every month.",
 		}, npc, creature)
-	elseif MsgContains(message, "nightshade") then
-		npcHandler:say("Three of these blossoms should suffice to heal some afflicted persons. But if you bring more I'd be grateful, of course.", npc, creature)
 	elseif MsgContains(message, "name") then
 		npcHandler:say("My name is Maeryn.", npc, creature)
 	elseif MsgContains(message, "maeryn") then
@@ -135,8 +133,44 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 -- She silvers a trap for whoever brings both, as liquid silver on one does.
 local LIQUID_SILVER, SILVERED_TRAP = 22058, 22074
+local grimvale = include("quests/grimvale")
+
+local function delivered(player)
+	return grimvale.get(player:own(), "Blossoms") > 0
+end
 
 npcHandler:answers({
+	{
+		"nightshade", when = delivered, reset = true,
+		text = function(player)
+			local beasts = grimvale.get(player:own(), "Beasts")
+			if beasts < grimvale.BEASTS then
+				return ("Your blossoms help those who can still be saved. Now drive back the beasts: you killed %d of %d."):format(beasts, grimvale.BEASTS)
+			end
+			return "You have done all that you could for us. On the night of the 13th, when Feroxa comes, the way to her will be open for you."
+		end,
+	},
+	{
+		"nightshade", when = function(player) return player:own():carries(grimvale.BLOSSOM) >= grimvale.BLOSSOMS end,
+		text = "Three of these blossoms should suffice to heal some afflicted persons. Would you give me yours?",
+		yes = {
+			reset = true,
+			text = ("Thank you! With these we can save some of them. If you want to do more, kill %d of the beasts. Then you may be the one who faces Feroxa, who began it all."):format(grimvale.BEASTS),
+			action = function(player)
+				player = player:own()
+				if player:take(grimvale.BLOSSOM, grimvale.BLOSSOMS) then
+					grimvale.begin_moon(player)
+					grimvale.set(player, "Blossoms", 1)
+				end
+			end,
+		},
+		no = "It is your decision. But people suffer.",
+	},
+	{
+		"nightshade", reset = true,
+		text = "Three of these blossoms should suffice to heal some afflicted persons. But if you bring more I'd be grateful, of course.",
+		action = function(player) grimvale.begin_moon(player:own()) end,
+	},
 	{
 		"liquid silver", also = { "trap" },
 		text = "Silver hurts what the moon has twisted, and most of all what rules them. With a trap and a vial of liquid silver I can make a silvered trap. Do you have both with you?",

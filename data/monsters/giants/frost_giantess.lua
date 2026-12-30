@@ -43,7 +43,7 @@ monster("Frost Giantess", {
 		{ element = "physical", damage = { 0, 90 }, chance = 30, range = 7, missile = "large rock" },
 	},
 
-	armor = 15, defense = 15,
+	armor = 20, defense = 15, mitigation = 1.05,
 	defenses = {
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

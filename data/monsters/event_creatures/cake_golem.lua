@@ -3,7 +3,7 @@ monster("Cake Golem", {
 	outfit = { item = 6393 },
 	race = "undead",
 	corpse = 12141,
-	pushes_creatures = false,
+	pushes_items = false, pushable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 680, class = "construct", kills = { 1, 2, 5 }, points = 30, stars = 2, occurrence = "very rare",
@@ -18,7 +18,7 @@ monster("Cake Golem", {
 	},
 
 	resists = { physical = 20, energy = 90, earth = 95, fire = 85, ice = 95, holy = 95, death = 85 },
-	immune = { "invisibility" },
+	immune = { "paralysis" },
 
 	-- ASSUMED(15.40): the damage in melee and the chance of each ability
 	attacks = {

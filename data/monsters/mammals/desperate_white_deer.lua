@@ -20,7 +20,7 @@ monster("Desperate White Deer", {
 	resists = { drown = 100 },
 	immune = { "paralysis", "invisibility" },
 
-	armor = 1, defense = 15, mitigation = 0.05,
+	armor = 1, defense = 15, mitigation = 0.08,
 	defenses = {
 		{ hastens = { by = 0.4, lasts = 4 }, chance = 15, effect = "red magic" },
 	},

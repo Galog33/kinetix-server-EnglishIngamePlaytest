@@ -38,5 +38,5 @@ monster("Quara Constrictor", {
 		{ "quara constrictor electrify", chance = 10, range = 1 },
 	},
 
-	armor = 14, defense = 20, mitigation = 0.94,
+	armor = 14, defense = 20, mitigation = 1.48,
 })

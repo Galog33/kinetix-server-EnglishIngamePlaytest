@@ -1,5 +1,5 @@
 monster("Bony Sea Devil", {
-	health = 24000, experience = 19470, speed = 220,
+	health = 24000, experience = 17328, speed = 220,
 	outfit = { look = 1294 },
 	race = "undead",
 	corpse = 33797,
@@ -12,28 +12,32 @@ monster("Bony Sea Devil", {
 	},
 
 	retarget = false,
+	flees_below = 10,
 
 	says = { "Bling.", "Clank." },
 
 	loot = {
-		{ "crystal coin", chance = 66.998 },
+		{ "crystal coin", chance = 35.8 },
 		{ "ultimate health potion", chance = 22.001, count = 6 },
 		{ "gold ingot", chance = 16.995 },
 		{ 282, chance = 10.995 }, -- giant shimmering pearl
-		{ "hailstorm rod", chance = 8.995 },
-		{ "onyx chip", chance = 6.995 },
-		{ "green crystal fragment", chance = 6 },
-		{ "wand of voodoo", chance = 4.995 },
-		{ "violet gem", chance = 4.995 },
+		{ 281, chance = 9.88 }, -- giant shimmering pearl
 		{ "jaws", chance = 4 },
+		{ "northwind rod", chance = 3.8 },
+		{ 33929, chance = 3.69 }, -- rod
 		{ "rainbow quartz", chance = 2.994, count = 3 },
-		{ "northwind rod", chance = 2 },
+		{ "onyx chip", chance = 2.76 },
+		{ "hailstorm rod", chance = 2.65 },
+		{ "violet gem", chance = 2.13 },
+		{ "green crystal fragment", chance = 2.03 },
 		{ "underworld rod", chance = 2 },
-		{ "skullcracker armor", chance = 2 },
-		{ 33929, chance = 0.994 }, -- rod
+		{ "wand of voodoo", chance = 1.46 },
+		{ "glacial rod", chance = 1.367 },
 		{ "goblet of gloom", chance = 0.994 },
 		{ "glacier kilt", chance = 0.994 },
-		{ "glacial rod", chance = 1.367 },
+		{ "skullcracker armor", chance = 0.572 },
+		{ "stone skin amulet", chance = 0.407 },
+		{ "bag you desire", chance = 0.0044 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 40, fire = -5, ice = 60, holy = -10, death = 5 },
@@ -50,5 +54,5 @@ monster("Bony Sea Devil", {
 		{ "destroy magic walls", every = 1, chance = 30 },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.34,
+	armor = 100, defense = 100, mitigation = 5.36,
 })

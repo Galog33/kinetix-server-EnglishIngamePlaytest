@@ -1,3 +1,5 @@
+local woods = include("lumberjack")
+
 local npcHandler = npc("Queen Eloise", {
 	job = "queen",
 	outfit = { look = 331 },
@@ -24,6 +26,15 @@ local npcHandler = npc("Queen Eloise", {
 				player:setStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06, 6)
 			end,
 		},
+		-- The lumberjack in the royal woods
+		{ "lumberjack", also = { "chip" }, when = woods.is_reported, text = "Yes, I know. I've sent some of my amazons to get rid of him." },
+		{
+			"lumberjack", also = { "chip" }, when = woods.has_met,
+			text = "What do you mean, there's a commoner in my royal woods stealing my trees? Are you serious about this?",
+			yes = { text = "Well, thank you for telling me. I will see to it that he will be taken care of immediately.", action = woods.report, reset = true },
+			no = "Then do not waste my time.", -- ASSUMED(15.40): the words
+		},
+		{ "lumberjack", also = { "chip" }, when = woods.is_there, text = "How would you know?" },
 		-- Greeting
 		{ "hail queen", text = "I greet thee, my loyal {subject}.", greets = true },
 		{ "salutations queen", text = "I greet thee, my loyal {subject}.", greets = true },

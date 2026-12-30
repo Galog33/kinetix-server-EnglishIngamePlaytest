@@ -6,17 +6,17 @@ monster("Earworm", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ "platinum coin", chance = 82, count = 2 },
+		{ "platinum coin", chance = 82 },
 		{ "envenomed arrow", chance = 68, count = 47 },
-		{ "earth arrow", chance = 65, count = 21 },
-		{ "worm", chance = 61.5, count = 3 },
-		{ "lump of dirt", chance = 42 },
-		{ "green memory shard", chance = 35 },
-		{ "blue memory shard", chance = 35 },
-		{ "violet memory shard", chance = 32 },
-		{ "terra amulet", chance = 26 },
-		{ "terra hood", chance = 16.5 },
-		{ "sacred tree amulet", chance = 12.3 },
+		{ "lump of dirt", chance = 10.7 },
+		{ "terra amulet", chance = 4.87 },
+		{ "green memory shard", chance = 3.92 },
+		{ "earth arrow", chance = 3.72, count = 21 },
+		{ "terra hood", chance = 3.72 },
+		{ "violet memory shard", chance = 3.15 },
+		{ "blue memory shard", chance = 3.06 },
+		{ "sacred tree amulet", chance = 2.58 },
+		{ "worm", chance = 2.01, count = 3 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -27,5 +27,5 @@ monster("Earworm", {
 		{ element = "earth", damage = { 280, 350 }, chance = 12, radius = 3, effect = "groundshaker" },
 	},
 
-	armor = 46, defense = 46, mitigation = 1.29,
+	armor = 46, defense = 46, mitigation = 2.06,
 })

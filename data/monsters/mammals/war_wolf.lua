@@ -18,8 +18,9 @@ monster("War Wolf", {
 
 	loot = {
 		{ "ham", chance = 35, count = 2 },
-		{ "wolf paw", chance = 0.71 },
 		{ "warwolf fur", chance = 5.23 },
+		{ "wolf paw", chance = 0.71 },
+		{ 7394, chance = 0.0608 }, -- wolf trophy
 	},
 
 	resists = { earth = 20, ice = -10, holy = 10, death = -10 },
@@ -29,5 +30,5 @@ monster("War Wolf", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.41,
+	armor = 8, defense = 15, mitigation = 0.64,
 })

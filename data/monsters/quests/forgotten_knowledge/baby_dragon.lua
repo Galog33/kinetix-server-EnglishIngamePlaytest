@@ -14,5 +14,5 @@ monster("Baby Dragon", {
 		{ "melee", damage = 0 },
 	},
 
-	armor = 25, defense = 38, mitigation = 0.78,
+	armor = 25, defense = 38, mitigation = 1.24,
 })

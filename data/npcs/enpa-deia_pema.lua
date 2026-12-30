@@ -17,6 +17,7 @@ local npcHandler = npc("Enpa-Deia Pema", {
 		{ "simple jo staff", id = 50166, buy = 250 },
 		{ "robe of enlightenment", buy = 150000, sell = 150 },
 		{ "sais of enlightenment", id = 50272, buy = 100000, sell = 100 },
+		{ "simple jo staff", id = 51119, sell = 10 },
 	},
 	messages = {
 		farewell = "Harmony and balance on your travels, friend.",

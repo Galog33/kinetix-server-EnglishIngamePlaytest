@@ -27,5 +27,5 @@ monster("Rat", {
 		{ "melee", damage = { 0, 8 } },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.07,
+	armor = 1, defense = 5, mitigation = 0.12,
 })

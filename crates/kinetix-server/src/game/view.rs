@@ -796,6 +796,7 @@ pub fn write_page(session: &mut Session, world: &World, page: &Page) {
         limit: page.limit,
         text: &page.text,
         writer: &page.writer,
+        writer_was_sold: world.was_sold_lately(&page.writer),
         date: &page.date,
     };
     session.write(|writer| protocol::page(writer, &view));

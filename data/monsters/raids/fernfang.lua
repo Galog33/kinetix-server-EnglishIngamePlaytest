@@ -31,6 +31,10 @@ monster("Fernfang", {
 		{ 3061, chance = 7 }, -- life crystal
 		{ 3738, chance = 7 }, -- sling herb
 		{ 3012, chance = 7 }, -- wolf tooth chain
+		{ "ankh", chance = 1.6 }, -- ASSUMED(15.40): the chance
+		{ "grave flower", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ 2815, chance = 1.4 }, -- scroll. ASSUMED(15.40): the chance
+		{ "sandals", chance = 0.95 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 50, ice = 70 },

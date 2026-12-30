@@ -1,5 +1,5 @@
 monster("Naga Archer", {
-	health = 4640, experience = 5150, speed = 182,
+	health = 4640, experience = 4640, speed = 182,
 	outfit = { look = 1537, head = 55, body = 6, feet = 78, addons = 3 },
 	corpse = 39225,
 
@@ -16,19 +16,21 @@ monster("Naga Archer", {
 	loot = {
 		{ "platinum coin", count = 17 },
 		{ "naga archer scales", chance = 15.05, count = 3 },
-		{ "naga earring", chance = 12.85, count = 3 },
-		{ "naga armring", chance = 5.96, count = 3 },
+		{ "naga earring", chance = 12.85 },
+		{ "naga armring", chance = 5.96 },
 		{ 3007, chance = 5.33 }, -- crystal ring
 		{ "hunting spear", chance = 3.76 },
 		{ "crossbow", chance = 3.13 },
 		{ "blue crystal shard", chance = 1.88 },
 		{ "bow", chance = 1.57 },
+		{ "emerald bangle", chance = 0.93 },
 		{ "elvish bow", chance = 0.75 },
 		{ "ornate crossbow", chance = 0.63 },
-		{ "crystal crossbow", chance = 0.42 },
 		{ 7441, chance = 0.63 }, -- ice cube
-		{ "emerald bangle", chance = 0.93 },
+		{ "crystal crossbow", chance = 0.42 },
 		{ "silver brooch", chance = 0.31 },
+		{ "gemmed figurine", chance = 0.242 },
+		{ "bullseye potion", chance = 0.178 },
 	},
 
 	resists = { physical = -10, energy = -10, earth = -15, fire = 20, ice = 20, holy = -20, death = 10 },
@@ -42,5 +44,5 @@ monster("Naga Archer", {
 		{ element = "physical", damage = { 85, 190 }, every = 4, chance = 20, range = 6, effect = "purple energy", missile = "explosion" }, -- explosion_strike
 	},
 
-	armor = 63, defense = 110, mitigation = 1.74,
+	armor = 63, defense = 110, mitigation = 2.76,
 })

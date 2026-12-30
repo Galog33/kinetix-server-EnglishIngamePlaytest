@@ -24,5 +24,5 @@ monster("Calamary", {
 	resists = { physical = -5, energy = -5, earth = 100, fire = 100, drown = 100 },
 	immune = { "invisibility" },
 
-	armor = 13, defense = 5, mitigation = 0.36,
+	armor = 13, defense = 5, mitigation = 0.56,
 })

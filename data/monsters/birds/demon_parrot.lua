@@ -26,7 +26,7 @@ monster("Demon Parrot", {
 	},
 
 	resists = { ["life drain"] = 100, drown = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 100 }, every = 1.2 },
@@ -35,5 +35,5 @@ monster("Demon Parrot", {
 		{ element = "life drain", damage = { 15, 45 }, every = 1, chance = 30, range = 1 },
 	},
 
-	armor = 18, defense = 18, mitigation = 0.48,
+	armor = 18, defense = 18, mitigation = 0.76,
 })

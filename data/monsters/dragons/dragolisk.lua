@@ -1,5 +1,5 @@
 monster("Dragolisk", {
-	health = 6180, experience = 5050, speed = 165,
+	health = 6180, experience = 4650, speed = 185,
 	outfit = { look = 1707 },
 	corpse = 44654,
 
@@ -17,13 +17,16 @@ monster("Dragolisk", {
 		{ "Dragolisk Poison Gland", chance = 12.6 },
 		{ "Nimmersatt's Seal", chance = 8.32 },
 		{ 282, chance = 7.58 },
+		{ 3039, chance = 7.56 }, -- red gem
 		{ "Dragolisk Eye", chance = 5.51 },
-		{ "Green Gem", chance = 8.26 },
+		{ "Green Gem", chance = 4.38 },
+		{ "ultimate health potion", chance = 2.21 },
 		{ "Dragon's Tail", chance = 1.003 },
+		{ "ultimate mana potion", chance = 0.87 },
 		{ "Dragon Shield", chance = 0.4 },
 	},
 
-	resists = { physical = 15, earth = -10, ice = -5, holy = -15, death = -10 },
+	resists = { physical = 15, earth = -10, fire = 40, ice = -5, holy = -15, death = -10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -33,5 +36,5 @@ monster("Dragolisk", {
 		{ "death chain", damage = { 250, 300 }, every = 2.5, chance = 20, range = 7 },
 	},
 
-	armor = 86, defense = 86, mitigation = 2.11,
+	armor = 86, defense = 86, mitigation = 3.36,
 })

@@ -71,6 +71,7 @@ on.step_in({
 |---|---|---|
 | `on.laid` | Um jogador põe algo sobre o item | `player`, `moved`, `item`, `position` |
 | `on.lifted` | Um jogador tira o item do chão | `player`, `moved`, `position` |
+| `on.sunk` | Um jogador joga algo onde se perde, como na água. Recebe só a função | `player`, `type`, `count`, `position` |
 | `on.worn`, `on.taken_off` | O item é vestido ou tirado | `player`, `item`, `slot` |
 
 ## Jogadores, monstros e servidor

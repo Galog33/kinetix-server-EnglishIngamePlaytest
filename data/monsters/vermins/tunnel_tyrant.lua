@@ -10,19 +10,21 @@ monster("Tunnel Tyrant", {
 
 	retarget = { every = 10, chance = 10 },
 
+	says = { "naps naps naps", "gzzzz gzzzzzzz gzzzzzzzz" },
+
 	loot = {
+		{ "tunnel tyrant shell", chance = 22.8 },
+		{ "tunnel tyrant head", chance = 14 },
 		{ "small enchanted sapphire", chance = 11.91 },
+		{ "lump of dirt", chance = 10.19 },
 		{ "small enchanted ruby", chance = 9.04 },
 		{ "violet gem", chance = 7.75 },
-		{ "lump of dirt", chance = 10.19 },
-		{ "tunnel tyrant head", chance = 24.1 },
-		{ "tunnel tyrant shell", chance = 12.48 },
-		{ "green gem", chance = 2.3 },
 		{ "blue gem", chance = 3.01 },
-		{ "crystal mace", chance = 1.58 },
 		{ 23508, chance = 3.01 }, -- energy vein
-		{ "crystalline armor", chance = 0.86 },
+		{ "green gem", chance = 2.3 },
 		{ "suspicious device", chance = 1.85 },
+		{ "crystal mace", chance = 1.58 },
+		{ "crystalline armor", chance = 0.86 },
 	},
 
 	resists = { energy = 20, ice = -30 },
@@ -36,5 +38,5 @@ monster("Tunnel Tyrant", {
 		{ "stone shower rune", damage = { 230, 450 }, chance = 10, range = 7 },
 	},
 
-	armor = 76, defense = 5, mitigation = 1.82,
+	armor = 76, defense = 5, mitigation = 2.9,
 })

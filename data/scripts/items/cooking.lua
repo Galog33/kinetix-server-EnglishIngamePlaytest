@@ -9,12 +9,15 @@ local WATER, MILK = 1, 9 -- fluids
 local FLOUR, DOUGH, HOLY_DOUGH, CAKE_DOUGH = 3603, 3604, 8195, 6276
 local CHOCOLATE_DOUGH, GARLIC_DOUGH, GARLIC_TRAY, COOKIE_TRAY = 8018, 8196, 8198, 8020
 local WHEAT, SUGAR_CANE, SUGAR_OAT, REED, GROUND_REED = 3605, 5466, 12802, 30975, 31686
+local REED_DOUGH, REED_TRAY, REED_BALLS = 31914, 31913, 31685
 
 -- One thing used on another: both are used up.
 local mixed = {
 	[CAKE_DOUGH] = { [6574] = CHOCOLATE_DOUGH, [TRAY] = COOKIE_TRAY }, -- bar of chocolate
 	[HOLY_DOUGH] = { [8197] = GARLIC_DOUGH }, -- bulb of garlic
 	[GARLIC_DOUGH] = { [TRAY] = GARLIC_TRAY },
+	[REED_DOUGH] = { [TRAY] = REED_TRAY },
+	[GROUND_REED] = { [TRAY] = REED_TRAY },
 	[SUGAR_CANE] = { [WHEAT] = SUGAR_OAT },
 	[WHEAT] = { [SUGAR_CANE] = SUGAR_OAT },
 }
@@ -30,10 +33,25 @@ local baked = {
 	[GARLIC_DOUGH] = { { 8194, 1 } }, -- garlic bread
 	[GARLIC_TRAY] = { { 8199, 12 }, { TRAY, 1 } }, -- garlic cookies
 	[COOKIE_TRAY] = { { 3598, 12 }, { TRAY, 1 }, counts = { "Cookie Monster", 20 } },
+	-- ASSUMED(15.40): how many of them come of one.
+	[REED_TRAY] = { { REED_BALLS, 12 }, { TRAY, 1 } },
+	[REED_DOUGH] = { { REED_BALLS, 12 } },
+	[GROUND_REED] = { { REED_BALLS, 12 } },
 }
 
 local millstones = { [1943] = true, [1944] = true, [1945] = true, [1946] = true }
 local ground = { [WHEAT] = FLOUR, [REED] = GROUND_REED }
+
+-- Cane in the machine: rum pours out of it for a while, and any container is
+-- filled there. How long is with the machine, in items.xml.
+local stills = { [5468] = 5512, [5469] = 5513 }
+
+local function distill(use, machine)
+	if use.item:remove(1) then
+		machine:become(stills[machine:type()])
+		use.player:count_toward("Homebrewed", 50)
+	end
+end
 
 local function trade(use, paid, gives)
 	return items.trade(use.player, { items = paid, gives = gives })
@@ -47,7 +65,12 @@ local function knead(use, target)
 	elseif kind(type, "fluid") then
 		dough = (fluid == WATER and DOUGH) or (fluid == MILK and CAKE_DOUGH)
 	end
-	if use.item:type() ~= FLOUR or not dough then
+	if use.item:type() == GROUND_REED then
+		dough = kind(type, "fluid") and fluid == WATER and REED_DOUGH or nil
+	elseif use.item:type() ~= FLOUR then
+		return false
+	end
+	if not dough then
 		return false
 	end
 	if trade(use, { use.item }, { { dough, 1 } }) then
@@ -59,7 +82,7 @@ end
 on.use({
 	type = {
 		FLOUR, DOUGH, HOLY_DOUGH, CAKE_DOUGH, CHOCOLATE_DOUGH, GARLIC_DOUGH, GARLIC_TRAY, COOKIE_TRAY,
-		WHEAT, SUGAR_CANE, REED,
+		WHEAT, SUGAR_CANE, REED, GROUND_REED, REED_DOUGH, REED_TRAY,
 	},
 	run = function(use)
 		local target, type = use.target, use.item:type()
@@ -69,6 +92,8 @@ on.use({
 		local with = target:type()
 		if mixed[type] and mixed[type][with] then
 			trade(use, { use.item, target }, { { mixed[type][with], 1 } })
+		elseif type == SUGAR_CANE and stills[with] then
+			distill(use, target)
 		elseif ovens[with] and baked[type] then
 			local result = baked[type]
 			if trade(use, { use.item }, result) then
@@ -83,6 +108,17 @@ on.use({
 			trade(use, { use.item }, { { ground[type], 1 } })
 		else
 			return knead(use, target)
+		end
+	end,
+})
+
+-- The candle of a cake is blown out, and a wish is made.
+local LIT_CAKE, BLOWN_CAKE = 6279, 6278
+on.use({
+	type = LIT_CAKE,
+	run = function(use)
+		if use.item:become(BLOWN_CAKE) then
+			use.player:count_toward("Make a Wish", 5)
 		end
 	end,
 })

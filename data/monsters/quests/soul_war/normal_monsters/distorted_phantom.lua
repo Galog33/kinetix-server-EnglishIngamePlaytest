@@ -18,17 +18,19 @@ monster("Distorted Phantom", {
 	loot = {
 		{ "crystal coin", chance = 74.92 },
 		{ "great spirit potion", chance = 27.01, count = 5 },
-		{ "distorted heart", chance = 6.75 },
-		{ 23529, chance = 4.82 }, -- ring of blue plasma
+		{ "distorted heart", chance = 4.95 },
+		{ "gold ingot", chance = 4.83 },
 		{ "underworld rod", chance = 4.82 },
-		{ "distorted robe", chance = 4.5 },
 		{ "violet gem", chance = 4.18 },
 		{ "springsprout rod", chance = 3.86 },
 		{ 23533, chance = 3.54 }, -- ring of red plasma
-		{ "gold ingot", chance = 2.89 },
 		{ "spellbook of warding", chance = 2.89 },
+		{ "distorted robe", chance = 2.82 },
+		{ "glacial rod", chance = 2.31 },
+		{ 23529, chance = 2.06 }, -- ring of blue plasma
 		{ 23531, chance = 1.93 }, -- ring of green plasma
-		{ "glacial rod", chance = 1.29 },
+		{ "stone skin amulet", chance = 1.36 },
+		{ "bag you desire", chance = 0.0043 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -10, earth = 50 },
@@ -44,5 +46,5 @@ monster("Distorted Phantom", {
 		{ "extended holy chain", damage = { 400, 700 }, every = 10, chance = 59, range = 7 },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.45,
+	armor = 100, defense = 100, mitigation = 3.92,
 })

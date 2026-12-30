@@ -182,7 +182,7 @@ monsters = [
     { name = "Orc Marauder", amount = 6 },
     { name = "Orc Leader", amount = 4 },
     { name = "Orc Warlord", amount = 2 },
-    { name = "Clubarc The Plunderer", amount = 1 },
+    { name = "Cublarc The Plunderer", amount = 1 },
 ]
 
 [[raid.wave]]
@@ -219,7 +219,7 @@ monsters = [
 [[raid.wave]]
 at = "5:00"
 areas = [{ at = [33079, 31389, 7], radius = 20 }]
-monsters = [{ name = "Clubarc The Plunderer", amount = 1 }]
+monsters = [{ name = "Cublarc The Plunderer", amount = 1 }]
 
 [[raid.warning]]
 at = "10:00"
@@ -261,7 +261,7 @@ monsters = [
 [[raid.wave]]
 at = "18:00"
 areas = [{ at = [33235, 31430, 7], radius = 20 }]
-monsters = [{ name = "Clubarc The Plunderer", amount = 1 }]
+monsters = [{ name = "Cublarc The Plunderer", amount = 1 }]
 
 [[raid.wave]]
 at = "30:00"
@@ -272,7 +272,7 @@ monsters = [
     { name = "Orc Shaman", amount = 3 },
     { name = "Orc Rider", amount = 5 },
     { name = "Orc Marauder", amount = 5 },
-    { name = "Clubarc The Plunderer", amount = 1 },
+    { name = "Cublarc The Plunderer", amount = 1 },
 ]
 
 # ASSUMED(15.40): how often is the usual for raids, and how many come.
@@ -413,3 +413,25 @@ areas = [
     { at = [33251, 31425, 7], radius = 3 },
 ]
 monsters = [{ name = "Fleabringer", amount = 1 }, { name = "Insect Swarm", amount = [2, 5] }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "Flamecaller Zazrak"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33185, 31225, 7], radius = 4 }, { at = [33251, 31153, 6], radius = 4 }]
+monsters = [{ name = "Flamecaller Zazrak", amount = 1 }, { name = "Lizard Legionnaire", amount = [0, 2] }, { name = "Lizard High Guard", amount = [0, 2] }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "Hatebreeder"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33098, 31101, 14], radius = 3 }, { at = [33044, 31089, 14], radius = 3 }]
+monsters = [{ name = "Hatebreeder", amount = 1 }]

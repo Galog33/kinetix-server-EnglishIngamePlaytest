@@ -1,5 +1,5 @@
 monster("Lizard Chosen", {
-	health = 3050, experience = 2200, speed = 136,
+	health = 3050, experience = 2530, speed = 136,
 	outfit = { look = 344 },
 	corpse = 10371,
 	pushes_creatures = false,
@@ -16,23 +16,24 @@ monster("Lizard Chosen", {
 	says = { "Grzzzzzzz!", "Kzzzzzzz!", "Garrrblarrrrzzzz!" },
 
 	loot = {
-		{ "small diamond", chance = 2.55, count = 5 },
 		{ "gold coin", chance = 33, count = 100 },
 		{ "gold coin", chance = 32, count = 100 },
 		{ "gold coin", chance = 32, count = 36 },
-		{ "platinum coin", chance = 2.92, count = 5 },
-		{ "tower shield", chance = 1.1 },
-		{ "lizard leather", chance = 2 },
-		{ "lizard scale", chance = 0.98, count = 3 },
-		{ "great health potion", chance = 5.35, count = 3 },
-		{ "zaoan armor", chance = 0.98 },
-		{ "zaoan helmet", chance = 0.14 },
-		{ "zaoan shoes", chance = 0.81 },
-		{ "zaoan legs", chance = 0.94 },
 		{ "spiked iron ball", chance = 9.89 },
-		{ "corrupted flag", chance = 3.35 },
+		{ "great health potion", chance = 6.82, count = 3 },
 		{ "cursed shoulder spikes", chance = 5.8 },
+		{ "corrupted flag", chance = 3.35 },
+		{ "platinum coin", chance = 2.92, count = 5 },
 		{ "scale of corruption", chance = 2.87 },
+		{ "small diamond", chance = 2.55, count = 5 },
+		{ "lizard leather", chance = 2 },
+		{ "tower shield", chance = 1.1 },
+		{ "lizard scale", chance = 0.98, count = 3 },
+		{ "zaoan armor", chance = 0.98 },
+		{ "zaoan legs", chance = 0.94 },
+		{ "zaoan shoes", chance = 0.81 },
+		{ 50152, chance = 0.557 }, -- collar of orange plasma
+		{ "zaoan helmet", chance = 0.14 },
 	},
 
 	resists = { energy = 20, earth = 100, fire = 10, ice = 10 },
@@ -46,7 +47,7 @@ monster("Lizard Chosen", {
 		{ element = "earth", damage = { 90, 180 }, chance = 10, length = 8, spread = 3, effect = "green rings" },
 	},
 
-	armor = 28, defense = 45, mitigation = 0.94,
+	armor = 28, defense = 45, mitigation = 1.48,
 	defenses = {
 		{ heals = { 75, 125 }, chance = 10, effect = "green magic" },
 	},

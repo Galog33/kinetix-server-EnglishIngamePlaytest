@@ -52,8 +52,8 @@ pub struct HunterLine<'a> {
     pub healing: u64,
 }
 
-/// ASSUMED(15.40): the time is in seconds. The client can do without the
-/// names; they always come, as they are few and it never misses one.
+/// The client can do without the names; they always come, as they are few and
+/// it never misses one.
 pub fn party_hunt(
     writer: &mut Writer,
     seconds: u32,

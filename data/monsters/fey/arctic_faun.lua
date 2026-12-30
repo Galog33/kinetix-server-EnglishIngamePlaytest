@@ -2,7 +2,7 @@ monster("Arctic Faun", {
 	health = 300, experience = 300, speed = 105,
 	outfit = { look = 980, head = 85, feet = 85 },
 	corpse = 28811,
-	pushes_items = false, prey = false,
+	prey = false,
 
 	bestiary = {
 		number = 1626, class = "fey", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "uncommon",
@@ -18,7 +18,7 @@ monster("Arctic Faun", {
 		{ "gold coin", count = 105 },
 		{ "dandelion seeds", chance = 14.87 },
 		{ "strong health potion", chance = 11.76 },
-		{ "fresh fruit", chance = 10.29 },
+		{ "fresh fruit", chance = 10.29, count = 2 },
 		{ "shimmering beetles", chance = 9.33 },
 		{ "leaf star", chance = 8.72, count = 3 },
 		{ "goat grass", chance = 7.28 },
@@ -43,5 +43,5 @@ monster("Arctic Faun", {
 		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.83,
+	armor = 30, defense = 30, mitigation = 1.31,
 })

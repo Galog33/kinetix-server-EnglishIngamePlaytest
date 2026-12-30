@@ -6,7 +6,7 @@ npc("Florentine", {
 		{ "flower bowl", buy = 6 },
 		{ "god flowers", buy = 5 },
 		{ "honey flower", buy = 5 },
-		{ "indoor plant kit", id = 2029, buy = 8 },
+		{ "indoor plant kit", id = 2982, buy = 8 },
 		{ "potted flower", buy = 5 },
 	},
 	messages = {

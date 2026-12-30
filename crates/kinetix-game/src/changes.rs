@@ -158,7 +158,7 @@ impl World {
                     ..item
                 },
                 Destination::Ground(_)
-                | Destination::Void
+                | Destination::Void(_)
                 | Destination::Post
                 | Destination::Exchange(..) => {
                     return Err(Refusal::NotPossible);

@@ -231,6 +231,7 @@ quests.use_on(GEM, {
 		if use.item:become(HEART) then
 			use.item:set_attribute("description", ("This formidable gem was hand-cut by %s."):format(use.player:name()))
 			world.effect(vortex:position(), "blue magic")
+			use.player:achieve("Gem Cutter")
 		end
 	end,
 })

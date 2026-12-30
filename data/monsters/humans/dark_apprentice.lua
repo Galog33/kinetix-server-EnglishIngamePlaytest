@@ -20,12 +20,12 @@ monster("Dark Apprentice", {
 	},
 
 	loot = {
-		{ "gold coin", chance = 7.5, count = 45 },
-		{ "wand of decay", chance = 0.11 },
-		{ "wand of dragonbreath", chance = 1.98 },
+		{ "gold coin", chance = 75.1, count = 45 },
 		{ "blank rune", chance = 8.125, count = 3 },
-		{ "health potion", chance = 2.9 },
 		{ "mana potion", chance = 2.98 },
+		{ "health potion", chance = 2.9 },
+		{ "wand of dragonbreath", chance = 1.98 },
+		{ "wand of decay", chance = 0.11 },
 		{ "reins", chance = 0.01 },
 	},
 
@@ -41,7 +41,7 @@ monster("Dark Apprentice", {
 		{ becomes = { item = 2324, lasts = 2 }, chance = 1, radius = 4, effect = "blue magic" },
 	},
 
-	armor = 16, defense = 15, mitigation = 0.3,
+	armor = 16, defense = 15, mitigation = 0.48,
 	defenses = {
 		{ heals = { 30, 40 }, chance = 15, effect = "green magic" },
 		{ becomes = { monster = "green frog", lasts = 3 }, chance = 5, aim = "target" },

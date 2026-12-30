@@ -10,20 +10,22 @@ monster("Soul-Broken Harbinger", {
 
 	avoids = { "fire", "energy" },
 
+	says = { "I bring grave news!", "Huuu huuuu huuuu!" },
+
 	loot = {
 		{ "platinum coin", count = 12 },
 		{ 30058, chance = 15.75, count = 3 }, -- ice flower
 		{ "dream essence egg", chance = 13.7 },
-		{ "elvish talisman", chance = 4.79 },
-		{ "knight legs", chance = 4.45 },
-		{ "glacier kilt", chance = 4.11 },
-		{ "glacier shoes", chance = 3.77 },
-		{ "ice rapier", chance = 3.77 },
-		{ "spellbook of mind control", chance = 2.4 },
+		{ "elvish talisman", chance = 9.59 },
+		{ "ice rapier", chance = 4.74 },
+		{ "glacier shoes", chance = 3.77, count = 2 },
+		{ "glacier kilt", chance = 3.24 },
+		{ 23529, chance = 2.63 }, -- ring of blue plasma
+		{ "knight legs", chance = 2.3 },
+		{ "tower shield", chance = 1.85 },
 		{ "crown shield", chance = 1.71 },
 		{ "wood cape", chance = 1.71 },
-		{ 23529, chance = 1.37 }, -- ring of blue plasma
-		{ "tower shield", chance = 0.68 },
+		{ "spellbook of mind control", chance = 1.24 },
 		{ 23543, chance = 0.68 }, -- collar of green plasma
 	},
 
@@ -38,7 +40,7 @@ monster("Soul-Broken Harbinger", {
 		{ element = "ice", damage = { 250, 300 }, every = 3.1, chance = 20, radius = 3, effect = "ice area" },
 	},
 
-	armor = 76, defense = 40, mitigation = 2.08,
+	armor = 76, defense = 40, mitigation = 3.31,
 	defenses = {
 		{ heals = { 200, 250 }, chance = 20, effect = "blue magic" },
 	},

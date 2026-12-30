@@ -25,7 +25,7 @@ monster("Shadow Hound", {
 		{ element = "fire", damage = { 60, 160 }, chance = 24, effect = "fire attack", missile = "fire" },
 	},
 
-	armor = 38, defense = 55, mitigation = 1.04,
+	armor = 38, defense = 55, mitigation = 1.65,
 	defenses = {
 		{ heals = { 60, 230 }, every = 1, chance = 15, effect = "blue magic" },
 	},

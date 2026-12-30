@@ -5,7 +5,7 @@ monster("Energetic Book", {
 	corpse = 28778,
 
 	bestiary = {
-		number = 1665, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		number = 1665, class = "inkborn", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Secret Library (energy section).",
 	},
 
@@ -17,20 +17,20 @@ monster("Energetic Book", {
 
 	loot = {
 		{ "platinum coin", count = 28 },
-		{ 28569, chance = 0.9, count = 8 }, -- book page
-		{ 28570, chance = 0.9, count = 7 }, -- glowing rune
-		{ "ultimate health potion", chance = 10, count = 7 },
-		{ "ultimate mana potion", chance = 10, count = 7 },
-		{ "energy ball", chance = 0.9, count = 7 },
-		{ 28566, chance = 0.8, count = 7 }, -- silken bookmark
-		{ "lightning pendant", chance = 0.5 },
-		{ "lightning boots", chance = 0.5 },
-		{ "lightning headband", chance = 0.5 },
-		{ "might ring", chance = 0.5 },
-		{ "spellweaver's robe", chance = 0.35 },
-		{ "wand of defiance", chance = 0.35 },
+		{ 28570, chance = 60.3, count = 7 }, -- glowing rune
+		{ 28569, chance = 45.3, count = 8 }, -- book page
+		{ "ultimate mana potion", chance = 15.6 },
+		{ 28566, chance = 12.8 }, -- silken bookmark
+		{ "energy ball", chance = 11.4 },
+		{ "ultimate health potion", chance = 10 },
+		{ "lightning headband", chance = 3.17 },
+		{ "lightning pendant", chance = 2.56 },
+		{ "wand of defiance", chance = 1.82 },
+		{ "lightning legs", chance = 1.71 },
+		{ "lightning boots", chance = 1.59 },
+		{ "spellweaver's robe", chance = 0.826 },
 		{ "haunted blade", chance = 0.55 },
-		{ "lightning legs", chance = 0.35 },
+		{ "might ring", chance = 0.5 },
 	},
 
 	resists = { energy = 100, earth = -10, holy = 100 },
@@ -43,5 +43,5 @@ monster("Energetic Book", {
 		{ element = "physical", damage = { 200, 700 }, every = 1.5, chance = 30, length = 8, effect = "stun" },
 	},
 
-	armor = 82, defense = 40, mitigation = 2.16,
+	armor = 82, defense = 40, mitigation = 3.45,
 })

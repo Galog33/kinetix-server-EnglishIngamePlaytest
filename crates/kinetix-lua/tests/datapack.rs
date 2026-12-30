@@ -8,7 +8,10 @@
 
 mod common;
 
-use std::fs;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+};
 
 use common::{Game, own_scripts};
 use kinetix_core::{Attribute, Data, Position};
@@ -261,4 +264,115 @@ fn nobody_gets_rich_between_two_shops() {
         }
     }
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// The prices of what each NPC trades: what players pay and what they get.
+type Shops = BTreeMap<String, BTreeMap<u16, [BTreeSet<u32>; 2]>>;
+
+fn note_prices(shops: &mut Shops, name: &str, type_id: u16, prices: [u32; 2]) {
+    let shop = shops.entry(name.to_lowercase()).or_default();
+    let known = shop.entry(type_id).or_default();
+    for (known, price) in known.iter_mut().zip(prices) {
+        if price > 0 {
+            known.insert(price);
+        }
+    }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn shops_are_as_the_official_client_tells() {
+    // They trade by talking, without a window. Cillia stands nowhere.
+    const TALKERS: [&str; 6] = ["cillia", "hjaern", "jorge", "lucius", "minzy", "ruprecht"];
+    // The client does not tell of them: the first ones are from the wiki, the
+    // rest are ours and stand nowhere.
+    const UNTOLD: [&str; 13] = [
+        "andrew lyze",
+        "buddel",
+        "elgar",
+        "archery",
+        "archery rook",
+        "battlemart",
+        "canary",
+        "imbuement assistant",
+        "rashid of island",
+        "runtel blackspark",
+        "test server",
+        "the lootmonger",
+        "zuma magehide",
+    ];
+    // Official NPCs that are not here yet.
+    const MISSING: usize = 29;
+
+    let (game, _) = Game::on_the_real_map();
+    let world = game.world.borrow();
+    let mut names = Vec::new();
+    told_as("npc", &own_scripts().join("npcs"), &mut names);
+    let mut ours = Shops::new();
+    // Some have one name in several places, and the client knows only that.
+    let mut everyone = BTreeSet::new();
+    for kind in names.iter().filter_map(|name| world.npc_kind(name)) {
+        everyone.insert(kind.name.to_lowercase());
+        for good in kind.goods.iter() {
+            let prices = [good.price, good.offer];
+            note_prices(&mut ours, &kind.name, good.type_id, prices);
+        }
+    }
+    let file = fs::read(common::content().join("items/appearances.dat")).unwrap();
+    let mut official = Shops::new();
+    for sale in kinetix_data::sales::read(&file).unwrap() {
+        note_prices(
+            &mut official,
+            &sale.npc,
+            sale.type_id,
+            [sale.price, sale.offer],
+        );
+    }
+
+    let mut wrong = Vec::new();
+    let mut missing = 0;
+    for (name, goods) in &official {
+        if TALKERS.contains(&name.as_str()) {
+            continue;
+        }
+        if !everyone.contains(name) {
+            missing += 1;
+            continue;
+        }
+        let shop = ours.remove(name).unwrap_or_default();
+        let types: BTreeSet<_> = goods.keys().chain(shop.keys()).collect();
+        for type_id in types {
+            let (told, has) = (goods.get(type_id), shop.get(type_id));
+            if told != has {
+                wrong.push(format!("{name}, {type_id}: {has:?} and not {told:?}"));
+            }
+        }
+    }
+    let untold = ours.keys().filter(|name| !UNTOLD.contains(&name.as_str()));
+    wrong.extend(untold.map(|name| format!("{name} is no trader")));
+    assert!(wrong.is_empty(), "{wrong:#?}");
+    assert!(missing <= MISSING, "{missing}");
+}
+
+/// Which creatures the bestiary holds and which of them can be a prey, as the
+/// official client 15.40 lists them. Kept as one number, for the list itself is
+/// not ours to share.
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_bestiary_holds_what_the_official_client_lists() {
+    const BEASTS: usize = 845;
+    const PREYS: usize = 641;
+    const SUM: u32 = 158119353;
+
+    let (game, _) = Game::on_the_real_map();
+    let world = game.world.borrow();
+    let beasts: Vec<_> = (0..=u16::MAX)
+        .filter_map(|race| world.beast(race).map(|kind| (race, kind.preyable)))
+        .collect();
+    let sum = beasts.iter().fold(0_u32, |sum, &(race, preyable)| {
+        let part = u32::from(race) * 2 + u32::from(preyable);
+        sum.wrapping_mul(31).wrapping_add(part)
+    });
+    let preys = beasts.iter().filter(|(_, preyable)| *preyable).count();
+    assert_eq!((beasts.len(), preys, sum), (BEASTS, PREYS, SUM));
 }

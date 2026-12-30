@@ -1,5 +1,5 @@
 local beast = {
-	health = 22300, experience = 12129, speed = 179,
+	health = 22300, experience = 13040, speed = 179,
 	outfit = { look = 1550, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39291,
 
@@ -25,12 +25,12 @@ local beast = {
 		{ "Green Crystal Shard", chance = 2.9 },
 		{ "Green Gem", chance = 2.87 },
 		{ "Orichalcum Pearl", chance = 2.64, count = 2 },
-		{ 282, chance = 2.42 }, -- Giant Shimmering Pearl (Green)
+		{ 281, chance = 2.46 }, -- giant shimmering pearl
 		{ 3039, chance = 2.42 }, -- Red Gem
 		{ "Black Pearl", chance = 2.16, count = 2 },
 	},
 
-	resists = { physical = 20, energy = 10, earth = 10, fire = 10, ice = 10, holy = 10 },
+	resists = { physical = 20, energy = 10, earth = -15, fire = 10, ice = 10, holy = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -43,7 +43,7 @@ local beast = {
 		{ element = "energy", damage = { 450, 750 }, every = 4.1, chance = 30, radius = 3, effect = "blue spark" },
 	},
 
-	armor = 97, defense = 110, mitigation = 2.57,
+	armor = 97, defense = 110, mitigation = 4.11,
 }
 
 monster("Emerald Tortoise", beast)

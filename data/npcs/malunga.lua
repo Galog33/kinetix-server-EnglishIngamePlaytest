@@ -34,6 +34,7 @@ npc("Malunga", {
 		{ "hellhound slobber", sell = 500 },
 		{ "horoscope", sell = 40 },
 		{ "incantation notes", sell = 90 },
+		{ "kollos shell", sell = 420 },
 		{ "lancet", sell = 90 },
 		{ "lizard essence", sell = 300 },
 		{ "mutated flesh", sell = 50 },

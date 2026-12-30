@@ -17,17 +17,17 @@ monster("Frost Dragon", {
 
 	loot = {
 		{ "gold coin", chance = 99.11, count = 207 },
-		{ "dragon ham", chance = 83.04, count = 2 },
+		{ "dragon ham", chance = 83.04, count = 3 },
 		{ "green mushroom", chance = 10.71 },
-		{ 7441, chance = 6.25 }, -- ice cube
 		{ 2842, chance = 8.5 }, -- book
 		{ "power bolt", chance = 5.36, count = 6 },
-		{ "golden mug", chance = 5.36 },
-		{ 3051, chance = 2.68 }, -- energy ring
-		{ "small sapphire", chance = 1.79 },
-		{ "strange helmet", chance = 0.89 },
-		{ "life crystal", chance = 0.89 },
+		{ "small sapphire", chance = 5.1 },
+		{ 3051, chance = 4.95 }, -- energy ring
+		{ 7441, chance = 4.05 }, -- ice cube
+		{ "golden mug", chance = 3.06 },
+		{ "life crystal", chance = 0.596 },
 		{ "shard", chance = 0.52 },
+		{ "strange helmet", chance = 0.465 },
 		{ "ice rapier", chance = 0.31 },
 		{ "tower shield", chance = 0.29 },
 		{ "royal helmet", chance = 0.23 },
@@ -35,7 +35,7 @@ monster("Frost Dragon", {
 		{ "dragon slayer", chance = 0.1 },
 	},
 
-	resists = { physical = 5, earth = 100, fire = 100, ["life drain"] = 100, ice = 100, death = 10 },
+	resists = { physical = 5, fire = 100, ["life drain"] = 100, ice = 100, death = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -49,7 +49,7 @@ monster("Frost Dragon", {
 		{ slows = { by = 0.6, lasts = 12 }, chance = 20, radius = 4, effect = "ice area", aim = "target" },
 	},
 
-	armor = 38, defense = 45, mitigation = 1.07,
+	armor = 38, defense = 45, mitigation = 1.69,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.29, lasts = 5 }, chance = 15, effect = "red magic" },

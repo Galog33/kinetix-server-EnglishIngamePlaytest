@@ -10,10 +10,14 @@ mod bigfoots_burden;
 mod classics;
 #[path = "../common/mod.rs"]
 mod common;
+mod deeds;
+mod fairies;
 mod farmine;
 mod feyrist;
+mod grimvale;
 mod hunting;
 mod rathleton;
+mod spoken_trades;
 mod svargrond;
 mod wrath;
 

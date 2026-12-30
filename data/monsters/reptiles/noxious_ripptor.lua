@@ -1,10 +1,10 @@
 local beast = {
-	health = 22700, experience = 13190, speed = 180,
+	health = 22700, experience = 14180, speed = 180,
 	outfit = { look = 1558, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39323,
 
 	bestiary = {
-		number = 2276, class = "reptile", kills = { 50, 500, 5000 }, points = 100, stars = 5, occurrence = "uncommon",
+		number = 2276, class = "reptile", kills = { 50, 500, 5000 }, points = 100, stars = 5,
 		places = "Crystal Enigma",
 	},
 
@@ -14,7 +14,7 @@ local beast = {
 
 	loot = {
 		{ "Crystal Coin", chance = 26.77, count = 2 },
-		{ "Ripptor Scales", chance = 12.85 },
+		{ "Ripptor Scales", chance = 12.85, count = 2 },
 		{ "Ultimate Health Potion", chance = 10.57, count = 2 },
 		{ "Ripptor Claw", chance = 8.28, count = 2 },
 		{ "Serpent Sword", chance = 1.44 },
@@ -33,7 +33,7 @@ local beast = {
 		{ "noxious ripptor wave", damage = { 450, 750 }, every = 4.5, chance = 30 },
 	},
 
-	armor = 82, defense = 110,
+	armor = 82, defense = 110, mitigation = 3.5,
 }
 
 monster("Noxious Ripptor", beast)

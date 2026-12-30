@@ -11,27 +11,29 @@ monster("Deepworm", {
 	retarget = { every = 5, chance = 10 },
 	avoids = { "fire" },
 
+	says = { "bluuuuuure", "slurp slurp ... slurp" },
+
 	loot = {
 		{ "deepworm jaws", chance = 24.01 },
-		{ 3052, chance = 7.32 }, -- life ring
-		{ "meat", chance = 19.66, count = 4 },
-		{ "ham", chance = 19.66, count = 4 },
 		{ "wood mushroom", chance = 22.28 },
-		{ "dark mushroom", chance = 14.96 },
+		{ "meat", chance = 19.66 },
+		{ "ham", chance = 19.66 },
 		{ "green mushroom", chance = 18.52 },
-		{ "green crystal shard", chance = 5.36 },
-		{ 27593, chance = 13.21, count = 2 }, -- deepworm spike roots
+		{ "dark mushroom", chance = 14.96 },
+		{ 27593, chance = 13.21 }, -- deepworm spike roots
 		{ "deepworm spikes", chance = 9.88 },
-		{ "small enchanted amethyst", chance = 3.43, count = 2 },
+		{ 3052, chance = 7.32 }, -- life ring
+		{ "green crystal shard", chance = 5.36 },
 		{ "terra amulet", chance = 5.06 },
-		{ "springsprout rod", chance = 1.12 },
+		{ "small enchanted amethyst", chance = 3.43, count = 2 },
 		{ "sacred tree amulet", chance = 2.39 },
-		{ 281, chance = 0.86 }, -- giant shimmering pearl (green)
-		{ "suspicious device", chance = 0.53 },
+		{ "suspicious device", chance = 1.71 },
+		{ "springsprout rod", chance = 1.12 },
+		{ 282, chance = 0.769 }, -- giant shimmering pearl
 	},
 
 	resists = { earth = 20, fire = -20 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 300 } },
@@ -39,5 +41,5 @@ monster("Deepworm", {
 		{ element = "earth", damage = { 200, 400 }, chance = 15, length = 3, spread = 3, effect = "poison area" },
 	},
 
-	armor = 73, defense = 5, mitigation = 1.88,
+	armor = 73, defense = 5, mitigation = 2.99,
 })

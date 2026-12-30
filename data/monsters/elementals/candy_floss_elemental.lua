@@ -27,6 +27,7 @@ monster("Candy Floss Elemental", {
 		{ "opal", chance = 3.26 },
 		{ "rainbow quartz", chance = 3.03, count = 2 },
 		{ "violet crystal shard", chance = 2.45 },
+		{ "might ring", chance = 2.15 },
 		{ "wad of fairy floss", chance = 1.69 },
 		{ "violet gem", chance = 1.5 },
 		{ "milk chocolate coin", chance = 0.92, count = 10 },
@@ -45,5 +46,5 @@ monster("Candy Floss Elemental", {
 		{ element = "energy", damage = { 160, 300 }, chance = 20, range = 6, radius = 2, effect = "pixie explosion", missile = "small ice", aim = "target" },
 	},
 
-	armor = 45, defense = 45, mitigation = 1.26,
+	armor = 45, defense = 45, mitigation = 2,
 })

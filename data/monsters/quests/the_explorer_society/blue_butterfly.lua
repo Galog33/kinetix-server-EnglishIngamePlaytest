@@ -4,7 +4,7 @@ monster("Blue Butterfly", {
 	outfit = { look = 227 },
 	race = "venom",
 	corpse = 4993,
-	pushable = true, hostile = false, pushes_creatures = false,
+	pushes_items = false, pushable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 227, class = "vermin", kills = { 5, 10, 25 }, points = 1, stars = 0,
@@ -16,5 +16,5 @@ monster("Blue Butterfly", {
 	distance = 6, flees_below = 2,
 	avoids = { "fire", "energy", "poison" },
 
-	armor = 10, defense = 5,
+	armor = 0, defense = 5, mitigation = 0.56,
 })

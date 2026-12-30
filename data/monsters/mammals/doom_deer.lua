@@ -21,14 +21,14 @@ monster("Doom Deer", {
 	},
 
 	resists = { energy = 100, ["life drain"] = 100, drown = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 100 } },
 		{ element = "energy", damage = { 35, 55 }, every = 4, chance = 30, length = 5, effect = "big clouds" },
 	},
 
-	armor = 19, defense = 35, mitigation = 0.7,
+	armor = 19, defense = 35, mitigation = 1.09,
 	defenses = {
 		{ hastens = { by = 0.4, lasts = 8 }, every = 3, chance = 30, effect = "red magic" },
 	},

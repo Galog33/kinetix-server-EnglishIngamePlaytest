@@ -46,5 +46,5 @@ monster("Bulltaur Alchemist", {
 		{ "bulltaur avalanche", damage = { 350, 450 }, chance = 20 },
 	},
 
-	armor = 67, defense = 67, mitigation = 2.11,
+	armor = 67, defense = 67, mitigation = 3.36,
 })

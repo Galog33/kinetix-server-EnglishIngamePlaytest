@@ -15,6 +15,8 @@ monster("Amenef the Burning", {
 		{ "slightly rusted legs", chance = 1.392 },
 		{ "slightly rusted armor", chance = 1.203 },
 		{ "guardian halberd", chance = 1.139 },
+		{ "tagralt-inlaid scabbard", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ "sea horse figurine", chance = 0.91 }, -- ASSUMED(15.40): the chance
 		{ 3097, chance = 0.886 }, -- dwarven ring
 		{ "mastermind potion", chance = 0.823 },
 		{ "doublet", chance = 0.633 },

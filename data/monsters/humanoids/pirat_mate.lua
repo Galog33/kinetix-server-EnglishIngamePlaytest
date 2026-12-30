@@ -9,18 +9,20 @@ monster("Pirat Mate", {
 		places = "The Wreckoning",
 	},
 
-	flees_below = 50, steady = 70,
+	steady = 70,
 	avoids = { "poison" },
 
+	says = { "Ahoy, me hearties!", "You are feeding the fish tonight!", "Dance the hempen jig!" },
+
 	loot = {
+		{ "cyan crystal fragment", chance = 15.4 },
 		{ "pirate coin", chance = 10, count = 10 },
-		{ "cyan crystal fragment", chance = 10 },
 		{ "small diamond", chance = 10 },
 		{ "red crystal fragment", chance = 10 },
 		{ "mouldy powder", chance = 9 },
-		{ "pirat's tail", chance = 7 },
+		{ "pirat's tail", chance = 8.86 },
+		{ "fire sword", chance = 6.38 },
 		{ 3039, chance = 6 }, -- red gem
-		{ "fire sword", chance = 5 },
 		{ "small emerald", chance = 5 },
 		{ "onyx chip", chance = 4 },
 		{ "shark fins", chance = 4 },
@@ -39,7 +41,7 @@ monster("Pirat Mate", {
 		{ "energy wave", damage = { 80, 140 }, chance = 10 },
 	},
 
-	armor = 75, defense = 20, mitigation = 1.94,
+	armor = 75, defense = 20, mitigation = 3.08,
 	defenses = {
 		{ heals = { 30, 60 }, chance = 10, effect = "blue magic" },
 	},

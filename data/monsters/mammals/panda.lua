@@ -2,7 +2,7 @@ monster("Panda", {
 	health = 80, experience = 23, speed = 78,
 	outfit = { look = 123 },
 	corpse = 6049,
-	mana = 300, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, mana = 300, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 123, class = "mammal", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -28,5 +28,5 @@ monster("Panda", {
 		{ "melee", damage = { 0, 20 } },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.2,
+	armor = 8, defense = 10, mitigation = 0.32,
 })

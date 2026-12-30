@@ -24,7 +24,7 @@ quests.want("pick", {
 		else
 			stone:become(CRUSHED)
 			world.monster("Frazzlemaw", place)
-			use.player:message("Crushing the stone yields nothing but slightly finer, yet still unusable rubber.")
+			use.player:message("Crushing the stone yields nothing but slightly finer, yet still unusable rubble.")
 		end
 		after(BACK_AFTER * 1000, function()
 			local here = world.tile(place)

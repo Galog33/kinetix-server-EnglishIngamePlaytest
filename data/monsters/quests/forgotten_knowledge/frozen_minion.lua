@@ -16,7 +16,7 @@ monster("Frozen Minion", {
 		{ "frozen minion beam", chance = 25 },
 	},
 
-	armor = 7, defense = 9, mitigation = 0.3,
+	armor = 7, defense = 9, mitigation = 0.48,
 	defenses = {
 		{ "frozen minion heal", chance = 15 },
 	},

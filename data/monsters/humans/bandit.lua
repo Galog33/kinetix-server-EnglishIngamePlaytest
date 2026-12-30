@@ -34,5 +34,5 @@ monster("Bandit", {
 		{ "melee", damage = { 0, 45 } },
 	},
 
-	armor = 11, defense = 15, mitigation = 0.43,
+	armor = 11, defense = 15, mitigation = 0.68,
 })

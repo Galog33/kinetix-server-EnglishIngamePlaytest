@@ -17,25 +17,25 @@ monster("Devourer", {
 
 	loot = {
 		{ 3031, count = 165 }, -- gold coin
-		{ 3035, chance = 9.1, count = 2 }, -- platinum coin
-		{ 21182, chance = 1.67 }, -- glob of glooth
-		{ 3034, chance = 0.94 }, -- talon
-		{ 3029, chance = 1.17, count = 3 }, -- small sapphire
-		{ 3033, chance = 1.03, count = 3 }, -- small amethyst
-		{ 9057, chance = 1.03, count = 3 }, -- small topaz
-		{ 3032, chance = 1.17, count = 3 }, -- small emerald
-		{ 3030, chance = 1.19, count = 3 }, -- small ruby
-		{ 3028, chance = 1.05, count = 3 }, -- small diamond
-		{ 3037, chance = 1.09 }, -- yellow gem
-		{ 3038, chance = 0.1 }, -- green gem
+		{ 3035, chance = 55.5, count = 2 }, -- platinum coin
+		{ 21182, chance = 13.8 }, -- glob of glooth
+		{ 3030, chance = 5.76, count = 3 }, -- small ruby
+		{ 3029, chance = 5.64, count = 3 }, -- small sapphire
+		{ 3032, chance = 5.61, count = 3 }, -- small emerald
+		{ 3033, chance = 5.52, count = 3 }, -- small amethyst
+		{ 9057, chance = 5.47, count = 3 }, -- small topaz
+		{ 3028, chance = 5.47, count = 3 }, -- small diamond
+		{ 21180, chance = 2.73 }, -- glooth axe
+		{ 21178, chance = 2.69 }, -- glooth club
+		{ 21179, chance = 2.62 }, -- glooth blade
+		{ 3034, chance = 2.35 }, -- talon
+		{ 21158, chance = 1.61 }, -- glooth spear
+		{ 3037, chance = 1.55, count = 2 }, -- yellow gem
+		{ 8084, chance = 0.954 }, -- springsprout rod
+		{ 21183, chance = 0.949 }, -- glooth amulet
+		{ 3065, chance = 0.688 }, -- terra rod
 		{ 21164, chance = 0.21 }, -- glooth cape
-		{ 21183, chance = 0.13 }, -- glooth amulet
-		{ 21179, chance = 0.35 }, -- glooth blade
-		{ 21178, chance = 0.51 }, -- glooth club
-		{ 21180, chance = 0.39 }, -- glooth axe
-		{ 21158, chance = 0.37 }, -- glooth spear
-		{ 8084, chance = 0.25 }, -- springsprout rod
-		{ 3065, chance = 0.26 }, -- terra rod
+		{ 3038, chance = 0.1 }, -- green gem
 	},
 
 	resists = { energy = -5, earth = 100, ice = 15, death = 10 },
@@ -51,7 +51,7 @@ monster("Devourer", {
 		{ element = "earth", damage = { 120, 135 }, chance = 7, radius = 4, effect = "green rings" },
 	},
 
-	armor = 45, defense = 25, mitigation = 1.46,
+	armor = 53, defense = 25, mitigation = 2.31,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 6, effect = "green magic" },
 	},

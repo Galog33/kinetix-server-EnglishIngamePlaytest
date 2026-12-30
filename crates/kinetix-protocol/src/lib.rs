@@ -83,7 +83,7 @@ pub use combat::{
     open_fights, resting, spell_waits, target_lost, unjustified, use_waits,
 };
 pub use dialog::{Dialog, DialogAnswer, dialog};
-pub use effects::{effect, effect_ended, missile, sound};
+pub use effects::{Maker, effect, effect_ended, missile, sound};
 pub use exiva::{ExivaView, exiva_options, exiva_suppressed};
 pub use extended::{
     BonusLine, BonusLineKind, ExtendedRequest, PowerKind, PowerLine, bonuses, extended_allowed,

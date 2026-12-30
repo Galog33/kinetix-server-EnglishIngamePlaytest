@@ -11,14 +11,16 @@ monster("Troll Guard", {
 
 	retarget = { every = 5, chance = 20 },
 	prefers = { nearest = 100 },
-	flees_below = 17,
+	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ 3003, chance = 10 }, -- rope
 		{ "gold coin", chance = 58, count = 12 },
-		{ "studded club", chance = 3 },
 		{ "meat", chance = 14, count = 2 },
+		{ 3003, chance = 10 }, -- rope
+		{ "studded club", chance = 3 },
+		{ "bunch of troll hair", chance = 0.693 },
+		{ "silver amulet", chance = 0.12 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
@@ -27,5 +29,5 @@ monster("Troll Guard", {
 		{ "melee", damage = { 0, 9 } },
 	},
 
-	armor = 4, defense = 2, mitigation = 0.15,
+	armor = 4, defense = 2, mitigation = 0.24,
 })

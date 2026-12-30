@@ -1,6 +1,6 @@
 local emperor = include("quests/emperor")
 
-npc("Chartan", {
+local chartan = npc("Chartan", {
 	outfit = { look = 338 },
 	shop = {
 		{ "avalanche rune", buy = 64 },
@@ -49,7 +49,9 @@ npc("Chartan", {
 	messages = {
 		greet = "Great Znake forgive me to converze wiz ziz unworzy blankzkin.",
 	},
-}):answers({
+})
+
+chartan:answers({
 	emperor.step({
 		from = 2,
 		says = "Mhm, what are you doing here. Who zent you?",
@@ -92,3 +94,7 @@ npc("Chartan", {
 		},
 	}),
 })
+
+chartan:answers(include("quests/rebel_talk").answers("chartan", function(player)
+	return player:quest("U8_6.WrathOfTheEmperor.Mission11") >= 2
+end))

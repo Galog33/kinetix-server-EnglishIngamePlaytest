@@ -10,25 +10,27 @@ monster("Werehyaena Shaman", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 30,
 	avoids = { "energy" },
+
+	says = { "Curse ... you!", "Grrr!", "Snarl!" },
 
 	loot = {
 		{ "platinum coin" },
 		{ "great mana potion", chance = 20.07 },
 		{ "werehyaena nose", chance = 15.55 },
-		{ "small amethyst", chance = 10.84 },
+		{ "small amethyst", chance = 10.84, count = 2 },
 		{ "green crystal splinter", chance = 9.12 },
 		{ "hailstorm rod", chance = 6.43 },
 		{ "doublet", chance = 5.39 },
 		{ "brown crystal splinter", chance = 5.03 },
 		{ "wand of starstorm", chance = 4.92 },
-		{ "small enchanted emerald", chance = 4.63 },
+		{ "small enchanted emerald", chance = 4.63, count = 5 },
 		{ 3091, chance = 4.49 }, -- sword ring
 		{ "wand of voodoo", chance = 3.99 },
 		{ "protection amulet", chance = 2.66 },
+		{ "black shield", chance = 2.63 },
+		{ "moonlight crystals", chance = 1.25 },
 		{ "werehyaena talisman", chance = 0.65 },
-		{ "moonlight crystals", chance = 0.61 },
 		{ "werehyaena trophy", chance = 0.14 },
 	},
 
@@ -44,6 +46,7 @@ monster("Werehyaena Shaman", {
 	},
 
 	armor = 38,
+	mitigation = 1.44,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "blue magic" },
 	},

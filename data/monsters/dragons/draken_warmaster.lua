@@ -20,14 +20,14 @@ monster("Draken Warmaster", {
 		{ "bone shoulderplate", chance = 12.84 },
 		{ "zaoan halberd", chance = 8.93 },
 		{ "warmaster's wristguards", chance = 7.02 },
-		{ "great health potion", chance = 3.71, count = 3 },
+		{ "great health potion", chance = 5.04, count = 3 },
 		{ "ultimate health potion", chance = 3.41 },
-		{ "zaoan shoes", chance = 2.61 },
 		{ "tower shield", chance = 2.31 },
+		{ "zaoan shoes", chance = 2.03 },
 		{ "small ruby", chance = 1.81, count = 5 },
-		{ "zaoan legs", chance = 1.3 },
-		{ "zaoan armor", chance = 0.6 },
-		{ "drakinata", chance = 0.6 },
+		{ "zaoan legs", chance = 0.94 },
+		{ "drakinata", chance = 0.828 },
+		{ "zaoan armor", chance = 0.792 },
 		{ "ring of the sky", chance = 0.22 },
 	},
 
@@ -39,7 +39,7 @@ monster("Draken Warmaster", {
 		{ element = "fire", damage = { 240, 520 }, chance = 10, length = 4, spread = 3, effect = "explosion hit" },
 	},
 
-	armor = 55, defense = 40,
+	armor = 55, defense = 40, mitigation = 2.54,
 	defenses = {
 		{ heals = { 510, 600 }, chance = 10, effect = "blue magic" },
 	},

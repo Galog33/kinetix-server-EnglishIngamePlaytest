@@ -16,15 +16,15 @@ monster("Orc Spearman", {
 	says = { "Ugaar!" },
 
 	loot = {
+		{ "meat", chance = 30.2 },
 		{ "gold coin", chance = 25.05, count = 11 },
 		{ "spear", chance = 17.44 },
-		{ "machete", chance = 3 },
 		{ "studded legs", chance = 10 },
 		{ "studded helmet", chance = 9 },
-		{ "meat", chance = 30.2 },
-		{ "orc tooth", chance = 0.15 },
+		{ "machete", chance = 3 },
 		{ "orc leather", chance = 2.3 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ 23986, chance = 2.07 }, -- heavy old tome
+		{ "orc tooth", chance = 0.15 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 20, death = -10 },
@@ -34,5 +34,5 @@ monster("Orc Spearman", {
 		{ element = "physical", damage = { 0, 30 }, chance = 20, range = 7, missile = "spear" },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.3,
+	armor = 6, defense = 10, mitigation = 0.48,
 })

@@ -43,5 +43,5 @@ monster("Askarak Demon", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 10, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 35, defense = 15, mitigation = 1.04,
+	armor = 35, defense = 15, mitigation = 1.65,
 })

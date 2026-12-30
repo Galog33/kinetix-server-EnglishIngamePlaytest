@@ -37,7 +37,7 @@ monster("Monk", {
 		{ "melee", damage = { 0, 130 } },
 	},
 
-	armor = 25, defense = 30, mitigation = 1.37,
+	armor = 25, defense = 30, mitigation = 2.18,
 	defenses = {
 		{ heals = { 30, 50 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },

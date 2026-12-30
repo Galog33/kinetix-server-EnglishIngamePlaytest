@@ -23,9 +23,12 @@ monster("Horestis", {
 		{ 238, chance = 10, count = 3 }, -- great mana potion
 		{ 239, chance = 5, count = 4 }, -- great health potion
 		{ 3334, chance = 5 }, -- pharaoh sword
+		{ "slightly rusted armor", chance = 4.7 }, -- ASSUMED(15.40): the chance
 		{ 10290, chance = 2.5 }, -- mini mummy
 		{ 8897, chance = 2.5 }, -- heavily rusted legs
 		{ 3335, chance = 2.5 }, -- twin axe
+		{ "slightly rusted legs", chance = 1.96 },
+		{ "golden armor", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -5, energy = 5, earth = 50, ["life drain"] = 100, ice = 20, death = 100 },

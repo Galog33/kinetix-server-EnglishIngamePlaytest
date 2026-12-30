@@ -45,9 +45,15 @@ monster("Lloyd", {
 		{ "violet gem", chance = 7.69 },
 		{ "spellweaver's robe", chance = 5.13 },
 		{ "demon helmet", chance = 5.13 },
+		{ "magic sulphur", chance = 5.02 },
+		{ "piece of royal steel", chance = 3.16, count = 2 },
 		{ "boots of haste", chance = 2.56 },
+		{ "rift lance", chance = 1.98 },
+		{ "enchanted chicken wing", chance = 1.1 },
+		{ "lunar staff", chance = 0.99 },
 		{ 24959, chance = 0.5, unique = true }, -- part of a rune
 		{ "pillow backpack", chance = 0.256 },
+		{ "spellbook of enlightenment", chance = 0.19 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = 5, holy = 10, death = 50 },
@@ -61,7 +67,7 @@ monster("Lloyd", {
 		{ "lloyd wave3", damage = { 430, 660 }, chance = 12 },
 	},
 
-	armor = 55, defense = 55, mitigation = 2.35,
+	armor = 55, defense = 55, mitigation = 3.74,
 	defenses = {
 		{ heals = { 180, 250 }, chance = 15 },
 	},

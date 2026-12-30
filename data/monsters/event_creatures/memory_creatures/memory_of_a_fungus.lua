@@ -8,11 +8,12 @@ monster("Memory of a Fungus", {
 
 	loot = {
 		{ "gold coin", count = 200 },
-		{ "great mana potion", chance = 4.96, count = 2 },
-		{ "strong health potion", chance = 5.04, count = 2 },
 		{ "mushroom pie", chance = 17.13, count = 3 },
-		{ "great health potion", chance = 4.95, count = 2 },
 		{ 37531, chance = 5.155 }, -- candy floss
+		{ "strong health potion", chance = 5.04, count = 2 },
+		{ "great mana potion", chance = 4.96, count = 2 },
+		{ "great health potion", chance = 4.95, count = 2 },
+		{ "strong mana potion", chance = 4.55 },
 		{ "yellow gem", chance = 4 },
 	},
 
@@ -29,7 +30,7 @@ monster("Memory of a Fungus", {
 		{ over_time = { condition = "poison", total = { 50, 180 }, every = 2 }, chance = 10, range = 7, radius = 3, effect = "poison hit" },
 	},
 
-	armor = 70, mitigation = 1.4,
+	armor = 70, mitigation = 2.23,
 	defenses = {
 		{ heals = { 225, 380 }, chance = 10, effect = "blue magic" },
 		{ invisible = 10, chance = 15, effect = "blue magic" },

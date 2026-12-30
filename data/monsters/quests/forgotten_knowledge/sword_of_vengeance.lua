@@ -15,7 +15,7 @@ monster("Sword of Vengeance", {
 		{ element = "energy", damage = { 40, 100 }, chance = 15, length = 4, effect = "energy hit" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.7,
+	armor = 30, defense = 30, mitigation = 1.12,
 	defenses = {
 		{ heals = { 100, 225 }, chance = 20, effect = "burning" },
 	},

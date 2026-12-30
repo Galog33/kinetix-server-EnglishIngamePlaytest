@@ -2,7 +2,7 @@ monster("Penguin", {
 	health = 33, experience = 1, speed = 58,
 	outfit = { look = 250 },
 	corpse = 7334,
-	mana = 290, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 290, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 318, class = "bird", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -26,5 +26,5 @@ monster("Penguin", {
 		{ "melee", damage = { 0, 3 } },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.07,
+	armor = 2, defense = 5, mitigation = 0.12,
 })

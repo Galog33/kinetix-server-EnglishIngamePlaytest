@@ -18,9 +18,9 @@ monster("Cave Rat", {
 
 	loot = {
 		{ "gold coin", chance = 85, count = 2 },
-		{ "cookie", chance = 0.75 },
 		{ 3607, chance = 30 }, -- cheese
 		{ "worm", chance = 9.7, count = 2 },
+		{ "cookie", chance = 0.945 },
 	},
 
 	resists = { fire = -10 },
@@ -29,5 +29,5 @@ monster("Cave Rat", {
 		{ "melee", damage = { 0, 10 } },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.1,
+	armor = 1, defense = 5, mitigation = 0.16,
 })

@@ -19,5 +19,5 @@ monster("Mearidion", {
 		{ element = "death", damage = { 40, 90 }, chance = 45, range = 6, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1,
+	armor = 30, defense = 30, mitigation = 1.59,
 })

@@ -2,7 +2,7 @@ monster("Manta Ray", {
 	health = 680, experience = 125, speed = 84,
 	outfit = { look = 449 },
 	corpse = 13849,
-	illusionable = true, pushes_items = false, prey = false,
+	illusionable = true, prey = false,
 
 	bestiary = {
 		number = 779, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
@@ -27,5 +27,5 @@ monster("Manta Ray", {
 		{ element = "energy", damage = { 50, 110 }, chance = 10, length = 4, effect = "energy hit" },
 	},
 
-	armor = 42, defense = 15, mitigation = 1.37,
+	armor = 42, defense = 15, mitigation = 2.18,
 })

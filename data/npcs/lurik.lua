@@ -1,3 +1,5 @@
+local trench = include("quests/frozen_trench")
+
 local npcHandler = npc("Lurik", {
 	job = "sailor",
 	outfit = { look = 133, head = 38, body = 94, legs = 96, feet = 116, addons = 3 },
@@ -77,6 +79,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 35)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission09, 1) -- Questlog The Ice Islands Quest, Formorgar Mines 1: The Mission
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.FormorgarMinesDoor, 1)
+		elseif trench.may_begin(player:own()) then
+			npcHandler:say(trench.offer, npc, creature)
+			npcHandler:setTopic(playerId, 4)
+		elseif trench.at(player:own()) == trench.SENT then
+			npcHandler:say(trench.waits, npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		elseif trench.at(player:own()) == trench.FOUND then
+			npcHandler:say(trench.thanks, npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			trench.report(player:own())
 		end
 	elseif MsgContains(message, "yes") then
 		-- ISLAND OF DRAGONS
@@ -91,6 +103,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheIslandofDragons, 57)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 57)
 			-- ISLAND OF DRAGONS
+		elseif npcHandler:getTopic(playerId) == 4 then
+			npcHandler:say(trench.tells, npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			trench.begin(player:own())
 		elseif npcHandler:getTopic(playerId) == 2 then
 			npcHandler:say("Excellent. Just report about your mission when you got the memory crystal.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 33)

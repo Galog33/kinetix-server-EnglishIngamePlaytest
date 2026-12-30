@@ -14,14 +14,14 @@ monster("Ahau", {
 
 	loot = {
 		{ "gold coin", count = 100 },
-		{ "the living idol of tukh" },
 		{ "rotten feather", chance = 50 },
 		{ "great health potion", chance = 40, count = 5 },
-		{ "great spirit potion", chance = 25.53 },
 		{ "great mana potion", chance = 34.04, count = 5 },
 		{ "ritual tooth", chance = 32.98 },
+		{ "great spirit potion", chance = 25.53 },
+		{ "bar of gold", chance = 19.2, count = 2 },
+		{ "gold-brocaded cloth", chance = 14.3 },
 		{ "diamond", chance = 5.32, count = 8 },
-		{ "amber with a bug", chance = 3.19 },
 		{ "amber", chance = 5.32 },
 		{ 23533, chance = 3.5 }, --ring of red plasma
 		{ 23531, chance = 3.5 }, --ring of green plasma
@@ -29,10 +29,13 @@ monster("Ahau", {
 		{ 23544, chance = 3.5 }, --collar of red plasma
 		{ 23542, chance = 3.5 }, --collar of blue plasma
 		{ 23543, chance = 3.5 }, --collar of green plasma
+		{ "amber with a bug", chance = 3.19 },
+		{ "the living idol of tukh", chance = 1.65 },
 		{ "broken iks headpiece", chance = 1 },
 		{ "broken macuahuitl", chance = 1 },
 		{ "broken iks faulds", chance = 1 },
 		{ "broken iks cuirass", chance = 1 },
+		{ "broken iks sandals", chance = 0.235 },
 	},
 
 	resists = { energy = 5, earth = 100, fire = 5, death = 100 },

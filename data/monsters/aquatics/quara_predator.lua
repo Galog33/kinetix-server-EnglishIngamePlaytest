@@ -39,7 +39,7 @@ monster("Quara Predator", {
 		{ "melee", damage = { 0, 473 }, effect = "blood" },
 	},
 
-	armor = 40, defense = 45, mitigation = 1.46,
+	armor = 40, defense = 45, mitigation = 2.31,
 	defenses = {
 		{ hastens = { by = 0.27, lasts = 5 }, chance = 15, effect = "green magic" },
 		{ heals = { 25, 75 }, chance = 10, effect = "blue magic" },

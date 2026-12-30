@@ -25,14 +25,16 @@ monster("Infernal Phantom", {
 		{ "underworld rod", chance = 3.83 },
 		{ "fire axe", chance = 3.63 },
 		{ "wand of starstorm", chance = 3.43 },
-		{ "glorious axe", chance = 3.23 },
 		{ "infernal robe", chance = 2.62 },
-		{ "chaos mace", chance = 2.42 },
 		{ "titan axe", chance = 2.02 },
+		{ "glorious axe", chance = 2.01 },
 		{ "wand of voodoo", chance = 1.61 },
 		{ "crystal mace", chance = 1.61 },
 		{ "war axe", chance = 1.41 },
 		{ "warrior's axe", chance = 1.41 },
+		{ "chaos mace", chance = 1.39 },
+		{ "stone skin amulet", chance = 0.421 },
+		{ "bag you desire", chance = 0.013 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -10, energy = 1, earth = -10, fire = 80, ice = -20, holy = -20, death = 100 },
@@ -47,5 +49,5 @@ monster("Infernal Phantom", {
 		{ element = "death", damage = { 850, 1200 }, every = 3, chance = 24, range = 7, radius = 3, effect = "death area", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.45,
+	armor = 100, defense = 100, mitigation = 3.92,
 })

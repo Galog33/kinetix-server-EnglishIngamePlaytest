@@ -40,5 +40,5 @@ monster("Crypt Defiler", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 7, radius = 1, missile = "throwing star", aim = "target" },
 	},
 
-	armor = 6, defense = 15, mitigation = 0.41,
+	armor = 6, defense = 15, mitigation = 0.64,
 })

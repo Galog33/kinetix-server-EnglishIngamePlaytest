@@ -1,17 +1,22 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- The Mummy's Curse: five jars hold the curse in the tomb of Horestis. Once all
--- are broken the wall of bones falls and he rises. All is as before the next
--- day.
+-- The Mummy's Curse: five jars, one on each floor, hold the curse in the tomb
+-- of Horestis. The day after a jar is broken its floor has lost its undead. Once
+-- all are broken the wall of bones falls and he rises. The day after he is
+-- killed the whole tomb is in the hands of robbers and vermin, and his Honour
+-- Guards walk the desert; once enough of them have fallen, all is as before.
 -- ASSUMED(15.40): that one try in ten breaks a jar; players tell of ten to
--- eighty tries. The other rules are those told on TibiaWiki.
+-- eighty tries. Also how many guards it takes, or else how many days, and who
+-- takes the place of whom. The other rules are those told on TibiaWiki.
+local changes = include("world_changes")
 local places = include("quests/places")
 local at = world.position
 
 local WHOLE, BROKEN, BONES = 12511, 12506, 1603
 local ONE_IN, SCARED_FOR = 10, 3600 -- seconds
 local SCARED = "mummys_curse"
+local GUARDS, MOST_DAYS = 100, 5
 
 local jars = {
 	at(32991, 32721, 8), at(32940, 32778, 9), at(32985, 32772, 10), at(32936, 32752, 11), at(32979, 32737, 12),
@@ -20,21 +25,93 @@ local wall = world.between(at(32941, 32754, 12), at(32944, 32754, 12))
 local BEFORE_WALL, RISES_AT = at(32943, 32753, 12), at(32943, 32791, 12)
 local horestis
 
-local function all_broken()
-	for _, jar in ipairs(jars) do
-		if places.find(WHOLE, jar) then
-			return false
-		end
-	end
-	return true
+-- Each bit is a jar that was broken.
+local broken = changes.counter("mummys_curse.broken")
+local desecrated = changes.counter("mummys_curse.desecrated") -- 1 once he is killed, 2 from the next day on
+local guards = changes.counter("mummys_curse.guards")
+local passed = changes.counter("mummys_curse.days")
+
+local ALL = 2 ^ #jars - 1
+
+local function is_broken(index)
+	return math.floor(broken.get() / 2 ^ (index - 1)) % 2 == 1
 end
+
+---------------------------------------------------------------- who lives there
+
+local undead = {
+	["ghoulish hyaena"] = true, ["tomb servant"] = true, ["sacred spider"] = true, ["clay guardian"] = true,
+	["grave guard"] = true, ["elder mummy"] = true, ["sandstone scorpion"] = true, ["death priest"] = true,
+}
+local floors = {}
+for index, robbers in ipairs({
+	{ "Skeleton", "Insect Swarm", "Larva", "Scorpion", "Nomad", "Grave Robber" },
+	{ "Skeleton", "Insect Swarm", "Larva", "Scorpion", "Honour Guard", "Nomad", "Grave Robber", "Crypt Defiler", "Dark Apprentice" },
+	{ "Insect Swarm", "Larva", "Honour Guard", "Grave Robber", "Crypt Defiler", "Dark Apprentice", "Squidgy Slime" },
+	{ "Larva", "Honour Guard", "Grave Robber", "Crypt Defiler", "Dark Apprentice", "Squidgy Slime" },
+	{ "Honour Guard", "Grave Robber", "Crypt Defiler", "Stalker", "Dark Apprentice", "Squidgy Slime" },
+}) do
+	local z = 7 + index
+	floors[index] = { robbers = robbers, region = world.region({ areas = { { 32900, 32700, 33010, 32820, z } } }) }
+end
+local EMPTY_ONE_IN = 3 -- there are fewer of them
+
+local desert = world.region({ areas = { { 32980, 32400, 33330, 32700, 7 } } })
+local GUARD_IN = 3
+
+local function people()
+	for index, floor in ipairs(floors) do
+		local lost, place, there = is_broken(index) or desecrated.get() == 2, 0, 0
+		floor.region:change_births(function(name)
+			if not lost or not undead[name] then
+				return nil
+			end
+			place = place + 1
+			if place % EMPTY_ONE_IN == 0 then
+				return false
+			end
+			there = there + 1
+			return floor.robbers[there % #floor.robbers + 1]
+		end)
+	end
+	desert:change_births(function(name, nth)
+		if desecrated.get() == 2 and name == "sandcrawler" and nth % GUARD_IN == 0 then
+			return "Honour Guard"
+		end
+	end)
+end
+
+on.death({
+	monster = "Honour Guard",
+	run = function()
+		if desecrated.get() == 2 then
+			guards.add()
+		end
+	end,
+})
+
+------------------------------------------------------------ the jars and the king
 
 local function rise()
 	for _, place in ipairs(wall) do
-		places.take(BONES, place)
-		world.effect(place, "poff")
+		if places.take(BONES, place) then
+			world.effect(place, "poff")
+		end
 	end
-	horestis = world.monster("Horestis", RISES_AT)
+	if not (horestis and horestis:exists()) then
+		horestis = world.monster("Horestis", RISES_AT)
+	end
+end
+
+local function close()
+	for _, place in ipairs(wall) do
+		places.clear(place, BEFORE_WALL)
+		places.put(BONES, place)
+	end
+	if horestis and horestis:exists() then
+		horestis:vanish()
+	end
+	horestis = nil
 end
 
 on.use({
@@ -51,23 +128,63 @@ on.use({
 			return world.effect(player:position(), "death area")
 		end
 		world.effect(jar:position(), "explosion")
+		for index, place in ipairs(jars) do
+			if place == jar:position() and not is_broken(index) then
+				broken.add(2 ^ (index - 1))
+			end
+		end
 		jar:become(BROKEN)
-		if all_broken() then
+		player:count_toward("Fearless", 50)
+		if broken.get() == ALL then
 			rise()
 		end
 	end,
 })
 
-on.daily("globalServerSaveTime", function()
-	for _, jar in ipairs(jars) do
-		places.change(BROKEN, WHOLE, jar)
+on.death({
+	monster = "Horestis",
+	run = function()
+		if desecrated.get() == 0 then
+			desecrated.set(1)
+		end
+	end,
+})
+
+changes.daily("mummys_curse", {
+	judge = function()
+		if desecrated.get() == 1 then
+			desecrated.set(2)
+			guards.set(0)
+			passed.set(0)
+		elseif desecrated.get() == 2 and (guards.get() >= GUARDS or passed.add() >= MOST_DAYS) then
+			desecrated.set(0)
+			broken.set(0)
+		end
+	end,
+	apply = function()
+		for index, jar in ipairs(jars) do
+			if is_broken(index) then
+				places.change(WHOLE, BROKEN, jar)
+			else
+				places.change(BROKEN, WHOLE, jar)
+			end
+		end
+		if broken.get() == ALL and desecrated.get() == 0 then
+			rise()
+		else
+			close()
+		end
+		people()
+	end,
+})
+
+changes.tell("Horestis", function()
+	if desecrated.get() == 2 and guards.get() >= GUARDS then
+		return "Horestis's body has been desecrated. By now, his curse has ended though. His minions are recovering slowly."
+	elseif desecrated.get() > 0 then
+		return "Horestis's body has been desecrated. His curse now hangs over Ankrahmun like the shadow of the vulture and his tomb is almost empty."
+	elseif broken.get() == ALL then
+		return "The great Pharaoh Horestis near Ankrahmun has risen from his slumber to crush all intruders."
 	end
-	for _, place in ipairs(wall) do
-		places.clear(place, BEFORE_WALL)
-		places.put(BONES, place)
-	end
-	if horestis and horestis:exists() then
-		horestis:vanish()
-	end
-	horestis = nil
+	return "Horestis near Ankrahmun is slumbering in his tomb. I wouldn't disrupt his sleep if I were you - this might be better for us all. Seriously."
 end)

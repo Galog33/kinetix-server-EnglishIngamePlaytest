@@ -27,5 +27,5 @@ monster("Blood Crab", {
 		{ "melee", damage = { 0, 110 }, effect = "blood" },
 	},
 
-	armor = 28, defense = 28, mitigation = 0.46,
+	armor = 28, defense = 28, mitigation = 0.72,
 })

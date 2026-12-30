@@ -24,11 +24,11 @@ monster("Bibby Bloodbath", {
 		{ "meat", chance = 10.3 },
 		{ "plate legs", chance = 8.1 },
 		{ 3049, chance = 6.96 }, -- stealth ring
-		{ "magma amulet", chance = 5.7 },
 		{ "giant sword", chance = 3.16 },
 		{ "crusader helmet", chance = 1.9 },
 		{ "butcher's axe", chance = 1.27 },
 		{ 7395, chance = 1.27 }, -- orc trophy
+		{ "magma amulet", chance = 1.18 },
 	},
 
 	resists = { earth = -20, fire = 100, ice = 100 },

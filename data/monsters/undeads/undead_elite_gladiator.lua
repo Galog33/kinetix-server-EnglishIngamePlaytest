@@ -1,5 +1,5 @@
 monster("Undead Elite Gladiator", {
-	health = 8000, experience = 5090, speed = 150,
+	health = 8000, experience = 5700, speed = 150,
 	outfit = { look = 306 },
 	race = "undead",
 	corpse = 8909,
@@ -13,21 +13,22 @@ monster("Undead Elite Gladiator", {
 	avoids = { "poison" },
 
 	loot = {
-		{ "platinum coin", chance = 44, count = 40 },
-		{ "belted cape", chance = 0.5 },
-		{ "ultimate health potion", chance = 0.5, count = 2 },
-		{ "throwing star", chance = 0.5, count = 18 },
-		{ "knight axe", chance = 0.25 },
-		{ 3307, chance = 0.5 }, -- scimitar
-		{ "protection amulet", chance = 0.25 },
-		{ "hunting spear", chance = 0.25 },
-		{ "broken gladiator shield", chance = 0.25 },
-		{ "dark helmet", chance = 0.25 },
-		{ "flask of warrior's sweat", chance = 0.25 },
-		{ "plate armor", chance = 0.25 },
-		{ "plate legs", chance = 0.25 },
-		{ "two handed sword", chance = 0.25 },
-		{ "great health potion", chance = 0.25, count = 2 },
+		{ "platinum coin", chance = 100, count = 40 },
+		{ "belted cape", chance = 26.8 },
+		{ "throwing star", chance = 14.8, count = 18 },
+		{ 3307, chance = 10.4 }, -- scimitar
+		{ "ultimate health potion", chance = 8.67 },
+		{ "knight axe", chance = 7.49 },
+		{ "flask of warrior's sweat", chance = 5.54 },
+		{ "great health potion", chance = 5.23 },
+		{ "hunting spear", chance = 4.87 },
+		{ "broken gladiator shield", chance = 4.87 },
+		{ "plate legs", chance = 4.87 },
+		{ "two handed sword", chance = 2 },
+		{ "plate armor", chance = 1.69 },
+		{ "dark helmet", chance = 1.64 },
+		{ "protection amulet", chance = 1.54 },
+		{ "stone skin amulet", chance = 0.359 },
 		{ 3049, chance = 0.23 }, -- stealth ring
 		{ "crusader helmet", chance = 0.15 },
 		{ "relic sword", chance = 0.15 },
@@ -42,7 +43,7 @@ monster("Undead Elite Gladiator", {
 		{ element = "life drain", damage = { 300, 500 }, every = 1, chance = 15, range = 5, radius = 3, effect = "hit area" },
 	},
 
-	armor = 85, defense = 45, mitigation = 2.4,
+	armor = 85, defense = 45, mitigation = 3.82,
 	defenses = {
 		{ invisible = 10, chance = 15, effect = "blue magic" },
 	},

@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use kinetix_core::Element;
-use kinetix_game::{Beast, Charm, CharmOrder, CreatureId, MonsterKind, OwnCharm, World};
+use kinetix_game::{Act, Beast, Charm, CharmOrder, CreatureId, MonsterKind, OwnCharm, World};
 use kinetix_protocol::{
     self as protocol, BeastView, BestiaryAction, CharmTarget, CharmView, LootView, RaceView,
     TrackedView,
@@ -163,6 +163,7 @@ fn beast_view(world: &World, id: CreatureId, kind: &MonsterKind, beast: &Beast) 
             (true, 0 | 1) => 0,
             _ => 1,
         },
+        casts: casts(kind),
         health: kind.max_health,
         experience: u32::try_from(kind.experience).unwrap_or(u32::MAX),
         speed: kind.speed,
@@ -171,6 +172,17 @@ fn beast_view(world: &World, id: CreatureId, kind: &MonsterKind, beast: &Beast) 
         elements: elements.map(|element| 100 - i16::from(kind.resistances.get(element))),
         places: beast.places.to_string(),
     }
+}
+
+/// ASSUMED(15.40): common blows and shots are neither spells nor skills;
+/// anything else a monster does in a fight is.
+fn casts(kind: &MonsterKind) -> bool {
+    let is_common = |act: &Act| match act {
+        Act::Melee(_) => true,
+        Act::AtTarget(strike) => strike.area.is_none() && strike.blow.element == Element::Physical,
+        _ => false,
+    };
+    !kind.defenses.is_empty() || kind.attacks.iter().any(|it| !is_common(&it.act))
 }
 
 fn steps(beast: &Beast) -> [u16; 3] {
@@ -252,4 +264,31 @@ pub fn write_tracked(session: &mut Session, world: &World, id: CreatureId) {
     });
     let bosses: Vec<_> = bosses.collect();
     session.write(|writer| protocol::tracked_beasts(writer, true, &bosses));
+}
+
+#[cfg(test)]
+mod tests {
+    use kinetix_game::{Attack, Strike};
+
+    use super::*;
+
+    #[test]
+    fn only_more_than_blows_and_shots_is_casting() {
+        let kind = |act| MonsterKind {
+            attacks: vec![Attack {
+                every_ms: 2000,
+                chance: 100,
+                range: 7,
+                act,
+            }],
+            ..MonsterKind::default()
+        };
+        let mut strike = Strike::default();
+        strike.blow.element = Element::Physical;
+        assert!(!casts(&kind(Act::Melee(strike.clone()))));
+        assert!(!casts(&kind(Act::AtTarget(strike.clone()))));
+        assert!(casts(&kind(Act::AtSelf(strike.clone()))));
+        strike.blow.element = Element::Fire;
+        assert!(casts(&kind(Act::AtTarget(strike))));
+    }
 }

@@ -56,3 +56,34 @@ to = 4
 2 = "You have succesfully created the magical music notes for the mermaid Aurita. Talk to the faun Taegen, he also needs your help."
 3 = "The faun Taegen wants to spend some time with his lover, the mermaid Aurita. He wants to visit her home and thus must be able to breath under water. Therefore he needs the rare raven herb."
 4 = "You found the rare raven herb and gave it to Taegen. Now he will create a sun catcher for you. You may also ask Aurita for the starlight vial now."
+
+# ASSUMED(15.40): the words of these three.
+[[missions]]
+number = 10545
+name = "Milk Teeth"
+follows = "U11_40.ThreatenedDreams.FairyTreasure.Teeth"
+from = 1
+to = 2
+[missions.texts]
+1 = "Take the milk teeth of Quero's daughter in Thais, Allen's son in Venore and Rowenna's daughter in Carlin and leave a present on their beds."
+2 = "You brought the presents for the Tooth Fairy. She still collects other teeth."
+
+[[missions]]
+number = 10546
+name = "Beset Stones"
+follows = "U11_40.ThreatenedDreams.FairyTreasure.Stones"
+from = 1
+to = 2
+[missions.texts]
+1 = "The stones south-east of Femor Hills itch. Scratch all five of them with a rake."
+2 = "The grumpy stone gave you a part of an old map. The last part is hidden in a big fly agaric on the Fields of Glory."
+
+[[missions]]
+number = 10547
+name = "The Fairy Treasure"
+follows = "U11_40.ThreatenedDreams.FairyTreasure.Map"
+from = 1
+to = 2
+[missions.texts]
+1 = "You have the whole map. It tells of a stone sun mosaic in the very south of Thais."
+2 = "You found the treasure of the fairies."

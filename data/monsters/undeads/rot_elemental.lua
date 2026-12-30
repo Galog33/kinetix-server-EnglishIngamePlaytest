@@ -17,18 +17,19 @@ monster("Rot Elemental", {
 
 	loot = {
 		{ 3031, count = 80 }, -- gold coin
+		{ 21182, chance = 14.1 }, -- glob of glooth
 		{ 3035, chance = 10.39 }, -- platinum coin
 		{ 236, chance = 10.31 }, -- strong health potion
 		{ 237, chance = 9.99 }, -- strong mana potion
-		{ 21182, chance = 4.32 }, -- glob of glooth
+		{ 9057, chance = 5.44, count = 2 }, -- small topaz
+		{ 3029, chance = 5.26 }, -- small sapphire
+		{ 3032, chance = 4.96, count = 2 }, -- small emerald
+		{ 21158, chance = 4.64 }, -- glooth spear
 		{ 3052, chance = 1.63 }, -- life ring
-		{ 3029, chance = 1.11 }, -- small sapphire
-		{ 9057, chance = 1.14, count = 2 }, -- small topaz
-		{ 3032, chance = 0.94, count = 2 }, -- small emerald
-		{ 3038, chance = 0.08 }, -- green gem
 		{ 21183, chance = 0.13 }, -- glooth amulet
+		{ 3038, chance = 0.08 }, -- green gem
+		{ "stone skin amulet", chance = 0.0682 },
 		{ 21180, chance = 0.06 }, -- glooth axe
-		{ 21158, chance = 0.46 }, -- glooth spear
 	},
 
 	resists = { physical = 10, energy = -5, earth = 100, ice = 30, holy = 20, death = 20 },
@@ -43,7 +44,7 @@ monster("Rot Elemental", {
 		{ "rot elemental paralyze", chance = 11 },
 	},
 
-	armor = 41, defense = 15, mitigation = 1.07,
+	armor = 41, defense = 15, mitigation = 1.69,
 	defenses = {
 		{ heals = { 40, 60 }, chance = 7, effect = "blue magic" },
 		{ hastens = { by = 0.47, lasts = 7 }, chance = 9, effect = "smoke" },

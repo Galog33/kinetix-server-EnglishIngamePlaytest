@@ -22,13 +22,13 @@ monster("Megasylvan Yselda", {
 		{ 7439, chance = 21.43, count = 16 }, -- berserk potion
 		{ 3041, chance = 18.57 }, -- blue gem
 		{ 7440, chance = 17.14, count = { 4, 19 } }, -- mastermind potion
-		{ 49271, chance = 17.14, count = 15 }, -- transcendence potion
 		{ 3038, chance = 17.14, count = 2 }, -- green gem
 		{ 3036, chance = 15.71, count = 2 }, -- violet gem
 		{ 3039, chance = 14.29, count = 2 }, -- red gem
 		{ 30060, chance = 11.43 }, -- giant emerald
 		{ 3037, chance = 10 }, -- yellow gem
 		{ 3043, chance = 8.57 }, -- crystal coin
+		{ 49271, chance = 6.67, count = 15 }, -- transcendence potion
 		{ 36809, chance = 4.29 }, -- curl of hair
 		{ 14112, chance = 4.29 }, -- bar of gold
 		{ 814, chance = 2.86 }, -- terra amulet

@@ -10,17 +10,19 @@ monster("White Pale", {
 	retarget = false,
 
 	loot = {
-		{ 19083, chance = 0.2 }, -- silver raid token
 		{ 3031, chance = 80, count = 100 }, -- gold coin
 		{ 3031, chance = 70, count = 100 }, -- gold coin
-		{ 19359, chance = 0.5 }, -- horn
-		{ 19358, chance = 0.5 }, -- albino plate
-		{ 3052, chance = 1 }, -- life ring
-		{ 3028, chance = 7 }, -- small diamond
 		{ 3577, chance = 70, count = 4 }, -- meat
 		{ 9692, chance = 70 }, -- lump of dirt
 		{ 3327, chance = 70 }, -- daramian mace
 		{ 10275, chance = 70 }, -- carrion worm fang
+		{ 3028, chance = 7 }, -- small diamond
+		{ 12600, chance = 1.4 }, -- coal. ASSUMED(15.40): the chance
+		{ "spiked squelcher", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ 3052, chance = 1 }, -- life ring
+		{ 19359, chance = 0.5 }, -- horn
+		{ 19358, chance = 0.5 }, -- albino plate
+		{ 19083, chance = 0.2 }, -- silver raid token
 	},
 
 	resists = { earth = 100 },
@@ -34,7 +36,7 @@ monster("White Pale", {
 		{ "white pale paralyze", chance = 11 },
 	},
 
-	armor = 8, defense = 11, mitigation = 0.87,
+	armor = 8, defense = 11, mitigation = 1.39,
 	defenses = {
 		{ "white pale summon", chance = 12 },
 	},

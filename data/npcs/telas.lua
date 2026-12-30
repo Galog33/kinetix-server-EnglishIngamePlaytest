@@ -2,6 +2,17 @@ local farmine = include("quests/farmine")
 
 local UNIVERSAL_TOOL = 10027
 
+-- In all of its colours.
+local PEDESTALS, PEDESTAL_PRICE = { 9063, 9064, 9065, 9066 }, 500
+
+local function pedestals_of(player)
+	local count = 0
+	for _, kind in ipairs(PEDESTALS) do
+		count = count + player:getItemCount(kind)
+	end
+	return count
+end
+
 npc("Telas", {
 	job = "banker",
 	outfit = { look = 133, head = 39, feet = 76, addons = 1 },
@@ -13,7 +24,6 @@ npc("Telas", {
 		{ "crystal of balance", sell = 1000 },
 		{ "crystal of focus", sell = 2000 },
 		{ "crystal of power", sell = 3000 },
-		{ "crystal pedestal", sell = 500 },
 		{ "crystalline spikes", sell = 440 },
 		{ "flintstone", sell = 800 },
 		{ "gear crystal", sell = 200 },
@@ -34,6 +44,37 @@ npc("Telas", {
 	},
 	messages = {
 		greet = "Hello!",
+	},
+	answers = {
+		-- He buys all of them at once, only from who asks. ASSUMED(15.40): his words.
+		{
+			"crystal pedestal",
+			when = function(player)
+				return pedestals_of(player) > 0
+			end,
+			text = function(player)
+				local count = pedestals_of(player)
+				return ("Do you want to sell %d crystal pedestal%s for %d gold?"):format(
+					count, count > 1 and "s" or "", count * PEDESTAL_PRICE
+				)
+			end,
+			yes = {
+				text = "Here is your money.",
+				action = function(player)
+					local sold = 0
+					for _, kind in ipairs(PEDESTALS) do
+						local count = player:getItemCount(kind)
+						if count > 0 and player:removeItem(kind, count) then
+							sold = sold + count
+						end
+					end
+					player:addMoney(sold * PEDESTAL_PRICE)
+				end,
+				reset = true,
+			},
+			no = "As you wish.",
+		},
+		{ "crystal pedestal", text = "You do not have any crystal pedestal with you." },
 	},
 }):answers(farmine.negotiation({
 	name = "Telas",

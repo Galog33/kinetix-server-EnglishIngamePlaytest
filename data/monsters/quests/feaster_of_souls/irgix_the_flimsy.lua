@@ -13,18 +13,21 @@ monster("Irgix The Flimsy", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ "platinum coin", chance = 10, count = 8 },
 		{ "skull coin", chance = 66.67 },
-		{ "diamond", chance = 0.4 },
-		{ "silver hand mirror", chance = 1, count = 2 },
 		{ "white gem", chance = 33.333 },
 		{ "terra rod", chance = 16.67 },
 		{ "yellow gem", chance = 16.67 },
 		{ 3039, chance = 16.67 }, -- red gem
+		{ "platinum coin", chance = 10, count = 8 },
+		{ "hailstorm rod", chance = 3.5 },
+		{ "silver hand mirror", chance = 1, count = 2 },
 		{ "necklace of the deep", chance = 1 },
 		{ "wand of starstorm", chance = 1 },
 		{ "wand of cosmic energy", chance = 1 },
 		{ "death toll", chance = 1 },
+		{ "springsprout rod", chance = 0.901 },
+		{ "glacial rod", chance = 0.901 },
+		{ "diamond", chance = 0.4 },
 		{ "pair of nightmare boots", chance = 0.23 },
 	},
 

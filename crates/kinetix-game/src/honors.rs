@@ -898,6 +898,14 @@ pub static TITLES: &[Title] = &[
         true,
         Merit::Script,
     ),
+    // ASSUMED(15.40): the number; players tell only what it is called.
+    title(
+        100,
+        ("Ink Eraser", ""),
+        "Unlocked all Inkborn Bestiary entries.",
+        true,
+        Merit::Beasts(Some("Inkborn")),
+    ),
 ];
 
 impl World {

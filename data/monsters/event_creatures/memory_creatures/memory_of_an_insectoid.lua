@@ -9,11 +9,13 @@ monster("Memory of an Insectoid", {
 
 	loot = {
 		{ "gold coin", count = 86 },
-		{ "great mana potion", chance = 5 },
-		{ "small emerald", chance = 2.88 },
-		{ "epee", chance = 0.56 },
+		{ "great mana potion", chance = 13.5 },
 		{ "health potion", chance = 5.09 },
-		{ "bottle of champagne", chance = 15.38 },
+		{ "green gem", chance = 3.7 },
+		{ "small emerald", chance = 2.88 },
+		{ "bottle of champagne", chance = 0.871 },
+		{ "epee", chance = 0.56 },
+		{ "special fx box", chance = 0.436 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -22,5 +24,5 @@ monster("Memory of an Insectoid", {
 		{ "melee", damage = { 0, 163 }, over_time = { condition = "poison", total = 160, every = 4 } },
 	},
 
-	armor = 15, defense = 15, mitigation = 1.3,
+	armor = 15, defense = 15, mitigation = 2.07,
 })

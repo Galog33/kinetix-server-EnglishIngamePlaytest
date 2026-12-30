@@ -22,7 +22,7 @@ monster("Unbound Defiler", {
 		{ slows = { by = 0.7, lasts = 15 }, chance = 15, length = 8, spread = 3, effect = "small clouds" },
 	},
 
-	armor = 60, defense = 20, mitigation = 1.32,
+	armor = 60, defense = 20, mitigation = 2.1,
 	defenses = {
 		{ heals = { 280, 350 }, chance = 10, effect = "blue magic" },
 	},

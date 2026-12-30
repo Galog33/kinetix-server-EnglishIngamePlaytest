@@ -52,6 +52,8 @@ npc("Ghorza", {
 			{ "magic wall rune", buy = 116 },
 			{ "paralyse rune", buy = 700 },
 			{ "poison bomb rune", buy = 85 },
+			{ "poison field rune", buy = 21 },
+			{ "poison wall rune", buy = 52 },
 			{ "soulfire rune", buy = 46 },
 			{ "stalagmite rune", buy = 12 },
 			{ "stone shower rune", buy = 41 },

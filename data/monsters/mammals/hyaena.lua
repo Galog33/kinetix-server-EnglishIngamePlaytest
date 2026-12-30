@@ -2,7 +2,7 @@ monster("Hyaena", {
 	health = 60, experience = 20, speed = 98,
 	outfit = { look = 94 },
 	corpse = 6026,
-	mana = 275, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
+	pushes_items = false, pushable = true, mana = 275, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 94, class = "mammal", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -25,5 +25,5 @@ monster("Hyaena", {
 		{ "melee", damage = { 0, 20 } },
 	},
 
-	armor = 1, defense = 15, mitigation = 0.13,
+	armor = 1, defense = 15, mitigation = 0.2,
 })

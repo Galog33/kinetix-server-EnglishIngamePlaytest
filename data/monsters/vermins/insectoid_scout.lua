@@ -29,5 +29,5 @@ monster("Insectoid Scout", {
 		{ "melee", damage = { 0, 74 }, over_time = { condition = "poison", total = 60, every = 4 } },
 	},
 
-	armor = 27, defense = 15, mitigation = 0.56,
+	armor = 27, defense = 15, mitigation = 0.89,
 })

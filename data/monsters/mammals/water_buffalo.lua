@@ -2,7 +2,7 @@ monster("Water Buffalo", {
 	health = 390, experience = 20, speed = 75,
 	outfit = { look = 523, addons = 3 },
 	corpse = 17421,
-	pushes_items = false, prey = false,
+	pushable = true, pushes_items = false, prey = false,
 
 	bestiary = {
 		number = 872, class = "mammal", kills = { 2, 3, 5 }, points = 30, stars = 2, occurrence = "very rare",
@@ -18,7 +18,7 @@ monster("Water Buffalo", {
 	loot = {
 		{ "gold coin", count = 20 },
 		{ "meat", chance = 33.6, count = 4 },
-		{ "ham", chance = 39.2, count = 3 },
+		{ "ham", chance = 31.3, count = 3 },
 	},
 
 	resists = { physical = 20 },
@@ -27,5 +27,5 @@ monster("Water Buffalo", {
 		{ "melee", damage = { 0, 30 } },
 	},
 
-	armor = 35, defense = 5, mitigation = 1.04,
+	armor = 35, defense = 5, mitigation = 1.65,
 })

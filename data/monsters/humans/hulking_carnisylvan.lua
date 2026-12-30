@@ -12,20 +12,22 @@ monster("Hulking Carnisylvan", {
 	prefers = { nearest = 100 },
 	steady = 70,
 
+	says = { "Gaaaahnnnh.", "Hmmmmaaaan!", "Yooouuurrrsh!" },
+
 	loot = {
-		{ "platinum coin", chance = 70, count = 30 },
+		{ "platinum coin", chance = 100, count = 23 },
 		{ 3115, chance = 27.67 }, -- bone
-		{ "great health potion", chance = 14.99, count = 4 },
+		{ "great health potion", chance = 14.99, count = 2 },
 		{ "carnisylvan bark", chance = 12.1 },
-		{ "carnisylvan finger", chance = 10.09, count = 2 },
+		{ "carnisylvan finger", chance = 10.09 },
 		{ "terra hood", chance = 7.2 },
+		{ "dragonbone staff", chance = 5.19 },
 		{ "terra boots", chance = 4.9 },
+		{ "diamond sceptre", chance = 4.32 },
+		{ "war hammer", chance = 3.75 },
 		{ "knight axe", chance = 3.46 },
 		{ "lightning headband", chance = 3.46 },
-		{ "dragonbone staff", chance = 5.19 },
-		{ "diamond sceptre", chance = 4.32 },
 		{ "epee", chance = 2.59 },
-		{ "war hammer", chance = 3.75 },
 		{ "human teeth", chance = 0.58 },
 	},
 
@@ -39,5 +41,5 @@ monster("Hulking Carnisylvan", {
 		{ element = "physical", damage = { 350, 400 }, chance = 30, length = 4, effect = "explosion hit" },
 	},
 
-	armor = 51, defense = 51, mitigation = 1.32,
+	armor = 51, defense = 51, mitigation = 2.09,
 })

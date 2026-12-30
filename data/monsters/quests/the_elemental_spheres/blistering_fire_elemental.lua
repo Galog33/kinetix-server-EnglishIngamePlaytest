@@ -12,11 +12,12 @@ monster("Blistering Fire Elemental", {
 	shouts = { "FCHHHRRR" },
 
 	loot = {
+		{ "gold coin", chance = 87.9, count = 174 },
+		{ "fiery heart", chance = 10 },
+		{ "glimmering soil", chance = 7.97 },
 		{ "small ruby", chance = 3.2, count = 3 },
-		{ "gold coin", chance = 12.5, count = 65 },
-		{ "gold coin", chance = 12.5, count = 60 },
-		{ "glimmering soil", chance = 2.5 },
 		{ "wand of draconia", chance = 1.25 },
+		{ 12600, chance = 0.375 }, -- coal
 	},
 
 	resists = { physical = 25, energy = 20, earth = 50, fire = 100, ice = -15, holy = 100, death = 40 },

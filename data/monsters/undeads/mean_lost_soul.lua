@@ -13,8 +13,10 @@ monster("Mean Lost Soul", {
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
 
+	says = { "Chew, chew, chew!", "zz zzz zzz" },
+
 	loot = {
-		{ "platinum coin", chance = 56.04 },
+		{ "platinum coin", chance = 72.1 },
 		{ "lost soul", chance = 36.22 },
 		{ "death toll", chance = 4.89 },
 		{ "skull staff", chance = 4.54 },
@@ -26,6 +28,7 @@ monster("Mean Lost Soul", {
 		{ "haunted blade", chance = 0.96 },
 		{ "warrior's axe", chance = 0.73 },
 		{ "twiceslicer", chance = 0.31 },
+		{ "stone skin amulet", chance = 0.064 },
 	},
 
 	resists = { physical = 55, energy = 30, earth = 20, holy = -30, death = 100 },
@@ -38,5 +41,5 @@ monster("Mean Lost Soul", {
 		{ element = "death", damage = { 300, 550 }, every = 1.7, chance = 35, radius = 3, effect = "death area" },
 	},
 
-	armor = 80, defense = 40, mitigation = 2.31,
+	armor = 80, defense = 40, mitigation = 3.68,
 })

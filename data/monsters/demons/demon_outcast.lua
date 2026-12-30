@@ -18,30 +18,31 @@ monster("Demon Outcast", {
 	},
 
 	loot = {
+		{ "gold coin", count = 100 },
+		{ "platinum coin", count = 6 },
+		{ "fire mushroom", chance = 20.6, count = 6 },
+		{ "ultimate health potion", chance = 20.5, count = 3 },
+		{ "great mana potion", chance = 18, count = 2 },
+		{ "small ruby", chance = 12, count = 5 },
 		{ "small diamond", chance = 10, count = 5 },
 		{ "small sapphire", chance = 10, count = 5 },
-		{ "small ruby", chance = 12, count = 5 },
-		{ "gold coin", count = 100 },
 		{ "small emerald", chance = 10, count = 5 },
-		{ "platinum coin", count = 6 },
-		{ "might ring", chance = 0.91 },
-		{ 3049, chance = 1.3 }, -- stealth ring
-		{ "platinum amulet", chance = 1 },
+		{ "small topaz", chance = 9.3, count = 5 },
+		{ "assassin star", chance = 8.34, count = 10 },
 		{ 3098, chance = 3 }, -- ring of healing
 		{ "giant sword", chance = 2 },
-		{ "ice rapier", chance = 0.66 },
-		{ "devil helmet", chance = 0.91 },
+		{ 3049, chance = 1.3 }, -- stealth ring
+		{ "ice rapier", chance = 0.865 },
 		{ "crusader helmet", chance = 0.74 },
 		{ "crown shield", chance = 0.74 },
-		{ "demon shield", chance = 0.17 },
-		{ "fire mushroom", chance = 20.6, count = 6 },
-		{ 5906, chance = 1 }, -- demon dust
-		{ "assassin star", chance = 8.34, count = 10 },
-		{ "demonrage sword", chance = 0.35 },
-		{ "great mana potion", chance = 18, count = 2 },
-		{ "ultimate health potion", chance = 20.5, count = 3 },
-		{ "small topaz", chance = 9.3, count = 5 },
-		{ "cluster of solace", chance = 4.55 },
+		{ "might ring", chance = 0.663 },
+		{ "platinum amulet", chance = 0.651 },
+		{ "devil helmet", chance = 0.546 },
+		{ 5906, chance = 0.517 }, -- demon dust
+		{ "cluster of solace", chance = 0.464 },
+		{ "demon shield", chance = 0.444 },
+		{ "crown armor", chance = 0.283 },
+		{ "demonrage sword", chance = 0.0847 },
 	},
 
 	resists = { physical = 15, energy = -8, earth = 40, fire = 100, ice = 5, holy = -6, death = 30 },
@@ -56,7 +57,7 @@ monster("Demon Outcast", {
 		{ element = "mana drain", damage = { 80, 150 }, chance = 10, radius = 4, effect = "green magic" },
 	},
 
-	armor = 49, defense = 40, mitigation = 1.6,
+	armor = 49, defense = 40, mitigation = 2.54,
 	defenses = {
 		{ heals = { 250, 425 }, chance = 15, effect = "blue magic" },
 	},

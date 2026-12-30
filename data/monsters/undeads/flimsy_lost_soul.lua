@@ -13,11 +13,13 @@ monster("Flimsy Lost Soul", {
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
 
+	says = { "Woo woo!", "cheeuu, cheeuuu!", "Help! Help!" },
+
 	loot = {
 		{ "platinum coin", count = 2 },
 		{ "lost soul", chance = 30.3 },
-		{ "wand of cosmic energy", chance = 5.22 },
-		{ "springsprout rod", chance = 3.83 },
+		{ "wand of cosmic energy", chance = 7.26 },
+		{ "springsprout rod", chance = 5.12 },
 		{ "death toll", chance = 3.54 },
 		{ "terra rod", chance = 3.03 },
 		{ "hailstorm rod", chance = 2.83 },
@@ -27,6 +29,7 @@ monster("Flimsy Lost Soul", {
 		{ "wand of starstorm", chance = 1.52 },
 		{ "glacial rod", chance = 0.96 },
 		{ "wand of voodoo", chance = 0.33 },
+		{ "stone skin amulet", chance = 0.001 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = 20, earth = 20, holy = -20, death = 100 },
@@ -39,5 +42,5 @@ monster("Flimsy Lost Soul", {
 		{ element = "death", damage = { 150, 550 }, every = 1.7, chance = 35, radius = 3, effect = "death area" },
 	},
 
-	armor = 79, defense = 40, mitigation = 2.22,
+	armor = 79, defense = 40, mitigation = 3.54,
 })

@@ -8,11 +8,15 @@ monster("Memory of a Manticore", {
 
 	loot = {
 		{ "gold coin", count = 63 },
-		{ "flaming arrow", chance = 4.09, count = 3 },
 		{ "green crystal fragment", chance = 7 },
 		{ "small emerald", chance = 6.89, count = 2 },
-		{ "prismatic quartz", chance = 0.719 },
+		{ "flaming arrow", chance = 4.09, count = 3 },
+		{ "rainbow quartz", chance = 3.37 },
 		{ "violet gem", chance = 1.7 },
+		{ "bottle of champagne", chance = 1.41 },
+		{ "special fx box", chance = 1.3 },
+		{ "royal star", chance = 0.761 },
+		{ "prismatic quartz", chance = 0.719 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -24,5 +28,5 @@ monster("Memory of a Manticore", {
 		{ element = "fire", damage = { 10, 100 }, chance = 22, range = 4, missile = "burst arrow" },
 	},
 
-	armor = 78, defense = 78, mitigation = 1.2,
+	armor = 78, defense = 78, mitigation = 1.91,
 })

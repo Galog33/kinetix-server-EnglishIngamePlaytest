@@ -8,8 +8,9 @@ monster("The Count", {
 	retarget = { every = 5, chance = 10 },
 
 	loot = {
-		{ 3031, chance = 40, count = 98 }, -- gold coin
 		{ 7924 }, -- ring of the count
+		{ 3031, chance = 40, count = 98 }, -- gold coin
+		{ "vampire shield", chance = 4.5 }, -- ASSUMED(15.40): the chance
 		{ 3279, chance = 2.3 }, -- war hammer
 	},
 

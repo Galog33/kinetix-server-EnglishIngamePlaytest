@@ -40,7 +40,7 @@ monster("Ice Witch", {
 		{ slows = { by = 0.6, lasts = 20 }, chance = 15, range = 7, effect = "ice tornado", missile = "small ice" },
 	},
 
-	armor = 70, defense = 20, mitigation = 0.91,
+	armor = 70, defense = 20, mitigation = 1.44,
 	defenses = {
 		{ heals = { 90, 120 }, chance = 25, effect = "blue magic" },
 	},

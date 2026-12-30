@@ -16,12 +16,15 @@ monster("Sugar Mommy", {
 	loot = {
 		{ "platinum coin", count = 11 },
 		{ "cherry", count = 2 },
-		{ 3039, chance = 11.465 }, -- red gem
-		{ 3037, chance = 9.5 }, -- yellow gem
-		{ 3038, chance = 4.76 }, -- green gem
 		{ 48250, chance = 28.555, count = 11 }, -- dark chocolate coin
 		{ 48249, chance = 26.465, count = 12 }, -- milk chocolate coin
 		{ 48273, chance = 16.465 }, -- taiyaki ice cream
+		{ 3039, chance = 11.465 }, -- red gem
+		{ 3037, chance = 9.5 }, -- yellow gem
+		{ 3038, chance = 4.76 }, -- green gem
+		{ "rainbow quartz", chance = 3.7, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "dream blossom staff", chance = 0.72 }, -- ASSUMED(15.40): the chance
+		{ "cream cake", chance = 0.14 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 10, earth = -5, fire = -5, ice = 15 },

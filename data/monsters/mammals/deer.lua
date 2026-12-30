@@ -16,13 +16,13 @@ monster("Deer", {
 
 	loot = {
 		{ "meat", chance = 80, count = 4 },
-		{ "ham", chance = 50, count = 2 },
-		{ 10297, chance = 0.87 }, -- antlers
+		{ "ham", chance = 50 },
+		{ 10297, chance = 1.17 }, -- antlers
 	},
 
 	attacks = {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.05,
+	armor = 2, defense = 5, mitigation = 0.08,
 })

@@ -15,7 +15,7 @@ monster("Sparkion", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 20, count = 3 }, -- platinum coin
+		{ 3035, chance = 89.9, count = 3 }, -- platinum coin
 		{ 23502, chance = 15 }, -- sparkion claw
 		{ 23545, chance = 15 }, -- energy drink
 		{ 23535, chance = 14.6 }, -- energy bar
@@ -32,11 +32,13 @@ monster("Sparkion", {
 		{ 3041, chance = 1 }, -- blue gem
 		{ 3073, chance = 0.92 }, -- wand of cosmic energy
 		{ 23531, chance = 0.37 }, -- ring of green plasma
-		{ 23533, chance = 0.37 }, -- ring of red plasma
+		{ 50150, chance = 0.259 }, -- ring of orange plasma
 		{ 23529, chance = 0.24 }, -- ring of blue plasma
 		{ 23543, chance = 0.24 }, -- collar of green plasma
 		{ 23542, chance = 0.24 }, -- collar of blue plasma
+		{ 23533, chance = 0.217 }, -- ring of red plasma
 		{ 23544, chance = 0.2 }, -- collar of red plasma
+		{ 50152, chance = 0.129 }, -- collar of orange plasma
 	},
 
 	resists = { physical = 5, energy = 90, earth = -15, fire = 15, ice = 70, holy = 5, death = 5 },
@@ -50,7 +52,7 @@ monster("Sparkion", {
 		{ over_time = { condition = "energy", total = { 300, 600 }, every = 2 }, chance = 20, range = 6, radius = 4, effect = "purple energy", missile = "energy", aim = "target" },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.32,
+	armor = 40, defense = 40, mitigation = 2.09,
 	defenses = {
 		{ hastens = { by = 0.4, lasts = 6 }, chance = 10, effect = "red magic" },
 		{ heals = { 50, 180 }, chance = 5, effect = "blue magic" },

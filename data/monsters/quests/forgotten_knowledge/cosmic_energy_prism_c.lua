@@ -17,7 +17,7 @@ monster("Cosmic Energy Prism C", {
 		{ "melee", damage = { 0, 71 } },
 	},
 
-	armor = 50, defense = 50, mitigation = 0.71,
+	armor = 50, defense = 50, mitigation = 1.31,
 	defenses = {
 		{ heals = 1000, chance = 15, effect = "red magic" },
 	},

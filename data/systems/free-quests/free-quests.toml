@@ -295,6 +295,7 @@ WarriorSkeleton = 2
 [quests.U10_80.GrimvaleQuest]
 AncientFeudDoors = 1
 AncientFeudShortcut = 1
+SanctumAccess = 1
 
 [quests.U10_90.FerumbrasAscension]
 FirstDoor = 1

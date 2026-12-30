@@ -17,11 +17,11 @@ monster("Chicken", {
 	says = { "Cluck Cluck", "Gokgoooook" },
 
 	loot = {
+		{ "chicken feather", chance = 20 },
+		{ "worm", chance = 10 },
 		{ "meat", chance = 2.12, count = 2 },
 		{ 3606, chance = 0.95 }, -- egg
-		{ "worm", chance = 10, count = 3 },
-		{ "chicken feather", chance = 20 },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

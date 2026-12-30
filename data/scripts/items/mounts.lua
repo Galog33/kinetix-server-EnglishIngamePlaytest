@@ -13,7 +13,10 @@ local whole = {
 	[23684] = { mount = "Neon Sparkid", counts = { "Vortex Tamer", 3 }, says = "You receive the permission to ride a neon sparkid." },
 	[23685] = { mount = "Vortexion", counts = { "Vortex Tamer", 3 }, says = "You receive the permission to ride a vortexion." },
 	[32629] = { mount = "Haze", achievement = "Nothing but Hot Air", says = "You are now versed to ride the haze!" },
+	[50063] = { mount = "Alpha Demonosaur", says = "Bound by ancient magic, the demonic alpha beast bows to the will of the boxes owner... for now." },
 	[50064] = { mount = "Primal Demonosaur", says = "Bound by ancient magic, the primal demonic beast bows to the will of the boxes owner ... for now." },
+	-- ASSUMED(15.40): the words of this one.
+	[54651] = { mount = "Radiant Nimbus", says = "The cloud leaves its bottle and follows you from now on." },
 }
 
 on.use({

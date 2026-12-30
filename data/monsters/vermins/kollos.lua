@@ -16,23 +16,23 @@ monster("Kollos", {
 	says = { "Kropp!", "Flzlzlzlzlzlzlz!" },
 
 	loot = {
-		{ "small ruby", chance = 8.18, count = 2 },
-		{ "gold coin", chance = 49, count = 100 },
-		{ "gold coin", chance = 50, count = 97 },
 		{ "platinum coin", chance = 66, count = 3 },
-		{ 3098, chance = 3.27 }, -- ring of healing
-		{ "steel boots", chance = 0.13 },
-		{ "great mana potion", chance = 8.95, count = 4 },
-		{ 281, chance = 2.6 }, -- giant shimmering pearl (green)
-		{ "ultimate health potion", chance = 4, count = 3 },
-		{ "gold ingot", chance = 5.16 },
-		{ "kollos shell", chance = 15.39 },
+		{ "gold coin", chance = 50, count = 97 },
+		{ "gold coin", chance = 49, count = 100 },
 		{ "compound eye", chance = 15.72 },
-		{ "calopteryx cape", chance = 0.36 },
-		{ "carapace shield", chance = 0.31 },
+		{ "kollos shell", chance = 15.39 },
+		{ "tarsal arrow", chance = 10.21, count = 5 },
+		{ "great mana potion", chance = 8.95, count = 4 },
+		{ "small ruby", chance = 8.18, count = 2 },
+		{ "gold ingot", chance = 5.16 },
+		{ "ultimate health potion", chance = 4, count = 3 },
+		{ 3098, chance = 3.27 }, -- ring of healing
+		{ 282, chance = 2.52 }, -- giant shimmering pearl
 		{ "hive scythe", chance = 0.7 },
 		{ "buggy backpack", chance = 0.46 },
-		{ "tarsal arrow", chance = 10.21, count = 5 },
+		{ "calopteryx cape", chance = 0.36 },
+		{ "carapace shield", chance = 0.31 },
+		{ "steel boots", chance = 0.13 },
 	},
 
 	resists = { energy = 10, earth = 100, fire = 30, ice = -7, death = -5 },
@@ -43,5 +43,5 @@ monster("Kollos", {
 		{ element = "physical", damage = { 0, 500 }, chance = 15, range = 7, radius = 3, effect = "explosion hit", missile = "explosion", aim = "target" },
 	},
 
-	armor = 52, defense = 35, mitigation = 1.71,
+	armor = 52, defense = 35, mitigation = 2.71,
 })

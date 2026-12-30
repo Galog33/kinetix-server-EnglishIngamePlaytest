@@ -16,14 +16,14 @@ monster("Sibang", {
 	says = { "Eeeeek! Eeeeek!", "Huh! Huh! Huh!", "Ahhuuaaa!" },
 
 	loot = {
+		{ "gold coin", chance = 88.8, count = 35 },
 		{ "small stone", chance = 30.06, count = 3 },
-		{ "gold coin", chance = 56, count = 35 },
-		{ "orange", chance = 19.84, count = 5 },
 		{ "banana", chance = 30, count = 12 },
+		{ "orange", chance = 19.84, count = 5 },
+		{ "banana sash", chance = 5 },
 		{ "coconut", chance = 1.96, count = 3 },
 		{ "melon", chance = 1 },
 		{ "ape fur", chance = 1 },
-		{ "banana sash", chance = 5 },
 	},
 
 	resists = { fire = 25, ice = -15, holy = 10, death = -5 },
@@ -34,7 +34,7 @@ monster("Sibang", {
 		{ element = "physical", damage = { 0, 55 }, chance = 35, range = 7, missile = "small stone" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.83,
+	armor = 15, defense = 15, mitigation = 1.31,
 	defenses = {
 		{ hastens = { by = 0.38, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

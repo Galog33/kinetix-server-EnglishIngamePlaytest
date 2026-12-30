@@ -8,10 +8,14 @@ monster("Memory of an Amazon", {
 	distance = 4,
 
 	loot = {
-		{ "dagger", chance = 80 },
+		{ "gold coin", chance = 80.5, count = 20 },
 		{ 3114, chance = 80, count = 2 }, -- skull
-		{ "gold coin", chance = 40, count = 20 },
+		{ "dagger", chance = 59.4 },
 		{ "brown bread", chance = 30 },
+		{ "sabre", chance = 21.1 },
+		{ "small ruby", chance = 2.01 },
+		{ "special fx box", chance = 1.95 },
+		{ 2920, chance = 0.781 }, -- torch
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -21,5 +25,5 @@ monster("Memory of an Amazon", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 5, missile = "throwing knife" },
 	},
 
-	armor = 10, defense = 10, mitigation = 1.1,
+	armor = 10, defense = 10, mitigation = 1.75,
 })

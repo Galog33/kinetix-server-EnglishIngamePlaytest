@@ -14,34 +14,48 @@ monster("Golgordan", {
 
 	loot = {
 		{ 3031, count = 273 }, -- gold coin
-		{ 239, chance = 55 }, -- great health potion
+		{ 239, chance = 39.5 }, -- great health potion
 		{ 3275, chance = 30 }, -- double axe
-		{ 6299, chance = 25 }, -- death ring
 		{ 3098, chance = 25 }, -- ring of healing
 		{ 3027, chance = 20, count = 13 }, -- black pearl
 		{ 3032, chance = 20, count = 10 }, -- small emerald
+		{ 3049, chance = 16.3 }, -- stealth ring
 		{ 3284, chance = 15 }, -- ice rapier
 		{ 3046, chance = 15 }, -- magic light wand
 		{ 3054, chance = 15 }, -- silver amulet
 		{ 3029, chance = 15, count = 10 }, -- small sapphire
 		{ 3026, chance = 15, count = 13 }, -- white pearl
+		{ 3033, chance = 15, count = 12 }, -- small amethyst
+		{ 3290, chance = 13.9 }, -- silver dagger
+		{ "small diamond", chance = 10.4, count = 5 },
 		{ 3420, chance = 10 }, -- demon shield
 		{ 6499, chance = 10 }, -- demonic essence
 		{ 3051, chance = 10 }, -- energy ring
 		{ 3281, chance = 10 }, -- giant sword
 		{ 9058, chance = 10 }, -- gold ingot
 		{ 3063, chance = 10 }, -- gold ring
-		{ 3364, chance = 10 }, -- golden legs
+		{ "onyx arrow", chance = 7.12, count = 8 },
+		{ 6299, chance = 5.64 }, -- death ring
+		{ "skull staff", chance = 5.04 },
 		{ 3041, chance = 5 }, -- blue gem
 		{ 3356, chance = 5 }, -- devil helmet
 		{ 3320, chance = 5 }, -- fire axe
 		{ 3038, chance = 5 }, -- green gem
 		{ 3048, chance = 5 }, -- might ring
-		{ 3290, chance = 5 }, -- silver dagger
-		{ 3033, chance = 15, count = 12 }, -- small amethyst
 		{ 3066, chance = 5 }, -- snakebite rod
-		{ 3049, chance = 5 }, -- stealth ring
 		{ 3081, chance = 5 }, -- stone skin amulet
+		{ "protection amulet", chance = 4.15 },
+		{ "moonlight rod", chance = 3.26 },
+		{ "boots of haste", chance = 2.97 },
+		{ "mind stone", chance = 2.97 },
+		{ 3076, chance = 2.37 }, -- crystal ball
+		{ "necrotic rod", chance = 2.08 },
+		{ "wand of decay", chance = 1.78 },
+		{ "mastermind shield", chance = 0.593 },
+		{ 3002, chance = 0.297 }, -- voodoo doll
+		{ "golden sickle", chance = 0.297 },
+		{ "assassin star", chance = 0.297, count = { 6, 6 } },
+		{ 3364, chance = 0.297 }, -- golden legs
 	},
 
 	resists = { physical = 1, fire = -1, ice = -1, holy = 1, death = 100 },

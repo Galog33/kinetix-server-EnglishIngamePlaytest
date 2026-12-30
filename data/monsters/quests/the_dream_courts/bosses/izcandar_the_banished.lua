@@ -8,48 +8,53 @@ monster("Izcandar the Banished", {
 	boss = { number = 1699, rank = "nemesis" },
 
 	loot = {
-		{ 23529, chance = 6.25 }, -- ring of blue plasma
-		{ 23531, chance = 16.67 }, -- ring of green plasma
-		{ 23531, chance = 3.13 }, -- ring of green plasma
-		{ 23542, chance = 33.33 }, -- collar of blue plasma
-		{ 23542, chance = 9.38 }, -- collar of blue plasma
-		{ 23543, chance = 12.5 }, -- collar of green plasma
-		{ 23544, chance = 9.38 }, -- collar of red plasma
-		{ 3039, chance = 33.33 }, -- red gem
-		{ 3341, chance = 3.13 }, -- arcane staff
-		{ "berserk potion", chance = 18.75 },
-		{ "blue gem", chance = 50 },
-		{ "bullseye potion", chance = 25 },
-		{ "chaos mace", chance = 9.38 },
-		{ "crystal coin", chance = 33.33, count = 3 },
 		{ "energy bar" },
+		{ "platinum coin", count = 9 },
+		{ "silver token", count = 2 },
 		{ "energy bar", chance = 93.75 },
-		{ "giant sapphire", chance = 3.13 },
-		{ 282, chance = 33.33 }, -- giant shimmering pearl
-		{ "gold ingot", chance = 33.33 },
-		{ "gold token", chance = 71.88 },
-		{ "green gem", chance = 21.88, count = 2 },
-		{ "huge chunk of crude iron", chance = 33.33 },
-		{ "izcandar's snow globe", chance = 3.13 },
-		{ "izcandar's sundial", chance = 3.13 },
-		{ "magic sulphur", chance = 16.67 },
-		{ "mastermind potion", chance = 9.38 },
 		{ "mysterious remains", chance = 93.75 },
 		{ "piggy bank", chance = 93.75 },
-		{ "platinum coin", count = 9 },
-		{ "pomegranate", chance = 16.67 },
-		{ "ring of the sky", chance = 12.5 },
-		{ "royal star", chance = 50, count = 199 },
-		{ "silver token", count = 2 },
-		{ "skull staff", chance = 6.25 },
-		{ "soul stone", chance = 16.67 },
-		{ "summerblade", chance = 3.13 },
+		{ "gold token", chance = 71.88 },
 		{ "supreme health potion", chance = 66.67, count = 14 },
-		{ "ultimate mana potion", chance = 56.25, count = 20 },
 		{ "ultimate spirit potion", chance = 66.67, count = 5 },
-		{ "violet gem", chance = 3.13 },
-		{ "winterblade", chance = 6.25 },
+		{ "ultimate mana potion", chance = 56.25, count = 20 },
+		{ "blue gem", chance = 50 },
+		{ "royal star", chance = 50, count = 199 },
 		{ "yellow gem", chance = 34.38, count = 2 },
+		{ 23542, chance = 33.33 }, -- collar of blue plasma
+		{ 3039, chance = 33.33 }, -- red gem
+		{ "crystal coin", chance = 33.33, count = 3 },
+		{ 282, chance = 33.33 }, -- giant shimmering pearl
+		{ "gold ingot", chance = 33.33 },
+		{ "huge chunk of crude iron", chance = 33.33 },
+		{ "bullseye potion", chance = 25 },
+		{ "green gem", chance = 21.88, count = 2 },
+		{ "berserk potion", chance = 18.75 },
+		{ 23531, chance = 16.67 }, -- ring of green plasma
+		{ "magic sulphur", chance = 16.67 },
+		{ "pomegranate", chance = 16.67 },
+		{ "soul stone", chance = 16.67 },
+		{ 23543, chance = 12.5 }, -- collar of green plasma
+		{ "ring of the sky", chance = 12.5 },
+		{ 23542, chance = 9.38 }, -- collar of blue plasma
+		{ 23544, chance = 9.38 }, -- collar of red plasma
+		{ "chaos mace", chance = 9.38 },
+		{ "mastermind potion", chance = 9.38 },
+		{ "ornate locket", chance = 6.82 },
+		{ 23529, chance = 6.25 }, -- ring of blue plasma
+		{ "skull staff", chance = 6.25 },
+		{ "winterblade", chance = 6.25 },
+		{ 23533, chance = 5.68 }, -- ring of red plasma
+		{ "abyss hammer", chance = 4 },
+		{ 23531, chance = 3.13 }, -- ring of green plasma
+		{ 3341, chance = 3.13 }, -- arcane staff
+		{ "giant sapphire", chance = 3.13 },
+		{ "izcandar's snow globe", chance = 3.13 },
+		{ "izcandar's sundial", chance = 3.13 },
+		{ "summerblade", chance = 3.13 },
+		{ "violet gem", chance = 3.13 },
+		{ "giant ruby", chance = 2.27 },
+		{ "turquoise tendril lantern", chance = 2 },
 	},
 
 	resists = { energy = 5, death = 10 },

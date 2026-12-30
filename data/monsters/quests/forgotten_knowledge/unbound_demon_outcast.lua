@@ -18,7 +18,7 @@ monster("Unbound Demon Outcast", {
 		{ element = "mana drain", damage = { 80, 150 }, chance = 10, radius = 4, effect = "green magic" },
 	},
 
-	armor = 49, defense = 40, mitigation = 1.6,
+	armor = 49, defense = 40, mitigation = 2.55,
 	defenses = {
 		{ heals = { 250, 425 }, chance = 15, effect = "blue magic" },
 	},

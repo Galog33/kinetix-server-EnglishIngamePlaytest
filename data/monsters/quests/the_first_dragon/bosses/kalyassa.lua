@@ -11,19 +11,20 @@ monster("Kalyassa", {
 
 	loot = {
 		{ 24941 }, -- horn of kalyassa
-		{ 3583, chance = 75.23, count = 9 }, -- dragon ham
-		{ 3035, chance = 99.08, count = 9 }, -- platinum coin
-		{ 24937, chance = 80, count = 2 }, -- dragon blood
-		{ 239, chance = 8.26 }, -- great health potion
-		{ 238, chance = 9.17 }, -- great mana potion
-		{ 3392, chance = 25 }, -- royal helmet
-		{ 3386, chance = 25 }, -- dragon scale mail
 		{ 24938 }, -- dragon tongue
-		{ 3450, chance = 17.43 }, -- power bolt
-		{ 7365, chance = 26.61, count = 10 }, -- onyx arrow
-		{ 3280, chance = 25 }, -- fire sword
+		{ 3035, chance = 99.08, count = 9 }, -- platinum coin
+		{ 5948, chance = 98 }, -- red dragon leather
+		{ 24937, chance = 80, count = 2 }, -- dragon blood
+		{ 3583, chance = 75.23, count = 9 }, -- dragon ham
+		{ 3450, chance = 51.3 }, -- power bolt
 		{ 3051, chance = 25 }, -- energy ring
-		{ 5948, chance = 25 }, -- red dragon leather
+		{ 238, chance = 9.17 }, -- great mana potion
+		{ 7365, chance = 8.84, count = 10 }, -- onyx arrow
+		{ 3280, chance = 8.33 }, -- fire sword
+		{ 239, chance = 8.26 }, -- great health potion
+		{ 3392, chance = 4.29 }, -- royal helmet
+		{ 3386, chance = 2.78 }, -- dragon scale mail
+		{ "life crystal", chance = 2.02 },
 	},
 
 	resists = { physical = 10, fire = 100 },

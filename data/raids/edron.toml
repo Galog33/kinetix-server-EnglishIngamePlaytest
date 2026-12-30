@@ -220,3 +220,25 @@ monsters = [{ name = "Demon", amount = 30 }]
 at = "1:00"
 areas = [{ at = [33281, 31804, 15] }]
 monsters = [{ name = "Furyosa", amount = 1 }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "The Old Whopper"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33314, 31667, 11], radius = 3 }]
+monsters = [{ name = "The Old Whopper", amount = 1 }, { name = "Cyclops Smith", amount = 2 }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "The Big Bad One"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33169, 31682, 7], radius = 4 }]
+monsters = [{ name = "The Big Bad One", amount = 1 }, { name = "War Wolf", amount = [0, 2] }]

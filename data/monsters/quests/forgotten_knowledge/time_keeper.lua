@@ -15,5 +15,5 @@ monster("Time Keeper", {
 		{ "white shade paralyze", chance = 18 },
 	},
 
-	armor = 11, defense = 10, mitigation = 0.49,
+	armor = 11, defense = 10, mitigation = 0.78,
 })

@@ -100,6 +100,10 @@ impl Natives<'_> {
             }
             run(lua, arguments)
         };
+        // The later of two with one name would take the place of the other.
+        if self.table.contains_key(name)? {
+            return Err(mlua::Error::runtime(format!("two natives named {name}")));
+        }
         self.table.set(name, self.lua.create_function(run)?)
     }
 }

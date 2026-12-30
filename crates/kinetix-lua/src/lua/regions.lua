@@ -119,6 +119,33 @@ function Region:places(amount)
 	return places(native.region_monster_places(self.number, amount))
 end
 
+-- Changes who is born in it: `run(name, nth)` is asked for each place, with who
+-- is born there by the map, in small letters, and how many of that name came
+-- before. It answers with another name, with false for nobody, or with nothing
+-- to leave the place as the map has it. Who no longer belongs there goes at once.
+function Region:change_births(run)
+	needs_function(run, "change_births")
+	local numbers, now = native.region_births(self.number)
+	self.births = self.births or {}
+	local changed, wanted, seen = {}, {}, {}
+	for index, number in ipairs(numbers) do
+		local first = self.births[number] or now[index]
+		self.births[number] = first
+		seen[first] = (seen[first] or 0) + 1
+		local name = run(first, seen[first])
+		if name == nil then
+			name = first
+		elseif name and not native.monster_kind(name, "name") then
+			error(("there is no monster '%s'"):format(tostring(name)), 2)
+		end
+		name = name and name:lower() or ""
+		if name ~= now[index] then
+			changed[#changed + 1], wanted[#wanted + 1] = number, name
+		end
+	end
+	return native.change_births(changed, wanted)
+end
+
 -- Runs with each creature that comes in, or that went out.
 function Region:on_enter(run)
 	table.insert(self.entered, needs_function(run, "on_enter"))

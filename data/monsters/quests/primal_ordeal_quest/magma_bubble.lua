@@ -17,9 +17,11 @@ monster("Magma Bubble", {
 		{ "ultimate mana potion", chance = 32.653, count = 14 },
 		{ "ultimate health potion", chance = 30.612, count = 14 },
 		{ "bullseye potion", chance = 24.49, count = 5 },
+		{ "smoldering eye", chance = 23.2 },
 		{ "berserk potion", chance = 22.449, count = 5 },
 		{ "mastermind potion", chance = 18.367, count = 5 },
 		{ 49271, chance = 18.367, count = 5 }, -- transcendence potion
+		{ "ultimate spirit potion", chance = 18.3 },
 		{ "giant amethyst", chance = 6.122 },
 		{ "giant ruby", chance = 4.082 },
 		{ "giant emerald", chance = 4.082 },
@@ -54,7 +56,7 @@ monster("Magma Bubble", {
 		{ element = "fire", damage = { 1000, 2000 }, every = 3.1, chance = 27, range = 8, effect = "fire area", missile = "fire" },
 	},
 
-	defense = 65, mitigation = 2,
+	defense = 65, mitigation = 3.19,
 	defenses = {
 		{ heals = { 400, 500 }, every = 3, chance = 35, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },

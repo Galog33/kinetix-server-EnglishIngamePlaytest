@@ -20,7 +20,7 @@ monster("Greedbeast", {
 		{ slows = { by = 0.6, lasts = 13 }, chance = 15 },
 	},
 
-	armor = 80, defense = 70, mitigation = 1.15,
+	armor = 80, defense = 70, mitigation = 1.83,
 	defenses = {
 		{ heals = { 50, 60 }, chance = 15, effect = "poison hit" },
 	},

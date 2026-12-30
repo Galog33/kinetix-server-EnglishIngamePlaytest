@@ -27,7 +27,7 @@ on.use({
 	end,
 })
 
-local RUST_REMOVER = 9016
+local RUST_REMOVER, GOLDEN_ARMOR = 9016, 3360
 local broken = {
 	armor = "The armor was already damaged so badly that it broke when you tried to clean it.",
 	legs = "The legs were already damaged so badly that they broke when you tried to clean them.",
@@ -84,6 +84,9 @@ on.use({
 		elseif target:become(clean[1]) then
 			world.effect(at, "green magic")
 			player:count_toward("Polisher", 1000)
+			if clean[1] == GOLDEN_ARMOR then
+				player:collect_toward("Lucky Devil", "golden armor", 2)
+			end
 		else
 			return player:refuse("Sorry, not possible.")
 		end

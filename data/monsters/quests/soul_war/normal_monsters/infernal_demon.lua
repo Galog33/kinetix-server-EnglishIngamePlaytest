@@ -16,21 +16,22 @@ monster("Infernal Demon", {
 
 	loot = {
 		{ "crystal coin", chance = 64 },
-		{ "ultimate health potion", chance = 22.86, count = 5 },
 		{ "gold ingot", chance = 18.86 },
-		{ "cyan crystal fragment", chance = 7.43 },
+		{ "ultimate health potion", chance = 17.8, count = 5 },
 		{ "red crystal fragment", chance = 7.43 },
+		{ "small diamond", chance = 6.71 },
 		{ "blue crystal shard", chance = 5.71 },
-		{ "small diamond", chance = 4.57 },
-		{ "blue gem", chance = 4.57 },
-		{ "green crystal fragment", chance = 3.43 },
-		{ "magma amulet", chance = 3.43 },
-		{ "mercenary sword", chance = 2.86 },
+		{ "cyan crystal fragment", chance = 5.55 },
 		{ "onyx chip", chance = 2.86 },
-		{ "war axe", chance = 2.86 },
-		{ "giant sword", chance = 2.86 },
+		{ "blue gem", chance = 2.38 },
 		{ "magma boots", chance = 2.29 },
+		{ "green crystal fragment", chance = 2.25 },
+		{ "magma amulet", chance = 1.77 },
+		{ "mercenary sword", chance = 1.55 },
+		{ "giant sword", chance = 1.47 },
+		{ "war axe", chance = 1.27 },
 		{ "stone skin amulet", chance = 0.57 },
+		{ "bag you desire", chance = 0.012 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 30, fire = 40, ice = -20, holy = -25, death = 50 },
@@ -44,5 +45,5 @@ monster("Infernal Demon", {
 		{ "death chain", damage = { 1100, 1380 }, chance = 20 },
 	},
 
-	armor = 120, defense = 120, mitigation = 3.33,
+	armor = 120, defense = 120, mitigation = 5.36,
 })

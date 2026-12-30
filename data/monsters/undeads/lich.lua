@@ -24,24 +24,25 @@ monster("Lich", {
 	},
 
 	loot = {
-		{ "white pearl", chance = 5 },
-		{ "black pearl", chance = 5.96, count = 3 },
 		{ "gold coin", count = 139 },
-		{ "small emerald", chance = 2.23, count = 3 },
 		{ "platinum coin", chance = 19.72 },
+		{ 3059, chance = 10 }, -- spellbook
+		{ "strong mana potion", chance = 7.5 },
+		{ "black pearl", chance = 5.96, count = 3 },
+		{ "white pearl", chance = 5 },
+		{ "small topaz", chance = 2.43, count = 3 },
+		{ "ancient shield", chance = 2.422 },
+		{ "small emerald", chance = 2.23, count = 3 },
+		{ 3098, chance = 1.54 }, -- ring of healing
+		{ "strange helmet", chance = 0.74 },
 		{ "yellow gem", chance = 0.69 },
 		{ "platinum amulet", chance = 0.45 },
-		{ 3059, chance = 10 }, -- spellbook
 		{ "mind stone", chance = 0.35 },
-		{ 3098, chance = 1.54 }, -- ring of healing
-		{ "skull staff", chance = 0.55 },
-		{ "strange helmet", chance = 0.74 },
-		{ "ancient shield", chance = 2.422 },
 		{ "castle shield", chance = 0.35 },
-		{ "blue robe", chance = 0.15 },
-		{ "strong mana potion", chance = 7.5 },
+		{ "skull staff", chance = 0.271 },
 		{ "lightning boots", chance = 0.2 },
-		{ "small topaz", chance = 2.43, count = 3 },
+		{ "blue robe", chance = 0.15 },
+		{ "stone skin amulet", chance = 0.106 },
 		{ "maxilla maximus", chance = 0.1 },
 	},
 
@@ -57,7 +58,7 @@ monster("Lich", {
 		{ element = "life drain", damage = { 130, 195 }, chance = 10, radius = 3, effect = "red magic" },
 	},
 
-	armor = 50, defense = 25, mitigation = 1.6,
+	armor = 50, defense = 25, mitigation = 2.54,
 	defenses = {
 		{ heals = { 80, 100 }, chance = 15, effect = "blue magic" },
 	},

@@ -15,7 +15,7 @@ monster("Dragon Lord", {
 
 	loot = {
 		{ "gold coin", chance = 95.3, count = 237 },
-		{ "dragon ham", chance = 79.79, count = 2 },
+		{ "dragon ham", chance = 79.79, count = 5 },
 		{ "green mushroom", chance = 12.03 },
 		{ 2842, chance = 9.59 }, -- gemmed book
 		{ "royal spear", chance = 9.38, count = 3 },
@@ -27,12 +27,12 @@ monster("Dragon Lord", {
 		{ "red dragon leather", chance = 1.15 },
 		{ "strong health potion", chance = 0.8 },
 		{ "life crystal", chance = 0.65 },
-		{ "strange helmet", chance = 0.52 },
-		{ "tower shield", chance = 0.41 },
+		{ "strange helmet", chance = 0.376 },
 		{ "fire sword", chance = 0.35 },
+		{ "tower shield", chance = 0.284 },
 		{ "royal helmet", chance = 0.26 },
-		{ "dragon slayer", chance = 0.22 },
 		{ "dragon lord trophy", chance = 0.13 },
+		{ "dragon slayer", chance = 0.103 },
 		{ "dragon scale mail", chance = 0.09 },
 	},
 
@@ -46,7 +46,7 @@ monster("Dragon Lord", {
 		{ element = "fire", damage = { 150, 270 }, chance = 22, length = 8, spread = 3, effect = "fire area" },
 	},
 
-	armor = 34, defense = 34, mitigation = 1.29,
+	armor = 34, defense = 34, mitigation = 2.04,
 	defenses = {
 		{ heals = { 57, 93 }, chance = 15, effect = "blue magic" },
 	},

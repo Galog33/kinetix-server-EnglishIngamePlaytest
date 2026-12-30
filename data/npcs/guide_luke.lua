@@ -18,7 +18,7 @@ local npcHandler = npc("Guide Luke", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Thais, |PLAYERNAME|.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "I can tell you all about the {town}, its {temple}, the {bank}, {shops}, {spell trainers} and the {depot}, as well as about the {world status}." },
 		{ "temple", text = "The temple is in the centre of Thais. Walk east from the harbour and pass by the {depot} until you reach the infamous crossroads, then turn south." },
 		{ "bank", text = "We have two bankers, Suzy and Naji. Naji is right in the depot. For Suzi, exit the {depot} to the west and walk south-west. Don't forget that I can {mark} important locations on your map." },
@@ -39,7 +39,7 @@ local npcHandler = npc("Guide Luke", {
 		{ "magic", text = "Magical equipment like runes and potions can be bought at Xodet's. Walk to the east from this harbour, pass by the depot and crossroads and you will eventually pass his shop. Or go to Topsy in the north-eastern part of town." },
 		{ "gems", text = "Hanna buys and sells gems. Her shop is just to the right of the magic shop. Walk east from here and you can't miss it." },
 		{ "food", text = "You could buy food at the McRonald's farm in the eastern part of town or at Frodo's tavern, north of the temple." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -60,6 +60,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Luke", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

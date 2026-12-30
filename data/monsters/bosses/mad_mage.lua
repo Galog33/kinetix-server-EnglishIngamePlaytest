@@ -24,18 +24,20 @@ monster("Mad Mage", {
 		{ 236, chance = 17, count = 5 }, -- strong health potion
 		{ 3062, chance = 9 }, -- mind stone
 		{ 3049, chance = 6 }, -- stealth ring
+		{ 5911, chance = 5 }, -- red piece of cloth
 		{ 7368, chance = 4, count = 4 }, -- assassin star
 		{ 3728, chance = 4, count = 3 }, -- dark mushroom
-		{ 5911, chance = 5 }, -- red piece of cloth
 		{ 3033, chance = 4, count = 3 }, -- small amethyst
-		{ 12599, chance = 1.68, unique = true }, -- mage's cap
-		{ 7443, chance = 1.1 }, -- bullseye potion
-		{ 9027, chance = 0.74 }, -- crystal of focus
+		{ "skull helmet", chance = 3.2 }, -- ASSUMED(15.40): the chance
 		{ 3079, chance = 2.37 }, -- boots of haste
-		{ 11454, chance = 0.37 }, -- luminous orb
+		{ 8073, chance = 2.37 }, -- spellbook of warding
+		{ "lightning robe", chance = 2.2 },
+		{ 12599, chance = 1.68, unique = true }, -- mage's cap
 		{ 2995, chance = 1.37 }, -- piggy bank
 		{ 3006, chance = 1.37 }, -- ring of the sky
-		{ 8073, chance = 2.37 }, -- spellbook of warding
+		{ 7443, chance = 1.1 }, -- bullseye potion
+		{ 9027, chance = 0.74 }, -- crystal of focus
+		{ 11454, chance = 0.37 }, -- luminous orb
 	},
 
 	resists = { physical = -20, energy = 100, fire = 100 },

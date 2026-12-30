@@ -15,17 +15,17 @@ monster("Skeleton", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ 2920, chance = 10 }, -- torch
-		{ 2920, chance = 9.88 }, -- torch
-		{ "gold coin", chance = 43.9, count = 10 },
 		{ 3115, chance = 49.1 }, -- bone
-		{ 3264, chance = 1.94 }, -- sword
+		{ "gold coin", chance = 43.9, count = 10 },
+		{ 2920, chance = 10 }, -- torch
+		{ "pelvis bone", chance = 9.94 },
+		{ 2920, chance = 9.88 }, -- torch
+		{ "viking helmet", chance = 7.52 },
 		{ "hatchet", chance = 4.85 },
 		{ "mace", chance = 4.85 },
-		{ "viking helmet", chance = 7.52 },
-		{ "brass shield", chance = 2.09 },
-		{ "pelvis bone", chance = 9.94 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ 3264, chance = 1.94 }, -- sword
+		{ 23986, chance = 1.88 }, -- heavy old tome
+		{ "brass shield", chance = 0.984 },
 	},
 
 	resists = { ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
@@ -35,5 +35,5 @@ monster("Skeleton", {
 		{ element = "life drain", damage = { 7, 13 }, chance = 15, range = 1 },
 	},
 
-	armor = 2, defense = 10, mitigation = 0.23,
+	armor = 2, defense = 10, mitigation = 0.35,
 })

@@ -9,6 +9,7 @@ local npcHandler = npc("Irmana", {
 		{ "blue piece of cloth", sell = 200 },
 		{ "brown piece of cloth", sell = 100 },
 		{ "bunch of troll hair", sell = 30 },
+		{ "deepling guard belt buckle", sell = 230 },
 		{ "dirty turban", sell = 120 },
 		{ "downy feather", sell = 20 },
 		{ "earflap", sell = 40 },

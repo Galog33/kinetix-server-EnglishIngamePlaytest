@@ -81,24 +81,27 @@ monster("Sugar Daddy", {
 	},
 
 	loot = {
+		{ "small sapphire" },
 		{ "gold coin", count = 95 },
 		{ "platinum coin", count = 11 },
-		{ "small enchanted sapphire", chance = 8.9 },
 		{ 3039, chance = 94.465 }, -- red gem
-		{ "white gem", chance = 5.6 },
-		{ 48114, chance = 1 }, -- peppermint backpack
-		{ 45643, chance = 0.555 }, -- biscuit barrier
-		{ 45644, chance = 1.009 }, -- candy-coated quiver
-		{ 45639, chance = 0.555 }, -- cocoa grimoire
-		{ 45640, chance = 0.555 }, -- creamy grimoire
-		{ 45641, chance = 2.3 }, -- candy necklace
-		{ 45642, chance = 7.65 }, -- ring of temptation
-		{ 48254, chance = 11.655 }, -- churro heart
+		{ 48249, chance = 54.465 }, -- milk chocolate coin
 		{ 48250, chance = 46.555 }, -- dark chocolate coin
+		{ "wafer paper flower", chance = 33.5 },
+		{ "lime tart", chance = 23 },
+		{ "beijinho", chance = 15.8 },
 		{ 48252, chance = 15.3 }, -- beijinho
 		{ 45642, chance = 14.65 }, -- brigadeiro
-		{ 48249, chance = 54.465 }, -- milk chocolate coin
+		{ 48254, chance = 11.655 }, -- churro heart
+		{ 45642, chance = 7.65 }, -- ring of temptation
+		{ "white gem", chance = 5.6 },
 		{ 48256, chance = 2.367 }, -- pastry dragon
+		{ 45641, chance = 2.3 }, -- candy necklace
+		{ 45644, chance = 1.009 }, -- candy-coated quiver
+		{ 48114, chance = 1 }, -- peppermint backpack
+		{ 45643, chance = 0.555 }, -- biscuit barrier
+		{ 45639, chance = 0.555 }, -- cocoa grimoire
+		{ 45640, chance = 0.555 }, -- creamy grimoire
 	},
 
 	resists = { energy = 25, earth = 20, fire = -5 },

@@ -7,6 +7,13 @@ monster("Mimar Haffar", {
 	outfit = { look = 1953 },
 	corpse = 6033, -- ASSUMED(15.30): corpo de djinn
 
+	boss = { number = 2812, rank = "archfoe" },
+
+	loot = {
+		{ "dirty turban", chance = 2.1 }, -- ASSUMED(15.40): the chance
+		{ "figurine of mimar haffar", chance = 1 }, -- ASSUMED(15.40): the chance
+	},
+
 	immune = { "paralysis", "invisibility" },
 
 	-- ASSUMED(15.30): a wiki nao publica os ataques; valores na escala dos da Phosphorus (melee 1500~3600).
@@ -18,7 +25,7 @@ monster("Mimar Haffar", {
 		{ element = "life drain", damage = { 900, 1600 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 120, defense = 120, mitigation = 2.53,
+	armor = 120, defense = 120, mitigation = 4.03,
 	defenses = {
 		{ heals = { 1500, 3000 }, every = 3, chance = 10, effect = "blue magic" },
 	},

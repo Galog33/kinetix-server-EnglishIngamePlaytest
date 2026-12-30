@@ -5,42 +5,44 @@ monster("Rage Squid", {
 	corpse = 28782,
 
 	bestiary = {
-		number = 1668, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		number = 1668, class = "inkborn", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Secret Library (fire section).",
 	},
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
 
+	says = { "Your game is over!", "Zarooshh zarooshh!" },
+
 	loot = {
-		{ 28570, chance = 10 }, -- glowing rune
-		{ "great spirit potion", chance = 10, count = 3 },
-		{ "fire mushroom", chance = 10, count = 6 },
-		{ "small amethyst", chance = 90, count = 5 },
-		{ "slime heart", chance = 3 },
-		{ "piece of dead brain", chance = 4.9 },
 		{ "platinum coin", count = 6 },
-		{ "ultimate health potion", chance = 10, count = 3 },
-		{ "small topaz", chance = 90, count = 5 },
-		{ "small emerald", chance = 90, count = 5 },
-		{ 3039, chance = 9.8, count = 5 }, -- red gem
-		{ "orb", chance = 66, count = 5 },
-		{ "purple tome", chance = 6.333 },
-		{ "great mana potion", chance = 10, count = 3 },
-		{ "demonic essence", chance = 4.3 },
+		{ "ultimate health potion", chance = 30.3, count = 5 },
+		{ "great mana potion", chance = 19.3, count = 3 },
+		{ 28570, chance = 18.9, count = 3 }, -- glowing rune
+		{ "great spirit potion", chance = 18.7, count = 3 },
+		{ "fire mushroom", chance = 15, count = 6 },
 		{ 28568, chance = 10 }, -- inkwell
-		{ "small ruby", chance = 90, count = 5 },
-		{ "talon", chance = 8.99 },
-		{ "might ring", chance = 4.99 },
-		{ "devil helmet", chance = 6.99 },
-		{ "demonrage sword", chance = 0.4 },
-		{ 7393, chance = 0.39 }, -- demon trophy
-		{ "giant sword", chance = 0.25 },
-		{ "demon shield", chance = 0.25 },
-		{ "magic plate armor", chance = 0.15 },
-		{ "platinum amulet", chance = 0.35 },
+		{ "small topaz", chance = 7.71, count = 5 },
+		{ "small emerald", chance = 7.69, count = 5 },
+		{ "small amethyst", chance = 7.47, count = 5 },
+		{ "small ruby", chance = 7.38, count = 5 },
+		{ "demonic essence", chance = 7.34 },
+		{ "fire axe", chance = 6 },
+		{ "slime heart", chance = 3 },
+		{ "talon", chance = 2.59 },
+		{ 3039, chance = 2.21 }, -- red gem
+		{ "giant sword", chance = 2.2 },
+		{ "orb", chance = 2.15 },
+		{ "demon shield", chance = 2.08 },
+		{ "platinum amulet", chance = 2.04 },
+		{ "might ring", chance = 1.78 },
+		{ "demonrage sword", chance = 1.46 },
+		{ "piece of dead brain", chance = 1.1 },
+		{ "purple tome", chance = 1.04 },
+		{ "devil helmet", chance = 0.845 },
 		{ "wand of everblazing", chance = 0.3 },
-		{ "fire axe", chance = 0.5 },
+		{ "magic plate armor", chance = 0.272 },
+		{ 7393, chance = 0.0304 }, -- demon trophy
 	},
 
 	resists = { fire = 100, ice = -15 },
@@ -55,5 +57,5 @@ monster("Rage Squid", {
 		{ element = "fire", damage = { 200, 475 }, chance = 10, radius = 2, effect = "fire area" },
 	},
 
-	armor = 78, defense = 78, mitigation = 2.16,
+	armor = 78, defense = 78, mitigation = 3.45,
 })

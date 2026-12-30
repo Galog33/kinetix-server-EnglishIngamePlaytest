@@ -16,5 +16,5 @@ monster("Flamethrower", {
 		{ element = "fire", damage = { 0, 100 }, range = 7, missile = "fire" },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.2,
+	armor = 1, defense = 5, mitigation = 0.32,
 })

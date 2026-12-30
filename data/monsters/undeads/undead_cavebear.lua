@@ -20,6 +20,7 @@ monster("Undead Cavebear", {
 		{ "gold coin", chance = 31.82, count = 80 },
 		{ "maxilla", chance = 13.64 },
 		{ "cavebear skull", chance = 2.6 },
+		{ "stone skin amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
 		{ "health potion", chance = 1.3 },
 	},
 
@@ -30,5 +31,5 @@ monster("Undead Cavebear", {
 		{ "melee", damage = { 0, 400 } },
 	},
 
-	armor = 28, defense = 27, mitigation = 0.72,
+	armor = 28, defense = 27, mitigation = 1.14,
 })

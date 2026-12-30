@@ -3,7 +3,7 @@
 
 -- The Adventures of Galthen: the satchel in the dead tree, the ways into the
 -- Forest of Life and Iksupan, and the idol of Tukh.
--- Not done: what Kesar, Lesh and Sandomo ask for, and the key of Iksupan. Until
+-- Not done: what Kesar, Lesh and Sandomo ask for, and the keys of Iksupan. Until
 -- then a level opens each way.
 local passages = include("quests/passages")
 local at = world.position
@@ -78,6 +78,34 @@ on.use({
 	end,
 })
 passages.open({ position = { at(34015, 31892, 8), at(34041, 31726, 10) }, to = RUINS })
+
+-- Deeper into the city, for those who beat its guardian. The keys, the spikes
+-- and the pipelines are not done; what they opened is open.
+-- ASSUMED(15.40): where each way comes out.
+local FLAME = 1959
+local LAST_STAND, BEFORE_AHAU = at(34072, 31678, 9), at(34046, 31717, 10)
+passages.open({
+	position = at(34036, 31728, 10),
+	to = LAST_STAND,
+	may = function(player)
+		return player:has_killed("Ahau"), "Ahau still guards the way into the deep city."
+	end,
+})
+on.startup(function()
+	world.create(FLAME, 1, at(34072, 31676, 9))
+end)
+passages.open({ position = at(34072, 31676, 9), to = BEFORE_AHAU })
+
+local HUB, AT_THE_HUB = at(34078, 31581, 10), at(34073, 31596, 9)
+for _, way in ipairs({ { at(34077, 31580, 10), AT_THE_HUB }, { at(34072, 31597, 9), HUB } }) do
+	on.use({
+		position = way[1],
+		run = function(use)
+			use.player:teleport(way[2])
+			world.effect(way[2], "teleport")
+		end,
+	})
+end
 
 local FROM_THE_ARENA = at(34053, 31431, 11)
 on.use({

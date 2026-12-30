@@ -16,18 +16,21 @@ monster("Instable Sparkion", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 20 }, -- platinum coin
+		{ 3035, chance = 89 }, -- platinum coin
+		{ 16124, chance = 8.37 }, -- blue crystal splinter
+		{ 23503, chance = 7.32 }, -- sparkion tail
+		{ 23504, chance = 6.96 }, -- sparkion legs
+		{ 23505, chance = 6.9 }, -- sparkion stings
 		{ 23502, chance = 6 }, -- sparkion claw
+		{ "cyan crystal fragment", chance = 5.67 },
+		{ "small sapphire", chance = 5.24, count = 2 },
 		{ 23545, chance = 4.9 }, -- energy drink
 		{ 7642, chance = 4.8 }, -- great spirit potion
 		{ 238, chance = 4.4 }, -- great mana potion
+		{ 16119, chance = 4.31 }, -- blue crystal shard
 		{ 239, chance = 4.2 }, -- great health potion
 		{ 23535, chance = 4.2 }, -- energy bar
-		{ 23503, chance = 4 }, -- sparkion tail
-		{ 23504, chance = 4 }, -- sparkion legs
-		{ 23505, chance = 3.5 }, -- sparkion stings
-		{ 16124, chance = 2.6 }, -- blue crystal splinter
-		{ 16119, chance = 2.1 }, -- blue crystal shard
+		{ "wand of cosmic energy", chance = 0.494 },
 	},
 
 	resists = { physical = 5, energy = 80, earth = -15, fire = 20, ice = 60, holy = 5, death = 5 },
@@ -41,7 +44,7 @@ monster("Instable Sparkion", {
 		{ over_time = { condition = "energy", total = { 300, 600 }, every = 2 }, chance = 20, range = 6, radius = 4, effect = "purple energy", missile = "energy", aim = "target" },
 	},
 
-	armor = 37, defense = 35, mitigation = 1.18,
+	armor = 37, defense = 35, mitigation = 1.87,
 	defenses = {
 		{ hastens = { by = 0.36, lasts = 6 }, chance = 10, effect = "red magic" },
 		{ heals = { 50, 80 }, chance = 5, effect = "blue magic" },

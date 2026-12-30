@@ -1,5 +1,5 @@
 monster("Cream Blob", {
-	health = 76, experience = 21, speed = 140,
+	health = 76, experience = 21, speed = 135,
 	outfit = { look = 1757 },
 	race = "undead",
 	corpse = 48382,
@@ -26,5 +26,5 @@ monster("Cream Blob", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 7, defense = 5, mitigation = 0.36,
+	armor = 7, defense = 5, mitigation = 0.56,
 })

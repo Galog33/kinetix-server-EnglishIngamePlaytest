@@ -96,7 +96,25 @@ end
 local new_detector, no_detector = asks_for_new_ones("detector")
 local new_device, no_device = asks_for_new_ones("device")
 
+-- ASSUMED(15.40): his words here.
+local combinatorics = {
+	"combinatorics",
+	text = function(player)
+		return ("In the new sewers, some things have to be put in order: glooth golems, devourers and glooth anemones, one after the other as your notes say. You have %d consecutive chains. Do you want to report them?"):format(oramond.chains(player:own()))
+	end,
+	yes = {
+		text = function(player)
+			local chains = oramond.report_chains(player:own(), FAVOURS)
+			return chains > 0 and ("Fascinating! That's %d chains, I will remember them. You can {exchange} them for votes."):format(chains)
+				or "There is nothing to report yet. Be careful with the order, a single mistake ruins it all!"
+		end,
+		reset = true,
+	},
+	no = { text = "Take your time. But a single mistake ruins it all!", reset = true },
+}
+
 npcHandler:answers({
+	combinatorics,
 	{
 		"experiment",
 		when = function(player)
@@ -112,7 +130,7 @@ npcHandler:answers({
 				"Good! Quite good! You know, there are actually several things I want you to address. ...",
 				"First, there is the problem with {communication}, second I need someone to {probe} part of the sewers and last - {combinatorics}!",
 			},
-			answers = { probe({ "probe" }) },
+			answers = { probe({ "probe" }), combinatorics },
 		},
 		no = "A pity. Come back if you change your mind.",
 	},

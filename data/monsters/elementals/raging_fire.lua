@@ -25,5 +25,5 @@ monster("Raging Fire", {
 		{ leaves = "fire field", chance = 11, radius = 3, effect = "burning" },
 	},
 
-	armor = 50, defense = 20, mitigation = 1.32,
+	armor = 50, defense = 20, mitigation = 2.09,
 })

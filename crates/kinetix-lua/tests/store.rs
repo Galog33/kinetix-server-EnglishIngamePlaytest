@@ -66,7 +66,7 @@ fn a_script_refuses_and_gives_what_it_sells() {
 #[test]
 fn the_catalog_of_the_server_can_be_read() {
     let catalog = catalog();
-    assert_eq!(catalog.offers.len(), 766);
+    assert_eq!(catalog.offers.len(), 785);
     assert_eq!(catalog.banners.len(), 2);
     let bare = |product: &&Product| {
         let is_bare = product.description.is_empty() || product.ware == Ware::Nothing;

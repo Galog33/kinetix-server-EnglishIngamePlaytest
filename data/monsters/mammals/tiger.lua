@@ -25,7 +25,7 @@ monster("Tiger", {
 		{ "melee", damage = { 0, 40 } },
 	},
 
-	armor = 5, defense = 15, mitigation = 0.38,
+	armor = 5, defense = 15, mitigation = 0.6,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

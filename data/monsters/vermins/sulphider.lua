@@ -1,5 +1,5 @@
 local beast = {
-	health = 21000, experience = 13328, speed = 215,
+	health = 21000, experience = 14330, speed = 215,
 	outfit = { look = 1546, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39275,
 
@@ -16,7 +16,7 @@ local beast = {
 		{ "Sulphur Powder", chance = 29.6 },
 		{ "Sulphider Shell", chance = 24.66 },
 		{ "Ultimate Mana Potion", chance = 14.62 },
-		{ "Crystal Coin", chance = 14.43, count = 3 },
+		{ "Crystal Coin", chance = 10.6, count = 3 },
 		{ "White Pearl", chance = 5.01 },
 		{ "Fire Axe", chance = 2.45 },
 		{ "Magma Boots", chance = 1.6 },
@@ -34,7 +34,7 @@ local beast = {
 		{ "blast ring", damage = { 600, 1100 }, every = 4, chance = 35 },
 	},
 
-	armor = 83, defense = 110, mitigation = 2.11,
+	armor = 83, defense = 110, mitigation = 3.36,
 }
 
 monster("Sulphider", beast)

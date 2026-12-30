@@ -1,11 +1,11 @@
 monster("Carnivostrich", {
-	health = 8250, experience = 7290, speed = 168,
+	health = 8250, experience = 6710, speed = 168,
 	outfit = { look = 1605 },
 	corpse = 42226,
-	illusionable = true,
+
 
 	bestiary = {
-		number = 2341, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2341, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Ingol",
 	},
 
@@ -40,5 +40,5 @@ monster("Carnivostrich", {
 		{ "thunderstorm ring", damage = { 325, 415 }, every = 5, chance = 20 },
 	},
 
-	armor = 63, defense = 50,
+	armor = 63, defense = 50, mitigation = 3.08,
 })

@@ -16,15 +16,15 @@ monster("Wyvern", {
 	says = { "Shriiiek" },
 
 	loot = {
-		{ "emerald bangle", chance = 0.54 },
-		{ "small sapphire", chance = 5 },
 		{ "gold coin", count = 90 },
-		{ "wand of inferno", chance = 0.81 },
-		{ "power bolt", chance = 3.4, count = 2 },
 		{ "dragon ham", chance = 60.5, count = 3 },
-		{ "wyvern fang", chance = 0.41 },
-		{ "strong health potion", chance = 2.5 },
 		{ "wyvern talisman", chance = 12.3 },
+		{ "small sapphire", chance = 5 },
+		{ "power bolt", chance = 3.4 },
+		{ "strong health potion", chance = 2.5 },
+		{ "wand of inferno", chance = 0.81 },
+		{ "emerald bangle", chance = 0.54 },
+		{ "wyvern fang", chance = 0.41 },
 	},
 
 	resists = { energy = 20, earth = 100, ice = 10 },
@@ -37,7 +37,7 @@ monster("Wyvern", {
 		{ drunk = 5, chance = 10, length = 3, spread = 2, effect = "red sound" },
 	},
 
-	armor = 19, defense = 25, mitigation = 1.21,
+	armor = 19, defense = 25, mitigation = 1.91,
 	defenses = {
 		{ heals = { 45, 65 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "green magic" },

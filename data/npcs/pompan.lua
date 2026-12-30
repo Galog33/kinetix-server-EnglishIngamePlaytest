@@ -60,6 +60,12 @@ npc("Pompan", {
 		{ id = 10327, buy = 200, needs = { tomes, 2 } },
 		-- 5 tomes
 		{ id = 10326, buy = 200, needs = { tomes, 5 } },
+		{ "firestorm arrow", buy = 75 },
+		{ "froststorm arrow", buy = 75 },
+		{ "refined bow", buy = 600 },
+		{ "shatterstorm arrow", buy = 45 },
+		{ "terrastorm arrow", buy = 75 },
+		{ "thunderstorm arrow", buy = 75 },
 	},
 	messages = {
 		greet = "Hello.",

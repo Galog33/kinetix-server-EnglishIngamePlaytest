@@ -27,6 +27,7 @@ local donates = errands.deal({
 		local part = parts[player:position().z]
 		emperor.set(player, { [part[1]] = 1 })
 		player:hand(part[2], 1)
+		player:collect_toward("Ghostwhisperer", "priest", 3)
 	end,
 })
 

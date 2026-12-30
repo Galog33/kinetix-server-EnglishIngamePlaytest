@@ -10,16 +10,16 @@ monster("Iron Servant", {
 		places = "Edron.",
 	},
 
-	flees_below = 50,
 	avoids = { "fire" },
 
 	says = { "Error. LOAD 'PROGRAM',8,1", "Remain. Obedient." },
 
 	loot = {
 		{ "gold coin", chance = 82, count = 55 },
-		{ "halberd", chance = 1 },
 		{ "gear wheel", chance = 4.84 },
-		{ 8894, chance = 0.2 }, -- heavily rusted armor
+		{ "health potion", chance = 1.99 },
+		{ "halberd", chance = 1 },
+		{ 8894, chance = 0.512 }, -- heavily rusted armor
 		{ "slime mould", chance = 0.31 },
 	},
 
@@ -32,5 +32,5 @@ monster("Iron Servant", {
 		{ drunk = 2, chance = 10, range = 7, effect = "stun", missile = "explosion" },
 	},
 
-	armor = 17, defense = 15, mitigation = 0.62,
+	armor = 17, defense = 15, mitigation = 0.97,
 })

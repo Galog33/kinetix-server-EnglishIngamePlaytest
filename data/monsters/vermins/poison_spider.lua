@@ -26,5 +26,5 @@ monster("Poison Spider", {
 		{ "melee", damage = { 0, 20 }, over_time = { condition = "poison", total = 30, every = 4 } },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.15,
+	armor = 2, defense = 5, mitigation = 0.24,
 })

@@ -17,26 +17,30 @@ monster("Choking Fear", {
 	loot = {
 		{ "gold coin", chance = 92.5, count = 100 },
 		{ "platinum coin", chance = 92.5, count = 8 },
-		{ 3051, chance = 2.775 }, -- energy ring
-		{ 3052, chance = 3.885 }, -- life ring
-		{ 3098, chance = 2.775 }, -- ring of healing
-		{ "guardian shield", chance = 1.424 },
-		{ "beastslayer axe", chance = 3.043 },
-		{ "brown piece of cloth", chance = 5.55 },
-		{ "yellow piece of cloth", chance = 3.238 },
+		{ "brown crystal splinter", chance = 48.562, count = 2 },
 		{ "great mana potion", chance = 18.5, count = 3 },
-		{ "terra boots", chance = 0.666 },
 		{ "great spirit potion", chance = 18.5, count = 3 },
 		{ "ultimate health potion", chance = 17.575, count = 3 },
-		{ "spellbook of mind control", chance = 0.666 },
-		{ "underworld rod", chance = 0.666 },
-		{ "springsprout rod", chance = 0.472 },
-		{ "green crystal shard", chance = 1.424 },
-		{ "brown crystal splinter", chance = 48.562, count = 2 },
-		{ "blue crystal splinter", chance = 9.25, count = 3 },
-		{ "cluster of solace", chance = 4.274 },
 		{ "dead weight", chance = 13.116 },
 		{ "hemp rope", chance = 13.116 },
+		{ "blue crystal splinter", chance = 9.25, count = 3 },
+		{ "brown piece of cloth", chance = 5.55 },
+		{ 3052, chance = 4.97 }, -- life ring
+		{ "yellow piece of cloth", chance = 3.238 },
+		{ "beastslayer axe", chance = 3.043 },
+		{ 3051, chance = 2.775 }, -- energy ring
+		{ 3098, chance = 2.775 }, -- ring of healing
+		{ "guardian shield", chance = 1.424 },
+		{ "green crystal shard", chance = 1.424 },
+		{ "red piece of cloth", chance = 1.15 },
+		{ "shadow sceptre", chance = 1.1 },
+		{ "traditional sai", chance = 0.958 },
+		{ "terra boots", chance = 0.666 },
+		{ "spellbook of mind control", chance = 0.666 },
+		{ "underworld rod", chance = 0.666 },
+		{ "terra mantle", chance = 0.588 },
+		{ "springsprout rod", chance = 0.472 },
+		{ "cluster of solace", chance = 0.35 },
 	},
 
 	resists = { physical = 10, energy = 2, earth = 100, fire = 100, ice = 10, death = 55 },
@@ -53,7 +57,7 @@ monster("Choking Fear", {
 		{ element = "death", damage = { 250, 500 }, chance = 20, radius = 4, effect = "death area", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 65, defense = 35, mitigation = 1.94,
+	armor = 67, defense = 35, mitigation = 3.08,
 	defenses = {
 		{ heals = { 80, 150 }, chance = 10, effect = "blue magic" },
 	},

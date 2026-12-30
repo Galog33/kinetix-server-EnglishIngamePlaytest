@@ -4,7 +4,7 @@ monster("Exotic Bat", {
 	outfit = { look = 1373 },
 	race = "venom",
 	corpse = 35690,
-	mana = 250, pushable = true, pushes_creatures = false,
+	mana = 250, pushes_creatures = false,
 
 	bestiary = {
 		number = 2051, class = "mammal", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -15,6 +15,8 @@ monster("Exotic Bat", {
 	prefers = { nearest = 100 },
 	flees_below = 10,
 	avoids = { "fire" },
+
+	says = { "Flap! Flap! Flap!" },
 
 	loot = {
 		{ "platinum coin", count = 4 },
@@ -27,6 +29,7 @@ monster("Exotic Bat", {
 	},
 
 	resists = { energy = 5, earth = 1, fire = -10, ice = 5, holy = 5, death = 5 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 10, 130 } },
@@ -34,5 +37,5 @@ monster("Exotic Bat", {
 		{ element = "physical", damage = { 70, 170 }, chance = 10, range = 7, radius = 3, effect = "yellow rings", aim = "target" },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.18,
+	armor = 40, defense = 40, mitigation = 1.87,
 })

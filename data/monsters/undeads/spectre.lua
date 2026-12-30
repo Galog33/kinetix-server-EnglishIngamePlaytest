@@ -15,24 +15,26 @@ monster("Spectre", {
 	says = { "Revenge ... is so ... sweet.", "Life...force! Feed me your... lifeforce", "Mor... tals!", "Buuuuuh" },
 
 	loot = {
-		{ 2949, chance = 9.62 }, -- lyre
-		{ "silver brooch", chance = 0.85 },
-		{ "silver brooch", chance = 0.11 },
-		{ 3019, chance = 0.11 }, -- demonbone amulet
 		{ "gold coin", chance = 33, count = 100 },
 		{ "gold coin", chance = 33, count = 100 },
 		{ "gold coin", chance = 33, count = 97 },
-		{ "platinum coin", chance = 3.85, count = 7 },
-		{ 3049, chance = 0.19 }, -- stealth ring
-		{ "wand of cosmic energy", chance = 9.8 },
 		{ "blank rune", chance = 30.31, count = 2 },
-		{ "white piece of cloth", chance = 3.8 },
-		{ "soul orb", chance = 6.005 },
-		{ 6299, chance = 0.28 }, -- death ring
+		{ "wand of cosmic energy", chance = 9.8 },
+		{ 2949, chance = 9.62 }, -- lyre
 		{ "demonic essence", chance = 6.27 },
-		{ "relic sword", chance = 0.7 },
-		{ "great mana potion", chance = 0.92 },
+		{ "soul orb", chance = 6.005 },
+		{ "platinum coin", chance = 3.85, count = 7 },
+		{ "white piece of cloth", chance = 3.8 },
 		{ "shiny stone", chance = 1 },
+		{ "great mana potion", chance = 0.92 },
+		{ "silver brooch", chance = 0.85 },
+		{ "relic sword", chance = 0.7 },
+		{ 6299, chance = 0.28 }, -- death ring
+		{ 3049, chance = 0.19 }, -- stealth ring
+		{ "stone skin amulet", chance = 0.149 },
+		{ "silver brooch", chance = 0.11 },
+		{ 3019, chance = 0.11 }, -- demonbone amulet
+		{ "shadow sceptre", chance = 0.103 },
 	},
 
 	resists = { physical = 90, energy = -8, earth = 100, fire = -8, ["life drain"] = 100, drown = 100, ice = 1, death = 100 },
@@ -46,7 +48,7 @@ monster("Spectre", {
 		{ element = "life drain", damage = { 300, 550 }, chance = 20, range = 7, effect = "red magic" },
 	},
 
-	armor = 40, defense = 35, mitigation = 1.04,
+	armor = 40, defense = 35, mitigation = 1.65,
 	defenses = {
 		{ heals = { 100, 700 }, chance = 20, effect = "blue magic" },
 		{ hastens = { by = 0.29, lasts = 5 }, chance = 15, effect = "red magic" },

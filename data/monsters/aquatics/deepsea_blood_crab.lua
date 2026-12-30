@@ -2,7 +2,7 @@ monster("Deepsea Blood Crab", {
 	health = 320, experience = 180, speed = 190,
 	outfit = { look = 200 },
 	corpse = 6075,
-	illusionable = true, pushes_items = false, pushes_creatures = false, prey = false,
+	illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 437, class = "aquatic", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -27,5 +27,5 @@ monster("Deepsea Blood Crab", {
 		{ "melee", damage = { 0, 115 }, effect = "blood" },
 	},
 
-	armor = 28, defense = 28, mitigation = 0.56,
+	armor = 28, defense = 28, mitigation = 0.89,
 })

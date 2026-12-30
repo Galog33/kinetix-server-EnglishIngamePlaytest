@@ -4,7 +4,7 @@ monster("Ravenous Lava Lurker", {
 	race = "fire",
 	corpse = 11317,
 	light = { level = 5, color = 192 },
-	pushes_items = false, prey = false,
+	pushes_items = false,
 
 	bestiary = {
 		number = 1569, class = "elemental", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -14,6 +14,8 @@ monster("Ravenous Lava Lurker", {
 	retarget = { every = 5, chance = 8 },
 	avoids = { "energy", "poison" },
 
+	resists = { fire = 100 },
+	absorbs = { fire = 100 },
 	immune = { "invisibility" },
 
 	attacks = {
@@ -22,5 +24,5 @@ monster("Ravenous Lava Lurker", {
 		{ "ravennouslavalurkertarget", damage = { 82, 95 }, chance = 20 },
 	},
 
-	armor = 45, defense = 33, mitigation = 0.91,
+	armor = 45, defense = 33, mitigation = 1.44,
 })

@@ -28,7 +28,7 @@ monster("Tromphonyte", {
 		{ "stampor skill reducer", chance = 10, range = 5 },
 	},
 
-	mitigation = 1.11,
+	mitigation = 1.77,
 	defenses = {
 		{ heals = { 90, 120 }, chance = 15, effect = "blue magic" },
 	},

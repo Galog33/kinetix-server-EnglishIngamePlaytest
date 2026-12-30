@@ -1,5 +1,5 @@
 monster("Sugar Cube Worker", {
-	health = 65, experience = 20, speed = 240,
+	health = 65, experience = 20, speed = 135,
 	outfit = { look = 1756 },
 	race = "undead",
 	corpse = 48378,
@@ -22,5 +22,5 @@ monster("Sugar Cube Worker", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 8, defense = 5, mitigation = 0.3,
+	armor = 8, defense = 5, mitigation = 0.48,
 })

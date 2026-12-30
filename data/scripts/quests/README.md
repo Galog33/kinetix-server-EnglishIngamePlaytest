@@ -28,6 +28,8 @@ Ficam em `data/lib/quests`.
 | `quests/bigfoots` | Tarefas que se fazem uma vez por dia: um NPC dá, espera e paga, e o jogador sobe de posto. Os números de cada uma ficam numa tabela |
 | `quests/oramond` | O que cada voto de Oramond pede e o que os irmãos dos esgotos respondem. Cada tarefa conta sozinha, e o que sobra vale para o próximo voto |
 | `quests/roshamuul` | Quanto vale cada feito em Lower Roshamuul e os livros de Sandomo |
+| `quests/grimvale` | Até onde se está nas três missões de Grimvale, e os dias de lua cheia |
+| `quests/fairy_treasure` | O que cada um achou para o mapa do tesouro das fadas, contado uma vez cada |
 | `quests/hunting_tasks`, `quests/hunting_talk` | As tarefas de caça de Killing in the Name of...: o que cada uma pede e paga numa tabela, e o que os NPCs respondem a cada passo |
 | `quests/deeplings` | Uma mudança do mundo em três fases: todos juntam pontos, e a próxima começa no dia seguinte |
 | `quests/svargrond_arena` | As três dificuldades da arena: preço, lutadores e prêmio de cada uma |

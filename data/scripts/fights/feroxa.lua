@@ -2,14 +2,15 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Feroxa, once a month under Grimvale. As the moon comes out of the clouds the
--- temple changes, and once it is whole the way to her opens for everyone.
+-- temple changes, and once it is whole the way to her opens for those who helped
+-- the people of the island.
 --
 -- She fights as a woman until half of her health is gone, then as a werewolf
 -- that only silvered traps and drained life can hurt, then as one that everything
 -- hurts, and at last in a weak form. The last two leave something each.
 -- ASSUMED(15.40): the forms, the day and the damage of the traps were told by
 -- players (TibiaWiki); the times and the words come from Canary.
-local places = include("quests/places")
+local places, grimvale = include("quests/places"), include("quests/grimvale")
 local at = world.position
 local MINUTE, HOUR = 60, 3600
 
@@ -139,18 +140,28 @@ local function open_the_way()
 	places.put(VORTEX, GATE)
 	begin()
 	for _, player in ipairs(TEMPLE:players()) do
-		player:teleport(LAIR)
-		player:message("You are the contenders. This is your only chance to break the Curse of The Full Moon. Make it count!")
+		if grimvale.is_contender(player) then
+			player:teleport(LAIR)
+			grimvale.break_moon(player)
+			player:message("You are the contenders. This is your only chance to break the Curse of The Full Moon. Make it count!")
+		end
 	end
 end
 
 on.step_in({
 	position = GATE,
 	run = function(step)
-		if step.creature:is_player() and places.find(VORTEX, GATE) then
-			step.creature:teleport(LAIR)
-			world.effect(LAIR, "teleport")
+		local player = step.creature
+		if not player:is_player() or not places.find(VORTEX, GATE) then
+			return
+		elseif not grimvale.is_contender(player) then
+			player:teleport(step.from)
+			player:message("Only who helped the people of Grimvale may pass.") -- ASSUMED(15.40): the words
+			return
 		end
+		player:teleport(LAIR)
+		world.effect(LAIR, "teleport")
+		grimvale.break_moon(player)
 	end,
 })
 

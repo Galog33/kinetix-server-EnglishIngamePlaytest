@@ -12,21 +12,33 @@ monster("Ogre Ruffian", {
 	steady = 70,
 	side = "anuma", fights = { "player", "fafnar" },
 
+	says = { "Juicy flesh I always want!", "Stomach empty. Need flesh!", "Huuuuarrr!" },
+
 	loot = {
 		{ "platinum coin", count = 5 },
+		{ "small sapphire", chance = 18.4 },
 		{ "ogre ear stud", chance = 17.27 },
 		{ "ogre nose ring", chance = 15.83 },
-		{ "pair of iron fists", chance = 2.16 },
-		{ "meat", chance = 8.63, count = 5 },
+		{ "meat", chance = 15.1, count = 5 },
+		{ "cyan crystal fragment", chance = 7.1 },
 		{ "diamond sceptre", chance = 5.76 },
+		{ "small emerald", chance = 5.49 },
+		{ "yellow gem", chance = 2.69 },
+		{ "onyx chip", chance = 2.58 },
+		{ 3039, chance = 2.37 }, -- red gem
+		{ "stone skin amulet", chance = 2.21 },
+		{ "pair of iron fists", chance = 2.16 },
 		{ "war hammer", chance = 2.16 },
 		{ "metal spats", chance = 1.44 },
 		{ "skull fetish", chance = 1.44 },
-		{ "stone skin amulet", chance = 4.32 },
+		{ "green crystal splinter", chance = 1.29 },
+		{ "ogre klubba", chance = 1.08 },
+		{ "small enchanted emerald", chance = 1.08, count = 2 },
+		{ "blue gem", chance = 1.02 },
 	},
 
 	resists = { physical = 50, ice = -20 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 450 } },
@@ -34,5 +46,5 @@ monster("Ogre Ruffian", {
 		{ element = "physical", damage = { 200, 350 }, chance = 15, range = 4, radius = 5, effect = "poff", missile = "large rock", aim = "target" },
 	},
 
-	armor = 102, defense = 102, mitigation = 2.72,
+	armor = 102, defense = 102, mitigation = 4.34,
 })

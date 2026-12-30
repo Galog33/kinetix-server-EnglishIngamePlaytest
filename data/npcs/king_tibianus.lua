@@ -1,6 +1,14 @@
 local farmine = include("quests/farmine")
+local noodles, mini_changes = include("noodles"), include("mini_changes")
 
 local CROWN_POLISHER = 10009
+
+-- On Kingsday, a greeting is all he asks for.
+local function celebrate(player)
+	if mini_changes.now("kingsday") then
+		player:own():achieve("Loyal Subject")
+	end
+end
 
 local npcHandler = npc("King Tibianus", {
 	job = "king",
@@ -34,6 +42,11 @@ local npcHandler = npc("King Tibianus", {
 		{ "frodo", text = "He is the owner of Frodo's Hut and a faithful tax-payer." },
 		{ "gorn", text = "He was once one of Tibia's greatest fighters. Now he sells equipment." },
 		{ "benjamin", text = "He was once my greatest general. Now he is very old and senile so we assigned him to work for the Royal Tibia Mail." },
+		-- The dog has run away
+		{ "noodles", when = noodles.is_sought, text = "The royal dog has disappeared AGAIN! I bet he's taking a walk somewhere outside of Thais. If you want to help bringing him back, I could hand you one of his {leashes}." },
+		{ "leash", when = noodles.is_sought, text = "Well, here's a leash. If you see Noodles, just use it on him to help him find his way home.", action = noodles.give_collar },
+		{ "noodles", when = noodles.was_found, text = "You're one of the loyal citizens who helped bring back the royal dog. You absolutely deserve a {reward}." },
+		{ "reward", when = noodles.was_found, text = noodles.reward },
 		{ "noodles", text = "The royal poodle Noodles is my greatest {treasure}!" },
 		{ "ferumbras", text = "He is a follower of the evil God Zathroth and responsible for many attacks on us. Kill him on sight!" },
 		{ "bozo", text = "He is my royal jester and cheers me up now and then." },
@@ -72,8 +85,8 @@ local npcHandler = npc("King Tibianus", {
 		{ "sorcerer", also = { "muriel" }, text = "The magic of the sorcerers is a powerful tool to smite our enemies." },
 		{ "druid", also = { "marvik" }, text = "We need the druidic healing powers to fight evil." },
 		-- Greeting message
-		{ "hail king", text = "I greet thee, my loyal subject |PLAYERNAME|.", greets = true },
-		{ "salutations king", text = "I greet thee, my loyal subject |PLAYERNAME|.", greets = true },
+		{ "hail king", text = "I greet thee, my loyal subject |PLAYERNAME|.", greets = true, action = celebrate },
+		{ "salutations king", text = "I greet thee, my loyal subject |PLAYERNAME|.", greets = true, action = celebrate },
 	},
 })
 

@@ -1,5 +1,5 @@
 monster("War Golem", {
-	health = 4300, experience = 2310, speed = 160,
+	health = 4300, experience = 2680, speed = 160,
 	outfit = { look = 326 },
 	race = "venom",
 	corpse = 9092,
@@ -24,31 +24,30 @@ monster("War Golem", {
 	},
 
 	loot = {
-		{ 3031, chance = 37.5, count = 90 }, -- gold coin
-		{ 3031, chance = 37.5, count = 80 }, -- gold coin
-		{ 953, chance = 5.26, count = 5 }, -- nail
-		{ 3265, chance = 5.5 }, -- two handed sword
-		{ 3410, chance = 9 }, -- plate shield
-		{ 3282, chance = 7 }, -- morning star
-		{ 3413, chance = 6.5 }, -- battle shield
+		{ 3031, chance = 99.6, count = 264 }, -- gold coin
 		{ 7643, chance = 10.08 }, -- ultimate health potion
+		{ 3410, chance = 9 }, -- plate shield
 		{ 238, chance = 8.86 }, -- great mana potion
 		{ "war crystal", chance = 8.2 },
-		{ 5880, chance = 1.92 }, -- iron ore
-		{ 7439, chance = 0.9 }, -- berserk potion
+		{ 3282, chance = 7 }, -- morning star
+		{ 3413, chance = 6.5 }, -- battle shield
 		{ 3326, chance = 6.4 }, -- epee
-		{ 8895, chance = 0.26 }, -- rusted armor
-		{ 3093, chance = 0.81 }, -- club ring
+		{ 3265, chance = 5.5 }, -- two handed sword
+		{ 953, chance = 5.26, count = 5 }, -- nail
+		{ 8895, chance = 3.49 }, -- rusted armor
+		{ 5880, chance = 1.92 }, -- iron ore
 		{ 3097, chance = 1.21 }, -- dwarven ring
-		{ 9067, chance = 0.13 }, -- crystal of power
 		{ 9065, chance = 1.08 }, -- crystal pedestal
-		{ 820, chance = 0.09 }, -- lightning boots
-		{ 3554, chance = 0.62 }, -- steel boots
-		{ 7403, chance = 0.05 }, -- berserker
-		{ 7422, chance = 0.12 }, -- jade hammer
-		{ 7428, chance = 0.77 }, -- bonebreaker
 		{ 3061, chance = 1 }, -- life crystal
-		{ 12305, chance = 0.1 }, -- tin key
+		{ 7439, chance = 0.9 }, -- berserk potion
+		{ 3093, chance = 0.81 }, -- club ring
+		{ 7428, chance = 0.77 }, -- bonebreaker
+		{ 3554, chance = 0.62 }, -- steel boots
+		{ 9067, chance = 0.13 }, -- crystal of power
+		{ 7422, chance = 0.12 }, -- jade hammer
+		{ 820, chance = 0.09 }, -- lightning boots
+		{ 7403, chance = 0.05 }, -- berserker
+		{ 12305, chance = 0.0101 }, -- tin key
 	},
 
 	resists = { physical = 10, energy = 5, earth = 50, fire = 15, ice = 30, holy = 50, death = 20 },
@@ -62,7 +61,7 @@ monster("War Golem", {
 		{ "war golem skill reducer", chance = 10 },
 	},
 
-	armor = 35, defense = 40, mitigation = 1.18,
+	armor = 35, defense = 40, mitigation = 1.87,
 	defenses = {
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 200, 250 }, chance = 15, effect = "blue magic" },

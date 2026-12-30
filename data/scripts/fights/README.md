@@ -9,6 +9,8 @@ Cada arquivo é uma quest ou uma luta. Nele ficam as salas com alavanca e, em al
 | `mimar_haffar.lua`, `maior_domus.lua`, `elite_fanatics.lua`, `phosphorus.lua` | As lutas de Make Believe. O que elas têm em comum: `../../lib/quests/make_believe.lua` |
 | `brain_head.lua`, `claustrophobic_inferno.lua` | Luta em fases, sem alavanca |
 | `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` | Salas em que algo acontece enquanto se luta. O começo de cada arquivo conta o que é |
+| `azzilon_altars.lua` | Os altares de Azzilon: dez oferendas chamam um dos Inferniarch maiores |
+| `kusuma.lua` | A asura de Marapur, que se enfrenta sozinho |
 | `percht_queen.lua` | Uma chefe congelada, que só se fere depois de aquecida |
 | `hunting_tasks.lua` | 35 covis em que se entra sozinho, por um portal, numa lista só |
 | `svargrond_arena.lua` | Dez covas seguidas, uma pessoa em cada, sem sala de chefe |
@@ -172,4 +174,4 @@ on.spoils({
 
 ## Regiões
 
-`world.region` também serve sozinha: `region:players()`, `region:monsters("nome")`, `region:message("texto")`, `region:places(3)`, `region:contains(lugar)`, `region:on_enter(função)` e `region:on_leave(função)`. Com `keeps_monsters = true` nenhum monstro sai dela, e com `bars_servants = true` nenhuma invocação de jogador entra.
+`world.region` também serve sozinha: `region:players()`, `region:monsters("nome")`, `region:message("texto")`, `region:places(3)`, `region:contains(lugar)`, `region:on_enter(função)` e `region:on_leave(função)`. `region:change_births(função)` troca quem nasce nela enquanto algo acontece no mundo: a função recebe o nome do monstro do mapa, em minúsculas, e quantos iguais já vieram antes, e devolve outro nome, `false` para ninguém ou nada para deixar como está. Com `keeps_monsters = true` nenhum monstro sai dela, e com `bars_servants = true` nenhuma invocação de jogador entra.

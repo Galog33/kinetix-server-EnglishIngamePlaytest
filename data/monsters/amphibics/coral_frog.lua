@@ -2,7 +2,7 @@ monster("Coral Frog", {
 	health = 60, experience = 20, speed = 160,
 	outfit = { look = 226, head = 114, body = 79, legs = 78, feet = 114 },
 	corpse = 6079,
-	mana = 305, convinceable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, mana = 305, convinceable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 269, class = "amphibic", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -26,5 +26,5 @@ monster("Coral Frog", {
 		{ "melee", damage = { 0, 24 }, effect = "blood" },
 	},
 
-	armor = 8, defense = 5, mitigation = 0.28,
+	armor = 8, defense = 5, mitigation = 0.44,
 })

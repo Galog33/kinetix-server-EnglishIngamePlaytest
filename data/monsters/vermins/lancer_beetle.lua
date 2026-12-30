@@ -19,11 +19,11 @@ monster("Lancer Beetle", {
 	loot = {
 		{ "gold coin", chance = 60, count = 61 },
 		{ "gold coin", chance = 60, count = 79 },
-		{ "small amethyst", chance = 0.247 },
+		{ "lancer beetle shell", chance = 16.666 },
 		{ "poisonous slime", chance = 8.333 },
 		{ "lump of dirt", chance = 4.166 },
-		{ "lancer beetle shell", chance = 16.666 },
-		{ "beetle necklace", chance = 1.123 },
+		{ "beetle necklace", chance = 0.888 },
+		{ "small amethyst", chance = 0.247 },
 	},
 
 	resists = { earth = 100, ["life drain"] = 100, death = 50 },
@@ -38,7 +38,7 @@ monster("Lancer Beetle", {
 		{ "lancer beetle curse", chance = 5, range = 5 },
 	},
 
-	armor = 35, defense = 20, mitigation = 0.7,
+	armor = 35, defense = 20, mitigation = 1.09,
 	defenses = {
 		{ invisible = 10, chance = 10, effect = "groundshaker" },
 	},

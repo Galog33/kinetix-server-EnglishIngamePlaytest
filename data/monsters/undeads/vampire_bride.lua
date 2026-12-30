@@ -22,21 +22,23 @@ monster("Vampire Bride", {
 	},
 
 	loot = {
-		{ "emerald bangle", chance = 1.1 },
-		{ "small diamond", chance = 1.02, count = 2 },
 		{ "gold coin", chance = 90, count = 149 },
+		{ "strong mana potion", chance = 10.21 },
+		{ "vampire teeth", chance = 10 },
 		{ "platinum coin", chance = 9.91 },
 		{ "moonlight rod", chance = 5.5 },
-		{ "boots of haste", chance = 0.22 },
 		{ "strong health potion", chance = 5 },
-		{ "strong mana potion", chance = 10.21 },
-		{ 649, chance = 0.2 }, -- flower bouquet
+		{ "blood preservation", chance = 4.95 },
+		{ "emerald bangle", chance = 1.1 },
 		{ "hibiscus dress", chance = 1.03 },
-		{ "blood goblet", chance = 0.06 },
+		{ "small diamond", chance = 1.02, count = 2 },
 		{ 8895, chance = 1.01 }, -- rusted armor
 		{ 8923, chance = 0.97 }, -- velvet tapestry
-		{ "vampire teeth", chance = 10 },
-		{ "blood preservation", chance = 4.95 },
+		{ "boots of haste", chance = 0.22 },
+		{ 649, chance = 0.2 }, -- flower bouquet
+		{ "stone skin amulet", chance = 0.135 },
+		{ "mysterious voodoo skull", chance = 0.122 },
+		{ "blood goblet", chance = 0.06 },
 		{ "leather whip", chance = 0.02 },
 	},
 
@@ -51,7 +53,7 @@ monster("Vampire Bride", {
 		{ element = "energy", damage = { 60, 150 }, chance = 15, range = 7, missile = "energy" },
 	},
 
-	armor = 55, defense = 20, mitigation = 1.18,
+	armor = 55, defense = 20, mitigation = 1.87,
 	defenses = {
 		{ heals = { 40, 80 }, chance = 15, effect = "blue magic" },
 	},

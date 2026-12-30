@@ -17,40 +17,36 @@ monster("Vexclaw", {
 
 	loot = {
 		{ "gold coin", chance = 89, count = 200 },
-		{ "platinum coin", chance = 89, count = 6 },
+		{ "platinum coin", chance = 89, count = 9 },
 		{ "great spirit potion", chance = 23.149, count = 5 },
 		{ "great mana potion", chance = 22.437, count = 5 },
 		{ "vexclaw talon", chance = 19.135 },
 		{ "demonic essence", chance = 18.45 },
 		{ "ultimate health potion", chance = 17.764, count = 5 },
 		{ "fire mushroom", chance = 17.747, count = 6 },
-		{ "golden sickle", chance = 16.857 },
-		{ "purple tome", chance = 16.42 },
 		{ "small amethyst", chance = 8.98, count = 5 },
 		{ "small topaz", chance = 8.713, count = 5 },
 		{ "small emerald", chance = 8.695, count = 5 },
 		{ "small ruby", chance = 8.535, count = 5 },
-		{ "talon", chance = 4.806 },
 		{ "yellow gem", chance = 4.53 },
-		{ "wand of voodoo", chance = 4.397 },
 		{ 3039, chance = 4.21 }, -- red gem
 		{ "ice rapier", chance = 4.21 },
 		{ "fire axe", chance = 3.133 },
 		{ "might ring", chance = 2.002 },
 		{ "giant sword", chance = 1.673 },
-		{ 3049, chance = 1.593 }, -- stealth ring
 		{ 3051, chance = 1.593 }, -- energy ring
 		{ "rift lance", chance = 1.21 },
 		{ 3098, chance = 1.175 }, -- ring of healing
 		{ "platinum amulet", chance = 0.837 },
+		{ "mastermind shield", chance = 0.544 },
+		{ "golden legs", chance = 0.486 },
 		{ "devil helmet", chance = 0.463 },
 		{ "rift crossbow", chance = 0.329 },
 		{ "rift bow", chance = 0.329 },
 		{ "rift shield", chance = 0.329 },
 		{ "demon shield", chance = 0.329 },
 		{ "magic plate armor", chance = 0.062 },
-		{ "golden legs", chance = 0.044 },
-		{ "demonrage sword", chance = 0.027 },
+		{ "demonrage sword", chance = 0.0609 },
 	},
 
 	resists = { physical = 5, energy = 10, earth = 40, fire = 75, ["life drain"] = 100, drown = 100, ice = -5, holy = -10, death = 20 },
@@ -69,7 +65,7 @@ monster("Vexclaw", {
 		{ slows = { by = 0.3, lasts = 30 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 55, defense = 55,
+	armor = 55, defense = 55, mitigation = 3.03,
 	defenses = {
 		{ heals = { 180, 250 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },

@@ -16,17 +16,17 @@ monster("Minotaur Mage", {
 	says = { "Learrn tha secrret uf deathhh!", "Kaplar!" },
 
 	loot = {
-		{ 2920, chance = 4.95 }, -- torch
 		{ "gold coin", chance = 85.78, count = 35 },
-		{ "wand of cosmic energy", chance = 0.6 },
-		{ "leather helmet", chance = 3 },
-		{ "leather legs", chance = 5.19 },
 		{ 3595, chance = 15.003, count = 8 }, -- carrot
+		{ "purple robe", chance = 6.43 },
+		{ "leather legs", chance = 5.19 },
+		{ 2920, chance = 4.95 }, -- torch
+		{ "minotaur horn", chance = 3.02, count = 2 },
+		{ "leather helmet", chance = 3 },
 		{ "minotaur leather", chance = 2.29 },
 		{ "taurus mace", chance = 1 },
+		{ "wand of cosmic energy", chance = 0.6 },
 		{ "mana potion", chance = 0.49 },
-		{ "minotaur horn", chance = 3.02, count = 2 },
-		{ "purple robe", chance = 6.43, count = 2 },
 	},
 
 	resists = { energy = 20, earth = 20, ice = -10, holy = 10, death = -5 },
@@ -39,5 +39,5 @@ monster("Minotaur Mage", {
 		{ leaves = "energy field", chance = 10, range = 7, radius = 1, missile = "energy ball", aim = "target" },
 	},
 
-	armor = 18, defense = 15, mitigation = 1.04,
+	armor = 18, defense = 15, mitigation = 1.65,
 })

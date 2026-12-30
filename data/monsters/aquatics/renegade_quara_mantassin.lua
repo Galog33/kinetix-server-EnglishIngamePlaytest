@@ -16,10 +16,10 @@ monster("Renegade Quara Mantassin", {
 	loot = {
 		{ "mantassin tail", chance = 14.49 },
 		{ "mind stone", chance = 10.37 },
-		{ "shrimp", chance = 3.95, count = 3 },
+		{ "shrimp", chance = 3.95, count = 4 },
 		{ "small sapphire", chance = 3.54, count = 3 },
 		{ 3049, chance = 3.29 }, -- stealth ring
-		{ "ice rapier", chance = 2.06 },
+		{ "ice rapier", chance = 3.21 },
 		{ "blue crystal shard", chance = 1.89 },
 		{ "strange helmet", chance = 1.32 },
 		{ "two handed sword", chance = 0.82 },
@@ -29,13 +29,12 @@ monster("Renegade Quara Mantassin", {
 	},
 
 	resists = { energy = -25, earth = -10, fire = 100, drown = 100, ice = 100 },
-	immune = { "paralysis" },
 
 	attacks = {
 		{ "melee", skill = 40, attack = 55, effect = "blood" },
 	},
 
-	armor = 16, defense = 15, mitigation = 0.7,
+	armor = 16, defense = 15, mitigation = 1.09,
 	defenses = {
 		{ invisible = 10, chance = 20, effect = "blue magic" },
 	},

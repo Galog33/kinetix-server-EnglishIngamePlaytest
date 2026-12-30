@@ -14,23 +14,27 @@ monster("Ogre Brute", {
 
 	loot = {
 		{ 3031, chance = 92, count = 130 }, -- gold coin
-		{ 3577, chance = 6.2 }, -- meat
-		{ 3030, chance = 4.2 }, -- small ruby
-		{ 3026, chance = 6.2, count = 3 }, -- white pearl
-		{ 11447, chance = 6.2 }, -- battle stone
-		{ 3598, chance = 6.2, count = 7 }, -- cookie
-		{ 22188, chance = 5.2 }, -- ogre ear stud
-		{ 22189, chance = 1.2 }, -- ogre nose ring
-		{ 22193, chance = 3.2, count = 2 }, -- onyx chip
-		{ 22194, chance = 3.2, count = 3 }, -- opal
-		{ 3050, chance = 2.2 }, -- power ring
-		{ 22191, chance = 1.2 }, -- skull fetish
-		{ 236, chance = 6.2, count = 3 }, -- strong health potion
-		{ 7428, chance = 0.5 }, -- bonebreaker
+		{ 22188, chance = 18.7 }, -- ogre ear stud
+		{ 3577, chance = 15.1, count = 2 }, -- meat
+		{ 22189, chance = 14.7 }, -- ogre nose ring
+		{ 236, chance = 12.4 }, -- strong health potion
+		{ "small stone", chance = 4.98, count = 5 },
+		{ 11447, chance = 4.63 }, -- battle stone
+		{ 3598, chance = 3.88, count = 5 }, -- cookie
+		{ 22191, chance = 3.25 }, -- skull fetish
+		{ 3093, chance = 2.37 }, -- club ring
+		{ 3030, chance = 2.34, count = 2 }, -- small ruby
+		{ 3026, chance = 2.21 }, -- white pearl
+		{ 22193, chance = 2.01, count = 2 }, -- onyx chip
+		{ 3050, chance = 1.61 }, -- power ring
+		{ 22194, chance = 1.58, count = 2 }, -- opal
 		{ 22171, chance = 0.8 }, -- ogre klubba
 		{ 3465, chance = 0.5 }, -- pot
-		{ "rusted helmet", chance = 0.22 },
 		{ 22192, chance = 0.3 }, -- shamanic mask
+		{ "rusted helmet", chance = 0.22 },
+		{ "ancient stone", chance = 0.192 },
+		{ 7428, chance = 0.1 }, -- bonebreaker
+		{ "butcher's axe", chance = 0.00835 },
 	},
 
 	resists = { physical = 20, energy = -10, earth = 100, fire = 20, ice = 20, holy = 20, death = 10 },
@@ -42,7 +46,7 @@ monster("Ogre Brute", {
 		{ drunk = 10, chance = 10, range = 7, effect = "teleport", missile = "energy" },
 	},
 
-	armor = 41, defense = 20, mitigation = 1.18,
+	armor = 41, defense = 20, mitigation = 1.87,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
 	},

@@ -12,9 +12,14 @@ monster("Young Troll", {
 	says = { "Hmmm, dogs", "Gruntz!" },
 
 	loot = {
-		{ 3003, chance = 10 }, -- rope
 		{ "gold coin", chance = 58, count = 12 },
-		{ "meat", chance = 14 },
+		{ "meat", chance = 27.7 },
+		{ 3003, chance = 10 }, -- rope
+		{ "spear", chance = 6.33 },
+		{ "leather helmet", chance = 5.84 },
+		{ "wooden shield", chance = 5.35 },
+		{ "leather boots", chance = 5.35 },
+		{ "bunch of troll hair", chance = 0.973 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 10, death = -10 },

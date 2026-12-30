@@ -31,7 +31,7 @@ monster("Stalker", {
 		{ element = "life drain", damage = { 20, 30 }, every = 1, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 14, defense = 15,
+	armor = 14, defense = 15, mitigation = 0.8,
 	defenses = {
 		{ invisible = 10, chance = 40, effect = "blue magic" },
 	},

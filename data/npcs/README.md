@@ -10,6 +10,20 @@ npc("Maria", {
 	says = { "Cordas! Cordas novinhas!" },
 	shop = {
 		{ "rope", buy = 50, sell = 8 },
+		{ "bread", buy = 4 },
+		{ "cheese", id = 3607, buy = 6 },
+		{ "coloured egg", id = 6541, buy = 2 },
+		{ "coloured egg", id = 6542, buy = 2 },
+		{ "coloured egg", id = 6543, buy = 2 },
+		{ "coloured egg", id = 6544, buy = 2 },
+		{ "coloured egg", id = 6545, buy = 2 },
+		{ "cookie", buy = 5 },
+		{ "egg", id = 3606, buy = 2 },
+		{ "ham", id = 3582, buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug", buy = 3 },
+		{ "tomato", id = 3596, buy = 5 },
+		{ "valentine's cake", buy = 100 },
 	},
 	messages = {
 		greet = "Olá, |PLAYERNAME|! Posso falar do meu {trabalho}.",
@@ -44,7 +58,7 @@ O que você não escrever fica como na maioria dos NPCs. Um erro de escrita deix
 
 ## Loja
 
-`buy` é quanto o jogador paga, e `sell`, quanto recebe. `count` é a carga ou o líquido, para o que tem isso. Quando dois itens têm o mesmo nome, use `id = 3003`. `needs = { storage, valor }` só mostra o item a quem chegou àquele ponto. `currency = 22118` muda a moeda da loja inteira.
+`buy` é quanto o jogador paga, e `sell`, quanto recebe. `count` é a carga ou o líquido, para o que tem isso. Quando dois itens têm o mesmo nome, use `id = 3003`. `needs = { storage, valor }` só mostra o item a quem chegou àquele ponto. O mesmo item em duas linhas, uma delas com `needs`, dá um preço melhor a quem fez a quest: cada jogador vê só o menor que pode pagar. `currency = 22118` muda a moeda da loja inteira.
 
 Dá para dividir em listas. O jogador diz o nome de uma e vê só ela:
 

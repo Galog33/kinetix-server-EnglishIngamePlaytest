@@ -11,6 +11,7 @@ monster("Jellyfish", {
 		places = "Fiehonja, Krailos Steppe underwater cave.",
 	},
 
+	flees_below = 15,
 	steady = 80,
 	avoids = { "energy" },
 
@@ -27,7 +28,7 @@ monster("Jellyfish", {
 		{ "melee", damage = { 0, 10 }, effect = "blood" },
 	},
 
-	armor = 11, defense = 10, mitigation = 0.3,
+	armor = 11, defense = 10, mitigation = 0.48,
 	defenses = {
 		{ invisible = 10, chance = 15 },
 	},

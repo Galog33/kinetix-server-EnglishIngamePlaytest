@@ -75,7 +75,7 @@ fn nobody_is_sent_after_who_is_not_on_the_map() {
         for (name, drawn) in [
             ("Rat", true),
             ("Dragon", true),
-            ("Bulltaur Brute", false),
+            ("Norcferatu Heartless", false),
             ("Muglex Clan Footman", false),
             ("Knight's Apparition", draw == Draw::Prey),
         ] {

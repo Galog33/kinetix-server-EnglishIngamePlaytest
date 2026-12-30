@@ -5,6 +5,8 @@ monster("The Flaming Orchid", {
 	corpse = 21987, -- review later
 	illusionable = true,
 
+	boss = { number = 1136, rank = "archfoe" },
+
 	prefers = { nearest = 100 },
 	steady = 80,
 
@@ -13,23 +15,30 @@ monster("The Flaming Orchid", {
 
 	loot = {
 		{ "gold coin", count = 250 },
-		{ "platinum coin", chance = 9.24, count = 10 },
-		{ 3039, chance = 18.2 }, -- red gem
+		{ "flask of demonic blood", chance = 37.7 },
 		{ "gold ingot", chance = 29.7, count = 5 },
 		{ "assassin star", chance = 29.7, count = 13 },
-		{ "demonic essence", chance = 0.33 },
-		{ "great spirit potion", chance = 0.33 },
-		{ "soul orb", chance = 19.53 },
-		{ "small amethyst", chance = 8.31, count = 2 },
-		{ "small amethyst", chance = 8.31, count = 2 },
-		{ "ultimate health potion", chance = 0.7, count = 4 },
 		{ "golden lotus brooch", chance = 19.74 },
+		{ "soul orb", chance = 19.53 },
+		{ 3039, chance = 18.2 }, -- red gem
+		{ 3007, chance = 17 }, -- crystal ring
+		{ "great mana potion", chance = 17 },
+		{ "peacock feather fan", chance = 16.87 },
 		{ "green gem", chance = 15.78 },
+		{ "platinum coin", chance = 9.24, count = 10 },
+		{ "small amethyst", chance = 8.31, count = 2 },
+		{ "small amethyst", chance = 8.31, count = 2 },
+		{ "violet gem", chance = 3.9 }, -- ASSUMED(15.40): the chance
+		{ "underworld rod", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "assassin dagger", chance = 1.89 },
+		{ 6299, chance = 1.89 }, -- death ring
 		{ "magma coat", chance = 1.05 },
 		{ "moonlight rod", chance = 1.05 },
 		{ "necrotic rod", chance = 1.05 },
+		{ "ultimate health potion", chance = 0.7, count = 4 },
 		{ "oriental shoes", chance = 0.49 },
-		{ "peacock feather fan", chance = 16.87 },
+		{ "demonic essence", chance = 0.33 },
+		{ "great spirit potion", chance = 0.33 },
 	},
 
 	immune = { "paralysis", "invisibility" },

@@ -43,7 +43,7 @@ monster("Elder Bonelord", {
 		{ slows = { by = 0.6, lasts = 20 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 13, defense = 13, mitigation = 0.67,
+	armor = 13, defense = 13, mitigation = 1.05,
 
 	summons = {
 		most = 6,

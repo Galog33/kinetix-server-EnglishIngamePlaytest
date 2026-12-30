@@ -34,7 +34,7 @@ monster("Blood Hand", {
 	},
 
 	resists = { energy = 20, earth = 100, fire = -10, drown = 100, ice = 10, holy = -10, death = 50 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 158 }, over_time = { condition = "poison", total = 80, every = 4 } },
@@ -44,7 +44,7 @@ monster("Blood Hand", {
 		{ over_time = { condition = "bleeding", total = { 120, 160 }, every = 2 }, chance = 15, radius = 6, effect = "hit area" },
 	},
 
-	armor = 48, defense = 25, mitigation = 1.1,
+	armor = 48, defense = 25, mitigation = 1.74,
 	defenses = {
 		{ heals = { 70, 90 }, chance = 20, effect = "blue magic" },
 		{ chance = 10, radius = 1, effect = "insects" },

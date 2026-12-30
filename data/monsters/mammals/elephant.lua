@@ -21,11 +21,11 @@ monster("Elephant", {
 		{ "tusk shield", chance = 0.14 },
 	},
 
-	resists = { physical = 25, energy = -10, ice = 20 },
+	resists = { physical = 10, energy = -10, ice = 20 },
 
 	attacks = {
 		{ "melee", damage = { 0, 100 } },
 	},
 
-	armor = 20, defense = 25, mitigation = 0.41,
+	armor = 20, defense = 25, mitigation = 0.64,
 })

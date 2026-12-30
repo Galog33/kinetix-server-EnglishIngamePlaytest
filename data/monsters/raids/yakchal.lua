@@ -31,6 +31,7 @@ monster("Yakchal", {
 		{ 7439, chance = 4.7 }, -- berserk potion
 		{ 3052, chance = 4.7 }, -- life ring
 		{ 7410, chance = 4.7 }, -- queen's sceptre
+		{ "crystal mace", chance = 1.7 }, -- ASSUMED(15.40): the chance
 		{ 3079, chance = 1.5 }, -- boots of haste
 		{ 3732, chance = 1.5 }, -- green mushroom
 	},
@@ -45,7 +46,7 @@ monster("Yakchal", {
 		{ slows = { by = 0.3, lasts = 20 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 15, defense = 20, mitigation = 1.74,
+	armor = 15, defense = 20, mitigation = 2.77,
 	defenses = {
 		{ heals = { 50, 100 }, every = 1, chance = 25, effect = "blue magic" },
 	},

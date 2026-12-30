@@ -7,7 +7,9 @@ monster("Corrupt Naga", {
 	distance = 4,
 
 	loot = {
-		{ "corrupt naga scales", chance = 17.72 },
+		{ "platinum coin", chance = 52.8, count = { 5, 8 } },
+		{ "corrupt naga scales", chance = 17.72, count = 4 },
+		{ "violet crystal shard", chance = 17.7 },
 	},
 
 	resists = { energy = 10, fire = 25 },

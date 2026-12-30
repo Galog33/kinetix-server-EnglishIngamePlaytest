@@ -16,6 +16,14 @@ monster("Bakragore", {
 	says = { "Blood ... will ... be ... mine!!", "Revenge! ... Rise! ... Revive!", "World ... to ... devour!" },
 
 	loot = {
+		{ "giant emerald", chance = 4.1, count = 4 }, -- ASSUMED(15.40): the chance
+		{ 49271, chance = 18, count = { 27, 61 } }, -- transcendence potion. ASSUMED(15.40): the chance
+		{ "supreme health potion", chance = 35, count = { 68, 110 } }, -- ASSUMED(15.40): the chance
+		{ "green gem", chance = 5, count = { 4, 8 } }, -- ASSUMED(15.40): the chance
+		{ "dragon figurine", chance = 10 }, -- ASSUMED(15.40): the chance
+		{ "bullseye potion", chance = 16, count = 28 }, -- ASSUMED(15.40): the chance
+		{ "blue gem", chance = 5.1, count = 9 }, -- ASSUMED(15.40): the chance
+		{ "berserk potion", chance = 15, count = 81 }, -- ASSUMED(15.40): the chance
 		{ "crystal coin", chance = 8.938, count = 165 },
 		{ "ultimate mana potion", chance = 11.433, count = 198 },
 		{ "giant amethyst", chance = 10.57, count = 4 },

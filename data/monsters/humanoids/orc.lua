@@ -18,15 +18,15 @@ monster("Orc", {
 
 	loot = {
 		{ "gold coin", chance = 84.81, count = 14 },
+		{ "meat", chance = 10.16 },
+		{ "studded armor", chance = 7.86 },
+		{ "studded shield", chance = 7.3 },
 		{ "sabre", chance = 5.85 },
 		{ "axe", chance = 4.96 },
 		{ "studded helmet", chance = 2.95 },
-		{ "studded armor", chance = 7.86 },
-		{ "studded shield", chance = 7.3 },
-		{ "meat", chance = 10.16 },
-		{ "orc tooth", chance = 0.21 },
+		{ 23986, chance = 1.89 }, -- heavy old tome
 		{ "orc leather", chance = 0.59 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ "orc tooth", chance = 0.0798 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
@@ -35,5 +35,5 @@ monster("Orc", {
 		{ "melee", damage = { 0, 35 } },
 	},
 
-	armor = 4, defense = 10, mitigation = 0.2,
+	armor = 4, defense = 10, mitigation = 0.32,
 })

@@ -26,5 +26,5 @@ monster("Gingerbread Man", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 13, defense = 5, mitigation = 0.41,
+	armor = 13, defense = 5, mitigation = 0.64,
 })

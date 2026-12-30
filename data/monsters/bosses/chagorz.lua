@@ -16,21 +16,33 @@ monster("Chagorz", {
 	says = { "The ... light ... that ... drains!", "Light ... that ... isn't!", "Darkness ... devours!" },
 
 	loot = {
-		{ "crystal coin", chance = 4.516, count = 108 },
-		{ "mastermind potion", chance = 4.59, count = 28 },
-		{ "supreme health potion", chance = 4.187, count = 154 },
-		{ "giant sapphire", chance = 8.753 },
-		{ "ultimate mana potion", chance = 4.774, count = 107 },
-		{ "violet gem", chance = 10.97, count = 4 },
-		{ 3039, chance = 11.176 }, -- red gem
+		{ 49271, chance = 29.5, count = { 11, 39 } }, -- transcendence potion
+		{ "berserk potion", chance = 16.4, count = 40 },
+		{ "gold ingot", chance = 14.5 },
 		{ "yellow gem", chance = 11.679 },
-		{ "blue gem", chance = 9.259, count = 3 },
-		{ "bullseye potion", chance = 5.637, count = 21 },
-		{ "giant amethyst", chance = 9.63 },
+		{ 3039, chance = 11.176 }, -- red gem
+		{ "violet gem", chance = 10.97, count = 4 },
 		{ "giant topaz", chance = 10.192 },
-		{ "green gem", chance = 6.929 },
+		{ "giant amethyst", chance = 9.63 },
+		{ "blue gem", chance = 9.259, count = 3 },
 		{ "ultimate spirit potion", chance = 9.075, count = 18 },
+		{ "giant sapphire", chance = 8.753 },
 		{ "white gem", chance = 7.968, count = 3 },
+		{ "dragon figurine", chance = 7.23 },
+		{ "green gem", chance = 6.929 },
+		{ "bullseye potion", chance = 5.637, count = 21 },
+		{ 43966, chance = 4.82 }, -- chagorz igneous obsidian
+		{ "ultimate mana potion", chance = 4.774, count = 107 },
+		{ "mastermind potion", chance = 4.59, count = 28 },
+		{ "crystal coin", chance = 4.516, count = 108 },
+		{ "supreme health potion", chance = 4.187, count = 154 },
+		{ 43504, chance = 2.41 }, -- essence of chagorz
+		{ 43961, chance = 2.41 }, -- darklight figurine
+		{ 43900, chance = 1.64 }, -- darklight geode
+		{ "spiritualist gem", chance = 1.64 },
+		{ "unicorn figurine", chance = 1.64 },
+		{ "raw watermelon tourmaline", chance = 1.64 },
+		{ 44048, chance = 1 }, -- spiritual horseshoe. ASSUMED(15.40): the chance
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 

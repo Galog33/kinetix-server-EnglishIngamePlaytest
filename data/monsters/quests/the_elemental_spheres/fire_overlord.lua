@@ -10,11 +10,13 @@ monster("Fire Overlord", {
 	retarget = { every = 5, chance = 8 },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 75 },
-		{ "platinum coin", chance = 50, count = 3 },
-		{ "magma coat", chance = 0.819 },
 		{ "eternal flames" },
 		{ "fiery heart" },
+		{ "gold coin", chance = 50, count = 75 },
+		{ "platinum coin", chance = 50, count = 3 },
+		{ "lavos armor", chance = 1.9 }, -- ASSUMED(15.40): the chance
+		{ 12600, chance = 1.4 }, -- coal. ASSUMED(15.40): the chance
+		{ "magma coat", chance = 0.819 },
 	},
 
 	resists = { physical = 1, energy = 20, earth = 80, fire = 100, ice = -25, death = 20 },

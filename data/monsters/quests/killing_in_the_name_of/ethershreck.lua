@@ -18,11 +18,11 @@ monster("Ethershreck", {
 		{ 3035, count = 15 }, -- platinum coin
 		{ 10450 }, -- undead heart
 		{ 6499, chance = 97 }, -- demonic essence
-		{ 281, chance = 45 }, -- giant shimmering pearl (green)
-		{ 282, chance = 45 }, -- giant shimmering pearl (brown)
 		{ 9057, chance = 97, count = 10 }, -- small topaz
 		{ 10406, chance = 76 }, -- zaoan halberd
 		{ 7643, chance = 60 }, -- ultimate health potion
+		{ 281, chance = 45 }, -- giant shimmering pearl (green)
+		{ 282, chance = 45 }, -- giant shimmering pearl (brown)
 		{ 10310, chance = 45 }, -- shiny stone
 		{ 10451, chance = 37 }, -- jade hat
 		{ 239, chance = 34, count = 3 }, -- great health potion
@@ -36,6 +36,8 @@ monster("Ethershreck", {
 		{ 10389, chance = 10 }, -- sai
 		{ 10388, chance = 8.7 }, -- drakinata
 		{ 12801, chance = 2.17 }, -- golden can of oil
+		{ "guardian boots", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ "zaoan sword", chance = 0.34 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -10, energy = -10, earth = 100, fire = 10, ice = 50, holy = -15, death = 100 },
@@ -51,7 +53,7 @@ monster("Ethershreck", {
 		{ element = "death", damage = { 70, 180 }, chance = 13, radius = 4, effect = "death area" },
 	},
 
-	armor = 45, defense = 35, mitigation = 1.74,
+	armor = 45, defense = 35, mitigation = 2.77,
 	defenses = {
 		{ heals = { 70, 300 }, chance = 9, effect = "green magic" },
 	},

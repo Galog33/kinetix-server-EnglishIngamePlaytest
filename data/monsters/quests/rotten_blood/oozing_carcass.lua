@@ -13,19 +13,22 @@ monster("Oozing Carcass", {
 
 	retarget = false,
 
+	says = { "AHCH...AAH!!" },
+
 	loot = {
-		{ "crystal coin", chance = 8.37 },
-		{ "lichen gobbler", chance = 11.503 },
-		{ "small emerald", chance = 11.959 },
-		{ 3039, chance = 9.121 }, -- red gem
-		{ "skull staff", chance = 11.454 },
-		{ "bone shield", chance = 6.279 },
-		{ "yellow gem", chance = 8.03 },
+		{ "crystal coin", chance = 42.2 },
 		{ "rotten roots", chance = 12.214 },
-		{ "decayed finger bone", chance = 6.477 },
-		{ "ultimate health potion", chance = 9.565, count = 2 },
-		{ "bloody edge", chance = 11.411 },
-		{ "spellbook of warding", chance = 4.728 },
+		{ "small emerald", chance = 11.959 },
+		{ "lichen gobbler", chance = 11.503 },
+		{ 3039, chance = 9.121 }, -- red gem
+		{ "yellow gem", chance = 8.03 },
+		{ "bone shield", chance = 6.279 },
+		{ "skull staff", chance = 3.29 },
+		{ "ultimate health potion", chance = 1.81, count = 2 },
+		{ "decayed finger bone", chance = 1.73 },
+		{ "spellbook of warding", chance = 1.2 },
+		{ "bloody edge", chance = 0.165 },
+		{ "stone skin amulet", chance = 0.066 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 25, earth = -20, fire = -10, ice = 35, holy = -25, death = 40 },
@@ -40,5 +43,5 @@ monster("Oozing Carcass", {
 		{ "energy chain", damage = { 1050, 1400 }, every = 3, chance = 20 },
 	},
 
-	armor = 102, defense = 102, mitigation = 3.1,
+	armor = 102, defense = 102, mitigation = 4.97,
 })

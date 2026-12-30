@@ -16,6 +16,11 @@ monster("Anomaly", {
 		{ 23510 }, -- odd organ
 		{ 3031, count = 200 }, -- gold coin
 		{ 3035, count = 30 }, -- platinum coin
+		{ "small ruby", chance = 27.2 },
+		{ "small emerald", chance = 18.8 },
+		{ 23533, chance = 17.8 }, -- ring of red plasma
+		{ 3039, chance = 16.8 }, -- red gem
+		{ 23544, chance = 8.38 }, -- collar of red plasma
 		{ 16119, chance = 8, count = 3 }, -- blue crystal shard
 		{ 16120, chance = 8, count = 3 }, -- violet crystal shard
 		{ 16121, chance = 8, count = 3 }, -- green crystal shard
@@ -27,15 +32,17 @@ monster("Anomaly", {
 		{ 7643, chance = 8, count = 5 }, -- ultimate health potion
 		{ 23545, chance = 8, count = 5 }, -- energy drink
 		{ 3037, chance = 8 }, -- yellow gem
+		{ 23511, chance = 8 }, -- curious matter
+		{ 23519, chance = 8 }, -- frozen lightning
+		{ 23543, chance = 7.93 }, -- collar of green plasma
 		{ 3041, chance = 6 }, -- blue gem
 		{ 3038, chance = 6 }, -- green gem
+		{ "violet gem", chance = 5.76 },
+		{ 16160, chance = 4, unique = true }, -- crystalline sword
+		{ 828, chance = 4 }, -- lightning headband
 		{ 23542, chance = 3.5 }, -- collar of blue plasma
 		{ 23529, chance = 3.5 }, -- ring of blue plasma
 		{ 23531, chance = 3.5 }, -- ring of green plasma
-		{ 23511, chance = 8 }, -- curious matter
-		{ 23519, chance = 8 }, -- frozen lightning
-		{ 16160, chance = 4, unique = true }, -- crystalline sword
-		{ 828, chance = 4 }, -- lightning headband
 		{ 7427, chance = 3 }, -- chaos mace
 		{ 7451, chance = 3 }, -- shadow sceptre
 		{ 8073, chance = 3 }, -- spellbook of warding

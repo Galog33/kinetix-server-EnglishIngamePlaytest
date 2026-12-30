@@ -37,7 +37,9 @@ monster("Zavarash", {
 		{ 7387, chance = 8.39 }, -- diamond sceptre
 		{ 3420, chance = 6.29 }, -- demon shield
 		{ 3414, chance = 1.4 }, -- mastermind shield
+		{ "onyx flail", chance = 0.91 }, -- ASSUMED(15.40): the chance
 		{ 7431, chance = 0.7 }, -- demonbone
+		{ "skullcracker armor", chance = 0.4 }, -- ASSUMED(15.40): the chance
 		{ 8049, chance = 0.35 }, -- lavos armor
 		{ 8100, chance = 0.17 }, -- obsidian truncheon
 	},

@@ -18,7 +18,7 @@ local npcHandler = npc("Guide Jonathan", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Edron, |PLAYERNAME|.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple is near the shop area in the eastern part of the castle. Just go downstairs." },
 		{ "bank", text = "Our local bank clerk is called Ebenizer. You can find him north of the depot, near the food shop." },
@@ -26,7 +26,7 @@ local npcHandler = npc("Guide Jonathan", {
 		{ "job", text = "I'm your guide to the beautiful town Edron. I can mark important locations on your map and give you some information about the town and the world status." },
 		{ "town", text = "The town of Edron with its shops and facilities is built inside strong castle walls. Another remarkable building is the magic academy." },
 		{ "name", text = "I'm Jonathan. Pleased to meet you." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -47,6 +47,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Jonathan", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

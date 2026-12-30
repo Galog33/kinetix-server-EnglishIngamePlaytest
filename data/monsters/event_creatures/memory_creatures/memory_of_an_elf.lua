@@ -9,13 +9,22 @@ monster("Memory of an Elf", {
 
 	loot = {
 		{ "gold coin", chance = 37, count = 70 },
-		{ "candlestick", chance = 2.1 },
-		{ "bread", chance = 14 },
-		{ 3509, chance = 1 }, -- inkwell
-		{ "green tunic", chance = 7 },
+		{ 2815, chance = 32.4 }, -- scroll
+		{ "melon", chance = 19.4 },
 		{ "blank rune", chance = 18 },
-		{ "wand of cosmic energy", chance = 1.16 },
+		{ "bread", chance = 14 },
+		{ "sling herb", chance = 10.8 },
+		{ 3447, chance = 8.63 }, -- arrow
+		{ "health potion", chance = 7.91 },
+		{ "green tunic", chance = 7 },
+		{ "sandals", chance = 5.04 },
+		{ "grave flower", chance = 3.6 },
 		{ "strong mana potion", chance = 3 },
+		{ "elven amulet", chance = 2.16 },
+		{ "candlestick", chance = 2.1 },
+		{ "life crystal", chance = 1.44 },
+		{ "wand of cosmic energy", chance = 1.16 },
+		{ 3509, chance = 1 }, -- inkwell
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -27,7 +36,7 @@ monster("Memory of an Elf", {
 		{ element = "death", damage = { 70, 85 }, chance = 10, range = 7, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 15, defense = 15, mitigation = 1.2,
+	armor = 15, defense = 15, mitigation = 1.91,
 	defenses = {
 		{ heals = { 40, 60 }, chance = 15, effect = "blue magic" },
 	},

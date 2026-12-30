@@ -11,20 +11,22 @@ monster("Rotten Man-Maggot", {
 
 	retarget = { every = 5, chance = 10 },
 
+	says = { "SQUAAASH!" },
+
 	loot = {
-		{ "crystal coin", chance = 9.616 },
-		{ "small amethyst", chance = 6.849, count = 2 },
-		{ "lichen gobbler", chance = 7.804 },
-		{ "rotten roots", chance = 10.806 },
+		{ "crystal coin", chance = 44.7 },
 		{ 6299, chance = 11.71 }, -- death ring
-		{ "wood cape", chance = 13.365 },
-		{ 3039, chance = 4.794 }, -- red gem
+		{ "rotten roots", chance = 10.806 },
 		{ "yellow gem", chance = 8.895 },
+		{ "lichen gobbler", chance = 7.804 },
+		{ "small amethyst", chance = 6.849, count = 2 },
+		{ 3039, chance = 4.794 }, -- red gem
 		{ "blooded worm", chance = 4.739 },
+		{ "wood cape", chance = 3.63 },
 	},
 
 	resists = { energy = 55, earth = -15, fire = -10, ice = 40, holy = -15, death = 30 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 900 } },
@@ -34,5 +36,5 @@ monster("Rotten Man-Maggot", {
 		{ "largeicering", damage = { 800, 1200 }, chance = 15 },
 	},
 
-	armor = 110, defense = 110, mitigation = 2.75,
+	armor = 110, defense = 110, mitigation = 4.39,
 })

@@ -19,11 +19,16 @@ monster("Barbaria", {
 
 	loot = {
 		{ 3031, chance = 48, count = 35 }, -- gold coin
-		{ 3358, chance = 11 }, -- chain armor
-		{ 3347, chance = 12.5 }, -- hunting spear
-		{ 7343, chance = 1 }, -- fur bag
+		{ 3582, chance = 26 }, -- ham. ASSUMED(15.40): the chance
 		{ 2920, chance = 25 }, -- torch
 		{ 2824, chance = 15 }, -- book
+		{ 3347, chance = 12.5 }, -- hunting spear
+		{ "mammoth fur cape", chance = 11 }, -- ASSUMED(15.40): the chance
+		{ "corncob", chance = 11 }, -- ASSUMED(15.40): the chance
+		{ 3358, chance = 11 }, -- chain armor
+		{ "mana potion", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ 3289, chance = 4.9 }, -- staff. ASSUMED(15.40): the chance
+		{ 7343, chance = 1 }, -- fur bag
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -34,7 +39,7 @@ monster("Barbaria", {
 		{ element = "energy", damage = { 35, 70 }, every = 3, chance = 20, range = 7, effect = "energy hit", missile = "fire" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.7,
+	armor = 10, defense = 10, mitigation = 1.12,
 	defenses = {
 		{ heals = { 50, 80 }, every = 1, chance = 25, effect = "blue magic" },
 	},

@@ -4,8 +4,8 @@ local TOKEN, PRESENT_BAG = 6526, 6496
 local prizes = {
 	{ "gingerbreadman", 6500, 1 },
 	{ "christmas cookie tray", 20310, 1 },
-	{ "gingerbread recipe", 174, 10 },
-	{ "jewel case", 7527, 25 },
+	{ "gingerbread recipe", 6522, 10 },
+	{ "jewel case", 6104, 25 },
 	{ "santa hat", 6531, 50 },
 	{ "santa backpack", 10346, 75 },
 	{ "snow flake tapestry", 20315, 75 },
@@ -22,6 +22,11 @@ local prizes = {
 	{ "raccoon santa", 35692, 250 },
 	{ "santa fox", 27591, 250 },
 	{ "santa leech", 32746, 250 },
+	{ "santa ahau", 42175, 250 },
+	{ "draccoon santa", 44755, 250 },
+	{ "arbaziloth santa", 50124, 250 },
+	{ "ancient bonelord santa", 52725, 250 },
+	{ "greed king santa", 55891, 250 },
 	{ "santa teddy", 10338, 500 },
 }
 

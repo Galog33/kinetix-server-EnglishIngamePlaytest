@@ -8,15 +8,24 @@ monster("Memory of a Pirate", {
 	flees_below = 50,
 
 	loot = {
-		{ "gold coin", chance = 67.74, count = 98 },
-		{ "worn leather boots", chance = 9.9 },
+		{ "gold coin", chance = 41.5, count = 98 },
+		{ "small ruby", chance = 13.8 },
 		{ "sabre", chance = 10.1 },
+		{ "small emerald", chance = 10 },
+		{ "worn leather boots", chance = 9.9 },
 		{ "throwing knife", chance = 9, count = 5 },
-		{ "plate armor", chance = 1.13 },
-		{ "battle shield", chance = 3.85 },
-		{ "pirate shirt", chance = 1.2 },
+		{ "strong health potion", chance = 8.27 },
+		{ 2920, chance = 7.12 }, -- torch
 		{ 37531, chance = 5.155 }, -- candy floss
-		{ "strong health potion", chance = 0.67 },
+		{ "battle shield", chance = 3.85 },
+		{ "bottle of champagne", chance = 1.35 },
+		{ "pirate backpack", chance = 1.29 },
+		{ "pirate shirt", chance = 1.2 },
+		{ 5792, chance = 1.15 }, -- die
+		{ "rum flask", chance = 1.13 },
+		{ "plate armor", chance = 1.13 },
+		{ 5090, chance = 0.577 }, -- treasure map
+		{ "special fx box", chance = 0.385 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -26,5 +35,5 @@ monster("Memory of a Pirate", {
 		{ element = "physical", damage = { 0, 100 }, chance = 20, range = 4, missile = "throwing knife" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.3,
+	armor = 30, defense = 30, mitigation = 2.07,
 })

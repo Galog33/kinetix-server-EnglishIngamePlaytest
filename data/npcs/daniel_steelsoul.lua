@@ -65,6 +65,68 @@ npcHandler:answers({
 	}),
 })
 
+------------------------------------------------------------------- Grimvale
+
+-- ASSUMED(15.40): his words for all of these.
+local grimvale = include("quests/grimvale")
+local curse, spread = grimvale.the_curse, grimvale.spread
+local feud = grimvale.the_feud
+
+npcHandler:answers({
+	curse.step({
+		word = "curse", from = 0,
+		says = {
+			"The were-sickness is not only on Grimvale any more. We could cure some of the sick citizens of Edron, but not all of them, and nobody knows why. ...",
+			"And there is more: people from the desert tell of a {lion} that walks on two legs. But Edron comes first. Will you help us to find a cure?",
+		},
+		yes = {
+			reset = true, action = curse.moves({ to = spread.ASK_MILOS }),
+			text = "Banor bless you. If anybody understands this curse, it is somebody at the Noodles Academy of Modern Magic. Ask Milos, in the north-western of the Ivory Towers.",
+		},
+		no = "I understand. Not everybody has the courage for it.",
+	}),
+	curse.step({
+		word = "curse", from = { spread.ASK_MILOS, spread.NOTES }, also = { "potion" },
+		says = "Milos in the Ivory Towers should know more about it. Ask him, please.",
+	}),
+	curse.step({
+		word = "potion", from = spread.BREW, to = spread.ASK_YOEM, also = { "curse" },
+		when = function(player) return player:carries(grimvale.DISTILLATE) > 0 end,
+		run = function(player) player:take(grimvale.DISTILLATE, 1) end,
+		says = {
+			"Is this the cure? Then I will have it given to the sick at once. You have done a great deed for Edron. ...",
+			"But there is bad news from Cormaya: the were-sickness is there now. Please go and talk to Yoem about the curse, in the middle of the village.",
+		},
+	}),
+	curse.step({ word = "curse", from = spread.BREW, also = { "potion" }, says = "Did you make the cure? The sick are waiting for that potion." }),
+	curse.step({ word = "curse", from = { spread.ASK_YOEM, spread.WATER_IS_CLEAN }, says = "Please help Yoem on Cormaya. They need you more than we do." }),
+	curse.step({
+		word = "curse", from = spread.TELL_DANIEL, to = spread.LEADERS,
+		says = {
+			"The water of Cormaya is clean again? Praised be Banor! But now we know who spreads the disease: five leaders of the were-beasts. ...",
+			"Bloodback, Darkfang and Sharpclaw hide underneath Edron, Black Vixen and Shadowpelt underneath Cormaya. Magical gates lead to them, and you will have to face each of them alone. Kill them!",
+		},
+	}),
+	curse.step({ word = "curse", from = spread.LEADERS, says = "Not all of the five leaders are dead. Bloodback, Darkfang, Sharpclaw, Black Vixen and Shadowpelt: they all have to die." }),
+	curse.step({
+		word = "curse", from = spread.LEADERS_DEAD, to = spread.DONE, run = grimvale.finish_spread,
+		says = "All five of them are dead? Edron and Cormaya are safe then - as far as that is possible. Take this amulet as a sign of our gratitude. And the death portals in the two caves will carry you from now on.",
+	}),
+	curse.step({
+		word = "curse", from = spread.DONE,
+		says = "Thanks to you there are no more sick people in Edron. But from the desert I still hear of a {lion} that walks on two legs.",
+	}),
+	feud.step({
+		word = "lion", from = 0, to = grimvale.feud.ASK_DOMIZIAN,
+		says = {
+			"Yes, there is news about the were-sickness from Darama. Lions and hyaenas that walk on two legs are said to fight each other near Darashia. ...",
+			"A man named Domizian knows more. You find him in Darashia, on the first floor of the building just west of the boat. Talk to him about the curse.",
+		},
+	}),
+	feud.step({ word = "lion", from = { 1, grimvale.feud.PARDONED }, says = "Domizian in Darashia knows more about it. He lives on the first floor of the building just west of the boat." }),
+	feud.step({ word = "lion", from = grimvale.feud.DONE, says = "So the lions have a king, and he can forgive. There is hope for all who are cursed." }),
+})
+
 ----------------------------------------------------------------- hunting tasks
 
 local others = hunting.others

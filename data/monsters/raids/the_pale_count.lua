@@ -19,34 +19,39 @@ monster("The Pale Count", {
 	},
 
 	loot = {
+		{ 3031, chance = 1000, count = 100 }, -- gold coin
 		{ 8192 }, -- vampire lord token
 		{ 18927 }, -- vampire's cape chain
-		{ 18936, chance = 5 }, -- vampire count's medal
-		{ 18935, chance = 5 }, -- vampire's signet ring
+		{ 3035, count = 5 }, -- platinum coin
 		{ 11449, chance = 50 }, -- blood preservation
 		{ 9685, chance = 50 }, -- vampire teeth
-		{ 19083, chance = 5 }, -- silver raid token
-		{ 3031, chance = 1000, count = 100 }, -- gold coin
-		{ 3035, count = 5 }, -- platinum coin
 		{ 237, chance = 50, count = 3 }, -- strong mana potion
 		{ 236, chance = 50, count = 3 }, -- strong health potion
+		{ 3028, chance = 50, count = 5 }, -- small diamond
+		{ 3027, chance = 50, count = 5 }, -- black pearl
+		{ 3029, chance = 50, count = 5 }, -- small sapphire
+		{ 3032, chance = 50, count = 5 }, -- small emerald
+		{ "small ruby", chance = 15.3 },
+		{ "small amethyst", chance = 13.6, count = 5 },
+		{ "small topaz", chance = 11.9 },
 		{ 3049, chance = 10 }, -- stealth ring
 		{ 3098, chance = 10 }, -- ring of healing
 		{ 5909, chance = 10 }, -- white piece of cloth
 		{ 5911, chance = 10 }, -- red piece of cloth
 		{ 5912, chance = 10 }, -- blue piece of cloth
-		{ 7427, chance = 5 }, -- chaos mace
 		{ 3326, chance = 10 }, -- epee
+		{ 3036, chance = 10 }, -- violet gem
+		{ 18936, chance = 5 }, -- vampire count's medal
+		{ 18935, chance = 5 }, -- vampire's signet ring
+		{ 19083, chance = 5 }, -- silver raid token
+		{ 7427, chance = 5 }, -- chaos mace
 		{ 7419, chance = 5 }, -- dreaded cleaver
 		{ 8075, chance = 5 }, -- spellbook of lost souls
 		{ 19373, chance = 5 }, -- haunted mirror piece
 		{ 3434, chance = 5 }, -- vampire shield
 		{ 19374, chance = 5 }, -- vampire silk slippers
-		{ 3028, chance = 50, count = 5 }, -- small diamond
-		{ 3027, chance = 50, count = 5 }, -- black pearl
-		{ 3029, chance = 50, count = 5 }, -- small sapphire
-		{ 3032, chance = 50, count = 5 }, -- small emerald
-		{ 3036, chance = 10 }, -- violet gem
+		{ "blue gem", chance = 2.7 },
+		{ "bloody edge", chance = 1.2 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 30, fire = 15, ice = 30, holy = -10, death = 100 },

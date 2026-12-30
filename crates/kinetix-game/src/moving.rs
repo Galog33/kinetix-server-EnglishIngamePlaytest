@@ -67,7 +67,7 @@ impl Intent {
 pub(crate) enum Destination {
     Ground(Position),
     /// Destroyed by what it falls on.
-    Void,
+    Void(Position),
     /// Sent to whom its label tells.
     Post,
     Body(u8),
@@ -299,7 +299,7 @@ impl World {
             Destination::Merge(place, _) => place,
             Destination::Front(container) => Place::Inside(container),
             // Who receives it does not get what is bound.
-            Destination::Void | Destination::Post => Place::Nowhere,
+            Destination::Void(_) | Destination::Post => Place::Nowhere,
         };
         self.may_carry(id, (place, to), bound)?;
         let corpses = (self.corpse_around(place), self.corpse_around(to));
@@ -416,7 +416,7 @@ impl World {
             })
         });
         if swallowed {
-            return Ok(Some(Destination::Void));
+            return Ok(Some(Destination::Void(landing)));
         }
         // Only the pile on top grows.
         let top = self.items_below(landing);
@@ -806,7 +806,7 @@ impl World {
             Destination::Body(slot) | Destination::Exchange(slot, _) => Place::Body(id, slot),
             Destination::Merge(place, _) => place,
             Destination::Front(container) => Place::Inside(container),
-            Destination::Void | Destination::Post => Place::Nowhere,
+            Destination::Void(_) | Destination::Post => Place::Nowhere,
         };
         let type_id = self.item(place, number).map(|item| item.type_id);
         let displaced = match destination {
@@ -829,8 +829,14 @@ impl World {
                     self.put(body, taken);
                 }
             }
-            Destination::Void => {
+            Destination::Void(at) => {
                 if let Some(item) = self.take(place, number, count) {
+                    self.triggers.push_back(Trigger::Sunk {
+                        id,
+                        type_id: item.type_id,
+                        count: item.count,
+                        at,
+                    });
                     self.destroy(item);
                 }
             }

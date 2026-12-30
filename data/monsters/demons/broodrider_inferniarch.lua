@@ -3,10 +3,9 @@ monster("Broodrider Inferniarch", {
 	outfit = { look = 1796 },
 	race = "fire",
 	corpse = 50006,
-	prey = false,
 
 	bestiary = {
-		number = 2603, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2603, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4,
 		places = "Azzilon Castle.",
 	},
 
@@ -15,17 +14,17 @@ monster("Broodrider Inferniarch", {
 	shouts = { "Mah...Hun Hur...!" },
 
 	loot = {
-		{ "platinum coin", chance = 5, count = 25 },
-		{ "drill bolt", chance = 0.9, count = 5 },
-		{ "broodrider saddle", chance = 1 },
-		{ "mummified demon finger", chance = 0.155 },
-		{ "blue crystal splinter", chance = 0.3 },
-		{ "onyx chip", chance = 1.5, count = 3 },
+		{ "platinum coin", chance = 100, count = 25 },
+		{ "blue crystal splinter", chance = 5.22 },
+		{ "onyx chip", chance = 5.04, count = 3 },
+		{ "power bolt", chance = 2.94, count = 5 },
+		{ "drill bolt", chance = 2.9, count = 5 },
+		{ "demonic core essence", chance = 2.67 },
+		{ "broodrider saddle", chance = 1.87 },
+		{ "mummified demon finger", chance = 1.02 },
 		{ "magma legs", chance = 0.8 },
-		{ "arbalest", chance = 0.3 },
-		{ "power bolt", chance = 1, count = 5 },
-		{ "demonic core essence", chance = 0.1 },
-		{ "demonic matter", chance = 4.761 },
+		{ "demonic matter", chance = 0.457 },
+		{ "arbalest", chance = 0.0459 },
 	},
 
 	resists = { ice = -15, holy = -10, energy = -5, earth = 10, death = 15, fire = 20, ["life drain"] = 100, ["mana drain"] = 100 },
@@ -38,5 +37,5 @@ monster("Broodrider Inferniarch", {
 		{ element = "death", damage = { 400, 472 }, chance = 20, range = 4, effect = "death area" },
 	},
 
-	armor = 70, defense = 15, mitigation = 2.05,
+	armor = 70, defense = 15, mitigation = 3.26,
 })

@@ -9,15 +9,19 @@ monster("Custodian", {
 
 
 	loot = {
+		{ "small sapphire" },
+		{ "platinum coin", chance = 82 }, -- ASSUMED(15.40): the chance
 		{ "throwing star", chance = 65, count = 6 },
 		{ "hunting spear", chance = 62 },
 		{ "gold ingot", chance = 48 },
 		{ "blue gem", chance = 31 },
 		{ "yellow gem", chance = 31 },
-		{ "green crystal shard", chance = 8.6 },
 		{ 281, chance = 28 }, -- giant shimmering pearl (green)
 		{ "cobra crest", chance = 11 },
+		{ "green crystal shard", chance = 8.6 },
 		{ "skull helmet", chance = 7.5 },
+		{ "fire axe", chance = 3.1 }, -- ASSUMED(15.40): the chance
+		{ 3093, chance = 0.26 }, -- club ring. ASSUMED(15.40): the chance
 		{ "cobra club", chance = 0.1 },
 	},
 

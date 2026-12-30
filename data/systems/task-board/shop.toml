@@ -69,3 +69,23 @@ name = "Rapid Boar (Mount)"
 description = "A swift companion for the hunt."
 price = 145000
 mount = 10
+
+[[offer]]
+name = "Feral Trapper (Base Outfit)"
+description = "For who hunts where others are hunted."
+price = 100000
+outfit = [1907, 1906]
+
+[[offer]]
+name = "Feral Trapper (Addon 1)"
+description = "For who hunts where others are hunted."
+price = 35000
+outfit = [1907, 1906]
+addon = 1
+
+[[offer]]
+name = "Feral Trapper (Addon 2)"
+description = "For who hunts where others are hunted."
+price = 35000
+outfit = [1907, 1906]
+addon = 2

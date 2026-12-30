@@ -3,7 +3,7 @@ monster("Nomad Female", {
 	health = 160, experience = 60, speed = 95,
 	outfit = { look = 150, head = 96, body = 39, legs = 40, feet = 3, addons = 3 },
 	corpse = 18181,
-	pushable = true, pushes_creatures = false,
+	pushes_items = false, mana = 420, convinceable = true, pushable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 777, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "uncommon",
@@ -41,5 +41,5 @@ monster("Nomad Female", {
 		{ element = "physical", damage = 0, chance = 10, radius = 1, effect = "white sound" },
 	},
 
-	armor = 15, defense = 15,
+	armor = 6, defense = 15, mitigation = 0.64,
 })

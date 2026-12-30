@@ -311,6 +311,7 @@ on.use({
 on.step_out({ position = DOOR, run = shut_door })
 
 -- Vashresamun: five instruments in their order open the door to her.
+local instruments = include("items/instruments")
 local INSTRUMENTS, PLAYED = { [3255] = 1, [3261] = 2, [3258] = 3, [3260] = 4, [3257] = 5 }, TOMBS .. "VashresamunInstruments"
 on.use({
 	action_id = 12106,
@@ -324,6 +325,7 @@ on.use({
 		end
 		player:set_quest(PLAYED, note)
 		world.effect(use.item:position(), "blue sound")
+		instruments.toward_minstrel(player, note == 5)
 		if note == 5 then
 			player:set_quest(TOMBS .. "VashresamunsDoor", 1)
 			advance(player, "VashresamunsTreasure", 2)

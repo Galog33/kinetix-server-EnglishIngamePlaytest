@@ -11,5 +11,5 @@ monster("Alchemist Container", {
 
 	immune = { "paralysis", "invisibility" },
 
-	armor = 59, defense = 54, mitigation = 3.7,
+	armor = 59, defense = 54, mitigation = 5.9,
 })

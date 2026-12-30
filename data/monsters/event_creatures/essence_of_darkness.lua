@@ -16,5 +16,5 @@ monster("Essence of Darkness", {
 		{ "melee", damage = { 0, 100 } },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.25,
+	armor = 10, defense = 10, mitigation = 0.4,
 })

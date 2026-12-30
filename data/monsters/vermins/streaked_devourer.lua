@@ -11,23 +11,25 @@ monster("Streaked Devourer", {
 	retarget = { every = 5, chance = 8 },
 	distance = 4,
 
+	says = { "Gouuubaaah!", "shleeeeeech" },
+
 	loot = {
-		{ "platinum coin", chance = 61.25, count = 28 },
-		{ "gold ingot", chance = 14.805, count = 3 },
-		{ "streaked devourer maw", chance = 12.119, count = 2 },
-		{ "streaked devourer eyes", chance = 8.076, count = 2 },
-		{ 3039, chance = 4.042 }, -- red gem
-		{ "streaked devourer legs", chance = 1.348 },
-		{ "yellow gem", chance = 1.348 },
+		{ "platinum coin", chance = 100, count = 28 },
+		{ "gold ingot", chance = 14.805 },
+		{ "streaked devourer maw", chance = 12.119 },
+		{ 3039, chance = 9.31 }, -- red gem
+		{ "streaked devourer eyes", chance = 8.076 },
+		{ "streaked devourer legs", chance = 5.29 },
+		{ "yellow gem", chance = 3.52 },
+		{ "guardian halberd", chance = 2.695 },
 		{ "crystal mace", chance = 1.348 },
 		{ "mercenary sword", chance = 1.348 },
+		{ "warrior's axe", chance = 1.348 },
 		{ "noble axe", chance = 1.12 },
+		{ "war axe", chance = 1.05 },
 		{ "ornate crossbow", chance = 0.962 },
 		{ "relic sword", chance = 0.884 },
-		{ "guardian halberd", chance = 2.695 },
-		{ "warrior's axe", chance = 1.348 },
 		{ "giant sword", chance = 0.726 },
-		{ "war axe", chance = 4.042 },
 	},
 
 	resists = { fire = 10, ice = -15 },
@@ -40,5 +42,5 @@ monster("Streaked Devourer", {
 		{ "devourer death wave", damage = { 730, 770 }, chance = 40 },
 	},
 
-	armor = 62, defense = 62, mitigation = 1.6,
+	armor = 62, defense = 62, mitigation = 2.54,
 })

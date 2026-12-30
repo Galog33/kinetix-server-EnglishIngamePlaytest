@@ -21,14 +21,16 @@ monster("Mad Scientist", {
 	loot = {
 		{ "gold coin", chance = 30, count = 65 },
 		{ "gold coin", chance = 30, count = 50 },
+		{ "health potion", chance = 19 },
+		{ "mana potion", chance = 19 },
+		{ "white mushroom", chance = 8, count = 3 },
+		{ "powder herb", chance = 6.03 },
 		{ 3046, chance = 2 }, -- magic light wand
 		{ "life crystal", chance = 2 },
 		{ "cookie", chance = 1.2, count = 5 },
-		{ "white mushroom", chance = 8, count = 3 },
-		{ "mastermind potion", chance = 0.13 },
-		{ "health potion", chance = 19 },
-		{ "mana potion", chance = 19 },
+		{ "cream cake", chance = 0.81 },
 		{ "small enchanted amethyst", chance = 0.47 },
+		{ "mastermind potion", chance = 0.13 },
 	},
 
 	resists = { energy = 20, earth = 20, fire = 10, drown = 100, ice = 10, holy = 20, death = -5 },
@@ -41,7 +43,7 @@ monster("Mad Scientist", {
 		{ slows = { by = 0.3, lasts = 2 }, chance = 10, range = 7, effect = "small plants", missile = "poison" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.64,
+	armor = 15, defense = 15, mitigation = 1.01,
 	defenses = {
 		{ heals = { 10, 30 }, chance = 15, effect = "blue magic" },
 	},

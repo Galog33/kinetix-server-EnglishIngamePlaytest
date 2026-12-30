@@ -36,5 +36,5 @@ monster("Fire Devil", {
 		{ element = "fire", damage = { 20, 50 }, chance = 15, range = 7, radius = 2, effect = "fire area", missile = "fire", aim = "target" },
 	},
 
-	armor = 13, defense = 10, mitigation = 0.38,
+	armor = 13, defense = 10, mitigation = 0.6,
 })

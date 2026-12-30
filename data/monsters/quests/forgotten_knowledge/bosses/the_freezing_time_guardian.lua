@@ -21,6 +21,23 @@ monster("The Freezing Time Guardian", {
 		{ 16121, count = 3 }, -- green crystal shard
 		{ 16120, count = 3 }, -- violet crystal shard
 		{ 3041 }, -- blue gem
+		{ 22721 }, -- gold token
+		{ 22516 }, -- silver token
+		{ "great spirit potion", chance = 51.6 },
+		{ 3039, chance = 27.9 }, -- red gem
+		{ "small emerald", chance = 25.6 },
+		{ "small ruby", chance = 19.4 },
+		{ "cluster of solace", chance = 18.6 },
+		{ "yellow gem", chance = 16.3 },
+		{ "green gem", chance = 16.1 },
+		{ "small topaz", chance = 14 },
+		{ "huge chunk of crude iron", chance = 14 },
+		{ "soul stone", chance = 14 },
+		{ "diamond sceptre", chance = 14 },
+		{ 281, chance = 11.6 }, -- giant shimmering pearl
+		{ "leather whip", chance = 3.23 },
+		{ "glacier kilt", chance = 3.23 },
+		{ "magma coat", chance = 3.23 },
 		{ 11454, chance = 2 }, -- luminous orb
 		{ 7440, chance = 2 }, -- mastermind potion
 		{ 3098, chance = 2 }, -- ring of healing
@@ -29,8 +46,6 @@ monster("The Freezing Time Guardian", {
 		{ 3081, chance = 1 }, -- stone skin amulet
 		{ 3439, chance = 0.1 }, -- phoenix shield
 		{ 7417, chance = 0.1 }, -- runed sword
-		{ 22721 }, -- gold token
-		{ 22516 }, -- silver token
 	},
 
 	resists = { fire = -1, ice = 100 },

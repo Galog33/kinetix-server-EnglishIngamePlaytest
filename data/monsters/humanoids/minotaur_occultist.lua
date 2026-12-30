@@ -11,6 +11,7 @@ monster("Minotaur Occultist", {
 		{ 3031, count = 21 }, -- gold coin
 		{ 3595, chance = 35, count = 4 }, -- carrot
 		{ 17824, chance = 12 }, -- swampling club
+		{ 3046, chance = 10 }, -- magic light wand. ASSUMED(15.40): the chance
 		{ 11472, chance = 10 }, -- minotaur horn
 		{ 3559, chance = 9 }, -- leather legs
 		{ 268, chance = 3.5 }, -- mana potion
@@ -29,5 +30,5 @@ monster("Minotaur Occultist", {
 		{ leaves = "energy field", chance = 10, range = 7, missile = "energy ball" },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.4,
+	armor = 8, defense = 10, mitigation = 0.64,
 })

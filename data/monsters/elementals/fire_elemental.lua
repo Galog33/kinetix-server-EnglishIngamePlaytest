@@ -3,8 +3,9 @@ monster("Fire Elemental", {
 	outfit = { look = 49 },
 	race = "fire",
 	corpse = 8136,
+	pushable = true,
 	light = { level = 4, color = 208 },
-	mana = 690, summonable = true, illusionable = true, pushes_creatures = false, prey = false,
+	mana = 690, summonable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 49, class = "elemental", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -23,5 +24,5 @@ monster("Fire Elemental", {
 		{ leaves = "fire field", chance = 25, range = 7, radius = 1, missile = "fire", aim = "target" },
 	},
 
-	armor = 18, defense = 15, mitigation = 0.51,
+	armor = 18, defense = 15, mitigation = 0.8,
 })

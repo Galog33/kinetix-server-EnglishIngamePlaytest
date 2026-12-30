@@ -27,6 +27,7 @@ monster("Ratmiral Blackwhiskers", {
 		{ 35571, chance = 7.14 }, -- small treasure chest
 		{ 35578, chance = 6.25 }, -- tiara
 		{ 35579, chance = 3.57 }, -- golden dustbin
+		{ "golden skull", chance = 2.83, count = 5 },
 		{ 32626, chance = 2.68 }, -- amber
 		{ 35581, chance = 2.68 }, -- golden cheese wedge
 		{ 35595, chance = 2.68 }, -- soap

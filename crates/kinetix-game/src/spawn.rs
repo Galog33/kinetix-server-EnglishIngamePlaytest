@@ -20,6 +20,17 @@ pub(crate) struct Cradle {
     seconds: u32,
     /// Whether it is somewhere monsters return twice as fast today.
     hastened: bool,
+    /// Whether nothing is born there for now.
+    barren: bool,
+}
+
+/// A place where another monster is born now and then.
+#[derive(Debug)]
+pub(crate) struct Varying {
+    /// The others only come while this is who the place has.
+    usual: Arc<MonsterKind>,
+    /// Each with how often of ten thousand births.
+    others: Box<[(Arc<MonsterKind>, u16)]>,
 }
 
 /// Farthest anyone sees on a floor.
@@ -104,6 +115,17 @@ impl World {
             let Ok(number) = u32::try_from(self.cradles.len()) else {
                 break;
             };
+            let mut others = Vec::new();
+            for (name, part) in &spawn.others {
+                match self.monster_kind(name) {
+                    Some(kind) => others.push((Arc::clone(kind), *part)),
+                    None => _ = unknown.insert(Arc::clone(name)),
+                }
+            }
+            if !others.is_empty() {
+                let (usual, others) = (Arc::clone(&kind), others.into());
+                self.varying.insert(number, Varying { usual, others });
+            }
             let mut creature = Creature::monster_of(Arc::clone(&kind), spawn.position);
             if let Some(monster) = creature.monster_mut() {
                 monster.spawn = Some(number);
@@ -113,6 +135,7 @@ impl World {
                 position: spawn.position,
                 seconds: spawn.seconds,
                 hastened: false,
+                barren: false,
             });
             // Nobody is there yet to see it, so nobody has to be told.
             self.place(creature);
@@ -135,10 +158,66 @@ impl World {
     /// Where each monster of the bestiary is born: its number there, the place
     /// and how many seconds it takes to return.
     pub fn birthplaces(&self) -> impl Iterator<Item = (u16, Position, u32)> + '_ {
-        self.cradles.iter().filter_map(|cradle| {
+        let cradles = self.cradles.iter().filter(|cradle| !cradle.barren);
+        cradles.filter_map(|cradle| {
             let beast = cradle.kind.beast.as_ref()?;
             Some((beast.race, cradle.position, cradle.seconds))
         })
+    }
+
+    /// The places of a region where monsters are born: their number and the
+    /// name of who is born there, empty where nobody is for now.
+    #[must_use]
+    pub fn births_in(&self, region: usize) -> Vec<(u32, Arc<str>)> {
+        let cradles = (0_u32..).zip(&self.cradles);
+        cradles
+            .filter(|(_, it)| self.regions_at(it.position).any(|at| at == region))
+            .map(|(number, it)| match it.barren {
+                true => (number, "".into()),
+                false => (number, Arc::clone(&it.kind.key)),
+            })
+            .collect()
+    }
+
+    /// Changes who is born in some places from now on, or that nobody is.
+    /// Who is there now goes, and the others come. Returns how many of the
+    /// changes made sense.
+    pub fn change_births(&mut self, changes: &[(u32, Option<String>)]) -> usize {
+        let mut changed = BTreeSet::new();
+        for (number, name) in changes {
+            let kind = name.as_ref().map(|name| self.monster_kind(name).cloned());
+            let Some(cradle) = self.cradles.get_mut(*number as usize) else {
+                continue;
+            };
+            match kind {
+                Some(Some(kind)) => {
+                    cradle.kind = kind;
+                    cradle.barren = false;
+                }
+                Some(None) => continue,
+                None => cradle.barren = true,
+            }
+            changed.insert(*number);
+        }
+        // Those that are dead come back as what the place now has.
+        let there: Vec<_> = self
+            .creatures
+            .iter()
+            .filter_map(|(id, it)| Some((id, it.monster()?.spawn?)))
+            .filter(|(_, spawn)| changed.contains(spawn))
+            .collect();
+        for (id, spawn) in there {
+            if let Some(monster) = self.creatures.get_mut(id).and_then(Creature::monster_mut) {
+                monster.spawn = None;
+            }
+            self.remove_creature(id);
+            if self.cradles.get(spawn as usize).is_some_and(|it| it.barren) {
+                self.await_birth(spawn);
+            } else {
+                self.birth(spawn, 0);
+            }
+        }
+        changed.len()
     }
 
     /// Creates a monster near a place, with an owner if it is a summon.
@@ -286,6 +365,9 @@ impl World {
         let Some(cradle) = self.cradles.get(spawn as usize) else {
             return;
         };
+        if cradle.barren {
+            return self.await_birth(spawn);
+        }
         let (kind, position) = (Arc::clone(&cradle.kind), cradle.position);
         let watched = self.is_watched(position);
         if watched && kind.shy {
@@ -296,7 +378,7 @@ impl World {
             let warnings = warnings - 1;
             return self.schedule(self.now + WARNING_MS, Due::Birth { spawn, warnings });
         }
-        let creature = Creature::monster_of(kind, position);
+        let creature = Creature::monster_of(self.who_is_born(spawn, kind), position);
         let Some(id) = self.enter(creature, [position]) else {
             return self.await_birth(spawn);
         };
@@ -308,6 +390,24 @@ impl World {
         if watched {
             self.wake(id);
         }
+    }
+
+    /// Who comes this time to a place that usually has `kind`.
+    fn who_is_born(&mut self, spawn: u32, kind: Arc<MonsterKind>) -> Arc<MonsterKind> {
+        let Some(varying) = self.varying.get(&spawn) else {
+            return kind;
+        };
+        if !Arc::ptr_eq(&varying.usual, &kind) {
+            return kind;
+        }
+        let mut drawn = self.chance.below(10_000);
+        for (other, part) in &varying.others {
+            match drawn.checked_sub(u32::from(*part)) {
+                Some(left) => drawn = left,
+                None => return Arc::clone(other),
+            }
+        }
+        kind
     }
 
     /// Whether some player sees a tile from its own floor.

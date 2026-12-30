@@ -38,7 +38,7 @@ monster("Necromancer", {
 		{ element = "earth", damage = { 35, 95 }, chance = 20, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 50, defense = 25, mitigation = 1.04,
+	armor = 50, defense = 25, mitigation = 1.65,
 	defenses = {
 		{ heals = { 42, 68 }, chance = 25, effect = "blue magic" },
 	},

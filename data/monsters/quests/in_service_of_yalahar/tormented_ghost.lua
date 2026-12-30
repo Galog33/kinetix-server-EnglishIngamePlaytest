@@ -19,5 +19,5 @@ monster("Tormented Ghost", {
 		{ element = "life drain", damage = { 55, 105 }, every = 3, chance = 15, range = 1 },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.51,
+	armor = 10, defense = 10, mitigation = 0.81,
 })

@@ -11,10 +11,11 @@ monster("Hibernal Moth", {
 	},
 
 	resists = { fire = -30, ice = 25 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 5 } },
 	},
 
-	armor = 37, defense = 5, mitigation = 1.18,
+	armor = 37, defense = 5, mitigation = 1.87,
 })

@@ -28,5 +28,5 @@ monster("Minotaur Poacher", {
 		{ element = "physical", damage = { 0, 20 }, chance = 40, range = 7, missile = "bolt" },
 	},
 
-	armor = 6, defense = 5, mitigation = 0.3,
+	armor = 6, defense = 5, mitigation = 0.48,
 })

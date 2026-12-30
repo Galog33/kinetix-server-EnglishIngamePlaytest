@@ -33,7 +33,7 @@ monster("Lizard Magistratus", {
 		{ "lizard magistratus curse", chance = 10, range = 5 },
 	},
 
-	armor = 25, defense = 15, mitigation = 1.18,
+	armor = 25, defense = 15, mitigation = 1.87,
 	defenses = {
 		{ heals = { 200, 250 }, chance = 50, effect = "blue magic" },
 	},

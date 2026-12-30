@@ -16,25 +16,27 @@ monster("Vemiath", {
 	says = { "The ... light ... that ... drains!", "Light ... that ... isn't!", "Darkness ... devours!" },
 
 	loot = {
-		{ "crystal coin", chance = 7.347, count = 125 },
-		{ "ultimate mana potion", chance = 9.41, count = 211 },
-		{ "giant emerald", chance = 5.331 },
-		{ "supreme health potion", chance = 6.96, count = 179 },
-		{ "yellow gem", chance = 7.141, count = 5 },
-		{ "berserk potion", chance = 7.798, count = 45 },
 		{ "blue gem", chance = 11.74, count = 5 },
-		{ "green gem", chance = 5.163, count = 4 },
-		{ "bullseye potion", chance = 5.42, count = 26 },
-		{ "mastermind potion", chance = 4.731, count = 44 },
-		{ "ultimate spirit potion", chance = 7.649, count = 25 },
-		{ "giant topaz", chance = 9.289 },
-		{ "giant amethyst", chance = 7.077 },
-		{ "gold ingot", chance = 9.019 },
-		{ 3039, chance = 7.424 }, -- red gem
 		{ "dragon figurine", chance = 9.547 },
+		{ "ultimate mana potion", chance = 9.41, count = 211 },
+		{ "giant topaz", chance = 9.289 },
+		{ "gold ingot", chance = 9.019 },
+		{ "berserk potion", chance = 7.798, count = 45 },
 		{ "raw watermelon tourmaline", chance = 7.721 },
+		{ "ultimate spirit potion", chance = 7.649, count = 25 },
+		{ 3039, chance = 7.424 }, -- red gem
+		{ "crystal coin", chance = 7.347, count = 125 },
+		{ "yellow gem", chance = 7.141, count = 5 },
+		{ "giant amethyst", chance = 7.077 },
+		{ "supreme health potion", chance = 6.96, count = 179 },
 		{ "vemiath's infused basalt", chance = 6.569 },
 		{ "violet gem", chance = 5.984 },
+		{ "bullseye potion", chance = 5.42, count = 26 },
+		{ "giant emerald", chance = 5.331 },
+		{ "green gem", chance = 5.163, count = 4 },
+		{ "mastermind potion", chance = 4.731, count = 44 },
+		{ 43503, chance = 2.41 }, -- essence of vemiath
+		{ 43961, chance = 2.41 }, -- darklight figurine
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 

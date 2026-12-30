@@ -16,24 +16,29 @@ monster("Ichgahal", {
 	says = { "Rott!", "Putrefy!", "Decay!" },
 
 	loot = {
-		{ "crystal coin", chance = 12.13, count = 115 },
-		{ "ultimate spirit potion", chance = 5.95, count = 153 },
-		{ "mastermind potion", chance = 12.16, count = 45 },
-		{ "yellow gem", chance = 7.672, count = 5 },
-		{ "amber with a bug", chance = 5.996, count = 2 },
-		{ "ultimate mana potion", chance = 10.904, count = 179 },
-		{ "violet gem", chance = 11.991, count = 4 },
-		{ "raw watermelon tourmaline", chance = 5.634, count = 2 },
-		{ 3039, chance = 7.509 }, -- red gem
-		{ "supreme health potion", chance = 12.147, count = 37 },
+		{ "green gem", chance = 33.3, count = 5 },
+		{ 49271, chance = 18.1, count = { 11, 35 } }, -- transcendence potion
 		{ "berserk potion", chance = 12.428, count = 45 },
-		{ "amber with a dragonfly", chance = 5.37 },
-		{ "gold ingot", chance = 9.479 },
-		{ "blue gem", chance = 6.967 },
+		{ "mastermind potion", chance = 12.16, count = 45 },
+		{ "supreme health potion", chance = 12.147, count = 37 },
+		{ "crystal coin", chance = 12.13, count = 115 },
+		{ "violet gem", chance = 11.991, count = 4 },
 		{ "bullseye potion", chance = 11.44, count = 36 },
-		{ "putrefactive figurine", chance = 9.475 },
-		{ "ichgahal's fungal infestation", chance = 6.559 },
 		{ "white gem", chance = 11.254, count = 3 },
+		{ "ultimate mana potion", chance = 10.904, count = 179 },
+		{ "gold ingot", chance = 9.479 },
+		{ "putrefactive figurine", chance = 9.475 },
+		{ "yellow gem", chance = 7.672, count = 5 },
+		{ 3039, chance = 7.509 }, -- red gem
+		{ "blue gem", chance = 6.967 },
+		{ "ichgahal's fungal infestation", chance = 6.559 },
+		{ "amber with a bug", chance = 5.996, count = 2 },
+		{ "ultimate spirit potion", chance = 5.95, count = 153 },
+		{ "raw watermelon tourmaline", chance = 5.634, count = 2 },
+		{ "amber with a dragonfly", chance = 5.37 },
+		{ "dragon figurine", chance = 3.96 },
+		{ 43502, chance = 3.96 }, -- essence of ichgahal
+		{ "unicorn figurine", chance = 1.6 }, -- ASSUMED(15.40): the chance
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 

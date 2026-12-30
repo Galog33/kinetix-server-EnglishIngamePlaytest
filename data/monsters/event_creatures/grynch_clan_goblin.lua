@@ -2,7 +2,7 @@ monster("Grynch Clan Goblin", {
 	health = 80, experience = 4, speed = 100,
 	outfit = { look = 61 },
 	corpse = 6002,
-	illusionable = true, hostile = false, pushes_creatures = false, prey = false,
+	pushes_items = false, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 393, class = "humanoid", kills = { 2, 3, 5 }, points = 10, stars = 1, occurrence = "very rare",
@@ -60,7 +60,7 @@ monster("Grynch Clan Goblin", {
 		{ "explorer brooch", chance = 0.47 },
 		{ 3454, chance = 0.41 }, -- broom
 		{ "chicken feather", chance = 0.4, count = 3 },
-		{ "gingerbreadman", chance = 0.4, count = 2 },
+		{ "gingerbreadman", chance = 0.4 },
 		{ "honeycomb", chance = 0.39 },
 		{ "cherry", chance = 0.33, count = 4 },
 		{ "blank rune", chance = 0.12 },
@@ -80,7 +80,7 @@ monster("Grynch Clan Goblin", {
 		{ "piggy bank", chance = 0.07 },
 	},
 
-	armor = 5, defense = 12, mitigation = 0.25,
+	armor = 5, defense = 12, mitigation = 0.4,
 	defenses = {
 		{ hastens = { by = 0.5, lasts = 5 }, every = 1, chance = 15, effect = "red magic" },
 	},

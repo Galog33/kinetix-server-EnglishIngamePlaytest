@@ -2,7 +2,7 @@ monster("Silver Rabbit", {
 	health = 15, experience = 0, speed = 92,
 	outfit = { look = 262 },
 	corpse = 7338,
-	mana = 220, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 220, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 327, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -20,5 +20,5 @@ monster("Silver Rabbit", {
 		{ "silky fur", chance = 28.67 },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

@@ -9,6 +9,10 @@ monster("Sir Nictros", {
 
 	prefers = { nearest = 100 },
 
+	loot = {
+		{ "death oyoroi", chance = 1 }, -- ASSUMED(15.40): the chance
+	},
+
 	resists = { energy = 5, earth = 80, fire = -10, ice = 35, holy = -10, death = 100 },
 	immune = { "paralysis", "invisibility" },
 

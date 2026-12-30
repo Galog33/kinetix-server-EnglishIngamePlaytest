@@ -324,7 +324,7 @@ local function shop(value)
 	local listed = {}
 	for part in names_in(told.parts):gmatch("[^,]+") do
 		for _, row in ipairs(told.parts[part:match("^%s*(.*)$")]) do
-			local key = ("%s %s %s"):format(row.clientId or "", row.itemName or "", row.count or "")
+			local key = ("%s %s %s %s"):format(row.clientId or "", row.itemName or "", row.count or "", row.storageKey or "")
 			if not listed[key] then
 				listed[key] = true
 				table.insert(told.all, row)

@@ -16,7 +16,7 @@ monster("Goggle Cake", {
 
 	loot = {
 		{ "gold coin", count = 100 },
-		{ "platinum coin", chance = 80.54, count = 10 },
+		{ "platinum coin", chance = 80.54, count = 17 },
 		{ "small enchanted sapphire", chance = 6.73, count = 5 },
 		{ "combat knife", chance = 5.71 },
 		{ "great mana potion", chance = 5.69 },
@@ -37,7 +37,7 @@ monster("Goggle Cake", {
 		{ "cream cake", chance = 0.14 },
 	},
 
-	resists = { physical = -5, energy = -15, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = -15, holy = -5, death = -15 },
+	resists = { physical = 5, energy = 15, earth = -5, fire = -10, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 15, holy = 5, death = 15 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -46,5 +46,5 @@ monster("Goggle Cake", {
 		{ element = "ice", damage = { 120, 260 }, chance = 20, range = 6, effect = "cream", missile = "cherry bomb" },
 	},
 
-	armor = 38, defense = 38, mitigation = 0.99,
+	armor = 38, defense = 38, mitigation = 1.56,
 })

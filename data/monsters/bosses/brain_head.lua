@@ -33,10 +33,14 @@ monster("Brain Head", {
 		{ "spooky hood", chance = 8.52 },
 		{ "silver hand mirror", chance = 7.41 },
 		{ "amber with a dragonfly", chance = 7.41 },
+		{ "angel figurine", chance = 5.05 },
+		{ "green gem", chance = 5, count = { 2, 2 } }, -- ASSUMED(15.40): the chance
+		{ "giant topaz", chance = 3.7 },
 		{ "phantasmal axe", chance = 3.7 },
 		{ "ghost claw", chance = 3.7 },
 		{ "giant amethyst", chance = 3.7 },
 		{ 32621, chance = 3.2 }, -- ring of souls
+		{ "brain head's right hemisphere", chance = 2.47 },
 	},
 
 	resists = { ice = -30 },
@@ -47,5 +51,5 @@ monster("Brain Head", {
 		{ element = "life drain", damage = { 900, 1300 }, chance = 20, length = 8, effect = "electric spark" },
 	},
 
-	armor = 78, defense = 78, mitigation = 3.27,
+	armor = 78, defense = 78, mitigation = 5.21,
 })

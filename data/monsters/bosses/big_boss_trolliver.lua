@@ -14,12 +14,14 @@ monster("Big Boss Trolliver", {
 
 	loot = {
 		{ "gold coin", count = 64 },
+		{ "spear" },
 		{ "meat", chance = 25 },
+		{ "wooden shield", chance = 12 }, -- ASSUMED(15.40): the chance
 		{ "hand axe", chance = 9.65 },
 		{ "leather boots", chance = 9 },
 		{ "silver amulet", chance = 5.45 },
 		{ "studded club", chance = 5.45 },
-		{ "spear" },
+		{ "bunch of troll hair", chance = 1.8 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

@@ -15,7 +15,7 @@ monster("Shadow Fiend", {
 		{ "nightstalker paralyze", chance = 19, range = 7 },
 	},
 
-	armor = 30, defense = 35, mitigation = 1.18,
+	armor = 30, defense = 35, mitigation = 1.88,
 	defenses = {
 		{ heals = { 150, 185 }, chance = 13, effect = "blue magic" },
 	},

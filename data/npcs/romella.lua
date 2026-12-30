@@ -3,6 +3,12 @@ npc("Romella", {
 	says = { "Check out my good and sturdy weapons!" },
 	shop = {
 		{ "axe", buy = 20, sell = 7 },
+		{ "durable exercise wraps", buy = 1562500, count = 1800 },
+		{ "exercise wraps", buy = 434028, count = 500 },
+		{ "lasting exercise wraps", buy = 12500000, count = 14400 },
+		{ "nunchaku", buy = 405, sell = 135 },
+		{ "pair of monk fists", buy = 270, sell = 90 },
+		{ "sai", buy = 540, sell = 180 },
 		{ "small axe", sell = 5 },
 		{ "battle axe", buy = 235, sell = 80 },
 		{ "battle hammer", buy = 350, sell = 120 },

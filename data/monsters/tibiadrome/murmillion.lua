@@ -18,5 +18,5 @@ monster("Murmillion", {
 		{ slows = { by = 0.3, lasts = 4 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 40, defense = 30, mitigation = 1,
+	armor = 40, defense = 30, mitigation = 1.59,
 })

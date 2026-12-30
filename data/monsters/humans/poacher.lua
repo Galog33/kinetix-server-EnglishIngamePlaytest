@@ -11,7 +11,7 @@ monster("Poacher", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 5,
+	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "You will not live to tell anyone!", "You are my game today!", "Look what has stepped into my trap!" },
@@ -32,5 +32,5 @@ monster("Poacher", {
 		{ element = "physical", damage = { 0, 35 }, chance = 15, range = 7, missile = "arrow" },
 	},
 
-	armor = 10, defense = 15, mitigation = 0.33,
+	armor = 10, defense = 15, mitigation = 0.52,
 })

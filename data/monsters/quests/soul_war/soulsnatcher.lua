@@ -17,5 +17,5 @@ monster("Soulsnatcher", {
 		{ element = "physical", damage = { 500, 1000 }, chance = 30, radius = 3, effect = "energy area" },
 	},
 
-	armor = 90, defense = 80, mitigation = 0.51,
+	armor = 90, defense = 80, mitigation = 0.81,
 })

@@ -1,5 +1,5 @@
 monster("Skeleton Elite Warrior", {
-	health = 7800, experience = 4800, speed = 155,
+	health = 7800, experience = 5370, speed = 155,
 	outfit = { look = 298 },
 	race = "undead",
 	corpse = 5972,
@@ -15,15 +15,21 @@ monster("Skeleton Elite Warrior", {
 	avoids = { "fire", "energy" },
 
 	loot = {
-		{ "platinum coin", chance = 43.5, count = 15 },
+		{ "platinum coin", chance = 100, count = 15 },
 		{ 3115, chance = 50 }, -- bone
-		{ "white mushroom", chance = 24, count = 3 },
-		{ "soul orb", chance = 43.5, count = 5 },
-		{ "knight axe", chance = 3.25 },
-		{ "pelvis bone", chance = 2.63, count = 10 },
-		{ "unholy bone", chance = 2.63, count = 5 },
-		{ "skull helmet", chance = 0.35 },
-		{ "ruthless axe", chance = 0.15 },
+		{ "soul orb", chance = 25.5, count = 5 },
+		{ "white mushroom", chance = 24 },
+		{ "pelvis bone", chance = 16.3, count = 3 },
+		{ "unholy bone", chance = 9.13 },
+		{ "knight axe", chance = 5.52 },
+		{ "mammoth whopper", chance = 5.36 },
+		{ "bone toothpick", chance = 5.2 },
+		{ "skull helmet", chance = 3.4 },
+		{ "brown mushroom", chance = 2.07 },
+		{ 3264, chance = 1.91 }, -- sword
+		{ "mace", chance = 1.75 },
+		{ "ruthless axe", chance = 0.386 },
+		{ "stone skin amulet", chance = 0.319 },
 	},
 
 	resists = { energy = -5, earth = 5, fire = -5, holy = -25, death = 100 },
@@ -35,5 +41,5 @@ monster("Skeleton Elite Warrior", {
 		{ element = "physical", damage = { 380, 520 }, every = 1.5, chance = 20, range = 7, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 75, defense = 15, mitigation = 2.16,
+	armor = 75, defense = 15, mitigation = 3.45,
 })

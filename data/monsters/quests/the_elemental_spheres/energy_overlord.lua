@@ -12,8 +12,9 @@ monster("Energy Overlord", {
 
 	loot = {
 		{ "gold coin", count = 64 },
-		{ "platinum coin", chance = 25, count = 2 },
 		{ "pure energy" },
+		{ "platinum coin", chance = 25, count = 2 },
+		{ "voltage armor", chance = 0.45 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = 100, earth = -10, fire = 20, ice = 100 },

@@ -15,7 +15,7 @@ monster("Brain Parasite", {
 		{ "melee", damage = { 0, 500 } },
 	},
 
-	armor = 78, defense = 78, mitigation = 3.27,
+	armor = 78, defense = 78, mitigation = 5.21,
 	defenses = {
 		{ heals = { 450, 550 }, chance = 15, effect = "blue magic" },
 	},

@@ -32,6 +32,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Their plan is to create a new demon army for their master to conquer the world. Hjaern and the other shamans must learn about it! Hurry before its too late.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 38)
+			player:own():collect_toward("Ghostwhisperer", "restless soul", 3)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission10, 2) -- Questlog The Ice Islands Quest, Formorgar Mines 2: Ghostwhisperer
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission11, 1) -- Questlog The Ice Islands Quest, Formorgar Mines 3: The Secret
 		end

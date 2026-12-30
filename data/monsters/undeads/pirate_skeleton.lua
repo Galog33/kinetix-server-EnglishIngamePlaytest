@@ -3,7 +3,7 @@ monster("Pirate Skeleton", {
 	outfit = { look = 195 },
 	race = "undead",
 	corpse = 6070,
-	illusionable = true, pushable = true, pushes_creatures = false,
+	illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 256, class = "undead", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -12,18 +12,19 @@ monster("Pirate Skeleton", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 20,
+	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
 		{ "gold coin", chance = 48, count = 25 },
+		{ 3116, chance = 5.14 }, -- big bone
+		{ "spooky blue eye", chance = 4.73 },
 		{ 3114, chance = 4.46 }, -- skull
 		{ 3115, chance = 4.25 }, -- bone
-		{ 3116, chance = 5.14 }, -- big bone
-		{ 3264, chance = 0.55 }, -- sword
+		{ "stone skin amulet", chance = 3.12 },
 		{ "short sword", chance = 1.003 },
 		{ "bone club", chance = 0.96 },
-		{ "spooky blue eye", chance = 4.73 },
+		{ 3264, chance = 0.55 }, -- sword
 	},
 
 	resists = { holy = -25, death = 100 },
@@ -32,5 +33,5 @@ monster("Pirate Skeleton", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 15, defense = 15,
+	armor = 12, defense = 15, mitigation = 0.56,
 })

@@ -10,10 +10,11 @@ monster("Sister Hetai", {
 	steady = 70,
 
 	loot = {
-		{ "dagger", chance = 5.052 },
-		{ "crystal coin", chance = 4.323 },
-		{ "sacred tree amulet", chance = 0.781 },
-		{ "gold ingot", chance = 0.677 },
+		{ "dagger", chance = 50.5 },
+		{ "crystal coin", chance = 47.4 },
+		{ "sacred tree amulet", chance = 7.94 },
+		{ "gold ingot", chance = 6.07 },
+		{ "focus cape", chance = 4.44 },
 		{ "lightning headband", chance = 0.469 },
 		{ "underworld rod", chance = 0.469 },
 		{ "violet gem", chance = 0.469 },
@@ -25,7 +26,6 @@ monster("Sister Hetai", {
 		{ "knight armor", chance = 0.365 },
 		{ "lightning pendant", chance = 0.365 },
 		{ "small emerald", chance = 0.365 },
-		{ "focus cape", chance = 0.313 },
 		{ "magma coat", chance = 0.313 },
 		{ 3098, chance = 0.313 }, -- ring of healing
 		{ "wand of starstorm", chance = 0.313 },

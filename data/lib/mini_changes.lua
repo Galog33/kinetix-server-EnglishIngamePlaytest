@@ -54,6 +54,11 @@ function mini_changes.open(name, wanted)
 	end
 end
 
+-- Ends one before the day does.
+function mini_changes.close(name)
+	open[name] = nil
+end
+
 local function draw(change)
 	if math.random() * 100 < rules[change.name].chance then
 		return change.choices[math.random(#change.choices)].name

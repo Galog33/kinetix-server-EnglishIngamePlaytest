@@ -12,10 +12,13 @@ monster("Mozradek", {
 	flees_below = 10, steady = 100,
 
 	loot = {
-		{ 3039, chance = 60 }, -- red gem
+		{ 3039, chance = 84.7 }, -- red gem
 		{ 31369, chance = 9 }, -- gryphon mask
+		{ "golden mask", chance = 7.66 },
 		{ "sea horse figurine", chance = 6 },
 		{ 31557, chance = 3.5 }, -- blister ring
+		{ "winged boots", chance = 0.633 },
+		{ 30403, chance = 0.403 }, -- enchanted theurgic amulet
 	},
 
 	resists = { energy = 10, fire = 100, ice = -30, death = 25 },

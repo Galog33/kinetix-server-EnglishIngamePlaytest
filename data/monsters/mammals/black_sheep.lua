@@ -2,10 +2,10 @@ monster("Black Sheep", {
 	health = 20, experience = 0, speed = 58,
 	outfit = { look = 13 },
 	corpse = 5994,
-	mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
-		number = 13, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
+		number = 13, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1, occurrence = "uncommon",
 		places = "Femor Hills, cultist cave in Liberty Bay, Drefia.",
 	},
 
@@ -17,11 +17,11 @@ monster("Black Sheep", {
 	says = { "Maeh" },
 
 	loot = {
-		{ "meat", chance = 70.86, count = 5 },
+		{ "meat", chance = 42.5, count = 5 },
 		{ "black wool", chance = 1 },
 	},
 
 	resists = { fire = -5 },
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

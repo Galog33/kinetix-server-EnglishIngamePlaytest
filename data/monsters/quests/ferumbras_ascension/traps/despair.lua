@@ -8,5 +8,5 @@ monster("Despair", {
 
 	immune = { "paralysis", "outfit", "invisibility" },
 
-	armor = 22, defense = 44, mitigation = 1.24,
+	armor = 22, defense = 44, mitigation = 1.98,
 })

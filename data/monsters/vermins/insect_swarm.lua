@@ -3,7 +3,7 @@ monster("Insect Swarm", {
 	outfit = { look = 349 },
 	race = "undead",
 	corpse = 10403,
-	pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 621, class = "vermin", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -14,6 +14,8 @@ monster("Insect Swarm", {
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
 
+	says = { "Srrrrr" },
+
 	resists = { earth = 100, fire = -10 },
 
 	attacks = {
@@ -21,5 +23,5 @@ monster("Insect Swarm", {
 		{ element = "life drain", damage = { 0, 15 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 5, defense = 5,
+	armor = 4, defense = 5, mitigation = 0.68,
 })

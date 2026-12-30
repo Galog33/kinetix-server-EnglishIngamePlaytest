@@ -1,6 +1,6 @@
 # Monstros
 
-Cada arquivo `.lua` desta pasta é um monstro, escrito em uma tabela. Onde ele nasce está no arquivo `-monster.xml` do mapa. Mudanças valem ao reiniciar o servidor.
+Cada arquivo `.lua` desta pasta é um monstro, escrito em uma tabela. Onde ele nasce está no arquivo `-monster.xml` do mapa. Ali, `or="Mahatheb 2.5%, Bonebeast 45%"` faz outros nascerem às vezes no lugar dele. Mudanças valem ao reiniciar o servidor.
 
 ```lua
 monster("Rato de Teste", {

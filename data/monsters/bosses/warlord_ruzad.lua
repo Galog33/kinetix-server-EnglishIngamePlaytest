@@ -12,6 +12,7 @@ monster("Warlord Ruzad", {
 	says = { "Gadarat Ulderek!", "Ruzad buta bana!", "Rahi Gosh!", "Ikem rambo zambo!" },
 
 	loot = {
+		{ "meat", chance = 25 }, -- ASSUMED(15.40): the chance
 		{ 11479, chance = 25 }, -- orc leather
 		{ 3031, chance = 18.5, count = 45 }, -- gold coin
 		{ 3287, chance = 14.5, count = 18 }, -- throwing star
@@ -21,9 +22,11 @@ monster("Warlord Ruzad", {
 		{ 3357, chance = 5.61 }, -- plate armor
 		{ 3557, chance = 4.68 }, -- plate legs
 		{ 3307, chance = 4.05 }, -- scimitar
+		{ "brass legs", chance = 3.1 }, -- ASSUMED(15.40): the chance
 		{ 3084, chance = 2.69 }, -- protection amulet
 		{ 3265, chance = 2.2 }, -- two handed sword
 		{ 3384, chance = 1.9 }, -- dark helmet
+		{ "butcher's axe", chance = 0.9 }, -- ASSUMED(15.40): the chance
 		{ 818, chance = 0.75 }, -- magma boots
 	},
 

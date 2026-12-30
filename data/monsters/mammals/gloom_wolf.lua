@@ -14,13 +14,15 @@ monster("Gloom Wolf", {
 	flees_below = 8,
 	avoids = { "fire", "energy", "poison" },
 
+	says = { "Grrrrrrr", "Yoooohhuuuu!" },
+
 	loot = {
-		{ "ham", chance = 20.12 },
-		{ 3012, chance = 2 }, -- wolf tooth chain
-		{ "gold coin", chance = 65, count = 48 },
-		{ "meat", chance = 55, count = 2 },
-		{ "wolf paw", chance = 0.98 },
+		{ "gold coin", chance = 65, count = 15 },
+		{ "ham", chance = 40.8 },
+		{ "meat", chance = 39.5 },
 		{ 22007, chance = 8 }, --gloom wolf fur
+		{ 3012, chance = 6.94 }, -- wolf tooth chain
+		{ "wolf paw", chance = 3.3 },
 	},
 
 	resists = { earth = 20, fire = -5, ice = -5, holy = -5, death = 10 },
@@ -29,5 +31,5 @@ monster("Gloom Wolf", {
 		{ "melee", damage = { 0, 92 } },
 	},
 
-	armor = 10, defense = 5, mitigation = 0.51,
+	armor = 10, defense = 5, mitigation = 0.8,
 })

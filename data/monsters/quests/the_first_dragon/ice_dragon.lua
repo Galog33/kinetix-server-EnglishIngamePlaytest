@@ -11,25 +11,25 @@ monster("Ice Dragon", {
 	},
 
 	retarget = { every = 2, chance = 5 },
-	flees_below = 350,
+	flees_below = 300,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
 		{ 3031, chance = 96.85, count = 216 }, -- gold coin
-		{ 3583, chance = 80.02, count = 2 }, -- dragon ham
-		{ 762, chance = 78.2, count = 10 }, -- shiver arrow
-		{ 238, chance = 40.2, count = 2 }, -- great mana potion
-		{ 3029, chance = 52.1 }, -- small sapphire
+		{ 3583, chance = 80.02 }, -- dragon ham
 		{ 24937, chance = 18.68 }, -- dragon blood
 		{ 24938, chance = 11.4 }, -- dragon tongue
-		{ 3051, chance = 49.9 }, -- energy ring
-		{ 829, chance = 11.9 }, -- glacier mask
-		{ 2903, chance = 21.7 }, -- golden mug
-		{ 3067, chance = 21.7 }, -- hailstorm rod
-		{ 7441, chance = 43.4 }, -- ice cube
+		{ 762, chance = 8.14, count = 10 }, -- shiver arrow
+		{ 3051, chance = 4.54 }, -- energy ring
+		{ 7441, chance = 4.26 }, -- ice cube
+		{ 3029, chance = 4.16 }, -- small sapphire
+		{ 238, chance = 3.64, count = 2 }, -- great mana potion
+		{ 2903, chance = 3.06 }, -- golden mug
+		{ 3067, chance = 2.2 }, -- hailstorm rod
+		{ 7290, chance = 1.09 }, -- shard
+		{ 829, chance = 1.07 }, -- glacier mask
 		{ 815, chance = 0.54 }, -- glacier amulet
 		{ 3061, chance = 0.54 }, -- life crystal
-		{ 7290, chance = 1.09 }, -- shard
 		{ 3386, chance = 0.33 }, -- dragon scale mail
 	},
 
@@ -44,7 +44,7 @@ monster("Ice Dragon", {
 		{ element = "life drain", damage = { 150, 380 }, chance = 12, length = 8, spread = 3, effect = "poff" },
 	},
 
-	armor = 22, defense = 35,
+	armor = 41, defense = 35, mitigation = 1.78,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 16, effect = "blue magic" },
 	},

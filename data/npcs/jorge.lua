@@ -44,6 +44,20 @@ local items = {
 	[35] = { name = "Shield of Endless Search", id = 37060 },
 	[36] = { name = "The Mexcalibur", id = 19154 },
 	[37] = { name = "Tibiora's Box", id = 43510 },
+	[38] = { name = "love elixir", id = 49272 },
+	[39] = { name = "chaos critical dice", id = 49273 },
+	[40] = { name = "magic hat", id = 51314 },
+	[41] = { name = "Banor doll", id = 51315 },
+	[42] = { name = "bard doll", id = 51316 },
+	[43] = { name = "Aylie", id = 51317 },
+	[44] = { name = "Aurora's Collection", id = 51318 },
+	[45] = { name = "the dragon spirit", id = 51319 },
+	[46] = { name = "dread doll", id = 51468 },
+	[47] = { name = "beaver of wisdom", id = 53633 },
+	[48] = { name = "war backpack", id = 53634 },
+	[49] = { name = "bonelord tome", id = 53635 },
+	[50] = { name = "wicked witch", id = 53636 },
+	[51] = { name = "Tibiapedia", id = 53637 },
 }
 
 local npcHandler = npc("Jorge", {

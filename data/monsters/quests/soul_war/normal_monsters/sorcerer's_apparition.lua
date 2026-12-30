@@ -14,6 +14,8 @@ monster("Sorcerer's Apparition", {
 	says = { "I'll take your place when you are gone." },
 
 	loot = {
+		{ "bag you desire", chance = 0.0086 }, -- ASSUMED(15.40): the chance
+		{ 282, chance = 7.33 }, -- giant shimmering pearl
 		{ "crystal coin", chance = 79.04 },
 		{ "great mana potion", chance = 62.45, count = 3 },
 		-- {name = "giant shimmering pearl", chance = 10040}, -- unknown item: giant shimmering pearl
@@ -21,7 +23,7 @@ monster("Sorcerer's Apparition", {
 		{ 23533, chance = 4.37 }, -- ring of red plasma
 		{ "wand of voodoo", chance = 4.37 },
 		{ 23531, chance = 3.49 }, -- ring of green plasma
-		{ 23529, chance = 3.06 }, -- ring of blue plasma
+		{ 23529, chance = 0.916 }, -- ring of blue plasma
 		{ "violet gem", chance = 2.62 },
 		{ "glacier amulet", chance = 2.62 },
 		{ "wand of everblazing", chance = 2.18 },
@@ -44,5 +46,5 @@ monster("Sorcerer's Apparition", {
 		{ element = "holy", damage = { 1250, 1400 }, every = 4, chance = 19, radius = 4, effect = "holy area" },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.74,
+	armor = 100, defense = 100, mitigation = 4.39,
 })

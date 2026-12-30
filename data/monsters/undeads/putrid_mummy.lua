@@ -17,14 +17,16 @@ monster("Putrid Mummy", {
 
 	loot = {
 		{ "gold coin", chance = 60.87, count = 62 },
-		{ 12483, chance = 3.84 }, -- pharaoh banner
-		{ "black pearl", chance = 1.28 },
 		{ "little bowl of myrrh", chance = 13.55 },
+		{ "green bandage", chance = 9.88 },
 		{ "single human eye", chance = 8.95 },
-		{ "green gem", chance = 3.07 },
-		{ "green bandage", chance = 1.1 },
 		{ "scarab coin", chance = 8.18, count = 3 },
-		{ "poison dagger", chance = 1.53 },
+		{ 12483, chance = 2.17 }, -- pharaoh banner
+		{ "green gem", chance = 2.08 },
+		{ "black pearl", chance = 1.28 },
+		{ "poison dagger", chance = 0.408 },
+		{ "stone skin amulet", chance = 0.0728 },
+		{ "mini mummy", chance = 0.0035 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 100, fire = -20, ice = 20, holy = -25, death = 100 },
@@ -36,7 +38,7 @@ monster("Putrid Mummy", {
 		{ slows = { by = 0.226, lasts = 10 }, chance = 15, range = 7, effect = "death area", missile = "death" },
 	},
 
-	armor = 40, defense = 40, mitigation = 0.91,
+	armor = 40, defense = 40, mitigation = 1.44,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 10, effect = "blue magic" },
 	},

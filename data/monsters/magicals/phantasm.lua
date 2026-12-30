@@ -24,24 +24,24 @@ monster("Phantasm", {
 	},
 
 	loot = {
-		{ "small ruby", chance = 12.16, count = 3 },
+		{ "platinum coin", chance = 87.73, count = 4 },
+		{ "great mana potion", chance = 32.75, count = 2 },
 		{ "gold coin", chance = 30, count = 100 },
 		{ "gold coin", chance = 30, count = 100 },
 		{ "gold coin", chance = 28, count = 33 },
-		{ "small emerald", chance = 10.19, count = 3 },
-		{ "small amethyst", chance = 14.57, count = 3 },
-		{ "platinum coin", chance = 87.73, count = 4 },
-		{ 3049, chance = 0.55 }, -- stealth ring
+		{ "shadow herb", chance = 26.93 },
 		{ "blank rune", chance = 22.5, count = 2 },
-		{ "crown armor", chance = 0.66 },
-		{ "shadow herb", chance = 26.93, count = 2 },
-		{ 6299, chance = 0.33 }, -- death ring
 		{ "demonic essence", chance = 16.32 },
-		{ "abyss hammer", chance = 0.11 },
-		{ "shadow sceptre", chance = 0.55 },
-		{ "great mana potion", chance = 32.75, count = 2 },
 		{ "ultimate health potion", chance = 14.68 },
+		{ "small amethyst", chance = 14.57, count = 3 },
 		{ "small topaz", chance = 12.81, count = 3 },
+		{ "small ruby", chance = 12.16, count = 3 },
+		{ "small emerald", chance = 10.19, count = 3 },
+		{ "crown armor", chance = 0.66 },
+		{ 3049, chance = 0.55 }, -- stealth ring
+		{ "shadow sceptre", chance = 0.55 },
+		{ 6299, chance = 0.33 }, -- death ring
+		{ "abyss hammer", chance = 0.11 },
 	},
 
 	resists = { physical = 100, energy = -10, earth = 20, fire = -10, ["life drain"] = 100, ice = 20, holy = -10, death = 100 },
@@ -55,7 +55,7 @@ monster("Phantasm", {
 		{ drunk = 6, chance = 15, radius = 5, effect = "red magic" },
 	},
 
-	armor = 80, mitigation = 1.1,
+	armor = 80, mitigation = 1.74,
 	defenses = {
 		{ heals = { 228, 449 }, chance = 30, effect = "blue magic" },
 		{ hastens = { by = 0.5, lasts = 6 }, chance = 10, effect = "red magic" },

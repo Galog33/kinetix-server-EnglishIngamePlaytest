@@ -18,15 +18,21 @@ monster("The Lord of the Lice", {
 	},
 
 	loot = {
+		{ "great spirit potion" },
 		{ 3031, count = 170 }, -- gold coin
 		{ 9668 }, -- mutated rat tail
+		{ 3098 }, -- ring of healing
 		{ 3035, chance = 94.83, count = 10 }, -- platinum coin
 		{ 7643, chance = 94.83, count = 10 }, -- ultimate health potion
 		{ 238, chance = 94.83, count = 10 }, -- great mana potion
 		{ 239, chance = 94.83, count = 10 }, -- great health potion
-		{ 3098 }, -- ring of healing
-		{ 3326, chance = 25.86 }, -- epee
-		{ 811, chance = 86.2 }, -- terra mantle
+		{ 3052, chance = 39.4 }, -- life ring
+		{ "small amethyst", chance = 25.8 },
+		{ "small emerald", chance = 24.2 },
+		{ "small topaz", chance = 20.3 },
+		{ "small ruby", chance = 19.1 },
+		{ 811, chance = 4.15 }, -- terra mantle
+		{ 3326, chance = 3.92 }, -- epee
 	},
 
 	resists = { death = 100 },

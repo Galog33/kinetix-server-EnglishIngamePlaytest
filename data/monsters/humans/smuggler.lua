@@ -35,5 +35,5 @@ monster("Smuggler", {
 		{ "melee", damage = { 0, 60 } },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.33,
+	armor = 8, defense = 15, mitigation = 0.52,
 })

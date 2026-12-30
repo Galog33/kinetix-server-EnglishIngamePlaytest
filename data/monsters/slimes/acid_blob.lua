@@ -3,7 +3,7 @@ monster("Acid Blob", {
 	outfit = { look = 314 },
 	race = "venom",
 	corpse = 9049,
-	pushes_creatures = false, prey = false,
+	pushes_creatures = false,
 
 	bestiary = {
 		number = 513, class = "slime", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -29,7 +29,7 @@ monster("Acid Blob", {
 		{ element = "earth", damage = 0, chance = 10, range = 7, missile = "poison" },
 	},
 
-	armor = 3, defense = 1, mitigation = 0.25,
+	armor = 3, defense = 1, mitigation = 0.4,
 
 	summons = {
 		most = 3,

@@ -27,5 +27,5 @@ monster("Flickering Spirit Elemental", {
 	--{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -15 },
 	--{ name = "combat", interval = 2000, chance = 10, type = COMBAT_PHYSICALDAMAGE, minDamage = 0, maxDamage = -25, range = 7, shootEffect = CONST_ANI_ARROW, target = false },
 
-	armor = 6, defense = 10, mitigation = 0.3,
+	armor = 6, defense = 10, mitigation = 0.48,
 })

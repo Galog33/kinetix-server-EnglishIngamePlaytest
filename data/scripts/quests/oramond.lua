@@ -5,6 +5,7 @@
 -- of the Glooth Fairy. How many a vote takes is in `lib/quests/oramond.lua`,
 -- and how long roots and flowers take to grow back is written in the items.
 local oramond, places = include("quests/oramond"), include("quests/places")
+local rathleton = include("quests/rathleton")
 local at = world.position
 local MINUTE = 60
 
@@ -195,9 +196,12 @@ on.use({
 	end,
 })
 
--------------------------------------------------------------- the Glooth Fairy
+--------------------------------------------- what the city voted for, the bosses
 
-local FAIRY, WARNING, OPENS_EVERY = "Glooth Fairy", MINUTE, 15 * MINUTE
+-- ASSUMED(15.40): that Lisa waits where the Glooth Fairy does, and how soon
+-- Bullwark comes back.
+local BULLWARK, BULLWARK_AT, BULLWARK_BACK = "Bullwark", at(33702, 31829, 7), 4 * 60 * MINUTE
+local WARNING, OPENS_EVERY = MINUTE, 15 * MINUTE
 local ENTRANCE = world.region({ areas = { { 33658, 31934, 33670, 31940, 9 } } })
 local HIDEOUT = world.region({ areas = { { 33678, 31922, 33699, 31943, 9 } } })
 local COMES, ARRIVES, OUTSIDE = at(33688, 31937, 9), at(33684, 31932, 9), at(33657, 31943, 9)
@@ -216,19 +220,87 @@ end
 on.use({
 	unique_id = 1020,
 	run = function(use)
-		if time() < opens_at then
+		local boss = rathleton.won("boss")
+		if boss == BULLWARK then
+			return use.player:message("The citizens of Rathleton voted for Bullwark. Nobody waits in the hideout now.")
+		elseif time() < opens_at then
 			return use.player:message(("You need to wait %d minutes to use it again."):format(math.ceil((opens_at - time()) / MINUTE)))
 		end
 		opens_at = time() + OPENS_EVERY
-		ENTRANCE:message("Everyone in this place will be teleported into Glooth Fairy's hideout in one minute. No way back!!!")
+		ENTRANCE:message(("Everyone in this place will be teleported into %s's hideout in one minute. No way back!!!"):format(boss))
 		after(WARNING * 1000, function()
 			send(HIDEOUT:players(), OUTSIDE)
 			HIDEOUT:remove_monsters()
 			local team = ENTRANCE:players()
 			if #team > 0 then
-				world.monster(FAIRY, COMES)
+				world.monster(boss, COMES)
 				send(team, ARRIVES)
 			end
 		end)
 	end,
 })
+
+local function bring_bullwark()
+	if rathleton.won("boss") == BULLWARK and #world.creatures_named(BULLWARK) == 0 then
+		world.monster(BULLWARK, BULLWARK_AT)
+	end
+end
+
+------------------------------------------------ what the city voted for, the dungeon
+
+local DUNGEON = world.region({ areas = { { 33395, 31710, 33560, 31855, 8 } } })
+-- ASSUMED(15.40): where each of them stands and how many there are of each.
+local dwellers = {
+	golems = { "Worker Golem", "War Golem" },
+	minotaurs = { "Minotaur Hunter", "Mooh'Tah Warrior", "Minotaur Amazon", "Worm Priestess", "Execowtioner", "Moohtant" },
+}
+
+local function fill_dungeon()
+	local who, place = dwellers[rathleton.won("dungeon")], 0
+	DUNGEON:change_births(function()
+		if who then
+			place = place + 1
+			return who[place % #who + 1]
+		end
+	end)
+end
+
+local function count_votes()
+	rathleton.count()
+	fill_dungeon()
+	bring_bullwark()
+end
+
+on.startup(count_votes)
+on.daily("globalServerSaveTime", function()
+	after(1000, count_votes)
+end)
+on.every(BULLWARK_BACK, bring_bullwark)
+
+local BOARD_EVERY = 2 * MINUTE -- ASSUMED(15.40): how often Marvin tells it
+on.every(BOARD_EVERY, function()
+	local results = rathleton.results()
+	for _, marvin in ipairs(world.creatures_named("Marvin")) do
+		marvin:say(results[math.random(#results)])
+	end
+end)
+
+on.use({
+	type = { 21331, 21332 }, -- the board of the results
+	run = function(use)
+		for _, result in ipairs(rathleton.results()) do
+			use.player:message(result)
+		end
+	end,
+})
+
+---------------------------------------------------------------- combinatorics
+
+local IN_ORDER = world.region({ areas = { { 33590, 31867, 33690, 31990, 9 }, { 33590, 31867, 33690, 31990, 10 }, { 33590, 31867, 33690, 31990, 11 } } })
+
+for _, name in ipairs(oramond.ELIGIBLE) do
+	include("quests/hunts").each({
+		monster = name, within = IN_ORDER,
+		run = function(player) oramond.slay(player, name) end,
+	})
+end

@@ -11,7 +11,7 @@ monster("Percht", {
 
 	retarget = { every = 5, chance = 8 },
 	prefers = { nearest = 100 },
-	flees_below = 50,
+	flees_below = 20,
 
 	says = { "Krikik krikik!", "Shzzzp shzzzp shzzp!" },
 
@@ -19,8 +19,17 @@ monster("Percht", {
 		{ "gold coin", count = 60 },
 		{ "fireworks capsule", chance = 12.36 },
 		{ "percht horns", chance = 9.79 },
+		{ "grainy fireworks powder", chance = 5.86 },
 		{ "broken bell", chance = 5.39 },
+		{ "versicolour fireworks powder", chance = 4 },
 		{ 30325, chance = 3.19 }, -- dark bell
+		{ "blue fireworks powder", chance = 3.16 },
+		{ "green fireworks powder", chance = 2.97 },
+		{ "purple fireworks powder", chance = 2.1 },
+		{ "turquoise fireworks powder", chance = 2 },
+		{ "orange fireworks powder", chance = 1.98 },
+		{ "red fireworks powder", chance = 1.92 },
+		{ "yellow fireworks powder", chance = 1.85 },
 		{ "magma amulet", chance = 1.32 },
 		{ "magma coat", chance = 1.32 },
 		{ "magma monocle", chance = 0.95 },
@@ -39,5 +48,5 @@ monster("Percht", {
 		{ element = "fire", damage = { 100, 250 }, chance = 50, length = 3, effect = "fire attack" },
 	},
 
-	armor = 40, defense = 40, mitigation = 0.83,
+	armor = 40, defense = 40, mitigation = 1.31,
 })

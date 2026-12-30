@@ -15,3 +15,45 @@ chance = 33
 
 [nightmare_isle]
 chance = 100
+
+[nomads]
+chance = 80 # as players tell
+
+[stampede]
+chance = 15 # 5 of 33 days, as players counted
+
+[poacher_caves]
+chance = 100
+
+[spider_nest]
+chance = 15 # ASSUMED(15.40): as the stampede
+
+[bank_robbery]
+chance = 10 # ASSUMED(15.40): players say that it is rare
+
+[bored]
+chance = 8 # 40 of 465 changes that players counted, where the nomads were 371
+
+[thawing]
+chance = 20 # the same count, 93
+
+[river_runs_deep]
+chance = 26 # the same count, 122
+
+[noodles_is_gone]
+chance = 9 # the same count, 43
+
+[lumberjack]
+chance = 10 # the same count, 45
+
+[kingsday]
+chance = 2.5 # the same count, 11
+
+[devovorgas_essence]
+chance = 2 # the same count, 7
+
+[down_the_drain]
+chance = 32 # the same count, 149
+
+[fire_from_the_earth]
+chance = 20 # the same count, 91

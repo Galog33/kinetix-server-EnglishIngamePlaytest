@@ -381,3 +381,14 @@ areas = [
     { at = [32224, 32760, 10], radius = 3 },
 ]
 monsters = [{ name = "White Pale", amount = 1 }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "Tzumrah the Dazzler"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [33334, 32650, 11], radius = 3 }]
+monsters = [{ name = "Tzumrah The Dazzler", amount = 1 }, { name = "Enlightened of the Cult", amount = [1, 2] }]

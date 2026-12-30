@@ -29,6 +29,7 @@ monster("Braindeath", {
 		{ "clerical mace", chance = 1.97 },
 		{ "haunted blade", chance = 1.44 },
 		{ 3059, chance = 0.93 }, -- spellbook
+		{ "stone skin amulet", chance = 0.665 },
 		{ "spiked squelcher", chance = 0.18 },
 		{ "bonelord shield", chance = 0.1 },
 		{ "bonelord helmet", chance = 0.1 },
@@ -47,7 +48,7 @@ monster("Braindeath", {
 		{ element = "mana drain", damage = { 0, 155 }, chance = 10, range = 7 },
 	},
 
-	armor = 12, defense = 12, mitigation = 0.67,
+	armor = 13, defense = 12, mitigation = 1.05,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.26, lasts = 5 }, chance = 15, effect = "red magic" },

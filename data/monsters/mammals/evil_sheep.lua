@@ -2,7 +2,7 @@ monster("Evil Sheep", {
 	health = 350, experience = 240, speed = 78,
 	outfit = { look = 14 },
 	corpse = 5991,
-	prey = false,
+	pushable = true, prey = false,
 
 	bestiary = {
 		number = 555, class = "mammal", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -17,16 +17,16 @@ monster("Evil Sheep", {
 	says = { "Grrrr" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 50 },
+		{ "gold coin", chance = 79.8, count = 50 },
 	},
 
 	resists = { physical = 10, fire = -10, ["life drain"] = 100, ice = 20 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 90 } },
 		{ element = "physical", damage = { 0, 50 }, every = 4, chance = 30, range = 7, missile = "snowball" },
 	},
 
-	armor = 18, defense = 35, mitigation = 0.78,
+	armor = 18, defense = 35, mitigation = 1.22,
 })

@@ -4,6 +4,7 @@
 -- Children of the Revolution.
 local findings, passages, places = include("quests/findings"), include("quests/passages"), include("quests/places")
 local tools, doorway = include("tools/common"), include("doorway")
+local rebels = include("quests/rebel_chores")
 local at = world.position
 
 local CHILDREN = "U8_54.ChildrenOfTheRevolution."
@@ -229,6 +230,11 @@ local camp, zalamon = { west = 33252, north = 31105, east = 33288, south = 31134
 local field = world.region({ areas = { { 33242, 31093, 33294, 31145, 0, 7 } } })
 local ENDS_AFTER, marches = (#waves + 1) * WAVE_EVERY, false
 
+-- For the mission, or each week for the task.
+local function may_march(player)
+	return player:quest(QUESTLINE) == 19 or rebels.strike.current(player) ~= nil and not rebels.strike.is_done(player)
+end
+
 local function summon(monster)
 	for _ = 1, SIZE do
 		local place = at(math.random(camp.west, camp.east), math.random(camp.north, camp.south), 7)
@@ -246,6 +252,7 @@ local function finish()
 		if player:quest(QUESTLINE) == 19 then
 			player:set_quest(QUESTLINE, 20)
 		end
+		rebels.strike.advance(player, "strike")
 	end
 	field:remove_monsters()
 end
@@ -253,7 +260,7 @@ end
 on.step_in({
 	position = RANKS,
 	run = function(step)
-		if marches or not step.creature:is_player() or step.creature:quest(QUESTLINE) ~= 19 then
+		if marches or not step.creature:is_player() or not may_march(step.creature) then
 			return
 		end
 		local there = {}
@@ -303,6 +310,91 @@ on.step_in({
 		player:say("The area around the gate is suspiciously quiet, you have a bad feeling about this.")
 		if player:quest(CHILDREN .. "Mission05") == 1 then
 			player:set_quest(CHILDREN .. "Mission05", 2)
+		end
+	end,
+})
+
+-------------------------------------------------- after the quests: supplies
+
+local SUPPLIES = rebels.supplies
+
+-- Racks and fish hanging on the walls of Chaochai.
+local RACKS, HANGING_FISH = { 10062, 10063 }, { 6984, 10245, 10246 }
+local CHAOCHAI = world.region({ areas = { { 33222, 31146, 33264, 31178, 7, 8 } } })
+
+-- Gives `count` of them to who is on the task and has none yet.
+local function gather(types, kind, count, found)
+	on.use({
+		type = types,
+		run = function(use)
+			local player = use.player
+			if not CHAOCHAI:contains(use.item:position()) or not SUPPLIES.current(player) then
+				return false
+			elseif player:carries(kind) > 0 or SUPPLIES.is_done(player) and kind == rebels.FISH then
+				player:message("You have already taken enough.")
+			else
+				player:hand(kind, count)
+				player:message(found)
+			end
+		end,
+	})
+end
+-- ASSUMED(15.40): the words of both.
+gather(RACKS, rebels.CRATE, 1, "You have found a weapons crate.")
+gather(HANGING_FISH, rebels.FISH, 2, "You have found two corned fish.")
+
+-- One of the fish goes to the prisoners, through the bars of their cage.
+local CAGE = world.region({ areas = { { 33259, 31157, 33263, 31161, 7 } } })
+
+on.use({
+	type = rebels.FISH,
+	run = function(use)
+		local player = use.player
+		if not use.at or not CAGE:contains(use.at) or not SUPPLIES.current(player) or SUPPLIES.is_done(player) then
+			return false
+		elseif use.item:remove(1) then
+			SUPPLIES.advance(player, "supplies")
+			-- ASSUMED(15.40): the words.
+			player:message("The prisoners gratefully take the fish.")
+			player:achieve("Vive la Resistance")
+		end
+	end,
+})
+
+----------------------------------------------- after the quests: strange plants
+
+local COLLECT, fruits = rebels.collect, {}
+for _, fruit in pairs(rebels.plants) do
+	fruits[fruit] = true
+end
+
+-- ASSUMED(15.40): the words when a plant gives nothing.
+on.use({
+	type = include("items").types(rebels.plants),
+	run = function(use)
+		local player, fruit = use.player, rebels.plants[use.item:type()]
+		if not COLLECT.current(player) or COLLECT.is_done(player) then
+			return false
+		elseif player:carries(fruit) > 0 or rebels.has_tasted(player, fruit) then
+			player:message("You already have what this plant gives.")
+		else
+			player:hand(fruit)
+		end
+	end,
+})
+
+on.use({
+	type = include("items").types(fruits),
+	run = function(use)
+		local player, fruit = use.player, use.item:type()
+		if not use.item:remove(1) then
+			return
+		end
+		world.effect(player:position(), "green rings")
+		-- ASSUMED(15.40): the sound.
+		player:say("Munch.")
+		if COLLECT.current(player) and rebels.taste(player, fruit) >= rebels.KINDS then
+			COLLECT.advance(player, "collect")
 		end
 	end,
 })

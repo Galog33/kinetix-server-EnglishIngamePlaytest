@@ -11,8 +11,6 @@ local npcHandler = npc("Cael", {
 	shop = {
 		{ "didgeridoo", buy = 5000, needs = { tomes, 6 } },
 		{ "war drum", buy = 1000, needs = { tomes, 6 } },
-		{ "Dragon Statue Kit", id = 10212, buy = 2500, needs = { tomes, 11 } },
-		{ "Dragon Throne Kit", id = 10286, buy = 5000, needs = { tomes, 12 } },
 	},
 	messages = {
 		greet = "Greetings, |PLAYERNAME|! You must have come around quite a bit. I'm always interested in learning new things about Zao.",

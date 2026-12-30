@@ -20,7 +20,7 @@ monster("Unbound Demon", {
 		{ slows = { by = 0.7, lasts = 30 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 44, defense = 55, mitigation = 1.74,
+	armor = 44, defense = 55, mitigation = 2.77,
 	defenses = {
 		{ heals = { 180, 250 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },

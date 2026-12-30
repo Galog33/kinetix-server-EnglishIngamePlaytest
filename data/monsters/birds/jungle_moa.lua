@@ -34,5 +34,5 @@ monster("Jungle Moa", {
 		{ element = "earth", damage = { 130, 170 }, chance = 10, length = 8, spread = 3, effect = "purple energy" },
 	},
 
-	armor = 30, defense = 110, mitigation = 1.04,
+	armor = 30, defense = 110, mitigation = 1.65,
 })

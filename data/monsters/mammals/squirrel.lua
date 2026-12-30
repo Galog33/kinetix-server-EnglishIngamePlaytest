@@ -17,10 +17,10 @@ monster("Squirrel", {
 	says = { "Chchch" },
 
 	loot = {
+		{ "acorn", chance = 40.3 },
 		{ "walnut", chance = 1.14 },
 		{ "peanut", chance = 0.98 },
-		{ "acorn", chance = 50.41 },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

@@ -60,7 +60,7 @@ monster("Grimeleech", {
 		{ element = "mana drain", damage = { 0, 300 }, chance = 9, length = 8, spread = 3, effect = "red magic" },
 	},
 
-	armor = 65, defense = 30, mitigation = 1.74,
+	armor = 65, defense = 30, mitigation = 2.76,
 	defenses = {
 		{ heals = { 130, 205 }, chance = 16, effect = "red magic" },
 		{ chance = 9, effect = "green magic" },

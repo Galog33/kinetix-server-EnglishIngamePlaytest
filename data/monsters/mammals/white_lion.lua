@@ -13,18 +13,21 @@ monster("White Lion", {
 	prefers = {},
 	flees_below = 5,
 
+	says = { "Groarrr!", "Roarrr!", "Growl!" },
+
 	loot = {
 		{ "platinum coin", count = 5 },
-		{ "great spirit potion", chance = 5, count = 2 },
-		{ "lion's mane", chance = 5 },
-		{ "green crystal shard", chance = 5, count = 2 },
-		{ "cyan crystal fragment", chance = 1.5 },
+		{ "great spirit potion", chance = 24.2, count = 2 },
+		{ "lion's mane", chance = 19, count = 2 },
+		{ "axe", chance = 15.1 },
+		{ "terra boots", chance = 14.8 },
+		{ "leather boots", chance = 14.6 },
+		{ "twin hooks", chance = 12.7 },
+		{ "green crystal shard", chance = 5 },
+		{ "cyan crystal fragment", chance = 4.41 },
+		{ "war hammer", chance = 3.49 },
+		{ "yellow gem", chance = 2.76 },
 		{ "green crystal fragment", chance = 1.5 },
-		{ "terra boots", chance = 5 },
-		{ "axe", chance = 5 },
-		{ "leather boots", chance = 5 },
-		{ "twin hooks", chance = 5 },
-		{ "war hammer", chance = 1.5 },
 		{ "combat knife", chance = 1.5 },
 	},
 
@@ -38,7 +41,7 @@ monster("White Lion", {
 		{ element = "physical", damage = { 250, 350 }, range = 1, radius = 2, effect = "explosion" },
 	},
 
-	armor = 38, defense = 40, mitigation = 0.91,
+	armor = 38, defense = 40, mitigation = 1.44,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 15, effect = "blue magic" },
 	},

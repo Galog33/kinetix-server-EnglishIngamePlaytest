@@ -25,5 +25,5 @@ monster("Centipede", {
 		{ "melee", damage = { 0, 45 }, over_time = { condition = "poison", total = 20, every = 4 } },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.23,
+	armor = 8, defense = 10, mitigation = 0.35,
 })

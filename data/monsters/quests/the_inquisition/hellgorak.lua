@@ -19,6 +19,7 @@ monster("Hellgorak", {
 	},
 
 	loot = {
+		{ "demonic essence" },
 		{ 3031, count = 200 }, -- gold coin
 		{ 8899, chance = 49.92 }, -- slightly rusted legs
 		{ 7643, chance = 41.75, count = 2 }, -- ultimate health potion
@@ -32,9 +33,9 @@ monster("Hellgorak", {
 		{ 238, chance = 16.19 }, -- great mana potion
 		{ 3027, chance = 14.07, count = 25 }, -- black pearl
 		{ 3026, chance = 13.92, count = 25 }, -- white pearl
+		{ 3030, chance = 13.01, count = 25 }, -- small ruby
 		{ 7456, chance = 12.86 }, -- noble axe
 		{ 3028, chance = 12.86, count = 25 }, -- small diamond
-		{ 3030, chance = 13.01, count = 5 }, -- small ruby
 		{ 3008, chance = 12.71 }, -- crystal necklace
 		{ 3033, chance = 12.41, count = 25 }, -- small amethyst
 		{ 3016, chance = 11.8 }, -- ruby necklace
@@ -46,6 +47,7 @@ monster("Hellgorak", {
 		{ 8043, chance = 10.59 }, -- focus cape
 		{ 3382, chance = 10.14 }, -- crown legs
 		{ 8042, chance = 10.14 }, -- spirit cloak
+		{ "stone skin amulet", chance = 10 },
 		{ 3013, chance = 9.68 }, -- golden amulet
 		{ 3371, chance = 9.53 }, -- knight legs
 		{ 5954, chance = 9.23, count = 2 }, -- demon horn
@@ -63,6 +65,7 @@ monster("Hellgorak", {
 		{ 8090, chance = 0.3 }, -- spellbook of dark mysteries
 		{ 3019, chance = 0.15 }, -- demonbone amulet
 		{ 3303, chance = 0.1 }, -- great axe
+		{ "boots of haste", chance = 0.025 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 98, energy = 98, earth = 98, fire = 98, ["life drain"] = 100, drown = -100, ice = 98, holy = 95, death = 98 },

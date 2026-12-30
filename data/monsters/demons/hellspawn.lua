@@ -22,24 +22,24 @@ monster("Hellspawn", {
 
 	loot = {
 		{ "gold coin", chance = 93, count = 236 },
-		{ "morning star", chance = 10 },
-		{ "warrior helmet", chance = 1.886 },
-		{ "knight legs", chance = 3.03 },
-		{ "red mushroom", chance = 7.692, count = 2 },
-		{ "demonic essence", chance = 9.09 },
-		{ "battle shield", chance = 7.5 },
-		{ "assassin star", chance = 9.09, count = 2 },
-		{ "onyx flail", chance = 0.103 },
-		{ "berserk potion", chance = 0.934 },
-		{ "spiked squelcher", chance = 0.97 },
 		{ "great health potion", chance = 40.333 },
-		{ "ultimate health potion", chance = 9.09 },
-		{ 8895, chance = 3.125 }, -- rusted armor
-		{ 8896, chance = 3.125 }, -- slightly rusted armor
-		{ 9034, chance = 0.14 }, -- dracoyle statue
-		{ 9056, chance = 0.151 }, -- black skull
-		{ "small topaz", chance = 5.882, count = 3 },
 		{ "hellspawn tail", chance = 20 },
+		{ "battle shield", chance = 10.1 },
+		{ "morning star", chance = 10 },
+		{ "demonic essence", chance = 9.09 },
+		{ "assassin star", chance = 9.09, count = 2 },
+		{ "ultimate health potion", chance = 9.09 },
+		{ "red mushroom", chance = 7.692, count = 2 },
+		{ "small topaz", chance = 5.882, count = 3 },
+		{ "knight legs", chance = 3.03 },
+		{ "warrior helmet", chance = 1.886 },
+		{ "spiked squelcher", chance = 0.97 },
+		{ "berserk potion", chance = 0.934 },
+		{ 8895, chance = 0.408 }, -- rusted armor
+		{ 9056, chance = 0.151 }, -- black skull
+		{ 9035, chance = 0.14 }, -- dracoyle statue
+		{ "onyx flail", chance = 0.103 },
+		{ 8896, chance = 0.033 }, -- slightly rusted armor
 	},
 
 	resists = { physical = 10, energy = 10, earth = 80, fire = 40, ice = -10, holy = 30, death = -5 },
@@ -51,7 +51,7 @@ monster("Hellspawn", {
 		{ "hellspawn soulfire", chance = 10, range = 5 },
 	},
 
-	armor = 44, defense = 40, mitigation = 1.32,
+	armor = 44, defense = 40, mitigation = 2.09,
 	defenses = {
 		{ heals = { 120, 230 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.27, lasts = 5 }, chance = 15, effect = "red magic" },

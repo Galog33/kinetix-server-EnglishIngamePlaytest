@@ -16,17 +16,19 @@ monster("Crypt Shambler", {
 	says = { "Aaaaahhhh!", "Hoooohhh!", "Uhhhhhhh!", "Chhhhhhh!" },
 
 	loot = {
-		{ "small diamond", chance = 0.51 },
 		{ "gold coin", chance = 57, count = 55 },
-		{ "rotten meat", chance = 1.85 },
+		{ "worm", chance = 9, count = 10 },
 		{ 3115, chance = 5 }, -- bone
-		{ "throwing star", chance = 0.91, count = 3 },
-		{ "bone sword", chance = 1 },
+		{ "half-digested piece of meat", chance = 5 },
 		{ "iron helmet", chance = 2.13 },
 		{ "iron helmet", chance = 2 },
+		{ "rotten meat", chance = 1.85 },
+		{ "two handed sword", chance = 1.79 },
+		{ "bone sword", chance = 1 },
 		{ "bone shield", chance = 1 },
-		{ "worm", chance = 9, count = 10 },
-		{ "half-digested piece of meat", chance = 5 },
+		{ "throwing star", chance = 0.91, count = 3 },
+		{ "small diamond", chance = 0.51 },
+		{ "stone skin amulet", chance = 0.0569 },
 	},
 
 	resists = { earth = 100, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
@@ -37,5 +39,5 @@ monster("Crypt Shambler", {
 		{ element = "life drain", damage = { 28, 55 }, chance = 15, range = 1 },
 	},
 
-	armor = 30, defense = 25, mitigation = 0.64,
+	armor = 30, defense = 25, mitigation = 1.01,
 })

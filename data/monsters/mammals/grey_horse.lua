@@ -2,7 +2,7 @@ monster("Grey Horse", {
 	name = "Horse",
 	health = 75, experience = 0, speed = 124,
 	outfit = { look = 434 },
-	pushable = true, hostile = false, pushes_items = false, pushes_creatures = false,
+	pushable = true, hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 750, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1, occurrence = "uncommon",
@@ -16,5 +16,5 @@ monster("Grey Horse", {
 
 	says = { "Weeeeheeeeeee", "*snort*", "*Weeeeheeeeaaa*" },
 
-	armor = 10, defense = 5,
+	armor = 2, defense = 5, mitigation = 0.08,
 })

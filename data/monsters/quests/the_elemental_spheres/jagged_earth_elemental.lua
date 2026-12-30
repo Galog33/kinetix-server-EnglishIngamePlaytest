@@ -11,14 +11,18 @@ monster("Jagged Earth Elemental", {
 	shouts = { "*STOMP STOMP*" },
 
 	loot = {
+		{ "lump of earth", chance = 48.5 },
 		{ "gold coin", chance = 27, count = 90 },
 		{ "gold coin", chance = 27, count = 90 },
-		{ "gold coin", chance = 1.5, count = 10 },
-		{ "small emerald", chance = 3.75, count = 2 },
+		{ "small stone", chance = 25, count = 10 },
 		{ 3130, chance = 18 }, -- twigs
-		{ "iron ore", chance = 0.8, count = 2 },
-		{ "seeds", chance = 1.6 },
 		{ "natural soil", chance = 9 },
+		{ "small emerald", chance = 3.75, count = 2 },
+		{ "seeds", chance = 1.6 },
+		{ "gold coin", chance = 1.5, count = 10 },
+		{ "clay lump", chance = 1.05 },
+		{ "iron ore", chance = 0.8, count = 2 },
+		{ 12600, chance = 0.45 }, -- coal
 	},
 
 	resists = { energy = 85, earth = 100, fire = -15, ice = 20, death = 45 },

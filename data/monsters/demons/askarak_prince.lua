@@ -42,5 +42,5 @@ monster("Askarak Prince", {
 		{ slows = { by = 0.7, lasts = 15 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 45, defense = 30, mitigation = 1.32,
+	armor = 45, defense = 30, mitigation = 2.09,
 })

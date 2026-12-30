@@ -10,6 +10,7 @@ monster("Evil Sheep Lord", {
 	},
 
 	retarget = { every = 2, chance = 20 },
+	flees_below = 10,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
 
@@ -20,14 +21,14 @@ monster("Evil Sheep Lord", {
 	},
 
 	resists = { fire = -5 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 118 } },
 		{ becomes = { monster = "Sheep", lasts = 4 }, every = 3, chance = 20, range = 7, effect = "blue magic", aim = "target" },
 	},
 
-	armor = 24, defense = 35, mitigation = 0.91,
+	armor = 24, defense = 35, mitigation = 1.44,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 20, effect = "blue magic" },
 		{ becomes = { monster = "Werewolf", lasts = 3 }, every = 1.5, chance = 50, effect = "blue magic" },

@@ -39,7 +39,7 @@ monster("The Old Widow", {
 
 	armor = 45, defense = 21,
 	defenses = {
-		--	mitigation = 1.54,
+		--	mitigation = 2.45,
 		{ heals = { 225, 275 }, every = 1, chance = 17, effect = "blue magic" },
 		{ hastens = { by = 0.345, lasts = 6 }, every = 1, chance = 8, effect = "red magic" },
 	},

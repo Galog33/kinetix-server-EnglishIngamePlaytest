@@ -18,7 +18,7 @@ monster("Thieving Squirrel", {
 
 	immune = { "paralysis", "invisibility" },
 
-	armor = 5, defense = 5, mitigation = 0.1,
+	armor = 5, defense = 5, mitigation = 0.16,
 	defenses = {
 		{ invisible = 10, chance = 10, effect = "blue magic" },
 	},

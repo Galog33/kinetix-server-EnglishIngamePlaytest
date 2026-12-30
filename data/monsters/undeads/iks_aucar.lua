@@ -1,10 +1,10 @@
 monster("Iks Aucar", {
-	health = 1520, experience = 1150, speed = 105,
+	health = 1520, experience = 1240, speed = 105,
 	outfit = { look = 1587 },
 	corpse = 42053,
 
 	bestiary = {
-		number = 2344, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "uncommon",
+		number = 2344, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3,
 		places = "Iksupan",
 	},
 
@@ -14,7 +14,7 @@ monster("Iks Aucar", {
 
 	loot = {
 		{ "gold coin", count = 75 },
-		{ "platinum coin", count = 4 },
+		{ "platinum coin", count = 4, chance = 43 },
 		{ "brown crystal splinter", chance = 15.5 },
 		{ "green crystal splinter", chance = 15.06 },
 		{ "small enchanted sapphire", chance = 10.1 },
@@ -28,7 +28,10 @@ monster("Iks Aucar", {
 		{ "rotten feather", chance = 2.17 },
 		{ "ritual tooth", chance = 1.33 },
 		{ "gold-brocaded cloth", chance = 0.89 },
+		{ "stone skin amulet", chance = 0.465 },
 		{ "broken iks sandals", chance = 0.04 },
+		{ "broken iks faulds", chance = 0.0293 },
+		{ "broken iks cuirass", chance = 0.0207 },
 	},
 
 	resists = { physical = 5, energy = -5, fire = 5, ice = -5, death = -10 },
@@ -40,5 +43,5 @@ monster("Iks Aucar", {
 		{ element = "physical", damage = { 100, 160 }, chance = 15, range = 1, effect = "explosion hit" },
 	},
 
-	armor = 36, defense = 25, mitigation = 1.32,
+	armor = 36, defense = 25, mitigation = 2.09,
 })

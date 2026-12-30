@@ -198,7 +198,7 @@ mod tests {
         let all = &wardrobe;
         assert_eq!(
             (all.outfits.len(), all.mounts.len(), all.familiars.len()),
-            (252, 246, 20)
+            (274, 264, 20)
         );
     }
 }

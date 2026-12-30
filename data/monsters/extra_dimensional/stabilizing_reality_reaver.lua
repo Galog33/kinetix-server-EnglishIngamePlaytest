@@ -24,12 +24,14 @@ monster("Stabilizing Reality Reaver", {
 		{ 23501, chance = 9.9 }, -- condensed energy
 		{ 23524, chance = 8.3 }, -- small energy ball
 		{ 23506, chance = 8 }, -- plasma pearls
+		{ 16124, chance = 3.75, count = 2 }, -- blue crystal splinter
 		{ 16126, chance = 3.4 }, -- red crystal fragment
 		{ 16120, chance = 3.4 }, -- violet crystal shard
-		{ 16124, chance = 2.7, count = 2 }, -- blue crystal splinter
 		{ 16119, chance = 1.9 }, -- blue crystal shard
 		{ 3039, chance = 1.5 }, -- red gem
 		{ 8092, chance = 1.1 }, -- wand of starstorm
+		{ "lightning headband", chance = 0.137 },
+		{ "focus cape", chance = 0.121 },
 	},
 
 	resists = { energy = 70, earth = -10, fire = 15, ice = 20 },
@@ -42,7 +44,7 @@ monster("Stabilizing Reality Reaver", {
 		{ element = "physical", damage = { 80, 200 }, chance = 20, radius = 3, effect = "stun" },
 	},
 
-	armor = 46, defense = 45, mitigation = 1.57,
+	armor = 46, defense = 45, mitigation = 2.49,
 	defenses = {
 		{ invisible = 10, chance = 15, effect = "poff" },
 		{ heals = { 80, 210 }, chance = 15, effect = "blue magic" },

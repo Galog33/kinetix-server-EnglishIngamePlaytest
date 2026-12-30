@@ -40,7 +40,7 @@ monster("Corym Vanguard", {
 		{ element = "death", damage = { 40, 70 }, chance = 15, radius = 4, effect = "death area", aim = "target" },
 	},
 
-	armor = 29, defense = 20, mitigation = 0.99,
+	armor = 29, defense = 20, mitigation = 1.56,
 	defenses = {
 		{ heals = { 30, 60 }, chance = 10, effect = "blue magic" },
 	},

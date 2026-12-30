@@ -1,6 +1,7 @@
 npc("Allen", {
 	outfit = { look = 128, head = 76, body = 43, legs = 38, feet = 76 },
 	shop = {
+		{ "bamboo wall lamp", id = 32902, buy = 20 },
 		{ "blue footboard", buy = 40 },
 		{ "blue headboard", buy = 40 },
 		{ "canopy footboard", buy = 100 },
@@ -21,10 +22,9 @@ npc("Allen", {
 		{ "sofa chair kit", id = 2366, buy = 55 },
 		{ "straw mat foot section", id = 32489, buy = 10 },
 		{ "straw mat head section", buy = 10 },
-		{ "treasure chest", buy = 1000 },
-		{ "venorean cabinet kit", id = 18015, buy = 90 },
-		{ "venorean drawer kit", id = 18019, buy = 40 },
-		{ "venorean wardrobe kit", id = 18017, buy = 50 },
+		{ "torch bearer", id = 32901, buy = 10 },
+		{ "wall candle", id = 32904, buy = 20 },
+		{ "wall lamp", id = 32897, buy = 10 },
 		{ "wooden chair kit", id = 2360, buy = 15 },
 		{ "yellow footboard", buy = 40 },
 		{ "yellow headboard", buy = 40 },

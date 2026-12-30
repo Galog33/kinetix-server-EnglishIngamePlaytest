@@ -11,18 +11,19 @@ monster("Pirat Scoundrel", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 1,
 	avoids = { "poison" },
 
+	says = { "Aye, aye!", "Walk the plank!", "Blimey!" },
+
 	loot = {
-		{ "great mana potion", chance = 44.81 },
-		{ "wand of inferno", chance = 12.5 },
-		{ 35588, chance = 19.42 }, -- grappling hook
-		{ "pirate coin", chance = 17.81, count = 10 },
-		{ "pirat's tail", chance = 2.12 },
-		{ "springsprout rod", chance = 9.55 },
-		{ "wand of starstorm", chance = 1.75 },
-		{ "wand of voodoo", chance = 1.45 },
+		{ "great mana potion", chance = 10.7 },
+		{ 35588, chance = 7.7 }, -- grappling hook
+		{ "wand of inferno", chance = 7.5 },
+		{ "pirate coin", chance = 6.75, count = 10 },
+		{ "pirat's tail", chance = 5.28 },
+		{ "wand of starstorm", chance = 4.75 },
+		{ "springsprout rod", chance = 3.88 },
+		{ "wand of voodoo", chance = 3.01 },
 	},
 
 	resists = { physical = 20, energy = 26, earth = -30 },
@@ -35,5 +36,5 @@ monster("Pirat Scoundrel", {
 		{ element = "energy", damage = { 90, 120 }, chance = 10, radius = 3, effect = "energy hit" },
 	},
 
-	armor = 60, defense = 45, mitigation = 1.74,
+	armor = 60, defense = 45, mitigation = 2.76,
 })

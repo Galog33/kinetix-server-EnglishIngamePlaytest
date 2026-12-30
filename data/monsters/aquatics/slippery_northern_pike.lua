@@ -13,8 +13,12 @@ monster("Slippery Northern Pike", {
 
 	says = { "Blib!", "Blub!" },
 
+	loot = {
+		{ "northern pike", chance = 10 },
+	},
+
 	resists = { physical = -5, energy = -5, earth = 100, fire = 100 },
 	immune = { "invisibility" },
 
-	armor = 9, defense = 5, mitigation = 0.1,
+	armor = 9, defense = 5, mitigation = 0.16,
 })

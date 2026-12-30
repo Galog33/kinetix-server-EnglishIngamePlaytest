@@ -1,5 +1,8 @@
 local npcHandler = npc("Partos", {
 	outfit = { look = 128, head = 116, body = 56, legs = 95, feet = 121 },
+	shop = {
+		{ "broken key ring", sell = 8000 },
+	},
 	messages = {
 		greet = "Welcome to my little kingdom, |PLAYERNAME|.",
 		farewell = "Good bye, visit me again. I will be here, promised.",

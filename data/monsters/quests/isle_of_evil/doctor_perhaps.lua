@@ -35,7 +35,7 @@ monster("Doctor Perhaps", {
 		{ over_time = { condition = "poison", total = { 20, 40 }, every = 2 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.3,
+	armor = 15, defense = 15, mitigation = 0.48,
 	defenses = {
 		{ heals = { 10, 30 }, chance = 15, effect = "blue magic" },
 	},

@@ -42,7 +42,7 @@ monster("Askarak Lord", {
 		{ slows = { by = 0.65, lasts = 15 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 40, defense = 20, mitigation = 1.18,
+	armor = 40, defense = 20, mitigation = 1.87,
 	defenses = {
 		{ heals = { 120, 160 }, chance = 10, effect = "blue magic" },
 	},

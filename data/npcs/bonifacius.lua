@@ -3,6 +3,11 @@ npc("Bonifacius", {
 	shop = {
 		{ "banana", buy = 2 },
 		{ "cheese", buy = 5 },
+		{ "coloured egg", id = 6541, buy = 2 },
+		{ "coloured egg", id = 6542, buy = 2 },
+		{ "coloured egg", id = 6543, buy = 2 },
+		{ "coloured egg", id = 6544, buy = 2 },
+		{ "coloured egg", id = 6545, buy = 2 },
 		{ "cookie", buy = 2 },
 		{ "egg", buy = 2 },
 		{ "grapes", buy = 3 },

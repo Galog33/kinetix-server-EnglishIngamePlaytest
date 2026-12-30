@@ -34,5 +34,5 @@ monster("Marsh Stalker", {
 		{ element = "physical", damage = { 0, 8 }, chance = 20, range = 7, radius = 1, effect = "explosion", missile = "explosion", aim = "target" },
 	},
 
-	armor = 3, defense = 3, mitigation = 0.23,
+	armor = 3, defense = 3, mitigation = 0.35,
 })

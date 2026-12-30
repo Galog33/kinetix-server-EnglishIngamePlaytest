@@ -13,19 +13,23 @@ monster("Elder Mummy", {
 	prefers = { nearest = 80, weakest = 10, most_harmful = 10 },
 	avoids = { "fire", "energy" },
 
+	says = { "Thisss place isss oursss!", "Live isss futile!", "For the glory of the pharao!" },
+
 	loot = {
-		{ 3007, chance = 1.65 }, -- crystal ring
-		{ "silver brooch", chance = 4 },
-		{ "black pearl", chance = 1.34 },
 		{ "gold coin", chance = 87, count = 160 },
-		{ "scarab coin", chance = 10, count = 3 },
-		{ "strange talisman", chance = 4.5 },
-		{ 3046, chance = 6 }, -- magic light wand
-		{ "poison dagger", chance = 0.38 },
 		{ "worm", chance = 20, count = 3 },
-		{ "gauze bandage", chance = 10 },
 		{ "flask of embalming fluid", chance = 12.6 },
+		{ "scarab coin", chance = 10, count = 3 },
+		{ "gauze bandage", chance = 10 },
+		{ 3046, chance = 6 }, -- magic light wand
+		{ "strange talisman", chance = 4.5 },
+		{ "silver brooch", chance = 4 },
 		{ 12483, chance = 2.4 }, -- pharaoh banner
+		{ 3007, chance = 1.65 }, -- crystal ring
+		{ "black pearl", chance = 1.34 },
+		{ "poison dagger", chance = 0.38 },
+		{ "stone skin amulet", chance = 0.0368 },
+		{ "mini mummy", chance = 0.006 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 100, ice = 20, holy = -25, death = 100 },
@@ -37,5 +41,5 @@ monster("Elder Mummy", {
 		{ slows = { by = 0.3, lasts = 15 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 35, defense = 30, mitigation = 0.67,
+	armor = 35, defense = 30, mitigation = 1.05,
 })

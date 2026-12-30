@@ -2,10 +2,10 @@ monster("Crape Man", {
 	health = 9150, experience = 5040, speed = 155,
 	outfit = { look = 1601 },
 	corpse = 42210,
-	illusionable = true,
+
 
 	bestiary = {
-		number = 2337, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2337, class = "humanoid", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Ingol",
 	},
 
@@ -15,11 +15,12 @@ monster("Crape Man", {
 
 	loot = {
 		{ "platinum coin", chance = 62.598, count = 25 },
+		{ "guardian halberd", chance = 5.48 },
 		{ "crab man claws", chance = 4.559, count = 2 },
 		{ "green gem", chance = 2.634 },
+		{ "magma coat", chance = 2.03 },
 		{ "great health potion", chance = 1.75, count = 5 },
 		{ 281, chance = 1.488 }, -- giant shimmering pearl (green)
-		{ "guardian halberd", chance = 2.1 },
 		{ "lightning legs", chance = 0.788 },
 		{ "warrior's shield", chance = 0.788 },
 		{ "glacier kilt", chance = 0.656 },
@@ -28,7 +29,7 @@ monster("Crape Man", {
 		{ "ring of the sky", chance = 0.262 },
 	},
 
-	resists = { physical = 25, energy = 10, earth = 5, ice = -5, death = 5 },
+	resists = { physical = 15, energy = 10, earth = 5, ice = -5, death = -15 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -38,5 +39,5 @@ monster("Crape Man", {
 		{ element = "energy", damage = { 311, 370 }, every = 3, chance = 65, length = 3, spread = 3, effect = "energy hit" },
 	},
 
-	armor = 80, defense = 50,
+	armor = 80, defense = 50, mitigation = 3.4,
 })

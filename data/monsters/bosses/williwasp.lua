@@ -14,6 +14,7 @@ monster("Willi Wasp", {
 		{ 3031, count = 20 }, -- gold coin
 		{ 5902, count = 3 }, -- honeycomb
 		{ 3054, chance = 17.65 }, -- silver amulet
+		{ "small topaz", chance = 8 }, -- ASSUMED(15.40): the chance
 		{ 3032, chance = 5.88 }, -- small emerald
 		{ 19083, chance = 5 }, -- silver raid token
 	},

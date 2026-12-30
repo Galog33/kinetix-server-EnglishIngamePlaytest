@@ -9,16 +9,19 @@ monster("Darklight Construct", {
 		places = "Darklight Core",
 	},
 
+	says = { "KRRR!!!", "Zzaazaah!", "Snort!" },
+
 	loot = {
-		{ "crystal coin", chance = 8.942 },
-		{ "dark obsidian splinter", chance = 10.086 },
-		{ 3039, chance = 6.955 }, -- red gem
-		{ "small emerald", chance = 5.264, count = 3 },
-		{ "zaoan shoes", chance = 6.822 },
-		{ "darklight core", chance = 4.482 },
-		{ "darklight obsidian axe", chance = 8.814 },
+		{ "crystal coin", chance = 61.5 },
 		{ "magma amulet", chance = 10.486 },
-		{ "small ruby", chance = 9.867, count = 3 },
+		{ "dark obsidian splinter", chance = 10.086 },
+		{ "darklight obsidian axe", chance = 8.814 },
+		{ "small emerald", chance = 5.264, count = 3 },
+		{ "darklight core", chance = 4.482 },
+		{ "small ruby", chance = 4.46, count = 3 },
+		{ 3039, chance = 2.29 }, -- red gem
+		{ "zaoan shoes", chance = 1.76 },
+		{ "green gem", chance = 0.603 },
 	},
 
 	resists = { physical = -15, energy = -5, earth = 10, fire = 55, ice = -5, holy = 40, death = -20 },
@@ -33,5 +36,5 @@ monster("Darklight Construct", {
 		{ "largefirering", damage = { 1000, 1300 }, every = 2.8, chance = 20 },
 	},
 
-	armor = 117, defense = 117, mitigation = 2.98,
+	armor = 117, defense = 117, mitigation = 4.78,
 })

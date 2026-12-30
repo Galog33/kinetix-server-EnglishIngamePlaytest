@@ -46,7 +46,7 @@ monster("Nightstalker", {
 		{ "nightstalker paralyze", chance = 15, range = 7 },
 	},
 
-	armor = 40, defense = 15, mitigation = 1.18,
+	armor = 40, defense = 15, mitigation = 1.87,
 	defenses = {
 		{ hastens = { by = 0.24, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ invisible = 10, chance = 10, effect = "yellow rings" },

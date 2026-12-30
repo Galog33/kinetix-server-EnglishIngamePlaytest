@@ -14,18 +14,21 @@ monster("Zorvorax", {
 	loot = {
 		{ 24942 }, -- bones of zorvorax
 		{ 3031, count = 24 }, -- gold coin
-		{ 239, chance = 20, count = 3 }, -- great health potion
-		{ 7642, chance = 20, count = 3 }, -- great spirit potion
-		{ 12304, chance = 0.5 }, -- maxilla maximus
-		{ 3035, chance = 40, count = 4 }, -- platinum coin
-		{ 5944 }, -- soul orb
-		{ 5741, chance = 25 }, -- skull helmet
-		{ 9058, chance = 25 }, -- gold ingot
-		{ 3057, chance = 25 }, -- amulet of loss
-		{ 7430, chance = 25 }, -- dragonbone staff
+		{ 6299, chance = 100 }, -- death ring
+		{ 10316, chance = 100, count = 2 }, -- unholy bone
+		{ 9058, chance = 75.4 }, -- gold ingot
+		{ 3035, chance = 69.6, count = 4 }, -- platinum coin
+		{ 7430, chance = 39.4 }, -- dragonbone staff
+		{ 239, chance = 36.8, count = 3 }, -- great health potion
+		{ "great mana potion", chance = 35.4 },
+		{ 7642, chance = 32.3, count = 3 }, -- great spirit potion
+		{ "hardened bone", chance = 31.2 },
+		{ "demonic essence", chance = 28.3 },
 		{ 8896, chance = 26.67 }, -- slightly rusted armor
-		{ 6299, chance = 13.33 }, -- death ring
-		{ 10316, chance = 50, count = 2 }, -- unholy bone
+		{ 5741, chance = 6.08 }, -- skull helmet
+		{ 5944, chance = 4.23 }, -- soul orb
+		{ 3057, chance = 1.59 }, -- amulet of loss
+		{ 12304, chance = 0.5 }, -- maxilla maximus
 	},
 
 	resists = { physical = 10, earth = 100, drown = 100, ice = 10, holy = -10, death = 100 },

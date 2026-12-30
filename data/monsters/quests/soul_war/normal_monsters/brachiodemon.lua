@@ -29,11 +29,12 @@ monster("Brachiodemon", {
 		{ "metal bat", chance = 0.76 },
 		{ "diabolic skull", chance = 0.59 },
 		{ "fire axe", chance = 0.59 },
+		{ "alloy legs", chance = 0.511 },
 		{ "crystalline sword", chance = 0.42 },
 		{ "butcher's axe", chance = 0.42 },
 		{ "mastermind shield", chance = 0.42 },
 		{ "assassin dagger", chance = 0.34 },
-		{ "alloy legs", chance = 0.17 },
+		{ "bag you desire", chance = 0.0061 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = 30, ice = -25, holy = -35, death = 50 },
@@ -48,5 +49,5 @@ monster("Brachiodemon", {
 		{ "destroy magic walls", every = 1, chance = 30 },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.75,
+	armor = 100, defense = 100, mitigation = 4.39,
 })

@@ -1,5 +1,5 @@
 monster("Stone Devourer", {
-	health = 4200, experience = 2900, speed = 150,
+	health = 4200, experience = 3650, speed = 150,
 	outfit = { look = 486 },
 	race = "undead",
 	corpse = 15865,
@@ -10,7 +10,7 @@ monster("Stone Devourer", {
 		places = "Warzone 1.",
 	},
 
-	flees_below = 1, steady = 80,
+	steady = 80,
 
 	says = { "Rumble!" },
 
@@ -39,7 +39,7 @@ monster("Stone Devourer", {
 		{ "crystalline spikes", chance = 16.32 },
 	},
 
-	resists = { physical = 10, energy = 30, earth = 100, fire = -5, ice = 30, holy = 30, death = 30 },
+	resists = { physical = 10, energy = 30, earth = 100, fire = 5, ice = 30, holy = 30, death = 30 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -49,5 +49,5 @@ monster("Stone Devourer", {
 		{ element = "life drain", damage = { 150, 260 }, chance = 15, length = 5, effect = "stones" },
 	},
 
-	armor = 75, defense = 35, mitigation = 2.31,
+	armor = 75, defense = 35, mitigation = 3.68,
 })

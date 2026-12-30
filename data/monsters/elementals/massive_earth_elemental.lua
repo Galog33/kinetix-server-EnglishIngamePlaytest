@@ -14,20 +14,22 @@ monster("Massive Earth Elemental", {
 	avoids = { "fire", "energy" },
 
 	loot = {
-		{ "small stone", chance = 25.28, count = 10 },
+		{ "lump of earth", chance = 40.68 },
 		{ "gold coin", chance = 32, count = 100 },
 		{ "gold coin", chance = 32, count = 100 },
 		{ "gold coin", chance = 32, count = 41 },
-		{ "stone skin amulet", chance = 0.98 },
-		{ "protection amulet", chance = 1.58 },
-		{ 3097, chance = 2.79 }, -- dwarven ring
-		{ "diamond sceptre", chance = 0.15 },
-		{ "terra amulet", chance = 0.5 },
-		{ 8895, chance = 3.3 }, -- rusted armor
+		{ "small stone", chance = 25.28, count = 10 },
 		{ "small topaz", chance = 5.28, count = 2 },
-		{ "lump of earth", chance = 40.68 },
+		{ "small diamond", chance = 4.75, count = 2 },
+		{ "might ring", chance = 3.41 },
+		{ 8895, chance = 3.3 }, -- rusted armor
+		{ 3097, chance = 2.79 }, -- dwarven ring
+		{ "protection amulet", chance = 1.58 },
+		{ "stone skin amulet", chance = 0.98 },
+		{ "terra amulet", chance = 0.5 },
 		{ "clay lump", chance = 0.48 },
 		{ 12600, chance = 0.43 }, -- coal
+		{ "diamond sceptre", chance = 0.15 },
 	},
 
 	resists = { physical = 20, energy = 90, earth = 100, fire = -15, ice = 15, holy = 50, death = 45 },
@@ -44,7 +46,7 @@ monster("Massive Earth Elemental", {
 		{ slows = { by = 0.33, lasts = 5 }, chance = 20, range = 5, effect = "small plants" },
 	},
 
-	armor = 60, defense = 35, mitigation = 1.04,
+	armor = 60, defense = 35, mitigation = 1.65,
 	defenses = {
 		{ heals = { 150, 180 }, chance = 5, effect = "blue magic" },
 	},

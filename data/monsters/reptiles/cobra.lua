@@ -2,7 +2,7 @@ monster("Cobra", {
 	health = 65, experience = 30, speed = 60,
 	outfit = { look = 81 },
 	corpse = 4188,
-	mana = 275, summonable = true, illusionable = true, pushes_creatures = false,
+	pushes_items = false, pushable = true, mana = 275, summonable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 81, class = "reptile", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -25,5 +25,5 @@ monster("Cobra", {
 		{ over_time = { condition = "poison", total = { 20, 40 }, every = 2 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.15,
+	armor = 1, defense = 5, mitigation = 0.24,
 })

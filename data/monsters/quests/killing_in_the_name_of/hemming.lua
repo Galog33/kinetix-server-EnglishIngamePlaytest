@@ -26,6 +26,7 @@ monster("Hemming", {
 		{ 7419, chance = 9.8 }, -- dreaded cleaver
 		{ 3053, chance = 6 }, -- time ring
 		{ 7428, chance = 2 }, -- bonebreaker
+		{ "platinum amulet", chance = 0.85 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 30, death = 50 },
@@ -39,7 +40,7 @@ monster("Hemming", {
 		{ "werewolf skill reducer", chance = 15, range = 1 },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.03,
+	armor = 40, defense = 40, mitigation = 1.64,
 	defenses = {
 		{ heals = { 50, 200 }, chance = 15, effect = "green magic" },
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, range = 7, effect = "purple sound" },

@@ -35,12 +35,14 @@ monster("The Rootkraken", {
 		{ 32625, chance = 18.519 }, -- amber with a dragonfly
 		{ 3041, chance = 18.519, count = 2 }, -- blue gem
 		{ 32623, chance = 7.407 }, -- giant topa
+		{ 50152, chance = 6.78 }, -- collar of orange plasma
 		{ 48516, chance = 5.556 }, -- root tentacle
 		{ 32622, chance = 5.556 }, -- giant amethyst
 		{ 30061, chance = 3.704 }, -- giant sapphire
 		{ 48517, chance = 1.852 }, -- fish eye
 		{ 30060, chance = 1.852 }, -- giant emerald
 		{ 48514, chance = 1.852 }, -- strange inedible fruit
+		{ "amber crusher", chance = 1.69 },
 	},
 
 	resists = { energy = 15, earth = -10, fire = -15 },
@@ -51,5 +53,5 @@ monster("The Rootkraken", {
 		{ element = "death", damage = { 450, 700 }, chance = 40, range = 6, missile = "death" },
 	},
 
-	armor = 85, defense = 85, mitigation = 2,
+	armor = 85, defense = 85, mitigation = 3.19,
 })

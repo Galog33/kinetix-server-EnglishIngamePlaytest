@@ -12,17 +12,18 @@ monster("Brokul", {
 	flees_below = 60, steady = 60,
 
 	loot = {
-		{ "small sapphire", chance = 2.854, count = 10 },
-		{ "gold coin", chance = 70, count = 60 },
 		{ "platinum coin", chance = 80, count = 10 },
+		{ "gold coin", chance = 70, count = 60 },
+		{ 28702, chance = 70 }, -- true book of death
 		{ "gold ingot", chance = 3.448, count = 10 },
-		{ "broccoli", chance = 2.439, count = 10 },
-		{ "small diamond", chance = 0.498, count = 10 },
+		{ "small sapphire", chance = 2.854, count = 10 },
 		{ "blue gem", chance = 2.5 },
+		{ "broccoli", chance = 2.439, count = 10 },
 		{ 3039, chance = 2 }, -- red gem
+		{ "black pearl", chance = 1.46 },
+		{ "small diamond", chance = 0.498, count = 10 },
 		{ "deepling ceremonial dagger", chance = 0.2 },
 		{ "deepling fork", chance = 0.2 },
-		{ 28702, chance = 70 }, -- true book of death
 	},
 
 	resists = { energy = -15, earth = 100, fire = 100, ice = 100 },

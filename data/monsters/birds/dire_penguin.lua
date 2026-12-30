@@ -19,9 +19,10 @@ monster("Dire Penguin", {
 	loot = {
 		{ "gold coin", chance = 78.26, count = 10 },
 		{ 3578, chance = 11.04, count = 3 }, -- fish
-		{ "rainbow trout", chance = 4.8 },
-		{ 3580, chance = 5.9 }, -- northern pike
 		{ "green perch", chance = 6.2 },
+		{ 3580, chance = 5.9 }, -- northern pike
+		{ "rainbow trout", chance = 4.8 },
+		{ "dragon hammer", chance = 4.5 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -5, earth = 50, fire = 50, ice = 30 },
@@ -33,7 +34,7 @@ monster("Dire Penguin", {
 		{ slows = { by = 0.6, lasts = 9 }, chance = 10, range = 7, radius = 4, effect = "poff" },
 	},
 
-	armor = 16, defense = 16, mitigation = 0.59,
+	armor = 16, defense = 16, mitigation = 0.93,
 	defenses = {
 		{ hastens = { by = 0.31, lasts = 3 }, chance = 15, range = 7, effect = "red magic" },
 	},

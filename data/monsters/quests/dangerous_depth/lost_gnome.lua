@@ -11,6 +11,7 @@ monster("Lost Gnome", {
 	loot = {
 		{ "gold coin", chance = 10, count = 2 },
 		{ "heavy old tome", chance = 10, count = 2 },
+		{ 2920, chance = 8.57 }, -- torch
 	},
 
 	resists = { death = 100 },

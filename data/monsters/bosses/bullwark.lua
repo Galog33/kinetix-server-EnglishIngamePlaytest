@@ -24,6 +24,7 @@ monster("Bullwark", {
 		{ "small emerald", chance = 16.35, count = 5 },
 		{ "small ruby", chance = 15.5, count = 5 },
 		{ "small sapphire", chance = 14.2, count = 5 },
+		{ "mooh'tah plate", chance = 7.23 },
 		{ "giant pacifier", chance = 1.92 },
 		{ "moohtant cudgel", chance = 1.8 },
 		{ "red piece of cloth", chance = 1.5 },

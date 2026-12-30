@@ -565,6 +565,7 @@ impl World {
         self.emit(GameEvent::Effect {
             position,
             effect,
+            by: None,
             only: Some(id),
         });
     }

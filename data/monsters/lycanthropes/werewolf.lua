@@ -10,31 +10,32 @@ monster("Werewolf", {
 	},
 
 	prefers = { nearest = 100 },
-	flees_below = 300, steady = 80,
+	flees_below = 150, steady = 80,
 	avoids = { "fire" },
 
 	shouts = { "GRRR", "GRROARR" },
 
 	loot = {
 		{ 3031, chance = 98, count = 230 }, -- gold coin
-		{ 3053, chance = 0.8 }, -- time ring
-		{ "platinum amulet", chance = 0.87 },
-		{ "stone skin amulet", chance = 1 },
-		{ "halberd", chance = 3 },
-		{ "epee", chance = 0.56 },
-		{ "plate shield", chance = 10.34 },
-		{ "brown mushroom", chance = 6.94 },
-		{ "troll green", chance = 1.9 },
-		{ "wolf paw", chance = 5.2 },
-		{ "relic sword", chance = 0.48 },
-		{ "dreaded cleaver", chance = 0.16 },
-		{ "bonebreaker", chance = 0.4 },
-		{ "berserk potion", chance = 1.2 },
-		{ "strong health potion", chance = 5 },
-		{ "ultimate health potion", chance = 2.4 },
-		{ 8895, chance = 0.21 }, -- rusted armor
 		{ 22052, chance = 15 }, -- werewolf fangs
 		{ "werewolf fur", chance = 10.65 },
+		{ "plate shield", chance = 10.34 },
+		{ 8895, chance = 8.35 }, -- rusted armor
+		{ "brown mushroom", chance = 6.94 },
+		{ "wolf paw", chance = 5.2 },
+		{ "troll green", chance = 5.05 },
+		{ "strong health potion", chance = 5 },
+		{ "halberd", chance = 3 },
+		{ "ultimate health potion", chance = 2.4 },
+		{ "moonlight crystals", chance = 1.43 },
+		{ "berserk potion", chance = 1.2 },
+		{ "stone skin amulet", chance = 1 },
+		{ "platinum amulet", chance = 0.87 },
+		{ 3053, chance = 0.8 }, -- time ring
+		{ "epee", chance = 0.56 },
+		{ "relic sword", chance = 0.48 },
+		{ "bonebreaker", chance = 0.4 },
+		{ "dreaded cleaver", chance = 0.16 },
 	},
 
 	resists = { energy = 15, earth = 75, fire = -5, ice = -5, holy = -5, death = 55 },
@@ -49,7 +50,7 @@ monster("Werewolf", {
 		{ "werewolf skill reducer", chance = 15, range = 1 },
 	},
 
-	armor = 36, defense = 40, mitigation = 0.83,
+	armor = 34, defense = 40, mitigation = 1.31,
 	defenses = {
 		{ heals = { 120, 225 }, chance = 15, effect = "green magic" },
 		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, range = 7, effect = "purple sound" },

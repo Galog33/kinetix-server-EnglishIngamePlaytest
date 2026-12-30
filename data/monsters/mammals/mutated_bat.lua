@@ -9,26 +9,26 @@ monster("Mutated Bat", {
 	},
 
 	prefers = { nearest = 100 },
-	flees_below = 300,
+	flees_below = 275,
 	avoids = { "fire", "energy" },
 
 	says = { "Shriiiiiek" },
 
 	loot = {
-		{ "black pearl", chance = 0.72, count = 3 },
 		{ "gold coin", chance = 92.5, count = 130 },
-		{ "small amethyst", chance = 0.5, count = 2 },
-		{ 3051, chance = 0.99 }, -- energy ring
+		{ 8894, chance = 12.53 }, -- heavily rusted armor
 		{ "battle shield", chance = 7.76 },
-		{ "black shield", chance = 0.07 },
 		{ "obsidian lance", chance = 7.26 },
 		{ "star herb", chance = 5.06 },
 		{ "bat wing", chance = 4.9, count = 2 },
-		{ "mercenary sword", chance = 0.11 },
-		{ 8894, chance = 12.53 }, -- heavily rusted armor
-		{ 8895, chance = 12.53, count = 2 }, -- rusted armor
-		{ "batwing hat", chance = 0.08 },
 		{ "mutated bat ear", chance = 4.9 },
+		{ 3051, chance = 0.99 }, -- energy ring
+		{ "black pearl", chance = 0.72, count = 3 },
+		{ 8895, chance = 0.706, count = 2 }, -- rusted armor
+		{ "small amethyst", chance = 0.5, count = 2 },
+		{ "mercenary sword", chance = 0.11 },
+		{ "batwing hat", chance = 0.08 },
+		{ "black shield", chance = 0.07 },
 	},
 
 	resists = { earth = 100, drown = 100, death = 100 },
@@ -43,7 +43,7 @@ monster("Mutated Bat", {
 		{ over_time = { condition = "poison", total = { 190, 240 }, every = 2 }, chance = 15, length = 4, spread = 3, effect = "poison area" },
 	},
 
-	armor = 19, defense = 20, mitigation = 1.74,
+	armor = 19, defense = 20, mitigation = 2.76,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
 	},

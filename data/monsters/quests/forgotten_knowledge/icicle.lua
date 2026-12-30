@@ -16,7 +16,7 @@ monster("Icicle", {
 		{ element = "physical", damage = 0, chance = 20, radius = 4, effect = "blue magic", aim = "target" }, --[[Blue Sparkles Effect|Large Blue Sparkles area spell]]
 	},
 
-	armor = 199, defense = 199, mitigation = 0.5,
+	armor = 199, defense = 199, mitigation = 0.8,
 	defenses = {
 		{ "icicle heal", chance = 60 },
 	},

@@ -1,5 +1,5 @@
 monster("Manticore", {
-	health = 6700, experience = 5100, speed = 150,
+	health = 6700, experience = 4750, speed = 150,
 	outfit = { look = 1189, head = 116, body = 97, legs = 113, feet = 20, addons = 1 },
 	corpse = 31390,
 
@@ -20,17 +20,17 @@ monster("Manticore", {
 		{ "small emerald", chance = 5.88 },
 		{ "green crystal fragment", chance = 5.71 },
 		{ "flaming arrow", chance = 4.87, count = 9 },
-		{ "prismatic quartz", chance = 4.37 },
 		{ "rainbow quartz", chance = 3.7, count = 3 },
 		{ "magma coat", chance = 3.19 },
 		{ "violet gem", chance = 3.03 },
 		{ "magma boots", chance = 2.86 },
+		{ "prismatic quartz", chance = 2.78, count = 3 },
 		{ "magma monocle", chance = 2.02 },
 		{ "wand of dragonbreath", chance = 1.68 },
 		{ "wand of draconia", chance = 1.18 },
 		{ "royal star", chance = 1.01, count = 3 },
 		{ "wand of everblazing", chance = 1.01 },
-		{ "magma legs", chance = 0.34 },
+		{ "magma legs", chance = 0.934 },
 	},
 
 	resists = { fire = 20, ice = -20 },
@@ -43,5 +43,5 @@ monster("Manticore", {
 		{ element = "fire", damage = { 450, 550 }, chance = 22, range = 4, missile = "burst arrow" },
 	},
 
-	armor = 78, defense = 78, mitigation = 2.16,
+	armor = 78, defense = 78, mitigation = 3.45,
 })

@@ -21,6 +21,7 @@ monster("Leviathan", {
 		{ 237, chance = 50 }, -- strong mana potion
 		{ 9604, chance = 14 }, -- moon backpack
 		{ 8059, chance = 1.5 }, -- frozen plate
+		{ "crystalline armor", chance = 0.79 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -15, energy = -10, fire = 30, drown = 100, ice = 100, death = -10 },
@@ -33,7 +34,7 @@ monster("Leviathan", {
 		{ element = "drown", damage = { 15, 20 }, every = 1, chance = 11, radius = 4, effect = "energy loss", aim = "target" },
 	},
 
-	armor = 20, defense = 30, mitigation = 1.24,
+	armor = 20, defense = 30, mitigation = 1.98,
 	defenses = {
 		{ heals = { 100, 500 }, chance = 25, effect = "blue magic" },
 	},

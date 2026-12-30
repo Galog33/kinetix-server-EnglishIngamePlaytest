@@ -37,7 +37,7 @@ monster("Chakoya Windcaller", {
 		{ element = "ice", damage = { 9, 30 }, chance = 10, length = 5, spread = 2, effect = "ice area" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.38,
+	armor = 7, defense = 10, mitigation = 0.6,
 	defenses = {
 		{ invisible = 10, chance = 15, effect = "blue magic" },
 	},

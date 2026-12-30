@@ -31,12 +31,26 @@ monster("Lokathmor", {
 		{ "green gem", chance = 70 },
 		{ "magic sulphur", chance = 70 },
 		{ "stone skin amulet", chance = 70 },
+		{ "gold token", chance = 61, count = { 5, 5 } }, -- ASSUMED(15.40): the chance
+		{ "ultimate spirit potion", chance = 30, count = { 4, 4 } }, -- ASSUMED(15.40): the chance
 		{ "silver token", chance = 30, count = 4 },
 		{ "blue robe", chance = 30 },
 		{ "dreaded cleaver", chance = 30 },
-		{ "slightly rusted shield", chance = 26.67 },
 		{ "wand of inferno", chance = 30 },
+		{ "bullseye potion", chance = 29 },
+		{ "haunted blade", chance = 29 },
+		{ "berserk potion", chance = 29, count = { 2, 2 } },
+		{ "slightly rusted shield", chance = 26.67 },
+		{ "small topaz", chance = 25.8 },
+		{ "slightly rusted helmet", chance = 21.9 },
+		{ "crystallized anger", chance = 11 }, -- ASSUMED(15.40): the chance
+		{ "ominous book", chance = 9.68 },
+		{ "yellow gem", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ "giant emerald", chance = 4.1 }, -- ASSUMED(15.40): the chance
+		{ "boots of haste", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ "wand of cosmic energy", chance = 1 }, -- ASSUMED(15.40): the chance
 		{ "sturdy book", chance = 1 },
+		{ "spellweaver's robe", chance = 0.85 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -5, earth = -15, fire = 30, ice = 10 },

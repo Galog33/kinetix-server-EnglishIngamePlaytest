@@ -11,25 +11,27 @@ monster("Spiky Carnivor", {
 
 	avoids = { "fire" },
 
+	says = { "The lumbering fortress!", "Beware of my spikes!", "Zuumsh!!!" },
+
 	loot = {
-		{ "platinum coin", chance = 66.23, count = 6 },
-		{ "dark armor", chance = 13.87 },
-		{ "green glass plate", chance = 10.49, count = 2 },
-		{ "blue crystal splinter", chance = 7.59 },
-		{ "brown crystal splinter", chance = 7.33 },
-		{ "guardian shield", chance = 5.01 },
-		{ "warrior helmet", chance = 2.98 },
-		{ "rainbow quartz", chance = 2.54, count = 2 },
-		{ "talon", chance = 2 },
+		{ "platinum coin", chance = 100, count = 6 },
+		{ "dark armor", chance = 20.6 },
+		{ "green glass plate", chance = 16, count = 2 },
+		{ "blue crystal splinter", chance = 11.4 },
+		{ "brown crystal splinter", chance = 10.2 },
+		{ "guardian shield", chance = 7.37 },
+		{ "warrior helmet", chance = 4.97 },
+		{ "rainbow quartz", chance = 3.66, count = 2 },
+		{ "talon", chance = 2.95 },
+		{ "prismatic quartz", chance = 2.24 },
 		{ "glacier amulet", chance = 1.92 },
 		{ "terra amulet", chance = 1.92 },
 		{ "blue robe", chance = 1.67 },
-		{ "prismatic quartz", chance = 1.38 },
 		{ "lightning pendant", chance = 1.27 },
+		{ "terra mantle", chance = 0.845 },
+		{ "shockwave amulet", chance = 0.828 },
 		{ "doublet", chance = 0.36 },
-		{ "terra mantle", chance = 0.33 },
 		{ "buckle", chance = 0.18 },
-		{ "shockwave amulet", chance = 0.15 },
 	},
 
 	resists = { physical = 40, fire = -30 },
@@ -41,7 +43,7 @@ monster("Spiky Carnivor", {
 		{ element = "physical", damage = { 230, 380 }, chance = 10, radius = 4, effect = "groundshaker" },
 	},
 
-	armor = 71, defense = 20, mitigation = 1.94,
+	armor = 71, defense = 20, mitigation = 3.08,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
 	},

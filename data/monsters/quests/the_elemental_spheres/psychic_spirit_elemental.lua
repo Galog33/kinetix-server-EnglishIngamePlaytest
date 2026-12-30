@@ -31,5 +31,5 @@ monster("Psychic Spirit Elemental", {
 		{ element = "physical", damage = { 0, 25 }, chance = 10, range = 7, missile = "arrow" },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.3,
+	armor = 6, defense = 10, mitigation = 0.48,
 })

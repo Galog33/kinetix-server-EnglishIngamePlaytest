@@ -10,18 +10,20 @@ monster("Feversleep", {
 
 	loot = {
 		{ "gold coin", count = 100 },
-		{ "small emerald", chance = 11, count = 2 },
-		{ "small amethyst", chance = 12, count = 3 },
 		{ "platinum coin", count = 9 },
-		{ "blue robe", chance = 1.5 },
 		{ "great mana potion", chance = 40, count = 2 },
 		{ "ultimate health potion", chance = 18 },
-		{ "small topaz", chance = 16, count = 2 },
-		{ "blue crystal shard", chance = 11 },
-		{ "blue crystal splinter", chance = 13 },
 		{ "cyan crystal fragment", chance = 18 },
-		{ "trapped bad dream monster", chance = 17 },
+		{ "small topaz", chance = 16, count = 3 },
+		{ "small amethyst", chance = 15.7, count = 3 },
 		{ "bowl of terror sweat", chance = 14 },
+		{ "trapped bad dream monster", chance = 13.4 },
+		{ "blue crystal splinter", chance = 13 },
+		{ "small ruby", chance = 12.6, count = 3 },
+		{ "small emerald", chance = 11, count = 3 },
+		{ "blue crystal shard", chance = 11 },
+		{ "blue robe", chance = 1.5 },
+		{ "cluster of solace", chance = 0.734 },
 	},
 
 	resists = { physical = 15, energy = -5, earth = 100, fire = 35, ice = 5, holy = -10, death = 55 },
@@ -37,7 +39,7 @@ monster("Feversleep", {
 		{ element = "death", damage = { 150, 300 }, chance = 15, radius = 1, effect = "death area", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 73, defense = 45, mitigation = 1.1,
+	armor = 73, defense = 45, mitigation = 1.74,
 	defenses = {
 		{ heals = { 225, 350 }, chance = 20, effect = "blue magic" },
 		{ invisible = 10, chance = 8, effect = "hit area" },

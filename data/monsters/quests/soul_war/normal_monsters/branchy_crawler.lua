@@ -1,5 +1,5 @@
 monster("Branchy Crawler", {
-	health = 27000, experience = 17860, speed = 235,
+	health = 27000, experience = 17324, speed = 235,
 	outfit = { look = 1297 },
 	corpse = 33809,
 	pushes_creatures = false,
@@ -10,17 +10,18 @@ monster("Branchy Crawler", {
 	},
 
 	retarget = false,
+	flees_below = 10,
 
 	says = { "Bones are just sticks. They break easily.", "Decay!", "I'll make you crawl, too!" },
 
 	loot = {
-		{ "crystal coin", chance = 55.48 },
-		{ "gold ingot", chance = 9.09 },
-		{ "ultimate health potion", chance = 8.81, count = 8 },
-		{ "roots", chance = 6 },
+		{ "crystal coin", chance = 74.5 },
+		{ "ultimate health potion", chance = 12, count = 8 },
+		{ "gold ingot", chance = 11.8 },
+		{ "roots", chance = 7.64 },
 		{ "blue gem", chance = 1.9 },
+		{ "terra legs", chance = 1.87 },
 		{ "crawler's essence", chance = 1.45 },
-		{ "terra legs", chance = 0.97 },
 		{ "green gem", chance = 0.8 },
 		{ "hammer of wrath", chance = 0.76 },
 		{ "violet gem", chance = 0.65 },
@@ -29,6 +30,7 @@ monster("Branchy Crawler", {
 		{ "twiceslicer", chance = 0.42 },
 		{ "crystalline sword", chance = 0.39 },
 		{ "ruthless axe", chance = 0.33 },
+		{ "bag you desire", chance = 0.0018 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -5, earth = 50, fire = -9, holy = 40, death = -15 },
@@ -43,5 +45,5 @@ monster("Branchy Crawler", {
 		{ "root", chance = 1 },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.04,
+	armor = 100, defense = 100, mitigation = 4.39,
 })

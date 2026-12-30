@@ -19,24 +19,24 @@ monster("Infernalist", {
 	},
 
 	loot = {
-		{ "red tome", chance = 0.3 },
-		{ "piggy bank", chance = 0.22 },
 		{ "gold coin", chance = 56.5, count = 100 },
 		{ "gold coin", chance = 40, count = 47 },
-		{ 3051, chance = 1.8 }, -- energy ring
-		{ "skull staff", chance = 6.5 },
-		{ "magic sulphur", chance = 0.6 },
-		{ "red piece of cloth", chance = 1.42 },
 		{ "great mana potion", chance = 19.7 },
-		{ "great health potion", chance = 1.9 },
-		{ "small enchanted ruby", chance = 4.25 },
-		{ "magma boots", chance = 0.3 },
+		{ "great health potion", chance = 19.2 },
 		{ "raspberry", chance = 8.5, count = 5 },
-		{ "spellbook of mind control", chance = 0.37 },
-		{ "royal tapestry", chance = 0.52 },
+		{ "skull staff", chance = 6.5 },
+		{ "small enchanted ruby", chance = 4.25 },
+		{ 3051, chance = 1.8 }, -- energy ring
+		{ "red piece of cloth", chance = 1.42 },
 		{ 9056, chance = 0.82 }, -- black skull
-		{ "gold ingot", chance = 0.07 },
+		{ "magic sulphur", chance = 0.6 },
+		{ "royal tapestry", chance = 0.52 },
+		{ "spellbook of mind control", chance = 0.37 },
+		{ "red tome", chance = 0.3 },
+		{ "magma boots", chance = 0.3 },
+		{ "piggy bank", chance = 0.22 },
 		{ "crystal of power", chance = 0.22 },
+		{ "gold ingot", chance = 0.07 },
 	},
 
 	resists = { physical = -5, energy = 100, earth = 95, fire = 100, ice = -5, holy = 20, death = 10 },
@@ -52,7 +52,7 @@ monster("Infernalist", {
 		{ element = "physical", damage = { 100, 150 }, chance = 5, radius = 2, effect = "explosion" },
 	},
 
-	armor = 33, defense = 15, mitigation = 1.15,
+	armor = 33, defense = 15, mitigation = 1.82,
 	defenses = {
 		{ heals = { 60, 230 }, chance = 15, effect = "blue magic" },
 		{ invisible = 10, chance = 15, effect = "blue magic" },

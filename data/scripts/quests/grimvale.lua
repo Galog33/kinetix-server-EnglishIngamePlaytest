@@ -1,12 +1,13 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- Grimvale: liquid silver from the veins below the island, what the glowing
--- marks do for who found some, and the ways that the lions guard. Traps are
+-- Grimvale: the purple nightshade that blooms while the moon is full, liquid
+-- silver from the veins below the island, what the glowing marks do for who
+-- found some, and the were-creatures that count for the people there. Traps are
 -- silvered by hand or by Maeryn, and wait for Feroxa in
 -- `scripts/fights/feroxa.lua`.
 local tools, quests, items = include("tools/common"), include("tools/quests"), include("items")
-local grimvale, places = include("quests/grimvale"), include("quests/places")
+local grimvale, places, hunts = include("quests/grimvale"), include("quests/places"), include("quests/hunts")
 local at = world.position
 local MINUTE = 60
 
@@ -101,28 +102,62 @@ on.step_in({
 	end,
 })
 
------------------------------------------------------------- an ancient feud
+----------------------------------------------------- the purple nightshade
 
-local SHORTCUT = "U10_80.GrimvaleQuest.AncientFeudShortcut"
+local BUDDING, BLOOMING, GROWS_IN = 22063, 22064, 30 * MINUTE
+local NIGHTSHADES = { at(33353, 31687, 8), at(33314, 31638, 9), at(33384, 31635, 9) }
+local picked = {} -- when each was, as a key by number
 
-for _, way in ipairs({
-	{ at(33137, 32352, 5), at(33117, 32252, 10) },
-	{ at(33116, 32252, 10), at(33138, 32353, 5) },
-	{ at(33092, 32314, 11), at(33090, 32280, 12) },
-	{ at(33090, 32279, 12), at(33092, 32315, 11) },
-}) do
+local function bloom()
+	local full = grimvale.is_full_moon()
+	for number, place in ipairs(NIGHTSHADES) do
+		if full and (picked[number] or 0) + GROWS_IN <= time() then
+			places.change(BUDDING, BLOOMING, place)
+		else
+			places.change(BLOOMING, BUDDING, place)
+		end
+	end
+end
+
+on.startup(function()
+	for _, place in ipairs(NIGHTSHADES) do
+		places.put(BUDDING, place)
+	end
+	bloom()
+end)
+on.every(MINUTE, bloom)
+
+for number, place in ipairs(NIGHTSHADES) do
 	on.use({
-		position = way[1],
+		position = place,
 		run = function(use)
-			if not use.player:has_begun(SHORTCUT) then
-				use.player:message("You are not worthy to travel by the lion's roar.")
+			local player = use.player
+			if use.item:type() ~= BLOOMING then
+				player:message("This purple nightshade is currently not blooming. No blossoms can be harvested.")
 				return
 			end
-			use.player:teleport(way[2])
-			world.effect(way[2], "teleport")
+			local given, reason = player:give(grimvale.BLOSSOM)
+			if not given then
+				return player:refuse(reason)
+			end
+			picked[number] = time()
+			use.item:become(BUDDING)
+			grimvale.begin_moon(player)
+			player:message("You pick the large blooming blossom from the stem of this purple nightshade.")
 		end,
 	})
 end
+
+hunts.each({
+	monster = { "Werebadger", "Werebear", "Wereboar", "Werefox", "Werewolf" },
+	run = function(player)
+		if grimvale.get(player, "Moon") == grimvale.MOON_BEGUN and grimvale.get(player, "Beasts") < grimvale.BEASTS then
+			grimvale.set(player, "Beasts", grimvale.get(player, "Beasts") + 1)
+		end
+	end,
+})
+
+------------------------------------------------------------------ the helmet
 
 -- Moonlight crystals wake up what lies in the helmet and the figurine. What
 -- the helmet becomes was chosen before.

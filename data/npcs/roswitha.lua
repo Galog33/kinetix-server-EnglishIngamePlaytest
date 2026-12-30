@@ -22,3 +22,33 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+
+local PINT, PRICE, FREE_AGAIN = 21137, 10, 3600
+
+-- ASSUMED(15.40): her words for all of these.
+npcHandler:answers({
+	{
+		"pint", reset = true,
+		when = function(player) return player:own():wait_left("pint_of_glooth") <= 0 end,
+		text = "The first one is on the house, my dear. Drink it while it is fresh!",
+		action = function(player)
+			player:own():start_wait("pint_of_glooth", FREE_AGAIN)
+			player:own():hand(PINT)
+		end,
+	},
+	{ "pint", text = "You already had one on the house. If you are still thirsty, ask me for a {drink}.", reset = true },
+	{
+		"drink", text = ("A pint of glooth for %d gold?"):format(PRICE),
+		yes = {
+			text = function(player)
+				if not player:removeMoneyBank(PRICE) then
+					return "I'm sorry, but you don't have enough money."
+				end
+				player:own():hand(PINT)
+				return "Here you are. Drink it while it is fresh!"
+			end,
+			reset = true,
+		},
+		no = { text = "Maybe later, then.", reset = true },
+	},
+})

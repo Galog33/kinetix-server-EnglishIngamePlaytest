@@ -16,7 +16,6 @@ npc("Brasith", {
 		{ "potato", buy = 4 },
 		{ "pumpkin", buy = 10 },
 		{ "strawberry", buy = 1 },
-		{ "vial of milk", id = 2874, buy = 15, count = 9 },
 	},
 	messages = {
 		greet = "Ashari, |PLAYERNAME|.",

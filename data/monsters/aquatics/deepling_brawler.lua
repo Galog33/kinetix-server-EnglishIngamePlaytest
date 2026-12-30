@@ -9,7 +9,7 @@ monster("Deepling Brawler", {
 		places = "Fiehonja.",
 	},
 
-	flees_below = 40, steady = 95,
+	flees_below = 20, steady = 95,
 	avoids = { "energy", "poison" },
 	side = "deepling", fights = { "player", "deathling" },
 
@@ -17,20 +17,21 @@ monster("Deepling Brawler", {
 
 	loot = {
 		{ "gold coin", chance = 96, count = 44 },
-		{ 3578, chance = 19.73, count = 3 }, -- fish
-		{ "deepling scales", chance = 14.5 },
+		{ 3578, chance = 14.9, count = 3 }, -- fish
+		{ "deepling scales", chance = 9.81 },
 		{ "eye of a deepling", chance = 6.5 },
-		{ "heavy trident", chance = 2.72 },
+		{ "heavy trident", chance = 0.994 },
 		{ "fish fin", chance = 0.68 },
+		{ "small emerald", chance = 0.559 },
 	},
 
 	resists = { energy = -10, earth = -10, fire = 100, ice = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 100 }, effect = "blood" },
 		{ element = "drown", damage = { 60, 120 }, chance = 15, range = 7, effect = "energy loss", missile = "spear" },
 	},
 
-	armor = 18, defense = 18, mitigation = 0.72,
+	armor = 18, defense = 18, mitigation = 1.14,
 })

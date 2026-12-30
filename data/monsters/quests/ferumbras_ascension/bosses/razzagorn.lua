@@ -15,39 +15,45 @@ monster("Razzagorn", {
 
 	loot = {
 		{ 22516, chance = 1000 }, -- silver token
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 3031, chance = 98, count = 200 }, -- gold coin
+		{ 22193, chance = 46.1, count = 5 }, -- onyx chip
+		{ 22194, chance = 46.1, count = 5 }, -- opal
+		{ 5021, chance = 46.1, count = 5 }, -- orichalcum pearl
+		{ 239, chance = 46.1, count = 5 }, -- great health potion
+		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
+		{ "small emerald", chance = 25.6, count = 5 },
+		{ "small diamond", chance = 23.3 },
+		{ 238, chance = 23, count = 5 }, -- great mana potion
+		{ 7643, chance = 23, count = 5 }, -- ultimate health potion
+		{ "small ruby", chance = 20 },
+		{ "green gem", chance = 16.3 },
+		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
+		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
+		{ 3065, chance = 13 }, -- terra rod
 		{ 3026, chance = 12, count = 8 }, -- white pearl
 		{ 3029, chance = 12, count = 9 }, -- small sapphire
+		{ 6499, chance = 11 }, -- demonic essence
+		{ "rift lance", chance = 10 },
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 3033, chance = 10, count = 5 }, -- small amethyst
+		{ 9057, chance = 10, count = 8 }, -- small topaz
+		{ "rift crossbow", chance = 9.3 },
 		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ 3356, chance = 8 }, -- devil helmet
+		{ 7439, chance = 8 }, -- berserk potion
+		{ 7440, chance = 4 }, -- mastermind potion
+		{ 7443, chance = 4 }, -- bullseye potion
 		{ 3036, chance = 1 }, -- violet gem
 		{ 3037, chance = 1 }, -- yellow gem
 		{ 3039, chance = 1 }, -- red gem
 		{ 3041, chance = 1 }, -- blue gem
-		{ 3065, chance = 13 }, -- terra rod
-		{ 3356, chance = 8 }, -- devil helmet
-		{ 22193, chance = 46.1, count = 5 }, -- onyx chip
-		{ 22194, chance = 46.1, count = 5 }, -- opal
 		{ 22754, chance = 0.5 }, -- visage of the end days
 		{ 22762, chance = 0.5, unique = true }, -- maimer
-		{ 5021, chance = 46.1, count = 5 }, -- orichalcum pearl
-		{ 6499, chance = 11 }, -- demonic essence
-		{ 7439, chance = 8 }, -- berserk potion
-		{ 7440, chance = 4 }, -- mastermind potion
-		{ 7443, chance = 4 }, -- bullseye potion
-		{ 238, chance = 23, count = 5 }, -- great mana potion
-		{ 239, chance = 46.1, count = 5 }, -- great health potion
-		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
-		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
-		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
 		{ 3422, chance = 0.1, unique = true }, -- great shield
-		{ 7643, chance = 23, count = 5 }, -- ultimate health potion
-		{ 9057, chance = 10, count = 8 }, -- small topaz
 	},
 
 	resists = { fire = 40, holy = 10 },

@@ -13,22 +13,23 @@ monster("Goshnar's Spite", {
 
 	loot = {
 		{ "crystal coin", chance = 55, count = { 70, 75 } },
-		{ 281, chance = 1.15 }, -- giant shimmering pearl (green)
+		{ "ultimate mana potion", chance = 18, count = { 50, 100 } },
+		{ "supreme health potion", chance = 18, count = { 50, 100 } },
+		{ "ultimate spirit potion", chance = 18, count = { 50, 100 } },
+		{ "giant amethyst", chance = 16.3 },
+		{ "bullseye potion", chance = 15, count = { 10, 25 } },
+		{ "mastermind potion", chance = 15, count = { 10, 25 } },
+		{ "berserk potion", chance = 15, count = { 10, 25 } },
 		{ "giant sapphire", chance = 10 },
 		{ "giant topaz", chance = 10 },
-		{ "violet gem", chance = 6 },
 		{ "blue gem", chance = 10, count = 3 },
 		{ 3039, chance = 10, count = 3 }, -- red gem
 		{ "green gem", chance = 10, count = 3 },
 		{ "yellow gem", chance = 10, count = 3 },
-		{ "white gem", chance = 6, count = 3 },
 		{ "dragon figurine", chance = 10 },
-		{ "bullseye potion", chance = 15, count = { 10, 25 } },
-		{ "mastermind potion", chance = 15, count = { 10, 25 } },
-		{ "berserk potion", chance = 15, count = { 10, 25 } },
-		{ "ultimate mana potion", chance = 18, count = { 50, 100 } },
-		{ "supreme health potion", chance = 18, count = { 50, 100 } },
-		{ "ultimate spirit potion", chance = 18, count = { 50, 100 } },
+		{ "violet gem", chance = 6 },
+		{ "white gem", chance = 6, count = 3 },
+		{ 281, chance = 1.15 }, -- giant shimmering pearl (green)
 		{ "the skull of a beast", chance = 0.4 },
 		{ "figurine of spite", chance = 0.4 },
 		{ "spite's spirit", chance = 0.4 },
@@ -46,7 +47,7 @@ monster("Goshnar's Spite", {
 		{ frightens = 6, chance = 10 },
 	},
 
-	armor = 160, defense = 160, mitigation = 5.4,
+	armor = 160, defense = 160, mitigation = 8.6,
 	defenses = {
 		{ hastens = { by = 0.5, lasts = 10 }, every = 1, chance = 20, effect = "red magic" },
 		{ heals = { 1250, 3250 }, chance = 25, effect = "blue magic" },

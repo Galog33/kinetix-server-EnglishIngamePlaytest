@@ -17,7 +17,7 @@ monster("Haunted Treeling", {
 	loot = {
 		{ "gold coin", chance = 91.92, count = 95 },
 		{ 3139, chance = 29.19 }, -- wooden trash
-		{ "red mushroom", chance = 7.7 },
+		{ "red mushroom", chance = 7.7, count = 2 },
 		{ "health potion", chance = 5.13 },
 		{ "white mushroom", chance = 5.03, count = 2 },
 		{ "haunted piece of wood", chance = 4.95 },
@@ -40,5 +40,5 @@ monster("Haunted Treeling", {
 		{ element = "earth", damage = 0, chance = 10, radius = 1, effect = "poison area" },
 	},
 
-	armor = 20, mitigation = 0.91,
+	armor = 20, mitigation = 1.44,
 })

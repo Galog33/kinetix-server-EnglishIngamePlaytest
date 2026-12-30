@@ -18,14 +18,16 @@ monster("Arachir the Ancient One", {
 	},
 
 	loot = {
-		{ 7416, chance = 1.2 }, -- bloody edge
-		{ 236, chance = 10 }, -- strong health potion
-		{ 3114, chance = 10 }, -- skull
 		{ 3031, count = 98 }, -- gold coin
 		{ 8192 }, -- vampire lord token
 		{ 3035, chance = 50, count = 5 }, -- platinum coin
-		{ 3434, chance = 6.3 }, -- vampire shield
+		{ 236, chance = 10 }, -- strong health potion
+		{ 3114, chance = 10 }, -- skull
 		{ 3027, chance = 8.98 }, -- black pearl
+		{ 3434, chance = 6.3 }, -- vampire shield
+		{ "blood preservation", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ 3098, chance = 3 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ 7416, chance = 1.2 }, -- bloody edge
 	},
 
 	resists = { physical = 1, energy = 5, earth = 100, fire = -1, ice = 5, holy = -5, death = 100 },
@@ -37,7 +39,7 @@ monster("Arachir the Ancient One", {
 		{ element = "death", damage = { 0, 120 }, every = 1, chance = 12, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.04,
+	armor = 30, defense = 30, mitigation = 1.66,
 	defenses = {
 		{ heals = { 100, 235 }, every = 1, chance = 12, effect = "blue magic" },
 		{ invisible = 10, every = 3, chance = 25, effect = "blue magic" },

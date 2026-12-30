@@ -28,5 +28,5 @@ monster("Carrion Worm", {
 		{ "melee", damage = { 0, 45 } },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.38,
+	armor = 8, defense = 15, mitigation = 0.6,
 })

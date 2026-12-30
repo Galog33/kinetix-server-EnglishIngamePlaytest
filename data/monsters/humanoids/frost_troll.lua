@@ -33,5 +33,5 @@ monster("Frost Troll", {
 		{ "melee", damage = { 0, 20 } },
 	},
 
-	armor = 6, defense = 15, mitigation = 0.23,
+	armor = 7, defense = 15, mitigation = 0.35,
 })

@@ -302,7 +302,7 @@ impl World {
             }
             let places = self.creature(id).zip(self.creature(target));
             if let Some((from, to)) = places.map(|(id, target)| (id.position, target.position)) {
-                self.shoot(from, to, missile);
+                self.shoot(Some(id), from, to, missile);
             }
             self.suffer(target, element, damage, Some(id));
         }

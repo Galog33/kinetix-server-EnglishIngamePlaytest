@@ -13,6 +13,8 @@ monster("Insectoid Worker", {
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy" },
 
+	says = { "Klk! Klk!", "Chrrr! Chrr!" },
+
 	loot = {
 		{ "gold coin", count = 90 },
 		{ "small emerald", chance = 2.88 },
@@ -29,5 +31,5 @@ monster("Insectoid Worker", {
 		{ "melee", damage = { 0, 163 }, over_time = { condition = "poison", total = 160, every = 4 } },
 	},
 
-	armor = 30, defense = 15, mitigation = 0.91,
+	armor = 30, defense = 15, mitigation = 1.44,
 })

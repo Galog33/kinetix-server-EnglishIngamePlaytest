@@ -20,6 +20,7 @@ monster("Groam", {
 		{ "gold coin", count = 50 },
 		{ "hunting spear", chance = 31.25, count = 4 },
 		{ 3052, chance = 25 }, -- life ring
+		{ "small emerald", chance = 7 }, -- ASSUMED(15.40): the chance
 		{ "rusted armor", chance = 6.25 },
 		{ "fish fin", chance = 1.5 },
 	},

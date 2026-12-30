@@ -18,7 +18,7 @@ monster("Breach Brood", {
 		{ 3035, count = 5 }, -- platinum coin
 		{ 23535, chance = 15 }, -- energy bar
 		{ 23545, chance = 15 }, -- energy drink
-		{ 23516, chance = 15 }, -- instable proto matter
+		{ "spark sphere", chance = 14.87 },
 		{ 239, chance = 12.2 }, -- great health potion
 		{ 238, chance = 12 }, -- great mana potion
 		{ 7642, chance = 11.7 }, -- great spirit potion
@@ -30,9 +30,16 @@ monster("Breach Brood", {
 		{ 16125, chance = 6.5 }, -- cyan crystal fragment
 		{ 16119, chance = 4.4 }, -- blue crystal shard
 		{ 16121, chance = 4.1 }, -- green crystal shard
-		{ 23544, chance = 0.47 }, -- collar of red plasma
-		{ 23542, chance = 0.47 }, -- collar of blue plasma
-		{ "spark sphere", chance = 14.87 },
+		{ "blue gem", chance = 0.31 },
+		{ 23531, chance = 0.29 }, -- ring of green plasma
+		{ 23529, chance = 0.263 }, -- ring of blue plasma
+		{ 50150, chance = 0.25 }, -- ring of orange plasma
+		{ 23533, chance = 0.243 }, -- ring of red plasma
+		{ 23543, chance = 0.15 }, -- collar of green plasma
+		{ 23542, chance = 0.133 }, -- collar of blue plasma
+		{ 23544, chance = 0.123 }, -- collar of red plasma
+		{ 50152, chance = 0.117 }, -- collar of orange plasma
+		{ "lightning legs", chance = 0.103 },
 	},
 
 	resists = { physical = -5, energy = 80, earth = -5, fire = 10, ice = 25, holy = -5, death = -5 },
@@ -45,5 +52,5 @@ monster("Breach Brood", {
 		{ "breach brood reducer", chance = 20 },
 	},
 
-	armor = 53, defense = 52, mitigation = 1.46,
+	armor = 53, defense = 52, mitigation = 2.31,
 })

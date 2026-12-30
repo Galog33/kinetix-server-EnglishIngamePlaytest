@@ -27,10 +27,10 @@ monster("Damaged Worker Golem", {
 
 	loot = {
 		{ "gold coin", chance = 68.81, count = 88 },
+		{ "heavily rusted armor", chance = 10 },
+		{ "nail", chance = 1.46 },
 		{ 3091, chance = 0.57 }, -- sword ring
 		{ "iron ore", chance = 0.4 },
-		{ "nail", chance = 1.46 },
-		{ "heavily rusted armor", chance = 0.79 },
 		{ "gear crystal", chance = 0.2 },
 	},
 
@@ -42,7 +42,7 @@ monster("Damaged Worker Golem", {
 		{ element = "physical", damage = { 0, 45 }, chance = 15, range = 7, missile = "small stone" },
 	},
 
-	armor = 16, defense = 25, mitigation = 0.33,
+	armor = 16, defense = 25, mitigation = 0.52,
 	defenses = {
 		{ heals = { 5, 11 }, chance = 10, effect = "blue magic" },
 	},

@@ -19,32 +19,50 @@ monster("The Scourge of Oblivion", {
 	loot = {
 		{ "platinum coin", count = 15 },
 		{ "crystal coin", count = 7 },
-		{ "green crystal shard", count = 3 },
-		{ "violet crystal shard", count = 3 },
-		{ 23516 }, -- instable proto matter
 		{ "plasmatic lightning" },
 		{ "emerald bangle" },
-		{ "royal star", chance = 66.666, count = 100 },
-		{ "small amethyst", chance = 66.666, count = 12 },
-		{ "silver token", chance = 66.666, count = 12 },
-		{ "mastermind potion", chance = 66.666, count = 10 },
-		{ "ultimate mana potion", chance = 66.666, count = 6 },
-		{ "giant emerald", chance = 66.666 },
-		{ 3039, chance = 66.666 }, -- red gem
-		{ "small ruby", chance = 33.333, count = 12 },
+		{ "spark sphere" },
+		{ "silver token", chance = 94.8, count = 12 },
+		{ "blue crystal shard", chance = 66.6, count = 3 },
+		{ "green crystal shard", count = 3, chance = 62.8 },
+		{ "violet crystal shard", count = 3, chance = 60.7 },
+		{ "giant sapphire", chance = 45.9 },
+		{ "royal star", chance = 39.3, count = 100 },
+		{ "ultimate mana potion", chance = 35.9, count = 6 },
 		{ "bullseye potion", chance = 33.333, count = 10 },
 		{ "gold token", chance = 33.333, count = 8 },
 		{ "supreme health potion", chance = 33.333, count = 6 },
-		{ "blue crystal shard", chance = 33.333, count = 3 },
-		{ "giant sapphire", chance = 33.333 },
-		{ "green gem", chance = 33.333 },
-		{ 23542, chance = 33.333 }, -- collar of blue plasma
 		{ "huge chunk of crude iron", chance = 33.333 },
-		{ "magic sulphur", chance = 33.333 },
-		{ "ring of the sky", chance = 33.333 },
-		{ "ultimate spirit potion", chance = 15, count = 20 },
+		{ "giant ruby", chance = 31 },
+		{ "ultimate spirit potion", chance = 26.9, count = 20 },
+		{ "small amethyst", chance = 23.8, count = 12 },
+		{ "gold ingot", chance = 21 },
+		{ "mastermind potion", chance = 20, count = 10 },
+		{ "giant emerald", chance = 19.3 },
+		{ "skull staff", chance = 18.6 },
+		{ "berserk potion", chance = 18.3 },
+		{ 3039, chance = 17.9 }, -- red gem
+		{ "yellow gem", chance = 17.6 },
+		{ "small ruby", chance = 17.6, count = 12 },
+		{ "small topaz", chance = 15.9 },
 		{ "small diamond", chance = 15, count = 12 },
 		{ "small emerald", chance = 15, count = 12 },
+		{ 23542, chance = 14.5 }, -- collar of blue plasma
+		{ 23543, chance = 12.8 }, -- collar of green plasma
+		{ 282, chance = 12.4 }, -- giant shimmering pearl
+		{ "green gem", chance = 11 },
+		{ "blue gem", chance = 10.7 },
+		{ 23544, chance = 10.7 }, -- collar of red plasma
+		{ "magic sulphur", chance = 7.59 },
+		{ 23477, chance = 7.24 }, -- void boots
+		{ "ring of the sky", chance = 7.24 },
+		{ 23533, chance = 6.55 }, -- ring of red plasma
+		{ "soul stone", chance = 6.21 },
+		{ 23531, chance = 5.86 }, -- ring of green plasma
+		{ 23529, chance = 5.86 }, -- ring of blue plasma
+		{ "violet gem", chance = 5.52 },
+		{ "rift bow", chance = 5.52 },
+		{ "spellbook of lost souls", chance = 5.17 },
 		{ "rift shield", chance = 5 },
 		{ 281, chance = 5 }, -- giant shimmering pearl (green)
 		{ 3341, chance = 5 }, -- arcane staff
@@ -54,9 +72,11 @@ monster("The Scourge of Oblivion", {
 		{ "piggy bank", chance = 5 },
 		{ "mysterious remains", chance = 5 },
 		{ "energy bar", chance = 5 },
+		{ "rift crossbow", chance = 4.48 },
+		{ "rift lance", chance = 2.67 },
+		{ "abyss hammer", chance = 1.12 },
 		{ "library ticket", chance = 0.5, unique = true },
 		{ 8104, chance = 0.5, unique = true }, -- calamity
-		{ "spark sphere" },
 	},
 
 	reflects = { physical = 100, energy = 100, earth = 100, fire = 100, ["life drain"] = 100, ["mana drain"] = 100, drown = 100, ice = 100, holy = 100, death = 100 },

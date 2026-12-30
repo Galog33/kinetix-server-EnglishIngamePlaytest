@@ -1,18 +1,19 @@
 monster("Armenius (Creature)", {
+	name = "Armenius",
 	description = "Armenius",
 	health = 550, experience = 500, speed = 110,
 	outfit = { look = 68 },
 	race = "undead",
 	corpse = 6006,
-	reward_boss = true,
 
 	retarget = { every = 5, chance = 8 },
 
-	says = { "You know what, I changed my mind. BRING IT!" },
-
-	loot = {
-		{ 3434, chance = 5.23 }, -- vampire shield
+	says = {
+		"You know what, I changed my mind. BRING IT!",
+		"You little fool will see what you get for messing with us.",
+		"Not even Julius will be able to stop us!",
 	},
+	shouts = { "BLOOD!" },
 
 	resists = { holy = -50 },
 	immune = { "paralysis", "invisibility" },

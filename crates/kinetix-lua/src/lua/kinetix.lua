@@ -879,6 +879,23 @@ function on.lifted(given)
 	end, run), "on.lifted")
 end
 
+local sinks = {}
+
+-- A player throws something where it is lost, as into water: `event.player`, the
+-- `event.type` of what it was, `event.count` and `event.position`.
+function on.sunk(run)
+	if type(run) ~= "function" then
+		fail("on.sunk needs a function")
+	end
+	sinks[#sinks + 1] = kinetix.keep(run)
+end
+
+function before.sunk(player, kind, count, x, y, z)
+	if #sinks > 0 then
+		each_of(sinks, "sunk", { player = player, type = kind, count = count, position = position(x, y, z) })
+	end
+end
+
 -- A player puts on an item of a type, or takes it off: `event.player`,
 -- `event.item` and the number of the slot.
 for name, event in pairs({ worn = "worn", taken_off = "taken_off" }) do

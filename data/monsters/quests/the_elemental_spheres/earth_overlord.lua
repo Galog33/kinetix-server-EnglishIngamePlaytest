@@ -12,12 +12,13 @@ monster("Earth Overlord", {
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "gold coin", count = 68 },
-		{ "platinum coin", chance = 33.333, count = 3 },
-		{ "terra mantle", chance = 1.923 },
 		{ "mother soil" },
+		{ "platinum coin", chance = 33.333, count = 3 },
 		{ "lump of earth", chance = 33.333 },
 		{ "shiny stone", chance = 8.333 },
+		{ "terra mantle", chance = 1.923 },
 		{ 12600, chance = 0.552 }, -- coal
+		{ "swamplair armor", chance = 0.5 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 100, fire = -25, ice = 20, death = 20 },

@@ -20,34 +20,40 @@ monster("Terofar", {
 		{ 20063 }, -- dream matter
 		{ 6499 }, -- demonic essence
 		{ 5954 }, -- demon horn
-		{ 20276, chance = 3.56 }, -- dream warden mask
 		{ 3031, count = 200 }, -- gold coin
 		{ 3035, count = 50 }, -- platinum coin
-		{ 238, chance = 33.33, count = 10 }, -- great mana potion
-		{ 7643, chance = 3.89, count = 10 }, -- ultimate health potion
-		{ 7642, chance = 2.78, count = 5 }, -- great spirit potion
-		{ 16119, chance = 22.22, count = 8 }, -- blue crystal shard
-		{ 16120, chance = 33.33, count = 8 }, -- violet crystal shard
 		{ 16121, chance = 44.44, count = 8 }, -- green crystal shard
-		{ 9058, chance = 16.67 }, -- gold ingot
 		{ 281, chance = 38.89 }, -- giant shimmering pearl (green)
 		{ 282, chance = 38.89 }, -- giant shimmering pearl (brown)
-		{ 3420, chance = 11.11 }, -- demon shield
+		{ 238, chance = 33.33, count = 10 }, -- great mana potion
+		{ 16120, chance = 33.33, count = 8 }, -- violet crystal shard
+		{ 16119, chance = 22.22, count = 8 }, -- blue crystal shard
 		{ 3415, chance = 22.22 }, -- guardian shield
-		{ 3419, chance = 11.11 }, -- crown shield
-		{ 3414, chance = 0.96 }, -- mastermind shield
-		{ 8063, chance = 5.56 }, -- paladin armor
-		{ 8051, chance = 11.11 }, -- voltage armor
-		{ 8049, chance = 6.11 }, -- lavos armor
+		{ 9058, chance = 16.67 }, -- gold ingot
 		{ 3038, chance = 16.67 }, -- green gem
+		{ 3420, chance = 11.11 }, -- demon shield
+		{ 3419, chance = 11.11 }, -- crown shield
+		{ 8051, chance = 11.11 }, -- voltage armor
 		{ 3041, chance = 11.11 }, -- blue gem
-		{ 8054, chance = 0.41 }, -- earthborn titan armor
-		{ 3366, chance = 0.61 }, -- magic plate armor
-		{ 3554, chance = 0.91 }, -- steel boots
-		{ 3392, chance = 0.91 }, -- royal helmet
+		{ "small amethyst", chance = 8.8, count = 9 }, -- ASSUMED(15.40): the chance
+		{ "small topaz", chance = 8, count = 12 }, -- ASSUMED(15.40): the chance
+		{ "small sapphire", chance = 8, count = 17 }, -- ASSUMED(15.40): the chance
+		{ "small ruby", chance = 7.1, count = 20 }, -- ASSUMED(15.40): the chance
+		{ "small emerald", chance = 7, count = 25 }, -- ASSUMED(15.40): the chance
+		{ "small diamond", chance = 6.9, count = 4 }, -- ASSUMED(15.40): the chance
+		{ 8049, chance = 6.11 }, -- lavos armor
+		{ 8063, chance = 5.56 }, -- paladin armor
+		{ 7643, chance = 3.89, count = 10 }, -- ultimate health potion
+		{ 20276, chance = 3.56 }, -- dream warden mask
 		{ 813, chance = 2.91 }, -- terra boots
+		{ 7642, chance = 2.78, count = 5 }, -- great spirit potion
 		{ 3079, chance = 1.91 }, -- boots of haste
 		{ 5741, chance = 1.91 }, -- skull helmet
+		{ 3414, chance = 0.96 }, -- mastermind shield
+		{ 3554, chance = 0.91 }, -- steel boots
+		{ 3392, chance = 0.91 }, -- royal helmet
+		{ 3366, chance = 0.61 }, -- magic plate armor
+		{ 8054, chance = 0.41 }, -- earthborn titan armor
 	},
 
 	resists = { energy = 50, earth = 50, fire = 50, ice = 50, holy = 50, death = 50 },

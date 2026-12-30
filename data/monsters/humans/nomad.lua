@@ -2,10 +2,10 @@ monster("Nomad", {
 	health = 160, experience = 60, speed = 95,
 	outfit = { look = 146, head = 97, body = 39, legs = 40, feet = 3, addons = 3 },
 	corpse = 18185,
-	mana = 420, summonable = true, convinceable = true, pushable = true, pushes_creatures = false,
+	pushes_items = false, mana = 420, summonable = true, convinceable = true, pushable = true, pushes_creatures = false,
 
 	bestiary = {
-		number = 310, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "uncommon",
+		number = 310, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2,
 		places = "Ankrahmun Pharaoh Tombs, Deeper Drefia, Kha'zeel Mountains, Northern Darama Desert, Southern Darama Desert, Yalahar Foreigner Quarter, Yalahar Trade Quarter.",
 	},
 
@@ -40,5 +40,5 @@ monster("Nomad", {
 		{ element = "physical", damage = 0, chance = 10, radius = 1, effect = "white sound" },
 	},
 
-	armor = 15, defense = 15,
+	armor = 6, defense = 15, mitigation = 0.64,
 })

@@ -18,7 +18,7 @@ monster("Scissorion", {
 		{ element = "earth", damage = { 40, 100 }, chance = 15, range = 1, effect = "green rings" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1,
+	armor = 30, defense = 30, mitigation = 1.59,
 	defenses = {
 		{ invisible = 10, chance = 10, effect = "blue magic" },
 	},

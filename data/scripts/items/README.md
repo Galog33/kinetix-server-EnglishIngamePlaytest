@@ -18,6 +18,8 @@ Cada arquivo cuida de um assunto, e quase todos são listas: para mudar um núme
 | Massa, forno, moinho e o que sai deles | `cooking.lua` |
 | Vasos de flores e sementes de gelo | `../../lib/items/flower_pots.lua`, `ice_flower_seeds.lua` |
 | Itens que domam montarias, com a chance de cada um | `taming.lua` |
+| Pequenos feitos: caixotes, fruto proibido, hipopótamos, buracos de árvores | `small_deeds.lua` |
+| Retalhos que viram a roupa Illuminated Warrior | `radiant_attire.lua` |
 | Kits de móveis e rojões | `furniture_kits.lua`, `fireworks.lua` |
 | Instrumentos musicais | `../../lib/items/instruments.lua` |
 | Pergaminho do templo e pedra do aventureiro | `homeward.lua` |

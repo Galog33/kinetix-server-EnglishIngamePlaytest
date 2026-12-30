@@ -37,5 +37,5 @@ monster("Chakoya Toolshaper", {
 		{ element = "physical", damage = { 0, 45 }, chance = 10, range = 7, radius = 1, missile = "small stone", aim = "target" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.23,
+	armor = 7, defense = 10, mitigation = 0.35,
 })

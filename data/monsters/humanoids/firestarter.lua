@@ -44,5 +44,5 @@ monster("Firestarter", {
 		{ leaves = "fire field", chance = 10, radius = 1, missile = "fire", aim = "target" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.51,
+	armor = 15, defense = 15, mitigation = 0.8,
 })

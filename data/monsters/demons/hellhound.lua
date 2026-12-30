@@ -14,44 +14,44 @@ monster("Hellhound", {
 	shouts = { "GROOOOWL!" },
 
 	loot = {
-		{ 7426, chance = 1.76 }, -- amber staff
+		{ 3035, chance = 88, count = 7 }, -- platinum coin
+		{ 238, chance = 26.4, count = 3 }, -- great mana potion
+		{ 3582, chance = 26.4, count = 14 }, -- ham
 		{ 7368, chance = 22, count = 10 }, -- assassin star
-		{ 3116, chance = 0.792 }, -- big bone
-		{ 3027, chance = 8.096, count = 4 }, -- black pearl
-		{ 16131, chance = 11 }, -- blazing bone
 		{ 6558, chance = 17.6, count = 2 }, -- flask of demonic blood
 		{ 6499, chance = 17.6 }, -- demonic essence
-		{ 4871, chance = 0.352 }, -- explorer brooch
-		{ 9636, chance = 8.8 }, -- fiery heart
-		{ 3280, chance = 6.16 }, -- fire sword
-		{ 3281, chance = 0.88 }, -- giant sword
-		{ 9058, chance = 1.32 }, -- gold ingot
-		{ 238, chance = 26.4, count = 3 }, -- great mana potion
 		{ 7642, chance = 17.6 }, -- great spirit potion
-		{ 3038, chance = 0.88 }, -- green gem
-		{ 3582, chance = 26.4, count = 14 }, -- ham
-		{ 5925, chance = 8.8 }, -- hardened bone
 		{ 9637, chance = 17.6 }, -- hellhound slobber
-		{ 3318, chance = 6.6 }, -- knight axe
-		{ 817, chance = 2.64 }, -- magma amulet
-		{ 818, chance = 1.32 }, -- magma boots
-		{ 826, chance = 0.704 }, -- magma coat
-		{ 821, chance = 0.88 }, -- magma legs
-		{ 827, chance = 0.792 }, -- magma monocle
-		{ 7421, chance = 0.88 }, -- onyx flail
-		{ 3035, chance = 88, count = 7 }, -- platinum coin
-		{ 3039, chance = 3.96 }, -- red gem
-		{ 6553, chance = 0.88 }, -- ruthless axe
-		{ 3032, chance = 8.8, count = 3 }, -- small emerald
-		{ 3030, chance = 8.8, count = 3 }, -- small ruby
-		{ 9057, chance = 8.8, count = 3 }, -- small topaz
 		{ 5944, chance = 17.6 }, -- soul orb
 		{ 7643, chance = 14.08 }, -- ultimate health potion
-		{ 3071, chance = 6.16 }, -- wand of inferno
-		{ 3037, chance = 3.96 }, -- yellow gem
-		{ 5911, chance = 2.64 }, -- red piece of cloth
-		{ 5910, chance = 4.4 }, -- green piece of cloth
+		{ 16131, chance = 11 }, -- blazing bone
+		{ 3027, chance = 10.3, count = 4 }, -- black pearl
+		{ 9636, chance = 8.8 }, -- fiery heart
+		{ 5925, chance = 8.8 }, -- hardened bone
+		{ 3071, chance = 7.97 }, -- wand of inferno
+		{ 3318, chance = 6.6 }, -- knight axe
+		{ 3280, chance = 6.16 }, -- fire sword
 		{ 5914, chance = 5.28 }, -- yellow piece of cloth
+		{ 5910, chance = 4.4 }, -- green piece of cloth
+		{ 3039, chance = 3.96 }, -- red gem
+		{ 3032, chance = 3.41, count = 3 }, -- small emerald
+		{ 5911, chance = 3.37 }, -- red piece of cloth
+		{ 9057, chance = 3.01, count = 3 }, -- small topaz
+		{ 3030, chance = 2.96, count = 3 }, -- small ruby
+		{ 817, chance = 2.64 }, -- magma amulet
+		{ 9058, chance = 2.52 }, -- gold ingot
+		{ 7426, chance = 1.76 }, -- amber staff
+		{ 818, chance = 1.32 }, -- magma boots
+		{ 821, chance = 1.3 }, -- magma legs
+		{ 3037, chance = 0.973 }, -- yellow gem
+		{ 3281, chance = 0.88 }, -- giant sword
+		{ 3038, chance = 0.88 }, -- green gem
+		{ 7421, chance = 0.88 }, -- onyx flail
+		{ 6553, chance = 0.88 }, -- ruthless axe
+		{ 3116, chance = 0.792 }, -- big bone
+		{ 827, chance = 0.792 }, -- magma monocle
+		{ 826, chance = 0.704 }, -- magma coat
+		{ 4871, chance = 0.352 }, -- explorer brooch
 	},
 
 	resists = { energy = 10, earth = 20, fire = 100, ice = -5, holy = -5 },
@@ -67,7 +67,7 @@ monster("Hellhound", {
 		{ element = "earth", damage = { 300, 549 }, chance = 5, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 60, defense = 40, mitigation = 2.75,
+	armor = 60, defense = 40, mitigation = 4.39,
 	defenses = {
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 220, 425 }, chance = 20, effect = "blue magic" },

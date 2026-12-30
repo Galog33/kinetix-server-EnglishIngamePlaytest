@@ -26,6 +26,9 @@ monster("Zarabustor", {
 		{ 825, chance = 3.04 }, -- lightning robe
 		{ 3006, chance = 2.42 }, -- ring of the sky
 		{ 3360, chance = 2.24 }, -- golden armor
+		{ "might ring", chance = 1.3 }, -- ASSUMED(15.40): the chance
+		{ "lightning legs", chance = 0.92 }, -- ASSUMED(15.40): the chance
+		{ "spellbook of mind control", chance = 0.73 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -5, energy = 100, earth = 95, fire = 100, ice = 100, holy = -5 },

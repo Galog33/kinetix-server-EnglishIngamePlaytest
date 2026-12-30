@@ -26,7 +26,7 @@ const HER_PILLOW: u16 = 12;
 const HER_BLANKET: u16 = 13;
 const HIS_PILLOW: u16 = 14;
 const HIS_BLANKET: u16 = 15;
-const KIT: u16 = 23398;
+const KIT: u16 = 23473;
 const HOUSE: u32 = 7;
 
 const FILE: &str = r#"<items>

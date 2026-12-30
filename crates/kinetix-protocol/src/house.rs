@@ -106,8 +106,10 @@ pub struct HouseLimits {
     pub auctioned: Vec<u32>,
 }
 
-/// ASSUMED(15.40): the order of the six numbers, as Canary has it. It tells
-/// the houses of this world from those of all; the account has only these.
+/// The client takes the six numbers as two groups of three: what the account
+/// has and what it may have.
+/// ASSUMED(15.40): the order in each group. It would tell the houses of this
+/// world from those of all; the account has only these.
 pub fn house_limits(writer: &mut Writer, limits: &HouseLimits) {
     writer
         .u8(0xC6)
@@ -169,6 +171,7 @@ pub enum Plans<'a> {
     },
     Transfer {
         date: u32,
+        accepted: bool,
         to: &'a str,
         price: u64,
         /// Why it cannot be accepted, for the one who gets it.
@@ -220,10 +223,13 @@ pub fn houses(writer: &mut Writer, houses: &[HouseView<'_>]) {
                         date,
                         to,
                         price,
+                        accepted,
                         reason,
                     } => {
-                        // ASSUMED(15.40): the flag, always false in Canary.
-                        writer.u32(*date).text(to).bool(false).u64(*price);
+                        // ASSUMED(15.40): the client gives no name to the flag;
+                        // whether it was accepted is all that is not told.
+                        writer.u32(*date).text(to);
+                        writer.bool(*accepted).u64(*price);
                         writer.bool(reason.is_some());
                         if let Some(reason) = reason {
                             // Nor rejecting it.
@@ -316,11 +322,12 @@ mod tests {
             date: 7,
             to: "B",
             price: 4,
+            accepted: true,
             reason: Some(9),
         };
         let expected = [
             &[3, 1, 0, b'A', 9, 0, 0, 0, 0][..],
-            &[7, 0, 0, 0, 1, 0, b'B', 0],
+            &[7, 0, 0, 0, 1, 0, b'B', 1],
             &[4, 0, 0, 0, 0, 0, 0, 0, 1, 9, 0],
         ];
         assert_eq!(bytes(owned(false, transfer)), expected.concat());

@@ -21,17 +21,18 @@ monster("Morguthis", {
 	},
 
 	loot = {
-		{ 3019, chance = 0.5 }, -- demonbone amulet
-		{ "black pearl", chance = 7 },
+		{ "sword hilt" },
 		{ "gold coin", chance = 50, count = 80 },
 		{ "gold coin", chance = 50, count = 73 },
+		{ "assassin star", chance = 9.81, count = 3 },
+		{ "great health potion", chance = 9.55 },
+		{ "black pearl", chance = 7 },
 		{ "stone skin amulet", chance = 7 },
-		{ "sword hilt" },
 		{ "knight axe", chance = 7 },
-		{ "ravager's axe", chance = 0.3 },
+		{ 3019, chance = 0.5 }, -- demonbone amulet
 		{ "steel boots", chance = 0.5 },
-		{ "assassin star", chance = 0.5, count = 3 },
-		{ "great health potion", chance = 1.5 },
+		{ "ravager's axe", chance = 0.3 },
+		{ "mini mummy", chance = 0.133 },
 	},
 
 	resists = { energy = 52, earth = -15, fire = 60, ice = 62, holy = -22, death = 100 },

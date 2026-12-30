@@ -16,7 +16,7 @@ monster("Instable Breach Brood", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 20, count = 2 }, -- platinum coin
+		{ 3035, chance = 69.7, count = 2 }, -- platinum coin
 		{ 23521, chance = 10.2 }, -- crystal bone
 		{ 23506, chance = 10.1 }, -- plasma pearls
 		{ 23545, chance = 4.9 }, -- energy drink
@@ -24,9 +24,9 @@ monster("Instable Breach Brood", {
 		{ 238, chance = 4.4 }, -- great mana potion
 		{ 23535, chance = 4.2 }, -- energy bar
 		{ 239, chance = 4.2 }, -- great health potion
+		{ 16124, chance = 3.96 }, -- blue crystal splinter
 		{ 16121, chance = 3.4 }, -- green crystal shard
 		{ 16125, chance = 3.3 }, -- cyan crystal fragment
-		{ 16124, chance = 2.6 }, -- blue crystal splinter
 		{ 16119, chance = 2.1 }, -- blue crystal shard
 	},
 
@@ -40,5 +40,5 @@ monster("Instable Breach Brood", {
 		{ "breach brood reducer", chance = 20 },
 	},
 
-	armor = 43, defense = 35, mitigation = 1.32,
+	armor = 43, defense = 35, mitigation = 2.09,
 })

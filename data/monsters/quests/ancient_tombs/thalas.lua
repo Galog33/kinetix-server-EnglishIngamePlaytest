@@ -14,17 +14,18 @@ monster("Thalas", {
 	says = { "You will become a feast for my maggots!" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 80 },
-		{ "gold coin", chance = 50, count = 80 },
-		{ "small emerald", chance = 7, count = 3 },
-		{ "green gem", chance = 0.5 },
-		{ 3049, chance = 1.5 }, -- stealth ring
-		{ 3053, chance = 7 }, -- time ring
 		{ "cobrafang dagger" },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "gold coin", chance = 50, count = 80 },
+		{ "poison dagger", chance = 20.9 },
+		{ "great health potion", chance = 8 },
+		{ "small emerald", chance = 7, count = 3 },
+		{ 3053, chance = 7 }, -- time ring
+		{ 3049, chance = 1.5 }, -- stealth ring
+		{ "green gem", chance = 0.5 },
 		{ "serpent sword", chance = 0.5 },
-		{ "poison dagger", chance = 7 },
 		{ "djinn blade", chance = 0.2 },
-		{ "great health potion", chance = 1.5 },
+		{ "mini mummy", chance = 0.01 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 100, fire = -23 },

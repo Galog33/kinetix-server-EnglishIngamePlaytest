@@ -2,6 +2,7 @@ monster("Iks Churrascan", {
 	health = 1520, experience = 0, speed = 105,
 	outfit = { look = 1587 },
 	corpse = 42061,
+	prey = false,
 
 	bestiary = {
 		number = 2350, class = "undead", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
@@ -21,6 +22,7 @@ monster("Iks Churrascan", {
 		{ "onyx chip", chance = 3.89 },
 		{ "small ruby", chance = 3.54 },
 		{ "opal", chance = 3.37 },
+		{ "stone skin amulet", chance = 2.61 },
 	},
 
 	resists = { physical = 5, energy = -5, fire = 5, ice = -5, death = -10 },
@@ -32,5 +34,5 @@ monster("Iks Churrascan", {
 		{ element = "physical", damage = { 100, 160 }, chance = 15, range = 1, effect = "explosion hit" },
 	},
 
-	armor = 36, defense = 25, mitigation = 1.32,
+	armor = 36, defense = 25, mitigation = 2.09,
 })

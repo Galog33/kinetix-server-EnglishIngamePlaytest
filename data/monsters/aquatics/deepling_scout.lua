@@ -8,7 +8,7 @@ monster("Deepling Scout", {
 		places = "Fiehonja, Sunken Mines near Dwarf Mines.",
 	},
 
-	flees_below = 50,
+	flees_below = 20,
 	avoids = { "energy", "poison" },
 	side = "deepling", fights = { "player", "deathling" },
 
@@ -39,5 +39,5 @@ monster("Deepling Scout", {
 		{ element = "drown", damage = { 0, 110 }, chance = 15, range = 7, effect = "energy loss", missile = "spear" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.56,
+	armor = 7, defense = 10, mitigation = 0.89,
 })

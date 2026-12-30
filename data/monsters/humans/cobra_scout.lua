@@ -15,20 +15,20 @@ monster("Cobra Scout", {
 
 	loot = {
 		{ "platinum coin", chance = 74, count = 9 },
-		{ "earth arrow", chance = 19.49, count = 28 },
-		{ "stone skin amulet", chance = 6.8 },
-		{ "gold ingot", chance = 5.75 },
-		{ "cheesy figurine", chance = 13.8 },
 		{ "opal", chance = 23.8, count = 5 },
+		{ "earth arrow", chance = 19.49, count = 28 },
 		{ "cobra crest", chance = 15.45 },
-		{ "small emerald", chance = 3, count = 2 },
-		{ "violet gem", chance = 1.3 },
-		{ "yellow gem", chance = 3.06 },
-		{ "green gem", chance = 1.21 },
-		{ 3039, chance = 4.8 }, -- red gem
+		{ "cheesy figurine", chance = 13.8 },
+		{ "gold ingot", chance = 5.75 },
 		{ "sacred tree amulet", chance = 5.1 },
+		{ 3039, chance = 4.8 }, -- red gem
+		{ "yellow gem", chance = 3.06 },
+		{ "small emerald", chance = 3, count = 2 },
 		{ "green crystal shard", chance = 2.13 },
+		{ "violet gem", chance = 1.3 },
+		{ "green gem", chance = 1.21 },
 		{ 23533, chance = 0.74 }, -- ring of red plasma
+		{ "stone skin amulet", chance = 0.685 },
 	},
 
 	resists = { earth = 100 },
@@ -41,5 +41,5 @@ monster("Cobra Scout", {
 		{ element = "physical", damage = { 300, 380 }, chance = 12, radius = 3, effect = "groundshaker" },
 	},
 
-	armor = 81, defense = 81, mitigation = 2.16,
+	armor = 81, defense = 81, mitigation = 3.45,
 })

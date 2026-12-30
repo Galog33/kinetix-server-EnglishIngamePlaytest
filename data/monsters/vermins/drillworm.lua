@@ -18,20 +18,21 @@ monster("Drillworm", {
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 50 },
-		{ 3456, chance = 5.28 }, -- pick
-		{ "worm", chance = 4.58, count = 5 },
-		{ "iron ore", chance = 1.75 },
-		{ "spiked squelcher", chance = 0.54 },
-		{ "terra amulet", chance = 2.36 },
 		{ "lump of earth", chance = 15 },
-		{ "clay lump", chance = 0.7 },
 		{ 12600, chance = 12.13 }, -- coal
 		{ "green crystal splinter", chance = 9.78 },
-		{ "brown crystal splinter", chance = 9.26 },
 		{ "blue crystal splinter", chance = 9.61 },
-		{ "pulverized ore", chance = 5.4 },
+		{ "brown crystal splinter", chance = 9.26 },
 		{ "vein of ore", chance = 7.28 },
+		{ "pulverized ore", chance = 5.4 },
+		{ 3456, chance = 5.28 }, -- pick
 		{ "drill bolt", chance = 4.87, count = 2 },
+		{ "worm", chance = 4.58, count = 5 },
+		{ 3097, chance = 2.43 }, -- dwarven ring
+		{ "terra amulet", chance = 2.36 },
+		{ "iron ore", chance = 1.75 },
+		{ "clay lump", chance = 0.7 },
+		{ "spiked squelcher", chance = 0.54 },
 	},
 
 	resists = { energy = 15, earth = 100, fire = -5, ice = 16, holy = 15, death = 15 },
@@ -44,5 +45,5 @@ monster("Drillworm", {
 		{ element = "earth", damage = { 100, 150 }, chance = 15, radius = 3, effect = "poison area", aim = "target" },
 	},
 
-	armor = 41, defense = 35, mitigation = 1.26,
+	armor = 41, defense = 35, mitigation = 2,
 })

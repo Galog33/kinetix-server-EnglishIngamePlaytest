@@ -25,5 +25,5 @@ monster("Lesser Fire Devil", {
 		{ element = "fire", damage = { 4, 12 }, chance = 35, range = 7, radius = 2, effect = "fire attack", missile = "fire", aim = "target" },
 	},
 
-	armor = 9, defense = 9, mitigation = 0.38,
+	armor = 9, defense = 9, mitigation = 0.61,
 })

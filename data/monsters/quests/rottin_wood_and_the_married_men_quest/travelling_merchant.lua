@@ -15,5 +15,5 @@ monster("Travelling Merchant", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 5, missile = "throwing knife" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.28,
+	armor = 10, defense = 10, mitigation = 0.45,
 })

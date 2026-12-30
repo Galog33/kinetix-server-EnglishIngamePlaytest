@@ -29,7 +29,7 @@ monster("Captain Jones", {
 		{ becomes = { monster = "Skeleton", lasts = 4 }, chance = 5, range = 3, missile = "explosion", aim = "target" },
 	},
 
-	mitigation = 0.99,
+	mitigation = 1.58,
 	defenses = {
 		{ heals = { 40, 70 }, chance = 5, effect = "blue magic" },
 	},

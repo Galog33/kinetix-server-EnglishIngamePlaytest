@@ -15,17 +15,35 @@ monster("Furyosa", {
 	loot = {
 		{ 3031, count = 200 }, -- gold coin
 		{ 8016, count = 5 }, -- jalapeno pepper
-		{ 19083, chance = 45 }, -- silver raid token
 		{ 3035, chance = 85, count = 25 }, -- platinum coin
+		{ 19083, chance = 45 }, -- silver raid token
 		{ 6558, chance = 35, count = 3 }, -- flask of demonic blood
 		{ 6499, chance = 22.5 }, -- demonic essence
-		{ 5911, chance = 4 }, -- red piece of cloth
 		{ 5944, chance = 21.5 }, -- soul orb
-		{ 5944, chance = 0.05 }, -- soul orb
+		{ "great spirit potion", chance = 21, count = 9 }, -- ASSUMED(15.40): the chance
+		{ "ultimate health potion", chance = 15, count = 9 }, -- ASSUMED(15.40): the chance
+		{ "great mana potion", chance = 13, count = 5 }, -- ASSUMED(15.40): the chance
+		{ "assassin star", chance = 9.1, count = 16 }, -- ASSUMED(15.40): the chance
+		{ "gold ingot", chance = 9 }, -- ASSUMED(15.40): the chance
+		{ "small topaz", chance = 8, count = 8 }, -- ASSUMED(15.40): the chance
+		{ "small sapphire", chance = 8, count = 5 }, -- ASSUMED(15.40): the chance
+		{ "small ruby", chance = 7.1, count = 7 }, -- ASSUMED(15.40): the chance
+		{ "small diamond", chance = 6.9, count = 9 }, -- ASSUMED(15.40): the chance
+		{ 5911, chance = 4 }, -- red piece of cloth
+		{ "white piece of cloth", chance = 3.8 }, -- ASSUMED(15.40): the chance
+		{ "yellow piece of cloth", chance = 3.2 }, -- ASSUMED(15.40): the chance
+		{ "golden legs", chance = 3 }, -- ASSUMED(15.40): the chance
+		{ "fire sword", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "noble axe", chance = 1.4 }, -- ASSUMED(15.40): the chance
+		{ "wand of everblazing", chance = 1.2 }, -- ASSUMED(15.40): the chance
+		{ "magma coat", chance = 1.2 }, -- ASSUMED(15.40): the chance
+		{ "assassin dagger", chance = 0.98 }, -- ASSUMED(15.40): the chance
+		{ "magma legs", chance = 0.91 }, -- ASSUMED(15.40): the chance
 		{ 3007, chance = 0.41 }, -- crystal ring
-		{ 6300, chance = 0.06 }, -- death ring
 		{ 3439, chance = 0.1 }, -- phoenix shield
 		{ 19391, chance = 0.1 }, -- furious frock
+		{ 6300, chance = 0.06 }, -- death ring
+		{ 5944, chance = 0.05 }, -- soul orb
 	},
 
 	resists = { physical = 10, energy = 10, fire = 100, ice = 40, holy = 40, death = 10 },

@@ -39,5 +39,5 @@ monster("Valkyrie", {
 		{ element = "physical", damage = { 0, 50 }, chance = 15, range = 5, missile = "spear" },
 	},
 
-	armor = 12, defense = 12, mitigation = 0.36,
+	armor = 12, defense = 12, mitigation = 0.56,
 })

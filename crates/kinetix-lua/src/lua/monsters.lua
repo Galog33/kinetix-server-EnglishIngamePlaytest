@@ -28,7 +28,7 @@ local classes = {
 	giant = { 9, "Giant" }, human = { 10, "Human" }, humanoid = { 11, "Humanoid" }, lycanthrope = { 12, "Lycanthrope" },
 	magical = { 13, "Magical" }, mammal = { 14, "Mammal" }, plant = { 15, "Plant" }, reptile = { 16, "Reptile" },
 	slime = { 17, "Slime" }, undead = { 18, "Undead" }, vermin = { 19, "Vermin" },
-	["extra dimensional"] = { 20, "Extra Dimensional" },
+	["extra dimensional"] = { 20, "Extra Dimensional" }, inkborn = { 21, "Inkborn" },
 }
 local occurrences = { common = 0, uncommon = 1, rare = 2, ["very rare"] = 3 }
 local ranks = { bane = 0, archfoe = 1, nemesis = 2 }

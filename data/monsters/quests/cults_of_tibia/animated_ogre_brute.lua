@@ -5,21 +5,22 @@ monster("Animated Ogre Brute", {
 
 	loot = {
 		{ 3031, chance = 92, count = 130 }, -- gold coin
+		{ "small stone", chance = 14, count = 2 }, -- ASSUMED(15.40): the chance
 		{ 3577, chance = 6.2 }, -- meat
-		{ 3030, chance = 4.2 }, -- small ruby
 		{ 3026, chance = 6.2, count = 3 }, -- white pearl
 		{ 11447, chance = 6.2 }, -- battle stone
 		{ 3598, chance = 6.2, count = 7 }, -- cookie
+		{ 236, chance = 6.2, count = 3 }, -- strong health potion
 		{ 22188, chance = 5.2 }, -- ogre ear stud
-		{ 22189, chance = 1.2 }, -- ogre nose ring
+		{ 3030, chance = 4.2 }, -- small ruby
 		{ 22193, chance = 3.2, count = 2 }, -- onyx chip
 		{ 22194, chance = 3.2, count = 3 }, -- opal
 		{ 3050, chance = 2.2 }, -- power ring
+		{ 22189, chance = 1.2 }, -- ogre nose ring
 		{ 22191, chance = 1.2 }, -- skull fetish
-		{ 236, chance = 6.2, count = 3 }, -- strong health potion
-		{ 7428, chance = 0.5 }, -- bonebreaker
-		{ 22172, chance = 0.6 }, -- ogre choppa
 		{ 22171, chance = 0.8 }, -- ogre klubba
+		{ 22172, chance = 0.6 }, -- ogre choppa
+		{ 7428, chance = 0.5 }, -- bonebreaker
 		{ 3465, chance = 0.5 }, -- pot
 		{ 22192, chance = 0.3 }, -- shamanic mask
 	},

@@ -25,7 +25,7 @@ monster("Hide", {
 		{ "melee", skill = 60, attack = 40, over_time = { condition = "poison", total = 80, every = 4 } },
 	},
 
-	armor = 25, defense = 40, mitigation = 0.71,
+	armor = 25, defense = 40, mitigation = 1.13,
 	defenses = {
 		{ hastens = { by = 0.34, lasts = 5 }, chance = 10, effect = "red magic" },
 	},

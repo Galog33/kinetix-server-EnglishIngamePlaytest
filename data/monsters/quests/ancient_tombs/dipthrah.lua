@@ -19,17 +19,17 @@ monster("Dipthrah", {
 	},
 
 	loot = {
-		{ "small sapphire", chance = 7, count = 3 },
-		{ "gold coin", chance = 50, count = 80 },
-		{ "gold coin", chance = 50, count = 80 },
+		{ "ornamented ankh" },
+		{ "gold coin", chance = 91, count = 226 },
+		{ "small sapphire", chance = 9.65, count = 3 },
+		{ "great mana potion", chance = 7 },
+		{ 3051, chance = 4.76 }, -- energy ring
 		{ "blue gem", chance = 1.5 },
-		{ 3051, chance = 7 }, -- energy ring
 		{ "mind stone", chance = 1.5 },
 		{ "ankh", chance = 0.5 },
-		{ "ornamented ankh" },
 		{ "skull staff", chance = 0.5 },
 		{ "pharaoh sword", chance = 0.3 },
-		{ "great mana potion", chance = 7 },
+		{ "mini mummy", chance = 0.13 },
 	},
 
 	resists = { physical = 100, ice = 30, death = 100 },

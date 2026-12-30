@@ -157,6 +157,9 @@ impl Dose {
 
 /// Most times one condition can hurt.
 const MOST_ROUNDS: usize = 10_000;
+/// Steps on fire in boots that take the heat, for the achievement Firewalker.
+const FIREWALKER: u16 = 71;
+const FIREWALKER_STEPS: i64 = 1_000_000;
 
 /// Splits an amount in hits that get weaker, as evenly as whole numbers allow.
 fn fading(amount: u32, first: u32) -> Vec<u32> {
@@ -795,6 +798,9 @@ impl World {
             Element::Fire => self.fire_through(id, burn.damage.into()),
             _ => burn.damage.into(),
         };
+        if burn.element == Element::Fire && damage < u32::from(burn.damage) {
+            self.strive(id, FIREWALKER, FIREWALKER_STEPS);
+        }
         if damage == 0 {
             return;
         }

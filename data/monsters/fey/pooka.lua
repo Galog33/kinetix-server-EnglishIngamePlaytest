@@ -9,25 +9,26 @@ monster("Pooka", {
 		places = "Feyrist (daytime).",
 	},
 
-	flees_below = 20,
+	flees_below = 30,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "This was the initial trick, but the second follows quick!", "Hoppel-di-hopp!", "Jinx!" },
 
 	loot = {
-		{ "carrot on a stick", chance = 0.02 },
-		{ "dream blossom staff", chance = 0.02 },
-		{ "small stone", chance = 0.2, count = 5 },
-		{ "gold coin", chance = 30, count = 100 },
-		{ 3049, chance = 0.492 }, -- stealth ring
-		{ 3595, chance = 55, count = 3 }, -- carrot
-		{ "strong health potion", chance = 0.719 },
-		{ "orange mushroom", chance = 10 },
-		{ "fern", chance = 30.1 },
-		{ "opal", chance = 5.155 },
-		{ "shimmering beetles", chance = 0.591 },
-		{ "rainbow quartz", chance = 5.8 },
+		{ "gold coin", chance = 100, count = 135 },
+		{ 3595, chance = 19.8, count = 3 }, -- carrot
+		{ "strong health potion", chance = 12.5 },
+		{ "shimmering beetles", chance = 10.5 },
+		{ "rainbow quartz", chance = 5.8, count = 2 },
+		{ "small stone", chance = 4.91, count = 5 },
+		{ "cookie", chance = 3.82, count = 5 },
 		{ "small enchanted ruby", chance = 3.4, count = 2 },
+		{ "opal", chance = 3.01, count = 2 },
+		{ "fern", chance = 2.8 },
+		{ "orange mushroom", chance = 2.7 },
+		{ 3049, chance = 0.492 }, -- stealth ring
+		{ "dream blossom staff", chance = 0.434 },
+		{ "carrot on a stick", chance = 0.02 },
 	},
 
 	resists = { energy = -10, earth = 70, fire = 20, ice = 20, holy = 20, death = 10 },
@@ -39,7 +40,7 @@ monster("Pooka", {
 		{ drunk = 5, chance = 11, length = 4, spread = 2, effect = "stun" },
 	},
 
-	armor = 38, defense = 38, mitigation = 0.99,
+	armor = 38, defense = 38, mitigation = 1.56,
 	defenses = {
 		{ heals = { 40, 60 }, chance = 25, effect = "green magic" },
 	},

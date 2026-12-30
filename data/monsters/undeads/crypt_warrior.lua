@@ -15,13 +15,17 @@ monster("Crypt Warrior", {
 	avoids = { "fire", "energy" },
 
 	loot = {
-		{ "platinum coin", chance = 43.5, count = 15 },
+		{ "platinum coin", chance = 80.2, count = 25 },
 		{ 3115, chance = 50 }, -- bone
-		{ "white mushroom", chance = 24, count = 3 },
-		{ "soul orb", chance = 43.5, count = 5 },
-		{ 3264, chance = 2.63 }, -- sword
-		{ "pelvis bone", chance = 2.63, count = 10 },
-		{ "unholy bone", chance = 2.63, count = 5 },
+		{ "soul orb", chance = 31.8 },
+		{ "white mushroom", chance = 24, count = 2 },
+		{ "pelvis bone", chance = 19.1 },
+		{ "unholy bone", chance = 11 },
+		{ 3264, chance = 4.99 }, -- sword
+		{ "brown mushroom", chance = 4 },
+		{ "mace", chance = 2.69 },
+		{ "mammoth whopper", chance = 2.1 },
+		{ "stone skin amulet", chance = 0.722 },
 		{ "ruthless axe", chance = 0.15 },
 	},
 
@@ -34,5 +38,5 @@ monster("Crypt Warrior", {
 		{ element = "physical", damage = { 380, 520 }, every = 1.5, chance = 20, range = 7, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 70, defense = 15, mitigation = 2.02,
+	armor = 70, defense = 15, mitigation = 3.22,
 })

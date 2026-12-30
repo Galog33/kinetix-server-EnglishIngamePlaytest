@@ -14,10 +14,10 @@ use kinetix_data::{
     spawns::Spawn,
 };
 use kinetix_game::{
-    Act, Affliction, Ailment, Aim, Allegiance, Area, Attack, Beast, Blow, Boss, BossRank, Charm,
-    CharmOrder, CharmRule, Creature, CreatureId, CreatureKind, Dose, Drop, Feat, GameEvent, Mark,
-    MessageKind, Moment, MonsterKind, OwnCharm, Player, PreyOrder, Refusal, Skill, Skull,
-    SpellRules, Strength, Strike, Tactics, Tally, Toll, Trigger, Work, World, slot,
+    Achievement, Act, Affliction, Ailment, Aim, Allegiance, Area, Attack, Beast, Blow, Boss,
+    BossRank, Charm, CharmOrder, CharmRule, Creature, CreatureId, CreatureKind, Dose, Drop, Feat,
+    GameEvent, Mark, MessageKind, Moment, MonsterKind, OwnCharm, Player, PreyOrder, Refusal, Skill,
+    Skull, SpellRules, Strength, Strike, Tactics, Tally, Toll, Trigger, Work, World, slot,
 };
 
 const GRASS: u16 = 1;
@@ -26,6 +26,7 @@ const SWORD: u16 = 3;
 const CORPSE: u16 = 4;
 const COIN: u16 = 5;
 const FIRE: u16 = 6;
+const FIRE_BOOTS: u16 = 70;
 const EMBERS: u16 = 7;
 const BOW: u16 = 8;
 const ARROW: u16 = 9;
@@ -53,6 +54,7 @@ const ITEMS: &str = r#"<items>
 <item id="6" name="fire field"><attribute key="type" value="magicfield"/><attribute key="decayTo" value="7"/><attribute key="duration" value="20"/>
   <attribute key="field" value="fire"><attribute key="damage" value="20"/><attribute key="ticks" value="2000"/><attribute key="count" value="3"/></attribute></item>
 <item id="7" name="embers"/>
+<item id="70" name="firewalker boots"><attribute key="primarytype" value="boots"/><attribute key="fieldabsorbpercentfire" value="90"/></item>
 <item id="8" name="bow"><attribute key="weaponType" value="distance"/><attribute key="ammoType" value="arrow"/><attribute key="range" value="6"/></item>
 <item id="9" name="arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="90"/></item>
 <item id="12" name="claymore"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/><attribute key="cleavepercent" value="50"/></item>
@@ -93,6 +95,7 @@ fn types() -> ItemTypes {
             },
         ),
         (SWORD, plain),
+        (FIRE_BOOTS, plain),
         (CLAYMORE, plain),
         (CORPSE, holder),
         (
@@ -338,6 +341,7 @@ fn hunting_gives_experience_and_loot_and_the_monster_comes_back() {
         name: name.into(),
         position: at(10, 10),
         seconds: 30,
+        others: Vec::new(),
     };
     let (born, unknown) = world.populate(&[spawn("Rat"), spawn("Unicorn")]);
     assert_eq!((born, unknown.len()), (1, 1));
@@ -374,6 +378,86 @@ fn hunting_gives_experience_and_loot_and_the_monster_comes_back() {
 }
 
 #[test]
+fn a_place_gives_someone_else_now_and_then() {
+    let mut world = world(&[]);
+    let mut wolf = rat();
+    (wolf.name, wolf.key) = ("Wolf".into(), "".into());
+    world.define_monster(rat());
+    world.define_monster(wolf);
+    let spawn = |name: &str| Spawn {
+        name: "Rat".into(),
+        position: at(5, 10),
+        seconds: 1,
+        others: vec![(name.into(), 4_000)],
+    };
+    let (born, unknown) = world.populate(&[spawn("Wolf"), spawn("Unicorn")]);
+    assert_eq!((born, unknown.len()), (2, 1), "who does not exist is told");
+    for unknown in world.creatures_named("Rat").into_iter().skip(1) {
+        world.remove_creature(unknown);
+    }
+
+    let mut wolves = 0;
+    for _ in 0..200 {
+        let id = world.creatures_at(at(5, 10)).next().expect("someone");
+        wolves += u32::from(&*world.creature(id).unwrap().name == "Wolf");
+        world.remove_creature(id);
+        live(&mut world, 2);
+    }
+    assert!((50..110).contains(&wolves), "{wolves} of 200");
+}
+
+#[test]
+fn places_change_who_is_born_there() {
+    let mut world = world(&[]);
+    let mut wolf = rat();
+    (wolf.name, wolf.key) = ("Wolf".into(), "".into());
+    world.define_monster(rat());
+    world.define_monster(wolf);
+    let spawns = [5, 10, 15].map(|x| Spawn {
+        name: "Rat".into(),
+        position: at(x, 10),
+        seconds: 30,
+        others: Vec::new(),
+    });
+    world.populate(&spawns);
+    let region = world.add_region();
+    let marked = world.region_mut(region).unwrap();
+    marked.mark(at(4, 9), at(11, 11), true);
+    let there = |world: &World, name: &str| world.creatures_named(name).len();
+
+    let births = world.births_in(region);
+    let names: Vec<_> = births.iter().map(|(_, name)| &**name).collect();
+    assert_eq!(names, ["rat", "rat"], "the third is outside");
+    let (first, second) = (births[0].0, births[1].0);
+    let changes = [
+        (first, Some("wolf".into())),
+        (second, None),
+        (99, Some("wolf".into())),
+        (first, Some("unicorn".into())),
+    ];
+    assert_eq!(world.change_births(&changes), 2);
+    assert_eq!((there(&world, "Rat"), there(&world, "Wolf")), (1, 1));
+    assert_eq!(&*world.births_in(region)[1].1, "");
+
+    // The place keeps the change once the wolf dies, and the other stays empty.
+    let hero = world.add_creature(knight("Hero", 1, 20, at(15, 3)));
+    let wolf = world.creatures_at(at(5, 10)).next().unwrap();
+    world.strike(Some(hero), Aim::Creature(wolf), &hurt(500));
+    live(&mut world, 1);
+    assert_eq!(there(&world, "Wolf"), 0);
+    // Nobody is left for the others to chase.
+    world.remove_creature(hero);
+    live(&mut world, 70);
+    assert_eq!((there(&world, "Rat"), there(&world, "Wolf")), (1, 1));
+
+    // Back to what the map has: one of each place, never two.
+    let rat_again = [first, second].map(|number| (number, Some("rat".into())));
+    assert_eq!(world.change_births(&rat_again), 2);
+    live(&mut world, 70);
+    assert_eq!((there(&world, "Rat"), there(&world, "Wolf")), (3, 0));
+}
+
+#[test]
 fn events_change_what_everyone_gets() {
     use kinetix_game::Festivity;
     let mut world = world(&[]);
@@ -394,6 +478,7 @@ fn events_change_what_everyone_gets() {
         name: name.into(),
         position: at(x, 10),
         seconds: 60,
+        others: Vec::new(),
     };
     world.populate(&[spawn("Rat", 5), spawn("Rat King", 15)]);
     world.celebrate(Festivity {
@@ -604,6 +689,7 @@ fn lair(walls: &[Position], home: Position, hero: Position) -> (World, CreatureI
         name: "Rat".into(),
         position: home,
         seconds: 60,
+        others: Vec::new(),
     };
     assert_eq!(world.populate(&[spawn]).0, 1);
     let hero = world.add_creature(knight("Hero", 1, 30, hero));
@@ -959,6 +1045,36 @@ fn fields_burn_and_turn_into_something_else() {
     assert_eq!(world.creature(hero).unwrap().health(), before - 60);
     live(&mut world, 11);
     assert_eq!(type_ids(&world, at(6, 5)), [GRASS, EMBERS]);
+}
+
+#[test]
+fn boots_that_take_the_heat_count_each_step_on_fire() {
+    let mut world = world(&[]);
+    world.add_achievement(Achievement {
+        id: 71,
+        name: "Firewalker".into(),
+        description: "".into(),
+        grade: 1,
+        points: 1,
+        secret: false,
+    });
+    let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    let field = Strike {
+        leaves: Some(FIRE),
+        ..Strike::default()
+    };
+    world.strike(None, Aim::Tile(at(6, 5)), &field);
+    let steps = |world: &World| {
+        let player = world.creature(hero).unwrap().player().unwrap();
+        player.data.get("achievements.Firewalker-progress").cloned()
+    };
+    world.follow_path(hero, [Direction::East, Direction::West], 0);
+    live(&mut world, 3);
+    assert_eq!(steps(&world), None);
+    world.equip(hero, vec![item(FIRE_BOOTS, 8, 1)]);
+    world.follow_path(hero, [Direction::East], 3_000);
+    live(&mut world, 5);
+    assert_eq!(steps(&world), Some(Data::Whole(1)));
 }
 
 #[test]
@@ -1603,6 +1719,7 @@ fn a_prey_that_ended_needs_another_list() {
         name: "Rat 1".into(),
         position: at(6, 5),
         seconds: 30,
+        others: Vec::new(),
     };
     assert_eq!(world.populate(&[rat]).0, 1);
     let rat = world.creatures_at(at(6, 5)).next().unwrap();

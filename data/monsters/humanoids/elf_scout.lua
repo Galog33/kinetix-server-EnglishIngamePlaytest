@@ -43,5 +43,5 @@ monster("Elf Scout", {
 		{ element = "physical", damage = { 0, 80 }, chance = 15, range = 7, missile = "arrow" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.46,
+	armor = 7, defense = 10, mitigation = 0.72,
 })

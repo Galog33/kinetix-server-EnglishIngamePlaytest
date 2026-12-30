@@ -1,9 +1,5 @@
 local npcHandler = npc("Penny", {
 	outfit = { look = 137, head = 58, body = 116, legs = 117, feet = 59 },
-	shop = {
-		{ "cake", buy = 1 },
-		{ "letter", buy = 1 },
-	},
 	messages = {
 		farewell = "Farewell, and may Justice be with you!",
 		walkaway = "Wait... will you take me a diamond when you're back?",
@@ -16,6 +12,13 @@ local npcHandler = npc("Penny", {
 		{ "record", text = "<Sigh> It's an evil world, isn't it?" },
 		{ "paper", text = "<Sigh> It's an evil world, isn't it?" },
 		{ "mail", text = "You can get a letter from me." },
+		{
+			"letter",
+			text = "Here you are.",
+			action = function(player)
+				player:own():hand(3505, 1)
+			end,
+		},
 		{ "?", text = "Don't stare at me." },
 	},
 })

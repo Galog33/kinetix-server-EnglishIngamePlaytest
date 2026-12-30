@@ -21,12 +21,14 @@ monster("Zevelon Duskbringer", {
 	},
 
 	loot = {
-		{ 236, chance = 4 }, -- strong health potion
-		{ 3027, chance = 8 }, -- black pearl
 		{ 8192 }, -- vampire lord token
-		{ 3035, chance = 50, count = 5 }, -- platinum coin
 		{ 3031, count = 75 }, -- gold coin
+		{ 3035, chance = 50, count = 5 }, -- platinum coin
+		{ 3027, chance = 8 }, -- black pearl
 		{ 3434, chance = 4.5 }, -- vampire shield
+		{ 236, chance = 4 }, -- strong health potion
+		{ 3098, chance = 3 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ "dreaded cleaver", chance = 0.96 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, earth = 100, holy = -5, death = 100 },

@@ -43,5 +43,5 @@ monster("Ice Golem", {
 		{ "ice golem skill reducer", chance = 10 },
 	},
 
-	armor = 47, defense = 26, mitigation = 0.7,
+	armor = 47, defense = 26, mitigation = 1.09,
 })

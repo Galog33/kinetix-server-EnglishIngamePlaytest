@@ -8,29 +8,29 @@ monster("Wereboar", {
 		places = "Grimvale underground, were-beasts cave south-west of Edron and in the Last Sanctum east of Cormaya.",
 	},
 
-	flees_below = 275, steady = 80,
+	flees_below = 150, steady = 80,
 	avoids = { "fire" },
 
 	shouts = { "GRUNT" },
 
 	loot = {
-		{ 3031, chance = 97, count = 242 }, -- gold coin
-		{ 3035, chance = 18.2, count = 5 }, -- platinum coin
-		{ 676, chance = 5, count = 2 }, -- small enchanted ruby
-		{ 3725, chance = 2 }, -- brown mushroom
+		{ 3035, chance = 100, count = 3 }, -- platinum coin
+		{ 3031, chance = 97, count = 75 }, -- gold coin
+		{ 22054, chance = 14.9 }, -- wereboar tusks
+		{ 22053, chance = 14.7 }, -- wereboar hooves
+		{ 3725, chance = 7.01, count = 2 }, -- brown mushroom
+		{ 236, chance = 4.6 }, -- strong health potion
+		{ 22083, chance = 2.38 }, -- moonlight crystals
 		{ 7643, chance = 2.21 }, -- ultimate health potion
-		{ 236, chance = 1.2 }, -- strong health potion
-		{ 22053, chance = 1.9 }, -- wereboar hooves
-		{ 22087, chance = 0.95 }, -- wereboar loincloth
-		{ 22054, chance = 0.78 }, -- wereboar tusks
+		{ 22087, chance = 1.6 }, -- wereboar loincloth
+		{ 676, chance = 1.47, count = 2 }, -- small enchanted ruby
+		{ 22060, chance = 0.821 }, -- werewolf amulet
 		{ 7439, chance = 0.7 }, -- berserk potion
-		{ 7432, chance = 0.36 }, -- furry club
 		{ 3081, chance = 0.43 }, -- stone skin amulet
-		{ 7419, chance = 0.32 }, -- dreaded cleaver
+		{ 7432, chance = 0.36 }, -- furry club
 		{ 22085, chance = 0.2 }, -- fur armor
 		{ 22102, chance = 0.2 }, -- wereboar trophy
-		{ 22060, chance = 0.2 }, -- werewolf amulet
-		{ 22083, chance = 0.2 }, -- moonlight crystals
+		{ 7419, chance = 0.0957 }, -- dreaded cleaver
 	},
 
 	resists = { energy = 15, earth = 50, fire = -5, ice = 5, holy = -5, death = 50 },
@@ -42,7 +42,7 @@ monster("Wereboar", {
 		{ hastens = { by = 0, lasts = 10 }, every = 4, chance = 20, radius = 7, effect = "poff", aim = "target" },
 	},
 
-	armor = 32, defense = 30, mitigation = 0.78,
+	armor = 32, defense = 30, mitigation = 1.22,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 		{ invisible = 10, chance = 20, effect = "blue magic" },

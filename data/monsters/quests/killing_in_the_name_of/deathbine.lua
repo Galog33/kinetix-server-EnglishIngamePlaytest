@@ -33,5 +33,5 @@ monster("Deathbine", {
 		{ element = "earth", damage = { 40, 130 }, every = 1, chance = 12, radius = 3, effect = "poison area" },
 	},
 
-	armor = 26, defense = 10, mitigation = 0.61,
+	armor = 26, defense = 10, mitigation = 0.97,
 })

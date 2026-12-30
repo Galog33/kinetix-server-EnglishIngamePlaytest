@@ -494,8 +494,8 @@ async fn read_traits(
         }
     }
     let mut items = HashMap::<u32, Vec<u16>>::new();
-    // Furniture in a decoration kit is looked for by its own name.
-    let packed = "t.type_id, IF(t.type_id = 23398 \
+    // Furniture in a kit is looked for by its own name.
+    let packed = "t.type_id, IF(t.type_id IN (23398, 23473) \
          AND JSON_TYPE(t.attributes->'$.\"custom.unWrapId\"') = 'INTEGER', \
          CAST(t.attributes->'$.\"custom.unWrapId\"' AS SIGNED), NULL) AS packed";
     let plain = "t.type_id, CAST(NULL AS SIGNED) AS packed";

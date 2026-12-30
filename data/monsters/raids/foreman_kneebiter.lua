@@ -13,9 +13,13 @@ monster("Foreman Kneebiter", {
 	shouts = { "By Durin's beard!" },
 
 	loot = {
-		{ 5880, chance = 2.5, count = 2 }, -- iron ore
 		{ 3031, chance = 90, count = 100 }, -- gold coin
 		{ 3413, chance = 6.666 }, -- battle shield
+		{ "scale armor", chance = 5.5 }, -- ASSUMED(15.40): the chance
+		{ "battle hammer", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ "steel helmet", chance = 3.8 }, -- ASSUMED(15.40): the chance
+		{ 5880, chance = 2.5, count = 2 }, -- iron ore
+		{ 3092, chance = 1.6 }, -- axe ring. ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 20, earth = 90, fire = -5, death = -5 },

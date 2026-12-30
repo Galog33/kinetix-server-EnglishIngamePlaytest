@@ -17,7 +17,7 @@ monster("Wolf", {
 	says = { "Yoooohhuuuu!", "Grrrrrrr" },
 
 	loot = {
-		{ "meat", chance = 55, count = 2 },
+		{ "meat", chance = 70.2, count = 2 },
 		{ "wolf paw", chance = 0.98 },
 	},
 
@@ -27,5 +27,5 @@ monster("Wolf", {
 		{ "melee", damage = { 0, 20 } },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.1,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

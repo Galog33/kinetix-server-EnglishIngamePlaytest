@@ -31,7 +31,7 @@ monster("Shock Head", {
 		{ "shock head skill reducer 2", chance = 5 },
 	},
 
-	armor = 30, defense = 30,
+	armor = 78, defense = 30, mitigation = 2.76,
 	defenses = {
 		{ heals = { 250, 350 }, chance = 15, effect = "insects" },
 	},

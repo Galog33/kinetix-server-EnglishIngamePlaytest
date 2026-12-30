@@ -42,5 +42,5 @@ monster("Brimstone Bug", {
 		{ "brimstone bug wave", damage = { 80, 120 }, chance = 15 },
 	},
 
-	armor = 38, defense = 25, mitigation = 1.18,
+	armor = 38, defense = 25, mitigation = 1.87,
 })

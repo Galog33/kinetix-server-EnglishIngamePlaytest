@@ -15,9 +15,9 @@ monster("Dragon Lord Hatchling", {
 
 	loot = {
 		{ "dragon ham", chance = 77.91 },
-		{ "gold coin", chance = 72.69, count = 121 },
-		{ "mana potion", chance = 1.2 },
+		{ "gold coin", chance = 72.69, count = 170 },
 		{ "green mushroom", chance = 0.49 },
+		{ "mana potion", chance = 0.441 },
 		{ "magma boots", chance = 0.1 },
 	},
 
@@ -31,7 +31,7 @@ monster("Dragon Lord Hatchling", {
 		{ leaves = "fire field", chance = 10, range = 7, radius = 3, missile = "fire", aim = "target" },
 	},
 
-	armor = 20, defense = 20,
+	armor = 29, defense = 20, mitigation = 1.61,
 	defenses = {
 		{ heals = { 26, 48 }, chance = 15, effect = "blue magic" },
 	},

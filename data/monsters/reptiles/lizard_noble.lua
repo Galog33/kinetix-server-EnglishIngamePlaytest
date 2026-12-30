@@ -10,19 +10,19 @@ monster("Lizard Noble", {
 	},
 
 	prefers = { nearest = 100 },
-	distance = 4,
+	distance = 4, flees_below = 80,
 	avoids = { "energy" },
 
 	says = { "Where are zhe guardz when you need zhem!" },
 
 	loot = {
-		{ "small ruby", chance = 7.1, count = 5 },
 		{ "gold coin", chance = 91.3, count = 100 },
-		{ "platinum coin", chance = 10, count = 20 },
-		{ "lizard leather", chance = 0.22 },
-		{ "lizard scale", chance = 0.65 },
-		{ "strong health potion", chance = 2.55 },
+		{ "platinum coin", chance = 14.3, count = 20 },
+		{ "strong health potion", chance = 10.1 },
+		{ "small ruby", chance = 7.1, count = 5 },
 		{ "great health potion", chance = 2.9 },
+		{ "lizard scale", chance = 0.65 },
+		{ "lizard leather", chance = 0.22 },
 	},
 
 	resists = { earth = 100, fire = 85 },
@@ -34,7 +34,7 @@ monster("Lizard Noble", {
 		{ element = "mana drain", damage = { 0, 100 }, chance = 10, range = 7, effect = "blue magic" },
 	},
 
-	armor = 27, defense = 15, mitigation = 1.02,
+	armor = 27, defense = 15, mitigation = 1.61,
 	defenses = {
 		{ heals = { 200, 250 }, chance = 50, effect = "blue magic" },
 	},

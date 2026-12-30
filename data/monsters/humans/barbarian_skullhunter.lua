@@ -16,19 +16,20 @@ monster("Barbarian Skullhunter", {
 	says = { "You will become my trophy.", "Fight harder, coward.", "Show that you are a worthy opponent." },
 
 	loot = {
-		{ 2920, chance = 6.68 }, -- torch
-		{ "gold coin", chance = 8.24, count = 30 },
-		{ 3052, chance = 0.3 }, -- life ring
+		{ "gold coin", chance = 75, count = 30 },
+		{ 2920, chance = 61 }, -- torch
+		{ "brass helmet", chance = 20.2 },
+		{ "knife", chance = 14.9 },
+		{ "viking helmet", chance = 8.08 },
+		{ "scale armor", chance = 4.08 },
 		{ 3114, chance = 3 }, -- skull
-		{ "knife", chance = 1.067 },
-		{ "brass helmet", chance = 2.2 },
-		{ "viking helmet", chance = 0.86 },
-		{ "scale armor", chance = 0.44 },
+		{ 50150, chance = 1.3 }, -- ring of orange plasma
+		{ "health potion", chance = 0.837 },
 		{ "brown piece of cloth", chance = 0.5 },
+		{ 3052, chance = 0.3 }, -- life ring
 		{ "crystal sword", chance = 0.1 },
 		{ "fur boots", chance = 0.1 },
 		{ "ragnir helmet", chance = 0.1 },
-		{ "health potion", chance = 0.1 },
 	},
 
 	resists = { physical = 10, energy = 20, earth = -10, ice = 50, holy = 10, death = -5 },
@@ -38,5 +39,5 @@ monster("Barbarian Skullhunter", {
 		{ "melee", damage = { 0, 60 } },
 	},
 
-	armor = 8, mitigation = 0.33,
+	armor = 8, mitigation = 0.52,
 })

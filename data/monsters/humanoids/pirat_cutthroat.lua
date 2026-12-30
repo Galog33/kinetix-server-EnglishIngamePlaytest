@@ -11,20 +11,21 @@ monster("Pirat Cutthroat", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 1,
 	avoids = { "poison" },
 
+	says = { "Yo Ho Ho!", "Shiver me timbers!", "Rat in hell!" },
+
 	loot = {
-		{ "great health potion", chance = 44.81, count = 4 },
-		{ "ice rapier", chance = 25.95 },
-		{ "knight axe", chance = 12.5 },
-		{ "crystal sword", chance = 19.42 },
-		{ "pirate coin", chance = 17.81, count = 10 },
-		{ "crowbar", chance = 7.81 },
-		{ "knight armor", chance = 9.55 },
-		{ "focus cape", chance = 8.25 },
-		{ "pirat's tail", chance = 2.12 },
-		{ "shark fins", chance = 1.75 },
+		{ "great health potion", chance = 20.3, count = 4 },
+		{ "ice rapier", chance = 12.9 },
+		{ "crystal sword", chance = 8.38 },
+		{ "pirate coin", chance = 7, count = 10 },
+		{ "pirat's tail", chance = 4.86 },
+		{ "knight axe", chance = 4.75 },
+		{ "crowbar", chance = 4.69 },
+		{ "shark fins", chance = 4.08 },
+		{ "knight armor", chance = 3.09 },
+		{ "focus cape", chance = 1.95 },
 	},
 
 	resists = { physical = 10, energy = 20, earth = -20 },
@@ -36,5 +37,5 @@ monster("Pirat Cutthroat", {
 		{ element = "energy", damage = { 120, 175 }, chance = 10, radius = 3, effect = "energy hit" },
 	},
 
-	armor = 72, defense = 68, mitigation = 1.88,
+	armor = 72, defense = 68, mitigation = 2.99,
 })

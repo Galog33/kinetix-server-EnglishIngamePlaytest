@@ -16,23 +16,27 @@ monster("Retching Horror", {
 	loot = {
 		{ "gold coin", chance = 95, count = 100 },
 		{ "platinum coin", chance = 95, count = 9 },
-		{ "fire sword", chance = 1.178 },
-		{ "crown shield", chance = 1.615 },
-		{ "tower shield", chance = 0.522 },
+		{ "goosebump leather", chance = 15.58 },
+		{ "great health potion", chance = 14.25 },
 		{ "brown mushroom", chance = 13.3, count = 2 },
+		{ "pool of chitinous glue", chance = 13.3 },
+		{ "great mana potion", chance = 11.875 },
+		{ 20029, chance = 5.35 }, -- broken dream
 		{ "beastslayer axe", chance = 4.047 },
 		{ "mercenary sword", chance = 2.375 },
-		{ "spiked squelcher", chance = 0.39 },
-		{ "great mana potion", chance = 11.875 },
-		{ "great health potion", chance = 14.25 },
 		{ "underworld rod", chance = 1.71 },
-		{ "wand of starstorm", chance = 0.912 },
-		{ 20029, chance = 3.515 }, -- broken dream
-		{ "goosebump leather", chance = 15.58 },
-		{ "pool of chitinous glue", chance = 13.3 },
+		{ "crown shield", chance = 1.615 },
+		{ "wand of starstorm", chance = 1.58 },
+		{ "spiked squelcher", chance = 1.36 },
+		{ "fire sword", chance = 1.178 },
+		{ "butcher's axe", chance = 0.681 },
+		{ "onyx flail", chance = 0.573 },
+		{ "tower shield", chance = 0.522 },
+		{ "cluster of solace", chance = 0.433 },
+		{ "steel boots", chance = 0.155 },
 	},
 
-	resists = { physical = 5, energy = -3, earth = 100, fire = 85, ice = 15, death = 20 },
+	resists = { physical = 5, energy = -3, earth = 100, fire = 85, ice = 15, death = 22 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -44,5 +48,5 @@ monster("Retching Horror", {
 		{ element = "fire", damage = { 200, 350 }, chance = 10, radius = 1, effect = "fire attack", missile = "fire", aim = "target" },
 	},
 
-	armor = 30, defense = 30,
+	armor = 74, defense = 30, mitigation = 3.5,
 })

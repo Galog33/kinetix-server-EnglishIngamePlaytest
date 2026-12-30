@@ -14,6 +14,10 @@ monster("Sun-Marked Goanna", {
 		{ "envenomed arrow", chance = 50, count = 29 },
 		{ "poison dagger", chance = 50 },
 		{ "scared frog", chance = 50 },
+		{ "earth arrow", chance = 16 }, -- ASSUMED(15.40): the chance
+		{ "terra rod", chance = 7.8 }, -- ASSUMED(15.40): the chance
+		{ "terra hood", chance = 4.7 }, -- ASSUMED(15.40): the chance
+		{ "terra amulet", chance = 2.9 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 1 },
@@ -26,7 +30,7 @@ monster("Sun-Marked Goanna", {
 		{ element = "earth", damage = { 210, 300 }, chance = 15, radius = 5, effect = "groundshaker" },
 	},
 
-	armor = 84, defense = 84, mitigation = 2.6,
+	armor = 84, defense = 84, mitigation = 4.14,
 	defenses = {
 		{ hastens = { by = 0.5, lasts = 5 }, chance = 5, effect = "red magic" },
 	},

@@ -12,6 +12,7 @@ monster("Lisa", {
 	avoids = { "fire", "energy" },
 
 	loot = {
+		{ "gold coin", chance = 75 }, -- ASSUMED(15.40): the chance
 		{ "bowl of glooth soup", chance = 55, count = 5 },
 		{ "glooth sandwich", chance = 34.5, count = 5 },
 		{ "great health potion", chance = 33, count = 5 },
@@ -20,6 +21,8 @@ monster("Lisa", {
 		{ "glooth steak", chance = 28, count = 5 },
 		{ "slimy leaf tentacle", chance = 22, count = 3 },
 		{ "small amethyst", chance = 21, count = 5 },
+		{ "small emerald", chance = 20.8 },
+		{ "small sapphire", chance = 18.9 },
 		{ "small diamond", chance = 18, count = 5 },
 		{ "small ruby", chance = 16, count = 5 },
 		{ "small topaz", chance = 14.8, count = 5 },

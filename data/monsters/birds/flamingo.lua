@@ -2,7 +2,7 @@ monster("Flamingo", {
 	health = 25, experience = 0, speed = 84,
 	outfit = { look = 212 },
 	corpse = 6054,
-	mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 212, class = "bird", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -18,5 +18,5 @@ monster("Flamingo", {
 		{ "downy feather", chance = 1.18 },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.15,
+	armor = 1, defense = 5, mitigation = 0.24,
 })

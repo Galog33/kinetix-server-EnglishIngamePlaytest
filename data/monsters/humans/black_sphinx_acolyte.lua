@@ -17,18 +17,18 @@ monster("Black Sphinx Acolyte", {
 
 	loot = {
 		{ "platinum coin", count = 5 },
-		{ "blue crystal shard", chance = 5 },
-		{ "snakebite rod", chance = 4.7 },
-		{ "underworld rod", chance = 3.4 },
-		{ "violet gem", chance = 2.6 },
-		{ "opal", chance = 2.2, count = 2 },
-		{ "wand of voodoo", chance = 2.2 },
+		{ "snakebite rod", chance = 7.27 },
+		{ "blue crystal shard", chance = 6.62 },
+		{ "underworld rod", chance = 6.33 },
 		{ 31331, chance = 3.4 }, -- empty honey glass
-		{ "small enchanted emerald", chance = 1.5, count = 3 },
+		{ "opal", chance = 3.2, count = 2 },
+		{ "violet gem", chance = 2.6 },
+		{ "small enchanted emerald", chance = 2.58, count = 3 },
+		{ "wand of voodoo", chance = 2.2 },
 	},
 
 	resists = { earth = 10, holy = -30, death = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 400 } },
@@ -36,7 +36,7 @@ monster("Black Sphinx Acolyte", {
 		{ element = "death", damage = { 400, 450 }, chance = 13, range = 4, radius = 3, effect = "death area", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 82, defense = 82,
+	armor = 82, defense = 82, mitigation = 3.64,
 
 	summons = {
 		most = 1,

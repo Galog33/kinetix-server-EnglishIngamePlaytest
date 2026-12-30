@@ -19,19 +19,20 @@ monster("Vampire Viscount", {
 	},
 
 	loot = {
-		{ "black pearl", chance = 2.5 },
-		{ "small ruby", chance = 3.04, count = 2 },
 		{ "gold coin", chance = 83, count = 50 },
-		{ 3039, chance = 0.54 }, -- red gem
-		{ "ice rapier", chance = 0.81 },
-		{ "vampire shield", chance = 0.2 },
-		{ "red piece of cloth", chance = 0.07 },
-		{ "strong health potion", chance = 7.1 },
 		{ "strong mana potion", chance = 8.18 },
 		{ "vampire teeth", chance = 7.2 },
-		{ "blood preservation", chance = 2.91 },
+		{ "strong health potion", chance = 7.1 },
 		{ "tooth file", chance = 6.56 },
 		{ "vampire's cape chain", chance = 4.46 },
+		{ "small ruby", chance = 3.04, count = 2 },
+		{ "blood preservation", chance = 2.91 },
+		{ "black pearl", chance = 2.5 },
+		{ "ice rapier", chance = 0.81 },
+		{ 3039, chance = 0.54 }, -- red gem
+		{ "stone skin amulet", chance = 0.276 },
+		{ "red piece of cloth", chance = 0.249 },
+		{ "vampire shield", chance = 0.2 },
 	},
 
 	resists = { physical = 10, earth = 100, fire = -5, ice = 10, holy = -25, death = 100 },
@@ -44,7 +45,7 @@ monster("Vampire Viscount", {
 		{ over_time = { condition = "bleeding", total = { 320, 560 }, every = 2 }, chance = 10, radius = 6, effect = "bats" },
 	},
 
-	armor = 42, defense = 35, mitigation = 1.18,
+	armor = 42, defense = 35, mitigation = 1.87,
 	defenses = {
 		{ becomes = { monster = "Vicious Manbat", lasts = 4 }, chance = 10 },
 		{ hastens = { by = 0.3, lasts = 4 }, chance = 15, effect = "red magic" },

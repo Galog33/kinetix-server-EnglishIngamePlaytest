@@ -26,11 +26,12 @@ monster("Darkfang", {
 		{ "troll green", chance = 10000, count = 2 },
 		{ "werewolf fur", chance = 10000, count = 2 },
 		{ "wolf paw", chance = 10000, count = 2 },
+		{ 7394, chance = 10000 }, -- wolf trophy
+		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance
 		{ "bonebreaker", chance = 0.4 },
 		{ "dreaded cleaver", chance = 0.4 },
 		{ "werewolf amulet", chance = 0.4 },
 		{ "traditional sai", chance = 0.25 },
-		{ 7394, chance = 10000 }, -- wolf trophy
 		{ "silver token", chance = 0.25 },
 		{ "wolf backpack", chance = 0.1 },
 	},

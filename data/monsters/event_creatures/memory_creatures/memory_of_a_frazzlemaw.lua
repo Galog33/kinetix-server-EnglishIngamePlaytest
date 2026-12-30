@@ -5,16 +5,24 @@ monster("Memory of a Frazzlemaw", {
 
 	loot = {
 		{ "gold coin", count = 100 },
-		{ "piece of iron", chance = 10.4 },
-		{ "great health potion", chance = 15, count = 2 },
-		{ "red crystal fragment", chance = 7.6 },
-		{ "great mana potion", chance = 15, count = 3 },
 		{ "brown crystal splinter", chance = 16 },
+		{ "great health potion", chance = 15, count = 2 },
+		{ "great mana potion", chance = 15, count = 3 },
+		{ "piece of iron", chance = 10.4 },
+		{ "fishbone", chance = 10 },
+		{ 3115, chance = 9.97 }, -- bone
 		{ "banana skin", chance = 9.5 },
+		{ 5951, chance = 7.92 }, -- fish tail
+		{ "red crystal fragment", chance = 7.6 },
 		{ "ham", chance = 6, count = 2 },
+		{ 3578, chance = 5.87 }, -- fish
+		{ "crystal rubbish", chance = 5.28 },
+		{ "big bone", chance = 4.4 },
 		{ "violet crystal shard", chance = 3 },
 		{ "gold ingot", chance = 2.3 },
-		{ "fishbone", chance = 10 },
+		{ "bottle of champagne", chance = 2.05 },
+		{ "special fx box", chance = 0.293 },
+		{ "cluster of solace", chance = 0.293 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -29,7 +37,7 @@ monster("Memory of a Frazzlemaw", {
 		{ element = "mana drain", damage = { 80, 150 }, chance = 10, radius = 4, effect = "red magic" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.4,
+	armor = 30, defense = 30, mitigation = 2.23,
 	defenses = {
 		{ heals = { 250, 425 }, chance = 15, effect = "poison hit" },
 	},

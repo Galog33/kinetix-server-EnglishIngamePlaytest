@@ -3,7 +3,7 @@ monster("Walking Pillar", {
 	outfit = { look = 1656 },
 	race = "undead",
 	corpse = 43824,
-	illusionable = true,
+
 
 	bestiary = {
 		number = 2394, class = "construct", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
@@ -16,19 +16,19 @@ monster("Walking Pillar", {
 	says = { "TREEMBLE" },
 
 	loot = {
-		{ "crystal coin", chance = 10.967 },
-		{ "yellow darklight matter", chance = 4.819 },
+		{ "crystal coin", chance = 49.1 },
+		{ "yellow darklight matter", chance = 16 },
 		{ "magma clump", chance = 10.296 },
-		{ "darklight core", chance = 9.248 },
+		{ "darklight basalt chunk", chance = 8.83 },
 		{ 12600, chance = 7.64, count = 4 }, -- coal
-		{ "darklight basalt chunk", chance = 11.57 },
-		{ "onyx chip", chance = 11.548, count = 2 },
-		{ "strange helmet", chance = 9.901 },
-		{ "fire sword", chance = 7.512 },
-		{ "ultimate mana potion", chance = 8.718, count = 3 },
-		{ "blue gem", chance = 5.281 },
-		{ "magma legs", chance = 13.047 },
-		{ "white gem", chance = 8.942 },
+		{ "darklight core", chance = 6.74 },
+		{ "onyx chip", chance = 4.69, count = 2 },
+		{ "ultimate mana potion", chance = 4.15, count = 3 },
+		{ "fire sword", chance = 3.58 },
+		{ "strange helmet", chance = 3.18 },
+		{ "blue gem", chance = 0.827 },
+		{ "magma legs", chance = 0.611 },
+		{ "white gem", chance = 0.324 },
 	},
 
 	resists = { physical = -10, energy = 60, earth = -15, fire = -15, ice = 45, death = 10 },
@@ -44,5 +44,5 @@ monster("Walking Pillar", {
 		{ "darkfield", chance = 10, range = 7 },
 	},
 
-	armor = 120, defense = 120, mitigation = 2.75,
+	armor = 120, defense = 120, mitigation = 4.39,
 })

@@ -81,6 +81,8 @@ pub struct Outlook {
 pub struct Closed {
     /// Characters who changed hands.
     pub sold: Vec<u32>,
+    /// Names of all who did in the last 30 days.
+    pub lately: Vec<Box<str>>,
     /// Accounts whose coins changed.
     pub accounts: Vec<u32>,
     /// Every auction that was open before, with the bids of the website too.

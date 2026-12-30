@@ -440,8 +440,6 @@ impl ClientMessage {
             0x9B => Self::AskMotto,
             0x9C => Self::WriteMotto(reader.text()?),
             0x9E => Self::LeaveNpcs,
-            // ASSUMED(15.40): the layout from Canary; the one taken from the
-            // official client has only the opcode.
             0xA0 => Self::Tactics {
                 chases: reader.u8()? != 0,
                 secure: reader.u8()? != 0,

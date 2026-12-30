@@ -10,8 +10,8 @@ monster("Hazardous Phantom", {
 
 	loot = {
 		{ "crystal coin", count = 4 },
+		{ "ultimate health potion", chance = 68.3, count = 5 },
 		{ "crystal coin", chance = 28.275 },
-		{ "ultimate health potion", chance = 88.863, count = 5 },
 		{ "gold ingot", chance = 26.927 },
 		{ "hailstorm rod", chance = 11.674 },
 		{ "green gem", chance = 8.083 },
@@ -22,9 +22,12 @@ monster("Hazardous Phantom", {
 		{ "blue gem", chance = 3.591 },
 		{ "northwind rod", chance = 2.69 },
 		{ "glacier robe", chance = 2.69 },
+		{ 23544, chance = 1.95 }, -- collar of red plasma
 		{ 282, chance = 1.79 }, -- giant shimmering pearl
 		{ "wand of everblazing", chance = 0.901 },
 		{ 23542, chance = 0.901 }, -- collar of blue plasma
+		{ "glacial rod", chance = 0.85 },
+		{ "bag you desire", chance = 0.042 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "outfit", "invisibility" },
@@ -39,5 +42,5 @@ monster("Hazardous Phantom", {
 		{ frightens = 6, chance = 2 },
 	},
 
-	armor = 100, defense = 100, mitigation = 4.45,
+	armor = 100, defense = 100, mitigation = 4.15,
 })

@@ -9,6 +9,7 @@ monster("Last Planegazer", {
 	avoids = { "fire", "energy" },
 
 	loot = {
+		{ 27511 }, -- the cube. ASSUMED(15.40): the chance
 		{ 3031, chance = 65.7, count = 15 }, -- gold coin
 		{ 3410, chance = 20 }, -- plate shield
 		{ 3286, chance = 12.9 }, -- mace

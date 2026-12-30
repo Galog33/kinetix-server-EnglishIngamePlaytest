@@ -42,7 +42,7 @@ monster("Adept of the Cult", {
 		{ drunk = 4, chance = 10, range = 7, radius = 1, effect = "holy", missile = "holy", aim = "target" },
 	},
 
-	armor = 33, defense = 20, mitigation = 1.13,
+	armor = 33, defense = 20, mitigation = 1.78,
 	defenses = {
 		{ heals = { 45, 60 }, every = 3, chance = 20, effect = "blue magic" },
 		{ invisible = 10, chance = 10, effect = "yellow rings" },

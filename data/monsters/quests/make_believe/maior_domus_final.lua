@@ -7,9 +7,15 @@ monster("Maior Domus", {
 	outfit = { look = 1959, addons = 2 },
 	corpse = 18126, -- ASSUMED(15.30): corpo de gladiador
 
+	boss = { number = 2815, rank = "archfoe" },
+
 	shouts = { "HIYAAHH!", "WORTHLESS INTRUDER!", "KISS MY HAMMER!" },
 
 	-- percent = 100 - dano recebido da wiki
+	loot = {
+		{ "figurine of maior domus", chance = 1 }, -- ASSUMED(15.40): the chance
+	},
+
 	resists = { physical = 30, energy = 10, earth = 15, fire = 25, ice = 20, holy = 25, death = 25 },
 	immune = { "paralysis", "invisibility" },
 
@@ -21,7 +27,7 @@ monster("Maior Domus", {
 		{ element = "fire", damage = { 1600, 2400 }, chance = 10, length = 5, spread = 2, effect = "fire area" },
 	},
 
-	armor = 140, defense = 140, mitigation = 2.53,
+	armor = 140, defense = 140, mitigation = 4.03,
 	defenses = {
 		{ heals = { 1500, 3000 }, every = 3, chance = 10, effect = "blue magic" },
 	},

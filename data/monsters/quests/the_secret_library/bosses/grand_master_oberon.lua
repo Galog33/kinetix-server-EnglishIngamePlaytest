@@ -11,9 +11,9 @@ monster("Grand Master Oberon", {
 	steady = 70,
 
 	loot = {
+		{ 28853, chance = 100 }, -- spatial warp almanac
 		{ 3115, chance = 30 }, -- bone
 		{ "brass shield", chance = 30 },
-		{ 28853, chance = 25 }, -- spatial warp almanac
 		{ "viking helmet", chance = 23 },
 		{ "falcon battleaxe", chance = 0.5 },
 		{ "falcon longsword", chance = 0.5 },
@@ -28,6 +28,13 @@ monster("Grand Master Oberon", {
 		{ "falcon shield", chance = 0.2 },
 		{ "falcon greaves", chance = 0.2 },
 		{ "falcon plate", chance = 0.2 },
+		{ "heavy old tome", chance = 0.036 }, -- ASSUMED(15.40): the chance
+		{ "hatchet", chance = 0.036 }, -- ASSUMED(15.40): the chance
+		{ 3264, chance = 0.036 }, -- sword. ASSUMED(15.40): the chance
+		{ "gold coin", chance = 0.036 }, -- ASSUMED(15.40): the chance
+		{ "mace", chance = 0.036 }, -- ASSUMED(15.40): the chance
+		{ "pelvis bone", chance = 0.036 }, -- ASSUMED(15.40): the chance
+		{ 2920, chance = 0.036 }, -- torch. ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 10, holy = -20, death = 50 },

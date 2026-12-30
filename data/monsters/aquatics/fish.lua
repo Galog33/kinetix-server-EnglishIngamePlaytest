@@ -3,7 +3,7 @@ monster("Fish", {
 	outfit = { look = 455 },
 	race = "undead",
 	corpse = 3578,
-	mana = 305, convinceable = true, illusionable = true, pushes_items = false,
+	pushable = true, mana = 305, convinceable = true, illusionable = true, pushes_items = false, prey = false,
 
 	bestiary = {
 		number = 784, class = "aquatic", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -20,5 +20,5 @@ monster("Fish", {
 	resists = { physical = -5, energy = -5, earth = 100, fire = 100, drown = 100 },
 	immune = { "invisibility" },
 
-	armor = 9, defense = 5, mitigation = 0.1,
+	armor = 9, defense = 5, mitigation = 0.16,
 })

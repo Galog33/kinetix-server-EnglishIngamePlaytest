@@ -23,7 +23,7 @@ local npcHandler = npc("Guide Elena", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Venore, |PLAYERNAME|.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops - well, warehouses - spell trainers and the depot, as well as about the adventurer's guild, hunting grounds, quests and the world status." },
 		{ "temple", text = "The temple is pretty much in the middle of Venore. If you go south from this harbour, you can't miss it." },
 		{ "bank", text = "The bank as well as jewel stores can be found in the House of Wealth, in the north-eastern part of Venore. I can mark it on your map if you want." },
@@ -32,7 +32,7 @@ local npcHandler = npc("Guide Elena", {
 		{ "job", text = "I will help you find your way in the buzzing city of Venore. I can mark important locations on your map and give you some information about the town and the world status." },
 		{ "town", text = "This trading city has been built directly over a swamp and basically stands on stone pillars. We have many large warehouses here. To speak of 'shops' would be an understatement." },
 		{ "name", text = "I'm Elena, sweetheart. I love your name, |PLAYERNAME|." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -53,6 +53,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Elena", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

@@ -17,17 +17,17 @@ monster("Goblin", {
 	says = { "Zig Zag! Gobo attack!", "Me green, me mean!", "Bugga! Bugga!", "Help! Goblinkiller!", "Me have him!" },
 
 	loot = {
-		{ "small stone", chance = 15.29, count = 3 },
 		{ "gold coin", chance = 50.32, count = 9 },
-		{ 3115, chance = 1.13 }, -- bone
-		{ "mouldy cheese", chance = 1 },
-		{ "dagger", chance = 1.8 },
+		{ "small stone", chance = 15.29 },
+		{ 3578, chance = 12.75 }, -- fish
+		{ "small axe", chance = 9.7 },
 		{ "short sword", chance = 8.87 },
 		{ "bone club", chance = 4.9 },
-		{ "leather helmet", chance = 1.94 },
 		{ "leather armor", chance = 2.51 },
-		{ "small axe", chance = 9.7 },
-		{ 3578, chance = 12.75 }, -- fish
+		{ "leather helmet", chance = 1.94 },
+		{ "dagger", chance = 1.8 },
+		{ 3115, chance = 1.13 }, -- bone
+		{ "mouldy cheese", chance = 1 },
 		{ "goblin ear", chance = 0.91 },
 	},
 
@@ -38,5 +38,5 @@ monster("Goblin", {
 		{ element = "physical", damage = { 0, 25 }, chance = 10, range = 7, missile = "small stone" },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.2,
+	armor = 6, defense = 10, mitigation = 0.32,
 })

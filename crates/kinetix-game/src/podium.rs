@@ -108,10 +108,10 @@ impl World {
         let Some((inbox, podium)) = inbox.zip(self.create_item(VIGOUR, 1)) else {
             return;
         };
-        self.pack(podium);
         let given_at = i64::try_from(self.unix_time()).unwrap_or(0);
         let given_at = Some(Attribute::Number(given_at));
         self.set_attribute(podium, Attributes::STORE_TIME, given_at);
+        self.pack(podium);
         if self.put_inside(inbox, podium).is_err() {
             return;
         }

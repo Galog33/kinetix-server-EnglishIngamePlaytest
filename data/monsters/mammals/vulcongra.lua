@@ -44,5 +44,5 @@ monster("Vulcongra", {
 		{ "vulcongra soulfire", every = 3 },
 	},
 
-	armor = 50, defense = 35, mitigation = 1.46,
+	armor = 50, defense = 35, mitigation = 2.31,
 })

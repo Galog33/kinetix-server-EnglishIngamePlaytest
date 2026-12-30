@@ -8,32 +8,33 @@ monster("Animated Guzzlemaw", {
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", count = 7 },
-		{ "banana skin", chance = 10.7 },
-		{ "piece of iron", chance = 10.5 },
-		{ "fishbone", chance = 9.5 },
-		{ 3114, chance = 10.4 }, -- skull
-		{ 3115, chance = 9.2 }, -- bone
-		{ 3116, chance = 4.5 }, -- big bone
-		{ "remains of a fish", chance = 10.11 },
-		{ "two handed sword", chance = 2.7 },
-		{ 3578, chance = 7, count = 3 }, -- fish
-		{ "ham", chance = 10 },
-		{ "iron ore", chance = 3 },
-		{ "fish fin", chance = 5 },
-		{ "hardened bone", chance = 5.7 },
-		{ "assassin dagger", chance = 1 },
-		{ "haunted blade", chance = 2 },
-		{ "nightmare blade", chance = 0.38 },
-		{ "great mana potion", chance = 17, count = 3 },
 		{ "great health potion", chance = 18.5, count = 2 },
-		{ "traditional sai", chance = 1.2 },
-		{ "violet crystal shard", chance = 3 },
-		{ "brown crystal splinter", chance = 12, count = 2 },
-		{ "red crystal fragment", chance = 7.6 },
-		{ 16279, chance = 12 }, -- crystal rubbish
-		{ "cluster of solace", chance = 4.92 },
+		{ "great mana potion", chance = 17, count = 3 },
 		{ "frazzle tongue", chance = 15 },
 		{ "frazzle skin", chance = 14 },
+		{ "brown crystal splinter", chance = 12, count = 2 },
+		{ 16279, chance = 12 }, -- crystal rubbish
+		{ 5951, chance = 11 }, -- fish tail. ASSUMED(15.40): the chance
+		{ "banana skin", chance = 10.7 },
+		{ "piece of iron", chance = 10.5 },
+		{ 3114, chance = 10.4 }, -- skull
+		{ "remains of a fish", chance = 10.11 },
+		{ "ham", chance = 10 },
+		{ "fishbone", chance = 9.5 },
+		{ 3115, chance = 9.2 }, -- bone
+		{ "red crystal fragment", chance = 7.6 },
+		{ 3578, chance = 7, count = 3 }, -- fish
+		{ "hardened bone", chance = 5.7 },
+		{ "fish fin", chance = 5 },
+		{ "cluster of solace", chance = 4.92 },
+		{ 3116, chance = 4.5 }, -- big bone
+		{ "iron ore", chance = 3 },
+		{ "violet crystal shard", chance = 3 },
+		{ "two handed sword", chance = 2.7 },
+		{ "haunted blade", chance = 2 },
+		{ "traditional sai", chance = 1.2 },
+		{ "assassin dagger", chance = 1 },
+		{ "nightmare blade", chance = 0.38 },
 	},
 
 	immune = { "paralysis", "invisibility" },

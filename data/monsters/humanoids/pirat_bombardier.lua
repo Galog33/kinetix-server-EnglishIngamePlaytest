@@ -9,19 +9,21 @@ monster("Pirat Bombardier", {
 		places = "Pirat Mine, The Wreckoning",
 	},
 
-	flees_below = 50, steady = 70,
+	steady = 70,
 	avoids = { "poison" },
+
+	says = { "Dead men tell no tales!", "Fire in the hole!", "Arrghh!" },
 
 	loot = {
 		{ "great mana potion", chance = 30, count = 2 },
 		{ "pirate coin", chance = 7, count = 10 },
 		{ "terra boots", chance = 6 },
 		{ "pirat's tail", chance = 4 },
-		{ "magma boots", chance = 3 },
 		{ "mouldy powder", chance = 4 },
+		{ "magma boots", chance = 3 },
 		{ 23529, chance = 2 }, -- ring of blue plasma
-		{ "lightning boots", chance = 1 },
-		{ "wood cape", chance = 1 },
+		{ "wood cape", chance = 1.77 },
+		{ "lightning boots", chance = 1.57 },
 	},
 
 	resists = { physical = -10, energy = 10, earth = -20 },
@@ -33,7 +35,7 @@ monster("Pirat Bombardier", {
 		{ "energy wave", damage = { 35, 75 }, chance = 10 },
 	},
 
-	armor = 65, defense = 20, mitigation = 1.82,
+	armor = 65, defense = 20, mitigation = 2.9,
 	defenses = {
 		{ heals = { 30, 60 }, chance = 10, effect = "blue magic" },
 	},

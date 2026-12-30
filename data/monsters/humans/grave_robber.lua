@@ -34,5 +34,5 @@ monster("Grave Robber", {
 		{ over_time = { condition = "poison", total = { 100, 160 }, every = 2 }, chance = 15, range = 7, radius = 1, missile = "poison", aim = "target" },
 	},
 
-	armor = 7, defense = 15, mitigation = 0.38,
+	armor = 7, defense = 15, mitigation = 0.6,
 })

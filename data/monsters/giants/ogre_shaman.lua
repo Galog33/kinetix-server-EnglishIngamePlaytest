@@ -19,26 +19,27 @@ monster("Ogre Shaman", {
 	},
 
 	loot = {
-		{ 3031, chance = 92, count = 130 }, -- gold coin
-		{ 22194, chance = 1.2, count = 3 }, -- opal
-		{ 22185, chance = 6.2, count = 2 }, -- prickly pear
-		{ 3030, chance = 2.2, count = 2 }, -- small ruby
-		{ 3027, chance = 1.2, count = 2 }, -- black pearl
-		{ 17831, chance = 3.2 }, -- bone fetish
-		{ 11452, chance = 1.2 }, -- broken shamanic staff
-		{ 3069, chance = 0.8 }, -- necrotic rod
-		{ 22188, chance = 3.2 }, -- ogre ear stud
-		{ 22189, chance = 2.2 }, -- ogre nose ring
-		{ 22184, chance = 1.2 }, -- shamanic talisman
+		{ 3031, chance = 92, count = 90 }, -- gold coin
+		{ 237, chance = 14.4 }, -- strong mana potion
+		{ 22188, chance = 14 }, -- ogre ear stud
+		{ 22191, chance = 11.1 }, -- skull fetish
+		{ 22184, chance = 10.5 }, -- shamanic talisman
+		{ 22189, chance = 9.93 }, -- ogre nose ring
+		{ 22185, chance = 8.53, count = 2 }, -- prickly pear
+		{ 11452, chance = 7.66 }, -- broken shamanic staff
+		{ 17831, chance = 4.66 }, -- bone fetish
+		{ 3030, chance = 3.29, count = 3 }, -- small ruby
+		{ 3027, chance = 2.54 }, -- black pearl
+		{ 3069, chance = 2.29 }, -- necrotic rod
+		{ 2901, chance = 2.05 }, -- waterskin
+		{ 3072, chance = 1.68 }, -- wand of decay
+		{ "onyx chip", chance = 1.42, count = 2 },
+		{ 22194, chance = 1.2, count = 2 }, -- opal
 		{ 3114, chance = 1.2 }, -- skull
-		{ 22191, chance = 1.2 }, -- skull fetish
-		{ 237, chance = 1, count = 3 }, -- strong mana potion
-		{ 3072, chance = 0.6 }, -- wand of decay
-		{ 2901, chance = 0.5 }, -- waterskin
+		{ 22192, chance = 0.717 }, -- shamanic mask
+		{ 2965, chance = 0.455, count = 2 }, -- didgeridoo
 		{ 22183, chance = 0.3 }, -- ogre scepta
-		{ 22192, chance = 0.3 }, -- shamanic mask
 		{ 3002, chance = 0.1 }, -- voodoo doll
-		{ 2965, chance = 0.1, count = 2 }, -- didgeridoo
 	},
 
 	resists = { energy = 20, earth = 100, fire = 20, ice = 20, holy = -10, death = 100 },
@@ -51,7 +52,7 @@ monster("Ogre Shaman", {
 		{ element = "earth", damage = { 15, 120 }, chance = 20, length = 8, effect = "biting plant" },
 	},
 
-	armor = 30, defense = 20, mitigation = 1.04,
+	armor = 30, defense = 20, mitigation = 1.65,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
 	},

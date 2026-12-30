@@ -26,7 +26,7 @@ monster("Xenia", {
 		{ drunk = 5, chance = 10, length = 3, spread = 2, effect = "red sound" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.71,
+	armor = 15, defense = 15, mitigation = 1.13,
 	defenses = {
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

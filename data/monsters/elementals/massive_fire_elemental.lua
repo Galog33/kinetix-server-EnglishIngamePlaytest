@@ -14,16 +14,18 @@ monster("Massive Fire Elemental", {
 	avoids = { "energy", "poison" },
 
 	loot = {
-		{ "small ruby", chance = 6.1, count = 2 },
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 25, count = 100 },
 		{ "gold coin", chance = 25, count = 12 },
+		{ "platinum coin", chance = 14.8 },
+		{ 8895, chance = 8.02 }, -- rusted armor
+		{ "small ruby", chance = 6.1, count = 2 },
+		{ "might ring", chance = 3.46 },
 		{ "wand of inferno", chance = 2.24 },
-		{ "fire sword", chance = 0.53 },
 		{ "magma amulet", chance = 1.3 },
 		{ "magma boots", chance = 0.56 },
+		{ "fire sword", chance = 0.53 },
 		{ "magma legs", chance = 0.21 },
-		{ 8895, chance = 1.33 }, -- rusted armor
 	},
 
 	resists = { physical = 50, energy = 30, fire = 100, ice = -15, death = 20 },
@@ -38,5 +40,5 @@ monster("Massive Fire Elemental", {
 		{ "massive fire elemental soulfire", chance = 15 },
 	},
 
-	armor = 57, defense = 30, mitigation = 1.32,
+	armor = 57, defense = 30, mitigation = 2.09,
 })

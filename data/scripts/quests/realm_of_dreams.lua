@@ -58,6 +58,6 @@ passages.open({
 local BEACH_BACKPACK = 5949
 findings.add({
 	action_id = 55023, quest = "U9_4.RealmOfDreams.Reward", inside = BEACH_BACKPACK,
-	gives = { { 16244, 1 }, { 3659, 1 }, { 9034, 1 }, { 3027, 1 }, { 5882, 1 }, { 5791, 1 }, { 2995, 1 }, { 6570, 1 } },
+	gives = { { 16244, 1 }, { 3659, 1 }, { 9035, 1 }, { 3027, 1 }, { 5882, 1 }, { 5791, 1 }, { 2995, 1 }, { 6570, 1 } },
 	found = "You have found a beach backpack.", empty = "You already got your reward.",
 })

@@ -14,10 +14,11 @@ monster("Death Priest Shargon", {
 		{ 239, count = 3 }, -- great health potion
 		{ 3069 }, -- necrotic rod
 		{ 3035, count = 13 }, -- platinum coin
-		{ 238, chance = 10, count = 4 }, -- great mana potion
 		{ 9058, chance = 25 }, -- gold ingot
+		{ 238, chance = 10, count = 4 }, -- great mana potion
 		{ 9056, chance = 9.09 }, -- black skull
 		{ 8531, chance = 9.09 }, -- blood goblet
+		{ 3002, chance = 0.1 }, -- voodoo doll. ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 3, earth = 60, fire = 5 },

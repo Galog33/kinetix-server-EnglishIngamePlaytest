@@ -10,6 +10,7 @@ monster("Baleful Bunny", {
 	},
 
 	retarget = { every = 5, chance = 8 },
+	flees_below = 15,
 	prefers = { nearest = 100 },
 
 	says = { "Borborygmus... borborygmus..." },
@@ -35,5 +36,5 @@ monster("Baleful Bunny", {
 		{ element = "life drain", damage = { 100, 150 }, radius = 4, effect = "blood", aim = "target" },
 	},
 
-	armor = 35, defense = 35, mitigation = 0.78,
+	armor = 35, defense = 35, mitigation = 1.22,
 })

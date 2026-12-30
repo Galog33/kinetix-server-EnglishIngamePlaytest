@@ -10,6 +10,8 @@ monster("Crazed Winter Rearguard", {
 
 	avoids = { "fire", "energy", "poison" },
 
+	says = { "Where am I? Lost, lost, lost!!!", "I am getting crazy here! Wa wa wahhh!!!" },
+
 	loot = {
 		{ "platinum coin", chance = 86, count = 5 },
 		{ "red crystal fragment", chance = 2 },
@@ -44,5 +46,5 @@ monster("Crazed Winter Rearguard", {
 		{ element = "ice", damage = { 250, 300 }, every = 3.5, chance = 25, radius = 3, effect = "ice area" },
 	},
 
-	armor = 76, defense = 20, mitigation = 2.11,
+	armor = 76, defense = 20, mitigation = 3.36,
 })

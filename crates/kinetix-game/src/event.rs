@@ -346,10 +346,12 @@ pub enum GameEvent {
     LoadChanged {
         id: CreatureId,
     },
-    /// `only` is the one player who notices, or everyone who sees the tile.
+    /// `by` is who causes it, if it comes from somebody. `only` is the one
+    /// player who notices, or everyone who sees the tile.
     Effect {
         position: Position,
         effect: u16,
+        by: Option<CreatureId>,
         only: Option<CreatureId>,
     },
     /// One that has no end of its own goes away.
@@ -379,6 +381,7 @@ pub enum GameEvent {
         from: Position,
         to: Position,
         missile: u16,
+        by: Option<CreatureId>,
     },
     Sound {
         position: Position,

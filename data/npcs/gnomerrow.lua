@@ -8,6 +8,7 @@ npc("Gnomerrow", {
 		{ "crossbow", buy = 500 },
 		{ "quiver", buy = 400 },
 		{ "red quiver", buy = 400 },
+		{ "refined bow", buy = 600 },
 		{ "spear", buy = 9, sell = 3 },
 	},
 })

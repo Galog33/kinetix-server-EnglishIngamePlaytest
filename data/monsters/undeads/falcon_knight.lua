@@ -24,9 +24,9 @@ monster("Falcon Knight", {
 		{ "small ruby", chance = 15.333, count = 3 },
 		{ "small emerald", chance = 15.11, count = 3 },
 		{ "onyx arrow", chance = 14.48, count = 15 },
-		{ "small topaz", chance = 4.58, count = 3 },
+		{ "small topaz", chance = 6.02, count = 3 },
+		{ 281, chance = 3.64 }, -- giant shimmering pearl
 		{ "titan axe", chance = 3 },
-		{ 282, chance = 3 }, -- giant shimmering pearl (brown)
 		{ "spiked squelcher", chance = 2.2 },
 		{ "knight armor", chance = 1.98 },
 		{ "falcon crest", chance = 1.25 },
@@ -39,6 +39,7 @@ monster("Falcon Knight", {
 		{ "heavy mace", chance = 0.46 },
 		{ 3481, chance = 0.37 }, -- closed trap
 		{ 3019, chance = 0.1 }, -- demonbone amulet
+		{ "stone skin amulet", chance = 0.0379 },
 	},
 
 	resists = { physical = 30, holy = -10, death = 50 },
@@ -50,5 +51,5 @@ monster("Falcon Knight", {
 		{ element = "holy", damage = { 290, 360 }, chance = 14, length = 5, effect = "blocked hit" },
 	},
 
-	armor = 86, defense = 86, mitigation = 2.37,
+	armor = 86, defense = 86, mitigation = 3.78,
 })

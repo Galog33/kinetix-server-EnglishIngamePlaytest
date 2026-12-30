@@ -15,16 +15,16 @@ monster("Orc Berserker", {
 	shouts = { "KRAK ORRRRRRK!" },
 
 	loot = {
-		{ 2914, chance = 0.83 }, -- lamp
-		{ "gold coin", chance = 54, count = 12 },
-		{ "battle axe", chance = 6.11 },
-		{ "halberd", chance = 7.28 },
-		{ "chain armor", chance = 0.89 },
+		{ "gold coin", chance = 54, count = 25 },
 		{ "ham", chance = 10.4 },
-		{ "hunting spear", chance = 5 },
-		{ "orc tooth", chance = 3 },
 		{ "orcish gear", chance = 9.4 },
+		{ "halberd", chance = 7.28 },
+		{ "battle axe", chance = 6.11 },
+		{ "hunting spear", chance = 5 },
 		{ "orc leather", chance = 4 },
+		{ "orc tooth", chance = 3 },
+		{ "chain armor", chance = 0.89 },
+		{ 2914, chance = 0.83 }, -- lamp
 	},
 
 	resists = { energy = 15, earth = -10, holy = 10, death = -10 },
@@ -33,7 +33,7 @@ monster("Orc Berserker", {
 		{ "melee", damage = { 0, 200 } },
 	},
 
-	armor = 12, defense = 15, mitigation = 0.3,
+	armor = 12, defense = 15, mitigation = 0.48,
 	defenses = {
 		{ hastens = { by = 0.29, lasts = 6 }, chance = 15, effect = "red magic" },
 	},

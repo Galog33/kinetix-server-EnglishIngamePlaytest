@@ -1,5 +1,5 @@
 monster("Lizard Templar", {
-	health = 410, experience = 155, speed = 87,
+	health = 410, experience = 265, speed = 87,
 	outfit = { look = 113 },
 	corpse = 4239,
 	illusionable = true, pushes_creatures = false,
@@ -37,5 +37,5 @@ monster("Lizard Templar", {
 		{ "melee", damage = { 0, 70 } },
 	},
 
-	armor = 26, defense = 20, mitigation = 0.51,
+	armor = 26, defense = 20, mitigation = 0.8,
 })

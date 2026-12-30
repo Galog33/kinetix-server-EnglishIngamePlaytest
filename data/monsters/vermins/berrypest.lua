@@ -1,7 +1,8 @@
 -- ASSUMED(15.40): the health, the speed and the charm points
 monster("Berrypest", {
-	health = 1, experience = 0, speed = 90,
+	health = 500, experience = 0, speed = 105,
 	outfit = { look = 349 },
+	pushable = true,
 	race = "venom",
 	pushes_items = false, prey = false,
 
@@ -13,5 +14,7 @@ monster("Berrypest", {
 	prefers = { nearest = 100 },
 	avoids = { "energy", "poison" },
 
-	armor = 1, defense = 1,
+	says = { "Narghnarghnargh..." },
+
+	armor = 0, defense = 1,
 })

@@ -16,17 +16,18 @@ monster("Water Elemental", {
 	says = { "Splish splash" },
 
 	loot = {
-		{ "small diamond", chance = 2.5 },
 		{ "gold coin", count = 100 },
-		{ "small emerald", chance = 2.5, count = 2 },
 		{ "platinum coin", chance = 25 },
-		{ 3051, chance = 0.95 }, -- energy ring
-		{ 3052, chance = 0.93 }, -- life ring
 		{ 3578, chance = 20 }, -- fish
-		{ "rainbow trout", chance = 0.94 },
-		{ "green perch", chance = 1.05 },
 		{ "strong health potion", chance = 10 },
 		{ "strong mana potion", chance = 10 },
+		{ "small diamond", chance = 2.5 },
+		{ "small emerald", chance = 2.5, count = 2 },
+		{ "might ring", chance = 1.33 },
+		{ "green perch", chance = 1.05 },
+		{ 3051, chance = 0.95 }, -- energy ring
+		{ "rainbow trout", chance = 0.94 },
+		{ 3052, chance = 0.93 }, -- life ring
 	},
 
 	resists = { physical = 30, energy = -25, earth = 100, fire = 100, ["life drain"] = 100, drown = 100, ice = 100, holy = 50, death = 50 },
@@ -40,7 +41,7 @@ monster("Water Elemental", {
 		{ over_time = { condition = "poison", total = { 225, 260 }, every = 2 }, chance = 15, radius = 5, effect = "poison area" },
 	},
 
-	armor = 37, defense = 20, mitigation = 0.88,
+	armor = 37, defense = 20, mitigation = 1.39,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 5, effect = "blue magic" },
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },

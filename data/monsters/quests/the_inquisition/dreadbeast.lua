@@ -11,8 +11,8 @@ monster("Dreadbeast", {
 	avoids = { "fire" },
 
 	loot = {
-		{ "gold coin", chance = 11.69, count = 88 },
-		{ 3115, chance = 8.23 }, -- bone
+		{ "gold coin", chance = 18.4, count = 88 },
+		{ 3115, chance = 13.6 }, -- bone
 		{ "plate armor", chance = 2.81 },
 		{ 3114, chance = 2.81 }, -- skull
 		{ 3116, chance = 1.95 }, -- big bone

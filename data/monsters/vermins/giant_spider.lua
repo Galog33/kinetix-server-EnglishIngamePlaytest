@@ -38,7 +38,7 @@ monster("Giant Spider", {
 		{ element = "earth", damage = { 40, 70 }, chance = 10, range = 7, radius = 1, missile = "poison", aim = "target" },
 	},
 
-	armor = 30, mitigation = 1.04,
+	armor = 30, mitigation = 1.65,
 	defenses = {
 		{ hastens = { by = 0.39, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

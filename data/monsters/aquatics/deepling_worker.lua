@@ -2,7 +2,7 @@ monster("Deepling Worker", {
 	health = 190, experience = 130, speed = 65,
 	outfit = { look = 470 },
 	corpse = 14094,
-	pushes_items = false,
+
 
 	bestiary = {
 		number = 795, class = "aquatic", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -32,5 +32,5 @@ monster("Deepling Worker", {
 		{ "melee", damage = { 0, 80 }, effect = "blood" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.46,
+	armor = 7, defense = 10, mitigation = 0.72,
 })

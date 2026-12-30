@@ -1,5 +1,5 @@
 local beast = {
-	health = 20700, experience = 12690, speed = 191,
+	health = 20700, experience = 13640, speed = 191,
 	outfit = { look = 1553, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39303,
 
@@ -25,7 +25,7 @@ local beast = {
 		{ "Emerald Bangle", chance = 0.78 },
 	},
 
-	resists = { physical = 5, energy = 30, fire = 40, ice = -30, holy = -30 },
+	resists = { physical = 5, energy = 30, earth = -20, fire = 40, ice = -15, holy = -15, death = -10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -34,7 +34,7 @@ local beast = {
 		{ element = "energy", damage = { 600, 1200 }, every = 4.1, chance = 30, radius = 5, effect = "explosion" },
 	},
 
-	armor = 84, defense = 84, mitigation = 2.51,
+	armor = 84, defense = 84, mitigation = 4.01,
 }
 
 monster("Hulking Prehemoth", beast)

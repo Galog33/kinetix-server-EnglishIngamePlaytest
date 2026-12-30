@@ -1,6 +1,6 @@
 monster("Bulltaur Forgepriest", {
 	description = "a Bulltaur Forgepriest",
-	health = 6840, experience = 6400, speed = 73,
+	health = 6840, experience = 6400, speed = 165,
 	outfit = { look = 1719 },
 	corpse = 44717,
 
@@ -44,5 +44,5 @@ monster("Bulltaur Forgepriest", {
 		{ element = "energy", damage = { 300, 450 }, chance = 20, range = 4, radius = 3, effect = "red sound", missile = "energy", aim = "target" },
 	},
 
-	armor = 73, defense = 73, mitigation = 2.05,
+	armor = 73, defense = 73, mitigation = 3.26,
 })

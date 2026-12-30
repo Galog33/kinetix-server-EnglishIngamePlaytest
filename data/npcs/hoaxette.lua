@@ -25,7 +25,7 @@ local npcHandler = npc("Hoaxette", {
 	shop = {
 		{ "present", buy = 199 },
 		{ "spellwand", buy = 299 },
-		{ "yellow pillow", id = 2397, buy = 299 },
+		{ "yellow pillow", id = 900, buy = 299 },
 	},
 	messages = {
 		greet = "Hiddeliho, |PLAYERNAME|!",

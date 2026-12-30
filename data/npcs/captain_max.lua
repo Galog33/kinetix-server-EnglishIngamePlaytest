@@ -2,9 +2,6 @@ npc("Captain Max", {
 	job = "sailor",
 	outfit = { look = 134, head = 95, body = 10, legs = 56, feet = 77 },
 	says = { "Whoah. That was a large shadow passing by." },
-	shop = {
-		{ "helmet of the deep", buy = 5000 },
-	},
 	messages = {
 		greet = "Ahoy, |PLAYERNAME|. On a mission for the explorer society, eh?",
 		farewell = "Good bye.",

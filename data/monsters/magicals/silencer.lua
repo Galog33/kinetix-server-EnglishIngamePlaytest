@@ -17,20 +17,20 @@ monster("Silencer", {
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", count = 8 },
-		{ 3049, chance = 1.2 }, -- stealth ring
-		{ "boots of haste", chance = 0.36 },
-		{ "dark shield", chance = 2 },
-		{ "assassin star", chance = 7.6, count = 10 },
-		{ "diamond sceptre", chance = 0.96 },
-		{ "haunted blade", chance = 2 },
-		{ "titan axe", chance = 2.2 },
-		{ "shadow sceptre", chance = 0.64 },
-		{ "glorious axe", chance = 2.4 },
-		{ "terra legs", chance = 0.96 },
-		{ "terra boots", chance = 0.48 },
-		{ "cluster of solace", chance = 4.56 },
 		{ "silencer claws", chance = 17 },
 		{ "silencer resonating chamber", chance = 8.41 },
+		{ "assassin star", chance = 7.6, count = 10 },
+		{ "glorious axe", chance = 2.4 },
+		{ "titan axe", chance = 2.2 },
+		{ "haunted blade", chance = 2 },
+		{ "dark shield", chance = 1.44 },
+		{ 3049, chance = 1.2 }, -- stealth ring
+		{ "terra boots", chance = 1.03 },
+		{ "diamond sceptre", chance = 0.96 },
+		{ "terra legs", chance = 0.96 },
+		{ "shadow sceptre", chance = 0.64 },
+		{ "cluster of solace", chance = 0.557 },
+		{ "boots of haste", chance = 0.36 },
 	},
 
 	resists = { physical = 5, energy = 15, earth = 100, fire = 30, ice = 15, holy = -25, death = 65 },
@@ -42,7 +42,7 @@ monster("Silencer", {
 		{ element = "mana drain", damage = { 40, 150 }, chance = 15, radius = 4, effect = "red magic", missile = "onyx arrow", aim = "target" },
 	},
 
-	armor = 71, defense = 20, mitigation = 1.82,
+	armor = 71, defense = 20, mitigation = 2.9,
 	defenses = {
 		{ hastens = { by = 0.45, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 220, 425 }, chance = 10, effect = "blue magic" },

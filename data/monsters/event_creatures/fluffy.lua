@@ -33,5 +33,5 @@ monster("Fluffy", {
 		{ element = "earth", damage = { 135, 255 }, every = 1, chance = 20, range = 7, radius = 6, effect = "energy loss" },
 	},
 
-	armor = 25, defense = 35, mitigation = 2.25,
+	armor = 25, defense = 35, mitigation = 3.59,
 })

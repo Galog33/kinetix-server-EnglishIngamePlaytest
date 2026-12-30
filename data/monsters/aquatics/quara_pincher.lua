@@ -39,5 +39,5 @@ monster("Quara Pincher", {
 		{ slows = { by = 0.6, lasts = 3 }, chance = 20, range = 1, effect = "red magic" },
 	},
 
-	armor = 85, defense = 50, mitigation = 0.99,
+	armor = 85, defense = 50, mitigation = 1.56,
 })

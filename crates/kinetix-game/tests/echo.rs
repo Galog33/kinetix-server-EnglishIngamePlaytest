@@ -328,6 +328,7 @@ fn born_in(world: &mut World, name: &str, places: impl Iterator<Item = Position>
         name: name.into(),
         position,
         seconds: 60,
+        others: Vec::new(),
     });
     let spawns: Vec<_> = spawns.collect();
     assert_eq!(world.populate(&spawns).0, spawns.len());

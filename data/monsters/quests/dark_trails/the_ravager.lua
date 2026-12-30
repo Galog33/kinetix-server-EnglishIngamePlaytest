@@ -12,11 +12,18 @@ monster("The Ravager", {
 
 	loot = {
 		{ 3031, chance = 95, count = 243 }, -- gold coin
-		{ 238, chance = 10, count = 5 }, -- great mana potion
-		{ 239, chance = 5, count = 5 }, -- great health potion
 		{ 3035, chance = 37.5, count = 5 }, -- platinum coin
+		{ "slightly rusted legs", chance = 27 }, -- ASSUMED(15.40): the chance
 		{ 3042, chance = 15, count = 5 }, -- scarab coin
+		{ 238, chance = 10, count = 5 }, -- great mana potion
+		{ "scarab shield", chance = 7.6 }, -- ASSUMED(15.40): the chance
+		{ "black pearl", chance = 5.8, count = 5 }, -- ASSUMED(15.40): the chance
+		{ 239, chance = 5, count = 5 }, -- great health potion
 		{ 3328, chance = 5 }, -- daramian waraxe
+		{ "slightly rusted armor", chance = 4.7 }, -- ASSUMED(15.40): the chance
+		{ "silver brooch", chance = 3.9 }, -- ASSUMED(15.40): the chance
+		{ "heavily rusted armor", chance = 3.5 }, -- ASSUMED(15.40): the chance
+		{ 3025, chance = 3.5 }, -- ancient amulet. ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 10, earth = 1, ice = 50, death = 100 },

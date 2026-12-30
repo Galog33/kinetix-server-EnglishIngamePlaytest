@@ -621,11 +621,7 @@ impl World {
     }
 
     fn tell_effect(&mut self, position: Position, effect: u16) {
-        self.emit(GameEvent::Effect {
-            position,
-            effect,
-            only: None,
-        });
+        self.show_effect(position, effect);
     }
 }
 

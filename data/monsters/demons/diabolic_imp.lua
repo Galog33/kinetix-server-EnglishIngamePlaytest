@@ -16,23 +16,24 @@ monster("Diabolic Imp", {
 
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
-		{ "gold coin", chance = 40, count = 97 },
-		{ "gold coin", chance = 3.39, count = 7 },
-		{ "small amethyst", chance = 2.25, count = 3 },
-		{ 3049, chance = 2.702 }, -- stealth ring
-		{ "necrotic rod", chance = 0.83 },
-		{ "blank rune", chance = 16.666, count = 2 },
-		{ "double axe", chance = 1.994 },
-		{ 3307, chance = 5.66 }, -- scimitar
-		{ "guardian shield", chance = 8.13 },
 		{ "pitchfork", chance = 50 },
-		{ "cleaver", chance = 8.83 },
-		{ "soul orb", chance = 7.23 },
-		{ 6299, chance = 0.12 }, -- death ring
-		{ "demonic essence", chance = 8 },
+		{ "gold coin", chance = 40, count = 97 },
 		{ "flask of demonic blood", chance = 25, count = 2 },
-		{ "magma coat", chance = 0.25 },
+		{ "blank rune", chance = 16.666, count = 2 },
+		{ "cleaver", chance = 8.83 },
+		{ "guardian shield", chance = 8.13 },
+		{ "demonic essence", chance = 8 },
+		{ "soul orb", chance = 7.23 },
+		{ 3307, chance = 5.66 }, -- scimitar
+		{ "gold coin", chance = 3.39, count = 7 },
+		{ "platinum coin", chance = 3.38, count = 7 },
+		{ 3049, chance = 2.702 }, -- stealth ring
+		{ "small amethyst", chance = 2.25, count = 3 },
+		{ "double axe", chance = 1.994 },
+		{ "necrotic rod", chance = 0.83 },
 		{ "magma monocle", chance = 0.43 },
+		{ "magma coat", chance = 0.25 },
+		{ 6299, chance = 0.12 }, -- death ring
 	},
 
 	resists = { earth = 50, fire = 100, ["life drain"] = 100, ice = -10, holy = -5, death = 10 },
@@ -45,7 +46,7 @@ monster("Diabolic Imp", {
 		{ "diabolic imp skill reducer", chance = 5, range = 5 },
 	},
 
-	armor = 29, defense = 25, mitigation = 1.46,
+	armor = 29, defense = 25, mitigation = 2.31,
 	defenses = {
 		{ heals = { 650, 800 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.8, lasts = 2 }, chance = 15, effect = "red magic" },

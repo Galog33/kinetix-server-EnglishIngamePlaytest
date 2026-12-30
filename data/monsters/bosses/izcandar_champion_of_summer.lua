@@ -21,15 +21,19 @@ monster("Izcandar Champion of Summer", {
 		{ "Ultimate Mana Potion", chance = 53.85, count = 14 },
 		{ 3039, chance = 46.15 }, -- red gem
 		{ 23529, chance = 38.46 }, -- Ring of Blue Plasma
-		{ "Chaos Mace", chance = 23.08 },
 		{ "Huge Chunk of Crude Iron", chance = 30.777 },
+		{ "Chaos Mace", chance = 23.08 },
 		{ "Bullseye Potion", chance = 23.08, count = 10 },
-		{ "Summerblade", chance = 0.1, unique = true },
 		{ 281, chance = 23.08 }, -- giant shimmering pearl
 		{ "Royal Star", chance = 23.08, count = 100 },
+		{ "green gem", chance = 19.2 },
 		{ "Blue Gem", chance = 15.38 },
 		{ "Mastermind Potion", chance = 15.38, count = 10 },
 		{ "Skull Staff", chance = 15.38 },
+		{ "violet gem", chance = 12.2 },
+		{ "gold ingot", chance = 9.62 },
+		{ 23531, chance = 9.62 }, -- ring of green plasma
+		{ "magic sulphur", chance = 7.69 },
 		{ "Berserk Potion", chance = 7.69, count = 10 },
 		{ 23543, chance = 7.69 }, -- Collar of Green Plasma
 		{ 23544, chance = 7.69 }, -- Collar of Red Plasma
@@ -38,7 +42,12 @@ monster("Izcandar Champion of Summer", {
 		{ "Pomegranate", chance = 7.69 },
 		{ 26189, chance = 7.69 }, -- Ring of Red Plasma
 		{ "Ring of the Sky", chance = 7.69 },
+		{ 23542, chance = 7.32 }, -- collar of blue plasma
+		{ "izcandar's sundial", chance = 7.32 },
+		{ "soul stone", chance = 5.77 },
+		{ 23533, chance = 5.77 }, -- ring of red plasma
 		{ "Izcandar's Snow Globe", chance = 1.5 },
+		{ "Summerblade", chance = 0.1, unique = true },
 	},
 
 	resists = { energy = 5, fire = 100, ice = -10, death = 10 },

@@ -53,7 +53,7 @@ monster("Zanakeph", {
 		{ "undead dragon curse", chance = 10 },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.94,
+	armor = 40, defense = 40, mitigation = 3.09,
 	defenses = {
 		{ heals = { 200, 250 }, chance = 15, effect = "blue magic" },
 	},

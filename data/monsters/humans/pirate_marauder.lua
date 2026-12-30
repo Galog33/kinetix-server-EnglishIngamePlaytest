@@ -42,5 +42,5 @@ monster("Pirate Marauder", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 7, missile = "spear" },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.56,
+	armor = 8, defense = 15, mitigation = 0.89,
 })

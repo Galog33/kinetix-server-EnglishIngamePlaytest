@@ -44,8 +44,10 @@ npc("Gnomegica", {
 			{ "ultimate healing rune", buy = 175 },
 		},
 		wands = {
+			{ "chiller", id = 21350, buy = 250 },
 			{ "moonlight rod", buy = 1000 },
 			{ "necrotic rod", buy = 5000 },
+			{ "scorcher", id = 21348, buy = 250 },
 			{ "snakebite rod", buy = 500 },
 			{ "terra rod", buy = 10000 },
 			{ "wand of cosmic energy", buy = 10000 },
@@ -66,6 +68,7 @@ npc("Gnomegica", {
 		},
 		shields = {
 			{ "spellbook", buy = 150 },
+			{ "spellbook of the novice", buy = 75 },
 		},
 	},
 	messages = {

@@ -11,6 +11,7 @@ monster("Many Faces", {
 	},
 
 	retarget = false,
+	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "I have a head start.", "Look into my eyes! No, the other ones!", "The mirrors can't contain the night!" },
@@ -20,18 +21,19 @@ monster("Many Faces", {
 		{ "ultimate health potion", chance = 14.92, count = 7 },
 		{ "apron", chance = 7.99 },
 		{ "hailstorm rod", chance = 7.61 },
-		{ "stone skin amulet", chance = 5.78 },
 		{ "green gem", chance = 5.71 },
 		{ "northwind rod", chance = 5.63 },
 		{ "sacred tree amulet", chance = 5.56 },
 		{ "violet gem", chance = 5.1 },
 		{ "blue gem", chance = 5.02 },
 		{ 23533, chance = 4.87 }, -- ring of red plasma
+		{ "stone skin amulet", chance = 4.21 },
 		{ 33932, chance = 3.5 }, -- head many faces
 		{ "glacier shoes", chance = 2.51 },
 		{ "glacier robe", chance = 2.13 },
 		{ "gruesome fan", chance = 0.61 },
 		{ "glacial rod", chance = 0.61 },
+		{ "bag you desire", chance = 0.0033 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = -5, ice = 30, holy = 50, death = -30 },
@@ -46,5 +48,5 @@ monster("Many Faces", {
 		{ "destroy magic walls", every = 1, chance = 30 },
 	},
 
-	armor = 105, defense = 105, mitigation = 3.34,
+	armor = 105, defense = 105, mitigation = 5.36,
 })

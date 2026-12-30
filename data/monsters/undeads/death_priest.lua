@@ -14,16 +14,19 @@ monster("Death Priest", {
 	steady = 70,
 	avoids = { "fire" },
 
+	says = { "Flee and repent!", "For the spirits!", "Join your ancestors in the spiritworld!", "Only true belivers may enter!" },
+
 	loot = {
-		{ "white pearl", chance = 3 },
 		{ "gold coin", chance = 70, count = 144 },
-		{ "scarab coin", chance = 10, count = 3 },
-		{ 3059, chance = 6.8 }, -- spellbook
-		{ 3098, chance = 1 }, -- ring of healing
-		{ "orichalcum pearl", chance = 6, count = 4 },
+		{ 12482, chance = 27 }, -- hieroglyph banner
 		{ "health potion", chance = 15 },
 		{ "mana potion", chance = 15 },
-		{ 12482, chance = 27 }, -- hieroglyph banner
+		{ "scarab coin", chance = 10, count = 3 },
+		{ "orichalcum pearl", chance = 6, count = 4 },
+		{ 3059, chance = 5.29 }, -- spellbook
+		{ "white pearl", chance = 3 },
+		{ 3098, chance = 1 }, -- ring of healing
+		{ "stone skin amulet", chance = 0.0188 },
 	},
 
 	resists = { energy = 80, earth = 100, holy = -20, death = 100 },
@@ -34,7 +37,7 @@ monster("Death Priest", {
 		{ element = "death", damage = { 120, 250 }, chance = 20, range = 7, effect = "death area", missile = "death" },
 	},
 
-	armor = 38, defense = 20, mitigation = 1.29,
+	armor = 38, defense = 20, mitigation = 2.04,
 	defenses = {
 		{ heals = { 80, 200 }, chance = 20, effect = "blue magic" },
 	},

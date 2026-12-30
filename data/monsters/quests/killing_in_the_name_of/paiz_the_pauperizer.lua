@@ -37,6 +37,7 @@ monster("Paiz the Pauperizer", {
 		{ 11651, chance = 8.7 }, -- elite draken mail
 		{ 3032, chance = 8.7, count = 8 }, -- small emerald
 		{ 12307, chance = 4.35 }, -- harness
+		{ "blade of corruption", chance = 3.8 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 10, energy = 40, fire = 100 },
@@ -52,7 +53,7 @@ monster("Paiz the Pauperizer", {
 		{ over_time = { condition = "poison", total = 20, every = 2 }, chance = 11, range = 7, missile = "poison" },
 	},
 
-	armor = 35, defense = 35, mitigation = 2,
+	armor = 35, defense = 35, mitigation = 3.19,
 	defenses = {
 		{ heals = { 230, 330 }, chance = 25, effect = "blue magic" },
 	},

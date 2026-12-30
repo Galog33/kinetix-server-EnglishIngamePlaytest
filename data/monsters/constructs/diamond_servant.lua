@@ -46,5 +46,5 @@ monster("Diamond Servant", {
 		{ drunk = 3, chance = 10, range = 7, effect = "stun", missile = "death" },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.83,
+	armor = 25, defense = 25, mitigation = 1.31,
 })

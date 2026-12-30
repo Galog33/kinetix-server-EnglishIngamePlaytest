@@ -16,7 +16,7 @@ monster("Mitmah Scout", {
 
 	loot = {
 		{ "platinum coin", count = 10 },
-		{ "broken mitmah necklace", chance = 17.18 },
+		{ "broken mitmah necklace", chance = 17.18, count = 2 },
 		{ "brown crystal splinter", chance = 7.62 },
 		{ 281, chance = 7.4 }, -- giant shimmering pearl
 		{ "green crystal splinter", chance = 6.89 },
@@ -29,6 +29,7 @@ monster("Mitmah Scout", {
 		{ "ruby necklace", chance = 1.81 },
 		{ "gold-brocaded cloth", chance = 1.34 },
 		{ "drill bolt", chance = 1.27, count = 10 },
+		{ "ceremonial brush", chance = 0.576 },
 		{ 3040, chance = 0.32 }, -- gold nugget
 		{ "ornate crossbow", chance = 0.14 },
 	},
@@ -42,7 +43,7 @@ monster("Mitmah Scout", {
 		{ element = "energy", damage = { 200, 400 }, chance = 25, range = 5, effect = "energy area", missile = "power bolt" },
 	},
 
-	armor = 45, defense = 40, mitigation = 2.02,
+	armor = 45, defense = 40, mitigation = 3.22,
 	defenses = {
 		{ heals = { 50, 180 }, chance = 5, effect = "blue magic" },
 	},

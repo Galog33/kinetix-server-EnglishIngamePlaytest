@@ -33,7 +33,7 @@ monster("The Many", {
 		{ element = "ice", damage = { 70, 155 }, chance = 10, range = 7, effect = "ice attack", missile = "ice" },
 	},
 
-	armor = 35, defense = 35, mitigation = 1.48,
+	armor = 35, defense = 35, mitigation = 2.36,
 	defenses = {
 		{ heals = { 260, 407 }, chance = 20, effect = "blue magic" },
 	},

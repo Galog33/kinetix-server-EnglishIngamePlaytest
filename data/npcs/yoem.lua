@@ -1,9 +1,13 @@
+local grimvale = include("quests/grimvale")
+local curse, stage = grimvale.the_curse, grimvale.spread
+
 npc("Yoem", {
 	outfit = { look = 128, head = 22, body = 113, legs = 105, feet = 113 },
 	says = { "Beds, chairs, tables, statues and everything you could imagine for decorating your home!" },
 	shop = {
 		{ "amphora", buy = 4 },
 		{ "armor rack kit", id = 6111, buy = 90 },
+		{ "bamboo wall lamp", id = 32902, buy = 20 },
 		{ "barrel kit", id = 2523, buy = 12 },
 		{ "big table kit", id = 2314, buy = 30 },
 		{ "birdcage kit", id = 2976, buy = 50 },
@@ -16,8 +20,8 @@ npc("Yoem", {
 		{ "canopy footboard", buy = 100 },
 		{ "canopy headboard", buy = 100 },
 		{ "chest", buy = 10 },
-		{ "chimney kit", id = 7860, buy = 200 },
-		{ "coal basin kit", id = 3513, buy = 25 },
+		{ "chimney kit", id = 7861, buy = 200 },
+		{ "coal basin kit", id = 3510, buy = 25 },
 		{ "cot footboard", buy = 20 },
 		{ "cot headboard", buy = 20 },
 		{ "crate", id = 2471, buy = 10 },
@@ -26,7 +30,7 @@ npc("Yoem", {
 		{ "dresser kit", id = 2441, buy = 25 },
 		{ "empty goldfish bowl", buy = 50 },
 		{ "flower bowl", buy = 6 },
-		{ "globe kit", id = 2998, buy = 30 },
+		{ "globe kit", id = 2979, buy = 50 },
 		{ "goblin statue kit", id = 2030, buy = 50 },
 		{ "god flowers", buy = 5 },
 		{ "green cushioned chair kit", id = 2378, buy = 40 },
@@ -79,8 +83,9 @@ npc("Yoem", {
 		{ "square table kit", id = 2315, buy = 25 },
 		{ "straw mat foot section", id = 32489, buy = 10 },
 		{ "straw mat head section", buy = 10 },
-		{ "table lamp kit", id = 2934, buy = 35 },
+		{ "table lamp kit", id = 2935, buy = 35 },
 		{ "telescope kit", id = 3485, buy = 70 },
+		{ "torch bearer", id = 32901, buy = 10 },
 		{ "treasure chest", buy = 1000 },
 		{ "trophy stand", buy = 50 },
 		{ "trough kit", id = 2524, buy = 7 },
@@ -89,14 +94,18 @@ npc("Yoem", {
 		{ "venorean cabinet kit", id = 18015, buy = 90 },
 		{ "venorean drawer kit", id = 18019, buy = 40 },
 		{ "venorean wardrobe kit", id = 18017, buy = 50 },
+		{ "wall candle", id = 32904, buy = 20 },
+		{ "wall lamp", id = 32897, buy = 10 },
 		{ "wall mirror", id = 2638, buy = 40 },
-		{ "water pipe", id = 2980, buy = 40 },
+		{ "wall mirror", id = 2632, buy = 40 },
+		{ "wall mirror", id = 2635, buy = 40 },
+		{ "water pipe", id = 2974, buy = 40 },
 		{ "weapon rack kit", id = 6109, buy = 90 },
 		{ "white tapestry", id = 2667, buy = 25 },
 		{ "wooden chair kit", id = 2360, buy = 15 },
 		{ "yellow footboard", buy = 40 },
 		{ "yellow headboard", buy = 40 },
-		{ "yellow pillow", buy = 25 },
+		{ "yellow pillow", id = 2397, buy = 25 },
 		{ "yellow tapestry", id = 2650, buy = 25 },
 	},
 	messages = {
@@ -105,5 +114,34 @@ npc("Yoem", {
 	},
 	answers = {
 		{ "furniture", text = "I have {beds}, {chairs}, {containers}, {decoration}, {flowers}, {instruments}, {pillows}, {pottery}, {statues}, {tapestries} and {tables}. Which of those would you like to see?" },
+		-- ASSUMED(15.40): his words about the curse.
+		curse.step({
+			word = "curse", from = stage.ASK_YOEM, to = stage.SANCTUM,
+			says = {
+				"Yes, people get sick here, and they all drink from the same well. I think that somebody taints our water. ...",
+				"It comes from the Last Sanctum, deep in the cave east of the village. But a mystic flame keeps everybody out. In the ruins underneath Grimvale, they say, a ritual opens the way: five levers and five white stones. ...",
+				"Would you please look what happens to the water down there? Cornell, north of Stonehome, will bring you to Grimvale.",
+			},
+		}),
+		curse.step({
+			word = "curse", from = stage.SANCTUM,
+			says = "Did you find the spot where our water gets tainted? It must be in the Last Sanctum. The ritual in the ruins underneath Grimvale opens the way.",
+		}),
+		curse.step({
+			word = "curse", from = stage.TELL_YOEM, to = stage.TELL_MILOS,
+			says = "Magical statues taint our water? That is nothing that I could repair with a hammer. Please ask the wizards of Edron for help. Milos was the one who found the cure, wasn't he?",
+		}),
+		curse.step({
+			word = "curse", from = { stage.TELL_MILOS, stage.WATER },
+			says = "The water still tastes strange. I hope that Milos and you will find a way.",
+		}),
+		curse.step({
+			word = "curse", from = stage.WATER_IS_CLEAN, to = stage.TELL_DANIEL,
+			says = "The water is clean again? I knew it, it tastes like in the old days! Thank you, in the name of all of Cormaya. Please tell Daniel Steelsoul about it, he may need you again.",
+		}),
+		curse.step({
+			word = "curse", from = { stage.TELL_DANIEL, stage.DONE },
+			says = "Nobody got sick since the water is clean. We won't forget what you did for us.",
+		}),
 	},
 })

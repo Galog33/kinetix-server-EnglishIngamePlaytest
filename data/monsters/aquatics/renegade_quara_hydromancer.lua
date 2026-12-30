@@ -17,7 +17,7 @@ monster("Renegade Quara Hydromancer", {
 		{ "platinum coin", chance = 78, count = 4 },
 		{ "quara eye", chance = 20.16 },
 		{ "mind stone", chance = 10.71 },
-		{ "shrimp", chance = 7.14, count = 4 },
+		{ "shrimp", chance = 7.14 },
 		{ "small topaz", chance = 6.8, count = 2 },
 		{ "small emerald", chance = 6.45, count = 2 },
 		{ "great mana potion", chance = 5.88, count = 2 },
@@ -32,6 +32,9 @@ monster("Renegade Quara Hydromancer", {
 		{ "wand of cosmic energy", chance = 1.15 },
 		{ "green gem", chance = 0.46 },
 		{ "knight armor", chance = 0.46 },
+		{ "white pearl", chance = 0.015 }, -- ASSUMED(15.40): the chance
+		{ 3098, chance = 0.015 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ "black pearl", chance = 0.015 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -25, earth = -10, fire = 100, drown = 100, ice = 100 },
@@ -42,7 +45,7 @@ monster("Renegade Quara Hydromancer", {
 		{ slows = { by = 0.35, lasts = 15 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 30, defense = 15, mitigation = 1.04,
+	armor = 30, defense = 15, mitigation = 1.65,
 	defenses = {
 		{ heals = { 100, 120 }, chance = 15, effect = "blue magic" },
 	},

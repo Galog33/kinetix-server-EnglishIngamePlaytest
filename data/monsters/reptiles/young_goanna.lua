@@ -1,5 +1,5 @@
 monster("Young Goanna", {
-	health = 6200, experience = 6100, speed = 190,
+	health = 6950, experience = 5250, speed = 190,
 	outfit = { look = 1196, addons = 1 },
 	corpse = 31409,
 
@@ -11,6 +11,8 @@ monster("Young Goanna", {
 	prefers = { nearest = 100 },
 	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
+
+	says = { "Ksss!", "Hiss!", "Tsss!" },
 
 	loot = {
 		{ "platinum coin", count = 3 },
@@ -28,19 +30,19 @@ monster("Young Goanna", {
 		{ "violet gem", chance = 3.54 },
 		{ "serpent sword", chance = 3.37 },
 		{ "springsprout rod", chance = 3.37 },
+		{ "yellow gem", chance = 3.29 },
 		{ "green crystal shard", chance = 2.95 },
 		{ "scared frog", chance = 2.61 },
-		{ "yellow gem", chance = 2.53 },
 		{ "silver amulet", chance = 2.28 },
 		{ "terra amulet", chance = 1.43 },
 		{ "blue gem", chance = 1.18 },
-		{ "terra hood", chance = 1.1 },
+		{ "lizard heart", chance = 1.14 },
+		{ "small tortoise", chance = 1.08 },
 		{ "blue crystal splinter", chance = 1.01 },
 		{ "sacred tree amulet", chance = 0.84 },
-		{ "small tortoise", chance = 0.67 },
-		{ "lizard heart", chance = 0.59 },
-		{ "wooden spellbook", chance = 0.17 },
-		{ "fur armor", chance = 0.08 },
+		{ "terra hood", chance = 0.485 },
+		{ "wooden spellbook", chance = 0.397 },
+		{ "fur armor", chance = 0.27 },
 	},
 
 	resists = { energy = -20, earth = 20 },
@@ -53,7 +55,7 @@ monster("Young Goanna", {
 		{ element = "earth", damage = { 300, 490 }, every = 3.5, chance = 30, length = 8, effect = "green rings" },
 	},
 
-	armor = 78, defense = 78, mitigation = 2.16,
+	armor = 78, defense = 78, mitigation = 3.45,
 	defenses = {
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

@@ -25,6 +25,10 @@ monster("Bloodback", {
 		{ "wereboar hooves", chance = 10000, count = 2 },
 		{ "wereboar loincloth", chance = 10000, count = 2 },
 		{ "wereboar tusks", chance = 10000, count = 2 },
+		{ "berserk potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "ultimate health potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance
+		{ "werewolf amulet", chance = 0.4 }, -- ASSUMED(15.40): the chance
 		{ "dreaded cleaver", chance = 0.4 },
 		{ "fur armor", chance = 0.4 },
 		{ "fur boots", chance = 0.4 },

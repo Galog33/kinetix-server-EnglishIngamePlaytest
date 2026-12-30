@@ -31,5 +31,5 @@ monster("Crustacea Gigantica", {
 		{ "melee", damage = { 0, 600 }, effect = "blood" },
 	},
 
-	armor = 40, defense = 45, mitigation = 0.91,
+	armor = 40, defense = 45, mitigation = 1.44,
 })

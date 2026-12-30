@@ -33,7 +33,7 @@ monster("Glooth Blob", {
 		{ element = "earth", damage = { 60, 105 }, chance = 10, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 30, defense = 10, mitigation = 1.04,
+	armor = 30, defense = 10, mitigation = 1.65,
 
 	summons = {
 		most = 2,

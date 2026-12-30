@@ -247,7 +247,7 @@ chests = [
 	{ at = [32774, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.Talon", gives = [[3034, 1]] },
 
 	# Giant smithhammer
-	{ at = [32776, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.Hammer", gives = [[12510, 1]] },
+	{ at = [32776, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.Hammer", gives = [[3208, 1]] },
 
 	# 100 gold coin
 	{ at = [32778, 32253, 8], quest = "U7_6.ExplorerSociety.GiantSmithHammer.GoldCoin", gives = [[3031, 100]] },

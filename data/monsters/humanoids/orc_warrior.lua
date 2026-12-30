@@ -11,23 +11,23 @@ monster("Orc Warrior", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 11,
+	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "Alk!", "Trak grrrr brik.", "Grow truk grrrr." },
 
 	loot = {
 		{ "gold coin", chance = 65, count = 15 },
-		{ "poison dagger", chance = 0.12 },
-		{ "chain armor", chance = 7.36 },
-		{ "copper shield", chance = 0.56 },
 		{ "meat", chance = 15 },
-		{ "orc tooth", chance = 0.7 },
 		{ "broken helmet", chance = 10.8 },
+		{ "chain armor", chance = 7.36 },
 		{ "orc leather", chance = 4 },
-		{ "light bandana", chance = 0.95 },
+		{ 23986, chance = 1.78 }, -- heavy old tome
 		{ "skull belt", chance = 0.98 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ "orc tooth", chance = 0.7 },
+		{ "copper shield", chance = 0.56 },
+		{ "light bandana", chance = 0.48 },
+		{ "poison dagger", chance = 0.12 },
 	},
 
 	resists = { energy = 30, earth = -10, holy = 10, death = -10 },
@@ -36,5 +36,5 @@ monster("Orc Warrior", {
 		{ "melee", damage = { 0, 60 } },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.36,
+	armor = 8, defense = 15, mitigation = 0.56,
 })

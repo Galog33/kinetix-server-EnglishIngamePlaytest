@@ -19,7 +19,7 @@ O que o servidor guarda e mostra de cada quest. Mude, salve e abra o servidor de
    Ratos = 61001
    ```
 
-2. Crie `log/053-anel-perdido.toml`:
+2. Crie `log/054-anel-perdido.toml`:
 
    ```toml
    name = "O Anel Perdido"

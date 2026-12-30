@@ -5,19 +5,6 @@ local MAP_TO_THE_UNKNOWN = 10011
 local npcHandler = npc("Angus", {
 	job = "sailor",
 	outfit = { look = 133, head = 57, body = 132, legs = 114, feet = 113 },
-	shop = {
-		{ "atlas", buy = 150 },
-		{ "botanist s container", id = 4867, buy = 500 },
-		{ "butterfly conservation kit", buy = 250 },
-		{ "crown backpack", buy = 800, needs = { Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals, 56 } },
-		{ "ectoplasm container", id = 4852, buy = 750 },
-		{ "explorer brooch", sell = 50 },
-		{ "giant smithhammer", id = 12510, sell = 250 },
-		{ "hydra egg", sell = 500 },
-		{ "old parchment", id = 5956, sell = 500 },
-		{ "orichalcum pearl", buy = 80 },
-		{ "skull of ratha", id = 3207, sell = 250 },
-	},
 	messages = {
 		greet = "Greetings, what can I do for you?",
 	},
@@ -499,25 +486,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3207, 1) then
 				npcHandler:say("Poor Ratha. Thank you for returning this skull to the society. We will see to a honourable burial of Ratha.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1, 2)
+				player:addMoney(250)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Come back when you find any information.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 34 then
-			if player:removeItem(12510, 1) then
+			if player:removeItem(3208, 1) then
 				npcHandler:say("Marvellous! You brought a giant smith hammer for the explorer society!", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer, 2)
+				player:addMoney(250)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("No you don't.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-			-- Explorer Brooch
-		elseif npcHandler:getTopic(playerId) == 36 then
-			if player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch) == 1 and player:removeItem(4871, 1) then
-				npcHandler:say("It's always a sad day when we learn about the death of a member. But at least we learnt about his fate. Thank you, here is your reward.", npc, creature)
-				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch, 2)
 				npcHandler:setTopic(playerId, 0)
 			end
 		end
@@ -542,24 +524,15 @@ local function creatureSayCallback(npc, creature, type, message)
 			"The society offers a substantial reward for the retrieval of Ratha or his remains. Do you have any news about Ratha?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 33)
-	elseif MsgContains(message, "giant smith hammer") and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer) == 1 then
+	elseif (MsgContains(message, "giant smith hammer") or MsgContains(message, "giant smithhammer")) and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer) == 1 then
 		npcHandler:say("The explorer society is looking for a genuine giant smith hammer for our collection. It is rumoured the cyclopses of the Plains of Havoc might be using one. Did you by chance obtain such a hammer?", npc, creature)
 		npcHandler:setTopic(playerId, 34)
-		-- Explorer Brooch
-	elseif MsgContains(message, "brooch") and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch) == 1 then
-		npcHandler:say({
-			"Our members travel to far away places and cross dangerous areas, many fall prey to enemies or the land ...",
-			"Sometimes the personal explorer brooches can be recovered. That way we learn about the fate of our members ...",
-			"We offer a reward for each brooch returned to us. Have you found an explorer brooch?",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 36)
 	end
 	return true
 end
 
-npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers(include("quests/explorer_goods"))
 npcHandler:answers(farmine.negotiation({
 	name = "Angus",
 	bribe = MAP_TO_THE_UNKNOWN,

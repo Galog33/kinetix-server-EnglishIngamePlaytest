@@ -468,6 +468,15 @@ function hunting.open_lair(player, boss)
 	hunting.set(player, boss.killed, 0)
 end
 
+function hunting.has_beaten_all(player)
+	for _, boss in ipairs(hunting.bosses) do
+		if hunting.get(player, boss.quest) < 3 then
+			return false
+		end
+	end
+	return true
+end
+
 -- Tells Grizzly of each lair someone was in: the bosses that fell, and those
 -- that did not.
 -- ASSUMED(15.40): who did not kill it may go back after telling Grizzly, as in
@@ -485,6 +494,9 @@ function hunting.report_bosses(player)
 				missed[#missed + 1] = boss
 			end
 		end
+	end
+	if #killed > 0 and hunting.has_beaten_all(player) then
+		player:achieve("Pwned All Fur")
 	end
 	return killed, missed
 end

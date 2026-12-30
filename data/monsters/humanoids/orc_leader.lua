@@ -15,24 +15,24 @@ monster("Orc Leader", {
 	says = { "Ulderek futgyr human!" },
 
 	loot = {
+		{ 3578, chance = 29.4 }, -- fish
 		{ "gold coin", chance = 28, count = 35 },
+		{ "orc leather", chance = 19.51 },
+		{ "plate shield", chance = 10.1 },
+		{ "throwing knife", chance = 9.95, count = 4 },
+		{ "brown mushroom", chance = 9.65 },
 		{ 3091, chance = 3.92 }, -- sword ring
 		{ "longsword", chance = 2.8 },
-		{ "throwing knife", chance = 9.95, count = 4 },
-		{ "broadsword", chance = 0.61 },
+		{ "brass legs", chance = 2.44 },
+		{ "royal spear", chance = 2.4 },
+		{ "skull belt", chance = 2.008 },
 		{ 3307, chance = 1.86 }, -- scimitar
 		{ "plate armor", chance = 1.65 },
-		{ "warrior helmet", chance = 0.18 },
-		{ "brass legs", chance = 3.1 },
-		{ "plate shield", chance = 1.65 },
-		{ "plate legs", chance = 0.44 },
-		{ 3578, chance = 29.4 }, -- fish
-		{ "brown mushroom", chance = 9.65 },
-		{ "royal spear", chance = 2.4 },
-		{ "health potion", chance = 0.55 },
 		{ "orc tooth", chance = 1.03 },
-		{ "orc leather", chance = 19.51 },
-		{ "skull belt", chance = 2.008 },
+		{ "broadsword", chance = 0.61 },
+		{ "health potion", chance = 0.55 },
+		{ "plate legs", chance = 0.44 },
+		{ "warrior helmet", chance = 0.18 },
 	},
 
 	resists = { energy = 20, earth = -10, fire = 100, holy = 20, death = -10 },
@@ -43,5 +43,5 @@ monster("Orc Leader", {
 		{ element = "physical", damage = { 0, 70 }, chance = 20, range = 7, missile = "throwing knife" },
 	},
 
-	armor = 20, defense = 25, mitigation = 1.18,
+	armor = 20, defense = 25, mitigation = 1.87,
 })

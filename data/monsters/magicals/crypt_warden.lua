@@ -15,13 +15,13 @@ monster("Crypt Warden", {
 
 	loot = {
 		{ "platinum coin", count = 3 },
-		{ "cyan crystal fragment", chance = 13.67 },
-		{ "green crystal fragment", chance = 1.77 },
-		{ "lamassu horn", chance = 10.77 },
+		{ "cyan crystal fragment", chance = 20.2 },
+		{ "lamassu horn", chance = 17.8 },
 		{ "lamassu hoof", chance = 9.7 },
 		{ "small amethyst", chance = 8.68 },
-		{ "gold ingot", chance = 4.66 },
-		{ "green gem", chance = 1.29 },
+		{ "gold ingot", chance = 6.34 },
+		{ "green crystal fragment", chance = 3.83 },
+		{ "green gem", chance = 3.67 },
 		{ "elven amulet", chance = 0.8 },
 	},
 
@@ -36,5 +36,5 @@ monster("Crypt Warden", {
 		{ element = "holy", damage = { 300, 450 }, chance = 13, length = 5, effect = "holy area" },
 	},
 
-	armor = 84, defense = 84, mitigation = 2.31,
+	armor = 84, defense = 84, mitigation = 3.68,
 })

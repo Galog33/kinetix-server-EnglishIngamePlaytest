@@ -15,17 +15,18 @@ monster("Bonebeast", {
 	says = { "Knooorrrrr!", "Cccchhhhhhhhh!" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 90 },
-		{ 3114, chance = 20 }, -- skull
 		{ 3115, chance = 47.75 }, -- bone
-		{ "bone club", chance = 4.95 },
+		{ "gold coin", chance = 29, count = 90 },
+		{ 3114, chance = 20 }, -- skull
+		{ "bony tail", chance = 9.78 },
 		{ "plate armor", chance = 8 },
+		{ "bone club", chance = 4.95 },
 		{ "bone shield", chance = 2 },
 		{ "green mushroom", chance = 1.35 },
 		{ "hardened bone", chance = 0.96 },
 		{ "health potion", chance = 0.54 },
 		{ "bonebeast trophy", chance = 0.12 },
-		{ "bony tail", chance = 9.78 },
+		{ "stone skin amulet", chance = 0.0935 },
 	},
 
 	resists = { earth = 100, fire = -10, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
@@ -42,7 +43,7 @@ monster("Bonebeast", {
 		{ slows = { by = 0.6, lasts = 13 }, chance = 15 },
 	},
 
-	armor = 40, defense = 30, mitigation = 1.15,
+	armor = 40, defense = 30, mitigation = 1.82,
 	defenses = {
 		{ heals = { 50, 60 }, chance = 15, effect = "poison hit" },
 	},

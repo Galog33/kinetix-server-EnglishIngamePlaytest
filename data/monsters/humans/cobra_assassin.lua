@@ -18,15 +18,22 @@ monster("Cobra Assassin", {
 
 	loot = {
 		{ "platinum coin", count = 3 },
-		{ "knife", chance = 10.5 },
-		{ "cobra crest", chance = 7.75 },
-		{ 3307, chance = 7.75 }, -- scimitar
-		{ "protection amulet", chance = 7.5 },
+		{ "opal", chance = 32.2, count = 5 },
+		{ "small emerald", chance = 27.5, count = 3 },
+		{ "knife", chance = 22.8 },
+		{ 3307, chance = 16.8 }, -- scimitar
+		{ "cobra crest", chance = 14.8 },
+		{ "protection amulet", chance = 13.8 },
+		{ "bone sword", chance = 8.91 },
+		{ "green crystal shard", chance = 6.61 },
 		{ "heavy machete", chance = 6.5 },
-		{ "bone sword", chance = 5 },
-		{ "machete", chance = 2.25 },
-		{ "carlin sword", chance = 2.25 },
+		{ "machete", chance = 5.3 },
+		{ "gold ingot", chance = 4.51 },
+		{ "carlin sword", chance = 4.51 },
+		{ "green crystal fragment", chance = 3.29 },
+		{ "soul orb", chance = 1.97 },
 		{ 23533, chance = 1.69 }, -- ring of red plasma
+		{ "red crystal fragment", chance = 0.864 },
 	},
 
 	resists = { physical = 20, earth = 100 },
@@ -39,5 +46,5 @@ monster("Cobra Assassin", {
 		{ element = "physical", damage = { 300, 500 }, chance = 12, length = 5, effect = "blocked hit" },
 	},
 
-	armor = 81, defense = 81, mitigation = 2.22,
+	armor = 81, defense = 81, mitigation = 3.54,
 })

@@ -15,7 +15,16 @@ monster("Dryad", {
 	says = { "Feel the wrath of mother Tibia!", "Defiler of nature!" },
 
 	loot = {
-		{ "gold coin", chance = 40, count = 20 },
+		{ "white mushroom", chance = 55.2, count = 2 },
+		{ "gold coin", chance = 40, count = 30 },
+		{ "seeds", chance = 5, count = 3 },
+		{ "coconut shoes", chance = 1.11 },
+		{ "leaf legs", chance = 1.09 },
+		{ "flower wreath", chance = 1.06 },
+		{ "flower dress", chance = 1.03 },
+		{ "orange mushroom", chance = 0.828, count = 2 },
+		{ "carrot on a stick", chance = 0.19 },
+		{ "small amethyst", chance = 0.0949 },
 	},
 
 	resists = { energy = 30, earth = 100, fire = -20, ice = 20 },
@@ -26,5 +35,5 @@ monster("Dryad", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 7, missile = "throwing knife" },
 	},
 
-	armor = 15, defense = 10, mitigation = 1.26,
+	armor = 15, defense = 10, mitigation = 2,
 })

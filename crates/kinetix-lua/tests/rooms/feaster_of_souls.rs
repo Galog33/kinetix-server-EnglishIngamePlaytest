@@ -155,7 +155,8 @@ fn the_pale_worm_is_weak_underneath() {
         "assert(me:position().z == 15, tostring(me:position())) me:set_health(me:max_health())",
     );
     game.hit("A Weak Spot", 40, FIRE);
-    game.fight("near(only('The Pale Worm'), 60, 3)");
+    // A critical blow takes 44 percent instead.
+    game.fight("near(only('The Pale Worm'), 58, 3)");
     stand(&mut game, 9);
     assert!(!game.types_at(hole).contains(&385));
     game.fight("assert(me:health() < 499000, me:health())");

@@ -16,13 +16,14 @@ monster("Enraged Crystal Golem", {
 
 	loot = {
 		{ "gold coin", count = 100 },
-		{ "crystal sword", chance = 4.71 },
-		{ "glorious axe", chance = 0.36 },
-		{ "strong health potion", chance = 7.14 },
 		{ "strong mana potion", chance = 8.27 },
+		{ "crystalline spikes", chance = 7.98 },
+		{ "strong health potion", chance = 7.14 },
+		{ "crystalline arrow", chance = 5.1, count = 5 },
+		{ "crystal sword", chance = 4.71 },
 		{ "blue crystal splinter", chance = 4.12 },
 		{ "cyan crystal fragment", chance = 1.05 },
-		{ "crystalline spikes", chance = 7.98 },
+		{ "glorious axe", chance = 0.36 },
 	},
 
 	resists = { physical = 20, fire = 100, ice = 100 },
@@ -32,5 +33,5 @@ monster("Enraged Crystal Golem", {
 		{ "melee", damage = { 0, 150 } },
 	},
 
-	armor = 15, defense = 15,
+	armor = 38, defense = 15, mitigation = 1.65,
 })

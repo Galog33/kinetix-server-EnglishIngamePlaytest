@@ -15,18 +15,18 @@ monster("Dwarf Soldier", {
 	says = { "Hail Durin!" },
 
 	loot = {
-		{ "gold coin", chance = 28, count = 12 },
-		{ 3092, chance = 0.12 }, -- axe ring
-		{ "battle axe", chance = 2.5 },
-		{ "crossbow", chance = 3 },
-		{ "chain armor", chance = 8 },
-		{ "soldier helmet", chance = 12 },
-		{ "dwarven shield", chance = 3 },
 		{ "bolt", chance = 40, count = 7 },
+		{ "white mushroom", chance = 40, count = 2 },
+		{ "gold coin", chance = 28, count = 12 },
+		{ "soldier helmet", chance = 12 },
 		{ 3457, chance = 10 }, -- shovel
-		{ "white mushroom", chance = 40, count = 3 },
-		{ "iron ore", chance = 0.3 },
+		{ "chain armor", chance = 8 },
 		{ "piercing bolt", chance = 4, count = 3 },
+		{ "crossbow", chance = 3 },
+		{ "dwarven shield", chance = 3 },
+		{ "battle axe", chance = 2.5 },
+		{ "iron ore", chance = 0.3 },
+		{ 3092, chance = 0.12 }, -- axe ring
 	},
 
 	resists = { earth = 10, fire = -5, death = -5 },
@@ -36,5 +36,5 @@ monster("Dwarf Soldier", {
 		{ element = "physical", damage = { 0, 60 }, chance = 10, range = 7, missile = "bolt" },
 	},
 
-	armor = 9, defense = 15, mitigation = 0.51,
+	armor = 9, defense = 15, mitigation = 0.8,
 })

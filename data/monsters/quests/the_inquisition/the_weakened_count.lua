@@ -11,8 +11,9 @@ monster("The Weakened Count", {
 	says = { "1... 2... 2... Uh, can't concentrate." },
 
 	loot = {
-		{ 3031, chance = 40, count = 98 }, -- gold coin
 		{ 7924 }, -- ring of the count
+		{ 3031, chance = 40, count = 98 }, -- gold coin
+		{ "vampire shield", chance = 4.5 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 1, earth = 100, fire = -1, ["life drain"] = 100, holy = -1, death = 100 },

@@ -1,42 +1,13 @@
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
-local function onTradeRequest(npc, creature)
-	if Player(creature):getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheAstralPortals) ~= 56 then
-		return false
-	end
-
-	return true
-end
-
 local npcHandler = npc("Mortimer", {
 	job = "sailor",
 	outfit = { look = 133, body = 115, legs = 102, feet = 95 },
-	shop = {
-		{ "atlas", buy = 150 },
-		{ "botanist's container", buy = 500 },
-		{ "butterfly conservation kit", buy = 250 },
-		{ "crown backpack", buy = 800 },
-		{ "ectoplasm container", id = 4852, buy = 750 },
-		{ "explorer brooch", sell = 50 },
-		{ "giant smithhammer", id = 12510, sell = 250 },
-		{ "hydra egg", sell = 500 },
-		{ "old parchment", sell = 500 },
-		{ "orichalcum pearl", buy = 80 },
-		{ "skull of Ratha", sell = 250 },
-	},
 	answers = {
 		-- Dialogue keywords the NPC answers on the official server
 		{ "job", text = "I am the local representative of the explorer society." },
 		{ "explorer society", text = "Our noble society is dedicated to exploring the unknown. No location is too remote for our members to travel there ... No beast is too wild to be hunted. No treasure buried too deep to be unearthed ... Only the most dedicated and fearless adventurers may join our ranks." },
 		{ "base", text = "Currently we maintain public bases in Port Hope and Northport." },
 		{ "portals", text = "The portals should be ready to be used now. If you have an orichalcum pearl with you, enter the portal." },
-		{ "orichalcum", text = "Do you want to buy an orichalcum pearl for 80 gold?" },
-		{ "parchment", text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" },
-		{ "scroll lizard", text = "The examination of scrolls with lizard writings is a valuable source of information. We buy such scrolls for 500 gold. Are you interested to sell one?" },
-		{ "atlas", text = "Do you want to buy an atlas for 150 gold?" },
-		{ "botanists container", text = "Do you want to buy a botanist container for 500 gold?" },
-		{ "preparation kit", text = "Do you want to buy a preparation kit for 250 gold?" },
-		{ "crown backpack", text = "Do you want to buy a crown backpack for 800 gold?" },
-		{ "ectoplasm container", text = "Do you want to buy an ectoplasm container for 750 gold?" },
 	},
 })
 
@@ -596,25 +567,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3207, 1) then
 				npcHandler:say("Poor Ratha. Thank you for returning this skull to the society. We will see to a honourable burial of Ratha.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1, 2)
+				player:addMoney(250)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("Come back when you find any information.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 34 then
-			if player:removeItem(12510, 1) then
+			if player:removeItem(3208, 1) then
 				npcHandler:say("Marvellous! You brought a giant smith hammer for the explorer society!", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer, 2)
+				player:addMoney(250)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("No you don't.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-			-- SKULL OF RATHA / GIANT SMITHHAMMER
-		elseif npcHandler:getTopic(playerId) == 35 then
-			if player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch) == 1 and player:removeItem(4871, 1) then
-				npcHandler:say("It's always a sad day when we learn about the death of a member. But at least we learnt about his fate. Thank you, here is your reward.", npc, creature)
-				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch, 2)
 				npcHandler:setTopic(playerId, 0)
 			end
 		end
@@ -641,22 +607,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			"The society offers a substantial reward for the retrieval of Ratha or his remains. Do you have any news about Ratha?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 33)
-	elseif MsgContains(message, "giant smith hammer") and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer) == 1 then
+	elseif (MsgContains(message, "giant smith hammer") or MsgContains(message, "giant smithhammer")) and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer) == 1 then
 		npcHandler:say("The explorer society is looking for a genuine giant smith hammer for our collection. It is rumoured the cyclopses of the Plains of Havoc might be using one. Did you by chance obtain such a hammer?", npc, creature)
 		npcHandler:setTopic(playerId, 34)
-		-- Explorer Brooch
-	elseif MsgContains(message, "brooch") and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.ExplorerBrooch) == 1 then
-		npcHandler:say({
-			"Our members travel to far away places and cross dangerous areas, many fall prey to enemies or the land ...",
-			"Sometimes the personal explorer brooches can be recovered. That way we learn about the fate of our members ...",
-			"We offer a reward for each brooch returned to us. Have you found an explorer brooch?",
-		}, npc, creature)
-		npcHandler:setTopic(playerId, 35)
 	end
 
 	return true
 end
 
-npcHandler:setCallback(CALLBACK_ON_TRADE_REQUEST, onTradeRequest)
-
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
+npcHandler:answers(include("quests/explorer_goods"))

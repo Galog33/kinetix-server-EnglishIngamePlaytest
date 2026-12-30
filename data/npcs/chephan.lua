@@ -1,13 +1,13 @@
 npc("Chephan", {
 	outfit = { look = 128, head = 2, body = 26, legs = 115, feet = 76 },
 	shop = {
-		{ "baking tray", id = 8020, buy = 20 },
+		{ "baking tray", id = 3464, buy = 20 },
 		{ "bottle", buy = 3 },
-		{ "bucket", id = 7142, buy = 4 },
+		{ "bucket", id = 2873, buy = 4 },
 		{ "cleaver", buy = 15 },
 		{ "cup", buy = 2 },
 		{ "fork", buy = 10 },
-		{ "jug", id = 7243, buy = 10 },
+		{ "jug", id = 2882, buy = 10 },
 		{ "kitchen knife", buy = 10 },
 		{ "mug", buy = 4 },
 		{ "oven spatula", buy = 12 },

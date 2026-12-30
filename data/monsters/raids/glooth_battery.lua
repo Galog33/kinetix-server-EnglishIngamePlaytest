@@ -8,10 +8,20 @@ monster("Glooth Battery", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ 3035, chance = 33, count = 5 }, -- platinum coin
+		{ 3035, chance = 77.3, count = 5 }, -- platinum coin
 		{ 239, chance = 10 }, -- great health potion
+		{ "great mana potion", chance = 9.36 },
+		{ "flask of rust remover", chance = 6.4 },
+		{ "gear wheel", chance = 4.93 },
+		{ "gearwheel chain", chance = 4.93 },
+		{ "iron ore", chance = 2.46 },
+		{ "war crystal", chance = 1.97 },
+		{ "heat core", chance = 1.97 },
 		{ 9064, chance = 1.5 }, -- crystal pedestal
 		{ 21169, chance = 1 }, -- metal spats
+		{ "steel boots", chance = 0.985 },
+		{ "alloy legs", chance = 0.493 },
+		{ "mastermind potion", chance = 0.493 },
 	},
 
 	resists = { energy = 25, earth = 1, fire = 25, ice = 25, holy = 25 },

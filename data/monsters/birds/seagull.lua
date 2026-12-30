@@ -18,5 +18,5 @@ monster("Seagull", {
 		{ "melee", damage = { 0, 3 } },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.15,
+	armor = 2, defense = 5, mitigation = 0.24,
 })

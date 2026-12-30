@@ -18,12 +18,12 @@ monster("Quara Constrictor Scout", {
 	says = { "Tssss!", "Gaaahhh!", "Gluh! Gluh!", "Boohaa!" },
 
 	loot = {
-		{ "gold coin", chance = 87.62, count = 100 },
+		{ "gold coin", chance = 87.62, count = 50 },
 		{ "quara tentacle", chance = 14.62 },
+		{ "shrimp", chance = 10.1, count = 3 },
 		{ "longsword", chance = 6.91 },
-		{ "shrimp", chance = 5.14, count = 3 },
 		{ "brass armor", chance = 4.81 },
-		{ "small amethyst", chance = 3.06 },
+		{ "small amethyst", chance = 3.98 },
 		{ "fish fin", chance = 0.49 },
 	},
 
@@ -35,5 +35,5 @@ monster("Quara Constrictor Scout", {
 		{ element = "life drain", damage = { 0, 80 }, chance = 15, radius = 3, effect = "hit area" },
 	},
 
-	armor = 14, defense = 15, mitigation = 0.86,
+	armor = 14, defense = 15, mitigation = 1.35,
 })

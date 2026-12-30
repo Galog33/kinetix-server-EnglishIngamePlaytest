@@ -9,16 +9,16 @@ monster("Brittle Skeleton", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ 3115, chance = 49.87 }, -- bone
-		{ 3411, chance = 2.92 }, -- brass shield
 		{ 3031, count = 5 }, -- gold coin
+		{ 3115, chance = 16.1 }, -- bone
+		{ 2920, chance = 10.61 }, -- torch
+		{ 11481, chance = 9.28 }, -- pelvis bone
+		{ 3264, chance = 6.1 }, -- sword
 		{ 3276, chance = 4.77 }, -- hatchet
 		{ 3286, chance = 4.77 }, -- mace
-		{ 11481, chance = 9.28 }, -- pelvis bone
-		{ 3378, chance = 2.92 }, -- studded armor
-		{ 3264, chance = 6.1 }, -- sword
-		{ 2920, chance = 10.61 }, -- torch
 		{ 3367, chance = 3.98 }, -- viking helmet
+		{ 3411, chance = 2.92 }, -- brass shield
+		{ 3378, chance = 2.92 }, -- studded armor
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -28,5 +28,5 @@ monster("Brittle Skeleton", {
 		{ element = "life drain", damage = { 7, 13 }, chance = 8, range = 7, missile = "sudden death" },
 	},
 
-	armor = 2, defense = 9, mitigation = 0.23,
+	armor = 2, defense = 9, mitigation = 0.37,
 })

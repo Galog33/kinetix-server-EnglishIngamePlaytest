@@ -16,12 +16,12 @@ monster("Swampling", {
 	says = { "Gnark!" },
 
 	loot = {
-		{ 3003, chance = 5.08 }, -- rope
 		{ "gold coin", chance = 84.9, count = 12 },
-		{ "white mushroom", chance = 10.22, count = 5 },
-		{ "swampling club", chance = 7.41 },
 		{ "swampling moss", chance = 19.9 },
 		{ "piece of swampling wood", chance = 14.87 },
+		{ "white mushroom", chance = 10.22 },
+		{ "swampling club", chance = 7.41 },
+		{ 3003, chance = 5.08 }, -- rope
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -32,5 +32,5 @@ monster("Swampling", {
 		{ slows = { by = 0.3, lasts = 5 }, chance = 15, length = 3, spread = 2, effect = "water splash" },
 	},
 
-	armor = 4, defense = 10, mitigation = 0.25,
+	armor = 4, defense = 10, mitigation = 0.4,
 })

@@ -33,7 +33,7 @@ monster("Shadow Pupil", {
 	},
 
 	resists = { physical = -5, energy = 10, earth = 100, fire = -5, drown = 100, ice = 20, holy = -5, death = 50 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 70 }, over_time = { condition = "poison", total = 90, every = 4 } },
@@ -41,7 +41,7 @@ monster("Shadow Pupil", {
 		{ element = "death", damage = { 30, 60 }, chance = 15, radius = 3, effect = "death area" },
 	},
 
-	armor = 32, defense = 25, mitigation = 1.04,
+	armor = 32, defense = 25, mitigation = 1.65,
 
 	summons = {
 		most = 4,

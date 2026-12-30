@@ -15,6 +15,18 @@ monster("Mr. Punish", {
 
 	loot = {
 		{ 6537 }, -- mr. punish's handcuffs
+		{ "platinum coin", chance = 82, count = 4 }, -- ASSUMED(15.40): the chance
+		{ "gold coin", chance = 75, count = 158 }, -- ASSUMED(15.40): the chance
+		{ "soul orb", chance = 17 }, -- ASSUMED(15.40): the chance
+		{ "demonic essence", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "great mana potion", chance = 13 }, -- ASSUMED(15.40): the chance
+		{ "great health potion", chance = 10 }, -- ASSUMED(15.40): the chance
+		{ "assassin star", chance = 9.1, count = 3 }, -- ASSUMED(15.40): the chance
+		{ "gold ingot", chance = 9 }, -- ASSUMED(15.40): the chance
+		{ "small diamond", chance = 6.9 }, -- ASSUMED(15.40): the chance
+		{ "double axe", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "cat's paw", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ "jewelled backpack", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 100, earth = 100, fire = 100, ice = 100, death = -10 },

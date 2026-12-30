@@ -45,7 +45,7 @@ monster("Feverish Citizen", {
 		{ drunk = 3, chance = 15, length = 3, spread = 2, effect = "poison area" },
 	},
 
-	armor = 14, defense = 15, mitigation = 0.25,
+	armor = 14, defense = 15, mitigation = 0.4,
 	defenses = {
 		{ becomes = { monster = "bog raider", lasts = 5 }, chance = 1, radius = 3, effect = "green rings" },
 	},

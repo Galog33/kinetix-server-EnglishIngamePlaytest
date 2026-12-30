@@ -73,7 +73,7 @@ monster("Phosphorus", {
 		{ slows = { by = 0.6, lasts = 6 }, chance = 10, radius = 3, effect = "ice area" },
 	},
 
-	armor = 140, defense = 140, mitigation = 3,
+	armor = 140, defense = 140, mitigation = 4.78,
 	defenses = {
 		{ heals = { 2000, 4000 }, every = 3, chance = 10, effect = "holy area" },
 	},

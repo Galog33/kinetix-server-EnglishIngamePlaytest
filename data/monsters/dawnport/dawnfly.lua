@@ -28,7 +28,7 @@ monster("Dawnfly", {
 		{ element = "earth", damage = { 4, 8 }, chance = 9, range = 7, missile = "poison arrow" },
 	},
 
-	armor = 3, defense = 2, mitigation = 0.25,
+	armor = 3, defense = 2, mitigation = 0.4,
 	defenses = {
 		{ hastens = { by = 0.238, lasts = 5 }, chance = 11, effect = "red magic" },
 	},

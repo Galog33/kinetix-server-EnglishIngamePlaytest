@@ -1,5 +1,5 @@
 monster("Foam Stalker", {
-	health = 4500, experience = 3120, speed = 180,
+	health = 4500, experience = 3525, speed = 185,
 	outfit = { look = 1562 },
 	corpse = 39344,
 	pushes_creatures = false,
@@ -34,11 +34,13 @@ monster("Foam Stalker", {
 		{ 3027, chance = 4.669 }, -- black pearl
 		{ "small diamond", chance = 3.891 },
 		{ "small emerald", chance = 3.243, count = 2 },
+		{ "terra boots", chance = 2.64 },
 		{ 281, chance = 2.205 }, -- giant shimmering pearl (green)
-		{ "terra boots", chance = 5.075 },
-		{ "mercenary sword", chance = 4.167 },
-		{ "knight legs", chance = 3.649 },
-		{ "violet gem", chance = 3.389 },
+		{ "knight legs", chance = 1.09 },
+		{ "mercenary sword", chance = 0.945 },
+		{ "violet gem", chance = 0.557 },
+		{ 50152, chance = 0.266 }, -- collar of orange plasma
+		{ "might ring", chance = 0.0727 },
 	},
 
 	resists = { energy = -30, fire = 80, ice = 20 },
@@ -52,7 +54,7 @@ monster("Foam Stalker", {
 		{ element = "ice", damage = { 100, 300 }, every = 1, chance = 15, radius = 4, effect = "ice area" },
 	},
 
-	armor = 64, defense = 64, mitigation = 1.74,
+	armor = 64, defense = 64, mitigation = 2.76,
 	defenses = {
 		{ heals = { 80, 113 }, chance = 20 },
 	},

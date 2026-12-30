@@ -3,7 +3,6 @@ monster("Bloated Man-Maggot", {
 	outfit = { look = 1654 },
 	race = "undead",
 	corpse = 43816,
-	mana = 305, convinceable = true,
 
 	bestiary = {
 		number = 2392, class = "vermin", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
@@ -12,21 +11,25 @@ monster("Bloated Man-Maggot", {
 
 	retarget = { every = 5, chance = 10 },
 
+	says = { "SQUAAASH!", "CHHOOM!!!" },
+
 	loot = {
-		{ "crystal coin", chance = 9.809 },
-		{ "organic acid", chance = 8.838 },
+		{ "crystal coin", chance = 60.7 },
+		{ "organic acid", chance = 24.8 },
 		{ "might ring", chance = 7.583 },
-		{ "small emerald", chance = 6.912, count = 5 },
-		{ "rotten roots", chance = 6.536 },
-		{ "bloated maggot", chance = 6.155 },
+		{ 3052, chance = 6.62 }, -- life ring
 		{ "terra rod", chance = 6.113 },
-		{ "butcher's axe", chance = 6.029 },
-		{ "blue gem", chance = 5.909 },
-		{ "violet gem", chance = 5.361 },
+		{ "small topaz", chance = 6.05, count = 3 },
+		{ "devil helmet", chance = 4.58 },
+		{ "rotten roots", chance = 4.41 },
+		{ "bloated maggot", chance = 4.41 },
+		{ "blue gem", chance = 1.11 },
+		{ "butcher's axe", chance = 0.749 },
+		{ "violet gem", chance = 0.539 },
 	},
 
 	resists = { physical = 45, energy = -15, earth = 40, fire = 15, ice = -15, holy = -5, death = 5 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 1500 } },
@@ -36,5 +39,5 @@ monster("Bloated Man-Maggot", {
 		{ "largefirering", damage = { 1400, 1800 }, every = 2.5, chance = 15 },
 	},
 
-	armor = 104, defense = 104, mitigation = 3.16,
+	armor = 104, defense = 104, mitigation = 5.07,
 })

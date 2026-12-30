@@ -230,7 +230,6 @@ FamilyBroochDoor = 40655
 TheElvenPoetry = 40656
 SpectralStoneDoor = 40657
 IceMusicDoor = 40658
-ExplorerBrooch = 40659
 
 [quests.U7_6.ExplorerSociety.Books]
 Cyclops = 40665
@@ -601,6 +600,7 @@ ToAppeaseTheMightyQuest = 41476
 IntoTheBonePit = 41477
 TheExterminator = 41478
 AritosTaskDoor = 41479
+BrownAleCask = 65043
 
 [quests.U8_1.ToBlindTheEnemy]
 Questline = 41487
@@ -1403,6 +1403,28 @@ Obujos = 50077
 Questline = 50010
 Visitor = 50011
 
+[quests.U9_4.TheHive]
+WarExperience = 60840
+Favour = 60841
+Blind = 60842
+BlindCount = 60843
+BlindTimes = 60844
+Digestion = 60845
+DigestionCount = 60846
+DigestionTimes = 60847
+Acid = 60848
+AcidCount = 60849
+AcidTimes = 60850
+Disable = 60851
+DisableCount = 60852
+DisableTimes = 60853
+Kill = 60854
+KillCount = 60855
+KillTimes = 60856
+Break = 60857
+BreakCount = 60858
+BreakTimes = 60859
+
 [quests.U9_4.RealmOfDreams]
 Reward = 30033
 
@@ -1621,6 +1643,30 @@ ShrinesDesecrated = 44406
 ChambersUsed = 44407
 SightsKilled = 44408
 
+[quests.U10_30.UpperRoshamuul]
+Horrors = 44410
+HorrorsCount = 44411
+Fears = 44412
+FearsCount = 44413
+Terrors = 44414
+TerrorsCount = 44415
+Mend = 44416
+MendCount = 44417
+MendTimes = 44418
+Soothe = 44419
+SootheCount = 44420
+Blossoms = 44421
+Waters = 44422
+Wheels = 44423
+WatersDone = 44424
+Nebulise = 44425
+NebuliseDone = 44426
+Tea = 44427
+TeaDone = 44428
+Bottles = 44429
+FirstMate = 44430
+Started = 44431
+
 [quests.U10_37.TinderBoxQuestChyllfroest]
 Reward = 44501
 Obedience = 44502
@@ -1677,6 +1723,16 @@ Harvested = 44591
 Mission = 44581
 Count = 44582
 Door = 44583
+
+[quests.U10_50.OramondQuest.DrMerlay]
+Mission = 44592
+Letters = 44593
+Pill = 44594
+
+[quests.U10_50.OramondQuest.Combinatorics]
+Next = 44595
+Kills = 44596
+Chains = 44597
 
 [quests.U10_55.Dawnport]
 VocationReward = 44751
@@ -1737,6 +1793,19 @@ TheLostBrotherQuest = 45183
 AncientFeudDoors = 45150
 AncientFeudShortcut = 45151
 WereHelmetEnchant = 45153
+Started = 45154
+Moon = 45155
+Blossoms = 45156
+Beasts = 45157
+Spread = 45158
+Notes = 45159
+Brew = 45160
+SanctumAccess = 45161
+Totems = 45162
+Leaders = 45163
+Feud = 45164
+Sites = 45165
+Hyaenas = 45166
 
 [quests.U10_80.TheGreatDragonHunt]
 WarriorSkeleton = 45180
@@ -1975,6 +2044,16 @@ EmptyStarlightVial = 45797
 
 [quests.U11_40.ThreatenedDreams.Mission04]
 1 = 45798
+
+[quests.U11_40.ThreatenedDreams.FairyTreasure]
+Teeth = 45801
+MilkTeeth = 45802
+Presents = 45803
+Collected = 45804
+Tree = 45805
+Stones = 45806
+Scratched = 45807
+Map = 45808
 
 [quests.U11_50.DangerousDepths]
 Questline = 45851

@@ -1,0 +1,64 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Grimvale"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U10_80.GrimvaleQuest.Started", at = 1 }
+
+# ASSUMED(15.40): the words of all of them.
+
+[[missions]]
+number = 10548
+name = "The Curse of the Full Moon"
+follows = "U10_80.GrimvaleQuest.Moon"
+from = 1
+to = 2
+[missions.texts]
+1 = "Pick three blooming purple nightshades underneath Grimvale for Maeryn while the moon is full, and kill 50 were-creatures. You killed {U10_80.GrimvaleQuest.Beasts} so far. Then face Feroxa on the night of the 13th."
+2 = "You entered the lair of Feroxa, where the curse of the full moon began."
+
+[[missions]]
+number = 10549
+name = "The Curse Spreads"
+follows = "U10_80.GrimvaleQuest.Spread"
+from = 1
+to = 14
+[missions.texts]
+1 = "Some citizens of Edron cannot be cured of the were-sickness. Ask Milos in the Ivory Towers about the curse."
+2 = "Milos lost his notes about the were-sickness. Three are in the bookcases of the central tower, the fourth is in a box near Puffels."
+3 = "Make a cure: grind gold and silver nuggets from the mines of the corym, pick shadow bite berries underneath Edron and use everything on the alchemical apparatus of Sinclair. The crimson nightshade comes first, then silver, gold and the berries. Bring the potion to Daniel Steelsoul."
+4 = "The were-sickness has reached Cormaya. Talk to Yoem about the curse."
+5 = "Yoem suspects the water. Search the Last Sanctum underneath Cormaya. The levers in the ruins underneath Grimvale open the way."
+6 = "The water of Cormaya gets tainted in the Last Sanctum. Tell Yoem."
+7 = "Ask Milos in Edron what can be done about the tainted water."
+8 = "Lift the curse from the three ley lines: use the golden symbol of Suon beside the dark stone totems of Krailos, Banuta and Vengoth."
+9 = "All totems are free of the curse. Look after the water in the Last Sanctum."
+10 = "The water is clean again. Tell Yoem."
+11 = "Yoem sends you back to Daniel Steelsoul."
+12 = "Kill the five leaders of the were-beasts: Bloodback, Darkfang and Sharpclaw underneath Edron, Black Vixen and Shadowpelt underneath Cormaya."
+13 = "All five leaders are dead. Tell Daniel Steelsoul."
+14 = "Edron and Cormaya are safe - fairly. The death portals between the two caves are open for you."
+
+[[missions]]
+number = 10550
+name = "An Ancient Feud"
+follows = "U10_80.GrimvaleQuest.Feud"
+from = 1
+to = 16
+[missions.texts]
+1 = "Daniel Steelsoul heard of lions and hyaenas that walk on two legs. Ask Domizian in Darashia about the curse."
+2 = "Search the lairs of the werehyaenas north of Darashia: a pool of blood, skulls on a pile of stones and a blood-stained pagoda."
+3 = "Someone down there may know more. The dead talk at night."
+4 = "Tell Domizian what the skull said about the undead."
+5 = "Find Rhargu deep down in the lairs of the werehyaenas."
+6 = "Rhargu wants to eat: a haunch of boar, a hard-boiled hydra egg, five lion's manes and a cask with five salted cave rats."
+7 = "Burn the skulls on the pile of stones with the torch of Rhargu."
+8 = "The bone shrine does not catch fire. Ask Domizian how to destroy it."
+9 = "Sprinkle chopped petals of a lion's mane flower into the torch, on the mosaic of the Lion Sanctum, and burn the bone shrine."
+10 = "The bone shrine is gone. Tell Domizian."
+11 = "Kill 300 werehyaenas and werehyaena shamans. You killed {U10_80.GrimvaleQuest.Hyaenas} so far."
+12 = "Wear the lion ring at the lion column in the south-west of the Lion Sanctum and use the statue of a lion on the floor below."
+13 = "Prove yourself worthy: bring something of Katex, Srezz, Utua and Yirkas to the statue."
+14 = "Ask King Heliodor to forgive Domizian."
+15 = "Heliodor forgave Domizian. Bring them the news."
+16 = "The feud is over, at least for Domizian. You may use the shortcuts of the lions."

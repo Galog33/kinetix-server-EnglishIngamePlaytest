@@ -12,6 +12,8 @@ monster("Deepling Master Librarian", {
 	flees_below = 250, steady = 60,
 	avoids = { "energy", "poison" },
 
+	says = { "Jey obu giotja!!", "Mmmmmoooaaaaaahaaa!!", "QJELL AFAR GOU JEY!" },
+
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", chance = 89, count = 3 },
@@ -40,7 +42,7 @@ monster("Deepling Master Librarian", {
 		{ "deepling spellsinger skill reducer", chance = 10, range = 5 },
 	},
 
-	armor = 45, defense = 20, mitigation = 1.37,
+	armor = 45, defense = 20, mitigation = 2.18,
 	defenses = {
 		{ heals = { 40, 80 }, chance = 15, effect = "blue magic" },
 	},

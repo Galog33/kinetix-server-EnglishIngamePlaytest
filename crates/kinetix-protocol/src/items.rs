@@ -92,14 +92,16 @@ pub struct PageView<'a> {
     pub limit: u16,
     pub text: &'a str,
     pub writer: &'a str,
+    /// Whether who wrote it came from another account lately, of which the
+    /// client warns.
+    pub writer_was_sold: bool,
     pub date: &'a str,
 }
 
 pub fn page(writer: &mut Writer, view: &PageView<'_>) {
     writer.u8(0x96).u32(view.number).item(view.item);
     writer.u16(view.limit).text(view.text).text(view.writer);
-    // Whether it was traded, still to be known.
-    writer.bool(false).text(view.date);
+    writer.bool(view.writer_was_sold).text(view.date);
 }
 
 /// What a script wrote by itself, with its opcode.

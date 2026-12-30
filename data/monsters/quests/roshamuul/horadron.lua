@@ -17,34 +17,37 @@ monster("Horadron", {
 		{ 20062 }, -- cluster of solace
 		{ 5954 }, -- demon horn
 		{ 6499 }, -- demonic essence
-		{ 20063, chance = 13.85 }, -- dream matter
-		{ 20276, chance = 5.38 }, -- dream warden mask
 		{ 3031, count = 200 }, -- gold coin
 		{ 3035, count = 50 }, -- platinum coin
 		{ 20264 }, -- unrealized dream
-		{ 8075, chance = 5.13 }, -- spellbook of lost souls
 		{ 8073, chance = 35.9 }, -- spellbook of warding
-		{ 8074, chance = 10.26 }, -- spellbook of mind control
 		{ 3344, chance = 33.33 }, -- beastslayer axe
+		{ 3029, chance = 28.21, count = 25 }, -- small sapphire
+		{ 3382, chance = 20.51 }, -- crown legs
+		{ 3030, chance = 20.51, count = 25 }, -- small ruby
+		{ "spellbook of dark mysteries", chance = 18 }, -- ASSUMED(15.40): the chance
+		{ 3381, chance = 17.95 }, -- crown armor
+		{ 3028, chance = 17.95, count = 25 }, -- small diamond
+		{ 3554, chance = 15.38 }, -- steel boots
+		{ 9057, chance = 15.38, count = 25 }, -- small topaz
+		{ 20063, chance = 13.85 }, -- dream matter
 		{ 7456, chance = 12.82 }, -- noble axe
+		{ 8074, chance = 10.26 }, -- spellbook of mind control
+		{ 3032, chance = 10.26, count = 25 }, -- small emerald
+		{ 20276, chance = 5.38 }, -- dream warden mask
+		{ 8075, chance = 5.13 }, -- spellbook of lost souls
+		{ 3033, chance = 5.13, count = 25 }, -- small amethyst
 		{ 7453, chance = 2.56 }, -- executioner
 		{ 7388, chance = 2.56 }, -- vile axe
+		{ "spellscroll of prophecies", chance = 1.9 }, -- ASSUMED(15.40): the chance
+		{ 822, chance = 1.75 }, -- lightning legs
+		{ 3371, chance = 1.75 }, -- knight legs
 		{ 3360, chance = 1.22 }, -- golden armor
 		{ 3567, chance = 1.22 }, -- blue robe
-		{ 3381, chance = 17.95 }, -- crown armor
+		{ "butcher's axe", chance = 0.9 }, -- ASSUMED(15.40): the chance
 		{ 3364, chance = 0.25 }, -- golden legs
 		{ 3303, chance = 0.09 }, -- great axe
 		{ 8098, chance = 0.09 }, -- demonwing axe
-		{ 822, chance = 1.75 }, -- lightning legs
-		{ 3371, chance = 1.75 }, -- knight legs
-		{ 3382, chance = 20.51 }, -- crown legs
-		{ 3554, chance = 15.38 }, -- steel boots
-		{ 3028, chance = 17.95, count = 25 }, -- small diamond
-		{ 3033, chance = 5.13, count = 25 }, -- small amethyst
-		{ 3032, chance = 10.26, count = 25 }, -- small emerald
-		{ 3029, chance = 28.21, count = 25 }, -- small sapphire
-		{ 9057, chance = 15.38, count = 25 }, -- small topaz
-		{ 3030, chance = 20.51, count = 25 }, -- small ruby
 	},
 
 	resists = { physical = 10, energy = 30, earth = 30, fire = 30, ice = 30, holy = -40 },

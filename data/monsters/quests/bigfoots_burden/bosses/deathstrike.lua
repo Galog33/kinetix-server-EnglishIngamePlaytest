@@ -19,13 +19,14 @@ monster("Deathstrike", {
 	},
 
 	loot = {
-		{ 16175, chance = 8.43 }, -- shiny blade
-		{ 16162, chance = 6.57 }, -- mycological mace
-		{ 16160, chance = 10.48 }, -- crystalline sword
 		{ 16136 }, -- deathstrike's snippet
 		{ 16163, chance = 12.38 }, -- crystal crossbow
-		{ 16161, chance = 7.43 }, -- crystalline axe
 		{ 16164, chance = 11.43 }, -- mycological bow
+		{ 16160, chance = 10.48 }, -- crystalline sword
+		{ 16175, chance = 8.43 }, -- shiny blade
+		{ 16161, chance = 7.43 }, -- crystalline axe
+		{ 16162, chance = 6.57 }, -- mycological mace
+		{ "decorative ribbon", chance = 3 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 25, energy = 40, earth = 100, fire = 50, ["life drain"] = 10, ice = 40, holy = 20, death = 40 },

@@ -1,7 +1,7 @@
 npc("Dane", {
 	outfit = { look = 136, head = 79, body = 97, legs = 86, feet = 96 },
 	shop = {
-		{ "bottle of lemonade", id = 2875, buy = 12, count = 12 },
+		{ "bottle of lemonade", id = 2875, buy = 5, count = 12 },
 		{ "bottle of milk", id = 2875, buy = 4, count = 9 },
 		{ "bottle of water", id = 2875, buy = 2, count = 1 },
 	},

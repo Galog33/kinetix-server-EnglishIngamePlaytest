@@ -32,7 +32,7 @@ monster("Duskbringer", {
 		{ element = "death", damage = { 225, 275 }, chance = 10, radius = 4, effect = "death area" },
 	},
 
-	armor = 42, defense = 42, mitigation = 1.04,
+	armor = 42, defense = 42, mitigation = 1.65,
 	defenses = {
 		{ heals = { 130, 205 }, chance = 15 },
 		{ hastens = { by = 0.45, lasts = 5 }, chance = 15, effect = "red magic" },

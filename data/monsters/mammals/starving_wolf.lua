@@ -17,7 +17,7 @@ monster("Starving Wolf", {
 
 	loot = {
 		{ "dirty fur", chance = 64.73 },
-		{ "meat", chance = 5.3, count = 2 },
+		{ "meat", chance = 5.3 },
 		{ "wolf paw", chance = 1.43 },
 	},
 
@@ -28,7 +28,7 @@ monster("Starving Wolf", {
 		{ "melee", damage = { 0, 25 } },
 	},
 
-	armor = 2, defense = 10, mitigation = 0.33,
+	armor = 2, defense = 10, mitigation = 0.52,
 	defenses = {
 		{ chance = 10, radius = 1, effect = "yellow rings" },
 	},

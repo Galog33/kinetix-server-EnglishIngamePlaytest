@@ -13,17 +13,20 @@ monster("Oozing Corpus", {
 
 	retarget = false,
 
+	says = { "*Hmmmngh!*" },
+
 	loot = {
-		{ "crystal coin", chance = 6.811 },
-		{ "organic acid", chance = 5.811 },
-		{ "terra boots", chance = 9.361 },
-		{ "small amethyst", chance = 9.732 },
-		{ "rotten roots", chance = 9.939 },
-		{ "blue gem", chance = 7.423 },
+		{ "crystal coin", chance = 60.5 },
+		{ "organic acid", chance = 15.7 },
 		{ "dragonbone staff", chance = 5.27 },
-		{ "worm sponge", chance = 5.502 },
-		{ "violet gem", chance = 3.848 },
-		{ "jade hammer", chance = 2.326 },
+		{ "small amethyst", chance = 5.06, count = 3 },
+		{ "rotten roots", chance = 4.15 },
+		{ "worm sponge", chance = 2.71 },
+		{ "blue gem", chance = 2.3 },
+		{ "terra boots", chance = 1.65 },
+		{ "violet gem", chance = 0.555 },
+		{ "jade hammer", chance = 0.514 },
+		{ "stone skin amulet", chance = 0.308 },
 	},
 
 	resists = { physical = 30, energy = -15, earth = 40, fire = 25, ice = -10, holy = -10 },
@@ -37,5 +40,5 @@ monster("Oozing Corpus", {
 		{ "death chain", damage = { 900, 1300 }, every = 3, chance = 15 },
 	},
 
-	armor = 107, defense = 100, mitigation = 3.25,
+	armor = 107, defense = 100, mitigation = 5.21,
 })

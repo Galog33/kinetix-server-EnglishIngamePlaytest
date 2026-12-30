@@ -39,6 +39,70 @@ function oramond.vote(player, counter, price, votes)
 	return true
 end
 
+---------------------------------------------------------------- combinatorics
+
+-- What to kill next in the new sewers, by its number. From the ninth right one
+-- on, each three more make a chain, and each chain is worth a vote.
+oramond.ELIGIBLE = { "Glooth Golem", "Devourer", "Glooth Anemone" }
+local BEFORE_CHAINS, A_CHAIN, COMBO = 9, 3, 10
+local COMBINATORICS = "Combinatorics."
+
+function oramond.chains(player)
+	return math.max(0, oramond.get(player, COMBINATORICS .. "Chains"))
+end
+
+-- ASSUMED(15.40): each next one is drawn; players only tell that the log and
+-- the messages say it.
+local function draw_next(player)
+	oramond.set(player, COMBINATORICS .. "Next", math.random(#oramond.ELIGIBLE))
+end
+
+function oramond.next_of_chain(player)
+	local wanted = oramond.get(player, COMBINATORICS .. "Next")
+	if wanted < 1 then
+		draw_next(player)
+		wanted = oramond.get(player, COMBINATORICS .. "Next")
+	end
+	return oramond.ELIGIBLE[wanted]
+end
+
+function oramond.slay(player, name)
+	oramond.begin(player)
+	-- It begins with whatever is killed first.
+	local begins = oramond.get(player, COMBINATORICS .. "Next") < 1
+	local right = begins or oramond.next_of_chain(player) == name
+	if not right then
+		oramond.set(player, COMBINATORICS .. "Kills", 0)
+		oramond.set(player, COMBINATORICS .. "Chains", 0)
+	else
+		oramond.add(player, COMBINATORICS .. "Kills")
+		local more = oramond.get(player, COMBINATORICS .. "Kills") - BEFORE_CHAINS
+		if more > 0 and more % A_CHAIN == 0 then
+			oramond.add(player, COMBINATORICS .. "Chains")
+			if oramond.chains(player) == COMBO then
+				player:achieve("Combo Master")
+			end
+		end
+	end
+	draw_next(player)
+	-- ASSUMED(15.40): the words.
+	player:message(("%s Kills in a row: %d. Consecutive chains: %d. Next: %s."):format(
+		right and "Right!" or "That was the wrong one!",
+		math.max(0, oramond.get(player, COMBINATORICS .. "Kills")), oramond.chains(player), oramond.next_of_chain(player)
+	))
+end
+
+-- Turns the chains into votes that may be taken, and begins anew.
+function oramond.report_chains(player, favours)
+	local chains = oramond.chains(player)
+	oramond.set(player, COMBINATORICS .. "Chains", 0)
+	oramond.set(player, COMBINATORICS .. "Kills", 0)
+	if chains > 0 then
+		oramond.add(player, favours, chains)
+	end
+	return chains
+end
+
 ------------------------------------------------- Elliott and Jacob, the sewers
 
 -- Whoever got the vote is at REPORTED until they ask for the abandoned part.

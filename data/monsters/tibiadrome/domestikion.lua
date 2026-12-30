@@ -21,5 +21,5 @@ monster("Domestikion", {
 		{ element = "mana drain", damage = { 20, 40 }, chance = 10, range = 5, effect = "blue magic" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1,
+	armor = 30, defense = 30, mitigation = 1.59,
 })

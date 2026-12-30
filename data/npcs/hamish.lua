@@ -20,6 +20,14 @@ npc("Hamish", {
 		},
 		runes = {
 			{ "blank rune", buy = 10 },
+			{ "cure poison rune", buy = 65 },
+			{ "destroy field rune", buy = 15 },
+			{ "energy field rune", buy = 38 },
+			{ "fire field rune", buy = 28 },
+			{ "intense healing rune", buy = 95 },
+			{ "light stone shower rune", id = 21351, buy = 25 },
+			{ "lightest missile rune", id = 21352, buy = 20 },
+			{ "poison field rune", buy = 21 },
 		},
 		wands = {
 			{ "moonlight rod", buy = 1000 },

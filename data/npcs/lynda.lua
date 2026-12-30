@@ -182,6 +182,12 @@ local function confirmWedding(npc, creature, message, keywords, parameters, node
 		setPlayerMarriageStatus(candidate, MARRIED_STATUS)
 		setPlayerSpouse(player:getGuid(), candidate)
 		setPlayerSpouse(candidate, player:getGuid())
+		-- Who was drunk as it was celebrated only knows of it on the day after.
+		for _, one in ipairs({ player, Player(getPlayerNameById(candidate)) }) do
+			if one and one:getCondition(CONDITION_DRUNK) then
+				one:addAchievement("The Day After")
+			end
+		end
 		local itemAttribute = Item(doPlayerAddItem(creature, ITEM_ENGRAVED_WEDDING_RING, 1))
 		npcHandler:say({
 			"Dear friends and family, we are gathered here today to witness and celebrate the union of " .. getPlayerNameById(candidate) .. " and " .. player:getName() .. " in marriage.",
@@ -254,7 +260,26 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
+local function is_married(player)
+	return getPlayerMarriageStatus(player:getGuid()) == MARRIED_STATUS
+end
+
 npcHandler:answers({
+	-- ASSUMED(15.40): the words; players only tell what has to be said.
+	{
+		"marriage",
+		when = is_married,
+		text = "You are married already. Does your heart still belong to your beloved?",
+		answers = {
+			{ "yes", text = "That is good to hear. May the gods bless your bond.", reset = true },
+			{
+				"no",
+				text = "Your heart belongs to someone else? How sad for the one who trusted you.",
+				reset = true,
+				action = function(player) player:addAchievementProgress("Heartbreaker", 5) end,
+			},
+		},
+	},
 	{
 		"marry",
 		text = "Would you like to get married? Make sure you have a wedding ring and the wedding outfit box with you.",

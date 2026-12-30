@@ -205,3 +205,36 @@ lasts = "4:00:00"
 at = "0:00"
 areas = [{ at = [32847, 32697, 7] }, { at = [32871, 32717, 7] }, { at = [32856, 32738, 7] }]
 monsters = [{ name = "Midnight Panther", amount = 1 }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "High Templar Cobrass"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32954, 32841, 8], radius = 3 }]
+monsters = [{ name = "High Templar Cobrass", amount = 1 }]
+
+# ASSUMED(15.40): how often.
+[[raid]]
+name = "Oodok Witchmaster"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32878, 32790, 7], radius = 4 }]
+monsters = [{ name = "Oodok Witchmaster", amount = 1 }]
+
+# ASSUMED(15.40): how often, and that he comes without his camp.
+[[raid]]
+name = "Arthom the Hunter"
+every = "7-13 days"
+lasts = "4:00:00"
+
+[[raid.wave]]
+at = "0:00"
+areas = [{ at = [32900, 32792, 7], radius = 5 }]
+monsters = [{ name = "Arthom The Hunter", amount = 1 }, { name = "Hunter", amount = [1, 3] }]

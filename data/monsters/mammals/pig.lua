@@ -21,5 +21,5 @@ monster("Pig", {
 		{ "pig foot", chance = 0.95 },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.05,
+	armor = 2, defense = 5, mitigation = 0.08,
 })

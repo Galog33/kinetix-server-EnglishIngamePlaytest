@@ -15,19 +15,20 @@ monster("Moohtant", {
 	loot = {
 		{ 3031, count = 195 }, -- gold coin
 		{ 3035, chance = 58.16, count = 2 }, -- platinum coin
-		{ 21200, chance = 2.74, count = 2 }, -- moohtant horn
-		{ 21199, chance = 1.77 }, -- giant pacifier
+		{ 21200, chance = 15.4, count = 2 }, -- moohtant horn
+		{ 21199, chance = 11 }, -- giant pacifier
 		{ 239, chance = 7.38, count = 3 }, -- great health potion
 		{ 238, chance = 7.23, count = 3 }, -- great mana potion
 		{ 3577, chance = 6.52 }, -- meat
 		{ 3030, chance = 4.68, count = 2 }, -- small ruby
-		{ 5878, chance = 4.11 }, -- minotaur leather
 		{ 3028, chance = 4.4, count = 2 }, -- small diamond
+		{ 5878, chance = 4.11 }, -- minotaur leather
 		{ 3098, chance = 2.41 }, -- ring of healing
-		{ 5911, chance = 0.9 }, -- red piece of cloth
+		{ 5911, chance = 2.38 }, -- red piece of cloth
 		{ 21173, chance = 0.86 }, -- moohtant cudgel
+		{ 3039, chance = 0.836 }, -- red gem
+		{ 7452, chance = 0.795 }, -- spiked squelcher
 		{ 3037, chance = 0.71 }, -- yellow gem
-		{ 7452, chance = 0.43 }, -- spiked squelcher
 		{ 7427, chance = 0.28 }, -- chaos mace
 		{ 9058, chance = 0.28 }, -- gold ingot
 		{ 7401, chance = 0.28 }, -- minotaur trophy
@@ -44,7 +45,7 @@ monster("Moohtant", {
 		{ element = "life drain", damage = { 150, 235 }, chance = 10, range = 7, radius = 4, effect = "explosion", missile = "large rock", aim = "target" },
 	},
 
-	armor = 40, defense = 45,
+	armor = 42, defense = 45, mitigation = 1.74,
 	defenses = {
 		{ heals = { 50, 150 }, chance = 9, effect = "blue magic" },
 	},

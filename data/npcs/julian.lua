@@ -1,7 +1,7 @@
 npc("Julian", {
 	outfit = { look = 128, head = 55, body = 30, legs = 23, feet = 115 },
 	shop = {
-		{ "drum", id = 14253, buy = 140 },
+		{ "drum", id = 2952, buy = 140 },
 		{ "harp kit", id = 2963, buy = 50 },
 		{ "lute", buy = 195 },
 		{ "lyre", buy = 120 },

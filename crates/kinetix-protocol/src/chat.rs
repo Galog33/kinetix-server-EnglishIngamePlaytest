@@ -45,18 +45,18 @@ impl Heard {
 }
 
 /// `statement` identifies what was said, for reports. It is never zero.
+/// `was_sold` is whether the speaker came from another account lately, of
+/// which the menu of what was said warns.
 pub fn talk(
     writer: &mut Writer,
     statement: u32,
-    speaker: &str,
+    (speaker, was_sold): (&str, bool),
     level: u16,
     heard: Heard,
     text: &str,
 ) {
     writer.u8(0xAA).u32(statement).text(speaker);
-    // Whether the speaker plays on a trial.
-    // ASSUMED(15.40): Canary's reading of a flag the client only stores.
-    writer.bool(false).u16(level);
+    writer.bool(was_sold).u16(level);
     match heard {
         Heard::Say(from) => writer.u8(1).position(from),
         Heard::Whisper(from) => writer.u8(2).position(from),
@@ -174,10 +174,10 @@ mod tests {
     fn talk_has_the_exact_bytes() {
         let bytes = |heard| {
             let mut writer = Writer::default();
-            talk(&mut writer, 9, "Ana", 8, heard, "hi");
+            talk(&mut writer, 9, ("Ana", true), 8, heard, "hi");
             writer.into_bytes()
         };
-        let start = [0xAA, 9, 0, 0, 0, 3, 0, b'A', b'n', b'a', 0, 8, 0];
+        let start = [0xAA, 9, 0, 0, 0, 3, 0, b'A', b'n', b'a', 1, 8, 0];
         let end = [2, 0, b'h', b'i'];
         for (heard, middle) in [
             (Heard::Say(Position::new(1, 2, 7)), &[1, 1, 0, 2, 0, 7][..]),

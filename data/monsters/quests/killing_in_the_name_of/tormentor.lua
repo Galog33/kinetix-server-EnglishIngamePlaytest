@@ -40,7 +40,7 @@ monster("Tormentor", {
 		{ element = "earth", damage = { 250, 400 }, chance = 20, range = 7, radius = 4, effect = "poison area", missile = "poison", aim = "target" },
 	},
 
-	armor = 25, defense = 25, mitigation = 1.23,
+	armor = 25, defense = 25, mitigation = 1.96,
 	defenses = {
 		{ heals = { 60, 100 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },

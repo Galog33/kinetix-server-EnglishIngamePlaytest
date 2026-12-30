@@ -31,5 +31,5 @@ monster("Leaf Golem", {
 		{ slows = { by = 0.6, lasts = 9 }, chance = 20, radius = 3, effect = "small plants" },
 	},
 
-	armor = 11, defense = 10, mitigation = 0.41,
+	armor = 11, defense = 10, mitigation = 0.64,
 })
