@@ -49,14 +49,18 @@ on.every(THIEF_BACK, hide)
 
 -- ASSUMED(15.40): how many spiders she makes up.
 local WITCH, SPIDER, SPIDERS, SPIDERS_BACK = "Wyda", "Giant Spider Wyda", 3, 10 * 60
+local LOOK_AGAIN = 10 * 1000 -- milliseconds
+local FOOT_OF_HER_LADDER = at(32719, 31980, 7) -- the bushes under her hut leave no other way
 local made_up = {}
 
-local function make_up()
+local make_up
+function make_up()
 	local witch = mini_changes.now("bored") and world.creatures_named(WITCH)[1]
 	made_up = gathering.left(made_up)
-	if witch then
-		local home = witch:position()
-		for _, one in ipairs(gathering.monsters(SPIDER, at(home.x, home.y, 7), SPIDERS - #made_up, 8)) do
+	if not witch and mini_changes.now("bored") then
+		after(LOOK_AGAIN, make_up) -- she comes a while after the server starts
+	elseif witch then
+		for _, one in ipairs(gathering.monsters(SPIDER, FOOT_OF_HER_LADDER, SPIDERS - #made_up, 8)) do
 			made_up[#made_up + 1] = one
 		end
 	end
@@ -69,7 +73,6 @@ mini_changes.add("bored", {
 		cry = "Hear ye! Hear ye! The witch Wyda seems to be bored. Pay her a visit but sharpen your sword. She might come up with a terrible surprise, are you brave enough to believe your eyes?",
 	} },
 	opens = function()
-		-- She may not be there yet as the server starts.
 		after(1000, make_up)
 	end,
 })

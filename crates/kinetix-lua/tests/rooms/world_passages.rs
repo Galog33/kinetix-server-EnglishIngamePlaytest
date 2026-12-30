@@ -5,6 +5,7 @@
 //! levers, Dawnport and the Mummy's Curse.
 
 use super::*;
+use kinetix_core::Direction;
 
 const HELPERS: &str =
     "local function is(x, y, z) assert(me:position() == at(x, y, z), tostring(me:position())) end
@@ -570,4 +571,43 @@ fn the_bulltaurs_and_the_walking_plant_are_reached_and_left() {
         me:teleport(at(33817, 31998, 7)) is(33814, 31997, 7)",
     );
     quiet(&complaints);
+}
+
+/// Walks a step, as a key does, and gives where that led to.
+fn step_from(game: &mut Game, from: Position, way: Direction) -> Position {
+    game.step(&format!(
+        "me:teleport(at({}, {}, {}))",
+        from.x, from.y, from.z
+    ));
+    game.live(3_000);
+    let now = game.now;
+    game.world.borrow_mut().follow_path(game.player, [way], now);
+    game.engine.settle(now);
+    game.live(1_000);
+    game.position()
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn scripts_come_before_the_teleports_of_the_map() {
+    let mut game = begin();
+    let (complaints, _guard) = Complaints::listen();
+    game.world.borrow_mut().add_speed(game.player, 400);
+    // The flame of the map leads into the Last Sanctum by itself.
+    let before = at(33_405, 32_019, 9);
+    game.step("me:set_quest('U10_80.GrimvaleQuest.SanctumAccess', 0)");
+    assert_eq!(step_from(&mut game, before, Direction::South), before);
+    game.step("me:set_quest('U10_80.GrimvaleQuest.SanctumAccess', 1)");
+    let inside = step_from(&mut game, before, Direction::South);
+    assert_eq!(inside, at(33_399, 32_026, 9));
+    // Whom the script leaves there is taken on by the stairs.
+    let (beside, landing) = (at(32_377, 32_243, 7), at(32_375, 32_243, 6));
+    game.step(
+        "on.step_in({ position = at(32376, 32243, 7), run = function(step) step.creature:set_quest('U10_80.GrimvaleQuest.SanctumAccess', 7) end })",
+    );
+    assert_eq!(step_from(&mut game, beside, Direction::West), landing);
+    game.step(
+        "assert(me:quest('U10_80.GrimvaleQuest.SanctumAccess') == 7, 'the script was not heard')",
+    );
+    assert_eq!(complaints.take(), "");
 }

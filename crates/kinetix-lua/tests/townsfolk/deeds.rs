@@ -85,6 +85,11 @@ fn noodles_king_and_queen() {
     game.deed("has('Dog Sitter') assert(me:carries(3035) == 5 or me:carries(12570) == 1)");
     let said = game.talk("reward").join(" ");
     assert!(!said.contains("treasury"), "{said}");
+    // Who said goodbye is greeted again without leaving the room.
+    let said = game.talk("bye").join(" ");
+    assert!(said.contains("Good bye"), "{said}");
+    let said = game.talk("hail king").join(" ");
+    assert!(said.contains("loyal subject"), "{said}");
     game.talk("bye");
 
     let queen = game.npc("Queen Eloise");
@@ -214,6 +219,16 @@ fn lynda_asks_whose_the_heart_is() {
         assert!(said.contains("someone else"), "{said}");
     }
     game.deed("has('Heartbreaker')");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn ottokar_counts_the_medicine_pouches() {
+    let mut game = quiet_day();
+    game.deed("me:hand(12517)");
+    let said = game.ask("Ottokar", &["medicine", "yes"]);
+    assert!(said.contains("Here you are"), "{said}");
+    game.deed("carries(12517, 0) carries(12413, 1) assert(include('world_changes').counter('swamp_fever.pouches').get() == 1)");
 }
 
 #[test]

@@ -202,6 +202,15 @@ fn add_events(natives: &Natives<'_>) -> mlua::Result<()> {
                 .registry
                 .borrow_mut()
                 .add(event, key, Handler { number, far });
+            if event == Event::StepIn {
+                let awaited = &mut context.world().awaited;
+                match key {
+                    Key::Position(at) => _ = awaited.places.insert(at),
+                    Key::Unique(id) => _ = awaited.unique_ids.insert(id),
+                    Key::Action(id) => _ = awaited.action_ids.insert(id),
+                    Key::Type(id) => _ = awaited.types.insert(id),
+                }
+            }
             Ok(added)
         },
     )?;

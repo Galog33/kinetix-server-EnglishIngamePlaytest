@@ -25,6 +25,49 @@ impl Audience for Listener {
     }
 }
 
+thread_local! {
+    /// What went wrong in the scripts of this test.
+    static FAILURES: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+/// What the small worlds of some tests do not have.
+const MISSING_HERE: [&str; 2] = ["there is no town", "among the familiars"];
+
+/// Shows what the server tells and keeps the errors of scripts, which are
+/// answered as if nothing was there and would not be noticed otherwise.
+struct Told;
+
+impl std::io::Write for Told {
+    fn write(&mut self, told: &[u8]) -> std::io::Result<usize> {
+        let line = String::from_utf8_lossy(told);
+        print!("{line}");
+        let expected = MISSING_HERE.iter().any(|missing| line.contains(missing));
+        let failed = line.contains("script error") || line.contains("is not known");
+        if failed && !expected {
+            FAILURES.with_borrow_mut(|failures| failures.push(line.into_owned()));
+        }
+        Ok(told.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// For tests of what happens when a script fails.
+pub fn forgive_scripts() {
+    FAILURES.take();
+}
+
+impl Drop for Game {
+    fn drop(&mut self) {
+        let failures = FAILURES.take();
+        if !std::thread::panicking() {
+            assert!(failures.is_empty(), "{}", failures.join(""));
+        }
+    }
+}
+
 pub struct Game {
     pub world: SharedWorld,
     pub listener: Rc<Listener>,
@@ -62,7 +105,11 @@ pub fn atlas() -> Arc<Atlas> {
 impl Game {
     pub fn new(world: World, start: Position) -> Self {
         // Script errors show up when a test fails.
-        let _ = tracing_subscriber::fmt().with_test_writer().try_init();
+        let _ = tracing_subscriber::fmt()
+            .with_ansi(false)
+            .with_writer(|| Told)
+            .try_init();
+        FAILURES.take();
         let world = Rc::new(RefCell::new(world));
         let listener = Rc::new(Listener::default());
         let engine = Engine::new(Rc::clone(&world), Rc::clone(&listener) as _).unwrap();
@@ -303,7 +350,7 @@ impl Game {
         let mut world = World::new(BaseMap::load(map, &types).unwrap(), types);
         world.number_items_from(1_000);
         world.digging = digging();
-        for looks in ["mounts", "outfits"] {
+        for looks in ["mounts", "outfits", "familiars"] {
             let list = fs::read_to_string(content.join(format!("items/{looks}.toml")));
             world.wardrobe.read(&list.unwrap()).unwrap();
         }

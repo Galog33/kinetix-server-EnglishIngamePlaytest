@@ -10,7 +10,8 @@ on.step_in({
 	position = { at(32863, 31324, 7), at(32864, 31324, 7) },
 	run = function(step)
 		local creature = step.creature
-		if creature:is_player() and (creature:quest("U8_4.BloodBrothers.Mission03") or 0) >= 2 then
+		-- Who was just thrown out of the cellar is left in peace.
+		if creature:is_player() and not cellar.CELLAR:contains(step.from) and (creature:quest("U8_4.BloodBrothers.Mission03") or 0) >= 2 then
 			cellar.fetch(creature)
 		end
 	end,

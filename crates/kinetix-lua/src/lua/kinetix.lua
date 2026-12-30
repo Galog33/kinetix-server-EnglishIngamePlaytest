@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "stepped" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "stepped", "sunk" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)

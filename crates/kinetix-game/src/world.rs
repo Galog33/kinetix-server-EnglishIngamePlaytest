@@ -67,6 +67,7 @@ pub struct World {
     /// Whether players may only fight each other in a war of guilds.
     pub realm: crate::Realm,
     pub(crate) map: BaseMap,
+    pub awaited: crate::Awaited,
     pub(crate) types: ItemTypes,
     /// Tiles that changed since the map was loaded.
     pub(crate) piles: Piles,

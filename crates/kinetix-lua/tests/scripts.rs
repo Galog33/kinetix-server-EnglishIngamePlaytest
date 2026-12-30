@@ -247,6 +247,7 @@ fn an_error_in_a_script_stops_nothing_else() {
     game.use_at(at(1, 1), LEVER, ITSELF);
     assert!(game.engine.login(game.player, game.now));
     assert_eq!(game.told(), ["before", "welcome"]);
+    common::forgive_scripts();
 }
 
 #[test]
@@ -344,6 +345,7 @@ fn a_script_that_never_ends_is_stopped() {
     assert!(took < std::time::Duration::from_secs(5), "{took:?}");
     // The next ones have all their time again.
     game.run("for _ = 1, 1000 do world.players() end");
+    common::forgive_scripts();
 }
 
 #[test]
@@ -702,6 +704,7 @@ fn whoever_arrives_hears_the_news() {
         told[0].starts_with("Your last visit in Test: 0"),
         "{told:?}"
     );
+    common::forgive_scripts();
 }
 
 #[test]
@@ -1406,6 +1409,7 @@ fn a_spell_makes_items_out_of_others() {
     game.run("assert(world.players()[1]:take(3_031))");
     let _ = game.engine.say(game.player, "adori ring", 30_000);
     assert_eq!(state(), (0, 1, 80, 8));
+    common::forgive_scripts();
 }
 
 #[test]

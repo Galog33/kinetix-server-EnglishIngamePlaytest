@@ -38,6 +38,14 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
+<li><div><h3>Quests and world changes tested in game</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The new quests and world changes were played with two clients in a test world. Long counters started near completion, and the world change of the day was selected directly. The issues revealed by those tests were fixed.</p><ul>
+<li>Passages that perform an action before transporting the character, including those that require a quest, now work everywhere.</li>
+<li>Corpses thrown into the Port Hope lake now count.</li>
+<li>Creatures appearing during world changes or events no longer spawn in enclosed corners that players cannot reach.</li>
+<li>King Tibianus and Queen Eloise understand “bye” and greet players again afterward.</li>
+<li>Armenius now lets players he has just expelled leave the cellar.</li>
+<li>Ottokar, Orockle and the gravestone crypt no longer stop partway through the conversation or ritual.</li>
+</ul></div></li>
 <li><div><h3>Complete Bestiary, achievements and world changes</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>A major revision of the game data, compared against the official 15.40 client and TibiaWiki. Everything passed automated tests on the real map. Bestiary, prey and shops were also retested in game; the new quests and world changes still await in-game testing.</p><ul>
 <li>All 845 creatures in the official Bestiary exist on the server, with revised health, defences and loot. Many have been placed on the map.</li>
 <li>Prey offers the same creatures permitted by the official game.</li>
@@ -46,7 +54,7 @@
 <li>Many previously unobtainable achievements can now be earned. 56 remain unavailable.</li>
 <li>New mounts and outfits in the Store.</li>
 <li>The client can fade the effects of other players and creatures, and indicates when a character was recently sold in the Char Bazaar.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
 <li><div><h3>NPC shops match the official game</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Shops were compared item by item against the official 15.40 client. An automated test now detects discrepancies.</p><ul>
 <li>More than 1,000 missing items were added and nearly 200 incorrect item variants were replaced.</li>
 <li>15 NPCs who previously did not buy or sell anything now have their shops, including Raffael, Inigo and Tefrit.</li>
@@ -54,7 +62,7 @@
 <li>Postmen pay less for letters and parcels.</li>
 <li>Some trades require saying the item name, such as magic plate armor with Sam and Explorer Society requests.</li>
 <li>Crystal pedestals no longer disappear after a few seconds.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/b3ba53e">View on GitHub</a></p></div></li>
 <li><div><h3>Char Bazaar in an in-game window</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Our client now has a window for browsing, buying and tracking characters at auction. The website continues to work alongside it.</p><ul>
 <li>For Sale and History, with name or item search, vocation, level, skill and price filters, and selectable sorting.</li>
 <li>Character details in 19 sections: items, outfits, mounts, blessings, charms, Bestiary, gems, quests, achievements and more.</li>

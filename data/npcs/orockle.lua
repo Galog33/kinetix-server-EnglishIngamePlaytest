@@ -108,7 +108,7 @@ mission(rows, "digestion", "Digestion", {
 	"Look for the knots of transported nutrients and aim at them with the acid bag. You will recognize them as blobs moving under the floor. Destroy 7 of them. This way the hive will get 'sick'. ...",
 	"Do not destroy more, else the room might fill up with digestive acid and you'd be nothing more than hive-food yourself. Do you want to take this mission?",
 }, "Fine. I'll await your return. Remember though, the bomb is unstable and will dissolve after some time. Of course you can always buy new ones.", function(player)
-	player:mark_map(STOMACH, MAPMARK_EXCLAMATION, "digestion chambers")
+	player:own():mark_map(STOMACH, MAPMARK_EXCLAMATION, "digestion chambers")
 end)
 mission(rows, "acid", "Acid", {
 	"For the sabotage of the hive we need a supply of dissolved chitin from the Hive Born which we can turn into a potent acid. The crawlers offer the best of it. ...",

@@ -37,6 +37,8 @@ pub(crate) struct Walk {
     intent: Option<Intent>,
     /// Ways it had to look for since its last step.
     detours: u8,
+    /// On a tile that leads away, until its scripts were heard.
+    pub(crate) halted: Option<Position>,
 }
 
 /// Other ways looked for at once when someone stands in the way.
@@ -245,13 +247,12 @@ impl World {
         };
 
         let (before, to) = self.carried_from(target);
-        if before.z != to.z
-            && let Some(facing) = straight_direction(before, to)
-            && let Some(creature) = self.creature_mut(id)
-        {
-            creature.direction = facing;
+        let halt = self.halt_on_the_way(target);
+        if let Some(halt) = halt {
+            self.relocate(id, halt);
+        } else {
+            self.set_down(id, before, to);
         }
-        self.relocate(id, to);
 
         let ground = self
             .stack(to)
@@ -269,11 +270,24 @@ impl World {
         if let Some(creature) = self.creature_mut(id) {
             creature.walk.ready_at = now + step_duration(speed, ground) * cost;
             creature.walk.detours = 0;
+            creature.walk.halted = halt;
             if target != to {
                 // The rest of the path was drawn for the place left behind.
                 creature.walk.path.clear();
             }
         }
+    }
+
+    /// Puts who was taken from one tile to another there, facing away from
+    /// the stairs it came by.
+    pub(crate) fn set_down(&mut self, id: CreatureId, before: Position, to: Position) {
+        if before.z != to.z
+            && let Some(facing) = straight_direction(before, to)
+            && let Some(creature) = self.creature_mut(id)
+        {
+            creature.direction = facing;
+        }
+        self.relocate(id, to);
     }
 
     /// Who is drunk does not always go where it wants.
@@ -390,15 +404,20 @@ impl World {
     /// Follows stairs, holes and teleports from a tile until one where the
     /// creature stays. Returns the last two tiles.
     pub(crate) fn carried_from(&self, start: Position) -> (Position, Position) {
-        let (mut before, mut here) = (start, start);
+        self.way_from(start).last().unwrap_or((start, start))
+    }
+
+    /// Each tile on that way with the one before it, from the first on.
+    pub(crate) fn way_from(
+        &self,
+        start: Position,
+    ) -> impl Iterator<Item = (Position, Position)> + '_ {
+        let next = |&(_, here): &(Position, Position)| {
+            let next = self.carried_to(here).filter(|&next| next != here)?;
+            Some((here, next))
+        };
         // A chain of teleports can form a loop; nothing real is this long.
-        for _ in 0..MAX_FLOOR {
-            match self.carried_to(here) {
-                Some(next) if next != here => (before, here) = (here, next),
-                _ => break,
-            }
-        }
-        (before, here)
+        std::iter::successors(Some((start, start)), next).take(usize::from(MAX_FLOOR) + 1)
     }
 
     fn carried_to(&self, position: Position) -> Option<Position> {

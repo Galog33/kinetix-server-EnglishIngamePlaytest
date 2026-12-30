@@ -5,7 +5,7 @@ local npcHandler = npc("Queen Eloise", {
 	outfit = { look = 331 },
 	greets = false,
 	messages = {
-		walkaway = "Farewell, |PLAYERNAME|!",
+		farewell = "Farewell, |PLAYERNAME|!", walkaway = "Farewell, |PLAYERNAME|!",
 	},
 	answers = {
 		-- Promotion
