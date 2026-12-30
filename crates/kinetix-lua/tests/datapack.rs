@@ -470,6 +470,131 @@ fn cledwyn_recharges_flamingo_amulets_for_five_silver_tokens() {
     );
 }
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn bursa_obscura_exchanges_require_confirmation_and_exact_payment() {
+    const TENTACLE: u16 = 11666;
+    const BURSA: u16 = 49160;
+    let (mut game, report) = Game::on_the_real_map();
+    assert!(report.broken.iter().all(|error| !error.contains("malunga")
+        && !error.contains("dread_guardian")
+        && !error.contains("devovorgas_essence")));
+    game.world
+        .borrow_mut()
+        .give(game.player, BACKPACK, 1)
+        .unwrap();
+    for (index, name) in ["Malunga", "Dread Guardian"].into_iter().enumerate() {
+        let place = game.free_beside(game.position()).unwrap();
+        let npc = game.world.borrow_mut().create_npc(name, place).unwrap();
+        game.world
+            .borrow_mut()
+            .give(game.player, TENTACLE, 54)
+            .unwrap();
+        for (words, expected) in [
+            ("hi", None),
+            ("bursa obscura", Some("55 tentacle pieces")),
+            ("no", Some("change your mind")),
+            ("bursa", Some("55 tentacle pieces")),
+            ("yes", Some("need 55 tentacle pieces")),
+        ] {
+            game.world
+                .borrow_mut()
+                .address(game.player, words, words != "hi");
+            game.engine.settle(game.now);
+            game.live(4000);
+            let answers: Vec<_> = game
+                .events()
+                .into_iter()
+                .filter_map(|event| match event {
+                    kinetix_game::GameEvent::Answered { text, .. } => Some(text),
+                    _ => None,
+                })
+                .collect();
+            assert!(!answers.is_empty(), "{name}: {words}");
+            if let Some(expected) = expected {
+                assert!(
+                    answers.iter().any(|text| text.contains(expected)),
+                    "{name}: {answers:?}"
+                );
+            }
+            assert_eq!(game.carried(TENTACLE), 54);
+            assert_eq!(game.carried(BURSA), index as u32);
+        }
+        game.world
+            .borrow_mut()
+            .give(game.player, TENTACLE, 1)
+            .unwrap();
+        for words in ["bursa obscura", "yes", "yes"] {
+            game.world.borrow_mut().address(game.player, words, true);
+            game.engine.settle(game.now);
+            game.live(4000);
+        }
+        assert_eq!(game.carried(TENTACLE), 0);
+        assert_eq!(game.carried(BURSA), index as u32 + 1);
+        game.world.borrow_mut().remove_creature(npc).unwrap();
+        game.engine.settle(game.now);
+        game.events();
+    }
+    let world = game.world.borrow();
+    let plans = world.item_types().get(52781).unwrap();
+    assert!(plans.takeable);
+    assert!(
+        world
+            .monster_kind("Adlerauge")
+            .unwrap()
+            .loot
+            .iter()
+            .any(|drop| drop.type_id == 52781)
+    );
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn gerimor_claims_monk_quest_rewards_once_and_requires_room() {
+    let (mut game, report) = Game::on_the_real_map();
+    assert!(report.broken.iter().all(|error| !error.contains("gerimor")));
+    let place = game.free_beside(game.position()).unwrap();
+    let player = game.player;
+    {
+        let mut world = game.world.borrow_mut();
+        world.create_npc("Gerimor", place).unwrap();
+        world.set_vocation(player, 9);
+        world.give(player, BACKPACK, 1).unwrap();
+        world
+            .creature_mut(player)
+            .unwrap()
+            .player_mut()
+            .unwrap()
+            .capacity = 0;
+    }
+    game.run("world.players()[1]:set_quest('U11_40.CultsOfTibia.FinalBoss.Mission', 2)");
+    for words in ["hi", "missions", "yes"] {
+        game.world
+            .borrow_mut()
+            .address(player, words, words != "hi");
+        game.engine.settle(game.now);
+        game.live(5000);
+    }
+    assert_eq!(game.carried(50313), 0);
+    assert_eq!(game.carried(26186), 0);
+    game.run("assert(world.players()[1]:quest('U11_40.CultsOfTibia.FinalBoss.Mission') == 2)");
+    game.world
+        .borrow_mut()
+        .creature_mut(player)
+        .unwrap()
+        .player_mut()
+        .unwrap()
+        .capacity = 100_000_000;
+    for words in ["yes", "missions", "yes"] {
+        game.world.borrow_mut().address(player, words, true);
+        game.engine.settle(game.now);
+        game.live(5000);
+    }
+    assert_eq!(game.carried(50313), 1);
+    assert_eq!(game.carried(26186), 1);
+    game.run("assert(world.players()[1]:quest('U11_40.CultsOfTibia.FinalBoss.Mission') == 3)");
+}
+
 /// Position of the first door of a type with nothing special about it.
 fn plain_door(game: &Game, type_id: u16) -> Position {
     let world = game.world.borrow();

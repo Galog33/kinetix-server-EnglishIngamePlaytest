@@ -5,11 +5,12 @@ local npcHandler = npc("Dread Guardian", {
 	outfit = { item = 8008 },
 	still = true,
 	messages = {
-		greet = "Hello, mortal. What are you doing in this {realm}?",
+		greet = "Hello, mortal. What are you doing in this {realm}? I also offer a {bursa obscura}.",
 		farewell = "Leave fast.",
 		walkaway = "Leave fast.",
 	},
 	answers = {
+		essence.bursa_offer(),
 		{ "realm", text = "This is the realm of {Devovorga}." },
 		{ "devovorga", text = "She slumbers, and she dreams... at least what is left of her {essence}." },
 		{ "name", text = "Your body is not made for pronouncing it." },

@@ -5,6 +5,7 @@
 -- pieces. The prices are those on TibiaWiki.
 local PIECE = 11666
 local PAID = "world.devovorgas_essence"
+local BURSA, BURSA_PRICE = 49160, 55
 
 local essence = { PRICES = { Anmothra = 2, Irahsae = 5, Teneshpar = 8, Chikhaton = 12, Phrodomo = 16 } }
 
@@ -25,6 +26,34 @@ end
 
 function essence.spend(player)
 	player:set_data(PAID, nil)
+end
+
+-- CipSoft, 6 August and 10 September 2024: both the Dread Guardian and
+-- Malunga exchange 55 tentacle pieces for the Bursa Obscura.
+-- https://www.tibia.com/news/?id=7987&subtopic=newsarchive
+-- https://www.tibia.com/news/?id=8061&subtopic=newsarchive
+-- Confirmation keeps this separate from selling tentacles or buying a boss entry.
+function essence.bursa_offer()
+	return {
+		"bursa obscura", also = { "bursa" },
+		text = "Would you like to exchange 55 tentacle pieces for a bursa obscura?",
+		yes = {
+			reset = true,
+			text = function(player)
+				local delivered = player:own():exchange({
+					carried = { { PIECE, BURSA_PRICE } }, gives = { { BURSA, 1 } },
+					overflow = "store inbox",
+				})
+				if delivered == "overflow" then
+					return "Your bursa obscura has been delivered to your store inbox."
+				elseif delivered then
+					return "Here is your bursa obscura."
+				end
+				return "You need 55 tentacle pieces and space for the reward."
+			end,
+		},
+		no = "Very well. Let me know if you change your mind.",
+	}
 end
 
 return essence

@@ -41,6 +41,8 @@ monster("Adlerauge", {
 		{ 52821, chance = 0.3 }, -- personal letter of adlerauge iii. ASSUMED(15.40): the chance
 		{ 52820, chance = 0.3 }, -- personal letter of adlerauge ii. ASSUMED(15.40): the chance
 		{ "composite hornbow", chance = 0.19 }, -- ASSUMED(15.40): the chance
+		-- https://otservers.online/wiki/others/stag-shield-refinement-plans
+		{ 52781, chance = 5 }, -- community loot estimate, not an official rate
 	},
 
 	resists = { physical = -16, energy = 12, earth = -12, fire = -12, ice = 15, holy = 15 },

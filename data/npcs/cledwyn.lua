@@ -111,11 +111,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			if not chargeItem[selected] then
 				npcHandler:say("Sorry, you don't have an unenchanted " .. (selected or "item") .. ".", npc, creature)
 			else
-				if (player:getItemCount(npc:getCurrency()) >= price) and (player:getItemCount(chargeItem[selected].noChargeID) >= 1) then
-					player:removeItem(npc:getCurrency(), price)
-					player:removeItem(chargeItem[selected].noChargeID, 1)
-					local itemAdd = player:addItem(chargeItem[selected].ChargeID, 1)
-					npcHandler:say("Ah, excellent. Here is your " .. itemAdd:getName():lower() .. ".", npc, creature)
+				local item = chargeItem[selected]
+				local delivered = player:own():exchange({
+					carried = { { npc:getCurrency(), price }, { item.noChargeID, 1 } },
+					gives = { { item.ChargeID, 1 } }, overflow = "store inbox",
+				})
+				if delivered then
+					local destination = delivered == "overflow" and " I sent it to your store inbox." or ""
+					npcHandler:say("Ah, excellent. Here is your " .. selected .. "." .. destination, npc, creature)
 				else
 					npcHandler:say("Sorry, friend, but one good turn deserves another. Bring enough " .. ItemType(npc:getCurrency()):getPluralName():lower() .. " and it's a deal.", npc, creature)
 				end

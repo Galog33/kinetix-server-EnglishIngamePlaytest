@@ -1,3 +1,5 @@
+local essence = include("devovorgas_essence")
+
 npc("Malunga", {
 	outfit = { look = 149, head = 95, body = 78, legs = 19 },
 	says = { "<mumble>" },
@@ -78,9 +80,10 @@ npc("Malunga", {
 		{ "yielowax", sell = 600 },
 	},
 	messages = {
-		greet = "Greetings. I have only little time to {spare}, so the conversation will be short. I teach sorcerer {spells} and buy a few magical {ingredients}.",
+		greet = "Greetings. I have only little time to {spare}, so the conversation will be short. I teach sorcerer {spells} and buy a few magical {ingredients}. I also exchange tentacle pieces for a {bursa obscura}.",
 	},
 	answers = {
+		essence.bursa_offer(),
 		{ teaches = "summon sorcerer familiar", cost = 50000, premium = true },
 		{ teaches = "restoration", cost = 500000, premium = true },
 		{ teaches = "expose weakness", cost = 400000, premium = true },

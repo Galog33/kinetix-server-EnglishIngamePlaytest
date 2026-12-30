@@ -329,6 +329,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 2)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
+			local mission = Storage.Quest.U11_40.CultsOfTibia.FinalBoss.Mission
+			if player:getStorageValue(mission) ~= 2 then
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			local vocationRewards = {
 				[VOCATION.BASE_ID.SORCERER] = { itemId = 26190, itemName = "reflecting crown" },
 				[VOCATION.BASE_ID.DRUID] = { itemId = 26187, itemName = "leaf crown" },
@@ -338,18 +343,22 @@ local function creatureSayCallback(npc, creature, type, message)
 			}
 			local vocationId = player:getVocation():getBaseId()
 			local reward = vocationRewards[vocationId]
-			local item = ""
-			if reward then
-				player:addItem(reward.itemId)
-				item = reward.itemName
+			if not reward then
+				npcHandler:say("Choose a vocation before claiming your reward.", npc, creature)
+				return true
 			end
+			-- Give both rewards together. An unsuccessful claim leaves the mission
+			-- complete and available for another attempt after making room.
+			if not player:own():give({ { reward.itemId, 1 }, { 26186, 1 } }) then
+				npcHandler:say("Make room for both rewards and try again.", npc, creature)
+				return true
+			end
+			player:setStorageValue(mission, 3)
 			player:addExperience(50000)
-			player:addItem(26186)
 			player:addAchievement("Corruption Contained")
 			player:sendTextMessage(MESSAGE_EXPERIENCE, "You gained 50000 experience points.")
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a mystery box.")
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a " .. item .. ".")
-			player:setStorageValue(Storage.Quest.U11_40.CultsOfTibia.FinalBoss.Mission, 3)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You gained a " .. reward.itemName .. ".")
 			npcHandler:say("Here's your reward. Thank you and farewell!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end

@@ -639,6 +639,26 @@ fn windows_and_carpets_belong_to_the_house() {
 
 #[test]
 #[ignore = "needs the content of the server"]
+fn sensing_crown_becomes_a_tree_only_inside_a_house() {
+    const CROWN: u16 = 50313;
+    const TREE: u16 = 50314;
+    let mut game = start();
+    assert_eq!(
+        using(&mut game, CROWN),
+        ["You may use this only inside a house."]
+    );
+    assert!(game.types_at(game.position()).contains(&CROWN));
+    invite(&game);
+    game.place(at(9, 6));
+    game.lay(CROWN, 1, at(9, 5));
+    game.use_at(at(9, 5), CROWN, ITSELF);
+    assert_eq!(game.types_at(at(9, 5)), [GRASS, TREE]);
+    game.use_at(at(9, 5), TREE, ITSELF);
+    assert_eq!(game.types_at(at(9, 5)), [GRASS, CROWN]);
+}
+
+#[test]
+#[ignore = "needs the content of the server"]
 fn a_kit_changes_a_whole_bed_or_none_of_it() {
     const KIT: u16 = 831;
     const HEAD: u16 = 2_487;

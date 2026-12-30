@@ -123,6 +123,8 @@ local trees = {
 	{ 26188, 26192 }, -- iron crown
 	{ 26189, 26193 }, -- incandescent crown
 	{ 26190, 26194 }, -- reflecting crown
+	-- The 15.40 appearances pair: 50313 sensing crown, 50314 usable tree.
+	{ 50313, 50314 }, -- sensing crown
 }
 -- What the carpets of artefacts show turns back into the cloth by itself, or
 -- when it is used.
