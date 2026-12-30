@@ -163,6 +163,7 @@ local others = { ["Elemental Synthesis"] = "synthesis", ["Divine Defiance"] = "d
 local poises = {
 	["Divine Defiance"] = "dodges", ["Shared Conservation"] = "shares",
 	["Aura of Sapped Strength"] = "saps", ["Aura of Exposed Weakness"] = "exposes",
+	["Blood Rage"] = "rages", ["Protector"] = "protects", ["Sharpshooter"] = "aims",
 }
 
 local function stance_of(player)

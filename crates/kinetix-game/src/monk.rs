@@ -94,19 +94,27 @@ impl World {
         spent
     }
 
-    /// Hundredths of the damage of the spells that spend harmony.
+    /// How many times stronger the spells that spend harmony are. The base
+    /// doubles with each charge (7% to 112%, TibiaWiki "Harmony"); its part
+    /// of the level is that of tibia.gg and tibiastats (15.30).
     #[must_use]
     pub fn harmony_bonus(&self, id: CreatureId) -> f64 {
         let Some(player) = self.creature(id).and_then(Creature::player) else {
             return 1.0;
         };
-        let each = 7.0 + f64::from(self.ascetic(id)) + 0.005 * f64::from(player.level);
+        let each = 7.0 + 0.005 * f64::from(player.level);
         let each = match player.virtue {
             Virtue::Harmony if self.is_serene(id) => each * 2.0,
             Virtue::Harmony => each * 1.5,
             _ => each,
         };
-        1.0 + each * f64::from(player.harmony) / 100.0
+        // Ascetic is added after, as serenity does not double it.
+        let each = each + f64::from(self.ascetic(id));
+        let doubled = match player.harmony {
+            0 => 0,
+            charges => 1_u32 << (charges.min(MOST_HARMONY) - 1),
+        };
+        1.0 + each * f64::from(doubled) / 100.0
     }
 
     fn heal_with_harmony(&mut self, id: CreatureId, charges: u8) {
@@ -119,9 +127,33 @@ impl World {
         let least = (whole * 2).div_ceil(100).max(10);
         let most = (whole * 23).div_ceil(1000).max(25);
         let amount = self.chance.around_middle(least, most.max(least));
-        self.show_effect(position, effect::MAGIC_BLUE);
-        // Virtues do not add to it.
-        self.heal(id, amount, None, crate::Origin::Spell);
+        // The monk and whoever of its party on screen has the least health
+        // (TibiaWiki "Virtue Healing"). The Virtue of Sustain adds to it.
+        let friend = self
+            .companions(id)
+            .filter(|&other| self.is_beside(id, other) && self.may_help(id, other))
+            .min_by_key(|&other| (self.health_left(other), other));
+        for target in [Some(id), friend].into_iter().flatten() {
+            let at = self.creature(target).map_or(position, |it| it.position);
+            self.show_effect(at, effect::MAGIC_BLUE);
+            self.heal(target, amount, Some(id), crate::Origin::Spell);
+        }
+    }
+
+    /// Hundredths of a skill, on top of all that makes it up, that a stance or
+    /// the Virtue of Justice adds. CipSoft news 8849: stances count gear and
+    /// potions too. ASSUMED(15.40): so does the virtue.
+    pub(crate) fn stance_skill_percent(&self, id: CreatureId, skill: usize) -> i64 {
+        let Some(player) = self.creature(id).and_then(Creature::player) else {
+            return 0;
+        };
+        let justice = player.virtue == Virtue::Justice && skill == 0;
+        let virtue = match justice {
+            true if self.is_serene(id) => 16,
+            true => 8,
+            false => 0,
+        };
+        virtue + player.poise.skill_percent(skill)
     }
 
     /// Makes a spell wait this long, whatever it says by itself.

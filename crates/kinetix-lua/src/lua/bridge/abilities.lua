@@ -645,6 +645,12 @@ function Creature:harmony()
 	return old(self):getHarmony()
 end
 
+-- How many times stronger its spenders are now.
+function Creature:harmony_bonus()
+	local _, most = old(self):getHarmonyDamage(0, 10000)
+	return most / 10000
+end
+
 -- The field of Divine Empowerment counts from now on.
 function Creature:feel_field()
 	native.call_field(self)

@@ -16,10 +16,10 @@ local together = {
 	{ "Sharpshooter", "Divine Defiance", vocations = { 3, 7 } },
 }
 
+-- Their skills are of the server, as they count all of them, gear included.
 local strengths = {
-	["Blood Rage"] = { slot = 9, times = { melee = 1.25, received = 1.15 } },
-	["Protector"] = { slot = 9, times = { shielding = 1.3, dealt = 0.85, received = 0.85 } },
-	["Sharpshooter"] = { slot = 10, times = { distance = 1.32 } },
+	["Blood Rage"] = { slot = 9, times = { received = 1.15 } },
+	["Protector"] = { slot = 9, times = { dealt = 0.85, received = 0.85 } },
 }
 
 local KEPT = "spells.stances" -- names, with ";" between them
@@ -101,6 +101,9 @@ on.logout(function(player)
 	for _, strength in pairs(strengths) do
 		player:end_strength(strength.slot)
 	end
+	for _, name in ipairs({ "Blood Rage", "Protector", "Sharpshooter" }) do
+		player:set_stance(name, false)
+	end
 end)
 
 local function stance(name, given)
@@ -168,9 +171,8 @@ stance("Shared Conservation", {
 	cooldown = 10, effect = "blue blow",
 })
 
--- Virtues of the monk: having one ends the other.
-local JUSTICE = 13 -- slot of the strength it gives
-
+-- Virtues of the monk: having one ends the other. The fist fighting of
+-- Justice is of the server, as it follows serenity.
 local function virtue(name, given)
 	local which = given.which
 	given.which = nil
@@ -179,21 +181,10 @@ local function virtue(name, given)
 	given.cooldown, given.group_cooldown = 10, 2
 	given.second_group, given.second_cooldown = "virtue", 10
 	given.cast = function(cast)
-		cast.player:end_strength(JUSTICE)
 		cast.player:set_virtue(which)
-		if which == "justice" then
-			cast.player:strengthen({ slot = JUSTICE, times = { fist = cast.player:is_serene() and 1.3 or 1.15 } })
-		end
 	end
 	spell(name, given)
 end
-
--- The virtue is saved with the player, but not the strength of this one.
-on.login(function(player)
-	if player:has_virtue("justice") then
-		player:strengthen({ slot = JUSTICE, times = { fist = 1.15 } })
-	end
-end)
 
 virtue("Virtue of Harmony", { id = 274, words = "utori virtu", which = "harmony", effect = "blue blow" })
 virtue("Virtue of Justice", { id = 275, words = "utito virtu", which = "justice", effect = "explosion" })
