@@ -69,7 +69,7 @@ At least one of these:
 | `damage` | Hurts. Needs an `element`: `physical`, `fire`, `earth`, `energy`, `ice`, `holy`, `death`, `drown`, `life drain` or `mana drain`. Armor counts against `physical` |
 | `heal` | Heals |
 | `cures` | Ends a condition, such as `paralysis` or `poison` |
-| `over_time` | Keeps hurting: `{ condition = "fire", every = 3, times = 25, each = 45 }`. For hits that are not alike: `hits = { 45, 40, 35 }` in place of `times` and `each` |
+| `over_time` | Keeps hurting: `{ condition = "fire", every = 3, times = 25, each = 45 }`. For hits that are not alike: `hits = { 45, 40, 35 }` in place of `times` and `each`. With `fewest`, each cast draws from that many hits up to `times` |
 | `haste` | `{ times = 1.3, plus = 24, lasts = 31 }`: how much faster, and for how long |
 | `slows` | `{ times = 0.4, lasts = 10 }`: how slow it leaves the target |
 | `leaves` | A `fire field`, `energy field`, `poison field`, `magic wall` or `wild growth` on each tile. `lasts` says for how long: `30`, or `{ 16, 24 }` for a time drawn between both |
@@ -85,6 +85,7 @@ At least one of these:
 |---|---|
 | `magic = { 1.4, 2.2 }` | The magic level |
 | `skill = { 0.5, 1.5 }` | The fighting skill of the weapon |
+| `distance = { 0.5, 1.5 }` | Distance fighting, whatever is in hand |
 | `attack = { 0.5, 1.5 }` | The attack of the weapon |
 | `skill_attack = { 0.02, 0.04 }` | The skill times the attack |
 | `plus = { 8, 13 }` | Nothing: it is only added |
