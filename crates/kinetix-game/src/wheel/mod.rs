@@ -107,6 +107,7 @@ pub enum GemOrder {
 /// A spell with words, as scripts describe it.
 #[derive(Clone, Debug, Default)]
 pub struct SpellFacts {
+    pub name: Box<str>,
     pub rules: SpellRules,
     /// Who may learn it.
     pub vocations: Vec<u8>,
@@ -645,7 +646,9 @@ impl World {
         if rules.number == 0 {
             return rules;
         }
-        let mut sooner = self.perk_cooldown(id, rules.number);
+        let mut sooner = self
+            .perk_cooldown(id, rules.number)
+            .saturating_add(self.spell_equipment_augment(id, rules.number, "cooldown"));
         if let Some(powers) = self.powers(id) {
             let boost = powers.boost(rules.number);
             rules.mana = rules.mana.saturating_sub(boost.mana);
@@ -675,12 +678,21 @@ impl World {
     /// Every spell the wheel or a weapon makes cost less or come back sooner.
     #[must_use]
     pub fn altered_spells(&self, id: CreatureId) -> Vec<SpellChange> {
-        if self.powers(id).is_none() && self.perks(id).is_empty() {
-            return Vec::new();
-        }
         let mut changes = Vec::new();
         for (&spell, SpellFacts { rules, .. }) in &self.spells {
             let (before, after) = (base_rules(*rules), self.altered(id, rules));
+            // Familiar cooldowns are assigned by their scripts at cast time.
+            // Report the equipment reduction even though the static rule is zero.
+            if before.cooldown == 0 {
+                let sooner = self.spell_equipment_augment(id, spell, "cooldown");
+                if sooner > 0 {
+                    changes.push(SpellChange {
+                        spell,
+                        kind: 1,
+                        by: -i32::try_from(sooner).unwrap_or(i32::MAX),
+                    });
+                }
+            }
             for (kind, old, new) in [
                 (0, before.mana, after.mana),
                 (1, before.cooldown, after.cooldown),

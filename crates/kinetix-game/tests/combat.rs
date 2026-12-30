@@ -20,8 +20,8 @@ use kinetix_game::{
     Achievement, Act, Affliction, Ailment, Aim, Allegiance, Area, Attack, Beast, Blow, Boss,
     BossRank, Charm, CharmOrder, CharmRule, Creature, CreatureId, CreatureKind, Dose, Drop, Feat,
     GameEvent, Mark, MessageKind, Moment, MonsterKind, Origin, OwnCharm, Player, PreyOrder,
-    Refusal, Skill, Skull, SpecialAttack, SpellRules, Strength, Strike, Tactics, Tally, Toll,
-    Trigger, Work, World, slot,
+    Refusal, Skill, Skull, SpecialAttack, SpellFacts, SpellRules, Strength, Strike, Tactics, Tally,
+    Toll, Trigger, Work, World, slot,
 };
 
 const GRASS: u16 = 1;
@@ -51,6 +51,9 @@ const BOLT: u16 = 18;
 const CROSSBOW: u16 = 19;
 const AREA_ARROW: u16 = 20;
 const ICE_ARROW: u16 = 21;
+const AUGMENT_HELMET: u16 = 22;
+const AUGMENT_ARMOR: u16 = 23;
+const PHYSICAL_WAND: u16 = 24;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -80,6 +83,9 @@ const ITEMS: &str = r#"<items>
 <item id="16" name="unbreakable thrown weapon"><attribute key="weaponType" value="distance"/><attribute key="range" value="4"/><attribute key="attack" value="25"/><attribute key="shootType" value="spear"/></item>
 <item id="13" name="plain corpse"><attribute key="decayTo" value="0"/><attribute key="duration" value="10"/></item>
 <item id="12" name="claymore"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/><attribute key="cleavepercent" value="50"/></item>
+<item id="22" name="augment helmet"><attribute key="level" value="100"/><attribute key="vocation" value="Knight, Elite Knight"/><attribute key="armor" value="8"/><attribute key="augments" value="3"><attribute key="berserk" value="critical hit chance"><attribute key="value" value="100"/></attribute><attribute key="berserk" value="critical extra damage"><attribute key="value" value="6.5"/></attribute><attribute key="berserk" value="cooldown"><attribute key="value" value="1000"/></attribute></attribute></item>
+<item id="23" name="augment armor"><attribute key="vocation" value="Knight, Elite Knight"/><attribute key="augments" value="1"><attribute key="berserk" value="critical extra damage"><attribute key="value" value="8"/></attribute></attribute></item>
+<item id="24" name="physical wand"><attribute key="weaponType" value="wand"/><attribute key="wandType" value="physical"/><attribute key="fromdamage" value="100"/><attribute key="todamage" value="100"/><attribute key="mana" value="10"/><attribute key="range" value="7"/><attribute key="shootType" value="largerock"/><attribute key="vocation" value="Sorcerer, Master Sorcerer"/></item>
 </items>"#;
 
 fn types() -> ItemTypes {
@@ -164,6 +170,20 @@ fn types() -> ItemTypes {
         (CROSSBOW, plain),
         (AREA_ARROW, pile),
         (ICE_ARROW, pile),
+        (
+            AUGMENT_HELMET,
+            ItemType {
+                wear: Some(kinetix_data::items::Wear::Slot(1)),
+                ..plain
+            },
+        ),
+        (
+            AUGMENT_ARMOR,
+            ItemType {
+                wear: Some(kinetix_data::items::Wear::Slot(4)),
+                ..plain
+            },
+        ),
         (THROWING_STAR, pile),
         (SNOWBALL, pile),
         (UNBREAKABLE_THROWN, pile),
@@ -174,6 +194,7 @@ fn types() -> ItemTypes {
                 ..plain
             },
         ),
+        (PHYSICAL_WAND, plain),
         (POOL, plain),
     ] {
         types.insert(id, item);
@@ -1411,9 +1432,12 @@ fn ammo_hotkey_refills_from_legacy_slot_without_shooting_outside_quiver() {
     let quiver = saved.iter().find(|it| it.type_id == QUIVER).unwrap();
     let arrow = saved.iter().find(|it| it.type_id == ARROW).unwrap();
     assert_eq!(arrow.place, ItemPlace::Inside(quiver.id));
-    assert_eq!(world.quiver_spell_damage_bonus(hero, "Ethereal Spear"), 20);
     assert_eq!(
-        world.quiver_spell_damage_bonus(hero, "Strong Ethereal Spear"),
+        world.equipment_spell_augment(hero, "Ethereal Spear", "base damage"),
+        2000
+    );
+    assert_eq!(
+        world.equipment_spell_augment(hero, "Strong Ethereal Spear", "base damage"),
         0
     );
     assert!(
@@ -2921,4 +2945,102 @@ fn a_server_sets_the_price_and_the_strength_of_charms() {
     assert_eq!(hunts.charm_points(&world.charm_rules).left, 5);
     assert_eq!(world.charm_rules.strength(Charm::Zap, 2), 200);
     assert_eq!(world.charm_rules.strength(Charm::Zap, 0), 0);
+}
+
+#[test]
+fn equipment_spell_augments_stack_only_for_the_matching_spell_and_eligible_wearer() {
+    let mut world = world(&[]);
+    let rules = SpellRules {
+        number: 105,
+        cooldown: 6000,
+        ..SpellRules::default()
+    };
+    world.note_spell(SpellFacts {
+        name: "Berserk".into(),
+        rules,
+        vocations: vec![4, 8],
+        lesson: None,
+    });
+    let hero = world.add_creature(knight("Hero", 1, 150, at(5, 5)));
+    world.equip(
+        hero,
+        vec![item(AUGMENT_HELMET, 1, 1), item(AUGMENT_ARMOR, 4, 1)],
+    );
+    assert_eq!(
+        world.equipment_spell_augment(hero, "Berserk", "critical extra damage"),
+        1450
+    );
+    assert_eq!(
+        world.equipment_spell_augment(hero, "Front Sweep", "critical extra damage"),
+        0
+    );
+    assert_eq!(world.altered(hero, &rules).cooldown, 5000);
+    assert_eq!(world.armor(hero), 8);
+    // The dynamic wait path used by familiar spells observes equipment too.
+    let now = world.now();
+    world.wait_spell(hero, 105, 6000);
+    world.set_time(now + 4999);
+    assert!(!world.may_cast(hero, &rules));
+    world.set_time(now + 5000);
+    assert!(world.may_cast(hero, &rules));
+    assert!(
+        world
+            .altered_spells(hero)
+            .iter()
+            .any(|change| change.spell == 105 && change.kind == 1 && change.by == -1000)
+    );
+    world.define_monster(known_rat(21));
+    let rat = world
+        .create_monster("rat 21", at(6, 5), None, true)
+        .unwrap();
+    let mut strike = hurt(200);
+    strike.blow.origin = Origin::Spell;
+    strike.blow.spell = 105;
+    world.strike(Some(hero), Aim::Creature(rat), &strike);
+    let boosted = 1000 - world.creature(rat).unwrap().health();
+    assert_eq!(
+        boosted, 249,
+        "200 damage with 10% base and 14.5% equipment critical damage"
+    );
+    world.set_vocation(hero, 1);
+    assert_eq!(
+        world.equipment_spell_augment(hero, "Berserk", "critical extra damage"),
+        0
+    );
+    assert_eq!(world.altered(hero, &rules).cooldown, 6000);
+    assert_eq!(world.armor(hero), 0);
+    world.set_health(rat, 1000);
+    world.strike(Some(hero), Aim::Creature(rat), &strike);
+    assert!(1000 - world.creature(rat).unwrap().health() < boosted);
+}
+
+#[test]
+fn physical_wand_damage_passes_through_armor() {
+    for (armor, damaged) in [(0, true), (1000, false)] {
+        let mut world = world(&[]);
+        let hero = world.add_creature(knight("Hero", 1, 450, at(5, 5)));
+        world.set_vocation(hero, 1);
+        world.equip(hero, vec![item(PHYSICAL_WAND, slot::LEFT_HAND, 1)]);
+        let mut target = known_rat(21);
+        target.armor = armor;
+        target.attacks.clear();
+        target.speed = 0;
+        world.define_monster(target);
+        let rat = world
+            .create_monster("rat 21", at(8, 5), None, true)
+            .unwrap();
+        world.attack(hero, Some(rat));
+        let events = live(&mut world, 3);
+        assert!(
+            events
+                .iter()
+                .any(|event| matches!(event, GameEvent::Missile { .. })),
+            "the wand fires"
+        );
+        assert_eq!(
+            world.creature(rat).unwrap().health() < 1000,
+            damaged,
+            "armor {armor}"
+        );
+    }
 }

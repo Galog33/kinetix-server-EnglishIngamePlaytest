@@ -537,7 +537,7 @@ function Spell:register()
 		for name in pairs(facts.vocations or {}) do
 			who[#who + 1] = name
 		end
-		native.note_spell(self.rules, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
+		native.note_spell(self.rules, facts.name, who, facts.needLearn and "spell." .. facts.name:lower() or nil)
 	end
 	local said = facts.words and facts.words:lower()
 	-- Those of monsters have words nobody can say.
@@ -563,11 +563,11 @@ local function formula(told)
 	-- Base-damage augments scale a spell's own damage, before the flat bonus
 	-- from character level. CipSoft news 7880 describes the percentage bonus.
 	local function augmented(player, least, most)
-		if not told.damage or told.rune then return least, most end
-		local percent = native.quiver_spell_damage_bonus(player, told.name or "")
+		if told.rune or not (told.damage or told.heal) then return least, most end
+		local percent = native.equipment_spell_augment(player, told.name or "", told.damage and "base damage" or "base healing")
 		if percent == 0 then return least, most end
 		local base = native.flat_bonus(player:getLevel())
-		return least + math.max(0, least - base) * percent / 100, most + math.max(0, most - base) * percent / 100
+		return least + math.max(0, least - base) * percent / 10000, most + math.max(0, most - base) * percent / 10000
 	end
 	if type(amount) == "function" then
 		local function by_function(player, level, magic, skill, attack)

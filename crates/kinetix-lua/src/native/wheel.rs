@@ -14,13 +14,14 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     // value that tells who did when that is needed.
     natives.change(
         "note_spell",
-        |world, (rules, who, lesson): (Held<SpellRules>, Vec<String>, Option<String>)| {
+        |world, (rules, name, who, lesson): (Held<SpellRules>, String, Vec<String>, Option<String>)| {
             const LAST: u8 = 10;
             let named = |&number: &u8| {
                 let name = Vocation::name_of(number);
                 who.iter().any(|it| it.eq_ignore_ascii_case(name))
             };
             world.note_spell(SpellFacts {
+                name: name.into(),
                 rules: rules.0,
                 vocations: (0..=LAST).filter(named).collect(),
                 lesson: lesson.map(Into::into),
@@ -48,8 +49,10 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         ])
     })?;
     natives.ask(
-        "quiver_spell_damage_bonus",
-        |world, (who, spell): (Who, String)| world.quiver_spell_damage_bonus(who.0, &spell),
+        "equipment_spell_augment",
+        |world, (who, spell, what): (Who, String, String)| {
+            world.equipment_spell_augment(who.0, &spell, &what)
+        },
     )?;
     // Nothing for spells that no wheel teaches.
     natives.ask("taught_by_wheel", |world, (who, spell): (Who, u16)| {

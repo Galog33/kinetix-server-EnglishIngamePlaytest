@@ -227,15 +227,9 @@ impl World {
     /// The same for one distance.
     #[must_use]
     pub fn perfect_shot_at(&self, by: CreatureId, range: u8) -> u32 {
-        let Some(player) = self.creature(by).and_then(Creature::player) else {
-            return 0;
-        };
-        let worn = player.body.iter().flatten().filter(|item| {
-            let gear = self.types.gear(item.type_id);
-            gear.is_none_or(|gear| player.meets(gear))
-        });
-        let worn = worn.filter_map(|item| self.types.notes(item.type_id));
-        let worn = worn.filter(|notes| notes.perfect_shot.1 == range);
+        let worn = self
+            .worn_notes(by)
+            .filter(|notes| notes.perfect_shot.1 == range);
         let worn: u32 = worn.map(|notes| u32::from(notes.perfect_shot.0)).sum();
         worn + self.perk(by, Gain::PerfectShot(range))
     }

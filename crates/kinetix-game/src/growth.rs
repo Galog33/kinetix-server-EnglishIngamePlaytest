@@ -175,6 +175,14 @@ impl World {
         self.bare_gear(id).chain(imbued)
     }
 
+    /// Region-limited gear only works in its recorded map part.
+    pub(crate) fn gear_here(&self, id: CreatureId, gear: &Gear) -> bool {
+        gear.map_part == 0
+            || self
+                .creature(id)
+                .is_some_and(|creature| self.map_part(creature.position()) == Some(gear.map_part))
+    }
+
     /// The same, without what was put on it.
     fn bare_gear(&self, id: CreatureId) -> impl Iterator<Item = &Gear> + '_ {
         let player = self.creature(id).and_then(Creature::player);
@@ -183,6 +191,7 @@ impl World {
             .map(|(_, gear)| gear)
             .filter(move |gear| {
                 player.is_some_and(|player| player.meets(gear))
+                    && self.gear_here(id, gear)
                     && !matches!(gear.arm, Arm::Ammunition(_))
             })
     }
@@ -404,12 +413,30 @@ impl World {
     pub fn armor(&self, id: CreatureId) -> u32 {
         match self.creature(id).and_then(Creature::monster) {
             Some(monster) => crate::combat::share(monster.kind.armor, self.forge_defense(id)),
-            None => ARMOR_SLOTS
-                .into_iter()
-                .filter_map(|slot| self.gear_in(id, slot))
-                .map(|(_, gear)| u32::from(gear.armor))
-                .sum(),
+            None => {
+                let player = self.creature(id).and_then(Creature::player);
+                ARMOR_SLOTS
+                    .into_iter()
+                    .filter_map(|slot| self.gear_in(id, slot))
+                    .filter(|(_, gear)| {
+                        player.is_some_and(|player| player.meets(gear)) && self.gear_here(id, gear)
+                    })
+                    .map(|(_, gear)| u32::from(gear.armor))
+                    .sum()
+            }
         }
+    }
+
+    /// Shield defense after the level penalty recorded by players (TibiaQA 36399).
+    /// A shield of the wrong vocation or insufficient magic level supplies none.
+    fn shield_value(&self, id: CreatureId, gear: &Gear) -> u32 {
+        let Some(player) = self.creature(id).and_then(Creature::player) else {
+            return 0;
+        };
+        if !gear.vocations.allow(player.vocation) || player.magic.level < gear.magic_level {
+            return 0;
+        }
+        u32::from(gear.defense).saturating_sub(u32::from(gear.level).saturating_sub(player.level))
     }
 
     /// The most a block can stop.
@@ -428,8 +455,14 @@ impl World {
         let weapon = self.weapon(id).map(|(_, _, gear)| gear);
         // What a weapon adds counts only beside a shield.
         let (value, skill) = if let Some(shield) = self.shield(id) {
-            let more = weapon.map_or(0, |gear| gear.extra_defense.into());
-            let value = u32::from(shield.defense).saturating_add_signed(more);
+            let more = weapon
+                .filter(|gear| {
+                    self.creature(id)
+                        .and_then(Creature::player)
+                        .is_some_and(|player| player.meets(gear))
+                })
+                .map_or(0, |gear| gear.extra_defense.into());
+            let value = self.shield_value(id, shield).saturating_add_signed(more);
             (value, FightSkill::Shielding)
         } else if let Some(weapon) = weapon {
             let skill = match weapon.arm {
@@ -475,8 +508,10 @@ impl World {
         let (factor, defense) = match (shield, weapon) {
             (Some(shield), weapon) => (
                 rules.shield,
-                f64::from(shield.defense)
-                    + weapon.map_or(0.0, |gear| f64::from(gear.extra_defense)),
+                f64::from(self.shield_value(id, shield))
+                    + weapon
+                        .filter(|gear| player.meets(gear))
+                        .map_or(0.0, |gear| f64::from(gear.extra_defense)),
             ),
             (None, Some(weapon)) => (
                 rules.weapon,

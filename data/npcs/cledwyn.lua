@@ -13,6 +13,11 @@ local chargeItem = {
 	["turtle amulet"] = { noChargeID = 39235, ChargeID = 39233 },
 	["merudri brooch"] = { noChargeID = 50156, ChargeID = 50154 },
 	["ethereal ring"] = { noChargeID = 50150, ChargeID = 50147 },
+	["flamingo amulet of valor"] = { noChargeID = 54510, ChargeID = 53197 },
+	["flamingo amulet of precision"] = { noChargeID = 54511, ChargeID = 53199 },
+	["flamingo amulet of destruction"] = { noChargeID = 54512, ChargeID = 53201 },
+	["flamingo amulet of nature"] = { noChargeID = 54513, ChargeID = 53203 },
+	["swan amulet of balance"] = { noChargeID = 54514, ChargeID = 53205 },
 }
 
 local npcHandler = npc("Cledwyn", {
@@ -87,35 +92,39 @@ local function creatureSayCallback(npc, creature, type, message)
 		npc:openShopWindow(creature)
 		npcHandler:say({ "Here's the deal, " .. player:getName() .. ". For 100 of your silver tokens, I can offer you some first-class torso armor. These armors provide a solid boost to your main attack skill, as well as ...", "some elemental protection of your choice! I also sell a magic shield potion for one silver token. So these are my offers." }, npc, creature)
 	elseif MsgContains(message, "enchant") then
-		npcHandler:say({ "The following items can be enchanted: {pendulet}, {sleep shawl}, {blister ring}, {theurgic amulet}, {ring of souls}, {merudri brooch}. ...", "For sufficient silver tokens you can also enchant: {spiritthorn ring}, {alicorn ring}, {arcanomancer sigil}, {arboreal ring}, {turtle amulet}, {ethereal ring}. Make you choice!" }, npc, creature)
+		npcHandler:say({ "The following items can be enchanted: {pendulet}, {sleep shawl}, {blister ring}, {theurgic amulet}, {ring of souls}, {merudri brooch}. ...", "For sufficient silver tokens you can also enchant: {spiritthorn ring}, {alicorn ring}, {arcanomancer sigil}, {arboreal ring}, {turtle amulet}, {ethereal ring}, {flamingo amulet of valor}, {flamingo amulet of precision}, {flamingo amulet of destruction}, {flamingo amulet of nature}, {swan amulet of balance}. Make your choice!" }, npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif table.contains({ "pendulet", "sleep shawl", "blister ring", "theurgic amulet", "ring of souls", "turtle amulet", "merudri brooch" }, message:lower()) and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Should I enchant the item " .. message .. " for 2 " .. ItemType(npc:getCurrency()):getPluralName():lower() .. "?", npc, creature)
-		charge = message:lower()
-		chargePrice = 2
+		charge[playerId] = message:lower()
+		chargePrice[playerId] = 2
 		npcHandler:setTopic(playerId, 2)
-	elseif table.contains({ "spiritthorn ring", "alicorn ring", "arcanomancer sigil", "arboreal ring", "ethereal ring" }, message:lower()) and npcHandler:getTopic(playerId) == 1 then
+	elseif table.contains({ "spiritthorn ring", "alicorn ring", "arcanomancer sigil", "arboreal ring", "ethereal ring", "flamingo amulet of valor", "flamingo amulet of precision", "flamingo amulet of destruction", "flamingo amulet of nature", "swan amulet of balance" }, message:lower()) and npcHandler:getTopic(playerId) == 1 then
 		npcHandler:say("Should I enchant the item " .. message .. " for 5 " .. ItemType(npc:getCurrency()):getPluralName():lower() .. "?", npc, creature)
-		charge = message:lower()
-		chargePrice = 5
+		charge[playerId] = message:lower()
+		chargePrice[playerId] = 5
 		npcHandler:setTopic(playerId, 2)
 	elseif npcHandler:getTopic(playerId) == 2 then
 		if MsgContains(message, "yes") then
-			if not chargeItem[charge] then
-				npcHandler:say("Sorry, you don't have an unenchanted " .. charge .. ".", npc, creature)
+			local selected = charge[playerId]
+			local price = chargePrice[playerId]
+			if not chargeItem[selected] then
+				npcHandler:say("Sorry, you don't have an unenchanted " .. (selected or "item") .. ".", npc, creature)
 			else
-				if (player:getItemCount(npc:getCurrency()) >= chargePrice) and (player:getItemCount(chargeItem[charge].noChargeID) >= 1) then
-					player:removeItem(npc:getCurrency(), chargePrice)
-					player:removeItem(chargeItem[charge].noChargeID, 1)
-					local itemAdd = player:addItem(chargeItem[charge].ChargeID, 1)
+				if (player:getItemCount(npc:getCurrency()) >= price) and (player:getItemCount(chargeItem[selected].noChargeID) >= 1) then
+					player:removeItem(npc:getCurrency(), price)
+					player:removeItem(chargeItem[selected].noChargeID, 1)
+					local itemAdd = player:addItem(chargeItem[selected].ChargeID, 1)
 					npcHandler:say("Ah, excellent. Here is your " .. itemAdd:getName():lower() .. ".", npc, creature)
 				else
 					npcHandler:say("Sorry, friend, but one good turn deserves another. Bring enough " .. ItemType(npc:getCurrency()):getPluralName():lower() .. " and it's a deal.", npc, creature)
 				end
+				charge[playerId], chargePrice[playerId] = nil, nil
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Alright, come back if you have changed your mind.", npc, creature)
+			charge[playerId], chargePrice[playerId] = nil, nil
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "addon") then

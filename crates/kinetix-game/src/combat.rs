@@ -123,9 +123,9 @@ enum Block {
 /// What makes all the hits of a blow better.
 #[derive(Clone, Copy, Debug, Default)]
 struct Force {
-    /// Hundredths a critical hit would add.
+    /// Hundredths of a percent a critical hit would add.
     fury: u32,
-    /// Hundredths added by a critical hit; zero without one.
+    /// Hundredths of a percent added by a critical hit; zero without one.
     critical: u32,
     /// The weapon made it much stronger.
     onslaught: bool,
@@ -658,7 +658,7 @@ impl World {
                 if charms.strength(Charm::SavageBlow) > 0 {
                     helper = Some(Charm::SavageBlow);
                 }
-                force.critical += charms.strength(Charm::SavageBlow) / 100;
+                force.critical += charms.strength(Charm::SavageBlow);
             }
             if let Some((by, charm)) = by.zip(helper) {
                 self.note_charm(by, charm, 0);
@@ -670,13 +670,16 @@ impl World {
         // By CipSoft, an onslaught adds to what a critical hit does (tibia.com,
         // news 6427). Canary multiplies them.
         let fatal = if force.onslaught { ONSLAUGHT } else { 0 };
-        let percent = share(percent, 100 + force.critical + fatal);
+        let percent = share(percent, (100 + fatal) * 100 + force.critical);
         let percent = by.map_or(percent, |by| share(percent, self.prey_damage(by, target)));
         let (quarry, leech) = by.map_or((10_000, 0), |by| self.quarry_fight(by, target));
         force.life += leech;
         let mut parts = [(blow.element, amount), second.unwrap_or_default()];
         for (_, amount) in &mut parts {
-            *amount = share(share(*amount, percent), quarry) / 100;
+            // Critical damage can have fractional percentage points (e.g. 6.5%).
+            let boosted = (u64::from(*amount) * u64::from(percent) + 5000) / 10000;
+            let boosted = u32::try_from(boosted).unwrap_or(u32::MAX);
+            *amount = share(boosted, quarry) / 100;
             if by.is_some_and(|by| by != target && self.is_pvp(by, target)) {
                 // Who has a black skull suffers the whole of it.
                 let other = self
@@ -833,9 +836,7 @@ impl World {
 
     /// What the equipment of a player gives back of each blow.
     fn flat_reflection(&self, id: CreatureId) -> u32 {
-        let body = self.body(id).into_iter().flatten();
-        let worn = body.take(usize::from(crate::slot::STORE_INBOX)).flatten();
-        worn.filter_map(|item| self.types.notes(item.type_id))
+        self.worn_notes(id)
             .map(|notes| u32::from(notes.reflect))
             .sum()
     }
@@ -848,6 +849,13 @@ impl World {
         let targets = u32::try_from(targets).unwrap_or(u32::MAX);
         let mut fervor = self.fervor(by, blow, targets);
         self.perk_fervor(by, blow, &mut fervor);
+        if blow.origin == Origin::Spell && !blow.rune && blow.spell != 0 {
+            let bonus = |what| self.spell_equipment_augment(by, blow.spell, what);
+            fervor.critical_chance += bonus("critical hit chance");
+            fervor.critical_damage += bonus("critical extra damage");
+            fervor.life_leech += bonus("life leech");
+            fervor.mana_leech += bonus("mana leech");
+        }
         let mut edge = self.edge(by);
         // The common attacks of monsters have 1% (tibia.com, news 8421).
         // ASSUMED(15.40): for as much more as those of characters.
@@ -866,7 +874,7 @@ impl World {
             }
         }
         let chance = u32::from(edge.critical_chance) + fervor.critical_chance;
-        let fury = (u32::from(edge.critical_damage) + fervor.critical_damage) / 100;
+        let fury = u32::from(edge.critical_damage) + fervor.critical_damage;
         let critical = self.chance.between(1, 10_000) <= chance;
         let onslaught = self.onslaught(by);
         if targets > 0 && critical {

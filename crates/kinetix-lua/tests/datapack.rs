@@ -134,7 +134,7 @@ fn ranged_weapons_and_special_ammunition_load_from_the_real_assets() {
             .find(|augment| augment.spell.as_ref() == "ethereal spear");
         assert_eq!(
             augment.and_then(|augment| augment.amount).unwrap_or(0),
-            bonus
+            bonus * 100
         );
     }
     for (id, attack, hit, level) in [(51760, 0, 1, 0), (52332, 8, 5, 450)] {
@@ -176,8 +176,297 @@ fn ranged_weapons_and_special_ammunition_load_from_the_real_assets() {
     assert_eq!(facts.attack, 21);
     assert_eq!(facts.element, Some((Element::Fire, 21)));
     assert_eq!(
-        world.quiver_spell_damage_bonus(player, "Ethereal Spear"),
-        20
+        world.equipment_spell_augment(player, "Ethereal Spear", "base damage"),
+        2000
+    );
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn equipment_15_40_uses_real_gear_proficiency_imbuements_and_forge_rules() {
+    use kinetix_core::{Attributes, Element, ItemPlace, StoredItem};
+    use kinetix_data::gear::{Ammunition, Arm, FightSkill};
+    use kinetix_game::{Imbuing, TierPower, slot};
+    let content = common::content();
+    let (game, report) = Game::on_a_day("otservbr.otbm", Position::new(32369, 32241, 7), |world| {
+        world.proficiencies = kinetix_data::proficiency::Proficiencies::read(
+            &fs::read(content.join("items/proficiencies.json")).unwrap(),
+        )
+        .unwrap();
+        world.imbuements = kinetix_data::imbuements::read(
+            &fs::read_to_string(content.join("items/imbuements.toml")).unwrap(),
+        )
+        .unwrap();
+        world.imbuements_need_quests = false;
+    });
+    assert!(
+        report
+            .broken
+            .iter()
+            .all(|error| !error.contains("spells/") && !error.contains("cledwyn")),
+        "{:?}",
+        report.broken
+    );
+    let mut world = game.world.borrow_mut();
+    let types = world.item_types();
+    for (id, arm, attack, defense, level, weight, class, slots) in [
+        (51666, Arm::Melee(FightSkill::Sword), 14, 12, 0, 3510, 1, 2),
+        (51119, Arm::Melee(FightSkill::Fist), 12, 8, 0, 1800, 1, 0),
+        (
+            52332,
+            Arm::Launcher(Ammunition::Arrow),
+            8,
+            0,
+            450,
+            4400,
+            4,
+            3,
+        ),
+        (52333, Arm::Melee(FightSkill::Axe), 58, 33, 450, 8000, 4, 3),
+        (52334, Arm::Melee(FightSkill::Club), 58, 33, 450, 8500, 4, 3),
+        (52335, Arm::Melee(FightSkill::Fist), 45, 20, 450, 6800, 4, 3),
+        (52336, Arm::Wand, 0, 0, 450, 2000, 4, 2),
+        (52337, Arm::Wand, 0, 0, 450, 2000, 4, 2),
+        (
+            52338,
+            Arm::Melee(FightSkill::Sword),
+            58,
+            33,
+            450,
+            8000,
+            4,
+            3,
+        ),
+    ] {
+        let gear = types.gear(id).unwrap();
+        let kind = types.get(id).unwrap();
+        assert_eq!(
+            (
+                gear.arm,
+                gear.attack,
+                gear.defense,
+                gear.level,
+                kind.weight,
+                kind.classification,
+                world.places_to_imbue(id)
+            ),
+            (arm, attack, defense, level, weight, class, slots),
+            "{id}"
+        );
+        assert!(!world.weapon_levels(id).is_empty(), "{id} proficiency");
+        assert_eq!(TierPower::of(types, id), Some(TierPower::Onslaught));
+    }
+    for id in [52336, 52337] {
+        let gear = types.gear(id).unwrap();
+        assert_eq!(
+            (gear.damage, gear.range, gear.element),
+            ((85, 135), 7, Some((Element::Physical, 0)))
+        );
+    }
+    assert_eq!(types.name(50166), "light jo staff");
+    for (id, armor, level, class, imbues, power) in [
+        (52348, 8, 350, 4, 2, Some(TierPower::Momentum)),
+        (52349, 10, 350, 4, 2, Some(TierPower::Ruse)),
+        (52350, 17, 350, 4, 2, Some(TierPower::Ruse)),
+        (52351, 10, 350, 4, 0, Some(TierPower::Transcendence)),
+        (52352, 2, 350, 4, 1, Some(TierPower::Amplification)),
+        (52353, 2, 350, 4, 1, Some(TierPower::Amplification)),
+        (52354, 2, 350, 4, 1, Some(TierPower::Amplification)),
+        (52732, 1, 0, 0, 0, None),
+    ] {
+        assert_eq!(
+            (
+                types.gear(id).unwrap().armor,
+                types.gear(id).unwrap().level,
+                types.get(id).unwrap().classification,
+                world.places_to_imbue(id)
+            ),
+            (armor, level, class, imbues),
+            "{id}"
+        );
+        assert_eq!(TierPower::of(types, id), power);
+    }
+    for (id, defense) in [
+        (52355, 34),
+        (52356, 34),
+        (52357, 52),
+        (52649, 54),
+        (55504, 50),
+        (55505, 30),
+        (55506, 30),
+    ] {
+        assert_eq!(types.gear(id).unwrap().defense, defense);
+        assert_eq!(types.get(id).unwrap().classification, 0);
+        assert_eq!(world.places_to_imbue(id), 1);
+        assert_eq!(TierPower::of(types, id), None);
+    }
+    for (base, charged) in [
+        (54510, 53197),
+        (54511, 53199),
+        (54512, 53201),
+        (54513, 53203),
+        (54514, 53205),
+    ] {
+        assert_eq!(types.worn_form(charged), charged + 1);
+        assert_eq!(types.kept_form(charged + 1), charged);
+        assert_eq!(types.decay(charged + 1).unwrap().seconds, 10800);
+        assert_eq!(types.decay(charged + 1).unwrap().into, Some(base));
+        assert_eq!(types.gear(base).unwrap().level, 270);
+        assert_eq!(types.gear(charged + 1).unwrap().level, 270);
+    }
+    for id in [55236, 55242, 55244, 55555] {
+        assert_eq!(types.worn_form(id), id + 1);
+        assert_eq!(types.kept_form(id + 1), id);
+        assert_eq!(types.gear(id + 1).unwrap().map_part, 547);
+        assert_eq!(types.decay(id + 1).unwrap().seconds, 3600);
+        assert_eq!(types.decay(id + 1).unwrap().into, None);
+    }
+    for (id, capacity, weight, imbuements) in [
+        (49160, 1, 150, 1),
+        (53074, 22, 1800, 1),
+        (53192, 24, 1500, 1),
+        (55894, 12, 800, 0),
+        (55895, 12, 800, 0),
+        (55896, 12, 800, 0),
+        (56183, 24, 2000, 1),
+    ] {
+        let kind = types.get(id).unwrap();
+        assert!(kind.is_container(), "{id}");
+        assert_eq!(
+            (kind.capacity, kind.weight, world.places_to_imbue(id)),
+            (capacity, weight, imbuements),
+            "{id}"
+        );
+    }
+    let player = game.player;
+    let person = world.creature_mut(player).unwrap().player_mut().unwrap();
+    person.level = 450;
+    person.premium_until = u32::MAX;
+    world.set_vocation(player, 3);
+    let item = |id, place, type_id, tier| {
+        let mut attributes = Attributes::default();
+        if tier > 0 {
+            attributes.set(Attributes::TIER, Attribute::Number(tier));
+        }
+        StoredItem {
+            id,
+            place,
+            type_id,
+            count: 1,
+            attributes: (tier > 0).then_some(Box::new(attributes)),
+        }
+    };
+    world.equip(
+        player,
+        vec![
+            item(9_000_001, ItemPlace::Body(slot::LEFT_HAND), 52332, 2),
+            item(9_000_002, ItemPlace::Body(slot::RIGHT_HAND), 55498, 0),
+            item(9_000_003, ItemPlace::Body(4), 52350, 2),
+            item(9_000_004, ItemPlace::Body(8), 52352, 3),
+            item(9_000_005, ItemPlace::Body(3), BACKPACK, 0),
+            item(9_000_006, ItemPlace::Inside(9_000_005), 52333, 0),
+            item(9_000_007, ItemPlace::Inside(9_000_005), 55504, 0),
+            item(9_000_008, ItemPlace::Body(9), 55236, 0),
+            item(9_000_009, ItemPlace::Body(2), 53199, 0),
+            item(9_000_010, ItemPlace::Body(slot::EXTRA), 51271, 0),
+        ],
+    );
+    assert_eq!(world.tier_chance(player, TierPower::Onslaught), (105, 115));
+    assert!(world.tier_chance(player, TierPower::Ruse).0 > 0);
+    assert_eq!(
+        world.tier_chance(player, TierPower::Amplification),
+        (910, 910)
+    );
+    assert_eq!(
+        world.equipment_spell_augment(player, "Divine Grenade", "critical hit chance"),
+        100
+    );
+    assert_eq!(
+        world.equipment_spell_augment(player, "Divine Grenade", "critical extra damage"),
+        800
+    );
+    assert_eq!(
+        world.equipment_spell_augment(player, "Ethereal Spear", "base damage"),
+        2000
+    );
+    assert_eq!(
+        world.equipment_spell_augment(player, "Summon Paladin Familiar", "cooldown"),
+        300000
+    );
+    assert!(
+        world
+            .altered_spells(player)
+            .iter()
+            .any(|change| change.spell == 195 && change.kind == 1 && change.by == -300000)
+    );
+    assert_eq!(
+        world.edge_sources(player)[1].life_leech,
+        0,
+        "Gullet item outside the region"
+    );
+    assert_eq!(world.worn(player, 2).unwrap().type_id, 53200);
+    assert_eq!(world.resistance(player, Element::Fire), 14);
+    let choices = world.imbuements_for(
+        player,
+        Imbuing::Item(world.worn_handle(player, slot::LEFT_HAND).unwrap()),
+    );
+    assert!(
+        choices
+            .iter()
+            .any(|imbue| imbue.category == 0 && imbue.strength == 3)
+    );
+    assert!(
+        choices
+            .iter()
+            .any(|imbue| imbue.category == 3 && imbue.strength == 3)
+    );
+    assert!(!choices.iter().any(|imbue| imbue.category == 14));
+    let stock = world.forge_stock(player);
+    assert!(
+        stock
+            .iter()
+            .any(|item| item.type_id == 52333 && item.class == 4 && item.tier == 0)
+    );
+    assert!(!stock.iter().any(|item| item.type_id == 55504));
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn cledwyn_recharges_flamingo_amulets_for_five_silver_tokens() {
+    let (mut game, report) = Game::on_the_real_map();
+    assert!(report.broken.iter().all(|error| !error.contains("cledwyn")));
+    let place = game.free_beside(game.position()).unwrap();
+    {
+        let mut world = game.world.borrow_mut();
+        world.create_npc("Cledwyn", place).unwrap();
+        world.give(game.player, BACKPACK, 1).unwrap();
+        world.give(game.player, 54510, 1).unwrap();
+        world.give(game.player, 22516, 5).unwrap();
+    }
+    for words in ["hi", "enchant", "flamingo amulet of valor", "yes"] {
+        game.world
+            .borrow_mut()
+            .address(game.player, words, words != "hi");
+        game.engine.settle(game.now);
+        game.live(4000);
+        let answers: Vec<_> = game
+            .events()
+            .into_iter()
+            .filter_map(|event| match event {
+                kinetix_game::GameEvent::Answered { text, .. } => Some(text),
+                _ => None,
+            })
+            .collect();
+        assert!(!answers.is_empty(), "Cledwyn did not answer {words}");
+    }
+    assert_eq!(game.carried(54510), 0);
+    assert_eq!(game.carried(22516), 0);
+    // The returned amulet may be immediately equipped (its active client ID).
+    assert_eq!(
+        game.carried(53197) + game.carried(53198),
+        1,
+        "{:?}",
+        game.world.borrow().belongings(game.player)
     );
 }
 

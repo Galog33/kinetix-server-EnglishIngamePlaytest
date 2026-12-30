@@ -15,7 +15,6 @@ use crate::{
     Affliction, Area, Creature, CreatureId, GameEvent, Moment, Origin, Refusal, World,
     agenda::Due,
     combat::{Aim, Blow, Strike, effect},
-    inventory::slot,
     item::Place,
     pvp::Skull,
 };
@@ -289,13 +288,10 @@ impl World {
         from: Position,
         to: Position,
     ) -> Option<(Vec<CreatureId>, u32)> {
-        let player = self.creature(id)?.player()?;
-        let worn = player.body.iter().flatten().filter(|item| {
-            let gear = self.types.gear(item.type_id);
-            gear.is_none_or(|gear| player.meets(gear))
-        });
-        let worn = worn.filter_map(|item| self.types.notes(item.type_id));
-        let percent: i32 = worn.map(|notes| i32::from(notes.cleave)).sum();
+        let percent: i32 = self
+            .worn_notes(id)
+            .map(|notes| i32::from(notes.cleave))
+            .sum();
         let percent = u32::try_from(percent).ok().filter(|&it| it > 0)?;
         if crate::path::distance(from, to) != 1 {
             return None;
@@ -422,7 +418,9 @@ impl World {
                 let damage = (gear.damage.0.into(), gear.damage.1.into());
                 let mut strike = blow(element, halve(damage, strength), None, 0);
                 strike.blow.defended = false;
-                strike.blow.armored = false;
+                // The physical Crypt wands have armor-penetration proficiencies.
+                // Their damage must actually pass through the target's armor.
+                strike.blow.armored = element == Element::Physical;
                 Some(Attack {
                     strike: strike.flying(gear.missile),
                     skill: FightSkill::Fist,

@@ -21,7 +21,7 @@ monster("Emerald Damselfly", {
 		{ "arrow", chance = 7.57, count = 5 },
 		{ "health potion", chance = 3.58 },
 		{ "mana potion", chance = 3.55 },
-		{ 50166, chance = 3.14 }, -- simple jo staff
+		{ 51119, chance = 3.14 }, -- simple jo staff
 		{ 17458, chance = 11.83 }, -- damselfly wing
 		{ 17463, chance = 9.97 }, -- damselfly eye
 	},

@@ -169,6 +169,8 @@ pub struct Gear {
     pub remove_count: bool,
     pub level: u16,
     pub magic_level: u16,
+    /// A Cyclopedia map part where this gear works; zero means everywhere.
+    pub map_part: u16,
     pub vocations: Vocations,
     /// Whoever lacks the level still uses it, at half strength.
     pub unproperly: bool,
@@ -248,6 +250,7 @@ impl Gear {
             "breakchance" => self.break_chance = parse(&value)?,
             "action" if value == "removecount" => self.remove_count = true,
             "level" => self.level = parse(&value)?,
+            "mappart" => self.map_part = parse(&value)?,
             "maglevel" | "magiclevel" => self.magic_level = parse(&value)?,
             "vocation" => self.vocations = Vocations::parse(&value)?,
             "unproperly" => self.unproperly = matches!(value.as_str(), "true" | "1"),

@@ -88,7 +88,11 @@ impl World {
     /// The element part of what the weapon does turns into, and the number of
     /// the imbuement that does it.
     pub(crate) fn weapon_turns(&self, id: CreatureId) -> Option<(u16, (Element, u8))> {
-        let (place, _, _) = self.weapon(id)?;
+        let (place, _, gear) = self.weapon(id)?;
+        let player = self.creature(id)?.player()?;
+        if !player.meets(gear) {
+            return None;
+        }
         let weapon = self.body(id)?.get(usize::from(place))?.as_ref()?;
         let mut imbued = self.imbued(weapon).flatten();
         imbued.find_map(|(it, _)| Some((it.number, it.turns?)))

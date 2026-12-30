@@ -14,7 +14,7 @@ monster("Dawnfly", {
 		{ 3379, chance = 4.14 }, -- doublet
 		{ 17458, chance = 11.94 }, -- damselfly wing
 		{ 17463, chance = 10.13 }, -- damselfly eye
-		{ 50166, chance = 3.14 }, -- simple jo staff
+		{ 51119, chance = 3.14 }, -- simple jo staff
 		{ 3031, count = 12 }, -- gold coin
 		{ 266, chance = 3.63 }, -- health potion
 		{ 268, chance = 3.8 }, -- mana potion
