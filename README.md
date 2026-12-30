@@ -1,19 +1,19 @@
 <p align="center">
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/"><img src="docs/img/capa.png" alt="Kinetix Server: servidor de MMORPG de código aberto em Rust, para o protocolo 15.40" width="100%"></a>
+  <a href="https://kinetix-hub.github.io/kinetix-server/"><img src="docs/img/capa.png" alt="Kinetix Server: servidor de MMORPG de código aberto em Rust, para o protocolo 15.40" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/lucasgiovannibr/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Situação dos testes automáticos"></a>
+  <a href="https://github.com/kinetix-hub/kinetix-server/actions/workflows/ci.yml"><img src="https://github.com/kinetix-hub/kinetix-server/actions/workflows/ci.yml/badge.svg" alt="Situação dos testes automáticos"></a>
   <a href="https://discord.gg/guYz4wAeTp"><img src="https://img.shields.io/badge/Discord-entrar-5865F2?logo=discord&logoColor=white" alt="Entrar no Discord"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0-blue" alt="Licença GPL-2.0"></a>
 </p>
 
 <p align="center">
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/"><b>Site</b></a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/funcionalidades.html">Funcionalidades</a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/regras.html">Regras do jogo</a> ·
-  <a href="https://lucasgiovannibr.github.io/kinetix-server/changelog.html">Changelog</a> ·
-  <a href="https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev">Baixar</a> ·
+  <a href="https://kinetix-hub.github.io/kinetix-server/"><b>Site</b></a> ·
+  <a href="https://kinetix-hub.github.io/kinetix-server/funcionalidades.html">Funcionalidades</a> ·
+  <a href="https://kinetix-hub.github.io/kinetix-server/regras.html">Regras do jogo</a> ·
+  <a href="https://kinetix-hub.github.io/kinetix-server/changelog.html">Changelog</a> ·
+  <a href="https://github.com/kinetix-hub/kinetix-server/releases/tag/dev">Baixar</a> ·
   <a href="https://discord.gg/guYz4wAeTp">Discord</a>
 </p>
 
@@ -41,7 +41,7 @@ Servidor de MMORPG de código aberto para o protocolo 15.40. O motor é feito em
 | Cidade e economia | NPCs, loja, recompensa diária, banco, depósito, correio, market, casas e troca segura |
 | Grupos e conversa | Party, guildas, procurar grupo, canais e lista de amigos |
 
-A página de [funcionalidades](https://lucasgiovannibr.github.io/kinetix-server/funcionalidades.html) mostra, item por item, o que foi provado em jogo, o que só passou por teste automático e o que falta.
+A página de [funcionalidades](https://kinetix-hub.github.io/kinetix-server/funcionalidades.html) mostra, item por item, o que foi provado em jogo, o que só passou por teste automático e o que falta.
 
 ## Desempenho
 
@@ -60,14 +60,14 @@ Medido em 24 e 25 de dezembro de 2026, no mesmo computador. Os valores com jogad
 | Item | Para quê |
 |---|---|
 | MySQL 8 | Guardar o jogo e as contas. O servidor cria as próprias tabelas em bancos vazios |
-| [Kinetix AAC](https://github.com/lucasgiovannibr/kinetix-aac) | O site, que cria as contas e faz o login |
-| [Kinetix OTC](https://github.com/lucasgiovannibr/kinetix-otc) | O cliente do jogo |
+| [Kinetix AAC](https://github.com/kinetix-hub/kinetix-aac) | O site, que cria as contas e faz o login |
+| [Kinetix OTC](https://github.com/kinetix-hub/kinetix-otc) | O cliente do jogo |
 | Dois arquivos do cliente 15.40 e um mapa | Não vêm no projeto. O [guia da pasta `data`](data/README.md#arquivos-que-você-traz) diz de onde vêm e onde colocar |
 | Uma chave RSA | Precisa combinar com a do cliente. O `LEIA-ME.txt` explica |
 
 ### Baixar pronto
 
-1. Baixe o pacote para Windows ou Linux na [página de downloads](https://github.com/lucasgiovannibr/kinetix-server/releases/tag/dev). Ele é refeito a cada mudança que passa nos testes.
+1. Baixe o pacote para Windows ou Linux na [página de downloads](https://github.com/kinetix-hub/kinetix-server/releases/tag/dev). Ele é refeito a cada mudança que passa nos testes.
 2. Extraia e siga o [`LEIA-ME.txt`](packaging/LEIA-ME.txt), que vai da criação dos bancos até entrar no jogo.
 
 ### Compilar
@@ -75,7 +75,7 @@ Medido em 24 e 25 de dezembro de 2026, no mesmo computador. Os valores com jogad
 Além da lista acima, você precisa do [Rust](https://rustup.rs) e de um compilador C.
 
 ```sh
-git clone https://github.com/lucasgiovannibr/kinetix-server.git
+git clone https://github.com/kinetix-hub/kinetix-server.git
 cd kinetix-server
 cp config.example.toml config.toml
 ```
@@ -136,7 +136,7 @@ Uma única thread cuida do mundo. Rede e banco trabalham à parte e conversam co
 
 O [Discord](https://discord.gg/guYz4wAeTp) é o ponto de encontro do projeto: servidor, cliente, site e ideias para os próximos sistemas.
 
-Achou um erro ou uma regra diferente do jogo oficial? [Abra uma issue](https://github.com/lucasgiovannibr/kinetix-server/issues/new/choose) e escolha o formulário. Nas regras, um vídeo ou uma página oficial ajuda muito, porque várias ainda estão marcadas como “a conferir”.
+Achou um erro ou uma regra diferente do jogo oficial? [Abra uma issue](https://github.com/kinetix-hub/kinetix-server/issues/new/choose) e escolha o formulário. Nas regras, um vídeo ou uma página oficial ajuda muito, porque várias ainda estão marcadas como “a conferir”.
 
 Vai mexer no código? Estas são as verificações que rodam a cada mudança:
 

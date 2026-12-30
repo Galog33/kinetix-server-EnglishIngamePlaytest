@@ -24,7 +24,7 @@ cp tools/from_canary.py "$out/tools/"
 # The GPL asks for the way to the source of this very build.
 cat > "$out/VERSAO.txt" <<EOF
 Commit: $commit
-Código-fonte: https://github.com/lucasgiovannibr/kinetix-server/tree/$commit
+Código-fonte: https://github.com/kinetix-hub/kinetix-server/tree/$commit
 EOF
 
 # Libraries ask that their notices go along with the program.
