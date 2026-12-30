@@ -20,5 +20,5 @@ monster("Cave Parrot", {
 		{ "melee", skill = 10, attack = 5 },
 	},
 
-	armor = 2, defense = 6, mitigation = 0.15,
+	armor = 2, defense = 6, mitigation = 0.24,
 })

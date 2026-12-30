@@ -22,13 +22,13 @@ monster("Priestess of the Wild Sun", {
 		{ 31435, chance = 6.61 }, -- secret instruction
 		{ 31436, chance = 6.61 }, -- secret instruction
 		{ 31331, chance = 2.54 }, -- empty honey glass
-		{ "sea horse figurine", chance = 0.91 },
-		{ 31369, chance = 0.53 }, -- gryphon mask
-		{ "wand of decay", chance = 1.25 },
+		{ "war axe", chance = 2.54 },
+		{ "wand of decay", chance = 2.1 },
+		{ "relic sword", chance = 1.39 },
 		{ "wand of everblazing", chance = 1.29 },
 		{ "golden sickle", chance = 1.25 },
-		{ "relic sword", chance = 1.39 },
-		{ "war axe", chance = 1.777 },
+		{ "golden mask", chance = 0.716 },
+		{ "sea horse figurine", chance = 0.552 },
 	},
 
 	resists = { energy = 15, fire = 20, ice = -25 },
@@ -42,5 +42,5 @@ monster("Priestess of the Wild Sun", {
 		{ element = "energy", damage = { 250, 350 }, chance = 12, length = 4, spread = 3, effect = "energy hit" },
 	},
 
-	armor = 82, defense = 82, mitigation = 2.25,
+	armor = 82, defense = 82, mitigation = 3.59,
 })

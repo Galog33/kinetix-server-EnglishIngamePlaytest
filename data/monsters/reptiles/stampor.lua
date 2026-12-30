@@ -14,17 +14,17 @@ monster("Stampor", {
 	shouts = { "KRRRRRNG" },
 
 	loot = {
-		{ "gold coin", chance = 30, count = 242 },
+		{ "gold coin", chance = 94.5, count = 242 },
+		{ "stampor talons", chance = 9.95, count = 2 },
 		{ "platinum coin", chance = 9.92, count = 2 },
+		{ "small topaz", chance = 7.94, count = 2 },
+		{ "strong health potion", chance = 5, count = 2 },
+		{ "strong mana potion", chance = 5, count = 2 },
+		{ "stampor horn", chance = 4.92 },
+		{ "hollow stampor hoof", chance = 3.02 },
 		{ "war hammer", chance = 1.01 },
 		{ "knight armor", chance = 0.87 },
 		{ "spiked squelcher", chance = 0.16 },
-		{ "strong health potion", chance = 5, count = 2 },
-		{ "strong mana potion", chance = 5, count = 2 },
-		{ "small topaz", chance = 7.94, count = 2 },
-		{ "stampor horn", chance = 4.92 },
-		{ "stampor talons", chance = 9.95, count = 2 },
-		{ "hollow stampor hoof", chance = 3.02 },
 	},
 
 	resists = { energy = 30, fire = 20, ice = 10, holy = 50, death = 10 },
@@ -37,7 +37,7 @@ monster("Stampor", {
 		{ "stampor skill reducer", chance = 10, range = 5 },
 	},
 
-	armor = 60, mitigation = 0.91,
+	armor = 60, mitigation = 1.44,
 	defenses = {
 		{ heals = { 90, 120 }, chance = 15, effect = "blue magic" },
 	},

@@ -4,7 +4,6 @@ monster("Worker Golem", {
 	race = "venom",
 	corpse = 8887,
 	light = { level = 3, color = 35 },
-	prey = false,
 
 	bestiary = {
 		number = 503, class = "construct", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -18,25 +17,25 @@ monster("Worker Golem", {
 	shouts = { "INTRUDER ALARM!" },
 
 	loot = {
-		{ "small diamond", chance = 1, count = 2 },
-		{ "gold coin", chance = 43, count = 100 },
 		{ "gold coin", chance = 50, count = 40 },
-		{ "might ring", chance = 0.37 },
-		{ "life crystal", chance = 0.89 },
-		{ "war hammer", chance = 0.92 },
-		{ "iron ore", chance = 1.001 },
-		{ "bonebreaker", chance = 0.13 },
-		{ "berserk potion", chance = 0.82 },
-		{ "spiked squelcher", chance = 1.003 },
-		{ "great mana potion", chance = 1.47 },
-		{ "great health potion", chance = 2.1 },
+		{ "gold coin", chance = 43, count = 100 },
 		{ "nail", chance = 5, count = 5 },
-		{ "great spirit potion", chance = 0.83 },
-		{ "gear wheel", chance = 1.007 },
-		{ 8895, chance = 0.2 }, -- rusted armor
-		{ 8898, chance = 0.05 }, -- rusted legs
-		{ 9066, chance = 2.27 }, -- crystal pedestal
 		{ "gear crystal", chance = 2.27 },
+		{ "great health potion", chance = 2.1 },
+		{ 8895, chance = 1.54 }, -- rusted armor
+		{ "great mana potion", chance = 1.47 },
+		{ "gear wheel", chance = 1.007 },
+		{ "spiked squelcher", chance = 1.003 },
+		{ "iron ore", chance = 1.001 },
+		{ "small diamond", chance = 1, count = 2 },
+		{ "war hammer", chance = 0.92 },
+		{ "life crystal", chance = 0.89 },
+		{ 8898, chance = 0.89 }, -- rusted legs
+		{ "great spirit potion", chance = 0.83 },
+		{ "berserk potion", chance = 0.82 },
+		{ "might ring", chance = 0.37 },
+		{ 9066, chance = 0.156 }, -- crystal pedestal
+		{ "bonebreaker", chance = 0.13 },
 	},
 
 	resists = { physical = 10, energy = -5, earth = 50, ice = 10, holy = 50, death = 10 },
@@ -47,7 +46,7 @@ monster("Worker Golem", {
 		{ element = "physical", damage = { 0, 125 }, chance = 15, range = 7, missile = "small stone" },
 	},
 
-	armor = 35, defense = 35, mitigation = 1.32,
+	armor = 35, defense = 35, mitigation = 2.09,
 	defenses = {
 		{ heals = { 200, 250 }, chance = 10, effect = "blue magic" },
 	},

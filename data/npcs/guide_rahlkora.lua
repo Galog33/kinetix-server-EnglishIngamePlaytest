@@ -19,7 +19,7 @@ local npcHandler = npc("Guide Rahlkora", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Ankrahmun, |PLAYERNAME|.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot." },
 		{ "temple", text = "The temple is in the south-eastern part of town. If you exit the depot to the south and walk east - slightly south-east - you can't miss it." },
 		{ "bank", text = "Tesha is in charge of both the bank and the gem store. You can find her on the market pyramid. Just exit the depot on the north side and walk up the next pyramid." },
@@ -28,7 +28,7 @@ local npcHandler = npc("Guide Rahlkora", {
 		{ "job", text = "I will help you to find your way around Ankrahmun. I can mark important locations on your map and give you some information about the town." },
 		{ "town", text = "Ankrahmun consists almost completely of pyramids. You can walk up and down those pyramids just like you'd climb up stairs. Most shops are on the upper floors." },
 		{ "name", text = "My name is Rahlkora. I'm a guide." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -49,6 +49,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Rahlkora", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

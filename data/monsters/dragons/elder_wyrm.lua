@@ -10,19 +10,19 @@ monster("Elder Wyrm", {
 	},
 
 	retarget = { every = 4, chance = 15 },
-	flees_below = 250, steady = 80,
+	steady = 80,
 
 	shouts = { "GRROARR", "GRRR" },
 
 	loot = {
 		{ "gold coin", count = 161 },
-		{ "platinum coin", chance = 52.38, count = 3 },
-		{ "wyrm scale", chance = 33.33 },
-		{ "dragon ham", chance = 23.81, count = 2 },
+		{ "dragon ham", chance = 34, count = 2 },
+		{ "platinum coin", chance = 25.4, count = 3 },
 		{ "strong health potion", chance = 23.81 },
 		{ "strong mana potion", chance = 19.05 },
-		{ "crossbow", chance = 14.29 },
-		{ "small diamond", chance = 4.76 },
+		{ "wyrm scale", chance = 17.6 },
+		{ "crossbow", chance = 8.53 },
+		{ "small diamond", chance = 4.76, count = 5 },
 		{ "soul orb", chance = 4.76 },
 		{ "wand of draconia", chance = 1.51 },
 		{ "power bolt", chance = 1.03, count = 10 },
@@ -49,7 +49,7 @@ monster("Elder Wyrm", {
 		{ "elder wyrm wave", damage = { 200, 300 }, chance = 10 },
 	},
 
-	armor = 48, defense = 45, mitigation = 1.35,
+	armor = 48, defense = 45, mitigation = 2.13,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 15, effect = "blue magic" },
 	},

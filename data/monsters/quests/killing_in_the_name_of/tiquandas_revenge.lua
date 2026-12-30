@@ -31,7 +31,7 @@ monster("Tiquandas Revenge", {
 		{ element = "earth", damage = { 40, 130 }, every = 1, chance = 12, radius = 3, effect = "poison area" },
 	},
 
-	armor = 30, defense = 31, mitigation = 1.58,
+	armor = 30, defense = 31, mitigation = 2.52,
 	defenses = {
 		{ "ultimate healing", damage = { 600, 800 }, every = 1.2, chance = 35 },
 	},

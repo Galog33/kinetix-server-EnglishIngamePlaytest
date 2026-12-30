@@ -3,7 +3,7 @@ monster("Slime", {
 	outfit = { look = 19 },
 	race = "venom",
 	corpse = 2127,
-	pushes_creatures = false, prey = false,
+	pushes_creatures = false,
 
 	bestiary = {
 		number = 19, class = "slime", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -21,7 +21,7 @@ monster("Slime", {
 		{ "melee", damage = { 0, 110 } },
 	},
 
-	armor = 3, defense = 15, mitigation = 0.25,
+	armor = 3, defense = 15, mitigation = 0.4,
 
 	summons = {
 		most = 3,

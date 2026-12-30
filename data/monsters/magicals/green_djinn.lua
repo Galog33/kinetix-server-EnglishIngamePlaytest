@@ -21,17 +21,18 @@ monster("Green Djinn", {
 	},
 
 	loot = {
-		{ 2831, chance = 2.28 }, -- book
-		{ "gold coin", chance = 41, count = 70 },
 		{ "gold coin", chance = 51, count = 45 },
-		{ "small emerald", chance = 2.96, count = 4 },
-		{ "mystic turban", chance = 0.14 },
+		{ "gold coin", chance = 41, count = 70 },
 		{ 3607, chance = 23.5 }, -- cheese
-		{ "grave flower", chance = 1 },
-		{ "green piece of cloth", chance = 2 },
 		{ "royal spear", chance = 4.87, count = 2 },
-		{ "mana potion", chance = 0.49 },
+		{ "small emerald", chance = 2.96, count = 4 },
+		{ 2831, chance = 2.28 }, -- book
 		{ "dirty turban", chance = 2.21 },
+		{ "green piece of cloth", chance = 2 },
+		{ "grave flower", chance = 1 },
+		{ "small oil lamp", chance = 0.817 },
+		{ "mana potion", chance = 0.49 },
+		{ "mystic turban", chance = 0.14 },
 	},
 
 	resists = { physical = 20, energy = 50, fire = 80, ice = -10, holy = -13, death = 20 },
@@ -47,5 +48,5 @@ monster("Green Djinn", {
 		{ "djinn cancel invisibility", chance = 10 },
 	},
 
-	armor = 15, defense = 15,
+	armor = 20, defense = 15, mitigation = 1.22,
 })

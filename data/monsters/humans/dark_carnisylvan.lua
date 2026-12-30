@@ -12,21 +12,23 @@ monster("Dark Carnisylvan", {
 	retarget = { every = 2, chance = 25 },
 	avoids = { "fire" },
 
+	says = { "Kiiillmeee!", "Tcheeech!", "Wwwhy...?" },
+
 	loot = {
-		{ "platinum coin", chance = 70, count = 19 },
+		{ "platinum coin", chance = 100, count = 19 },
 		{ 3115, chance = 39.69 }, -- bone
-		{ "carnisylvan finger", chance = 17.49, count = 4 },
-		{ "carnisylvan bark", chance = 11.49, count = 5 },
-		{ "great mana potion", chance = 9.66, count = 4 },
+		{ "carnisylvan finger", chance = 17.49 },
+		{ "carnisylvan bark", chance = 11.49 },
+		{ "great mana potion", chance = 9.66 },
 		{ "underworld rod", chance = 4.44 },
 		{ "wand of starstorm", chance = 3.66 },
 		{ "hailstorm rod", chance = 3.66 },
+		{ "spellbook of warding", chance = 3.39 },
 		{ "springsprout rod", chance = 2.61 },
 		{ 3059, chance = 2.35 }, -- spellbook
-		{ "spellbook of warding", chance = 3.39 },
+		{ "human teeth", chance = 1.04 },
 		{ "gold ring", chance = 0.78 },
 		{ "butterfly ring", chance = 0.52 },
-		{ "human teeth", chance = 1.04 },
 	},
 
 	resists = { earth = 10, fire = -20, ice = -10, death = 20 },
@@ -38,7 +40,7 @@ monster("Dark Carnisylvan", {
 		{ element = "earth", damage = { 350, 450 }, chance = 70, range = 5, effect = "poison area", missile = "small earth" },
 	},
 
-	armor = 41, defense = 41, mitigation = 0.91,
+	armor = 41, defense = 41, mitigation = 1.44,
 	defenses = {
 		{ heals = { 80, 210 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.33, lasts = 8 }, chance = 10, effect = "hit area" },

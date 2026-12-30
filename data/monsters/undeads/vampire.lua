@@ -17,20 +17,21 @@ monster("Vampire", {
 	shouts = { "BLOOD!" },
 
 	loot = {
-		{ "emerald bangle", chance = 0.23 },
-		{ "black pearl", chance = 1.8 },
 		{ "gold coin", chance = 90.23, count = 60 },
-		{ "bronze amulet", chance = 0.22 },
+		{ "vampire teeth", chance = 7.6 },
+		{ "blood preservation", chance = 5.1 },
+		{ "grave flower", chance = 1.91 },
+		{ "black pearl", chance = 1.8 },
+		{ "katana", chance = 1.56 },
+		{ "strong health potion", chance = 1.5 },
 		{ 3114, chance = 1 }, -- skull
 		{ "spike sword", chance = 1 },
 		{ "ice rapier", chance = 0.42 },
-		{ "katana", chance = 1.56 },
 		{ "strange helmet", chance = 0.42 },
+		{ "emerald bangle", chance = 0.23 },
 		{ "vampire shield", chance = 0.23 },
-		{ "grave flower", chance = 1.91 },
-		{ "strong health potion", chance = 1.5 },
-		{ "vampire teeth", chance = 7.6 },
-		{ "blood preservation", chance = 5.1 },
+		{ "bronze amulet", chance = 0.22 },
+		{ "stone skin amulet", chance = 0.0557 },
 	},
 
 	resists = { physical = 25, earth = 100, fire = -10, ["life drain"] = 100, drown = 100, holy = -25, death = 100 },
@@ -42,7 +43,7 @@ monster("Vampire", {
 		{ slows = { by = 0.4, lasts = 60 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 28, defense = 30, mitigation = 1.04,
+	armor = 28, defense = 30, mitigation = 1.65,
 	defenses = {
 		{ becomes = { monster = "bat", lasts = 5 }, every = 4, chance = 10, effect = "groundshaker" },
 		{ hastens = { by = 0.3, lasts = 3 }, chance = 15, effect = "red magic" },

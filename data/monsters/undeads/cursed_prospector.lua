@@ -13,12 +13,15 @@ monster("Cursed Prospector", {
 	prefers = { nearest = 100 },
 	distance = 3,
 
+	says = { "Seek and you shall find!", "Feel our wrath!", "VALUE YOUR FREEDOM, CONDEMN GREED!", "It's mine! Mine! It's all MINE!" },
+
 	loot = {
 		{ "platinum coin", count = 5 },
-		{ "flash arrow", chance = 17.7, count = 10 },
+		{ "flash arrow", chance = 17.7, count = 20 },
 		{ "great spirit potion", chance = 15.19, count = 2 },
 		{ "spectral silver nugget", chance = 11.52 },
 		{ "spectral gold nugget", chance = 5.68 },
+		{ "stone skin amulet", chance = 2.83 },
 		{ "emerald bangle", chance = 1.34 },
 		{ "lightning boots", chance = 1.34 },
 		{ "diamond", chance = 1 },
@@ -28,7 +31,7 @@ monster("Cursed Prospector", {
 		{ "shockwave amulet", chance = 0.5 },
 	},
 
-	resists = { physical = 60, holy = 50 },
+	resists = { physical = 60, fire = -5, ice = -5, holy = 50 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -40,5 +43,5 @@ monster("Cursed Prospector", {
 		{ element = "energy", damage = { 400, 550 }, chance = 13, range = 4, radius = 4, effect = "energy area", aim = "target" },
 	},
 
-	armor = 85, defense = 40, mitigation = 2.4,
+	armor = 85, defense = 40, mitigation = 3.82,
 })

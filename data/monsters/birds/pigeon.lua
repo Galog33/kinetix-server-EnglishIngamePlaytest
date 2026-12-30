@@ -18,5 +18,5 @@ monster("Pigeon", {
 
 	resists = { earth = -10, death = -10 },
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

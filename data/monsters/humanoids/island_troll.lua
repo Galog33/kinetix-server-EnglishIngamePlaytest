@@ -35,5 +35,5 @@ monster("Island Troll", {
 		{ "melee", damage = { 0, 10 } },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.2,
+	armor = 6, defense = 10, mitigation = 0.32,
 })

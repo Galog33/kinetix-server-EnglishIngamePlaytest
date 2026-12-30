@@ -53,7 +53,7 @@ monster("The Mutated Pumpkin", {
 		{ becomes = { monster = "The Mutated Pumpkin", lasts = 5 }, every = 1, chance = 2, radius = 8, effect = "energy loss" },
 	},
 
-	armor = 60, defense = 60, mitigation = 1,
+	armor = 60, defense = 60, mitigation = 1.59,
 	defenses = {
 		{ heals = { 2000, 2900 }, every = 4, chance = 15, effect = "blue magic" },
 	},

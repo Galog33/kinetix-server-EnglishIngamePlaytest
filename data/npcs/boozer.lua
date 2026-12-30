@@ -1,8 +1,11 @@
+local errands = include("quests/errands")
+
+local CASK = "U8_1.TibiaTales.BrownAleCask"
+
 local npcHandler = npc("Boozer", {
 	outfit = { look = 128, head = 76, body = 20, legs = 116, feet = 76 },
 	shop = {
 		{ "bread", buy = 4 },
-		{ "cask of brown ale", id = 8774, buy = 3000 },
 		{ "cheese", buy = 6 },
 		{ "cookie", buy = 5 },
 		{ "ham", buy = 8 },
@@ -10,11 +13,29 @@ local npcHandler = npc("Boozer", {
 		{ "meat", buy = 5 },
 		{ "mug of beer", id = 2880, buy = 2, count = 3 },
 		{ "mug of lemonade", id = 2880, buy = 2, count = 12 },
-		{ "mug of water", id = 2880, buy = 2, count = 1 },
+		{ "mug of water", id = 2880, buy = 1, count = 1 },
 		{ "mug of wine", id = 2880, buy = 3, count = 2 },
 	},
 	messages = {
 		greet = "Welcome to the Hard Rock Racing Track, |PLAYERNAME|.",
+	},
+	answers = {
+		-- One for each character, only for who asks. ASSUMED(15.40): his words.
+		{
+			"cask of brown ale",
+			when = function(player)
+				return player:own():quest(CASK) < 1
+			end,
+			text = "Do you want to buy a cask of brown ale for 3000 gold?",
+			answers = errands.deal({
+				price = 3000, gives = { { 8774, 1 } },
+				thanks = "Here you are. Handle it with care!",
+				action = function(player)
+					player:own():set_quest(CASK, 1)
+				end,
+			}),
+		},
+		{ "cask of brown ale", text = "I already sold you one. I have none left for you." },
 	},
 })
 

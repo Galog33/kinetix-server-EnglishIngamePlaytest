@@ -23,18 +23,19 @@ monster("Gargoyle", {
 	},
 
 	loot = {
-		{ 3012, chance = 1.48 }, -- wolf tooth chain
 		{ "gold coin", chance = 88, count = 30 },
-		{ 3093, chance = 0.26 }, -- club ring
-		{ "morning star", chance = 2.15 },
-		{ "steel helmet", chance = 0.85 },
-		{ "dark armor", chance = 0.3 },
-		{ "battle shield", chance = 1 },
-		{ "strawberry", chance = 1.81, count = 5 },
-		{ "potato", chance = 9.22, count = 2 },
+		{ "small stone", chance = 15, count = 10 },
 		{ "stone wing", chance = 11.73 },
-		{ "shiny stone", chance = 0.19 },
+		{ "potato", chance = 9.22, count = 2 },
+		{ "strawberry", chance = 1.81, count = 5 },
+		{ "morning star", chance = 1.47 },
+		{ "battle shield", chance = 1.4 },
+		{ 3012, chance = 1.08 }, -- wolf tooth chain
+		{ "steel helmet", chance = 0.85 },
 		{ "piece of marble rock", chance = 0.63 },
+		{ "dark armor", chance = 0.3 },
+		{ 3093, chance = 0.26 }, -- club ring
+		{ "shiny stone", chance = 0.19 },
 	},
 
 	resists = { physical = 20, earth = 100, fire = -10, ["life drain"] = 100, death = 40 },
@@ -43,7 +44,7 @@ monster("Gargoyle", {
 		{ "melee", damage = { 0, 65 } },
 	},
 
-	armor = 26, defense = 25, mitigation = 0.78,
+	armor = 26, defense = 25, mitigation = 1.22,
 	defenses = {
 		{ heals = { 5, 15 }, chance = 20, effect = "blue magic" },
 	},

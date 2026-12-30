@@ -1,5 +1,5 @@
 monster("Mould Phantom", {
-	health = 28000, experience = 18330, speed = 240,
+	health = 28000, experience = 17780, speed = 240,
 	outfit = { look = 1298, head = 106, body = 60, legs = 131, feet = 116 },
 	race = "undead",
 	corpse = 34133,
@@ -30,6 +30,8 @@ monster("Mould Phantom", {
 		{ 23529, chance = 1.04 }, -- ring of blue plasma
 		{ "ornate crossbow", chance = 0.84 },
 		{ "crystal crossbow", chance = 0.62 },
+		{ "stone skin amulet", chance = 0.104 },
+		{ "bag you desire", chance = 0.0037 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -10, earth = 50 },
@@ -44,5 +46,5 @@ monster("Mould Phantom", {
 		{ "extended holy chain", damage = { 400, 700 }, chance = 15, range = 7 },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.45,
+	armor = 100, defense = 100, mitigation = 3.92,
 })

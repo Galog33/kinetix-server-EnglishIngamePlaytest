@@ -1,12 +1,24 @@
+local merlay = include("quests/merlay")
+
 npc("Azalea", {
 	job = "banker",
 	outfit = { look = 433, body = 24, legs = 27, feet = 40, addons = 3 },
+	shop = {
+		{ "exotic flowers", id = 2988, buy = 300 },
+		{ "flower bowl", id = 2983, buy = 6 },
+		{ "god flowers", id = 2981, buy = 5 },
+		{ "honey flower", id = 2984, buy = 5 },
+		{ "indoor plant kit", buy = 8 },
+		{ "potted flower", id = 2985, buy = 5 },
+	},
 	messages = {
 		greet = "Welcome, young |PLAYERNAME|! If you are heavily wounded or poisoned, I can {heal} you for free.",
 		walkaway = "Remember: If you are heavily wounded or poisoned, I can heal you for free.",
 		farewell = "May the gods bless you, |PLAYERNAME|!",
 	},
 	answers = {
+		merlay.letter("Azalea", "letter", "You have a letter for me, child?", "The poor man. This bloom may bring him some peace. Take it to him."),
+		merlay.lost("Azalea", "You lost the bloom? Take this one, but be careful, they grow slowly."),
 		{ teaches = "summon druid familiar", cost = 50000, premium = true },
 		{ teaches = "nature's embrace", cost = 500000, premium = true },
 		{ teaches = "restoration", cost = 500000, premium = true },

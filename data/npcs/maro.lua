@@ -1,3 +1,5 @@
+local merlay = include("quests/merlay")
+
 npc("Maro", {
 	outfit = { look = 25 },
 	shop = {
@@ -17,7 +19,7 @@ npc("Maro", {
 		{ "fork", buy = 10 },
 		{ "hand auger", buy = 25 },
 		{ "hoe", buy = 15 },
-		{ "jug", id = 7244, buy = 10 },
+		{ "jug", id = 2882, buy = 10 },
 		{ "kitchen knife", buy = 10 },
 		{ "machete", buy = 35, sell = 6 },
 		{ "mug", buy = 4 },
@@ -37,5 +39,8 @@ npc("Maro", {
 		{ "wooden hammer", sell = 15 },
 		{ "wooden spoon", buy = 5 },
 		{ "worm", buy = 1 },
+	},
+	answers = {
+		merlay.letter("Maro", "message", "A message? From whom?", "This sigil... So he is still down there. Thank you."),
 	},
 })

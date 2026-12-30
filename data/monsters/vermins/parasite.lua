@@ -16,5 +16,5 @@ monster("Parasite", {
 		{ "melee", damage = { 0, 100 }, over_time = { condition = "poison", total = 40, every = 4 } },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.56,
+	armor = 15, defense = 15, mitigation = 0.89,
 })

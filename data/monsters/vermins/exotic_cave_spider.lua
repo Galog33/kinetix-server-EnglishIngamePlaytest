@@ -16,10 +16,10 @@ monster("Exotic Cave Spider", {
 
 	loot = {
 		{ "platinum coin" },
+		{ "poison arrow", chance = 14.6, count = 15 },
 		{ "great health potion", chance = 9.6 },
-		{ "poison arrow", chance = 14.6 },
-		{ "terra boots", chance = 4.4 },
 		{ "silver amulet", chance = 4.55 },
+		{ "terra boots", chance = 4.4 },
 		{ "spider silk", chance = 2.85 },
 		{ "terra mantle", chance = 0.85 },
 	},
@@ -33,5 +33,5 @@ monster("Exotic Cave Spider", {
 		{ element = "earth", damage = { 90, 150 }, chance = 20, range = 7, radius = 3, effect = "poison area", aim = "target" },
 	},
 
-	armor = 40, defense = 40,
+	armor = 40, defense = 40, mitigation = 2.54,
 })

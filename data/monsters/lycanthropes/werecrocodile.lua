@@ -11,20 +11,21 @@ monster("Werecrocodile", {
 	retarget = { every = 5, chance = 20 },
 	steady = 80,
 
+	says = { "HISS!", "Harrumph!", "Snort!" },
+
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", count = 13 },
 		{ "werecrocodile tongue", chance = 10.8 },
 		{ "serpent sword", chance = 5.91 },
-		{ "crocodile boots", chance = 8.53 },
 		{ "meat", chance = 5.5, count = 4 },
-		{ "small topaz", chance = 9.12, count = 4 },
-		{ "moonlight crystals", chance = 3 },
 		{ 3039, chance = 5.12 }, -- red gem
+		{ "moonlight crystals", chance = 4.97 },
+		{ "crocodile boots", chance = 4.88 },
 		{ "green crystal shard", chance = 2.8 },
-		{ "bonebreaker", chance = 0.5 },
 		{ "glorious axe", chance = 2.19 },
-		{ "golden sun coin", chance = 1.77 },
+		{ "golden sun coin", chance = 0.788 },
+		{ "bonebreaker", chance = 0.5 },
 		{ 43916, chance = 0.2 }, -- werecrocodile trophy
 	},
 
@@ -38,7 +39,7 @@ monster("Werecrocodile", {
 		{ element = "death", damage = { 250, 400 }, every = 3.7, chance = 25, range = 4, radius = 2, effect = "death area", aim = "target" },
 	},
 
-	armor = 82, defense = 30, mitigation = 2.28,
+	armor = 82, defense = 30, mitigation = 3.64,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 	},

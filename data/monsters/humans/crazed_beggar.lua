@@ -25,20 +25,20 @@ monster("Crazed Beggar", {
 	},
 
 	loot = {
-		{ "small blue pillow", chance = 0.42 },
-		{ 2950, chance = 0.36 }, -- lute
 		{ "gold coin", chance = 99, count = 9 },
-		{ 3097, chance = 0.12 }, -- dwarven ring
-		{ 3122, chance = 55 }, -- dirty cape
-		{ "wooden hammer", chance = 6.5 },
-		{ "wooden spoon", chance = 9.75 },
-		{ 3473, chance = 5.65 }, -- rolling pin
-		{ "meat", chance = 9.5 },
+		{ 3122, chance = 55, count = 2 }, -- dirty cape
 		{ "roll", chance = 22.5 },
+		{ "wooden spoon", chance = 9.75 },
+		{ "meat", chance = 9.5 },
+		{ "wooden hammer", chance = 6.5 },
 		{ "red rose", chance = 4.7 },
+		{ 3473, chance = 4.27 }, -- rolling pin
+		{ "small blue pillow", chance = 0.42 },
 		{ "sling herb", chance = 0.42 },
 		{ "rum flask", chance = 0.42 },
+		{ 2950, chance = 0.36 }, -- lute
 		{ 6091, chance = 0.3 }, -- very noble-looking watch
+		{ 3097, chance = 0.12 }, -- dwarven ring
 		{ 8894, chance = 0.08 }, -- heavily rusted armor
 	},
 
@@ -48,5 +48,5 @@ monster("Crazed Beggar", {
 		{ "melee", damage = { 0, 25 } },
 	},
 
-	armor = 4, defense = 15, mitigation = 0.2,
+	armor = 4, defense = 15, mitigation = 0.32,
 })

@@ -43,7 +43,7 @@ monster("Bretzecutioner", {
 		{ element = "physical", damage = { 0, 200 }, chance = 15, range = 7, missile = "large rock" },
 	},
 
-	armor = 30, defense = 30, mitigation = 2.04,
+	armor = 30, defense = 30, mitigation = 3.25,
 	defenses = {
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

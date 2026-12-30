@@ -13,22 +13,24 @@ monster("Courage Leech", {
 
 	loot = {
 		{ "crystal coin", chance = 70.91 },
-		{ "ultimate health potion", chance = 11.82, count = 7 },
+		{ "ultimate health potion", chance = 15, count = 7 },
+		{ "lightning legs", chance = 6.23 },
 		{ "lightning pendant", chance = 3.64 },
-		{ "lightning legs", chance = 3.64 },
 		{ "lightning headband", chance = 2.73 },
-		{ "hammer of wrath", chance = 1.82 },
+		{ "gold ring", chance = 1.74 },
+		{ "nightmare blade", chance = 1.19 },
+		{ "hammer of wrath", chance = 1.04 },
 		{ "jade hammer", chance = 0.91 },
 		{ "dreaded cleaver", chance = 0.91 },
 		{ "onyx flail", chance = 0.91 },
-		{ "gold ring", chance = 0.91 },
 		{ "butcher's axe", chance = 0.91 },
 		{ "stone skin amulet", chance = 0.91 },
-		{ "nightmare blade", chance = 1.19 },
+		{ "twiceslicer", chance = 0.862 },
 		{ "demonrage sword", chance = 0.6 },
+		{ "bag you desire", chance = 0.0026 }, -- ASSUMED(15.40): the chance
 	},
 
-	resists = { physical = 20, energy = 50, earth = -20, holy = 30, death = -25 },
+	resists = { physical = 10, energy = 50, earth = -20, holy = 30, death = -25 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -40,5 +42,5 @@ monster("Courage Leech", {
 		{ "energy chain", damage = { 900, 1000 }, chance = 20, range = 3 },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.04,
+	armor = 100, defense = 100, mitigation = 4.87,
 })

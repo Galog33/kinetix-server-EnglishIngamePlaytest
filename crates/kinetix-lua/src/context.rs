@@ -149,6 +149,14 @@ impl Context {
             Trigger::Lifted { id, item, at } => {
                 self.answer_item(lua, Event::Lifted, id, (item, at));
             }
+            Trigger::Sunk {
+                id,
+                type_id,
+                count,
+                at,
+            } => {
+                self.fire::<()>(lua, "sunk", (Who(id), type_id, count, at.x, at.y, at.z));
+            }
             Trigger::Worn { id, item, slot, on } => {
                 let event = if on { Event::Worn } else { Event::TakenOff };
                 if let Some(number) = self.wear_handler(event, item) {

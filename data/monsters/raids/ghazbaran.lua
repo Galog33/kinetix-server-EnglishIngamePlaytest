@@ -19,51 +19,80 @@ monster("Ghazbaran", {
 	},
 
 	loot = {
-		{ "blue tome", chance = 20 },
-		{ "teddy bear", chance = 12.5 },
-		{ 3007, chance = 8.333 }, -- crystal ring
+		{ "platinum coin", count = 69 },
+		{ "demonic essence" },
+		{ "gold coin", chance = 36.8, count = 200 },
+		{ "demon horn", chance = 33.333, count = 2 },
+		{ "crystal coin", chance = 31, count = 2 }, -- ASSUMED(15.40): the chance
 		{ "white pearl", chance = 25, count = 15 },
-		{ "black pearl", chance = 11.111, count = 14 },
 		{ "small diamond", chance = 25, count = 5 },
 		{ "small sapphire", chance = 25, count = 10 },
 		{ "small emerald", chance = 25, count = 10 },
 		{ "small amethyst", chance = 25, count = 17 },
-		{ "talon", chance = 12.5, count = 7 },
-		{ "platinum coin", count = 69 },
+		{ 6299, chance = 25 }, -- death ring
+		{ "great spirit potion", chance = 25 },
+		{ "ultimate health potion", chance = 25 },
+		{ "spellscroll of prophecies", chance = 25 },
+		{ 3051, chance = 20 }, -- energy ring
+		{ "blue tome", chance = 20 },
 		{ "green gem", chance = 20 },
-		{ "blue gem", chance = 14.285 },
-		{ "might ring", chance = 12.5 },
-		{ 3049, chance = 12.5 }, -- stealth ring
-		{ "strange symbol", chance = 11.111 },
-		{ "life crystal", chance = 12.5 },
 		{ "mind stone", chance = 20 },
 		{ "gold ring", chance = 20 },
 		{ 3098, chance = 20 }, -- ring of healing
-		{ "twin axe", chance = 11.111 },
-		{ "golden armor", chance = 8.333 },
-		{ "magic plate armor", chance = 8.333 },
-		{ "demon shield", chance = 12.5 },
-		{ "golden boots", chance = 8.333 },
-		{ "demon horn", chance = 33.333, count = 2 },
-		{ 6299, chance = 25 }, -- death ring
-		{ "demonic essence" },
-		{ "ruthless axe", chance = 14.285 },
-		{ "assassin star", chance = 12.5, count = 44 },
-		{ "havoc blade", chance = 16.666 },
-		{ "ravenwing", chance = 14.285 },
 		{ "great mana potion", chance = 20 },
 		{ "great health potion", chance = 20 },
-		{ "glacier kilt", chance = 8.333 },
-		{ "great spirit potion", chance = 25 },
-		{ "ultimate health potion", chance = 25 },
-		{ "oceanborn leviathan armor", chance = 16.666 },
-		{ "frozen plate", chance = 8.333 },
 		{ "spellbook of warding", chance = 20 },
-		{ "spellbook of mind control", chance = 11.111 },
-		{ "spellbook of lost souls", chance = 16.666 },
-		{ "spellscroll of prophecies", chance = 25 },
 		{ "spellbook of dark mysteries", chance = 20 },
+		{ 7364, chance = 18.4, count = 85 }, -- sniper arrow
+		{ "flash arrow", chance = 17.8, count = 74 },
+		{ "golden mug", chance = 17.8 },
+		{ "onyx arrow", chance = 17.8, count = 82 },
+		{ "havoc blade", chance = 16.666 },
+		{ "oceanborn leviathan armor", chance = 16.666 },
+		{ "spellbook of lost souls", chance = 16.666 },
+		{ "shiver arrow", chance = 15.6, count = 46 },
+		{ "berserk potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "blue gem", chance = 14.285 },
+		{ "ruthless axe", chance = 14.285 },
+		{ "ravenwing", chance = 14.285 },
+		{ "orb", chance = 13.2 },
+		{ 3076, chance = 13.2 }, -- crystal ball
+		{ "teddy bear", chance = 12.5 },
+		{ "talon", chance = 12.5, count = 7 },
+		{ "might ring", chance = 12.5 },
+		{ 3049, chance = 12.5 }, -- stealth ring
+		{ "life crystal", chance = 12.5 },
+		{ "demon shield", chance = 12.5 },
+		{ "assassin star", chance = 12.5, count = 44 },
+		{ "black pearl", chance = 11.111, count = 14 },
+		{ "strange symbol", chance = 11.111 },
+		{ "twin axe", chance = 11.111 },
+		{ "spellbook of mind control", chance = 11.111 },
+		{ "bonebreaker", chance = 10.5 },
+		{ "glorious axe", chance = 8.89 },
+		{ 3007, chance = 8.333 }, -- crystal ring
+		{ "golden armor", chance = 8.333 },
+		{ "magic plate armor", chance = 8.333 },
+		{ "golden boots", chance = 8.333 },
+		{ "glacier kilt", chance = 8.333 },
+		{ "frozen plate", chance = 8.333 },
 		{ "ghazbaran oyoroi", chance = 8.333 },
+		{ 3046, chance = 7.89 }, -- magic light wand
+		{ "strong health potion", chance = 6.8 }, -- ASSUMED(15.40): the chance
+		{ "crystalline armor", chance = 6.67 },
+		{ "gold ingot", chance = 6.67 },
+		{ "double axe", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "big bone", chance = 5.3 }, -- ASSUMED(15.40): the chance
+		{ "ring of the sky", chance = 5.26 },
+		{ "skull staff", chance = 4.8 }, -- ASSUMED(15.40): the chance
+		{ 3025, chance = 3.5 }, -- ancient amulet. ASSUMED(15.40): the chance
+		{ "golden legs", chance = 2.63 },
+		{ "protection amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
+		{ "silver amulet", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "giant sword", chance = 2 }, -- ASSUMED(15.40): the chance
+		{ "demonbone", chance = 1.2 }, -- ASSUMED(15.40): the chance
+		{ "mastermind shield", chance = 1.2 }, -- ASSUMED(15.40): the chance
+		{ "platinum amulet", chance = 0.85 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 30, earth = 100, fire = 100, ice = 100, holy = -5, death = 1 },

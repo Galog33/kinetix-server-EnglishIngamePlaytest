@@ -53,7 +53,7 @@ monster("Maior Domus", {
 		{ element = "fire", damage = { 1600, 2400 }, chance = 10, length = 5, spread = 2, effect = "fire area" },
 	},
 
-	armor = 140, defense = 140, mitigation = 2.53,
+	armor = 140, defense = 140, mitigation = 4.03,
 	defenses = {
 		{ heals = { 1500, 3000 }, every = 3, chance = 10, effect = "blue magic" },
 	},

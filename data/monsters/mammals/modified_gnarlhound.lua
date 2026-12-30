@@ -11,7 +11,7 @@ monster("Modified Gnarlhound", {
 
 	retarget = { every = 2, chance = 20 },
 	prefers = { nearest = 100 },
-	distance = 4, flees_below = 25,
+	distance = 4, flees_below = 1500,
 	avoids = { "fire", "energy" },
 
 	says = { "Gnarllll!" },
@@ -19,5 +19,5 @@ monster("Modified Gnarlhound", {
 	resists = { physical = 90, energy = 90, earth = 100, fire = 90, ice = 90, holy = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },
 
-	armor = 200, defense = 5, mitigation = 4.26,
+	armor = 200, defense = 5, mitigation = 6.85,
 })

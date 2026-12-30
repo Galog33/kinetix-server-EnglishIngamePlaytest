@@ -52,7 +52,7 @@ pub fn bosstiary(writer: &mut Writer, bosses: &[BossView]) {
     writer.u16(count);
     for boss in bosses.iter().take(count.into()) {
         writer.u32(boss.race.into()).u8(boss.rank).u32(boss.kills);
-        // ASSUMED(15.40): how much more each kill counts for.
+        // The client reads the first one and does nothing with it.
         writer.u8(0).bool(boss.tracked);
     }
 }

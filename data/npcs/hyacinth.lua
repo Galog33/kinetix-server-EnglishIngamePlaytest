@@ -2,8 +2,6 @@ local npcHandler = npc("Hyacinth", {
 	job = "banker",
 	outfit = { look = 130, head = 11, body = 123, legs = 123, feet = 94 },
 	shop = {
-		{ "empty potion flask", sell = 5 },
-		{ "empty potion flask", id = 284, sell = 5 },
 		{ "empty potion flask", id = 285, sell = 5 },
 		{ "small health potion", buy = 20 },
 		{ "vial", sell = 5 },

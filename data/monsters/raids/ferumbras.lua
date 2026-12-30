@@ -28,6 +28,7 @@ monster("Ferumbras", {
 		{ 3364, chance = 22 }, -- golden legs
 		{ 8074, chance = 22 }, -- spellbook of mind control
 		{ 8040, chance = 22 }, -- velvet mantle
+		{ "black pearl", chance = 21.7, count = 42 },
 		{ 3420, chance = 20 }, -- demon shield
 		{ 8057, chance = 20 }, -- divine plate
 		{ 821, chance = 20 }, -- magma legs
@@ -42,6 +43,8 @@ monster("Ferumbras", {
 		{ 7405, chance = 16 }, -- havoc blade
 		{ 7451, chance = 16 }, -- shadow sceptre
 		{ 3032, chance = 16, count = 100 }, -- small emerald
+		{ "small diamond", chance = 15.4, count = 90 },
+		{ "teddy bear", chance = 14 }, -- ASSUMED(15.40): the chance
 		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
 		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
 		{ 3366, chance = 14 }, -- magic plate armor
@@ -58,11 +61,38 @@ monster("Ferumbras", {
 		{ 7411, chance = 10 }, -- ornamented axe
 		{ 3033, chance = 10, count = 54 }, -- small amethyst
 		{ 9057, chance = 10, count = 87 }, -- small topaz
+		{ "red tome", chance = 9.2 }, -- ASSUMED(15.40): the chance
+		{ 3039, chance = 8.39 }, -- red gem
 		{ 7382, chance = 8 }, -- demonrage sword
 		{ 7422, chance = 8 }, -- jade hammer
 		{ 3035, chance = 8, count = 58 }, -- platinum coin
 		{ 7423, chance = 8 }, -- skullcrusher
 		{ 5944, chance = 8, count = 9 }, -- soul orb
+		{ "small ruby", chance = 7.1, count = 49 }, -- ASSUMED(15.40): the chance
+		{ "blue gem", chance = 6.99 },
+		{ "double axe", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "mind stone", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "devil helmet", chance = 6 }, -- ASSUMED(15.40): the chance
+		{ "talon", chance = 5.8 }, -- ASSUMED(15.40): the chance
+		{ "snakebite rod", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ 3051, chance = 4.5 }, -- energy ring. ASSUMED(15.40): the chance
+		{ "green gem", chance = 4 },
+		{ "two handed sword", chance = 3.1 }, -- ASSUMED(15.40): the chance
+		{ "fire axe", chance = 3.1 }, -- ASSUMED(15.40): the chance
+		{ "queen's sceptre", chance = 3 }, -- ASSUMED(15.40): the chance
+		{ "necrotic rod", chance = 2.5 }, -- ASSUMED(15.40): the chance
+		{ "silver amulet", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "bloody edge", chance = 2.1 },
+		{ "berserker", chance = 2 },
+		{ "boots of haste", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ 3007, chance = 1.5 }, -- crystal ring. ASSUMED(15.40): the chance
+		{ "gold ring", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ "nightmare blade", chance = 1.4 },
+		{ "vile axe", chance = 1.2 }, -- ASSUMED(15.40): the chance
+		{ "platinum amulet", chance = 0.85 }, -- ASSUMED(15.40): the chance
+		{ "abyss hammer", chance = 0.8 }, -- ASSUMED(15.40): the chance
+		{ "obsidian truncheon", chance = 0.699 },
+		{ "great axe", chance = 0.1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 10, energy = 90, earth = 90, fire = 90, ["life drain"] = 100, ice = 20, holy = 20, death = 5 },

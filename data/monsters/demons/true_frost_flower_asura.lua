@@ -11,39 +11,41 @@ monster("True Frost Flower Asura", {
 	prefers = { nearest = 100 },
 	distance = 3, steady = 80,
 
+	says = { "Welcome your frosty fate!", "May you freeze forever!", "Frost and fear!" },
+
 	loot = {
-		{ "crystal coin", chance = 6.642 },
 		{ 3035, chance = 90, count = 8 }, -- platinum coin
-		{ 6558, chance = 17.811 }, -- flask of demonic blood
+		{ 21975, chance = 20 }, -- peacock feather fan
+		{ 21974, chance = 19.7 }, -- golden lotus brooch
 		{ 239, chance = 18.927, count = 2 }, -- great health potion
-		{ 3028, chance = 10.71, count = 2 }, -- small diamond
-		{ 3032, chance = 14.4, count = 2 }, -- small emerald
-		{ 3029, chance = 9.873, count = 2 }, -- small sapphire
-		{ 3030, chance = 7.2, count = 2 }, -- small ruby
-		{ 9057, chance = 7.659, count = 2 }, -- small topaz
-		{ 3041, chance = 1.044 }, -- blue gem
-		{ 6499, chance = 13.752 }, -- demonic essence
-		{ 21974, chance = 10.872 }, -- golden lotus brooch
-		{ 21981, chance = 0.828 }, -- oriental shoes
-		{ 21975, chance = 9.459 }, -- peacock feather fan
-		{ 3017, chance = 8.676 }, -- silver brooch
+		{ 6558, chance = 17.811 }, -- flask of demonic blood
 		{ 5944, chance = 16.803 }, -- soul orb
-		{ 8074, chance = 0.846 }, -- spellbook of mind control
-		{ "small enchanted sapphire", chance = 8.676, count = 3 },
-		{ 3567, chance = 1.386 }, -- blue robe
-		{ "royal star", chance = 3.6, count = 3 },
-		{ 7368, chance = 8.676, count = 5 }, -- assassin star
-		{ 3403, chance = 3.231 }, -- tribal mask
-		{ 9058, chance = 2.142 }, -- gold ingot
+		{ 3032, chance = 14.4, count = 5 }, -- small emerald
+		{ 6499, chance = 13.752, count = 3 }, -- demonic essence
+		{ 3028, chance = 10.71, count = 3 }, -- small diamond
+		{ 3029, chance = 9.873, count = 3 }, -- small sapphire
 		{ 3027, chance = 9.324, count = 2 }, -- black pearl
-		{ 3037, chance = 4.059 }, -- yellow gem
+		{ 3017, chance = 8.676 }, -- silver brooch
+		{ "small enchanted sapphire", chance = 8.676, count = 3 },
+		{ 7368, chance = 8.676, count = 5 }, -- assassin star
 		{ 3026, chance = 7.758, count = 2 }, -- white pearl
+		{ 9057, chance = 7.659, count = 2 }, -- small topaz
+		{ 3030, chance = 7.2, count = 2 }, -- small ruby
+		{ "crystal coin", chance = 6.642 },
+		{ 3037, chance = 4.059 }, -- yellow gem
+		{ "royal star", chance = 3.6, count = 3 },
+		{ 3403, chance = 3.231 }, -- tribal mask
 		{ "northwind rod", chance = 2.862 },
+		{ 9058, chance = 2.142 }, -- gold ingot
 		{ 3054, chance = 2.034 }, -- silver amulet
+		{ 3567, chance = 1.386 }, -- blue robe
+		{ 3041, chance = 1.044 }, -- blue gem
+		{ 3067, chance = 0.927 }, -- hailstorm rod
+		{ 8074, chance = 0.846 }, -- spellbook of mind control
+		{ 21981, chance = 0.828 }, -- oriental shoes
+		{ 3007, chance = 0.738 }, -- crystal ring
 		{ 7404, chance = 0.657 }, -- assassin dagger
 		{ 8061, chance = 0.657 }, -- skullcracker armor
-		{ 3067, chance = 0.927 }, -- hailstorm rod
-		{ 3007, chance = 0.738 }, -- crystal ring
 	},
 
 	resists = { energy = -10, earth = -10, fire = -10, ice = 100, holy = 30, death = 20 },
@@ -57,7 +59,7 @@ monster("True Frost Flower Asura", {
 		{ slows = { by = 0.1, lasts = 30 }, chance = 15, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 72, defense = 55, mitigation = 2.11,
+	armor = 72, defense = 55, mitigation = 3.36,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },

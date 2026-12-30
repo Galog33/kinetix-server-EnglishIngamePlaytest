@@ -1,5 +1,5 @@
 local beast = {
-	health = 16850, experience = 13172, speed = 215,
+	health = 16850, experience = 14160, speed = 215,
 	outfit = { look = 1559, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39327,
 
@@ -37,7 +37,7 @@ local beast = {
 		{ "gorerilla small ring", damage = { 600, 1000 }, every = 3.8, chance = 20 },
 	},
 
-	armor = 76, defense = 76, mitigation = 1.99,
+	armor = 76, defense = 76, mitigation = 3.17,
 }
 
 monster("Gorerilla", beast)

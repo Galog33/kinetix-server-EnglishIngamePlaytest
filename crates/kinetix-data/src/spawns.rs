@@ -26,6 +26,8 @@ pub struct Spawn {
     pub position: Position,
     /// From one death to the next birth.
     pub seconds: u32,
+    /// Who is born there instead now and then, and how often of ten thousand.
+    pub others: Vec<(Arc<str>, u16)>,
 }
 
 /// Reads a spawns file: groups with a center, whose monsters are placed
@@ -99,20 +101,55 @@ fn read_tag(
         Some(_) => number(&values, "spawntime")?,
         None => USUAL_SECONDS,
     };
-    let name = match names.get(name) {
-        Some(known) => Arc::clone(known),
-        None => {
-            let shared: Arc<str> = name.as_str().into();
-            names.insert(name.clone(), Arc::clone(&shared));
-            shared
-        }
+    let name = shared(names, name);
+    let others = match values.get("or") {
+        Some(told) => instead(told, names)?,
+        None => Vec::new(),
     };
     spawns.push(Spawn {
         name,
         position,
         seconds: seconds.max(1),
+        others,
     });
     Ok(())
+}
+
+fn shared(names: &mut HashMap<String, Arc<str>>, name: &str) -> Arc<str> {
+    if let Some(known) = names.get(name) {
+        return Arc::clone(known);
+    }
+    let shared: Arc<str> = name.into();
+    names.insert(name.to_owned(), Arc::clone(&shared));
+    shared
+}
+
+/// Those who are born instead of the usual one, such as `Mahatheb 2.5%,
+/// Bonebeast 45%`.
+fn instead(
+    told: &str,
+    names: &mut HashMap<String, Arc<str>>,
+) -> Result<Vec<(Arc<str>, u16)>, String> {
+    let wrong = || format!("invalid or: {told:?}, it is as in \"Troll 45%, Orc 2.5%\"");
+    let mut others = Vec::new();
+    for one in told.split(',') {
+        let one = one.trim().strip_suffix('%').ok_or_else(wrong)?;
+        let (name, percent) = one.rsplit_once(' ').ok_or_else(wrong)?;
+        let percent: f64 = percent.parse().map_err(|_| wrong())?;
+        if !(0.01..=100.0).contains(&percent) || name.trim().is_empty() {
+            return Err(wrong());
+        }
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "at most ten thousand"
+        )]
+        others.push((shared(names, name.trim()), (percent * 100.0).round() as u16));
+    }
+    if others.iter().map(|(_, part)| u32::from(*part)).sum::<u32>() > 10_000 {
+        return Err(wrong());
+    }
+    Ok(others)
 }
 
 fn number<T: FromStr>(values: &HashMap<String, String>, key: &str) -> Result<T, String> {
@@ -138,6 +175,30 @@ mod tests {
         assert_eq!(spawns[0].position, Position::new(100, 199, 7));
         assert_eq!((spawns[0].seconds, spawns[1].seconds), (90, 60));
         assert!(Arc::ptr_eq(&spawns[0].name, &spawns[1].name));
+    }
+
+    #[test]
+    fn a_place_may_have_others_now_and_then() {
+        let place = |or: &str| {
+            read(&format!(
+                r#"<monsters><monster centerx="9" centery="9" centerz="7">
+                <monster name="Vampire" x="0" y="0" z="7" or="{or}"/></monster></monsters>"#
+            ))
+        };
+        let spawns = place("Bone Beast 45%, Mahatheb 2.5%").unwrap();
+        let others: Vec<_> = spawns[0].others.iter().map(|(n, p)| (&**n, *p)).collect();
+        assert_eq!(others, [("Bone Beast", 4500), ("Mahatheb", 250)]);
+        for or in [
+            "",
+            "Rat",
+            "Rat 5",
+            "5%",
+            "Rat 0%",
+            "Rat 60%, Bug 41%",
+            "Rat x%",
+        ] {
+            assert!(place(or).is_err(), "{or}");
+        }
     }
 
     #[test]

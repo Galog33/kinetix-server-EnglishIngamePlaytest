@@ -1,5 +1,5 @@
 monster("Rootthing Amber Shaper", {
-	health = 15000, experience = 12400, speed = 185,
+	health = 15000, experience = 13380, speed = 185,
 	outfit = { look = 1762 },
 	race = "venom",
 	corpse = 48402,
@@ -13,7 +13,6 @@ monster("Rootthing Amber Shaper", {
 	says = { "KNARR!", "RATTLE!", "CROAK!" },
 
 	loot = {
-		{ "gold coin", count = 200 },
 		{ "platinum coin", chance = 88.01, count = 37 },
 		{ "demon root", chance = 6.84 },
 		{ "amber sickle", chance = 5.98 },
@@ -21,11 +20,11 @@ monster("Rootthing Amber Shaper", {
 		{ "crystal coin", chance = 2.56 },
 		{ "wooden spellbook", chance = 2.56 },
 		{ "amber", chance = 1.71 },
-		{ "amber staff", chance = 0.85 },
-		{ "jade hammer", chance = 0.85 },
 		{ "skull helmet", chance = 1.31 },
 		{ "amber with a bug", chance = 1.11 },
 		{ "amber with a dragonfly", chance = 1.11 },
+		{ "amber staff", chance = 0.85 },
+		{ "jade hammer", chance = 0.85 },
 		{ "Preserved Pink Seed", chance = 0.11 },
 		{ "Preserved Red Seed", chance = 0.11 },
 		{ "Preserved Yellow Seed", chance = 0.11 },
@@ -43,7 +42,7 @@ monster("Rootthing Amber Shaper", {
 		{ "poison chain", damage = { 600, 900 }, chance = 15 },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.75,
+	armor = 100, defense = 100, mitigation = 4.39,
 	defenses = {
 		{ heals = { 500, 800 }, chance = 15, effect = "green magic" },
 	},

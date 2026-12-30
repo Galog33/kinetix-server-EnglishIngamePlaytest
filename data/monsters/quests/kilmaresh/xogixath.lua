@@ -12,14 +12,22 @@ monster("Xogixath", {
 	loot = {
 		{ "platinum coin", count = 9 },
 		{ 3039, chance = 65, count = 2 }, -- red gem
-		{ "green crystal shard", chance = 16 },
-		{ "sea horse figurine", chance = 2.4 },
-		{ "winged boots", chance = 0.12 },
-		{ "small sapphire", chance = 48, count = 3 },
 		{ "stone skin amulet", chance = 54 },
-		{ 31369, chance = 6.5 }, -- gryphon mask
+		{ "small sapphire", chance = 48, count = 3 },
 		{ "fire axe", chance = 34 },
+		{ "green crystal shard", chance = 16 },
+		{ "blue crystal splinter", chance = 7.5 }, -- ASSUMED(15.40): the chance
+		{ "small enchanted sapphire", chance = 7 }, -- ASSUMED(15.40): the chance
+		{ 31369, chance = 6.5 }, -- gryphon mask
+		{ "green crystal fragment", chance = 4.8 }, -- ASSUMED(15.40): the chance
+		{ "golden mask", chance = 4.08 },
+		{ "sea horse figurine", chance = 2.4 },
+		{ "wand of inferno", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "wand of draconia", chance = 2.1 }, -- ASSUMED(15.40): the chance
+		{ 6299, chance = 1.8 }, -- death ring. ASSUMED(15.40): the chance
 		{ 31557, chance = 0.52 }, -- blister ring
+		{ 30403, chance = 0.25 }, -- enchanted theurgic amulet. ASSUMED(15.40): the chance
+		{ "winged boots", chance = 0.12 },
 	},
 
 	resists = { ice = -10, death = 50 },

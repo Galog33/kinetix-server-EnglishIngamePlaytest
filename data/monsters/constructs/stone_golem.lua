@@ -35,5 +35,5 @@ monster("Stone Golem", {
 		{ "melee", damage = { 0, 110 } },
 	},
 
-	armor = 30, defense = 20, mitigation = 0.64,
+	armor = 30, defense = 20, mitigation = 1.01,
 })

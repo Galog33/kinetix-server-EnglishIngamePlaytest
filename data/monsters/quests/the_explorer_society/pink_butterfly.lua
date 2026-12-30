@@ -4,7 +4,7 @@ monster("Pink Butterfly", {
 	outfit = { look = 213 },
 	race = "venom",
 	corpse = 4378,
-	pushable = true, hostile = false, pushes_creatures = false,
+	illusionable = true, pushes_items = false, pushable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 213, class = "vermin", kills = { 5, 10, 25 }, points = 1, stars = 0,
@@ -16,5 +16,5 @@ monster("Pink Butterfly", {
 	distance = 6, flees_below = 2,
 	avoids = { "fire", "energy", "poison" },
 
-	armor = 10, defense = 5,
+	armor = 0, defense = 5, mitigation = 0.56,
 })

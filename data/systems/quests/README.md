@@ -19,7 +19,7 @@ What the server stores and displays about each quest. Edit, save and restart the
    Ratos = 61001
    ```
 
-2. Create `log/053-anel-perdido.toml`:
+2. Create `log/054-anel-perdido.toml`:
 
    ```toml
    name = "The Lost Ring"

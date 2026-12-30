@@ -12,8 +12,10 @@ monster("Damaged Crystal Golem", {
 
 	flees_below = 500,
 
-	resists = { physical = 20, fire = 100, ice = 100 },
-	immune = { "paralysis", "invisibility" },
+	says = { "Crrrk! Crrrrk! Crrrrrrrk!", "Crrrk! Crrrk!" },
 
-	armor = 30, defense = 5, mitigation = 0.86,
+	resists = { physical = 20, fire = 100, ice = 100 },
+	immune = { "invisibility" },
+
+	armor = 30, defense = 5, mitigation = 1.35,
 })

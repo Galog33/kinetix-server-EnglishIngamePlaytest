@@ -50,6 +50,8 @@ local npcHandler = npc("Arkulius", {
 		{ "natural soil", sell = 2000 },
 		{ "neutral matter", sell = 5000 },
 		{ "pure energy", sell = 5000 },
+		{ "reality splinter", sell = 5000 },
+		{ "spirited soil", sell = 2000 },
 	},
 	messages = {
 		walkaway = "Good bye and please stay away, okay?",

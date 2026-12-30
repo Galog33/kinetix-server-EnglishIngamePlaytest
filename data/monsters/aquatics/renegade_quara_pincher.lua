@@ -22,9 +22,9 @@ monster("Renegade Quara Pincher", {
 		{ "small diamond", chance = 7.06, count = 2 },
 		{ "mind stone", chance = 6.14 },
 		{ 3039, chance = 5.12 }, -- red gem
-		{ "shrimp", chance = 4.81, count = 5 },
+		{ "shrimp", chance = 4.81 },
 		{ "vortex bolt", chance = 3.79, count = 5 },
-		{ 281, chance = 1.43 }, -- giant shimmering pearl (green)
+		{ 282, chance = 1.8 }, -- giant shimmering pearl
 		{ "warrior helmet", chance = 1.43 },
 		{ "fish fin", chance = 0.92 },
 		{ "crown armor", chance = 0.611 },
@@ -36,12 +36,12 @@ monster("Renegade Quara Pincher", {
 	},
 
 	resists = { energy = -25, earth = -10, fire = 100, drown = 100, ice = 100 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", skill = 90, attack = 60, effect = "blood" },
 		{ slows = { by = 0.3, lasts = 3 }, chance = 20, range = 1, effect = "red magic" },
 	},
 
-	armor = 85, defense = 50, mitigation = 1.26,
+	armor = 85, defense = 50, mitigation = 2,
 })

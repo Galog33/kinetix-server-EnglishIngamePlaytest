@@ -14,7 +14,7 @@ monster("Rogue Naga", {
 	},
 
 	loot = {
-		{ "rogue naga scales", chance = 15.45 },
+		{ "rogue naga scales", chance = 15.45, count = 5 },
 	},
 
 	resists = { energy = 30, fire = 10 },

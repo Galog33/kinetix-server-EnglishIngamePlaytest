@@ -1,7 +1,7 @@
 npc("Nelliem", {
 	outfit = { look = 160, head = 115, body = 100, legs = 105, feet = 76 },
 	shop = {
-		{ "broom", id = 3211, buy = 12 },
+		{ "broom", buy = 12 },
 		{ "crowbar", buy = 260 },
 		{ "empty flower pot", buy = 250 },
 		{ "fishing rod", buy = 150 },

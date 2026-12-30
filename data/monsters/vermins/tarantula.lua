@@ -15,12 +15,13 @@ monster("Tarantula", {
 
 	loot = {
 		{ "gold coin", chance = 79, count = 40 },
-		{ 3053, chance = 0.12 }, -- time ring
-		{ "steel helmet", chance = 0.99 },
+		{ "tarantula egg", chance = 10 },
+		{ "spider fangs", chance = 4.82 },
 		{ "brass legs", chance = 3.05 },
 		{ "plate shield", chance = 2 },
-		{ "spider fangs", chance = 4.82 },
-		{ "tarantula egg", chance = 10 },
+		{ "steel helmet", chance = 0.99 },
+		{ "monk robe", chance = 0.328 },
+		{ 3053, chance = 0.12 }, -- time ring
 	},
 
 	resists = { energy = 10, earth = 100, fire = -15, ice = -10 },
@@ -31,7 +32,7 @@ monster("Tarantula", {
 		{ element = "earth", damage = 0, chance = 10, range = 1, radius = 1, effect = "biting plant", missile = "poison", aim = "target" },
 	},
 
-	armor = 20, defense = 10, mitigation = 0.51,
+	armor = 20, defense = 10, mitigation = 0.8,
 	defenses = {
 		{ hastens = { by = 0.22, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

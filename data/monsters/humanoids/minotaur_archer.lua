@@ -36,5 +36,5 @@ monster("Minotaur Archer", {
 		{ element = "physical", damage = { 0, 80 }, chance = 40, range = 7, missile = "bolt" },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.2,
+	armor = 7, defense = 10, mitigation = 0.32,
 })

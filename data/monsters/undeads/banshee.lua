@@ -25,26 +25,26 @@ monster("Banshee", {
 
 	loot = {
 		{ "candlestick", chance = 70 },
-		{ "wedding ring", chance = 0.46 },
-		{ 3007, chance = 0.06 }, -- crystal ring
-		{ "silver brooch", chance = 1.25 },
-		{ "white pearl", chance = 1.01 },
-		{ "black pearl", chance = 2.03 },
 		{ "gold coin", chance = 30, count = 80 },
 		{ "silver amulet", chance = 8.7 },
-		{ 3059, chance = 0.52 }, -- spellbook
-		{ "life crystal", chance = 0.07 },
+		{ "simple dress", chance = 6.05 },
+		{ "hair of a banshee", chance = 4.81 },
+		{ "petrified scream", chance = 4.15 },
+		{ "black pearl", chance = 2.03 },
+		{ 3007, chance = 1.72 }, -- crystal ring
+		{ "poison dagger", chance = 1.35 },
+		{ "silver brooch", chance = 1.25 },
+		{ "white pearl", chance = 1.01 },
+		{ 2949, chance = 0.91 }, -- lyre
 		{ "stone skin amulet", chance = 0.82 },
 		{ 3098, chance = 0.73 }, -- ring of healing
-		{ 2949, chance = 0.91 }, -- lyre
-		{ "poison dagger", chance = 1.35 },
-		{ "red robe", chance = 0.15 },
 		{ "blue robe", chance = 0.7 },
-		{ "simple dress", chance = 6.05 },
 		{ "strong mana potion", chance = 0.68 },
+		{ 3059, chance = 0.52 }, -- spellbook
+		{ "wedding ring", chance = 0.46 },
 		{ "terra mantle", chance = 0.34 },
-		{ "petrified scream", chance = 4.15 },
-		{ "hair of a banshee", chance = 4.81 },
+		{ "red robe", chance = 0.15 },
+		{ "life crystal", chance = 0.07 },
 		{ "sweet smelling bait", chance = 0.04 },
 	},
 
@@ -58,7 +58,7 @@ monster("Banshee", {
 		{ slows = { by = 0.3, lasts = 15 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 25, defense = 25, mitigation = 1.74,
+	armor = 25, defense = 25, mitigation = 2.76,
 	defenses = {
 		{ heals = { 120, 190 }, chance = 15, effect = "blue magic" },
 	},

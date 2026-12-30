@@ -18,6 +18,7 @@ monster("Mad Technomancer", {
 
 	loot = {
 		{ 396, chance = 1000 }, -- technomancer beard
+		{ "iron ore", chance = 2.6 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -5, earth = 100, fire = 100, ice = -1 },

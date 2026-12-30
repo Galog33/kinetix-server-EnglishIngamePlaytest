@@ -1,5 +1,5 @@
 monster("Shaburak Demon", {
-	health = 1500, experience = 900, speed = 115,
+	health = 1500, experience = 1150, speed = 115,
 	outfit = { look = 417 },
 	race = "fire",
 	corpse = 12658,
@@ -43,7 +43,7 @@ monster("Shaburak Demon", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 10, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 35, defense = 15, mitigation = 1.04,
+	armor = 35, defense = 15, mitigation = 1.65,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 5, effect = "blue magic" },
 	},

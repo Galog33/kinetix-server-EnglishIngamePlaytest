@@ -122,6 +122,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif (npcHandler:getTopic(playerId) == 3) and creature:getItemCount(12173) >= 7 then
 			npcHandler:say("Good hunt. That will be enough to help us uhm... get through the winter yes. Now if you want to help us getting even more lucky charms, you can always ask.", npc, creature)
 			creature:removeItem(12173, 7)
+			creature:addAchievement("Bunny Slipped")
 			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Mission03, 2)
 			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Questline, 4) -- quest log
 			creature:setStorageValue(Storage.Quest.U8_7.RottinWoodAndTheMarriedMen.Time, os.time() + (20 * 3600)) -- 20 hours

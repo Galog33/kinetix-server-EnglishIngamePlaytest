@@ -16,11 +16,11 @@ monster("Fruit Drop", {
 
 	says = { "You're very sweet!", "Have you ever seen the Big Ice Cream Machine?", "Hello, sweetie!" },
 
-	resists = { physical = 20, earth = 40, fire = -10, holy = 10, death = 20 },
+	resists = { energy = 10, earth = 5, ice = 10, holy = 5, death = -5 },
 
 	attacks = {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 8, defense = 5, mitigation = 0.36,
+	armor = 8, defense = 5, mitigation = 0.56,
 })

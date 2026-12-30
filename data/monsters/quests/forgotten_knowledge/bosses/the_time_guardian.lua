@@ -30,25 +30,32 @@ monster("The Time Guardian", {
 		{ 7439 }, -- berserk potion
 		{ 3041 }, -- blue gem
 		{ 3038 }, -- green gem
+		{ 22721 }, -- gold token
+		{ 22516 }, -- silver token
+		{ "cluster of solace", chance = 26.9 },
+		{ "diamond sceptre", chance = 17.8 },
+		{ 3039, chance = 17.3 }, -- red gem
+		{ 281, chance = 15.6 }, -- giant shimmering pearl
+		{ "huge chunk of crude iron", chance = 9.62 },
+		{ "glacier kilt", chance = 8.89 },
+		{ "glacier robe", chance = 6.67 },
 		{ 12306, chance = 2 }, -- leather whip
 		{ 11454, chance = 2 }, -- luminous orb
 		{ 5904, chance = 2 }, -- magic sulphur
-		{ 821, chance = 1 }, -- magma legs
 		{ 7440, chance = 2 }, -- mastermind potion
 		{ 3098, chance = 2 }, -- ring of healing
 		{ 3036, chance = 2 }, -- violet gem
 		{ 3037, chance = 2 }, -- yellow gem
+		{ 821, chance = 1 }, -- magma legs
 		{ 10323, chance = 1 }, -- guardian boots
 		{ 3324, chance = 1 }, -- skull staff
 		{ 3081, chance = 1 }, -- stone skin amulet
 		{ 10323, chance = 1 }, -- guardian boots
-		{ 24956, chance = 0.5, unique = true }, -- part of a rune
 		{ 8076, chance = 1 }, -- spellscroll of prophecies
+		{ 24956, chance = 0.5, unique = true }, -- part of a rune
 		{ 5809, chance = 0.1, unique = true }, -- soul stone
 		{ 3439, chance = 0.1 }, -- phoenix shield
 		{ 7417, chance = 0.1 }, -- runed sword
-		{ 22721 }, -- gold token
-		{ 22516 }, -- silver token
 	},
 
 	resists = { energy = 80, earth = 80, fire = 80, ["life drain"] = 80, ["mana drain"] = 80, drown = 80, ice = 80, holy = 80, death = 80 },

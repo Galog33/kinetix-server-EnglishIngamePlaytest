@@ -31,5 +31,5 @@ monster("Mammoth", {
 		{ "melee", damage = { 0, 110 } },
 	},
 
-	armor = 20, defense = 25, mitigation = 0.41,
+	armor = 20, defense = 25, mitigation = 0.64,
 })

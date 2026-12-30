@@ -13,8 +13,11 @@ monster("Lava Lurker", {
 	retarget = { every = 5, chance = 8 },
 	avoids = { "energy", "poison" },
 
+	says = { "wobble wobble", "hot hot hot!" },
+
 	loot = {
 		{ 676, chance = 14.62, count = 2 }, -- small enchanted ruby
+		{ "might ring", chance = 0.0278 },
 	},
 
 	resists = { fire = 100 },
@@ -27,5 +30,5 @@ monster("Lava Lurker", {
 		{ element = "fire", damage = { 0, 100 }, every = 1, chance = 12, range = 7, length = 6, effect = "burning" },
 	},
 
-	armor = 82, defense = 33, mitigation = 2.16,
+	armor = 82, defense = 33, mitigation = 3.45,
 })

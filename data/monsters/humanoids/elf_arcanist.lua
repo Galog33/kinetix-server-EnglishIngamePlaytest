@@ -55,7 +55,7 @@ monster("Elf Arcanist", {
 		{ element = "death", damage = { 70, 85 }, chance = 10, range = 7, effect = "death area", missile = "sudden death" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.51,
+	armor = 15, defense = 15, mitigation = 0.8,
 	defenses = {
 		{ heals = { 40, 60 }, chance = 15, effect = "blue magic" },
 	},

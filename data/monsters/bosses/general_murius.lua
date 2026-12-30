@@ -25,8 +25,12 @@ monster("General Murius", {
 		{ "chain legs", chance = 23.08 },
 		{ 7401, chance = 23.08 }, -- minotaur trophy
 		{ "power bolt", chance = 23.08, count = 7 },
+		{ "chain armor", chance = 8.7 }, -- ASSUMED(15.40): the chance
 		{ "fishing rod", chance = 7.69 },
 		{ "strong health potion", chance = 7.69 },
+		{ "scale armor", chance = 5.5 }, -- ASSUMED(15.40): the chance
+		{ "steel shield", chance = 1.9 }, -- ASSUMED(15.40): the chance
+		{ "wand of cosmic energy", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = 20 },

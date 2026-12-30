@@ -10,25 +10,25 @@ monster("Dwarf Geomancer", {
 	},
 
 	prefers = { nearest = 100 },
-	distance = 4, flees_below = 110, steady = 70,
+	distance = 4, flees_below = 150, steady = 70,
 	avoids = { "energy", "poison" },
 
 	says = { "Hail Durin!", "Earth is the strongest element.", "Dust to dust." },
 
 	loot = {
-		{ "small sapphire", chance = 0.71 },
-		{ "gold coin", chance = 50, count = 35 },
-		{ 3046, chance = 14 }, -- magic light wand
-		{ 3059, chance = 0.36 }, -- spellbook
-		{ 3097, chance = 0.53 }, -- dwarven ring
-		{ "blank rune", chance = 33 },
-		{ "clerical mace", chance = 1.12 },
-		{ "pear", chance = 25 },
+		{ "gold coin", chance = 75.2, count = 35 },
 		{ "white mushroom", chance = 60, count = 2 },
-		{ "iron ore", chance = 0.12 },
-		{ "terra boots", chance = 0.47 },
+		{ "blank rune", chance = 33 },
+		{ "pear", chance = 25 },
+		{ 3046, chance = 14 }, -- magic light wand
 		{ "geomancer's robe", chance = 8 },
 		{ "geomancer's staff", chance = 7 },
+		{ "clerical mace", chance = 1.12 },
+		{ "small sapphire", chance = 0.71 },
+		{ 3097, chance = 0.53 }, -- dwarven ring
+		{ "terra boots", chance = 0.47 },
+		{ 3059, chance = 0.36 }, -- spellbook
+		{ "iron ore", chance = 0.12 },
 	},
 
 	resists = { energy = 10, earth = 20, fire = 60, ice = -5, holy = 10, death = -10 },
@@ -39,7 +39,7 @@ monster("Dwarf Geomancer", {
 		{ element = "mana drain", damage = { 50, 80 }, chance = 10, range = 7 },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.91,
+	armor = 15, defense = 15, mitigation = 1.44,
 	defenses = {
 		{ heals = { 75, 125 }, chance = 40, effect = "blue magic" },
 	},

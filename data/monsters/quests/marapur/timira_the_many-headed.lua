@@ -18,11 +18,10 @@ monster("Timira the Many-Headed", {
 		{ "crystal coin", count = 22 },
 		{ "ultimate mana potion", chance = 32.653, count = 14 },
 		{ "ultimate health potion", chance = 30.612, count = 14 },
-		{ "bullseye potion", chance = 24.49, count = 5 },
 		{ "berserk potion", chance = 22.449, count = 5 },
 		{ "mastermind potion", chance = 18.367, count = 5 },
-		{ "naga basin", chance = 12.245 },
 		{ 49271, chance = 18.367, count = 5 }, -- transcendence potion
+		{ "bullseye potion", chance = 15.7, count = 5 },
 		{ "piece of timira's sensors", chance = 10.204 },
 		{ "giant amethyst", chance = 6.122 },
 		{ "giant ruby", chance = 4.082 },
@@ -30,6 +29,7 @@ monster("Timira the Many-Headed", {
 		{ "one of timira's many heads", chance = 2.041 },
 		{ "giant sapphire", chance = 2.041 },
 		{ "giant topaz", chance = 2.041 },
+		{ "naga basin", chance = 1.42 },
 		{ "dawnfire sherwani", chance = 0.2 },
 		{ "dawnfire pantaloons", chance = 0.2 },
 		{ "frostflower boots", chance = 0.2 },
@@ -60,5 +60,5 @@ monster("Timira the Many-Headed", {
 		{ element = "energy", damage = { 230, 450 }, every = 5, chance = 60, range = 1, radius = 1, effect = "energy hit", missile = "energy ball", aim = "target" },
 	},
 
-	armor = 82, defense = 60, mitigation = 2.07,
+	armor = 82, defense = 60, mitigation = 3.3,
 })

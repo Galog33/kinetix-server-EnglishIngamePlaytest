@@ -2,9 +2,7 @@ local npcHandler = npc("Karl", {
 	job = "banker",
 	outfit = { look = 128, head = 58, body = 49, legs = 70, feet = 115 },
 	shop = {
-		{ "bottle of whisper beer", buy = 80 },
 		{ "mug of beer", id = 2880, buy = 20, count = 3 },
-		{ "vial of beer", id = 2874, buy = 20, count = 3 },
 	},
 	messages = {
 		walkaway = "Please come back, but don't tell others.",

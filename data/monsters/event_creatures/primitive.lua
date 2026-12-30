@@ -49,5 +49,5 @@ monster("Primitive", {
 		{ becomes = { monster = "primitive", lasts = 10 }, every = 1, chance = 2, radius = 4, effect = "energy loss" },
 	},
 
-	armor = 20, defense = 25, mitigation = 0.43,
+	armor = 20, defense = 25, mitigation = 0.69,
 })

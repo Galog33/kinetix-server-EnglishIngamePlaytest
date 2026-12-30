@@ -22,7 +22,7 @@ npc("Velvet", {
 		{ "small turquoise pillow", buy = 20 },
 		{ "small white pillow", buy = 20 },
 		{ "white tapestry", id = 2667, buy = 25 },
-		{ "yellow pillow", buy = 25 },
+		{ "yellow pillow", id = 2397, buy = 25 },
 		{ "yellow tapestry", id = 2650, buy = 25 },
 	},
 })

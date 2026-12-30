@@ -11,21 +11,23 @@ monster("Lumbering Carnivor", {
 
 	avoids = { "fire" },
 
+	says = { "Me clomping!", "Vroosh!!!", "Stampede!" },
+
 	loot = {
-		{ "platinum coin", chance = 64.77, count = 3 },
-		{ "blue glass plate", chance = 20.84, count = 3 },
-		{ "axe", chance = 14.62 },
-		{ "ice rapier", chance = 7.6 },
-		{ 3264, chance = 5.5 }, -- sword
-		{ 281, chance = 1.83 }, -- giant shimmering pearl (green)
-		{ "green gem", chance = 1.68 },
+		{ "platinum coin", chance = 100, count = 3 },
+		{ "blue glass plate", chance = 33.1, count = 3 },
+		{ "axe", chance = 22.4 },
+		{ "ice rapier", chance = 11.2 },
+		{ 3264, chance = 7.97 }, -- sword
+		{ 282, chance = 3.03 }, -- giant shimmering pearl
+		{ "green gem", chance = 2.86 },
+		{ "glorious axe", chance = 2.64 },
+		{ "green crystal shard", chance = 2.13 },
 		{ "violet gem", chance = 1.56 },
-		{ "glorious axe", chance = 1.53 },
 		{ "two handed sword", chance = 1.49 },
-		{ "blue robe", chance = 0.76 },
 		{ "blue gem", chance = 0.99 },
 		{ "fur armor", chance = 0.95 },
-		{ "green crystal shard", chance = 0.92 },
+		{ "blue robe", chance = 0.76 },
 		{ "focus cape", chance = 0.08 },
 	},
 
@@ -37,7 +39,7 @@ monster("Lumbering Carnivor", {
 		{ element = "physical", damage = { 100, 150 }, chance = 10, radius = 4, effect = "groundshaker" },
 	},
 
-	armor = 65, defense = 20, mitigation = 1.82,
+	armor = 65, defense = 20, mitigation = 2.9,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
 	},

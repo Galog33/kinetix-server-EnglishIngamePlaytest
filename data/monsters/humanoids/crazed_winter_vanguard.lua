@@ -43,5 +43,5 @@ monster("Crazed Winter Vanguard", {
 		{ element = "ice", damage = { 250, 300 }, every = 3.5, chance = 20, radius = 3, effect = "ice area" },
 	},
 
-	armor = 77, defense = 20, mitigation = 2.16,
+	armor = 77, defense = 20, mitigation = 3.45,
 })

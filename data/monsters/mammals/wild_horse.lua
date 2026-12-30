@@ -15,5 +15,5 @@ monster("Wild Horse", {
 
 	says = { "Weeeeheeeeeee", "*snort*", "*Weeeeheeeeaaa*" },
 
-	armor = 10, defense = 5,
+	armor = 2, defense = 5, mitigation = 0.08,
 })

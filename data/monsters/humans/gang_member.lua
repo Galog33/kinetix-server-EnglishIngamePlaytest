@@ -24,9 +24,11 @@ monster("Gang Member", {
 
 	loot = {
 		{ "gold coin", chance = 50.11, count = 30 },
-		{ 3093, chance = 0.74 }, -- club ring
-		{ "studded legs", chance = 5.22 },
 		{ "leather legs", chance = 15.33 },
+		{ "mace", chance = 9.73 },
+		{ "brown bread", chance = 5.44 },
+		{ "studded legs", chance = 5.22 },
+		{ 3093, chance = 0.74 }, -- club ring
 	},
 
 	resists = { death = -5 },
@@ -35,5 +37,5 @@ monster("Gang Member", {
 		{ "melee", damage = { 0, 70 } },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.38,
+	armor = 8, defense = 15, mitigation = 0.6,
 })

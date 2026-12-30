@@ -14,21 +14,25 @@ monster("Meandering Mushroom", {
 	steady = 85,
 	avoids = { "fire", "energy" },
 
+	says = { "*schlob*", "WRRRBLE!!!" },
+
 	loot = {
-		{ "crystal coin", chance = 10.932 },
-		{ "lichen gobbler", chance = 8.483 },
-		{ "white mushroom", chance = 12.088, count = 3 },
-		{ "rotten roots", chance = 9.106 },
+		{ "crystal coin", chance = 52.7 },
 		{ "wand of decay", chance = 13.641 },
-		{ 3039, chance = 9.678 }, -- red gem
-		{ "worm sponge", chance = 9.948 },
+		{ "white mushroom", chance = 12.088, count = 3 },
 		{ "dark mushroom", chance = 11.451, count = 3 },
-		{ "yellow gem", chance = 12.574 },
+		{ 3039, chance = 9.678 }, -- red gem
+		{ "rotten roots", chance = 9.106 },
+		{ "lichen gobbler", chance = 8.483 },
 		{ "brown mushroom", chance = 5.972, count = 3 },
-		{ "terra amulet", chance = 12.203 },
+		{ "terra amulet", chance = 4.39 },
+		{ "yellow gem", chance = 3.88 },
+		{ "worm sponge", chance = 3.62 },
+		{ "assassin dagger", chance = 0.258 },
 	},
 
 	resists = { energy = 25, earth = -20, fire = -10, ice = 40, holy = -15, death = 50 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 1150 } },
@@ -38,5 +42,5 @@ monster("Meandering Mushroom", {
 		{ "largeblackring", damage = { 900, 1500 }, chance = 10 },
 	},
 
-	armor = 115, defense = 115, mitigation = 3.19,
+	armor = 115, defense = 115, mitigation = 5.12,
 })

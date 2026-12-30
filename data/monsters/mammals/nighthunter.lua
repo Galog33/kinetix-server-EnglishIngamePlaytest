@@ -1,5 +1,5 @@
 local beast = {
-	health = 19200, experience = 12647, speed = 205,
+	health = 19200, experience = 13600, speed = 205,
 	outfit = { look = 1552, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39299,
 
@@ -26,7 +26,7 @@ local beast = {
 		{ "Stone Skin Amulet", chance = 0.85 },
 	},
 
-	resists = { physical = -10, earth = 15, holy = -25, death = 20 },
+	resists = { physical = -10, energy = -5, earth = 15, ice = -5, holy = -15, death = 20 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -35,7 +35,7 @@ local beast = {
 		{ "nighthunter wave", damage = { 600, 775 }, every = 5, chance = 25 },
 	},
 
-	armor = 81, defense = 85, mitigation = 2.28,
+	armor = 81, defense = 85, mitigation = 3.64,
 }
 
 monster("Nighthunter", beast)

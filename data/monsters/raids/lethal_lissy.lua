@@ -9,16 +9,19 @@ monster("Lethal Lissy", {
 	steady = 50,
 
 	loot = {
-		{ "small diamond", chance = 12.5 },
-		{ "meat", chance = 18.75, count = 3 },
+		{ 6100 }, -- lethal lissy's shirt
+		{ 3114, chance = 81.25, count = 2 }, -- skull
+		{ "plate armor", chance = 56.25 },
 		{ "gold coin", chance = 50, count = 60 },
 		{ "gold coin", chance = 50, count = 61 },
-		{ 3114, chance = 81.25, count = 2 }, -- skull
-		{ "pirate backpack", chance = 6.25 },
-		{ "plate armor", chance = 56.25 },
-		{ "knight armor", chance = 12.5 },
 		{ "very old piece of paper", chance = 25 },
-		{ 6100 }, -- lethal lissy's shirt
+		{ "meat", chance = 18.75, count = 3 },
+		{ "small diamond", chance = 12.5 },
+		{ "knight armor", chance = 12.5 },
+		{ "great health potion", chance = 10 }, -- ASSUMED(15.40): the chance
+		{ "double axe", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "pirate backpack", chance = 6.25 },
+		{ "protection amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -27,7 +30,7 @@ monster("Lethal Lissy", {
 		{ "melee", damage = { 0, 250 } },
 	},
 
-	armor = 35, defense = 50, mitigation = 1.2,
+	armor = 35, defense = 50, mitigation = 1.91,
 	defenses = {
 		{ heals = { 200, 250 }, every = 6, chance = 65, effect = "blue magic" },
 	},

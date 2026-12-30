@@ -30,5 +30,5 @@ monster("Elvira Hammerthrust", {
 		{ "melee", damage = { 0, 140 } },
 	},
 
-	armor = 15, defense = 30, mitigation = 1.02,
+	armor = 15, defense = 30, mitigation = 1.63,
 })

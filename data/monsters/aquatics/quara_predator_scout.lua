@@ -35,5 +35,5 @@ monster("Quara Predator Scout", {
 		{ "melee", damage = { 0, 193 }, effect = "blood" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.04,
+	armor = 30, defense = 30, mitigation = 1.65,
 })

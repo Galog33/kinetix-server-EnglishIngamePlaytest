@@ -27,7 +27,7 @@ monster("Monstor", {
 		{ element = "life drain", damage = { 66, 85 }, chance = 30, length = 6, spread = 3, effect = "green magic" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.5,
+	armor = 15, defense = 15, mitigation = 0.8,
 	defenses = {
 		{ heals = { 90, 200 }, chance = 30, effect = "burning" },
 	},

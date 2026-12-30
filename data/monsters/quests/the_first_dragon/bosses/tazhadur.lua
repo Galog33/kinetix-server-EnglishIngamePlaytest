@@ -10,18 +10,22 @@ monster("Tazhadur", {
 	retarget = false,
 
 	loot = {
-		{ 3031, chance = 97, count = 51 }, -- gold coin
-		{ 5920, chance = 50 }, -- green dragon scale
 		{ 24938 }, -- dragon tongue
+		{ 24940 }, -- tooth of tazhadur
+		{ 3031, chance = 97, count = 51 }, -- gold coin
+		{ 24937, chance = 80, count = 2 }, -- dragon blood
+		{ 5920, chance = 50 }, -- green dragon scale
 		{ 3386, chance = 25 }, -- dragon scale mail
 		{ 3322, chance = 25 }, -- dragon hammer
 		{ 3416, chance = 25 }, -- dragon shield
 		{ 3085, chance = 25 }, -- dragon necklace
 		{ 3583, chance = 25 }, -- dragon ham
 		{ 5877, chance = 25 }, -- green dragon leather
-		{ 24937, chance = 80, count = 2 }, -- dragon blood
 		{ 3275, chance = 25 }, -- double axe
-		{ 24940 }, -- tooth of tazhadur
+		{ "small diamond", chance = 6.9 }, -- ASSUMED(15.40): the chance
+		{ "strong health potion", chance = 6.8 }, -- ASSUMED(15.40): the chance
+		{ "dragonbone staff", chance = 3.6 }, -- ASSUMED(15.40): the chance
+		{ "wand of inferno", chance = 2.2 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 20, earth = 50, fire = 100, ice = -10, holy = -5 },

@@ -18,15 +18,17 @@ monster("Massive Energy Elemental", {
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 91 },
-		{ "small amethyst", chance = 3.27, count = 3 },
 		{ "strong mana potion", chance = 17.45 },
+		{ "flash arrow", chance = 8.84, count = 15 },
+		{ 8895, chance = 7.34 }, -- rusted armor
 		{ "great mana potion", chance = 5.45 },
+		{ "small amethyst", chance = 3.27, count = 3 },
 		{ "lightning pendant", chance = 0.73 },
-		{ "lightning legs", chance = 0.15 },
-		{ "spellbook of warding", chance = 0.36 },
 		{ "wand of starstorm", chance = 0.73 },
-		{ 8895, chance = 0.73 }, -- rusted armor
 		{ "shockwave amulet", chance = 0.5 },
+		{ "might ring", chance = 0.408 },
+		{ "spellbook of warding", chance = 0.36 },
+		{ "lightning legs", chance = 0.15 },
 	},
 
 	resists = { physical = 50, energy = 100, earth = -5, fire = 100, ice = 100, holy = 20, death = 20 },
@@ -39,7 +41,7 @@ monster("Massive Energy Elemental", {
 		{ "massive energy elemental electrify", chance = 20 },
 	},
 
-	armor = 35, defense = 20, mitigation = 1.04,
+	armor = 35, defense = 20, mitigation = 1.65,
 	defenses = {
 		{ heals = { 190, 250 }, chance = 5, effect = "blue magic" },
 	},

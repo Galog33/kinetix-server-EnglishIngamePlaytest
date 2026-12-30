@@ -6,8 +6,6 @@ local npcHandler = npc("Snake Eye", {
 		{ "meat", buy = 6 },
 		{ "mug of beer", id = 2880, buy = 5, count = 3 },
 		{ "mug of wine", id = 2880, buy = 6, count = 2 },
-		{ "vial of beer", id = 2874, buy = 5, count = 3 },
-		{ "vial of wine", id = 2874, buy = 6, count = 2 },
 	},
 })
 

@@ -37,5 +37,5 @@ monster("Swamp Troll", {
 		{ "melee", damage = { 0, 13 }, over_time = { condition = "poison", total = 1, every = 4 } },
 	},
 
-	armor = 6, defense = 15, mitigation = 0.25,
+	armor = 6, defense = 15, mitigation = 0.4,
 })

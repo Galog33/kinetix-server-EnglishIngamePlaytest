@@ -5,6 +5,12 @@ local BABY_ROTWORM = 10026
 npc("Humgolf", {
 	job = "trader",
 	outfit = { look = 69 },
+	shop = {
+		{ "dead rat", id = 3994, sell = 2 },
+		{ "ham", id = 3582, sell = 4 },
+		{ "meat", sell = 2 },
+		{ "tentacle piece", sell = 5000 },
+	},
 	messages = {
 		greet = "|PLAYERNAME|, good day .. or night, whatever.",
 	},

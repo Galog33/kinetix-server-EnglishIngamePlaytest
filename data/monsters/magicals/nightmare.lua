@@ -23,21 +23,21 @@ monster("Nightmare", {
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 55 },
-		{ "platinum coin", chance = 2.564, count = 3 },
-		{ "boots of haste", chance = 0.337 },
-		{ "war axe", chance = 0.095 },
-		{ "knight legs", chance = 0.961 },
-		{ "ancient shield", chance = 0.99 },
-		{ "power bolt", chance = 9.09, count = 4 },
-		{ "ham", chance = 29, count = 2 },
-		{ "mysterious voodoo skull", chance = 0.123 },
+		{ "ham", chance = 29 },
 		{ "soul orb", chance = 20 },
-		{ 6299, chance = 1.298 }, -- death ring
-		{ "demonic essence", chance = 10 },
-		{ "skeleton decoration", chance = 0.337 },
 		{ "flask of demonic blood", chance = 19.666, count = 2 },
 		{ "essence of a bad dream", chance = 15.24 },
+		{ "demonic essence", chance = 10 },
 		{ "scythe leg", chance = 9.09 },
+		{ "platinum coin", chance = 2.564, count = 3 },
+		{ 6299, chance = 1.298 }, -- death ring
+		{ "power bolt", chance = 1.19, count = 4 },
+		{ "ancient shield", chance = 0.99 },
+		{ "knight legs", chance = 0.961 },
+		{ "boots of haste", chance = 0.337 },
+		{ "skeleton decoration", chance = 0.337 },
+		{ "mysterious voodoo skull", chance = 0.123 },
+		{ "war axe", chance = 0.095 },
 	},
 
 	resists = { energy = 20, earth = 100, fire = 20, ["life drain"] = 100, ice = 10, holy = -25, death = 100 },
@@ -49,7 +49,7 @@ monster("Nightmare", {
 		{ element = "earth", damage = { 150, 350 }, chance = 20, range = 7, radius = 4, effect = "poison area", missile = "poison", aim = "target" },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.7,
+	armor = 25, defense = 25, mitigation = 1.09,
 	defenses = {
 		{ heals = { 60, 100 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },

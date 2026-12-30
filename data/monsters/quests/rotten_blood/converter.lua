@@ -3,7 +3,7 @@ monster("Converter", {
 	outfit = { look = 1623 },
 	race = "undead",
 	corpse = 43567,
-	illusionable = true, pushes_creatures = false,
+	pushes_creatures = false,
 
 	bestiary = {
 		number = 2379, class = "elemental", kills = { 200, 2000, 5000 }, points = 100, stars = 5,
@@ -13,16 +13,21 @@ monster("Converter", {
 	steady = 80,
 	avoids = { "fire" },
 
+	says = { "ZZZZRRR!!" },
+
 	loot = {
-		{ "crystal coin", chance = 4.142 },
-		{ "darklight obsidian axe", chance = 5.515 },
-		{ "darklight matter", chance = 5.486 },
+		{ "crystal coin", chance = 61 },
+		{ "darklight obsidian axe", chance = 9.61 },
 		{ "darklight core", chance = 8.486 },
 		{ "wand of starstorm", chance = 6.967 },
-		{ "blue gem", chance = 7.423 },
-		{ "ultimate health potion", chance = 7.802, count = 5 },
-		{ "focus cape", chance = 5.5 },
-		{ "white gem", chance = 11.51 },
+		{ "ultimate health potion", chance = 4.15, count = 5 },
+		{ "darklight matter", chance = 2.84 },
+		{ "focus cape", chance = 2.55 },
+		{ "ultimate mana potion", chance = 1.89, count = 5 },
+		{ "might ring", chance = 1.6 },
+		{ "blue gem", chance = 0.733 },
+		{ "lightning legs", chance = 0.437 },
+		{ "white gem", chance = 0.266 },
 	},
 
 	resists = { physical = -20, energy = -10, earth = 10, fire = 25, holy = 35, death = -15 },
@@ -36,5 +41,5 @@ monster("Converter", {
 		{ "energy chain", damage = { 800, 1200 }, every = 3.2, chance = 20 },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.31,
+	armor = 100, defense = 100, mitigation = 5.31,
 })

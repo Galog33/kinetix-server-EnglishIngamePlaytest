@@ -36,7 +36,7 @@ monster("Boogey", {
 		{ element = "physical", damage = { 20, 30 }, every = 1.5, chance = 40, effect = "death area" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.4,
+	armor = 30, defense = 30, mitigation = 0.64,
 	defenses = {
 		{ heals = { 80, 120 }, chance = 25, effect = "blue magic" },
 	},

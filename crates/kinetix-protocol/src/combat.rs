@@ -54,12 +54,12 @@ pub enum Companion {
     /// In hundredths.
     Mana(u8),
     /// Whether the list shows its health, mana and skull.
+    /// ASSUMED(15.40): the client gives no name to it.
     Shown(bool),
     Vocation(u8),
 }
 
 /// Layout read from the 15.40 client (`CREATUREUPDATE`).
-/// ASSUMED(15.40): what each kind means comes from Canary.
 pub fn companion(writer: &mut Writer, creature: u32, news: Companion) {
     let (kind, value) = match news {
         Companion::Mana(percent) => (0x0B, percent),
@@ -161,7 +161,6 @@ pub fn resting(writer: &mut Writer, rests: bool) {
 }
 
 /// What only monks have.
-/// ASSUMED(15.40): Canary's layout; the one of the client was not extracted.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Monk {
     Harmony(u8),

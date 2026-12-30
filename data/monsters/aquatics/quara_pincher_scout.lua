@@ -20,7 +20,7 @@ monster("Quara Pincher Scout", {
 		{ "gold coin", chance = 40, count = 29 },
 		{ "quara pincers", chance = 9.94 },
 		{ "plate armor", chance = 4.17 },
-		{ "small ruby", chance = 3.44 },
+		{ "small ruby", chance = 3.44, count = 2 },
 		{ "halberd", chance = 2.07 },
 		{ "fish fin", chance = 0.8 },
 		{ "life crystal", chance = 0.79 },
@@ -34,5 +34,5 @@ monster("Quara Pincher Scout", {
 		{ slows = { by = 0.6, lasts = 3 }, chance = 20, range = 1, effect = "red magic" },
 	},
 
-	armor = 70, defense = 45, mitigation = 0.91,
+	armor = 70, defense = 45, mitigation = 1.44,
 })

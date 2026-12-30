@@ -11,10 +11,7 @@ local npcHandler = npc("Lily", {
 	},
 	shop = {
 		{ "antidote potion", buy = 50 },
-		{ "blueberry", sell = 1 },
-		{ "cookie", id = 130, sell = 1 },
-		{ "empty potion flask", sell = 5 },
-		{ "empty potion flask", id = 284, sell = 5 },
+		{ "cookie", sell = 1 },
 		{ "empty potion flask", id = 285, sell = 5 },
 		{ "small health potion", buy = 20 },
 		{ "vial", sell = 5 },

@@ -22,12 +22,12 @@ monster("Pirate Ghost", {
 	},
 
 	loot = {
-		{ 2817, chance = 0.91 }, -- blank parchment
 		{ "gold coin", chance = 48, count = 67 },
+		{ "tattered piece of robe", chance = 4.3 },
 		{ 3049, chance = 0.65 }, -- stealth ring
+		{ "stone skin amulet", chance = 0.594 },
 		{ "spike sword", chance = 0.13 },
 		{ "red robe", chance = 0.13 },
-		{ "tattered piece of robe", chance = 4.3 },
 	},
 
 	resists = { physical = 100, earth = 100, ["life drain"] = 100, holy = -25, death = 100 },
@@ -39,7 +39,7 @@ monster("Pirate Ghost", {
 		{ element = "death", damage = { 50, 65 }, chance = 10, range = 7, radius = 3, effect = "red sound", aim = "target" },
 	},
 
-	armor = 30, mitigation = 0.78,
+	armor = 30, mitigation = 1.22,
 	defenses = {
 		{ heals = { 40, 70 }, chance = 5, effect = "blue magic" },
 	},

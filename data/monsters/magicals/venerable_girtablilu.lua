@@ -11,9 +11,11 @@ monster("Venerable Girtablilu", {
 	prefers = { nearest = 100 },
 	distance = 4, steady = 70,
 
+	says = { "We guard the gates of Suon!", "Praised be the Benevolent Sun!", "Stay out of the ruins! You have been warned!" },
+
 	loot = {
 		{ "platinum coin", chance = 70, count = 19 },
-		{ "gold ingot", chance = 15.92, count = 2 },
+		{ "gold ingot", chance = 15.92 },
 		{ "small diamond", chance = 5.36, count = 6 },
 		{ "cyan crystal fragment", chance = 5.21, count = 3 },
 		{ "scorpion charm", chance = 5.21 },
@@ -50,7 +52,7 @@ monster("Venerable Girtablilu", {
 		{ "girtablilu poison wave", damage = { 200, 400 }, chance = 30 },
 	},
 
-	armor = 80, defense = 80, mitigation = 2.16,
+	armor = 80, defense = 80, mitigation = 3.45,
 	defenses = {
 		{ hastens = { by = 0.16, lasts = 4 }, every = 1, chance = 10, effect = "poff" },
 	},

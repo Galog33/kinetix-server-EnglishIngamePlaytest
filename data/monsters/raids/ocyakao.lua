@@ -36,5 +36,5 @@ monster("Ocyakao", {
 		{ element = "physical", damage = { 70, 185 }, chance = 10, range = 7, radius = 3, effect = "hit area", missile = "small stone", aim = "target" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.99,
+	armor = 10, defense = 10, mitigation = 1.58,
 })

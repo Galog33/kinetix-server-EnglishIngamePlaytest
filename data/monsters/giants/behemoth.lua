@@ -15,30 +15,30 @@ monster("Behemoth", {
 	says = { "Crush the intruders!", "You're so little!", "Human flesh -  delicious!" },
 
 	loot = {
-		{ 2893, chance = 0.1 }, -- amphora
-		{ "crystal necklace", chance = 2.53 },
 		{ "gold coin", count = 200 },
-		{ "small amethyst", chance = 6.38, count = 5 },
 		{ "platinum coin", chance = 59.8, count = 5 },
+		{ "meat", chance = 30, count = 6 },
+		{ "battle stone", chance = 14 },
+		{ "double axe", chance = 10.51 },
+		{ "assassin star", chance = 9.75, count = 5 },
+		{ "small amethyst", chance = 6.38, count = 5 },
+		{ "two handed sword", chance = 5.98 },
+		{ "great health potion", chance = 5.12 },
+		{ "dark armor", chance = 4.37 },
+		{ "plate armor", chance = 3.93 },
+		{ "crystal necklace", chance = 2.53 },
+		{ "perfect behemoth fang", chance = 1.09 },
+		{ "giant sword", chance = 1.006 },
 		{ "strange symbol", chance = 0.75 },
 		{ 3116, chance = 0.67 }, -- big bone
-		{ "two handed sword", chance = 5.98 },
-		{ "double axe", chance = 10.51 },
-		{ "giant sword", chance = 1.006 },
-		{ "crowbar", chance = 0.1 },
-		{ "war axe", chance = 0.05 },
-		{ "plate armor", chance = 3.93 },
-		{ "dark armor", chance = 4.37 },
 		{ 3456, chance = 0.65 }, -- pick
+		{ "behemoth claw", chance = 0.464 },
 		{ "steel boots", chance = 0.38 },
-		{ "meat", chance = 30, count = 6 },
-		{ "perfect behemoth fang", chance = 1.09 },
-		{ "behemoth claw", chance = 0.86 },
-		{ "assassin star", chance = 9.75, count = 5 },
 		{ 7396, chance = 0.17 }, -- behemoth trophy
+		{ 2893, chance = 0.1 }, -- amphora
+		{ "crowbar", chance = 0.1 },
 		{ "titan axe", chance = 0.09 },
-		{ "great health potion", chance = 5.12 },
-		{ "battle stone", chance = 14 },
+		{ "war axe", chance = 0.05 },
 	},
 
 	resists = { physical = 10, energy = 10, earth = 80, fire = 30, ice = -10, holy = 30, death = -5 },
@@ -49,7 +49,7 @@ monster("Behemoth", {
 		{ element = "physical", damage = { 0, 200 }, chance = 15, range = 7, missile = "large rock" },
 	},
 
-	armor = 50, defense = 45, mitigation = 1.74,
+	armor = 50, defense = 45, mitigation = 2.76,
 	defenses = {
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

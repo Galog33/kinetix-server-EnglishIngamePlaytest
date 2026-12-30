@@ -19,6 +19,15 @@ monster("The Evil Eye", {
 		{ "gold coin", count = 100 },
 		{ "gold coin", count = 29 },
 		{ "bonelord shield", chance = 13.64 },
+		{ "great mana potion", chance = 13 }, -- ASSUMED(15.40): the chance
+		{ "morning star", chance = 8.5 }, -- ASSUMED(15.40): the chance
+		{ "terra rod", chance = 7.8 }, -- ASSUMED(15.40): the chance
+		{ "longsword", chance = 6.9 }, -- ASSUMED(15.40): the chance
+		{ "small flask of eyedrops", chance = 5.1 }, -- ASSUMED(15.40): the chance
+		{ 3059, chance = 3.5 }, -- spellbook. ASSUMED(15.40): the chance
+		{ "two handed sword", chance = 3.1 }, -- ASSUMED(15.40): the chance
+		{ "steel shield", chance = 1.9 }, -- ASSUMED(15.40): the chance
+		{ "terra mantle", chance = 0.94 }, -- ASSUMED(15.40): the chance
 		{ "bonelord helmet", chance = 0.5 },
 	},
 

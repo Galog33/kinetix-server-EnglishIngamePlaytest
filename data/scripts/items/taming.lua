@@ -13,6 +13,10 @@
 local items = include("items")
 
 local taming = {
+	[54638] = { -- skewered fish. ASSUMED(15.40): what is said
+		of = "Jaracal", mount = "Jaracal", chance = 40, achievement = "Six Steps Ahead", says = "You tamed the jaracal.",
+		flees = "The jaracal bit you and ran away.",
+	},
 	[5907] = { -- slingshot
 		of = "Bear", mount = "War Bear", chance = 20, achievement = "Bearbaiting", says = "You have tamed the war bear.",
 		flees = "The bear ran away.", stays = "The bear is trying to hit you with its claws.",

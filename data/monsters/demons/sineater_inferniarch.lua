@@ -3,10 +3,9 @@ monster("Sineater Inferniarch", {
 	outfit = { look = 1795 },
 	race = "fire",
 	corpse = 50002,
-	prey = false,
 
 	bestiary = {
-		number = 2602, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2602, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4,
 		places = "Azzilon Castle.",
 	},
 
@@ -15,17 +14,17 @@ monster("Sineater Inferniarch", {
 	shouts = { "Kah ... Thul... GROAR!", "Bahrrr... Bharush!" },
 
 	loot = {
-		{ "platinum coin", chance = 5, count = 25 },
+		{ "platinum coin", chance = 100, count = 25 },
+		{ "great mana potion", chance = 6.58 },
 		{ "small ruby", chance = 4.761, count = 2 },
-		{ "demonic core essence", chance = 0.1 },
-		{ "demonic matter", chance = 4.761 },
-		{ "great mana potion", chance = 2.846 },
-		{ 36706, chance = 0.9 }, -- red gem
-		{ "sineater wing", chance = 1 },
-		{ "mummified demon finger", chance = 0.155 },
-		{ "ruby necklace", chance = 1.052 },
-		{ "wand of defiance", chance = 1.846 },
+		{ 36706, chance = 3.55 }, -- red gem
+		{ "demonic core essence", chance = 2.57 },
+		{ "sineater wing", chance = 1.99 },
+		{ "ruby necklace", chance = 1.9 },
+		{ "wand of defiance", chance = 1.11 },
+		{ "mummified demon finger", chance = 1.04 },
 		{ "wooden spellbook", chance = 0.628 },
+		{ "demonic matter", chance = 0.54 },
 	},
 
 	resists = { energy = -10, physical = -5, holy = -5, ice = -5, death = 10, fire = 100, ["life drain"] = 100, ["mana drain"] = 100 },
@@ -39,7 +38,7 @@ monster("Sineater Inferniarch", {
 		{ leaves = "fire field", chance = 10, range = 4, radius = 1, missile = "fire", aim = "target" },
 	},
 
-	armor = 68, defense = 15, mitigation = 1.94,
+	armor = 68, defense = 15, mitigation = 3.08,
 	defenses = {
 		{ heals = { 100, 350 }, chance = 5, effect = "blue magic" },
 	},

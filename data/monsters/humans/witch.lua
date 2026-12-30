@@ -16,21 +16,21 @@ monster("Witch", {
 	says = { "Herba budinia ex!", "Horax Pokti!", "Hihihihi!" },
 
 	loot = {
-		{ 3012, chance = 10.12 }, -- wolf tooth chain
 		{ "gold coin", chance = 64, count = 40 },
-		{ "necrotic rod", chance = 1.14 },
-		{ "garlic necklace", chance = 1 },
-		{ "silver dagger", chance = 0.5 },
-		{ "sickle", chance = 3.91 },
-		{ "leather boots", chance = 4.95 },
-		{ "coat", chance = 2.01 },
-		{ "cape", chance = 4.87 },
 		{ "cookie", chance = 29.75, count = 8 },
-		{ "star herb", chance = 8.95 },
+		{ 3012, chance = 10.12 }, -- wolf tooth chain
 		{ "witch broom", chance = 10 },
+		{ "star herb", chance = 8.95 },
+		{ "leather boots", chance = 4.95 },
+		{ "cape", chance = 4.87 },
+		{ "sickle", chance = 3.91 },
+		{ "garlic necklace", chance = 2.57 },
+		{ "coat", chance = 2.01 },
+		{ "necrotic rod", chance = 1.14 },
+		{ "bag of apple slices", chance = 0.92 },
+		{ "silver dagger", chance = 0.5 },
 		{ "witch hat", chance = 0.08 },
 		{ "stuffed toad", chance = 0.01 },
-		{ "bag of apple slices", chance = 0.92 },
 	},
 
 	resists = { physical = -5, energy = 100, earth = 20, death = -5 },
@@ -43,5 +43,5 @@ monster("Witch", {
 		{ becomes = { monster = "green frog", lasts = 2 }, chance = 1, range = 5, aim = "target" },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.3,
+	armor = 8, defense = 15, mitigation = 0.48,
 })

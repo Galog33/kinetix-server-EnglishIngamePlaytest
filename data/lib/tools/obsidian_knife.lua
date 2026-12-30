@@ -9,7 +9,7 @@ local fireworks, items = include("items/fireworks"), include("items")
 ------------------------------------------------------------------- corpses
 
 local MINOTAUR, LIZARD = 5878, 5876 -- leather
-local GREEN, RED, FUR, HORN, MEAT = 5877, 5948, 5893, 5925, 22186
+local GREEN, RED, FUR, HORN, MEAT, STEAK = 5877, 5948, 5893, 5925, 22186, 10219
 
 -- What it gives, the corpse after it and how often in a hundred, from what
 -- players wrote down. Each kind has two: as it falls and some seconds later.
@@ -38,6 +38,8 @@ local corpses = {
 	[4062] = { RED, 4063, 7.9 }, [5984] = { RED, 4063, 7.9 }, -- dragon lord
 	[4112] = { FUR, 4113, 9.4 }, [5999] = { FUR, 4113, 9.4 }, -- behemoth
 	[4212] = { HORN, 4213, 5.6 }, [6030] = { HORN, 4213, 5.6 }, -- bonebeast
+	-- ASSUMED(15.40): players only tell that a few caimans may be needed.
+	[10221] = { STEAK, 10222, 40 }, -- killer caiman
 	[22743] = { MEAT, 22744, 48.5 }, [22742] = { MEAT, 22744, 48.5 }, -- clomp
 }
 

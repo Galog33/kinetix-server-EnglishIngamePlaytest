@@ -8,7 +8,7 @@ npc("Baxter", {
 		{ "bricklayers kit", id = 7785, buy = 100 },
 		{ "broken helmet", sell = 20 },
 		{ "broken shamanic staff", sell = 35 },
-		{ "dead rat", id = 2418, sell = 1 },
+		{ "dead rat", id = 3994, sell = 1 },
 		{ "orc leather", sell = 30 },
 		{ "orc tooth", sell = 150 },
 		{ "orcish gear", sell = 85 },

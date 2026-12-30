@@ -2,14 +2,14 @@ monster("Deepling Spellsinger", {
 	health = 850, experience = 1000, speed = 95,
 	outfit = { look = 443 },
 	corpse = 13771,
-	pushes_items = false,
+
 
 	bestiary = {
 		number = 772, class = "aquatic", kills = { 50, 500, 1000 }, points = 25, stars = 3,
 		places = "Fiehonja.",
 	},
 
-	flees_below = 60, steady = 60,
+	flees_below = 45, steady = 60,
 	avoids = { "energy", "poison" },
 	side = "deepling", fights = { "player", "deathling" },
 
@@ -43,5 +43,5 @@ monster("Deepling Spellsinger", {
 		{ "deepling spellsinger skill reducer", chance = 5, range = 5 },
 	},
 
-	armor = 42, defense = 25, mitigation = 1.29,
+	armor = 42, defense = 25, mitigation = 2.04,
 })

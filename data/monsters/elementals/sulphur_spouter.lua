@@ -1,5 +1,5 @@
 monster("Sulphur Spouter", {
-	health = 19000, experience = 11517, speed = 180,
+	health = 19000, experience = 12381, speed = 180,
 	outfit = { look = 1547 },
 	corpse = 39279,
 
@@ -18,7 +18,8 @@ monster("Sulphur Spouter", {
 		{ "Crystal Coin", chance = 22.31, count = 2 },
 		{ "Ultimate Mana Potion", chance = 12.89, count = 2 },
 		{ "Yellow Gem", chance = 2.82 },
-		{ 282, chance = 2.45 }, -- Giant Shimmering Pearl (Green)
+		{ 281, chance = 2.59 }, -- giant shimmering pearl
+		{ "might ring", chance = 2.44 },
 		{ "Slightly Rusted Legs", chance = 2.42 },
 		{ "Knight Legs", chance = 2.36 },
 		{ 3039, chance = 2.19 }, -- Red Gem
@@ -38,5 +39,5 @@ monster("Sulphur Spouter", {
 		{ "sulphur spouter wave", damage = { 650, 900 }, every = 4.5, chance = 30 },
 	},
 
-	armor = 84, defense = 110, mitigation = 2.05,
+	armor = 84, defense = 110, mitigation = 3.26,
 })

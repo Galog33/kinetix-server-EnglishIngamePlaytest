@@ -11,24 +11,26 @@ monster("Mycobiontic Beetle", {
 
 	retarget = { every = 5, chance = 10 },
 
+	says = { "*Gzzzrl!*" },
+
 	loot = {
-		{ "crystal coin", chance = 11.761 },
-		{ "ultimate health potion", chance = 32.734, count = 5 },
-		{ "serpent sword", chance = 24.409 },
-		{ "glacier mask", chance = 16.589 },
-		{ "small sapphire", chance = 26.155, count = 3 },
-		{ "organic acid", chance = 8.838 },
+		{ "crystal coin", chance = 57.7 },
+		{ "ultimate health potion", chance = 24.2, count = 5 },
 		{ "rotten roots", chance = 19.616 },
+		{ "small ruby", chance = 18.587, count = 3 },
 		{ "scarab coin", chance = 17.346, count = 3 },
 		{ "buckle", chance = 17.346 },
 		{ "rotten vermin ichor", chance = 17.346 },
 		{ "violet gem", chance = 14.319 },
 		{ "blue gem", chance = 12.048 },
-		{ "small ruby", chance = 18.587, count = 3 },
+		{ "organic acid", chance = 8.838 },
+		{ "serpent sword", chance = 7.88 },
+		{ "glacier mask", chance = 6.71 },
+		{ "small sapphire", chance = 6.06 },
 	},
 
 	resists = { physical = 25, energy = -10, earth = 60, fire = 35, ice = -25, holy = -5 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 1600 } },
@@ -39,5 +41,5 @@ monster("Mycobiontic Beetle", {
 		{ "largepoisonring", damage = { 900, 1300 }, chance = 10 },
 	},
 
-	armor = 116, defense = 116, mitigation = 2.92,
+	armor = 116, defense = 116, mitigation = 4.68,
 })

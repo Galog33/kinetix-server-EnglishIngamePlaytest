@@ -14,26 +14,27 @@ monster("Sea Serpent", {
 	shouts = { "CHHHRRRR", "HISSSS" },
 
 	loot = {
-		{ "small sapphire", chance = 5.6, count = 3 },
+		{ "dragon ham", chance = 60, count = 2 },
 		{ "gold coin", chance = 38, count = 100 },
 		{ "gold coin", chance = 30, count = 100 },
 		{ "gold coin", chance = 30, count = 36 },
 		{ "platinum coin", chance = 25, count = 3 },
-		{ 3049, chance = 0.4 }, -- stealth ring
-		{ 3098, chance = 1.1 }, -- ring of healing
-		{ "serpent sword", chance = 4.2 },
+		{ "sea serpent scale", chance = 10.2 },
 		{ "plate legs", chance = 7.15 },
-		{ "dragon ham", chance = 60, count = 2 },
+		{ "small sapphire", chance = 5.6, count = 3 },
 		{ "strong health potion", chance = 5.5 },
+		{ "serpent sword", chance = 4.2 },
 		{ "strong mana potion", chance = 3.85 },
+		{ "spirit cloak", chance = 2.9 },
+		{ 3098, chance = 1.1 }, -- ring of healing
+		{ "northwind rod", chance = 0.93 },
 		{ "great mana potion", chance = 0.92 },
 		{ "glacier amulet", chance = 0.88 },
 		{ "glacier kilt", chance = 0.43 },
-		{ "spirit cloak", chance = 2.9 },
+		{ 3049, chance = 0.4 }, -- stealth ring
 		{ "focus cape", chance = 0.37 },
+		{ "leviathan's amulet", chance = 0.113 },
 		{ "crystalline armor", chance = 0.09 },
-		{ "northwind rod", chance = 0.93 },
-		{ "sea serpent scale", chance = 10.2 },
 	},
 
 	resists = { physical = -10, energy = -5, fire = 30, drown = 100, ice = 100, death = 10 },
@@ -46,7 +47,7 @@ monster("Sea Serpent", {
 		{ "sea serpent drown", chance = 15, range = 5 },
 	},
 
-	armor = 25, defense = 45, mitigation = 1.04,
+	armor = 25, defense = 45, mitigation = 1.65,
 	defenses = {
 		{ heals = { 70, 273 }, chance = 30, effect = "blue magic" },
 		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, effect = "red magic" },

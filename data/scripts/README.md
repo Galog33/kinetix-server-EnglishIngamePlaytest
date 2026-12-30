@@ -71,6 +71,7 @@ on.step_in({
 |---|---|---|
 | `on.laid` | A player places something on top of the item | `player`, `moved`, `item`, `position` |
 | `on.lifted` | A player lifts the item from the ground | `player`, `moved`, `position` |
+| `on.sunk` | A player throws something where it is lost, such as into water. Takes only the callback | `player`, `type`, `count`, `position` |
 | `on.worn`, `on.taken_off` | The item is dressed or taken off | `player`, `item`, `slot` |
 
 ## Players, monsters and server

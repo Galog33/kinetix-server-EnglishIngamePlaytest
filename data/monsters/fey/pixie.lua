@@ -9,7 +9,7 @@ monster("Pixie", {
 		places = "Feyrist.",
 	},
 
-	distance = 4, flees_below = 20,
+	distance = 4, flees_below = 30,
 	avoids = { "fire", "energy", "poison" },
 
 	says = {
@@ -20,28 +20,28 @@ monster("Pixie", {
 	},
 
 	loot = {
-		{ "gold coin", chance = 30, count = 90 },
-		{ "butterfly ring", chance = 0.492 },
-		{ "wooden spellbook", chance = 0.092 },
-		{ "dream blossom staff", chance = 0.092 },
-		{ 3046, chance = 0.492 }, -- magic light wand
-		{ "green mushroom", chance = 0.492 },
-		{ "small enchanted amethyst", chance = 0.492, count = 2 },
-		{ "small topaz", chance = 0.592, count = 2 },
-		{ "rainbow quartz", chance = 0.719, count = 3 },
-		{ "colourful snail shell", chance = 0.719 },
-		{ "star herb", chance = 0.719 },
+		{ "gold coin", chance = 60.1, count = 177 },
+		{ "wild flowers", chance = 18 },
+		{ "dandelion seeds", chance = 14.7 },
+		{ "fresh fruit", chance = 10.1, count = 2 },
 		{ "leaf star", chance = 10, count = 5 },
-		{ "red rose", chance = 30.1 },
-		{ "strong mana potion", chance = 6.8 },
-		{ "wild flowers", chance = 5.155 },
-		{ "great mana potion", chance = 0.591 },
-		{ "dandelion seeds", chance = 5.8 },
-		{ "fresh fruit", chance = 3.4, count = 2 },
+		{ "colourful snail shell", chance = 9.78 },
+		{ "star herb", chance = 4.92 },
+		{ 3046, chance = 4.42 }, -- magic light wand
+		{ "great mana potion", chance = 3.27 },
+		{ "red rose", chance = 3.13 },
+		{ "rainbow quartz", chance = 3.01, count = 3 },
+		{ "small enchanted amethyst", chance = 2.09, count = 2 },
+		{ "green mushroom", chance = 1.69 },
+		{ "strong mana potion", chance = 0.906 },
+		{ "small topaz", chance = 0.592, count = 2 },
+		{ "dream blossom staff", chance = 0.563 },
+		{ "butterfly ring", chance = 0.492 },
+		{ "wooden spellbook", chance = 0.338 },
 	},
 
 	resists = { physical = -5, earth = 60, fire = -10, ice = -5, holy = 60, death = 30 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 250 } },
@@ -51,7 +51,7 @@ monster("Pixie", {
 		{ "pixie skill reducer", chance = 20 },
 	},
 
-	armor = 50, defense = 45,
+	armor = 52, defense = 45, mitigation = 1.65,
 	defenses = {
 		{ heals = { 40, 75 }, chance = 25, effect = "green magic" },
 	},

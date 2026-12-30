@@ -21,18 +21,19 @@ monster("Rahemos", {
 	},
 
 	loot = {
+		{ "ancient rune" },
 		{ "gold coin", chance = 50, count = 90 },
 		{ "gold coin", chance = 50, count = 80 },
 		{ "gold coin", chance = 50, count = 60 },
 		{ "small amethyst", chance = 7, count = 3 },
+		{ "great mana potion", chance = 7 },
+		{ 3098, chance = 4.13 }, -- ring of healing
+		{ "magician hat", chance = 1.77 },
 		{ "violet gem", chance = 0.5 },
 		{ "orb", chance = 0.5 },
 		{ "crystal wand", chance = 0.5 },
-		{ 3098, chance = 7 }, -- ring of healing
-		{ "ancient rune" },
 		{ "twin axe", chance = 0.2 },
-		{ "magician hat", chance = 0.3 },
-		{ "great mana potion", chance = 7 },
+		{ "mini mummy", chance = 0.107 },
 	},
 
 	resists = { energy = 92, earth = 100, fire = 94, ice = 100, holy = -25, death = 100 },

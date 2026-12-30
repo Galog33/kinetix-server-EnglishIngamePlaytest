@@ -17,29 +17,29 @@ monster("Serpent Spawn", {
 	shouts = { "HISSSS" },
 
 	loot = {
-		{ "golden mug", chance = 2.87 },
-		{ "small sapphire", chance = 12 },
 		{ "gold coin", chance = 97.25, count = 239 },
-		{ 3051, chance = 0.59 }, -- energy ring
-		{ 3052, chance = 6.25 }, -- life ring
-		{ "life crystal", chance = 0.8 },
-		{ "snakebite rod", chance = 0.93 },
-		{ "warrior helmet", chance = 0.56 },
-		{ "strange helmet", chance = 0.67 },
-		{ "crown armor", chance = 0.51 },
-		{ 4831, chance = 0.55 }, -- old parchment
-		{ "royal helmet", chance = 0.14 },
-		{ "tower shield", chance = 0.92 },
-		{ "power bolt", chance = 6.2 },
 		{ "green mushroom", chance = 18.2 },
-		{ "charmer's tiara", chance = 0.18 },
+		{ "snake skin", chance = 14.8 },
+		{ "small sapphire", chance = 12 },
+		{ 3052, chance = 6.25 }, -- life ring
+		{ "power bolt", chance = 6.2 },
+		{ 3051, chance = 5.94 }, -- energy ring
+		{ "golden mug", chance = 2.87 },
 		{ "mercenary sword", chance = 2.07 },
-		{ "noble axe", chance = 0.75 },
 		{ "great mana potion", chance = 2 },
+		{ "winged tail", chance = 0.96 },
+		{ "snakebite rod", chance = 0.93 },
+		{ "tower shield", chance = 0.92 },
+		{ "life crystal", chance = 0.8 },
+		{ "noble axe", chance = 0.75 },
+		{ "strange helmet", chance = 0.67 },
+		{ "warrior helmet", chance = 0.56 },
+		{ 4831, chance = 0.55 }, -- old parchment
+		{ "crown armor", chance = 0.51 },
+		{ "charmer's tiara", chance = 0.18 },
+		{ "royal helmet", chance = 0.14 },
 		{ "swamplair armor", chance = 0.09 },
 		{ "spellbook of mind control", chance = 0.09 },
-		{ "snake skin", chance = 14.8 },
-		{ "winged tail", chance = 0.96 },
 	},
 
 	resists = { energy = -10, earth = 100, fire = -10, ice = 20 },
@@ -54,7 +54,7 @@ monster("Serpent Spawn", {
 		{ element = "earth", damage = { 200, 500 }, chance = 10, length = 8, spread = 3, effect = "poison area" },
 	},
 
-	armor = 35, defense = 35, mitigation = 1.04,
+	armor = 35, defense = 35, mitigation = 1.65,
 	defenses = {
 		{ heals = { 250, 500 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.34, lasts = 5 }, chance = 15, effect = "red magic" },

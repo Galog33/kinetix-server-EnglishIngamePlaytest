@@ -33,7 +33,7 @@ monster("Swarmer", {
 		{ element = "life drain", damage = { 50, 110 }, chance = 20, range = 7, effect = "red magic" },
 	},
 
-	armor = 29, defense = 10, mitigation = 0.91,
+	armor = 29, defense = 10, mitigation = 1.44,
 	defenses = {
 		{ hastens = { by = 0.22, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

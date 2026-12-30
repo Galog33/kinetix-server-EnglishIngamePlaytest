@@ -55,10 +55,9 @@ pub fn write_shop(session: &mut Session, world: &World, id: CreatureId) {
         return;
     };
     let types = world.item_types();
-    let offers: Vec<_> = shop
-        .goods
-        .iter()
-        .filter(|good| world.may_trade(id, good))
+    let offers: Vec<_> = world
+        .offers(id)
+        .into_iter()
         .filter_map(|good| {
             let kind = types.get(good.type_id)?;
             let told = matches!(kind.extra, Extra::Fluid);
@@ -74,7 +73,7 @@ pub fn write_shop(session: &mut Session, world: &World, id: CreatureId) {
                 } else {
                     &good.name
                 },
-                weight: kind.weight,
+                weight: types.get(world.handed_as(good.type_id))?.weight,
                 price: good.price,
                 pays: good.offer,
             })

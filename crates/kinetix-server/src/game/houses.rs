@@ -200,6 +200,7 @@ fn view_of<'a>(world: &World, id: CreatureId, house: &'a House) -> HouseView<'a>
                     date: time(record.due),
                     to: &offer.by.name,
                     price: offer.price,
+                    accepted: offer.accepted,
                     reason: is_own(&offer.by).then(|| world.may_accept(id, house) as u8),
                 },
                 None if record.due != 0 => Plans::Leave {

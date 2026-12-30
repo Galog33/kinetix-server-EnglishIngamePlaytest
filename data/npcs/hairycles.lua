@@ -11,9 +11,9 @@ local npcHandler = npc("Hairycles", {
 	outfit = { look = 117, head = 10, body = 20, legs = 30, feet = 40 },
 	shop = {
 		{ "banana", buy = 2 },
-		{ "monkey statue 'hear' kit", id = 5055, buy = 65 },
-		{ "monkey statue 'see' kit", id = 5046, buy = 65 },
-		{ "monkey statue 'speak' kit", id = 5056, buy = 65 },
+		{ "monkey statue 'hear' kit", buy = 65 },
+		{ "monkey statue 'see' kit", buy = 65 },
+		{ "monkey statue 'speak' kit", buy = 65 },
 	},
 	answers = {
 		{ "busy", text = "Me great {wizard}. Me great doctor of {ape people}. Me know many plants. Me old and me have seen many things." },

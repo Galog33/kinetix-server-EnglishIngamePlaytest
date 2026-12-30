@@ -15,8 +15,8 @@ monster("Bane Bringer", {
 	says = { "You shall not succeed!", "This time we will prevail!" },
 
 	loot = {
-		{ 3135, chance = 15.22, count = 96 }, -- wooden trash
 		{ "dry piece of wood" },
+		{ 3135, chance = 15.22 }, -- wooden trash
 	},
 
 	resists = { physical = -10, energy = 90, earth = 90, fire = 90, ice = 90, holy = 90, death = 90 },
@@ -26,5 +26,5 @@ monster("Bane Bringer", {
 		{ "melee", damage = { 0, 150 } },
 	},
 
-	armor = 17, mitigation = 0.56,
+	armor = 17, mitigation = 0.89,
 })

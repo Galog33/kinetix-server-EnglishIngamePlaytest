@@ -21,25 +21,26 @@ monster("Undead Gladiator", {
 	},
 
 	loot = {
-		{ "gold coin", chance = 44, count = 100 },
 		{ "gold coin", chance = 50.5, count = 48 },
-		{ 3049, chance = 0.03 }, -- stealth ring
-		{ "protection amulet", chance = 2.2 },
-		{ "two handed sword", chance = 1.9 },
+		{ "gold coin", chance = 44, count = 100 },
 		{ "throwing star", chance = 15.7, count = 18 },
 		{ 3307, chance = 11.28 }, -- scimitar
-		{ "knight axe", chance = 0.28 },
-		{ "plate armor", chance = 1.7 },
-		{ "brass armor", chance = 4.7 },
 		{ "brass legs", chance = 5.5 },
-		{ "dark helmet", chance = 1.46 },
-		{ "crusader helmet", chance = 0.1 },
-		{ "plate legs", chance = 2.444 },
-		{ "hunting spear", chance = 4.2 },
-		{ "flask of warrior's sweat", chance = 0.21 },
-		{ "health potion", chance = 0.35 },
-		{ "belted cape", chance = 5 },
 		{ "broken gladiator shield", chance = 5.2 },
+		{ "belted cape", chance = 5 },
+		{ "brass armor", chance = 4.7 },
+		{ "hunting spear", chance = 4.2 },
+		{ "plate legs", chance = 2.444 },
+		{ "protection amulet", chance = 2.2 },
+		{ "two handed sword", chance = 1.9 },
+		{ "plate armor", chance = 1.7 },
+		{ "dark helmet", chance = 1.46 },
+		{ "health potion", chance = 0.35 },
+		{ "knight axe", chance = 0.28 },
+		{ "flask of warrior's sweat", chance = 0.21 },
+		{ "stone skin amulet", chance = 0.103 },
+		{ "crusader helmet", chance = 0.1 },
+		{ 3049, chance = 0.03 }, -- stealth ring
 	},
 
 	resists = { energy = 20, earth = -10, fire = 80, holy = 10, death = -5 },
@@ -50,7 +51,7 @@ monster("Undead Gladiator", {
 		{ element = "physical", damage = { 0, 135 }, chance = 20, range = 7, missile = "whirling sword" },
 	},
 
-	armor = 35, defense = 45, mitigation = 1.54,
+	armor = 35, defense = 45, mitigation = 2.44,
 	defenses = {
 		{ invisible = 10, chance = 15, effect = "blue magic" },
 	},

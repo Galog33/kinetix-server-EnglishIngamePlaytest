@@ -18,27 +18,30 @@ monster("Zulazza the Corruptor", {
 	},
 
 	loot = {
-		{ 239, chance = 30.5 }, -- great health potion
-		{ 3035, chance = 41.325, count = 30 }, -- platinum coin
-		{ 3031, chance = 49.65, count = 100 }, -- gold coin
 		{ 8894, chance = 50.5 }, -- heavily rusted armor
+		{ 3031, chance = 49.65, count = 100 }, -- gold coin
+		{ 3035, chance = 41.325, count = 30 }, -- platinum coin
 		{ 9058, chance = 33, count = 4 }, -- gold ingot
+		{ 239, chance = 30.5 }, -- great health potion
 		{ 3041, chance = 30.5 }, -- blue gem
+		{ "great spirit potion", chance = 30.4 },
+		{ 281, chance = 28, count = 2 }, -- giant shimmering pearl (green)
+		{ 3036, chance = 25.5 }, -- violet gem
 		{ 3038, chance = 20.5 }, -- green gem
-		{ 7643, chance = 10.5 }, -- ultimate health potion
-		{ 10201, chance = 5.5 }, -- dragon scale boots
+		{ 238, chance = 20.5 }, -- great mana potion
 		{ 5944, chance = 19.25, count = 4 }, -- soul orb
 		{ 3428, chance = 15.5 }, -- tower shield
-		{ 7366, chance = 8.1, count = 67 }, -- viper star
-		{ 281, chance = 28, count = 2 }, -- giant shimmering pearl (green)
 		{ 3037, chance = 15.5 }, -- yellow gem
+		{ "slightly rusted armor", chance = 13.3 },
+		{ 7643, chance = 10.5 }, -- ultimate health potion
 		{ 3039, chance = 10.5 }, -- red gem
 		{ 7440, chance = 10.5 }, -- mastermind potion
-		{ 3036, chance = 25.5 }, -- violet gem
-		{ 238, chance = 20.5 }, -- great mana potion
+		{ 3010, chance = 10.5 }, -- emerald bangle
+		{ 7366, chance = 8.1, count = 67 }, -- viper star
+		{ "zaoan halberd", chance = 5.6 }, -- ASSUMED(15.40): the chance
+		{ 10201, chance = 5.5 }, -- dragon scale boots
 		{ 8054, chance = 5.5 }, -- earthborn titan armor
 		{ 3414, chance = 5.5 }, -- mastermind shield
-		{ 3010, chance = 10.5 }, -- emerald bangle
 		{ 8063, chance = 5.5 }, -- paladin armor
 		{ 3415, chance = 5.5 }, -- guardian shield
 	},

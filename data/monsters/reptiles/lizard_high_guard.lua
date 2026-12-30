@@ -42,7 +42,7 @@ monster("Lizard High Guard", {
 		{ "melee", damage = { 0, 306 } },
 	},
 
-	armor = 40, defense = 35, mitigation = 1.18,
+	armor = 40, defense = 35, mitigation = 1.87,
 	defenses = {
 		{ heals = { 25, 75 }, chance = 10, effect = "green magic" },
 	},

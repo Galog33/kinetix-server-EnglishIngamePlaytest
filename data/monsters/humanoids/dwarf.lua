@@ -16,17 +16,17 @@ monster("Dwarf", {
 	says = { "Hail Durin!" },
 
 	loot = {
+		{ "white mushroom", chance = 50 },
 		{ "gold coin", chance = 35, count = 8 },
-		{ 3097, chance = 0.1 }, -- dwarven ring
-		{ "axe", chance = 15 },
 		{ "hatchet", chance = 25 },
-		{ "studded armor", chance = 8 },
+		{ "axe", chance = 15 },
 		{ "copper shield", chance = 10 },
 		{ 3456, chance = 10 }, -- pick
-		{ 3505, chance = 8 }, -- letter
 		{ "leather legs", chance = 10 },
-		{ "white mushroom", chance = 50 },
-		{ "iron ore", chance = 0.7 },
+		{ "studded armor", chance = 8 },
+		{ 3505, chance = 8 }, -- letter
+		{ 3097, chance = 0.1 }, -- dwarven ring
+		{ "iron ore", chance = 0.0856 },
 	},
 
 	resists = { earth = 10, fire = -5, death = -5 },
@@ -35,5 +35,5 @@ monster("Dwarf", {
 		{ "melee", damage = { 0, 30 } },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.36,
+	armor = 8, defense = 10, mitigation = 0.56,
 })

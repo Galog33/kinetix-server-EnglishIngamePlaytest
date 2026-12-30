@@ -23,20 +23,21 @@ monster("Mummy", {
 	},
 
 	loot = {
-		{ 3007, chance = 1.5 }, -- crystal ring
-		{ "silver brooch", chance = 4 },
-		{ "black pearl", chance = 1 },
 		{ "gold coin", chance = 38, count = 80 },
-		{ "strange talisman", chance = 5 },
+		{ "worm", chance = 19, count = 3 },
+		{ "flask of embalming fluid", chance = 11.69 },
+		{ "gauze bandage", chance = 10 },
 		{ 3046, chance = 5.8 }, -- magic light wand
-		{ "silver amulet", chance = 0.1 },
+		{ "strange talisman", chance = 5 },
+		{ "silver brooch", chance = 4 },
+		{ 3007, chance = 1.5 }, -- crystal ring
+		{ "black pearl", chance = 1 },
+		{ "yellow piece of cloth", chance = 0.9 },
 		{ "poison dagger", chance = 0.45 },
 		{ "black shield", chance = 0.17 },
-		{ "worm", chance = 19, count = 3 },
-		{ "yellow piece of cloth", chance = 0.9 },
-		{ "gauze bandage", chance = 10 },
+		{ "silver amulet", chance = 0.1 },
+		{ "stone skin amulet", chance = 0.0951 },
 		{ "mini mummy", chance = 0.01 },
-		{ "flask of embalming fluid", chance = 11.69 },
 	},
 
 	resists = { earth = 100, ["life drain"] = 100, drown = 100, ice = 20, holy = -25, death = 100 },
@@ -48,5 +49,5 @@ monster("Mummy", {
 		{ slows = { by = 0.226, lasts = 10 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 14, defense = 15, mitigation = 0.59,
+	armor = 14, defense = 15, mitigation = 0.93,
 })

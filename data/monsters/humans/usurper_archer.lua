@@ -12,6 +12,8 @@ monster("Usurper Archer", {
 	distance = 4,
 	side = "lion usurper", fights = { "player", "lion" },
 
+	says = { "*holding breath*", "I see you there!", "This will be the last thing you witness!" },
+
 	loot = {
 		{ "platinum coin", count = 5 },
 		{ "ultimate health potion", chance = 75.135, count = 3 },
@@ -25,15 +27,15 @@ monster("Usurper Archer", {
 		{ "knife", chance = 7.703 },
 		{ "lion crest", chance = 6.892 },
 		{ 281, chance = 5.676 }, -- giant shimmering pearl (green)
-		{ "gemmed figurine", chance = 4.189 },
+		{ "gemmed figurine", chance = 5.28 },
 		{ "white pearl", chance = 3.514 },
+		{ "knight armor", chance = 3.14 },
 		{ "glacier shoes", chance = 2.432 },
-		{ "knight armor", chance = 1.892 },
 		{ "coral brooch", chance = 1.757 },
 		{ "assassin dagger", chance = 1.622 },
+		{ "wood cape", chance = 1.06 },
 		{ "ornate crossbow", chance = 0.946 },
 		{ "emerald bangle", chance = 0.811 },
-		{ "wood cape", chance = 0.405 },
 		{ "elvish bow", chance = 0.27 },
 	},
 
@@ -47,5 +49,5 @@ monster("Usurper Archer", {
 		{ element = "ice", damage = { 150, 425 }, every = 4, chance = 10, radius = 3, effect = "ice area", aim = "target" },
 	},
 
-	armor = 82, defense = 50, mitigation = 2.31,
+	armor = 82, defense = 50, mitigation = 3.68,
 })

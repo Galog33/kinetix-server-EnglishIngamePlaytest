@@ -16,5 +16,5 @@ monster("Dog", {
 
 	says = { "Wuff wuff" },
 
-	armor = 5, defense = 5,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

@@ -31,7 +31,7 @@ monster("Emerald Damselfly", {
 		{ element = "earth", damage = { 0, 12 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.2,
+	armor = 6, defense = 10, mitigation = 0.32,
 	defenses = {
 		{ heals = { 4, 10 }, chance = 10, effect = "blue magic" },
 	},

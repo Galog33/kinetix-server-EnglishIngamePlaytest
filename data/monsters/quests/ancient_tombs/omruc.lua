@@ -21,19 +21,21 @@ monster("Omruc", {
 	},
 
 	loot = {
-		{ "small diamond", chance = 7, count = 3 },
+		{ "crystal arrow" },
+		{ "red apple", chance = 82.3, count = 2 },
 		{ "gold coin", chance = 50, count = 90 },
 		{ "gold coin", chance = 50, count = 70 },
-		{ "yellow gem", chance = 5 },
-		{ 3049, chance = 5 }, -- stealth ring
-		{ "boots of haste", chance = 1.5 },
-		{ "crystal arrow" },
 		{ "arrow", chance = 10, count = 21 },
 		{ "poison arrow", chance = 10, count = 20 },
 		{ 3449, chance = 10, count = 15 }, -- burst arrow
 		{ "power bolt", chance = 10, count = 3 },
 		{ "onyx arrow", chance = 10, count = 2 },
+		{ "small diamond", chance = 7, count = 3 },
 		{ "great health potion", chance = 7 },
+		{ "yellow gem", chance = 5 },
+		{ 3049, chance = 5 }, -- stealth ring
+		{ "boots of haste", chance = 1.5 },
+		{ "mini mummy", chance = 1.14 },
 	},
 
 	resists = { death = 100 },

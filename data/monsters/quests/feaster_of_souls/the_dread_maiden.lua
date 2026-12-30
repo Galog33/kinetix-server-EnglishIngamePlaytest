@@ -35,6 +35,9 @@ monster("The Dread Maiden", {
 		{ 32622, chance = 4 }, -- giant amethyst
 		{ 32595, chance = 4 }, -- jagged sickle
 		{ 32591, chance = 4 }, -- soulforged lantern
+		{ "giant topaz", chance = 2.94 },
+		{ "amber with a dragonfly", chance = 2.94 },
+		{ "amber with a bug", chance = 2.55 },
 		{ 32619, chance = 0.73 }, -- pair of nightmare boots
 		{ 32631, chance = 0.73 }, -- ghost claw
 		{ 32630, chance = 0.73 }, -- spooky hood

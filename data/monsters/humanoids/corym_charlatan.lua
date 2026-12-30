@@ -15,18 +15,19 @@ monster("Corym Charlatan", {
 	says = { "Mehehe!", "Beware! Me hexing you!" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 35 },
+		{ "gold coin", chance = 81.6, count = 35 },
+		{ "rat cheese", chance = 14.285 },
+		{ "soft cheese", chance = 12.5 },
 		{ 3607, chance = 10 }, -- cheese
 		{ "bola", chance = 7.692 },
-		{ "spike shield", chance = 0.492 },
-		{ "ratana", chance = 0.909 },
-		{ "life preserver", chance = 0.854 },
-		{ "cheese cutter", chance = 5.882 },
-		{ "cheesy figurine", chance = 0.518 },
 		{ "earflap", chance = 7.142 },
-		{ "soft cheese", chance = 12.5 },
-		{ "rat cheese", chance = 14.285 },
+		{ "cheese cutter", chance = 5.882 },
+		{ "ratana", chance = 0.61 },
+		{ "life preserver", chance = 0.563 },
 		{ "leather harness", chance = 0.537 },
+		{ "cheesy figurine", chance = 0.518 },
+		{ "spike shield", chance = 0.492 },
+		{ "rat god doll", chance = 0.00368 },
 	},
 
 	resists = { energy = 25, earth = 25, holy = -5, death = 15 },
@@ -35,5 +36,5 @@ monster("Corym Charlatan", {
 		{ "melee", damage = { 0, 105 } },
 	},
 
-	armor = 17, defense = 10, mitigation = 0.62,
+	armor = 17, defense = 10, mitigation = 0.97,
 })

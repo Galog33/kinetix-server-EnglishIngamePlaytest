@@ -1,0 +1,82 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "War Against the Hive"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U9_4.TheHive.WarExperience", at = 0 }
+
+# ASSUMED(15.40): the words of all of them. Players tell only that the log shows
+# the war experience, the favour and how often each was done.
+[[missions]]
+number = 10530
+name = "The War Against the Hive"
+follows = "U9_4.TheHive.WarExperience"
+from = 0
+to = 100000000
+text = "Your war experience is {U9_4.TheHive.WarExperience}. You have {U9_4.TheHive.Favour} points of favour with Orockle."
+
+[[missions]]
+number = 10531
+name = "Antenna Blinding"
+follows = "U9_4.TheHive.Blind"
+from = 1
+to = 4
+[missions.texts]
+1 = "You blinded {U9_4.TheHive.BlindCount} of 8 antennae of the hive. You completed this mission {U9_4.TheHive.BlindTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.BlindTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.BlindTimes} times so far."
+
+[[missions]]
+number = 10532
+name = "Disrupt the Hive's Digestion"
+follows = "U9_4.TheHive.Digestion"
+from = 1
+to = 4
+[missions.texts]
+1 = "You destroyed {U9_4.TheHive.DigestionCount} of 7 floor blobs in the digestion chambers. You completed this mission {U9_4.TheHive.DigestionTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.DigestionTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.DigestionTimes} times so far."
+
+[[missions]]
+number = 10533
+name = "Dissolved Chitin"
+follows = "U9_4.TheHive.Acid"
+from = 1
+to = 4
+[missions.texts]
+1 = "You fed {U9_4.TheHive.AcidCount} of 8 flasks of dissolved chitin to swarmer hatchlings. You completed this mission {U9_4.TheHive.AcidTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.AcidTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.AcidTimes} times so far."
+
+[[missions]]
+number = 10534
+name = "Pore Stuffing"
+follows = "U9_4.TheHive.Disable"
+from = 1
+to = 4
+[missions.texts]
+1 = "You disabled {U9_4.TheHive.DisableCount} of 7 hive pores. You completed this mission {U9_4.TheHive.DisableTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.DisableTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.DisableTimes} times so far."
+
+[[missions]]
+number = 10535
+name = "Kollos Killing"
+follows = "U9_4.TheHive.Kill"
+from = 1
+to = 4
+[missions.texts]
+1 = "You killed {U9_4.TheHive.KillCount} of 9 kollos. You completed this mission {U9_4.TheHive.KillTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.KillTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.KillTimes} times so far."
+
+[[missions]]
+number = 10536
+name = "Destroy the Hive Crystals"
+follows = "U9_4.TheHive.Break"
+from = 1
+to = 4
+[missions.texts]
+1 = "You destroyed {U9_4.TheHive.BreakCount} of 5 insectoid monoliths. You completed this mission {U9_4.TheHive.BreakTimes} times so far."
+2 = "You have done enough. Return to Orockle. You completed this mission {U9_4.TheHive.BreakTimes} times so far."
+3 = "You are not on this mission. You completed this mission {U9_4.TheHive.BreakTimes} times so far."

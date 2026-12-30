@@ -27,6 +27,7 @@ monster("The Noxious Spawn", {
 		{ 3052, chance = 13 }, -- life ring
 		{ 8074, chance = 13 }, -- spellbook of mind control
 		{ 3392, chance = 4 }, -- royal helmet
+		{ "medusa shield", chance = 2.5 }, -- ASSUMED(15.40): the chance
 		{ 8052, chance = 2 }, -- swamplair armor
 	},
 

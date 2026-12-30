@@ -17,5 +17,5 @@ monster("Mad Sheep", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

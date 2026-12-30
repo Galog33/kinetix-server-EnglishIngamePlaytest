@@ -1,9 +1,11 @@
-monster("Clubarc The Plunderer", {
-	description = "Clubarc The Plunderer",
+monster("Cublarc The Plunderer", {
+	description = "Cublarc The Plunderer",
 	health = 400, experience = 400, speed = 105,
 	outfit = { look = 342 },
 	corpse = 10337,
 	reward_boss = true,
+
+	boss = { number = 634, rank = "nemesis" },
 
 	distance = 4,
 	avoids = { "fire", "energy", "poison" },
@@ -15,6 +17,7 @@ monster("Clubarc The Plunderer", {
 		{ "meat", chance = 23.39 },
 		{ "orcish axe", chance = 19.35 },
 		{ "shaggy tail", chance = 13.7 },
+		{ "orc leather", chance = 8.1 }, -- ASSUMED(15.40): the chance
 		{ "disgusting trophy", chance = 4.84 },
 		{ "bow", chance = 3.23 },
 		{ "orc tooth", chance = 2.42 },

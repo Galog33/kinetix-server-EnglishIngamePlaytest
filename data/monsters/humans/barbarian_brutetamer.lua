@@ -43,7 +43,7 @@ monster("Barbarian Brutetamer", {
 		{ "barbarian brutetamer skill reducer", chance = 15, range = 5 },
 	},
 
-	armor = 8, mitigation = 0.36,
+	armor = 8, mitigation = 0.56,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 40, effect = "blue magic" },
 	},

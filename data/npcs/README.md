@@ -10,6 +10,20 @@ npc("Maria", {
 	says = { "Cordas! Cordas novinhas!" },
 	shop = {
 		{ "rope", buy = 50, sell = 8 },
+		{ "bread", buy = 4 },
+		{ "cheese", id = 3607, buy = 6 },
+		{ "coloured egg", id = 6541, buy = 2 },
+		{ "coloured egg", id = 6542, buy = 2 },
+		{ "coloured egg", id = 6543, buy = 2 },
+		{ "coloured egg", id = 6544, buy = 2 },
+		{ "coloured egg", id = 6545, buy = 2 },
+		{ "cookie", buy = 5 },
+		{ "egg", id = 3606, buy = 2 },
+		{ "ham", id = 3582, buy = 8 },
+		{ "meat", buy = 5 },
+		{ "mug", buy = 3 },
+		{ "tomato", id = 3596, buy = 5 },
+		{ "valentine's cake", buy = 100 },
 	},
 	messages = {
 		greet = "Olá, |PLAYERNAME|! Posso falar do meu {trabalho}.",
@@ -44,7 +58,7 @@ npc("Maria", {
 
 ## Store
 
-`buy` is how much the player pays, and `sell`- How much do you get? `count`  When two items have the same name, use it. `id = 3003`. `needs = { storage, valor }` It just shows who it got to that point. `currency = 22118`  changes the currency of the entire store.
+`buy` is what the player pays and `sell` is what they receive. `count` specifies charges or the liquid, where applicable. When two items have the same name, use `id = 3003`. `needs = { storage, value }` only shows the item to players who reached that stage. Listing the same item twice, once with `needs`, gives players who completed the quest a discount: each player sees only the lowest price available to them. `currency = 22118` changes the currency for the entire shop.
 
 The player says the name of one and sees it:
 

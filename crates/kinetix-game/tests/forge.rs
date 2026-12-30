@@ -313,6 +313,7 @@ fn monsters_are_touched_and_leave_dust() {
             name: Arc::from("Rat"),
             position: Position::new(100 + n % 20, 120 + n / 20, 7),
             seconds: 60,
+            others: Vec::new(),
         })
         .collect();
     world.populate(&spawns);

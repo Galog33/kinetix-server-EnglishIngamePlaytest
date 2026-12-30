@@ -303,6 +303,7 @@ fn the_area_with_most_gold_is_faster_until_the_next_day() {
         name: "Rat".into(),
         position: at(x, 5),
         seconds: 60,
+        others: Vec::new(),
     };
     world.populate(&[births(5), births(35)]);
     world.open_atlas();
@@ -364,6 +365,7 @@ fn creatures_are_common_or_rare() {
         name: "Rat".into(),
         position: at(x, 5),
         seconds: 60,
+        others: Vec::new(),
     };
     world.populate(&[births(2), births(5), births(35)]);
     world.open_atlas();

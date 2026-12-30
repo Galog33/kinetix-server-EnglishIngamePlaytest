@@ -17,8 +17,8 @@ monster("Sandstone Scorpion", {
 
 	loot = {
 		{ "gold coin", chance = 92.59, count = 128 },
-		{ "small emerald", chance = 1.1, count = 2 },
 		{ "platinum coin", chance = 10.75, count = 2 },
+		{ "small emerald", chance = 10.1, count = 2 },
 		{ "daramian mace", chance = 5.1 },
 		{ "steel helmet", chance = 4.62 },
 		{ "black shield", chance = 1.82 },
@@ -32,7 +32,7 @@ monster("Sandstone Scorpion", {
 		{ "melee", damage = { 0, 193 }, over_time = { condition = "poison", total = 1000, every = 4 } },
 	},
 
-	armor = 42, mitigation = 1.13,
+	armor = 42, mitigation = 1.78,
 	defenses = {
 		{ heals = { 60, 100 }, chance = 10, effect = "blue magic" },
 	},

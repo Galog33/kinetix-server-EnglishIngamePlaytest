@@ -27,5 +27,5 @@ monster("Truffle", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 13, defense = 5, mitigation = 0.38,
+	armor = 13, defense = 5, mitigation = 0.6,
 })

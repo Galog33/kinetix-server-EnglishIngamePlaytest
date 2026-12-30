@@ -28,8 +28,10 @@ use crate::{
     moving::Intent,
 };
 
-/// Keeps something that was packed until it is put up again.
+/// Keeps something of the store that was packed until it is put up again.
 pub(crate) const DECORATION_KIT: u16 = 23398;
+/// The same for all other furniture; this one can be traded.
+pub const FURNITURE_KIT: u16 = 23473;
 /// Under this name a kit keeps the type of what it has inside.
 pub(crate) const PACKED: &str = "custom.unWrapId";
 pub(crate) const DESCRIPTION: &str = "description";
@@ -38,6 +40,10 @@ const OWNER: &str = "owner";
 
 const PUFF: u16 = 3;
 const TELEPORT: u16 = 11;
+
+pub(crate) fn is_kit(type_id: u16) -> bool {
+    matches!(type_id, DECORATION_KIT | FURNITURE_KIT)
+}
 
 /// How much a player may do in a house.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
@@ -617,11 +623,7 @@ impl World {
         if self.teleport(id, entry).is_ok() {
             for (position, effect) in [(from, PUFF), (Some(entry), TELEPORT)] {
                 if let Some(position) = position {
-                    self.emit(GameEvent::Effect {
-                        position,
-                        effect,
-                        only: None,
-                    });
+                    self.show_effect(position, effect);
                 }
             }
         }
@@ -885,7 +887,7 @@ impl World {
             return Err(Refusal::OnlyOnFloor);
         }
         let (place, number) = self.find(id, spot, stack, type_id, |kind| {
-            let packable = kind.packs || type_id == DECORATION_KIT;
+            let packable = kind.packs || is_kit(type_id);
             packable.then_some(()).ok_or(Refusal::NotPossible)
         })?;
         self.toggle_pack(id, ItemHandle { number, place })
@@ -922,7 +924,7 @@ impl World {
             .contents
             .and_then(|inside| self.container(inside))
             .is_some_and(|inside| !inside.items.is_empty());
-        if item.type_id != DECORATION_KIT {
+        if !is_kit(item.type_id) {
             if !kind.packs || is_full {
                 return Err(Refusal::NotPossible);
             }
@@ -951,17 +953,13 @@ impl World {
                 self.set_attribute(handle, name, None);
             }
         }
-        self.emit(GameEvent::Effect {
-            position,
-            effect: PUFF,
-            only: None,
-        });
+        self.show_effect(position, PUFF);
         Ok(())
     }
 
     /// What an item is once it is put up. Anything but a kit is itself.
     pub(crate) fn unpacked(&self, item: &Item) -> u16 {
-        let inside = (item.type_id == DECORATION_KIT)
+        let inside = is_kit(item.type_id)
             .then(|| item.attributes()?.number(PACKED))
             .flatten()
             .and_then(|inside| u16::try_from(inside).ok());
@@ -976,11 +974,22 @@ impl World {
             return;
         };
         let (type_id, count) = (item.type_id, item.count);
-        let text = format!(
-            "You bought this item in the Store.\nUnwrap it in your own house to create a <{}>.",
-            self.types.name(type_id)
-        );
-        if self.become_type(handle, DECORATION_KIT, Some(1)).is_err() {
+        let of_store = item
+            .attributes()
+            .is_some_and(|it| it.get(Attributes::STORE_TIME).is_some());
+        let name = self.types.name(type_id);
+        let (kit, text) = if of_store {
+            let text = format!(
+                "You bought this item in the Store.\nUnwrap it in your own house to create a \
+                 <{name}>."
+            );
+            (DECORATION_KIT, text)
+        } else {
+            // ASSUMED(15.40): the words, taken from those of the store.
+            let text = format!("Unwrap it in your own house to create a <{name}>.");
+            (FURNITURE_KIT, text)
+        };
+        if self.become_type(handle, kit, Some(1)).is_err() {
             return;
         }
         let values = [

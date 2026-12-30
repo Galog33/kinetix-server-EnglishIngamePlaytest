@@ -13,12 +13,16 @@ monster("The Shatterer", {
 	says = { "STOMP! SHAKE! SHATTERER!!" },
 
 	loot = {
-		{ 238, chance = 23, count = 10 }, -- great mana potion
 		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
 		{ 7643, chance = 46.1, count = 10 }, -- ultimate health potion
+		{ 3031, chance = 30, count = 200 }, -- gold coin
+		{ 238, chance = 23, count = 10 }, -- great mana potion
 		{ 3030, chance = 12, count = 12 }, -- small ruby
 		{ 3035, chance = 8, count = 10 }, -- platinum coin
-		{ 3031, chance = 30, count = 200 }, -- gold coin
+		{ "small diamond", chance = 6.9 }, -- ASSUMED(15.40): the chance
+		{ "shiny stone", chance = 4.7 }, -- ASSUMED(15.40): the chance
+		{ "hammer of wrath", chance = 0.95 }, -- ASSUMED(15.40): the chance
+		{ "abyss hammer", chance = 0.8 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 10, energy = 100, earth = 100, fire = 100, ice = 10, holy = 10, death = 10 },

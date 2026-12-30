@@ -14,6 +14,12 @@ monster("Jailer", {
 	loot = {
 		{ "gold coin", count = 60 },
 		{ "gold coin", count = 40 },
+		{ "white mushroom", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ 3115, chance = 11 }, -- bone. ASSUMED(15.40): the chance
+		{ "pelvis bone", chance = 9.3 }, -- ASSUMED(15.40): the chance
+		{ "brown mushroom", chance = 7 }, -- ASSUMED(15.40): the chance
+		{ "mace", chance = 4.8 }, -- ASSUMED(15.40): the chance
+		{ 3264, chance = 4.5 }, -- sword. ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

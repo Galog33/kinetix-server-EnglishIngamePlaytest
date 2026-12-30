@@ -89,7 +89,8 @@ pub fn reward_history(writer: &mut Writer, taken: &[(u32, &str, u16)]) {
     let count = u8::try_from(taken.len()).unwrap_or(u8::MAX);
     writer.u8(0xE5).u8(count);
     for &(at, text, streak) in taken.iter().take(count.into()) {
-        // ASSUMED(15.40): nothing is known of the byte after the time.
+        // A reward that was taken. The client also knows 1, a tool of the
+        // support, and 2, a joker that was given.
         writer.u32(at).u8(0).text(text).u16(streak);
     }
 }

@@ -72,6 +72,6 @@ NPCs use `Game.hasEvent` and `Game.getEventBonus`.
 | File | Contents |
 |---|---|
 | `parties.toml` | Quantities, chances and rewards for each event: grapes, cakes or babies the world must collect. The quantities match the official values for a full world. Reduce them for smaller populations |
-| `mini-changes.toml` | Chances of daily changes: Fury Gate, Yasir and Nightmare Isles. A value of `0` disables the change |
+| `mini-changes.toml` | The chance of each daily change: Fury Gate, Yasir, Nightmare Isles, nomads, elephants, spider nests, bank robbery, floods, volcano and others. Set to `0` to disable a change. The implementation is in `data/scripts/world/` |
 
 Each event is implemented in its own file in `data/scripts/events/`. To create an event with a world-wide goal and reward, see `data/lib/events/world_quest.lua`; `bewitched.lua` is a good example.

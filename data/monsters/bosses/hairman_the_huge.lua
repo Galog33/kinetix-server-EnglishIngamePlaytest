@@ -15,6 +15,10 @@ monster("Hairman the Huge", {
 		{ "gold coin", count = 60 },
 		{ 3093, chance = 25 }, -- club ring
 		{ "banana", chance = 25 },
+		{ "plate armor", chance = 5.1 }, -- ASSUMED(15.40): the chance
+		{ "protection amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
+		{ 3050, chance = 2.2 }, -- power ring. ASSUMED(15.40): the chance
+		{ "ape fur", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 1, energy = 20, earth = 20, fire = 25, ice = -1, death = -1 },

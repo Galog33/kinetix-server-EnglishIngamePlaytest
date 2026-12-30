@@ -16,27 +16,27 @@ monster("Destroyer", {
 	shouts = { "COME HERE AND DIE!" },
 
 	loot = {
-		{ "crystal necklace", chance = 0.5 },
 		{ "gold coin", chance = 92.5, count = 341 },
-		{ "small amethyst", chance = 5.85, count = 2 },
-		{ "platinum coin", chance = 2.25, count = 3 },
-		{ "mind stone", chance = 0.07 },
+		{ "meat", chance = 54.8, count = 6 },
+		{ "demonic essence", chance = 18.9 },
+		{ "crowbar", chance = 14.9 },
+		{ 3449, chance = 11, count = 12 }, -- burst arrow
+		{ "dark armor", chance = 10.2 },
+		{ "small amethyst", chance = 7.5, count = 2 },
+		{ "soul orb", chance = 6.92 },
+		{ "metal spike", chance = 6.89 },
+		{ 3456, chance = 6.07 }, -- pick
+		{ "plate armor", chance = 4.92 },
+		{ "platinum coin", chance = 3.88, count = 3 },
 		{ "giant sword", chance = 1.25 },
-		{ "crowbar", chance = 10.5 },
-		{ "plate armor", chance = 3.4 },
-		{ "dark armor", chance = 6.25 },
-		{ 3449, chance = 8.35, count = 12 }, -- burst arrow
-		{ 3456, chance = 4.85 }, -- pick
-		{ "steel boots", chance = 0.3 },
-		{ "meat", chance = 40, count = 6 },
-		{ "skull helmet", chance = 0.01 },
-		{ "soul orb", chance = 5.35 },
-		{ 6299, chance = 0.25 }, -- death ring
-		{ "demonic essence", chance = 13.85 },
-		{ "dreaded cleaver", chance = 0.4 },
-		{ "chaos mace", chance = 0.8 },
 		{ "great health potion", chance = 1 },
-		{ "metal spike", chance = 4.85 },
+		{ "steel boots", chance = 0.834 },
+		{ "dreaded cleaver", chance = 0.803 },
+		{ "chaos mace", chance = 0.8 },
+		{ "mind stone", chance = 0.6 },
+		{ "crystal necklace", chance = 0.5 },
+		{ "skull helmet", chance = 0.123 },
+		{ 6299, chance = 0.123 }, -- death ring
 	},
 
 	resists = { physical = 20, energy = 100, earth = 20, fire = 30, ice = -15, holy = -3, death = 20 },
@@ -47,7 +47,7 @@ monster("Destroyer", {
 		{ element = "physical", damage = { 0, 200 }, chance = 15, range = 7, missile = "large rock" },
 	},
 
-	armor = 35, defense = 30, mitigation = 1.74,
+	armor = 35, defense = 30, mitigation = 2.76,
 	defenses = {
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

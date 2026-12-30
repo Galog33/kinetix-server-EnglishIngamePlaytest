@@ -39,7 +39,7 @@ monster("Evil Mastermind", {
 		{ slows = { by = 0.6, lasts = 20 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.4,
+	armor = 30, defense = 30, mitigation = 0.64,
 	defenses = {
 		{ heals = { 50, 110 }, chance = 30, effect = "energy hit" },
 	},

@@ -20,23 +20,23 @@ monster("Nymph", {
 	},
 
 	loot = {
-		{ 3659, chance = 0.4 }, -- blue rose
-		{ 3079, chance = 0.15 }, -- boots of haste
-		{ 25695, chance = 12 }, -- dandelion seeds
-		{ 3010, chance = 1.8 }, -- emerald bangle
-		{ 9013, chance = 0.5 }, -- flower wreath
-		{ 25691, chance = 15, count = 2 }, -- wild flowers
-		{ 3031, chance = 65, count = 110 }, -- gold coin
-		{ 238, chance = 3 }, -- great mana potion
-		{ 8045, chance = 0.65 }, -- hibiscus dress
-		{ 9302, chance = 1 }, -- sacred tree amulet
-		{ 678, chance = 2, count = 2 }, -- small enchanted amethyst
-		{ 9057, chance = 2.5, count = 2 }, -- small topaz
-		{ 25696, chance = 12 }, -- colourful snail shell
-		{ 25700, chance = 0.72 }, -- dream blossom staff
-		{ 25698, chance = 0.84 }, -- butterfly ring
+		{ 3031, chance = 65, count = 162 }, -- gold coin
+		{ 25691, chance = 21.6 }, -- wild flowers
 		{ 25692, chance = 15, count = 2 }, -- fresh fruit
+		{ 25695, chance = 12 }, -- dandelion seeds
+		{ 25696, chance = 12 }, -- colourful snail shell
+		{ 238, chance = 3 }, -- great mana potion
+		{ 9057, chance = 2.5, count = 2 }, -- small topaz
+		{ 678, chance = 2, count = 2 }, -- small enchanted amethyst
+		{ 3010, chance = 1.8 }, -- emerald bangle
+		{ 9302, chance = 1, count = 2 }, -- sacred tree amulet
 		{ 237, chance = 1 }, -- strong mana potion
+		{ 25698, chance = 0.84 }, -- butterfly ring
+		{ 25700, chance = 0.72 }, -- dream blossom staff
+		{ 8045, chance = 0.65 }, -- hibiscus dress
+		{ 9013, chance = 0.5 }, -- flower wreath
+		{ 3659, chance = 0.4 }, -- blue rose
+		{ 3079, chance = 0.366 }, -- boots of haste
 	},
 
 	resists = { physical = -10, earth = 60, holy = 40, death = 40 },
@@ -49,7 +49,7 @@ monster("Nymph", {
 		{ element = "earth", damage = { 85, 135 }, chance = 15, range = 7, effect = "hearts" },
 	},
 
-	armor = 60, defense = 60, mitigation = 1.26,
+	armor = 60, defense = 60, mitigation = 2,
 	defenses = {
 		{ heals = { 75, 90 }, chance = 15, effect = "blue magic" },
 	},

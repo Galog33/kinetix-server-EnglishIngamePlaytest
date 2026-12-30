@@ -7,12 +7,13 @@ npc("Willie", {
 		"You, over there! Stop sniffing around my farm! Either trade with me or leave!",
 	},
 	shop = {
-		{ "bread", sell = 1, count = 1 },
-		{ "cheese", sell = 2, count = 1 },
+		{ "bread", buy = 3, sell = 1, count = 1 },
+		{ "carrot", id = 3595, sell = 1 },
+		{ "cheese", buy = 5, sell = 2, count = 1 },
 		{ "cherry", sell = 1, count = 1 },
 		{ "egg", sell = 1, count = 1 },
-		{ "ham", sell = 4, count = 1 },
-		{ "meat", sell = 2, count = 1 },
+		{ "ham", buy = 8, sell = 4, count = 1 },
+		{ "meat", buy = 5, sell = 2, count = 1 },
 		{ "salmon", sell = 2, count = 1 },
 	},
 	messages = {

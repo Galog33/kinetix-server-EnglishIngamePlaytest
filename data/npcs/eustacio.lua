@@ -1,3 +1,5 @@
+local pirats = include("quests/pirats")
+
 local npcHandler = npc("Eustacio", {
 	outfit = { look = 471, head = 97, body = 110, legs = 71, feet = 116, addons = 2 },
 })
@@ -5,6 +7,9 @@ local npcHandler = npc("Eustacio", {
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 
+	if pirats.points(player:own()) >= pirats.PIED_PIPER then
+		player:addAchievement("Pied Piper")
+	end
 	if player:getStorageValue(Storage.Quest.U12_60.APiratesTail.RascacoonShortcut) == 1 then
 		npcHandler:setMessage(MESSAGE_GREET, {
 			"Hello my friend. What a delight to see you, even on a {busy} day. I see you already talked to my agent. I'm willing to lend you my boat if you want to take a {shortcut}. ...",
@@ -24,6 +29,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	if MsgContains(message, "name") then
 		npcHandler:say("I am Eustacio. At your service.", npc, creature)
+	elseif MsgContains(message, "status") then
+		-- ASSUMED(15.40): the words.
+		npcHandler:say(("You have earned %d points in the fight against the pirats."):format(pirats.points(player:own())), npc, creature)
 	elseif MsgContains(message, "time") then
 		npcHandler:say("It's just the time to make a fortune.", npc, creature)
 	elseif MsgContains(message, "busy") or MsgContains(message, "job") then

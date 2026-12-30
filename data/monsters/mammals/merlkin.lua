@@ -38,7 +38,7 @@ monster("Merlkin", {
 		{ leaves = "poison field", chance = 15, range = 7, radius = 1, missile = "poison", aim = "target" },
 	},
 
-	armor = 16, defense = 15, mitigation = 1.04,
+	armor = 16, defense = 15, mitigation = 1.65,
 	defenses = {
 		{ heals = { 30, 40 }, chance = 25, effect = "blue magic" },
 	},

@@ -10,17 +10,18 @@ monster("Darklight Source", {
 	},
 
 	loot = {
-		{ "crystal coin", chance = 4.693 },
-		{ "yellow darklight matter", chance = 8.457 },
-		{ "dark obsidian splinter", chance = 11.894 },
+		{ "crystal coin", chance = 49.7 },
+		{ "yellow darklight matter", chance = 14.6 },
+		{ "dark obsidian splinter", chance = 8.83 },
 		{ "darklight core", chance = 6.813 },
 		{ "small sapphire", chance = 5.08, count = 2 },
-		{ "blue gem", chance = 11.618 },
-		{ "twiceslicer", chance = 10.436 },
-		{ "white gem", chance = 12.568 },
+		{ "blue gem", chance = 0.845 },
+		{ "twiceslicer", chance = 0.445 },
+		{ "white gem", chance = 0.423 },
+		{ "crystalline armor", chance = 0.4 },
 	},
 
-	resists = { physical = -15, energy = 55, earth = -10, fire = -10, ice = 40 },
+	resists = { physical = -10, energy = 55, earth = -10, fire = -10, ice = 40 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -31,5 +32,5 @@ monster("Darklight Source", {
 		{ "darkfield", chance = 10, range = 7 },
 	},
 
-	armor = 115, defense = 115, mitigation = 3.19,
+	armor = 115, defense = 115, mitigation = 5.12,
 })

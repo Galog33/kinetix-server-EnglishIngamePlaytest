@@ -16,13 +16,13 @@ monster("Killer Caiman", {
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 80 },
+		{ "ham", chance = 40.1 },
+		{ "piece of crocodile leather", chance = 25.43, count = 2 },
 		{ "small emerald", chance = 10.15, count = 5 },
 		{ "obsidian lance", chance = 4.975 },
-		{ "ham", chance = 40.1 },
-		{ "crocodile boots", chance = 0.51 },
-		{ 281, chance = 1.13 }, -- giant shimmering pearl (green)
-		{ "piece of crocodile leather", chance = 25.43 },
 		{ "bunch of ripe rice", chance = 4.8, count = 2 },
+		{ 281, chance = 1.13 }, -- giant shimmering pearl (green)
+		{ "crocodile boots", chance = 0.51 },
 	},
 
 	resists = { physical = 10, energy = -5, earth = 20, ice = 10 },
@@ -32,7 +32,7 @@ monster("Killer Caiman", {
 		{ "melee", damage = { 0, 180 } },
 	},
 
-	armor = 40, defense = 35, mitigation = 0.38,
+	armor = 35, defense = 35, mitigation = 0.6,
 	defenses = {
 		{ hastens = { by = 0.7, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

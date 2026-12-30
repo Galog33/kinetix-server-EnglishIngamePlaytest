@@ -20,7 +20,7 @@ monster("Doctor Marrow", {
 		{ frightens = 6, every = 3.5, chance = 10 },
 	},
 
-	armor = 59, defense = 54, mitigation = 3.7,
+	armor = 59, defense = 54, mitigation = 5.9,
 	defenses = {
 		{ heals = { 900, 2400 }, chance = 25, effect = "blue magic" },
 	},

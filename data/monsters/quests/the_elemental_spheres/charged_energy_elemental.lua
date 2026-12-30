@@ -11,8 +11,8 @@ monster("Charged Energy Elemental", {
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 22 },
+		{ "energy soil", chance = 6.88 },
 		{ "flash arrow", chance = 6.25, count = 3 },
-		{ "energy soil", chance = 2.063 },
 	},
 
 	resists = { physical = -5, energy = 100, fire = 100, ice = 100 },

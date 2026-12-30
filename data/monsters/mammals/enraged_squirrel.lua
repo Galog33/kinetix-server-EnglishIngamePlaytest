@@ -12,6 +12,7 @@ monster("Enraged Squirrel", {
 
 	loot = {
 		{ 836, chance = 2.68 }, -- walnut
+		{ 841, chance = 0.96 }, -- peanut. ASSUMED(15.40): the chance
 	},
 
 	attacks = {

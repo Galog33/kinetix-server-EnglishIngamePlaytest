@@ -9,6 +9,9 @@ monster("Cart Packed with Gold", {
 
 	loot = {
 		{ "Small Diamond" },
+		{ "ultimate health potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "terra rod", chance = 7.8 }, -- ASSUMED(15.40): the chance
+		{ "stone skin amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { death = 100 },

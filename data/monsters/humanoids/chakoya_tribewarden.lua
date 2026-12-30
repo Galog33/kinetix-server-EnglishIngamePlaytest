@@ -34,5 +34,5 @@ monster("Chakoya Tribewarden", {
 		{ "melee", damage = { 0, 30 } },
 	},
 
-	armor = 9, defense = 10, mitigation = 0.33,
+	armor = 9, defense = 10, mitigation = 0.52,
 })

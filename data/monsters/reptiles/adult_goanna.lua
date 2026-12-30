@@ -1,5 +1,5 @@
 monster("Adult Goanna", {
-	health = 8300, experience = 6650, speed = 210,
+	health = 8300, experience = 6180, speed = 210,
 	outfit = { look = 1195, addons = 1 },
 	corpse = 31405,
 
@@ -12,6 +12,8 @@ monster("Adult Goanna", {
 	flees_below = 10,
 	avoids = { "fire", "energy", "poison" },
 
+	says = { "Ksss!", "Hiss!", "Tsss!" },
+
 	loot = {
 		{ "platinum coin", count = 3 },
 		{ "envenomed arrow", chance = 60.12, count = 8 },
@@ -20,10 +22,10 @@ monster("Adult Goanna", {
 		{ "goanna meat", chance = 11.65 },
 		{ "small enchanted emerald", chance = 10.03 },
 		{ "green crystal splinter", chance = 9.1 },
+		{ "small sapphire", chance = 8.73, count = 2 },
 		{ "terra rod", chance = 8.25 },
 		{ "red goanna scale", chance = 7.91 },
 		{ "blue crystal shard", chance = 7.82 },
-		{ "small sapphire", chance = 6.89, count = 2 },
 		{ "terra hood", chance = 6.63 },
 		{ "goanna claw", chance = 6.21 },
 		{ "terra amulet", chance = 6.04 },
@@ -34,15 +36,15 @@ monster("Adult Goanna", {
 		{ "scared frog", chance = 2.72 },
 		{ "opal", chance = 2.64, count = 2 },
 		{ "onyx chip", chance = 2.64 },
+		{ "sacred tree amulet", chance = 2.39 },
 		{ "gemmed figurine", chance = 1.53 },
 		{ "small amethyst", chance = 1.36 },
 		{ "fur armor", chance = 1.36 },
+		{ "lizard heart", chance = 1.35 },
 		{ "wood cape", chance = 1.28 },
 		{ "white pearl", chance = 1.28 },
 		{ "small tortoise", chance = 1.19 },
-		{ "sacred tree amulet", chance = 1.02 },
 		{ "coral brooch", chance = 0.77 },
-		{ "lizard heart", chance = 0.77 },
 	},
 
 	resists = { energy = -10, earth = 25 },
@@ -55,7 +57,7 @@ monster("Adult Goanna", {
 		{ element = "earth", damage = { 300, 390 }, every = 3.6, chance = 40, length = 8, spread = 3, effect = "green rings" },
 	},
 
-	armor = 84, defense = 84, mitigation = 2.6,
+	armor = 84, defense = 84, mitigation = 4.15,
 	defenses = {
 		{ hastens = { by = 0.42, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

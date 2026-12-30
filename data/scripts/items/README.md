@@ -18,6 +18,8 @@
 |  Mass, oven, mill and what comes out of them | `cooking.lua` |
 | Vasos de flores e sementes de gelo | `../../lib/items/flower_pots.lua`, `ice_flower_seeds.lua` |
 | Items that tame mounts, with the chance of each | `taming.lua` |
+| Small deeds: crates, forbidden fruit, hippopotamuses and tree holes | `small_deeds.lua` |
+| Scraps used to assemble the Illuminated Warrior outfit | `radiant_attire.lua` |
 |  Furniture and rocket kits | `furniture_kits.lua`, `fireworks.lua` |
 | Instrumentos musicais | `../../lib/items/instruments.lua` |
 | Parchment of the temple and stone of the adventurer | `homeward.lua` |

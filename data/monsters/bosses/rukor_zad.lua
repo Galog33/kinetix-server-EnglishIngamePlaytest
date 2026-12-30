@@ -21,7 +21,9 @@ monster("Rukor Zad", {
 	loot = {
 		{ 3031, chance = 93.21, count = 50 }, -- gold coin
 		{ 3287, chance = 9.21, count = 14 }, -- throwing star
+		{ "plate shield", chance = 8.7 }, -- ASSUMED(15.40): the chance
 		{ 7366, chance = 6.2, count = 7 }, -- viper star
+		{ "battle shield", chance = 4.4 }, -- ASSUMED(15.40): the chance
 		{ 3351, chance = 4.19 }, -- steel helmet
 		{ 3409, chance = 1.94 }, -- steel shield
 	},

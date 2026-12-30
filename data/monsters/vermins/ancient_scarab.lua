@@ -41,7 +41,7 @@ monster("Ancient Scarab", {
 		{ over_time = { condition = "poison", total = { 440, 520 }, every = 2 }, chance = 30, radius = 5, effect = "poison area" },
 	},
 
-	armor = 36, defense = 30, mitigation = 0.86,
+	armor = 36, defense = 30, mitigation = 1.35,
 	defenses = {
 		{ hastens = { by = 0.38, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

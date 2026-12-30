@@ -13,5 +13,5 @@ monster("Enpa Yolo", {
 		{ "melee", damage = { 0, 40 } },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.28,
+	armor = 8, defense = 10, mitigation = 0.45,
 })

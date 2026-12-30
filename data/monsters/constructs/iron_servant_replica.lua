@@ -3,7 +3,7 @@ monster("Iron Servant Replica", {
 	outfit = { look = 395 },
 	race = "venom",
 	corpse = 12494,
-	illusionable = true, prey = false,
+	illusionable = true,
 
 	bestiary = {
 		number = 1325, class = "construct", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -15,10 +15,11 @@ monster("Iron Servant Replica", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
+		{ 3031, chance = 82.19, count = 172 }, -- gold coin
 		{ 8775, chance = 4.84 }, -- gear wheel
-		{ 3031, chance = 82.19, count = 130 }, -- gold coin
 		{ 266, chance = 1.98 }, -- health potion
 		{ 3269, chance = 1 }, -- halberd
+		{ "heavily rusted armor", chance = 0.527 },
 		{ 12601, chance = 0.31 }, -- slime mould
 	},
 
@@ -31,5 +32,5 @@ monster("Iron Servant Replica", {
 		{ drunk = 2, chance = 14, range = 7, effect = "stun", missile = "explosion" },
 	},
 
-	armor = 17, defense = 45, mitigation = 0.62,
+	armor = 17, defense = 45, mitigation = 0.97,
 })

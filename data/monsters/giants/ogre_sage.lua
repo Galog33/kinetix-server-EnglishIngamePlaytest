@@ -12,16 +12,24 @@ monster("Ogre Sage", {
 	distance = 4, steady = 70,
 	side = "anuma", fights = { "player", "fafnar" },
 
+	says = { "Never enter ogres territory!", "Uarrggg!", "Young goannas my companions!" },
+
 	loot = {
 		{ "platinum coin", count = 3 },
-		{ "ogre ear stud", chance = 7.95 },
-		{ "ogre nose ring", chance = 15.83 },
+		{ "ogre ear stud", chance = 12.8 },
 		{ "shamanic talisman", chance = 10.23 },
-		{ "broken shamanic staff", chance = 12.5 },
+		{ "ogre nose ring", chance = 10 },
 		{ "skull fetish", chance = 9.09 },
-		{ "terra boots", chance = 4.55 },
+		{ "terra amulet", chance = 8.41 },
+		{ "terra boots", chance = 8.27 },
+		{ "violet crystal shard", chance = 6.86 },
+		{ "broken shamanic staff", chance = 6.79 },
+		{ "green crystal fragment", chance = 6.05 },
+		{ "yellow gem", chance = 4.77 },
+		{ "violet gem", chance = 3.03 },
 		{ "bone fetish", chance = 2.27 },
 		{ "sacred tree amulet", chance = 1.14 },
+		{ "ogre scepta", chance = 0.74 },
 	},
 
 	resists = { energy = -30, earth = 25, holy = -10, death = 100 },
@@ -35,7 +43,7 @@ monster("Ogre Sage", {
 		{ element = "earth", damage = { 200, 300 }, chance = 13, range = 7, radius = 4, effect = "poison hit", missile = "small earth", aim = "target" },
 	},
 
-	armor = 93, defense = 93, mitigation = 2.51,
+	armor = 93, defense = 93, mitigation = 4.01,
 	defenses = {
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

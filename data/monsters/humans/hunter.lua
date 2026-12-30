@@ -42,5 +42,5 @@ monster("Hunter", {
 		{ element = "physical", damage = { 0, 100 }, chance = 50, range = 7, missile = "arrow" },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.25,
+	armor = 8, defense = 15, mitigation = 0.4,
 })

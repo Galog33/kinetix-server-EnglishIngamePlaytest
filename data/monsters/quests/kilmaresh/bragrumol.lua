@@ -12,14 +12,17 @@ monster("Bragrumol", {
 	loot = {
 		{ "platinum coin", count = 8 },
 		{ "flaming arrow", chance = 60, count = 15 },
-		{ 3039, chance = 45, count = 15 }, -- red gem
-		{ "sea horse figurine", chance = 6.7 },
-		{ 31557, chance = 0.52 }, -- blister ring
-		{ 31369, chance = 16.5 }, -- gryphon mask
-		{ "winged boots", chance = 0.11 },
-		{ 30403, chance = 0.25 }, -- enchanted theurgic amulet
-		{ "magma coat", chance = 48 },
 		{ "stone skin amulet", chance = 54 },
+		{ "magma coat", chance = 48 },
+		{ 3039, chance = 45, count = 15 }, -- red gem
+		{ 31369, chance = 16.5 }, -- gryphon mask
+		{ "sea horse figurine", chance = 6.7 },
+		{ "golden mask", chance = 5.82 },
+		{ 281, chance = 5.3 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
+		{ "underworld rod", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ 31557, chance = 0.52 }, -- blister ring
+		{ 30403, chance = 0.25 }, -- enchanted theurgic amulet
+		{ "winged boots", chance = 0.11 },
 	},
 
 	resists = { fire = 30, ice = -10, death = 50 },

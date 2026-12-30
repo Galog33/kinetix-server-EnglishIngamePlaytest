@@ -12,11 +12,12 @@ monster("Weakened Shlorg", {
 	says = { "Tchhh!", "Slurp!" },
 
 	loot = {
-		{ 19083, chance = 3 }, -- silver raid token
 		{ 3031, count = 105 }, -- gold coin
 		{ 3035, count = 8 }, -- platinum coin
-		{ 19371, chance = 3 }, -- glass of goo
-		{ 19372, chance = 3 }, -- goo shell
+		{ 9667 }, -- boggy dreads
+		{ 8044, chance = 20 }, -- belted cape
+		{ 3297, chance = 20 }, -- serpent sword
+		{ 8084, chance = 20 }, -- springsprout rod
 		{ 3037, chance = 10 }, -- yellow gem
 		{ 3038, chance = 10 }, -- green gem
 		{ 7643, chance = 10, count = 3 }, -- ultimate health potion
@@ -24,14 +25,17 @@ monster("Weakened Shlorg", {
 		{ 238, chance = 10, count = 3 }, -- great mana potion
 		{ 3032, chance = 10, count = 5 }, -- small emerald
 		{ 9057, chance = 10, count = 5 }, -- small topaz
-		{ 8044, chance = 20 }, -- belted cape
 		{ 5910, chance = 10 }, -- green piece of cloth
 		{ 5911, chance = 10 }, -- red piece of cloth
 		{ 5914, chance = 10 }, -- yellow piece of cloth
-		{ 3297, chance = 20 }, -- serpent sword
-		{ 8084, chance = 20 }, -- springsprout rod
 		{ 8063, chance = 10 }, -- paladin armor
-		{ 9667 }, -- boggy dreads
+		{ "chaos mace", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ "blue piece of cloth", chance = 3.7 }, -- ASSUMED(15.40): the chance
+		{ 19083, chance = 3 }, -- silver raid token
+		{ 19371, chance = 3 }, -- glass of goo
+		{ 19372, chance = 3 }, -- goo shell
+		{ "glorious axe", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ "angelic axe", chance = 1.5 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 5, earth = 40, fire = 80, ice = -10, holy = -5 },

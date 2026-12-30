@@ -16,7 +16,7 @@ monster("Rift Brood", {
 		{ element = "mana drain", damage = { 0, 179 }, every = 1, chance = 90, range = 3, radius = 2, effect = "purple energy", aim = "target" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.51,
+	armor = 30, defense = 30, mitigation = 0.81,
 	defenses = {
 		{ heals = { 70, 100 }, chance = 15, effect = "blue magic" },
 	},

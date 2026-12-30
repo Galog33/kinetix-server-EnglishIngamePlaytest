@@ -3,10 +3,9 @@ monster("Gorger Inferniarch", {
 	outfit = { look = 1797 },
 	race = "fire",
 	corpse = 50010,
-	prey = false,
 
 	bestiary = {
-		number = 2604, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2604, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4,
 		places = "Azzilon Castle.",
 	},
 
@@ -15,16 +14,16 @@ monster("Gorger Inferniarch", {
 	shouts = { "Kar Ath... Ul", "Rezzz Kor ... Urrrgh!" },
 
 	loot = {
-		{ "platinum coin", chance = 5, count = 24 },
-		{ "spiked squelcher", chance = 1.5 },
-		{ 3053, chance = 0.8 }, -- time ring
-		{ 3040, chance = 4.761 }, -- gold nugget
-		{ "small sapphire", chance = 1.5, count = 3 },
-		{ "demonic core essence", chance = 0.1 },
-		{ "demonic matter", chance = 4.761 },
-		{ 3093, chance = 1 }, -- club ring
-		{ "gorger antlers", chance = 1 },
-		{ "mummified demon finger", chance = 0.155 },
+		{ "platinum coin", chance = 100, count = 24 },
+		{ "small sapphire", chance = 4.01, count = 3 },
+		{ "spiked squelcher", chance = 3.17 },
+		{ "demonic core essence", chance = 2.57 },
+		{ 3093, chance = 2.33 }, -- club ring
+		{ "gorger antlers", chance = 1.73 },
+		{ "mummified demon finger", chance = 0.971 },
+		{ "demonic matter", chance = 0.464 },
+		{ 3040, chance = 0.461 }, -- gold nugget
+		{ 3053, chance = 0.443 }, -- time ring
 	},
 
 	resists = { ice = -10, energy = -5, death = 10, fire = 20, ["life drain"] = 100, ["mana drain"] = 100 },
@@ -37,7 +36,7 @@ monster("Gorger Inferniarch", {
 		{ element = "death", damage = { 1, 500 }, chance = 20, radius = 6, effect = "black smoke" }, -- death ball
 	},
 
-	armor = 74, defense = 15, mitigation = 1.99,
+	armor = 74, defense = 15, mitigation = 3.17,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 5, effect = "blue magic" },
 	},

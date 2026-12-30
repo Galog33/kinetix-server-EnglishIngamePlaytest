@@ -18,19 +18,20 @@ monster("Falcon Paladin", {
 		{ "small diamond", chance = 41, count = 2 },
 		{ "great spirit potion", chance = 41, count = 2 },
 		{ "small emerald", chance = 40, count = 2 },
-		{ "small amethyst", chance = 40, count = 3 },
+		{ "small amethyst", chance = 40, count = 2 },
 		{ "assassin star", chance = 25.7, count = 10 },
-		{ "small ruby", chance = 20.7, count = 2 },
-		{ "small topaz", chance = 20.1, count = 2 },
+		{ "small ruby", chance = 20.7, count = 3 },
+		{ "small topaz", chance = 20.1, count = 3 },
 		{ "onyx arrow", chance = 14, count = 15 },
-		{ 3039, chance = 7.5, count = 3 }, -- red gem
+		{ 3039, chance = 7.5 }, -- red gem
+		{ "violet gem", chance = 5.88 },
 		{ "green gem", chance = 4.88 },
-		{ "violet gem", chance = 4.18 },
-		{ 282, chance = 2.26 }, -- giant shimmering pearl (brown)
+		{ 281, chance = 2.29 }, -- giant shimmering pearl
 		{ "damaged armor plates", chance = 1.12 },
 		{ "falcon crest", chance = 0.73 },
 		{ "golden armor", chance = 0.31 },
 		{ "mastermind shield", chance = 0.31 },
+		{ "stone skin amulet", chance = 0.0347 },
 	},
 
 	resists = { physical = 10, holy = -10, death = 50 },
@@ -44,5 +45,5 @@ monster("Falcon Paladin", {
 		{ element = "energy", damage = { 250, 350 }, chance = 10, length = 5, effect = "purple energy" },
 	},
 
-	armor = 82, defense = 50, mitigation = 2.31,
+	armor = 82, defense = 50, mitigation = 3.68,
 })

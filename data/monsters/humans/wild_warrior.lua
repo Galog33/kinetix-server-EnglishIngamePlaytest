@@ -17,16 +17,16 @@ monster("Wild Warrior", {
 	says = { "Gimme your money!", "An enemy!" },
 
 	loot = {
-		{ 2991, chance = 0.52 }, -- doll
-		{ "gold coin", chance = 49.07, count = 30 },
-		{ "axe", chance = 30.71 },
-		{ "mace", chance = 9.8 },
-		{ "chain helmet", chance = 5.25 },
-		{ "iron helmet", chance = 0.58 },
-		{ "brass armor", chance = 2.54 },
-		{ "steel shield", chance = 0.91 },
+		{ "gold coin", chance = 65.7, count = 30 },
+		{ "axe", chance = 20.9 },
 		{ "brass shield", chance = 17 },
-		{ 3606, chance = 9.73, count = 2 }, -- egg
+		{ "mace", chance = 13.3 },
+		{ 3606, chance = 12.6, count = 2 }, -- egg
+		{ "chain helmet", chance = 5.25 },
+		{ "brass armor", chance = 2.54 },
+		{ "iron helmet", chance = 0.967 },
+		{ "steel shield", chance = 0.91 },
+		{ 2991, chance = 0.52 }, -- doll
 	},
 
 	resists = { physical = -5, holy = 10, death = -5 },
@@ -35,7 +35,7 @@ monster("Wild Warrior", {
 		{ "melee", damage = { 0, 70 } },
 	},
 
-	armor = 8, defense = 20, mitigation = 0.46,
+	armor = 9, defense = 20, mitigation = 0.72,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

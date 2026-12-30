@@ -2,7 +2,7 @@ monster("Dworc Voodoomaster", {
 	health = 80, experience = 55, speed = 75,
 	outfit = { look = 214 },
 	corpse = 6055,
-	illusionable = true, pushable = true, pushes_creatures = false,
+	pushes_items = false, illusionable = true, pushable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 214, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -41,7 +41,7 @@ monster("Dworc Voodoomaster", {
 		{ leaves = "poison field", chance = 10, range = 7, radius = 1, missile = "poison", aim = "target" },
 	},
 
-	armor = 3, defense = 10, mitigation = 0.2,
+	armor = 3, defense = 10, mitigation = 0.32,
 	defenses = {
 		{ heals = { 3, 9 }, chance = 20, effect = "blue magic" },
 		{ hastens = { by = 0.2, lasts = 4 }, chance = 15, effect = "red magic" },

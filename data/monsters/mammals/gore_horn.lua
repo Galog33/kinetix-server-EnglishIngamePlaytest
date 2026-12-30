@@ -1,5 +1,5 @@
 local beast = {
-	health = 20620, experience = 12595, speed = 191,
+	health = 20620, experience = 13540, speed = 191,
 	outfit = { look = 1548, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39283,
 
@@ -24,7 +24,7 @@ local beast = {
 		{ "Hammer of Wrath", chance = 1.07 },
 	},
 
-	resists = { physical = -10, energy = 30, earth = 50, fire = -10, ice = -10 },
+	resists = { energy = 50, fire = -10, ice = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -35,7 +35,7 @@ local beast = {
 		{ "root", chance = 1 },
 	},
 
-	armor = 78, defense = 78, mitigation = 2.28,
+	armor = 78, defense = 78, mitigation = 3.64,
 }
 
 monster("Gore Horn", beast)

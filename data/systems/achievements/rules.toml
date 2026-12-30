@@ -514,3 +514,46 @@ quests = [
     "U8_5.HotCuisineQuest.LastInteractionDate14",
     "U8_5.HotCuisineQuest.LastInteractionDate15",
 ]
+
+[[outfit]]
+achievement = "Feral Trapper"
+looks = [1907, 1906]
+addons = 3
+
+[[outfit]]
+achievement = "Enlightened, Indeed"
+looks = [1973, 1974]
+addons = 3
+
+[[outfit]]
+achievement = "Aye-aye, Captain!"
+looks = [1940, 1941]
+addons = 3
+
+[[mount]]
+achievement = "Alpha Rider"
+mounts = [248]
+
+[[mount]]
+achievement = "A reliable Friend"
+mounts = [260]
+
+[[mount]]
+achievement = "Six Steps Ahead"
+mounts = [262]
+
+[[mount]]
+achievement = "Radiant Nimbus"
+mounts = [263]
+
+[[mount]]
+achievement = "Sail Away!"
+mounts = [261]
+
+[[mount]]
+achievement = "Luminous Kitty"
+mounts = [9]
+
+[[mount]]
+achievement = "Bat Person"
+mounts = [236]

@@ -13,17 +13,19 @@ monster("Unaz the Mean", {
 
 	loot = {
 		{ "platinum coin", chance = 10, count = 5 },
+		{ "mercenary sword", chance = 1.94 },
+		{ "fire axe", chance = 1.71 },
 		{ "ivory comb", chance = 1 },
 		{ "skull coin", chance = 1 },
 		{ "moonstone", chance = 1, count = 2 },
-		{ "diamond", chance = 0.1 },
 		{ "machete", chance = 0.4 },
-		{ "pair of nightmare boots", chance = 0.2 },
 		{ "skull staff", chance = 0.4 },
 		{ "warrior's axe", chance = 0.4 },
+		{ "pair of nightmare boots", chance = 0.2 },
 		{ "death toll", chance = 0.15 },
 		{ "silver hand mirror", chance = 0.15 },
 		{ 3039, chance = 0.15, count = 2 }, -- red gem
+		{ "diamond", chance = 0.1 },
 	},
 
 	resists = { physical = 50, energy = 50, ice = -10, death = 100 },

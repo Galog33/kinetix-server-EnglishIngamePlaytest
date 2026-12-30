@@ -25,5 +25,5 @@ monster("Dwarf Miner", {
 		{ "melee", damage = { 0, 35 } },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.51,
+	armor = 7, defense = 10, mitigation = 0.81,
 })

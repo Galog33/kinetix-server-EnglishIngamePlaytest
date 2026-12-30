@@ -13,6 +13,7 @@ local npcHandler = npc("Ariella", {
 		{ "melon", buy = 10 },
 		{ "orange", buy = 10 },
 		{ "pear", buy = 5 },
+		{ "pineapple", buy = 12 },
 		{ "pumpkin", buy = 10 },
 		{ "red apple", buy = 5 },
 		{ "strawberry", buy = 2 },

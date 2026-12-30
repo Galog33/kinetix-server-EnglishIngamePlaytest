@@ -12,16 +12,19 @@ monster("Orc Cultist", {
 	retarget = false,
 	steady = 95,
 
+	says = { "All power to the orcs!" },
+
 	loot = {
 		{ "gold coin", count = 166 },
 		{ "strong health potion", chance = 19.83 },
-		{ "small topaz", chance = 6.002, count = 3 },
 		{ "orcish axe", chance = 9.005 },
-		{ "cultish robe", chance = 4.96 },
-		{ "ham", chance = 7.02, count = 3 },
-		{ "orc tusk", chance = 8.26, count = 2 },
+		{ "ham", chance = 7.02, count = 2 },
 		{ "green piece of cloth", chance = 4.96 },
-		{ "brown crystal splinter", chance = 4.96 },
+		{ "small topaz", chance = 4.1, count = 2 },
+		{ "cultish robe", chance = 3.33 },
+		{ "brown crystal splinter", chance = 2.16, count = 2 },
+		{ "berserk potion", chance = 0.848 },
+		{ "orc tusk", chance = 0.404, count = 2 },
 	},
 
 	resists = { energy = 30, earth = -10, holy = 10, death = -10 },
@@ -31,5 +34,5 @@ monster("Orc Cultist", {
 		{ "melee", damage = { 0, 300 } },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.26,
+	armor = 30, defense = 30, mitigation = 2,
 })

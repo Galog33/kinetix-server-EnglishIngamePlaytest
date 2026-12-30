@@ -21,7 +21,7 @@ monster("Squidgy Slime", {
 		{ "melee", skill = 45, attack = 40 },
 	},
 
-	armor = 3, defense = 15, mitigation = 0.25,
+	armor = 3, defense = 15, mitigation = 0.4,
 
 	summons = {
 		most = 3,

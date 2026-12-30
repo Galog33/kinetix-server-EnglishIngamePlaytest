@@ -19304,32 +19304,26 @@
 	</item>
 	<item id="7372" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;crispy chocolate chips&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7373" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;velvet vanilla&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7374" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;sweet strawberry&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7375" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;chilly cherry&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7376" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;mellow melon&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7377" article="an" name="ice cream cone">
 		<attribute key="description" value="It's the famous &quot;blue-barian&quot; flavour"/>
-		<attribute key="duration" value="120"/>
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="7378" article="a" name="royal spear">
@@ -24135,22 +24129,18 @@
 		<attribute key="weight" value="2500"/>
 	</item>
 	<item id="9063" article="a" name="crystal pedestal">
-		<attribute key="duration" value="15"/>
 		<attribute key="transformOnUse" value="9064"/>
 		<attribute key="weight" value="4000"/>
 	</item>
 	<item id="9064" article="a" name="crystal pedestal">
-		<attribute key="duration" value="10"/>
 		<attribute key="transformOnUse" value="9065"/>
 		<attribute key="weight" value="4000"/>
 	</item>
 	<item id="9065" article="a" name="crystal pedestal">
-		<attribute key="duration" value="11"/>
 		<attribute key="transformOnUse" value="9066"/>
 		<attribute key="weight" value="4000"/>
 	</item>
 	<item id="9066" article="a" name="crystal pedestal">
-		<attribute key="duration" value="9"/>
 		<attribute key="transformOnUse" value="9063"/>
 		<attribute key="weight" value="4000"/>
 	</item>
@@ -31308,6 +31298,8 @@
 	<item fromid="13413" toid="13424" article="a" name="rockboy"/>
 	<item id="13429" article="a" name="bag with stolen gold">
 		<attribute key="description" value="It contains so much cash that you wouldn't have any idea how to use it. Return it to a nearby bank"/>
+		<attribute key="duration" value="86400"/>
+		<attribute key="decayTo" value="0"/>
 		<attribute key="weight" value="500"/>
 	</item>
 	<item fromid="13430" toid="13438" name="wet temple floor">
@@ -31849,6 +31841,9 @@
 	<item id="13976" article="a" name="blob bomb">
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="110"/>
+		<!-- ASSUMED(15.40): an hour; it is only told that it dissolves after a while -->
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="0"/>
 	</item>
 	<item id="13977" name="RESERVED SPRITE"/>
 	<item id="13978" article="a" name="hive floor"/>
@@ -32306,6 +32301,9 @@
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="The substance will dissolve after a while"/>
 		<attribute key="weight" value="120"/>
+		<!-- ASSUMED(15.40): an hour; it is only told that it dissolves after a while -->
+		<attribute key="duration" value="3600"/>
+		<attribute key="decayTo" value="0"/>
 	</item>
 	<item id="14052" article="a" name="flask of chitin dissolver">
 		<attribute key="weight" value="155"/>
@@ -32321,6 +32319,9 @@
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="It is unstable and will lose its aggressive properties soon"/>
 		<attribute key="weight" value="150"/>
+		<!-- ASSUMED(15.40): two minutes, and that the flask is kept -->
+		<attribute key="duration" value="120"/>
+		<attribute key="decayTo" value="14054"/>
 	</item>
 	<item fromid="14056" toid="14063" name="RESERVED SPRITE"/>
 	<item id="14064" name="hive pore">
@@ -32750,6 +32751,8 @@
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="description" value="The drum is still vibrating and not ready for use"/>
 		<attribute key="weight" value="3200"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="14253"/>
 	</item>
 	<item fromid="14256" toid="14257" name="RESERVED SPRITE"/>
 	<item id="14258" article="a" name="depth galea">
@@ -49027,10 +49030,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="ammunition"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="shootType" value="spectralbolt"/>
-		<attribute key="stopduration" value="0"/>
-		<attribute key="showduration" value="1"/>
 		<attribute key="maxhitchance" value="90"/>
-		<attribute key="duration" value="3600"/>
 		<attribute key="attack" value="78"/>
 		<attribute key="weight" value="90"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -55333,6 +55333,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="showduration" value="1"/>
 		<attribute key="showAttributes" value="1"/>
 		<attribute key="duration" value="600"/>
+		<attribute key="decayTo" value="29344"/>
 		<attribute key="weight" value="2000"/>
 	</item>
 	<item id="29300" article="a" name="golden idol of Tukh that is brand-new">
@@ -60214,7 +60215,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="32108" article="a" name="dead orger">
 		<attribute key="duration" value="300"/>
 		<attribute key="decayTo" value="32107"/>
-		<attribute key="containersize" value="220"/>
+		<attribute key="containersize" value="20"/>
 	</item>
 	<item id="32109" article="a" name="dead orger">
 		<attribute key="duration" value="10"/>
@@ -76553,6 +76554,48 @@ Granted by TibiaGoals.com"/>
 		<attribute key="charges" value="14400"/>
 		<attribute key="weight" value="1000"/>
 	</item>
+	<item id="44175" article="a" name="dead albino dragon">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="44176" article="a" name="dead albino dragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44175"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="44177" article="a" name="dead albino dragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44176"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="44178" article="a" name="dead albino dragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44177"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="44184" article="a" name="dead ragged rabid wolf">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="44185" article="a" name="dead ragged rabid wolf">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44184"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="44186" article="a" name="dead ragged rabid wolf">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44185"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="44187" article="a" name="dead ragged rabid wolf">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="44186"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
 	<item id="44270" article="a" name="stairs" />
 	<item id="44271" article="a" name="stairs">
 		<attribute key="primarytype" value="stairs"/>
@@ -76566,6 +76609,12 @@ Granted by TibiaGoals.com"/>
 	<item id="44433" article="a" name="ceremonial brush">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="description" value="A ceremonial brush used by the Iks to consecrate buildings in the city of Iksupan. It has been dipped in paint, however and will completely dry out soon." />
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="44436" article="an" name="idol of tukh">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="44437" article="a" name="polished idol of tukh">
 		<attribute key="weight" value="100"/>
 	</item>
 	<item id="44438" article="a" name="broken mitmah necklace">
@@ -77081,6 +77130,9 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="decayTo" value="44670"/>
 		<attribute key="containersize" value="20"/>
+	</item>
+	<item id="44673" article="" name="the mitmah east key">
+		<attribute key="weight" value="10"/>
 	</item>
 	<item id="44684" article="" name="remains of mitmah vanguard">
 		<attribute key="duration" value="60"/>
@@ -84879,6 +84931,17 @@ Granted by TibiaGoals.com"/>
 			<attribute key="vocation" value="Sorcerer;true, Master Sorcerer"/>
 		</attribute>
 	</item>
+	<item id="51275" article="a" name="greater garlic necklace">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="showCharges" value="1"/>
+		<attribute key="showAttributes" value="1"/>
+		<attribute key="absorbpercentlifedrain" value="50"/>
+		<attribute key="charges" value="500"/>
+		<attribute key="weight" value="630"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
 	<item id="51276" name="spirited soil">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="showCount" value="0"/>
@@ -85025,6 +85088,410 @@ Granted by TibiaGoals.com"/>
 				<attribute key="value" value="4"/>
 			</attribute>
 		</attribute>
+	</item>
+	<item id="51419" article="a" name="paper plane">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51420" article="a" name="paper boat">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51422" name="star ink">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="This ink is invisible and can only be read in starlight."/>
+		<attribute key="weight" value="60"/>
+	</item>
+	<item id="51423" article="a" name="book with a dragon">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="It is full of jokes about dragons, wyrms and wyverns."/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="51425" article="a" name="book with an hourglass">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="It is entitled &quot;The Meaning of Life&quot;. All pages are blank."/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="51426" article="a" name="sealing wax">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51427" article="a" name="torn page">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51428" article="a" name="pressed flower">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="5"/>
+	</item>
+	<item id="51472" article="a" name="chain leash">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51473" article="a" name="blood amulet">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51474" article="a" name="piece of frozen night">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51475" article="a" name="ritual bone knife">
+		<attribute key="primarytype" value="sword weapons"/>
+		<attribute key="weight" value="20"/>
+		<attribute key="weaponType" value="sword"/>
+		<attribute key="attack" value="5"/>
+		<attribute key="defense" value="1"/>
+	</item>
+	<item id="51476" article="a" name="pot of orcish warpaint">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51477" article="an" name="orcish toothbrush">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51478" article="a" name="bone rattle">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51479" name="spiked bracers">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51480" article="a" name="blood hood">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51482" article="a" name="bloodshot giant eye">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51484" article="a" name="heart amphora">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51485" article="a" name="bone fibula">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51486" article="a" name="spiked gorget">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51494" article="a" name="dead crusader">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51495" article="a" name="dead crusader">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51494"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51496" article="a" name="dead crusader">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51495"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51497" article="a" name="dead crusader">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51496"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51498" article="a" name="dead bramble wyrmling">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51499" article="a" name="dead bramble wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51498"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51500" article="a" name="dead bramble wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51499"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51501" article="a" name="dead bramble wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51500"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51502" article="a" name="dead bluebeak">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51503" article="a" name="dead bluebeak">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51502"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51504" article="a" name="dead bluebeak">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51503"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51505" article="a" name="dead bluebeak">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51504"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51506" article="a" name="dead cinder wyrmling">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51507" article="a" name="dead cinder wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51506"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51508" article="a" name="dead cinder wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51507"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51509" article="a" name="dead cinder wyrmling">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51508"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51529" article="a" name="dead norcferatu nightweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51530"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51530" article="a" name="dead norcferatu nightweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51531"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51531" article="a" name="dead norcferatu nightweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51532"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51532" article="a" name="dead norcferatu nightweaver">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51533" article="a" name="dead norcferatu heartless">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51534"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51534" article="a" name="dead norcferatu heartless">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51535"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51535" article="a" name="dead norcferatu heartless">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51536"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51536" article="a" name="dead norcferatu heartless">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51537" article="a" name="dead dworc shadowstalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51540"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51538" article="a" name="dead orclops bloodbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51543"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51539" article="a" name="dead varg">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51546"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51540" article="a" name="dead dworc shadowstalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51541"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51541" article="a" name="dead dworc shadowstalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51542"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51542" article="a" name="dead dworc shadowstalker">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51543" article="a" name="dead orclops bloodbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51544"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51544" article="a" name="dead orclops bloodbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51545"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51545" article="a" name="dead orclops bloodbreaker">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51546" article="a" name="dead varg">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51547"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51547" article="a" name="dead varg">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51548"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51548" article="a" name="dead varg">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51549" article="a" name="dead headwalker">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51550" article="a" name="dead headwalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51549"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51551" article="a" name="dead headwalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51550"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51552" article="a" name="dead headwalker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51551"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51553" article="a" name="dead shell drake">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51554" article="a" name="dead shell drake">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51553"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51555" article="a" name="dead shell drake">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51554"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51556" article="a" name="dead shell drake">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51555"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51557" article="a" name="dead hawk hopper">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51558" article="a" name="dead hawk hopper">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51557"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51559" article="a" name="dead hawk hopper">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51558"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51560" article="a" name="dead hawk hopper">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51559"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51561" article="a" name="dead lion hydra">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="51562" article="a" name="dead lion hydra">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51561"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51563" article="a" name="dead lion hydra">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51562"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51564" article="a" name="dead lion hydra">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51563"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51584" article="a" name="dead gloom maw">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51585"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51585" article="a" name="dead gloom maw">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51586"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="51586" article="a" name="dead gloom maw">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="51587"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="51587" article="a" name="dead gloom maw">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
 	</item>
 	<item id="51588" article="a" name="proficiency catalyst">
 		<attribute key="primarytype" value="other items"/>
@@ -85313,9 +85780,626 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>
 	</item>
+	<item id="52548" article="a" name="dead cyclursus">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52549" article="a" name="dead cyclursus">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52548"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52550" article="a" name="dead cyclursus">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52549"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52551" article="a" name="dead cyclursus">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52550"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52552" article="a" name="dead crypt fiend">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52553" article="a" name="dead crypt fiend">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52552"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52554" article="a" name="dead crypt fiend">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52553"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52555" article="a" name="dead crypt fiend">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52554"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52556" article="a" name="dead walking dread">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52557" article="a" name="dead walking dread">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52556"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52558" article="a" name="dead walking dread">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52557"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52559" article="a" name="dead walking dread">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52558"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52560" article="a" name="dead crypt construct">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52561" article="a" name="dead crypt construct">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52560"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52562" article="a" name="dead crypt construct">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52561"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52563" article="a" name="dead crypt construct">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52562"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52568" article="a" name="dead haunted hunter">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52569" article="a" name="dead haunted hunter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52568"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52570" article="a" name="dead haunted hunter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52569"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52571" article="a" name="dead haunted hunter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52570"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52572" article="a" name="dead creepy crawler">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52573" article="a" name="dead creepy crawler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52572"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52574" article="a" name="dead creepy crawler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52573"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52575" article="a" name="dead creepy crawler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52574"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="52633" name="night harpy feathers">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="750"/>
+	</item>
+	<item id="52636" name="tender venison">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="Exquisite venison from the Adan wilds."/>
+		<attribute key="weight" value="500"/>
+	</item>
+	<item id="52638" article="a" name="marinated sturgeon">
+		<attribute key="primarytype" value="others"/>
+		<attribute key="description" value="This sturgeon has been prepared in a tasty marinade and a special and rare delicacy."/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52662" article="a" name="silver poniard">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="750"/>
+	</item>
+	<item id="52663" article="a" name="cuirass plate">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="750"/>
+	</item>
+	<item id="52664" article="a" name="stag parchment">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="750"/>
+	</item>
+	<item id="52677" article="a" name="dead night harpy">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52678" article="a" name="dead night harpy">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52677"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52679" article="a" name="dead night harpy">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52678"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52680" article="a" name="dead night harpy">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52679"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52681" article="a" name="dead raubritter skirmisher">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52682" article="a" name="dead raubritter skirmisher">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52681"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52683" article="a" name="dead raubritter skirmisher">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52682"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52684" article="a" name="dead raubritter skirmisher">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52683"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52685" article="a" name="dead raubritter marksman">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52686" article="a" name="dead raubritter marksman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52685"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52687" article="a" name="dead raubritter marksman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52686"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52688" article="a" name="dead raubritter marksman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52687"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52689" article="a" name="dead raubritter chastener">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52690" article="a" name="dead raubritter chastener">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52689"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52691" article="a" name="dead raubritter chastener">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52690"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52692" article="a" name="dead raubritter chastener">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52691"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52705" article="a" name="necromantic core">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52706" name="toe nails">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52707" article="a" name="giant tusk">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52708" article="a" name="fetid heart">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52709" article="a" name="cryptic fossil">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52718" name="deadly fangs">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52719" name="crystallized death">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52720" name="cluster of crystallized death">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="52745" article="a" name="bottle of Raubritter Lager">
+		<attribute key="primarytype" value="others"/>
+		<attribute key="description" value="A sealed bottle of &quot;Raubritter Lager&quot;. Bottled by brewmaster Bhaan of the Order of the Stag on the Isle of Ada."/>
+		<attribute key="weight" value="500"/>
+	</item>
+	<item id="52838" article="a" name="dead stag">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52839" article="a" name="dead stag">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52838"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52840" article="a" name="dead stag">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52839"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52841" article="a" name="dead stag">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52840"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52842" article="a" name="dead imperial">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="52843" article="a" name="dead imperial">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52842"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="52844" article="a" name="dead imperial">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52843"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="52845" article="a" name="dead imperial">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="52844"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
 	<item id="52963" article="a" name="skill trainer">
 		<!-- ASSUMED(15.40): object of the Skill Trainer (All); only object of the client with the flags of the other trainers -->
 		<attribute key="description" value="Use this statue to train one of your skills and shielding offline."/>
+	</item>
+	<item id="53002" article="a" name="gold tooth">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="90"/>
+	</item>
+	<item id="53003" article="a" name="lizard tail">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="110"/>
+	</item>
+	<item id="53004" article="an" name="infernoid ember">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="80"/>
+	</item>
+	<item id="53005" article="a" name="sailor's burn cure">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="120"/>
+	</item>
+	<item id="53075" article="a" name="dead lizard henchman">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53076" article="a" name="dead lizard henchman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53075"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53077" article="a" name="dead lizard henchman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53076"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53078" article="a" name="dead lizard henchman">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53077"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53079" article="a" name="dead lizard magician">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53080" article="a" name="dead lizard magician">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53079"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53081" article="a" name="dead lizard magician">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53080"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53082" article="a" name="dead lizard magician">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53081"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53083" article="a" name="dead lizard swordmaster">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53084" article="a" name="dead lizard swordmaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53083"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53085" article="a" name="dead lizard swordmaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53084"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53086" article="a" name="dead lizard swordmaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53085"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53087" article="a" name="dead lizard commander">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53088" article="a" name="dead lizard commander">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53087"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53089" article="a" name="dead lizard commander">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53088"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53090" article="a" name="dead lizard commander">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53089"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53091" article="a" name="dead lizard executioner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53092"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53092" article="a" name="dead lizard executioner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53093"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53093" article="a" name="dead lizard executioner">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53094" article="a" name="dead lizard executioner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53091"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53098" article="a" name="dead pirate navigator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53104"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53099" article="a" name="dead pirate navigator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53098"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53100" article="a" name="dead pirate gunner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53110"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53101" article="a" name="dead pirate cook">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53113"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53102" article="a" name="dead sea captain">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53119"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53103" article="a" name="dead pirate quartermaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53116"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53104" article="a" name="dead pirate navigator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53109"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53105" article="a" name="slain infernoid hound">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53122"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="53106" article="a" name="slain infernoid blob">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53125"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="53107" article="a" name="slain infernoid soul">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53128"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="53108" article="a" name="slain infernoid spiritual">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53131"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="53109" article="a" name="dead pirate navigator">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53110" article="a" name="dead pirate gunner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53111"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53111" article="a" name="dead pirate gunner">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53112"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53112" article="a" name="dead pirate gunner">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53113" article="a" name="dead pirate cook">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53114"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53114" article="a" name="dead pirate cook">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53115"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53115" article="a" name="dead pirate cook">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53116" article="a" name="dead pirate quartermaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53117"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53117" article="a" name="dead pirate quartermaster">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53118"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53118" article="a" name="dead pirate quartermaster">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53119" article="a" name="dead sea captain">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53120"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="53120" article="a" name="dead sea captain">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53121"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53121" article="a" name="dead sea captain">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53122" article="a" name="slain infernoid hound">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53123"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53123" article="a" name="slain infernoid hound">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53124"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53124" article="a" name="slain infernoid hound">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53125" article="a" name="slain infernoid blob">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53126"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53126" article="a" name="slain infernoid blob">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53127"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53127" article="a" name="slain infernoid blob">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53128" article="a" name="slain infernoid soul">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53129"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53129" article="a" name="slain infernoid soul">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53130"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53130" article="a" name="slain infernoid soul">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="53131" article="a" name="slain infernoid spiritual">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="53132"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="53132" article="a" name="slain infernoid spiritual">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
 	</item>
 	<item id="53162" article="a" name="superior mana potion">
 		<attribute key="primarytype" value="liquids"/>
@@ -85331,6 +86415,11 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="liquids"/>
 		<attribute key="weight" value="310"/>
 		<attribute key="description" value="This potion can only be consumed by players of level 200 or higher."/>
+	</item>
+	<item id="53167" name="sail pass">
+		<attribute key="primarytype" value="documents and papers"/>
+		<attribute key="description" value="A sail pass that can be obtained from monsters in and around Targuna. It can be redeemed with Captain Indigo for a free trip to Thais"/>
+		<attribute key="weight" value="50"/>
 	</item>
 	<item id="53207" article="a" name="moonsilver epee">
 		<attribute key="primarytype" value="sword weapons"/>
@@ -85758,7 +86847,580 @@ Granted by TibiaGoals.com"/>
 			<attribute key="skillboost fist" value="3"/>
 		</attribute>
 	</item>
+	<item id="53778" name="catnip">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="110"/>
+	</item>
+	<item id="54330" article="a" name="slain iceplume strider">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54331" article="a" name="slain iceplume strider">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54330"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54332" article="a" name="slain iceplume strider">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54331"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54333" article="a" name="slain iceplume strider">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54332"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="54334" article="a" name="slain silverfrost sentinel">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54335" article="a" name="slain silverfrost sentinel">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54334"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54336" article="a" name="slain silverfrost sentinel">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54335"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54337" article="a" name="slain silverfrost sentinel">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54336"/>
+		<attribute key="duration" value="10"/>
+	</item>
+	<item id="54355" article="a" name="tatty robe">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="230"/>
+	</item>
+	<item id="54356" article="a" name="broken arrow">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="90"/>
+	</item>
+	<item id="54357" article="a" name="book of faith">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="270"/>
+	</item>
+	<item id="54358" article="a" name="ceremonial bowl">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="310"/>
+	</item>
+	<item id="54359" article="a" name="golden belt">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="140"/>
+	</item>
+	<item id="54360" name="loose prayer beads">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="160"/>
+	</item>
+	<item id="54361" article="a" name="cloud familiar">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="54362" article="a" name="gilded bell">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="80"/>
+	</item>
+	<item id="54363" article="a" name="moonspawn tentacle">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="180"/>
+	</item>
+	<item id="54364" article="a" name="moonspawn headpiece">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="320"/>
+	</item>
+	<item id="54386" article="a" name="dead jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54387"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54387" article="a" name="dead jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54388"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54388" article="a" name="dead jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54389"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54389" article="a" name="dead jaracal">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54396" article="a" name="dead radiant warden">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54397" article="a" name="dead radiant warden">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54396"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54398" article="a" name="dead radiant warden">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54397"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54399" article="a" name="dead radiant warden">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54398"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54400" article="a" name="dead radiant templar">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54401" article="a" name="dead radiant templar">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54400"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54402" article="a" name="dead radiant templar">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54401"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54403" article="a" name="dead radiant templar">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54402"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54404" article="a" name="dead radiant paragon">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54405" article="a" name="dead radiant paragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54404"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54406" article="a" name="dead radiant paragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54405"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54407" article="a" name="dead radiant paragon">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54406"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54408" article="a" name="dead radiant inquisitor">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54409" article="a" name="dead radiant inquisitor">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54408"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54410" article="a" name="dead radiant inquisitor">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54409"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54411" article="a" name="dead radiant inquisitor">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54410"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54412" article="a" name="dead radiant zealot">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54413" article="a" name="dead radiant zealot">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54412"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54414" article="a" name="dead radiant zealot">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54413"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54415" article="a" name="dead radiant zealot">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54414"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54416" article="a" name="dead radiant acolyte">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54417" article="a" name="dead radiant acolyte">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54416"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54418" article="a" name="dead radiant acolyte">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54417"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54419" article="a" name="dead radiant acolyte">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54418"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54436" article="a" name="dead moonspawn blightspitter">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54437" article="a" name="dead moonspawn blightspitter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54436"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54438" article="a" name="dead moonspawn blightspitter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54437"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54439" article="a" name="dead moonspawn blightspitter">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54438"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54440" article="a" name="dead moonspawn oozecrown">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54441" article="a" name="dead moonspawn oozecrown">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54440"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54442" article="a" name="dead moonspawn oozecrown">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54441"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54443" article="a" name="dead moonspawn oozecrown">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54442"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54639" article="a" name="pyrophyte seed pod">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="320"/>
+	</item>
+	<item id="54647" article="a" name="dead winged jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54648"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54648" article="a" name="dead winged jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54649"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54649" article="a" name="dead winged jaracal">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54650"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54650" article="a" name="dead winged jaracal">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54659" article="a" name="dead true feverbloom asura">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54667"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54667" article="a" name="dead true feverbloom asura">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54668"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54668" article="a" name="dead true feverbloom asura">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54669"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54669" article="a" name="dead true feverbloom asura">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54674" article="a" name="dead moonstone excavator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54675"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54675" article="a" name="dead moonstone excavator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54676"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54676" article="a" name="dead moonstone excavator">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54677"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54677" article="a" name="dead moonstone excavator">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="54678" article="a" name="dead moonstone overseer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54679"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54679" article="a" name="dead moonstone overseer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54680"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="54680" article="a" name="dead moonstone overseer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="54681"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="54681" article="a" name="dead moonstone overseer">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55335" article="a" name="piece of red gullet metal">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="480"/>
+	</item>
+	<item id="55336" name="broken gullet lenses">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="540"/>
+	</item>
+	<item id="55337" article="a" name="gullet moonstone splinter">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="430"/>
+	</item>
 	<item id="55411" article="a" name="piece of corrupted moonstone"/>
+	<item id="55413" article="a" name="dead omega bulwark">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55414" article="a" name="dead omega bulwark">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55413"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55415" article="a" name="dead omega bulwark">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55414"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55416" article="a" name="dead omega bulwark">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55415"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55417" article="a" name="dead omega bastion">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55418" article="a" name="dead omega bastion">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55417"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55419" article="a" name="dead omega bastion">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55418"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55420" article="a" name="dead omega bastion">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55419"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55421" article="a" name="dead omega battler">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55422" article="a" name="dead omega battler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55421"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55423" article="a" name="dead omega battler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55422"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55424" article="a" name="dead omega battler">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55423"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55632" article="a" name="rat teeth">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55634" name="rat ears">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55635" article="a" name="rat tail">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55636" article="a" name="hoarder claw">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55637" article="a" name="greed gland">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55638" article="a" name="miasmic pustule">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55639" article="a" name="virulent pustule">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55640" article="an" name="almost a treasure">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55641" article="a" name="rat family painting">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="description" value="They all look so happy together."/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55642" article="a" name="pact of greed">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="10000"/>
+	</item>
+	<item id="55643" name="condensed greed">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55644" article="an" name="eye of greed">
+		<attribute key="loottype" value="creature products"/>
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="510"/>
+	</item>
+	<item id="55759" article="a" name="dead omega rampart">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55760"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55760" article="a" name="dead omega rampart">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55761"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55761" article="a" name="dead omega rampart">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55762"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55762" article="a" name="dead omega rampart">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55766" article="a" name="dead omega moonbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55767"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55767" article="a" name="dead omega moonbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55768"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55768" article="a" name="dead omega moonbreaker">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55769"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55769" article="a" name="dead omega moonbreaker">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55770" article="a" name="dead omega cinderflayer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55771"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55771" article="a" name="dead omega cinderflayer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55772"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55772" article="a" name="dead omega cinderflayer">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55773"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55773" article="a" name="dead omega cinderflayer">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
 	<item id="55775" article="an" name="omega knight arms seal"/>
 	<item id="55776" article="a" name="blueprint for an omega knight helmet"/>
 	<item id="55433" name="rat claws">
@@ -86283,5 +87945,135 @@ Granted by TibiaGoals.com"/>
 	<item id="54651" article="a" name="cloud in a bottle">
 		<attribute key="primarytype" value="taming items"/>
 		<attribute key="weight" value="45"/>
+	</item>
+	<item id="55825" article="a" name="labyrinth voucher">
+		<attribute key="primarytype" value="others"/>
+		<attribute key="description" value="Using this voucher entitles its bearer to another attempt at the Greed Labyrinth."/>
+	</item>
+	<item id="55859" article="a" name="dead giant rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55860"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55860" article="a" name="dead giant rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55861"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55861" article="a" name="dead giant rat">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55862" article="a" name="dead greedcarrier rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55863"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55863" article="a" name="dead greedcarrier rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55864"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55864" article="a" name="dead greedcarrier rat">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55865" article="a" name="dead hoarder rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55866"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55866" article="a" name="dead hoarder rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55867"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55867" article="a" name="dead hoarder rat">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55868" article="a" name="slain greed elemental">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55869"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55869" article="a" name="slain greed elemental">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55870"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55870" article="a" name="slain greed elemental">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55871" article="a" name="slain greedweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55872"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55872" article="a" name="slain greedweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55873"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55873" article="a" name="slain greedweaver">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55874" article="a" name="slain greater greed">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55875"/>
+		<attribute key="duration" value="300"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55875" article="a" name="slain greater greed">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55876"/>
+		<attribute key="duration" value="300"/>
+	</item>
+	<item id="55876" article="a" name="slain greater greed">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+	</item>
+	<item id="55885" article="a" name="slain greater greed">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55874"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55886" article="a" name="slain greedweaver">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55871"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55887" article="a" name="slain greed elemental">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55868"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55888" article="a" name="dead hoarder rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55865"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55889" article="a" name="dead greedcarrier rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55862"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
+	</item>
+	<item id="55890" article="a" name="dead giant rat">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="55859"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidsource" value="blood"/>
 	</item>
 </items>

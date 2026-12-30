@@ -3,6 +3,7 @@ npc("Fadil", {
 	shop = {
 		{ "collar of blue plasma", id = 23542, sell = 6000 },
 		{ "collar of green plasma", id = 23543, sell = 6000 },
+		{ "collar of orange plasma", id = 50152, sell = 6000 },
 		{ "collar of red plasma", id = 23544, sell = 6000 },
 		{ "condensed energy", sell = 260 },
 		{ "crystal bone", sell = 250 },
@@ -21,6 +22,7 @@ npc("Fadil", {
 		{ "plasmatic lightning", sell = 270 },
 		{ "ring of blue plasma", sell = 8000 },
 		{ "ring of green plasma", sell = 8000 },
+		{ "ring of orange plasma", id = 50150, sell = 8000 },
 		{ "ring of red plasma", sell = 8000 },
 		{ "single human eye", sell = 1000 },
 		{ "small energy ball", sell = 250 },

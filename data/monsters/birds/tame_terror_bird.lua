@@ -19,5 +19,5 @@ monster("Tame Terror Bird", {
 		{ "melee", damage = { 0, 90 } },
 	},
 
-	armor = 13, defense = 13, mitigation = 0.54,
+	armor = 13, defense = 13, mitigation = 0.86,
 })

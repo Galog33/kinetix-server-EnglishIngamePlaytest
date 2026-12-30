@@ -26,6 +26,8 @@ monster("Black Vixen", {
 		{ "moonlight rod", chance = 10000 },
 		{ 3049, chance = 10000 }, -- stealth ring
 		{ "werefox tail", chance = 10000 },
+		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance
+		{ "platinum amulet", chance = 0.85 }, -- ASSUMED(15.40): the chance
 		{ "green gem", chance = 0.4 },
 		{ "troll green", chance = 0.4 },
 		{ "werewolf amulet", chance = 0.4 },

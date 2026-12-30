@@ -28,5 +28,5 @@ monster("Dwarf Henchman", {
 		--envenom
 	},
 
-	armor = 16, defense = 10, mitigation = 0.64,
+	armor = 16, defense = 10, mitigation = 1.01,
 })

@@ -12,6 +12,8 @@ monster("Sopping Carcass", {
 
 	retarget = false,
 
+	says = { "AHCH...AAH!!" },
+
 	loot = {
 		{ "crystal coin", chance = 47.049 },
 		{ "soul orb", chance = 14.861, count = 3 },
@@ -39,5 +41,5 @@ monster("Sopping Carcass", {
 		{ "ice chain", damage = { 1200, 1500 }, every = 3, chance = 15 },
 	},
 
-	armor = 109, defense = 109, mitigation = 3.28,
+	armor = 109, defense = 109, mitigation = 5.26,
 })

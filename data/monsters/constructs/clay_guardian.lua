@@ -32,7 +32,7 @@ monster("Clay Guardian", {
 		{ element = "earth", damage = { 20, 30 }, chance = 50, radius = 3, effect = "poff" },
 	},
 
-	armor = 42, defense = 25, mitigation = 0.7,
+	armor = 42, defense = 25, mitigation = 1.09,
 	defenses = {
 		{ heals = { 40, 130 }, chance = 10, effect = "blue magic" },
 	},

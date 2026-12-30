@@ -16,27 +16,39 @@ monster("Earl Osam", {
 	loot = {
 		{ "platinum coin", count = 5 },
 		{ "crystal coin", chance = 50, count = 2 },
+		{ "yellow gem", chance = 37.2, count = 2 },
 		{ "supreme health potion", chance = 35, count = 6 },
 		{ "ultimate mana potion", chance = 32, count = 20 },
 		{ "ultimate spirit potion", chance = 32, count = 20 },
+		{ "blue gem", chance = 23.4 },
+		{ "piece of hell steel", chance = 18.6, count = { 4, 4 } },
+		{ "green gem", chance = 18.6, count = 2 },
+		{ 23543, chance = 14.9 }, -- collar of green plasma
+		{ "glacier mask", chance = 14.4 },
 		{ "bullseye potion", chance = 12, count = 10 },
 		{ "mastermind potion", chance = 12, count = 10 },
 		{ "berserk potion", chance = 12, count = 10 },
 		{ 49271, chance = 12, count = 10 }, -- transcendence potion
-		{ "piece of draconian steel", chance = 9, count = 3 },
 		{ 3039, chance = 12, count = 2 }, -- red gem
+		{ "warrior helmet", chance = 11 },
+		{ "gold ingot", chance = 10 },
 		{ "silver token", chance = 9.5, count = 2 },
+		{ "piece of draconian steel", chance = 9, count = 3 },
+		{ "violet gem", chance = 8.51 },
+		{ "guardian axe", chance = 6.4 },
+		{ 23531, chance = 6.38 }, -- ring of green plasma
+		{ "young lich worm", chance = 5.8 },
+		{ "ancient liche bone", chance = 5.61 },
 		{ 23542, chance = 5.2 }, -- collar of blue plasma
 		{ 23544, chance = 5.2 }, -- collar of red plasma
 		{ 23529, chance = 5 }, -- ring of blue plasma
 		{ 23533, chance = 5 }, -- ring of red plasma
-		{ "warrior helmet", chance = 11 },
-		{ "guardian axe", chance = 6.4 },
-		{ "gold ingot", chance = 10 },
-		{ "young lich worm", chance = 5.8 },
-		{ "embrace of nature", chance = 1.6 },
-		{ "token of love", chance = 1.2 },
+		{ "giant emerald", chance = 2.93 },
+		{ "giant sapphire", chance = 2.44 },
 		{ "rotten heart", chance = 1.7 },
+		{ "embrace of nature", chance = 1.6 },
+		{ "bear skin", chance = 1.3 },
+		{ "token of love", chance = 1.2 },
 		{ "terra helmet", chance = 0.73 },
 		{ "final judgement", chance = 0.44 },
 	},

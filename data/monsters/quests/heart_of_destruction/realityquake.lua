@@ -11,7 +11,24 @@ monster("Realityquake", {
 	retarget = { every = 3, chance = 20 },
 
 	loot = {
+		{ "platinum coin", count = { 25, 25 } },
 		{ 3031, count = 200 }, -- gold coin
+		{ 22721 }, -- gold token
+		{ 23509 }, -- mysterious remains
+		{ 23510 }, -- odd organ
+		{ "small amethyst", chance = 31.1 },
+		{ 23477, chance = 26.2 }, -- void boots
+		{ "yellow gem", chance = 23 },
+		{ "small sapphire", chance = 23 },
+		{ "green gem", chance = 16.4 },
+		{ "blue gem", chance = 16.4 },
+		{ "small topaz", chance = 16.4 },
+		{ 23543, chance = 12.8 }, -- collar of green plasma
+		{ "lightning robe", chance = 11 },
+		{ "crystal mace", chance = 10.5 },
+		{ 23529, chance = 9.88 }, -- ring of blue plasma
+		{ 23544, chance = 9.88 }, -- collar of red plasma
+		{ "lightning headband", chance = 8.72 },
 		{ 238, chance = 8, count = 5 }, -- great mana potion
 		{ 7642, chance = 8, count = 5 }, -- great spirit potion
 		{ 7643, chance = 8, count = 5 }, -- ultimate health potion
@@ -24,14 +41,18 @@ monster("Realityquake", {
 		{ 23507, chance = 8 }, -- crystallized anger
 		{ 23508, chance = 8 }, -- energy vein
 		{ 3039, chance = 8 }, -- red gem
-		{ 22721 }, -- gold token
-		{ 23509 }, -- mysterious remains
-		{ 23510 }, -- odd organ
-		{ 281, chance = 4 }, -- giant shimmering pearl (green)
-		{ 282, chance = 4 }, -- giant shimmering pearl (brown)
 		{ 3073, chance = 8 }, -- wand of cosmic energy
+		{ 23542, chance = 6.98 }, -- collar of blue plasma
 		{ 23531, chance = 6 }, -- ring of green plasma
 		{ 23533, chance = 6 }, -- ring of red plasma
+		{ "violet gem", chance = 5.81 },
+		{ "crystalline armor", chance = 4.27 },
+		{ 281, chance = 4 }, -- giant shimmering pearl (green)
+		{ 282, chance = 4 }, -- giant shimmering pearl (brown)
+		{ "golden legs", chance = 2.33 },
+		{ 23474, chance = 2.33 }, -- tiara of power
+		{ "vile axe", chance = 1.71 },
+		{ "nightmare blade", chance = 1.64 },
 	},
 
 	immune = { "paralysis", "invisibility" },

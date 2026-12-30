@@ -13,35 +13,38 @@ monster("Hellflayer", {
 	says = { "Your tainted soul belongs to us anyway!", "You should consider bargaining for your life!" },
 
 	loot = {
-		{ 3031, chance = 79.2, count = 130 }, -- gold coin
-		{ 3035, chance = 17.6, count = 9 }, -- platinum coin
-		{ 6558, chance = 3.52, count = 3 }, -- flask of demonic blood
-		{ 9058, chance = 1.144, count = 2 }, -- gold ingot
-		{ 238, chance = 8.448, count = 2 }, -- great mana potion
-		{ 7642, chance = 2.024, count = 2 }, -- great spirit potion
-		{ 3033, chance = 1.76, count = 5 }, -- small amethyst
-		{ 3028, chance = 0.792, count = 5 }, -- small diamond
-		{ 3032, chance = 0.792, count = 5 }, -- small emerald
-		{ 3030, chance = 1.76, count = 5 }, -- small ruby
-		{ 9057, chance = 0.792, count = 5 }, -- small topaz
-		{ 7643, chance = 4.664, count = 2 }, -- ultimate health potion
-		{ 3019, chance = 0.88 }, -- demonbone amulet
-		{ 6499, chance = 1.408 }, -- demonic essence
-		{ 281, chance = 0.704 }, -- giant shimmering pearl (green)
-		{ 3038, chance = 0.704 }, -- green gem
-		{ 818, chance = 0.44 }, -- magma boots
+		{ 3031, chance = 100, count = 200 }, -- gold coin
+		{ 3035, chance = 100, count = 12 }, -- platinum coin
+		{ 6558, chance = 29.2, count = 3 }, -- flask of demonic blood
+		{ 6499, chance = 23.5 }, -- demonic essence
+		{ 22729, chance = 22.4 }, -- pair of hellflayer horns
+		{ 7642, chance = 19.4, count = 5 }, -- great spirit potion
+		{ 238, chance = 19.3, count = 5 }, -- great mana potion
+		{ 7643, chance = 17.4, count = 5 }, -- ultimate health potion
+		{ 3033, chance = 12.2, count = 5 }, -- small amethyst
+		{ 3032, chance = 11.6, count = 5 }, -- small emerald
+		{ 3028, chance = 10.3, count = 5 }, -- small diamond
+		{ 9058, chance = 9.6, count = 2 }, -- gold ingot
+		{ 3030, chance = 9.5, count = 5 }, -- small ruby
+		{ 9057, chance = 9.09, count = 5 }, -- small topaz
+		{ 281, chance = 4.72 }, -- giant shimmering pearl (green)
+		{ 3039, chance = 2.43 }, -- red gem
+		{ "violet gem", chance = 1.81 },
+		{ 22727, chance = 1.68 }, -- rift lance
+		{ 818, chance = 1.52 }, -- magma boots
 		{ 821, chance = 1.056 }, -- magma legs
-		{ 3414, chance = 0.308 }, -- mastermind shield
-		{ 22729, chance = 0.704 }, -- pair of hellflayer horns
-		{ 3039, chance = 0.44 }, -- red gem
-		{ 22866, chance = 0.246 }, -- rift bow
-		{ 22867, chance = 0.158 }, -- rift crossbow
-		{ 5741, chance = 0.396 }, -- skull helmet
-		{ 22727, chance = 0.176 }, -- rift lance
+		{ "rift shield", chance = 0.826 },
 		{ 7413, chance = 0.792 }, -- titan axe
+		{ 3038, chance = 0.704 }, -- green gem
+		{ 22867, chance = 0.697 }, -- rift crossbow
 		{ 3360, chance = 0.66 }, -- golden armor
-		{ 8074, chance = 0.792 }, -- spellbook of mind control
-		{ 3340, chance = 0.352 }, -- heavy mace
+		{ 5741, chance = 0.396 }, -- skull helmet
+		{ 3414, chance = 0.308 }, -- mastermind shield
+		{ 22866, chance = 0.246 }, -- rift bow
+		{ 3019, chance = 0.171 }, -- demonbone amulet
+		{ "magic plate armor", chance = 0.13 },
+		{ 8074, chance = 0.0941 }, -- spellbook of mind control
+		{ 3340, chance = 0.0539 }, -- heavy mace
 	},
 
 	resists = { energy = -5, earth = 20, fire = 70, ["life drain"] = 100, drown = 100, ice = 5, holy = -5, death = 25 },
@@ -58,7 +61,7 @@ monster("Hellflayer", {
 		{ element = "physical", damage = { 300, 500 }, chance = 10, radius = 1, effect = "sleep", missile = "explosion", aim = "target" },
 	},
 
-	armor = 55, defense = 20, mitigation = 1.6,
+	armor = 55, defense = 20, mitigation = 2.54,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
 	},

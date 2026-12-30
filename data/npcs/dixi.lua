@@ -27,7 +27,7 @@ npc("Dixi", {
 		{ "studded legs", sell = 15 },
 		{ "studded shield", buy = 50, sell = 16 },
 		{ "viking helmet", sell = 25 },
-		{ "wooden shield", buy = 15 },
+		{ "wooden shield", buy = 15, sell = 3 },
 	},
 	messages = {
 		walkaway = "Um yeah, good day.",

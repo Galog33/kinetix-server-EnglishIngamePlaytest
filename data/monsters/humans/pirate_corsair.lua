@@ -2,7 +2,7 @@ monster("Pirate Corsair", {
 	health = 675, experience = 350, speed = 119,
 	outfit = { look = 98 },
 	corpse = 18194,
-	mana = 775, convinceable = true, illusionable = true, pushes_items = false,
+	mana = 775, convinceable = true, illusionable = true,
 
 	bestiary = {
 		number = 250, class = "human", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -45,5 +45,5 @@ monster("Pirate Corsair", {
 		{ "pirate corsair skill reducer", chance = 5 },
 	},
 
-	armor = 20, defense = 35, mitigation = 1.46,
+	armor = 20, defense = 35, mitigation = 2.31,
 })

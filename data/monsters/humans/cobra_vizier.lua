@@ -15,22 +15,22 @@ monster("Cobra Vizier", {
 
 	loot = {
 		{ "platinum coin", chance = 85.48, count = 4 },
-		{ "terra rod", chance = 43 },
-		{ "snakebite rod", chance = 20.97 },
+		{ "terra rod", chance = 31.6 },
 		{ "cobra crest", chance = 16.13 },
+		{ "terra boots", chance = 14 },
 		{ "terra hood", chance = 13.71 },
+		{ "snakebite rod", chance = 12.4 },
 		{ "cyan crystal fragment", chance = 10.805 },
-		{ "terra boots", chance = 9.68 },
-		{ 281, chance = 8.87 }, -- giant shimmering pearl (green)
+		{ 282, chance = 6.91 }, -- giant shimmering pearl
 		{ 3039, chance = 6.45 }, -- red gem
-		{ "emerald bangle", chance = 5.65 },
+		{ "green crystal fragment", chance = 5.07 },
 		{ "gemmed figurine", chance = 4.84 },
-		{ "green crystal fragment", chance = 3.23 },
+		{ "violet crystal shard", chance = 4.07 },
+		{ "emerald bangle", chance = 3.35 },
 		{ "red crystal fragment", chance = 3.23 },
+		{ "green gem", chance = 2.98 },
 		{ "serpent sword", chance = 2.42 },
-		{ "violet crystal shard", chance = 2.42 },
-		{ "green gem", chance = 1.61 },
-		{ "onyx chip", chance = 1.61, count = 3 },
+		{ "onyx chip", chance = 0.934, count = 3 },
 	},
 
 	resists = { physical = 10, earth = 100, holy = -10 },
@@ -43,7 +43,7 @@ monster("Cobra Vizier", {
 		{ "death chain", damage = { 550, 800 }, every = 4, chance = 30, range = 3 },
 	},
 
-	armor = 82, defense = 82, mitigation = 2.31,
+	armor = 82, defense = 82, mitigation = 3.68,
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 5 }, chance = 8, effect = "green magic" },
 	},

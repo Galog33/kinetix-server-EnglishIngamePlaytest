@@ -13,7 +13,7 @@ local npcHandler = npc("Guide Edna", {
 		walkaway = "Good bye.",
 		farewell = "Enjoy your stay in Yalahar, |PLAYERNAME|. Meow.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple is just south west of here. Actually, it's a temple raft and the priestess is somewhat... meow... you'll see what I mean." },
 		{ "bank", text = "Our bank clerk Znozel is somewhat... special. You can find him north of this harbour and then to the right, past the tavern." },
@@ -22,7 +22,7 @@ local npcHandler = npc("Guide Edna", {
 		{ "job", text = "I'm the only feline guide in Tibia. I might not have fingers anymore, but with my paw I can still mark important locations on your map and give you some information about the town and the world status." },
 		{ "town", text = "Yalahar is a very old city of gigantic size, consisting of a city centre and eight quarters. The beings that are closest to be called rulers of the city are the Yalahari." },
 		{ "name", text = "I'm Jonathan. Pleased to meet you." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -43,6 +43,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Edna", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

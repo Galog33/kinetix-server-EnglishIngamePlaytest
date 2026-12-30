@@ -183,19 +183,32 @@ end
 
 local HEAD, helmets = 1, { [5460] = true, [11585] = true, [13995] = true }
 
-passages.open({
-	position = { at(31914, 32716, 6), at(31915, 32716, 6) },
-	to = at(31914, 32713, 12),
-	effect = "water splash",
-	may = function(player)
-		local helmet = player:worn(HEAD)
-		return helmet ~= nil and helmets[helmet:type()] == true,
-			"You must wear an underwater exploration helmet in order to dive."
-	end,
-	passed = function(player)
-		player:message("You enter the realm of Calassa.")
-	end,
-})
+-- Calassa, from the ship of the captain, and the Frozen Trench, from the one
+-- of the hunters at Tyrsung.
+for _, dive in ipairs({
+	{ { at(31914, 32716, 6), at(31915, 32716, 6) }, to = at(31914, 32713, 12), says = "You enter the realm of Calassa." },
+	-- ASSUMED(15.40): where in the trench one arrives.
+	{ { at(32365, 31372, 6), at(32366, 31372, 6) }, to = at(32366, 31375, 11) },
+}) do
+	passages.open({
+		position = dive[1],
+		to = dive.to,
+		effect = "water splash",
+		may = function(player)
+			local helmet = player:worn(HEAD)
+			return helmet ~= nil and helmets[helmet:type()] == true,
+				"You must wear an underwater exploration helmet in order to dive."
+		end,
+		passed = function(player)
+			if dive.says then
+				player:message(dive.says)
+			end
+		end,
+	})
+end
+
+-- ASSUMED(15.40): the light in the trench takes back up to the ship.
+passages.open({ position = at(32367, 31374, 11), to = at(32366, 31370, 6), effect = "water splash" })
 
 ------------------------------------------------------------- the ectoplasm
 
@@ -213,5 +226,19 @@ quests.use_on(CONTAINER, {
 		use.item:become(ECTOPLASM)
 		world.effect(use.at, "blue magic")
 		ghost:remove()
+	end,
+})
+
+------------------------------------------------------------ the frozen trench
+
+local trench = include("quests/frozen_trench")
+
+on.step_in({
+	position = world.position(32358, 31393, 12),
+	run = function(step)
+		if step.creature:is_player() and trench.find(step.creature) then
+			-- ASSUMED(15.40): the words.
+			step.creature:message("You have found a frozen human. You should report this to Lurik.")
+		end
 	end,
 })

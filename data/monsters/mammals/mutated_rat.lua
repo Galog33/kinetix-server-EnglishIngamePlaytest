@@ -42,7 +42,7 @@ monster("Mutated Rat", {
 		{ chance = 10, range = 7, radius = 3, effect = "poison area" }, -- it only shows; the file of Canary has a condition without damage
 	},
 
-	armor = 32, defense = 15, mitigation = 0.99,
+	armor = 35, defense = 15, mitigation = 1.56,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 5, effect = "blue magic" },
 	},

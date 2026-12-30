@@ -3,7 +3,6 @@ monster("Eternal Guardian", {
 	outfit = { look = 345 },
 	race = "undead",
 	corpse = 10383,
-	prey = false,
 
 	bestiary = {
 		number = 615, class = "construct", kills = { 50, 500, 1000 }, points = 25, stars = 3,
@@ -38,5 +37,5 @@ monster("Eternal Guardian", {
 		{ "melee", damage = { 0, 300 } },
 	},
 
-	armor = 62, defense = 40, mitigation = 1.18,
+	armor = 62, defense = 40, mitigation = 1.87,
 })

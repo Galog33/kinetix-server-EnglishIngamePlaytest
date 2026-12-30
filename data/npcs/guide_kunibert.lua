@@ -16,7 +16,7 @@ local npcHandler = npc("Guide Kunibert", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Rathleton, |PLAYERNAME|",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple can be found in one of the uptown districts. Look for stairs up from the lower city, you'll find the temple in the northwest of the upper city." },
 		{ "bank", text = "The First Oramond Bank is an important part of Rathleton, and is situated in the centre of the upper city. I can mark it on your map if you want." },
@@ -25,7 +25,7 @@ local npcHandler = npc("Guide Kunibert", {
 		{ "job", text = " I will help you find your way in the marvellous city of Rathleton. I can mark important locations on your map and give you someinformation about the town and the world status." },
 		{ "town", text = "This city is a modern marvel of progress. The city's wealth and industry is based on the famous glooth. The magistrate runs the city according to the wishes of its inhabitants." },
 		{ "name", text = "I'm Kunibert, of course." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)

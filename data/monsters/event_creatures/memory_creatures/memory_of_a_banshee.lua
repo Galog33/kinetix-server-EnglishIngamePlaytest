@@ -9,7 +9,17 @@ monster("Memory of a Banshee", {
 
 	loot = {
 		{ "candlestick", chance = 70 },
+		{ "gold coin", chance = 33.8 },
 		{ "silver amulet", chance = 8.7 },
+		{ "simple dress", chance = 6.9 },
+		{ 3007, chance = 4.23 }, -- crystal ring
+		{ "special fx box", chance = 2.82 },
+		{ "bottle of champagne", chance = 2.82 },
+		{ "wedding ring", chance = 2.82 },
+		{ "stone skin amulet", chance = 1.41 },
+		{ "strong mana potion", chance = 1.41 },
+		{ "poison dagger", chance = 1.41 },
+		{ 2949, chance = 1.41 }, -- lyre
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -21,7 +31,7 @@ monster("Memory of a Banshee", {
 		{ slows = { by = 0.3, lasts = 15 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 25, defense = 25, mitigation = 1.1,
+	armor = 25, defense = 25, mitigation = 1.75,
 	defenses = {
 		{ heals = { 120, 190 }, chance = 15, effect = "blue magic" },
 	},

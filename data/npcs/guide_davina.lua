@@ -18,7 +18,7 @@ local npcHandler = npc("Guide Davina", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Liberty Bay, |PLAYERNAME|",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple is just north west of the depot. You can't miss it." },
 		{ "bank", text = "Jefrey, our bank clerk, can be found inside the depot. Easy to find." },
@@ -27,7 +27,7 @@ local npcHandler = npc("Guide Davina", {
 		{ "job", text = "Well, I'm a guide. I can mark important locations on your map and give you some information about the town. I do this for free, but I'm always happy about a small donation if you can spare some money." },
 		{ "town", text = "This city has three main districts - a noble district, a merchant district and the slums. The class difference is clearly visible here. Most shops are in the merchant district. There are also large sugarcane plantations." },
 		{ "name", text = "I'm Davina. Glad to help you today." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -48,6 +48,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Davina", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

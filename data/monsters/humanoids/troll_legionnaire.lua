@@ -22,14 +22,14 @@ monster("Troll Legionnaire", {
 		{ "frosty ear of a troll", chance = 5.12 },
 	},
 
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 35 } },
 		{ element = "physical", damage = { 0, 130 }, chance = 18, range = 6, missile = "throwing star" },
 	},
 
-	armor = 12, defense = 9, mitigation = 0.64,
+	armor = 12, defense = 9, mitigation = 1.01,
 	defenses = {
 		{ invisible = 10, chance = 18, effect = "blue magic" },
 		{ heals = { 17, 25 }, chance = 28, effect = "blue magic" },

@@ -17,7 +17,7 @@ monster("Dragon Hatchling", {
 	loot = {
 		{ "gold coin", chance = 95.54, count = 50 },
 		{ "dragon ham", chance = 83.04 },
-		{ "dragon's tail", chance = 3.57 },
+		{ "dragon's tail", chance = 4.76 },
 		{ "health potion", chance = 0.47 },
 	},
 
@@ -30,7 +30,7 @@ monster("Dragon Hatchling", {
 		{ element = "fire", damage = { 30, 55 }, chance = 15, range = 7, radius = 4, effect = "fire area", missile = "fire", aim = "target" },
 	},
 
-	armor = 15, defense = 10, mitigation = 0.78,
+	armor = 15, defense = 10, mitigation = 1.22,
 	defenses = {
 		{ heals = { 8, 33 }, chance = 15, effect = "blue magic" },
 	},

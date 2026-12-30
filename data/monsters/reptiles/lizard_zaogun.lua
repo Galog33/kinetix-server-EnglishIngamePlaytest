@@ -40,7 +40,7 @@ monster("Lizard Zaogun", {
 		{ element = "earth", damage = { 220, 375 }, chance = 15, range = 7, radius = 1, effect = "poison area", missile = "poison", aim = "target" },
 	},
 
-	armor = 42, defense = 40, mitigation = 1.37,
+	armor = 42, defense = 40, mitigation = 2.18,
 	defenses = {
 		{ heals = { 175, 275 }, chance = 10, effect = "green magic" },
 	},

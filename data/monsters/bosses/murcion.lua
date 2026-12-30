@@ -14,16 +14,23 @@ monster("Murcion", {
 	steady = 98,
 
 	loot = {
+		{ "giant emerald", chance = 34.5 },
+		{ "yellow gem", chance = 25.5 },
+		{ "violet gem", chance = 20 },
+		{ "berserk potion", chance = 18.2, count = 16 },
+		{ "amber with a bug", chance = 12.11 },
 		{ "crystal coin", chance = 10.223, count = 91 },
 		{ 3039, chance = 9.044, count = 2 }, -- red gem
-		{ "amber with a bug", chance = 12.11 },
-		{ "amber with a dragonfly", chance = 4.486 },
 		{ "bullseye potion", chance = 8.981, count = 44 },
-		{ "green gem", chance = 6.443, count = 4 },
 		{ "mastermind potion", chance = 7.913, count = 15 },
-		{ "supreme health potion", chance = 5.156, count = 102 },
 		{ "ultimate mana potion", chance = 7.292, count = 29 },
 		{ "ultimate spirit potion", chance = 7.29, count = 161 },
+		{ "green gem", chance = 6.443, count = 4 },
+		{ "supreme health potion", chance = 5.156, count = 102 },
+		{ "amber with a dragonfly", chance = 4.486 },
+		{ 43962, chance = 3.64 }, -- putrefactive figurine
+		{ "dragon figurine", chance = 3.64 },
+		{ 44048, chance = 2.67 }, -- spiritual horseshoe
 		{ 43895, chance = 0.299 }, -- Bag you covet
 	},
 

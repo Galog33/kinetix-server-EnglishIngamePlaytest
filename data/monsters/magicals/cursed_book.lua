@@ -5,7 +5,7 @@ monster("Cursed Book", {
 	corpse = 28590,
 
 	bestiary = {
-		number = 1655, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 1655, class = "inkborn", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
 		places = "Secret Library (earth section).",
 	},
 
@@ -13,23 +13,25 @@ monster("Cursed Book", {
 	prefers = { nearest = 100 },
 	avoids = { "energy" },
 
+	says = { "*grickl grickl grickl*", "The intruders must be cursed!" },
+
 	loot = {
-		{ 28569, chance = 10, count = 3 }, -- book page
-		{ "platinum coin", chance = 10, count = 10 },
-		{ 28566, chance = 10, count = 3 }, -- silken bookmark
-		{ "small diamond", chance = 10, count = 7 },
-		{ "small stone", chance = 10, count = 7 },
-		{ "small topaz", chance = 10, count = 7 },
+		{ "platinum coin", chance = 75.7, count = 15 },
+		{ 28569, chance = 64.5, count = 4 }, -- book page
+		{ "small diamond", chance = 49.4, count = 7 },
+		{ 28566, chance = 37.2 }, -- silken bookmark
+		{ "small topaz", chance = 26.8, count = 5 },
+		{ "small stone", chance = 19.1, count = 10 },
 		{ "protection amulet", chance = 10 },
-		{ "terra boots", chance = 0.35 },
-		{ "terra hood", chance = 0.6 },
-		{ "diamond sceptre", chance = 0.6 },
-		{ "terra mantle", chance = 0.25 },
-		{ "terra legs", chance = 0.25 },
-		{ "terra amulet", chance = 0.5 },
-		{ "stone skin amulet", chance = 0.35 },
+		{ "diamond sceptre", chance = 6.39 },
+		{ "terra boots", chance = 5.17 },
+		{ "terra amulet", chance = 4.05 },
+		{ "terra hood", chance = 3.93 },
+		{ "stone skin amulet", chance = 2.14 },
+		{ "sacred tree amulet", chance = 1.95 },
+		{ "terra legs", chance = 1.01 },
 		{ "springsprout rod", chance = 0.35 },
-		{ "sacred tree amulet", chance = 0.35 },
+		{ "terra mantle", chance = 0.25 },
 		{ "swamplair armor", chance = 0.25 },
 	},
 
@@ -43,5 +45,5 @@ monster("Cursed Book", {
 		{ element = "physical", damage = { 230, 880 }, every = 1, chance = 12, range = 7, radius = 3, effect = "groundshaker" },
 	},
 
-	armor = 82, defense = 40, mitigation = 2.16,
+	armor = 82, defense = 40, mitigation = 3.45,
 })

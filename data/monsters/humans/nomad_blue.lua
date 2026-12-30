@@ -3,7 +3,7 @@ monster("Nomad Blue", {
 	health = 160, experience = 60, speed = 95,
 	outfit = { look = 146, head = 104, body = 48, legs = 49, feet = 3, addons = 3 },
 	corpse = 18322,
-	pushable = true, pushes_creatures = false, shy = true,
+	pushes_items = false, mana = 420, convinceable = true, pushable = true, pushes_creatures = false, shy = true, prey = false,
 
 	bestiary = {
 		number = 776, class = "human", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "uncommon",
@@ -41,5 +41,5 @@ monster("Nomad Blue", {
 		{ element = "physical", damage = 0, chance = 10, effect = "white sound" },
 	},
 
-	armor = 15, defense = 15,
+	armor = 6, defense = 15, mitigation = 0.64,
 })

@@ -29,5 +29,5 @@ monster("Slug", {
 		{ element = "earth", damage = { 5, 40 }, every = 1, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.64,
+	armor = 8, defense = 15, mitigation = 1.01,
 })

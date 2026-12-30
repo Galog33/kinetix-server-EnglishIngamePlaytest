@@ -23,12 +23,12 @@ monster("Sacred Spider", {
 	},
 
 	resists = { energy = 10, earth = 100, fire = -15, ice = -10 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 160 }, over_time = { condition = "poison", total = 80, every = 4 } },
 		{ element = "earth", damage = { 50, 80 }, chance = 20, range = 7, missile = "poison" },
 	},
 
-	armor = 27, mitigation = 1.43,
+	armor = 27, mitigation = 2.27,
 })

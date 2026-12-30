@@ -37,7 +37,7 @@ monster("Orc Marauder", {
 		{ element = "physical", damage = { 0, 100 }, chance = 50, range = 7, missile = "onyx arrow" },
 	},
 
-	armor = 16, defense = 25, mitigation = 0.83,
+	armor = 16, defense = 25, mitigation = 1.31,
 	defenses = {
 		{ hastens = { by = 0.35, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

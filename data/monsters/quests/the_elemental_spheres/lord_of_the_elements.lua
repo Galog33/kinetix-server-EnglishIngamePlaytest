@@ -15,13 +15,16 @@ monster("Lord of the Elements", {
 	shouts = { "WHO DARES CALLING ME?", "I'LL FREEZE YOU THEN I CRUSH YOU!" },
 
 	loot = {
-		{ "small sapphire", chance = 7.142, count = 4 },
+		{ "platinum coin", chance = 50, count = 9 },
+		{ "gold ingot", chance = 25 },
 		{ "small ruby", chance = 11.111, count = 4 },
 		{ "small emerald", chance = 11.111, count = 4 },
 		{ "small amethyst", chance = 11.111, count = 3 },
-		{ "platinum coin", chance = 50, count = 9 },
+		{ "small sapphire", chance = 7.142, count = 4 },
 		{ "earthborn titan armor", chance = 2.063 },
-		{ "gold ingot", chance = 25 },
+		{ "jade conical hat", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ "oceanborn leviathan armor", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ "fireborn giant armor", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = 30, earth = 45, fire = 30, drown = 100, ice = 30, holy = 100, death = 100 },

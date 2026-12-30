@@ -10,6 +10,7 @@ use rustc_hash::FxHashMap;
 
 use crate::{
     Creature, CreatureId, GameEvent, Good, ItemHandle, Refusal, Trigger, World,
+    house::FURNITURE_KIT,
     item::{FULL_STACK, Place},
     money::GOLD,
     pouch::POUCH,
@@ -125,6 +126,48 @@ impl World {
         })
     }
 
+    /// What the open shop has for a player. Something that is there twice, such
+    /// as for less to who did a quest, is there once at the best price.
+    #[must_use]
+    pub fn offers(&self, id: CreatureId) -> Vec<&Good> {
+        let shop = self.shop_of(id).into_iter();
+        let open = shop.flat_map(|shop| shop.goods.iter());
+        let mut open: Vec<_> = open.filter(|good| self.may_trade(id, good)).collect();
+        // The cheapest of each, looked up below for every one of them.
+        let mut best: FxHashMap<_, u32> = FxHashMap::default();
+        for good in open.iter().filter(|good| good.price > 0 && good.offer == 0) {
+            let price = best.entry(self.told_apart(good)).or_insert(good.price);
+            *price = good.price.min(*price);
+        }
+        open.retain(|good| {
+            good.price == 0
+                || good.offer > 0
+                || best
+                    .get(&self.told_apart(good))
+                    .is_none_or(|&best| best == good.price)
+        });
+        open
+    }
+
+    /// Only fluids are told apart by their amount.
+    fn told_apart(&self, good: &Good) -> (u16, Option<u16>) {
+        let kind = self.types.get(good.type_id);
+        let is_fluid = kind.is_some_and(|kind| kind.extra == kinetix_data::items::Extra::Fluid);
+        (good.type_id, is_fluid.then_some(good.amount))
+    }
+
+    /// What reaches the player who buys something. Furniture that nobody can
+    /// carry comes in a kit (update 10.92).
+    #[must_use]
+    pub fn handed_as(&self, type_id: u16) -> u16 {
+        let kind = self.types.get(type_id);
+        if kind.is_some_and(|kind| kind.packs && !kind.takeable) {
+            FURNITURE_KIT
+        } else {
+            type_id
+        }
+    }
+
     fn good(
         &self,
         id: CreatureId,
@@ -133,15 +176,22 @@ impl World {
         price: impl Fn(&Good) -> u32,
     ) -> Option<(CreatureId, u32, u16)> {
         let shop = self.shop_of(id)?;
-        let kind = self.types.get(type_id)?;
-        // Only fluids are told apart by their amount.
-        let told_apart = kind.extra == kinetix_data::items::Extra::Fluid;
-        let good = shop.goods.iter().find(|good| {
+        let mut open = shop.goods.iter().filter(|good| {
+            let (_, fluid) = self.told_apart(good);
             good.type_id == type_id
                 && price(good) > 0
-                && (!told_apart || amount.is_none_or(|amount| amount == good.amount))
+                && fluid.is_none_or(|fluid| amount.is_none_or(|amount| amount == fluid))
                 && self.may_trade(id, good)
-        })?;
+        });
+        // For less to some, as `offers` shows it.
+        let first = open.next()?;
+        let good = open.fold(first, |best, good| {
+            if good.price > 0 && good.price < best.price && good.offer == 0 {
+                good
+            } else {
+                best
+            }
+        });
         Some((shop.npc, price(good), good.amount))
     }
 
@@ -202,7 +252,8 @@ impl World {
             .ok_or(Refusal::NotPossible)?;
         let keeper = self.creature(npc).and_then(Creature::npc);
         let currency = keeper.ok_or(Refusal::NotPossible)?.kind.currency;
-        let kind = *self.types.get(deal.type_id).ok_or(Refusal::NotPossible)?;
+        let handed = self.handed_as(deal.type_id);
+        let kind = *self.types.get(handed).ok_or(Refusal::NotPossible)?;
         if !kind.takeable {
             return Err(Refusal::CannotTake);
         }
@@ -236,7 +287,7 @@ impl World {
             let weight = u64::from(kind.weight) * u64::from(count) + bag * u64::from(bags);
             self.check_room(id, &[(BAG, bags)], Some(weight))?;
         } else {
-            self.check_room(id, &[(deal.type_id, count)], None)?;
+            self.check_room(id, &[(handed, count)], None)?;
         }
         // Nothing below can fail for a reason the player could cause.
         if currency == GOLD {
@@ -277,6 +328,9 @@ impl World {
                 return;
             };
             left -= if kind.stackable() { units.into() } else { 1 };
+            if self.handed_as(deal.type_id) == FURNITURE_KIT {
+                self.pack(item);
+            }
             if bags == 0 {
                 self.hand_bought(id, item, deal.option);
                 continue;

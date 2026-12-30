@@ -31,5 +31,5 @@ monster("Terramite", {
 		{ element = "earth", damage = { 5, 16 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 15, defense = 20, mitigation = 0.56,
+	armor = 15, defense = 20, mitigation = 0.89,
 })

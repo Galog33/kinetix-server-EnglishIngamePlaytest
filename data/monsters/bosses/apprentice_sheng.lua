@@ -20,10 +20,12 @@ monster("Apprentice Sheng", {
 		{ 3046, chance = 76 }, -- magic light wand
 		{ "gold coin", chance = 38, count = 10 },
 		{ 2920, chance = 30, count = 2 }, -- torch
+		{ "meat", chance = 25 }, -- ASSUMED(15.40): the chance
 		{ "leather legs", chance = 23 },
 		{ 3595, chance = 7.69 }, -- carrot
 		{ "leather helmet", chance = 7.69 },
 		{ "knife", chance = 7.69 },
+		{ "minotaur horn", chance = 6.6 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 100 },

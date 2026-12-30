@@ -19,7 +19,7 @@ monster("Echo Of Murcion", {
 		{ "bloodjaw fear", chance = 10, range = 7 },
 	},
 
-	defense = 65, mitigation = 2,
+	defense = 65, mitigation = 3.19,
 	defenses = {
 		{ heals = { 400, 500 }, every = 3, chance = 35, effect = "blue magic" },
 		{ hastens = { by = 0.32, lasts = 5 }, chance = 15, effect = "red magic" },

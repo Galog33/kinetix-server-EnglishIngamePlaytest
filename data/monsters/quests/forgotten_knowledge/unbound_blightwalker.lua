@@ -20,5 +20,5 @@ monster("Unbound Blightwalker", {
 		{ slows = { by = 0.3, lasts = 30 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 63, defense = 50, mitigation = 1.18,
+	armor = 63, defense = 50, mitigation = 1.88,
 })

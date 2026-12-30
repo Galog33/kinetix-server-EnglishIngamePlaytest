@@ -11,21 +11,22 @@ monster("Feral Werecrocodile", {
 	retarget = { every = 5, chance = 20 },
 	steady = 80,
 
+	says = { "BRIZZLE!", "Snort!", "Harrumph!" },
+
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", count = 21 },
 		{ "werecrocodile tongue", chance = 10.8 },
-		{ "war hammer", chance = 5 },
 		{ "ham", chance = 5.5, count = 2 },
+		{ "war hammer", chance = 5 },
 		{ "moonlight crystals", chance = 3 },
-		{ "violet gem", chance = 1.37 },
-		{ "green crystal shard", chance = 2.8 },
-		{ "ornate crossbow", chance = 0.68 },
 		{ "terra mantle", chance = 2.19 },
 		{ "golden sun coin", chance = 1.82 },
+		{ 50150, chance = 1.39 }, -- ring of orange plasma
+		{ "violet gem", chance = 1.37 },
+		{ "ornate crossbow", chance = 0.68 },
 		{ "sun brooch", chance = 0.68 },
 		{ "swamplair armor", chance = 0.23 },
-		{ 43916, chance = 0.2 }, -- werecrocodile trophy
 	},
 
 	resists = { physical = 25, energy = -5, earth = 20, fire = 35, ice = -15, holy = -20, death = 60 },
@@ -39,7 +40,7 @@ monster("Feral Werecrocodile", {
 		{ "werecrocodile fire ring", damage = { 275, 350 }, every = 4.1, chance = 25 },
 	},
 
-	armor = 82, defense = 30, mitigation = 2.28,
+	armor = 85, defense = 30, mitigation = 3.78,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 	},

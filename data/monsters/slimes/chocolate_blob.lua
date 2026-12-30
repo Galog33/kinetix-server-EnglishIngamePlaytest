@@ -22,5 +22,5 @@ monster("Chocolate Blob", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 11, defense = 5, mitigation = 0.36,
+	armor = 11, defense = 5, mitigation = 0.56,
 })

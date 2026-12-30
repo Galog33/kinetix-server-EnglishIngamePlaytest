@@ -11,7 +11,7 @@ monster("Pirate Buccaneer", {
 
 	retarget = { every = 4, chance = 15 },
 	prefers = { nearest = 100 },
-	flees_below = 50,
+	flees_below = 20,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "Give up!", "Hiyaa", "Plundeeeeer!" },
@@ -44,5 +44,5 @@ monster("Pirate Buccaneer", {
 		{ element = "physical", damage = { 0, 100 }, chance = 20, range = 4, missile = "throwing knife" },
 	},
 
-	armor = 16, defense = 30, mitigation = 1.04,
+	armor = 16, defense = 30, mitigation = 1.65,
 })

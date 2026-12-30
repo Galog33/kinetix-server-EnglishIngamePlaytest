@@ -25,5 +25,5 @@ monster("Midnight Spawn", {
 		{ "melee", damage = { 0, 100 } },
 	},
 
-	armor = 40, defense = 10, mitigation = 1.18,
+	armor = 40, defense = 10, mitigation = 1.87,
 })

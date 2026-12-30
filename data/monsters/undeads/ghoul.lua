@@ -14,18 +14,19 @@ monster("Ghoul", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ 2920, chance = 5 }, -- torch
 		{ "gold coin", chance = 68, count = 30 },
-		{ 3052, chance = 0.18 }, -- life ring
-		{ 3114, chance = 0.24 }, -- skull
-		{ "viking helmet", chance = 0.99 },
-		{ "scale armor", chance = 1 },
-		{ "worm", chance = 9.6, count = 2 },
-		{ "brown piece of cloth", chance = 1 },
 		{ "rotten piece of cloth", chance = 14.47 },
+		{ "worm", chance = 9.6, count = 2 },
 		{ "ghoul snack", chance = 5.13 },
+		{ 2920, chance = 5 }, -- torch
+		{ 23986, chance = 2.26 }, -- heavy old tome
+		{ "scale armor", chance = 1 },
+		{ "brown piece of cloth", chance = 1 },
+		{ "viking helmet", chance = 0.99 },
 		{ "pile of grave earth", chance = 0.95 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ 3114, chance = 0.24 }, -- skull
+		{ 3052, chance = 0.18 }, -- life ring
+		{ "stone skin amulet", chance = 0.0248 },
 	},
 
 	resists = { energy = 30, earth = 20, ["life drain"] = 100, drown = 100, ice = 10, holy = -25, death = 100 },
@@ -36,7 +37,7 @@ monster("Ghoul", {
 		{ element = "life drain", damage = { 15, 27 }, chance = 10, range = 1, radius = 1, effect = "small clouds", aim = "target" },
 	},
 
-	armor = 8, defense = 15, mitigation = 0.43,
+	armor = 8, defense = 15, mitigation = 0.68,
 	defenses = {
 		{ heals = { 9, 15 }, chance = 5, effect = "blue magic" },
 	},

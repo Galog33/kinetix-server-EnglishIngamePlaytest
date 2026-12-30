@@ -26,6 +26,8 @@ monster("Ghulosh", {
 		{ "stone skin amulet", chance = 90 },
 		{ "yellow gem", chance = 90 },
 		{ "wand of voodoo", chance = 90 },
+		{ "slightly rusted helmet", chance = 35.29 },
+		{ "berserk potion", chance = 34.4 },
 		{ "mastermind potion", chance = 30, count = 2 },
 		{ 49271, chance = 30, count = 2 }, -- transcendence potion
 		{ "onyx chip", chance = 30, count = 12 },
@@ -35,12 +37,18 @@ monster("Ghulosh", {
 		{ "small topaz", chance = 30, count = 12 },
 		{ "blue gem", chance = 30 },
 		{ "solid rage", chance = 30 },
+		{ "green gem", chance = 20.6 },
+		{ "demonic essence", chance = 18.8 },
+		{ "small amethyst", chance = 8.8 }, -- ASSUMED(15.40): the chance
+		{ "slightly rusted shield", chance = 5.88 },
+		{ 281, chance = 5.3 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
+		{ "spellbook of lost souls", chance = 5.1 }, -- ASSUMED(15.40): the chance
+		{ "violet gem", chance = 3.9 }, -- ASSUMED(15.40): the chance
+		{ "ominous book", chance = 3.2 }, -- ASSUMED(15.40): the chance
 		{ "gold token", chance = 1 },
 		{ "butcher's axe", chance = 1 },
 		{ "dreaded cleaver", chance = 1 },
 		{ "mercenary sword", chance = 1 },
-		{ "slightly rusted shield", chance = 5.88 },
-		{ "slightly rusted helmet", chance = 35.29 },
 		{ "epaulette", chance = 0.5 },
 		{ "giant emerald", chance = 0.5 },
 		{ "unliving demonbone", chance = 0.5 },

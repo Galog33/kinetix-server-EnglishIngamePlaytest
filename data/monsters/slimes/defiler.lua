@@ -16,23 +16,23 @@ monster("Defiler", {
 	says = { "Blubb", "Blubb Blubb" },
 
 	loot = {
-		{ "small diamond", chance = 2.439, count = 2 },
-		{ "small ruby", chance = 3, count = 2 },
 		{ "gold coin", count = 100 },
 		{ "gold coin", count = 100 },
 		{ "gold coin", count = 72 },
-		{ "small emerald", chance = 5.366, count = 3 },
-		{ "talon", chance = 5.71 },
 		{ "platinum coin", chance = 95, count = 6 },
-		{ "yellow gem", chance = 1.219 },
-		{ "green gem", chance = 0.613 },
-		{ 3039, chance = 1.538 }, -- red gem
-		{ "blue gem", chance = 0.3 },
-		{ "soul orb", chance = 20 },
-		{ 6299, chance = 3.03 }, -- death ring
 		{ "demonic essence", chance = 20.32 },
+		{ "soul orb", chance = 20 },
 		{ "glob of acid slime", chance = 14.21 },
 		{ "glob of tar", chance = 12 },
+		{ "talon", chance = 5.71 },
+		{ "small emerald", chance = 5.366, count = 3 },
+		{ 6299, chance = 3.03 }, -- death ring
+		{ "small ruby", chance = 3, count = 2 },
+		{ "small diamond", chance = 2.439, count = 2 },
+		{ 3039, chance = 1.538 }, -- red gem
+		{ "yellow gem", chance = 1.219 },
+		{ "blue gem", chance = 0.834 },
+		{ "green gem", chance = 0.613 },
 	},
 
 	resists = { energy = 10, earth = 100, fire = -25, ice = 20 },
@@ -49,7 +49,7 @@ monster("Defiler", {
 		{ slows = { by = 0.7, lasts = 15 }, chance = 15, length = 8, spread = 3, effect = "small clouds" },
 	},
 
-	armor = 60, defense = 20, mitigation = 1.32,
+	armor = 60, defense = 20, mitigation = 2.09,
 	defenses = {
 		{ heals = { 280, 350 }, chance = 10, effect = "blue magic" },
 	},

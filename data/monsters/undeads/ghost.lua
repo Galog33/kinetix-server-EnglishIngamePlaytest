@@ -17,15 +17,16 @@ monster("Ghost", {
 	says = { "Huh!", "Shhhhhh", "Buuuuuh" },
 
 	loot = {
-		{ 2828, chance = 1.31 }, -- book
-		{ 3049, chance = 0.18 }, -- stealth ring
-		{ "morning star", chance = 10.61 },
-		{ "combat knife", chance = 7.002 },
-		{ "ancient shield", chance = 0.86 },
-		{ "cape", chance = 8.8 },
 		{ "shadow herb", chance = 14.4 },
+		{ "morning star", chance = 10.61 },
+		{ "cape", chance = 8.8 },
+		{ "combat knife", chance = 7.002 },
 		{ "white piece of cloth", chance = 1.94 },
 		{ "ghostly tissue", chance = 1.87 },
+		{ 2828, chance = 1.31 }, -- book
+		{ "ancient shield", chance = 0.86 },
+		{ 3049, chance = 0.18 }, -- stealth ring
+		{ "stone skin amulet", chance = 0.0682 },
 	},
 
 	resists = { physical = 100, earth = 100, ["life drain"] = 100, drown = 100, death = 100 },
@@ -36,5 +37,5 @@ monster("Ghost", {
 		{ element = "life drain", damage = { 20, 45 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 10, defense = 5, mitigation = 0.51,
+	armor = 10, defense = 5, mitigation = 0.8,
 })

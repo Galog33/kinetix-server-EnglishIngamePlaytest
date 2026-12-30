@@ -8,7 +8,6 @@ monster("Weakened Frazzlemaw", {
 		places = "Feyrist.",
 	},
 
-
 	says = {
 		"Mwaaahgod! Overmwaaaaah! *gurgle*",
 		"Mwaaaahnducate youuuuuu *gurgle*, mwaaah!",
@@ -18,23 +17,25 @@ monster("Weakened Frazzlemaw", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 60 }, -- platinum coin
-		{ 3110, chance = 5 }, -- piece of iron
+		{ 3035, chance = 60, count = 2 }, -- platinum coin
+		{ "fairy wings", chance = 15, count = 2 },
 		{ 3114, chance = 12.68 }, -- skull
-		{ 3115, chance = 10 }, -- bone
-		{ 3116, chance = 5.5 }, -- big bone
-		{ 3578, chance = 6.75, count = 3 }, -- fish
-		{ 3582, chance = 6, count = 2 }, -- ham
-		{ 5880, chance = 3 }, -- iron ore
-		{ 5895, chance = 5 }, -- fish fin
-		{ 7418, chance = 0.35 }, -- nightmare blade
-		{ 238, chance = 10, count = 3 }, -- great mana potion
-		{ 239, chance = 10, count = 2 }, -- great health potion
-		{ 10389, chance = 0.3 }, -- sai
-		{ 20062, chance = 1.2 }, -- cluster of solace
 		{ 20198, chance = 12 }, -- frazzle tongue
 		{ 20199, chance = 10.5 }, -- frazzle skin
-		{ "fairy wings", chance = 15 },
+		{ 3115, chance = 10 }, -- bone
+		{ 238, chance = 10, count = 5 }, -- great mana potion
+		{ 239, chance = 10, count = 2 }, -- great health potion
+		{ "remains of a fish", chance = 9.71, count = 2 },
+		{ 3578, chance = 6.75, count = 3 }, -- fish
+		{ 3582, chance = 6, count = 2 }, -- ham
+		{ 3116, chance = 5.5 }, -- big bone
+		{ 3110, chance = 5, count = 2 }, -- piece of iron
+		{ 5895, chance = 5 }, -- fish fin
+		{ 5880, chance = 3 }, -- iron ore
+		{ 7418, chance = 0.35 }, -- nightmare blade
+		{ 10389, chance = 0.3 }, -- sai
+		{ 20062, chance = 0.15 }, -- cluster of solace
+		{ 50183, chance = 0.055 }, -- sais
 	},
 
 	resists = { physical = 5, energy = 15, earth = 20, fire = 10, ice = 5, holy = -5, death = 10 },
@@ -50,7 +51,7 @@ monster("Weakened Frazzlemaw", {
 		{ element = "mana drain", damage = { 50, 80 }, chance = 10, radius = 4, effect = "red magic" },
 	},
 
-	armor = 45, defense = 30, mitigation = 1.37,
+	armor = 45, defense = 30, mitigation = 2.18,
 	defenses = {
 		{ heals = { 80, 225 }, chance = 15, effect = "poison hit" },
 	},

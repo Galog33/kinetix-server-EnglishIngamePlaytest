@@ -12,7 +12,7 @@ monster("Spider", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 6,
+	flees_below = 5,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
@@ -26,5 +26,5 @@ monster("Spider", {
 		{ "melee", damage = { 0, 9 } },
 	},
 
-	armor = 2, defense = 2, mitigation = 0.05,
+	armor = 2, defense = 2, mitigation = 0.08,
 })

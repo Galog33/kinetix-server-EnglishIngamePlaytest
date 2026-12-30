@@ -262,9 +262,8 @@ on.use({
 	end,
 })
 
-doorway.guard(4911, {
-	{ at(32962, 32674, 2), invited }, { at(32959, 32679, 2), least(STORY, 1) },
-})
+-- The other door with this mark, that of the Flaming Orchid: asura_palace.lua.
+doorway.guard(4911, { { at(32962, 32674, 2), invited } })
 
 for key, door in pairs({ [28476] = at(32813, 32813, 9), [28477] = at(32864, 32810, 9) }) do
 	on.use({

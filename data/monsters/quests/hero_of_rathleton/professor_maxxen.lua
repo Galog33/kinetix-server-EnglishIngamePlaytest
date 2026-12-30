@@ -11,8 +11,16 @@ monster("Professor Maxxen", {
 	retarget = { every = 2, chance = 5 },
 
 	loot = {
+		{ "glooth bag", count = 4 },
+		{ "platinum coin", chance = 48.1, count = 8 },
+		{ "rusted legs", chance = 17.3 },
+		{ "rusted armor", chance = 13.3 },
+		{ "slightly rusted armor", chance = 12.2 },
+		{ "gold coin", chance = 6.17, count = 10 },
+		{ "gold ingot", chance = 4.44 },
 		{ 21901, chance = 1, unique = true }, -- glooth glider casing
 		{ 21292, chance = 1 }, -- feedbag
+		{ "steel boots", chance = 0.91 }, -- ASSUMED(15.40): the chance
 	},
 
 	attacks = {

@@ -14,19 +14,19 @@ monster("Young Sea Serpent", {
 	shouts = { "HISSSS", "CHHHRRRR" },
 
 	loot = {
-		{ "small sapphire", chance = 1.9, count = 2 },
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 48, count = 74 },
-		{ 3049, chance = 1 }, -- stealth ring
-		{ "life crystal", chance = 0.3 },
-		{ "battle axe", chance = 8 },
 		{ "morning star", chance = 40 },
+		{ "battle axe", chance = 8 },
+		{ 8894, chance = 7.94 }, -- heavily rusted armor
 		{ "battle hammer", chance = 5 },
 		{ "strong health potion", chance = 5 },
-		{ "strong mana potion", chance = 4 },
-		{ 8894, chance = 7.94 }, -- heavily rusted armor
-		{ 8895, chance = 7.94 }, -- rusted armor
 		{ "sea serpent scale", chance = 5 },
+		{ "strong mana potion", chance = 4 },
+		{ "small sapphire", chance = 1.9, count = 2 },
+		{ 3049, chance = 1 }, -- stealth ring
+		{ 8895, chance = 0.842 }, -- rusted armor
+		{ "life crystal", chance = 0.3 },
 	},
 
 	resists = { physical = -20, energy = -10, earth = -5, fire = 30, drown = 100, ice = 100, death = -15 },
@@ -39,7 +39,7 @@ monster("Young Sea Serpent", {
 		{ "young sea serpent drown", chance = 15, range = 5 },
 	},
 
-	armor = 20, defense = 30, mitigation = 0.78,
+	armor = 20, defense = 30, mitigation = 1.22,
 	defenses = {
 		{ heals = { 25, 175 }, chance = 30, effect = "blue magic" },
 		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, effect = "red magic" },

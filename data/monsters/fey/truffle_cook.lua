@@ -22,5 +22,5 @@ monster("Truffle Cook", {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 13, defense = 5, mitigation = 0.3,
+	armor = 13, defense = 5, mitigation = 0.48,
 })

@@ -35,7 +35,7 @@ monster("Novice of the Cult", {
 		{ element = "life drain", damage = { 20, 80 }, chance = 15, range = 7, radius = 1, effect = "red magic", missile = "poison", aim = "target" },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.62,
+	armor = 15, defense = 15, mitigation = 0.97,
 	defenses = {
 		{ heals = { 20, 40 }, chance = 15, effect = "blue magic" },
 	},

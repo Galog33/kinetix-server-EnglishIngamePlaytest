@@ -12,5 +12,5 @@ monster("Soul Sphere", {
 		{ "melee", damage = { 500, 1000 } },
 	},
 
-	armor = 90, defense = 80, mitigation = 0.51,
+	armor = 90, defense = 80, mitigation = 0.81,
 })

@@ -39,5 +39,5 @@ monster("Bulltaur Brute", {
 		{ element = "death", damage = { 400, 500 }, chance = 15, range = 3, radius = 1, effect = "death area", aim = "target" },
 	},
 
-	armor = 78, defense = 100, mitigation = 2.22,
+	armor = 78, defense = 100, mitigation = 3.54,
 })

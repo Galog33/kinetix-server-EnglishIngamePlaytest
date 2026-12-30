@@ -10,8 +10,15 @@ monster("Deep Terror", {
 	retarget = { every = 5, chance = 8 },
 
 	loot = {
-		{ 21899, chance = 10, unique = true }, -- glooth glider tubes and wires
+		{ "glooth bag" },
+		{ "platinum coin", chance = 33.3 },
 		{ "traditional sai", chance = 20 },
+		{ "rusted armor", chance = 16.9 },
+		{ "gold ingot", chance = 13 },
+		{ "rusted legs", chance = 13 },
+		{ 21899, chance = 10, unique = true }, -- glooth glider tubes and wires
+		{ "crystalline sword", chance = 3 }, -- ASSUMED(15.40): the chance
+		{ "crystal crossbow", chance = 0.56 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { death = 10 },

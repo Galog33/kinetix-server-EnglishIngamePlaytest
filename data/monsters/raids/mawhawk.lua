@@ -15,6 +15,8 @@ monster("Mawhawk", {
 		{ 20062, chance = 30, count = 2 }, -- cluster of solace
 		{ 20198, chance = 30 }, -- frazzle tongue
 		{ 20264, chance = 30, count = 2, unique = true }, -- unrealized dream
+		{ "brown crystal splinter", chance = 23.1, count = { 5, 5 } },
+		{ "blue crystal shard", chance = 12 },
 		{ 3031, chance = 10, count = 100 }, -- gold coin
 		{ 3035, chance = 10, count = 25 }, -- platinum coin
 		{ 3280, chance = 10 }, -- fire sword

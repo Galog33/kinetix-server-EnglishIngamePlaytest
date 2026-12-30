@@ -43,8 +43,8 @@ monster("Lost Berserker", {
 		{ "drill bolt", chance = 8.21, count = 10 },
 	},
 
-	resists = { physical = 20, energy = 100, earth = 100, fire = 10, ice = 10, death = 15 },
-	immune = { "paralysis" },
+	resists = { physical = 20, earth = 100, fire = 10, ice = 10, death = 15 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 501 } },
@@ -54,5 +54,5 @@ monster("Lost Berserker", {
 		{ slows = { by = 0.8, lasts = 20 }, chance = 10, radius = 2, effect = "red magic" },
 	},
 
-	armor = 80, defense = 40, mitigation = 2.4,
+	armor = 80, defense = 40, mitigation = 3.82,
 })

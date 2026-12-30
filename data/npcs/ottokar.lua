@@ -23,6 +23,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:removeItem(12517, 1) then
 			player:addItem(12413, 1)
 			player:addAchievementProgress("Doctor! Doctor!", 100)
+			include("world_changes").counter("swamp_fever.pouches").add()
 			npcHandler:say("Here you are", npc, creature)
 		else
 			npcHandler:say("You do not have the required items.", npc, creature)

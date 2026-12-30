@@ -9,6 +9,8 @@
 | `mimar_haffar.lua`, `maior_domus.lua`, `elite_fanatics.lua`, `phosphorus.lua` | Make Believe's fights. `../../lib/quests/make_believe.lua` |
 | `brain_head.lua`, `claustrophobic_inferno.lua` |  Fight in stages, without lever |
 | `heart_of_destruction.lua`, `world_devourer.lua`, `cults_of_tibia.lua`, `grave_danger.lua`, `king_zelos.lua`, `scarlett_etzel.lua`, `feaster_of_souls.lua`, `primal_ordeal.lua`, `elemental_spheres.lua`, `order_of_the_lion.lua`, `dream_courts.lua`, `forgotten_knowledge.lua`, `secret_library.lua`, `ferumbras_ascension.lua`, `inquisition.lua`, `elemental_overlords.lua`, `pythius.lua` |  Rooms in which something happens while fighting. The beginning of each file tells what it is |
+| `azzilon_altars.lua` | The Azzilon altars: ten offerings summon one of the greater Inferniarchs |
+| `kusuma.lua` | The asura of Marapur, fought alone |
 | `percht_queen.lua` | A frozen boss, who only gets hurt after being heated. |
 | `hunting_tasks.lua` | 35 covis in which you enter alone, through a portal, in a list only |
 | `svargrond_arena.lua` | Ten graves in a row, one person in each, no boss room. |
@@ -172,4 +174,4 @@ on.spoils({
 
 ## Regions
 
-`world.region` It also serves alone: `region:players()`, `region:monsters("nome")`, `region:message("texto")`, `region:places(3)`, `region:contains(lugar)`, `region:on_enter(função)` e `region:on_leave(função)`. Com `keeps_monsters = true` No monster comes out of it, and with `bars_servants = true` No player invocation comes in.
+`world.region` can also be used independently: `region:players()`, `region:monsters("name")`, `region:message("text")`, `region:places(3)`, `region:contains(place)`, `region:on_enter(callback)` and `region:on_leave(callback)`. `region:change_births(callback)` changes which creatures spawn during a world event: the callback receives the lowercase map monster name and how many of that monster have already spawned. Return another name, `false` to skip the spawn, or nothing to keep it unchanged. With `keeps_monsters = true`, monsters cannot leave the region; with `bars_servants = true`, player summons cannot enter.

@@ -12,6 +12,8 @@ monster("Misguided Shadow", {
 	loot = {
 		{ 236, chance = 15 }, -- strong health potion
 		{ 3039, chance = 6 }, -- red gem
+		{ "strong mana potion", chance = 3.54 },
+		{ "onyx chip", chance = 2.65 },
 	},
 
 	immune = { "paralysis", "invisibility" },

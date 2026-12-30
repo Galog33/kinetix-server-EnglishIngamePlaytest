@@ -2,7 +2,7 @@ monster("Toad", {
 	health = 135, experience = 60, speed = 105,
 	outfit = { look = 222 },
 	corpse = 6077,
-	mana = 400, summonable = true, illusionable = true, pushes_items = false, pushes_creatures = false,
+	pushable = true, mana = 400, summonable = true, illusionable = true, pushes_items = false, pushes_creatures = false,
 
 	bestiary = {
 		number = 262, class = "amphibic", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -30,7 +30,7 @@ monster("Toad", {
 		{ element = "earth", damage = { 8, 17 }, chance = 20, range = 7, effect = "green rings", missile = "poison" },
 	},
 
-	armor = 6, defense = 6, mitigation = 0.36,
+	armor = 6, defense = 6, mitigation = 0.56,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

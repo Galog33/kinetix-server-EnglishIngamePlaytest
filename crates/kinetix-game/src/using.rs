@@ -92,6 +92,13 @@ pub enum Trigger {
         item: ItemHandle,
         at: Position,
     },
+    /// A player threw something where it is lost, as into water.
+    Sunk {
+        id: CreatureId,
+        type_id: u16,
+        count: u16,
+        at: Position,
+    },
     /// A player put something on, or took it off.
     Worn {
         id: CreatureId,

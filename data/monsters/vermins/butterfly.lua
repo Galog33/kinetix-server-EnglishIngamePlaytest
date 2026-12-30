@@ -3,7 +3,7 @@ monster("Butterfly", {
 	outfit = { look = 227 },
 	race = "venom",
 	corpse = 4993,
-	pushable = true, hostile = false, pushes_creatures = false,
+	pushable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 227, class = "vermin", kills = { 5, 10, 25 }, points = 1, stars = 0,

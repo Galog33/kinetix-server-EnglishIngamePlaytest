@@ -361,6 +361,11 @@ async fn a_sale_moves_everything(fixture: &Fixture) {
     let (one, other) = tokio::join!(storage.close_sales(END), storage.close_sales(END));
     let (one, other) = (one.unwrap(), other.unwrap());
     assert_eq!([&*one.sold, &*other.sold].concat(), [1]);
+    // For 30 days others are warned of it.
+    const DAY: u64 = 86_400;
+    let lately = async |now| storage.close_sales(now).await.unwrap().lately;
+    assert_eq!(lately(END + 1).await, ["Ana".into()]);
+    assert!(lately(END + 30 * DAY).await.is_empty());
     assert_eq!(one.accounts.len() + other.accounts.len(), 3);
     let (price, payout) = (200, 176);
     assert_eq!(

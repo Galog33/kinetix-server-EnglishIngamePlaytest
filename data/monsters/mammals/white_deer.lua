@@ -16,5 +16,5 @@ monster("White Deer", {
 	says = { "*bell*", "*sniff*", "*wheeze*" },
 	shouts = { "ROOOAAARR!!" },
 
-	armor = 2, defense = 5, mitigation = 0.56,
+	armor = 2, defense = 5, mitigation = 0.89,
 })

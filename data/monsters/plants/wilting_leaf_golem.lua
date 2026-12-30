@@ -32,5 +32,6 @@ monster("Wilting Leaf Golem", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 20, radius = 3, effect = "red magic" },
 	},
 
-	armor = 20,
+	armor = 21,
+	mitigation = 1.05,
 })

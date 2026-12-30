@@ -10,15 +10,16 @@ monster("Darklight Striker", {
 	},
 
 	loot = {
-		{ "crystal coin", chance = 12.942 },
+		{ "crystal coin", chance = 49.3 },
 		{ "unstable darklight matter", chance = 13.043 },
-		{ "darklight core", chance = 8.805 },
 		{ "small topaz", chance = 10.026, count = 3 },
+		{ "darklight core", chance = 8.805 },
 		{ "ice rapier", chance = 4.594 },
-		{ "dark obsidian splinter", chance = 12.766 },
-		{ "blue gem", chance = 6.62 },
-		{ "crystal mace", chance = 7.931 },
-		{ "zaoan helmet", chance = 5.015 },
+		{ "dark obsidian splinter", chance = 3.69 },
+		{ "blue gem", chance = 0.994 },
+		{ "crystal mace", chance = 0.91 },
+		{ "white gem", chance = 0.443 },
+		{ "zaoan helmet", chance = 0.107 },
 	},
 
 	resists = { physical = 10, energy = 35, earth = -15, fire = -15, ice = 30, holy = 10 },
@@ -34,5 +35,5 @@ monster("Darklight Striker", {
 		{ "darkfield", chance = 10, range = 7 },
 	},
 
-	armor = 112, defense = 112, mitigation = 3.1,
+	armor = 112, defense = 112, mitigation = 4.97,
 })

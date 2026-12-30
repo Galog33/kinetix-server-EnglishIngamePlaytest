@@ -22,13 +22,14 @@ monster("Ashmunrah", {
 	},
 
 	loot = {
-		{ "silver brooch", chance = 7 },
+		{ "gold coin", chance = 93.9, count = 319 },
+		{ "great mana potion", chance = 12 },
+		{ "might ring", chance = 4.77 },
+		{ "silver brooch", chance = 4.32 },
+		{ "crown armor", chance = 0.449 },
 		{ "holy scarab", chance = 0.4 },
-		{ "gold coin", chance = 50, count = 80 },
-		{ "gold coin", chance = 50, count = 60 },
-		{ "might ring", chance = 1 },
-		{ "crown armor", chance = 80 },
-		{ "great mana potion", chance = 1.5 },
+		{ "mini mummy", chance = 0.168 },
+		{ "hammer of wrath", chance = 0.112 },
 	},
 
 	resists = { physical = 10, energy = 20, earth = 25, fire = -5, ["life drain"] = 100, ice = 20, holy = -10, death = 100 },

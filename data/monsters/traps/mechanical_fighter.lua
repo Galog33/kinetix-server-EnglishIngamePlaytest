@@ -18,5 +18,5 @@ monster("Mechanical Fighter", {
 		{ "melee", damage = { 0, 500 } },
 	},
 
-	armor = 199, defense = 199, mitigation = 0.55,
+	armor = 199, defense = 199, mitigation = 0.88,
 })

@@ -1,3 +1,5 @@
+local rathleton = include("quests/rathleton")
+
 local npcHandler = npc("Ezebeth", {
 	outfit = { look = 140, head = 96, body = 31, legs = 34, feet = 94, addons = 1 },
 	messages = {
@@ -45,17 +47,18 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "addon") then
 		if player:getStorageValue(Storage.Quest.U10_50.DarkTrails.Outfit) == 1 then
-			if player:getStorageValue(Storage.Quest.U10_50.OramondQuest.VotingPoints) >= 6 and player:getStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon2) < 1 then
-				npcHandler:say("Receive the second addon.", npc, creature)
-				player:addOutfit(610, 2)
-				player:addOutfit(618, 2)
-				player:setStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon2, 1)
-				npcHandler:setTopic(playerId, 0)
-			elseif player:getStorageValue(Storage.Quest.U10_50.OramondQuest.VotingPoints) >= 3 and player:getStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon1) < 1 then
+			local own = player:own()
+			if player:getStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon1) < 1 and rathleton.has_chosen_all(own, "shortcut") and rathleton.has_chosen_all(own, "dungeon") then
 				npcHandler:say("Receive the first addon.", npc, creature)
 				player:addOutfit(610, 1)
 				player:addOutfit(618, 1)
 				player:setStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon1, 1)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:getStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon2) < 1 and rathleton.has_chosen_all(own, "boss") then
+				npcHandler:say("Receive the second addon.", npc, creature)
+				player:addOutfit(610, 2)
+				player:addOutfit(618, 2)
+				player:setStorageValue(Storage.Quest.U10_50.GloothEngineerOutfits.Addon2, 1)
 				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say({

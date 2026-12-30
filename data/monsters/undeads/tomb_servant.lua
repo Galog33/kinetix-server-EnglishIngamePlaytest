@@ -17,14 +17,15 @@ monster("Tomb Servant", {
 
 	loot = {
 		{ "gold coin", chance = 82.35, count = 108 },
-		{ "scarab coin", chance = 8.21 },
-		{ "rotten meat", chance = 2 },
 		{ 3115, chance = 49 }, -- bone
+		{ "worm", chance = 25.325, count = 12 },
+		{ "scarab coin", chance = 8.21 },
 		{ "longsword", chance = 6.56 },
 		{ "bone shield", chance = 5.3 },
-		{ "worm", chance = 25.325, count = 12 },
+		{ "rotten meat", chance = 2 },
 		{ "half-digested piece of meat", chance = 1 },
 		{ "fist on a stick", chance = 0.23 },
+		{ "stone skin amulet", chance = 0.0653 },
 	},
 
 	resists = { earth = 100, holy = -25, death = 100 },
@@ -35,5 +36,5 @@ monster("Tomb Servant", {
 		{ element = "life drain", damage = { 40, 55 }, chance = 20, range = 7, effect = "red magic" },
 	},
 
-	armor = 22, defense = 30, mitigation = 0.46,
+	armor = 22, defense = 30, mitigation = 0.72,
 })

@@ -42,7 +42,7 @@ monster("Fahim the Wise", {
 		{ element = "energy", damage = { 30, 90 }, chance = 15, radius = 3, effect = "energy hit" },
 	},
 
-	armor = 20, defense = 20, mitigation = 1.29,
+	armor = 20, defense = 20, mitigation = 2.06,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 15, effect = "blue magic" },
 	},

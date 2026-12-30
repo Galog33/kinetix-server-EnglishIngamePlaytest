@@ -13,6 +13,13 @@ monster("Lady Tenebris", {
 	says = { "May the embrace of darkness kill you!", "I'm the one and only mistress of shadows!", "Blackout!" },
 
 	loot = {
+		{ 3098 }, -- ring of healing
+		{ 22721 }, -- gold token
+		{ 22516 }, -- silver token
+		{ "ultimate health potion", chance = 47.1, count = 18 },
+		{ "blue gem", chance = 26.4 },
+		{ "small emerald", chance = 12.6, count = 19 },
+		{ 20062, chance = 12, count = 2 }, -- cluster of solace
 		{ 3031, chance = 10, count = 50 }, -- gold coin
 		{ 3035, chance = 10, count = 50 }, -- platinum coin
 		{ 3033, chance = 10, count = 10 }, -- small amethyst
@@ -21,31 +28,31 @@ monster("Lady Tenebris", {
 		{ 9057, chance = 10, count = 10 }, -- small topaz
 		{ 238, chance = 10, count = 100 }, -- great mana potion
 		{ 7642, chance = 10, count = 100 }, -- great spirit potion
-		{ 20062, chance = 12, count = 2 }, -- cluster of solace
-		{ 16119, chance = 2, count = 3 }, -- blue crystal shard
-		{ 16121, chance = 5, count = 5 }, -- green crystal shard
-		{ 20062, chance = 2, count = 2 }, -- cluster of solace
-		{ 16120, chance = 5, count = 3 }, -- violet crystal shard
+		{ "violet gem", chance = 9.18 },
+		{ "spellweaver's robe", chance = 6.63 },
 		{ 281, chance = 6 }, -- giant shimmering pearl (green)
+		{ "abyss hammer", chance = 5.37 },
+		{ 16121, chance = 5, count = 5 }, -- green crystal shard
+		{ 16120, chance = 5, count = 3 }, -- violet crystal shard
+		{ 16119, chance = 2, count = 3 }, -- blue crystal shard
+		{ 20062, chance = 2, count = 2 }, -- cluster of solace
 		{ 3038, chance = 2 }, -- green gem
 		{ 7440, chance = 2 }, -- mastermind potion
 		{ 22195, chance = 2 }, -- onyx pendant
-		{ 3039, chance = 1 }, -- red gem
 		{ 3006, chance = 2 }, -- ring of the sky
 		{ 7451, chance = 2 }, -- shadow sceptre
+		{ 3039, chance = 1 }, -- red gem
 		{ 8075, chance = 1 }, -- spellbook of lost souls
 		{ 8073, chance = 1 }, -- spellbook of warding
 		{ 3324, chance = 1 }, -- skull staff
 		{ 3037, chance = 1 }, -- yellow gem
 		{ 16096, chance = 1 }, -- wand of defiance
-		{ 22721 }, -- gold token
-		{ 22516 }, -- silver token
+		{ 24957, chance = 0.5, unique = true }, -- part of a rune
 		{ 3341, chance = 0.2 }, -- arcane staff
 		{ 24973, chance = 0.2 }, -- shadow mask
 		{ 24974, chance = 0.2 }, -- shadow paint
 		{ 22755, chance = 0.2 }, -- book of lies
 		{ 20088, chance = 0.2 }, -- crude umbral spellbook
-		{ 24957, chance = 0.5, unique = true }, -- part of a rune
 		{ 3021, chance = 0.2 }, -- sapphire amulet
 		{ 20089, chance = 0.2 }, -- umbral spellbook
 	},

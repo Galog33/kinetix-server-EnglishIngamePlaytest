@@ -12,3 +12,25 @@ follows = "U10_50.OramondQuest.ToTakeRoots.Mission"
 from = 1
 to = 3000
 text = "Five Juicy roots from the outskirts of Rathleton may already help feed the poor. Try to find a city official to deliver them to or go to the Rathleton poor house."
+
+# ASSUMED(15.40): the words of these two.
+[[missions]]
+number = 10543
+name = "Dr Merlay's Misery"
+follows = "U10_50.OramondQuest.DrMerlay.Mission"
+from = 1
+to = 2
+[missions.texts]
+1 = "Deliver the letters of Dr Merlay to Maro, Alaistar, Azalea, Fyodor and Emily. Then make a pill for him from what they give you."
+2 = "You brought hope to Dr Merlay."
+
+[[missions]]
+number = 10544
+name = "Combinatorics"
+follows = "U10_50.OramondQuest.Combinatorics.Next"
+from = 1
+to = 4
+[missions.texts]
+1 = "Kills in a row: {U10_50.OramondQuest.Combinatorics.Kills}. Consecutive chains: {U10_50.OramondQuest.Combinatorics.Chains}. Next: a glooth golem."
+2 = "Kills in a row: {U10_50.OramondQuest.Combinatorics.Kills}. Consecutive chains: {U10_50.OramondQuest.Combinatorics.Chains}. Next: a devourer."
+3 = "Kills in a row: {U10_50.OramondQuest.Combinatorics.Kills}. Consecutive chains: {U10_50.OramondQuest.Combinatorics.Chains}. Next: a glooth anemone."

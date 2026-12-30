@@ -1,5 +1,5 @@
 monster("Terrorsleep", {
-	health = 7200, experience = 6900, speed = 180,
+	health = 7200, experience = 7240, speed = 180,
 	outfit = { look = 587 },
 	corpse = 20163,
 
@@ -13,25 +13,30 @@ monster("Terrorsleep", {
 	says = { "Aktat Roshok! Marruk!", "I will eat you in your sleep.", "I am the darkness around you..." },
 
 	loot = {
-		{ "small ruby", chance = 9.6, count = 3 },
 		{ "gold coin", count = 100 },
-		{ "small emerald", chance = 14 },
-		{ "small amethyst", chance = 17, count = 3 },
 		{ "platinum coin", count = 8 },
-		{ "giant sword", chance = 0.56 },
-		{ "warrior helmet", chance = 2.82 },
-		{ "knight armor", chance = 4 },
-		{ "white piece of cloth", chance = 4.52 },
-		{ "red piece of cloth", chance = 1.13 },
 		{ "great mana potion", chance = 36, count = 2 },
 		{ "ultimate health potion", chance = 26 },
-		{ "small topaz", chance = 17, count = 2 },
-		{ "blue crystal shard", chance = 6 },
-		{ "blue crystal splinter", chance = 13 },
-		{ "cyan crystal fragment", chance = 17 },
-		{ 20029, chance = 1.13 }, -- broken dream
-		{ "trapped bad dream monster", chance = 13 },
 		{ "bowl of terror sweat", chance = 18 },
+		{ "small amethyst", chance = 17, count = 3 },
+		{ "small topaz", chance = 17, count = 3 },
+		{ "cyan crystal fragment", chance = 17 },
+		{ "small emerald", chance = 14, count = 3 },
+		{ "blue crystal splinter", chance = 13 },
+		{ "trapped bad dream monster", chance = 13 },
+		{ "small ruby", chance = 12.5, count = 3 },
+		{ "blue crystal shard", chance = 8.87 },
+		{ "white piece of cloth", chance = 4.52 },
+		{ "blue piece of cloth", chance = 3.48 },
+		{ "warrior helmet", chance = 2.82 },
+		{ "knight armor", chance = 2.41 },
+		{ "fish fin", chance = 2.2 },
+		{ "giant sword", chance = 1.63 },
+		{ "red piece of cloth", chance = 1.13 },
+		{ 20029, chance = 1.13 }, -- broken dream
+		{ "blue robe", chance = 1.1 },
+		{ "cluster of solace", chance = 0.887 },
+		{ 50152, chance = 0.603 }, -- collar of orange plasma
 	},
 
 	resists = { physical = 15, energy = -5, earth = 100, fire = 35, ice = 5, holy = -10, death = 55 },
@@ -47,7 +52,7 @@ monster("Terrorsleep", {
 		{ element = "death", damage = { 200, 450 }, chance = 20, radius = 1, effect = "death area", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 50, defense = 50,
+	armor = 80, defense = 50, mitigation = 1.74,
 	defenses = {
 		{ heals = { 300, 500 }, chance = 15, effect = "blue magic" },
 		-- { name = "invisible", interval = 2000, chance = 15, effect = CONST_ME_HITAREA },

@@ -26,6 +26,9 @@ monster("Sharpclaw", {
 		{ "ultimate mana potion", chance = 10000, count = 9 },
 		{ "werebadger claws", chance = 10000, count = 9 },
 		{ "werebadger skull", chance = 10000, count = 9 },
+		{ "silver token", chance = 32 }, -- ASSUMED(15.40): the chance
+		{ "moonlight crystals", chance = 2.5, count = 15 }, -- ASSUMED(15.40): the chance
+		{ "werewolf amulet", chance = 0.4 }, -- ASSUMED(15.40): the chance
 		{ "badger boots", chance = 0.4 },
 		{ "underworld rod", chance = 0.4 },
 		{ "wand of voodoo", chance = 0.4 },

@@ -102,6 +102,19 @@ npc("Captain Seahorse", {
 			yes = { travel = Position(33479, 31985, 7) },
 			no = "We would like to serve you some time.",
 		},
+		-- ASSUMED(15.40): the level, in place of the first trip of the quest, and that it costs nothing.
+		{ "gunther", text = "Gunther told you about that humongous plant? I know a {shortcut} into its mouth, if you are strong enough." },
+		{
+			"shortcut", also = { "podzilla" },
+			when = function(player) return player:getLevel() < 250 end,
+			text = "That plant would swallow you whole. Come back when you are at least level 250.",
+		},
+		{
+			"shortcut", also = { "podzilla" },
+			text = "Do you want me to bring you into the mouth of that monstrous plant?",
+			yes = { travel = Position(33832, 32017, 7) },
+			no = "A wise decision.",
+		},
 		-- Kick
 		{ "kick", kicks = { Position(33174, 31773, 6), Position(33175, 31771, 6), Position(33177, 31772, 6) } },
 		{ "sail", text = "Where do you want to go? To {Krailos}, {Thais}, {Carlin}, {Ab'Dendriel}, {Venore}, {Port Hope}, {Ankrahmun}, {Liberty Bay}, {Gray Island} or the isle {Cormaya}?" },

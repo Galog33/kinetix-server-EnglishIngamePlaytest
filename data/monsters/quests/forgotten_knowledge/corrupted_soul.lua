@@ -17,7 +17,7 @@ monster("Corrupted Soul", {
 		{ "souleater wave", damage = { 100, 210 }, chance = 12 },
 	},
 
-	armor = 25, defense = 20, mitigation = 0.51,
+	armor = 25, defense = 20, mitigation = 0.81,
 	defenses = {
 		{ invisible = 10, chance = 12, effect = "poff" },
 		{ heals = { 130, 205 }, chance = 16, effect = "red magic" },

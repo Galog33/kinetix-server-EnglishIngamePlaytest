@@ -27,5 +27,5 @@ monster("Enraged Soul", {
 		{ element = "life drain", damage = { 25, 45 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.51,
+	armor = 10, defense = 10, mitigation = 0.81,
 })

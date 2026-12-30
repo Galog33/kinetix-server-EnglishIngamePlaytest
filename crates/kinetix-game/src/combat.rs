@@ -341,7 +341,7 @@ impl World {
             };
         };
         if let Some(from) = from {
-            self.shoot(from, center, strike.missile);
+            self.shoot(by, from, center, strike.missile);
         }
         let direction = from
             .and_then(|from| direction_between(from, center))
@@ -406,10 +406,10 @@ impl World {
             return Struck::default();
         }
         if let Some(from) = by.and_then(|by| self.creature(by)).map(Creature::position) {
-            self.shoot(from, to, strike.missile);
+            self.shoot(by, from, to, strike.missile);
         }
         if strike.blow.effect != 0 {
-            self.show_effect(to, strike.blow.effect);
+            self.show_effect_of(by, to, strike.blow.effect);
         }
         if let Some(item) = strike.leaves {
             self.leave(by, to, item);
@@ -432,14 +432,14 @@ impl World {
         if strike.area.is_none()
             && let Some(from) = by.and_then(|by| self.creature(by)).map(Creature::position)
         {
-            self.shoot(from, center, strike.missile);
+            self.shoot(by, from, center, strike.missile);
         }
         let mut struck = Struck::default();
         // Everyone is found first: a blow may move or end others.
         for &tile in tiles {
             struck.tiles.push(tile);
             if strike.blow.effect != 0 {
-                self.show_effect(tile, strike.blow.effect);
+                self.show_effect_of(by, tile, strike.blow.effect);
             }
             if let Some(item) = strike.leaves {
                 self.leave(by, tile, item);
@@ -468,16 +468,38 @@ impl World {
         struck
     }
 
-    pub(crate) fn shoot(&mut self, from: Position, to: Position, missile: u16) {
+    pub(crate) fn shoot(
+        &mut self,
+        by: Option<CreatureId>,
+        from: Position,
+        to: Position,
+        missile: u16,
+    ) {
         if missile != 0 && from.z == to.z {
-            self.emit(GameEvent::Missile { from, to, missile });
+            self.emit(GameEvent::Missile {
+                from,
+                to,
+                missile,
+                by,
+            });
         }
     }
 
+    /// One that belongs to nobody, which no client fades.
     pub(crate) fn show_effect(&mut self, position: Position, effect: u16) {
+        self.show_effect_of(None, position, effect);
+    }
+
+    pub(crate) fn show_effect_of(
+        &mut self,
+        by: Option<CreatureId>,
+        position: Position,
+        effect: u16,
+    ) {
         self.emit(GameEvent::Effect {
             position,
             effect,
+            by,
             only: None,
         });
     }
@@ -700,7 +722,8 @@ impl World {
         self.learn_from_hit(by, target, block);
         if total == 0 {
             if let Some(at) = self.creature(target).map(Creature::position) {
-                self.show_effect(
+                self.show_effect_of(
+                    by,
                     at,
                     match block {
                         Some(Block::Armor) => effect::SPARKS,
@@ -736,7 +759,7 @@ impl World {
         if mark != 0
             && let Some(at) = self.creature(target).map(Creature::position)
         {
-            self.show_effect(at, mark);
+            self.show_effect_of(by, at, mark);
         }
         let taken = total.min(self.creature(target).map_or(0, Creature::health));
         let mark = Mark {
@@ -1007,7 +1030,7 @@ impl World {
             self.wear_shield(id, whole_shield - shield);
         }
         if drained > 0 {
-            self.show_effect(position, effect::LOSE_ENERGY);
+            self.show_effect_of(by, position, effect::LOSE_ENERGY);
             self.tell_once(GameEvent::StatsChanged { id });
             self.emit(GameEvent::Struck(Box::new(Dealt {
                 position,
@@ -1056,7 +1079,7 @@ impl World {
                 let (color, effect) = looks(element, race);
                 *shown = (amount, color);
                 if effect != 0 {
-                    self.show_effect(position, effect);
+                    self.show_effect_of(by, position, effect);
                 }
                 if element == Element::Physical {
                     self.spill(position, race);

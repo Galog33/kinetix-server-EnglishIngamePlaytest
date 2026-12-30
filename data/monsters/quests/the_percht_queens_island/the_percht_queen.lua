@@ -13,6 +13,7 @@ monster("The Percht Queen", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
+		{ "soul stone", chance = 224 },
 		{ "piggy bank", chance = 80 },
 		{ "royal star", chance = 80, count = 100 },
 		{ "platinum coin", chance = 80, count = 5 },
@@ -22,46 +23,48 @@ monster("The Percht Queen", {
 		{ "mysterious remains", chance = 63 },
 		{ "ultimate spirit potion", chance = 62, count = 20 },
 		{ "ultimate mana potion", chance = 61, count = 20 },
+		{ "percht skull", chance = 25.842 },
 		{ "bullseye potion", chance = 25.5, count = 10 },
+		{ "magic sulphur", chance = 25.48 },
 		{ "chaos mace", chance = 25 },
-		{ 30279, chance = 24.5 }, -- frozen claw
+		{ 30275, chance = 25 }, -- crown of the percht queen
+		{ "crystal coin", chance = 24.89, count = 2 },
 		{ "berserk potion", chance = 23, count = 10 },
 		{ 3039, chance = 22.5 }, -- red gem
-		{ "soul stone", chance = 224 },
-		{ 30275, chance = 25 }, -- crown of the percht queen
-		{ "flames of the percht queen", chance = 18 },
-		{ "small ladybug", chance = 24.98 },
 		{ "gold ingot", chance = 22.48 },
-		{ "crystal coin", chance = 24.89, count = 2 },
+		{ "mastermind potion", chance = 21.7, count = { 10, 10 } },
 		{ 281, chance = 21.58 }, -- giant shimmering pearl (green)
 		{ "skull staff", chance = 19.85 },
-		{ "magic sulphur", chance = 25.48 },
-		{ "percht queen's frozen heart", chance = 26.8 },
-		{ "percht skull", chance = 25.842 },
-		{ 30277, chance = 25.84 }, -- icicle
-		{ "silver token", chance = 5.48, count = 5 },
-		{ "percht handkerchief", chance = 5.808 },
-		{ "ring of the sky", chance = 5.1 },
+		{ "flames of the percht queen", chance = 18 },
 		{ 23529, chance = 8.486 }, -- ring of blue plasma
-		{ 30321, chance = 4.848 }, -- fly agaric
-		{ "percht broom", chance = 6.485 },
-		{ "ice hatchet", chance = 5.485 },
-		{ 23533, chance = 4.858 }, -- ring of red plasma
-		{ 23531, chance = 3.485 }, -- ring of green plasma
-		{ "yellow gem", chance = 5.485 },
-		{ "violet gem", chance = 6.485 },
 		{ 23544, chance = 7.848 }, -- collar of red plasma
+		{ 30277, chance = 7.55 }, -- icicle
+		{ "percht broom", chance = 6.485 },
+		{ "violet gem", chance = 6.485 },
+		{ "blue gem", chance = 5.845 },
+		{ "percht handkerchief", chance = 5.808 },
+		{ "ice hatchet", chance = 5.485 },
+		{ "yellow gem", chance = 5.485 },
 		{ 23543, chance = 5.485 }, -- collar of green plasma
 		{ "green gem", chance = 5.485 },
-		{ "blue gem", chance = 5.845 },
 		{ "frozen chain", chance = 5.485 },
+		{ "silver token", chance = 5.48, count = 5 },
 		{ 23542, chance = 5.158 }, -- collar of blue plasma
-		{ "horseshoe", chance = 1.25 },
-		{ "golden horseshoe", chance = 2.51 },
-		{ "abyss hammer", chance = 1.48 },
+		{ "ring of the sky", chance = 5.1 },
+		{ 23533, chance = 4.858 }, -- ring of red plasma
+		{ 30321, chance = 4.848 }, -- fly agaric
+		{ 23531, chance = 3.485 }, -- ring of green plasma
+		{ "percht queen's frozen heart", chance = 3.4 },
+		{ 30279, chance = 3.02 }, -- frozen claw
 		{ "golden bell", chance = 2.548 },
-		{ "golden cotton reel", chance = 1.254 },
 		{ "lucky pig", chance = 2.54 },
+		{ "golden horseshoe", chance = 2.51 },
+		{ 3341, chance = 2.21 }, -- arcane staff
+		{ "small ladybug", chance = 1.89 },
+		{ "abyss hammer", chance = 1.48 },
+		{ "golden cotton reel", chance = 1.254 },
+		{ "horseshoe", chance = 1.25 },
+		{ 282, chance = 0.19 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 90, energy = 80, earth = 80, fire = 70, holy = 80, death = 90 },

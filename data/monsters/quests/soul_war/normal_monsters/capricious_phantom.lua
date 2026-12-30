@@ -1,5 +1,5 @@
 monster("Capricious Phantom", {
-	health = 30000, experience = 19360, speed = 240,
+	health = 30000, experience = 17230, speed = 240,
 	outfit = { look = 1298, head = 81, body = 114, legs = 85, feet = 83 },
 	race = "undead",
 	corpse = 34121,
@@ -20,7 +20,7 @@ monster("Capricious Phantom", {
 		{ "great spirit potion", chance = 70.007, count = 5 },
 		{ "blue gem", chance = 10.727 },
 		{ "gold ingot", chance = 10.727 },
-		{ "capricious heart", chance = 8.584 },
+		{ "capricious heart", chance = 5.79 },
 		{ "violet gem", chance = 5.369 },
 		{ "capricious robe", chance = 2.679 },
 		{ 23529, chance = 2.143 }, -- ring of blue plasma
@@ -29,6 +29,8 @@ monster("Capricious Phantom", {
 		{ 23542, chance = 1.345 }, -- collar of blue plasma
 		{ "glacial rod", chance = 1.072 },
 		{ "ornate crossbow", chance = 1.072 },
+		{ "stone skin amulet", chance = 0.162 },
+		{ "bag you desire", chance = 0.0059 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -10, earth = 50 },
@@ -43,5 +45,5 @@ monster("Capricious Phantom", {
 		{ "ice chain", damage = { 1100, 1300 }, chance = 15, range = 7 },
 	},
 
-	armor = 100, defense = 100, mitigation = 2.45,
+	armor = 100, defense = 100, mitigation = 3.92,
 })

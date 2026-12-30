@@ -7,18 +7,20 @@ monster("Memory of a Vampire", {
 	flees_below = 30,
 
 	loot = {
-		{ "emerald bangle", chance = 0.23 },
-		{ "black pearl", chance = 1.8 },
 		{ "gold coin", chance = 90.23, count = 60 },
-		{ "bronze amulet", chance = 0.22 },
-		{ "spike sword", chance = 1 },
-		{ "ice rapier", chance = 0.42 },
-		{ "katana", chance = 1.56 },
-		{ "strange helmet", chance = 0.42 },
-		{ "vampire shield", chance = 0.23 },
+		{ "platinum coin", chance = 49.3 },
+		{ "ice rapier", chance = 8 },
 		{ "grave flower", chance = 1.91 },
+		{ "black pearl", chance = 1.8 },
+		{ "katana", chance = 1.56 },
 		{ "special fx box", chance = 1.5 },
 		{ "strong health potion", chance = 1.5 },
+		{ "spike sword", chance = 1 },
+		{ "bottle of champagne", chance = 0.889 },
+		{ "strange helmet", chance = 0.42 },
+		{ "emerald bangle", chance = 0.23 },
+		{ "vampire shield", chance = 0.23 },
+		{ "bronze amulet", chance = 0.22 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -29,7 +31,7 @@ monster("Memory of a Vampire", {
 		{ slows = { by = 0.4, lasts = 60 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.2,
+	armor = 30, defense = 30, mitigation = 1.91,
 	defenses = {
 		{ becomes = { monster = "bat", lasts = 5 }, every = 4, chance = 10, effect = "groundshaker" },
 		{ hastens = { by = 0.3, lasts = 3 }, chance = 15, effect = "red magic" },

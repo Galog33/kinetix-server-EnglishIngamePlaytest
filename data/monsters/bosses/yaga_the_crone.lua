@@ -25,6 +25,7 @@ monster("Yaga the Crone", {
 		{ "coat", chance = 4.17 },
 		{ "necrotic rod", chance = 4.17 },
 		{ "silver dagger", chance = 4.17 },
+		{ "bag of apple slices", chance = 2.9 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -1, energy = 100, earth = 1, death = -5 },

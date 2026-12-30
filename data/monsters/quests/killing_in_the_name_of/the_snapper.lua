@@ -15,6 +15,7 @@ monster("The Snapper", {
 		{ 3557, chance = 44 }, -- plate legs
 		{ 3357, chance = 39.8 }, -- plate armor
 		{ 3556, chance = 6 }, -- crocodile boots
+		{ 3052, chance = 2.2 }, -- life ring. ASSUMED(15.40): the chance
 		{ 3370, chance = 0.4 }, -- knight armor
 	},
 
@@ -25,5 +26,5 @@ monster("The Snapper", {
 		{ "melee", damage = { 0, 60 } },
 	},
 
-	armor = 13, defense = 5, mitigation = 0.28,
+	armor = 13, defense = 5, mitigation = 0.45,
 })

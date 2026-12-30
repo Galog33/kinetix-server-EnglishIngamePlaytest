@@ -20,20 +20,20 @@ monster("Medusa", {
 	},
 
 	loot = {
-		{ "gold coin", chance = 50, count = 190 },
-		{ "small emerald", chance = 3.77, count = 4 },
+		{ "gold coin", chance = 100, count = 190 },
 		{ "platinum coin", chance = 74.81, count = 6 },
-		{ "knight armor", chance = 1.84 },
-		{ "medusa shield", chance = 3.04 },
-		{ "titan axe", chance = 1.16 },
 		{ "great mana potion", chance = 10, count = 2 },
-		{ "terra mantle", chance = 0.87 },
-		{ "terra legs", chance = 0.42 },
-		{ "terra amulet", chance = 4.06 },
-		{ "ultimate health potion", chance = 9.29, count = 2 },
-		{ 8896, chance = 0.5 }, -- slightly rusted armor
-		{ "sacred tree amulet", chance = 0.85 },
 		{ "strand of medusa hair", chance = 9.9 },
+		{ "ultimate health potion", chance = 9.29, count = 2 },
+		{ "terra amulet", chance = 4.06 },
+		{ "small emerald", chance = 3.77, count = 4 },
+		{ "medusa shield", chance = 3.04 },
+		{ "knight armor", chance = 1.84 },
+		{ "titan axe", chance = 1.16 },
+		{ "terra mantle", chance = 0.87 },
+		{ "sacred tree amulet", chance = 0.85 },
+		{ "terra legs", chance = 0.42 },
+		{ 8896, chance = 0.313 }, -- slightly rusted armor
 	},
 
 	resists = { energy = -10, earth = 100, fire = -10, ["life drain"] = 100, drown = 100, ice = 20 },
@@ -47,7 +47,7 @@ monster("Medusa", {
 		{ becomes = { monster = "clay guardian", lasts = 3 }, chance = 1, range = 7, aim = "target" },
 	},
 
-	armor = 45, defense = 30, mitigation = 1.74,
+	armor = 42, defense = 30, mitigation = 2.76,
 	defenses = {
 		{ heals = { 150, 300 }, chance = 25, effect = "blue magic" },
 	},

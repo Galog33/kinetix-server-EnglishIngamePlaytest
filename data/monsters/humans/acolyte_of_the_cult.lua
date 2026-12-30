@@ -39,7 +39,7 @@ monster("Acolyte of the Cult", {
 		{ drunk = 3, chance = 5, range = 7, radius = 1, effect = "holy", missile = "holy", aim = "target" },
 	},
 
-	armor = 30, defense = 15, mitigation = 1.13,
+	armor = 30, defense = 15, mitigation = 1.78,
 	defenses = {
 		{ heals = { 40, 60 }, chance = 15, effect = "blue magic" },
 	},

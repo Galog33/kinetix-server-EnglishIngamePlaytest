@@ -1,5 +1,5 @@
 monster("Shrieking Cry-Stal", {
-	health = 20650, experience = 13560, speed = 207,
+	health = 20650, experience = 14580, speed = 207,
 	outfit = { look = 1560 },
 	race = "energy",
 	corpse = 39331,
@@ -42,5 +42,5 @@ monster("Shrieking Cry-Stal", {
 		{ frightens = 6, chance = 1 },
 	},
 
-	armor = 95, defense = 110, mitigation = 2.45,
+	armor = 95, defense = 110, mitigation = 3.92,
 })

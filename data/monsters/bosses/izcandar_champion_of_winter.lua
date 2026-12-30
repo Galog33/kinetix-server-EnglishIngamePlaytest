@@ -21,15 +21,17 @@ monster("Izcandar Champion of Winter", {
 		{ "Ultimate Mana Potion", chance = 53.85, count = 14 },
 		{ 3039, chance = 46.15 }, -- red gem
 		{ 23529, chance = 38.46 }, -- Ring of Blue Plasma
-		{ "Chaos Mace", chance = 23.08 },
 		{ "Huge Chunk of Crude Iron", chance = 30.777 },
+		{ "Chaos Mace", chance = 23.08 },
 		{ "Bullseye Potion", chance = 23.08, count = 10 },
-		{ "Winterblade", chance = 0.1, unique = true },
 		{ 281, chance = 23.08 }, -- giant shimmering pearl
 		{ "Royal Star", chance = 23.08, count = 100 },
 		{ "Blue Gem", chance = 15.38 },
 		{ "Mastermind Potion", chance = 15.38, count = 10 },
 		{ "Skull Staff", chance = 15.38 },
+		{ "green gem", chance = 10 },
+		{ "gold ingot", chance = 9 }, -- ASSUMED(15.40): the chance
+		{ "ice shield", chance = 7.8 }, -- ASSUMED(15.40): the chance
 		{ "Berserk Potion", chance = 7.69, count = 10 },
 		{ 23543, chance = 7.69 }, -- Collar of Green Plasma
 		{ 23544, chance = 7.69 }, -- Collar of Red Plasma
@@ -38,7 +40,11 @@ monster("Izcandar Champion of Winter", {
 		{ "Pomegranate", chance = 7.69 },
 		{ 23533, chance = 7.69 }, -- Ring of Red Plasma
 		{ "Ring of the Sky", chance = 7.69 },
+		{ "magic sulphur", chance = 5 },
+		{ "violet gem", chance = 3.9 }, -- ASSUMED(15.40): the chance
+		{ 23531, chance = 3.5 }, -- ring of green plasma. ASSUMED(15.40): the chance
 		{ "Izcandar's Snow Globe", chance = 1.5 },
+		{ "Winterblade", chance = 0.1, unique = true },
 	},
 
 	resists = { energy = 5, fire = -10, ice = 100, death = 10 },

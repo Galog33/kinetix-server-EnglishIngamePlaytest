@@ -20,17 +20,17 @@ monster("Usurper Warlock", {
 		{ "lion cloak patch", chance = 8.444 },
 		{ "lion crest", chance = 8.222 },
 		{ "black pearl", chance = 5.778 },
-		{ 281, chance = 5.556 }, -- giant shimmering pearl (green)
 		{ "terra hood", chance = 4.667 },
+		{ 281, chance = 3.91 }, -- giant shimmering pearl (green)
 		{ "lightning headband", chance = 3.778 },
 		{ "green gem", chance = 3.556 },
 		{ "springsprout rod", chance = 2.667 },
+		{ "knight legs", chance = 2.57 },
 		{ "ham", chance = 2.444 },
 		{ "magma monocle", chance = 1.778 },
 		{ "wand of cosmic energy", chance = 1.778 },
+		{ "wand of starstorm", chance = 1.37 },
 		{ "underworld rod", chance = 1.333 },
-		{ "knight legs", chance = 1.111 },
-		{ "wand of starstorm", chance = 0.667 },
 	},
 
 	resists = { physical = 10, fire = 5, ice = 30, holy = 32, death = -10 },
@@ -43,5 +43,5 @@ monster("Usurper Warlock", {
 		{ element = "ice", damage = { 200, 450 }, every = 4, chance = 12, radius = 4, effect = "ice attack", missile = "ice", aim = "target" }, -- avalanche
 	},
 
-	armor = 80, defense = 50, mitigation = 2.25,
+	armor = 80, defense = 50, mitigation = 3.59,
 })

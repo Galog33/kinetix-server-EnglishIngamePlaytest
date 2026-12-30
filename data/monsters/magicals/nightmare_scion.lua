@@ -38,7 +38,7 @@ monster("Nightmare Scion", {
 		{ element = "death", damage = { 70, 130 }, chance = 10, range = 7, radius = 1, effect = "small clouds", missile = "sudden death", aim = "target" },
 	},
 
-	armor = 25, defense = 20, mitigation = 0.7,
+	armor = 25, defense = 20, mitigation = 1.09,
 	defenses = {
 		{ heals = { 60, 95 }, chance = 5, effect = "blue magic" },
 	},

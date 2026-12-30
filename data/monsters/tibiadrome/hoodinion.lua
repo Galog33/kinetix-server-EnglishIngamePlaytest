@@ -20,5 +20,5 @@ monster("Hoodinion", {
 		{ element = "ice", damage = { 60, 140 }, chance = 20, range = 6, radius = 3, effect = "ice area", missile = "small ice", aim = "target" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1,
+	armor = 30, defense = 30, mitigation = 1.59,
 })

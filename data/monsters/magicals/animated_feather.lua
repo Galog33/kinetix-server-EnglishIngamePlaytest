@@ -6,7 +6,7 @@ monster("Animated Feather", {
 	light = { level = 4, color = 179 },
 
 	bestiary = {
-		number = 1671, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		number = 1671, class = "inkborn", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "The Secret Library (ice section).",
 	},
 
@@ -14,22 +14,30 @@ monster("Animated Feather", {
 	prefers = { nearest = 100 },
 	avoids = { "fire" },
 
+	says = { "*scribble scribble*", "*scraaaatch*" },
+
 	loot = {
-		{ "small sapphire", chance = 8.7, count = 5 },
-		{ "platinum coin", chance = 87, count = 50 },
+		{ "platinum coin", chance = 87, count = 21 },
+		{ "small sapphire", chance = 39.8, count = 12 },
+		{ "ultimate mana potion", chance = 17.4, count = 2 },
+		{ 7441, chance = 14.2 }, -- ice cube
+		{ "quill", chance = 13.5 },
+		{ 3051, chance = 8.7 }, -- energy ring
+		{ 3051, chance = 8.7 }, -- energy ring
+		{ "glacier mask", chance = 7.53 },
+		{ "small diamond", chance = 4.72, count = 12 },
+		{ "diamond sceptre", chance = 4.63 },
+		{ "life crystal", chance = 3.65 },
+		{ "glacier amulet", chance = 3 },
+		{ "crystal mace", chance = 2.89 },
+		{ "golden mug", chance = 2.6 },
+		{ "hailstorm rod", chance = 2.53 },
+		{ "glacial rod", chance = 0.965 },
+		{ "sapphire hammer", chance = 0.888 },
 		{ 28570, chance = 0.5, count = 10 }, -- glowing rune
-		{ 3051, chance = 8.7 }, -- energy ring
-		{ 7441, chance = 4 }, -- ice cube
-		{ "shard", chance = 0.25, count = 3 },
-		{ "glacier mask", chance = 0.25 },
-		{ "hailstorm rod", chance = 0.25 },
-		{ "life crystal", chance = 8.7 },
-		{ "great mana potion", chance = 0.9, count = 6 },
-		{ "golden mug", chance = 0.5 },
 		{ "glowing rune", chance = 0.5, count = 10 },
-		{ 3051, chance = 8.7 }, -- energy ring
-		{ "quill", chance = 0.25 },
-		{ "small diamond", chance = 0.5, count = 5 },
+		{ "leviathan's amulet", chance = 0.367 },
+		{ "crystalline armor", chance = 0.188 },
 	},
 
 	resists = { fire = -18, ice = 100 },
@@ -43,5 +51,5 @@ monster("Animated Feather", {
 		{ element = "ice", damage = { 230, 680 }, every = 1, chance = 12, range = 7, radius = 3, effect = "ice tornado", missile = "small ice" },
 	},
 
-	armor = 79, defense = 40, mitigation = 2.02,
+	armor = 79, defense = 40, mitigation = 3.22,
 })

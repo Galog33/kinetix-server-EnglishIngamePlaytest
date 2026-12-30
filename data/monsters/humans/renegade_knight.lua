@@ -21,24 +21,22 @@ monster("Renegade Knight", {
 	},
 
 	loot = {
-		{ 3447, chance = 90.45, count = 10 }, -- arrow
-		{ 3031, chance = 75.41, count = 30 }, -- gold coin
-		{ 3592, chance = 1.21 }, -- grapes
-		{ 239, chance = 1.21 }, -- great health potion
-		{ 3577, chance = 1.21, count = 2 }, -- meat
-		{ 7364, chance = 1.21, count = 4 }, -- sniper arrow
-		{ 3381, chance = 0.21 }, -- crown armor
-		{ 3385, chance = 0.31 }, -- crown helmet
+		{ 3031, chance = 100, count = 100 }, -- gold coin
+		{ "platinum coin", chance = 25.2, count = 2 },
+		{ 3577, chance = 9.28 }, -- meat
+		{ 239, chance = 7.01 }, -- great health potion
+		{ 11510, chance = 6.03 }, -- scroll of heroic deeds
+		{ "two handed sword", chance = 5.12 },
+		{ "small ruby", chance = 3.7 },
+		{ "red piece of cloth", chance = 1.77 },
+		{ 11450, chance = 1.57 }, -- small notebook
+		{ "war hammer", chance = 1 },
+		{ 3381, chance = 0.656 }, -- crown armor
+		{ 3382, chance = 0.586 }, -- crown legs
+		{ 3385, chance = 0.567 }, -- crown helmet
+		{ 3280, chance = 0.53 }, -- fire sword
 		{ 3419, chance = 0.21 }, -- crown shield
-		{ 3382, chance = 0.11 }, -- crown legs
-		{ 3280, chance = 0.31 }, -- fire sword
-		{ 3269, chance = 1.61 }, -- halberd
-		{ 3658, chance = 0.51 }, -- red rose
-		{ 3003, chance = 1.51 }, -- rope
-		{ 2815, chance = 0.91 }, -- scroll
-		{ 11510, chance = 0.91 }, -- scroll of heroic deeds
-		{ 11450, chance = 0.91 }, -- small notebook
-		{ 3004, chance = 0.51 }, -- wedding ring
+		{ "piggy bank", chance = 0.112 },
 	},
 
 	resists = { physical = 15, energy = 35, earth = 20, fire = 20, holy = 50, death = -10 },
@@ -48,7 +46,7 @@ monster("Renegade Knight", {
 		{ "melee", damage = { 10, 175 } },
 	},
 
-	armor = 38, defense = 50, mitigation = 1.46,
+	armor = 38, defense = 50, mitigation = 2.31,
 	defenses = {
 		{ heals = { 200, 250 }, every = 4, chance = 25, effect = "blue magic" },
 	},

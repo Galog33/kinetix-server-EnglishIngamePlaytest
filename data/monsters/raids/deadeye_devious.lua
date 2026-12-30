@@ -20,8 +20,10 @@ monster("Deadeye Devious", {
 		{ 3370, chance = 28 }, -- knight armor
 		{ 3267, chance = 21 }, -- dagger
 		{ 3028, chance = 14 }, -- small diamond
+		{ "great health potion", chance = 10 }, -- ASSUMED(15.40): the chance
 		{ 3275, chance = 7 }, -- double axe
 		{ 5926, chance = 7 }, -- pirate backpack
+		{ "very old piece of paper", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -31,7 +33,7 @@ monster("Deadeye Devious", {
 		{ element = "physical", damage = { 0, 350 }, every = 4, chance = 60, missile = "throwing knife" },
 	},
 
-	armor = 35, defense = 50, mitigation = 1.2,
+	armor = 35, defense = 50, mitigation = 1.91,
 	defenses = {
 		{ heals = { 50, 150 }, every = 4, chance = 25, effect = "blue magic" },
 	},

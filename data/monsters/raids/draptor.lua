@@ -18,10 +18,10 @@ monster("Draptor", {
 	loot = {
 		{ "gold coin", chance = 33.75, count = 90 },
 		{ "gold coin", chance = 33.75, count = 60 },
-		{ "strong health potion", chance = 3.15 },
-		{ "strong mana potion", chance = 4.15 },
-		{ "dragon robe", chance = 0.95 },
+		{ "strong health potion", chance = 22.5 },
+		{ "strong mana potion", chance = 15.4 },
 		{ "draptor scales", chance = 6.65 },
+		{ "dragon robe", chance = 0.95 },
 	},
 
 	resists = { physical = -20, energy = 100, earth = -20, fire = 50 },
@@ -34,7 +34,7 @@ monster("Draptor", {
 		{ element = "fire", damage = { 70, 250 }, every = 2.5, chance = 17, length = 8, spread = 3, effect = "fire area" },
 	},
 
-	armor = 40, defense = 37, mitigation = 0.91,
+	armor = 40, defense = 37, mitigation = 1.44,
 	defenses = {
 		{ heals = { 57, 93 }, every = 1, chance = 25, effect = "blue magic" },
 		{ hastens = { by = 0.457, lasts = 5 }, chance = 12, effect = "red magic" },

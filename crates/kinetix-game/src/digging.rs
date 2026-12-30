@@ -130,6 +130,7 @@ impl World {
         self.emit(GameEvent::Effect {
             position: at,
             effect: POFF,
+            by: None,
             only: None,
         });
         true

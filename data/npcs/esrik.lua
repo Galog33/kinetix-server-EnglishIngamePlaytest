@@ -113,6 +113,13 @@ npc("Esrik", {
 		{ "draken boots", sell = 40000, needs = { tomes, 9 } },
 		{ "zaoan helmet", id = 10385, sell = 45000, needs = { tomes, 9 } },
 		{ "Elite Draken Mail", id = 11651, sell = 50000, needs = { tomes, 9 } },
+		{ "durable exercise wraps", buy = 1562500, count = 1800 },
+		{ "exercise wraps", buy = 434028, count = 500 },
+		{ "lasting exercise wraps", buy = 12500000, count = 14400 },
+		{ "nunchaku", buy = 405, sell = 135 },
+		{ "pair of monk fists", buy = 270, sell = 90 },
+		{ "sai", buy = 540, sell = 180 },
+		{ "trashed draken boots", sell = 40000 },
 	},
 	messages = {
 		greet = "Hello, |PLAYERNAME| and welcome to my little forge.",

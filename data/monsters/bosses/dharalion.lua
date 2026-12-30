@@ -34,6 +34,7 @@ monster("Dharalion", {
 		{ "sling herb", chance = 8.96 },
 		{ 3103, chance = 7.46 }, -- cornucopia
 		{ "green tunic", chance = 4.48 },
+		{ "candlestick", chance = 2.1 }, -- ASSUMED(15.40): the chance
 		{ "royal spear", chance = 1.49, count = 2 },
 	},
 

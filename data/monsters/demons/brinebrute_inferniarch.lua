@@ -3,10 +3,9 @@ monster("Brinebrute Inferniarch", {
 	outfit = { look = 1794 },
 	race = "fire",
 	corpse = 49998,
-	prey = false,
 
 	bestiary = {
-		number = 2601, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2601, class = "demon", kills = { 50, 500, 2500 }, points = 50, stars = 4,
 		places = "Azzilon Castle Catacombs.",
 	},
 
@@ -15,30 +14,32 @@ monster("Brinebrute Inferniarch", {
 	shouts = { "Garrr...Garrr!" },
 
 	loot = {
+		{ "brinebrute claw", chance = 77.3 },
+		{ "great spirit potion", chance = 74.7, count = 5 },
+		{ "green crystal splinter", chance = 20.1 },
+		{ "crystal coin", chance = 18, count = 4 },
+		{ "blue crystal shard", chance = 17.7, count = 2 },
+		{ "brown crystal splinter", chance = 17.2 },
+		{ "blue crystal splinter", chance = 16.4 },
+		{ "violet crystal shard", chance = 14.5, count = 2 },
+		{ "green crystal shard", chance = 13.7, count = 2 },
+		{ 36706, chance = 7.5 }, -- red gem
+		{ "small sapphire", chance = 6.86, count = 4 },
+		{ "ultimate health potion", chance = 5.59, count = 3 },
 		{ "platinum coin", chance = 5, count = 40 },
-		{ 36706, chance = 1.5 }, -- red gem
-		{ "green crystal shard", chance = 0.9, count = 2 },
-		{ "blue crystal splinter", chance = 0.3 },
-		{ "ultimate health potion", chance = 1.5, count = 3 },
-		{ "bloodstained scythe", chance = 0.8 },
-		{ "crusader helmet", chance = 0.8 },
-		{ "great spirit potion", chance = 1.5, count = 5 },
-		{ "blue crystal shard", chance = 0.3, count = 2 },
-		{ "green crystal splinter", chance = 0.3 },
-		{ "stone skin amulet", chance = 0.5 },
-		{ "demonic matter", chance = 4.761 },
-		{ "gold ring", chance = 0.2 },
-		{ "demon shield", chance = 0.15 },
-		{ "brinebrute claw", chance = 2 },
-		{ "small sapphire", chance = 1.5, count = 4 },
-		{ "violet crystal shard", chance = 1.5, count = 2 },
-		{ "brown crystal splinter", chance = 0.3 },
+		{ "demonic core essence", chance = 2.8 },
+		{ "green gem", chance = 1.65 },
+		{ "demonic matter", chance = 1.11 },
 		{ "might ring", chance = 0.9 },
 		{ 3098, chance = 0.9 }, -- ring of healing
+		{ "bloodstained scythe", chance = 0.8 },
+		{ "crusader helmet", chance = 0.8 },
+		{ "stone skin amulet", chance = 0.5 },
 		{ "giant sword", chance = 0.3 },
-		{ "demonic core essence", chance = 0.1 },
-		{ "mummified demon finger", chance = 0.155 },
 		{ "demonrage sword", chance = 0.3 },
+		{ "gold ring", chance = 0.2 },
+		{ "mummified demon finger", chance = 0.155 },
+		{ "demon shield", chance = 0.15 },
 	},
 
 	resists = { death = -10, earth = -10, ice = 10, energy = 15, physical = 20, ["life drain"] = 100, ["mana drain"] = 100 },
@@ -48,7 +49,7 @@ monster("Brinebrute Inferniarch", {
 		{ "melee", damage = { 520, 600 } },
 	},
 
-	armor = 80, defense = 15, mitigation = 2.45,
+	armor = 80, defense = 15, mitigation = 3.92,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 5, effect = "blue magic" },
 	},

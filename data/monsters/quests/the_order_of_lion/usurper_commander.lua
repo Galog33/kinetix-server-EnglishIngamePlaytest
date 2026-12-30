@@ -7,6 +7,27 @@ monster("Usurper Commander", {
 
 	shouts = { "FORMATION!" },
 
+	loot = {
+		{ "platinum coin" },
+		{ "fur shred", chance = 16.2 },
+		{ "axe", chance = 15.5 },
+		{ "lion cloak patch", chance = 10.6 },
+		{ "lion crest", chance = 8.76 },
+		{ 281, chance = 8.29 }, -- giant shimmering pearl
+		{ 282, chance = 8.29 }, -- giant shimmering pearl
+		{ "bow", chance = 8.09 },
+		{ "gold ingot", chance = 8.07 },
+		{ "spellbook of warding", chance = 5.34 },
+		{ "springsprout rod", chance = 4.4 },
+		{ "wand of voodoo", chance = 3.69 },
+		{ "green gem", chance = 3.02 },
+		{ "violet gem", chance = 2.75 },
+		{ 23529, chance = 2.28 }, -- ring of blue plasma
+		{ 23533, chance = 1.84 }, -- ring of red plasma
+		{ "blue crystal shard", chance = 1.39 },
+		{ "bullseye potion", chance = 0.334 },
+	},
+
 	resists = { physical = 1, holy = 1, death = -1 },
 	immune = { "paralysis", "invisibility" },
 

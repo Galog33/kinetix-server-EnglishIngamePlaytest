@@ -28,7 +28,7 @@ monster("Acolyte of Darkness", {
 		{ element = "earth", damage = { 65, 120 }, chance = 20, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 19, defense = 19, mitigation = 0.78,
+	armor = 19, defense = 19, mitigation = 1.22,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 25, effect = "blue magic" },
 	},

@@ -19,7 +19,7 @@ monster("Redeemed Soul", {
 	resists = { physical = 60, energy = 20, holy = 100 },
 	immune = { "paralysis" },
 
-	armor = 12, defense = 15, mitigation = 0.64,
+	armor = 12, defense = 15, mitigation = 1.01,
 	defenses = {
 		{ hastens = { by = 0.24, lasts = 20 }, chance = 8, effect = "green magic" },
 		{ heals = { 200, 250 }, effect = "blue magic" },

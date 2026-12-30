@@ -30,7 +30,7 @@ monster("Wisp", {
 		{ element = "life drain", damage = { 3, 7 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 7, defense = 10, mitigation = 0.43,
+	armor = 7, defense = 10, mitigation = 0.68,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 15, 25 }, chance = 5, effect = "green magic" },

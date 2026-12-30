@@ -2,7 +2,7 @@ monster("Boar", {
 	health = 198, experience = 60, speed = 205,
 	outfit = { look = 380 },
 	corpse = 12321,
-	mana = 465, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
+	pushes_items = false, pushable = true, mana = 465, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 693, class = "mammal", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -11,7 +11,7 @@ monster("Boar", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 30,
+	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "Grunt! Grunt!", "Grunt" },
@@ -25,5 +25,5 @@ monster("Boar", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 10, defense = 35, mitigation = 0.25,
+	armor = 10, defense = 35, mitigation = 0.4,
 })

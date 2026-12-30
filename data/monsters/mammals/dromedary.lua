@@ -25,5 +25,5 @@ monster("Dromedary", {
 		{ drunk = 6, every = 4, chance = 5, range = 1, effect = "stun", missile = "explosion" },
 	},
 
-	armor = 4, defense = 5, mitigation = 0.15,
+	armor = 4, defense = 5, mitigation = 0.24,
 })

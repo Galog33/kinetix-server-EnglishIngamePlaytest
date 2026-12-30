@@ -3,7 +3,7 @@ monster("Sugar Cube", {
 	outfit = { look = 1753 },
 	race = "undead",
 	corpse = 48362,
-	illusionable = true, pushable = true, hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
+	pushable = true, hostile = false, pushes_items = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 2548, class = "fey", kills = { 5, 10, 25 }, points = 1, stars = 0,
@@ -17,10 +17,11 @@ monster("Sugar Cube", {
 	says = { "No I don't work in the mines right now. That's my day off.", "Catch me if you can!", "No touching please." },
 
 	resists = { energy = -10, earth = 20, fire = -10, ice = 5 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 1 } },
 	},
 
-	armor = 8, defense = 5, mitigation = 0.36,
+	armor = 8, defense = 5, mitigation = 0.56,
 })

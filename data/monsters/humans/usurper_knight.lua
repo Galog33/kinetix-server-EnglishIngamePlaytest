@@ -25,10 +25,11 @@ monster("Usurper Knight", {
 		{ "great mana potion", chance = 4.68 },
 		{ "blue gem", chance = 4.171 },
 		{ "green gem", chance = 2.238 },
+		{ 50152, chance = 0.959 }, -- collar of orange plasma
 		{ "magma legs", chance = 0.61 },
 	},
 
-	resists = { physical = 35, fire = 10, ice = 20, holy = 15, death = -15 },
+	resists = { physical = 15, fire = 10, ice = 20, holy = 15, death = -15 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -38,7 +39,7 @@ monster("Usurper Knight", {
 		{ "singlecloudchain", damage = { 200, 450 }, every = 8, chance = 17, range = 4 },
 	},
 
-	armor = 83, defense = 86, mitigation = 2.4,
+	armor = 83, defense = 86, mitigation = 3.82,
 	defenses = {
 		{ heals = { 200, 550 }, every = 4, chance = 40, effect = "blue magic" },
 	},

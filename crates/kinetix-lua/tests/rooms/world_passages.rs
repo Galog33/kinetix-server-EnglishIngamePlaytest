@@ -535,3 +535,39 @@ fn the_golden_key_wants_five_and_stays_whole_without_them() {
         assert(#world.creatures_named('Prince Drazzak') == 1) assert(me:boss_wait_left('Prince Drazzak') > 35000)",
     );
 }
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_bulltaurs_and_the_walking_plant_are_reached_and_left() {
+    let game = begin();
+    let (complaints, _guard) = Complaints::listen();
+    let level = |level| {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(game.player).unwrap();
+        player.player_mut().unwrap().level = level;
+    };
+    level(249);
+    game.step(
+        "walk(32800, 32366, 8, 32799, 32365, 8) assert(me:position() ~= at(32874, 32377, 8))",
+    );
+    level(250);
+    game.step(
+        "walk(32800, 32366, 8, 32799, 32365, 8) is(32874, 32377, 8) me:teleport(at(32875, 32376, 8)) is(32800, 32366, 8)",
+    );
+    // Out of the mouth, over the floors and back to the sea.
+    game.step(
+        "for _, way in ipairs({
+            { 33832, 32021, 7, 33175, 31764, 6 }, { 33810, 31986, 7, 33830, 31986, 8 },
+            { 33832, 31986, 8, 33811, 31988, 7 }, { 33812, 32013, 8, 33812, 32010, 9 },
+            { 33812, 32012, 9, 33812, 32011, 8 },
+        }) do
+            there(22761, way[1], way[2], way[3])
+            me:teleport(at(way[1], way[2], way[3]))
+            is(way[4], way[5], way[6])
+            assert(world.tile(me:position()):items()[1], 'no floor')
+        end
+        me:teleport(at(33815, 31997, 7)) is(33818, 31998, 7)
+        me:teleport(at(33817, 31998, 7)) is(33814, 31997, 7)",
+    );
+    quiet(&complaints);
+}

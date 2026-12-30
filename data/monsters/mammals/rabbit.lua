@@ -11,13 +11,12 @@ monster("Rabbit", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
 		{ "meat", chance = 85.62, count = 2 },
-		{ 3595, chance = 10, count = 2 }, -- carrot
+		{ 3595, chance = 10 }, -- carrot
 	},
 
-	armor = 1, defense = 5, mitigation = 0.05,
+	armor = 1, defense = 5, mitigation = 0.08,
 })

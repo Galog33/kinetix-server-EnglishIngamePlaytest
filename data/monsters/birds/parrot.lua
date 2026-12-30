@@ -2,7 +2,7 @@ monster("Parrot", {
 	health = 25, experience = 0, speed = 160,
 	outfit = { look = 217 },
 	corpse = 6056,
-	mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 250, summonable = true, convinceable = true, illusionable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 217, class = "bird", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -34,5 +34,5 @@ monster("Parrot", {
 		{ "melee", damage = { 0, 5 } },
 	},
 
-	armor = 2, defense = 5, mitigation = 0.15,
+	armor = 2, defense = 5, mitigation = 0.24,
 })

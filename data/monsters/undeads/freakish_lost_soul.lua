@@ -14,16 +14,17 @@ monster("Freakish Lost Soul", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ "platinum coin", chance = 10, count = 3 },
+		{ "platinum coin", chance = 100, count = 5 },
 		{ "lost soul", chance = 45.24 },
 		{ "death toll", chance = 6.25 },
+		{ "gemmed figurine", chance = 6.18 },
 		{ "emerald bangle", chance = 5.98 },
-		{ "gemmed figurine", chance = 3.8 },
 		{ "ensouled essence", chance = 2.72 },
 		{ 23529, chance = 1.22 }, -- ring of blue plasma
 		{ "silver hand mirror", chance = 1.09 },
 		{ "ornate crossbow", chance = 1.09 },
 		{ "crystal crossbow", chance = 0.27 },
+		{ "stone skin amulet", chance = 0.261 },
 	},
 
 	resists = { physical = 60, energy = 35, earth = 70, holy = -40, death = 100 },
@@ -37,5 +38,5 @@ monster("Freakish Lost Soul", {
 		{ element = "energy", damage = { 150, 550 }, every = 1.7, chance = 20, radius = 4, effect = "energy area" },
 	},
 
-	armor = 85, defense = 40, mitigation = 2.6,
+	armor = 85, defense = 40, mitigation = 4.15,
 })

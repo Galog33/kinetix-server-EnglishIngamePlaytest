@@ -25,7 +25,7 @@ monster("Zugurosh", {
 		{ 8896, chance = 45 }, -- slightly rusted armor
 		{ 238, chance = 27 }, -- great mana potion
 		{ 7642, chance = 26 }, -- great spirit potion
-		{ 239, chance = 23 }, -- great health potion
+		{ 239, chance = 23, count = 2 }, -- great health potion
 		{ 7643, chance = 22 }, -- ultimate health potion
 		{ 9058, chance = 21 }, -- gold ingot
 		{ 3035, chance = 21, count = 30 }, -- platinum coin
@@ -44,6 +44,12 @@ monster("Zugurosh", {
 		{ 3057, chance = 6 }, -- amulet of loss
 		{ 3554, chance = 4.5 }, -- steel boots
 		{ 3555, chance = 1.5 }, -- golden boots
+		{ 3076, chance = 0.034 }, -- crystal ball. ASSUMED(15.40): the chance
+		{ "blue gem", chance = 0.034 }, -- ASSUMED(15.40): the chance
+		{ "stone skin amulet", chance = 0.034 }, -- ASSUMED(15.40): the chance
+		{ "onyx arrow", chance = 0.034, count = 8 }, -- ASSUMED(15.40): the chance
+		{ "small sapphire", chance = 0.034, count = 7 }, -- ASSUMED(15.40): the chance
+		{ "black pearl", chance = 0.034, count = 11 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = 30, earth = 30, fire = 30, ice = 30, holy = 30, death = 100 },

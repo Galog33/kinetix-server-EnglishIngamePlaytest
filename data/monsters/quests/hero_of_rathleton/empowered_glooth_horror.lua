@@ -8,7 +8,11 @@ monster("Empowered Glooth Horror", {
 	flees_below = 200,
 
 	loot = {
+		{ "platinum coin", chance = 82 }, -- ASSUMED(15.40): the chance
+		{ "glooth bag", chance = 55 }, -- ASSUMED(15.40): the chance
 		{ 21905, chance = 10 }, -- glooth glider hinge
+		{ "slightly rusted armor", chance = 4.7 }, -- ASSUMED(15.40): the chance
+		{ "rusted armor", chance = 3.1 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

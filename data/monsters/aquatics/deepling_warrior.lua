@@ -41,7 +41,7 @@ monster("Deepling Warrior", {
 		{ element = "physical", damage = { 0, 290 }, chance = 20, range = 7, missile = "whirling axe" },
 	},
 
-	armor = 40, defense = 25, mitigation = 1.26,
+	armor = 40, defense = 25, mitigation = 2,
 	defenses = {
 		{ heals = { 50, 150 }, chance = 15, effect = "blue magic" },
 	},

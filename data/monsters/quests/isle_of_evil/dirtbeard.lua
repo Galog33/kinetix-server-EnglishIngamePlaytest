@@ -36,7 +36,7 @@ monster("Dirtbeard", {
 		{ "pirate corsair skill reducer", chance = 5 },
 	},
 
-	armor = 30, defense = 35, mitigation = 0.4,
+	armor = 30, defense = 35, mitigation = 0.64,
 
 	summons = {
 		most = 2,

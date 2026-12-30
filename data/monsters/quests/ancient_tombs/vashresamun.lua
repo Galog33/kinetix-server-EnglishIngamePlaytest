@@ -20,17 +20,19 @@ monster("Vashresamun", {
 	},
 
 	loot = {
-		{ 2950, chance = 7 }, -- lute
-		{ 2953, chance = 1.5 }, -- panpipes
-		{ 3007, chance = 1.5 }, -- crystal ring
-		{ "ancient tiara", chance = 0.3 },
-		{ "white pearl", chance = 7 },
+		{ "blue note" },
 		{ "gold coin", chance = 50, count = 90 },
 		{ "gold coin", chance = 50, count = 80 },
 		{ "gold coin", chance = 50, count = 65 },
-		{ "blue note" },
-		{ "crystal mace", chance = 0.5 },
+		{ "great mana potion", chance = 8.23 },
+		{ 2950, chance = 7 }, -- lute
+		{ "white pearl", chance = 7 },
 		{ "blue robe", chance = 2.5 },
+		{ 2953, chance = 1.5 }, -- panpipes
+		{ 3007, chance = 1.5 }, -- crystal ring
+		{ "crystal mace", chance = 0.5 },
+		{ "ancient tiara", chance = 0.3 },
+		{ "mini mummy", chance = 0.146 },
 	},
 
 	resists = { energy = 20, fire = 20, ice = 20, death = 100 },

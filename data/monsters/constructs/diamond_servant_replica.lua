@@ -3,7 +3,7 @@ monster("Diamond Servant Replica", {
 	outfit = { look = 397 },
 	race = "venom",
 	corpse = 12496,
-	illusionable = true, prey = false,
+	illusionable = true,
 
 	bestiary = {
 		number = 1326, class = "construct", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
@@ -16,14 +16,14 @@ monster("Diamond Servant Replica", {
 	avoids = { "fire" },
 
 	loot = {
-		{ 9655, chance = 5.04 }, -- gear crystal
-		{ 8775, chance = 5.07 }, -- gear wheel
-		{ 3031, chance = 94.13, count = 358 }, -- gold coin
+		{ 3031, chance = 94.13, count = 180 }, -- gold coin
 		{ 5944, chance = 44.99 }, -- soul orb
 		{ 3061, chance = 9.15 }, -- life crystal
 		{ 237, chance = 5.98 }, -- strong mana potion
 		{ 236, chance = 5.79 }, -- strong health potion
 		{ 9063, chance = 5.32 }, -- crystal pedestal
+		{ 8775, chance = 5.07 }, -- gear wheel
+		{ 9655, chance = 5.04 }, -- gear crystal
 		{ 3048, chance = 0.94 }, -- might ring
 		{ 816, chance = 0.71 }, -- lightning pendant
 		{ 3037, chance = 0.55 }, -- yellow gem
@@ -45,7 +45,7 @@ monster("Diamond Servant Replica", {
 		{ "wyrm wave", damage = { 70, 120 }, chance = 9 },
 	},
 
-	armor = 25, defense = 45, mitigation = 0.83,
+	armor = 25, defense = 45, mitigation = 1.31,
 	defenses = {
 		{ heals = { 50, 130 }, chance = 11, effect = "blue magic" },
 		{ heals = 0, chance = 10, effect = "yellow energy" },

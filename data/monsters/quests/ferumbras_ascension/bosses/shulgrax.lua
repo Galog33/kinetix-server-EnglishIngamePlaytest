@@ -15,43 +15,49 @@ monster("Shulgrax", {
 
 	loot = {
 		{ 22516, chance = 1000 }, -- silver token
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 3019, chance = 1 }, -- demonbone amulet
+		{ 3031, chance = 98, count = 200 }, -- gold coin
+		{ 22193, chance = 46.1, count = 5 }, -- onyx chip
+		{ 22194, chance = 46.1, count = 5 }, -- opal
+		{ 5021, chance = 46.1, count = 5 }, -- orichalcum pearl
+		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
+		{ "small ruby", chance = 32.1 },
+		{ "blue gem", chance = 25 },
+		{ "small emerald", chance = 25 },
+		{ 238, chance = 23, count = 5 }, -- great mana potion
+		{ 7643, chance = 23, count = 5 }, -- ultimate health potion
+		{ "pair of iron fists", chance = 22.6 },
+		{ "underworld rod", chance = 17 },
+		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
+		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
 		{ 3026, chance = 12, count = 8 }, -- white pearl
 		{ 3029, chance = 12, count = 9 }, -- small sapphire
-		{ 3031, chance = 98, count = 200 }, -- gold coin
+		{ 6499, chance = 11 }, -- demonic essence
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
+		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 3033, chance = 10, count = 5 }, -- small amethyst
+		{ 9057, chance = 10, count = 5 }, -- small topaz
 		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ 7451, chance = 1.9 }, -- shadow sceptre
+		{ 6299, chance = 1.3 }, -- death ring
+		{ 7419, chance = 1.3 }, -- dreaded cleaver
+		{ 3019, chance = 1 }, -- demonbone amulet
 		{ 3036, chance = 1 }, -- violet gem
 		{ 3037, chance = 1 }, -- yellow gem
 		{ 3038, chance = 1 }, -- green gem
 		{ 3039, chance = 1 }, -- red gem
-		{ 3366, chance = 0.7 }, -- magic plate armor
-		{ 22193, chance = 46.1, count = 5 }, -- onyx chip
-		{ 22194, chance = 46.1, count = 5 }, -- opal
-		{ 22726, chance = 0.7 }, -- rift shield
-		{ 22727, chance = 0.7 }, -- rift lance
-		{ 22756, chance = 0.5, unique = true }, -- treader of torment
-		{ 22867, chance = 0.7 }, -- rift crossbow
-		{ 5021, chance = 46.1, count = 5 }, -- orichalcum pearl
-		{ 6299, chance = 1.3 }, -- death ring
-		{ 6499, chance = 11 }, -- demonic essence
 		{ 7416, chance = 1 }, -- bloody edge
-		{ 7419, chance = 1.3 }, -- dreaded cleaver
 		{ 7427, chance = 1 }, -- chaos mace
-		{ 7451, chance = 1.9 }, -- shadow sceptre
-		{ 238, chance = 23, count = 5 }, -- great mana potion
-		{ 281, chance = 14, count = 5 }, -- giant shimmering pearl (green)
-		{ 282, chance = 14, count = 5 }, -- giant shimmering pearl (brown)
 		{ 816, chance = 1 }, -- lightning pendant
 		{ 822, chance = 1 }, -- lightning legs
-		{ 7642, chance = 46.1, count = 10 }, -- great spirit potion
-		{ 7643, chance = 23, count = 5 }, -- ultimate health potion
-		{ 9057, chance = 10, count = 5 }, -- small topaz
+		{ 3366, chance = 0.7 }, -- magic plate armor
+		{ 22726, chance = 0.7 }, -- rift shield
+		{ 22727, chance = 0.7 }, -- rift lance
+		{ 22867, chance = 0.7 }, -- rift crossbow
+		{ "maimer", chance = 0.5 }, -- ASSUMED(15.40): the chance
+		{ 22756, chance = 0.5, unique = true }, -- treader of torment
 	},
 
 	resists = { energy = -10, fire = -10, ice = 10 },

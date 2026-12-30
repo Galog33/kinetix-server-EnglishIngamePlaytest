@@ -6,7 +6,7 @@ monster("Ink Blob", {
 	pushes_creatures = false,
 
 	bestiary = {
-		number = 1658, class = "slime", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
+		number = 1658, class = "inkborn", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Secret Library (earth, fire and ice sections)",
 	},
 
@@ -15,25 +15,28 @@ monster("Ink Blob", {
 	steady = 85,
 	avoids = { "energy" },
 
+	says = { "*sluurp!*", "*blip, blub*" },
+
 	loot = {
 		{ "platinum coin", chance = 120, count = 4 },
-		{ "envenomed arrow", chance = 1.2, count = 14 },
-		{ 28568, chance = 1.2, count = 4 }, -- inkwell
-		{ "poisonous slime", chance = 1.2, count = 4 },
-		{ "small diamond", chance = 1.2, count = 4 },
-		{ "small topaz", chance = 1.2, count = 4 },
-		{ 282, chance = 0.9, count = 4 }, -- giant shimmering pearl (brown)
-		{ "blue gem", chance = 0.95, count = 4 },
-		{ "terra boots", chance = 0.85, count = 4 },
-		{ "terra hood", chance = 0.98, count = 4 },
+		{ "envenomed arrow", chance = 69.5, count = 50 },
+		{ "small diamond", chance = 66.8, count = 7 },
+		{ "small topaz", chance = 49.7, count = 3 },
+		{ 28568, chance = 43.9, count = 4 }, -- inkwell
+		{ "poisonous slime", chance = 35.5, count = 9 },
+		{ 282, chance = 15.5, count = 3 }, -- giant shimmering pearl (brown)
+		{ "terra hood", chance = 5.67 },
+		{ "terra boots", chance = 5.24 },
+		{ "blue gem", chance = 4.7 },
+		{ "terra legs", chance = 2.86 },
 		{ "protection amulet", chance = 1.2, count = 4 },
 		{ "sacred tree amulet", chance = 1.2, count = 4 },
-		{ "springsprout rod", chance = 0.79, count = 4 },
 		{ "stone skin amulet", chance = 1.2, count = 4 },
-		{ "terra legs", chance = 0.65, count = 4 },
-		{ "terra mantle", chance = 0.55, count = 4 },
 		{ "clay lump", chance = 1.2, count = 4 },
-		{ "terra amulet", chance = 1.2, count = 4 },
+		{ "springsprout rod", chance = 0.79, count = 4 },
+		{ "terra mantle", chance = 0.55, count = 4 },
+		{ "terra amulet", chance = 0.397, count = 4 },
+		{ "swamplair armor", chance = 0.113 },
 	},
 
 	resists = { energy = -8, earth = 100 },
@@ -47,7 +50,7 @@ monster("Ink Blob", {
 		{ element = "earth", damage = { 260, 505 }, chance = 10, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 70, defense = 15, mitigation = 2.02,
+	armor = 70, defense = 15, mitigation = 3.22,
 	defenses = {
 		{ heals = { 20, 30 }, chance = 5, effect = "blue magic" },
 	},

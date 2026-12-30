@@ -15,11 +15,11 @@ monster("Tortoise", {
 
 	loot = {
 		{ "gold coin", chance = 59, count = 30 },
-		{ "battle hammer", chance = 0.73 },
-		{ "plate shield", chance = 2.85 },
 		{ 3578, chance = 4.6 }, -- fish
-		{ "tortoise egg", chance = 0.77, count = 2 },
-		{ 5899, chance = 1.3 }, -- turtle shell
+		{ "plate shield", chance = 2.85 },
+		{ "tortoise egg", chance = 1.08, count = 2 },
+		{ 5899, chance = 0.769 }, -- turtle shell
+		{ "battle hammer", chance = 0.73 },
 		{ "tortoise shield", chance = 0.2 },
 	},
 
@@ -29,5 +29,5 @@ monster("Tortoise", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 22, defense = 30, mitigation = 0.51,
+	armor = 22, defense = 30, mitigation = 0.8,
 })

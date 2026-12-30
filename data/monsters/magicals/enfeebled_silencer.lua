@@ -16,18 +16,18 @@ monster("Enfeebled Silencer", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 40 }, -- platinum coin
-		{ 3049, chance = 1.2 }, -- stealth ring
-		{ 3079, chance = 0.5 }, -- boots of haste
+		{ 3035, chance = 40, count = 2 }, -- platinum coin
+		{ "fairy wings", chance = 12, count = 2 },
 		{ 7368, chance = 7.6, count = 10 }, -- assassin star
-		{ 7387, chance = 0.8 }, -- diamond sceptre
+		{ 20200, chance = 4 }, -- silencer claws
 		{ 7407, chance = 1.6 }, -- haunted blade
+		{ 3049, chance = 1.2 }, -- stealth ring
 		{ 7451, chance = 1 }, -- shadow sceptre
 		{ 7454, chance = 1 }, -- glorious axe
 		{ 812, chance = 0.96 }, -- terra legs
-		{ 813, chance = 0.48 }, -- terra boots
-		{ 20200, chance = 4 }, -- silencer claws
-		{ "fairy wings", chance = 12 },
+		{ 813, chance = 0.932 }, -- terra boots
+		{ 7387, chance = 0.8 }, -- diamond sceptre
+		{ 3079, chance = 0.5 }, -- boots of haste
 	},
 
 	resists = { physical = 5, energy = 15, earth = 60, fire = 30, ice = 15, holy = -25, death = 65 },
@@ -39,7 +39,7 @@ monster("Enfeebled Silencer", {
 		{ element = "mana drain", damage = { 40, 90 }, chance = 15, radius = 4, effect = "red magic", missile = "onyx arrow", aim = "target" },
 	},
 
-	armor = 44, defense = 20, mitigation = 1.43,
+	armor = 44, defense = 20, mitigation = 2.27,
 	defenses = {
 		{ hastens = { by = 0.45, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 80, 225 }, chance = 10, effect = "blue magic" },

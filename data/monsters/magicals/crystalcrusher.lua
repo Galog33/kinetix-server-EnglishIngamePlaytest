@@ -31,7 +31,7 @@ monster("Crystalcrusher", {
 		{ element = "earth", damage = { 110, 260 }, chance = 10, radius = 3, effect = "green rings", aim = "target" },
 	},
 
-	armor = 48, defense = 20, mitigation = 1.29,
+	armor = 48, defense = 20, mitigation = 2.04,
 	defenses = {
 		{ heals = { 5, 15 }, chance = 30, effect = "blue magic" },
 		{ heals = { 129, 175 }, chance = 10, effect = "blue magic" },

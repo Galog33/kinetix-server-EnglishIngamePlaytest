@@ -21,24 +21,24 @@ monster("Marid", {
 	},
 
 	loot = {
-		{ 2659, chance = 2.56 }, -- blue tapestry
-		{ "small oil lamp", chance = 0.11 },
-		{ "small sapphire", chance = 6.2 },
 		{ "gold coin", chance = 60, count = 70 },
 		{ "gold coin", chance = 60, count = 30 },
-		{ "blue gem", chance = 0.11 },
-		{ "hailstorm rod", chance = 0.77 },
-		{ 2948, chance = 5 }, -- wooden flute
-		{ "heavy machete", chance = 4.53 },
-		{ "mystic turban", chance = 0.29 },
-		{ "blueberry", chance = 65, count = 29 },
-		{ "blue piece of cloth", chance = 3.75 },
+		{ "blueberry", chance = 25.8, count = 29 },
 		{ "royal spear", chance = 15.5, count = 3 },
 		{ "strong mana potion", chance = 9.8 },
-		{ "seeds", chance = 2.4 },
-		{ "magma monocle", chance = 0.32 },
 		{ "jewelled belt", chance = 7.88 },
+		{ "small sapphire", chance = 6.2 },
+		{ "heavy machete", chance = 4.53 },
+		{ "blue piece of cloth", chance = 3.75 },
+		{ 2659, chance = 2.56 }, -- blue tapestry
+		{ "seeds", chance = 2.4 },
+		{ "hailstorm rod", chance = 0.77 },
 		{ "noble turban", chance = 0.53 },
+		{ 2948, chance = 0.331 }, -- wooden flute
+		{ "magma monocle", chance = 0.32 },
+		{ "mystic turban", chance = 0.29 },
+		{ "small oil lamp", chance = 0.11 },
+		{ "blue gem", chance = 0.11 },
 	},
 
 	resists = { energy = 60, earth = 10, fire = 90, ice = -5, holy = 20, death = -8 },
@@ -55,7 +55,7 @@ monster("Marid", {
 		{ element = "energy", damage = { 30, 90 }, chance = 15, radius = 3, effect = "energy hit" },
 	},
 
-	armor = 24, defense = 20, mitigation = 0.91,
+	armor = 24, defense = 20, mitigation = 1.44,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 15, effect = "blue magic" },
 	},

@@ -33,5 +33,5 @@ monster("Thornback Tortoise", {
 		{ "melee", damage = { 0, 110 }, over_time = { condition = "poison", total = 40, every = 4 } },
 	},
 
-	armor = 24, defense = 40, mitigation = 0.7,
+	armor = 24, defense = 40, mitigation = 1.09,
 })

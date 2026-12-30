@@ -21,7 +21,7 @@ monster("Shark", {
 		{ "deepling scales", chance = 9.62 },
 		{ "eye of a deepling", chance = 1.2 },
 		{ "small sapphire", chance = 1.09 },
-		{ 281, chance = 0.39 }, -- giant shimmering pearl (green)
+		{ 282, chance = 0.406 }, -- giant shimmering pearl
 		{ "fish fin", chance = 0.161 },
 	},
 
@@ -32,5 +32,5 @@ monster("Shark", {
 		{ "melee", damage = { 0, 175 }, effect = "blood" },
 	},
 
-	armor = 32, defense = 15, mitigation = 0.43,
+	armor = 32, defense = 15, mitigation = 0.68,
 })

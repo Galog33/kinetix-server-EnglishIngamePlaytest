@@ -134,7 +134,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         ))
     })?;
     // Adds to the map what the same folder has for it. Tells what is wrong.
-    natives.add("mark_map", |lua, folder: String| {
+    natives.add("mark_places", |lua, folder: String| {
         let (folder, mut wrong) = (Path::new(&folder), Vec::new());
         // What is wrong with the numbers was told as the quests were read.
         let numbers = read_numbers(folder, &mut Vec::new());

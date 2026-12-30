@@ -41,5 +41,5 @@ monster("Golden Servant", {
 		{ element = "energy", damage = { 90, 150 }, chance = 10, length = 5, spread = 2, effect = "yellow energy" },
 	},
 
-	armor = 29, defense = 20, mitigation = 0.88,
+	armor = 29, defense = 20, mitigation = 1.39,
 })

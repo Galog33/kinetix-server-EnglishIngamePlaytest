@@ -7,20 +7,21 @@ monster("Glooth Bomb", {
 	retarget = { every = 2, chance = 3 },
 
 	loot = {
-		{ 21170, chance = 5 }, -- gearwheel chain
-		{ 21906, chance = 10 }, -- glooth glider gear wheel
 		{ 3031, count = 50 }, -- gold coin
 		{ 239, count = 13 }, -- great health potion
 		{ 238, count = 13 }, -- great mana potion
 		{ 7642, count = 13 }, -- great spirit potion
-		{ 21200, chance = 83.3, count = 2 }, -- moohtant horn
 		{ 3035, count = 30 }, -- platinum coin
+		{ 21200, chance = 83.3, count = 2 }, -- moohtant horn
+		{ 3030, chance = 50 }, -- small ruby
+		{ 3037, chance = 33.33 }, -- yellow gem
 		{ 5911, chance = 16.67 }, -- red piece of cloth
 		{ 3098, chance = 16.67 }, -- ring of healing
 		{ 3028, chance = 16.67, count = 5 }, -- small diamond
-		{ 3030, chance = 50 }, -- small ruby
 		{ 9057, chance = 16.67, count = 3 }, -- small topaz
-		{ 3037, chance = 33.33 }, -- yellow gem
+		{ 21906, chance = 10 }, -- glooth glider gear wheel
+		{ "gold ingot", chance = 9 }, -- ASSUMED(15.40): the chance
+		{ 21170, chance = 5 }, -- gearwheel chain
 	},
 
 	resists = { physical = 85, energy = 85, earth = 85, fire = 85, ["life drain"] = 85, drown = 85, ice = 85, holy = 85, death = 85 },

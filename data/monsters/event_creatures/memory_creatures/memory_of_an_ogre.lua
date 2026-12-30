@@ -5,17 +5,22 @@ monster("Memory of an Ogre", {
 
 	loot = {
 		{ "gold coin", count = 121 },
+		{ "meat", chance = 29.6 },
 		{ "strong health potion", chance = 18.83, count = 2 },
-		{ "onyx chip", chance = 9.8 },
-		{ 3050, chance = 5.07 }, -- power ring
-		{ "small ruby", chance = 7.43, count = 2 },
-		{ 3093, chance = 0.81 }, -- club ring
 		{ "small stone", chance = 13.89, count = 3 },
+		{ "onyx chip", chance = 9.8 },
+		{ "small ruby", chance = 7.43, count = 2 },
+		{ "cookie", chance = 6.5 },
 		{ 37531, chance = 5.155 }, -- candy floss
-		{ "white pearl", chance = 0.53 },
 		{ "opal", chance = 5.155 },
-		{ "bonebreaker", chance = 0.4 },
+		{ 3050, chance = 5.07 }, -- power ring
+		{ "pot", chance = 1.08 },
+		{ 3093, chance = 0.81 }, -- club ring
+		{ "special fx box", chance = 0.722 },
 		{ "bottle of champagne", chance = 0.6 },
+		{ "white pearl", chance = 0.53 },
+		{ "bonebreaker", chance = 0.4 },
+		{ "rusted helmet", chance = 0.361 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -26,7 +31,7 @@ monster("Memory of an Ogre", {
 		{ drunk = 10, chance = 10, range = 7, effect = "teleport", missile = "energy" },
 	},
 
-	armor = 20, defense = 20, mitigation = 1.3,
+	armor = 20, defense = 20, mitigation = 2.07,
 	defenses = {
 		{ heals = { 80, 95 }, chance = 10, effect = "blue magic" },
 	},

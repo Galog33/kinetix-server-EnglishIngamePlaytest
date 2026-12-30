@@ -9,9 +9,11 @@ monster("Deepling Elite", {
 		places = "Fiehonja (Tanjis lair).",
 	},
 
-	flees_below = 30,
+	flees_below = 15,
 	avoids = { "energy", "poison" },
 	side = "deepling", fights = { "player", "deathling" },
+
+	says = { "Jakhn jeh kenh!!", "Jou wjill ajll djie!!", "Qjell afar gou jey!!!" },
 
 	loot = {
 		{ "gold coin", count = 100 },
@@ -40,7 +42,7 @@ monster("Deepling Elite", {
 		{ element = "physical", damage = { 0, 290 }, chance = 20, range = 7, missile = "large rock" },
 	},
 
-	armor = 45, defense = 45, mitigation = 1.37,
+	armor = 45, defense = 45, mitigation = 2.18,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 10, effect = "blue magic" },
 	},

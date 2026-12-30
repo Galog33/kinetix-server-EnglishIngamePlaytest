@@ -15,5 +15,5 @@ monster("Magicthrower", {
 		{ element = "earth", damage = { 0, 100 }, range = 7, missile = "poison" },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.41,
+	armor = 1, defense = 5, mitigation = 0.65,
 })

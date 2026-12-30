@@ -12,9 +12,10 @@ monster("Ice Overlord", {
 	avoids = { "energy" },
 
 	loot = {
+		{ "flawless ice crystal" },
 		{ "gold coin", chance = 50, count = 38 },
 		{ "platinum coin", chance = 50, count = 3 },
-		{ "flawless ice crystal" },
+		{ "crystalline armor", chance = 0.79 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = -25, earth = 100, fire = 100, drown = 100, ice = 100 },

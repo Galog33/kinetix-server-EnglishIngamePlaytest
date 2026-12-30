@@ -16,17 +16,18 @@ monster("Earth Elemental", {
 	says = { "Stomp." },
 
 	loot = {
-		{ "small stone", chance = 10, count = 10 },
-		{ "gold coin", chance = 43, count = 100 },
 		{ "gold coin", chance = 50, count = 30 },
-		{ "blank rune", chance = 10 },
-		{ "strong mana potion", chance = 1.91 },
-		{ "earth arrow", chance = 20.16, count = 30 },
-		{ 8894, chance = 0.35 }, -- heavily rusted armor
-		{ "small topaz", chance = 0.62 },
+		{ "gold coin", chance = 43, count = 100 },
 		{ "lump of earth", chance = 20.46 },
+		{ "earth arrow", chance = 20.16, count = 30 },
+		{ "small stone", chance = 10, count = 10 },
+		{ "blank rune", chance = 10 },
+		{ 8894, chance = 5.16 }, -- heavily rusted armor
+		{ "strong mana potion", chance = 1.91 },
 		{ "clay lump", chance = 0.57 },
 		{ 12600, chance = 0.47 }, -- coal
+		{ "small topaz", chance = 0.462 },
+		{ "might ring", chance = 0.0444 },
 	},
 
 	resists = { physical = 35, energy = 100, earth = 100, fire = -25, ice = 5, holy = 50, death = 40 },
@@ -43,7 +44,7 @@ monster("Earth Elemental", {
 		{ slows = { by = 0.33, lasts = 5 }, chance = 10, range = 5, effect = "small plants" },
 	},
 
-	armor = 45, defense = 25, mitigation = 0.78,
+	armor = 45, defense = 25, mitigation = 1.22,
 	defenses = {
 		{ heals = { 60, 80 }, chance = 5, effect = "blue magic" },
 	},

@@ -3,6 +3,10 @@ local orders = include("quests/dream_orders")
 local npcHandler = npc("The Dream Master", {
 	job = "trader",
 	outfit = { look = 130, head = 19, body = 39, legs = 20, feet = 58 },
+	shop = {
+		{ "demonic essence", sell = 1000 },
+		{ "soul orb", sell = 25 },
+	},
 	messages = {
 		greet = "Be greeted, visitor.",
 		farewell = "Good bye. May the gods watch over your path.",

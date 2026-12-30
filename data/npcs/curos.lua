@@ -1,6 +1,8 @@
 local farmine = include("quests/farmine")
 local alliance = include("quests/storyline").new("U8_54.AnUneasyAlliance.")
 
+local chores = include("quests/orc_chores")
+
 local STRANGE_TOME = 10217
 
 npc("Curos", {
@@ -77,4 +79,52 @@ npc("Curos", {
 		to = 5,
 		run = function(player) player:hand(STRANGE_TOME, 1) end,
 	}),
+	{
+		"mission",
+		when = function(player)
+			player = player:own()
+			return alliance.at(player) >= 5 and not chores.current(player) and chores.rests(player) <= 0
+		end,
+		text = "There is nothing of urgency to be done right now. But you may improve your status buy doing some minor tasks to show your courage and dedication. Are you ready for that?",
+		yes = { text = function(player) return chores.draw(player:own()) end, reset = true },
+		no = "As you wish.",
+	},
+	{
+		"mission",
+		also = { "task" },
+		when = function(player) return alliance.at(player:own()) >= 5 and not chores.current(player:own()) end,
+		-- ASSUMED(15.40): the words.
+		text = "You have done enough for today. Come back later.",
+	},
+	-- The two that ask for something to be brought.
+	{
+		"task",
+		also = { "mission" },
+		when = function(player)
+			local chore = chores.chore(player:own())
+			return chore ~= nil and chore.wants ~= nil
+		end,
+		text = function(player) return chores.chore(player:own()).asks end,
+		yes = {
+			text = function(player)
+				player = player:own()
+				local chore = chores.chore(player)
+				-- ASSUMED(15.40): the words for who has nothing.
+				return chores.settle(player) and chore.thanks or "I see nothing. Come back when you have it."
+			end,
+			reset = true,
+		},
+		no = "Then come back when you have it.",
+	},
+	{
+		"task",
+		also = { "mission" },
+		when = function(player) return chores.chore(player:own()) ~= nil end,
+		text = function(player)
+			player = player:own()
+			local chore = chores.chore(player)
+			-- ASSUMED(15.40): the words for who is not done.
+			return chores.settle(player) and chore.thanks or "You have not done yet what I asked you for."
+		end,
+	},
 })

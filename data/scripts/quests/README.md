@@ -28,6 +28,8 @@ Ficam em `data/lib/quests`.
 | `quests/bigfoots` |  Tasks that are done once a day: a NPC  Give, wait and pay, and the player rises from rank. The numbers of each stay on a table |
 | `quests/oramond` |  What each vote of Oramond asks and what the brothers of the sewers answer. Each task counts alone, and what remains is for the next vote |
 | `quests/roshamuul` | How much is worth each done in Lower Roshamuul and the books of Sandomo |
+| `quests/grimvale` | Progress in the three Grimvale missions and full moon days |
+| `quests/fairy_treasure` | Each player’s discoveries for the fairy treasure map, counted once each |
 | `quests/hunting_tasks`, `quests/hunting_talk` | Killing in the Name of... hunting tasks: what each asks and pays on a table, and what the NPCs respond to every step |
 | `quests/deeplings` | A change of the world in three phases: everyone gathers points, and the next begins the next day |
 | `quests/svargrond_arena` | The three difficulties of the arena: price, fighters and prize of each |

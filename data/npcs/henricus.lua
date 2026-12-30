@@ -11,6 +11,7 @@ local npcHandler = npc("Henricus", {
 	outfit = { look = 132, head = 79, legs = 96 },
 	shop = {
 		{ "holy water", id = HOLY_WATER, buy = HOLY_WATER_PRICE, needs = { Storage.Quest.U8_2.TheInquisitionQuest.Questline, 12 } },
+		{ "special flask", id = 133, buy = 1000 },
 	},
 	messages = {
 		greet = "Greetings, fellow {believer} |PLAYERNAME|!",

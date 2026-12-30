@@ -402,6 +402,7 @@ impl Game {
     }
 
     fn note_sales(&mut self, closed: Closed) {
+        self.world.borrow_mut().set_sold_lately(closed.lately);
         for &character in &closed.sold {
             let mut world = self.world.borrow_mut();
             world.divorce(character);

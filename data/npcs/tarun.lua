@@ -22,6 +22,7 @@ local npcHandler = npc("Tarun", {
 		{ "golden lotus brooch", sell = 270 },
 		{ "great health potion", buy = 225 },
 		{ "great mana potion", buy = 158 },
+		{ "pyrophyte seed pod", sell = 720 },
 		{ "superior mana potion", buy = 254 },
 		{ "distilled superior mana potion", buy = 381 },
 		{ "distilled ultimate mana potion", buy = 732 },
@@ -81,6 +82,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addItem(3039, 1)
 			player:addExperience(3000, true)
 			player:setStorageValue(Storage.Quest.U10_80.TheLostBrotherQuest, 3)
+			player:own():collect_toward("Lost Palace Raider", "lost brother", 2)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then

@@ -1,8 +1,8 @@
 monster("Lizard Sentinel", {
-	health = 265, experience = 110, speed = 90,
+	health = 265, experience = 160, speed = 90,
 	outfit = { look = 114 },
 	corpse = 6040,
-	mana = 560, convinceable = true, illusionable = true, pushes_creatures = false,
+	pushable = true, mana = 560, convinceable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 114, class = "reptile", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -16,18 +16,18 @@ monster("Lizard Sentinel", {
 	says = { "Tssss!" },
 
 	loot = {
-		{ "small diamond", chance = 0.19 },
 		{ "gold coin", chance = 89, count = 80 },
-		{ "halberd", chance = 0.51 },
 		{ "spear", chance = 8.75, count = 3 },
-		{ "obsidian lance", chance = 1.12 },
 		{ "chain armor", chance = 8.56 },
 		{ "scale armor", chance = 7.73 },
 		{ "hunting spear", chance = 4.7 },
+		{ "lizard scale", chance = 2.11 },
+		{ "lizard leather", chance = 2.04 },
+		{ "halberd", chance = 1.53 },
+		{ "health potion", chance = 1.37 },
+		{ "obsidian lance", chance = 1.12 },
 		{ "sentinel shield", chance = 0.32 },
-		{ "lizard leather", chance = 0.99 },
-		{ "lizard scale", chance = 0.96 },
-		{ "health potion", chance = 0.59 },
+		{ "small diamond", chance = 0.19 },
 	},
 
 	resists = { energy = 10, earth = 100, fire = -10, ice = 20 },
@@ -38,5 +38,5 @@ monster("Lizard Sentinel", {
 		{ element = "physical", damage = { 0, 70 }, chance = 30, range = 7, missile = "spear" },
 	},
 
-	armor = 17, defense = 15, mitigation = 0.62,
+	armor = 17, defense = 15, mitigation = 0.97,
 })

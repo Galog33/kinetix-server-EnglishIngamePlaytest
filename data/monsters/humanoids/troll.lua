@@ -17,18 +17,18 @@ monster("Troll", {
 	says = { "Hmmm, bugs", "Hmmm, dogs", "Grrr", "Groar", "Gruntz!" },
 
 	loot = {
-		{ 3003, chance = 7.95 }, -- rope
 		{ "gold coin", chance = 65.3, count = 12 },
-		{ "silver amulet", chance = 0.08 },
 		{ "hand axe", chance = 18 },
-		{ "spear", chance = 13 },
-		{ "studded club", chance = 5 },
-		{ "leather helmet", chance = 12 },
-		{ 3412, chance = 4.73 }, -- wooden shield
-		{ "leather boots", chance = 10 },
 		{ "meat", chance = 15 },
+		{ "spear", chance = 13 },
+		{ "leather helmet", chance = 12 },
+		{ "leather boots", chance = 10 },
+		{ 3003, chance = 7.95 }, -- rope
+		{ "studded club", chance = 5 },
+		{ 3412, chance = 4.73 }, -- wooden shield
+		{ 23986, chance = 2.19 }, -- heavy old tome
 		{ "bunch of troll hair", chance = 1 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ "silver amulet", chance = 0.08 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
@@ -37,5 +37,5 @@ monster("Troll", {
 		{ "melee", damage = { 0, 15 } },
 	},
 
-	armor = 6, defense = 10, mitigation = 0.2,
+	armor = 6, defense = 10, mitigation = 0.32,
 })

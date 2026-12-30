@@ -16,17 +16,18 @@ monster("Gravedigger", {
 	loot = {
 		{ "gold coin", count = 137 },
 		{ "platinum coin", chance = 24.47 },
-		{ "yellow gem", chance = 0.8 },
-		{ "wand of inferno", chance = 5.59 },
-		{ "sudden death rune", chance = 7.3 },
-		{ "skull staff", chance = 0.13 },
-		{ "mysterious voodoo skull", chance = 0.1 },
-		{ 6299, chance = 0.8 }, -- death ring
-		{ "strong health potion", chance = 2.26, count = 2 },
-		{ "strong mana potion", chance = 3.6, count = 2 },
 		{ "unholy bone", chance = 9.57 },
 		{ "pile of grave earth", chance = 6.65 },
 		{ "safety pin", chance = 6 },
+		{ "wand of inferno", chance = 5.59 },
+		{ "sudden death rune", chance = 4.91, count = 8 },
+		{ "strong mana potion", chance = 3.6, count = 2 },
+		{ "strong health potion", chance = 2.26, count = 2 },
+		{ "yellow gem", chance = 0.8 },
+		{ 6299, chance = 0.8 }, -- death ring
+		{ "stone skin amulet", chance = 0.684 },
+		{ "skull staff", chance = 0.13 },
+		{ "mysterious voodoo skull", chance = 0.1 },
 	},
 
 	resists = { energy = 100, earth = -5, fire = -10, ice = 100, holy = -5, death = 100 },
@@ -39,7 +40,7 @@ monster("Gravedigger", {
 		{ drunk = 4, chance = 10, radius = 5, effect = "small clouds" },
 	},
 
-	armor = 58, defense = 20, mitigation = 1.68,
+	armor = 58, defense = 20, mitigation = 2.67,
 	defenses = {
 		{ invisible = 10, chance = 15, effect = "red magic" },
 		{ heals = { 100, 250 }, chance = 20, effect = "blue magic" },

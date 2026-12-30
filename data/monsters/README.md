@@ -1,6 +1,6 @@
 # Monsters
 
- Each file `.lua` from this folder is a monster, written in a table. Where it is born is in the file `-monster.xml` Map. Changes are valid when restarting the server.
+Each `.lua` file in this directory defines a monster as a table. Its spawn location is in the map `-monster.xml` file. There, `or="Mahatheb 2.5%, Bonebeast 45%"` sometimes spawns other creatures in its place. Changes take effect when the server restarts.
 
 ```lua
 monster("Rato de Teste", {

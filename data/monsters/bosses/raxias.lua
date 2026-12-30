@@ -15,6 +15,20 @@ monster("Raxias", {
 	loot = {
 		{ "gold coin", count = 60 },
 		{ "gold coin", count = 40 },
+		{ "cave turnip", chance = 20, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "fairy wings", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "small stone", chance = 14, count = { 2, 5 } }, -- ASSUMED(15.40): the chance
+		{ "great health potion", chance = 10, count = { 2, 2 } }, -- ASSUMED(15.40): the chance
+		{ "leaf star", chance = 8.7, count = { 2, 6 } }, -- ASSUMED(15.40): the chance
+		{ "small enchanted sapphire", chance = 7 }, -- ASSUMED(15.40): the chance
+		{ "strong health potion", chance = 6.8, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "dark mushroom", chance = 6.8 }, -- ASSUMED(15.40): the chance
+		{ "goat grass", chance = 5.2 }, -- ASSUMED(15.40): the chance
+		{ "prismatic quartz", chance = 2.3 }, -- ASSUMED(15.40): the chance
+		{ "wood cape", chance = 1.3 }, -- ASSUMED(15.40): the chance
+		{ "panpipes", chance = 0.72 }, -- ASSUMED(15.40): the chance
+		{ "shimmering beetles", chance = 0.59 }, -- ASSUMED(15.40): the chance
+		{ "leaf legs", chance = 0.49 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { ice = -1 },

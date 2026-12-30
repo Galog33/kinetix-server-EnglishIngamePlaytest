@@ -40,5 +40,5 @@ monster("Cyclops Smith", {
 		{ drunk = 4, chance = 10, effect = "stun", missile = "whirling club" },
 	},
 
-	armor = 28, defense = 25, mitigation = 0.96,
+	armor = 29, defense = 25, mitigation = 1.52,
 })

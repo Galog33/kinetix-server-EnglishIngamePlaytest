@@ -1,3 +1,5 @@
+local errands = include("quests/errands")
+
 local npcHandler = npc("Sam", {
 	outfit = { look = 131, head = 38, body = 113, legs = 67, feet = 95 },
 	says = { "Hello there, adventurer! Need a deal in weapons or armor? I'm your man!" },
@@ -28,12 +30,14 @@ local npcHandler = npc("Sam", {
 		{ "durable exercise club", buy = 1562500, count = 1800 },
 		{ "durable exercise shield", buy = 1562500, count = 1800 },
 		{ "durable exercise sword", buy = 1562500, count = 1800 },
+		{ "durable exercise wraps", buy = 1562500, count = 1800 },
 		{ "dwarven shield", buy = 500, sell = 100 },
 		{ "exercise axe", buy = 434028, count = 500 },
 		{ "exercise bow", buy = 434028, count = 500 },
 		{ "exercise club", buy = 434028, count = 500 },
 		{ "exercise shield", buy = 434028, count = 500 },
 		{ "exercise sword", buy = 434028, count = 500 },
+		{ "exercise wraps", buy = 434028, count = 500 },
 		{ "fire sword", sell = 1000 },
 		{ "halberd", sell = 400 },
 		{ "hand axe", buy = 8, sell = 4 },
@@ -46,6 +50,7 @@ local npcHandler = npc("Sam", {
 		{ "lasting exercise club", buy = 12500000, count = 14400 },
 		{ "lasting exercise shield", buy = 12500000, count = 14400 },
 		{ "lasting exercise sword", buy = 12500000, count = 14400 },
+		{ "lasting exercise wraps", buy = 12500000, count = 14400 },
 		{ "leather armor", buy = 35, sell = 12 },
 		{ "leather boots", buy = 10, sell = 2 },
 		{ "leather helmet", buy = 12, sell = 4 },
@@ -53,14 +58,16 @@ local npcHandler = npc("Sam", {
 		{ "legion helmet", sell = 22 },
 		{ "longsword", buy = 160, sell = 51 },
 		{ "mace", buy = 90, sell = 30 },
-		{ "magic plate armor", sell = 6400 },
 		{ "morning star", buy = 430, sell = 100 },
+		{ "nunchaku", buy = 405, sell = 135 },
 		{ "orcish axe", sell = 350 },
+		{ "pair of monk fists", buy = 270, sell = 90 },
 		{ "plate armor", buy = 1200, sell = 400 },
 		{ "plate legs", sell = 115 },
 		{ "plate shield", buy = 125, sell = 45 },
 		{ "rapier", buy = 15, sell = 5 },
 		{ "sabre", buy = 35, sell = 12 },
+		{ "sai", buy = 540, sell = 180 },
 		{ "scale armor", buy = 260, sell = 75 },
 		{ "short sword", buy = 26, sell = 10 },
 		{ "sickle", buy = 7, sell = 3 },
@@ -74,6 +81,7 @@ local npcHandler = npc("Sam", {
 		{ "studded helmet", buy = 63, sell = 20 },
 		{ "studded legs", buy = 50, sell = 15 },
 		{ "studded shield", buy = 50, sell = 16 },
+		{ "swampling club", sell = 40 },
 		{ "sword", buy = 85, sell = 25 },
 		{ "throwing knife", buy = 25, sell = 2 },
 		{ "two handed sword", buy = 950, sell = 450 },
@@ -88,6 +96,16 @@ local npcHandler = npc("Sam", {
 		walkaway = "Good bye and come again.",
 	},
 	answers = {
+		-- He buys it only from who asks. ASSUMED(15.40): his words.
+		{
+			"magic plate armor",
+			text = "Do you want to sell a magic plate armor for 6400 gold?",
+			answers = errands.deal({
+				takes = { { 3366, 1 } }, gives = { { 3035, 64 } },
+				thanks = "Here is your money.",
+				missing = "Sorry, you do not have one.", refuses = "Maybe next time.",
+			}),
+		},
 		{ "job", text = "I am the blacksmith. If you need weapons or armor - just ask me." },
 		-- Dialogue keywords the NPC answers on the official server
 		{ "excalibug", text = "It is rumoured to be a weapon beyond mortal craftsmanship." },

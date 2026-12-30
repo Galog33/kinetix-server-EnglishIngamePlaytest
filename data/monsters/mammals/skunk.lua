@@ -2,7 +2,7 @@ monster("Skunk", {
 	health = 20, experience = 3, speed = 68,
 	outfit = { look = 106 },
 	corpse = 6035,
-	mana = 200, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, pushable = true, mana = 200, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 106, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -24,5 +24,5 @@ monster("Skunk", {
 		{ element = "earth", damage = { 1, 3 }, chance = 10, range = 1 },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.13,
+	armor = 1, defense = 5, mitigation = 0.2,
 })

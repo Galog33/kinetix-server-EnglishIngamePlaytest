@@ -9,7 +9,7 @@ npc("John", {
 		{ "shovel", buy = 100 },
 		{ "torch", buy = 5 },
 		{ "treasure map", buy = 1000 },
-		{ "very noble-looking watch", id = 6092, buy = 500 },
+		{ "very noble-looking watch", id = 6091, buy = 500 },
 		{ "worm", buy = 2 },
 	},
 })

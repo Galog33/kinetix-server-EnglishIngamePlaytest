@@ -59,7 +59,7 @@ monster("Warlock", {
 		{ slows = { by = 0.6, lasts = 20 }, chance = 15, range = 7, effect = "red magic" },
 	},
 
-	armor = 33, defense = 20, mitigation = 1.32,
+	armor = 33, defense = 20, mitigation = 2.09,
 	defenses = {
 		{ heals = { 100, 225 }, chance = 20, effect = "blue magic" },
 		{ invisible = 10, chance = 20, effect = "blue magic" },

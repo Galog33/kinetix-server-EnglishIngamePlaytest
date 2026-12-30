@@ -15,13 +15,13 @@ monster("Skeleton Warrior", {
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
-		{ "gold coin", chance = 43.5, count = 10 },
 		{ 3115, chance = 50 }, -- bone
-		{ 3264, chance = 1.5 }, -- sword
-		{ "mace", chance = 2 },
-		{ "white mushroom", chance = 24, count = 3 },
-		{ "brown mushroom", chance = 1.7 },
+		{ "gold coin", chance = 43.5, count = 10 },
+		{ "white mushroom", chance = 24 },
 		{ "pelvis bone", chance = 10.63 },
+		{ "mace", chance = 2 },
+		{ "brown mushroom", chance = 1.7 },
+		{ 3264, chance = 1.5 }, -- sword
 	},
 
 	resists = { holy = -25, death = 100 },
@@ -31,5 +31,5 @@ monster("Skeleton Warrior", {
 		{ element = "life drain", damage = { 7, 13 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 5, defense = 15, mitigation = 0.25,
+	armor = 5, defense = 15, mitigation = 0.4,
 })

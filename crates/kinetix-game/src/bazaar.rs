@@ -86,6 +86,16 @@ pub struct SaleTimes {
 }
 
 impl World {
+    /// Who changed hands lately, for others to be warned of it.
+    pub fn set_sold_lately(&mut self, names: Vec<Box<str>>) {
+        self.sold_lately = names.into_iter().collect();
+    }
+
+    #[must_use]
+    pub fn was_sold_lately(&self, name: &str) -> bool {
+        self.sold_lately.contains(name)
+    }
+
     #[must_use]
     pub fn sale_times(&self, rules: &BazaarRules) -> SaleTimes {
         let start = self.last_server_save() + DAY;

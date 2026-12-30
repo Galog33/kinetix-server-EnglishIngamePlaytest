@@ -36,7 +36,7 @@ monster("Barbarian Bloodwalker", {
 		{ "melee", damage = { 0, 240 } },
 	},
 
-	armor = 9, mitigation = 0.25,
+	armor = 9, mitigation = 0.4,
 	defenses = {
 		{ hastens = { by = 0.24, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

@@ -19,7 +19,7 @@ local npcHandler = npc("Guide Alexena", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Carlin, |PLAYERNAME|.",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple can be found in one of the uptown districts. Look for stairs up from the lower city, you'll find the temple in the northwest of the upper city." },
 		{ "bank", text = "The bank is on the left side of the depot. Eva will be at your service there." },
@@ -46,7 +46,7 @@ local npcHandler = npc("Guide Alexena", {
 		{ "harbour", text = "That's where we are standing right now. You can travel between the Tibian settlements using this ship if you have a premium account, that is." },
 		{ "post", text = "The post office is at the entrance of the depot. Very convenient! Liane will be glad to help you." },
 		{ "blessings", text = "Blessings reduce the death penalty, meaning that if you should die, you will lose less experience, fewer skill points and fewer to no items, if you have all five blessings." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -67,6 +67,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Alexena", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

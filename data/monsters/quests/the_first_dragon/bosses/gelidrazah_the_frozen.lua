@@ -12,9 +12,11 @@ monster("Gelidrazah the Frozen", {
 	avoids = { "fire", "energy" },
 
 	loot = {
+		{ 24938 }, -- dragon tongue
+		{ 24939 }, -- scale of gelidrazah
 		{ 3031, chance = 97, count = 56 }, -- gold coin
 		{ 3035, chance = 97, count = 2 }, -- platinum coin
-		{ 24938 }, -- dragon tongue
+		{ 24937, chance = 80, count = 2 }, -- dragon blood
 		{ 7290, chance = 25 }, -- shard
 		{ 815, chance = 25 }, -- glacier amulet
 		{ 829, chance = 25 }, -- glacier mask
@@ -22,12 +24,13 @@ monster("Gelidrazah the Frozen", {
 		{ 3583, chance = 25, count = 5 }, -- dragon ham
 		{ 3029, chance = 25 }, -- small sapphire
 		{ 2903, chance = 25 }, -- golden mug
-		{ 24937, chance = 80, count = 2 }, -- dragon blood
-		{ 19362, chance = 0.5 }, -- icicle bow
-		{ 19363, chance = 0.5 }, -- runic ice shield
+		{ 3051, chance = 4.5 }, -- energy ring. ASSUMED(15.40): the chance
 		{ 7409, chance = 1.5 }, -- northern star
 		{ 16118, chance = 1.5 }, -- glacial rod
-		{ 24939 }, -- scale of gelidrazah
+		{ "life crystal", chance = 1.1 }, -- ASSUMED(15.40): the chance
+		{ "frozen plate", chance = 1 }, -- ASSUMED(15.40): the chance
+		{ 19362, chance = 0.5 }, -- icicle bow
+		{ 19363, chance = 0.5 }, -- runic ice shield
 	},
 
 	resists = { earth = 100, fire = -20, ice = 100, death = 10 },

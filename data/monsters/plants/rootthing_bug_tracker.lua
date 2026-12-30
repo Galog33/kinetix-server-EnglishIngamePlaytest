@@ -1,5 +1,5 @@
 monster("Rootthing Bug Tracker", {
-	health = 12500, experience = 9650, speed = 195,
+	health = 12500, experience = 10420, speed = 195,
 	outfit = { look = 1763 },
 	race = "venom",
 	corpse = 48406,
@@ -42,5 +42,5 @@ monster("Rootthing Bug Tracker", {
 		{ "rotthligexplo", damage = { 400, 625 }, chance = 18 },
 	},
 
-	armor = 92, defense = 92, mitigation = 2.51,
+	armor = 92, defense = 92, mitigation = 4.01,
 })

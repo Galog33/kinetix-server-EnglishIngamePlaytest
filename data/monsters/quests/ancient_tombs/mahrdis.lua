@@ -21,17 +21,18 @@ monster("Mahrdis", {
 	},
 
 	loot = {
-		{ "holy falcon", chance = 0.5 },
-		{ "small ruby", chance = 7, count = 3 },
+		{ "burning heart" },
 		{ "gold coin", chance = 50, count = 80 },
 		{ "gold coin", chance = 50, count = 70 },
 		{ "gold coin", chance = 50, count = 64 },
-		{ 3039, chance = 1.5 }, -- red gem
-		{ 3052, chance = 1.5 }, -- life ring
-		{ "burning heart" },
+		{ "small ruby", chance = 12.2, count = 3 },
+		{ "great health potion", chance = 10.2 },
+		{ 3052, chance = 6.74 }, -- life ring
 		{ "fire axe", chance = 0.75 },
+		{ 3039, chance = 0.665 }, -- red gem
+		{ "holy falcon", chance = 0.5 },
 		{ "phoenix shield", chance = 0.3 },
-		{ "great health potion", chance = 1.5 },
+		{ "mini mummy", chance = 0.111 },
 	},
 
 	resists = { energy = 45, fire = 100, ice = -25, holy = -22, death = 100 },

@@ -20,13 +20,15 @@ monster("Paladin's Apparition", {
 		{ "great spirit potion", chance = 4.98 },
 		{ "violet gem", chance = 4.67 },
 		{ "glacier mask", chance = 4.67 },
-		{ "glacier amulet", chance = 4.67 },
 		{ "green gem", chance = 4.67 },
 		{ "wood cape", chance = 3.12 },
+		{ "glacier amulet", chance = 2.72 },
 		{ "skull helmet", chance = 1.87 },
 		{ "stone skin amulet", chance = 1.56 },
 		{ 23542, chance = 1.25 }, -- collar of blue plasma
 		{ 23529, chance = 1.25 }, -- ring of blue plasma
+		{ "composite hornbow", chance = 0.167 },
+		{ "bag you desire", chance = 0.0064 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 20, fire = -11, ice = 30, holy = 40, death = -20 },
@@ -41,5 +43,5 @@ monster("Paladin's Apparition", {
 		{ element = "physical", damage = { 900, 1350 }, every = 4, chance = 23, range = 7, radius = 4, effect = "explosion hit", missile = "explosion", aim = "target" },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.04,
+	armor = 100, defense = 100, mitigation = 4.87,
 })

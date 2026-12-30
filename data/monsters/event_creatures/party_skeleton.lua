@@ -17,5 +17,5 @@ monster("Party Skeleton", {
 		{ element = "life drain", damage = { 7, 13 }, every = 1, chance = 9, range = 1 },
 	},
 
-	armor = 2, defense = 9, mitigation = 0.07,
+	armor = 2, defense = 9, mitigation = 0.11,
 })

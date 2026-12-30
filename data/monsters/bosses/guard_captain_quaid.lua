@@ -10,6 +10,7 @@ monster("Guard Captain Quaid", {
 	distance = 4,
 
 	loot = {
+		{ "small sapphire" },
 		{ "platinum coin", count = 20 },
 		{ "leaf star", chance = 73, count = 2 },
 		{ "throwing star", chance = 65, count = 6 },
@@ -17,13 +18,25 @@ monster("Guard Captain Quaid", {
 		{ "gold ingot", chance = 48 },
 		{ "blue gem", chance = 31 },
 		{ "yellow gem", chance = 31 },
-		{ "green crystal shard", chance = 8.6 },
 		{ 281, chance = 28 }, -- giant shimmering pearl (green)
+		{ "cobra crest", chance = 11 },
+		{ "green crystal shard", chance = 8.6 },
 		{ "skull helmet", chance = 7.5 },
 		{ 23542, chance = 7.2 }, -- collar of blue plasma
-		{ "cobra crest", chance = 11 },
-		{ "cobra boots", chance = 0.115 },
+		{ 23529, chance = 0.2 }, -- ring of blue plasma. ASSUMED(15.40): the chance
+		{ "crystal crossbow", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "wood cape", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "magma monocle", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "sacred tree amulet", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "small topaz", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "blue crystal shard", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "bow", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "crossbow", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "terra hood", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ "green gem", chance = 0.2 }, -- ASSUMED(15.40): the chance
+		{ 3039, chance = 0.2 }, -- red gem. ASSUMED(15.40): the chance
 		{ "cobra hood", chance = 0.12 },
+		{ "cobra boots", chance = 0.115 },
 		{ "cobra crossbow", chance = 0.05 },
 	},
 

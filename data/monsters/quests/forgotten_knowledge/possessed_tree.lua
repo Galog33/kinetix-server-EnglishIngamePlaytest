@@ -13,5 +13,5 @@ monster("Possessed Tree", {
 		{ element = "earth", damage = { 0, 86 }, chance = 9, range = 4, radius = 4, effect = "poison hit", missile = "poison", aim = "target" },
 	},
 
-	armor = 50, defense = 55, mitigation = 0.91,
+	armor = 50, defense = 55, mitigation = 1.45,
 })

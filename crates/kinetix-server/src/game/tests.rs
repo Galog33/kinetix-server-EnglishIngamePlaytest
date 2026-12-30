@@ -721,6 +721,63 @@ async fn voices_reach_who_should_hear_them() {
     assert_eq!(who(&mut game, Speech::Say, "again"), nobody);
 }
 
+/// The client warns of who came from another account not long ago.
+#[tokio::test]
+async fn what_a_sold_character_says_and_writes_tells_so() {
+    let (mut game, mut requests) = game();
+    let mut inbox = enter((&mut game, &mut requests), 1, character(1, 1005)).await;
+    let mut said = |game: &mut Game, text: &str| {
+        drain(&mut inbox);
+        say(game, 1, talk(Speech::Say, text));
+        let bytes = drain(&mut inbox);
+        let name = b"Tester 1";
+        let at = bytes.windows(name.len()).position(|part| part == name);
+        bytes[at.unwrap() + name.len()]
+    };
+    assert_eq!(said(&mut game, "one"), 0);
+    let lately = vec!["Tester 1".into()];
+    game.world.borrow_mut().set_sold_lately(lately);
+    assert_eq!(said(&mut game, "two"), 1);
+    let world = game.world.borrow();
+    assert!(world.was_sold_lately("Tester 1") && !world.was_sold_lately(""));
+}
+
+/// Each one is told whose an effect is, to fade those of others.
+#[tokio::test]
+async fn effects_tell_who_caused_them() {
+    use kinetix_game::{Aim, Blow, Strike};
+    let (mut game, mut requests) = game();
+    let mut own = enter((&mut game, &mut requests), 1, character(1, 1005)).await;
+    let mut other = enter((&mut game, &mut requests), 2, character(2, 1007)).await;
+    drain(&mut own);
+    drain(&mut other);
+    let id = player(&game, 1);
+    let place = Position::new(1006, 1020, 7);
+    let strike = Strike {
+        blow: Blow {
+            effect: 7,
+            ..Blow::default()
+        },
+        missile: 5,
+        ..Strike::default()
+    };
+    let mut strikes = |game: &mut Game, by| {
+        let mut world = game.world.borrow_mut();
+        world.strike(by, Aim::Tile(place), &strike);
+        drop(world);
+        game.scripts.settle(game.now());
+        game.let_go();
+        game.flush();
+        [&mut own, &mut other].map(|inbox| {
+            let bytes = drain(inbox);
+            let effect = bytes.windows(4).find(|part| part[..3] == [3, 7, 0]);
+            effect.unwrap()[3]
+        })
+    };
+    assert_eq!(strikes(&mut game, Some(id)), [1, 2]);
+    assert_eq!(strikes(&mut game, None), [0, 0]);
+}
+
 #[tokio::test]
 async fn free_accounts_and_beginners_speak_to_fewer() {
     let (mut game, mut requests) = game();
@@ -1338,7 +1395,8 @@ async fn scripts_answer_players_and_are_saved_with_them() {
     drain(&mut witness);
 
     open_bag(1, &mut game);
-    let effect = [0x83, 0xFC, 3, 0xFC, 3, 7, 3, 3, 0, 1, 0];
+    // It is of nobody, so that no client fades it.
+    let effect = [0x83, 0xFC, 3, 0xFC, 3, 7, 3, 3, 0, 0, 0];
     let seen = |bytes: &[u8]| bytes.windows(effect.len()).any(|part| part == effect);
     assert!(seen(&drain(&mut inbox)) && seen(&drain(&mut witness)));
     open_bag(1, &mut game);

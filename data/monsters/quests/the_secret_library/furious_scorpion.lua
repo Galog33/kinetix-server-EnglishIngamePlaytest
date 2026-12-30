@@ -9,7 +9,12 @@ monster("Furious Scorpion", {
 	avoids = { "energy" },
 
 	loot = {
+		{ "platinum coin", count = 5 },
 		{ "gold coin", count = 100 },
+		{ "daramian mace", chance = 19.6 },
+		{ "steel helmet", chance = 17.6 },
+		{ "small emerald", chance = 9.8, count = { 3, 3 } },
+		{ "black shield", chance = 3.92 },
 	},
 
 	resists = { earth = 70, fire = 20, ice = -20 },

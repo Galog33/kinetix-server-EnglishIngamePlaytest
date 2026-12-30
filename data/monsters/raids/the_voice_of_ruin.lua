@@ -15,11 +15,12 @@ monster("The Voice of Ruin", {
 		{ 3031, chance = 32, count = 100 }, -- gold coin
 		{ 3031, chance = 32, count = 36 }, -- gold coin
 		{ 10409, chance = 5.8 }, -- corrupted flag
-		{ 3035, chance = 2.92, count = 5 }, -- platinum coin
 		{ 10410, chance = 3.8 }, -- cursed shoulder spikes
 		{ 9058, chance = 3.8 }, -- gold ingot
 		{ 10408, chance = 3.8 }, -- spiked iron ball
 		{ 10386, chance = 3.8 }, -- zaoan shoes
+		{ 3035, chance = 2.92, count = 5 }, -- platinum coin
+		{ "zaoan helmet", chance = 0.4 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -32,7 +33,7 @@ monster("The Voice of Ruin", {
 		{ element = "earth", damage = { 190, 480 }, chance = 10, length = 8, spread = 3, effect = "green rings" },
 	},
 
-	armor = 45, defense = 45, mitigation = 1.86,
+	armor = 45, defense = 45, mitigation = 2.96,
 	defenses = {
 		{ heals = { 475, 625 }, chance = 10, effect = "green magic" },
 	},

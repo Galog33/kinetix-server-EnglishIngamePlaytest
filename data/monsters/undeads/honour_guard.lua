@@ -18,11 +18,12 @@ monster("Honour Guard", {
 
 	loot = {
 		{ "gold coin", chance = 50, count = 15 },
-		{ "scarab coin", chance = 2.6 },
-		{ "mace", chance = 3.76 },
-		{ 3307, chance = 1.64 }, -- scimitar
-		{ "brown mushroom", chance = 6.12, count = 2 },
 		{ "pelvis bone", chance = 8.7 },
+		{ "brown mushroom", chance = 6.12, count = 2 },
+		{ "mace", chance = 3.76 },
+		{ "scarab coin", chance = 2.6 },
+		{ 3307, chance = 1.64 }, -- scimitar
+		{ "stone skin amulet", chance = 1.3 },
 	},
 
 	resists = { holy = -10, death = 100 },
@@ -33,5 +34,5 @@ monster("Honour Guard", {
 		{ element = "life drain", damage = { 5, 13 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 4, defense = 15, mitigation = 0.2,
+	armor = 4, defense = 15, mitigation = 0.32,
 })

@@ -14,19 +14,19 @@ monster("Corym Skirmisher", {
 	says = { "Squeak! Squeak!", "<sniff> <sniff> <sniff>" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 45 },
+		{ "gold coin", chance = 78.6, count = 45 },
 		{ 3607, chance = 20 }, -- cheese
-		{ "bola", chance = 7.692 },
-		{ "spike shield", chance = 0.645 },
-		{ "ratana", chance = 2.702 },
-		{ "life preserver", chance = 2.941 },
-		{ "cheese cutter", chance = 8.333 },
-		{ "cheesy figurine", chance = 0.854 },
-		{ "earflap", chance = 9.09 },
 		{ "soft cheese", chance = 14.285 },
-		{ "rat cheese", chance = 16.666 },
-		{ "rat god doll", chance = 0.012 },
+		{ "rat cheese", chance = 12.7 },
+		{ "earflap", chance = 9.09 },
+		{ "cheese cutter", chance = 8.333 },
+		{ "bola", chance = 7.692 },
+		{ "life preserver", chance = 1.49 },
+		{ "ratana", chance = 1.41 },
+		{ "cheesy figurine", chance = 0.854 },
+		{ "spike shield", chance = 0.645 },
 		{ "leather harness", chance = 0.561 },
+		{ "rat god doll", chance = 0.012 },
 	},
 
 	resists = { energy = 15, earth = 25, holy = -5, death = 20 },
@@ -36,5 +36,5 @@ monster("Corym Skirmisher", {
 		{ element = "physical", damage = { 0, 90 }, chance = 20, range = 7, missile = "whirling club" },
 	},
 
-	armor = 25, defense = 15, mitigation = 0.96,
+	armor = 24, defense = 15, mitigation = 1.52,
 })

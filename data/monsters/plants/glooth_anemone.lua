@@ -15,24 +15,24 @@ monster("Glooth Anemone", {
 	says = { "*shglib*" },
 
 	loot = {
-		{ 21144, chance = 3.19 }, -- bowl of glooth soup
-		{ 21197, chance = 2.02 }, -- slimy leaf tentacle
-		{ 3732, chance = 3.18 }, -- green mushroom
-		{ 21183, chance = 0.32 }, -- glooth amulet
 		{ 3031, count = 170 }, -- gold coin
+		{ 3035, chance = 57.32, count = 3 }, -- platinum coin
+		{ 21197, chance = 18.3 }, -- slimy leaf tentacle
+		{ 21144, chance = 10.3 }, -- bowl of glooth soup
+		{ 9057, chance = 8.07, count = 4 }, -- small topaz
+		{ 3032, chance = 7.91, count = 4 }, -- small emerald
+		{ 3030, chance = 7.81, count = 4 }, -- small ruby
 		{ 236, chance = 6.69, count = 2 }, -- strong health potion
 		{ 237, chance = 6.69, count = 2 }, -- strong mana potion
-		{ 7643, chance = 0.96 }, -- ultimate health potion
-		{ 3035, chance = 57.32, count = 3 }, -- platinum coin
-		{ 9057, chance = 1.24, count = 3 }, -- small topaz
-		{ 3032, chance = 1.6, count = 3 }, -- small emerald
-		{ 3030, chance = 1.15, count = 3 }, -- small ruby
-		{ 21164, chance = 0.14 }, -- glooth cape
-		{ 21172, chance = 0.7 }, -- glooth whip
-		{ 21179, chance = 0.12 }, -- glooth blade
-		{ 21178, chance = 0.37 }, -- glooth club
-		{ 21180, chance = 0.24 }, -- glooth axe
-		{ 21158, chance = 0.37 }, -- glooth spear
+		{ 21172, chance = 4.04 }, -- glooth whip
+		{ 3732, chance = 3.18 }, -- green mushroom
+		{ 7643, chance = 2.03, count = 2 }, -- ultimate health potion
+		{ 21178, chance = 0.985 }, -- glooth club
+		{ 21158, chance = 0.978 }, -- glooth spear
+		{ 21183, chance = 0.974 }, -- glooth amulet
+		{ 21180, chance = 0.96 }, -- glooth axe
+		{ 21179, chance = 0.925 }, -- glooth blade
+		{ 21164, chance = 0.766 }, -- glooth cape
 	},
 
 	resists = { energy = 10, earth = 100, fire = -5, death = 35 },
@@ -45,7 +45,7 @@ monster("Glooth Anemone", {
 		{ element = "earth", damage = 0, chance = 10, radius = 5, effect = "red magic" },
 	},
 
-	armor = 42, defense = 25, mitigation = 1.02,
+	armor = 42, defense = 25, mitigation = 1.61,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 9, effect = "green magic" },
 		{ "glooth anemone summon", chance = 14 },

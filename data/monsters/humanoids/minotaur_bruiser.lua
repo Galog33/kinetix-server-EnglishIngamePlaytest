@@ -8,17 +8,19 @@ monster("Minotaur Bruiser", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ 3031, chance = 65.7, count = 15 }, -- gold coin
+		{ 3031, chance = 100, count = 15 }, -- gold coin
 		{ 3410, chance = 20 }, -- plate shield
+		{ "studded armor", chance = 15.7 },
+		{ 3274, chance = 14.7 }, -- axe
+		{ 3264, chance = 13.2 }, -- sword
 		{ 3286, chance = 12.9 }, -- mace
 		{ 3358, chance = 10 }, -- chain armor
 		{ 3354, chance = 7.8 }, -- brass helmet
-		{ 3264, chance = 5 }, -- sword
 		{ 3577, chance = 5 }, -- meat
-		{ 3274, chance = 4 }, -- axe
 		{ 11472, chance = 2, count = 2 }, -- minotaur horn
 		{ 5878, chance = 0.98 }, -- minotaur leather
 		{ 3457, chance = 0.31 }, -- shovel
+		{ "bronze amulet", chance = 0.072 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { fire = 20 },
@@ -27,5 +29,5 @@ monster("Minotaur Bruiser", {
 		{ "melee", damage = { 0, 45 } },
 	},
 
-	armor = 11, defense = 15, mitigation = 0.18,
+	armor = 11, defense = 15, mitigation = 0.29,
 })

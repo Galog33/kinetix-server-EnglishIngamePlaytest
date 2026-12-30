@@ -24,7 +24,7 @@ monster("Flameborn", {
 		{ 7452, chance = 6.45 }, -- spiked squelcher
 		{ 7439, chance = 37.1 }, -- berserk potion
 		{ 9056, chance = 20.97 }, -- black skull
-		{ 9034, chance = 1.61 }, -- dracoyle statue
+		{ 9035, chance = 1.61 }, -- dracoyle statue
 		{ 7421, chance = 3.23 }, -- onyx flail
 		{ 12311, chance = 4.84 }, -- carrot on a stick
 		{ 3419, chance = 29.03 }, -- crown shield
@@ -39,7 +39,7 @@ monster("Flameborn", {
 		{ "hellspawn soulfire", chance = 10, range = 5 },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.52,
+	armor = 40, defense = 40, mitigation = 2.42,
 	defenses = {
 		{ heals = { 120, 230 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.27, lasts = 5 }, chance = 15, effect = "red magic" },

@@ -14,5 +14,5 @@ monster("Cockroach", {
 		{ "cockroach leg" },
 	},
 
-	armor = 10, defense = 5, mitigation = 0.01,
+	armor = 10, defense = 5, mitigation = 0.02,
 })

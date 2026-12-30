@@ -6,7 +6,6 @@ local npcHandler = npc("Kroox", {
 		{ "brass helmet", buy = 120, sell = 30 },
 		{ "brass legs", buy = 195, sell = 49 },
 		{ "brass shield", buy = 65, sell = 25 },
-		{ "carlin sword", buy = 473, sell = 118 },
 		{ "chain armor", buy = 200, sell = 70 },
 		{ "chain helmet", buy = 52, sell = 17 },
 		{ "chain legs", buy = 80, sell = 25 },

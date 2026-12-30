@@ -1,5 +1,5 @@
 monster("Shaburak Lord", {
-	health = 2100, experience = 1200, speed = 120,
+	health = 2100, experience = 1800, speed = 120,
 	outfit = { look = 409 },
 	race = "fire",
 	corpse = 12823,
@@ -48,7 +48,7 @@ monster("Shaburak Lord", {
 		{ slows = { by = 0.65, lasts = 15 }, chance = 10, radius = 1, effect = "red magic", aim = "target" },
 	},
 
-	armor = 40, defense = 20, mitigation = 1.18,
+	armor = 40, defense = 20, mitigation = 1.87,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 5, effect = "blue magic" },
 	},

@@ -1,5 +1,5 @@
 local beast = {
-	health = 17300, experience = 11931, speed = 225,
+	health = 17300, experience = 12830, speed = 225,
 	outfit = { look = 1549, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39287,
 
@@ -9,6 +9,8 @@ local beast = {
 	},
 
 	prefers = { nearest = 100 },
+
+	says = { "Fchhhhhh!" },
 
 	loot = {
 		{ "Sabretooth Fur", chance = 23.64 },
@@ -33,7 +35,7 @@ local beast = {
 		{ element = "fire", damage = { 900, 1350 }, every = 2.7, chance = 35, range = 1 },
 	},
 
-	armor = 63, defense = 110, mitigation = 1.62,
+	armor = 63, defense = 110, mitigation = 2.58,
 }
 
 monster("Sabretooth", beast)

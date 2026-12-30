@@ -16,16 +16,17 @@ monster("Yeti", {
 	says = { "Yooodelaaahooohooo", "Yooodelaaaheehee" },
 
 	loot = {
-		{ 2992, chance = 10, count = 22 }, -- snowball
 		{ "gold coin", count = 60 },
 		{ "gold coin", count = 40 },
-		{ "bunnyslippers", chance = 1.333 },
 		{ "meat", chance = 33.333, count = 4 },
+		{ 2992, chance = 10, count = 22 }, -- snowball
 		{ "ham", chance = 10, count = 5 },
+		{ "bunnyslippers", chance = 1.333 },
+		{ 3012, chance = 0.855 }, -- wolf tooth chain
 	},
 
 	resists = { energy = -8, fire = -10 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 200 } },
@@ -33,5 +34,5 @@ monster("Yeti", {
 		{ element = "energy", damage = { 0, 175 }, every = 1, chance = 12, length = 3, effect = "poff" },
 	},
 
-	armor = 28, defense = 33,
+	armor = 28, defense = 33, mitigation = 1.78,
 })

@@ -14,8 +14,13 @@ monster("Bane Lord", {
 	says = { "You shall not succeed!", "This time we will prevail!" },
 
 	loot = {
-		{ 3135, chance = 15.22, count = 96 },
+		{ "sugar oat" },
 		{ "dry piece of wood", count = 3 },
+		{ 3135, chance = 15.22, count = 96 },
+		{ "bamboo leaves", chance = 8.51 },
+		{ "bag of apple slices", chance = 6.38 },
+		{ "slug drug", chance = 4.26 },
+		{ "golden fir cone", chance = 2.13 },
 	},
 
 	resists = { physical = -10, energy = 90, earth = 90, fire = 90, ice = 90, holy = 90, death = 90 },

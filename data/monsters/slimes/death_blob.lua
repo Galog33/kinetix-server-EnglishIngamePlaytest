@@ -28,7 +28,7 @@ monster("Death Blob", {
 		{ "death blob curse", chance = 5, range = 5 },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.46,
+	armor = 15, defense = 15, mitigation = 0.72,
 	defenses = {
 		{ heals = { 20, 30 }, chance = 5, effect = "blue magic" },
 	},

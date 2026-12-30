@@ -27,12 +27,15 @@ monster("Gorzindel", {
 		{ "berserk potion", chance = 90, count = 2 },
 		{ "bullseye potion", chance = 90, count = 2 },
 		{ "mastermind potion", chance = 90, count = 2 },
+		{ "blue gem", chance = 32.3 },
 		{ "chaos mace", chance = 30 },
 		{ "crown armor", chance = 30 },
 		{ "curious matter", chance = 30 },
 		{ "demon horn", chance = 30 },
 		{ "dreaded cleaver", chance = 30 },
 		{ 281, chance = 30 }, -- giant shimmering pearl (green)
+		{ "slightly rusted shield", chance = 11.76 },
+		{ "violet gem", chance = 3.9 }, -- ASSUMED(15.40): the chance
 		{ "gold token", chance = 1, count = 6 },
 		{ "green gem", chance = 1 },
 		{ "knowledgeable book", chance = 1 },
@@ -40,7 +43,6 @@ monster("Gorzindel", {
 		{ "magic sulphur", chance = 1, count = 2 },
 		{ "muck rod", chance = 1 },
 		{ 3039, chance = 1 }, -- red gem
-		{ "slightly rusted shield", chance = 11.76 },
 		{ "silver Token", chance = 1, count = 6 },
 		{ "sinister book", chance = 1 },
 		{ "spellbook of warding", chance = 1 },
@@ -48,6 +50,7 @@ monster("Gorzindel", {
 		{ "stone skin amulet", chance = 1 },
 		{ "wand of cosmic Energy", chance = 1 },
 		{ "yellow gem", chance = 1 },
+		{ "nightmare blade", chance = 0.94 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 5 },

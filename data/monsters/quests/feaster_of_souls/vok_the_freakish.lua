@@ -19,6 +19,10 @@ monster("Vok the Freakish", {
 		{ "moonstone", chance = 30 },
 		{ "gemmed figurine", chance = 20 },
 		{ "ornate crossbow", chance = 10 },
+		{ "emerald bangle", chance = 6.45 },
+		{ 3039, chance = 6.1, count = 2 }, -- red gem. ASSUMED(15.40): the chance
+		{ "small stone", chance = 4.35 },
+		{ "crystal crossbow", chance = 3.62 },
 		{ "silver hand mirror", chance = 0.15 },
 		{ "death toll", chance = 0.15 },
 		{ "pair of nightmare boots", chance = 0.15 },

@@ -21,5 +21,5 @@ monster("Yalahari", {
 	resists = { physical = 100, earth = 100, death = 100 },
 	immune = { "paralysis", "invisibility" },
 
-	mitigation = 0.05,
+	mitigation = 0.08,
 })

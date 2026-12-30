@@ -2,10 +2,10 @@ monster("Harpy", {
 	health = 7700, experience = 5720, speed = 175,
 	outfit = { look = 1604 },
 	corpse = 42222,
-	illusionable = true,
+
 
 	bestiary = {
-		number = 2340, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2340, class = "bird", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Ingol",
 	},
 
@@ -27,6 +27,7 @@ monster("Harpy", {
 		{ "ornate crossbow", chance = 0.462 },
 		{ "shockwave amulet", chance = 0.435 },
 		{ "magic plate armor", chance = 0.407 },
+		{ "crystalline sword", chance = 0.255 },
 	},
 
 	resists = { physical = -5, energy = 25, earth = 10, fire = -5, ice = -10, death = -5 },
@@ -42,5 +43,5 @@ monster("Harpy", {
 		{ element = "earth", damage = { 425, 545 }, chance = 20 },
 	},
 
-	armor = 58, defense = 50,
+	armor = 58, defense = 50, mitigation = 2.94,
 })

@@ -12,37 +12,44 @@ monster("Ragiaz", {
 
 	loot = {
 		{ 22516, chance = 1000 }, -- silver token
+		{ 3031, chance = 98, count = 200 }, -- gold coin
+		{ 3098, chance = 36.1 }, -- ring of healing
+		{ "small emerald", chance = 27.8 },
+		{ "small ruby", chance = 19.6, count = { 5, 5 } },
+		{ "rift shield", chance = 13.2 },
+		{ 6499, chance = 11 }, -- demonic essence
 		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 6558, chance = 10 }, -- flask of demonic blood
 		{ 6558, chance = 10 }, -- flask of demonic blood
-		{ 3037, chance = 1 }, -- yellow gem
+		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ "rift lance", chance = 7.14 },
+		{ 6299, chance = 5.13 }, -- death ring
+		{ 3324, chance = 4 }, -- skull staff
+		{ 7426, chance = 4 }, -- amber staff
+		{ 239, chance = 3.1, count = 5 }, -- great health potion
+		{ 7642, chance = 3.1, count = 5 }, -- great spirit potion
 		{ 16125, chance = 3, count = 5 }, -- cyan crystal fragment
 		{ 16126, chance = 3, count = 5 }, -- red crystal fragment
 		{ 16127, chance = 3, count = 5 }, -- green crystal fragment
 		{ 3026, chance = 3, count = 8 }, -- white pearl
 		{ 3029, chance = 3, count = 9 }, -- small sapphire
-		{ 3031, chance = 98, count = 200 }, -- gold coin
 		{ 3033, chance = 3, count = 5 }, -- small amethyst
-		{ 3035, chance = 8, count = 58 }, -- platinum coin
+		{ 238, chance = 3, count = 5 }, -- great mana potion
+		{ 281, chance = 3, count = 5 }, -- giant shimmering pearl (green)
+		{ 282, chance = 3, count = 5 }, -- giant shimmering pearl (brown)
+		{ 7643, chance = 3, count = 5 }, -- ultimate health potion
+		{ 9057, chance = 3, count = 8 }, -- small topaz
+		{ 3037, chance = 1 }, -- yellow gem
 		{ 3038, chance = 1 }, -- green gem
 		{ 3039, chance = 1 }, -- red gem
 		{ 3041, chance = 1 }, -- blue gem
-		{ 3324, chance = 4 }, -- skull staff
-		{ 22758, chance = 0.1, unique = true }, -- death gaze
 		{ 22866, chance = 0.7 }, -- rift bow
 		{ 22867, chance = 0.7 }, -- rift crossbow
-		{ 6499, chance = 11 }, -- demonic essence
+		{ "maimer", chance = 0.5 }, -- ASSUMED(15.40): the chance
 		{ 7420, chance = 0.5 }, -- reaper's axe
-		{ 7426, chance = 4 }, -- amber staff
-		{ 238, chance = 3, count = 5 }, -- great mana potion
-		{ 239, chance = 3.1, count = 5 }, -- great health potion
-		{ 281, chance = 3, count = 5 }, -- giant shimmering pearl (green)
-		{ 282, chance = 3, count = 5 }, -- giant shimmering pearl (brown)
-		{ 7642, chance = 3.1, count = 5 }, -- great spirit potion
-		{ 7643, chance = 3, count = 5 }, -- ultimate health potion
-		{ 9057, chance = 3, count = 8 }, -- small topaz
+		{ 22758, chance = 0.1, unique = true }, -- death gaze
 	},
 
 	resists = { earth = 90, death = 50 },

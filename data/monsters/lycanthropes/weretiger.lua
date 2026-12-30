@@ -11,6 +11,8 @@ monster("Weretiger", {
 	retarget = { every = 5, chance = 20 },
 	steady = 80,
 
+	says = { "GRRR!", "GROWL!", "Roarrr!" },
+
 	loot = {
 		{ "gold coin", count = 100 },
 		{ "platinum coin", count = 13 },
@@ -18,14 +20,12 @@ monster("Weretiger", {
 		{ "furry club", chance = 6.23 },
 		{ "meat", chance = 5.5, count = 4 },
 		{ "violet crystal shard", chance = 3.37 },
-		{ "moonlight crystals", chance = 2.55 },
-		{ 3041, chance = 1.2 }, -- blue gem
 		{ "knight armor", chance = 3 },
+		{ "moonlight crystals", chance = 2.55 },
 		{ "angelic axe", chance = 1.43 },
-		{ "gemmed figurine", chance = 1.77 },
-		{ 817, chance = 1.77 }, -- magma amulet
-		{ "silver moon coin", chance = 0.51 },
 		{ 43915, chance = 0.61 }, -- weretiger trophy
+		{ 3041, chance = 0.599 }, -- blue gem
+		{ "silver moon coin", chance = 0.51 },
 	},
 
 	resists = { physical = -5, energy = 25, earth = -15, fire = -25, ice = 30, holy = 10 },
@@ -38,7 +38,7 @@ monster("Weretiger", {
 		{ element = "physical", damage = { 175, 325 }, every = 2.7, chance = 37, range = 1, radius = 1, effect = "big scratch", aim = "target" },
 	},
 
-	armor = 76, defense = 30, mitigation = 2.16,
+	armor = 76, defense = 30, mitigation = 3.45,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 	},

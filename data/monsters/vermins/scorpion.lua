@@ -24,5 +24,5 @@ monster("Scorpion", {
 		{ "melee", damage = { 0, 50 }, over_time = { condition = "poison", total = 340, every = 4 } },
 	},
 
-	armor = 14, defense = 5, mitigation = 0.13,
+	armor = 14, defense = 5, mitigation = 0.2,
 })

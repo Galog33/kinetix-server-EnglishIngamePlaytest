@@ -13,7 +13,7 @@ monster("Soulcatcher", {
 		{ element = "life drain", damage = { 300, 400 }, chance = 25, radius = 3, effect = "red magic" },
 	},
 
-	armor = 50, defense = 50, mitigation = 0.51,
+	armor = 50, defense = 50, mitigation = 0.81,
 	defenses = {
 		{ "soulcatcher summon", chance = 10 },
 		{ heals = { 100, 145 }, chance = 25, effect = "burning" },

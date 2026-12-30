@@ -1,5 +1,5 @@
 monster("Lizard Snakecharmer", {
-	health = 325, experience = 210, speed = 172,
+	health = 325, experience = 210, speed = 92,
 	outfit = { look = 115 },
 	corpse = 6041,
 	illusionable = true, pushable = true, pushes_creatures = false,
@@ -40,7 +40,7 @@ monster("Lizard Snakecharmer", {
 		{ element = "earth", damage = { 50, 110 }, chance = 15, range = 7, radius = 1, effect = "green rings", missile = "poison", aim = "target" },
 	},
 
-	armor = 22, defense = 15, mitigation = 0.38,
+	armor = 22, defense = 15, mitigation = 0.6,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 50, effect = "blue magic" },
 		{ invisible = 10, chance = 10, effect = "blue magic" },

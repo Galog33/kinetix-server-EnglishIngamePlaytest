@@ -39,5 +39,5 @@ monster("Kerberos", {
 		{ element = "earth", damage = { 0, 549 }, chance = 5, range = 7, effect = "poison area", missile = "poison" },
 	},
 
-	armor = 40, defense = 40, mitigation = 2.95,
+	armor = 40, defense = 40, mitigation = 4.7,
 })

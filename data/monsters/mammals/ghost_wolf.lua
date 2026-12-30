@@ -10,12 +10,14 @@ monster("Ghost Wolf", {
 	},
 
 	retarget = false,
+	flees_below = 20,
 	prefers = { nearest = 100 },
 	steady = 80,
 	avoids = { "fire", "energy", "poison" },
 
 	loot = {
 		{ "gold coin", chance = 65, count = 20 },
+		{ "stone skin amulet", chance = 0.189 },
 	},
 
 	resists = { physical = 35, earth = 10, fire = -5, holy = -5, death = 20 },
@@ -25,5 +27,5 @@ monster("Ghost Wolf", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 12, defense = 15, mitigation = 0.51,
+	armor = 12, defense = 15, mitigation = 0.8,
 })

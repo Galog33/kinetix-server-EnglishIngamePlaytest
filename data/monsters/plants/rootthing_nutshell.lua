@@ -1,5 +1,5 @@
 monster("Rootthing Nutshell", {
-	health = 13500, experience = 9200, speed = 190,
+	health = 13500, experience = 9940, speed = 190,
 	outfit = { look = 1760 },
 	race = "venom",
 	corpse = 48397,
@@ -16,15 +16,15 @@ monster("Rootthing Nutshell", {
 		{ "platinum coin", chance = 88, count = 41 },
 		{ "demon root", chance = 7.16 },
 		{ "resin parasite", chance = 3.94 },
+		{ "terra hood", chance = 3.52 },
 		{ "small emerald", chance = 3.03 },
 		{ "epee", chance = 0.83 },
 		{ "green gem", chance = 0.73 },
 		{ "swamplair armor", chance = 0.55 },
-		{ "ruthless axe", chance = 0.09 },
-		{ "terra helmet", chance = 0.03 },
 		{ "Preserved Pink Seed", chance = 0.11 },
 		{ "Preserved Red Seed", chance = 0.11 },
 		{ "Preserved Yellow Seed", chance = 0.11 },
+		{ "ruthless axe", chance = 0.09 },
 	},
 
 	resists = { physical = 25, energy = 15, earth = 100, fire = -15, ice = -5, holy = 5, death = -10 },
@@ -37,5 +37,5 @@ monster("Rootthing Nutshell", {
 		{ element = "physical", damage = { 400, 700 }, chance = 17, range = 6, effect = "bite" },
 	},
 
-	armor = 85, defense = 85, mitigation = 2.31,
+	armor = 85, defense = 85, mitigation = 3.68,
 })

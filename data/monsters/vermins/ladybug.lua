@@ -29,5 +29,5 @@ monster("Ladybug", {
 		{ element = "earth", damage = { 0, 20 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.64,
+	armor = 8, defense = 10, mitigation = 1.01,
 })

@@ -26,6 +26,7 @@ monster("Diblis the Fair", {
 		{ "platinum coin", chance = 12, count = 5 },
 		{ 3098, chance = 12 }, -- ring of healing
 		{ 3114, chance = 12 }, -- skull
+		{ "black pearl", chance = 5.8 }, -- ASSUMED(15.40): the chance
 		{ "spellbook of lost souls", chance = 2 },
 	},
 

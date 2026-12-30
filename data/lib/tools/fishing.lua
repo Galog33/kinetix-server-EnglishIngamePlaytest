@@ -91,6 +91,9 @@ function fishing.try(use, rod)
 		player:count_toward("Exquisite Taste", 250)
 	elseif type == SMALL_POND then
 		water:become(EMPTY_POND)
+		if fish == RARE_FISH then
+			player:achieve("Desert Fisher")
+		end
 	else
 		empty(tile.position)
 	end
@@ -102,7 +105,7 @@ end
 ----------------------------------------------------- what else is in the water
 
 -- Remains of water elementals, with what they swallowed.
-local REMAINS, SEARCHED = 9582, 9583
+local REMAINS, SEARCHED, LEVIATHANS_AMULET = 9582, 9583, 9303
 local swallowed = {
 	{ chance = 8885 }, -- rubbish
 	{ 3026, chance = 500 }, { 3029, chance = 301 }, { 3032, chance = 201 }, -- white pearl, sapphire, emerald
@@ -118,6 +121,14 @@ local in_murky = {
 	{ SWIMMER, chance = 39 },
 }
 
+-- Who counts what comes out of murky water: `has_left(position)` and
+-- `took(position)`.
+local keeper
+
+function fishing.murky_waters(given)
+	keeper = given
+end
+
 -- Whether the rod found something that is no common fish.
 function fishing.find(use)
 	local water, tile, player = tools.item_of(use), tools.ground_of(use), use.player
@@ -130,6 +141,9 @@ function fishing.find(use)
 			local found = items.draw(swallowed)[1]
 			if found then
 				player:hand(found)
+				if found == LEVIATHANS_AMULET then
+					player:collect_toward("Lucky Devil", "leviathan's amulet", 2)
+				end
 			else
 				player:say("There was just rubbish in it.")
 			end
@@ -139,6 +153,9 @@ function fishing.find(use)
 		return false
 	end
 	world.effect(tile.position, "water splash")
+	if keeper and not keeper.has_left(tile.position) then
+		return true
+	end
 	local found = items.draw(in_murky)[1]
 	if found == SWIMMER then
 		if player:wait_left("shimmer-swimmer") > 0 then
@@ -148,7 +165,9 @@ function fishing.find(use)
 		player:start_wait("shimmer-swimmer", SWIMMER_WAIT)
 		player:count_toward("Biodegradable", 50)
 	end
-	player:hand(found)
+	if player:hand(found) and keeper and found then
+		keeper.took(tile.position)
+	end
 	return true
 end
 

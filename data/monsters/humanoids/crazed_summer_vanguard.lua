@@ -12,14 +12,14 @@ monster("Crazed Summer Vanguard", {
 
 	loot = {
 		{ "platinum coin", chance = 85, count = 13 },
-		{ "elven astral observer", chance = 30, count = 2 },
-		{ "dream essence egg", chance = 8.6 },
+		{ "elven astral observer", chance = 30 },
 		{ "belted cape", chance = 9.5 },
-		{ "two handed sword", chance = 7.4 },
+		{ "dream essence egg", chance = 8.6 },
 		{ "seeds", chance = 8.6 },
-		{ 3307, chance = 6.8 }, -- scimitar
-		{ "knife", chance = 6.6 },
+		{ 3307, chance = 8.53 }, -- scimitar
+		{ "two handed sword", chance = 7.4 },
 		{ "dragon necklace", chance = 7.15 },
+		{ "knife", chance = 6.6 },
 		{ "magma amulet", chance = 5.5 },
 		{ "wand of dragonbreath", chance = 4.8 },
 		{ "wand of draconia", chance = 4.8 },
@@ -41,5 +41,5 @@ monster("Crazed Summer Vanguard", {
 		{ "sparks chain", damage = { 100, 250 }, every = 4.5, chance = 20, range = 3 },
 	},
 
-	armor = 77, defense = 20, mitigation = 2.05,
+	armor = 77, defense = 20, mitigation = 3.26,
 })

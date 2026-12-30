@@ -10,6 +10,8 @@ monster("Orc Cult Fanatic", {
 
 	steady = 95,
 
+	says = { "YAAARRRG!" },
+
 	loot = {
 		{ "gold coin", count = 135 },
 		{ 3091, chance = 7.77 }, -- sword ring
@@ -36,5 +38,5 @@ monster("Orc Cult Fanatic", {
 		{ element = "physical", damage = { 250, 330 }, chance = 20, range = 7, missile = "throwing knife" },
 	},
 
-	armor = 22, defense = 35, mitigation = 0.99,
+	armor = 22, defense = 35, mitigation = 1.56,
 })

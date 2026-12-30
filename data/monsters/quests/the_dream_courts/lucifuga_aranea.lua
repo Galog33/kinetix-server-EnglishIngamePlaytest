@@ -12,11 +12,21 @@ monster("Lucifuga Aranea", {
 
 	loot = {
 		{ "platinum coin" },
-		{ "cyan crystal fragment", chance = 55 },
-		{ "poison gland", chance = 54.5 },
 		{ "great mana potion", chance = 80 },
 		{ "plate armor", chance = 64 },
+		{ "cyan crystal fragment", chance = 55 },
+		{ "poison gland", chance = 54.5 },
 		{ "green gem", chance = 35 },
+		{ "gold ingot", chance = 9 }, -- ASSUMED(15.40): the chance
+		{ "blue crystal shard", chance = 5.7 }, -- ASSUMED(15.40): the chance
+		{ 281, chance = 5.3 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
+		{ 7441, chance = 5.1 }, -- ice cube. ASSUMED(15.40): the chance
+		{ "guardian halberd", chance = 5 }, -- ASSUMED(15.40): the chance
+		{ "crystal sword", chance = 4.7 }, -- ASSUMED(15.40): the chance
+		{ "halberd", chance = 3 }, -- ASSUMED(15.40): the chance
+		{ "obsidian lance", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ "crystal necklace", chance = 1.5 }, -- ASSUMED(15.40): the chance
+		{ 3053, chance = 1.5 }, -- time ring. ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

@@ -16,18 +16,18 @@ monster("Werepanther", {
 	loot = {
 		{ "gold coin", count = 80 },
 		{ "platinum coin", count = 11 },
-		{ "werepanther claw", chance = 13.82, count = 2 },
+		{ "werepanther claw", chance = 13.82 },
 		{ "golden sickle", chance = 6.72 },
 		{ "meat", chance = 5.5, count = 2 },
-		{ "small ruby", chance = 8.47, count = 3 },
-		{ "moonlight crystals", chance = 2.55 },
+		{ "small ruby", chance = 3.96, count = 3 },
+		{ "moonlight crystals", chance = 3.73 },
+		{ "magma monocle", chance = 1.33 },
 		{ 3039, chance = 1.24 }, -- red gem
-		{ "magma monocle", chance = 3.08 },
 		{ "ripper lance", chance = 0.85 },
-		{ "gemmed figurine", chance = 1.77 },
-		{ 817, chance = 2.77 }, -- magma amulet
-		{ "fur armor", chance = 2.62 },
-		{ 43917, chance = 0.65 }, -- werepanther trophy
+		{ "fur armor", chance = 0.825 },
+		{ "gemmed figurine", chance = 0.789 },
+		{ 817, chance = 0.717 }, -- magma amulet
+		{ 43917, chance = 0.179 }, -- werepanther trophy
 	},
 
 	resists = { energy = -10, earth = 10, fire = 20, ice = -15, holy = -25, death = 20 },
@@ -41,7 +41,7 @@ monster("Werepanther", {
 		{ element = "death", damage = { 175, 300 }, every = 3.3, chance = 15, range = 4, radius = 2, effect = "death area", aim = "target" },
 	},
 
-	armor = 72, defense = 30, mitigation = 2.05,
+	armor = 72, defense = 30, mitigation = 3.26,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 	},

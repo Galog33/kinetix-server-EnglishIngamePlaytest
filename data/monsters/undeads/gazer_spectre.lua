@@ -14,22 +14,23 @@ monster("Gazer Spectre", {
 
 	loot = {
 		{ "platinum coin", count = 5 },
-		{ "brown crystal splinter", chance = 0.9 },
+		{ "small diamond", chance = 17.7 },
+		{ "brown crystal splinter", chance = 14.2 },
+		{ "small sapphire", chance = 14 },
+		{ 3039, chance = 13 }, -- red gem
 		{ "red crystal fragment", chance = 8.5 },
 		{ "small enchanted ruby", chance = 7.5 },
-		{ "small diamond", chance = 6 },
-		{ "small sapphire", chance = 5 },
-		{ 3039, chance = 4 }, -- red gem
-		{ "yellow gem", chance = 3 },
-		{ 29299, chance = 1.1 }, -- golden idol of tukh
+		{ "yellow gem", chance = 5.76 },
+		{ 29299, chance = 4.67 }, -- golden idol of tukh
 		{ "wand of draconia", chance = 3.5 },
-		{ "wand of inferno", chance = 1.1 },
-		{ 30084, chance = 0.7 }, -- red ectoplasm
-		{ "magma coat", chance = 0.9 },
+		{ "wand of inferno", chance = 2.87 },
+		{ "magma coat", chance = 2.11 },
+		{ 30084, chance = 1.93 }, -- red ectoplasm
+		{ "small enchanted emerald", chance = 1.8, count = 3 },
+		{ "onyx chip", chance = 1.52, count = 2 },
 		{ "prismatic quartz", chance = 1.5 },
-		{ "small enchanted emerald", chance = 0.8 },
-		{ "onyx chip", chance = 0.77 },
-		{ "hexagonal ruby", chance = 0.5 },
+		{ "hexagonal ruby", chance = 1.07 },
+		{ "stone skin amulet", chance = 0.0014 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 85, fire = 70, ice = -30 },
@@ -43,7 +44,7 @@ monster("Gazer Spectre", {
 		{ element = "life drain", damage = { 300, 400 }, every = 3.7, chance = 25, range = 7, effect = "yellow energy", missile = "energy ball" },
 	},
 
-	armor = 68, defense = 78, mitigation = 2.02,
+	armor = 68, defense = 78, mitigation = 3.22,
 	defenses = {
 		{ heals = { 150, 200 }, chance = 30, effect = "blue magic" },
 	},

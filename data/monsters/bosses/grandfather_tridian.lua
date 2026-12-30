@@ -19,12 +19,21 @@ monster("Grandfather Tridian", {
 	loot = {
 		{ "gold coin", count = 80 },
 		{ "jewelled backpack" },
+		{ "small sapphire", chance = 8 }, -- ASSUMED(15.40): the chance
 		{ "strong mana potion", chance = 5 },
 		{ "brown mushroom", chance = 5, count = 3 },
+		{ "skull staff", chance = 4.8 }, -- ASSUMED(15.40): the chance
 		{ 6087, chance = 3 }, -- music sheet (first verse)
 		{ 6088, chance = 3 }, -- music sheet (second verse)
 		{ 6089, chance = 3 }, -- music sheet (third verse)
 		{ 6090, chance = 3 }, -- music sheet (fourth verse)
+		{ "protection amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
+		{ "wand of voodoo", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "wand of inferno", chance = 2.2 }, -- ASSUMED(15.40): the chance
+		{ "amber staff", chance = 1.3 }, -- ASSUMED(15.40): the chance
+		{ "piggy bank", chance = 1.3 }, -- ASSUMED(15.40): the chance
+		{ "pirate voodoo doll", chance = 0.79 }, -- ASSUMED(15.40): the chance
+		{ 3002, chance = 0.1 }, -- voodoo doll. ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 35, energy = 5, earth = 20, fire = 25 },

@@ -34,5 +34,5 @@ monster("Minotaur Guard", {
 		{ "melee", damage = { 0, 100 } },
 	},
 
-	armor = 15, defense = 20, mitigation = 0.83,
+	armor = 15, defense = 20, mitigation = 1.31,
 })

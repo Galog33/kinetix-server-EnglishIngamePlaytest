@@ -11,6 +11,10 @@ monster("Splasher", {
 
 	says = { "Qua hah tsh!", "Teech tsha tshul!", "Quara tsha Fach!", "Tssssha Quara!", "Blubber.", "Blup." },
 
+	loot = {
+		{ "gold coin", chance = 75 }, -- ASSUMED(15.40): the chance
+	},
+
 	resists = { energy = -25, earth = -15, fire = 100, drown = 100, ice = 100 },
 	immune = { "paralysis", "invisibility" },
 

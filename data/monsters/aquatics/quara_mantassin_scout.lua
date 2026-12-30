@@ -32,5 +32,5 @@ monster("Quara Mantassin Scout", {
 		{ "melee", damage = { 0, 110 }, effect = "blood" },
 	},
 
-	armor = 7, defense = 15, mitigation = 0.56,
+	armor = 7, defense = 15, mitigation = 0.89,
 })

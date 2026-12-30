@@ -9,7 +9,7 @@ monster("Dragonling", {
 		places = "Fury Dungeon and Goroma volcano (surface floor, inner volcano) only during the Fire from the Earth Mini World Change.",
 	},
 
-	flees_below = 900, steady = 70,
+	flees_below = 990, steady = 70,
 
 	shouts = { "FI?", "FCHHHHH", "SQUAWK!", "FIYAH" },
 
@@ -17,7 +17,7 @@ monster("Dragonling", {
 		{ "gold coin", chance = 37.5, count = 100 },
 		{ "gold coin", chance = 37.5, count = 100 },
 		{ "gold coin", chance = 37.5, count = 27 },
-		{ "strong health potion", chance = 24.48, count = 2 },
+		{ "strong health potion", chance = 18.7, count = 2 },
 		{ "strong mana potion", chance = 16.9, count = 2 },
 		{ "blazing bone", chance = 12.41 },
 	},
@@ -33,7 +33,7 @@ monster("Dragonling", {
 		{ slows = { by = 0.7, lasts = 16 }, chance = 15, radius = 1, effect = "stun", missile = "explosion", aim = "target" },
 	},
 
-	armor = 58, defense = 25, mitigation = 1.46,
+	armor = 58, defense = 25, mitigation = 2.31,
 	defenses = {
 		{ heals = { 100, 200 }, chance = 15, effect = "blue magic" },
 	},

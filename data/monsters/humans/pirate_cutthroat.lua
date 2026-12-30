@@ -10,6 +10,7 @@ monster("Pirate Cutthroat", {
 	},
 
 	retarget = { every = 4, chance = 15 },
+	flees_below = 20,
 	prefers = { nearest = 100 },
 	avoids = { "fire", "energy", "poison" },
 
@@ -39,5 +40,5 @@ monster("Pirate Cutthroat", {
 		{ element = "physical", damage = { 0, 95 }, chance = 20, range = 3, radius = 1, effect = "explosion", missile = "explosion", aim = "target" },
 	},
 
-	armor = 15, defense = 25, mitigation = 0.72,
+	armor = 15, defense = 25, mitigation = 1.14,
 })

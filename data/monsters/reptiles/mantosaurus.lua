@@ -1,5 +1,5 @@
 local beast = {
-	health = 19400, experience = 11569, speed = 205,
+	health = 19400, experience = 12440, speed = 205,
 	outfit = { look = 1556, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39315,
 
@@ -36,7 +36,7 @@ local beast = {
 		{ "mantosaurus ring", damage = { 500, 700 }, every = 4, chance = 25, range = 4 },
 	},
 
-	armor = 65, defense = 110, mitigation = 1.79,
+	armor = 65, defense = 110, mitigation = 2.85,
 }
 
 monster("Mantosaurus", beast)

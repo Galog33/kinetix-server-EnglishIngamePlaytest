@@ -44,7 +44,7 @@ monster("Frost Giant", {
 		{ element = "physical", damage = { 0, 90 }, chance = 15, range = 7, missile = "large rock" },
 	},
 
-	armor = 22, defense = 20, mitigation = 0.46,
+	armor = 22, defense = 20, mitigation = 0.72,
 	defenses = {
 		{ hastens = { by = 0.3, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

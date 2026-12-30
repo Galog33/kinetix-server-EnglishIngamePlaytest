@@ -97,7 +97,7 @@ monster("Arbaziloth", {
 		{ "melee", damage = { 1520, 2000 } },
 	},
 
-	armor = 80, defense = 145, mitigation = 2.45,
+	armor = 80, defense = 145, mitigation = 3.9,
 	defenses = {
 		{ heals = { 200, 600 }, chance = 5, effect = "blue magic" },
 	},

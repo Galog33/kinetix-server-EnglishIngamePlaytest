@@ -19,8 +19,11 @@ monster("Ekatrix", {
 		{ "coat", chance = 37.5 },
 		{ "cookie", chance = 25, count = 10 },
 		{ "star herb", chance = 11.333 },
+		{ "silver dagger", chance = 11 }, -- ASSUMED(15.40): the chance
 		{ "bag of apple slices", chance = 2.94 },
 		{ "necrotic rod", chance = 2.94 },
+		{ "garlic necklace", chance = 2.6 }, -- ASSUMED(15.40): the chance
+		{ 3049, chance = 1.5 }, -- stealth ring. ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 100, earth = 20 },

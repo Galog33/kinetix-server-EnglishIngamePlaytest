@@ -3,6 +3,11 @@ npc("Maria", {
 	shop = {
 		{ "bread", buy = 4 },
 		{ "cheese", buy = 6 },
+		{ "coloured egg", id = 6541, buy = 2 },
+		{ "coloured egg", id = 6542, buy = 2 },
+		{ "coloured egg", id = 6543, buy = 2 },
+		{ "coloured egg", id = 6544, buy = 2 },
+		{ "coloured egg", id = 6545, buy = 2 },
 		{ "cookie", buy = 5 },
 		{ "egg", buy = 2 },
 		{ "ham", buy = 8 },

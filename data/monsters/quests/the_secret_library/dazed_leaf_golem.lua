@@ -12,6 +12,8 @@ monster("Dazed Leaf Golem", {
 
 	loot = {
 		{ "gold coin", count = 442 },
+		{ "white mushroom", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "small emerald", chance = 7 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { earth = 50 },

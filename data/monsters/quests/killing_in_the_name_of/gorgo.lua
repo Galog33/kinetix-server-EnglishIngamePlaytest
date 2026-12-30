@@ -34,7 +34,7 @@ monster("Gorgo", {
 		{ becomes = { monster = "clay guardian", lasts = 3 }, chance = 1, range = 7, aim = "target" },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.94,
+	armor = 30, defense = 30, mitigation = 3.09,
 	defenses = {
 		{ heals = { 150, 300 }, chance = 25, effect = "blue magic" },
 	},

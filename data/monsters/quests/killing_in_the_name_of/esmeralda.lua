@@ -36,7 +36,7 @@ monster("Esmeralda", {
 		{ element = "life drain", damage = { 0, 110 }, chance = 25, radius = 3, effect = "red magic" },
 	},
 
-	armor = 15, defense = 15, mitigation = 1.19,
+	armor = 15, defense = 15, mitigation = 1.9,
 	defenses = {
 		{ heals = { 30, 50 }, chance = 5, effect = "blue magic" },
 	},

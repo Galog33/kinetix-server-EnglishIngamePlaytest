@@ -3,10 +3,10 @@ monster("Undead Jester", {
 	outfit = { look = 273, legs = 114, addons = 2 },
 	race = "undead",
 	corpse = 18238,
-	pushes_creatures = false,
+	pushable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
-		number = 388, class = "undead", kills = { 1, 2, 5 }, points = 10, stars = 0, occurrence = "very rare",
+		number = 388, class = "undead", kills = { 1, 2, 5 }, points = 10, stars = 1, occurrence = "very rare",
 		places = "Ab'Dendriel, Ankrahmun, Carlin, Darashia, Edron, Kazordoon, Liberty Bay, Port Hope, Svargrond, Thais, Venore and Yalahar, during the raids of April.",
 	},
 
@@ -38,8 +38,6 @@ monster("Undead Jester", {
 	loot = {
 		{ 3578, chance = 56 }, -- fish
 		{ 8853, chance = 39 }, -- suspicious surprise bag
-		{ 3081, chance = 4.7 }, -- stone skin amulet
-		{ 5914, chance = 2.1 }, -- yellow piece of cloth
 		{ 5912, chance = 1.8 }, -- blue piece of cloth
 		{ 7159, chance = 1.8 }, -- green perch
 		{ 5909, chance = 1.2 }, -- white piece of cloth
@@ -47,6 +45,8 @@ monster("Undead Jester", {
 		{ 8782, chance = 0.9 }, -- part of a jester doll (right arm)
 		{ 8783, chance = 0.9 }, -- part of a jester doll (left leg)
 		{ 8784, chance = 0.9 }, -- part of a jester doll (right leg)
+		{ 5914, chance = 0.71 }, -- yellow piece of cloth
+		{ 3081, chance = 0.668 }, -- stone skin amulet
 		{ 8780, chance = 0.59 }, -- the torso of a jester doll
 		{ 7158, chance = 0.59 }, -- rainbow trout
 		{ 5910, chance = 0.3 }, -- green piece of cloth
@@ -57,7 +57,7 @@ monster("Undead Jester", {
 	},
 
 	resists = { energy = 10, earth = 100, fire = 20, ice = 30, holy = -20, death = 100 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	-- ASSUMED(15.40): the chance of each ability
 	attacks = {

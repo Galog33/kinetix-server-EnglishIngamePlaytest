@@ -10,10 +10,11 @@ monster("Blazing Fire Elemental", {
 	avoids = { "energy", "poison" },
 
 	loot = {
-		{ "gold coin", chance = 10, count = 40 },
+		{ "gold coin", chance = 76.4, count = 128 },
+		{ "fiery heart", chance = 5.475 },
 		{ "flaming arrow", chance = 5, count = 4 },
 		{ "glimmering soil", chance = 2.5 },
-		{ "fiery heart", chance = 5.475 },
+		{ 12600, chance = 0.472 }, -- coal
 	},
 
 	resists = { energy = 20, fire = 100, ice = -25, death = 30 },

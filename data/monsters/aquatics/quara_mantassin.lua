@@ -37,7 +37,7 @@ monster("Quara Mantassin", {
 		{ "melee", damage = { 0, 138 }, effect = "blood" },
 	},
 
-	armor = 16, defense = 15, mitigation = 0.7,
+	armor = 16, defense = 15, mitigation = 1.09,
 	defenses = {
 		{ invisible = 10, chance = 20, effect = "blue magic" },
 		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, effect = "red magic" },

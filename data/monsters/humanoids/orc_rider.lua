@@ -15,17 +15,17 @@ monster("Orc Rider", {
 	says = { "Orc arga Huummmak!", "Grrrrrrr" },
 
 	loot = {
-		{ 2920, chance = 0.98 }, -- torch
-		{ 3012, chance = 10.21 }, -- wolf tooth chain
 		{ "gold coin", chance = 46, count = 81 },
-		{ "obsidian lance", chance = 1.1 },
-		{ "orcish axe", chance = 6.88 },
-		{ "scale armor", chance = 0.61 },
-		{ "battle shield", chance = 9.9 },
 		{ "meat", chance = 24, count = 3 },
-		{ "orc tooth", chance = 2 },
-		{ "warwolf fur", chance = 9.41 },
+		{ 3012, chance = 10.21 }, -- wolf tooth chain
 		{ "orc leather", chance = 9.76 },
+		{ "warwolf fur", chance = 9.41 },
+		{ "orcish axe", chance = 6.88, count = 2 },
+		{ "orc tooth", chance = 2 },
+		{ "obsidian lance", chance = 1.1 },
+		{ "battle shield", chance = 1.03 },
+		{ 2920, chance = 0.98 }, -- torch
+		{ "scale armor", chance = 0.61 },
 	},
 
 	resists = { energy = 20, earth = -10, holy = 10, death = -10 },
@@ -34,7 +34,7 @@ monster("Orc Rider", {
 		{ "melee", damage = { 0, 130 } },
 	},
 
-	armor = 9, defense = 15, mitigation = 0.51,
+	armor = 9, defense = 15, mitigation = 0.8,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

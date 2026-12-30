@@ -49,7 +49,7 @@ monster("Bonelord", {
 		{ element = "mana drain", damage = { 5, 35 }, chance = 5, range = 7 },
 	},
 
-	armor = 5, defense = 5, mitigation = 0.51,
+	armor = 5, defense = 5, mitigation = 0.8,
 
 	summons = {
 		most = 6,

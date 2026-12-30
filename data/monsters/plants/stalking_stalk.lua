@@ -1,5 +1,5 @@
 local beast = {
-	health = 17100, experience = 11569, speed = 190,
+	health = 17100, experience = 12440, speed = 190,
 	outfit = { look = 1554, head = 85, body = 1, legs = 85, feet = 105, addons = 3 },
 	corpse = 39307,
 
@@ -14,7 +14,7 @@ local beast = {
 	says = { "Sizzzle..." },
 
 	loot = {
-		{ "Stalking Seeds", chance = 21.52 },
+		{ "Stalking Seeds", chance = 21.52, count = 3 },
 		{ "Crystal Coin", chance = 16.57, count = 3 },
 		{ "Small Diamond", chance = 7.14, count = 3 },
 		{ "Green Crystal Fragment", chance = 5.03 },
@@ -27,7 +27,7 @@ local beast = {
 		{ "Muck Rod", chance = 1.31 },
 	},
 
-	resists = { physical = -25, earth = 25, fire = 25, ice = -10, death = 10 },
+	resists = { physical = -10, energy = -15, earth = 25, fire = 25, ice = -10, death = 10 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -36,7 +36,7 @@ local beast = {
 		{ element = "earth", damage = { 850, 1130 }, every = 2.9, chance = 25, radius = 4, effect = "plant attack" },
 	},
 
-	armor = 76, defense = 110, mitigation = 2.11,
+	armor = 76, defense = 110, mitigation = 3.36,
 }
 
 monster("Stalking Stalk", beast)

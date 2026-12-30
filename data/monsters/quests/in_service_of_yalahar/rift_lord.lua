@@ -8,5 +8,5 @@ monster("Rift Lord", {
 	steady = 98,
 	avoids = { "fire", "energy", "poison" },
 
-	armor = 10, defense = 5, mitigation = 0.51,
+	armor = 10, defense = 5, mitigation = 0.81,
 })

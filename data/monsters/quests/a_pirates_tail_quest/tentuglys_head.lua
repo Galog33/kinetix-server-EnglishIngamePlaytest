@@ -28,11 +28,11 @@ monster("Tentugly's Head", {
 		{ 35581, chance = 3.52 }, -- golden cheese wedge
 		{ 35580, chance = 3.52 }, -- golden skull
 		{ 32622, chance = 2.82 }, -- giant amethyst
-		{ 31911, chance = 2.82 }, -- sea horse figurine
 		{ 30059, chance = 2.11 }, -- giant ruby
 		{ 35579, chance = 2.11 }, -- golden dustbin
 		{ 35576, chance = 2.11 }, -- plushie of tentugly
 		{ 35611, chance = 2.11 }, -- tentacle of tentugly
+		{ "sea horse figurine", chance = 1.6 },
 		{ 35578, chance = 1.41 }, -- tiara
 		{ 35610, chance = 0.7 }, -- tentugly's eye
 		{ 35612, chance = 0.7 }, -- tentugly's jaws

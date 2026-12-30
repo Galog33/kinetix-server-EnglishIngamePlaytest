@@ -45,10 +45,12 @@ local npcHandler = npc("Rabaz", {
 			{ "ultimate healing rune", buy = 175 },
 		},
 		wands = {
+			{ "chiller", id = 21350, buy = 250 },
 			{ "hailstorm rod", buy = 15000 },
 			{ "moonlight rod", buy = 1000 },
 			{ "necrotic rod", buy = 5000 },
 			{ "northwind rod", buy = 7500 },
+			{ "scorcher", id = 21348, buy = 250 },
 			{ "snakebite rod", buy = 500 },
 			{ "springsprout rod", buy = 18000 },
 			{ "terra rod", buy = 10000 },
@@ -75,6 +77,7 @@ local npcHandler = npc("Rabaz", {
 		},
 		shields = {
 			{ "spellbook", buy = 150 },
+			{ "spellbook of the novice", buy = 75 },
 		},
 	},
 	messages = {

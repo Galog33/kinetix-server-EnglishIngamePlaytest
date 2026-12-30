@@ -4,7 +4,7 @@ monster("Parder", {
 	corpse = 39204,
 
 	bestiary = {
-		number = 2256, class = "mammal", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "uncommon",
+		number = 2256, class = "mammal", kills = { 50, 500, 1000 }, points = 25, stars = 3,
 		places = "In almost all grass areas in Tibia, also found in Rookgaard and Dawnport.",
 	},
 
@@ -16,7 +16,7 @@ monster("Parder", {
 
 	loot = {
 		{ "Gold Coin", count = 285 },
-		{ "Ham", chance = 24.67 },
+		{ "Ham", chance = 24.67, count = 4 },
 		{ "Parder Fur", chance = 19.07 },
 		{ "Parder Tooth", chance = 14.32, count = 2 },
 		{ "Red Crystal Fragment", chance = 14.03 },
@@ -26,7 +26,7 @@ monster("Parder", {
 	},
 
 	resists = { physical = 10, earth = 15, fire = -10, ice = 15 },
-	immune = { "paralysis", "invisibility" },
+	immune = { "paralysis" },
 
 	attacks = {
 		{ "melee", damage = { 0, 275 } },
@@ -34,5 +34,5 @@ monster("Parder", {
 		{ element = "physical", damage = { 260, 300 }, every = 2.85, chance = 15, length = 5, spread = 3, effect = "groundshaker" },
 	},
 
-	armor = 33, defense = 90, mitigation = 1.15,
+	armor = 33, defense = 90, mitigation = 1.82,
 })

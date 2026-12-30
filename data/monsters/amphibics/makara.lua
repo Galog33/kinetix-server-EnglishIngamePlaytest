@@ -1,5 +1,5 @@
 monster("Makara", {
-	health = 5050, experience = 5720, speed = 175,
+	health = 5050, experience = 5180, speed = 175,
 	outfit = { look = 1565, addons = 3 },
 	corpse = 39366,
 
@@ -16,15 +16,15 @@ monster("Makara", {
 	loot = {
 		{ "platinum coin", count = 18 },
 		{ "makara tongue", chance = 10.16 },
-		{ "makara fin", chance = 7.42, count = 2 },
+		{ "makara fin", chance = 10 },
 		{ "meat", chance = 7.03, count = 2 },
-		{ "cyan crystal fragment", chance = 4.3 },
 		{ "yellow gem", chance = 4.1 },
 		{ "rainbow quartz", chance = 3.32, count = 2 },
+		{ "green crystal fragment", chance = 3.03 },
+		{ "cyan crystal fragment", chance = 2.72 },
 		{ "small diamond", chance = 2.34, count = 3 },
 		{ "blue gem", chance = 2.15 },
 		{ "green crystal shard", chance = 1.95 },
-		{ "green crystal fragment", chance = 1.17 },
 		{ "sea horse figurine", chance = 0.2 },
 	},
 
@@ -39,5 +39,5 @@ monster("Makara", {
 		{ "makarawatersplash", damage = { 380, 455 }, every = 4, chance = 25 }, -- short_water_cone-wave
 	},
 
-	armor = 74, defense = 74, mitigation = 1.99,
+	armor = 74, defense = 74, mitigation = 3.17,
 })

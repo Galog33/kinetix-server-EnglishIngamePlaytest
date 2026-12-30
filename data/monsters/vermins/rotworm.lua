@@ -16,18 +16,17 @@ monster("Rotworm", {
 
 	loot = {
 		{ "gold coin", chance = 71.76, count = 17 },
-		{ 3264, chance = 3 }, -- sword
-		{ "mace", chance = 4.5 },
-		{ "meat", chance = 20 },
 		{ "ham", chance = 20.12 },
-		{ "worm", chance = 3, count = 3 },
+		{ "meat", chance = 20 },
 		{ "lump of dirt", chance = 10 },
-		{ "legion helmet", chance = 1.89 },
+		{ "mace", chance = 4.5 },
+		{ 3264, chance = 3 }, -- sword
+		{ "worm", chance = 3, count = 3 },
 	},
 
 	attacks = {
 		{ "melee", damage = { 0, 40 } },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.28,
+	armor = 8, defense = 10, mitigation = 0.44,
 })

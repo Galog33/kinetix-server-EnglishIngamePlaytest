@@ -1,5 +1,5 @@
 monster("Mitmah Seer", {
-	health = 4620, experience = 4580, speed = 140,
+	health = 4620, experience = 4900, speed = 140,
 	outfit = { look = 1710 },
 	race = "venom",
 	corpse = 44671,
@@ -40,7 +40,7 @@ monster("Mitmah Seer", {
 		{ "mitmahseekwave", damage = { 200, 400 }, chance = 20 },
 	},
 
-	armor = 45, defense = 40, mitigation = 2.02,
+	armor = 45, defense = 40, mitigation = 3.22,
 	defenses = {
 		{ heals = { 130, 210 }, chance = 5, effect = "blue magic" },
 	},

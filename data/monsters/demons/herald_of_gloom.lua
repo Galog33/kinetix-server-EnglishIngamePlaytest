@@ -20,7 +20,7 @@ monster("Herald of Gloom", {
 	},
 
 	loot = {
-		{ "midnight shard", chance = 1.886 },
+		{ "midnight shard", chance = 4.93 },
 	},
 
 	resists = { physical = -10, earth = 70, fire = 40, holy = -10, death = 10 },
@@ -32,7 +32,7 @@ monster("Herald of Gloom", {
 		{ element = "holy", damage = { 90, 170 }, chance = 24, range = 4, missile = "small holy" },
 	},
 
-	armor = 25, defense = 55, mitigation = 1.32,
+	armor = 25, defense = 55, mitigation = 2.09,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 20 }, every = 1, chance = 15, effect = "red magic" },
 		{ invisible = 10, every = 5, chance = 20, effect = "red magic" },

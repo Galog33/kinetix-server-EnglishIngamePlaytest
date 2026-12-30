@@ -1,8 +1,5 @@
 local npcHandler = npc("Elane", {
 	outfit = { look = 137, head = 96, body = 101, legs = 120, feet = 120, addons = 3 },
-	shop = {
-		{ "sniper gloves", sell = 2000 },
-	},
 	messages = {
 		greet = "Welcome to the paladins' guild, |PLAYERNAME|! How can I help you?",
 		farewell = "Bye, |PLAYERNAME|.",

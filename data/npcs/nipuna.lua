@@ -28,7 +28,6 @@ npc("Nipuna", {
 		runes = {
 			{ "animate dead rune", buy = 375 },
 			{ "avalanche rune", buy = 64 },
-			{ "blank rune", buy = 10 },
 			{ "chameleon rune", buy = 210 },
 			{ "convince creature rune", buy = 80 },
 			{ "cure poison rune", buy = 65 },
@@ -53,6 +52,7 @@ npc("Nipuna", {
 			{ "poison bomb rune", buy = 85 },
 			{ "poison field rune", buy = 21 },
 			{ "poison wall rune", buy = 52 },
+			{ "soulfire rune", buy = 46 },
 			{ "stalagmite rune", buy = 12 },
 			{ "stone shower rune", buy = 41 },
 			{ "sudden death rune", buy = 162 },
@@ -61,10 +61,12 @@ npc("Nipuna", {
 			{ "wild growth rune", buy = 160 },
 		},
 		wands = {
+			{ "chiller", id = 21350, buy = 250 },
 			{ "hailstorm rod", buy = 15000 },
 			{ "moonlight rod", buy = 1000 },
 			{ "necrotic rod", buy = 5000 },
 			{ "northwind rod", buy = 7500 },
+			{ "scorcher", id = 21348, buy = 250 },
 			{ "snakebite rod", buy = 500 },
 			{ "springsprout rod", buy = 18000 },
 			{ "terra rod", buy = 10000 },

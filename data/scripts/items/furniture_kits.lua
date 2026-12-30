@@ -5,6 +5,8 @@
 local items = include("items")
 local jack = include("quests/jack")
 
+local SNOWMAN = 10207
+
 -- These become a decoration kit, which the owner of a house unwraps there.
 local furniture = {
 	[2775] = 2374, [2776] = 2378, [2777] = 2360, [2778] = 2382, [2779] = 2366, -- chairs
@@ -45,11 +47,14 @@ on.use({
 		if jack.furnish(use.player, use.item) then
 			return
 		end
-		local tile = house_below(use.player, use.item)
-		if tile and use.item:pack(furniture[use.item:type()]) then
+		local tile, kind = house_below(use.player, use.item), use.item:type()
+		if tile and use.item:pack(furniture[kind]) then
 			world.effect(tile.position, "poff")
 			-- ASSUMED(15.40): players tell that buying them counts, not this.
 			use.player:count_toward("Interior Decorator", 1000)
+			if kind == SNOWMAN then
+				use.player:count_toward("The Snowman", 100)
+			end
 		end
 	end,
 })

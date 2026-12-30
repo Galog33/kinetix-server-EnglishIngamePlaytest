@@ -48,7 +48,7 @@ monster("Priestess", {
 		{ chance = 15, range = 7, missile = "poison" }, -- it only shows; the file of Canary has a condition without damage
 	},
 
-	armor = 30, defense = 15, mitigation = 1.32,
+	armor = 30, defense = 15, mitigation = 2.09,
 	defenses = {
 		{ heals = { 50, 80 }, chance = 15, effect = "blue magic" },
 	},

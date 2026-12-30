@@ -124,7 +124,8 @@ impl GameLogin {
 pub fn login_refused(reason: &str) -> Vec<u8> {
     let mut writer = Writer::new(opcode::LOGIN_REFUSED);
     writer.text(reason);
-    // ASSUMED(15.40): the client reads a reason code here; its values are unknown.
+    // What the client does next: 0 goes back to the characters, 1 to the
+    // password and 2 updates it.
     writer.u8(0);
     writer.into_bytes()
 }

@@ -21,28 +21,24 @@ monster("Vile Grandmaster", {
 	},
 
 	loot = {
-		{ 7364, chance = 1.21, count = 4 }, -- sniper arrow
-		{ 3031, chance = 75.41, count = 30 }, -- gold coin
+		{ 3031, chance = 100, count = 174 }, -- gold coin
 		{ 3035, chance = 75.41, count = 2 }, -- platinum coin
-		{ 3592, chance = 1.21 }, -- grapes
-		{ 3577, chance = 1.21, count = 2 }, -- meat
-		{ 239, chance = 1.21 }, -- great health potion
-		{ 3269, chance = 1.61 }, -- halberd
-		{ 3658, chance = 0.51 }, -- red rose
-		{ 3003, chance = 1.51 }, -- rope
-		{ 11510, chance = 0.91 }, -- scroll of heroic deeds
-		{ 11450, chance = 0.91 }, -- small notebook
-		{ 3030, chance = 0.81, count = 2 }, -- small ruby
-		{ 3029, chance = 0.81, count = 2 }, -- small sapphire
-		{ 3004, chance = 0.51 }, -- wedding ring
-		{ 5911, chance = 0.21 }, -- red piece of cloth
-		{ 3279, chance = 0.21 }, -- war hammer
-		{ 3381, chance = 0.31 }, -- crown armor
-		{ 3280, chance = 0.21 }, -- fire sword
-		{ 3385, chance = 0.31 }, -- crown helmet
+		{ 3577, chance = 9.56 }, -- meat
+		{ 11510, chance = 7.93 }, -- scroll of heroic deeds
+		{ 239, chance = 7.11 }, -- great health potion
+		{ 3004, chance = 5.04 }, -- wedding ring
+		{ 3030, chance = 3.6 }, -- small ruby
+		{ 3029, chance = 3.58 }, -- small sapphire
+		{ 11450, chance = 2.4 }, -- small notebook
+		{ 5911, chance = 2.12 }, -- red piece of cloth
+		{ 3279, chance = 2.07 }, -- war hammer
+		{ 3381, chance = 1.14 }, -- crown armor
+		{ 3280, chance = 0.83 }, -- fire sword
+		{ 3382, chance = 0.772 }, -- crown legs
+		{ 3385, chance = 0.646 }, -- crown helmet
 		{ 3419, chance = 0.21 }, -- crown shield
-		{ 3382, chance = 0.11 }, -- crown legs
 		{ 3055, chance = 0.21 }, -- platinum amulet
+		{ "piggy bank", chance = 0.154 },
 	},
 
 	resists = { physical = 20, energy = 25, earth = 25, fire = 25, ice = 10, holy = 50 },
@@ -54,7 +50,7 @@ monster("Vile Grandmaster", {
 		{ over_time = { condition = "bleeding", total = { 150, 225 }, every = 2 }, chance = 20, radius = 4, effect = "blood", missile = "throwing knife", aim = "target" },
 	},
 
-	armor = 40, defense = 50, mitigation = 1.48,
+	armor = 40, defense = 50, mitigation = 2.35,
 	defenses = {
 		{ heals = { 220, 280 }, every = 4, chance = 15, effect = "blue magic" },
 	},

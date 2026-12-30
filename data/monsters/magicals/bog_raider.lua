@@ -18,14 +18,14 @@ monster("Bog Raider", {
 
 	loot = {
 		{ "gold coin", chance = 92.09, count = 105 },
-		{ "plate legs", chance = 0.2 },
+		{ "boggy dreads", chance = 9.87 },
 		{ "great health potion", chance = 2.03 },
+		{ "plate legs", chance = 2.02 },
 		{ "great spirit potion", chance = 2.01 },
+		{ "springsprout rod", chance = 1.02 },
 		{ "ultimate health potion", chance = 0.75 },
 		{ "belted cape", chance = 0.58 },
 		{ "paladin armor", chance = 0.14 },
-		{ "springsprout rod", chance = 1.02 },
-		{ "boggy dreads", chance = 9.87 },
 	},
 
 	resists = { physical = -5, energy = -10, earth = 30, fire = 85, ice = -5, holy = -5, death = 5 },
@@ -39,7 +39,7 @@ monster("Bog Raider", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 15, range = 7, effect = "small plants" },
 	},
 
-	armor = 20, mitigation = 0.78,
+	armor = 20, mitigation = 1.22,
 	defenses = {
 		{ heals = { 65, 95 }, chance = 10, effect = "blue magic" },
 	},

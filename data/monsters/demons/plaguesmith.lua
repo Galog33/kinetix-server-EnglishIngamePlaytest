@@ -15,34 +15,35 @@ monster("Plaguesmith", {
 	says = { "You are looking a bit feverish!", "You don't look that good!", "Hachoo!", "Cough Cough" },
 
 	loot = {
-		{ "emerald bangle", chance = 0.341 },
-		{ "silver brooch", chance = 2 },
+		{ 3122, chance = 60, count = 2 }, -- dirty cape
 		{ "gold coin", chance = 50, count = 100 },
-		{ "gold coin", chance = 40, count = 100 },
 		{ "gold coin", chance = 50, count = 65 },
-		{ "small amethyst", chance = 5, count = 3 },
-		{ "platinum coin", chance = 7.142, count = 2 },
-		{ 3092, chance = 4.347 }, -- axe ring
-		{ 3093, chance = 4.761 }, -- club ring
-		{ "piece of iron", chance = 20 },
-		{ "mouldy cheese", chance = 50 },
-		{ 3122, chance = 60 }, -- dirty cape
-		{ "two handed sword", chance = 20 },
-		{ "war hammer", chance = 2.127 },
+		{ "mouldy cheese", chance = 50, count = 2 },
+		{ "gold coin", chance = 40, count = 100 },
 		{ "morning star", chance = 29 },
+		{ "piece of iron", chance = 20, count = 2 },
+		{ "two handed sword", chance = 20 },
 		{ "battle hammer", chance = 20 },
-		{ "hammer of wrath", chance = 0.952 },
-		{ "knight legs", chance = 6.25 },
 		{ "steel shield", chance = 20 },
-		{ "steel boots", chance = 1.123 },
-		{ "piece of royal steel", chance = 1.234 },
-		{ "piece of hell steel", chance = 1.01 },
-		{ "piece of draconian steel", chance = 1.03 },
 		{ "soul orb", chance = 11.111 },
-		{ "demonic essence", chance = 9.033 },
-		{ "onyx arrow", chance = 7.692, count = 4 },
 		{ "great health potion", chance = 10 },
-		{ 8896, chance = 0.54 }, -- slightly rusted armor
+		{ "demonic essence", chance = 9.033 },
+		{ 8896, chance = 7.97 }, -- slightly rusted armor
+		{ "onyx arrow", chance = 7.692, count = 4 },
+		{ "platinum coin", chance = 7.142, count = 2 },
+		{ "knight legs", chance = 6.25 },
+		{ "small amethyst", chance = 5, count = 3 },
+		{ 3093, chance = 4.761 }, -- club ring
+		{ 3092, chance = 4.347 }, -- axe ring
+		{ "war hammer", chance = 2.127 },
+		{ "silver brooch", chance = 2 },
+		{ "steel boots", chance = 1.123 },
+		{ "piece of draconian steel", chance = 1.03 },
+		{ "piece of hell steel", chance = 1.01 },
+		{ "piece of royal steel", chance = 0.981 },
+		{ "hammer of wrath", chance = 0.952 },
+		{ "emerald bangle", chance = 0.341 },
+		{ "war horn", chance = 0.102 },
 	},
 
 	resists = { energy = -10, earth = 100, fire = 30, ice = 20, holy = -10, death = 10 },
@@ -55,7 +56,7 @@ monster("Plaguesmith", {
 		{ slows = { by = 0.8, lasts = 30 }, chance = 15, radius = 4, effect = "poison area" },
 	},
 
-	armor = 30, defense = 40, mitigation = 1.32,
+	armor = 30, defense = 40, mitigation = 2.09,
 	defenses = {
 		{ heals = { 200, 280 }, chance = 10, effect = "blue magic" },
 		{ hastens = { by = 0.44, lasts = 5 }, chance = 15, effect = "red magic" },

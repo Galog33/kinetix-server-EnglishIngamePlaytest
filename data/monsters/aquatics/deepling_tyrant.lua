@@ -43,7 +43,7 @@ monster("Deepling Tyrant", {
 		{ element = "drown", damage = { 180, 215 }, chance = 15, range = 7, effect = "energy loss", missile = "spear" },
 	},
 
-	armor = 54, defense = 45, mitigation = 1.65,
+	armor = 54, defense = 45, mitigation = 2.63,
 	defenses = {
 		{ heals = { 200, 400 }, chance = 15, effect = "blue magic" },
 	},

@@ -14,7 +14,6 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
         let coins = world.coins(who.0);
         (coins.regular, coins.transferable, coins.reserved)
     })?;
-    natives.ask("world_name", |world, (): ()| world.name.to_string())?;
     natives.change("set_sex", |world, (who, is_male): (Who, bool)| {
         world.set_sex(who.0, is_male);
     })?;

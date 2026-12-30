@@ -11,10 +11,11 @@ monster("Lacewing Moth", {
 	},
 
 	resists = { ice = 30 },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 5 } },
 	},
 
-	armor = 42, mitigation = 1.04,
+	armor = 42, mitigation = 1.65,
 })

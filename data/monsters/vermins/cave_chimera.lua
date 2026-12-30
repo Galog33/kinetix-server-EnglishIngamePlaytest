@@ -11,18 +11,20 @@ monster("Cave Chimera", {
 
 	distance = 4, steady = 70,
 
+	says = { "Gruaaar!", "Ssssluurp!" },
+
 	loot = {
-		{ "platinum coin", chance = 61.25, count = 24 },
+		{ "platinum coin", chance = 100, count = 24 },
 		{ "great spirit potion", chance = 22.068, count = 2 },
-		{ "ultimate health potion", chance = 17.5, count = 4 },
-		{ "gold ingot", chance = 16.739, count = 2 },
-		{ "violet crystal shard", chance = 5.329, count = 3 },
+		{ "ultimate health potion", chance = 17.5 },
+		{ "gold ingot", chance = 16.739 },
 		{ "violet gem", chance = 6.09 },
+		{ "violet crystal shard", chance = 5.329 },
 		{ "cave chimera leg", chance = 3.806 },
 		{ "cave chimera head", chance = 3.045 },
-		{ 281, chance = 1.522 }, -- giant shimmering pearl (green)
 		{ "yellow gem", chance = 2.328 },
 		{ "glacier amulet", chance = 2.17 },
+		{ 281, chance = 1.522 }, -- giant shimmering pearl (green)
 		{ 23529, chance = 1.505 }, -- ring of blue plasma
 		{ "glacier kilt", chance = 1.348 },
 		{ "gold ring", chance = 1.251 },
@@ -44,7 +46,7 @@ monster("Cave Chimera", {
 		{ element = "ice", damage = { 750, 850 }, chance = 40, range = 4, missile = "ice" },
 	},
 
-	armor = 60, defense = 60, mitigation = 1.88,
+	armor = 60, defense = 60, mitigation = 2.99,
 	defenses = {
 		{ heals = { 200, 700 }, chance = 15, effect = "blue magic" },
 	},

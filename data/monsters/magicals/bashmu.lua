@@ -11,16 +11,18 @@ monster("Bashmu", {
 	prefers = { nearest = 70, most_harmful = 30 },
 	steady = 70,
 
+	says = { "Hsssssss!", "Hiss!", "*rattle*" },
+
 	loot = {
 		{ "platinum coin", chance = 69.35, count = 24 },
 		{ "guardian halberd", chance = 9.16 },
 		{ "bashmu feather", chance = 5.32 },
 		{ "bashmu tongue", chance = 4.95 },
 		{ "sacred tree amulet", chance = 4.28 },
-		{ "great spirit potion", chance = 3.84, count = 4 },
-		{ "green crystal shard", chance = 3.47, count = 3 },
-		{ "blue crystal shard", chance = 2.95, count = 3 },
-		{ "small diamond", chance = 2.95, count = 6 },
+		{ "great spirit potion", chance = 3.84 },
+		{ "green crystal shard", chance = 3.47 },
+		{ "blue crystal shard", chance = 2.95 },
+		{ "small diamond", chance = 2.95 },
 		{ "violet gem", chance = 2.73 },
 		{ "bashmu fang", chance = 2.07 },
 		{ "rainbow quartz", chance = 1.77 },
@@ -43,7 +45,7 @@ monster("Bashmu", {
 		{ element = "earth", damage = { 400, 800 }, chance = 20, range = 7, missile = "earth arrow" },
 	},
 
-	armor = 72, defense = 72, mitigation = 2.16,
+	armor = 72, defense = 72, mitigation = 3.45,
 	defenses = {
 		{ heals = { 250, 500 }, chance = 15, effect = "blue magic" },
 		{ hastens = { by = 0.34, lasts = 5 }, chance = 15, effect = "red magic" },

@@ -21,6 +21,8 @@ monster("Ron the Ripper", {
 		{ 3577, chance = 18 }, -- meat
 		{ 5926, chance = 18 }, -- pirate backpack
 		{ 3028, chance = 9 }, -- small diamond
+		{ "double axe", chance = 6.4 }, -- ASSUMED(15.40): the chance
+		{ "very old piece of paper", chance = 3 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -30,7 +32,7 @@ monster("Ron the Ripper", {
 		{ element = "physical", damage = { 0, 160 }, every = 4, chance = 60, missile = "throwing knife" },
 	},
 
-	armor = 35, defense = 50, mitigation = 1.2,
+	armor = 35, defense = 50, mitigation = 1.91,
 	defenses = {
 		{ heals = { 50, 150 }, every = 4, chance = 25, effect = "blue magic" },
 	},

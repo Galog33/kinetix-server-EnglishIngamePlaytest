@@ -18,7 +18,7 @@ local npcHandler = npc("Guide Tiko", {
 		walkaway = "Good bye.",
 		farewell = "Good bye and enjoy your stay in Port Hope, |PLAYERNAME|",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple is in the north-eastern part of town, left of the depot. The priest there has a little alcohol problem, though. It's sad." },
 		{ "bank", text = "Our bank can be found one floor above the depot. Just talk to Ferks." },
@@ -27,7 +27,7 @@ local npcHandler = npc("Guide Tiko", {
 		{ "job", text = "I'll help you not to get lost in Port Hope. I can mark important locations on your map and give you some information about the town and the world status." },
 		{ "town", text = "The inhabitants of Port Hope are bravely facing the constant threat from the jungle. The town is built on pile dwellings and most shops are close to each other." },
 		{ "name", text = "I'm Tiko and your guide today. Have a good day!" },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -48,6 +48,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Tiko", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

@@ -30,5 +30,5 @@ monster("Troll-Trained Salamander", {
 		{ element = "earth", damage = { 4, 6 }, chance = 11, range = 5, effect = "poison hit", missile = "small earth" },
 	},
 
-	armor = 1, mitigation = 0.15,
+	armor = 1, mitigation = 0.24,
 })

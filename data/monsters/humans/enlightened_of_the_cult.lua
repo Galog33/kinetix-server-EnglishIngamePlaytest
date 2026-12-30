@@ -19,24 +19,25 @@ monster("Enlightened of the Cult", {
 	},
 
 	loot = {
+		{ "gold coin", chance = 64.55, count = 92 },
+		{ "cultish mask", chance = 10.25 },
 		{ 2828, chance = 0.91 }, -- book
-		{ "piggy bank", chance = 0.13 },
+		{ "cultish symbol", chance = 0.89 },
+		{ "protection amulet", chance = 0.79 },
+		{ "strong mana potion", chance = 0.74 },
 		{ "small sapphire", chance = 0.55 },
-		{ "gold coin", chance = 64.55, count = 70 },
+		{ 6090, chance = 0.49 }, -- music sheet
 		{ 3051, chance = 0.45 }, -- energy ring
+		{ "pirate voodoo doll", chance = 0.43 },
+		{ "skull staff", chance = 0.35 },
 		{ "platinum amulet", chance = 0.2 },
 		{ "wand of inferno", chance = 0.18 },
-		{ "protection amulet", chance = 0.79 },
-		{ "skull staff", chance = 0.35 },
-		{ "blue robe", chance = 0.04 },
+		{ "piggy bank", chance = 0.13 },
 		{ "jewelled backpack", chance = 0.1 },
-		{ "pirate voodoo doll", chance = 0.43 },
-		{ 6090, chance = 0.49 }, -- music sheet
 		{ "amber staff", chance = 0.1 },
-		{ "strong mana potion", chance = 0.74 },
-		{ "cultish mask", chance = 10.25 },
-		{ "cultish symbol", chance = 0.89 },
 		{ "broken key ring", chance = 0.1 },
+		{ "mysterious voodoo skull", chance = 0.0774 },
+		{ "blue robe", chance = 0.04 },
 	},
 
 	resists = { physical = -5, energy = -5, ice = 20, holy = 20, death = -5 },
@@ -49,7 +50,7 @@ monster("Enlightened of the Cult", {
 		{ slows = { by = 0.36, lasts = 6 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 40, defense = 25, mitigation = 1.18,
+	armor = 40, defense = 25, mitigation = 1.87,
 	defenses = {
 		{ heals = { 60, 90 }, chance = 25, effect = "blue magic" },
 		{ invisible = 10, chance = 15, effect = "yellow rings" },

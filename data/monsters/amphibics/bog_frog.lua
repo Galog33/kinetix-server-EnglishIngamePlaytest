@@ -2,7 +2,7 @@ monster("Bog Frog", {
 	health = 25, experience = 0, speed = 160,
 	outfit = { look = 412 },
 	corpse = 6079,
-	illusionable = true, pushes_creatures = false, prey = false,
+	pushes_items = false, illusionable = true, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 738, class = "amphibic", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -15,5 +15,5 @@ monster("Bog Frog", {
 
 	says = { "Ribbit!", "Ribbit! Ribbit!" },
 
-	armor = 2, defense = 5, mitigation = 0.15,
+	armor = 2, defense = 5, mitigation = 0.24,
 })

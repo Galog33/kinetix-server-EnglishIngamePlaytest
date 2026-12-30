@@ -1,6 +1,13 @@
 local npcHandler = npc("Lokur", {
 	job = "banker",
 	outfit = { look = 160, head = 57, body = 79, legs = 79, feet = 95 },
+	shop = {
+		{ "label", id = 3507, buy = 1 },
+		{ "letter", id = 3505, buy = 8 },
+		{ "letter", id = 3505, buy = 5, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 3 } },
+		{ "parcel", id = 3503, buy = 15 },
+		{ "parcel", id = 3503, buy = 10, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 3 } },
+	},
 	says = { "Don't forget to deposit your money here in the Tibian Bank before you head out for adventure." },
 	messages = {
 		greet = "Yes? What may I do for you, |PLAYERNAME|? Bank business, perhaps?",

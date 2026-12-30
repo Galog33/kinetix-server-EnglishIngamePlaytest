@@ -158,7 +158,7 @@ return function(folder)
 	parts.difficulty.read(folder)
 	parts.soulpit.read(folder)
 	parts.storages.read(folder)
-	for _, problem in ipairs(native.mark_map(folder .. "/systems")) do
+	for _, problem in ipairs(native.mark_places(folder .. "/systems")) do
 		native.log("warn", "map: " .. problem)
 	end
 	classes.close()

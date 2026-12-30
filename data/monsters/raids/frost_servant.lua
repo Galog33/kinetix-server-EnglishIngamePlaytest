@@ -17,7 +17,7 @@ monster("Frost Servant", {
 		{ "melee", skill = 140, attack = 40 },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.7,
+	armor = 25, defense = 25, mitigation = 1.12,
 	defenses = {
 		{ "hirintror summon", chance = 18 },
 	},

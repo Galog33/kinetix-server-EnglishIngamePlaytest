@@ -45,7 +45,7 @@ monster("Lizard Dragon Priest", {
 		{ over_time = { condition = "poison", total = { 320, 400 }, every = 2 }, chance = 15, range = 7, radius = 1, effect = "poison area", missile = "poison", aim = "target" },
 	},
 
-	armor = 22, defense = 15, mitigation = 0.78,
+	armor = 22, defense = 15, mitigation = 1.22,
 	defenses = {
 		{ heals = { 200, 300 }, chance = 30, effect = "blue magic" },
 		{ invisible = 10, chance = 15, effect = "blue magic" },

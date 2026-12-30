@@ -1,0 +1,68 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Upper Roshamuul"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "U10_30.UpperRoshamuul.Started", at = 1 }
+
+# ASSUMED(15.40): the words of all of them.
+
+[[missions]]
+number = 10537
+name = "Broken Dreams"
+follows = "U10_30.UpperRoshamuul.Mend"
+from = 1
+to = 3
+[missions.texts]
+1 = "You freed {U10_30.UpperRoshamuul.MendCount} of 3 butterflies from broken dreams."
+2 = "You were thanked for it. Your reward waits for you."
+
+[[missions]]
+number = 10538
+name = "Bad Dreams"
+follows = "U10_30.UpperRoshamuul.Soothe"
+from = 1
+to = 3
+[missions.texts]
+1 = "You soothed {U10_30.UpperRoshamuul.SootheCount} of 5 bad dreams."
+2 = "You were thanked for it. Your reward waits for you."
+
+[[missions]]
+number = 10539
+name = "Retched Beginning"
+follows = "U10_30.UpperRoshamuul.Horrors"
+from = 1
+to = 3
+[missions.texts]
+1 = "You killed {U10_30.UpperRoshamuul.HorrorsCount} of 100 retching horrors."
+2 = "You were thanked for it. Your reward waits for you."
+
+[[missions]]
+number = 10540
+name = "Face Your Fears"
+follows = "U10_30.UpperRoshamuul.Fears"
+from = 1
+to = 3
+[missions.texts]
+1 = "You killed {U10_30.UpperRoshamuul.FearsCount} of 500 choking fears."
+2 = "You were thanked for it. Your reward waits for you."
+
+[[missions]]
+number = 10541
+name = "Not Afraid Of The Dark"
+follows = "U10_30.UpperRoshamuul.Terrors"
+from = 1
+to = 3
+[missions.texts]
+1 = "You killed {U10_30.UpperRoshamuul.TerrorsCount} of 100 terrorsleeps."
+2 = "You were thanked for it. Your reward waits for you."
+
+[[missions]]
+number = 10542
+name = "Waters of Life"
+follows = "U10_30.UpperRoshamuul.Waters"
+from = 1
+to = 3
+[missions.texts]
+1 = "Power up the three water wheels of the cistern and make the shiversleeps dream."
+2 = "The water flows again. Tell Morax."

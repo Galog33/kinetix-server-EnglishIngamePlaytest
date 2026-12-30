@@ -17,7 +17,7 @@ local npcHandler = npc("Guide Behil", {
 		walkaway = "Good bye.",
 		farewell = "Daraman's blessings, enjoy your stay in Darashia, |PLAYERNAME|",
 	},
-	answers = {
+	answers = include("world_changes").guide({
 		{ "information", text = "Currently, I can tell you all about the town, its temple, the bank, shops, spell trainers and the depot, as well as about the world status." },
 		{ "temple", text = "The temple is a few floors over the depot. Just walk up the numerous stairs there." },
 		{ "bank", text = "Muzir takes care of our bank business. His office is in the north-western part of the caliph's palace." },
@@ -26,7 +26,7 @@ local npcHandler = npc("Guide Behil", {
 		{ "job", text = "I'll show you around Darashia if you like. I can mark important locations on your map and give you some information about the town and the world status." },
 		{ "town", text = "Darashia is an oriental settlement ruled by Caliph Kazzan Ibn Gadral. We have a lot of shops, carpet travel and a rotworm plague, that sums it about up." },
 		{ "name", text = "My name is Behil. Glad to be your guide." },
-	},
+	}),
 })
 
 local function creatureSayCallback(npc, creature, type, message)
@@ -47,6 +47,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			mark = configMarks[i]
 			player:addMapMark(mark.position, mark.markId, mark.description)
 		end
+		player:own():collect_toward("Territorial", "Behil", 10)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) >= 1 then
 		npcHandler:say("Well, nothing wrong about exploring the town on your own. Let me know if you need something!", npc, creature)

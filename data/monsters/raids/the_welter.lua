@@ -13,25 +13,26 @@ monster("The Welter", {
 	shouts = { "FCHHHHH" },
 
 	loot = {
-		{ 19083, chance = 0.2 }, -- silver raid token
-		{ 19356, chance = 0.2 }, -- triple bolt crossbow
-		{ 3369, chance = 2 }, -- warrior helmet
-		{ 19357, chance = 0.5 }, -- shrunken head necklace
-		{ 3079, chance = 1 }, -- boots of haste
-		{ 3436, chance = 2 }, -- medusa shield
-		{ 3284, chance = 2 }, -- ice rapier
 		{ 3029, chance = 20, count = 2 }, -- small sapphire
-		{ 3370, chance = 3 }, -- knight armor
 		{ 236, chance = 20, count = 2 }, -- strong health potion
-		{ 9302, chance = 1 }, -- sacred tree amulet
 		{ 3081, chance = 20 }, -- stone skin amulet
-		{ 9058, chance = 0.8 }, -- gold ingot
-		{ 3392, chance = 0.5 }, -- royal helmet
-		{ 281, chance = 0.6 }, -- giant shimmering pearl (green)
-		{ 4839, chance = 2 }, -- hydra egg
 		{ 237, chance = 20, count = 2 }, -- strong mana potion
 		{ 3035, chance = 20, count = 10 }, -- platinum coin
 		{ 3031, chance = 20, count = 100 }, -- gold coin
+		{ 3370, chance = 3 }, -- knight armor
+		{ 3369, chance = 2 }, -- warrior helmet
+		{ 3436, chance = 2 }, -- medusa shield
+		{ 3284, chance = 2 }, -- ice rapier
+		{ 4839, chance = 2 }, -- hydra egg
+		{ 3079, chance = 1 }, -- boots of haste
+		{ 9302, chance = 1 }, -- sacred tree amulet
+		{ 9058, chance = 0.8 }, -- gold ingot
+		{ "spellbook of mind control", chance = 0.73 }, -- ASSUMED(15.40): the chance
+		{ 281, chance = 0.6 }, -- giant shimmering pearl (green)
+		{ 19357, chance = 0.5 }, -- shrunken head necklace
+		{ 3392, chance = 0.5 }, -- royal helmet
+		{ 19083, chance = 0.2 }, -- silver raid token
+		{ 19356, chance = 0.2 }, -- triple bolt crossbow
 	},
 
 	resists = { ice = 50, death = 25 },

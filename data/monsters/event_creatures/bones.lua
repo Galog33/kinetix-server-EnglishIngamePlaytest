@@ -13,18 +13,21 @@ monster("Bones", {
 
 	loot = {
 		{ "gold coin", count = 100 },
+		{ "platinum coin", chance = 82, count = 4 }, -- ASSUMED(15.40): the chance
 		{ "gold coin", chance = 50, count = 90 },
-		{ 3091, chance = 10 }, -- sword ring
-		{ "broadsword", chance = 4 },
-		{ "magic plate armor", chance = 2 },
-		{ "spectral stone", chance = 0.8 },
 		{ "skull helmet", chance = 50 },
-		{ "soul orb", chance = 10 },
-		{ 6299, chance = 4 }, -- death ring
-		{ "demonic essence", chance = 1.538 },
-		{ 6570, chance = 5.538, count = 3 }, -- surprise bag
-		{ 6571, chance = 1.538 }, -- surprise bag
 		{ "dragonbone staff", chance = 50 },
+		{ 3091, chance = 10 }, -- sword ring
+		{ "soul orb", chance = 10 },
+		{ "small sapphire", chance = 8, count = 2 }, -- ASSUMED(15.40): the chance
+		{ 6570, chance = 5.538, count = 3 }, -- surprise bag
+		{ "broadsword", chance = 4 },
+		{ 6299, chance = 4 }, -- death ring
+		{ "magic plate armor", chance = 2 },
+		{ "demonic essence", chance = 1.538 },
+		{ 6571, chance = 1.538 }, -- surprise bag
+		{ "life crystal", chance = 1.1 }, -- ASSUMED(15.40): the chance
+		{ "spectral stone", chance = 0.8 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -35,7 +38,7 @@ monster("Bones", {
 		{ element = "death", damage = { 180, 500 }, every = 3, chance = 34, range = 1, radius = 1, missile = "death", aim = "target" },
 	},
 
-	armor = 50, defense = 55, mitigation = 2,
+	armor = 50, defense = 55, mitigation = 3.19,
 	defenses = {
 		{ heals = { 60, 100 }, every = 5, chance = 25, effect = "blue magic" },
 	},

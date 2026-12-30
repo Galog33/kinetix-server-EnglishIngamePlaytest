@@ -11,7 +11,7 @@ monster("White Shade", {
 	},
 
 	prefers = { nearest = 100 },
-	distance = 4, flees_below = 30,
+	distance = 4,
 
 	says = {
 		"Leave this place... save yourself...",
@@ -21,6 +21,7 @@ monster("White Shade", {
 
 	loot = {
 		{ "white piece of cloth", chance = 3.37 },
+		{ "stone skin amulet", chance = 1.14 },
 	},
 
 	resists = { physical = 95, earth = 100, ["life drain"] = 100, drown = 100, holy = -10, death = 100 },
@@ -32,7 +33,7 @@ monster("White Shade", {
 		{ slows = { by = 0.4, lasts = 3 }, chance = 5, radius = 4, effect = "hit area" },
 	},
 
-	armor = 10, defense = 15, mitigation = 0.51,
+	armor = 10, defense = 15, mitigation = 0.8,
 	defenses = {
 		{ invisible = 10, chance = 5, effect = "blue magic" },
 	},

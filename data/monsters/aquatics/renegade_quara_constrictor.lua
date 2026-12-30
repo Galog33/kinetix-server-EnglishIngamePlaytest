@@ -19,7 +19,7 @@ monster("Renegade Quara Constrictor", {
 		{ "quara tentacle", chance = 15.24 },
 		{ "mind stone", chance = 6.88 },
 		{ 3098, chance = 5.58 }, -- ring of healing
-		{ "great mana potion", chance = 5.39, count = 5 },
+		{ "great mana potion", chance = 5.39 },
 		{ "shrimp", chance = 5.3, count = 4 },
 		{ "small amethyst", chance = 5.2, count = 2 },
 		{ "small ruby", chance = 4.65, count = 2 },
@@ -32,7 +32,6 @@ monster("Renegade Quara Constrictor", {
 	},
 
 	resists = { energy = -25, earth = -10, fire = 100, drown = 100, ice = 100 },
-	immune = { "paralysis" },
 
 	attacks = {
 		{ "melee", skill = 60, attack = 40, effect = "blood" },
@@ -40,7 +39,7 @@ monster("Renegade Quara Constrictor", {
 		{ "quara constrictor electrify", chance = 10, range = 1 },
 	},
 
-	armor = 35, defense = 20, mitigation = 1.04,
+	armor = 35, defense = 20, mitigation = 1.65,
 	defenses = {
 		{ heals = { 150, 300 }, every = 3, chance = 35, effect = "blue magic" },
 	},

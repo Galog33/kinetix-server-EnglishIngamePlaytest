@@ -15,7 +15,7 @@ monster("Stabilizing Dread Intruder", {
 
 	loot = {
 		{ 3031, count = 100 }, -- gold coin
-		{ 3035, chance = 20, count = 5 }, -- platinum coin
+		{ 3035, chance = 86.4, count = 5 }, -- platinum coin
 		{ 23535, chance = 12.2 }, -- energy bar
 		{ 238, chance = 10.8 }, -- great mana potion
 		{ 23513, chance = 9.8 }, -- strange proto matter
@@ -24,12 +24,13 @@ monster("Stabilizing Dread Intruder", {
 		{ 7643, chance = 8.7 }, -- ultimate health potion
 		{ 23545, chance = 8.7 }, -- energy drink
 		{ 7642, chance = 8.7 }, -- great spirit potion
+		{ 16120, chance = 5.31 }, -- violet crystal shard
+		{ 16125, chance = 5.27 }, -- cyan crystal fragment
 		{ 3033, chance = 5, count = 2 }, -- small amethyst
 		{ 16124, chance = 4.8 }, -- blue crystal splinter
 		{ 3029, chance = 4.4, count = 2 }, -- small sapphire
-		{ 16120, chance = 4.2 }, -- violet crystal shard
 		{ 3030, chance = 3.4, count = 2 }, -- small ruby
-		{ 16125, chance = 3.3 }, -- cyan crystal fragment
+		{ "violet gem", chance = 0.195 },
 	},
 
 	resists = { physical = -5, energy = 80, fire = 20, ice = 5, holy = -5, death = 70 },
@@ -41,7 +42,7 @@ monster("Stabilizing Dread Intruder", {
 		{ "dread intruder wave", damage = { 350, 450 }, chance = 25 },
 	},
 
-	armor = 46, defense = 50, mitigation = 1.37,
+	armor = 46, defense = 50, mitigation = 2.18,
 	defenses = {
 		{ heals = { 80, 120 }, chance = 5, effect = "blue magic" },
 	},

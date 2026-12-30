@@ -4,7 +4,6 @@ monster("Lava Golem", {
 	race = "fire",
 	corpse = 15988,
 	light = { level = 10, color = 206 },
-	pushes_items = false, prey = false,
 
 	bestiary = {
 		number = 884, class = "construct", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
@@ -61,5 +60,5 @@ monster("Lava Golem", {
 		{ element = "fire", damage = { 280, 350 }, chance = 30, radius = 3, effect = "burning" },
 	},
 
-	armor = 84, defense = 60, mitigation = 2.51,
+	armor = 84, defense = 60, mitigation = 4.01,
 })

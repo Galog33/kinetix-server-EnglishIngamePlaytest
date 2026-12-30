@@ -38,5 +38,5 @@ monster("Barbarian Headsplitter", {
 		{ element = "physical", damage = { 0, 60 }, chance = 15, range = 7, radius = 1, missile = "whirling axe", aim = "target" },
 	},
 
-	armor = 7, mitigation = 0.36,
+	armor = 7, mitigation = 0.56,
 })

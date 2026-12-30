@@ -1,5 +1,5 @@
 monster("Two-Headed Turtle", {
-	health = 5010, experience = 2930, speed = 170,
+	health = 5010, experience = 3310, speed = 170,
 	outfit = { look = 1535 },
 	corpse = 39212,
 	pushes_creatures = false,
@@ -49,5 +49,5 @@ monster("Two-Headed Turtle", {
 		{ element = "physical", damage = { 100, 300 }, every = 3, chance = 45, range = 1, radius = 1, effect = "explosion", aim = "target" },
 	},
 
-	armor = 72, defense = 72, mitigation = 2.02,
+	armor = 72, defense = 72, mitigation = 3.22,
 })

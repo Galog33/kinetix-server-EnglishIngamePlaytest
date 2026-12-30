@@ -1,5 +1,5 @@
 monster("Undertaker", {
-	health = 20100, experience = 13543, speed = 205,
+	health = 20100, experience = 14560, speed = 205,
 	outfit = { look = 1551 },
 	race = "venom",
 	corpse = 39295,
@@ -16,7 +16,7 @@ monster("Undertaker", {
 	loot = {
 		{ "Great Spirit Potion", chance = 30.66, count = 3 },
 		{ "Undertaker Fangs", chance = 25.74 },
-		{ "Crystal Coin", chance = 15.1, count = 3 },
+		{ "Crystal Coin", chance = 11.7, count = 3 },
 		{ "Spider Silk", chance = 3.52 },
 		{ "Terra Boots", chance = 3.39 },
 		{ "Blue Crystal Shard", chance = 1.84 },
@@ -40,5 +40,5 @@ monster("Undertaker", {
 		{ "root wave", chance = 5 },
 	},
 
-	armor = 77, defense = 110, mitigation = 2.22,
+	armor = 77, defense = 110, mitigation = 3.54,
 })

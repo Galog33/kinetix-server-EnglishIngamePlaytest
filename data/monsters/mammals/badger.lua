@@ -2,7 +2,7 @@ monster("Badger", {
 	health = 23, experience = 5, speed = 70,
 	outfit = { look = 105 },
 	corpse = 6034,
-	mana = 200, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
+	pushes_items = false, pushable = true, mana = 200, summonable = true, convinceable = true, illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 105, class = "mammal", kills = { 10, 100, 250 }, points = 5, stars = 1,
@@ -24,5 +24,5 @@ monster("Badger", {
 		{ "melee", damage = { 0, 12 } },
 	},
 
-	armor = 1, defense = 5, mitigation = 0.07,
+	armor = 1, defense = 5, mitigation = 0.12,
 })

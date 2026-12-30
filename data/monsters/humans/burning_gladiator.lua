@@ -17,23 +17,23 @@ monster("Burning Gladiator", {
 
 	loot = {
 		{ "platinum coin", count = 3 },
-		{ "fafnar symbol", chance = 6.6 },
+		{ "fafnar symbol", chance = 10.2 },
+		{ "dragon necklace", chance = 5.91 },
 		{ 31433, chance = 5.6 }, -- secret instruction
 		{ 31435, chance = 5.6 }, -- secret instruction
 		{ 31436, chance = 5.6 }, -- secret instruction
-		{ "dragon necklace", chance = 4.7 },
+		{ "strange talisman", chance = 5.17 },
+		{ "magma boots", chance = 4.32 },
 		{ "lightning pendant", chance = 4.1 },
+		{ "lightning headband", chance = 4.09 },
 		{ "magma amulet", chance = 3.7 },
-		{ "strange talisman", chance = 3 },
-		{ "magma boots", chance = 2.7 },
+		{ "lightning legs", chance = 3.52 },
 		{ 31331, chance = 2.4 }, -- empty honey glass
 		{ "elven amulet", chance = 2.1 },
-		{ "lightning legs", chance = 2 },
-		{ "lightning headband", chance = 1.7 },
 		{ "lightning boots", chance = 1.4 },
-		{ "spellweaver's robe", chance = 0.85 },
-		{ 31369, chance = 0.57 }, -- gryphon mask
-		{ "sea horse figurine", chance = 0.14 },
+		{ "spellweaver's robe", chance = 1.22 },
+		{ "golden mask", chance = 0.766 },
+		{ "sea horse figurine", chance = 0.608 },
 	},
 
 	resists = { physical = 20, energy = 20, fire = 30, ice = -20 },
@@ -47,5 +47,5 @@ monster("Burning Gladiator", {
 		{ element = "energy", damage = { 300, 500 }, chance = 10, length = 3, effect = "energy hit" },
 	},
 
-	armor = 89, defense = 40, mitigation = 2.45,
+	armor = 89, defense = 40, mitigation = 3.92,
 })

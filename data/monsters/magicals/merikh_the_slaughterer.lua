@@ -39,7 +39,7 @@ monster("Merikh the Slaughterer", {
 		--electrifies
 	},
 
-	mitigation = 1.29,
+	mitigation = 2.06,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 15, effect = "blue magic" },
 	},

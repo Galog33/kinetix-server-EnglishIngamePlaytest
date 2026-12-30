@@ -37,7 +37,7 @@ monster("Hacker", {
 		{ "melee", damage = { 0, 83 }, every = 1 },
 	},
 
-	armor = 15, defense = 12, mitigation = 0.36,
+	armor = 15, defense = 12, mitigation = 0.57,
 	defenses = {
 		{ hastens = { by = 0.29, lasts = 6 }, every = 1, chance = 15, effect = "red magic" },
 		{ becomes = { monster = "pig", lasts = 0.5 }, every = 10, chance = 15, effect = "red magic" },

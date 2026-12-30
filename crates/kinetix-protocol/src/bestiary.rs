@@ -140,6 +140,8 @@ pub struct BeastView {
     pub charm_points: u16,
     /// 0 near, 1 from afar, 2 never.
     pub attacks: u8,
+    /// Whether it "casts spells or uses skills".
+    pub casts: bool,
     pub health: u32,
     pub experience: u32,
     pub speed: u16,
@@ -177,8 +179,8 @@ pub fn bestiary_page(writer: &mut Writer, view: &BeastView) {
     if view.stage == 1 {
         return;
     }
-    // ASSUMED(15.40): the second one is whether it uses spells.
-    writer.u16(view.charm_points).u8(view.attacks).bool(true);
+    writer.u16(view.charm_points).u8(view.attacks);
+    writer.bool(view.casts);
     writer.u32(view.health).u32(view.experience);
     writer.u16(view.speed).u16(view.armor);
     writer.decimal(view.mitigation, 2);

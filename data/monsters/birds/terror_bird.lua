@@ -19,7 +19,7 @@ monster("Terror Bird", {
 		{ "gold coin", chance = 82.43, count = 30 },
 		{ "meat", chance = 48.55, count = 3 },
 		{ "terrorbird beak", chance = 10.31 },
-		{ "worm", chance = 9.54, count = 3 },
+		{ "worm", chance = 9.54 },
 		{ "colourful feather", chance = 3.09 },
 		{ "health potion", chance = 0.69 },
 		{ "seeds", chance = 0.28 },
@@ -32,5 +32,5 @@ monster("Terror Bird", {
 		{ "melee", damage = { 0, 90 } },
 	},
 
-	armor = 13, defense = 13, mitigation = 0.54,
+	armor = 13, defense = 13, mitigation = 0.84,
 })

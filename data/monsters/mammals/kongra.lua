@@ -17,15 +17,15 @@ monster("Kongra", {
 	says = { "Ungh! Ungh!", "Hugah!", "Huaauaauaauaa!" },
 
 	loot = {
-		{ "gold coin", chance = 69, count = 40 },
-		{ 3050, chance = 0.3 }, -- power ring
-		{ "protection amulet", chance = 0.99 },
-		{ 3093, chance = 0.23 }, -- club ring
-		{ "plate armor", chance = 0.95 },
+		{ "gold coin", chance = 88, count = 40 },
 		{ "banana", chance = 30, count = 12 },
+		{ "kongra's shoulderpad", chance = 9.39 },
+		{ "protection amulet", chance = 0.99 },
 		{ "ape fur", chance = 0.98 },
+		{ "plate armor", chance = 0.95 },
 		{ "health potion", chance = 0.57 },
-		{ "kongra's shoulderpad", chance = 4.9 },
+		{ 3050, chance = 0.3 }, -- power ring
+		{ 3093, chance = 0.23 }, -- club ring
 	},
 
 	resists = { energy = 5, earth = 10, fire = 20, ice = -15, death = -5 },
@@ -34,7 +34,7 @@ monster("Kongra", {
 		{ "melee", damage = { 0, 60 } },
 	},
 
-	armor = 18, defense = 20, mitigation = 0.36,
+	armor = 18, defense = 20, mitigation = 0.56,
 	defenses = {
 		{ hastens = { by = 0.26, lasts = 3 }, chance = 15, effect = "red magic" },
 	},

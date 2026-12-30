@@ -3,7 +3,7 @@ monster("Gazer", {
 	outfit = { look = 109 },
 	race = "venom",
 	corpse = 6036,
-	illusionable = true, pushes_creatures = false, prey = false,
+	illusionable = true, pushes_creatures = false,
 
 	bestiary = {
 		number = 109, class = "magical", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -17,7 +17,7 @@ monster("Gazer", {
 	says = { "Mommy!?", "Buuuuhaaaahhaaaaa!", "Me need mana!" },
 
 	loot = {
-		{ "gold coin", chance = 99.35, count = 16 },
+		{ "gold coin", chance = 99.35, count = 24 },
 		{ "small flask of eyedrops", chance = 3.2 },
 	},
 
@@ -30,5 +30,5 @@ monster("Gazer", {
 		{ element = "mana drain", damage = { 10, 35 }, chance = 10, range = 7 },
 	},
 
-	armor = 4, defense = 4, mitigation = 0.38,
+	armor = 4, defense = 4, mitigation = 0.6,
 })

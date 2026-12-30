@@ -5,7 +5,7 @@ monster("Furious Troll", {
 	pushes_creatures = false, prey = false,
 
 	bestiary = {
-		number = 540, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2, occurrence = "uncommon",
+		number = 540, class = "humanoid", kills = { 25, 250, 500 }, points = 15, stars = 2,
 		places = "Old Beregar mines.",
 	},
 
@@ -22,13 +22,13 @@ monster("Furious Troll", {
 		{ "bunch of troll hair", chance = 4.4 },
 	},
 
-	immune = { "paralysis", "invisibility" },
+	immune = { "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 100 } },
 	},
 
-	armor = 15, defense = 15, mitigation = 1.02,
+	armor = 15, defense = 15, mitigation = 1.61,
 
 	summons = {
 		most = 2,

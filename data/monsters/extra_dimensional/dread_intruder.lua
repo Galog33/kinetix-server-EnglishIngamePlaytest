@@ -17,10 +17,10 @@ monster("Dread Intruder", {
 		{ 3031, count = 100 }, -- gold coin
 		{ 3031, count = 89 }, -- gold coin
 		{ 3035, count = 8 }, -- platinum coin
-		{ 23545, chance = 15 }, -- energy drink
-		{ 23535, chance = 15 }, -- energy bar
+		{ 23545, chance = 20.1 }, -- energy drink
+		{ 23535, chance = 19.7 }, -- energy bar
 		{ 23519, chance = 15 }, -- frozen lightning
-		{ 23516, chance = 8 }, -- instable proto matter
+		{ 23516, chance = 14.8 }, -- instable proto matter
 		{ 7642, chance = 14 }, -- great spirit potion
 		{ 7643, chance = 13.5 }, -- ultimate health potion
 		{ 238, chance = 12.7 }, -- great mana potion
@@ -33,10 +33,14 @@ monster("Dread Intruder", {
 		{ 3033, chance = 5, count = 2 }, -- small amethyst
 		{ 16120, chance = 4.5 }, -- violet crystal shard
 		{ 3036, chance = 1 }, -- violet gem
-		{ 23533, chance = 0.45 }, -- ring of red plasma
+		{ 50150, chance = 0.291 }, -- ring of orange plasma
+		{ 23531, chance = 0.277 }, -- ring of green plasma
+		{ 23533, chance = 0.247 }, -- ring of red plasma
 		{ 23542, chance = 0.23 }, -- collar of blue plasma
 		{ 23543, chance = 0.23 }, -- collar of green plasma
 		{ 23529, chance = 0.23 }, -- ring of blue plasma
+		{ 23544, chance = 0.192 }, -- collar of red plasma
+		{ 50152, chance = 0.188 }, -- collar of orange plasma
 	},
 
 	resists = { energy = 90, fire = 10, ice = 5, holy = -10, death = 80 },
@@ -50,7 +54,7 @@ monster("Dread Intruder", {
 		{ "dread intruder wave", damage = { 350, 550 }, chance = 25 },
 	},
 
-	armor = 50, defense = 50, mitigation = 1.54,
+	armor = 50, defense = 50, mitigation = 2.44,
 	defenses = {
 		{ heals = { 80, 250 }, chance = 5, effect = "blue magic" },
 	},

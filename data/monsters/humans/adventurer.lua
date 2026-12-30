@@ -15,5 +15,5 @@ monster("Adventurer", {
 
 	immune = { "paralysis", "invisibility" },
 
-	armor = 8, defense = 5, mitigation = 0.28,
+	armor = 8, defense = 5, mitigation = 0.44,
 })

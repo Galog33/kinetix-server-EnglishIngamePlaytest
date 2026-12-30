@@ -1,5 +1,5 @@
 monster("Mercurial Menace", {
-	health = 18500, experience = 12095, speed = 190,
+	health = 18500, experience = 13000, speed = 190,
 	outfit = { look = 1561 },
 	corpse = 39335,
 
@@ -38,5 +38,5 @@ monster("Mercurial Menace", {
 		{ "mercurial menace ring", damage = { 500, 700 }, every = 4.5, chance = 37 },
 	},
 
-	armor = 91, defense = 110, mitigation = 2.54,
+	armor = 91, defense = 110, mitigation = 4.06,
 })

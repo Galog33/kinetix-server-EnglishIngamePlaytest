@@ -20,10 +20,13 @@ monster("The Horned Fox", {
 		{ 3359, chance = 25 }, -- brass armor
 		{ 3577, chance = 18, count = 2 }, -- meat
 		{ 3413, chance = 14 }, -- battle shield
-		{ "dwarven helmet", chance = 5 },
+		{ "hatchet", chance = 8.1 }, -- ASSUMED(15.40): the chance
 		{ 3483, chance = 7.41 }, -- fishing rod
 		{ 236, chance = 7.41 }, -- strong health potion
+		{ "dwarven helmet", chance = 5 },
 		{ 3275, chance = 3.7 }, -- double axe
+		{ 3049, chance = 1.5 }, -- stealth ring. ASSUMED(15.40): the chance
+		{ "wand of cosmic energy", chance = 1 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { ice = -1, death = -1 },

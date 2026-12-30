@@ -13,7 +13,18 @@ monster("Vicious Manbat", {
 	steady = 70,
 
 	loot = {
-		{ "gold coin", chance = 50, count = 100 },
+		{ "gold coin", chance = 100, count = 100 },
+		{ "tooth file", chance = 10.3 },
+		{ "strong mana potion", chance = 9.92 },
+		{ "small ruby", chance = 9.16, count = 2 },
+		{ "strong health potion", chance = 8.78 },
+		{ "vampire teeth", chance = 7.63 },
+		{ "blood preservation", chance = 5.34 },
+		{ "bat wing", chance = 4.2 },
+		{ "emerald bangle", chance = 1.15 },
+		{ "vampire shield", chance = 0.763 },
+		{ 3039, chance = 0.763 }, -- red gem
+		{ "stone skin amulet", chance = 0.18 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 5, energy = 5, earth = 100, fire = -10, ice = 20, holy = -10, death = 100 },
@@ -27,5 +38,5 @@ monster("Vicious Manbat", {
 		{ over_time = { condition = "bleeding", total = { 400, 600 }, every = 2 }, chance = 20, radius = 2, effect = "blood" },
 	},
 
-	armor = 44, defense = 35, mitigation = 1.21,
+	armor = 44, defense = 35, mitigation = 1.91,
 })

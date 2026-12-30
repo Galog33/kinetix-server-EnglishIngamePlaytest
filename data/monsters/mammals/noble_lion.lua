@@ -27,7 +27,7 @@ monster("Noble Lion", {
 		{ "melee", skill = 70, attack = 40 },
 	},
 
-	armor = 27, defense = 26, mitigation = 1.02,
+	armor = 27, defense = 26, mitigation = 1.61,
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

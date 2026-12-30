@@ -4,7 +4,6 @@ monster("Weeper", {
 	race = "fire",
 	corpse = 15907,
 	light = { level = 5, color = 157 },
-	pushes_items = false, prey = false,
 
 	bestiary = {
 		number = 882, class = "construct", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
@@ -50,7 +49,7 @@ monster("Weeper", {
 		{ slows = { by = 0.6, lasts = 30 }, chance = 10, length = 5, effect = "blocked hit" },
 	},
 
-	armor = 76, defense = 50, mitigation = 2.19,
+	armor = 76, defense = 50, mitigation = 3.5,
 	defenses = {
 		{ invisible = 10, chance = 5, effect = "red magic" },
 	},

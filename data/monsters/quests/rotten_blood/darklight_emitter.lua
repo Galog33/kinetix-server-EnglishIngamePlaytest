@@ -9,15 +9,19 @@ monster("Darklight Emitter", {
 		places = "Darklight Core",
 	},
 
+	says = { "*Rrrzp!*" },
+
 	loot = {
-		{ "crystal coin", chance = 9.913, count = 2 },
-		{ "darklight core", chance = 10.587 },
+		{ "crystal coin", chance = 58.1, count = 2 },
+		{ "small topaz", chance = 13.2, count = 3 },
 		{ "darklight obsidian axe", chance = 8.263 },
-		{ "zaoan armor", chance = 6.791 },
-		{ "basalt crumbs", chance = 4.589 },
-		{ "small topaz", chance = 4.581, count = 3 },
-		{ "amber staff", chance = 4.942 },
+		{ "basalt crumbs", chance = 7.51 },
 		{ 3039, chance = 6.7 }, -- red gem
+		{ "darklight core", chance = 6.31 },
+		{ "amber staff", chance = 2.08 },
+		{ "zaoan armor", chance = 1.08 },
+		{ "green gem", chance = 0.505 },
+		{ "yellow gem", chance = 0.028 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = -15, energy = -10, earth = 5, fire = 40, holy = 25, death = -20 },
@@ -31,5 +35,5 @@ monster("Darklight Emitter", {
 		{ "largefirering", damage = { 800, 1400 }, chance = 10 },
 	},
 
-	armor = 120, defense = 120, mitigation = 3.04,
+	armor = 120, defense = 120, mitigation = 4.87,
 })

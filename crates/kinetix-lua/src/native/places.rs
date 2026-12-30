@@ -96,6 +96,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             world.announce(GameEvent::Effect {
                 position: position((x, y, z)),
                 effect,
+                by: None,
                 only: only.map(|who| who.0),
             });
         },
@@ -107,6 +108,7 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
                 from: position((x, y, z)),
                 to: position((to_x, to_y, to_z)),
                 missile,
+                by: None,
             });
         },
     )?;

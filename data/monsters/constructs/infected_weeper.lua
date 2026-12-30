@@ -23,7 +23,8 @@ monster("Infected Weeper", {
 		{ 12600, chance = 1.46 }, -- coal
 	},
 
-	resists = { physical = 50, energy = 25, earth = 100, fire = -100, ice = -10, death = 30 },
+	resists = { physical = 50, energy = 25, earth = 100, fire = 100, ice = -10, death = 30 },
+	absorbs = { fire = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -33,7 +34,7 @@ monster("Infected Weeper", {
 		{ slows = { by = 0.8, lasts = 30 }, chance = 10, length = 5, spread = 3, effect = "blocked hit" },
 	},
 
-	armor = 76, defense = 45, mitigation = 2.19,
+	armor = 76, defense = 45, mitigation = 3.5,
 	defenses = {
 		{ invisible = 10, chance = 10, effect = "blue magic" },
 	},

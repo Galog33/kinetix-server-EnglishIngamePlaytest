@@ -20,6 +20,7 @@ local npcHandler = npc("Albinius", {
 	shop = {
 		{ "blank imbuement scroll", buy = 25000 },
 		{ "etcher", buy = 30000 },
+		{ "heavy old tome", sell = 30 },
 	},
 	messages = {
 		greet = "Greetings, pilgrim. Welcome to the halls of hope. We are the keepers of this {temple} and welcome everyone willing to contribute.",

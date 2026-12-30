@@ -12,16 +12,26 @@ monster("Ogre Rowdy", {
 	steady = 70,
 	side = "anuma", fights = { "player", "fafnar" },
 
+	says = { "Burrn, burrn, burrn!", "Hooaara!", "Annihilation to all intruders!" },
+
 	loot = {
 		{ "platinum coin", count = 6 },
-		{ "flaming arrow", chance = 22.04, count = 19 },
-		{ "ogre ear stud", chance = 12.9 },
+		{ "flaming arrow", chance = 22.04, count = 9 },
+		{ "ogre ear stud", chance = 21.5 },
 		{ "ogre nose ring", chance = 20.97 },
-		{ "skull fetish", chance = 12.9 },
-		{ "wand of inferno", chance = 10 },
+		{ "skull fetish", chance = 10.1 },
+		{ "wand of inferno", chance = 7.52 },
+		{ "small emerald", chance = 5.7 },
+		{ "wand of draconia", chance = 5.1 },
+		{ "violet crystal shard", chance = 4.28 },
+		{ "prismatic quartz", chance = 3.99 },
 		{ "jalapeno pepper", chance = 3.76, count = 3 },
-		{ "wand of draconia", chance = 2.15 },
+		{ "blue crystal shard", chance = 3.43 },
+		{ "onyx chip", chance = 2.27 },
+		{ "blue gem", chance = 1.82 },
+		{ "opal", chance = 1.79 },
 		{ "wand of everblazing", chance = 1.08 },
+		{ 282, chance = 0.931 }, -- giant shimmering pearl
 		{ "ogre choppa", chance = 0.54 },
 	},
 
@@ -35,5 +45,5 @@ monster("Ogre Rowdy", {
 		{ element = "fire", damage = { 280, 420 }, chance = 18, range = 3, missile = "flaming arrow" },
 	},
 
-	armor = 98, defense = 98, mitigation = 2.63,
+	armor = 98, defense = 98, mitigation = 4.2,
 })

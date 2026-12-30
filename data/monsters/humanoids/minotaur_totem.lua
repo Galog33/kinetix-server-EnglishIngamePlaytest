@@ -10,7 +10,7 @@ monster("Minotaur Totem", {
 	resists = { death = -20 },
 	immune = { "paralysis", "invisibility" },
 
-	armor = 30, defense = 30, mitigation = 0.98,
+	armor = 30, defense = 30, mitigation = 1.56,
 	defenses = {
 		{ heals = { 0, 1000 }, every = 4, chance = 15, effect = "blue magic" },
 	},

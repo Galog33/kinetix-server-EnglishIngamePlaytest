@@ -11,21 +11,22 @@ monster("Chasm Spawn", {
 	retarget = { every = 5, chance = 8 },
 	avoids = { "fire" },
 
+	says = { "tzzzz tzzzz tzzzzz", "sloap sloap sloap" },
+
 	loot = {
-		{ "gold coin", chance = 10, count = 78 },
-		{ "wood mushroom", chance = 27.2, count = 5 },
-		{ "chasm spawn head", chance = 33.39 },
-		{ "chasm spawn abdomen", chance = 24.71 },
 		{ "chasm spawn tail", chance = 64.89 },
-		{ "small enchanted emerald", chance = 11.04, count = 3 },
-		{ "small enchanted amethyst", chance = 8.17, count = 3 },
+		{ "chasm spawn head", chance = 33.39 },
+		{ "wood mushroom", chance = 27.2, count = 5 },
+		{ "chasm spawn abdomen", chance = 24.71 },
 		{ "brown mushroom", chance = 19.68, count = 5 },
-		{ "orange mushroom", chance = 15.14 },
+		{ "orange mushroom", chance = 15.14, count = 3 },
+		{ "small enchanted emerald", chance = 11.04 },
+		{ "small enchanted amethyst", chance = 8.17, count = 3 },
 		{ "blue crystal shard", chance = 7.85 },
 		{ "green crystal shard", chance = 7.85 },
 		{ "violet crystal shard", chance = 4.69 },
+		{ "suspicious device", chance = 2.13 },
 		{ "mushroom backpack", chance = 0.61 },
-		{ "suspicious device", chance = 0.85 },
 	},
 
 	resists = { fire = -30 },
@@ -42,5 +43,5 @@ monster("Chasm Spawn", {
 		{ element = "earth", damage = { 70, 140 }, chance = 10, length = 3, spread = 3, effect = "plant attack" },
 	},
 
-	armor = 74, defense = 5, mitigation = 1.94,
+	armor = 74, defense = 5, mitigation = 3.08,
 })

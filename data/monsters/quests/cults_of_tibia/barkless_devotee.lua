@@ -16,9 +16,9 @@ monster("Barkless Devotee", {
 	says = { "Prepare yourself!", "You are not loved by this world!", "Pain and suffering!" },
 
 	loot = {
-		{ 3031, chance = 48, count = 199 }, -- gold coin
-		{ 25743, chance = 1.54 }, -- bed of nails
+		{ 3031, chance = 48, count = 100 }, -- gold coin
 		{ 25742, chance = 4.05 }, -- fig leaf
+		{ 25743, chance = 1 }, -- bed of nails
 		{ 25744, chance = 0.97 }, -- torn shirt
 	},
 
@@ -31,5 +31,5 @@ monster("Barkless Devotee", {
 		{ element = "earth", damage = { 0, 150 }, chance = 10, radius = 6, effect = "green rings" },
 	},
 
-	armor = 30, defense = 35, mitigation = 0.78,
+	armor = 30, defense = 35, mitigation = 1.22,
 })

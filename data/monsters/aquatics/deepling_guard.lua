@@ -43,7 +43,7 @@ monster("Deepling Guard", {
 		{ element = "drown", damage = { 100, 150 }, chance = 15, range = 7, effect = "energy loss", missile = "spear" },
 	},
 
-	armor = 53, defense = 35, mitigation = 1.57,
+	armor = 53, defense = 35, mitigation = 2.49,
 	defenses = {
 		{ heals = { 100, 200 }, chance = 10, effect = "blue magic" },
 	},

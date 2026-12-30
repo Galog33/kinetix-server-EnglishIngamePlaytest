@@ -29,7 +29,7 @@ monster("Tainted Soul", {
 		{ element = "life drain", damage = { 15, 37 }, chance = 15, range = 1, effect = "red magic" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.46,
+	armor = 10, defense = 10, mitigation = 0.72,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 		{ heals = { 15, 25 }, chance = 5, effect = "green magic" },

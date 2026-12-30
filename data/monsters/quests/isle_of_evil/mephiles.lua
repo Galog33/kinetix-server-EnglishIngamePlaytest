@@ -36,7 +36,7 @@ monster("Mephiles", {
 		{ element = "fire", damage = { 15, 45 }, every = 1.5, chance = 70, range = 7, radius = 2, effect = "fire area", missile = "fire", aim = "target" },
 	},
 
-	armor = 30, defense = 35, mitigation = 0.4,
+	armor = 30, defense = 35, mitigation = 0.64,
 	defenses = {
 		{ hastens = { by = 0.4, lasts = 40 }, every = 1, chance = 40, effect = "red magic" },
 		{ invisible = 10, every = 4, chance = 50, effect = "red magic" },

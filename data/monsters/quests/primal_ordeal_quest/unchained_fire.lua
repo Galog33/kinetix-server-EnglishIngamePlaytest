@@ -14,5 +14,5 @@ monster("Unchained Fire", {
 		{ "unchained fire explosion", damage = { 900, 1400 }, every = 5.1, chance = 35 },
 	},
 
-	armor = 30, defense = 30, mitigation = 1.6,
+	armor = 30, defense = 30, mitigation = 2.55,
 })

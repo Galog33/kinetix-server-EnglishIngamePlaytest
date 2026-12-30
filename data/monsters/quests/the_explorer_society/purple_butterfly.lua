@@ -4,7 +4,7 @@ monster("Purple Butterfly", {
 	outfit = { look = 213 },
 	race = "venom",
 	corpse = 4992,
-	illusionable = true, pushable = true, hostile = false, pushes_creatures = false,
+	illusionable = true, pushable = true, hostile = false, pushes_creatures = false, prey = false,
 
 	bestiary = {
 		number = 213, class = "vermin", kills = { 5, 10, 25 }, points = 1, stars = 0,

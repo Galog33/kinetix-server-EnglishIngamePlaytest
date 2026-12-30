@@ -12,6 +12,8 @@ monster("Wailing Widow", {
 	prefers = { nearest = 70, most_harmful = 30 },
 	avoids = { "fire", "energy" },
 
+	says = { "Wizzzzzz!" },
+
 	loot = {
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 37 },
@@ -35,6 +37,8 @@ monster("Wailing Widow", {
 		{ element = "earth", damage = { 60, 110 }, chance = 15, range = 7, missile = "poison" },
 	},
 
+	armor = 31,
+	mitigation = 1.35,
 	defenses = {
 		{ heals = { 70, 100 }, chance = 5, effect = "white sound" },
 		{ hastens = { by = 0.82, lasts = 5 }, chance = 15, effect = "yellow sound" },

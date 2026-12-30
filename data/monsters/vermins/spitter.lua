@@ -45,7 +45,7 @@ monster("Spitter", {
 		{ slows = { by = 0.6, lasts = 15 }, chance = 15, range = 7, missile = "poison" },
 	},
 
-	armor = 48, defense = 20, mitigation = 1.6,
+	armor = 48, defense = 20, mitigation = 2.54,
 	defenses = {
 		{ hastens = { by = 0.4, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

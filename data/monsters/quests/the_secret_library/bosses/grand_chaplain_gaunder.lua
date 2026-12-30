@@ -14,23 +14,39 @@ monster("Grand Chaplain Gaunder", {
 	says = { "Witness the might of The Order of the Falcon!", "Suffer, for you are disobedient!" },
 
 	loot = {
+		{ "small enchanted amethyst", chance = 100, count = 3 },
 		{ "flask of demonic blood", chance = 50, count = 2 },
 		{ "ham", chance = 50, count = 2 },
 		{ "onyx arrow", chance = 35, count = 3 },
 		{ "small diamond", chance = 30, count = 3 },
 		{ "small emerald", chance = 30, count = 3 },
-		{ "small enchanted amethyst", chance = 20, count = 3 },
-		{ "damaged armor plates", chance = 2.35, count = 3 },
 		{ 281, chance = 12 }, -- giant shimmering pearl (green)
 		{ "knight armor", chance = 7 },
-		{ "patch of fine cloth", chance = 1.8 },
 		{ "spiked squelcher", chance = 3.2 },
 		{ "titan axe", chance = 2.4 },
+		{ "damaged armor plates", chance = 2.35, count = 3 },
+		{ "patch of fine cloth", chance = 1.8 },
+		{ "falcon mace", chance = 0.21 },
 		{ "falcon battleaxe", chance = 0.2 },
 		{ "falcon longsword", chance = 0.2 },
-		{ "falcon mace", chance = 0.21 },
 		{ "falcon plate", chance = 0.1 },
 		{ "falcon shield", chance = 0.1 },
+		{ "mastermind shield", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "demonbone amulet", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "green gem", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "falcon crest", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "war axe", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "golden armor", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "small topaz", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "heavy mace", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ 3481, chance = 0.07 }, -- closed trap. ASSUMED(15.40): the chance
+		{ "small ruby", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "violet gem", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "small amethyst", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "assassin star", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "great health potion", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "soul orb", chance = 0.07 }, -- ASSUMED(15.40): the chance
+		{ "great mana potion", chance = 0.07 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 80, energy = 50, earth = 50, fire = 50, ice = 50, death = 50 },

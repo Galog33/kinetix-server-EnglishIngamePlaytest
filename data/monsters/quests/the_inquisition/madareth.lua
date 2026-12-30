@@ -45,6 +45,7 @@ monster("Madareth", {
 		{ 2966, chance = 14 }, -- war drum
 		{ 3071, chance = 11 }, -- wand of inferno
 		{ 8094, chance = 11 }, -- wand of voodoo
+		{ 3046, chance = 10 }, -- magic light wand. ASSUMED(15.40): the chance
 		{ 7416, chance = 9.5 }, -- bloody edge
 		{ 7449, chance = 9.5 }, -- crystal sword
 		{ 3098, chance = 9.5 }, -- ring of healing
@@ -55,11 +56,13 @@ monster("Madareth", {
 		{ 8092, chance = 7 }, -- wand of starstorm
 		{ 2958, chance = 7 }, -- war horn
 		{ 2948, chance = 7 }, -- wooden flute
+		{ "small diamond", chance = 6.9, count = 2 }, -- ASSUMED(15.40): the chance
 		{ 2965, chance = 4.7 }, -- didgeridoo
 		{ 3097, chance = 4.7 }, -- dwarven ring
 		{ 3284, chance = 4.7 }, -- ice rapier
 		{ 7386, chance = 4.7 }, -- mercenary sword
 		{ 3091, chance = 4.7 }, -- sword ring
+		{ "boots of haste", chance = 1.5 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 99, fire = -1, ice = 1, death = 95 },

@@ -1,5 +1,12 @@
+local treasure = include("quests/fairy_treasure")
+
+local function at(stage)
+	return function(player) return treasure.get(player:own(), "Tree") == stage end
+end
+
 npc("Tired Tree", {
 	outfit = { item = 25405 },
+	says = { "*yawn*", "I just want to sleep.", "Sooo tired." },
 	answers = {
 		-- Dialogue keywords the NPC answers on the official server
 		{ "name", text = "These days my name is fagus sylvatica. It will change as soon as I take over another plant or animal." },
@@ -39,6 +46,35 @@ npc("Tired Tree", {
 		{ "thais", text = "It's a place full of stone buildings and people. Very odd surrounding, if you ask me." },
 		{ "venore", text = "It's a place full of stone buildings and people. Very odd surrounding, if you ask me." },
 		{ "darama", text = "I have never heard of this place." },
-		{ "map", text = "I have a part of a certain map, yes. I would consider giving it to you if you do me a small favour. Would you do that?" },
+		-- ASSUMED(15.40): its words from here on, but for the first ones.
+		{ "map", also = { "mission" }, when = at(treasure.DONE), text = "You already have my part of the map. Now let me sleep... *yawn*", reset = true },
+		{
+			"map", also = { "mission" }, when = at(treasure.ASKED),
+			text = "Have you found a story about dryads for me?",
+			yes = {
+				text = "Tell me, what is the book called?",
+				answers = {
+					{
+						"seeds of life", when = at(treasure.ASKED), reset = true,
+						text = "The Seeds of Life... what a beautiful story. *yawn* Now I can sleep. Take my part of the map.",
+						action = function(player)
+							treasure.set(player:own(), "Tree", treasure.DONE)
+							player:own():hand(treasure.BOTTOM_LEFT)
+						end,
+					},
+					{ "", text = "No, that is not about dryads. Look for it in a library, maybe that of the elves.", reset = true },
+				},
+			},
+			no = { text = "I am so tired... Look for it in a library, maybe that of the elves.", reset = true },
+		},
+		{
+			"map", also = { "mission" },
+			text = "I have a part of a certain map, yes. I would consider giving it to you if you do me a small favour. Would you do that?",
+			yes = {
+				text = "I am so tired, but I cannot sleep without a story. Find me one about dryads and come back.", reset = true,
+				action = function(player) treasure.set(player:own(), "Tree", treasure.ASKED) end,
+			},
+			no = { text = "*yawn*", reset = true },
+		},
 	},
 })

@@ -135,6 +135,17 @@ female = [
     { look = 1825, name = "Monk", free = true },
     { look = 1838, name = "Martial Artist", from = "store" },
     { look = 1861, name = "Illuminator", premium = true, from = "quest" },
+    { look = 1815, name = "Field Surgeon", from = "store" },
+    { look = 1846, name = "Necromancer", from = "store" },
+    { look = 1875, name = "Bat Knight", from = "store" },
+    { look = 1906, name = "Feral Trapper", from = "quest" },
+    { look = 1921, name = "Phoenix Evoker", from = "store" },
+    { look = 1937, name = "Aerial Disciple", from = "store" },
+    { look = 1941, name = "Captain", from = "quest" },
+    { look = 1949, name = "Vampire Noble", from = "store" },
+    { look = 1974, name = "Illuminated Warrior", premium = true, from = "quest" },
+    { look = 1977, name = "Moon Guardian", from = "store" },
+    { look = 2027, name = "Omega Knight", premium = true, from = "quest" },
 ]
 
 male = [
@@ -264,4 +275,15 @@ male = [
     { look = 1824, name = "Monk", free = true },
     { look = 1837, name = "Martial Artist", from = "store" },
     { look = 1860, name = "Illuminator", premium = true, from = "quest" },
+    { look = 1814, name = "Field Surgeon", from = "store" },
+    { look = 1845, name = "Necromancer", from = "store" },
+    { look = 1874, name = "Bat Knight", from = "store" },
+    { look = 1907, name = "Feral Trapper", from = "quest" },
+    { look = 1920, name = "Phoenix Evoker", from = "store" },
+    { look = 1936, name = "Aerial Disciple", from = "store" },
+    { look = 1940, name = "Captain", from = "quest" },
+    { look = 1948, name = "Vampire Noble", from = "store" },
+    { look = 1973, name = "Illuminated Warrior", premium = true, from = "quest" },
+    { look = 1976, name = "Moon Guardian", from = "store" },
+    { look = 2026, name = "Omega Knight", premium = true, from = "quest" },
 ]

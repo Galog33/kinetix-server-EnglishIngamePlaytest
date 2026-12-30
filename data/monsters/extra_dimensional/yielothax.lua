@@ -15,28 +15,28 @@ monster("Yielothax", {
 	shouts = { "IIEEH!! Iiih iih ih iiih!!!", "Bsssssssm Bssssssm Bsssssssssssm!" },
 
 	loot = {
-		{ "small diamond", chance = 4.761, count = 5 },
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 100 },
 		{ "gold coin", chance = 50, count = 27 },
-		{ "talon", chance = 0.917 },
-		{ "might ring", chance = 3.846 },
-		{ "wand of cosmic energy", chance = 0.523 },
-		{ "epee", chance = 0.564 },
-		{ "brown mushroom", chance = 9.09, count = 3 },
-		{ "mastermind potion", chance = 0.49 },
 		{ "strong health potion", chance = 20 },
 		{ "strong mana potion", chance = 20 },
+		{ "brown mushroom", chance = 9.09, count = 3 },
+		{ "small diamond", chance = 4.761, count = 5 },
+		{ "might ring", chance = 1.5 },
+		{ "talon", chance = 0.917 },
 		{ "lightning pendant", chance = 0.862 },
-		{ "lightning legs", chance = 0.48 },
 		{ "shockwave amulet", chance = 0.571 },
-		{ "broken ring of ending", chance = 0.261 },
-		{ "yielowax", chance = 0.3 },
+		{ "epee", chance = 0.564 },
+		{ "wand of cosmic energy", chance = 0.523 },
+		{ "mastermind potion", chance = 0.49 },
+		{ "lightning legs", chance = 0.48 },
 		{ "yielocks", chance = 0.32 },
+		{ "yielowax", chance = 0.3 },
+		{ "broken ring of ending", chance = 0.261 },
 	},
 
 	resists = { physical = -10, energy = -5, earth = 100, fire = 25, ice = -5, death = 50 },
-	immune = { "invisibility" },
+	immune = { "paralysis", "invisibility" },
 
 	attacks = {
 		{ "melee", damage = { 0, 203 }, every = 1 },
@@ -46,7 +46,7 @@ monster("Yielothax", {
 		{ element = "mana drain", damage = { 50, 150 }, chance = 10, length = 4, effect = "red magic" },
 	},
 
-	armor = 30, defense = 30,
+	armor = 32, defense = 30, mitigation = 1.56,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 15, effect = "poison hit" },
 	},

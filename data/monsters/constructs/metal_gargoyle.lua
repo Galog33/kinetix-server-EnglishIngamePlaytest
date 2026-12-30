@@ -1,5 +1,5 @@
 monster("Metal Gargoyle", {
-	health = 2100, experience = 1278, speed = 95,
+	health = 2100, experience = 1470, speed = 95,
 	outfit = { look = 601 },
 	race = "venom",
 	corpse = 20976,
@@ -17,19 +17,20 @@ monster("Metal Gargoyle", {
 
 	loot = {
 		{ 3031, count = 200 }, -- gold coin
-		{ 21755, chance = 1.49 }, -- bronze gear wheel
-		{ 21193, chance = 17.16 }, -- metal jaw
 		{ 3035, chance = 43.28, count = 2 }, -- platinum coin
+		{ 21193, chance = 17.16 }, -- metal jaw
 		{ 236, chance = 9.7, count = 2 }, -- strong health potion
 		{ 237, chance = 9.7, count = 2 }, -- strong mana potion
-		{ 21171, chance = 1.49 }, -- metal bat
-		{ 8082, chance = 1.49 }, -- underworld rod
-		{ 3051, chance = 2.24 }, -- energy ring
-		{ 3052, chance = 0.75 }, -- life ring
-		{ 10310, chance = 2.24 }, -- shiny stone
-		{ 21169, chance = 1.49 }, -- metal spats
-		{ 21168, chance = 1.49 }, -- alloy legs
+		{ 21169, chance = 3 }, -- metal spats
 		{ 8896, chance = 2.99 }, -- slightly rusted armor
+		{ 21755, chance = 2.56 }, -- bronze gear wheel
+		{ 10310, chance = 1.4 }, -- shiny stone
+		{ 21168, chance = 1.03 }, -- alloy legs
+		{ 21171, chance = 0.949 }, -- metal bat
+		{ 8082, chance = 0.855 }, -- underworld rod
+		{ 3052, chance = 0.75 }, -- life ring
+		{ "iron ore", chance = 0.513 },
+		{ 3051, chance = 0.497 }, -- energy ring
 	},
 
 	resists = { physical = 15, energy = -10, earth = 100, fire = 10, ice = -5, death = 80 },
@@ -42,5 +43,5 @@ monster("Metal Gargoyle", {
 		{ "metal gargoyle curse", chance = 13 },
 	},
 
-	armor = 60, defense = 42, mitigation = 1.57,
+	armor = 61, defense = 42, mitigation = 2.49,
 })

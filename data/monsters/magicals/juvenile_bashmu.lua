@@ -5,20 +5,22 @@ monster("Juvenile Bashmu", {
 	light = { level = 1, color = 0 },
 
 	bestiary = {
-		number = 2101, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4, occurrence = "uncommon",
+		number = 2101, class = "magical", kills = { 100, 1000, 2500 }, points = 50, stars = 4,
 		places = "Salt Caves",
 	},
 
 	retarget = { every = 2, chance = 20 },
 	prefers = {},
 
+	says = { "*rattle*", "Hiss!", "Hsssssss!" },
+
 	loot = {
 		{ "platinum coin", chance = 70, count = 19 },
-		{ "great spirit potion", chance = 14.7, count = 4 },
-		{ "ultimate health potion", chance = 1.3, count = 4 },
-		{ "blue crystal shard", chance = 6.16, count = 3 },
-		{ "bashmu tongue", chance = 5.84, count = 3 },
-		{ "bashmu feather", chance = 4.62, count = 2 },
+		{ "great spirit potion", chance = 14.7, count = 2 },
+		{ "ultimate health potion", chance = 10.7, count = 4 },
+		{ "blue crystal shard", chance = 6.16 },
+		{ "bashmu tongue", chance = 5.84 },
+		{ "bashmu feather", chance = 4.62 },
 		{ "green crystal shard", chance = 3.666 },
 		{ "cyan crystal fragment", chance = 3.34 },
 		{ 3039, chance = 2.39 }, -- red gem
@@ -51,7 +53,7 @@ monster("Juvenile Bashmu", {
 		{ element = "earth", damage = { 400, 500 }, chance = 20, range = 7, missile = "earth arrow" },
 	},
 
-	armor = 75, defense = 75,
+	armor = 75, defense = 75, mitigation = 3.5,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 20, effect = "blue magic" },
 	},

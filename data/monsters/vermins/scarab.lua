@@ -3,7 +3,7 @@ monster("Scarab", {
 	outfit = { look = 83 },
 	race = "venom",
 	corpse = 6024,
-	mana = 395, summonable = true, illusionable = true,
+	pushable = true, mana = 395, summonable = true, illusionable = true,
 
 	bestiary = {
 		number = 83, class = "vermin", kills = { 25, 250, 500 }, points = 15, stars = 2,
@@ -34,7 +34,7 @@ monster("Scarab", {
 		{ leaves = "poison field", chance = 10, radius = 1 },
 	},
 
-	armor = 21, defense = 15, mitigation = 0.67,
+	armor = 21, defense = 15, mitigation = 1.05,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

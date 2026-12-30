@@ -24,7 +24,7 @@ fn begin() -> Game {
 
 impl Game {
     /// A monster of a name on the tiles around the player.
-    fn creature_near(&self, name: &str) -> CreatureId {
+    pub(super) fn creature_near(&self, name: &str) -> CreatureId {
         let number = self.number(&format!(
             "(function()
                 for _, one in ipairs(world.around(me:position(), 1)) do

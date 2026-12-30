@@ -18,8 +18,8 @@ monster("Amazon", {
 	loot = {
 		{ "dagger", chance = 80 },
 		{ 3114, chance = 80, count = 2 }, -- skull
-		{ "gold coin", chance = 40, count = 20 },
-		{ "brown bread", chance = 30 },
+		{ "gold coin", chance = 40, count = 36 },
+		{ "brown bread", chance = 30, count = 2 },
 		{ "sabre", chance = 23 },
 		{ "girlish hair decoration", chance = 10 },
 		{ "protective charm", chance = 5.2 },
@@ -35,5 +35,5 @@ monster("Amazon", {
 		{ element = "physical", damage = { 0, 40 }, chance = 15, range = 5, missile = "throwing knife" },
 	},
 
-	armor = 10, defense = 10, mitigation = 0.28,
+	armor = 11, defense = 10, mitigation = 0.44,
 })

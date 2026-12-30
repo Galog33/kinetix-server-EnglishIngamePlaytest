@@ -252,6 +252,7 @@ fn settle(world: &mut World) -> Vec<String> {
         name: format!("Ogre {race}").into(),
         position: at(10 + race),
         seconds: 60,
+        others: Vec::new(),
     });
     assert_eq!(world.populate(&births.collect::<Vec<_>>()).0, 6);
     let rules = "only_born_on_the_map = true

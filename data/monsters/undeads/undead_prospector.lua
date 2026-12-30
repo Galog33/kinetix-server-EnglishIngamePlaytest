@@ -16,16 +16,17 @@ monster("Undead Prospector", {
 	says = { "Our mine... leave us alone.", "Turn back...", "These mine is ours... you shall not pass." },
 
 	loot = {
-		{ 2920, chance = 46.15 }, -- torch
-		{ "gold coin", chance = 53.85, count = 30 },
-		{ 3052, chance = 0.2 }, -- life ring
-		{ 3114, chance = 0.24 }, -- skull
-		{ "knife", chance = 15.38 },
-		{ "brass helmet", chance = 23 },
-		{ "viking helmet", chance = 1 },
-		{ "scale armor", chance = 1 },
 		{ "worm", chance = 92.31, count = 6 },
+		{ "gold coin", chance = 70.9, count = 30 },
+		{ 2920, chance = 61.4 }, -- torch
+		{ "brass helmet", chance = 23 },
+		{ "knife", chance = 15.38 },
+		{ "viking helmet", chance = 5.33 },
+		{ "scale armor", chance = 3.67 },
 		{ "brown piece of cloth", chance = 1 },
+		{ 3114, chance = 0.24 }, -- skull
+		{ 3052, chance = 0.2 }, -- life ring
+		{ "stone skin amulet", chance = 0.029 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = 30, earth = 20, ["life drain"] = 100, drown = 100, ice = 10, holy = -25, death = 100 },
@@ -34,7 +35,7 @@ monster("Undead Prospector", {
 		{ "melee", damage = { 0, 50 } },
 	},
 
-	armor = 8, mitigation = 0.43,
+	armor = 8, mitigation = 0.68,
 	defenses = {
 		{ heals = { 5, 15 }, chance = 15, effect = "blue magic" },
 	},

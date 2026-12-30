@@ -59,9 +59,27 @@ pub(crate) async fn run(database: &Database, run: u64, now: u64) -> Result<Close
             }
         } {}
     }
+    closed.lately = sold_lately(database, now).await?;
     closed.accounts.sort_unstable();
     closed.accounts.dedup();
     Ok(closed)
+}
+
+/// The client warns of these for 30 days.
+async fn sold_lately(database: &Database, now: u64) -> Result<Vec<Box<str>>, sqlx::Error> {
+    const WARNED: u64 = 30 * 86_400;
+    let game = &*database.game_name;
+    let query = format!(
+        "SELECT DISTINCT c.name FROM character_auctions a \
+         JOIN {game}.characters c ON c.id = a.player_id \
+         WHERE a.status = ? AND a.current_bid > 0 AND a.finished_at > ?"
+    );
+    let names: Vec<String> = sqlx::query_scalar(AssertSqlSafe(query))
+        .bind(State::Finished as u8)
+        .bind(now.saturating_sub(WARNED))
+        .fetch_all(&database.website)
+        .await?;
+    Ok(names.into_iter().map(Into::into).collect())
 }
 
 /// Every open auction, also of who is gone.

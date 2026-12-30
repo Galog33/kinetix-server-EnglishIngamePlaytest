@@ -131,6 +131,8 @@ pub struct World {
     pub(crate) npc_prices: FxHashMap<u16, crate::hunt::NpcPrice>,
     pub(crate) put_back: crate::hunt::PutBack,
     pub(crate) cradles: Vec<Cradle>,
+    /// The few cradles where others are born now and then.
+    pub(crate) varying: FxHashMap<u32, crate::spawn::Varying>,
     /// When each item on the ground that changes with time does so.
     pub(crate) fading: FxHashMap<u64, u64>,
     pub(crate) claims: FxHashMap<u64, Claim>,
@@ -182,6 +184,8 @@ pub struct World {
     pub(crate) watches: Vec<(CreatureId, Option<CreatureId>)>,
     /// How many times each product of the store was bought.
     pub(crate) sales: FxHashMap<Box<str>, u32>,
+    /// Names of the characters who came from another account lately.
+    pub(crate) sold_lately: rustc_hash::FxHashSet<Box<str>>,
     /// Those that serve each master.
     pub(crate) summons: FxHashMap<CreatureId, Vec<CreatureId>>,
     pub(crate) regions: Vec<Region>,

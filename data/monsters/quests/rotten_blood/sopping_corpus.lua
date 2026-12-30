@@ -15,22 +15,23 @@ monster("Sopping Corpus", {
 	says = { "*Lessshhh!*" },
 
 	loot = {
-		{ "crystal coin", chance = 32.436 },
-		{ "ultimate mana potion", chance = 32.436, count = { 2, 3 } },
-		{ 7385, chance = 10.815 }, -- crimson sword
+		{ "crystal coin", chance = 61.4 },
+		{ "ultimate mana potion", chance = 25.9, count = 4 },
+		{ "organic acid", chance = 20.5 },
 		{ "ultimate health potion", chance = 10.815, count = 2 },
-		{ "organic acid", chance = 5.811 },
-		{ "rotten roots", chance = 9.939 },
+		{ "blue gem", chance = 7.423 },
+		{ 7385, chance = 6.83 }, -- crimson sword
 		{ "emerald bangle", chance = 6.477 },
 		{ "underworld rod", chance = 6.342 },
-		{ "violet gem", chance = 3.848 },
-		{ "blue gem", chance = 7.423 },
-		{ "relic sword", chance = 5.27 },
 		{ "skullcracker armor", chance = 5.502 },
+		{ "relic sword", chance = 5.27 },
+		{ "rotten roots", chance = 5.23 },
+		{ "violet gem", chance = 3.848 },
 		{ 23531, chance = 2.326 }, -- ring of green plasma
+		{ "stone skin amulet", chance = 0.496 },
 	},
 
-	resists = { physical = 40, energy = -20, earth = 50, fire = 30, ice = -10, holy = 5, death = 10 },
+	resists = { physical = 40, energy = -20, earth = 50, fire = 30, ice = -10, holy = -5, death = 10 },
 	immune = { "paralysis", "outfit", "invisibility" },
 
 	attacks = {
@@ -42,5 +43,5 @@ monster("Sopping Corpus", {
 		{ "largepoisonring", damage = { 1000, 1200 }, chance = 10 },
 	},
 
-	armor = 112, defense = 112, mitigation = 3.25,
+	armor = 112, defense = 112, mitigation = 5.21,
 })

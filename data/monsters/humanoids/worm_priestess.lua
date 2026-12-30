@@ -30,14 +30,15 @@ monster("Worm Priestess", {
 		{ 5878, chance = 4.64 }, -- minotaur leather
 		{ 11472, chance = 2.94, count = 2 }, -- minotaur horn
 		{ 3033, chance = 2.5, count = 2 }, -- small amethyst
+		{ 9057, chance = 2.46, count = 2 }, -- small topaz
+		{ "small sapphire", chance = 2.44, count = 2 },
+		{ 3028, chance = 2.43, count = 2 }, -- small diamond
 		{ 3032, chance = 2.37, count = 2 }, -- small emerald
 		{ 3030, chance = 2.2, count = 2 }, -- small ruby
-		{ 9057, chance = 2.46, count = 2 }, -- small topaz
-		{ 3028, chance = 2.43, count = 2 }, -- small diamond
-		{ 5911, chance = 1.35 }, -- red piece of cloth
-		{ 5910, chance = 1.4 }, -- green piece of cloth
 		{ 5912, chance = 1.82 }, -- blue piece of cloth
 		{ 8082, chance = 1.59 }, -- underworld rod
+		{ 5910, chance = 1.4 }, -- green piece of cloth
+		{ 5911, chance = 1.35 }, -- red piece of cloth
 		{ 3037, chance = 0.56 }, -- yellow gem
 		{ 3039, chance = 0.43 }, -- red gem
 		{ 7401, chance = 0.16 }, -- minotaur trophy
@@ -55,7 +56,7 @@ monster("Worm Priestess", {
 		{ element = "earth", damage = { 200, 300 }, chance = 13, range = 7, radius = 4, effect = "poison hit", missile = "small earth", aim = "target" },
 	},
 
-	armor = 36, defense = 20, mitigation = 1.37,
+	armor = 38, defense = 20, mitigation = 2.18,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 8, effect = "red magic" },
 		{ "haste", chance = 9 },

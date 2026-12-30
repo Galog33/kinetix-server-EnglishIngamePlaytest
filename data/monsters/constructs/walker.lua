@@ -16,16 +16,17 @@ monster("Walker", {
 	says = { "*clop clop*", "*slosh*" },
 
 	loot = {
-		{ 21198, chance = 3.548 }, -- metal toe
-		{ 21170, chance = 1.49 }, -- gearwheel chain
 		{ 3031, count = 200 }, -- gold coin
 		{ 3035, chance = 51.61, count = 3 }, -- platinum coin
-		{ 9057, chance = 16.13, count = 3 }, -- small topaz
-		{ 3032, chance = 6.45, count = 2 }, -- small emerald
-		{ 7642, chance = 3.23 }, -- great spirit potion
-		{ 239, chance = 3.23 }, -- great health potion
-		{ 238, chance = 2.3 }, -- great mana potion
-		{ 21169, chance = 1.78 }, -- metal spats
+		{ 21198, chance = 20.7 }, -- metal toe
+		{ 9057, chance = 10.3, count = 6 }, -- small topaz
+		{ 239, chance = 7.72 }, -- great health potion
+		{ 7642, chance = 7.17 }, -- great spirit potion
+		{ "small amethyst", chance = 5.13, count = 3 },
+		{ 3032, chance = 4.34, count = 3 }, -- small emerald
+		{ 21169, chance = 3.41 }, -- metal spats
+		{ 21170, chance = 1.49 }, -- gearwheel chain
+		{ "crystal mace", chance = 0.612 },
 		{ 3554, chance = 0.45 }, -- steel boots
 	},
 
@@ -38,5 +39,5 @@ monster("Walker", {
 		{ element = "fire", damage = { 125, 245 }, chance = 17, length = 8, effect = "explosion hit" },
 	},
 
-	armor = 47, defense = 45, mitigation = 1.62,
+	armor = 47, defense = 45, mitigation = 2.58,
 })

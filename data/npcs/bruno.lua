@@ -1,6 +1,9 @@
 npc("Bruno", {
 	job = "trader",
 	outfit = { look = 128, head = 94, body = 66, legs = 114, feet = 95 },
+	shop = {
+		{ "fish", id = 3578, buy = 5 },
+	},
 	messages = {
 		greet = "Ahoi, |PLAYERNAME|. You want to buy some fresh fish?",
 		farewell = "Good bye and come again!",

@@ -1,5 +1,5 @@
 monster("Hydra", {
-	health = 2350, experience = 2100, speed = 180,
+	health = 2350, experience = 2100, speed = 103,
 	outfit = { look = 121 },
 	corpse = 6048,
 	illusionable = true,
@@ -15,18 +15,18 @@ monster("Hydra", {
 
 	loot = {
 		{ "gold coin", chance = 87.97, count = 212 },
-		{ "ham", chance = 59.51, count = 3 },
+		{ "ham", chance = 59.51, count = 4 },
 		{ "platinum coin", chance = 49.91, count = 3 },
 		{ "hydra head", chance = 10.82 },
-		{ "cucumber", chance = 6.9 },
-		{ "small sapphire", chance = 3.92 },
+		{ "cucumber", chance = 5.46 },
+		{ "small sapphire", chance = 5.21 },
+		{ 3098, chance = 1.37 }, -- ring of healing
 		{ "warrior helmet", chance = 1.31 },
 		{ "knight armor", chance = 1.12 },
 		{ "life crystal", chance = 0.93 },
-		{ 3098, chance = 0.84 }, -- ring of healing
 		{ "hydra egg", chance = 0.84 },
-		{ "strong mana potion", chance = 0.84 },
-		{ "stone skin amulet", chance = 0.75 },
+		{ "strong mana potion", chance = 0.37 },
+		{ "stone skin amulet", chance = 0.293 },
 		{ "boots of haste", chance = 0.19 },
 		{ "medusa shield", chance = 0.19 },
 		{ "royal helmet", chance = 0.09 },
@@ -43,7 +43,7 @@ monster("Hydra", {
 		{ element = "earth", damage = { 66, 320 }, chance = 10, length = 8, spread = 3, effect = "biting plant" },
 	},
 
-	armor = 27, defense = 35, mitigation = 1.18,
+	armor = 27, defense = 35, mitigation = 1.87,
 	defenses = {
 		{ heals = { 260, 407 }, chance = 25, effect = "blue magic" },
 	},

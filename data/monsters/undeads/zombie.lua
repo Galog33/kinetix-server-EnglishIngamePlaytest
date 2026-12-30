@@ -21,15 +21,17 @@ monster("Zombie", {
 
 	loot = {
 		{ "gold coin", chance = 82, count = 65 },
-		{ "halberd", chance = 3.75 },
+		{ "half-eaten brain", chance = 10 },
+		{ "brass helmet", chance = 9.4 },
 		{ "mace", chance = 7.25 },
 		{ "battle hammer", chance = 7 },
-		{ "steel helmet", chance = 4.6 },
-		{ "brass helmet", chance = 9.4 },
-		{ "simple dress", chance = 0.56 },
-		{ "mana potion", chance = 0.74 },
 		{ 8894, chance = 5.68 }, -- heavily rusted armor
-		{ "half-eaten brain", chance = 10 },
+		{ "steel helmet", chance = 4.6 },
+		{ "halberd", chance = 3.75 },
+		{ 3052, chance = 0.908 }, -- life ring
+		{ "stone skin amulet", chance = 0.754 },
+		{ "mana potion", chance = 0.74 },
+		{ "simple dress", chance = 0.56 },
 	},
 
 	resists = { energy = 100, earth = 100, fire = 50, ["life drain"] = 100, drown = 100, ice = 100, death = 100 },
@@ -42,5 +44,5 @@ monster("Zombie", {
 		{ element = "death", damage = { 30, 49 }, chance = 15, range = 1, effect = "small clouds" },
 	},
 
-	armor = 20, defense = 15, mitigation = 0.83,
+	armor = 20, defense = 15, mitigation = 1.31,
 })

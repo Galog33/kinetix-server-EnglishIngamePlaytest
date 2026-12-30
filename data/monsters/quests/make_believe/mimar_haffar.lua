@@ -63,7 +63,7 @@ monster("Mimar Haffar", {
 		{ element = "life drain", damage = { 900, 1600 }, chance = 10, range = 7, effect = "red magic" },
 	},
 
-	armor = 120, defense = 120, mitigation = 2.53,
+	armor = 120, defense = 120, mitigation = 4.03,
 	defenses = {
 		{ heals = { 1500, 3000 }, every = 3, chance = 10, effect = "blue magic" },
 	},

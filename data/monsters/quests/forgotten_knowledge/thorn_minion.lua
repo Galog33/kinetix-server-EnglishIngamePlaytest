@@ -16,7 +16,7 @@ monster("Thorn Minion", {
 		{ element = "death", damage = { 200, 400 }, chance = 10, length = 4, effect = "biting plant" },
 	},
 
-	armor = 20, defense = 20, mitigation = 0.99,
+	armor = 20, defense = 20, mitigation = 1.58,
 	defenses = {
 		{ hastens = { by = 0.25, lasts = 4 }, chance = 30, effect = "green magic" },
 	},

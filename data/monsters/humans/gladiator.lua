@@ -35,7 +35,7 @@ monster("Gladiator", {
 		{ "melee", damage = { 0, 90 } },
 	},
 
-	armor = 14, defense = 25, mitigation = 0.78,
+	armor = 14, defense = 25, mitigation = 1.22,
 	defenses = {
 		{ hastens = { by = 0.215, lasts = 5 }, chance = 15, effect = "red magic" },
 	},

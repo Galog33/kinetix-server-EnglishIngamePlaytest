@@ -49,7 +49,7 @@ monster("Angry Sugar Fairy", {
 		{ element = "physical", damage = { 130, 280 }, chance = 20, range = 5, radius = 3, effect = "electric spark", missile = "energy", aim = "target" },
 	},
 
-	armor = 37, defense = 37, mitigation = 1.1,
+	armor = 37, defense = 37, mitigation = 1.74,
 	defenses = {
 		{ heals = { 100, 200 }, chance = 25, effect = "cacao" },
 	},

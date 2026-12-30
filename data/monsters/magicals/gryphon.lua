@@ -10,7 +10,10 @@ monster("Gryphon", {
 	},
 
 	retarget = { every = 2, chance = 5 },
+	flees_below = 10,
 	prefers = { nearest = 100 },
+
+	says = { "Don't touch our hatchlings!", "SHRIEK", "Why do you disturb our peace?" },
 
 	immune = { "paralysis", "invisibility" },
 
@@ -20,5 +23,5 @@ monster("Gryphon", {
 		{ element = "fire", damage = { 200, 300 }, chance = 10, length = 3, effect = "burning" },
 	},
 
-	armor = 76, defense = 76, mitigation = 2.19,
+	armor = 76, defense = 76, mitigation = 3.5,
 })

@@ -48,5 +48,5 @@ monster("Blue Djinn", {
 		{ "djinn cancel invisibility", chance = 10 },
 	},
 
-	armor = 20, defense = 15, mitigation = 0.78,
+	armor = 20, defense = 15, mitigation = 1.22,
 })

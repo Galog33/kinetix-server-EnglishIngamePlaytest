@@ -10,7 +10,6 @@ monster("Werehyaena", {
 
 	retarget = false,
 	prefers = { nearest = 100 },
-	flees_below = 30,
 
 	says = { "Snarl!" },
 
@@ -30,7 +29,8 @@ monster("Werehyaena", {
 		{ "combat knife", chance = 4.7 },
 		{ "green crystal fragment", chance = 4.58 },
 		{ "ratana", chance = 4.28 },
-		{ "werehyaena talisman", chance = 0.75 },
+		{ "moonlight crystals", chance = 1.25 },
+		{ "werehyaena talisman", chance = 0.428 },
 		{ "werehyaena trophy", chance = 0.19 },
 	},
 
@@ -44,7 +44,7 @@ monster("Werehyaena", {
 		{ element = "death", damage = { 225, 275 }, chance = 13, length = 3, effect = "death area" },
 	},
 
-	armor = 36, mitigation = 0.88,
+	armor = 36, mitigation = 1.39,
 	defenses = {
 		{ hastens = { by = 0.2, lasts = 5 }, chance = 15, effect = "blue magic" },
 	},

@@ -16,7 +16,7 @@ monster("Dragon Servant", {
 		{ leaves = "fire field", chance = 10, range = 7, radius = 3, missile = "fire", aim = "target" },
 	},
 
-	armor = 32, defense = 48, mitigation = 1.29,
+	armor = 32, defense = 48, mitigation = 2.06,
 	defenses = {
 		{ heals = { 55, 95 }, chance = 25, effect = "blue magic" },
 	},

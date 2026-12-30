@@ -26,6 +26,8 @@ const GOLD: u16 = 3031;
 const PLATINUM: u16 = 3035;
 const CRYSTAL: u16 = 3043;
 const BAG: u16 = 21411;
+const CHAIR: u16 = 16;
+const KIT: u16 = 23473;
 
 fn at(x: u16, y: u16) -> Position {
     Position::new(100 + x, 100 + y, 7)
@@ -82,6 +84,16 @@ fn world() -> World {
         ..plain
     };
     types.insert(AMULET, amulet);
+    let chair = ItemType {
+        packs: true,
+        ..ItemType::default()
+    };
+    types.insert(CHAIR, chair);
+    let kit = ItemType {
+        weight: 3_500,
+        ..plain
+    };
+    types.insert(KIT, kit);
     let charges = r#"<items><item id="15" name="amulet">
         <attribute key="charges" value="200"/></item></items>"#;
     types.apply_xml(charges.as_bytes()).unwrap();
@@ -492,4 +504,65 @@ fn the_change_of_a_purchase_does_not_push_it_to_the_floor() {
     buy(&mut world, me, deal(ROPE, 1)).unwrap();
     assert_eq!(counts(&world, me, ROPE).len(), 19);
     assert_eq!(world.stack(at(5, 7)).unwrap().count(), 1);
+}
+
+#[test]
+fn furniture_comes_in_a_kit_and_weighs_as_one() {
+    let (mut world, npc, me) = shop(GOLD);
+    assert!(world.open_shop(npc, me, Some(vec![good(CHAIR, 40, 0)])));
+    world.give(me, GOLD, 100).unwrap();
+    assert_eq!(world.handed_as(CHAIR), KIT);
+    assert_eq!(world.handed_as(ROPE), ROPE);
+    let room = world.free_capacity(me);
+    buy(&mut world, me, deal(CHAIR, 2)).unwrap();
+    assert_eq!(world.count_carried(me, KIT, None), 2);
+    assert_eq!(world.count_carried(me, CHAIR, None), 0);
+    assert_eq!(world.wealth(me), 20);
+    // Two kits came and eighty coins went.
+    assert_eq!(world.free_capacity(me), room - 2 * 3_500 + 80 * 10);
+    let kits = world.belongings(me).into_iter();
+    let kits = kits.filter(|item| item.type_id == KIT);
+    let inside = kits.filter_map(|kit| kit.attributes?.number("custom.unWrapId"));
+    assert_eq!(inside.collect::<Vec<_>>(), [i64::from(CHAIR); 2]);
+    assert_eq!(
+        buy(&mut world, me, deal(CHAIR, 1)),
+        Err(Refusal::NotEnoughMoney)
+    );
+
+    // Both fit in one of the bags that are sold with them.
+    world.give(me, GOLD, 100).unwrap();
+    let in_bags = Deal {
+        in_bags: true,
+        ..deal(CHAIR, 2)
+    };
+    buy(&mut world, me, in_bags).unwrap();
+    assert_eq!(world.count_carried(me, KIT, None), 4);
+    assert_eq!(world.wealth(me), 20);
+}
+
+/// Who did a quest pays less, and sees only that price.
+#[test]
+fn the_best_price_is_the_only_one_told() {
+    const RANK: &str = "storage.1";
+    let (mut world, npc, me) = shop(GOLD);
+    let for_friends = Good {
+        needs: Some((RANK.into(), 3)),
+        ..good(ROPE, 30, 0)
+    };
+    let goods = vec![good(ROPE, 50, 0), for_friends, good(CHAIR, 40, 0)];
+    assert!(world.open_shop(npc, me, Some(goods)));
+    let prices = |world: &World| {
+        let offers = world.offers(me).into_iter();
+        offers.map(|good| good.price).collect::<Vec<_>>()
+    };
+    assert_eq!(prices(&world), [50, 40]);
+    world.give(me, GOLD, 100).unwrap();
+    buy(&mut world, me, deal(ROPE, 1)).unwrap();
+    assert_eq!(world.wealth(me), 50);
+
+    let player = world.creature_mut(me).unwrap().player_mut().unwrap();
+    player.data.set(RANK, Some(kinetix_core::Data::Whole(3)));
+    assert_eq!(prices(&world), [30, 40]);
+    buy(&mut world, me, deal(ROPE, 1)).unwrap();
+    assert_eq!(world.wealth(me), 20);
 }

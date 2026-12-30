@@ -25,5 +25,5 @@ monster("Wasp", {
 		{ "melee", damage = { 0, 20 }, every = 1.5, over_time = { condition = "poison", total = 20, every = 4 } },
 	},
 
-	armor = 4, defense = 10, mitigation = 0.2,
+	armor = 4, defense = 10, mitigation = 0.32,
 })

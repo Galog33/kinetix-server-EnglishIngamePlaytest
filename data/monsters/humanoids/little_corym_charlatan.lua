@@ -18,5 +18,5 @@ monster("Little Corym Charlatan", {
 		{ "melee", damage = { 0, 10 } },
 	},
 
-	armor = 3, defense = 10, mitigation = 0.23,
+	armor = 3, defense = 10, mitigation = 0.35,
 })

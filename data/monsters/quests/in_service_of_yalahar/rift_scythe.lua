@@ -18,7 +18,7 @@ monster("Rift Scythe", {
 		{ element = "physical", damage = { 0, 300 }, every = 3, chance = 60, length = 7, effect = "explosion" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.64,
+	armor = 30, defense = 30, mitigation = 1.02,
 	defenses = {
 		{ heals = { 100, 195 }, every = 1, chance = 25, effect = "blue magic" },
 	},

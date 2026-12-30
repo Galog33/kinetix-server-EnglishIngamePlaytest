@@ -23,7 +23,9 @@ monster("Knight's Apparition", {
 		{ "crystal mace", chance = 2.36 },
 		{ "giant sword", chance = 1.72 },
 		{ "stone skin amulet", chance = 1.5 },
+		{ "jade hammer", chance = 1.06 },
 		{ "crown shield", chance = 0.64 },
+		{ "bag you desire", chance = 0.0067 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, fire = -20, ice = 10, death = -20 },
@@ -38,5 +40,5 @@ monster("Knight's Apparition", {
 		{ element = "physical", damage = { 850, 1000 }, every = 3, chance = 19, radius = 4, effect = "groundshaker" },
 	},
 
-	armor = 100, defense = 100, mitigation = 3.04,
+	armor = 100, defense = 100, mitigation = 4.87,
 })

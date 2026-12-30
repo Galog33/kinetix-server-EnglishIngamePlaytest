@@ -10,22 +10,21 @@ monster("Mutated Tiger", {
 	},
 
 	prefers = { nearest = 100 },
-	flees_below = 100,
+	flees_below = 260,
 
 	shouts = { "GRAAARRRRRR", "CHHHHHHHHHHH" },
 
 	loot = {
-		{ "gold coin", chance = 50, count = 100 },
-		{ "gold coin", chance = 50, count = 5 },
-		{ 3052, chance = 5.58 }, -- life ring
-		{ "guardian shield", chance = 0.38 },
+		{ "gold coin", count = 176 },
 		{ "meat", chance = 29.5, count = 2 },
-		{ "angelic axe", chance = 0.44 },
-		{ "glorious axe", chance = 0.87 },
-		{ "strong health potion", chance = 6 },
-		{ "silky tapestry", chance = 0.73 },
 		{ "striped fur", chance = 20.13 },
 		{ "sabretooth", chance = 10.6 },
+		{ "strong health potion", chance = 6, count = 2 },
+		{ 3052, chance = 5.58, count = 2 }, -- life ring
+		{ "glorious axe", chance = 0.87 },
+		{ "silky tapestry", chance = 0.73 },
+		{ "angelic axe", chance = 0.44 },
+		{ "guardian shield", chance = 0.38 },
 	},
 
 	resists = { energy = 20, earth = 80, fire = 20, ice = 20, death = -5 },
@@ -36,7 +35,7 @@ monster("Mutated Tiger", {
 		{ element = "physical", damage = { 0, 200 }, chance = 20, length = 5, spread = 3, effect = "blocked hit" },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.99,
+	armor = 25, defense = 25, mitigation = 1.56,
 	defenses = {
 		{ invisible = 10, chance = 10, effect = "blue magic" },
 		{ heals = { 150, 300 }, chance = 10, effect = "blue magic" },

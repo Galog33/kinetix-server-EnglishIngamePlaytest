@@ -9,12 +9,16 @@ monster("Memory of a Werelion", {
 
 	loot = {
 		{ "gold coin", count = 99 },
-		{ "meat", chance = 5, count = 2 },
-		{ "great spirit potion", count = 2 },
-		{ "onyx chip", chance = 1.5 },
-		{ "small diamond", chance = 1.5, count = 2 },
-		{ "special fx box", chance = 1.5 },
+		{ "great spirit potion", count = 2, chance = 38.7 },
+		{ "meat", chance = 12.7, count = 2 },
 		{ "small enchanted ruby", chance = 5, count = 2 },
+		{ "small diamond", chance = 4.85, count = 2 },
+		{ "rainbow quartz", chance = 3.64, count = 3 },
+		{ "coral brooch", chance = 2.83 },
+		{ "silver brooch", chance = 2.29 },
+		{ "onyx chip", chance = 1.5 },
+		{ "special fx box", chance = 1.5 },
+		{ "bottle of champagne", chance = 0.809 },
 	},
 
 	immune = { "paralysis", "invisibility" },
@@ -26,7 +30,7 @@ monster("Memory of a Werelion", {
 		{ element = "holy", damage = { 50, 100 }, chance = 10, range = 3, missile = "holy" },
 	},
 
-	armor = 40, defense = 40, mitigation = 1.4,
+	armor = 40, defense = 40, mitigation = 2.23,
 	defenses = {
 		{ heals = { 100, 150 }, chance = 20, effect = "blue magic" },
 	},

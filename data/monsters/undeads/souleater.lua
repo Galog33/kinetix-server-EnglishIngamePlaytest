@@ -17,18 +17,19 @@ monster("Souleater", {
 	says = { "Life is such a fickle thing!", "I will devour your soul.", "Souuuls!", "I will feed on you.", "Aaaahh" },
 
 	loot = {
-		{ "gold coin", chance = 33.4, count = 100 },
-		{ "gold coin", chance = 33.4, count = 100 },
 		{ "platinum coin", chance = 49.61, count = 6 },
+		{ "gold coin", chance = 33.4, count = 100 },
+		{ "gold coin", chance = 33.4, count = 100 },
+		{ "lizard essence", chance = 15.25 },
+		{ "ultimate health potion", chance = 9.4 },
+		{ "great mana potion", chance = 8 },
+		{ "ectoplasmic sushi", chance = 2 },
 		{ "necrotic rod", chance = 0.98 },
 		{ "wand of cosmic energy", chance = 0.91 },
-		{ 5884, chance = 0.14 }, -- spirit container
 		{ 6299, chance = 0.3 }, -- death ring
-		{ "great mana potion", chance = 8 },
-		{ "ultimate health potion", chance = 9.4 },
+		{ 5884, chance = 0.14 }, -- spirit container
+		{ "stone skin amulet", chance = 0.13 },
 		{ "souleater trophy", chance = 0.02 },
-		{ "lizard essence", chance = 15.25 },
-		{ "ectoplasmic sushi", chance = 2 },
 	},
 
 	resists = { physical = 60, energy = -10, fire = -10, ice = 50, holy = -10, death = 100 },
@@ -42,7 +43,7 @@ monster("Souleater", {
 		{ element = "life drain", damage = { 30, 60 }, chance = 25, radius = 4, effect = "red magic" },
 	},
 
-	armor = 30, defense = 30, mitigation = 0.51,
+	armor = 30, defense = 30, mitigation = 0.8,
 	defenses = {
 		{ invisible = 10, chance = 5, effect = "blue magic" },
 		{ heals = { 120, 125 }, chance = 15, effect = "blue magic" },

@@ -22,13 +22,13 @@ monster("Minotaur Hunter", {
 	},
 
 	loot = {
-		{ 3147, chance = 13.6, count = 2 }, -- blank rune
 		{ 3031, chance = 99.5, count = 199 }, -- gold coin
-		{ 3347, chance = 14.88, count = 5 }, -- hunting spear
 		{ 3035, chance = 33.89, count = 3 }, -- platinum coin
+		{ 3347, chance = 14.88, count = 5 }, -- hunting spear
+		{ 3147, chance = 13.6, count = 2 }, -- blank rune
 		{ 7378, chance = 11.41, count = 5 }, -- royal spear
-		{ 236, chance = 10.35, count = 2 }, -- strong health potion
 		{ 237, chance = 10.62, count = 2 }, -- strong mana potion
+		{ 236, chance = 10.35, count = 2 }, -- strong health potion
 		{ 5944, chance = 7.43 }, -- soul orb
 		{ 5878, chance = 5.03 }, -- minotaur leather
 		{ 11472, chance = 4.72, count = 2 }, -- minotaur horn
@@ -39,10 +39,10 @@ monster("Minotaur Hunter", {
 		{ 5910, chance = 1.42 }, -- green piece of cloth
 		{ 5911, chance = 1.36 }, -- red piece of cloth
 		{ 21175, chance = 0.64 }, -- mino shield
+		{ 3039, chance = 0.523 }, -- red gem
 		{ 3037, chance = 0.47 }, -- yellow gem
-		{ 3039, chance = 0.4 }, -- red gem
 		{ 7401, chance = 0.19 }, -- minotaur trophy
-		{ 21166, chance = 0.17 }, -- mooh'tah plate
+		{ 21166, chance = 0.108 }, -- mooh'tah plate
 	},
 
 	resists = { fire = 10, ice = -5, holy = 10 },
@@ -57,7 +57,7 @@ monster("Minotaur Hunter", {
 		{ element = "life drain", damage = { 35, 150 }, chance = 14, radius = 4, effect = "explosion" },
 	},
 
-	armor = 36, defense = 30, mitigation = 1.71,
+	armor = 36, defense = 30, mitigation = 2.71,
 	defenses = {
 		{ heals = { 95, 180 }, chance = 7, effect = "blue magic" },
 		{ hastens = { by = 0.52, lasts = 5 }, chance = 10, effect = "poff" },

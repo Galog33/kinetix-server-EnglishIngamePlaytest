@@ -15,26 +15,26 @@ monster("Dragon", {
 
 	loot = {
 		{ "gold coin", chance = 89.92, count = 102 },
-		{ "dragon ham", chance = 66.27, count = 2 },
+		{ "dragon ham", chance = 66.27, count = 3 },
 		{ "steel shield", chance = 15.65 },
 		{ "dragon's tail", chance = 9.68 },
 		{ "crossbow", chance = 9.12 },
 		{ 3449, chance = 8.06, count = 10 }, -- burst arrow
 		{ "longsword", chance = 3.83 },
 		{ "steel helmet", chance = 3.49 },
-		{ "broadsword", chance = 2.7 },
 		{ "plate legs", chance = 2.029 },
-		{ "double axe", chance = 1.58 },
+		{ "broadsword", chance = 1.71 },
 		{ "strong health potion", chance = 1.13 },
+		{ "wand of inferno", chance = 1.08 },
 		{ "green dragon leather", chance = 1.07 },
+		{ "double axe", chance = 1.04 },
 		{ "green dragon scale", chance = 1.01 },
-		{ "wand of inferno", chance = 0.56 },
+		{ "serpent sword", chance = 0.495 },
 		{ "small diamond", chance = 0.45 },
-		{ "serpent sword", chance = 0.23 },
-		{ "dragon hammer", chance = 0.23 },
+		{ "dragon hammer", chance = 0.431 },
+		{ "dragon shield", chance = 0.308 },
 		{ "dragonbone staff", chance = 0.17 },
 		{ "life crystal", chance = 0.17 },
-		{ "dragon shield", chance = 0.11 },
 	},
 
 	resists = { energy = 20, earth = 80, fire = 100, ice = -10 },
@@ -46,7 +46,7 @@ monster("Dragon", {
 		{ element = "fire", damage = { 100, 170 }, chance = 10, length = 8, spread = 3, effect = "fire area" },
 	},
 
-	armor = 25, defense = 30, mitigation = 0.99,
+	armor = 25, defense = 30, mitigation = 1.56,
 	defenses = {
 		{ heals = { 40, 70 }, chance = 15, effect = "blue magic" },
 	},

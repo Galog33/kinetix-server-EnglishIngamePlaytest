@@ -12,7 +12,7 @@ use kinetix_core::Position;
 use kinetix_game::{Channel, ChannelNews, Creature, CreatureId, Feat, GameEvent, World};
 use kinetix_lua::Audience;
 use kinetix_protocol::{
-    self as protocol, Banner, Companion, Counted, Heard, MAX_THINGS, Message, Writer,
+    self as protocol, Banner, Companion, Counted, Heard, MAX_THINGS, Maker, Message, Writer,
     container_closed,
 };
 
@@ -29,6 +29,20 @@ pub const FARTHEST_VIEW: u16 = 9 + 7;
 /// only while messages are written, which runs no script.
 #[derive(Default)]
 pub struct Clients(RefCell<Sessions>);
+
+/// Whose the effects of a creature are to everyone else.
+/// ASSUMED(15.40): the client speaks of creatures "in boss areas"; here they
+/// are the bosses themselves, as nothing tells how far such an area goes.
+fn maker_of(world: &World, by: Option<CreatureId>) -> Maker {
+    let Some(creature) = by.and_then(|by| world.creature(by)) else {
+        return Maker::Nobody;
+    };
+    match creature.monster() {
+        _ if creature.player().is_some() => Maker::OtherPlayer,
+        Some(monster) if monster.kind.boss.is_some() => Maker::Boss,
+        _ => Maker::Creature,
+    }
+}
 
 fn banner_of(feat: &Feat) -> Banner<'_> {
     match feat {
@@ -96,9 +110,17 @@ impl Sessions {
                 .say(player.character, &creature.name, text, only),
             None => self.quotes.next(),
         };
+        let was_sold = creature.player().is_some() && world.was_sold_lately(&creature.name);
         if let Some(session) = self.by_player.get_mut(&listener) {
             let write = |writer: &mut Writer| {
-                protocol::talk(writer, number, &creature.name, level, heard, text);
+                protocol::talk(
+                    writer,
+                    number,
+                    (&creature.name, was_sold),
+                    level,
+                    heard,
+                    text,
+                );
             };
             // What is said in private or in a channel is not for who watches.
             match heard.is_aloud() {
@@ -187,7 +209,7 @@ impl Sessions {
         let sessions = self.by_player.values_mut();
         for session in sessions.filter(|it| it.channels.contains(&channel)) {
             let heard = Heard::Notice(channel.number());
-            session.write(|writer| protocol::talk(writer, number, "", 0, heard, text));
+            session.write(|writer| protocol::talk(writer, number, ("", false), 0, heard, text));
         }
     }
 
@@ -275,7 +297,7 @@ impl Sessions {
             let heard = Heard::Notice(Channel::Guild.number());
             session.write(|writer| {
                 let speaker = "Guild message";
-                protocol::talk(writer, number, speaker, 0, heard, motto);
+                protocol::talk(writer, number, (speaker, false), 0, heard, motto);
             });
         }
     }
@@ -301,6 +323,26 @@ impl Sessions {
         for id in self.witnesses(world, places, only) {
             if let Some(session) = self.by_player.get_mut(&id) {
                 session.show(&write);
+            }
+        }
+    }
+
+    /// Like [`show`](Self::show), for what somebody may have caused: each one
+    /// is told whose it is.
+    fn show_made(
+        &mut self,
+        world: &World,
+        places: [Position; 2],
+        by: Option<CreatureId>,
+        only: Option<CreatureId>,
+        write: impl Fn(&mut Writer, Maker),
+    ) {
+        let by = by.map(|by| world.leader(by));
+        let maker = maker_of(world, by);
+        for id in self.witnesses(world, places, only) {
+            let maker = if by == Some(id) { Maker::Own } else { maker };
+            if let Some(session) = self.by_player.get_mut(&id) {
+                session.show(|writer| write(writer, maker));
             }
         }
     }
@@ -632,9 +674,10 @@ impl Sessions {
                 GameEvent::Effect {
                     position,
                     effect,
+                    by,
                     only,
-                } => self.show(world, [position; 2], only, |writer| {
-                    protocol::effect(writer, position, effect);
+                } => self.show_made(world, [position; 2], by, only, |writer, maker| {
+                    protocol::effect(writer, position, effect, maker);
                 }),
                 GameEvent::EffectEnded {
                     position,
@@ -664,11 +707,14 @@ impl Sessions {
                         super::atlas::write_news(session, world, id, news);
                     });
                 }
-                GameEvent::Missile { from, to, missile } => {
-                    self.show(world, [from, to], None, |writer| {
-                        protocol::missile(writer, from, to, missile);
-                    });
-                }
+                GameEvent::Missile {
+                    from,
+                    to,
+                    missile,
+                    by,
+                } => self.show_made(world, [from, to], by, None, |writer, maker| {
+                    protocol::missile(writer, from, to, missile, maker);
+                }),
                 GameEvent::Sound {
                     position,
                     sound,

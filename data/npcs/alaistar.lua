@@ -1,3 +1,5 @@
+local merlay = include("quests/merlay")
+
 npc("Alaistar", {
 	outfit = { look = 133, head = 19, body = 76, legs = 60, feet = 1 },
 	shop = {
@@ -39,5 +41,9 @@ npc("Alaistar", {
 			{ "slime heart", sell = 160 },
 			{ "slimy leaf tentacle", sell = 320 },
 		},
+	},
+	answers = {
+		merlay.letter("Alaistar", "letter", "A letter for me? Let me see it.", "Henry! After all those years! He asks for this potion. Take it to him, and take care of it."),
+		merlay.lost("Alaistar", "You lost the potion? Here is another one."),
 	},
 })

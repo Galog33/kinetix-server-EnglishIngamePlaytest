@@ -48,7 +48,7 @@ monster("Hideous Fungus", {
 		{ over_time = { condition = "poison", total = { 400, 640 }, every = 2 }, chance = 10, range = 7, radius = 3, effect = "poison hit" },
 	},
 
-	armor = 60, mitigation = 1.74,
+	armor = 60, mitigation = 2.76,
 	defenses = {
 		{ heals = { 275, 350 }, chance = 15, effect = "blue magic" },
 		{ invisible = 2, chance = 5, effect = "blue magic" },

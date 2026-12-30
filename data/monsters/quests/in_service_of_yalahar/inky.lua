@@ -26,5 +26,5 @@ monster("Inky", {
 		{ "quara constrictor electrify", chance = 10, range = 1 },
 	},
 
-	armor = 15, defense = 15, mitigation = 0.94,
+	armor = 15, defense = 15, mitigation = 1.5,
 })

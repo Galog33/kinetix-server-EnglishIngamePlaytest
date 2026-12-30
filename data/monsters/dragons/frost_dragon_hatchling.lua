@@ -10,7 +10,7 @@ monster("Frost Dragon Hatchling", {
 		places = "Okolnir, Factory Quarter (Yalahar), Dragonblaze Peaks, Ice Witch Temple, Frost Dragon Tunnel, Chyllfroest.",
 	},
 
-	flees_below = 80,
+	flees_below = 30,
 	avoids = { "energy" },
 
 	says = { "Rooawwrr", "Fchu?" },
@@ -18,12 +18,12 @@ monster("Frost Dragon Hatchling", {
 	loot = {
 		{ "gold coin", chance = 91.43, count = 47 },
 		{ "dragon ham", chance = 82.86 },
-		{ "frosty heart", chance = 8.57 },
+		{ "frosty heart", chance = 5.03 },
 		{ "health potion", chance = 0.51 },
 		{ "spellbook of enlightenment", chance = 0.43 },
 	},
 
-	resists = { energy = -5, earth = 100, fire = 100, ["life drain"] = 100, ice = 100 },
+	resists = { energy = -5, fire = 100, ["life drain"] = 100, ice = 100 },
 	immune = { "paralysis", "invisibility" },
 
 	attacks = {
@@ -33,7 +33,7 @@ monster("Frost Dragon Hatchling", {
 		{ slows = { by = 0.6, lasts = 12 }, chance = 15, radius = 4, effect = "ice area", missile = "ice", aim = "target" },
 	},
 
-	armor = 32, defense = 15, mitigation = 1.04,
+	armor = 32, defense = 15, mitigation = 1.65,
 	defenses = {
 		{ heals = { 45, 50 }, chance = 15, effect = "blue magic" },
 	},

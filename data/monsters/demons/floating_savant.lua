@@ -16,14 +16,15 @@ monster("Floating Savant", {
 	says = { "tssooosh tsoooosh tssoooosh!", "We didn't stop the fire!" },
 
 	loot = {
-		{ "small enchanted ruby", chance = 10, count = 5 },
-		{ "red crystal fragment", chance = 10, count = 2 },
-		{ 3039, chance = 10, count = 3 }, -- red gem
-		{ "red piece of cloth", chance = 10, count = 3 },
-		{ "flask of demonic blood", chance = 12, count = 5 },
-		{ "demonic essence", chance = 10, count = 5 },
-		{ 3456, chance = 10 }, -- pick
-		{ "sample of monster blood", chance = 10, count = 5 },
+		{ 3039, chance = 71.3, count = 4 }, -- red gem
+		{ "red piece of cloth", chance = 30.3, count = 3 },
+		{ "demonic essence", chance = 24, count = 3 },
+		{ "small enchanted ruby", chance = 20.2, count = 14 },
+		{ "book of necromantic rituals", chance = 19.8 },
+		{ "red crystal fragment", chance = 19.5, count = 8 },
+		{ "flask of demonic blood", chance = 15.5 },
+		{ 3456, chance = 5.21 }, -- pick
+		{ "sample of monster blood", chance = 0.114, count = 5 },
 	},
 
 	resists = { fire = 100, ice = -10, death = 50 },
@@ -37,7 +38,7 @@ monster("Floating Savant", {
 		{ element = "fire", damage = { 490, 630 }, chance = 10, length = 4, effect = "burning" },
 	},
 
-	armor = 74, defense = 40, mitigation = 1.96,
+	armor = 74, defense = 40, mitigation = 3.13,
 
 	summons = {
 		most = 1,

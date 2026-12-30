@@ -1,6 +1,10 @@
 local npcHandler = npc("Jondrin", {
 	job = "trader",
 	outfit = { look = 132, head = 78, body = 25, legs = 30, feet = 97 },
+	shop = {
+		-- The first one is a gift.
+		{ "necrometer", buy = 500, needs = { Storage.Quest.U10_50.DarkTrails.Mission10, 1 } }, -- ASSUMED(15.40): only the price is known
+	},
 	messages = {
 		greet = "Hi!",
 	},

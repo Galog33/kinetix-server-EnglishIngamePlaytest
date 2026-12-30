@@ -19,41 +19,68 @@ monster("Ushuriel", {
 	},
 
 	loot = {
-		{ "gold coin", chance = 50, count = 190 },
-		{ "platinum coin", chance = 20, count = 26 },
-		{ "orb", chance = 16.666 },
-		{ "life crystal", chance = 16.666 },
-		{ "mind stone", chance = 20 },
-		{ "spike sword", chance = 9.09 },
-		{ "fire sword", chance = 14.285 },
-		{ "giant sword", chance = 7.692 },
-		{ 3307, chance = 11.111 }, -- scimitar
-		{ "warrior helmet", chance = 20 },
-		{ "strange helmet", chance = 8.333 },
-		{ "crown helmet", chance = 6.25 },
-		{ "royal helmet", chance = 20 },
-		{ "brown mushroom", chance = 50, count = 30 },
-		{ "mysterious voodoo skull", chance = 12.5 },
-		{ "skull helmet", chance = 20 },
-		{ "iron ore", chance = 33.333 },
-		{ 5884, chance = 4.761 }, -- spirit container
-		{ "flask of warrior's sweat", chance = 5.555 },
-		{ "enchanted chicken wing", chance = 7.692 },
-		{ "huge chunk of crude iron", chance = 14.285 },
-		{ "hardened bone", chance = 25, count = 20 },
-		{ "demon horn", chance = 8.333, count = 2 },
-		{ 6103, chance = 2.063 }, -- unholy book
 		{ "demonic essence" },
-		{ 7385, chance = 10 }, -- crimson sword
+		{ "gold coin", chance = 97.5, count = 190 },
+		{ "brown mushroom", chance = 97.5, count = 30 },
+		{ "iron ore", chance = 44.5 },
+		{ "hardened bone", chance = 25, count = 20 },
 		{ "thaian sword", chance = 25 },
-		{ "dragon slayer", chance = 8.333 },
-		{ "runed sword", chance = 6.666 },
+		{ "mysterious voodoo skull", chance = 21.2 },
+		{ "platinum coin", chance = 20, count = 26 },
+		{ "mind stone", chance = 20 },
+		{ "warrior helmet", chance = 20 },
+		{ "royal helmet", chance = 20 },
+		{ "skull helmet", chance = 20 },
 		{ "great mana potion", chance = 20 },
 		{ "great health potion", chance = 20 },
 		{ "great spirit potion", chance = 20 },
 		{ "ultimate health potion", chance = 20 },
-		{ 8894, chance = 20 }, -- heavily rusted armor
+		{ "slightly rusted armor", chance = 16.9 },
+		{ "orb", chance = 16.666 },
+		{ "life crystal", chance = 16.666 },
 		{ "gold ingot", chance = 16.666 },
+		{ "fire sword", chance = 14.285 },
+		{ "huge chunk of crude iron", chance = 14.285 },
+		{ 3307, chance = 11.111 }, -- scimitar
+		{ 7385, chance = 10 }, -- crimson sword
+		{ "spike sword", chance = 9.09 },
+		{ "strange helmet", chance = 8.333 },
+		{ "demon horn", chance = 8.333, count = 2 },
+		{ "dragon slayer", chance = 8.333 },
+		{ "giant sword", chance = 7.692 },
+		{ "enchanted chicken wing", chance = 7.692 },
+		{ "runed sword", chance = 6.666 },
+		{ "crown helmet", chance = 6.25 },
+		{ "flask of warrior's sweat", chance = 5.555 },
+		{ 5884, chance = 4.761 }, -- spirit container
+		{ 6103, chance = 2.063 }, -- unholy book
+		{ "blue gem", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "green gem", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "boots of haste", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "moonlight rod", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "wand of decay", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ 3098, chance = 0.078 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ "stone skin amulet", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "might ring", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "devil helmet", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "protection amulet", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "silver amulet", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "silver dagger", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "gold ring", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ 3049, chance = 0.078 }, -- stealth ring. ASSUMED(15.40): the chance
+		{ 3051, chance = 0.078 }, -- energy ring. ASSUMED(15.40): the chance
+		{ 6299, chance = 0.078 }, -- death ring. ASSUMED(15.40): the chance
+		{ 3046, chance = 0.078 }, -- magic light wand. ASSUMED(15.40): the chance
+		{ "double axe", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "snakebite rod", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "necrotic rod", chance = 0.078 }, -- ASSUMED(15.40): the chance
+		{ "onyx arrow", chance = 0.078, count = 8 }, -- ASSUMED(15.40): the chance
+		{ "small amethyst", chance = 0.078, count = 17 }, -- ASSUMED(15.40): the chance
+		{ "white pearl", chance = 0.078, count = 14 }, -- ASSUMED(15.40): the chance
+		{ "small emerald", chance = 0.078, count = 6 }, -- ASSUMED(15.40): the chance
+		{ "black pearl", chance = 0.078, count = 14 }, -- ASSUMED(15.40): the chance
+		{ "small sapphire", chance = 0.078, count = 8 }, -- ASSUMED(15.40): the chance
+		{ "small diamond", chance = 0.078, count = 3 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 50, energy = 30, earth = 30, fire = 30, ["life drain"] = 100, ice = 30, holy = 25, death = 100 },

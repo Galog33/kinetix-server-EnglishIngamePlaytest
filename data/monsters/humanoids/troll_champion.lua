@@ -35,5 +35,5 @@ monster("Troll Champion", {
 		{ "melee", damage = { 0, 35 } },
 	},
 
-	armor = 10, defense = 20, mitigation = 0.28,
+	armor = 10, defense = 20, mitigation = 0.44,
 })

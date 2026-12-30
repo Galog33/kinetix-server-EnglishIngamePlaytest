@@ -1,5 +1,5 @@
 monster("Turbulent Elemental", {
-	health = 28000, experience = 19360, speed = 180,
+	health = 28000, experience = 17230, speed = 180,
 	outfit = { look = 1314 },
 	corpse = 33905,
 	pushes_creatures = false,
@@ -12,21 +12,23 @@ monster("Turbulent Elemental", {
 	retarget = false,
 
 	loot = {
-		{ "crystal coin", chance = 85.363 },
-		{ "gold ingot", chance = 25.388 },
-		{ "ultimate health potion", chance = 19.722, count = 4 },
-		{ "sacred tree amulet", chance = 7.022 },
-		{ "blue gem", chance = 5.677 },
+		{ "crystal coin", chance = 35.7 },
+		{ "gold ingot", chance = 15.1 },
+		{ "ultimate health potion", chance = 14.1, count = 4 },
 		{ "springsprout rod", chance = 4.868 },
 		{ "northwind rod", chance = 3.785 },
 		{ "violet gem", chance = 3.511 },
 		{ "glacier amulet", chance = 3.238 },
+		{ "blue gem", chance = 2.98 },
+		{ "sacred tree amulet", chance = 2.65 },
 		{ "glacier robe", chance = 2.166 },
-		{ "fur armor", chance = 1.619 },
 		{ "wood cape", chance = 1.083 },
-		{ "crystalline armor", chance = 0.809 },
 		{ "rubber cap", chance = 0.809 },
+		{ "might ring", chance = 0.661 },
 		{ "stone skin amulet", chance = 0.536 },
+		{ "fur armor", chance = 0.525 },
+		{ "crystalline armor", chance = 0.441 },
+		{ "bag you desire", chance = 0.0047 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { physical = 10, energy = -10, earth = 40, fire = -20, ice = 30 },
@@ -42,5 +44,5 @@ monster("Turbulent Elemental", {
 		{ frightens = 6, chance = 1 },
 	},
 
-	armor = 105, defense = 105, mitigation = 2.72,
+	armor = 105, defense = 105, mitigation = 4.34,
 })

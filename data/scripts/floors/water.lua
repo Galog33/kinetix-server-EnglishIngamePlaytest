@@ -43,6 +43,8 @@ local breathes = { [5460] = true, [11585] = true, [13995] = true } -- helmets
 local FASTER = 260
 local SLOT = 5404 -- of the haste, so that leaving does not end that of a spell
 
+local DIVER, STEPS = "Deep Sea Diver", 1000000
+
 local is_deep = {}
 for _, kind in ipairs(DEEP) do
 	is_deep[kind] = true
@@ -55,6 +57,7 @@ on.step_in({
 		if not player:is_player() then
 			return
 		end
+		player:count_toward(DIVER, STEPS)
 		local helmet = player:worn(HEAD)
 		if helmet and breathes[helmet:type()] then
 			if player:wait_left("coconut-shrimp-bake") > 0 then
@@ -109,6 +112,23 @@ on.step_out({
 		if step.creature:is_player() then
 			step.item:become(FILLED)
 			step.creature:end_disguise()
+		end
+	end,
+})
+
+-- Ground of the sea where everybody breathes, as in the city of the deeplings.
+local SEABED = {}
+for _, row in ipairs({ { 5426, 5437 }, { 21575, 21580 }, { 21586, 21598 }, { 21968, 21968 } }) do
+	for type = row[1], row[2] do
+		SEABED[#SEABED + 1] = type
+	end
+end
+
+on.step_in({
+	type = SEABED,
+	run = function(step)
+		if step.creature:is_player() then
+			step.creature:count_toward(DIVER, STEPS)
 		end
 	end,
 })

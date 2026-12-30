@@ -1,5 +1,5 @@
 monster("Misguided Bully", {
-	health = 2000, experience = 1200, speed = 90,
+	health = 2000, experience = 1800, speed = 90,
 	outfit = { look = 159, head = 58, body = 21, legs = 41, feet = 76 },
 	corpse = 26125,
 	pushes_creatures = false,
@@ -16,9 +16,10 @@ monster("Misguided Bully", {
 
 	loot = {
 		{ 3031, count = 153 }, -- gold coin
-		{ 25296, chance = 5.61 }, -- rubbish amulet
+		{ "meat", chance = 45.5 },
+		{ 25296, chance = 8.14 }, -- rubbish amulet
 		{ 9058, chance = 4.93 }, -- gold ingot
-		{ 3041, chance = 4.63 }, -- blue gem
+		{ 3041, chance = 0.629 }, -- blue gem
 	},
 
 	resists = { physical = 20, earth = 30, ice = 10, holy = -30 },
@@ -29,7 +30,7 @@ monster("Misguided Bully", {
 		{ element = "physical", damage = { 180, 230 }, chance = 20, range = 7, missile = "spear" },
 	},
 
-	armor = 30, defense = 35, mitigation = 1.32,
+	armor = 30, defense = 35, mitigation = 2.09,
 	defenses = {
 		{ "heal monster", chance = 20 },
 	},

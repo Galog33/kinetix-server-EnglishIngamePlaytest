@@ -52,7 +52,7 @@ monster("Humongous Fungus", {
 		{ over_time = { condition = "poison", total = { 400, 640 }, every = 2 }, chance = 10, range = 7, radius = 3, effect = "poison hit" },
 	},
 
-	armor = 70, mitigation = 2.02,
+	armor = 70, mitigation = 3.22,
 	defenses = {
 		{ heals = { 225, 380 }, chance = 10, effect = "blue magic" },
 	},

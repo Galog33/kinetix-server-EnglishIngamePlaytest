@@ -28,7 +28,7 @@ monster("Mercury Blob", {
 		{ element = "energy", damage = { 10, 30 }, chance = 20, range = 7, effect = "energy hit", missile = "energy" },
 	},
 
-	armor = 3, defense = 1, mitigation = 0.25,
+	armor = 3, defense = 1, mitigation = 0.4,
 	defenses = {
 		{ heals = { 20, 30 }, chance = 5, effect = "blue magic" },
 	},

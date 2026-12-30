@@ -29,7 +29,9 @@ const CHEST: u16 = 5;
 const BED: u16 = 6;
 const LAMP: u16 = 7;
 const WALL: u16 = 8;
-const KIT: u16 = 23398;
+const KIT: u16 = 23473;
+/// For what came from the store.
+const STORE_KIT: u16 = 23398;
 const BAG: u16 = 9;
 const CANDLE: u16 = 10;
 const INBOX: u16 = 12902;
@@ -107,6 +109,7 @@ fn types() -> ItemTypes {
         },
     );
     types.insert(KIT, thing);
+    types.insert(STORE_KIT, thing);
     let bag = ItemType {
         extra: Extra::Container,
         capacity: 20,
@@ -741,7 +744,8 @@ fn a_house_is_handed_over_for_a_price() {
         700
     );
     let items = payments.iter().flat_map(|payment| &payment.items);
-    assert_eq!(items.map(|item| item.type_id).collect::<Vec<_>>(), [KIT]);
+    let items: Vec<_> = items.map(|item| item.type_id).collect();
+    assert_eq!(items, [STORE_KIT]);
 }
 
 #[test]

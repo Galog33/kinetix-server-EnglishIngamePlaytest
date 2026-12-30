@@ -3,6 +3,7 @@ monster("Animated Snowman", {
 	outfit = { look = 1159 },
 	race = "venom",
 	corpse = 30335,
+	prey = false,
 
 	bestiary = {
 		number = 1751, class = "construct", kills = { 50, 500, 1000 }, points = 25, stars = 3, occurrence = "rare",
@@ -35,5 +36,5 @@ monster("Animated Snowman", {
 		{ element = "energy", damage = { 10, 40 }, chance = 10, range = 7, radius = 2, effect = "energy hit", missile = "energy", aim = "target" },
 	},
 
-	armor = 25, defense = 25, mitigation = 0.78,
+	armor = 25, defense = 25, mitigation = 1.22,
 })

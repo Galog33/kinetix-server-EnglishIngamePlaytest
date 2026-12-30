@@ -10,7 +10,7 @@ monster("Goblin Scavenger", {
 	},
 
 	prefers = { nearest = 100 },
-	flees_below = 10,
+	flees_below = 15,
 	avoids = { "fire", "energy", "poison" },
 
 	says = { "Shiny, shiny!", "You mean!", "All mine!", "Uhh!", "Gimme gimme!" },
@@ -38,7 +38,7 @@ monster("Goblin Scavenger", {
 		{ element = "death", damage = { 1, 30 }, chance = 5, range = 7, effect = "small clouds", missile = "sudden death" },
 	},
 
-	armor = 7, defense = 15, mitigation = 0.23,
+	armor = 7, defense = 15, mitigation = 0.35,
 	defenses = {
 		{ heals = { 10, 16 }, chance = 15, effect = "energy hit" },
 	},

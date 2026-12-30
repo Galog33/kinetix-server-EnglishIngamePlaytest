@@ -24,22 +24,22 @@ monster("Execowtioner", {
 	loot = {
 		{ 3031, count = 198 }, -- gold coin
 		{ 3035, chance = 67.61, count = 3 }, -- platinum coin
-		{ 9058, chance = 0.39 }, -- gold ingot
-		{ 5911, chance = 3.23 }, -- red piece of cloth
 		{ 5878, chance = 14.71 }, -- minotaur leather
-		{ 11472, chance = 6.58, count = 2 }, -- minotaur horn
 		{ 21201, chance = 13.16 }, -- execowtioner mask
 		{ 239, chance = 11.48 }, -- great health potion
 		{ 238, chance = 10.06 }, -- great mana potion
 		{ 3577, chance = 7.23 }, -- meat
 		{ 9057, chance = 5.81, count = 2 }, -- small topaz
+		{ 11472, chance = 4.94, count = 2 }, -- minotaur horn
 		{ 3030, chance = 4.52, count = 2 }, -- small ruby
-		{ 7412, chance = 0.9 }, -- butcher's axe
-		{ 3381, chance = 0.77 }, -- crown armor
+		{ 5911, chance = 3.23 }, -- red piece of cloth
 		{ 21176, chance = 1.42 }, -- execowtioner axe
+		{ 3381, chance = 0.77 }, -- crown armor
 		{ 3318, chance = 0.77 }, -- knight axe
-		{ 7413, chance = 0.39 }, -- titan axe
 		{ 7401, chance = 0.52 }, -- minotaur trophy
+		{ 7412, chance = 0.476 }, -- butcher's axe
+		{ 9058, chance = 0.39 }, -- gold ingot
+		{ 7413, chance = 0.39 }, -- titan axe
 	},
 
 	resists = { physical = 10, energy = 10, earth = 15, ice = 10, death = 15 },
@@ -51,5 +51,5 @@ monster("Execowtioner", {
 		{ element = "physical", damage = { 90, 200 }, chance = 8, range = 7, effect = "explosion", missile = "whirling axe" },
 	},
 
-	armor = 40, defense = 40,
+	armor = 41, defense = 40, mitigation = 2.54,
 })

@@ -16,17 +16,17 @@ monster("Orc Shaman", {
 	says = { "Huumans stinkk!", "Grak brrretz gulu." },
 
 	loot = {
-		{ 2824, chance = 0.52 }, -- book
 		{ "gold coin", chance = 90, count = 5 },
-		{ "wand of decay", chance = 1 },
-		{ "spear", chance = 4.85 },
-		{ "chain armor", chance = 8.75 },
 		{ "corncob", chance = 10.6, count = 2 },
-		{ "orc tooth", chance = 2.1 },
 		{ "broken shamanic staff", chance = 10.3 },
+		{ "chain armor", chance = 8.75 },
 		{ "shamanic hood", chance = 6.86 },
+		{ "spear", chance = 4.85 },
 		{ "orc leather", chance = 4.3 },
-		{ 23986, chance = 1 }, -- heavy old tome
+		{ "orc tooth", chance = 2.1 },
+		{ 23986, chance = 2.1 }, -- heavy old tome
+		{ "wand of decay", chance = 1 },
+		{ 2824, chance = 0.52 }, -- book
 	},
 
 	resists = { energy = 50, earth = -10, holy = 10, death = -5 },
@@ -38,7 +38,7 @@ monster("Orc Shaman", {
 		{ element = "fire", damage = { 5, 43 }, chance = 5, range = 7, radius = 1, missile = "fire", aim = "target" },
 	},
 
-	armor = 8, defense = 10, mitigation = 0.25,
+	armor = 8, defense = 10, mitigation = 0.4,
 	defenses = {
 		{ heals = { 27, 43 }, chance = 60, effect = "blue magic" },
 	},

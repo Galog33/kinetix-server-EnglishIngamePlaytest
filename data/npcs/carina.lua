@@ -4,7 +4,6 @@ local npcHandler = npc("Carina", {
 	shop = {
 		{ "bounty talisman", buy = 5000 },
 		{ "golden amulet", buy = 6600 },
-		{ "precious necklace", buy = 5000 },
 		{ "ruby necklace", buy = 3560 },
 		{ "wedding ring", buy = 990, sell = 100 },
 	},

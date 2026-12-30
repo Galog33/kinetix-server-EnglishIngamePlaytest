@@ -16,18 +16,18 @@ monster("Cunning Werepanther", {
 	loot = {
 		{ "gold coin", count = 80 },
 		{ "platinum coin", count = 11 },
-		{ "werepanther claw", chance = 12.78 },
-		{ "golden sickle", chance = 5.12 },
+		{ "werepanther claw", chance = 7.98 },
 		{ "meat", chance = 5.5, count = 2 },
-		{ "small topaz", chance = 7.12, count = 4 },
+		{ "small topaz", chance = 5.23, count = 4 },
+		{ "golden sickle", chance = 5.12 },
+		{ 3037, chance = 3.08 }, -- yellow gem
 		{ "moonlight crystals", chance = 2.55 },
-		{ 3037, chance = 5.13 }, -- yellow gem
-		{ "lightning headband", chance = 7.2 },
+		{ 816, chance = 1.13 }, -- lightning pendant
+		{ "lightning headband", chance = 0.99 },
 		{ "ripper lance", chance = 0.85 },
-		{ "gemmed figurine", chance = 1.77 },
-		{ 816, chance = 4.71 }, -- lightning pendant
-		{ "fur armor", chance = 2.62 },
-		{ 43917, chance = 0.6 }, -- werepanther trophy
+		{ "fur armor", chance = 0.809 },
+		{ "gemmed figurine", chance = 0.596 },
+		{ 43917, chance = 0.255 }, -- werepanther trophy
 	},
 
 	resists = { energy = 20, earth = -25, fire = -15, ice = 20, holy = 10, death = -10 },
@@ -41,7 +41,7 @@ monster("Cunning Werepanther", {
 		{ element = "physical", damage = { 200, 375 }, every = 3.7, chance = 35, radius = 3, effect = "stone storm" },
 	},
 
-	armor = 72, defense = 30, mitigation = 2.05,
+	armor = 72, defense = 30, mitigation = 3.26,
 	defenses = {
 		{ heals = { 50, 100 }, chance = 25, effect = "blue magic" },
 	},
