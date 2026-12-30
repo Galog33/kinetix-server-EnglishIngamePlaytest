@@ -169,4 +169,5 @@ fn a_king_forgives_domizian() {
         "told(16, 'Feud') told(1, 'AncientFeudShortcut') carries(34218, 1) carries(34217, 1)",
     );
     say(&mut game, "curse", "gave me back my home");
+    crate::common::forgive_scripts();
 }

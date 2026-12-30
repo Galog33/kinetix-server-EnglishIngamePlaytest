@@ -78,7 +78,7 @@ local GRAVE, CRYPT = 2023, world.position(32791, 32332, 10)
 local function enter_crypt(player)
 	local from = player:position()
 	if player:teleport(CRYPT) then
-		player:say("Muahahahaha..", nil, true)
+		player:say("Muahahahaha..", nil, player)
 		world.effect(from, "blood")
 		world.effect(CRYPT, "death area")
 	end

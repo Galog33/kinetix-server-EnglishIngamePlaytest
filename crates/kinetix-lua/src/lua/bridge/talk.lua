@@ -225,7 +225,7 @@ NpcHandler.__index = NpcHandler
 
 -- Makes a kind of NPC talk: it listens, says hello and goodbye, trades and
 -- notices who goes away. Gives where its words and its answers are set.
--- With `greets = false` it has its own words for all that, and with
+-- With `greets = false` it has its own words to begin and no trade, and with
 -- `trades = false` it does not answer to "trade".
 function NpcType:converse(options)
 	for name, value in pairs(options or {}) do
@@ -433,9 +433,7 @@ end)
 function NpcHandler:complete()
 	local options = self.options or NOTHING
 	self.options = nil
-	if options.greets == false then
-		return
-	end
+	local greets = options.greets ~= false
 	local root, others = self.keywordHandler.root, {}
 	for index = #root.children, 1, -1 do
 		local words = root.children[index].keywords
@@ -443,7 +441,7 @@ function NpcHandler:complete()
 			table.insert(others, 1, table.remove(root.children, index))
 		end
 	end
-	for _, nodes in ipairs({ greetings, farewells, options.trades ~= false and trades or NOTHING, others }) do
+	for _, nodes in ipairs({ greets and greetings or NOTHING, farewells, greets and options.trades ~= false and trades or NOTHING, others }) do
 		for _, node in ipairs(nodes) do
 			root:addChildKeywordNode(node)
 		end

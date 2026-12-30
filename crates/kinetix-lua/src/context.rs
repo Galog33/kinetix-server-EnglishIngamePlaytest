@@ -135,6 +135,7 @@ impl Context {
                         self.answer_step(lua, Event::StepOut, id, from, from);
                     }
                     self.answer_step(lua, Event::StepIn, id, to, from);
+                    self.world().carry_on(id);
                 }
                 Some(trigger) => self.answer_life(lua, trigger),
             }

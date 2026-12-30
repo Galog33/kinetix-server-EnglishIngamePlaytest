@@ -1,3 +1,5 @@
+local pouches = include("world_changes").counter("swamp_fever.pouches")
+
 local npcHandler = npc("Ottokar", {
 	job = "trader",
 	outfit = { look = 153, head = 132, body = 121, legs = 120, feet = 114, addons = 3 },
@@ -23,7 +25,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:removeItem(12517, 1) then
 			player:addItem(12413, 1)
 			player:addAchievementProgress("Doctor! Doctor!", 100)
-			include("world_changes").counter("swamp_fever.pouches").add()
+			pouches.add()
 			npcHandler:say("Here you are", npc, creature)
 		else
 			npcHandler:say("You do not have the required items.", npc, creature)

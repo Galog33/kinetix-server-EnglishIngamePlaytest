@@ -267,6 +267,27 @@ fn deer_leave_and_the_lake_gets_dirty() {
             "{CHANGES} some('White Deer', {woods}) none('Starving Wolf', {woods}) assert(not has(12558, 32613, 32655, 7), 'clean')"
         ),
     );
+    // A corpse thrown into the water of the lake counts.
+    let shore = Position::new(32_595, 32_664, 7);
+    game.place(shore);
+    step(&game, "world.create(3994, 1, me:position())");
+    let order = kinetix_game::MoveOrder {
+        from: Spot::Tile(shore),
+        stack: game.index_of(shore, 3994),
+        type_id: 3994,
+        to: Spot::Tile(Position::new(32_597, 32_665, 7)),
+        count: 1,
+    };
+    game.world
+        .borrow_mut()
+        .move_item(game.player, order, game.now);
+    game.engine.settle(game.now);
+    step(
+        &game,
+        &format!(
+            "{CHANGES} assert(get('twisted_waters.corpses') == 1, get('twisted_waters.corpses'))"
+        ),
+    );
     next_day(
         &mut game,
         "set('overhunting.deer', 100) set('twisted_waters.corpses', 1000)",
@@ -427,5 +448,51 @@ fn armenius_takes_some_to_his_cellar() {
         &game,
         "local cellar = include('quests/armenius') assert(me:position() == cellar.OUT, tostring(me:position()))",
     );
+    quiet(&complaints);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn a_bored_witch_makes_up_spiders() {
+    let mut game = begin();
+    let (complaints, _guard) = Complaints::listen();
+    step(
+        &game,
+        "assert(#world.creatures_named('Wyda') == 0) world.npc('Wyda', at(32722, 31974, 6))
+        assert(include('mini_changes').open('bored', 'Wyda'))",
+    );
+    game.live(2_000);
+    step(
+        &game,
+        "local spiders = {}
+        for _, one in ipairs(world.creatures_named('Giant Spider')) do
+            local p = one:position()
+            if math.abs(p.x - 32719) <= 9 and math.abs(p.y - 31980) <= 9 and one:max_health() == 20 then spiders[#spiders + 1] = p end
+        end
+        assert(#spiders == 3, #spiders)",
+    );
+    // Whoever comes by the ladder can walk to each of them, once those that
+    // stand in the way are gone.
+    game.place(Position::new(32_719, 31_979, 7));
+    game.world.borrow_mut().add_speed(game.player, 1_000);
+    for left in (1..=3).rev() {
+        let around = (32_710..=32_728).flat_map(|x| (31_971..=31_989).map(move |y| (x, y)));
+        let spiders: Vec<_> = around
+            .flat_map(|(x, y)| {
+                let world = game.world.borrow();
+                let there: Vec<_> = world.creatures_at(Position::new(x, y, 7)).collect();
+                there
+            })
+            .filter(|&it| it != game.player)
+            .collect();
+        let reached = spiders.iter().copied().find(|&spider| {
+            game.told();
+            game.world.borrow_mut().follow(game.player, Some(spider));
+            game.live(1_000);
+            !game.told().iter().any(|it| it == "There is no way.")
+        });
+        let reached = reached.unwrap_or_else(|| panic!("{left} out of reach"));
+        game.world.borrow_mut().remove_creature(reached);
+    }
     quiet(&complaints);
 }

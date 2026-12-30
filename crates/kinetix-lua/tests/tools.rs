@@ -228,6 +228,7 @@ fn a_rope_pulls_nobody_who_fought_into_safety() {
     );
     game.work_on(ROPE, hole, 615);
     assert_eq!(game.place_of(friend), below);
+    common::forgive_scripts();
 }
 
 #[test]

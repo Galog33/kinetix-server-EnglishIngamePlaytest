@@ -61,6 +61,7 @@ fn a_script_refuses_and_gives_what_it_sells() {
 
     let twice = r#"on.purchase({ name = "title", run = print })"#;
     assert!(engine.run("twice", twice).is_err());
+    common::forgive_scripts();
 }
 
 #[test]
