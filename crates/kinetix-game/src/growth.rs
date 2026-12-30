@@ -129,12 +129,14 @@ impl Player {
         self.stance
     }
 
-    /// How much stamina changes the experience of a hunt.
+    /// How much stamina changes the experience of a hunt (tibia.com, manual
+    /// 5.1.4). Who has none left learns nothing.
     fn restedness(&self, unix: u64) -> f64 {
         let premium = u64::from(self.premium_until) > unix;
         match self.stamina_minutes {
             minutes if minutes > RESTED && premium => 1.5,
             minutes if minutes > TIRED => 1.0,
+            0 => 0.0,
             _ => 0.5,
         }
     }
@@ -590,6 +592,15 @@ impl World {
         )
     }
 
+    /// What the world teaches at the level of a player, in hundredths of the
+    /// usual, without what takes place today.
+    #[must_use]
+    pub fn level_rate(&self, id: CreatureId) -> u16 {
+        let player = self.creature(id).and_then(Creature::player);
+        let rate = player.map_or(1.0, |player| self.rates.experience_at(player.level));
+        u16::try_from(times(100, rate)).unwrap_or(u16::MAX)
+    }
+
     /// How many times the usual the skills and the magic level grow today.
     #[must_use]
     pub fn training_rates(&self) -> (f64, f64) {
@@ -657,10 +668,14 @@ impl World {
             return;
         };
         let rest = player.restedness(unix);
-        let rate = self.rates.experience_at(player.level) * self.feast_for(id, race) * rest;
-        let rate = rate * f64::from(100 + prey) / 100.0;
+        // Bonuses are added to each other, as the manual says of an event and a
+        // boost (tibia.com, 6.3.5).
+        // ASSUMED(15.40): so are the prey and the low level, and the rest
+        // multiplies. Players measured it.
         let more = player.boosts().percent() + u32::from(self.rates.head_start(player.level));
-        let rate = rate * f64::from(100 + more) / 100.0;
+        let more = f64::from(more + u32::from(prey)) / 100.0;
+        let rate = self.rates.experience_at(player.level) * rest;
+        let rate = rate * (self.feast_for(id, race) + more);
         let hazard = match from.is_hazardous {
             true => self.hazard_experience(id),
             false => 1_000,

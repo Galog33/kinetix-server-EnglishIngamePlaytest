@@ -211,7 +211,8 @@
 <section class="group" id="crescer"><h2>Experiência</h2>
 <table class="stack"><thead><tr><th>Regra</th><th>Como é</th><th>Origem</th></tr></thead><tbody>
 <tr><td>Taxas</td><td>O padrão é 1x em tudo. Quem administra o servidor pode mudar, inclusive por faixa de nível.</td><td><span class="s own">Nossa</span></td></tr>
-<tr><td>Bônus de nível baixo</td><td>Começa em 100% a mais nos níveis 1 e 2 e diminui até acabar no nível 50. Pode ser desligado.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Bônus de nível baixo</td><td>Abaixo do nível 50 ganha-se mais experiência, e o bônus diminui a cada nível.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Tamanho do bônus de nível baixo</td><td>Começa em 100% a mais nos níveis 1 e 2 e acaba no nível 50. Quem administra o servidor pode desligar.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Lealdade</td><td>Cada dia de premium comprado e já usado vale 1 ponto. A cada 360 pontos, o esforço em todas as habilidades conta 5% a mais, até 50%. Os rankings mostram a habilidade sem esse bônus.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Preparados (concoctions)</td><td>Duram uma hora ou agem uma vez só. O mesmo só pode ser usado de novo depois de 24 horas, e tipos diferentes valem juntos.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Tempo dos preparados</td><td>Só corre com o personagem no jogo.</td><td><span class="s half">A conferir</span></td></tr>
@@ -241,12 +242,16 @@
 <tr><td>Ecos deixados por criaturas</td><td>0,5% das criaturas mortas deixam um eco no lugar.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>O que cada nível de hazard faz</td><td>3,5% a mais de experiência, 2% a mais de dano e 0,85% de chance de a criatura esquivar. Ela também pode dar golpes críticos. Não há bônus de loot.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Primal pods</td><td>Pisar logo não faz nada. Pisar tarde causa dano de gelo, e deixar o pod no chão faz nascer um Fungosaurus.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Descanso</td><td>Depois de 10 minutos fora, volta 1 minuto de stamina a cada 3. Acima de 39 horas, 1 a cada 6.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Descanso</td><td>Depois de 10 minutos fora, volta 1 minuto de stamina a cada 3. Acima de 39 horas, 1 a cada 6.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Desconto nas viagens</td><td>10 de ouro a menos para quem tem do terceiro cargo em diante na The Postman Missions, e 50 a menos em certas viagens depois da terceira missão da The New Frontier.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Bênçãos de iniciante</td><td>Até o nível configurado (21 no padrão), o jogador recebe as bênçãos toda vez que entra. Em mundos retro, sem a Twist of Fate.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Stamina alta</td><td>Acima de 39 horas, conta premium ganha 50% mais experiência.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Stamina baixa</td><td>Com 14 horas ou menos, a experiência cai pela metade e os monstros não deixam loot.</td><td><span class="s half">A conferir</span></td></tr>
-<tr><td>Criatura do dia</td><td>Dá o dobro de experiência e sorteia o loot duas vezes.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Stamina alta</td><td>Acima de 39 horas, conta premium ganha 50% mais experiência.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Stamina baixa</td><td>Com 14 horas ou menos, a experiência cai pela metade. O monstro não deixa loot se for essa a stamina de quem causou mais dano.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Sem stamina</td><td>Não se ganha experiência.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Bônus juntos</td><td>O evento e o bônus da loja se somam: experiência em dobro mais um bônus de 50% dá 150% a mais, e não 200%.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Outros bônus na mesma soma</td><td>Prey, prêmio diário, calendário, festas e nível baixo também entram na soma. A stamina, a Animus Mastery e o hazard multiplicam o total.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Pontos de alma</td><td>Até 100, ou 200 para quem é promovido.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Criatura do dia</td><td>Dá o dobro de experiência e de loot e volta duas vezes mais rápido. Depois fica 30 dias sem ser sorteada.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Subir de nível</td><td>Enche a vida e a mana.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>O que interrompe o treino no dummy</td><td>Andar, lançar magia, usar ou mover itens. Conversar e abrir janelas não interrompe.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Dummy de casa</td><td>Rende 10% a mais que o público. Só para quem está na mesma casa, um jogador por vez.</td><td><span class="s full">Oficial</span></td></tr>
@@ -506,7 +511,8 @@
 <tr><td>Cosmetic Tokens</td><td>São do personagem e só compram o que é visual.</td><td><span class="s full">Oficial</span></td></tr>
 <tr><td>Presente para quem volta</td><td>7 dias de premium para a conta e, para o primeiro personagem, 50% de experiência por 1 hora e uma de cada bênção comum. O prazo fora do jogo é escolhido no servidor.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Compra que não pode ser entregue</td><td>As moedas voltam sozinhas, mesmo se o servidor cair no meio.</td><td><span class="s own">Nossa</span></td></tr>
-<tr><td>Bônus de experiência</td><td>Custa 30, 45, 90, 180 e 360 moedas, cada vez mais caro no mesmo dia. No dia seguinte volta a 30.</td><td><span class="s half">A conferir</span></td></tr>
+<tr><td>Bônus de experiência</td><td>Até cinco por dia, cada vez mais caro. Para de contar com 14 horas de stamina ou menos.</td><td><span class="s full">Oficial</span></td></tr>
+<tr><td>Preço do bônus de experiência</td><td>30, 45, 90, 180 e 360 moedas. No dia seguinte volta a 30.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Troca de nome</td><td>Vale a partir da próxima entrada no jogo.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Personagem principal</td><td>Custa 250 moedas e vale na hora. Só entra na lista quem é da conta e ainda não é o principal.</td><td><span class="s half">A conferir</span></td></tr>
 <tr><td>Mudança de mundo</td><td>Impedem: caveira vermelha ou preta, ser líder de guild, ter casa e ter Tibia Coins à venda no market. Sem outro mundo, nada é cobrado.</td><td><span class="s full">Oficial</span></td></tr>

@@ -155,6 +155,7 @@ fn with_friends(mut game: Game, report: &Report, hall: Position) -> Game {
     for (character, name) in (8..).zip(FRIENDS) {
         let mut player = Player::default();
         player.character = character;
+        player.stamina_minutes = 2_520;
         let mut creature = Creature::new(name, hall, 100);
         creature.kind = CreatureKind::Player(Box::new(player));
         team.push(game.world.borrow_mut().add_creature(creature));

@@ -560,6 +560,113 @@ fn the_creature_of_the_day_leaves_its_loot_twice() {
     }
 }
 
+/// A world whose only creature of the bestiary is a rat worth a lot.
+fn world_of_the_day(races: &[u16]) -> World {
+    let mut world = world(&[]);
+    for &race in races {
+        let mut rat = rat();
+        rat.key = format!("rat {race}").into();
+        rat.experience = 1_000;
+        rat.beast = Some(Box::new(kinetix_game::Beast {
+            race,
+            ..kinetix_game::Beast::default()
+        }));
+        world.define_monster(rat);
+    }
+    world.set_epoch(1_000_000_000);
+    world
+}
+
+#[test]
+fn bonuses_of_experience_are_added_and_the_tired_learn_nothing() {
+    let learned = |stamina: u16, party: Option<u16>, boost: u32| {
+        let mut world = world_of_the_day(&[21]);
+        let hero = world.add_creature(knight("Hero", 1, 200, at(5, 5)));
+        let player = world.creature_mut(hero).unwrap().player_mut().unwrap();
+        player.stamina_minutes = stamina;
+        player.premium_until = u32::MAX;
+        for (name, number) in [("percent", boost), ("seconds", 3_600)] {
+            let name = format!("store-xp-boost.{name}");
+            player.data.set(&name, Some(Data::Whole(number.into())));
+        }
+        let before = player.experience;
+        if let Some(percent) = party {
+            world.grant_bounty(kinetix_game::Bounty {
+                name: "a party".into(),
+                percent,
+                premium: false,
+                races: Box::new([]),
+            });
+        }
+        let prey = world
+            .create_monster("rat 21", at(6, 5), None, true)
+            .unwrap();
+        world.strike(Some(hero), Aim::Creature(prey), &hurt(5_000));
+        live(&mut world, 1);
+        let player = world.creature(hero).unwrap().player().unwrap();
+        player.experience - before
+    };
+    assert_eq!(learned(2_000, None, 0), 1_000);
+    // The example of the manual: 100% and 50% make 150%.
+    assert_eq!(learned(2_000, Some(200), 50), 2_500);
+    assert_eq!(learned(40 * 60, Some(200), 50), 3_750);
+    // The boost waits while there is little stamina.
+    assert_eq!(learned(14 * 60, None, 50), 500);
+    assert_eq!(learned(1, None, 0), 500);
+    assert_eq!(learned(0, None, 0), 0);
+}
+
+#[test]
+fn the_creature_of_the_day_waits_a_month_for_the_next_one() {
+    let races: Vec<u16> = (1..=40).collect();
+    let mut world = world_of_the_day(&races);
+    let mut seen = Vec::new();
+    for day in 0..60_u64 {
+        world.set_time(day * 24 * 3_600_000);
+        world.choose_boosted();
+        let today = world.boosted().beast;
+        // Starting again on the same day changes nothing.
+        world.choose_boosted();
+        assert_eq!(world.boosted().beast, today);
+        assert!(
+            !seen.iter().rev().take(30).any(|&it| it == today),
+            "{seen:?}"
+        );
+        seen.push(today);
+    }
+    // Where there is only one it is always that one.
+    let mut world = world_of_the_day(&[21]);
+    for day in 0..3 {
+        world.set_time(day * 24 * 3_600_000);
+        world.choose_boosted();
+        assert_eq!(world.boosted().beast, 21);
+    }
+}
+
+#[test]
+fn the_creature_of_the_day_returns_twice_as_fast() {
+    for (is_todays, seconds) in [(false, 30), (true, 15)] {
+        let mut world = world_of_the_day(&[21]);
+        world.populate(&[Spawn {
+            name: "rat 21".into(),
+            position: at(10, 10),
+            seconds: 30,
+            others: Vec::new(),
+        }]);
+        if is_todays {
+            world.choose_boosted();
+        }
+        let hero = world.add_creature(knight("Hero", 1, 200, at(9, 10)));
+        let prey = world.creatures_at(at(10, 10)).next().unwrap();
+        world.strike(Some(hero), Aim::Creature(prey), &hurt(5_000));
+        world.teleport(hero, at(23, 23)).unwrap();
+        live(&mut world, seconds - 2);
+        assert_eq!(world.creatures_at(at(10, 10)).count(), 0);
+        live(&mut world, 8);
+        assert_eq!(world.creatures_at(at(10, 10)).count(), 1, "{seconds}");
+    }
+}
+
 #[test]
 fn stances_change_dodges_and_healing() {
     use kinetix_game::Poise;

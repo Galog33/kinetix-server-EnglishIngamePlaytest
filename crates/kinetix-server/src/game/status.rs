@@ -25,7 +25,8 @@ pub fn write_stats(session: &mut Session, world: &World, id: CreatureId) {
     }
 }
 
-/// The boosts of a player as the client shows them: with the rate of the world.
+/// The boosts of a player as the client shows them: with the rate of the world
+/// for its level, as they are added to what takes place today.
 pub fn boosts_of(player: &Player, rate: u16, head_start: u16) -> BoostView {
     let boosts = player.boosts();
     let shown = |percent: u16| small(u32::from(percent) * u32::from(rate) / 100);
@@ -62,7 +63,7 @@ fn stats_of(world: &World, id: CreatureId) -> Option<Stats> {
         offline_training_minutes: player.offline_training_minutes,
         experience_rate,
         stamina_rate,
-        boosts: boosts_of(player, experience_rate, world.head_start(id)),
+        boosts: boosts_of(player, world.level_rate(id), world.head_start(id)),
         food_seconds: u16::try_from(food).unwrap_or(u16::MAX),
         shield: world.magic_shield(id).unwrap_or_default(),
     })

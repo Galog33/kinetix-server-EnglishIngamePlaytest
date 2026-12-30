@@ -251,18 +251,21 @@ fn a_server_closed_for_long_counts_one_day() {
 
 #[test]
 fn who_rests_with_premium_gets_stamina_and_soul() {
-    let rested = |premium_until| {
+    let rested = |premium_until, vocation, soul| {
         let mut world = world();
         let id = hero(&mut world, |player| {
             player.premium_until = premium_until;
             player.stamina_minutes = 2_338;
-            player.soul = 198;
+            player.vocation = vocation;
+            player.soul = soul;
         });
         live_to(&mut world, 13 * 60_000);
         let player = world.creature(id).unwrap().player().unwrap();
         (player.stamina_minutes, player.soul)
     };
     // Three minutes for each of the first two, and six for the next.
-    assert_eq!(rested(u32::MAX), (2_341, 200));
-    assert_eq!(rested(0), (2_338, 198));
+    assert_eq!(rested(u32::MAX, 8, 198), (2_341, 200));
+    assert_eq!(rested(0, 8, 198), (2_338, 198));
+    // Only who is promoted has more than a hundred points of soul.
+    assert_eq!(rested(u32::MAX, 4, 99), (2_341, 100));
 }

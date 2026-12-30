@@ -118,6 +118,7 @@ impl Game {
         tester.rank = 1;
         tester.level = 20;
         tester.capacity = 1_000_000;
+        tester.stamina_minutes = 2_520;
         let mut creature = Creature::new("Tester", start, 100);
         creature.kind = CreatureKind::Player(Box::new(tester));
         let player = world.borrow_mut().add_creature(creature);

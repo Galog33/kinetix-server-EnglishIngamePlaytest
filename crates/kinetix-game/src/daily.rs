@@ -337,7 +337,7 @@ impl World {
     }
 
     /// A premium account gets stamina and soul back where players rest, each
-    /// second.
+    /// second, whatever its streak is (tibia.com, news 9067).
     pub(crate) fn recover_at_rest(&mut self, id: CreatureId) {
         /// From where stamina gives more experience, and all of it.
         const BONUS: u16 = 39 * 60;
@@ -366,8 +366,7 @@ impl World {
                 stamina = true;
             }
         }
-        // ASSUMED(15.40): a premium account may have 200 here, promoted or not.
-        if rules.soul && player.soul < 200 {
+        if rules.soul && player.soul < vocation.max_soul() {
             player.rested.soul += 1;
             if u32::from(player.rested.soul) >= vocation.soul_every() / 1_000 {
                 player.rested.soul = 0;

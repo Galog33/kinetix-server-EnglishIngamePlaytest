@@ -260,7 +260,7 @@ fn what_the_world_did_teaches_more_while_it_lasts() {
     own("world.give_experience('a cake', { percent = 150, premium = true })");
     assert_eq!(rate(&game), 120);
     premium(u32::MAX);
-    assert_eq!(rate(&game), 180);
+    assert_eq!(rate(&game), 170);
     own("assert(world.end_experience('a cake') and world.end_experience('a party'))
         assert(not world.end_experience('a party'))
         assert(not pcall(world.give_experience, 'half', { percent = 1.5 }))
@@ -294,7 +294,7 @@ fn scripts_ask_for_the_events_of_the_year() {
     let own = |source: &str| game.engine.run("records", source).unwrap();
     own("world.give_experience('a party', { percent = 115 })");
     // It counts on top of the event, and only for as long as it lasts.
-    assert_eq!(at("2026-12-24"), 230);
+    assert_eq!(at("2026-12-24"), 215);
     assert_eq!(at("2026-12-29"), 115);
     own("world.end_experience('a party')");
     assert_eq!(at("2026-12-29"), 100);
