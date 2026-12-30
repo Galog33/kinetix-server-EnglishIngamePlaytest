@@ -240,9 +240,11 @@ rune("Sudden Death Rune", {
 local MOST_SUMMONS = 2
 local STAFF = 5 -- rank from which no rule about monsters counts
 
--- Runes heal who is no monster.
-local function not_a_monster(cast)
-	if cast.target:is_monster() then
+-- Vocation Adjustments Update 2026 (news 8849): healing runes no longer work on
+-- other players. TibiaWiki: only on oneself or a summoned creature.
+local function oneself_or_summon(cast)
+	local master = cast.target:is_monster() and cast.target:master()
+	if cast.target ~= cast.player and master ~= cast.player then
 		return cast:refuse("Sorry, not possible.")
 	end
 end
@@ -253,7 +255,7 @@ rune("Intense Healing Rune", {
 	cooldown = 1,
 	aim = "target", effect = "blue magic", cures = "paralysis",
 	heal = { magic = { 3.2, 5.4 }, plus = { 20, 40 } },
-	cast = not_a_monster,
+	cast = oneself_or_summon,
 })
 
 rune("Ultimate Healing Rune", {
@@ -262,7 +264,7 @@ rune("Ultimate Healing Rune", {
 	cooldown = 1,
 	aim = "target", effect = "blue magic", cures = "paralysis",
 	heal = { magic = { 7.3, 12.4 }, plus = { 42, 90 } },
-	cast = not_a_monster,
+	cast = oneself_or_summon,
 })
 
 rune("Convince Creature Rune", {

@@ -49,13 +49,15 @@ spell("Terra Wave", {
 	damage = { magic = { 3.5, 7 } },
 })
 
+-- Patch of July 7, 2026 (news 8872): base power 150 -> 140.
+-- ASSUMED(15.40): the official base power formula is not public; the previous formula is scaled by the ratio.
 spell("Strong Ice Wave", {
 	id = 43, words = "exevo gran frigo hur", group = "attack",
 	vocations = { "druid" }, level = 40, mana = 170, premium = true,
 	cooldown = 4,
 	aim = "ahead", area = areas.short_wave,
 	element = "ice", effect = "ice area",
-	damage = { magic = { 4.5, 7.6 }, plus = { 20, 48 } },
+	damage = { magic = { 4.5 * 140 / 150, 7.6 * 140 / 150 }, plus = { 20 * 140 / 150, 48 * 140 / 150 } },
 })
 
 spell("Envenom", {
