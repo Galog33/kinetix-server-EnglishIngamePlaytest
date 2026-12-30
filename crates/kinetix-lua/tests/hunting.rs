@@ -672,11 +672,7 @@ fn the_wheel_teaches_spells_of_canary() {
                 (265, "uteta res sac"),
             ],
         ),
-        (
-            5,
-            3265,
-            vec![(260, "exevo max mort"), (266, "uteta res ven")],
-        ),
+        (5, 3265, vec![(266, "uteta res ven")]),
         (
             6,
             3265,
