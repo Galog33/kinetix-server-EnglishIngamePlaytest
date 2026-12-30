@@ -11,22 +11,22 @@ monster("Shadowpelt", {
 	flees_below = 300,
 	avoids = { "fire" },
 
+	-- TibiaWiki, from two bodies only.
 	loot = {
-		{ "gold coin", chance = 10000, count = 200 },
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "platinum coin", chance = 10000, count = 5 },
-		{ "black pearl", chance = 10000, count = 2 },
-		{ "ham", chance = 10000, count = 2 },
-		{ "opal", chance = 10000, count = 2 },
-		{ "small enchanted sapphire", chance = 10000, count = 2 },
-		{ "bear paw", chance = 10000, count = 2 },
-		{ "furry club", chance = 10000 },
-		{ "great health potion", chance = 10000, count = 5 },
-		{ "honeycomb", chance = 10000, count = 2 },
-		{ "spiked squelcher", chance = 10000 },
-		{ "ultimate health potion", chance = 10000, count = 5 },
-		{ "werebear fur", chance = 10000, count = 2 },
-		{ "werebear skull", chance = 10000, count = 2 },
+		{ "gold coin", chance = 100, count = 100 },
+		{ "platinum coin", chance = 100, count = 3 },
+		{ "black pearl", chance = 100, count = 2 },
+		{ "ham", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "opal", chance = 50 },
+		{ "small enchanted sapphire", chance = 100 },
+		{ "bear paw", chance = 100 },
+		{ "furry club", chance = 100 },
+		{ "great health potion", chance = 50 },
+		{ "honeycomb", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "spiked squelcher", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "ultimate health potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "werebear fur", chance = 100 },
+		{ "werebear skull", chance = 100 },
 		{ "berserk potion", chance = 15 }, -- ASSUMED(15.40): the chance
 		{ 282, chance = 11 }, -- giant shimmering pearl. ASSUMED(15.40): the chance
 		{ "tiger eye", chance = 6.9, count = 2 }, -- ASSUMED(15.40): the chance

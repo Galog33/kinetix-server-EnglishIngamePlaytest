@@ -626,6 +626,8 @@ StdModule.bless = deed(function(_, player, told)
 		return false
 	elseif player:hasBlessing(blessing) then
 		return "You already possess this blessing."
+	elseif blessing == parts.blessings.TWIST_OF_FATE and not parts.blessings.has_twist() then
+		return "This protection has no power in this world."
 	elseif blessing == SPARK_OF_THE_PHOENIX and player:getStorageValue(Storage.KawillBlessing) ~= 1 then
 		return "You need the blessing of the great geomancer first."
 	elseif blessing == parts.blessings.TWIST_OF_FATE and #parts.blessings.missing(player, 2) == 7 and not player:getItemById(AMULET_OF_LOSS, true) then

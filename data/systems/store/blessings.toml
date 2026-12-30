@@ -44,7 +44,7 @@ description = """
 <i>Reduces the penalty of your character's most recent death.</i>
 
 {character}
-{info} can only be used for the most recent death and only within 24 hours after this death"""
+{info} can only be used for the three most recent deaths, from the newest to the oldest, and only within 24 hours after each death"""
 
 [[product]]
 name = "Heart of the Mountain"

@@ -306,6 +306,35 @@ fn a_wall_stops_only_some() {
     assert_eq!(steps(&mut world), at(7, 5));
 }
 
+#[test]
+fn a_wall_in_sight_changes_with_the_fight() {
+    let mut world = world(Realm::Open);
+    let maker = knight(&mut world, 1, at(5, 5));
+    let other = knight(&mut world, 2, at(6, 5));
+    chooses(&mut world, maker, Stance::Dove, false);
+    let wall = world.create_item(WALL, 1).unwrap();
+    world.sign_wall(wall, maker);
+    world.lay_down(at(7, 5), wall).unwrap();
+    world.forget_loose_items();
+    let shown = |world: &World| {
+        let item = world.stack(at(7, 5)).unwrap().last().unwrap();
+        world.type_seen(other, &item)
+    };
+    let told = |world: &mut World| {
+        let events = world.take_events();
+        let wall = |event: &&GameEvent| matches!(event, GameEvent::GroundChanged { position, .. } if *position == at(7, 5));
+        events.iter().filter(wall).count()
+    };
+    told(&mut world);
+    assert_eq!(shown(&world), SOFT_WALL);
+    chooses(&mut world, other, Stance::RedFist, false);
+    live(&mut world, 11);
+    told(&mut world);
+    world.strike(Some(other), Aim::Creature(maker), &hit(5));
+    assert!(told(&mut world) > 0, "it is shown again");
+    assert_eq!(shown(&world), WALL);
+}
+
 /// Puts each of the first two in a guild, at war with the other.
 fn at_war(world: &mut World, sides: [CreatureId; 2]) {
     let guilds = [1, 2].map(|id| GuildRecord {

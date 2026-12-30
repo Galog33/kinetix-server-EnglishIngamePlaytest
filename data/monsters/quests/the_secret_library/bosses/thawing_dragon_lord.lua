@@ -11,10 +11,10 @@ monster("Thawing Dragon Lord", {
 	prefers = { nearest = 100 },
 
 	loot = {
-		{ 9058, chance = 50, count = 4 }, -- gold ingot
-		{ 7741, chance = 5.56 }, -- ice cube
-		{ 7377, chance = 5.56 }, -- ice cream cone
-		{ 14112, chance = 0.05 }, -- bar of gold
+		{ 9058, chance = 43, count = 5 }, -- gold ingot
+		{ 7441, chance = 1.3 }, -- ice cube
+		{ 7377, chance = 2.4, count = 3 }, -- ice cream cone
+		{ 14112, chance = 6.5 }, -- bar of gold
 	},
 
 	immune = { "paralysis", "invisibility" },

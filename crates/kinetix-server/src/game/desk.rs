@@ -31,6 +31,10 @@ const DONE: u8 = 1;
 const GO: u8 = 2;
 const MORE: u8 = 3;
 const BACK: u8 = 4;
+const INVALID: u8 = 5;
+
+/// Reports from this kind on accuse someone, and only those may be invalid.
+const FIRST_ACCUSATION: u8 = 5;
 
 /// The reports someone is reading.
 #[derive(Debug)]
@@ -284,6 +288,9 @@ impl Game {
         if let Some((waiting, part)) = open {
             let (text, more) = part_of(&describe(waiting), part);
             let mut buttons = vec![(DONE, "Done"), (GO, "Go There")];
+            if waiting.report.kind >= FIRST_ACCUSATION {
+                buttons.insert(1, (INVALID, "Invalid"));
+            }
             if more {
                 buttons.push((MORE, "More"));
             }
@@ -361,10 +368,12 @@ impl Game {
                     self.trade(id, |world| world.teleport(id, place));
                 }
             }
-            (DETAILS, DONE, Some((index, _))) => {
-                let number = desk.reports.get(index).map(|report| report.number);
-                if let Some(number) = number {
-                    self.settle_report(id, number, after);
+            (DETAILS, button @ (DONE | INVALID), Some((index, _))) => {
+                let report = desk.reports.get(index);
+                let is_valid = button == DONE;
+                let report = report.filter(|it| is_valid || it.report.kind >= FIRST_ACCUSATION);
+                if let Some(number) = report.map(|report| report.number) {
+                    self.settle_report(id, number, is_valid, after);
                 }
             }
             // It answers a window that is not there anymore.
@@ -373,7 +382,7 @@ impl Game {
         true
     }
 
-    fn settle_report(&mut self, id: CreatureId, number: u32, after: u32) {
+    fn settle_report(&mut self, id: CreatureId, number: u32, is_valid: bool, after: u32) {
         let world = self.world.borrow();
         let by = world.creature(id).and_then(|creature| {
             let player = creature.player()?;
@@ -383,7 +392,7 @@ impl Game {
         if let Some(by) = by
             && self.desks.busy.insert(id)
         {
-            let answer = self.storage.settle_report(number, by);
+            let answer = self.storage.settle_report(number, by, is_valid);
             self.desks
                 .errands
                 .spawn(async move { (id, Errand::Settled(after, answer.await)) });

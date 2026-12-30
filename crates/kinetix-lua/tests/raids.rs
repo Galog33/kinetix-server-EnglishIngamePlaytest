@@ -106,7 +106,8 @@ fn rats_do_not_come_to_the_temple_nor_to_houses() {
         let rats: Vec<_> = world
             .creatures_around(middle, 80, 0..=15)
             .filter_map(|id| world.creature(id))
-            .filter(|creature| creature.monster().is_some())
+            // A rare boss may be born in the caves below.
+            .filter(|creature| matches!(&*creature.name, "Rat" | "Cave Rat"))
             .map(|rat| rat.position())
             .collect();
         for &rat in &rats {

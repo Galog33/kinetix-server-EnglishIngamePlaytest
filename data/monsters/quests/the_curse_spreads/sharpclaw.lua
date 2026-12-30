@@ -11,21 +11,21 @@ monster("Sharpclaw", {
 
 	says = { "Never underestimate a badger!" },
 
+	-- TibiaWiki, from two bodies only.
 	loot = {
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "platinum coin", chance = 10000, count = 10 },
-		{ "brown mushroom", chance = 10000, count = 9 },
-		{ "onyx chip", chance = 10000, count = 9 },
-		{ "small enchanted amethyst", chance = 10000, count = 9 },
-		{ "beetroot", chance = 10000, count = 9 },
-		{ "great mana potion", chance = 10000, count = 9 },
-		{ "platinum amulet", chance = 10000 },
-		{ 3098, chance = 10000 }, -- ring of healing
-		{ "troll green", chance = 10000, count = 9 },
-		{ "ultimate mana potion", chance = 10000, count = 9 },
-		{ "werebadger claws", chance = 10000, count = 9 },
-		{ "werebadger skull", chance = 10000, count = 9 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "platinum coin", chance = 100, count = 7 },
+		{ "brown mushroom", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "onyx chip", chance = 50, count = 2 },
+		{ "small enchanted amethyst", chance = 50 },
+		{ "beetroot", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "great mana potion", chance = 100 },
+		{ "platinum amulet", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ 3098, chance = 15 }, -- ring of healing. ASSUMED(15.40): the chance
+		{ "troll green", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "ultimate mana potion", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "werebadger claws", chance = 100 },
+		{ "werebadger skull", chance = 100 },
 		{ "silver token", chance = 32 }, -- ASSUMED(15.40): the chance
 		{ "moonlight crystals", chance = 2.5, count = 15 }, -- ASSUMED(15.40): the chance
 		{ "werewolf amulet", chance = 0.4 }, -- ASSUMED(15.40): the chance

@@ -13,6 +13,10 @@ const MOST_AN_HOUR: i64 = 20;
 /// Most accusations of one account that wait for the staff, as the official
 /// manual says.
 const MOST_WAITING: i64 = 20;
+/// Accusations found invalid in the last 30 days that take away the right to
+/// make more.
+// ASSUMED(15.40): the manual tells of the 30 days, but only says "too many".
+const MOST_INVALID: i64 = 10;
 /// Kinds from this one on accuse someone.
 const FIRST_ACCUSATION: u8 = 5;
 
@@ -51,6 +55,8 @@ pub enum Answer {
     /// The same was reported before and nobody looked at it yet.
     Known,
     TooMany,
+    /// Too many before were invalid.
+    Barred,
     /// No character has the name accused.
     Nobody,
 }
@@ -83,6 +89,19 @@ pub(crate) async fn file(
         return Ok(Answer::TooMany);
     }
     if accuses {
+        let invalid: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM reports \
+             JOIN characters reporter ON reporter.id = reports.reporter_id \
+             JOIN characters own ON own.account_id = reporter.account_id \
+             WHERE own.id = ? AND reports.is_invalid \
+             AND reports.created_at > UTC_TIMESTAMP() - INTERVAL 30 DAY",
+        )
+        .bind(report.reporter.0)
+        .fetch_one(game)
+        .await?;
+        if invalid >= MOST_INVALID {
+            return Ok(Answer::Barred);
+        }
         if report.accused.is_none() && !report.accused_name.is_empty() {
             let known = sqlx::query_scalar("SELECT id FROM characters WHERE name = ?")
                 .bind(&report.accused_name)
@@ -183,18 +202,21 @@ pub(crate) async fn waiting(
     Ok((reports.collect::<Result<_, sqlx::Error>>()?, total))
 }
 
-/// Notes who was done with a report. False if someone had been before.
+/// Notes who was done with a report, and whether it was a valid one. False if
+/// someone had been before.
 pub(crate) async fn settle(
     game: &MySqlPool,
     number: u32,
     by: (u32, String),
+    is_valid: bool,
 ) -> Result<bool, sqlx::Error> {
     let done = sqlx::query(
         "UPDATE reports SET handled_at = UTC_TIMESTAMP(), handled_by_id = ?, \
-         handled_by_name = ? WHERE id = ? AND handled_at IS NULL",
+         handled_by_name = ?, is_invalid = ? WHERE id = ? AND handled_at IS NULL",
     )
     .bind(by.0)
     .bind(by.1)
+    .bind(!is_valid)
     .bind(number)
     .execute(game)
     .await?;

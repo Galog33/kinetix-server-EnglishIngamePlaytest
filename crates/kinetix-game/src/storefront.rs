@@ -22,6 +22,9 @@ use crate::{
 
 /// Times a character can have each blessing.
 const MOST_BLESSINGS: u8 = 5;
+const TWIST_OF_FATE: u8 = 1;
+/// All but the Twist of Fate, which is only of PvP and sold alone.
+const REGULAR_BLESSINGS: std::ops::RangeInclusive<u8> = 2..=8;
 /// Tokens that take the reward of the day anywhere.
 const MOST_REWARD_TOKENS: u32 = 90;
 pub(crate) const REWARD_TOKENS: &str = "storage.14901";
@@ -352,6 +355,10 @@ impl World {
             Ware::Mount(number) => {
                 let has_it = player.closet.mounts.contains(number) || self.has_mount(id, *number);
                 when(has_it, "You already have this mount.")
+            }
+            // The manual, on the products of the store.
+            Ware::Blessing(TWIST_OF_FATE) if !self.realm.has_twist() => {
+                Some("The Twist of Fate does not work on this game world.".into())
             }
             Ware::Blessing(number) => {
                 let own = player.blessings.get(usize::from(*number) - 1);
@@ -739,7 +746,7 @@ impl World {
             }
             Service::AllBlessings => {
                 let count = u8::try_from(count).unwrap_or(MOST_BLESSINGS);
-                for number in 1..=8 {
+                for number in REGULAR_BLESSINGS {
                     self.bless(id, number, count);
                 }
             }
@@ -962,6 +969,32 @@ mod tests {
             .iter()
             .map(|item| (item.type_id, item.count))
             .collect()
+    }
+
+    #[test]
+    fn the_twist_of_fate_is_sold_alone_and_not_on_retro_worlds() {
+        let (mut world, id) = world(
+            r#"
+            [[product]]
+            name = "All"
+            service = "all-blessings"
+            price = 130
+            [[product]]
+            name = "Twist"
+            blessing = 1
+            price = 8
+            "#,
+        );
+        let own = |world: &World| world.creature(id).unwrap().player().unwrap().blessings;
+        assert_eq!(give(&mut world, id, 0), Ok(()));
+        assert_eq!(own(&world), [0, 1, 1, 1, 1, 1, 1, 1]);
+        assert_eq!(give(&mut world, id, 1), Ok(()));
+        assert_eq!(own(&world)[0], 1);
+        for realm in [crate::Realm::RetroOpen, crate::Realm::RetroHardcore] {
+            world.realm = realm;
+            assert!(give(&mut world, id, 1).is_err());
+        }
+        assert_eq!(own(&world)[0], 1);
     }
 
     #[test]

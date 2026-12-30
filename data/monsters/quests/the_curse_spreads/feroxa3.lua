@@ -11,25 +11,49 @@ monster("Feroxa3", {
 	distance = 4,
 	avoids = { "fire", "energy", "poison" },
 
+	-- TibiaWiki, from 60 bodies.
 	loot = {
-		{ 16119, chance = 10, count = 5 }, -- blue crystal shard
-		{ 16120, chance = 10, count = 5 }, -- violet crystal shard
-		{ 16124, chance = 10, count = 5 }, -- blue crystal splinter
-		{ 3041, chance = 2.5 }, -- blue gem
-		{ 3039, chance = 2.5 }, -- red gem
-		{ 3079, chance = 1.5 }, -- boots of haste
-		{ 3035, count = 50 }, -- platinum coin
-		{ 7643, chance = 10, count = 5 }, -- ultimate health potion
-		{ 238, chance = 10, count = 5 }, -- great mana potion
-		{ 239, chance = 10, count = 5 }, -- great health potion
-		{ 22062, chance = 10, unique = true }, -- werewolf helmet
-		{ 22060, chance = 1.5 }, -- werewolf amulet
-		{ 22084, chance = 1.5 }, -- wolf backpack
-		{ 7436, chance = 1.5 }, -- angelic axe
-		{ 7419, chance = 1.5 }, -- dreaded cleaver
-		{ 22085, chance = 1.5 }, -- fur armor
-		{ 22086, chance = 1.5 }, -- badger boots
-		{ 22104, chance = 12 }, -- trophy of feroxa
+		{ "moonlight crystals", chance = 100, count = 9 },
+		{ "platinum coin", chance = 100, count = 32 },
+		{ "great mana potion", chance = 68, count = 10 },
+		{ "small diamond", chance = 65, count = 5 },
+		{ "violet crystal shard", chance = 63, count = 3 },
+		{ "ultimate health potion", chance = 63, count = 9 },
+		{ "small ruby", chance = 58, count = 8 },
+		{ "red crystal fragment", chance = 53 },
+		{ "great health potion", chance = 53, count = 9 },
+		{ 3039, chance = 45 }, -- red gem
+		{ "blue gem", chance = 45 },
+		{ 22104, chance = 30 }, -- trophy of feroxa
+		{ "gold coin", chance = 25, count = 381 },
+		{ "blue crystal shard", chance = 23, count = 9 },
+		{ "blue crystal splinter", chance = 22, count = 9 },
+		{ "wereboar loincloth", chance = 13.3 },
+		{ "great spirit potion", chance = 13.3, count = 8 },
+		{ "brown crystal splinter", chance = 13.3, count = 8 },
+		{ "small sapphire", chance = 11.7, count = 9 },
+		{ "green crystal splinter", chance = 11.7, count = 9 },
+		{ "fur armor", chance = 11.7 },
+		{ "badger boots", chance = 11.7 },
+		{ "wand of voodoo", chance = 10 },
+		{ "small topaz", chance = 10, count = 8 },
+		{ "green crystal shard", chance = 10, count = 9 },
+		{ "moonlight rod", chance = 8.3 },
+		{ "werewolf amulet", chance = 8.3 },
+		{ "dreaded cleaver", chance = 6.7 },
+		{ "small amethyst", chance = 6.7, count = 8 },
+		{ "underworld rod", chance = 6.7 },
+		{ "wolf backpack", chance = 5 },
+		{ "werewolf helmet", chance = 5 },
+		{ "bonebreaker", chance = 5 },
+		{ "angelic axe", chance = 3.3 },
+		{ "glorious axe", chance = 3.3 },
+		{ "boots of haste", chance = 3.3 },
+		{ "relic sword", chance = 1.7 },
+		{ "epee", chance = 1.7 },
+		{ "small emerald", chance = 1.7, count = 3 },
+		{ "stone skin amulet", chance = 1.7 },
+		{ "skullcracker armor", chance = 0.4 }, -- ASSUMED(15.40): the chance
 	},
 
 	immune = { "paralysis", "invisibility" },

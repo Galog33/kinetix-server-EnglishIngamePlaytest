@@ -476,14 +476,18 @@ fn a_bored_witch_makes_up_spiders() {
     game.place(Position::new(32_719, 31_979, 7));
     game.world.borrow_mut().add_speed(game.player, 1_000);
     for left in (1..=3).rev() {
-        let around = (32_710..=32_728).flat_map(|x| (31_971..=31_989).map(move |y| (x, y)));
+        let around = (32_690..=32_748).flat_map(|x| (31_951..=32_009).map(move |y| (x, y)));
         let spiders: Vec<_> = around
             .flat_map(|(x, y)| {
                 let world = game.world.borrow();
                 let there: Vec<_> = world.creatures_at(Position::new(x, y, 7)).collect();
                 there
             })
-            .filter(|&it| it != game.player)
+            // They walk about, so they may be far from where they came.
+            .filter(|&it| {
+                let world = game.world.borrow();
+                world.creature(it).is_some_and(|it| it.max_health() == 20)
+            })
             .collect();
         let reached = spiders.iter().copied().find(|&spider| {
             game.told();
@@ -491,7 +495,17 @@ fn a_bored_witch_makes_up_spiders() {
             game.live(1_000);
             !game.told().iter().any(|it| it == "There is no way.")
         });
-        let reached = reached.unwrap_or_else(|| panic!("{left} out of reach"));
+        let reached = reached.unwrap_or_else(|| {
+            let world = game.world.borrow();
+            let where_is = |&id: &_| {
+                world
+                    .creature(id)
+                    .map(|it| (it.name.to_string(), it.position()))
+            };
+            let left_at: Vec<_> = spiders.iter().map(where_is).collect();
+            let from = world.creature(game.player).unwrap().position();
+            panic!("{left} out of reach of {from:?}: {left_at:?}")
+        });
         game.world.borrow_mut().remove_creature(reached);
     }
     quiet(&complaints);

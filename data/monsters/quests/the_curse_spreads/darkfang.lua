@@ -11,22 +11,22 @@ monster("Darkfang", {
 
 	says = { "You are my next meal! Grrr!" },
 
+	-- TibiaWiki, from two bodies only.
 	loot = {
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "platinum coin", chance = 10000, count = 10 },
-		{ "berserk potion", chance = 10000, count = 3 },
-		{ "black pearl", chance = 10000, count = 3 },
-		{ "onyx chip", chance = 10000, count = 5 },
-		{ "small enchanted sapphire", chance = 10000, count = 10 },
-		{ "ultimate health potion", chance = 10000, count = 5 },
-		{ "platinum amulet", chance = 10000 },
-		{ "stone skin amulet", chance = 10000 },
-		{ 3053, chance = 10000 }, -- time ring
-		{ "troll green", chance = 10000, count = 2 },
-		{ "werewolf fur", chance = 10000, count = 2 },
-		{ "wolf paw", chance = 10000, count = 2 },
-		{ 7394, chance = 10000 }, -- wolf trophy
+		{ "gold coin", chance = 100, count = 100 },
+		{ "platinum coin", chance = 100, count = 6 },
+		{ "berserk potion", chance = 100, count = 2 },
+		{ "black pearl", chance = 100, count = 4 },
+		{ "onyx chip", chance = 50 },
+		{ "small enchanted sapphire", chance = 100, count = 2 },
+		{ "ultimate health potion", chance = 100, count = 2 },
+		{ "platinum amulet", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "stone skin amulet", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ 3053, chance = 15 }, -- time ring. ASSUMED(15.40): the chance
+		{ "troll green", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "werewolf fur", chance = 100 },
+		{ "wolf paw", chance = 100 },
+		{ 7394, chance = 15 }, -- wolf trophy. ASSUMED(15.40): the chance
 		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance
 		{ "bonebreaker", chance = 0.4 },
 		{ "dreaded cleaver", chance = 0.4 },
@@ -34,6 +34,7 @@ monster("Darkfang", {
 		{ "traditional sai", chance = 0.25 },
 		{ "silver token", chance = 0.25 },
 		{ "wolf backpack", chance = 0.1 },
+		{ "werewolf fangs", chance = 100 },
 	},
 
 	resists = { energy = 20, earth = 70, fire = -5, ice = 10, death = 70 },

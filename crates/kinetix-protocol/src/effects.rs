@@ -47,9 +47,9 @@ pub fn missile(writer: &mut Writer, from: Position, to: Position, missile: u16, 
     writer.u8(maker as u8).u8(END);
 }
 
-pub fn sound(writer: &mut Writer, position: Position, sound: u16) {
+pub fn sound(writer: &mut Writer, position: Position, sound: u16, maker: Maker) {
     writer.u8(GRAPHICAL_EFFECTS).position(position);
-    writer.u8(6).u8(1).u16(sound).u8(END);
+    writer.u8(6).u8(maker as u8).u16(sound).u8(END);
 }
 
 #[cfg(test)]
@@ -68,7 +68,7 @@ mod tests {
         let start = [0x83, 1, 0, 2, 0, 7];
         let seen = bytes(&|writer| effect(writer, here, 0x0104, Maker::OtherPlayer));
         assert_eq!(seen, [&start[..], &[3, 4, 1, 2, 0]].concat());
-        let heard = bytes(&|writer| sound(writer, here, 2674));
+        let heard = bytes(&|writer| sound(writer, here, 2674, Maker::Own));
         assert_eq!(heard, [&start[..], &[6, 1, 0x72, 0x0A, 0]].concat());
         let thrown =
             bytes(&|writer| missile(writer, here, Position::new(4, 1, 7), 5, Maker::Creature));

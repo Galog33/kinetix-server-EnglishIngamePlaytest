@@ -44,7 +44,7 @@ monster("Zamulosh", {
 		{ 8050, chance = 0.77 }, -- crystalline armor
 		{ 22726, chance = 0.67 }, -- rift shield
 		{ 22762, chance = 0.5, unique = true }, -- maimer
-		{ 22555, chance = 0.5, unique = true }, -- stone wall
+		{ 22755, chance = 0.5, unique = true }, -- book of lies
 	},
 
 	resists = { earth = -1, fire = 50, holy = -1 },

@@ -173,6 +173,7 @@ pub enum Request {
     SettleReport {
         number: u32,
         by: (u32, String),
+        is_valid: bool,
         reply: oneshot::Sender<Result<bool, sqlx::Error>>,
     },
     /// Keeps an account out.
@@ -509,16 +510,21 @@ impl Storage {
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
-    /// Notes who of the staff was done with a report. False if someone had
-    /// been before.
+    /// Notes who of the staff was done with a report, and whether it was a
+    /// valid one. False if someone had been before.
     pub fn settle_report(
         &self,
         number: u32,
         by: (u32, String),
+        is_valid: bool,
     ) -> impl Future<Output = Result<bool, LoadError>> + Send + 'static {
         let (reply, answer) = oneshot::channel();
-        self.requests
-            .send(Request::SettleReport { number, by, reply });
+        self.requests.send(Request::SettleReport {
+            number,
+            by,
+            is_valid,
+            reply,
+        });
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
@@ -1006,10 +1012,15 @@ impl Worker {
                         let _ = reply.send(report::waiting(&pool, after, most).await);
                     });
                 }
-                Request::SettleReport { number, by, reply } => {
+                Request::SettleReport {
+                    number,
+                    by,
+                    is_valid,
+                    reply,
+                } => {
                     let pool = self.database.game.clone();
                     tokio::spawn(async move {
-                        let _ = reply.send(report::settle(&pool, number, by).await);
+                        let _ = reply.send(report::settle(&pool, number, by, is_valid).await);
                     });
                 }
                 Request::Ban { ban, reply } => {

@@ -43,6 +43,7 @@ for _, name in ipairs({
 	end
 end
 
+-- Those of this server have the sound of the client instead, see `sound_of`.
 for _, name in ipairs({ "castSound", "impactSound" }) do
 	Spell[name] = function()
 		return true
@@ -220,6 +221,10 @@ local function cast(spell, player, variant, text)
 		return false
 	end
 	if native.creature(player, "name") then
+		if spell.sound then
+			local at = player:getPosition()
+			native.sound(at.x, at.y, at.z, spell.sound, nil, player)
+		end
 		local kind = spell.facts.monkSpellType
 		if kind == MonkSpell_Spender then
 			local spent = native.spend_harmony(player)
@@ -910,6 +915,31 @@ local function maker(told)
 	end
 end
 
+-- The client 15.40 numbers the sound of a spell or rune as 1000 and its number,
+-- and has them for these (`sounds.dat`, types 1 to 3). The newer ones have none.
+local sounds = {}
+for first, last in ([[
+	1-33 36 38 39 42-45 49-51 54-57 59 61 62 71-78 80-94 105-107 110-135 138-160
+	166-169 172-180 194-197 237-245
+]]):gmatch("(%d+)%-?(%d*)") do
+	for number = tonumber(first), tonumber(last) or tonumber(first) do
+		sounds[number] = 1000 + number
+	end
+end
+
+local of_runes = {}
+for _, told in ipairs(kinetix.spells) do
+	if told.rune and told.id then
+		of_runes[told.id] = true
+	end
+end
+
+-- The number of a rune is also that of the spell that makes it, but the sound
+-- is of using it: the client counts them as attacks and cures.
+local function sound_of(told)
+	return not (told.makes and of_runes[told.id]) and sounds[told.id] or nil
+end
+
 local harmonies = { gathers = MonkSpell_Builder, spends = MonkSpell_Spender }
 
 for _, told in ipairs(kinetix.spells) do
@@ -921,6 +951,7 @@ for _, told in ipairs(kinetix.spells) do
 	end
 	local by_name = told.aim == "named"
 	spell.ours = true
+	spell.sound = sound_of(told)
 	spell.facts = {
 		name = told.name, id = told.id or nil, words = told.words, runeId = told.item, level = told.level,
 		magicLevel = told.magic_level, mana = told.mana, soul = told.soul, range = told.range, isPremium = told.premium,

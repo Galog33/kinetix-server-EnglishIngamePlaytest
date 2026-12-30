@@ -529,9 +529,15 @@ fn monsters_of_two_sides_fight_each_other() {
     ] {
         let pair = [game.monster(one, 2, 0), game.monster(other, 2, 1)];
         let whole = pair.map(|id| game.health(id));
-        game.live(30_000);
-        let left = pair.map(|id| game.health(id));
-        assert!(left[0] < whole[0] && left[1] < whole[1], "{one}: {left:?}");
+        // One may heal, all the more once the other is dead.
+        let mut hurt = [false; 2];
+        for _ in 0..120 {
+            game.live(250);
+            for (hurt, (id, whole)) in hurt.iter_mut().zip(pair.into_iter().zip(whole)) {
+                *hurt |= game.health(id) < whole;
+            }
+        }
+        assert_eq!(hurt, [true; 2], "{one}");
         for id in pair {
             game.world.borrow_mut().remove_creature(id);
         }

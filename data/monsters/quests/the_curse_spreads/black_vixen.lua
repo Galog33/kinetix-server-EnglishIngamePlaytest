@@ -11,21 +11,21 @@ monster("Black Vixen", {
 
 	says = { "You are not clever enough to defeat me!", "The slyness of foxes will deceive the unwary!" },
 
+	-- TibiaWiki, from two bodies only.
 	loot = {
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "platinum coin", chance = 10000, count = 10 },
-		{ "assassin star", chance = 10000, count = 9 },
-		{ "black pearl", chance = 10000, count = 2 },
-		{ "great mana potion", chance = 10000, count = 2 },
-		{ "great spirit potion", chance = 10000, count = 2 },
-		{ "small enchanted emerald", chance = 10000, count = 2 },
-		{ "ultimate mana potion", chance = 10000, count = 2 },
-		{ "ultimate spirit potion", chance = 10000, count = 2 },
-		{ "fox paw", chance = 10000, count = 2 },
-		{ "moonlight rod", chance = 10000 },
-		{ 3049, chance = 10000 }, -- stealth ring
-		{ "werefox tail", chance = 10000 },
+		{ "gold coin", chance = 50, count = 100 },
+		{ "platinum coin", chance = 100, count = 3 },
+		{ "assassin star", chance = 100, count = 8 },
+		{ "black pearl", chance = 15, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "great mana potion", chance = 100, count = 2 },
+		{ "great spirit potion", chance = 15, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "small enchanted emerald", chance = 100 },
+		{ "ultimate mana potion", chance = 15, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "ultimate spirit potion", chance = 15, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "fox paw", chance = 100 },
+		{ "moonlight rod", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ 3049, chance = 15 }, -- stealth ring. ASSUMED(15.40): the chance
+		{ "werefox tail", chance = 100 },
 		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance
 		{ "platinum amulet", chance = 0.85 }, -- ASSUMED(15.40): the chance
 		{ "green gem", chance = 0.4 },

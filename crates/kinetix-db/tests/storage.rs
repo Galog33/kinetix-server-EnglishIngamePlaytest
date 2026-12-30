@@ -1305,7 +1305,7 @@ async fn reports_and_exiva_rules_are_kept(fixture: &Fixture) {
     assert_eq!((first[1].against, first[1].report.accused), (0, None));
     let (rest, _) = storage.reports(first[9].number, 50).await.unwrap();
     assert_eq!(rest.len(), 10);
-    let done = |by: &str| storage.settle_report(oldest.number, (1, by.into()));
+    let done = |by: &str| storage.settle_report(oldest.number, (1, by.into()), true);
     assert!(done("Ana").await.unwrap());
     assert!(!done("Beto").await.unwrap(), "only the first counts");
     assert_eq!(storage.reports(0, 0).await.unwrap(), (Vec::new(), 19));
@@ -1324,6 +1324,29 @@ async fn reports_and_exiva_rules_are_kept(fixture: &Fixture) {
         };
         assert_eq!(answer.await.unwrap(), expected);
     }
+    // Ten invalid ones and nobody else may be reported, only mistakes.
+    let (waiting, _) = storage.reports(0, 100).await.unwrap();
+    let accusations = waiting.iter().filter(|it| it.report.kind >= 5);
+    let numbers: Vec<_> = accusations.map(|it| it.number).take(10).collect();
+    assert_eq!(numbers.len(), 10);
+    let again = Report {
+        words: "one more".into(),
+        ..report.clone()
+    };
+    for (turn, number) in numbers.into_iter().enumerate() {
+        let answer = file(&Report {
+            words: format!("another {turn}"),
+            ..report.clone()
+        });
+        let expected = match turn {
+            0 => Answer::TooMany,
+            _ => Answer::Filed,
+        };
+        assert_eq!(answer.await.unwrap(), expected);
+        let done = storage.settle_report(number, (1, "Ana".into()), false);
+        assert!(done.await.unwrap());
+    }
+    assert_eq!(file(&again).await.unwrap(), Answer::Barred);
     drop(storage);
     task.await.unwrap().unwrap();
 }

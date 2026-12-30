@@ -34,6 +34,9 @@ use crate::{
 const FIRST_PLAYER: u32 = 0x1000_0000;
 const FIRST_OTHER: u32 = 0x4000_0000;
 const OTHERS: u32 = 0x4000_0000;
+/// For how long who comes into the world attacks no player first (manual of the
+/// game, 5.3.11).
+const SETTLING_MS: u64 = 10_000;
 
 fn number_of(character: u32) -> u32 {
     FIRST_PLAYER + (character & 0x0FFF_FFFF)
@@ -360,6 +363,9 @@ impl World {
                 .into_iter()
                 .find_map(|place| self.place_in_crowd(place))
         })?;
+        if let Some(player) = creature.player_mut() {
+            player.settles_at = self.now + SETTLING_MS;
+        }
         let id = self.add_creature(creature);
         self.tell_friends(id, true);
         Some(id)

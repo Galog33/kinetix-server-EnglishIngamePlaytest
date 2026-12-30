@@ -2378,6 +2378,32 @@ fn young() -> (World, CreatureId, CreatureId) {
 }
 
 #[test]
+fn who_just_came_into_the_world_only_answers_other_players() {
+    let mut world = world(&[]);
+    let there = world.add_creature(knight("There", 1, 50, at(5, 5)));
+    let rat = world.add_creature(Creature::new("Rat", at(5, 6), 20));
+    let mut come = |number, name, x| {
+        let who = knight(name, number, 50, at(x, 5));
+        world.enter(who, [at(x, 5)]).unwrap()
+    };
+    let (came, other) = (come(2, "Came", 6), come(3, "Other", 4));
+    let too_soon = Err(Refusal::CannotAttackYet);
+    assert_eq!(world.may_harm(came, there), too_soon);
+    world.attack(came, Some(there));
+    assert_eq!(world.creature(came).unwrap().target(), None);
+    assert_ne!(world.may_harm(came, rat), too_soon);
+    // It may defend itself, only against who attacked it.
+    world.strike(Some(there), Aim::Creature(came), &hurt(5));
+    assert_eq!(world.may_harm(came, there), Ok(()));
+    assert_eq!(world.may_harm(came, other), too_soon);
+    let now = world.now();
+    world.set_time(now + 9_999);
+    assert_eq!(world.may_harm(other, there), too_soon);
+    world.set_time(now + 10_000);
+    assert_eq!(world.may_harm(other, there), Ok(()));
+}
+
+#[test]
 fn players_cannot_harm_an_adventurer_until_it_attacks_first() {
     let (mut world, killer, young) = young();
     world.equip(young, vec![item(BACKPACK, 3, 1)]);

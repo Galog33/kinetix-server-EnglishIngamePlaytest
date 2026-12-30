@@ -1107,6 +1107,10 @@ impl World {
     pub(crate) fn put(&mut self, place: Place, mut item: Item) {
         let contents = item.contents;
         self.moved.insert(item.id, place);
+        // `moved` is forgotten soon, and a wall stands for longer.
+        if let Some(maker) = self.field_makers.get_mut(&item.id) {
+            maker.place = place;
+        }
         if let Some(container) = contents.and_then(|id| self.items.containers.get_mut(id)) {
             container.place = place;
         }

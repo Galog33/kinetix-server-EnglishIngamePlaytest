@@ -386,6 +386,8 @@ pub enum GameEvent {
     Sound {
         position: Position,
         sound: u16,
+        /// Who makes it.
+        by: Option<CreatureId>,
         only: Option<CreatureId>,
     },
     Told {

@@ -1377,6 +1377,41 @@ fn a_spell_written_wrong_says_what_is_wrong() {
 }
 
 #[test]
+fn each_spell_has_the_sound_of_the_client() {
+    let script = "
+        for id, words in pairs({ [88] = 'exori loud', [301] = 'exori quiet' }) do
+            spell(words, { id = id, words = words, vocations = { 'druid' }, group = 'healing', level = 8,
+                mana = 20, cooldown = 0, group_cooldown = 0, aim = 'self', heal = { magic = { 1, 1 }, plus = { 1, 1 } } })
+        end";
+    let game = game();
+    let mut folders = canary("spell_sounds_none", "");
+    folders.own = folder("spell_sounds", &[("scripts/test.lua", script)]);
+    game.load(&folders);
+    {
+        let mut world = game.world.borrow_mut();
+        let druid = world.creature_mut(game.player).unwrap();
+        let druid = druid.player_mut().unwrap();
+        (druid.vocation, druid.mana) = (2, 100);
+    }
+    let heard = |words: &str, now| {
+        game.events();
+        let _ = game.engine.say(game.player, words, now);
+        let sounds = game.events().into_iter().filter_map(|event| match event {
+            kinetix_game::GameEvent::Sound { sound, by, .. } => {
+                Some((sound, by == Some(game.player)))
+            }
+            _ => None,
+        });
+        sounds.collect::<Vec<_>>()
+    };
+    assert_eq!(heard("exori loud", 10_000), [(1088, true)]);
+    assert_eq!(heard("exori quiet", 20_000), []);
+    let world = game.world.borrow();
+    let player = world.creature(game.player).unwrap().player().unwrap();
+    assert_eq!(player.mana, 60, "both were cast");
+}
+
+#[test]
 fn a_spell_makes_items_out_of_others() {
     let script = "
         local function making(id, words, item)

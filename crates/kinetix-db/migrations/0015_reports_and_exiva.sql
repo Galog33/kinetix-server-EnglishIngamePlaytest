@@ -24,6 +24,8 @@ CREATE TABLE reports (
     -- Who that was. The name stays even if the character does not.
     handled_by_id INT UNSIGNED NULL,
     handled_by_name VARCHAR(29) NULL,
+    -- Whether that one found nothing wrong in what was reported.
+    is_invalid BOOLEAN NOT NULL DEFAULT FALSE,
     KEY reports_waiting (handled_at, created_at),
     KEY reports_reporter (reporter_id, created_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
