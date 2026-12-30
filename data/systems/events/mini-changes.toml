@@ -11,7 +11,7 @@ premium = true
 promoted = true
 
 [oriental_trader]
-chance = 33
+chance = 15 # 75 of 498 days, as players counted
 
 [nightmare_isle]
 chance = 100

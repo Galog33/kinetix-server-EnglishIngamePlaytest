@@ -35,7 +35,7 @@ hours = ["18:00", "22:00"]
 | `double_bestiary`, `double_bosstiary` | `true`: cada morte conta em dobro |
 | `fast_exercise` | `true`: armas de treino duas vezes mais rápidas |
 
-Dois eventos no mesmo dia se multiplicam. Se os dois têm o mesmo número, ele conta uma vez.
+Dois eventos deste arquivo no mesmo dia se multiplicam. Se os dois têm o mesmo número, ele conta uma vez.
 
 `kind` (`"bonus"`, `"special"`, `"seasonal"`), `priority` e `colors` só mudam como o calendário do cliente mostra o evento.
 

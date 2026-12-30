@@ -2,8 +2,8 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Yasir, who buys what creatures leave, comes by ship to one of three cities.
--- ASSUMED(15.40): how often. Players only tell that weeks may pass without him,
--- and that he may come several days in a row.
+-- ASSUMED(15.40): how often, from the days that players counted. Weeks may pass
+-- without him, and he may come several days in a row.
 local mini_changes, places = include("mini_changes"), include("quests/places")
 local at = world.position
 
