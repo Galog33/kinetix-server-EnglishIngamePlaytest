@@ -146,7 +146,7 @@ pub use coins::{Order, Reply, Wanted};
 pub use combat::{Aim, Blow, Strike, Struck};
 pub use condition::{Affliction, Ailment, Condition, Dose, Strength, Work};
 pub use creature::{Creature, CreatureId, CreatureKind};
-pub use daily::{RewardNews, RewardTaken, RewardWall};
+pub use daily::{RewardNews, RewardTaken, RewardWall, StreakState};
 pub use daylight::Period;
 pub use depot::locker;
 pub use describe::{RuneNeeds, Sheet};

@@ -14,7 +14,7 @@ use kinetix_data::{
     rewards::RewardRules,
 };
 use kinetix_game::{
-    Creature, CreatureId, CreatureKind, GameEvent, Player, RewardNews, World, slot,
+    Creature, CreatureId, CreatureKind, GameEvent, Player, RewardNews, StreakState, World, slot,
 };
 
 const DAY: u64 = 86_400;
@@ -213,28 +213,63 @@ fn without_room_nothing_is_taken() {
     assert_eq!((wall.is_taken, wall.day, wall.streak), (false, 2, 0));
 }
 
+/// Goes through the server saves of some days.
+fn pass_days(world: &mut World, days: std::ops::RangeInclusive<u64>) {
+    for day in days {
+        live_to(world, day * DAY * 1_000);
+        world.renew_reward_day();
+    }
+}
+
 #[test]
-fn jokers_pay_for_missed_days() {
+fn jokers_are_spent_with_the_next_reward() {
     let mut world = world();
     let id = hero(&mut world, |player| {
         player.data.set(JOKERS, Some(Data::Whole(1)));
     });
     // One came with the month.
     assert_eq!(kept(&world, id, JOKERS), 2);
+    assert_eq!(world.reward_wall(id).unwrap().state, StreakState::New);
     claim(&mut world, id);
     // Two days are missed: the second and the third.
-    for day in 1..=3 {
-        live_to(&mut world, day * DAY * 1_000);
-        world.renew_reward_day();
-    }
-    assert_eq!(kept(&world, id, JOKERS), 0);
-    assert_eq!(world.reward_wall(id).unwrap().streak, 1);
-    // Entering again charges nothing more.
+    pass_days(&mut world, 1..=3);
     world.greet_with_reward(id);
-    assert_eq!(world.reward_wall(id).unwrap().streak, 1);
-    live_to(&mut world, 4 * DAY * 1_000);
-    world.renew_reward_day();
-    assert_eq!(world.reward_wall(id).unwrap().streak, 0);
+    let wall = world.reward_wall(id).unwrap();
+    assert_eq!((wall.jokers, wall.streak), (2, 1));
+    assert_eq!(wall.state, StreakState::Runs(2));
+    assert_eq!(claim(&mut world, id), None);
+    let wall = world.reward_wall(id).unwrap();
+    assert_eq!((wall.jokers, wall.streak), (0, 2));
+    assert_eq!(wall.state, StreakState::Taken);
+}
+
+#[test]
+fn too_few_jokers_stay_and_the_streak_begins_again() {
+    let mut world = world();
+    let id = hero(&mut world, |_| {});
+    claim(&mut world, id);
+    pass_days(&mut world, 1..=1);
+    claim(&mut world, id);
+    pass_days(&mut world, 2..=4);
+    let wall = world.reward_wall(id).unwrap();
+    assert_eq!((wall.jokers, wall.streak), (1, 2));
+    assert_eq!(wall.state, StreakState::Lost(2));
+    claim(&mut world, id);
+    let wall = world.reward_wall(id).unwrap();
+    assert_eq!((wall.jokers, wall.streak), (1, 1));
+}
+
+#[test]
+fn each_month_brings_a_joker_up_to_three() {
+    let mut world = world();
+    let id = hero(&mut world, |_| {});
+    let mut after = |days: u64| {
+        live_to(&mut world, days * DAY * 1_000);
+        world.greet_with_reward(id);
+        world.greet_with_reward(id);
+        kept(&world, id, JOKERS)
+    };
+    assert_eq!([after(1), after(32), after(400)], [1, 2, 3]);
 }
 
 #[test]

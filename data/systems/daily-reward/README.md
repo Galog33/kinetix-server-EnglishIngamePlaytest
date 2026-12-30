@@ -15,7 +15,7 @@ O dia muda no server save. Contar a sequência e dar cada prêmio uma vez só é
 | `item = 25718` e `amount = [1, 1]` | Um item, na caixa da loja. Sem espaço ou capacidade, o prêmio espera |
 | `experience = [10, 25]` e `minutes = 30` | Mais experiência, em porcentagem, por alguns minutos de caça |
 
-- **Curingas (`most_jokers`):** cada um paga por um dia perdido. Vem um por mês.
+- **Curingas (`most_jokers`):** cada um paga por um dia perdido e só é gasto ao pegar o prêmio seguinte. Vem um por mês.
 - **Santuário:** perto dele o prêmio é grátis. Longe, custa uma ficha de coleta.
 - **Descanso (`[resting]`):** quanto stamina e soul voltam nas áreas de descanso para contas premium.
 - **Desligar:** apague todos os `[[day]]`.
