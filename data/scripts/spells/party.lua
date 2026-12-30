@@ -47,7 +47,7 @@ party_spell("Protect Party", {
 party_spell("Train Party", {
 	id = 126, words = "utito mas sio", vocations = { "knight" }, mana = 60,
 	help = function(member)
-		member:strengthen({ slot = 1, lasts = 120, plus = { melee = 3, distance = 3 } })
+		member:strengthen({ slot = 1, lasts = 120, plus = { fist = 3, melee = 3, distance = 3 } })
 	end,
 })
 

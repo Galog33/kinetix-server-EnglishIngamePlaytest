@@ -76028,7 +76028,7 @@ Granted by TibiaGoals.com"/>
 			<attribute key="avatar of steel" value="cooldown">
 				<attribute key="value" value="900000" />
 			</attribute>
-			<attribute key="fierce beserk" value="critical extra damage">
+			<attribute key="fierce berserk" value="critical extra damage">
 				<attribute key="value" value="8" />
 			</attribute>
 		</attribute>

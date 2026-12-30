@@ -155,8 +155,11 @@ spell("Spiritual Outburst", {
 		if cast.player:harmony() == 5 then
 			-- Once more, stronger with each stage of the Wheel.
 			local times = (37.5 + 12.5 * (cast.stage - 1)) / 100
+			-- Of the original damage: what the harmony added still counts,
+			-- though it is spent by then.
+			local full = cast.player:harmony_bonus()
 			after(1000, function()
-				cast:strike({ times = times })
+				cast:strike({ times = times * full / cast.player:harmony_bonus() })
 			end)
 		end
 	end,
