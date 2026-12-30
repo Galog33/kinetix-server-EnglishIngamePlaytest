@@ -59,7 +59,7 @@ mod tests {
         let rules = BazaarRules::read(REAL).unwrap();
         assert_eq!((rules.fee, rules.commission_percent), (50, 12));
         assert_eq!((rules.minimum_bid, rules.minimum_level), (57, 8));
-        assert_eq!((rules.minimum_days, rules.maximum_days), (1, 28));
+        assert_eq!((rules.minimum_days, rules.maximum_days), (1, 29));
         assert_eq!(rules.payment_days, 7);
     }
 
@@ -71,8 +71,8 @@ mod tests {
             ("fee = 50", "fee = -1"),
             ("minimum_bid = 57", "minimum_bid = 0"),
             ("minimum_days = 1", "minimum_days = 0"),
-            ("minimum_days = 1", "minimum_days = 29"),
-            ("maximum_days = 28", "maximum_days = 400"),
+            ("minimum_days = 1", "minimum_days = 30"),
+            ("maximum_days = 29", "maximum_days = 400"),
             ("payment_days = 7", "payment_day = 7"),
         ] {
             assert!(REAL.contains(from), "{from}");

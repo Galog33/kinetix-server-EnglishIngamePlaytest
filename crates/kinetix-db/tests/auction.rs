@@ -237,6 +237,8 @@ async fn scenarios(fixture: &Fixture) {
     a_sale_without_bids_costs_the_fee(fixture).await;
     who_cannot_pay_has_some_days(fixture).await;
     nobody_pays_for_who_is_gone(fixture).await;
+    a_frozen_account_calls_the_sale_off(fixture).await;
+    bids_and_sales_do_not_wait_for_each_other(fixture).await;
     only_the_latest_server_sells(fixture).await;
 }
 
@@ -428,7 +430,9 @@ async fn who_cannot_pay_has_some_days(fixture: &Fixture) {
             storage.close_sales(END + 7 * DAY).await.unwrap();
             assert_eq!(fixture.state().await, 5);
             assert_eq!(fixture.coins(2).await, (49, 0), "the reserve is lost");
-            assert_eq!(fixture.coins(1).await, (50, 0));
+            assert_eq!(fixture.coins(1).await, (100, 0), "the fee is not");
+            assert_eq!(fixture.explained(1).await, 0);
+            assert_eq!(fixture.explained(2).await, -51);
             storage.load(pass(1, 1)).await.unwrap();
         }
         server.close().await;
@@ -452,7 +456,102 @@ async fn nobody_pays_for_who_is_gone(fixture: &Fixture) {
     assert_eq!(storage.close_sales(END).await.unwrap().sold, NOBODY);
     assert_eq!(fixture.state().await, 5);
     assert_eq!(fixture.coins(2).await, (1000, 0));
-    assert_eq!(fixture.coins(1).await, (50, 0));
+    assert_eq!(fixture.coins(1).await, (70, 0));
+    server.close().await;
+}
+
+async fn a_frozen_account_calls_the_sale_off(fixture: &Fixture) {
+    // Before it begins, while it runs, when it ends, and while it waits for
+    // the coins of the winner.
+    let moments = [
+        (START - 1, 0),
+        (START, 1),
+        (END, 1),
+        (END + 1, 2),
+        (END + 7 * DAY, 2),
+    ];
+    for (now, state) in moments {
+        for frozen in [1, 2] {
+            if state == 0 && frozen == 2 {
+                continue;
+            }
+            // Too few to pay.
+            fixture.begin(100).await;
+            let server = fixture.open().await;
+            let storage = &server.storage;
+            storage.list(listing()).await.unwrap();
+            if state > 0 {
+                storage.close_sales(START).await.unwrap();
+                fixture.bid(3, (60, 57, 51)).await;
+                fixture.bid(2, (500, 300, 51)).await;
+            }
+            if state == 2 {
+                storage.close_sales(END).await.unwrap();
+            }
+            assert_eq!(fixture.state().await, state);
+            // One that is over, and one of who only bid, change nothing.
+            fixture
+                .run(
+                    "INSERT INTO account_freezes (account_id, level, lifted_at)
+                       VALUES (1, 'full', NOW()), (2, 'full', NOW()), (3, 'full', NULL)",
+                )
+                .await;
+            if state < 2 && now < END {
+                assert_eq!(storage.close_sales(now).await.unwrap().accounts, NOBODY);
+                assert_eq!(fixture.state().await, state);
+            }
+            fixture
+                .run(&format!(
+                    "INSERT INTO account_freezes (account_id, level) VALUES ({frozen}, 'economy')"
+                ))
+                .await;
+            let closed = storage.close_sales(now).await.unwrap();
+            assert_eq!(closed.sold, NOBODY);
+            assert_eq!(fixture.state().await, 5, "account {frozen} at {now}");
+            assert_eq!(fixture.coins(1).await, (100, 0));
+            for account in [2, 3] {
+                assert_eq!(fixture.coins(account).await, (100, 0));
+            }
+            for account in [1, 2, 3] {
+                assert_eq!(fixture.explained(account).await, 0);
+            }
+            assert_eq!(storage.close_sales(now).await.unwrap().accounts, NOBODY);
+            storage.load(pass(1, 1)).await.unwrap();
+            fixture.run("DELETE FROM account_freezes").await;
+            server.close().await;
+        }
+    }
+}
+
+/// Who bids has the auction locked and waits for the account of who sells.
+async fn bids_and_sales_do_not_wait_for_each_other(fixture: &Fixture) {
+    fixture.begin(1000).await;
+    let server = fixture.open().await;
+    let storage = &server.storage;
+    fixture
+        .run(
+            "INSERT INTO character_auctions (player_id, seller_account_id, status, start_bid, fee,
+               commission_percent, created_at, start_at, end_at) VALUES (9, 1, 4, 57, 50, 12, 0, 0, 0)",
+        )
+        .await;
+    let mut bid = fixture.website.begin().await.unwrap();
+    sqlx::query("SELECT id FROM character_auctions FOR UPDATE")
+        .fetch_all(&mut *bid)
+        .await
+        .unwrap();
+    let listed = storage.list(listing());
+    let bids = async {
+        // Time for the other one to lock whatever it locks first.
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+        let locked = sqlx::query("SELECT id FROM accounts WHERE id = 1 FOR UPDATE NOWAIT")
+            .fetch_one(&mut *bid)
+            .await;
+        bid.commit().await.unwrap();
+        locked.map(drop)
+    };
+    let (listed, bids) = tokio::join!(listed, bids);
+    bids.unwrap();
+    assert_eq!(listed.unwrap(), Listed::Done);
     server.close().await;
 }
 

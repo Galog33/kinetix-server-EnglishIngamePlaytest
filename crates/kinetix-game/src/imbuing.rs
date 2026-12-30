@@ -8,7 +8,7 @@ use kinetix_data::imbuements::Imbuement;
 
 use crate::{
     Affliction, Ailment, Creature, CreatureId, GameEvent, Item, ItemHandle, MessageKind, Place,
-    Refusal, World, combat::share, inventory::slot,
+    Player, Refusal, World, combat::share, inventory::slot,
 };
 
 /// What scrolls are written on.
@@ -24,6 +24,14 @@ pub enum Imbuing {
     Choosing,
     Item(ItemHandle),
     Scrolls,
+}
+
+impl Player {
+    /// Whether it did what teaches an imbuement.
+    pub(crate) fn has_earned(&self, imbuement: &Imbuement) -> bool {
+        let name = format!("storage.{}", imbuement.storage);
+        self.data.get(&name).is_some()
+    }
 }
 
 impl World {
@@ -267,8 +275,7 @@ impl World {
     fn knows_imbuement(&self, id: CreatureId, imbuement: &Imbuement) -> bool {
         let known = !self.imbuements_need_quests || imbuement.storage == 0 || {
             let player = self.creature(id).and_then(Creature::player);
-            let name = format!("storage.{}", imbuement.storage);
-            player.is_some_and(|player| player.data.get(&name).is_some())
+            player.is_some_and(|player| player.has_earned(imbuement))
         };
         known && (!imbuement.premium || self.is_premium(id))
     }

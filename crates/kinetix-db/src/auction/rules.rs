@@ -59,7 +59,10 @@ pub enum Step {
         winner: u32,
         price: u32,
     },
+    /// Nobody paid in time.
     Annul,
+    /// The staff looks into one of the accounts. Never told by the time.
+    CallOff,
 }
 
 impl Auction {

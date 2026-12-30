@@ -15,7 +15,7 @@ minimum_bid = 57
 
 # How many days it may last, counted from the server save that begins it.
 minimum_days = 1
-maximum_days = 28
+maximum_days = 29
 
 # The level a character needs to be sold.
 minimum_level = 8

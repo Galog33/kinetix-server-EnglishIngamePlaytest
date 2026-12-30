@@ -13,7 +13,11 @@ use sqlx::{AssertSqlSafe, MySqlConnection, MySqlPool, Row};
 
 pub(crate) use cycle::run;
 
-use crate::{Database, character::number, purchase, staff, website};
+use crate::{Database, character::number, purchase, staff, storage::is_deadlock, website};
+
+/// How often a transaction is taken again when the database undid it because
+/// two waited for each other.
+const TRIES: u8 = 3;
 
 const AUCTIONS: &str = "character_auctions";
 
@@ -143,14 +147,36 @@ pub(crate) async fn list(
         return Ok(Listed::Frozen);
     }
     let books = Books::open(website).await?;
-    let mut transaction = website.begin().await?;
+    let mut tries = 1;
+    loop {
+        match list_once(database, books, run, listing).await {
+            Err(problem) if tries < TRIES && is_deadlock(&problem) => tries += 1,
+            done => return done,
+        }
+    }
+}
+
+/// Locks auctions before characters and those before accounts, as bids and
+/// the closing of the sales do.
+async fn list_once(
+    database: &Database,
+    books: Books,
+    run: u64,
+    listing: &Listing,
+) -> Result<Listed, sqlx::Error> {
+    let mut transaction = database.website.begin().await?;
     // A server that was replaced must not sell who the new one has.
     if !is_latest(&mut transaction, database, run).await? {
         return Ok(Listed::Refused);
     }
-    let Some(coins) = purchase::read(&mut transaction, listing.account, "FOR UPDATE").await? else {
-        return Ok(Listed::Refused);
-    };
+    let open: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM character_auctions WHERE (seller_account_id = ? OR player_id = ?) \
+         AND status IN (0, 1, 2) FOR UPDATE",
+    )
+    .bind(listing.account)
+    .bind(listing.character)
+    .fetch_one(&mut *transaction)
+    .await?;
     let name: Option<String> = sqlx::query_scalar(
         "SELECT name FROM players WHERE id = ? AND account_id = ? AND deletion = 0 FOR UPDATE",
     )
@@ -161,14 +187,9 @@ pub(crate) async fn list(
     let Some(name) = name else {
         return Ok(Listed::Refused);
     };
-    let open: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM character_auctions WHERE (seller_account_id = ? OR player_id = ?) \
-         AND status IN (0, 1, 2) FOR UPDATE",
-    )
-    .bind(listing.account)
-    .bind(listing.character)
-    .fetch_one(&mut *transaction)
-    .await?;
+    let Some(coins) = purchase::read(&mut transaction, listing.account, "FOR UPDATE").await? else {
+        return Ok(Listed::Refused);
+    };
     if open > 0 {
         return Ok(Listed::AnotherOpen);
     }
