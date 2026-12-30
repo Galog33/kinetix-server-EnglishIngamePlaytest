@@ -8,7 +8,7 @@ local BLANK, SPEAR = 3147, 3277
 spell("Arrow Call", {
 	id = 176, words = "exevo infir con", vocations = { "paladin" },
 	level = 1, mana = 30, soul = 1, cooldown = 2, effect = "blue magic",
-	makes = { item = 21470, count = 3 },
+	makes = { item = 21470, count = 30 },
 })
 
 spell("Conjure Arrow", {
