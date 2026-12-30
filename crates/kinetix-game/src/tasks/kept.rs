@@ -178,7 +178,7 @@ impl TaskBoard {
         );
     }
 
-    pub(super) fn read(data: &Store) -> Self {
+    pub(crate) fn read(data: &Store) -> Self {
         let mut board = Self::default();
         board.pass_through(&mut Reading(data));
         board.places[0].open = true;

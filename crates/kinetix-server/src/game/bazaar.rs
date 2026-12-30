@@ -219,7 +219,7 @@ impl Game {
         match news {
             News::Asked(Ok(asked)) => self.answer_in_bazaar(asked),
             News::Left(Ok(farewell)) => self.finish_farewell(*farewell),
-            News::Closed(Ok(Ok(closed))) => self.note_sales(&closed),
+            News::Closed(Ok(Ok(closed))) => self.note_sales(closed),
             News::Closed(Ok(Err(problem))) => {
                 warn!("the sales of characters could not be looked at: {problem}");
             }
@@ -401,7 +401,7 @@ impl Game {
         self.bazaar.closing.spawn(closing);
     }
 
-    fn note_sales(&mut self, closed: &Closed) {
+    fn note_sales(&mut self, closed: Closed) {
         for &character in &closed.sold {
             let mut world = self.world.borrow_mut();
             world.divorce(character);
@@ -410,6 +410,8 @@ impl Game {
         for &account in &closed.accounts {
             self.look_again(account);
         }
+        self.hear_who_leads(closed.contests);
+        self.tell_of_sales(&closed.notices);
     }
 
     /// Lets who is leaving to be sold hear of it before the server closes.

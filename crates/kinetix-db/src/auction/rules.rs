@@ -6,6 +6,14 @@
 
 const DAY: u64 = 86_400;
 
+/// Of the most a bid may cost, how much is kept aside at once, in a hundred
+/// and rounded up, and the least it may be (FAQ 192). The website has the same
+/// numbers, and `bids.json` is tested in both.
+pub const RESERVE_PERCENT: u32 = 10;
+pub const LEAST_RESERVE: u32 = 51;
+/// ASSUMED(15.40): the most anyone may bid.
+pub const HIGHEST_BID: u32 = 999_999_999;
+
 /// The numbers the website shares.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
@@ -16,7 +24,7 @@ pub enum State {
     /// It ended with a winner who has too few coins.
     AwaitingPayment = 2,
     Finished = 3,
-    /// Only the website does this.
+    /// Who sold it gave up.
     Cancelled = 4,
     Annulled = 5,
 }
@@ -41,13 +49,22 @@ pub struct Auction {
     pub state: State,
     pub character: u32,
     pub seller: u32,
-    /// Who wins for now, and for how much.
-    pub winner: Option<(u32, u32)>,
+    pub start_bid: u32,
+    /// Who wins for now.
+    pub lead: Option<Lead>,
     pub fee: u32,
     pub commission_percent: u8,
     pub start_at: u64,
     pub end_at: u64,
     pub payment_due_at: u64,
+}
+
+/// The best bid. The price goes up only as far as others make it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Lead {
+    pub account: u32,
+    pub price: u32,
+    pub limit: u32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -59,22 +76,70 @@ pub enum Step {
         winner: u32,
         price: u32,
     },
+    /// Nobody paid in time.
     Annul,
+    /// The staff looks into one of the accounts. Never told by the time.
+    CallOff,
 }
 
 impl Auction {
     pub fn next_step(&self, now: u64) -> Option<Step> {
-        let collect = |(winner, price)| Step::Collect { winner, price };
+        let collect = |lead: Lead| Step::Collect {
+            winner: lead.account,
+            price: lead.price,
+        };
         match self.state {
             State::Pending if now >= self.start_at => Some(Step::Start),
             State::Running if now >= self.end_at => {
-                Some(self.winner.map_or(Step::CloseUnsold, collect))
+                Some(self.lead.map_or(Step::CloseUnsold, collect))
             }
             State::AwaitingPayment if now >= self.payment_due_at => Some(Step::Annul),
-            State::AwaitingPayment => self.winner.map(collect),
+            State::AwaitingPayment => self.lead.map(collect),
             _ => None,
         }
     }
+
+    pub fn takes_bids(&self, now: u64) -> bool {
+        self.state == State::Running && (self.start_at..self.end_at).contains(&now)
+    }
+
+    /// The least an account may bid. Who leads only raises its own limit.
+    pub fn lowest_bid(&self, account: u32) -> u32 {
+        match self.lead {
+            None => self.start_bid,
+            Some(lead) if lead.account == account => lead.limit.saturating_add(1),
+            Some(lead) => lead.price.saturating_add(1),
+        }
+    }
+
+    /// Who leads once an account bids no less than it may.
+    pub fn lead_after(&self, account: u32, limit: u32) -> Lead {
+        match self.lead {
+            None => Lead {
+                account,
+                price: self.start_bid,
+                limit,
+            },
+            Some(lead) if lead.account == account => Lead { limit, ..lead },
+            Some(lead) if limit > lead.limit => Lead {
+                account,
+                price: lead.limit.saturating_add(1).min(limit),
+                limit,
+            },
+            // ASSUMED(15.40): of two that offer the same, the first one leads.
+            Some(lead) => Lead {
+                price: limit.saturating_add(1).min(lead.limit),
+                ..lead
+            },
+        }
+    }
+}
+
+/// What has to be kept aside in all for a bid of so much.
+pub fn reserve_for(limit: u32) -> u32 {
+    let share = (u64::from(limit) * u64::from(RESERVE_PERCENT)).div_ceil(100);
+    // Not more than the limit, which fits.
+    u32::try_from(share).unwrap_or(limit).max(LEAST_RESERVE)
 }
 
 /// When a winner who cannot pay loses the character.
@@ -114,6 +179,7 @@ pub fn settle(price: u32, percent: u8, reserved: u32, coins: u32) -> Option<Sett
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
@@ -121,7 +187,8 @@ mod tests {
         state: State::Pending,
         character: 1,
         seller: 1,
-        winner: None,
+        start_bid: 57,
+        lead: None,
         fee: 50,
         commission_percent: 12,
         start_at: 100,
@@ -140,7 +207,11 @@ mod tests {
         assert_eq!(running.next_step(199), None);
         assert_eq!(running.next_step(200), Some(Step::CloseUnsold));
         let won = Auction {
-            winner: Some((2, 57)),
+            lead: Some(Lead {
+                account: 2,
+                price: 57,
+                limit: 90,
+            }),
             ..running
         };
         let collect = Some(Step::Collect {
@@ -158,6 +229,45 @@ mod tests {
         for state in [State::Finished, State::Cancelled, State::Annulled] {
             assert_eq!(Auction { state, ..won }.next_step(u64::MAX), None);
         }
+    }
+
+    #[test]
+    fn bids_go_as_on_the_website() {
+        let cases: Vec<[u32; 11]> = serde_json::from_str(include_str!("bids.json")).unwrap();
+        assert!(cases.len() > 50);
+        for case in cases {
+            let [start_bid, account, price, limit, bidder, bid, expected @ ..] = case;
+            let lead = (account > 0).then_some(Lead {
+                account,
+                price,
+                limit,
+            });
+            let auction = Auction {
+                start_bid,
+                lead,
+                ..SALE
+            };
+            let after = auction.lead_after(bidder, bid);
+            let found = [
+                auction.lowest_bid(bidder),
+                after.account,
+                after.price,
+                after.limit,
+                reserve_for(bid),
+            ];
+            assert_eq!(found, expected, "{case:?}");
+        }
+    }
+
+    #[test]
+    fn bids_are_taken_from_the_first_second_to_the_last() {
+        let running = Auction {
+            state: State::Running,
+            ..SALE
+        };
+        let open = [99, 100, 199, 200].map(|now| running.takes_bids(now));
+        assert_eq!(open, [false, true, true, false]);
+        assert!(!SALE.takes_bids(150));
     }
 
     #[test]

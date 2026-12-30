@@ -39,7 +39,11 @@ use storage::LOADS;
 use thiserror::Error;
 
 pub use account::AccountFacts;
-pub use auction::{Closed, Highlight, Listed, Listing, Outlook};
+pub use auction::{
+    Bid, BidAnswer, Closed, Contest, HIGHEST_BID, Highlight, LEAST_RESERVE, Listed, Listing,
+    MOST_WATCHED, OpenSales, Outlook, Past, Placed, RESERVE_PERCENT, SaleEvent, SaleNotice,
+    SalePage, Shelf, Shown, Watched, Withdrawal,
+};
 pub use character::Character;
 pub use chronicle::{Measure, Ranked, StoredChronicle, StoredFall, StoredVictim};
 pub use data::Changes;

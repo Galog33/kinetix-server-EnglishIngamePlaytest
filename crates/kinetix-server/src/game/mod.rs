@@ -3,6 +3,7 @@
 
 //! The game thread: the only owner of the world.
 
+mod allowance;
 mod atlas;
 mod bazaar;
 mod bestiary;
@@ -36,6 +37,9 @@ mod quests;
 mod rankings;
 mod report;
 mod rewards;
+mod sale_news;
+mod sale_pages;
+mod sales;
 mod session;
 mod social;
 mod status;
@@ -225,6 +229,7 @@ struct Game {
     socials: social::Socials,
     /// What guilds remember, being read.
     memoirs: guilds::Memoirs,
+    sales: sales::Sales,
     bazaar: bazaar::Bazaar,
     /// Mail for characters who were read and are about to arrive.
     held_mail: Vec<(Posted, u32)>,
@@ -272,6 +277,7 @@ impl Game {
             court: justice::Court::default(),
             socials: social::Socials::default(),
             memoirs: JoinSet::new(),
+            sales: sales::Sales::default(),
             bazaar: bazaar::Bazaar::default(),
             held_mail: Vec::new(),
             saves: VecDeque::new(),
@@ -404,6 +410,7 @@ impl Game {
                 Some(done) = self.court.trials.join_next() => self.finish_trial(done),
                 Some(done) = self.socials.done.join_next() => self.finish_deed(done),
                 Some(done) = self.memoirs.join_next() => self.finish_remembering(done),
+                news = self.sales.next() => self.hear_of_sales(news),
                 news = self.bazaar.next() => self.hear_of_bazaar(news),
                 Some(made) = self.ranks.join_next() => {
                     match made {

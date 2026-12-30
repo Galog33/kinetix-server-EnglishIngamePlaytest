@@ -15,10 +15,17 @@ minimum_bid = 57
 
 # How many days it may last, counted from the server save that begins it.
 minimum_days = 1
-maximum_days = 28
+maximum_days = 29
 
 # The level a character needs to be sold.
 minimum_level = 8
 
 # For how many days who won with too few coins may still get them.
 payment_days = 7
+
+# The window of our own client that shows who is on sale. The website goes on
+# with it or without.
+window = true
+
+# Whether that window also takes bids.
+bids = true

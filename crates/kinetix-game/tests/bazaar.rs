@@ -7,19 +7,22 @@
 use std::collections::BTreeMap;
 
 use kinetix_core::{
-    Data, GuildBook, GuildRank, GuildRecord, HouseOffer, HouseRecord, HouseState, ItemPlace,
-    MarketOffer, Position, StoredItem, Tenant,
+    Attribute, Attributes, Data, GuildBook, GuildRank, GuildRecord, HouseOffer, HouseRecord,
+    HouseState, ItemPlace, MarketOffer, Position, SaleSection, StoredItem, Tenant,
 };
 use kinetix_data::{
     bazaar::BazaarRules,
     houses::HousePlan,
+    imbuements::Imbuement,
     items::{Extra, ItemType, ItemTypes, Layer, Wear},
     map::BaseMap,
     otbm::{RawItem, RawTile},
+    quests::{Mission, Quest, Words},
+    wardrobe::Garment,
 };
 use kinetix_game::{
-    Achievement, Affliction, Ailment, Creature, CreatureId, CreatureKind, Order, Player, Proposal,
-    SellerFacts, Skull, World,
+    Achievement, Affliction, Ailment, Creature, CreatureId, CreatureKind, Detail, Dossier, Order,
+    Player, Proposal, SellerFacts, Skull, World,
 };
 
 const DAY: u64 = 86_400;
@@ -32,9 +35,11 @@ const RULES: BazaarRules = BazaarRules {
     commission_percent: 12,
     minimum_bid: 57,
     minimum_days: 1,
-    maximum_days: 28,
+    maximum_days: 29,
     minimum_level: 8,
     payment_days: 7,
+    window: true,
+    bids: true,
 };
 const RICH: SellerFacts = SellerFacts {
     transferable_coins: 50,
@@ -50,6 +55,8 @@ const CRYSTAL: u16 = 3043;
 const SWORD: u16 = 109;
 const INBOX: u16 = 23_396;
 const LAMP: u16 = 110;
+const KIT: u16 = 23_398;
+const HIRELING: u16 = 29_432;
 
 fn world() -> World {
     let mut types = ItemTypes::default();
@@ -71,7 +78,9 @@ fn world() -> World {
     types.insert(GOLD, coin);
     types.insert(CRYSTAL, coin);
     types.insert(SWORD, thing);
-    types.insert(LAMP, thing);
+    for type_id in [LAMP, KIT, HIRELING] {
+        types.insert(type_id, thing);
+    }
     let bag = ItemType {
         extra: Extra::Container,
         capacity: 20,
@@ -111,6 +120,29 @@ fn world() -> World {
 }
 
 fn hero(world: &mut World) -> CreatureId {
+    hero_with(world, Vec::new())
+}
+
+/// A kit with something inside.
+fn packed(id: u64, place: ItemPlace, inside: i64) -> StoredItem {
+    let mut kit = stored(id, place, KIT, 1);
+    let mut attributes = Attributes::default();
+    attributes.set("custom.unWrapId", Attribute::Number(inside));
+    kit.attributes = Some(Box::new(attributes));
+    kit
+}
+
+fn stored(id: u64, place: ItemPlace, type_id: u16, count: u16) -> StoredItem {
+    StoredItem {
+        id,
+        place,
+        type_id,
+        count,
+        attributes: None,
+    }
+}
+
+fn hero_with(world: &mut World, more: Vec<StoredItem>) -> CreatureId {
     let mut player = Player::default().with_bank(1_000);
     player.character = HERO;
     player.level = 8;
@@ -122,20 +154,14 @@ fn hero(world: &mut World) -> CreatureId {
     let mut creature = Creature::new("Hero", Position::new(105, 105, 7), 150);
     creature.kind = CreatureKind::Player(Box::new(player));
     let id = world.add_creature(creature);
-    let item = |id, place, type_id, count| StoredItem {
-        id,
-        place,
-        type_id,
-        count,
-        attributes: None,
-    };
-    let items = vec![
-        item(1, ItemPlace::Body(3), BAG, 1),
-        item(2, ItemPlace::Inside(1), GOLD, 50),
-        item(3, ItemPlace::Inside(1), SWORD, 1),
-        item(4, ItemPlace::Inside(1), SWORD, 1),
-        item(5, ItemPlace::Inside(1), CRYSTAL, 2),
+    let mut items = vec![
+        stored(1, ItemPlace::Body(3), BAG, 1),
+        stored(2, ItemPlace::Inside(1), GOLD, 50),
+        stored(3, ItemPlace::Inside(1), SWORD, 1),
+        stored(4, ItemPlace::Inside(1), SWORD, 1),
+        stored(5, ItemPlace::Inside(1), CRYSTAL, 2),
     ];
+    items.extend(more);
     assert_eq!(world.equip(id, items), 0);
     id
 }
@@ -274,6 +300,7 @@ fn guilds_places_and_what_the_databases_told_count() {
         id: 11,
         name: "Member".into(),
         level: 1,
+        goal: None,
     };
     let guild = GuildRecord {
         id: 1,
@@ -330,8 +357,9 @@ fn a_character_is_announced_with_what_it_has() {
     assert_eq!(
         texts,
         [
-            (0, "3 Magic Level (Loyalty bonus not included)"),
-            (3, "40 Sword Fighting (Loyalty bonus not included)"),
+            (0, "8 Level"),
+            (1, "3 Magic Level (Loyalty bonus not included)"),
+            (4, "40 Sword Fighting (Loyalty bonus not included)"),
             (0x0100, "21050 Gold total in bank, inventory and depot"),
             (0x0200, "4 Achievement Points"),
             (0x0201, "Achievement \"Deed 6\" accomplished"),
@@ -345,7 +373,7 @@ fn a_character_is_announced_with_what_it_has() {
         end_at: START + DAY,
         items: vec![(SWORD, 0)],
         store_items: vec![],
-        arguments: vec![0x0201, 3],
+        arguments: vec![0x0201, 4],
     };
     let announced = world.weigh_proposal(id, &RULES, &good).unwrap();
     assert_eq!(announced.items, [(SWORD, 0, 2)]);
@@ -361,13 +389,13 @@ fn a_character_is_announced_with_what_it_has() {
             .err()
             .map_or(0, |all| all.len())
     };
-    assert_eq!(wrong(|it| it.end_at = START + 28 * DAY), 0);
+    assert_eq!(wrong(|it| it.end_at = START + 29 * DAY), 0);
     assert_eq!(wrong(|it| it.start_bid = 999_999_999), 0);
     for (index, change) in [
         (|it| it.start_bid = 56) as fn(&mut Proposal),
         |it| it.start_bid = u32::MAX,
         |it| it.end_at = START + DAY - 1,
-        |it| it.end_at = START + 28 * DAY + 1,
+        |it| it.end_at = START + 29 * DAY + 1,
         |it| it.items = vec![(SWORD, 1)],
         |it| it.items = vec![(SWORD, 0), (SWORD, 0)],
         |it| it.store_items = vec![SWORD],
@@ -384,6 +412,125 @@ fn a_character_is_announced_with_what_it_has() {
     assert_eq!(wrong(|it| it.arguments = (0..6).collect()), 2);
 }
 
+/// Everything below is said as on the official website.
+#[test]
+fn what_was_earned_and_bought_is_told_in_the_official_words() {
+    let garment = |number: u16, in_store, fits| Garment {
+        number,
+        look: number,
+        name: "Garment".into(),
+        premium: true,
+        free: false,
+        in_store,
+        fits,
+        speed: 0,
+    };
+    let mut world = world();
+    world.wardrobe.outfits = vec![
+        garment(1, true, 1),
+        garment(2, true, 1),
+        garment(3, false, 1),
+        // The same as the first, for the others.
+        garment(4, true, 0),
+    ];
+    world.wardrobe.mounts = vec![garment(1, true, 0), garment(2, false, 0)];
+    let imbuement = |number, strength, storage| Imbuement {
+        number,
+        strength,
+        storage,
+        ..Imbuement::default()
+    };
+    // One not learned, one weaker, and one that everybody knows.
+    world.imbuements = vec![
+        imbuement(1, 3, 70),
+        imbuement(2, 3, 71),
+        imbuement(3, 2, 70),
+        imbuement(4, 3, 0),
+    ];
+    let quest = |key| Quest {
+        name: format!("Quest {key}").into(),
+        key,
+        from: 1,
+        missions: vec![Mission {
+            number: u16::try_from(key).unwrap(),
+            name: "Mission".into(),
+            key,
+            from: 1,
+            to: 2,
+            words: Words::default(),
+        }],
+    };
+    assert!(world.set_quests(vec![quest(80), quest(81)]).is_empty());
+
+    let bought = vec![
+        stored(20, ItemPlace::Body(11), INBOX, 1),
+        packed(21, ItemPlace::Inside(20), LAMP.into()),
+        stored(22, ItemPlace::Inside(20), KIT, 1),
+        stored(23, ItemPlace::Inside(20), SWORD, 1),
+    ];
+    let id = hero_with(&mut world, bought);
+    let own = player(&mut world, id);
+    own.is_male = true;
+    own.level = 60;
+    own.closet.outfits = vec![(1, 0), (3, 3), (4, 0)];
+    own.closet.mounts = vec![1, 2];
+    own.preys.bought = [false, true];
+    own.tasks.expansion = true;
+    own.tasks.wheel = 7;
+    own.forge.dust = 75;
+    own.forge.limit = 120;
+    own.hunts.points = 100;
+    own.hunts.echoes = 50;
+    for (name, value) in [
+        ("storage.70", 1),
+        ("storage.80", 2),
+        ("storage.81", 1),
+        ("daily-reward.streak", 4),
+        ("hireling-skills.banker", 1),
+        ("hireling-skills.cooker", 1),
+        ("hireling-outfits.dragon", 1),
+    ] {
+        assert!(own.data.set(name, Some(Data::Whole(value))));
+    }
+    world.hire(id, "Bob", true).unwrap();
+
+    let told = |world: &World| {
+        let groups = world.sale_arguments(id);
+        let all = groups.into_iter().filter(|group| group.category > 3);
+        all.flat_map(|group| group.all)
+            .map(|it| (it.id, it.text))
+            .collect::<Vec<_>>()
+    };
+    let expected = [
+        (0x0500, "Store Outfits: 1"),
+        (0x0501, "Store Mounts: 1"),
+        (0x0502, "Store Decoration Items: 2"),
+        (0x0503, "Hirelings total: 1, Professions: 2, Outfits: 1"),
+        (0x0504, "Additional Slots: Prey, Weekly Tasks"),
+        (0x0600, "1 Quests completed"),
+        (
+            0x0700,
+            "Charm Points: 100 (Unused: 100), Minor Charm Echoes: 50 (Unused: 50)",
+        ),
+        (0x0A00, "Daily Reward Streak: 4/7"),
+        (0x0C00, "Exalted Dust/Dust Limit: 75/120"),
+        (0x0E01, "Bonus Promotion Points: 7"),
+    ];
+    let expected = expected.map(|(id, text)| (id, text.to_owned()));
+    // While quests teach none, none was unlocked.
+    assert_eq!(told(&world), expected);
+    world.imbuements_need_quests = true;
+    let unlocked = (0x0601, "Unlocked Powerful Imbuements: 1".to_owned());
+    assert_eq!(told(&world)[6], unlocked);
+
+    let own = player(&mut world, id);
+    own.preys.bought = [false, false];
+    assert!(own.data.set("daily-reward.streak", Some(Data::Whole(400))));
+    let all = told(&world);
+    assert!(all.contains(&(0x0504, "Additional Slots: Weekly Tasks".into())));
+    assert!(all.contains(&(0x0A00, "Daily Reward Streak: 7/7".into())));
+}
+
 #[test]
 fn who_is_sold_is_married_no_more() {
     let mut world = world();
@@ -394,4 +541,175 @@ fn who_is_sold_is_married_no_more() {
     world.divorce(HERO);
     let left: Vec<_> = world.data.names("wedding.").collect();
     assert_eq!(left, ["wedding.9"]);
+}
+
+/// Someone who is not in the world, as the database would have it.
+fn seller(character: u32) -> (Creature, Vec<StoredItem>) {
+    let mut player = Player::default().with_bank(1_000);
+    player.character = character;
+    player.is_male = true;
+    player.level = 60;
+    player.capacity = 10_000;
+    player.skills[2].level = 40;
+    player.blessings = [1, 1, 0, 2, 0, 0, 0, 0];
+    player.closet.outfits = vec![(101, 2), (104, 0)];
+    player.closet.mounts = vec![2];
+    player.forge.dust = 75;
+    player.forge.limit = 120;
+    for (name, value) in [
+        ("storage.80", 2),
+        ("storage.81", 1),
+        ("storage.70", 1),
+        ("hireling-skills.banker", 1),
+        ("achievements.unlocked.Deed", 200),
+        ("achievements.points", 4),
+    ] {
+        assert!(player.data.set(name, Some(Data::Whole(value))));
+    }
+    let mut creature = Creature::new("Seller", Position::new(105, 105, 7), 150);
+    creature.kind = CreatureKind::Player(Box::new(player));
+    let items = vec![
+        stored(901, ItemPlace::Body(3), BAG, 1),
+        stored(902, ItemPlace::Inside(901), GOLD, 50),
+        stored(903, ItemPlace::Inside(901), SWORD, 1),
+        stored(904, ItemPlace::Body(11), INBOX, 1),
+        packed(905, ItemPlace::Inside(904), LAMP.into()),
+        packed(908, ItemPlace::Inside(904), 60_000),
+        packed(909, ItemPlace::Inside(904), -1),
+        packed(910, ItemPlace::Inside(901), LAMP.into()),
+        stored(906, ItemPlace::Inside(904), LAMP, 1),
+        stored(907, ItemPlace::Kept(ItemPlace::REWARDS), SWORD, 1),
+    ];
+    (creature, items)
+}
+
+fn names(dossier: &Dossier, section: SaleSection) -> Vec<String> {
+    let types = ItemTypes::default();
+    let all = dossier.section(section).iter();
+    all.map(|detail| detail.name(&types).to_owned()).collect()
+}
+
+#[test]
+fn who_is_on_sale_is_looked_at_without_coming_in() {
+    let mut world = world();
+    let garment = |number: u16, name: &str, fits| Garment {
+        number,
+        look: number + 100,
+        name: name.into(),
+        premium: true,
+        free: false,
+        in_store: false,
+        fits,
+        speed: 0,
+    };
+    world.wardrobe.outfits = vec![
+        garment(1, "Knight", 1),
+        garment(2, "Mage", 1),
+        garment(4, "Knight", 0),
+    ];
+    world.wardrobe.mounts = vec![garment(1, "Horse", 0), garment(2, "Bear", 0)];
+    world.imbuements_need_quests = true;
+    let imbuement = |name: &str, storage| Imbuement {
+        name: name.into(),
+        storage,
+        ..Imbuement::default()
+    };
+    world.imbuements = vec![
+        imbuement("Strike", 70),
+        imbuement("Void", 71),
+        imbuement("Basic", 0),
+    ];
+    let quest = |name: &str, key| Quest {
+        name: name.into(),
+        key,
+        from: 1,
+        missions: vec![Mission {
+            number: u16::try_from(key).unwrap(),
+            name: "Mission".into(),
+            key,
+            from: 1,
+            to: 2,
+            words: Words::default(),
+        }],
+    };
+    let quests = vec![quest("Zoo", 80), quest("Ape", 81), quest("Not yet", 82)];
+    assert!(world.set_quests(quests).is_empty());
+    world.add_achievement(Achievement {
+        id: 5,
+        name: "Deed".into(),
+        description: "Done.".into(),
+        secret: false,
+        grade: 1,
+        points: 4,
+    });
+    let bystander = hero(&mut world);
+    world.take_events();
+    let before = world.sale_items(bystander);
+
+    let look = |world: &mut World| {
+        let (creature, items) = seller(8);
+        world.appraise(creature, items)
+    };
+    let dossier = look(&mut world).unwrap();
+    // Nobody saw it, and it is not there.
+    assert!(world.take_events().is_empty());
+    assert_eq!(world.player_of(8), None);
+    assert_eq!(world.sale_items(bystander), before);
+    // Looking again finds the same: nothing was moved or used up.
+    assert_eq!(look(&mut world).as_ref(), Some(&dossier));
+
+    let item = |type_id, amount| Detail::Item {
+        type_id,
+        tier: 0,
+        amount,
+    };
+    let owned = dossier.section(SaleSection::Items);
+    // What waits in the reward chest is not told.
+    assert!(owned.contains(&item(SWORD, 1)) && owned.contains(&item(GOLD, 50)));
+    let bought = dossier.section(SaleSection::StoreItems);
+    // Furniture is told by what it is. A kit that is written wrong stays one.
+    assert!(bought.contains(&item(KIT, 2)) && bought.contains(&item(LAMP, 2)));
+    assert!(owned.contains(&item(LAMP, 1)) && !owned.contains(&item(KIT, 1)));
+    // Only the outfits of the sex it has.
+    let knight = Detail::Garment {
+        name: "Knight".into(),
+        look: 101,
+        addons: 2,
+    };
+    assert_eq!(dossier.section(SaleSection::Outfits), [knight]);
+    assert_eq!(names(&dossier, SaleSection::Mounts), ["Bear"]);
+    assert_eq!(names(&dossier, SaleSection::Imbuements), ["Strike"]);
+    let quest = |name: &str, is_done| Detail::Quest {
+        name: name.into(),
+        is_done,
+    };
+    assert_eq!(
+        dossier.section(SaleSection::Quests),
+        [quest("Ape", false), quest("Zoo", true)]
+    );
+    assert_eq!(names(&dossier, SaleSection::Achievements), ["Deed"]);
+    assert_eq!(names(&dossier, SaleSection::Hirelings), ["banker"]);
+    assert_eq!(dossier.section(SaleSection::Blessings).len(), 8);
+    let general = dossier.section(SaleSection::General);
+    for fact in [
+        Detail::Fact("gold", 1_050, 0),
+        Detail::Fact("blessings", 2, 7),
+        Detail::Fact("dust", 75, 120),
+        Detail::Fact("achievement-points", 4, 0),
+    ] {
+        assert!(general.contains(&fact), "{fact:?} in {general:?}");
+    }
+    assert!(general.iter().any(|it| matches!(
+        it,
+        Detail::Skill {
+            number: 3,
+            level: 40,
+            ..
+        }
+    )));
+
+    // Who plays is not looked at, as its items would be there twice.
+    let (creature, items) = seller(HERO);
+    assert_eq!(world.appraise(creature, items), None);
+    assert_eq!(world.sale_items(bystander), before);
 }

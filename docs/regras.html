@@ -82,7 +82,7 @@
 <tr><td>Spider eggs</td><td>Racham when they&#x27;re used. Many are empty.</td><td>We still have to confirm in the official game.</td><td><span class="s half">To verify</span></td></tr>
 <tr><td> Buy and transfer homes</td><td>Just for Cyclopedia.</td><td>The commands <i>!buyhouse</i>, <i>!sellhouse</i>and<i>!leavehouse</i>  They don&#x27;t exist. You can also do it for the game&#x27;s website.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Level and absence rules for houses</td><td>The server requires level 100 to have a house and takes it from anyone away for 30 days.</td><td>The official game does neither. The server owner changes the numbers or turns them off with 0.</td><td><span class="s own">Custom</span></td></tr>
-<tr><td>In-game guild</td><td>Founding, inviting, changing ranks and declaring war are done in a window of our client, and the change applies at once, except while the character is in a fight. The emblem is assembled from a gallery. To pass leadership, surrender or disband, you type the guild name.</td><td>In the official game this is done on the website, with a password and image upload, and takes effect when the character logs out. The server owner can turn the window off.</td><td><span class="s own">Custom</span></td></tr>
+<tr><td>In-game guild</td><td>Founding, inviting, changing ranks and declaring war take place in our client window and take effect immediately, except while the character is fighting. Emblems use 20 patterns, two colours and 46 symbols. To transfer leadership, surrender or disband, enter the guild name.</td><td>In the official game this is done on the website, with a password and image upload, and takes effect when the character logs out. The server owner can turn the window off.</td><td><span class="s own">Custom</span></td></tr>
 <tr><td>Coin and premium items</td><td>Premium Scroll and the item-shaped coin do nothing.</td><td>On the officer, the parchment came out of the game and the coins are all of our business.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Transfer to the bank</td><td>For any character with a vocation, even out of the game.</td><td> That&#x27;s what the banker himself says.</td><td><span class="s half">To verify</span></td></tr>
 <tr><td>Announced group size</td><td>Up to 200 people.</td><td>The official limit is not known.</td><td><span class="s half">To verify</span></td></tr>
@@ -254,6 +254,10 @@
 <tr><td>Application to a guild at war</td><td>It cannot be accepted either, as with invitations.</td><td><span class="s half">To verify</span></td></tr>
 <tr><td>Guild bank</td><td>All members deposit. Only the leader and vice leaders withdraw.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Guild log</td><td>Keeps 30 days of joins, ranks, invitations, gold and wars. Only members read it.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Automatic promotion</td><td>The leader sets a goal for each member rank: days in the guild, level or achievement points. Members who meet the requirements for a rank and all lower ranks are promoted at server save. Nobody is demoted automatically, and leader and vice-leader ranks are never assigned this way.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Manually demoted members</td><td>Will be promoted again the next day if they still meet the rank requirements.</td><td><span class="s half">To verify</span></td></tr>
+<tr><td>Guild events</td><td>The leader and vice-leaders announce events for members or everyone.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Event limits</td><td>Up to 20 per guild, scheduled up to 180 days in advance. Each disappears a day after it begins. The server owner can change both limits.</td><td><span class="s own">Custom</span></td></tr>
 <tr><td>Guild without a leader</td><td>If the leader's character is going to be deleted, the vice leaders elect one of them. In a tie, the oldest member wins.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Passing leadership</td><td>The former leader becomes a vice leader.</td><td><span class="s half">To verify</span></td></tr>
 <tr><td>Disbanding the guild</td><td>Leader only. The guild ends at once, and the guildhall is emptied at the next server save.</td><td><span class="s full">Official</span></td></tr>
@@ -487,13 +491,21 @@
 <table class="stack"><thead><tr><th>Rule</th><th>How it works</th><th>Source</th></tr></thead><tbody>
 <tr><td>Eligible characters</td><td>A character at level 8 or above who meets the conditions shown in the window. Each account can have one auction at a time.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Fee and commission</td><td>Creating an auction costs 50 transferable coins. On sale, the server retains 12% of the price.</td><td><span class="s full">Official</span></td></tr>
-<tr><td>Price and duration</td><td>The starting bid is at least 57 coins. The auction starts at the next server save and lasts 1 to 28 days.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Price and duration</td><td>The starting bid is at least 57 coins. The auction begins at the next server save and lasts 1 to 29 days.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Character listed for sale</td><td>Cannot enter the game while the auction is open.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Included in the sale</td><td>All character possessions: items, gold, depot, outfits, mounts and progress. Married characters are divorced.</td><td><span class="s full">Official</span></td></tr>
-<tr><td>Payment</td><td>The winner has 7 days to complete payment. If they fail to pay, they forfeit the reserved amount and the auction is cancelled.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Bid</td><td>Enter the maximum you are willing to pay. The price rises only enough to exceed other bidders' limits. Bids cannot be cancelled.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Equal maximum bids</td><td>The bidder who placed the first bid takes priority.</td><td><span class="s half">To verify</span></td></tr>
+<tr><td>Bid reserve</td><td>10% of your maximum bid is reserved, with a minimum of 51 coins. It is returned if you are outbid and counts towards payment if you win.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>In-game bids</td><td>They have the same effect as website bids. In the official game, bidding is available only on the website.</td><td><span class="s own">Custom</span></td></tr>
+<tr><td>In-game notices</td><td>Only for players who are online. A notice for a website bid may take one minute.</td><td><span class="s own">Custom</span></td></tr>
+<tr><td>Character details</td><td>Available only while the auction is open or awaiting payment. The seller's identity and the winning bidder's maximum are hidden.</td><td><span class="s own">Custom</span></td></tr>
+<tr><td>Payment</td><td>The winner has 7 days to complete payment. If they fail to pay, they lose the reserve, the auction is voided and the seller's fee is refunded.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Forfeited reservation</td><td>It is not credited to anyone.</td><td><span class="s half">To verify</span></td></tr>
 <tr><td>Cancellation</td><td>Before the start, the fee is refunded. Afterwards, an auction without bids may be cancelled without a refund. Auctions with bids cannot be cancelled.</td><td><span class="s full">Official</span></td></tr>
-<tr><td>Hirelings of sold characters</td><td>They transfer with the character and are renamed.</td><td><span class="s half">To verify</span></td></tr>
+<tr><td>Frozen account</td><td>If staff freeze the seller's or highest bidder's account, the auction is voided. The fee and reserve are returned.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Highlights</td><td>Up to 5, using official website terminology: level, skills, gold, achievements, Store outfits and mounts, hirelings, quests, charms, Bestiary, dust, boss points and more.</td><td><span class="s full">Official</span></td></tr>
+<tr><td>Hirelings of sold characters</td><td>They are transferred with the character and given new names chosen by the server.</td><td><span class="s full">Official</span></td></tr>
 <tr><td>Two-factor authentication</td><td>Not required for selling.</td><td><span class="s own">Custom</span></td></tr>
 </tbody></table></section>
 <section class="group" id="janelas"><h2> Tasks, map and awards of the day</h2>

@@ -96,6 +96,7 @@ impl World {
         }
         self.review_wars();
         self.review_guilds_daily();
+        self.review_events();
         self.emit(GameEvent::TimePassed);
         self.schedule(self.now + EVERY_MS, Due::Daylight);
     }

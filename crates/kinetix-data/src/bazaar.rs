@@ -17,6 +17,9 @@ pub struct BazaarRules {
     pub maximum_days: u16,
     pub minimum_level: u32,
     pub payment_days: u16,
+    /// Whether the window of `OTClient` shows the auctions, and takes bids.
+    pub window: bool,
+    pub bids: bool,
 }
 
 impl BazaarRules {
@@ -59,8 +62,9 @@ mod tests {
         let rules = BazaarRules::read(REAL).unwrap();
         assert_eq!((rules.fee, rules.commission_percent), (50, 12));
         assert_eq!((rules.minimum_bid, rules.minimum_level), (57, 8));
-        assert_eq!((rules.minimum_days, rules.maximum_days), (1, 28));
+        assert_eq!((rules.minimum_days, rules.maximum_days), (1, 29));
         assert_eq!(rules.payment_days, 7);
+        assert!(rules.window && rules.bids);
     }
 
     #[test]
@@ -71,9 +75,11 @@ mod tests {
             ("fee = 50", "fee = -1"),
             ("minimum_bid = 57", "minimum_bid = 0"),
             ("minimum_days = 1", "minimum_days = 0"),
-            ("minimum_days = 1", "minimum_days = 29"),
-            ("maximum_days = 28", "maximum_days = 400"),
+            ("minimum_days = 1", "minimum_days = 30"),
+            ("maximum_days = 29", "maximum_days = 400"),
             ("payment_days = 7", "payment_day = 7"),
+            ("bids = true", "bids = 1"),
+            ("window = true", ""),
         ] {
             assert!(REAL.contains(from), "{from}");
             assert!(

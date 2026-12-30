@@ -15,6 +15,7 @@ mod item;
 mod market;
 mod outfit;
 mod position;
+mod sale;
 mod stand;
 
 pub use attributes::{Attribute, Attributes};
@@ -26,13 +27,17 @@ pub use data::Data;
 pub use direction::Direction;
 pub use element::{Element, Resistances};
 pub use guild::{
-    GuildApplicant, GuildBook, GuildChange, GuildDeed, GuildInvitation, GuildMember, GuildNews,
-    GuildNewsKind, GuildPerson, GuildRank, GuildRecord, GuildWar, LEADER, PastWar, VICE_LEADER,
-    WarEnd, WarOffer, WarTerms,
+    EventPlan, GoalKind, GuildApplicant, GuildBook, GuildChange, GuildDeed, GuildEvent,
+    GuildInvitation, GuildMember, GuildNews, GuildNewsKind, GuildPerson, GuildRank, GuildRecord,
+    GuildWar, LEADER, PastWar, RankGoal, VICE_LEADER, WarEnd, WarOffer, WarTerms,
 };
 pub use house::{Funds, HouseOffer, HouseRecord, HouseState, Tenant};
 pub use item::{ItemPlace, SpellAim, Spot, StoredItem};
 pub use market::{DealEnd, MarketChanges, MarketDeal, MarketOffer, OfferKey};
 pub use outfit::Outfit;
 pub use position::{GROUND_FLOOR, MAX_FLOOR, Position};
+pub use sale::{
+    Range, Sale, SaleEnding, SaleFilter, SaleHighlight, SaleLead, SaleOrder, SaleSection,
+    SaleTraits,
+};
 pub use stand::Stand;

@@ -23,7 +23,20 @@ pub struct GuildRules {
     /// Zero for no limit.
     pub maximum_members: u32,
     pub application_days: u16,
+    /// Whether leaders say what it takes to get a rank by itself.
+    pub automatic_promotion: bool,
+    pub events: bool,
     pub war: WarRules,
+    pub event: EventRules,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EventRules {
+    /// Of a guild, at the same time.
+    pub maximum: u8,
+    /// How long before it begins an event may be announced.
+    pub days_ahead: u16,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
@@ -55,6 +68,7 @@ impl GuildRules {
             ("days_to_recover", rules.days_to_recover),
             ("application_days", rules.application_days),
             ("war.answer_days", war.answer_days),
+            ("event.days_ahead", rules.event.days_ahead),
         ] {
             if days == 0 || days > LONGEST {
                 return Err(format!("{name} goes from 1 to {LONGEST}"));
@@ -78,6 +92,9 @@ impl GuildRules {
         }
         if war.maximum == 0 {
             return Err("war.maximum is at least 1: wars = false turns them off".into());
+        }
+        if rules.event.maximum == 0 {
+            return Err("event.maximum is at least 1: events = false turns them off".into());
         }
         if war.minimum_days == 0
             || war.maximum_days < war.minimum_days
@@ -121,6 +138,8 @@ mod tests {
             days_to_recover: 14,
             maximum_members: 0,
             application_days: 30,
+            automatic_promotion: true,
+            events: true,
             war: WarRules {
                 maximum: 5,
                 minimum_days: 7,
@@ -131,6 +150,10 @@ mod tests {
                 cost: 1000,
                 answer_days: 7,
                 kills_of_same_victim: 5,
+            },
+            event: EventRules {
+                maximum: 20,
+                days_ahead: 180,
             },
         };
         assert_eq!(GuildRules::read(REAL).unwrap(), official);
@@ -148,6 +171,8 @@ mod tests {
             ("maximum_members = 0", "maximum_members = 4"),
             ("application_days = 30", "application_days = 0"),
             ("maximum = 5", "maximum = 0"),
+            ("maximum = 20", "maximum = 0"),
+            ("days_ahead = 180", "days_ahead = 0"),
             ("minimum_days = 7", "minimum_days = 181"),
             ("minimum_days = 7", "minimum_days = 0"),
             ("maximum_days = 180", "maximum_days = 366"),

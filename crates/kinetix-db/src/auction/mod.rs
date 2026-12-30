@@ -2,18 +2,29 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 //! Characters on sale. The auctions are in the database of the website, which
-//! shows them and takes the bids. The server puts characters there, keeps them
-//! out of the world meanwhile, and closes the sales.
+//! shows them. The server puts characters there, keeps them out of the world
+//! meanwhile, and closes the sales. Both take bids.
 
+mod bid;
 mod cycle;
 mod rules;
+mod shelf;
 
 use kinetix_core::{Coins, StoreEntry};
 use sqlx::{AssertSqlSafe, MySqlConnection, MySqlPool, Row};
 
+pub(crate) use bid::{Asked, place, withdraw};
+pub use bid::{Bid, BidAnswer, Placed, Withdrawal};
 pub(crate) use cycle::run;
+pub use rules::{HIGHEST_BID, LEAST_RESERVE, RESERVE_PERCENT};
+pub use shelf::{MOST_WATCHED, OpenSales, Past, SalePage, Shelf, Shown, Watched};
+pub(crate) use shelf::{character_on_sale, open_sales, shelf, watch, watched};
 
-use crate::{Database, character::number, purchase, staff, website};
+use crate::{Database, character::number, purchase, staff, storage::is_deadlock, website};
+
+/// How often a transaction is taken again when the database undid it because
+/// two waited for each other.
+const TRIES: u8 = 3;
 
 const AUCTIONS: &str = "character_auctions";
 
@@ -72,6 +83,51 @@ pub struct Closed {
     pub sold: Vec<u32>,
     /// Accounts whose coins changed.
     pub accounts: Vec<u32>,
+    /// Every auction that was open before, with the bids of the website too.
+    pub contests: Vec<Contest>,
+    pub notices: Vec<SaleNotice>,
+}
+
+/// Who leads an open auction. Without bids there is no leader and no price.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Contest {
+    pub auction: u32,
+    pub name: Box<str>,
+    pub leader: u32,
+    pub price: u32,
+}
+
+/// What an account may want to hear about a character on sale.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SaleNotice {
+    pub account: u32,
+    pub name: Box<str>,
+    pub event: SaleEvent,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SaleEvent {
+    Bought {
+        price: u32,
+    },
+    /// Won with too few coins.
+    MustPay {
+        price: u32,
+        days: u16,
+    },
+    /// Won and never paid.
+    Forfeited,
+    Sold {
+        price: u32,
+        payout: u32,
+    },
+    AwaitsPayment {
+        price: u32,
+    },
+    Unsold,
+    NotPaid,
+    /// For the one who sells and the one who led.
+    CalledOff,
 }
 
 /// Whether a character is on sale, and so out of the world.
@@ -143,14 +199,36 @@ pub(crate) async fn list(
         return Ok(Listed::Frozen);
     }
     let books = Books::open(website).await?;
-    let mut transaction = website.begin().await?;
+    let mut tries = 1;
+    loop {
+        match list_once(database, books, run, listing).await {
+            Err(problem) if tries < TRIES && is_deadlock(&problem) => tries += 1,
+            done => return done,
+        }
+    }
+}
+
+/// Locks auctions before characters and those before accounts, as bids and
+/// the closing of the sales do.
+async fn list_once(
+    database: &Database,
+    books: Books,
+    run: u64,
+    listing: &Listing,
+) -> Result<Listed, sqlx::Error> {
+    let mut transaction = database.website.begin().await?;
     // A server that was replaced must not sell who the new one has.
     if !is_latest(&mut transaction, database, run).await? {
         return Ok(Listed::Refused);
     }
-    let Some(coins) = purchase::read(&mut transaction, listing.account, "FOR UPDATE").await? else {
-        return Ok(Listed::Refused);
-    };
+    let open: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM character_auctions WHERE (seller_account_id = ? OR player_id = ?) \
+         AND status IN (0, 1, 2) FOR UPDATE",
+    )
+    .bind(listing.account)
+    .bind(listing.character)
+    .fetch_one(&mut *transaction)
+    .await?;
     let name: Option<String> = sqlx::query_scalar(
         "SELECT name FROM players WHERE id = ? AND account_id = ? AND deletion = 0 FOR UPDATE",
     )
@@ -161,14 +239,9 @@ pub(crate) async fn list(
     let Some(name) = name else {
         return Ok(Listed::Refused);
     };
-    let open: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM character_auctions WHERE (seller_account_id = ? OR player_id = ?) \
-         AND status IN (0, 1, 2) FOR UPDATE",
-    )
-    .bind(listing.account)
-    .bind(listing.character)
-    .fetch_one(&mut *transaction)
-    .await?;
+    let Some(coins) = purchase::read(&mut transaction, listing.account, "FOR UPDATE").await? else {
+        return Ok(Listed::Refused);
+    };
     if open > 0 {
         return Ok(Listed::AnotherOpen);
     }

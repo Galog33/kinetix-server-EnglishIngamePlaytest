@@ -58,6 +58,11 @@ pub enum GuildProblem {
     /// That guild refused a war in the last days.
     Truce,
     Terms,
+    /// A goal for a rank that nobody can have.
+    RankGoal,
+    EventTitle,
+    /// It would have begun already, or begins too far from now.
+    EventTime,
 }
 
 impl GuildProblem {
@@ -106,6 +111,9 @@ impl GuildProblem {
             Self::AlreadyAtWar => "already-at-war",
             Self::Truce => "truce",
             Self::Terms => "terms",
+            Self::RankGoal => "rank-goal",
+            Self::EventTitle => "event-title",
+            Self::EventTime => "event-time",
         }
     }
 }

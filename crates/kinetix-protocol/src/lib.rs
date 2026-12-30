@@ -38,6 +38,7 @@ mod quests;
 mod report;
 mod rewards;
 mod rsa;
+mod sales;
 mod server;
 mod social;
 mod storefront;
@@ -47,6 +48,7 @@ mod thing;
 mod trade;
 mod wardrobe;
 mod wheel;
+mod window;
 mod wire;
 mod xtea;
 
@@ -96,7 +98,7 @@ pub use frame::{
     seal_plain,
 };
 pub use friends::{FriendRequest, FriendStatus, FriendView, friend, friend_groups, friend_moved};
-pub use guilds::{GuildAnswer, GuildRequest, MemberOrder, guild_answer};
+pub use guilds::{GuildRequest, MemberOrder, guild_answer};
 pub use handling::{
     Assigned, FoundView, Handling, assigned_containers, depot_list, depot_search_closed,
     found_in_depot, looted,
@@ -151,6 +153,7 @@ pub use rewards::{
     RewardBundle, reward_balance, reward_days, reward_history, reward_today, reward_wall,
 };
 pub use rsa::{RsaError, RsaKey};
+pub use sales::{SaleRequest, sale_answer};
 pub use server::{
     Basics, BoostView, Farewell, Skill, Skills, Stats, basic_data, creature_light, creature_moved,
     creature_turned, enter_world, full_map, map_after_step, ping, ping_back, player_states,
@@ -189,5 +192,6 @@ pub use wheel::{
     GemRequest, GemView, WHEEL_SLICES, WHEEL_VESSELS, WheelAccess, WheelSetup, WheelView,
     altered_spells, gem_offered, gem_revealed, gift_of_life, known_spells, wheel,
 };
+pub use window::WindowAnswer;
 pub use wire::{Reader, WireError, Writer};
 pub use xtea::XteaKey;

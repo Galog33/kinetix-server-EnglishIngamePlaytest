@@ -31,6 +31,10 @@ CREATE TABLE guild_ranks (
     -- Its place among those of the same guild, from the highest. Those with
     -- the same go by their level and number.
     place TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    -- What members reach to get it by themselves: 1 days in the guild, 2 a
+    -- level, 3 achievement points. NULL if only others give it.
+    goal_kind TINYINT UNSIGNED NULL,
+    goal_amount INT UNSIGNED NULL,
     KEY guild_ranks_guild (guild_id),
     CONSTRAINT guild_ranks_level CHECK (level BETWEEN 1 AND 3),
     CONSTRAINT guild_ranks_guild FOREIGN KEY (guild_id)
@@ -82,6 +86,23 @@ CREATE TABLE guild_applications (
     PRIMARY KEY (character_id, guild_id),
     KEY guild_applications_guild (guild_id),
     CONSTRAINT guild_applications_guild FOREIGN KEY (guild_id)
+        REFERENCES guilds (id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- What guilds announced. Each is forgotten a day after it began.
+CREATE TABLE guild_events (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    guild_id INT UNSIGNED NOT NULL,
+    title VARCHAR(50) NOT NULL,
+    text VARCHAR(500) NOT NULL DEFAULT '',
+    starts_at DATETIME NOT NULL,
+    -- For everyone, or only for the members.
+    is_public TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    -- The name of who announced it.
+    announced_by VARCHAR(60) NOT NULL DEFAULT '',
+    KEY guild_events_guild (guild_id),
+    KEY guild_events_public (is_public, starts_at),
+    CONSTRAINT guild_events_guild FOREIGN KEY (guild_id)
         REFERENCES guilds (id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 

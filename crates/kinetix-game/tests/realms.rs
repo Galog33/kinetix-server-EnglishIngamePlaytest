@@ -314,6 +314,7 @@ fn at_war(world: &mut World, sides: [CreatureId; 2]) {
             id,
             name: "Member".into(),
             level: 1,
+            goal: None,
         }],
         ..GuildRecord::default()
     });

@@ -8,12 +8,13 @@
 use std::collections::BTreeMap;
 
 use kinetix_core::Coins;
-use sqlx::{AssertSqlSafe, MySqlConnection};
+use sqlx::{AssertSqlSafe, MySqlConnection, MySqlPool, Row};
 use tracing::{error, info};
 
 use super::{
-    AUCTIONS, Books, Closed, is_latest, kept_by_bids, name_of, reserve,
-    rules::{Auction, State, Step, payment_due, settle},
+    AUCTIONS, Books, Closed, Contest, SaleEvent, SaleNotice, TRIES, is_latest, kept_by_bids,
+    name_of, reserve,
+    rules::{Auction, Lead, Settlement, State, Step, payment_due, settle},
 };
 use crate::{
     Database,
@@ -40,14 +41,17 @@ pub(crate) async fn run(database: &Database, run: u64, now: u64) -> Result<Close
         return Ok(closed);
     }
     let books = Books::open(&database.website).await?;
-    let open: Vec<u32> = sqlx::query_scalar(
-        "SELECT id FROM character_auctions WHERE status IN (0, 1, 2) ORDER BY id",
-    )
-    .fetch_all(&database.website)
-    .await?;
+    let held = held(&database.website).await?;
+    closed.contests = contests(&database.website).await?;
+    let open: Vec<_> = closed.contests.iter().map(|it| it.auction).collect();
     for id in open {
+        let sale = Sale {
+            run,
+            id,
+            held: held.as_ref().map(|held| held.contains(&id)),
+        };
         // One that begins may be over already, if the server was closed long.
-        while match insist(database, books, (run, id), now, &mut closed).await {
+        while match insist(database, books, sale, now, &mut closed).await {
             Ok(goes_on) => goes_on,
             Err(problem) => {
                 error!("the auction {id} waits: {problem}");
@@ -60,18 +64,75 @@ pub(crate) async fn run(database: &Database, run: u64, now: u64) -> Result<Close
     Ok(closed)
 }
 
-/// Bids lock accounts too, in an order of their own.
+/// Every open auction, also of who is gone.
+async fn contests(website: &MySqlPool) -> Result<Vec<Contest>, sqlx::Error> {
+    let rows = sqlx::query(
+        "SELECT a.id, COALESCE(a.bidder_account_id, 0) AS bidder, a.current_bid, \
+         COALESCE(p.name, '') AS name FROM character_auctions a \
+         LEFT JOIN players p ON p.id = a.player_id WHERE a.status IN (0, 1, 2) ORDER BY a.id",
+    )
+    .fetch_all(website)
+    .await?;
+    let contests = rows.iter().map(|row| {
+        Ok(Contest {
+            auction: number(row, "id")?,
+            name: row.try_get::<String, _>("name")?.into(),
+            leader: number(row, "bidder")?,
+            price: number(row, "current_bid")?,
+        })
+    });
+    contests.collect()
+}
+
+/// An open auction, as it is looked at.
+#[derive(Clone, Copy)]
+struct Sale {
+    /// Of the server.
+    run: u64,
+    id: u32,
+    /// Whether the staff seemed to look into who sells or who wins. Nothing if
+    /// the website never does.
+    held: Option<bool>,
+}
+
+/// The open auctions of accounts the staff looks into.
+async fn held(website: &MySqlPool) -> Result<Option<Vec<u32>>, sqlx::Error> {
+    if !website::has(website, "account_freezes").await? {
+        return Ok(None);
+    }
+    sqlx::query_scalar(
+        "SELECT id FROM character_auctions WHERE status IN (0, 1, 2) AND EXISTS \
+         (SELECT 1 FROM account_freezes WHERE lifted_at IS NULL \
+         AND account_id IN (seller_account_id, bidder_account_id))",
+    )
+    .fetch_all(website)
+    .await
+    .map(Some)
+}
+
+/// Whether the staff looks into who sells or into who wins for now.
+async fn is_held(connection: &mut MySqlConnection, auction: &Auction) -> Result<bool, sqlx::Error> {
+    let winner = auction.lead.map_or(auction.seller, |lead| lead.account);
+    let found: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM account_freezes WHERE lifted_at IS NULL AND account_id IN (?, ?)",
+    )
+    .bind(auction.seller)
+    .bind(winner)
+    .fetch_one(connection)
+    .await?;
+    Ok(found > 0)
+}
+
 async fn insist(
     database: &Database,
     books: Books,
-    which: (u64, u32),
+    sale: Sale,
     now: u64,
     closed: &mut Closed,
 ) -> Result<bool, sqlx::Error> {
-    const TRIES: u8 = 3;
     let mut tries = 1;
     loop {
-        match step(database, books, which, now, closed).await {
+        match step(database, books, sale, now, closed).await {
             Err(problem) if tries < TRIES && is_deadlock(&problem) => tries += 1,
             done => return done,
         }
@@ -82,7 +143,7 @@ async fn insist(
 async fn step(
     database: &Database,
     books: Books,
-    (run, id): (u64, u32),
+    Sale { run, id, held }: Sale,
     now: u64,
     closed: &mut Closed,
 ) -> Result<bool, sqlx::Error> {
@@ -93,8 +154,17 @@ async fn step(
     let Some(auction) = lock(&mut transaction, id).await? else {
         return Ok(false);
     };
-    let Some(step) = auction.next_step(now) else {
+    let due = auction.next_step(now);
+    let suspected = held.unwrap_or(false);
+    if due.is_none() && !suspected {
         return Ok(false);
+    }
+    // Looked at again now that no bid can come, and always before coins move.
+    let calls_off = held.is_some() && is_held(&mut transaction, &auction).await?;
+    let step = match due {
+        _ if calls_off => Step::CallOff,
+        Some(step) => step,
+        None => return Ok(false),
     };
     if step == Step::Start {
         write_state(&mut transaction, id, State::Running, (0, 0)).await?;
@@ -109,36 +179,64 @@ async fn step(
     let name = known.map(|(name, _)| name);
     let mut till = Till::open(&mut transaction, id, &auction).await?;
     till.name = name.unwrap_or_else(|| auction.character.to_string());
-    let (state, sold_to) = match step {
+    let leader = auction.lead.map(|lead| lead.account);
+    // What who sells hears, and who won.
+    let (state, sold_to, events) = match step {
         Step::Collect { winner, price } if is_there && till.has(winner) => {
             let paid = till.collect(&auction, (winner, price));
             match (paid, auction.state) {
-                (true, _) => (State::Finished, Some(winner)),
+                (Some(Settlement { payout, .. }), _) => (
+                    State::Finished,
+                    Some(winner),
+                    [
+                        SaleEvent::Sold { price, payout },
+                        SaleEvent::Bought { price },
+                    ],
+                ),
                 // It waits already.
-                (false, State::AwaitingPayment) => return Ok(false),
-                (false, _) => (State::AwaitingPayment, None),
+                (None, State::AwaitingPayment) => return Ok(false),
+                (None, _) => {
+                    let days = database.payment_days;
+                    (
+                        State::AwaitingPayment,
+                        None,
+                        [
+                            SaleEvent::AwaitsPayment { price },
+                            SaleEvent::MustPay { price, days },
+                        ],
+                    )
+                }
             }
         }
-        // Who won cannot get the character: it did nothing wrong.
+        // Neither who sells nor who won did anything wrong (FAQ 201).
         Step::Collect { .. } => {
             error!("auction {id}: the character or the winner is gone");
             till.give_back(None);
-            till.take_fee(&auction);
-            (State::Annulled, None)
+            till.return_fee(&auction);
+            (State::Annulled, None, [SaleEvent::CalledOff; 2])
         }
+        Step::CallOff => {
+            info!("auction {id}: the staff looks into who sells or who wins");
+            till.give_back(None);
+            till.return_fee(&auction);
+            (State::Annulled, None, [SaleEvent::CalledOff; 2])
+        }
+        // Who sells gets the fee back (FAQ 200 and 201).
         // ASSUMED(15.40): nobody gets what the winner loses.
         Step::Annul => {
-            let winner = auction.winner.map(|(winner, _)| winner);
-            till.give_back(winner);
-            till.take_fee(&auction);
-            (State::Annulled, None)
+            till.give_back(leader);
+            till.return_fee(&auction);
+            let events = [SaleEvent::NotPaid, SaleEvent::Forfeited];
+            (State::Annulled, None, events)
         }
         Step::CloseUnsold | Step::Start => {
             till.give_back(None);
             till.take_fee(&auction);
-            (State::Finished, None)
+            // There is nobody else to hear it.
+            (State::Finished, None, [SaleEvent::Unsold; 2])
         }
     };
+    let name: Box<str> = till.name.as_str().into();
     let accounts = till.close(&mut transaction, books, id, state).await?;
     if let Some(buyer) = sold_to {
         hand_over(&mut transaction, database, &auction, buyer).await?;
@@ -151,15 +249,27 @@ async fn step(
     transaction.commit().await?;
     info!("the auction {id} is now {state:?}");
     closed.accounts.extend(accounts);
+    let hear = [Some(auction.seller), leader];
+    let heard = hear.into_iter().zip(events);
+    closed.notices.extend(heard.filter_map(|(account, event)| {
+        Some(SaleNotice {
+            account: account?,
+            name: name.clone(),
+            event,
+        })
+    }));
     if sold_to.is_some() {
         closed.sold.push(auction.character);
     }
     Ok(false)
 }
 
-async fn lock(connection: &mut MySqlConnection, id: u32) -> Result<Option<Auction>, sqlx::Error> {
+pub(super) async fn lock(
+    connection: &mut MySqlConnection,
+    id: u32,
+) -> Result<Option<Auction>, sqlx::Error> {
     let row = sqlx::query(
-        "SELECT player_id, seller_account_id, status, current_bid, \
+        "SELECT player_id, seller_account_id, status, start_bid, current_bid, bid_limit, \
          COALESCE(bidder_account_id, 0) AS bidder, fee, commission_percent, start_at, end_at, payment_due_at FROM character_auctions \
          WHERE id = ? FOR UPDATE",
     )
@@ -169,12 +279,18 @@ async fn lock(connection: &mut MySqlConnection, id: u32) -> Result<Option<Auctio
     let Some(row) = row else { return Ok(None) };
     let state = State::from_number(number(&row, "status")?);
     let price: u32 = number(&row, "current_bid")?;
-    let winner: u32 = number(&row, "bidder")?;
+    let account: u32 = number(&row, "bidder")?;
+    let limit = number(&row, "bid_limit")?;
     Ok(Some(Auction {
         state: state.ok_or_else(|| invalid("status", "unknown state of an auction"))?,
         character: number(&row, "player_id")?,
         seller: number(&row, "seller_account_id")?,
-        winner: (winner > 0 && price > 0).then_some((winner, price)),
+        start_bid: number(&row, "start_bid")?,
+        lead: (account > 0 && price > 0).then_some(Lead {
+            account,
+            price,
+            limit,
+        }),
         fee: number(&row, "fee")?,
         commission_percent: number(&row, "commission_percent")?,
         start_at: number(&row, "start_at")?,
@@ -183,7 +299,7 @@ async fn lock(connection: &mut MySqlConnection, id: u32) -> Result<Option<Auctio
     }))
 }
 
-async fn write_state(
+pub(super) async fn write_state(
     connection: &mut MySqlConnection,
     id: u32,
     state: State,
@@ -225,7 +341,7 @@ impl Till {
         let kept = kept_by_bids(connection, id).await?;
         let mut accounts: Vec<_> = kept.iter().map(|(account, _)| *account).collect();
         accounts.push(auction.seller);
-        accounts.extend(auction.winner.map(|(winner, _)| winner));
+        accounts.extend(auction.lead.map(|lead| lead.account));
         // In order, so that two servers never wait for each other.
         accounts.sort_unstable();
         accounts.dedup();
@@ -297,9 +413,16 @@ impl Till {
         self.release(auction.seller, auction.fee);
     }
 
-    /// The price goes from who won to who sells. False, with nothing done but
-    /// giving the others theirs back, if the winner has too few coins.
-    fn collect(&mut self, auction: &Auction, (winner, price): (u32, u32)) -> bool {
+    fn return_fee(&mut self, auction: &Auction) {
+        let taken = self.release(auction.seller, auction.fee);
+        self.add(auction.seller, taken.into());
+        let told = format!("Character Auction fee returned ({})", self.name);
+        self.note(auction.seller, taken, false, told);
+    }
+
+    /// The price goes from who won to who sells. Nothing, but giving the others
+    /// theirs back, if the winner has too few coins.
+    fn collect(&mut self, auction: &Auction, (winner, price): (u32, u32)) -> Option<Settlement> {
         let kept = self.kept.remove(&winner).unwrap_or(0);
         self.give_back(None);
         let coins = self.coins.get(&winner).copied().unwrap_or_default();
@@ -309,7 +432,7 @@ impl Till {
         let shares = settle(price, auction.commission_percent, kept, coins.transferable);
         let Some(shares) = shares else {
             self.kept.insert(winner, kept);
-            return false;
+            return None;
         };
         self.release(winner, kept);
         let change = i64::from(shares.back) - i64::from(shares.charge);
@@ -326,7 +449,7 @@ impl Till {
             shares.commission
         );
         self.note(auction.seller, shares.payout, false, sold);
-        true
+        Some(shares)
     }
 
     /// Writes all of it and tells whose coins changed.

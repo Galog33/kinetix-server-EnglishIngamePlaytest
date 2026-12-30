@@ -3,7 +3,7 @@
 
 //! What changed about guilds, written in the order it happened.
 
-use kinetix_core::{GuildChange, GuildNews, GuildRank, GuildRecord, WarOffer};
+use kinetix_core::{GuildChange, GuildEvent, GuildNews, GuildRank, GuildRecord, WarOffer};
 use sqlx::{MySqlConnection, QueryBuilder};
 
 /// Writes what changed, in order. What is not in the database any more is left
@@ -122,6 +122,15 @@ pub async fn write(
             GuildChange::News { guild, news } => {
                 note(connection, *guild, news).await?;
                 continue;
+            }
+            GuildChange::Event { guild, event } => {
+                write_event(connection, *guild, event).await?;
+                continue;
+            }
+            GuildChange::EventGone { guild, event } => {
+                sqlx::query("DELETE FROM guild_events WHERE id = ? AND guild_id = ?")
+                    .bind(event)
+                    .bind(guild)
             }
             GuildChange::Offer { offer, names } => {
                 write_offer(connection, offer, names).await?;
@@ -265,6 +274,29 @@ async fn note(
     Ok(())
 }
 
+async fn write_event(
+    connection: &mut MySqlConnection,
+    guild: u32,
+    event: &GuildEvent,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "INSERT INTO guild_events (id, guild_id, title, text, starts_at, is_public, announced_by) \
+         SELECT ?, id, ?, ?, TIMESTAMPADD(SECOND, ?, '1970-01-01'), ?, ? \
+         FROM guilds WHERE id = ? ON DUPLICATE KEY UPDATE title = VALUES(title), \
+         text = VALUES(text), starts_at = VALUES(starts_at), is_public = VALUES(is_public)",
+    )
+    .bind(event.id)
+    .bind(event.title.as_ref())
+    .bind(event.text.as_ref())
+    .bind(event.starts_at)
+    .bind(event.is_public)
+    .bind(fit(&event.by))
+    .bind(guild)
+    .execute(connection)
+    .await?;
+    Ok(())
+}
+
 async fn write_offer(
     connection: &mut MySqlConnection,
     offer: &WarOffer,
@@ -306,15 +338,18 @@ async fn write_ranks(
 ) -> Result<(), sqlx::Error> {
     for (place, rank) in ranks.iter().enumerate() {
         sqlx::query(
-            "INSERT INTO guild_ranks (id, guild_id, name, level, place) \
-             SELECT ?, id, ?, ?, ? FROM guilds WHERE id = ? \
+            "INSERT INTO guild_ranks (id, guild_id, name, level, place, goal_kind, goal_amount) \
+             SELECT ?, id, ?, ?, ?, ?, ? FROM guilds WHERE id = ? \
              ON DUPLICATE KEY UPDATE name = VALUES(name), level = VALUES(level), \
-             place = VALUES(place)",
+             place = VALUES(place), goal_kind = VALUES(goal_kind), \
+             goal_amount = VALUES(goal_amount)",
         )
         .bind(rank.id)
         .bind(rank.name.as_ref())
         .bind(rank.level)
         .bind(u8::try_from(place).unwrap_or(u8::MAX))
+        .bind(rank.goal.map(|goal| goal.kind as u8))
+        .bind(rank.goal.map(|goal| goal.amount))
         .bind(guild)
         .execute(&mut *connection)
         .await?;

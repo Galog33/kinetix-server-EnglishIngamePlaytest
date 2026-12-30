@@ -8,44 +8,24 @@ use kinetix_core::{GuildNews, GuildPerson, PastWar};
 use kinetix_data::guilds::GuildRules;
 use kinetix_db::{Known, LoadError};
 use kinetix_game::{Creature, CreatureId, GuildProblem};
-use kinetix_protocol::{GuildAnswer, GuildRequest, guild_answer};
+use kinetix_protocol::{GuildRequest, WindowAnswer, guild_answer};
 use tokio::task::{JoinError, JoinSet};
 use tracing::{error, warn};
 
-use super::{Game, friends::MOST_SOUGHT, guild_pages as pages, mail::Sought, session::Session};
-
-/// Requests a client may make at once, and how long it takes until it may make
-/// one more, in milliseconds. Opening the window takes a few.
-const MOST_AT_ONCE: u64 = 15;
-const ONE_EVERY: u64 = 150;
+use super::{
+    Game, allowance::Allowance, friends::MOST_SOUGHT, guild_pages as pages, mail::Sought,
+    session::Session,
+};
 
 /// What a client was told about guilds, and how much it asks.
 #[derive(Debug, Default)]
 pub struct GuildWindow {
     is_open: bool,
-    /// When all it asked for so far is paid for.
-    busy_until: u64,
+    pub allowance: Allowance,
     /// The last numbers of what waits for an answer of the player.
     told: [usize; 3],
     /// Whether it waits for something of the database.
     is_reading: bool,
-}
-
-impl GuildWindow {
-    fn may_ask(&mut self, now: u64) -> bool {
-        let after = self.busy_until.max(now) + ONE_EVERY;
-        let may = after <= now + MOST_AT_ONCE * ONE_EVERY;
-        if may {
-            self.busy_until = after;
-        }
-        may
-    }
-
-    /// Lets it ask as if it had not for a while.
-    #[cfg(test)]
-    pub fn rest(&mut self) {
-        self.busy_until = 0;
-    }
 }
 
 /// What the database remembers of a guild.
@@ -65,8 +45,8 @@ pub struct Remembered {
 
 pub type Memoirs = JoinSet<Remembered>;
 
-fn problem(verb: &str, key: &str) -> GuildAnswer {
-    let mut answer = GuildAnswer::new("problem");
+fn problem(verb: &str, key: &str) -> WindowAnswer {
+    let mut answer = WindowAnswer::new("problem");
     answer.field(verb).field(key);
     answer
 }
@@ -91,7 +71,7 @@ impl Game {
         }
     }
 
-    fn answer_guild(&self, id: CreatureId, answer: &GuildAnswer) {
+    fn answer_guild(&self, id: CreatureId, answer: &WindowAnswer) {
         if let Some(session) = self.clients.get().by_player.get_mut(&id) {
             session.write(|writer| guild_answer(writer, answer));
         }
@@ -109,7 +89,7 @@ impl Game {
                 GuildRequest::Close => return session.guild_window.is_open = false,
                 _ => {}
             }
-            if !session.guild_window.may_ask(now) {
+            if !session.guild_window.allowance.take(now) {
                 return session.write(|writer| guild_answer(writer, &problem(verb, BUSY)));
             }
         }
@@ -118,6 +98,11 @@ impl Game {
             return self.answer_guild(id, &done(verb, Err(GuildProblem::Disabled)));
         }
         let answer = match request {
+            GuildRequest::Events(_) | GuildRequest::PublicEvents(_)
+                if !self.world.borrow().has_guild_events() =>
+            {
+                Some(done(verb, Err(GuildProblem::Disabled)))
+            }
             GuildRequest::Deed(deed) => {
                 let mut world = self.world.borrow_mut();
                 world.note_activity(id);
@@ -152,7 +137,7 @@ impl Game {
     }
 
     /// What is known without asking the database.
-    fn show_guild(&self, id: CreatureId, request: &GuildRequest) -> Option<GuildAnswer> {
+    fn show_guild(&self, id: CreatureId, request: &GuildRequest) -> Option<WindowAnswer> {
         let world = self.world.borrow();
         Some(match request {
             GuildRequest::Open | GuildRequest::Own => pages::own(&world, id)?,
@@ -174,6 +159,14 @@ impl Game {
             GuildRequest::Applications(page) => {
                 pages::applications(&world, id, world.guild_of(id)?, *page)
             }
+            GuildRequest::Events(page) => {
+                let guild = world.guild_of(id)?;
+                let events = guild.events.iter().map(|event| (guild, event));
+                pages::events(request.verb(), events.collect(), *page)
+            }
+            GuildRequest::PublicEvents(page) => {
+                pages::events(request.verb(), world.public_events(), *page)
+            }
             GuildRequest::Wars(guild) => pages::wars(&world, id, world.guild(*guild)?),
             GuildRequest::Close
             | GuildRequest::News(_)
@@ -183,7 +176,7 @@ impl Game {
         })
     }
 
-    fn invite(&mut self, id: CreatureId, name: &str) -> Option<GuildAnswer> {
+    fn invite(&mut self, id: CreatureId, name: &str) -> Option<WindowAnswer> {
         const VERB: &str = "invite";
         let mut world = self.world.borrow_mut();
         if let Err(why) = world.may_invite(id) {
@@ -227,6 +220,7 @@ impl Game {
                     premium_until: 0,
                     vocation: known.vocation,
                     experience: known.experience,
+                    achievement_points: 0,
                 };
                 let mut world = self.world.borrow_mut();
                 // It may have come meanwhile.
@@ -248,7 +242,7 @@ impl Game {
         id: CreatureId,
         (guild, page): (u32, u32),
         verb: &'static str,
-    ) -> Option<GuildAnswer> {
+    ) -> Option<WindowAnswer> {
         if let Some(session) = self.clients.get().by_player.get_mut(&id)
             && std::mem::replace(&mut session.guild_window.is_reading, true)
         {
@@ -338,7 +332,7 @@ impl Game {
                 .is_some_and(|guild| guilds.contains(&guild));
             let is_about = own || people.contains(&player.character);
             if session.guild_window.is_open {
-                let mut changed = GuildAnswer::new("changed");
+                let mut changed = WindowAnswer::new("changed");
                 changed.flag(is_about);
                 for guild in guilds.iter().take(usize::from(pages::PAGE)) {
                     changed.field(guild);
@@ -355,10 +349,10 @@ impl Game {
     }
 }
 
-fn done(verb: &str, result: Result<(), GuildProblem>) -> GuildAnswer {
+fn done(verb: &str, result: Result<(), GuildProblem>) -> WindowAnswer {
     match result {
         Ok(()) => {
-            let mut answer = GuildAnswer::new("done");
+            let mut answer = WindowAnswer::new("done");
             answer.field(verb);
             answer
         }

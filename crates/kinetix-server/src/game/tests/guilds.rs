@@ -3,7 +3,9 @@
 
 //! The window in which guilds are run.
 
-use kinetix_core::{GuildDeed, GuildNews, GuildNewsKind, PastWar, WarEnd};
+use kinetix_core::{
+    EventPlan, GoalKind, GuildDeed, GuildNews, GuildNewsKind, PastWar, RankGoal, WarEnd,
+};
 use kinetix_data::guilds::GuildRules;
 use kinetix_protocol::{ExtendedRequest, GuildRequest, MemberOrder};
 
@@ -28,7 +30,7 @@ fn answers(inbox: &mut Receiver<Vec<u8>>) -> Vec<String> {
 fn ask(game: &mut Game, session: u64, request: GuildRequest) {
     let id = player(game, session);
     if let Some(session) = game.clients.get().by_player.get_mut(&id) {
-        session.guild_window.rest();
+        session.guild_window.allowance.rest();
     }
     say_guild(game, session, request);
     game.tell_of_guilds();
@@ -286,4 +288,70 @@ async fn a_server_without_guilds_says_so() {
         let told = format!("problem\t{verb}\tdisabled");
         assert_eq!(answers(&mut ana), [told]);
     }
+}
+
+#[tokio::test]
+async fn events_and_goals_are_shown_to_whom_they_are_for() {
+    let (mut game, mut requests) = game();
+    open_world(&game);
+    found_knights(&game);
+    let mut leader = enter((&mut game, &mut requests), 1, character(1, 1005)).await;
+    let mut other = enter((&mut game, &mut requests), 3, character(3, 1035)).await;
+    for (session, inbox) in [(1, &mut leader), (3, &mut other)] {
+        hello(&mut game, session);
+        let rules = answers(inbox).remove(0);
+        let end = "\npromotion\t1\nevents\t1\nmaximum-events\t20\nevent-days\t180";
+        assert!(rules.ends_with(end), "{rules}");
+    }
+    let at = game.world.borrow().unix_time() + 600;
+    let announce = |title: &str, is_public| {
+        GuildRequest::Deed(GuildDeed::Announce(EventPlan {
+            title: title.into(),
+            text: "a\nb".into(),
+            starts_at: at,
+            is_public,
+        }))
+    };
+    for (title, is_public) in [("Hunt", false), ("Party", true)] {
+        ask(&mut game, 1, announce(title, is_public));
+        assert_eq!(answers(&mut leader), ["done\tannounce"]);
+    }
+    ask(&mut game, 1, GuildRequest::Events(7));
+    let hunt = format!("1\t5\tKnights\t0\t{at}\t0\tHunt\tTester 1\ta\\nb");
+    let party = format!("2\t5\tKnights\t0\t{at}\t1\tParty\tTester 1\ta\\nb");
+    let all = format!("events\t0\t1\t2\n{hunt}\n{party}");
+    assert_eq!(answers(&mut leader), [all]);
+    // Others only learn of those for everyone.
+    ask(&mut game, 3, GuildRequest::Events(0));
+    assert_eq!(answers(&mut other), ["problem\tevents\tgone"]);
+    ask(&mut game, 3, GuildRequest::PublicEvents(0));
+    let told = format!("public-events\t0\t1\t1\n{party}");
+    assert_eq!(answers(&mut other), [told]);
+
+    let rank = {
+        let world = game.world.borrow();
+        let mut ranks = world.guild(5).unwrap().ranks.iter();
+        ranks.find(|rank| rank.level == 1).unwrap().clone()
+    };
+    let kind = GoalKind::Level;
+    let goal = Some(RankGoal { kind, amount: 80 });
+    let deed = GuildDeed::SetRankGoal {
+        rank: rank.id,
+        goal,
+    };
+    ask(&mut game, 1, GuildRequest::Deed(deed));
+    assert_eq!(answers(&mut leader), ["done\trank-goal"]);
+    ask(&mut game, 1, GuildRequest::Own);
+    let own = answers(&mut leader).remove(0);
+    let end = format!("\t{}\t2\t80", rank.name);
+    assert!(own.lines().any(|line| line.ends_with(&end)), "{own}");
+
+    let mut world = game.world.borrow_mut();
+    if let Some(rules) = &mut world.guild_rules {
+        rules.events = false;
+    }
+    drop(world);
+    ask(&mut game, 3, GuildRequest::PublicEvents(0));
+    let off = "problem\tpublic-events\tdisabled";
+    assert_eq!(answers(&mut other), [off]);
 }

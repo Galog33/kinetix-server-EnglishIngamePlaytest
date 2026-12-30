@@ -93,6 +93,7 @@ impl World {
             premium_until: lasts.into(),
             vocation: player.vocation,
             experience: player.experience,
+            achievement_points: self.achievement_points(id),
         })
     }
 

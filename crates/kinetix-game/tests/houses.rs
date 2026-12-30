@@ -656,6 +656,7 @@ fn knights(world: &mut World, leader: CreatureId, bank: u64) {
             id: 3,
             name: "Leader".into(),
             level: 3,
+            goal: None,
         }],
         ..GuildRecord::default()
     };

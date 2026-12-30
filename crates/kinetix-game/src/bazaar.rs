@@ -14,7 +14,11 @@ use kinetix_core::Data;
 use kinetix_data::bazaar::BazaarRules;
 
 use crate::{
-    Ailment, Creature, CreatureId, Offer, Player, Skull, World, honors::Amounts, money::worth,
+    Ailment, Creature, CreatureId, Place, Player, Skull, World,
+    hireling::{DRESSES, Job},
+    honors::Amounts,
+    house::DECORATION_KIT,
+    money::worth,
 };
 
 const DAY: u64 = 86_400;
@@ -24,6 +28,9 @@ const MOST_ITEMS: usize = 4;
 const MOST_ARGUMENTS: usize = 5;
 /// What the website lets anyone bid.
 const HIGHEST_BID: u32 = 999_999_999;
+/// Days in a row from which on the streak brings nothing new.
+/// ASSUMED(15.40): the most that is told, as only smaller ones were seen.
+const WHOLE_STREAK: u32 = 7;
 /// Where scripts keep who is married.
 const WEDDINGS: &str = "wedding.";
 
@@ -204,7 +211,8 @@ impl World {
     /// The items of a character, and those from the store, by type and tier.
     #[must_use]
     pub fn sale_items(&self, id: CreatureId) -> [Amounts; 2] {
-        let own = self.riches(id);
+        // Who looks wants to know which furniture it is, not that it is packed.
+        let own = self.riches_as(id, |item| self.unpacked(item));
         let mut all = BTreeMap::<_, u32>::new();
         for (type_id, tier, amount) in [own.carried, own.stash, own.depot, own.inbox]
             .into_iter()
@@ -220,66 +228,65 @@ impl World {
 
     /// What may be said of a character. Each argument keeps its number while
     /// the window is open, even if the character changes meanwhile.
-    // The words of skills, gold, achievements, blessings and charms are of the
-    // official client. ASSUMED(15.40): those of magic and of the others, and
-    // which others there are.
+    // The words are those of auctions on the official website, with the icon
+    // each one has there. ASSUMED(15.40): the order, the names of the groups,
+    // the wildcards, and that there are no others.
     #[must_use]
     pub fn sale_arguments(&self, id: CreatureId) -> Vec<Arguments> {
         let Some(player) = self.creature(id).and_then(Creature::player) else {
             return Vec::new();
         };
-        let some = |amount: u64, unit: &str| (amount > 0).then(|| format!("{amount} {unit}"));
-        let outfits = self.outfits_of(id).into_iter();
-        let outfits = outfits.filter(|(_, _, offer)| *offer == Offer::Owned);
-        let mounts = self.mounts_of(id).into_iter();
-        let mounts = mounts.filter(|(_, offer)| *offer == Offer::Owned);
-        let charms = player.hunts.charm_points(&self.charm_rules);
         let twist = if player.blessings[0] > 0 { "yes" } else { "no" };
         let blessings = format!(
             "Blessings active: {}/7, Twist of Fate active: {twist}",
             player.protections()
         );
-        let bestiary = (charms.earned > 0).then(|| {
-            format!(
-                "Total Charm Points {}, Unused Charm Points: {}",
-                charms.earned, charms.left
-            )
-        });
-        let gold = some(
-            self.gold_everywhere(id),
-            "Gold total in bank, inventory and depot",
-        );
+        let gold = self.gold_everywhere(id);
+        let gold = (gold > 0).then(|| format!("{gold} Gold total in bank, inventory and depot"));
+        let forge = &player.forge;
+        let dust = (forge.dust > 0 || forge.level() > 0)
+            .then(|| format!("Exalted Dust/Dust Limit: {}/{}", forge.dust, forge.limit));
+        let cards = player.preys.cards;
+        let cards = (cards > 0).then(|| format!("{cards} prey wildcards"));
+        let streak = self.reward_wall(id).map_or(0, |wall| wall.streak);
+        let streak = streak.min(WHOLE_STREAK);
+        let streak = (streak > 0).then(|| format!("Daily Reward Streak: {streak}/{WHOLE_STREAK}"));
+        let (_, points) = self.wheel_points(id);
         [
             (0, "Skills", skills_of(player)),
             (1, "Gold", vec![gold]),
             (2, "Achievements", self.deeds_of(id)),
             (3, "Blessings", vec![Some(blessings)]),
+            (5, "Store Assets", self.assets_of(id, player)),
+            (6, "Quests", self.feats_of(id, player)),
+            (7, "Bestiary", self.hunts_of(id, player)),
             (
-                5,
-                "Store Assets",
-                vec![
-                    some(outfits.count() as u64, "outfits"),
-                    some(mounts.count() as u64, "mounts"),
-                ],
+                8,
+                "Cyclopedia Map",
+                vec![counted("Areas discovered", self.areas_discovered(id))],
             ),
-            (7, "Bestiary", vec![bestiary]),
             (
                 9,
                 "Prey and Hunting Tasks",
                 vec![
-                    some(player.preys.cards.into(), "prey wildcards"),
-                    some(player.task_points(), "hunting task points"),
+                    cards,
+                    counted("Unused Hunting Task Points", player.task_points()),
                 ],
             ),
-            (
-                12,
-                "Exaltation Forge",
-                vec![some(player.forge.dust.into(), "dust")],
-            ),
+            (10, "Daily Reward", vec![streak]),
+            (12, "Exaltation Forge", vec![dust]),
             (
                 13,
                 "Bosstiary",
-                vec![some(self.boss_points(id).into(), "boss points")],
+                vec![counted("Total Boss Points", self.boss_points(id))],
+            ),
+            (
+                14,
+                "Promotion Points",
+                vec![
+                    counted("Animus Masteries unlocked", self.animus_count(id)),
+                    counted("Bonus Promotion Points", points),
+                ],
             ),
         ]
         .into_iter()
@@ -299,7 +306,86 @@ impl World {
         .collect()
     }
 
-    fn gold_everywhere(&self, id: CreatureId) -> u64 {
+    /// What was bought in the store and stays with the character.
+    fn assets_of(&self, id: CreatureId, player: &Player) -> Vec<Option<String>> {
+        let closet = &player.closet;
+        let outfits = self.wardrobe.outfits.iter().filter(|outfit| {
+            let mut own = closet.outfits.iter();
+            outfit.in_store
+                && (outfit.fits == 1) == player.is_male
+                && own.any(|&(look, _)| look == outfit.look)
+        });
+        let mounts = self.wardrobe.mounts.iter();
+        let mounts = mounts.filter(|it| it.in_store && closet.mounts.contains(&it.number));
+        // Who sells has no house: what the store sold for it is all here.
+        let inbox = match self.store_inbox(id) {
+            Some(Place::Inside(inbox)) => Some(inbox),
+            _ => None,
+        };
+        // ASSUMED(15.40): furniture and all else in a kit counts too.
+        let kits = inbox.into_iter().flat_map(|inbox| self.items.tree(inbox));
+        let kits = kits.filter_map(|inside| self.container(inside));
+        let kits = kits.flat_map(|inside| &inside.items);
+        let kits = kits.filter(|item| item.type_id == DECORATION_KIT).count();
+
+        let hirelings = self.hirelings(id).len();
+        let hirelings = (hirelings > 0).then(|| {
+            let jobs = Job::ALL.into_iter().filter(|&job| player.has_job(job));
+            let dresses: u32 = DRESSES.iter().map(|dress| player.dresses(dress)).sum();
+            format!(
+                "Hirelings total: {hirelings}, Professions: {}, Outfits: {dresses}",
+                jobs.count()
+            )
+        });
+        let slots = [
+            (player.preys.bought.contains(&true), "Prey"),
+            (player.tasks.expansion, "Weekly Tasks"),
+        ];
+        let slots = slots
+            .into_iter()
+            .filter_map(|(has, name)| has.then_some(name));
+        let slots: Vec<_> = slots.collect();
+        vec![
+            counted("Store Outfits", outfits.count()),
+            counted("Store Mounts", mounts.count()),
+            counted("Store Decoration Items", kits),
+            hirelings,
+            (!slots.is_empty()).then(|| format!("Additional Slots: {}", slots.join(", "))),
+        ]
+    }
+
+    /// Quests, and what they taught.
+    fn feats_of(&self, id: CreatureId, player: &Player) -> Vec<Option<String>> {
+        const POWERFUL: u8 = 3;
+        let quests = self.quest_log(id).into_iter();
+        let quests = quests.filter(|(_, _, is_done)| *is_done).count();
+        // Those everybody knows were not unlocked.
+        let known = self.imbuements.iter().filter(|imbuement| {
+            self.imbuements_need_quests
+                && imbuement.strength == POWERFUL
+                && imbuement.storage != 0
+                && player.has_earned(imbuement)
+        });
+        vec![
+            (quests > 0).then(|| format!("{quests} Quests completed")),
+            counted("Unlocked Powerful Imbuements", known.count()),
+        ]
+    }
+
+    fn hunts_of(&self, id: CreatureId, player: &Player) -> Vec<Option<String>> {
+        let points = player.hunts.charm_points(&self.charm_rules);
+        let echoes = player.hunts.charm_echoes(&self.charm_rules);
+        let charms = (points.earned > 0 || echoes.earned > 0).then(|| {
+            format!(
+                "Charm Points: {} (Unused: {}), Minor Charm Echoes: {} (Unused: {})",
+                points.earned, points.left, echoes.earned, echoes.left
+            )
+        });
+        let beasts = self.beasts_known(id, None);
+        vec![charms, counted("Monsters in Bestiary completed", beasts)]
+    }
+
+    pub(crate) fn gold_everywhere(&self, id: CreatureId) -> u64 {
         let own = self.riches(id);
         let coins = own.carried.iter().chain(&own.depot).chain(&own.inbox);
         let sum = coins.map(|&(type_id, _, amount)| u64::from(amount) * worth(type_id));
@@ -426,6 +512,14 @@ fn has_twice<T: Eq + std::hash::Hash>(all: &[T]) -> bool {
     !all.iter().all(|one| seen.insert(one))
 }
 
+/// Says how many there are of something, if there are any.
+fn counted<N: Copy + Default + PartialEq + std::fmt::Display>(
+    name: &str,
+    count: N,
+) -> Option<String> {
+    (count != N::default()).then(|| format!("{name}: {count}"))
+}
+
 /// Only what was trained says anything.
 fn skills_of(player: &Player) -> Vec<Option<String>> {
     const NAMES: [&str; 7] = [
@@ -444,5 +538,6 @@ fn skills_of(player: &Player) -> Vec<Option<String>> {
     let skills = player.skills.iter().zip(NAMES);
     let skills =
         skills.map(|(skill, name)| (skill.level > UNTRAINED).then(|| told(skill.level, name)));
-    [magic].into_iter().chain(skills).collect()
+    let level = Some(format!("{} Level", player.level));
+    [level, magic].into_iter().chain(skills).collect()
 }

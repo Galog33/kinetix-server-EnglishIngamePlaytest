@@ -11,8 +11,8 @@
 use std::collections::BTreeMap;
 
 use kinetix_core::{
-    Data, GuildBook, GuildChange, GuildDeed, GuildMember, GuildNews, GuildNewsKind, GuildPerson,
-    GuildRank, GuildRecord, Position, WarEnd, WarTerms,
+    Data, EventPlan, GoalKind, GuildBook, GuildChange, GuildDeed, GuildMember, GuildNews,
+    GuildNewsKind, GuildPerson, GuildRank, GuildRecord, Position, RankGoal, WarEnd, WarTerms,
 };
 use kinetix_data::{
     guilds::GuildRules,
@@ -114,6 +114,7 @@ fn record(id: u32, name: &str, bank: u64) -> GuildRecord {
         id: id * 10 + u32::from(level),
         name: format!("Level {level}").into(),
         level,
+        goal: None,
     };
     let members = (1..=6).map(|index| {
         let level = match index {
@@ -128,6 +129,7 @@ fn record(id: u32, name: &str, bank: u64) -> GuildRecord {
                 premium_until: u64::from(u32::MAX),
                 vocation: 4,
                 experience: 4_200,
+                achievement_points: 0,
             },
             rank: id * 10 + level,
             joined_at: NOW - u64::from(100 - index) * DAY,
@@ -218,9 +220,28 @@ fn a_guild_is_founded_with_what_it_takes() {
 
     dear.enabled = true;
     world.guild_rules = Some(dear);
-    world.do_guild_deed(ana, found(" Red Rose ")).unwrap();
+    // Twenty patterns, the colors of outfits and up to 63 symbols.
+    let painted = |world: &mut World, name: &str, look: u32| {
+        let mut deed = found(name);
+        if let GuildDeed::Found { emblem, .. } = &mut deed {
+            *emblem = look;
+        }
+        world.do_guild_deed(ana, deed)
+    };
+    for look in [
+        0x0005_4F03,
+        0x1505_4F03,
+        0x1485_4F03,
+        0x1405_8503,
+        0x1405_4F40,
+    ] {
+        let refused = painted(&mut world, "Red", look);
+        assert_eq!(refused, Err(GuildProblem::NotAllowed), "{look:#x}");
+    }
+    painted(&mut world, " Red Rose ", 0x1484_843F).unwrap();
     let guild = world.guild_of(ana).unwrap();
     assert_eq!((&*guild.name, &*guild.motto), ("Red Rose", "Hail!"));
+    assert_eq!(guild.emblem, 0x1484_843F);
     assert_eq!((guild.is_active, guild.ends_at), (false, NOW + 3 * DAY));
     let names: Vec<_> = guild.ranks.iter().map(|rank| &*rank.name).collect();
     assert_eq!(names, ["Leader", "Vice Leader", "Member"]);
@@ -937,4 +958,266 @@ fn wars_and_applications_are_turned_off_alone() {
     world.guild_rules = Some(fewer);
     world.review_guilds();
     assert!(world.are_at_war(ana, bia));
+}
+
+fn goal(kind: GoalKind, amount: u32) -> Option<RankGoal> {
+    Some(RankGoal { kind, amount })
+}
+
+/// A guild with three ranks for members, numbered from the lowest: 11, 14 and
+/// 15. The last member has been in it for 94 days, at level 15 or so.
+fn ladder(goals: [Option<RankGoal>; 3]) -> GuildRecord {
+    let mut guild = record(1, "Knights", 0);
+    let [low, middle, high] = goals;
+    guild.ranks.pop();
+    for (id, goal) in [(15, high), (14, middle), (11, low)] {
+        guild.ranks.push(GuildRank {
+            id,
+            name: format!("Rank {id}").into(),
+            level: 1,
+            goal,
+        });
+    }
+    guild
+}
+
+fn rank_after_a_day(guild: GuildRecord) -> u32 {
+    let mut world = world(0);
+    load(&mut world, vec![guild]);
+    world.guild(1).unwrap().members[&106].rank
+}
+
+#[test]
+fn members_get_the_ranks_they_earned() {
+    use GoalKind::{AchievementPoints, Days, Level};
+    let level = kinetix_game::level_for_experience(4_200);
+    let after = |goals| rank_after_a_day(ladder(goals));
+    // Exactly what is asked for is enough, and one more is not there.
+    assert_eq!(after([None, goal(Days, 94), None]), 14);
+    assert_eq!(after([None, goal(Days, 95), None]), 11);
+    assert_eq!(after([None, goal(Level, level), None]), 14);
+    assert_eq!(after([None, goal(Level, level + 1), None]), 11);
+    assert_eq!(after([None, goal(AchievementPoints, 1), None]), 11);
+    // The highest one at once, but not without what the lower ones ask for.
+    assert_eq!(after([None, goal(Days, 10), goal(Level, 2)]), 15);
+    assert_eq!(after([None, goal(Days, 95), goal(Level, 2)]), 11);
+    assert_eq!(after([goal(Days, 95), goal(Days, 1), None]), 11);
+    // One that asks for nothing is only given by others.
+    assert_eq!(after([None, None, goal(Level, 2)]), 15);
+    assert_eq!(after([None, None, None]), 11);
+
+    // Nobody loses a rank for it, and nobody above moves.
+    let mut guild = ladder([None, goal(Days, 1), goal(Days, 999)]);
+    guild.members.get_mut(&106).unwrap().rank = 15;
+    let mut world = world(0);
+    load(&mut world, vec![guild]);
+    let guild = world.guild(1).unwrap();
+    let held = guild.members.values().map(|member| member.rank);
+    assert_eq!(held.collect::<Vec<_>>(), [13, 12, 12, 12, 12, 15]);
+}
+
+#[test]
+fn promotions_come_with_the_day_and_can_be_turned_off() {
+    let mut world = world(0);
+    load(&mut world, vec![ladder([None; 3])]);
+    let (leader, vice) = (member(&mut world, 101), member(&mut world, 102));
+    let one = member(&mut world, 106);
+    let set = |rank, goal| GuildDeed::SetRankGoal { rank, goal };
+    let points = goal(GoalKind::AchievementPoints, 5);
+    let no = Err(GuildProblem::NotAllowed);
+    assert_eq!(world.do_guild_deed(vice, set(14, points)), no);
+    // Neither vice leaders nor leaders are made this way.
+    assert_eq!(world.do_guild_deed(leader, set(12, points)), no);
+    assert_eq!(world.do_guild_deed(leader, set(13, points)), no);
+    assert_eq!(world.do_guild_deed(leader, set(99, points)), no);
+    for amount in [0, 100_000, u32::MAX] {
+        let wrong = set(14, goal(GoalKind::Days, amount));
+        let why = Err(GuildProblem::RankGoal);
+        assert_eq!(world.do_guild_deed(leader, wrong), why);
+    }
+    assert!(world.take_guild_changes().is_empty());
+    world.do_guild_deed(leader, set(14, points)).unwrap();
+    let changes = world.take_guild_changes();
+    assert_eq!(kinds(&changes), [GuildNewsKind::RankGoal]);
+    assert!(matches!(&changes[0], GuildChange::Ranks { ranks, .. } if ranks[3].goal == points));
+    // The same once more is nothing new.
+    world.do_guild_deed(leader, set(14, points)).unwrap();
+    assert!(world.take_guild_changes().is_empty());
+
+    change(&mut world, one, |player| {
+        player.data.set("achievements.points", Some(Data::Whole(5)));
+    });
+    let mut off = rules();
+    off.automatic_promotion = false;
+    world.guild_rules = Some(off);
+    world.review_guilds();
+    assert_eq!(world.guild(1).unwrap().members[&106].rank, 11);
+    let why = Err(GuildProblem::Disabled);
+    assert_eq!(world.do_guild_deed(leader, set(14, None)), why);
+    world.guild_rules = Some(rules());
+    world.take_guild_changes();
+    world.review_guilds();
+    let changes = world.take_guild_changes();
+    let told = news(&changes)[0].1;
+    assert_eq!(
+        (told.kind, &*told.who),
+        (GuildNewsKind::Advanced, "Knights 6")
+    );
+    assert_eq!(&*told.detail, "Rank 14");
+    let saved = |change: &GuildChange| {
+        matches!(
+            change,
+            GuildChange::Member {
+                character: 106,
+                rank: 14,
+                ..
+            }
+        )
+    };
+    assert!(changes.iter().any(saved));
+    // It is remembered for when the player is away.
+    world.review_guilds();
+    assert!(world.take_guild_changes().is_empty());
+}
+
+fn event(title: &str, starts_at: u64, is_public: bool) -> EventPlan {
+    EventPlan {
+        title: title.into(),
+        text: " Bring\nrunes ".into(),
+        starts_at,
+        is_public,
+    }
+}
+
+#[test]
+fn guilds_announce_change_and_cancel_events() {
+    let mut world = world(0);
+    load(
+        &mut world,
+        vec![record(1, "Knights", 0), record(2, "Mages", 0)],
+    );
+    let (vice, one) = (member(&mut world, 102), member(&mut world, 106));
+    let other = member(&mut world, 201);
+    let hunt = GuildDeed::Announce(event(" Hunt ", NOW + DAY, false));
+    let no = Err(GuildProblem::NotAllowed);
+    assert_eq!(world.do_guild_deed(one, hunt.clone()), no);
+    for at in [0, NOW, NOW + 180 * DAY + 1, u64::MAX] {
+        let wrong = GuildDeed::Announce(event("Hunt", at, false));
+        let why = Err(GuildProblem::EventTime);
+        assert_eq!(world.do_guild_deed(vice, wrong), why);
+    }
+    for title in ["", "  ", "a\nb", &"x".repeat(51)] {
+        let wrong = GuildDeed::Announce(event(title, NOW + 1, false));
+        let why = Err(GuildProblem::EventTitle);
+        assert_eq!(world.do_guild_deed(vice, wrong), why);
+    }
+    assert!(world.take_guild_changes().is_empty());
+    world.do_guild_deed(vice, hunt).unwrap();
+    let party = GuildDeed::Announce(event("Party", NOW + 60, true));
+    world.do_guild_deed(other, party).unwrap();
+    let known = &world.guild(1).unwrap().events[0];
+    assert_eq!((&*known.title, &*known.text), ("Hunt", "Bring\nrunes"));
+    assert_eq!((&*known.by, known.starts_at), ("Knights 2", NOW + DAY));
+    let number = known.id;
+    // Only what is for everyone is told to everyone.
+    let names = |world: &World| {
+        let all = world.public_events().into_iter();
+        all.map(|(guild, event)| format!("{} {}", guild.id, event.title))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(names(&world), ["2 Party"]);
+    world.take_guild_changes();
+
+    let plan = event("Big hunt", NOW + 30, true);
+    let changed = GuildDeed::ChangeEvent {
+        event: number,
+        plan: plan.clone(),
+    };
+    // Nobody touches an event of another guild.
+    assert_eq!(world.do_guild_deed(other, changed.clone()), no);
+    assert_eq!(
+        world.do_guild_deed(other, GuildDeed::CancelEvent(number)),
+        no
+    );
+    world.do_guild_deed(vice, changed.clone()).unwrap();
+    assert_eq!(names(&world), ["1 Big hunt", "2 Party"]);
+    let changes = world.take_guild_changes();
+    assert_eq!(kinds(&changes), [GuildNewsKind::EventChanged]);
+    world.do_guild_deed(vice, changed).unwrap();
+    assert!(world.take_guild_changes().is_empty());
+    assert_eq!(world.do_guild_deed(one, GuildDeed::CancelEvent(number)), no);
+    let cancel = GuildDeed::CancelEvent(number);
+    world.do_guild_deed(vice, cancel.clone()).unwrap();
+    assert_eq!(world.do_guild_deed(vice, cancel), no);
+    let changes = world.take_guild_changes();
+    assert_eq!(
+        changes[0],
+        GuildChange::EventGone {
+            guild: 1,
+            event: number
+        }
+    );
+    assert_eq!(kinds(&changes), [GuildNewsKind::EventCancelled]);
+
+    for _ in 0..20 {
+        let deed = GuildDeed::Announce(plan.clone());
+        world.do_guild_deed(vice, deed).unwrap();
+    }
+    let deed = GuildDeed::Announce(plan.clone());
+    let many = Err(GuildProblem::TooMany);
+    assert_eq!(world.do_guild_deed(vice, deed.clone()), many);
+    let mut off = rules();
+    off.events = false;
+    world.guild_rules = Some(off);
+    let why = Err(GuildProblem::Disabled);
+    assert_eq!(world.do_guild_deed(vice, deed), why);
+    assert!(!world.has_guild_events());
+}
+
+fn pass(world: &mut World, now: u64) {
+    while world.take_due(now) {}
+}
+
+#[test]
+fn events_are_told_when_they_begin_and_then_forgotten() {
+    let mut world = world(0);
+    load(&mut world, vec![record(1, "Knights", 0)]);
+    let vice = member(&mut world, 102);
+    world.start_days();
+    let deed = GuildDeed::Announce(event("Hunt", NOW + 60, false));
+    let heard = |world: &mut World| {
+        let events = world.take_events().into_iter();
+        let begins = |event: &GameEvent| format!("{event:?}").contains("begins now: Hunt.");
+        events.filter(begins).count()
+    };
+    world.do_guild_deed(vice, deed).unwrap();
+    pass(&mut world, 50_000);
+    assert_eq!(heard(&mut world), 0);
+    pass(&mut world, 70_000);
+    assert_eq!(heard(&mut world), 1);
+    pass(&mut world, 200_000);
+    assert_eq!(heard(&mut world), 0);
+    assert_eq!(world.guild(1).unwrap().events.len(), 1);
+    world.take_guild_changes();
+    // Its text may change now, but not to when it did not begin.
+    let number = world.guild(1).unwrap().events[0].id;
+    let mut plan = event("Hunt", NOW + 60, false);
+    plan.text = "Hurry".into();
+    let deed = |plan: &EventPlan| GuildDeed::ChangeEvent {
+        event: number,
+        plan: plan.clone(),
+    };
+    world.do_guild_deed(vice, deed(&plan)).unwrap();
+    plan.starts_at += 1;
+    let why = Err(GuildProblem::EventTime);
+    assert_eq!(world.do_guild_deed(vice, deed(&plan)), why);
+    world.take_guild_changes();
+    world.set_epoch(NOW + DAY + 60);
+    pass(&mut world, 220_000);
+    assert!(world.guild(1).unwrap().events.is_empty());
+    let changes = world.take_guild_changes();
+    assert!(changes.contains(&GuildChange::EventGone {
+        guild: 1,
+        event: number
+    }));
 }

@@ -38,6 +38,33 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
+<li><div><h3>Char Bazaar in an in-game window</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Our client now has a window for browsing, buying and tracking characters at auction. The website continues to work alongside it.</p><ul>
+<li>For Sale and History, with name or item search, vocation, level, skill and price filters, and selectable sorting.</li>
+<li>Character details in 19 sections: items, outfits, mounts, blessings, charms, Bestiary, gems, quests, achievements and more.</li>
+<li>Bid with your balance, reserve and a confirmation before submitting.</li>
+<li>My Bids, My Auctions and Watched. A star marked in-game appears on the website, and vice versa.</li>
+<li>In-game messages when you are outbid or when one of your auctions ends.</li>
+<li>The footer shows the account's transferable and reserved Tibia Coins, with a button to sell your own character.</li>
+<li>Icons and tooltips explain filters, items, skills and each character section.</li>
+<li>Furniture packed into house packages, such as beds and exercise dummies, appears with its own image in the game and on the website, and can be found through item search.</li>
+<li>The server owner can disable the window or just bidding through it in the <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/char-bazaar/README.md">Char Bazaar configuration file</a>.</li>
+</ul></div></li>
+<li><div><h3>Char Bazaar reviewed against the official game</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Auction rules were compared with official pages and real auctions.</p><ul>
+<li>If the winner does not pay within 7 days, the seller receives the fee back.</li>
+<li>If staff freeze the account of the seller or highest bidder, the auction is voided and the fee and reserve are returned.</li>
+<li>An auction can last up to 29 days.</li>
+<li>Highlights use official terminology. Added level, Store decorations, hirelings, quests, Bestiary, discovered areas, daily reward streak and more.</li>
+<li>Featured outfits and mounts count only those from the Store.</li>
+<li>Creating an auction and placing a bid concurrently is now safer.</li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/540fa47">View on GitHub</a></p></div></li>
+<li><div><h3>Guild events and automatic promotions</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>The two official features missing from the guild window.</p><ul>
+<li>Leaders and vice-leaders can announce events with a date, time and description, for members or everyone. They can edit and cancel them.</li>
+<li>Public events from all guilds appear in the window, including for players without a guild, and on the guild page on the website.</li>
+<li>The leader sets the required days, level or achievement points for each rank. Eligible members are automatically promoted at server save.</li>
+<li>The server owner can enable or disable each feature in the <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">guild configuration file</a>.</li>
+<li>The window now has icons on tabs, buttons and lists.</li>
+<li>The emblem has 20 patterns instead of 8 and 14 new symbols, including a lion, dragon, wolf and phoenix. The leader can still choose both colours.</li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/05f7cc4">View on GitHub</a></p></div></li>
 <li><div><h3>Guilds in game</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Our client gained a window to found and run a guild, following the official rules.</p><ul>
 <li>Without a guild: found one, search by name, apply and answer invitations.</li>
 <li>With a guild: members, ranks in order, titles, applicants, bank, a 30-day log and an emblem assembled from a gallery.</li>
@@ -45,7 +72,7 @@
 <li>A new guild has 3 days to gather 4 vice leaders with premium. If the leader is deleted, the vice leaders elect another.</li>
 <li>The server owner turns the window, applications and wars on or off, and changes level, cost, deadlines and limits in a <a href="https://github.com/lucasgiovannibr/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. With everything off, the button disappears from the client.</li>
 <li>The website shows guilds, members, wars and the log, without changing anything.</li>
-</ul></div></li>
+</ul><p class="note"><a href="https://github.com/lucasgiovannibr/kinetix-server/commit/6cf5328">View on GitHub</a></p></div></li>
 <li><div><h3>Guild war with the official rules</h3><time datetime="2026-12-29">December 29, 2026</time></div><div><p>Kill counting, the end of the war and the guild channel were rebuilt.</p><ul>
 <li>A death counts when only enemies hurt the victim. The same person counts at most 5 times a day, a number the server owner can change.</li>
 <li>When the time runs out, whoever killed more wins. The result appears in both guild channels and is kept, even if the deadline passed while the server was closed.</li>

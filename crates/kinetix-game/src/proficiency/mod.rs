@@ -158,7 +158,8 @@ impl World {
         curve.take_while(|&&needed| known >= needed).count()
     }
 
-    fn open_levels(&self, id: CreatureId, weapon: u16) -> usize {
+    /// Levels of a weapon whose perks a player may choose.
+    pub(crate) fn open_levels(&self, id: CreatureId, weapon: u16) -> usize {
         self.steps(id, weapon).min(self.weapon_levels(weapon).len())
     }
 

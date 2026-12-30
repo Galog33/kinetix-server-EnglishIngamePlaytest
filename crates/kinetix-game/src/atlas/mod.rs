@@ -325,11 +325,8 @@ impl World {
         Some(view)
     }
 
-    /// Reads what a player that enters has discovered.
-    pub fn greet_explorer(&mut self, id: CreatureId) {
-        if self.atlas.parts.is_empty() {
-            return;
-        }
+    /// Reads what a player discovered, without telling anyone.
+    pub(crate) fn recall_journey(&mut self, id: CreatureId) {
         let Some(player) = self.traveller(id) else {
             return;
         };
@@ -347,6 +344,14 @@ impl World {
             exploring,
             ..Journey::default()
         };
+    }
+
+    /// Reads what a player that enters has discovered.
+    pub fn greet_explorer(&mut self, id: CreatureId) {
+        if self.atlas.parts.is_empty() {
+            return;
+        }
+        self.recall_journey(id);
         self.praise_explorer(id);
         self.tell_explored(id, None);
         self.show_atlas(id);

@@ -49,6 +49,10 @@ impl World {
             GuildDeed::RenameRank { rank, name } => self.rename_rank(id, rank, &name),
             GuildDeed::MoveRank { rank, place } => self.move_rank(id, rank, place.into()),
             GuildDeed::RemoveRank(rank) => self.remove_rank(id, rank),
+            GuildDeed::SetRankGoal { rank, goal } => self.set_rank_goal(id, rank, goal),
+            GuildDeed::Announce(plan) => self.announce_event(id, &plan),
+            GuildDeed::ChangeEvent { event, plan } => self.change_event(id, event, &plan),
+            GuildDeed::CancelEvent(event) => self.cancel_event(id, event),
             GuildDeed::Deposit(gold) => {
                 self.guild_of(id).ok_or(GuildProblem::NoGuild)?;
                 Ok(self.give_to_guild(id, gold)?)

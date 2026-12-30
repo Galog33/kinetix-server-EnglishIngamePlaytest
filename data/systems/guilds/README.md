@@ -11,6 +11,8 @@ The window appears in Kinetix OTC, on the guild button. It shows the player the 
 | `enabled = true` | Whether guilds are founded and changed in game |
 | `applications = true` | Whether players may apply to a guild |
 | `wars = true` | Whether guilds may declare new wars |
+| `automatic_promotion = true` | Whether leaders can set goals for automatic rank promotions |
+| `events = true` | Whether guilds can announce events |
 | `minimum_level = 0` | The level needed to found a guild. 0 is any |
 | `cost = 0` | What founding costs, in gold from the character's bank |
 | `premium = true` | Whether leader and vice leaders need Premium |
@@ -37,8 +39,27 @@ These are under `[war]`.
 
 The numbers in the file are those of the official game.
 
+## Automatic promotion
+
+The leader sets the requirements for each member rank: days in the guild, level or achievement points. Once a day at server save, members who meet the requirements for a rank and all ranks below it are automatically promoted. Members are never automatically demoted, and leader and vice-leader ranks are never assigned this way.
+
+A manually demoted member will be promoted again the next day if they still meet the requirements. Change the rank goal to prevent that.
+
+## Events
+
+Leaders and vice-leaders can announce events with a date, time and description, for members or everyone. The settings are under [event].
+
+| Setting | Meaning |
+|---|---|
+| `maximum = 20` | Maximum simultaneous announced events per guild |
+| `days_ahead = 180` | Maximum days in advance |
+
+The official game does not specify these two limits. They are Kinetix defaults.
+
 ## Turning it off
 
 Write `enabled = false`, or delete the file. The button disappears from the client, and the server refuses any request. Nothing is lost: existing guilds keep emblem, channel, message, bank and guildhall, and ongoing wars run to the end. The deadlines for gathering vice leaders pause, and start again when you turn it back on.
 
 With `wars = false`, only new wars stop. Declarations that have not started yet are cancelled at no cost.
+
+With `automatic_promotion = false`, automatic promotions stop. With `events = false`, events no longer appear in game. Stored goals and events remain for when the features are re-enabled.
