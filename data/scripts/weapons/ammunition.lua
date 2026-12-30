@@ -23,10 +23,11 @@ local function poison(...)
 	return { condition = "poison", every = 4, hits = hits }
 end
 
-local BURST_ARROW, POISON_ARROW, VIPER_STAR = 3449, 3448, 7366
+local POISON_ARROW, VIPER_STAR = 3448, 7366
+local BURST_ARROWS = { 3449, 22119 }
 local DIAMOND_ARROWS = { 25757, 35901 }
 
-weapon(BURST_ARROW, { area = areas.square1, effect = "fire area", black_skull = false })
+weapon(BURST_ARROWS, { area = areas.square1, effect = "fire area", black_skull = false })
 weapon(DIAMOND_ARROWS, { area = areas.circle2, effect = "energy hit", black_skull = false })
 weapon(POISON_ARROW, { over_time = poison({ 4, 3 }, { 9, 2 }, { 20, 1 }) })
 weapon(VIPER_STAR, { over_time = poison({ 10, 2 }, { 20, 1 }) })

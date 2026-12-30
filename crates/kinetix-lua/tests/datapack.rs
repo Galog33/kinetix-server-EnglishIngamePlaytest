@@ -22,6 +22,76 @@ use kinetix_lua::Folders;
 const ITSELF: UseOn = UseOn::Itself { window: 0 };
 const BACKPACK: u16 = 2854;
 
+#[test]
+#[ignore = "needs the content and the map"]
+fn ranged_weapons_and_special_ammunition_load_from_the_real_assets() {
+    use kinetix_data::gear::{Ammunition, Arm};
+
+    let (game, report) = Game::on_the_real_map();
+    assert!(
+        report
+            .broken
+            .iter()
+            .all(|error| !error.contains("weapons/"))
+    );
+    let world = game.world.borrow();
+    let types = world.item_types();
+    for (id, breaks) in [
+        (1781, 3),
+        (3277, 3),
+        (3287, 10),
+        (3298, 7),
+        (3347, 6),
+        (7366, 9),
+        (7367, 1),
+        (7368, 33),
+        (7378, 3),
+        (17110, 3),
+        (21158, 2),
+        (25735, 40),
+        (25759, 30),
+    ] {
+        let gear = types.gear(id).unwrap();
+        assert_eq!(gear.arm, Arm::Thrown, "{}", types.name(id));
+        assert_eq!(gear.break_chance, breaks, "{}", types.name(id));
+        assert!(!gear.remove_count);
+        assert!(types.get(id).unwrap().stackable());
+    }
+    for id in [2992, 53855] {
+        let gear = types.gear(id).unwrap();
+        assert_eq!(gear.arm, Arm::Thrown);
+        assert!(gear.remove_count);
+    }
+    for id in [
+        761, 762, 763, 774, 3447, 3448, 3449, 7364, 7365, 14251, 15793, 16143, 21470, 22119, 25757,
+        35901,
+    ] {
+        assert_eq!(
+            types.gear(id).unwrap().arm,
+            Arm::Ammunition(Ammunition::Arrow)
+        );
+        assert!(types.get(id).unwrap().stackable());
+    }
+    for id in [3446, 3450, 6528, 7363, 14252, 16141, 16142, 25758, 35902] {
+        assert_eq!(
+            types.gear(id).unwrap().arm,
+            Arm::Ammunition(Ammunition::Bolt)
+        );
+        assert!(types.get(id).unwrap().stackable());
+    }
+    for variants in [[3449, 22119], [25757, 35901]] {
+        let original = &world.special_attacks[&variants[0]];
+        let other = &world.special_attacks[&variants[1]];
+        assert!(original.area.is_some());
+        assert_eq!(original.area, other.area);
+        assert_eq!(original.effect, other.effect);
+        assert!(original.needs_honor && other.needs_honor);
+    }
+    for id in [3448, 7366] {
+        assert!(!world.special_attacks[&id].afflictions.is_empty());
+    }
+}
+
 /// Position of the first door of a type with nothing special about it.
 fn plain_door(game: &Game, type_id: u16) -> Position {
     let world = game.world.borrow();
