@@ -5,6 +5,8 @@
 -- inside a house.
 local items = include("items")
 
+local MOST_CARPETS = 3 -- on each tile (tibia.com, December 2019)
+
 -- As it is carried, and as it lies there.
 local carpets = {
 	{ 22737, 22736 }, -- rift carpet
@@ -164,11 +166,12 @@ on.use({
 			return use.player:refuse("You may use this only inside a house.")
 		end
 		if spread[other] and not spread[use.item:type()] then
-			-- One carpet for each tile.
+			local laid = 0
 			for _, type in ipairs(tile:types()) do
-				if spread[type] then
-					return use.player:refuse("Sorry, not possible.")
-				end
+				laid = laid + (spread[type] and 1 or 0)
+			end
+			if laid >= MOST_CARPETS then
+				return use.player:refuse("Sorry, not possible.")
 			end
 		end
 		-- Only one of a pile is put up.

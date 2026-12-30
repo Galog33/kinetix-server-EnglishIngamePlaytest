@@ -617,6 +617,14 @@ impl World {
         self.fill_store_inbox(id, inbox, &pieces, false)
     }
 
+    /// Puts a pile that nobody else can have in the store inbox, whatever it
+    /// weighs. The room there was checked.
+    pub(crate) fn put_bound(&mut self, id: CreatureId, type_id: u16, count: u16) -> bool {
+        let pieces = [Piece::plain(type_id, count)];
+        self.store_inbox(id)
+            .is_some_and(|inbox| self.fill_store_inbox(id, inbox, &pieces, false).is_ok())
+    }
+
     pub(crate) fn fill_store_inbox(
         &mut self,
         id: CreatureId,

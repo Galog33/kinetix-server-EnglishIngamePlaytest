@@ -22,7 +22,7 @@ type Exchanged = (
     Vec<u16>,
     Vec<Vec<u32>>,
     Vec<Vec<u32>>,
-    bool,
+    String,
 );
 
 /// A list of types and amounts, as scripts write it.
@@ -171,7 +171,7 @@ fn add_belongings(natives: &Natives<'_>) -> mlua::Result<()> {
     })?;
     natives.change(
         "exchange",
-        |world, (who, items, units, carried, gifts, to_inbox): Exchanged| {
+        |world, (who, items, units, carried, gifts, overflow): Exchanged| {
             if items.len() != units.len() {
                 return (None, Some("each item needs an amount".to_owned()));
             }
@@ -179,10 +179,10 @@ fn add_belongings(natives: &Natives<'_>) -> mlua::Result<()> {
                 return (None, Some("a type and an amount are expected".to_owned()));
             };
             let items: Vec<_> = items.into_iter().map(|item| item.0).zip(units).collect();
-            let overflow = if to_inbox {
-                Overflow::StoreInbox
-            } else {
-                Overflow::Feet
+            let overflow = match &*overflow {
+                "store inbox" => Overflow::StoreInbox,
+                "bound" => Overflow::Bound,
+                _ => Overflow::Feet,
             };
             match world.exchange(who.0, &items, &carried, &gifts, overflow) {
                 Ok(all_fit) => (Some(all_fit), None),

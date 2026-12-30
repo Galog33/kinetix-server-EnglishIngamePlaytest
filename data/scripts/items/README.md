@@ -68,6 +68,7 @@ on.use({
 | `carried` | Tipos e quantidades que o jogador tem com ele, como `{ { 285, 10 } }` |
 | `gives` | O que ele recebe, na mesma forma |
 | `overflow` | Para onde vai o que não couber: `"feet"` (o chão, o normal) ou `"store inbox"` |
+| `bound` | Com `true`, tudo vai para o inbox da loja e fica preso ao jogador, como o que se compra na loja |
 
 `items.trade` já avisa o jogador quando não dá. Para dar outro aviso, use `player:exchange`, que recebe as mesmas opções e devolve o motivo.
 

@@ -3,7 +3,7 @@
 
 -- Dice, by the side they show: 5792 is one and 5797 is six.
 local BEFORE_ONE = 5791
-local HEARD = 3 -- tiles away
+local HEARD = 2 -- tiles away
 
 -- Dice do not roll in depots.
 -- ASSUMED(15.40): a depot is a protection zone with a depot locker in view.

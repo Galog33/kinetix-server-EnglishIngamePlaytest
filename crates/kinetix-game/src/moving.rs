@@ -1069,7 +1069,7 @@ impl World {
     }
 
     /// Changes the amount of a pile, which must stay above zero.
-    fn recount(&mut self, place: Place, number: u64, change: impl FnOnce(u16) -> u16) {
+    pub(crate) fn recount(&mut self, place: Place, number: u64, change: impl FnOnce(u16) -> u16) {
         match place {
             Place::Ground(position) => {
                 let index = self.ground_index(position, number);

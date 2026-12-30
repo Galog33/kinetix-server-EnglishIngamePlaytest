@@ -2,7 +2,8 @@
 -- SPDX-License-Identifier: GPL-2.0-only
 
 -- Casks and kegs of the store: they fill the empty flasks of who uses them,
--- one charge for each.
+-- one charge for each. The potions go to the inbox of the store and stay with
+-- who filled them (tibia.com, June 2017, and what the store says of them).
 local items = include("items")
 
 local FLASKS = { 283, 284, 285 }
@@ -38,7 +39,7 @@ on.use({
 			return player:message("You need flasks to carry all that.")
 		end
 		local potion = potions[cask:type()]
-		if items.trade(player, { carried = flasks, gives = { { potion, filled } }, overflow = "store inbox" }) then
+		if items.trade(player, { carried = flasks, gives = { { potion, filled } }, bound = true }) then
 			player:message(("Charges remaining: %d"):format(cask:wear_out(filled)))
 		end
 	end,
