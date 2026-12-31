@@ -3,6 +3,7 @@
 
 -- The portals below the depots of thirteen cities, one for each of the four
 -- shrines of the elements. The flames there lead back to the city one came from.
+-- ASSUMED(15.40): the level and the premium, which are of the wiki, and the words.
 local passages = include("quests/passages")
 local at = world.position
 
@@ -51,7 +52,7 @@ for name, city in pairs(cities) do
 			position = city[element],
 			to = shrine,
 			may = function(player)
-				return player:level() >= LEVEL, ("Only players of level %d or higher may enter this portal."):format(LEVEL)
+				return player:is_premium() and player:level() >= LEVEL, ("Only Premium players of level %d or higher may enter this portal."):format(LEVEL)
 			end,
 			passed = function(player)
 				player:set_data(CAME_FROM, name)

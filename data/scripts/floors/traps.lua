@@ -4,20 +4,36 @@
 -- Traps of the floor. Nothing happens in a protection zone.
 --
 --   into      what it turns into as it closes
---   harm      { least, most }
+--   harm      { least, most }, before the armor
+--   opens     seconds until it opens again by itself
 --   element   of the harm; physical if left out
---   spares    "players" always, or "peaceful players" where they do not fight
+--   spares    "peaceful players", where they do not fight
+-- ASSUMED(15.40): the 30 and the time of the jungle maw are of the wiki; what
+-- the blades and the spikes do is not told anywhere.
 local CLOSED_BEAR, OPEN_BEAR = 3481, 3482
+local JUNGLE_MAW, CLOSED_MAW = 3944, 3945
 local WOLF_TRAP, WOLF_IN_TRAP = 12368, 12369
 
 local traps = {
 	[2145] = { into = 2146, harm = { 50, 100 } },
 	[2148] = { harm = { 50, 100 } },
-	[OPEN_BEAR] = { into = CLOSED_BEAR, harm = { 15, 30 }, spares = "peaceful players" },
-	[3944] = { into = 3945, harm = { 15, 30 }, element = "earth" },
+	[OPEN_BEAR] = { into = CLOSED_BEAR, harm = { 30, 30 }, spares = "peaceful players" },
+	[JUNGLE_MAW] = { into = CLOSED_MAW, harm = { 30, 30 }, element = "earth", opens = 150 },
 }
 -- These open again as who stands there leaves.
-local reopens = { [2146] = 2145, [3945] = 3944 }
+local reopens = { [2146] = 2145 }
+
+local function close(item, trap)
+	local open = item:type()
+	item:become(trap.into)
+	if trap.opens then
+		after(trap.opens * 1000, function()
+			if item:exists() and item:type() == trap.into then
+				item:become(open)
+			end
+		end)
+	end
+end
 
 -- Someone who sees an open one can close it by hand.
 on.use({
@@ -56,7 +72,7 @@ on.step_in({
 			return
 		end
 		if trap.into then
-			step.item:become(trap.into)
+			close(step.item, trap)
 		end
 		step.creature:wound({ element = trap.element, from = trap.harm[1], to = trap.harm[2] })
 	end,
@@ -68,6 +84,14 @@ on.step_out({
 		if not world.tile(step.position):is_protected() then
 			step.item:become(reopens[step.item:type()])
 		end
+	end,
+})
+
+-- Something thrown on a jungle maw closes it too.
+on.laid({
+	type = JUNGLE_MAW,
+	run = function(event)
+		close(event.item, traps[JUNGLE_MAW])
 	end,
 })
 

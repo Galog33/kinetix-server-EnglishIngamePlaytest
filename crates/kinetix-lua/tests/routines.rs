@@ -225,12 +225,21 @@ fn nobody_breathes_in_deep_water_without_a_helmet() {
     game.place(at(6, 5));
     assert!(ill(&game, game.player, Ailment::Drown));
     let before = health(&game, game.player);
-    // Walking on does not put the harm off.
-    game.live(1_500);
+    // Each step puts the harm off, and it ends after five hits.
+    game.live(3_500);
     game.place(at(7, 5));
-    assert!(ill(&game, game.player, Ailment::Drown));
-    game.live(800);
+    game.live(3_500);
+    assert_eq!(before, health(&game, game.player));
+    game.live(1_000);
     assert_eq!(before - health(&game, game.player), 20);
+    full(&game);
+    let before = health(&game, game.player);
+    game.live(30_000);
+    assert!(!ill(&game, game.player, Ailment::Drown));
+    let lost = before - health(&game, game.player);
+    assert!((60..=80).contains(&lost), "{lost}");
+    game.place(at(6, 5));
+    assert!(ill(&game, game.player, Ailment::Drown));
     game.place(at(5, 5));
     assert!(!ill(&game, game.player, Ailment::Drown));
 
@@ -253,8 +262,8 @@ fn traps_close_and_hurt() {
     let mut game = start();
     for (trap, into, least, most) in [
         (2145, 2146, 50, 100),
-        (3482, 3481, 15, 30),
-        (3944, 3945, 15, 30),
+        (3482, 3481, 30, 30),
+        (3944, 3945, 30, 30),
     ] {
         for place in [at(6, 5), at(6, 13)] {
             full(&game);
@@ -270,8 +279,12 @@ fn traps_close_and_hurt() {
                 assert!(game.types_at(place).contains(&into), "{trap}");
             }
             game.place(at(5, 5));
-            let again = trap != 3482 || place.y > 1_011;
+            let again = trap == 2145 || place.y > 1_011;
             assert_eq!(game.types_at(place).contains(&trap), again, "{trap}");
+            if trap == 3944 {
+                game.live(151_000);
+                assert!(game.types_at(place).contains(&trap));
+            }
             act(
                 &game,
                 &format!(
@@ -281,6 +294,13 @@ fn traps_close_and_hurt() {
             );
         }
     }
+
+    // Something thrown on a jungle maw closes it.
+    game.lay(3944, 1, at(8, 7));
+    game.lay(3031, 1, at(6, 7));
+    game.place(at(6, 6));
+    drag(&mut game, 3031, at(6, 7), Spot::Tile(at(8, 7)), 1);
+    assert!(game.types_at(at(8, 7)).contains(&3945));
 
     // Picking an open one up closes it.
     game.lay(3482, 1, at(7, 5));

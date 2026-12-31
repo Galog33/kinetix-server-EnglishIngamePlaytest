@@ -41,6 +41,8 @@ local DEEP = { 5404, 5405, 5406, 5407, 5408, 5409, 5743, 5764, 8755, 8756, 8757,
 local HEAD = 1
 local breathes = { [5460] = true, [11585] = true, [13995] = true } -- helmets
 local FASTER = 260
+local HITS = { 20, 20, 20, 20, 20 } -- without a helmet
+local EVERY = 4 -- seconds
 local SLOT = 5404 -- of the haste, so that leaving does not end that of a spell
 
 local DIVER, STEPS = "Deep Sea Diver", 1000000
@@ -69,10 +71,11 @@ on.step_in({
 		if math.random(10) == 1 then
 			world.effect(step.position, "bubbles")
 		end
-		-- Walking under water does not put the next harm off.
-		if not player:is_ill("drowning") then
-			player:sicken({ ill = "drowning", each = 20, every = 2 })
-		end
+		-- It hurts who stands still, and each step begins anew.
+		-- ASSUMED(15.40): the wiki tells the five hits and the four seconds, and
+		-- players that it stops after them until one moves.
+		player:cure("drowning")
+		player:sicken({ ill = "drowning", hits = HITS, every = EVERY })
 	end,
 })
 
