@@ -113,7 +113,7 @@ const SAID: &[(&str, &str)] = &[
     ("!online", "2 players online"),
     ("!serverinfo", ""),
     ("!time", "and the time is"),
-    ("!vip", "premium time"),
+    ("!premium", "premium time"),
     ("!position", "32369, 32241, 7"),
     ("!flask on", "will not receive flasks"),
     ("!reward", ""),

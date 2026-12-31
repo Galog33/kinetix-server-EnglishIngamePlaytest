@@ -313,6 +313,7 @@ impl World {
                 .iter()
                 .map(|(more, _)| 1.0 + f64::from(*more) / 10_000.0)
                 .product::<f64>();
+            let luck = luck * owner.map_or(1.0, |(owner, _, _)| self.premium_loot(owner));
             let instance = self.instance_loot(position);
             let by_gut = self.fill(
                 container,

@@ -408,6 +408,43 @@ fn hunting_gives_experience_and_loot_and_the_monster_comes_back() {
 }
 
 #[test]
+fn monsters_return_as_fast_as_the_owner_says_but_bosses_do_not() {
+    let returns = |rate: f64, is_boss: bool| {
+        let mut world = world(&[]);
+        world.rules.rate_spawn = rate;
+        let mut kind = rat();
+        if is_boss {
+            kind.boss = Some(kinetix_game::Boss::default());
+        }
+        world.define_monster(kind);
+        world.populate(&[Spawn {
+            name: "Rat".into(),
+            position: at(10, 10),
+            seconds: 40,
+            others: Vec::new(),
+        }]);
+        let prey = world.creatures_at(at(10, 10)).next().unwrap();
+        world.strike(None, Aim::Creature(prey), &hurt(5_000));
+        live(&mut world, 1);
+        let start = world.now();
+        while world.creatures_at(at(10, 10)).next().is_none() {
+            live(&mut world, 1);
+        }
+        (world.now() - start) / 1_000
+    };
+    let near = |seconds: u64, expected: u64| seconds.abs_diff(expected) <= 2;
+    for (rate, is_boss, expected) in [
+        (1.0, false, 40),
+        (2.0, false, 20),
+        (0.5, false, 80),
+        (2.0, true, 40),
+    ] {
+        let seconds = returns(rate, is_boss);
+        assert!(near(seconds, expected), "{rate}, {is_boss}: {seconds}");
+    }
+}
+
+#[test]
 fn a_place_gives_someone_else_now_and_then() {
     let mut world = world(&[]);
     let mut wolf = rat();
@@ -1563,6 +1600,70 @@ fn killing_without_reason_ends_in_a_red_skull() {
     let player = world.creature(one).unwrap().player().unwrap();
     assert_eq!((player.kills.len(), player.skull), (3, Skull::Red));
     assert!(player.skull_until > world.unix_time());
+}
+
+#[test]
+fn the_owner_says_how_many_kills_give_a_red_skull() {
+    let (mut world, one, other) = duel();
+    world.rules.day_kills_to_red_skull = 2;
+    assert_eq!(world.unjustified(one).map(|it| it.1), [2, 5, 10]);
+    for expected in [Skull::White, Skull::Red, Skull::Red, Skull::Black] {
+        world.strike(Some(one), Aim::Creature(other), &hurt(100_000));
+        live(&mut world, 1);
+        world.take_fallen();
+        live(&mut world, 1);
+        let player = world.creature(one).unwrap().player().unwrap();
+        assert_eq!(player.skull, expected, "{} kills", player.kills.len());
+    }
+}
+
+#[test]
+fn the_owner_says_from_which_level_players_fight() {
+    let (mut world, one, other) = duel();
+    assert!(world.may_harm(one, other).is_ok());
+    world.rules.protection_level = 50;
+    assert!(world.may_harm(one, other).is_ok(), "both are of this level");
+    world.rules.protection_level = 51;
+    let refused = world.may_harm(one, other);
+    assert_eq!(refused, Err(Refusal::CannotAttackPlayer));
+}
+
+#[test]
+fn premium_accounts_get_more_only_if_the_owner_says_so() {
+    let hunted = |premium_until: u32, percent: u16| {
+        let mut world = world(&[]);
+        world.rules.premium_bonus_exp = percent;
+        world.rules.premium_bonus_loot = percent;
+        world.rules.premium_bonus_skill = percent;
+        let mut prey = rat();
+        // Always there with twice the chance, and never as it is.
+        prey.loot[0].chance = Drop::ALWAYS / 2;
+        world.define_monster(prey);
+        let hero = world.add_creature(knight("Hero", 1, 200, at(5, 5)));
+        let player = world.creature_mut(hero).unwrap().player_mut().unwrap();
+        player.premium_until = premium_until;
+        player.stamina_minutes = 2_000;
+        let (exp, tries) = (player.experience, player.skills[2].tries);
+        world.train(hero, 2, 10);
+        let mut found = 0;
+        for _ in 0..40 {
+            let prey = world.create_monster("rat", at(6, 5), None, true).unwrap();
+            world.strike(Some(hero), Aim::Creature(prey), &hurt(5_000));
+            let events = live(&mut world, 1);
+            let told = told(&events, MessageKind::Loot);
+            found += told.iter().filter(|it| it.contains("150 gold")).count();
+        }
+        let player = world.creature(hero).unwrap().player().unwrap();
+        let learned = (player.experience - exp) / 40;
+        (learned, player.skills[2].tries - tries, found)
+    };
+    let usual = hunted(u32::MAX, 0);
+    assert_eq!((usual.0, usual.1), (20_000, 10));
+    assert!((8..=32).contains(&usual.2), "{usual:?}");
+    let without = hunted(0, 100);
+    assert_eq!((without.0, without.1), (20_000, 10));
+    assert!((8..=32).contains(&without.2), "{without:?}");
+    assert_eq!(hunted(u32::MAX, 100), (40_000, 20, 40));
 }
 
 #[test]

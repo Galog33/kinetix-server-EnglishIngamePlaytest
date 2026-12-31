@@ -18,7 +18,7 @@ use crate::{
     event::{Dealt, Mark, Named},
     heed::{Heeds, Hurt, Origin},
     monster::Race,
-    pvp::{PROTECTION_LEVEL, Skull},
+    pvp::Skull,
     tier::{ONSLAUGHT, TierPower},
     wheel::Fervor,
 };
@@ -281,7 +281,8 @@ impl World {
             if peaceful(by) || peaceful(target) {
                 return Err(Refusal::NoPvpZone);
             }
-            if attacker_player.level < PROTECTION_LEVEL || victim_player.level < PROTECTION_LEVEL {
+            let least = self.rules.protection_level;
+            if attacker_player.level < least || victim_player.level < least {
                 return Err(Refusal::CannotAttackPlayer);
             }
             if self.now < attacker_player.settles_at && !self.has_attacked(other, one) {

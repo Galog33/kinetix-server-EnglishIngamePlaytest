@@ -25,6 +25,11 @@ const ECHO: u16 = 54_133;
 const RAT: u16 = 21;
 
 fn start() -> Game {
+    start_after("")
+}
+
+/// With a script that runs before the server opens to players.
+fn start_after(first: &str) -> Game {
     let content = common::content();
     let read = |path: &str| fs::read(content.join(path)).unwrap();
     let mut types = ItemTypes::from_appearances(&read("items/appearances.dat")).unwrap();
@@ -43,6 +48,7 @@ fn start() -> Game {
     };
     game.engine.load(&folders).unwrap();
     assert!(game.world.borrow_mut().populate(&monsters).0 > 50_000);
+    game.engine.run_old("first", first).unwrap();
     game.engine.startup(game.now);
     game.world.borrow_mut().equip(game.player, Vec::new());
     assert!(game.engine.login(game.player, game.now));
@@ -134,6 +140,18 @@ impl Game {
         self.engine.settle(self.now);
         self.told()
     }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn there_is_none_if_the_owner_says_so() {
+    let game = start_after(
+        "local real = configManager.getBoolean
+        function configManager.getBoolean(key)
+            return key ~= configKeys.ECHO_RAIDS_ENABLED and real(key)
+        end",
+    );
+    assert_eq!(game.echoes(), []);
 }
 
 #[test]

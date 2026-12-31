@@ -369,6 +369,15 @@ fn a_box_has_pages_and_the_depot_a_limit() {
     shift(&mut world, me, place(2, 3), ROCK, 1, place(1, 1));
     assert_eq!(refusal(&mut world), None);
     assert_eq!(world.depot_count(me), 2_000);
+
+    // The owner of the server gives more room.
+    world.rules.free_depot_limit = 2_001;
+    shift(&mut world, me, place(5, 0), ROCK, 1, place(2, 0));
+    assert_eq!(refusal(&mut world), None);
+    assert_eq!(world.depot_count(me), 2_001);
+    // With less than there is, nothing is lost.
+    world.rules.free_depot_limit = 10;
+    assert_eq!(world.depot_count(me), 2_001);
 }
 
 #[test]

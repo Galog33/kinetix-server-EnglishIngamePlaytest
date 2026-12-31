@@ -70,7 +70,7 @@ local function call_familiar(cast, id)
 	if not familiars.call(player, minutes * 60) then
 		return cast:refuse("There is not enough room.")
 	end
-	local sooner = player:is_vip() and math.min(setting("vipFamiliarTimeCooldownReduction"), minutes) or 0
+	local sooner = player:is_premium() and math.min(setting("premiumFamiliarCooldownReduction"), minutes) or 0
 	player:wait_for_spell(id, (minutes * 2 - sooner) * 60 / setting("rateSpellCooldown"))
 	return true
 end

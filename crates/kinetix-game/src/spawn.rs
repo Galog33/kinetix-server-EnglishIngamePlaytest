@@ -416,7 +416,17 @@ impl World {
             // Bosses take as long as always.
             let whole = match cradle.kind.boss {
                 Some(_) => whole,
-                None => self.festivity.wait(whole),
+                None => {
+                    let whole = self.festivity.wait(whole);
+                    // Never negative, and the conversion stops at the limits.
+                    #[allow(
+                        clippy::cast_possible_truncation,
+                        clippy::cast_precision_loss,
+                        clippy::cast_sign_loss
+                    )]
+                    let whole = (whole as f64 / self.rules.rate_spawn) as u64;
+                    whole
+                }
             };
             let whole = if cradle.hastened { whole / 2 } else { whole };
             // The creature of the day returns twice as fast (CipSoft on the

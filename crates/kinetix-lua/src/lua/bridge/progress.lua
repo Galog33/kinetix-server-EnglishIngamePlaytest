@@ -109,7 +109,7 @@ end
 ------------------------------------------------------------------------ itself
 
 -- Whether it pays for what is only for those with premium.
-function Player:is_vip()
+function Player:is_premium()
 	return (native.creature(self, "premium_until") or 0) > os.time()
 end
 

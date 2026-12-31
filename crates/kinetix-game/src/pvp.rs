@@ -8,16 +8,11 @@ use crate::{
     Refusal, World, blame::WHOLE,
 };
 
-/// Below it nobody attacks or is attacked by players.
-/// ASSUMED(15.40): as in the published manual.
-pub(crate) const PROTECTION_LEVEL: u32 = 8;
 /// A fight ends this long after its last blow.
 pub(crate) const FIGHT_MS: u32 = 60_000;
 /// And this long after killing a player.
 const KILLER_MS: u32 = 15 * 60_000;
 const DAY: u64 = 24 * 60 * 60;
-/// Unjustified kills that lead to a red skull, and in how many days.
-const TOO_MANY: [(u64, u32); 3] = [(1, 3), (7, 5), (30, 10)];
 const RED_SECONDS: u64 = 30 * DAY;
 const BLACK_SECONDS: u64 = 45 * DAY;
 
@@ -263,7 +258,7 @@ impl World {
         let now = self.unix_time();
         // With one of the lasting marks, the bars tell how far the next is.
         let times = if player.skull >= Skull::Red { 2 } else { 1 };
-        TOO_MANY.map(|(days, limit)| {
+        self.rules.red_skull().map(|(days, limit)| {
             let limit = limit * times * u32::from(WHOLE);
             let sum = player.murdered(now, days);
             let percent = (sum * 100 / limit).min(100);
@@ -311,6 +306,7 @@ impl World {
         }
         let name = self.named(victim).map(|named| named.name);
         let unix = self.unix_time();
+        let too_many = self.rules.red_skull();
         let Some(player) = self.creatures.get_mut(who).and_then(Creature::player_mut) else {
             return;
         };
@@ -318,7 +314,7 @@ impl World {
         player.kills.retain(|kill| kill.at > oldest);
         player.kills.push(Murder { at: unix, part });
         let reaches = |times: u32| {
-            TOO_MANY.iter().any(|&(days, limit)| {
+            too_many.iter().any(|&(days, limit)| {
                 player.murdered(unix, days) >= limit * times * u32::from(WHOLE)
             })
         };

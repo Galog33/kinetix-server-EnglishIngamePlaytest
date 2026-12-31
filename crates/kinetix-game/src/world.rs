@@ -165,6 +165,7 @@ pub struct World {
     /// Nothing if this world sells no characters.
     pub bazaar: Option<kinetix_data::bazaar::BazaarRules>,
     pub house_rules: kinetix_data::houses::HouseRules,
+    pub rules: kinetix_data::rules::WorldRules,
     /// Nothing if guilds are not founded nor changed in this world.
     pub guild_rules: Option<kinetix_data::guilds::GuildRules>,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,

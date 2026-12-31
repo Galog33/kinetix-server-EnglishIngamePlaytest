@@ -200,7 +200,7 @@ impl World {
             return self.house_at(creature.position).is_some();
         };
         let flags = self.tile_flags(creature.position);
-        let level = crate::pvp::PROTECTION_LEVEL;
+        let level = self.rules.protection_level;
         if flags & (zone::PROTECTION | zone::NO_PVP) != 0
             || other.level < level
             || player.level < level

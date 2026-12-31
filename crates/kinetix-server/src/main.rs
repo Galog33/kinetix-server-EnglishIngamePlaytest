@@ -43,6 +43,7 @@ use kinetix_data::{
     proficiency::Proficiencies,
     raids::{self, Raid},
     rewards::RewardRules,
+    rules::WorldRules,
     spawns::{self, Spawn},
     tasks::TaskRules,
     zones,
@@ -415,7 +416,9 @@ fn load_world(files: &config::Data) -> Result<World> {
         world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
     }
     if let Some(path) = there(files.folder.join("settings.toml")) {
-        world.house_rules = understood(houses::HouseRules::read(&text(&path)?), &path)?;
+        let settings = text(&path)?;
+        world.house_rules = understood(houses::HouseRules::read(&settings), &path)?;
+        world.rules = understood(WorldRules::read(&settings), &path)?;
     }
     let bazaar = files.folder.join("systems/char-bazaar/char-bazaar.toml");
     if let Some(path) = there(bazaar) {

@@ -27,6 +27,7 @@ pub mod provisions;
 pub mod quests;
 pub mod raids;
 pub mod rewards;
+pub mod rules;
 pub mod sales;
 pub mod spawns;
 pub mod tasks;

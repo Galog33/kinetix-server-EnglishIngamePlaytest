@@ -186,6 +186,20 @@ fn a_setting_that_cannot_be_is_told() {
 }
 
 #[test]
+fn a_setting_of_before_does_not_stop_the_server() {
+    let folders = canary("settings_before", "");
+    let own = folders.ported.as_ref().unwrap();
+    let before = "vipBonusExp = 10\nrateBossHealth = 2.0\nhouseBuyLevel = 8";
+    fs::write(own.join("settings.toml"), before).unwrap();
+    let game = game();
+    game.engine.load(&folders).unwrap();
+    // It does nothing, and what replaced it stays as it comes.
+    let source = "assert(setting('premiumBonusExp') == 0 and setting('houseBuyLevel') == 8)
+        assert(setting('protectionLevel') == 8)";
+    game.engine.run("before", source).unwrap();
+}
+
+#[test]
 fn the_owner_chooses_what_the_pouch_takes() {
     for (name, settings, mode) in [
         ("pouch_unsaid", "houseBuyLevel = 8", PouchMode::Gold),

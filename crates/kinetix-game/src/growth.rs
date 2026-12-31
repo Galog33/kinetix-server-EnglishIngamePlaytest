@@ -587,7 +587,7 @@ impl World {
         let hundredths = |rate: f64| u16::try_from(times(100, rate)).unwrap_or(u16::MAX);
         let rest = player.restedness(self.unix_time());
         (
-            hundredths(self.rates.experience_at(player.level) * self.feast(id)),
+            hundredths(self.teaches(player) * self.feast(id)),
             hundredths(rest),
         )
     }
@@ -597,14 +597,48 @@ impl World {
     #[must_use]
     pub fn level_rate(&self, id: CreatureId) -> u16 {
         let player = self.creature(id).and_then(Creature::player);
-        let rate = player.map_or(1.0, |player| self.rates.experience_at(player.level));
+        let rate = player.map_or(1.0, |player| self.teaches(player));
         u16::try_from(times(100, rate)).unwrap_or(u16::MAX)
     }
 
-    /// How many times the usual the skills and the magic level grow today.
+    /// How many times the usual the world teaches a player.
+    fn teaches(&self, player: &crate::Player) -> f64 {
+        let more = self.premium_more(player, self.rules.premium_bonus_exp);
+        self.rates.experience_at(player.level) * more
+    }
+
+    /// What a bonus of premium accounts, in percent, multiplies for a player.
+    fn premium_more(&self, player: &crate::Player, percent: u16) -> f64 {
+        match player.is_premium(self.unix_time()) {
+            true => 1.0 + f64::from(percent) / 100.0,
+            false => 1.0,
+        }
+    }
+
+    /// How many times more likely the loot of a player is for its premium.
+    pub(crate) fn premium_loot(&self, id: CreatureId) -> f64 {
+        let player = self.creature(id).and_then(Creature::player);
+        player.map_or(1.0, |player| {
+            self.premium_more(player, self.rules.premium_bonus_loot)
+        })
+    }
+
+    /// How many times the usual the loot of a player is, without what takes
+    /// place today.
     #[must_use]
-    pub fn training_rates(&self) -> (f64, f64) {
-        let today = self.festivity.skill();
+    pub fn loot_rate(&self, id: CreatureId) -> f64 {
+        self.rates.loot * self.premium_loot(id)
+    }
+
+    /// How many times the usual the skills and the magic level of a player
+    /// grow today.
+    #[must_use]
+    pub fn training_rates(&self, id: CreatureId) -> (f64, f64) {
+        let player = self.creature(id).and_then(Creature::player);
+        let more = player.map_or(1.0, |player| {
+            self.premium_more(player, self.rules.premium_bonus_skill)
+        });
+        let today = self.festivity.skill() * more;
         (self.rates.skill * today, self.rates.magic * today)
     }
 
@@ -674,7 +708,7 @@ impl World {
         // multiplies. Players measured it.
         let more = player.boosts().percent() + u32::from(self.rates.head_start(player.level));
         let more = f64::from(more + u32::from(prey)) / 100.0;
-        let rate = self.rates.experience_at(player.level) * rest;
+        let rate = self.teaches(player) * rest;
         let rate = rate * (self.feast_for(id, race) + more);
         let hazard = match from.is_hazardous {
             true => self.hazard_experience(id),
@@ -819,7 +853,7 @@ impl World {
 
     /// Counts tries towards the next level of a skill.
     pub fn train(&mut self, id: CreatureId, skill: usize, tries: u64) {
-        let tries = times(tries, self.rates.skill * self.festivity.skill());
+        let tries = times(tries, self.training_rates(id).0);
         self.train_tries(id, skill, tries);
     }
 
@@ -1078,7 +1112,7 @@ impl World {
 
     /// Counts mana as if it had been spent on spells.
     pub fn study(&mut self, id: CreatureId, mana: u64) {
-        let mana = times(mana, self.rates.magic * self.festivity.skill());
+        let mana = times(mana, self.training_rates(id).1);
         self.study_mana(id, mana);
     }
 

@@ -159,7 +159,7 @@ impl World {
             let draw = Draw {
                 // Double loot does not reach these bosses; they have an event
                 // of their own.
-                factor: factor * self.festivity.boss_loot() * instance,
+                factor: factor * self.festivity.boss_loot() * instance * self.premium_loot(who),
                 unique: order == 0,
                 odds: own.map_or(&[], |(_, odds)| odds),
                 ..Draw::usual()
