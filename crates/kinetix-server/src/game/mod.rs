@@ -1042,6 +1042,9 @@ impl Game {
             ClientMessage::ComeBack => {
                 let _ = self.scripts.receive(id, 0x0F, &[], now);
             }
+            ClientMessage::ChooseVocation(vocation) => {
+                let _ = self.scripts.receive(id, 0x6E, &[vocation], now);
+            }
             ClientMessage::Extended(request) => self.answer_extended(id, request),
             ClientMessage::PingBack | ClientMessage::About => {}
         }

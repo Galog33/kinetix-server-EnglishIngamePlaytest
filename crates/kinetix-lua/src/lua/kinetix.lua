@@ -1086,9 +1086,29 @@ function on.come_back(run)
 	returns[#returns + 1] = kinetix.keep(run)
 end
 
-function before.packet(player, opcode)
+local choices = {}
+local CHOOSES = 0x6E -- the packet of the window with the vocations
+-- By how the client numbers them: knight, paladin, sorcerer, druid and monk.
+local CHOSEN = { 4, 3, 1, 2, 9 }
+
+-- Runs as a player confirms a vocation in the window that lesson 2 opens:
+-- `run(player, vocation)`. The client may send it at any time: the script has
+-- to check who may choose.
+function on.choose_vocation(run)
+	if type(run) ~= "function" then
+		fail("on.choose_vocation needs a function")
+	end
+	choices[#choices + 1] = kinetix.keep(run)
+end
+
+function before.packet(player, opcode, rest)
 	if opcode == COMES_BACK then
 		each_of(returns, "come_back", player)
+	elseif opcode == CHOOSES then
+		local vocation = CHOSEN[rest:byte()]
+		if vocation then
+			each_of(choices, "choose_vocation", player, vocation)
+		end
 	end
 end
 

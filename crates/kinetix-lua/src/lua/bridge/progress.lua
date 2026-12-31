@@ -123,6 +123,11 @@ function Player:show_lesson(number)
 	old(self):sendTutorial(whole(number, "number", 1, 255))
 end
 
+-- "Off to New Shores": it may leave the village where it began.
+function Player:show_new_shores()
+	old(self):sendGameEvent(GAME_EVENT_SIMPLE, GAME_EVENT_SIMPLE_LEAVE_NEWHAVEN)
+end
+
 -- Where its town takes those who die.
 function Player:temple()
 	local town = old(self):getTown()

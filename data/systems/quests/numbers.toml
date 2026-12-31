@@ -2545,6 +2545,12 @@ DawnportFourthShrine = 49106
 [quests.U14_15.TheWayOfTheMonk.Missions]
 TreeFoldPath = 49107
 
+[quests.Newhaven]
+Welcome = 60860
+Goblins = 60861
+GoblinsKilled = 60862
+Book = 60863
+
 [quests.BanutaSecretTunnel]
 DeeperBanutaShortcut = 51680
 

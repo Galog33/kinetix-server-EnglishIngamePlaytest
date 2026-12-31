@@ -115,6 +115,7 @@ end)
 | `on.kept(nome, ...)` | Muda algo guardado com `player:set_data(nome, valor)` |
 | `on.every(segundos, ...)` | De tempos em tempos |
 | `on.come_back` | Fecha a janela de morte sem ter morrido, como em certas missões |
+| `on.choose_vocation` | O jogador confirma uma vocação na janela que `player:show_lesson(2)` abre: `player`, `vocation`. O cliente pode mandar a qualquer hora: o script confere quem pode |
 | `on.packet(número, ...)` | Chega um pacote que o cliente oficial não tem. Só para quem mudou o cliente |
 | `on.daily(hora, minuto, ...)` | Todo dia. No lugar da hora pode ir o nome de uma opção de `settings.toml` |
 

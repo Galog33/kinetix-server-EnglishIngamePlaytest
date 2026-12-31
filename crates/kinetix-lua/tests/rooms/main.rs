@@ -35,6 +35,7 @@ mod lions_rock;
 mod lone_bosses;
 mod make_believe;
 mod new_frontier;
+mod newhaven;
 mod odd_quests;
 mod oramond;
 mod percht_queen;
