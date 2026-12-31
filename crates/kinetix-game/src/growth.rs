@@ -785,6 +785,7 @@ impl World {
             return;
         }
         self.outgrow_blessing(id, before, level);
+        self.after_wearing(id);
         self.mark_quiver(id);
         self.refresh_limits(id);
         if let Some(creature) = self.creatures.get_mut(id) {
