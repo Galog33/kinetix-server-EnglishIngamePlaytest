@@ -15,7 +15,6 @@ use crate::{
     Affliction, Area, Creature, CreatureId, GameEvent, Moment, Origin, Refusal, World,
     agenda::Due,
     combat::{Aim, Blow, Strike, effect},
-    inventory::slot,
     item::Place,
     pvp::Skull,
 };
@@ -555,12 +554,7 @@ impl World {
 
     /// The inside of the quiver a player wears, if its vocation can use it.
     pub(crate) fn quiver_of(&self, id: CreatureId) -> Option<crate::ContainerId> {
-        let vocation = self.creature(id)?.player()?.vocation;
-        let item = self.worn_item(id, slot::RIGHT_HAND, None)?;
-        self.types.get(item.type_id).filter(|kind| kind.quiver)?;
-        let gear = self.types.gear(item.type_id);
-        item.contents
-            .filter(|_| gear.is_none_or(|gear| gear.vocations.allow(vocation)))
+        self.equipped_quiver(id)
     }
 
     /// Whether elemental imbuements change what this ammunition does. They do

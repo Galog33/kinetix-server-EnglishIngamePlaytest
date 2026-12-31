@@ -82,7 +82,10 @@ impl World {
 
     /// Shows the quiver in use again, as the number on it may be another.
     pub(crate) fn mark_quiver(&mut self, id: CreatureId) {
-        if self.quiver_of(id).is_some() {
+        if self
+            .worn_item(id, slot::RIGHT_HAND, None)
+            .is_some_and(|item| self.types.get(item.type_id).is_some_and(|kind| kind.quiver))
+        {
             let slot = slot::RIGHT_HAND;
             self.tell_once(GameEvent::WornChanged { id, slot });
         }

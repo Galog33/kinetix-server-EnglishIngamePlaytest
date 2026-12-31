@@ -1325,6 +1325,7 @@ fn a_quiver_in_use_tells_what_can_be_shot_from_it() {
     });
     let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
     let other = world.add_creature(knight("Other", 2, 20, at(5, 9)));
+    world.set_vocation(hero, 3);
     let mut items = archery(ARROW, 20);
     items.push(StoredItem {
         place: items[2].place,
@@ -1466,6 +1467,7 @@ fn a_shield_stops_arrows_for_characters_only() {
     let hurt = |shielding, shield: bool, arrow| {
         let mut world = world(&[]);
         let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+        world.set_vocation(hero, 3);
         world.equip(hero, archery(arrow, 100));
         let mut other = knight("Other", 2, 100, at(9, 5));
         let CreatureKind::Player(player) = &mut other.kind else {
@@ -1494,6 +1496,7 @@ fn a_shield_stops_arrows_for_characters_only() {
         ..rat()
     });
     let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    world.set_vocation(hero, 3);
     world.equip(hero, archery(ARROW, 100));
     let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
     world.attack(hero, Some(rat));
@@ -1514,6 +1517,7 @@ fn an_arrow_of_ice_hurts_with_ice_alone() {
             ..rat()
         });
         let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+        world.set_vocation(hero, 3);
         world.equip(hero, archery(arrow, 20));
         let rat = world.create_monster("Rat", at(8, 5), None, true).unwrap();
         world.attack(hero, Some(rat));
@@ -1532,6 +1536,7 @@ fn shooting_spends_arrows() {
         ..rat()
     });
     let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    world.set_vocation(hero, 3);
     world.equip(hero, archery(ARROW, 20));
     let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
     world.attack(hero, Some(rat));
@@ -1544,6 +1549,61 @@ fn shooting_spends_arrows() {
     let left = world.count_carried(hero, ARROW, None);
     assert_eq!(left as usize, 20 - shots);
     assert!(world.creature(rat).unwrap().health() < 10_000);
+}
+
+#[test]
+fn without_quiver_a_refill_hotkey_leaves_legacy_ammo_untouched() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 100_000,
+        speed: 0,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 150, at(5, 5)));
+    world.set_vocation(hero, 3);
+    world.equip(
+        hero,
+        vec![item(BOW, slot::LEFT_HAND, 1), item(ARROW, slot::EXTRA, 20)],
+    );
+    world.equip_by_key(hero, ARROW, None);
+    let rat = world.create_monster("Rat", at(8, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    assert!(
+        !live(&mut world, 5)
+            .iter()
+            .any(|e| matches!(e, GameEvent::Missile { .. }))
+    );
+    assert_eq!(world.count_carried(hero, ARROW, None), 20);
+    assert!(
+        world
+            .belongings(hero)
+            .iter()
+            .any(|it| it.type_id == ARROW && it.place == kinetix_core::ItemPlace::Body(slot::EXTRA))
+    );
+}
+
+#[test]
+fn a_refill_moves_legacy_ammunition_into_an_eligible_quiver() {
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 150, at(5, 5)));
+    world.set_vocation(hero, 3);
+    let mut items = archery(DRILL, 5);
+    items.push(item(ARROW, slot::EXTRA, 20));
+    world.equip(hero, items);
+    let inside = world.worn(hero, slot::RIGHT_HAND).unwrap().inside.unwrap();
+    world.equip_by_key(hero, ARROW, None);
+    let saved = world.belongings(hero);
+    let quiver = saved.iter().find(|it| it.type_id == QUIVER).unwrap();
+    let arrow = saved.iter().find(|it| it.type_id == ARROW).unwrap();
+    assert_eq!(arrow.place, kinetix_core::ItemPlace::Inside(quiver.id));
+    assert_eq!(world.marks_seen(hero, inside).ammunition, Some(25));
+    world.take_events();
+    world.set_vocation(hero, 4);
+    assert_eq!(world.marks_seen(hero, inside).ammunition, None);
+    assert!(world.take_events().contains(&GameEvent::WornChanged {
+        id: hero,
+        slot: slot::RIGHT_HAND
+    }));
 }
 
 fn duel() -> (World, CreatureId, CreatureId) {
@@ -2953,6 +3013,7 @@ fn practice_teaches_nothing_and_spends_no_arrows() {
     kind.max_health = 100_000;
     world.define_monster(kind);
     let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
+    world.set_vocation(hero, 3);
     world.equip(hero, archery(ARROW, 20));
     let prey = world.create_monster("Rat", at(8, 5), None, true).unwrap();
     let skills = |world: &World| world.creature(hero).unwrap().player().unwrap().skills;

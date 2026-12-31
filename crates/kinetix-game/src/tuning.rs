@@ -110,6 +110,7 @@ impl World {
             self.refresh_limits(id);
             self.tell_once(GameEvent::SkillsChanged { id });
             self.emit(GameEvent::HealthChanged { id });
+            self.mark_quiver(id);
         }
     }
 
