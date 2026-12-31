@@ -324,6 +324,21 @@ fn coins_in_the_pouch_pay_after_those_at_hand() {
 }
 
 #[test]
+fn larger_coins_at_hand_pay_before_small_ones_in_the_pouch() {
+    let mut world = world(PouchMode::Gold);
+    let id = ana(&mut world, &[(GOLD, 100)]);
+    world.give(id, PLATINUM, 2).unwrap();
+    world.pay(id, 40, false).unwrap();
+    // The change comes back to the backpack.
+    assert_eq!(kept(&world, id), [(GOLD, 100)]);
+    assert_eq!(world.count_carried(id, PLATINUM, None), 1);
+    assert_eq!(world.count_carried(id, GOLD, None), 60);
+    // Together they are only just enough.
+    world.pay(id, 260, false).unwrap();
+    assert_eq!((world.purse(id), world.bank(id)), (0, 0));
+}
+
+#[test]
 fn a_loot_pouch_takes_loot_but_nothing_else_by_hand() {
     let mut world = world(LOOT);
     let id = ana(&mut world, &[]);

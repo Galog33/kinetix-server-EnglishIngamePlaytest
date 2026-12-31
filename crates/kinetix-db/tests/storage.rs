@@ -1811,12 +1811,14 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
 async fn an_account_has_one_main_character(fixture: &Fixture) {
     let Opened { storage, task, .. } = Storage::start(fixture.database().await).await.unwrap();
     set_coins(fixture, 2, 0, 1_000).await;
-    // Beto has a sister and one who was deleted; he is the main one.
+    // Beto has a sister, one who was deleted and one who is hidden; he is the
+    // main one.
     for query in [
         "INSERT INTO players (id, account_id, name, deletion, vocation, experience) \
-         VALUES (901, 2, 'Berta', 0, 6, 100), (902, 2, 'Gone', 5, 1, 0)",
+         VALUES (901, 2, 'Berta', 0, 6, 100), (902, 2, 'Gone', 5, 1, 0), \
+         (903, 2, 'Hilda', 0, 1, 0)",
         "INSERT INTO character_options (player_id, account_id, hidden, main) \
-         VALUES (2, 2, 1, 1), (1, 1, 0, 1)",
+         VALUES (2, 2, 0, 1), (1, 1, 0, 1), (903, 2, 1, 0)",
     ] {
         let done = sqlx::query(query).execute(&fixture.website).await;
         done.unwrap();
@@ -1840,8 +1842,9 @@ async fn an_account_has_one_main_character(fixture: &Fixture) {
             ..bill(250, Goods::Main(name.into()))
         })
     };
-    // Not of the account, deleted, unknown, or already the main one: free.
-    for name in ["Ana", "Gone", "Nobody", "Beto"] {
+    // Not of the account, deleted, unknown, hidden, or already the main one:
+    // free.
+    for name in ["Ana", "Gone", "Nobody", "Hilda", "Beto"] {
         assert_eq!(choose(name).await.unwrap(), Charge::Gone, "{name}");
     }
     assert_eq!(storage.coins(2).await.unwrap(), coins(0, 1_000));
@@ -1860,12 +1863,13 @@ async fn an_account_has_one_main_character(fixture: &Fixture) {
     .unwrap();
     let expected = [
         (1, 1, false, true),
-        (2, 2, true, false),
+        (2, 2, false, false),
         (901, 2, false, true),
+        (903, 2, true, false),
     ];
     assert_eq!(options, expected);
     for query in [
-        "DELETE FROM players WHERE id IN (901, 902)",
+        "DELETE FROM players WHERE id IN (901, 902, 903)",
         "DELETE FROM character_options",
     ] {
         let done = sqlx::query(query).execute(&fixture.website).await;

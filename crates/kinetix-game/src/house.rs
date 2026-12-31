@@ -563,7 +563,8 @@ impl World {
     }
 
     /// Changes a list. Whoever is not invited any more has to leave.
-    /// ASSUMED(15.40): at once; the manual does not tell when.
+    /// At once, for the safety of the owner: a rule of ours, as the manual does
+    /// not tell when.
     pub fn write_house_list(&mut self, house: u32, list: HouseList, text: &str) {
         let Some(found) = self.houses.all.get_mut(&house) else {
             return;

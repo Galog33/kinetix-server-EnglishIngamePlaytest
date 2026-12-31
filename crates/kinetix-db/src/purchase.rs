@@ -311,14 +311,15 @@ pub(crate) async fn charge(
 }
 
 /// Makes a character the main one of its account, the way the website does.
-/// False if it is not of the account or already is.
+/// False if it is not of the account, already is, or is hidden, as the manual
+/// tells.
 async fn make_main(
     connection: &mut MySqlConnection,
     account: u32,
     name: &str,
 ) -> Result<bool, sqlx::Error> {
     let row = sqlx::query(
-        "SELECT p.id, COALESCE(o.main, 0) AS main FROM players p \
+        "SELECT p.id, COALESCE(o.main, 0) + COALESCE(o.hidden, 0) AS barred FROM players p \
          LEFT JOIN character_options o ON o.player_id = p.id \
          WHERE p.name = ? AND p.account_id = ? AND p.deletion = 0 FOR UPDATE",
     )
@@ -328,7 +329,7 @@ async fn make_main(
     .await?;
     let Some(row) = row else { return Ok(false) };
     let character: u32 = number(&row, "id")?;
-    if number::<i64>(&row, "main")? != 0 {
+    if number::<i64>(&row, "barred")? != 0 {
         return Ok(false);
     }
     sqlx::query("UPDATE character_options SET main = 0 WHERE account_id = ? AND player_id <> ?")
@@ -347,7 +348,7 @@ async fn make_main(
     Ok(true)
 }
 
-/// The characters of an account, without its main one. Those that already
+/// The characters of an account that may become its main one. Those that already
 /// played here are told as they are now, not as the website made them.
 pub(crate) async fn siblings(
     database: &Database,
@@ -361,6 +362,7 @@ pub(crate) async fn siblings(
          LEFT JOIN {game}.characters c ON c.id = p.id \
          LEFT JOIN {options} o ON o.player_id = p.id \
          WHERE p.account_id = ? AND p.deletion = 0 AND COALESCE(o.main, 0) = 0 \
+         AND COALESCE(o.hidden, 0) = 0 \
          ORDER BY p.name"
     );
     let rows = sqlx::query(AssertSqlSafe(query))
