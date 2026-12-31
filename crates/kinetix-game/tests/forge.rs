@@ -462,6 +462,7 @@ fn slivers_double_while_loot_does() {
         let year = include_str!("../../../data/systems/events/events.toml");
         world.festivals = Arc::new(kinetix_data::festivals::read(year).unwrap());
         let day = kinetix_core::Day::read(day).unwrap();
+        world.set_server_save(day.at(10, 0, 0).unix() % 86_400);
         world.set_epoch(day.at(12, 0, 0).unix());
         world.renew_festivals();
         world.define_monster(MonsterKind {
@@ -500,6 +501,6 @@ fn slivers_double_while_loot_does() {
         }
         count
     };
-    assert_eq!(slivers("2026-12-18"), 5);
-    assert_eq!(slivers("2026-12-20"), 10);
+    assert_eq!(slivers("2026-12-17"), 5);
+    assert_eq!(slivers("2026-12-18"), 10);
 }
