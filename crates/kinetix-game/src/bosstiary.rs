@@ -84,6 +84,11 @@ pub struct Boosted {
 /// Where the website reads what was chosen for today, as a name and a race.
 const TODAYS_CREATURE: &str = "boosted.creature";
 const TODAYS_BOSS: &str = "boosted.boss";
+/// The last day of each creature that was the one of the day, by its race.
+const PAST_CREATURES: &str = "boosted.past";
+/// Days a creature waits before its next one (CipSoft on the forum of
+/// tibia.com, October 2018).
+const DAYS_BETWEEN: u32 = 30;
 
 /// Points that open the second place.
 pub const SECOND_PLACE: u32 = 1500;
@@ -145,7 +150,12 @@ impl World {
         let beasts = self.beasts().filter(|(beast, kind)| {
             kind.experience > 0 && self.may_draw(Draw::CreatureOfTheDay, beast.race)
         });
-        let beasts: Vec<_> = beasts.map(|(beast, _)| beast.race).collect();
+        let mut beasts: Vec<_> = beasts.map(|(beast, _)| beast.race).collect();
+        let mut past = self.past_creatures(day);
+        // Few kinds in the world may leave nobody else.
+        if beasts.iter().any(|race| !past.contains_key(race)) {
+            beasts.retain(|race| !past.contains_key(race));
+        }
         let bosses = self.bosses().filter(|boss| boss.rank == BossRank::Archfoe);
         let bosses: Vec<_> = bosses.map(|boss| boss.race).collect();
         self.boosted = Boosted {
@@ -153,6 +163,14 @@ impl World {
             boss: chance.pick(&bosses).copied().unwrap_or(0),
             day,
         };
+        if self.boosted.beast != 0 {
+            past.insert(self.boosted.beast, day);
+        }
+        let past = past
+            .into_iter()
+            .map(|(race, day)| (race.to_string(), Data::Whole(day.into())));
+        self.data
+            .set(PAST_CREATURES, Some(Data::Map(past.collect())));
         let creature = self.beast(self.boosted.beast).map(|it| it.name.clone());
         let boss = self.boss(self.boosted.boss).map(|it| it.name.clone());
         for (place, name, race) in [
@@ -167,6 +185,20 @@ impl World {
             });
             self.data.set(place, told);
         }
+    }
+
+    /// Creatures that had their day too recently, and when. The one of `day` is
+    /// left out, so that starting again on it changes nothing.
+    fn past_creatures(&self, day: u32) -> BTreeMap<u16, u32> {
+        let Some(Data::Map(past)) = self.data.get(PAST_CREATURES) else {
+            return BTreeMap::new();
+        };
+        let past = past.iter().filter_map(|(race, when)| {
+            let when = u32::try_from(when.whole()?).ok()?;
+            Some((race.parse().ok()?, when))
+        });
+        past.filter(|&(_, when)| when < day && day - when <= DAYS_BETWEEN)
+            .collect()
     }
 
     /// After each server save one boss may leave its place for free.

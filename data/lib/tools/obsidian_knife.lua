@@ -5,6 +5,7 @@
 -- of tourmaline and rockets that were lit.
 local tools, skinning = include("tools/common"), include("tools/skinning")
 local fireworks, items = include("items/fireworks"), include("items")
+local magic = include("events/colours_of_magic")
 
 ------------------------------------------------------------------- corpses
 
@@ -48,8 +49,7 @@ local corpses = {
 -- The world has luck with statues while Furb of Fun, one of the wizards of The
 -- Colours of Magic, rewards it.
 local function has_furbs_luck()
-	return world.data("colours-of-magic.winner") == "orange"
-		and time() < (tonumber(world.data("colours-of-magic.reward-until")) or 0)
+	return magic.winner() == "orange"
 end
 
 -- From 375 blocks, and 81 with Furb.

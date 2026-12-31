@@ -52,19 +52,19 @@ fn deeplings_stages() {
     day(&game, 2, 200, 2);
     day(&game, 3, 0, 2);
     day(&game, 4, 201, 3);
-    for one in 5..11 {
+    for one in 5..9 {
         day(&game, one, 0, 3);
     }
-    day(&game, 11, 200, 2);
-    day(&game, 12, 200, 3);
-    for one in 13..19 {
+    day(&game, 9, 200, 2);
+    day(&game, 10, 200, 3);
+    for one in 11..15 {
         day(&game, one, 250, 3);
     }
     step(
         &game,
         "me:set_data('test.x', include('quests/deeplings').cycle())",
     );
-    day(&game, 19, 199, 1);
+    day(&game, 15, 199, 1);
     step(
         &game,
         "assert(include('quests/deeplings').cycle() == me:data('test.x') + 1)",

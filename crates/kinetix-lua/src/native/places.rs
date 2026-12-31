@@ -114,10 +114,11 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
     )?;
     natives.change(
         "sound",
-        |world, (x, y, z, sound, only): (u16, u16, u8, u16, Option<Who>)| {
+        |world, (x, y, z, sound, only, by): (u16, u16, u8, u16, Option<Who>, Option<Who>)| {
             world.announce(GameEvent::Sound {
                 position: position((x, y, z)),
                 sound,
+                by: by.or(only).map(|who| who.0),
                 only: only.map(|who| who.0),
             });
         },

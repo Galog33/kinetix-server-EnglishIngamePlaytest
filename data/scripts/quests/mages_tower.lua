@@ -10,7 +10,9 @@ local at = world.position
 local MINUTE = 60
 
 local WORLD_KILLS, OWN_KILLS = 2000, 250
--- ASSUMED(15.40): players only know that it is at any time of the day.
+-- Once a day, at a random time after the server opens (tibia.com, October
+-- 2013), as are both counts and the five minutes at the end.
+-- ASSUMED(15.40): how late it may be.
 local OPENS_WITHIN = 8 * 60 * MINUTE
 local COLLAPSES_AFTER = 5 * MINUTE
 

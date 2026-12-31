@@ -234,8 +234,8 @@ description = "The orcs are celebrating, and everybody is invited to their party
 kind = "special"
 colors = ["#235c00", "#2d7400"]
 days = [
-  ["2027-03-14", "2027-03-22"],
-  ["2027-10-10", "2027-10-18"],
+  ["2027-03-12", "2027-03-19"],
+  ["2027-10-08", "2027-10-15"],
 ]
 
 [[event]]
@@ -267,14 +267,14 @@ name = "Spring into Life"
 description = "Nature awakes. Help spring to arrive."
 kind = "special"
 colors = ["#235c00", "#2d7400"]
-days = [["2027-04-16", "2027-04-24"]]
+days = [["2027-04-16", "2027-04-23"]]
 
 [[event]]
 name = "Demon's Lullaby"
 description = "Take care of a demon baby and bring it back to its mother."
 kind = "special"
 colors = ["#235c00", "#2d7400"]
-days = [["2027-05-07", "2027-05-15"]]
+days = [["2027-05-07", "2027-05-14"]]
 
 [[event]]
 name = "Flower Month"
@@ -288,7 +288,7 @@ name = "Bewitched"
 description = "Help the witches of the Green Claw Swamp to keep their cauldron boiling."
 kind = "special"
 colors = ["#235c00", "#2d7400"]
-days = [["2027-06-21", "2027-06-26"]]
+days = [["2027-06-21", "2027-06-25"]]
 
 [[event]]
 name = "Hot Cuisine"
@@ -310,8 +310,8 @@ description = "Bring winterberries and help to tread them in the cellar."
 kind = "special"
 colors = ["#235c00", "#2d7400"]
 days = [
-  ["2027-10-01", "2027-10-09"],
-  ["2027-10-17", "2027-10-25"],
+  ["2027-10-01", "2027-10-08"],
+  ["2027-10-17", "2027-10-24"],
 ]
 
 [[event]]
@@ -319,11 +319,11 @@ name = "Halloween"
 description = "The Mutated Pumpkin appears west of Darashia every four hours until the server save of November 3. The Halloween Hare is only around on October 31."
 kind = "seasonal"
 colors = ["#735D10", "#8B6D05"]
-days = [["2027-10-31", "2027-11-04"]]
+days = [["2027-10-31", "2027-11-03"]]
 
 [[event]]
 name = "The Lightbearer"
 description = "Keep the basins burning to hold back the darkness."
 kind = "special"
 colors = ["#235c00", "#2d7400"]
-days = [["2027-11-11", "2027-11-16"]]
+days = [["2027-11-11", "2027-11-15"]]

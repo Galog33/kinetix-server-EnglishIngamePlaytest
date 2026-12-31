@@ -4,7 +4,8 @@
 # The reward each character may take once a day. README.md tells more.
 
 # How many jokers a character keeps at most. One comes with each month, and
-# each pays for a day without a reward, so that the streak goes on.
+# each pays for a day without a reward, so that the streak goes on. They are
+# only spent as the next reward is taken.
 most_jokers = 3
 
 # How near, in tiles, one has to stay to a reward shrine for the reward to be
@@ -13,8 +14,9 @@ shrine_distance = 2
 shrine_minutes = 15
 
 # The chance, in a hundred, of weapons learning twice as much, for each day of
-# the streak. The last one goes on for longer streaks.
-double_mastery = [1, 2, 3, 4, 5, 6, 7]
+# the streak. The first one is no streak yet (manual of tibia.com). The last
+# one goes on for longer streaks.
+double_mastery = [0, 2, 3, 4, 5, 6, 7]
 
 # What premium accounts get back while in a resting area: a minute of stamina
 # each so many minutes, the second number once it is over the 39 hours after

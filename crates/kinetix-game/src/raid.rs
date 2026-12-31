@@ -206,6 +206,7 @@ impl World {
             self.emit(GameEvent::Sound {
                 position,
                 sound: DRUMS,
+                by: None,
                 only: Some(id),
             });
         }

@@ -70,7 +70,7 @@ fn the_wanted_are_faced_alone() {
         game.fight(&format!(
             "local one = team[{member}] one:teleport(at({portal})) only('{boss}')
             local room = world.boss_room_of('{boss}')
-            assert(room.region:contains(one:position())) assert(one:boss_wait_left('{boss}') > 35000)
+            assert(room.region:contains(one:position())) assert(one:boss_wait_left('{boss}') > 71000)
             team[5]:teleport(at({portal})) assert(not room.region:contains(team[5]:position()))
             only('{boss}'):hurt(1000000) none('{boss}')"
         ));

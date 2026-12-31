@@ -19,8 +19,8 @@ end
 
 ------------------------------------------------------------- items for items
 
-local paying = { item = 1, items = 1, count = 1, carried = 1, gives = 1, overflow = 1 }
-local overflows = { feet = false, ["store inbox"] = true }
+local paying = { item = 1, items = 1, count = 1, carried = 1, gives = 1, overflow = 1, bound = 1 }
+local overflows = { feet = true, ["store inbox"] = true }
 
 -- Takes items and gives others as one step: all of it happens or nothing does.
 --
@@ -29,7 +29,8 @@ local overflows = { feet = false, ["store inbox"] = true }
 -- `item` is one item, with `count` units of it (1 if left out); `items` are
 -- several, one unit of each. `carried` are types and amounts it has anywhere
 -- with it. What it has no room for falls at its feet, or goes to its inbox of
--- the store with `overflow = "store inbox"`.
+-- the store with `overflow = "store inbox"`. With `bound = true` all of it goes
+-- there, as if bought in the store: nobody else can have it.
 --
 -- Returns where the gifts are, "carried" or "overflow", or nothing and the
 -- reason.
@@ -39,8 +40,8 @@ function Player:exchange(given)
 			error(("exchange has no option '%s'"):format(tostring(option)), 2)
 		end
 	end
-	local to_inbox = overflows[given.overflow or "feet"]
-	if to_inbox == nil then
+	local overflow = given.overflow or "feet"
+	if not overflows[overflow] then
 		error("overflow is 'feet' or 'store inbox'", 2)
 	elseif not given.item and not given.items and #(given.carried or {}) == 0 then
 		error("nothing is paid in this exchange", 2)
@@ -52,7 +53,7 @@ function Player:exchange(given)
 	if given.item then
 		items[#items + 1], counts[#counts + 1] = given.item, whole(given.count or 1, "count", 1, 100)
 	end
-	local all_fit, reason = native.exchange(self, items, counts, given.carried or {}, given.gives or {}, to_inbox)
+	local all_fit, reason = native.exchange(self, items, counts, given.carried or {}, given.gives or {}, given.bound and "bound" or overflow)
 	if all_fit == nil then
 		return nil, reason
 	end

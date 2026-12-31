@@ -28,7 +28,8 @@ on.use({
 })
 
 -- Scroll of ascension; items.xml says when the read one can be used again. The
--- player waits as long, whatever scroll it takes.
+-- player waits as long, whatever scroll it takes. ASSUMED(15.40): how rare
+-- Ferumbras is; a player got it once in 340 (TibiaQA).
 local SCROLL, READ = 22771, 22772
 
 on.use({
@@ -39,7 +40,7 @@ on.use({
 			return player:refuse("You need to wait before using it again.")
 		elseif player:swims() then
 			return player:say("The scroll could get wet, step out of the water first.")
-		elseif not player:disguise(math.random(10) > 1 and "Demon" or "Ferumbras", 5 * MINUTE) then
+		elseif not player:disguise(math.random(100) > 1 and "Demon" or "Ferumbras", 5 * MINUTE) then
 			return player:refuse("Sorry, not possible.")
 		end
 		use.item:become(READ)

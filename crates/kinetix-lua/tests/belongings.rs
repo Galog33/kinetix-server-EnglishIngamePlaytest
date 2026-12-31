@@ -357,10 +357,13 @@ fn a_cask_fills_as_many_flasks_as_it_has_charges() {
     game.lay(CASK, 5, here);
     give(&game, &[(283, 2), (284, 1)]);
     assert_eq!(using(&mut game, CASK), ["Charges remaining: 2"]);
-    assert_eq!(total(&game, &[283, 284, POTION]), [0, 0, 3]);
+    assert_eq!(total(&game, &[283, 284, POTION]), [0, 0, 0]);
+    // The potions are in the inbox of the store, in one pile, and stay there.
+    act(&game, "assert(me:find(266):count() == 3)");
     give(&game, &[(285, 10)]);
     assert_eq!(using(&mut game, CASK), ["Charges remaining: 0"]);
-    assert_eq!(total(&game, &[285, POTION]), [8, 5]);
+    assert_eq!(total(&game, &[285, POTION]), [8, 0]);
+    act(&game, "assert(me:find(266):count() == 5)");
     assert_eq!(game.types_at(here), [GRASS]);
 }
 
@@ -629,12 +632,23 @@ fn windows_and_carpets_belong_to_the_house() {
         1
     );
     assert!(game.types_at(inside).contains(&ROLLED));
-    // Nor a second one over it.
+    // Two more fit over it, and no fourth one until one is rolled up.
+    game.use_at(inside, ROLLED, ITSELF);
+    game.use_at(inside, ROLLED, ITSELF);
+    let laid = |game: &Game| {
+        let types = game.types_at(inside);
+        types.iter().filter(|&&it| it == LAID).count()
+    };
+    assert_eq!(laid(&game), 3);
     game.lay(OTHER, 1, inside);
     game.told();
     game.use_at(inside, OTHER, ITSELF);
     assert_eq!(game.told(), ["Sorry, not possible."]);
     assert!(game.types_at(inside).contains(&OTHER));
+    game.use_at(inside, LAID, ITSELF);
+    assert_eq!(laid(&game), 2);
+    game.use_at(inside, OTHER, ITSELF);
+    assert!(!game.types_at(inside).contains(&OTHER));
 }
 
 #[test]

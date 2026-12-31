@@ -2851,12 +2851,19 @@ async fn the_staff_reads_and_handles_reports() {
     assert!(tells(&drain(&mut staff), "Waiting: 2."));
     say(&mut game, 1, press(LIST, 1, 1));
     assert!(tells(&drain(&mut staff), "Against: Accused 9"));
+    say(&mut game, 1, press(DETAILS, 5, 255));
     say(&mut game, 1, press(DETAILS, 1, 255));
-    say(&mut game, 1, press(DETAILS, 1, 255));
-    let Some(Request::SettleReport { number, by, reply }) = asks(&mut requests) else {
+    let Some(Request::SettleReport {
+        number,
+        by,
+        is_valid,
+        reply,
+    }) = asks(&mut requests)
+    else {
         panic!("it was not handled");
     };
     assert_eq!((number, by), (9, (1, "Tester 1".into())));
+    assert!(!is_valid, "the first button counts");
     reply.send(Ok(false)).unwrap();
     let done = game.desks.errands.join_next().await.unwrap();
     game.finish_errand(done);

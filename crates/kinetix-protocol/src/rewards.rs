@@ -46,30 +46,40 @@ pub fn reward_days(
     writer.u16(streak);
 }
 
-/// Opens the wall. `day` is the reward that comes now, from zero, and
+/// How the streak goes, for who has not taken the reward of today.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RewardStreak {
+    /// It begins again, for want of so many jokers.
+    Lost(u16),
+    /// It ends unless the reward is taken before the next day. So many jokers
+    /// will be spent then.
+    Runs(u16),
+    /// There was no reward before.
+    New,
+}
+
+/// Opens the wall. `state` is none if the reward was taken. `day` is the reward that comes now, from zero, and
 /// `next_day` when the one after it does, in Unix time.
 pub fn reward_wall(
     writer: &mut Writer,
     at_shrine: bool,
     day: u8,
-    is_taken: bool,
+    state: Option<RewardStreak>,
     next_day: u32,
     streak: u16,
 ) {
     const TAKEN: &str =
         "Sorry, you have already taken your daily reward or you are unable to collect it.";
-    /// The streak ends unless the reward is taken before the next day.
-    const RUNS_OUT: u8 = 2;
+    let is_taken = state.is_none();
     writer.u8(0xE2).bool(at_shrine);
     writer.u32(if is_taken { next_day } else { 0 }).u8(day);
     writer.bool(is_taken);
-    if is_taken {
-        writer.text(TAKEN).u8(0);
-    } else {
-        // ASSUMED(15.40): the last one is how many jokers the streak needs.
-        // Days that were missed are paid for as the player enters.
-        writer.u8(RUNS_OUT).u32(next_day).u16(0);
-    }
+    match state {
+        None => writer.text(TAKEN).u8(0),
+        Some(RewardStreak::Lost(jokers)) => writer.u8(1).u16(jokers),
+        Some(RewardStreak::Runs(jokers)) => writer.u8(2).u32(next_day).u16(jokers),
+        Some(RewardStreak::New) => writer.u8(4),
+    };
     writer.u16(streak);
 }
 
@@ -125,10 +135,18 @@ mod tests {
             [0xE4, 1, 1, 4, 2, 1, 2, 4, 0, 0, 0]
         );
         assert_eq!(
-            bytes(|it| reward_wall(it, true, 2, false, 258, 5)),
-            [0xE2, 1, 0, 0, 0, 0, 2, 0, 2, 2, 1, 0, 0, 0, 0, 5, 0]
+            bytes(|it| reward_wall(it, true, 2, Some(RewardStreak::Runs(3)), 258, 5)),
+            [0xE2, 1, 0, 0, 0, 0, 2, 0, 2, 2, 1, 0, 0, 3, 0, 5, 0]
         );
-        let taken = bytes(|it| reward_wall(it, false, 2, true, 258, 5));
+        assert_eq!(
+            bytes(|it| reward_wall(it, true, 2, Some(RewardStreak::Lost(3)), 258, 5)),
+            [0xE2, 1, 0, 0, 0, 0, 2, 0, 1, 3, 0, 5, 0]
+        );
+        assert_eq!(
+            bytes(|it| reward_wall(it, true, 0, Some(RewardStreak::New), 258, 0)),
+            [0xE2, 1, 0, 0, 0, 0, 0, 0, 4, 0, 0]
+        );
+        let taken = bytes(|it| reward_wall(it, false, 2, None, 258, 5));
         assert_eq!(taken[..8], [0xE2, 0, 2, 1, 0, 0, 2, 1]);
         assert_eq!(taken[taken.len() - 3..], [0, 5, 0]);
         assert_eq!(bytes(|it| reward_today(it, false)), [0xDE, 1]);

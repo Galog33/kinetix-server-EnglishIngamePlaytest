@@ -144,11 +144,23 @@ impl World {
         u32::try_from(free).unwrap_or(u32::MAX)
     }
 
-    /// Everything a player wears and carries, except what the store keeps.
-    pub fn carried(&self, id: CreatureId) -> impl Iterator<Item = Look> + '_ {
-        self.carried_items(id).map(|item| ItemRef::Own(item).look())
+    /// Everything a player can use from the action bar: what it wears and
+    /// carries, and what the store keeps for it.
+    pub fn usable(&self, id: CreatureId) -> impl Iterator<Item = Look> + '_ {
+        let all = self.carried_items(id).chain(self.kept_by_store(id));
+        all.map(|item| ItemRef::Own(item).look())
     }
 
+    /// What lies in the store inbox of a player.
+    pub(crate) fn kept_by_store(&self, id: CreatureId) -> impl Iterator<Item = &Item> + '_ {
+        let inbox = match self.store_inbox(id) {
+            Some(Place::Inside(inbox)) => self.container(inbox),
+            _ => None,
+        };
+        inbox.into_iter().flat_map(|inbox| &inbox.items)
+    }
+
+    /// Everything a player wears and carries, except what the store keeps.
     pub(crate) fn carried_items(&self, id: CreatureId) -> impl Iterator<Item = &Item> + '_ {
         let worn = self
             .body(id)

@@ -350,7 +350,12 @@ impl World {
                 Some(_) => whole,
                 None => self.festivity.wait(whole),
             };
-            let when = self.now + if cradle.hastened { whole / 2 } else { whole };
+            let whole = if cradle.hastened { whole / 2 } else { whole };
+            // The creature of the day returns twice as fast (CipSoft on the
+            // forum of tibia.com, October 2018).
+            let race = cradle.kind.beast.as_deref().map_or(0, |beast| beast.race);
+            let is_todays = race != 0 && race == self.boosted.beast;
+            let when = self.now + if is_todays { whole / 2 } else { whole };
             self.schedule(
                 when,
                 Due::Birth {

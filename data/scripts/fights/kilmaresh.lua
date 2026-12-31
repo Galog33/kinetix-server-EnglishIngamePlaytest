@@ -81,6 +81,6 @@ for _, wanted in ipairs({
 		area = { 33842, 31779, 33855, 31791, 10 }, portal = at(33849, 31781, 10), exit = at(33819, 31774, 10),
 	},
 }) do
-	wanted.level, wanted.wait, wanted.time = 250, 10 * 60 * 60, 10 * 60
+	wanted.level, wanted.wait, wanted.time = 250, 20 * 60 * 60, 10 * 60
 	world.boss_room(wanted)
 end

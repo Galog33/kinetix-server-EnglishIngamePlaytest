@@ -150,7 +150,8 @@ pub use profile::{
 pub use quests::{MissionLine, TrackRequest, quest_line, quest_log, tracked_missions};
 pub use report::{Flaw, Offence, ReportRequest, text_to_report};
 pub use rewards::{
-    RewardBundle, reward_balance, reward_days, reward_history, reward_today, reward_wall,
+    RewardBundle, RewardStreak, reward_balance, reward_days, reward_history, reward_today,
+    reward_wall,
 };
 pub use rsa::{RsaError, RsaKey};
 pub use sales::{SaleRequest, sale_answer};

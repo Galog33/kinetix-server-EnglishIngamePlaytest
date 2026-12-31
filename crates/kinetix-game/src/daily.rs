@@ -26,7 +26,7 @@ const HISTORY: &str = "daily-reward.history";
 /// The next of the seven rewards, from zero.
 const NEXT: &str = "storage.14897";
 const JOKERS: &str = "storage.14903";
-/// The month whose joker was given.
+/// The last month whose joker was given, counted from year zero.
 const JOKER_MONTH: &str = "storage.13414";
 const MOST_HISTORY: usize = 15;
 
@@ -45,6 +45,19 @@ pub enum RewardNews {
     Refused(&'static str),
 }
 
+/// How the streak of a player goes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StreakState {
+    /// The reward of today was taken.
+    Taken,
+    /// It goes on if the reward is taken today, for so many jokers.
+    Runs(u32),
+    /// It begins again, as there are not so many jokers.
+    Lost(u32),
+    /// No reward was ever taken.
+    New,
+}
+
 /// What the wall shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct RewardWall {
@@ -54,6 +67,7 @@ pub struct RewardWall {
     /// Which of the seven rewards comes now, from zero.
     pub day: u8,
     pub streak: u32,
+    pub state: StreakState,
     pub jokers: u32,
     pub tokens: u32,
     pub cosmetic_tokens: u32,
@@ -109,12 +123,10 @@ impl World {
         true
     }
 
-    fn month(&self) -> u32 {
-        kinetix_core::Moment::of(self.unix_time())
-            .date
-            .month
-            .unsigned_abs()
-            .into()
+    /// The month of today, counted from year zero.
+    fn month(&self) -> i64 {
+        let date = kinetix_core::Moment::of(self.unix_time()).date;
+        i64::from(date.year) * 12 + i64::from(date.month)
     }
 
     fn rewarded(&mut self, id: CreatureId) -> Option<&mut Player> {
@@ -125,49 +137,56 @@ impl World {
         self.emit(GameEvent::RewardNews { id, news });
     }
 
-    /// Gives the joker of the month, settles the days a player missed and
-    /// tells it whether there is a reward.
+    /// Gives the jokers of the months that began since the last time, and
+    /// tells whether there is a reward.
+    /// ASSUMED(15.40): the client says that every character gets one on the
+    /// first day of each month, so those of who was away count too.
     pub fn greet_with_reward(&mut self, id: CreatureId) {
         if self.rewards.days.is_empty() {
             return;
         }
-        let (today, month) = (self.reward_day(), i64::from(self.month()));
-        let most_jokers = u32::from(self.rewards.most_jokers);
+        let month = self.month();
+        let most = self.rewards.most_jokers.into();
         let Some(player) = self.rewarded(id) else {
             return;
         };
-        if player.data.get(JOKER_MONTH).and_then(Data::whole) != Some(month) {
+        let last = player.data.get(JOKER_MONTH).and_then(Data::whole);
+        let months = last.map_or(1, |last| month.saturating_sub(last));
+        if months > 0 {
             player.data.set(JOKER_MONTH, Some(Data::Whole(month)));
             let jokers = player.count(JOKERS);
-            player.keep(JOKERS, (jokers + 1).min(most_jokers.max(jokers)));
-        }
-        let claimed = player.data.get(CLAIMED).and_then(Data::whole);
-        let missed = claimed.map_or(0, |day| (today - day - 1).max(0));
-        if claimed.is_none() || missed > 0 {
-            // Today is the day it must not miss.
-            player.data.set(CLAIMED, Some(Data::Whole(today - 1)));
-        }
-        if missed > 0 && player.count(STREAK) > 0 {
-            let missed = u32::try_from(missed).unwrap_or(u32::MAX);
-            let left = player.count(JOKERS).checked_sub(missed);
-            player.keep(JOKERS, left.unwrap_or(0));
-            let text = if left.is_some() {
-                format!("You lost {missed} joker tokens to prevent losing your streak.")
-            } else {
-                player.keep(STREAK, 0);
-                "You just lost your daily reward streak.".into()
-            };
-            self.tell(id, MessageKind::Login, &text);
+            let more = u32::try_from(months).unwrap_or(u32::MAX);
+            player.keep(JOKERS, jokers.saturating_add(more).min(jokers.max(most)));
         }
         self.reward_news(id, RewardNews::Today);
+    }
+
+    /// Jokers are only spent as a reward is taken, and only if they are enough
+    /// for every day that was missed (tibia.com, news 5808).
+    /// ASSUMED(15.40): those that are not enough stay.
+    fn streak_state(&self, player: &Player) -> StreakState {
+        let Some(claimed) = player.data.get(CLAIMED).and_then(Data::whole) else {
+            return StreakState::New;
+        };
+        let missed = self.reward_day().saturating_sub(claimed).saturating_sub(1);
+        if missed < 0 {
+            return StreakState::Taken;
+        }
+        let missed = u32::try_from(missed).unwrap_or(u32::MAX);
+        if missed > player.count(JOKERS) {
+            StreakState::Lost(missed)
+        } else {
+            StreakState::Runs(missed)
+        }
     }
 
     #[must_use]
     pub fn reward_wall(&self, id: CreatureId) -> Option<RewardWall> {
         let player = self.creature(id)?.player()?;
         let day = u8::try_from(player.count(NEXT)).unwrap_or(0);
+        let state = self.streak_state(player);
         Some(RewardWall {
-            is_taken: player.data.get(CLAIMED).and_then(Data::whole) >= Some(self.reward_day()),
+            is_taken: state == StreakState::Taken,
             next_day: self.last_server_save() + DAY,
             day: if usize::from(day) < self.rewards.days.len() {
                 day
@@ -175,6 +194,7 @@ impl World {
                 0
             },
             streak: player.count(STREAK),
+            state,
             jokers: player.count(JOKERS),
             tokens: player.reward_tokens(),
             cosmetic_tokens: player.cosmetic_tokens(),
@@ -271,12 +291,14 @@ impl World {
         }
         let next = if number < days { wall.day + 1 } else { 0 };
         player.keep(NEXT, next.into());
-        let streak = wall.streak.saturating_add(1);
+        let (streak, spent) = match wall.state {
+            StreakState::Runs(jokers) => (wall.streak.saturating_add(1), jokers),
+            _ => (1, 0),
+        };
         player.keep(STREAK, streak);
-        let text = format!(
-            "Claimed reward no.{number}. Remaining Jokers: {}.",
-            wall.jokers
-        );
+        let jokers = wall.jokers.saturating_sub(spent);
+        player.keep(JOKERS, jokers);
+        let text = format!("Claimed reward no.{number}. Remaining Jokers: {jokers}.");
         let taken = BTreeMap::from([
             ("description".into(), Data::Text(text)),
             ("timestamp".into(), Data::Whole(at.try_into().unwrap_or(0))),
@@ -337,7 +359,7 @@ impl World {
     }
 
     /// A premium account gets stamina and soul back where players rest, each
-    /// second.
+    /// second, whatever its streak is (tibia.com, news 9067).
     pub(crate) fn recover_at_rest(&mut self, id: CreatureId) {
         /// From where stamina gives more experience, and all of it.
         const BONUS: u16 = 39 * 60;
@@ -366,8 +388,7 @@ impl World {
                 stamina = true;
             }
         }
-        // ASSUMED(15.40): a premium account may have 200 here, promoted or not.
-        if rules.soul && player.soul < 200 {
+        if rules.soul && player.soul < vocation.max_soul() {
             player.rested.soul += 1;
             if u32::from(player.rested.soul) >= vocation.soul_every() / 1_000 {
                 player.rested.soul = 0;

@@ -58,11 +58,19 @@ impl Changes {
             });
             u16::try_from(all).unwrap_or(u16::MAX)
         };
+        // More experience is added to more experience.
+        let mut more: Vec<_> = all.iter().map(|it| it.experience).collect();
+        more.sort_unstable();
+        more.dedup();
+        let added = more
+            .into_iter()
+            .fold(100_i32, |total, it| total + i32::from(it) - 100);
+        let added = u16::try_from(added.clamp(0, u16::MAX.into())).unwrap_or(u16::MAX);
         let mut forge: Vec<_> = all.iter().map(|it| it.forge).collect();
         forge.sort_unstable();
         forge.dedup();
         Self {
-            experience: rate(|it| it.experience),
+            experience: added,
             skill: rate(|it| it.skill),
             loot: rate(|it| it.loot),
             boss_loot: rate(|it| it.boss_loot),
@@ -432,8 +440,8 @@ mod tests {
             ..Changes::default()
         };
         let all = Changes::together(&[of(200, 20), of(150, 0), of(200, 20), of(100, 5)]);
-        assert_eq!((all.experience, all.forge, all.loot), (300, 25, 100));
-        let most = Changes::together(&[of(10_000, 0), of(9_999, 0)]);
+        assert_eq!((all.experience, all.forge, all.loot), (250, 25, 100));
+        let most = Changes::together(&[of(u16::MAX, 0), of(9_999, 0)]);
         assert_eq!(most.experience, u16::MAX);
         assert_eq!(Changes::together(&[]), Changes::default());
     }

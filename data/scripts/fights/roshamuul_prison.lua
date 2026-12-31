@@ -4,7 +4,7 @@
 -- The prison of Roshamuul. A key opens the cell of one of the three demons for
 -- a single player, and the golden one that of Prince Drazzak for five.
 local at = world.position
-local MINUTE, HOUR = 60, 3600
+local MINUTE = 60
 local OUTSIDE = at(33611, 32377, 11)
 
 -- Zavarash hides as soon as he is hurt, and only what goes on hurting him, such
@@ -60,12 +60,13 @@ for _, demon in ipairs({
 	})
 end
 
--- ASSUMED(15.40): the ten hours; players only tell that there is a wait.
+-- ASSUMED(15.40): the time to beat him; that nobody waits for the next fight
+-- was told by players.
 world.boss_room({
 	boss = "Prince Drazzak", at = at(33528, 32333, 12),
 	key = 20273, lock = at(33606, 32362, 11),
 	places = world.between(at(33607, 32362, 11), at(33611, 32362, 11)),
 	arrives = world.between(at(33526, 32341, 12), at(33530, 32341, 12)),
 	area = { 33512, 32326, 33533, 32343, 12 }, exit = OUTSIDE,
-	least = 5, wait = 10 * HOUR, time = 60 * MINUTE,
+	least = 5, wait = 0, time = 60 * MINUTE,
 })

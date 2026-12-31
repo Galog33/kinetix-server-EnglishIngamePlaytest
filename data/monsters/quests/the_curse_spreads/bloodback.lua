@@ -11,20 +11,20 @@ monster("Bloodback", {
 
 	says = { "You will DIE!" },
 
+	-- TibiaWiki, from two bodies only.
 	loot = {
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "gold coin", chance = 10000, count = 100 },
-		{ "platinum coin", chance = 10000, count = 10 },
-		{ "great health potion", chance = 10000, count = 10 },
-		{ "red crystal fragment", chance = 10000, count = 2 },
-		{ "small enchanted ruby", chance = 10000, count = 3 },
-		{ "furry club", chance = 10000 },
-		{ 3039, chance = 10000 }, -- red gem
-		{ "spiked squelcher", chance = 10000 },
-		{ "stone skin amulet", chance = 10000 },
-		{ "wereboar hooves", chance = 10000, count = 2 },
-		{ "wereboar loincloth", chance = 10000, count = 2 },
-		{ "wereboar tusks", chance = 10000, count = 2 },
+		{ "gold coin", chance = 100, count = 100 },
+		{ "platinum coin", chance = 100, count = 6 },
+		{ "great health potion", chance = 50 },
+		{ "red crystal fragment", chance = 15, count = 2 }, -- ASSUMED(15.40): the chance
+		{ "small enchanted ruby", chance = 50, count = 2 },
+		{ "furry club", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ 3039, chance = 50 }, -- red gem
+		{ "spiked squelcher", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "stone skin amulet", chance = 15 }, -- ASSUMED(15.40): the chance
+		{ "wereboar hooves", chance = 100 },
+		{ "wereboar loincloth", chance = 100 },
+		{ "wereboar tusks", chance = 100 },
 		{ "berserk potion", chance = 15 }, -- ASSUMED(15.40): the chance
 		{ "ultimate health potion", chance = 15 }, -- ASSUMED(15.40): the chance
 		{ "moonlight crystals", chance = 2.5 }, -- ASSUMED(15.40): the chance

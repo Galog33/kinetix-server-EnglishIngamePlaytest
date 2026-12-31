@@ -516,6 +516,27 @@ fn the_curse_ends_with_the_last_jar() {
         "for x = 32941, 32944 do gone(1603, x, 32754, 12) end
         assert(#world.creatures_named('Horestis') == 1)",
     );
+    // Only who broke a jar gets into his crypt, once for each of them.
+    game.step(
+        "me:teleport(at(32943, 32778, 12)) team[2]:teleport(at(32942, 32778, 12))
+        team[2]:teleport(at(32942, 32782, 12)) assert(team[2]:position().y < 32785, tostring(team[2]:position()))
+        assert(me:data('mummys_curse.chances') == 5)
+        me:teleport(at(32943, 32782, 12)) assert(me:position().y >= 32785, tostring(me:position()))
+        assert(me:data('mummys_curse.chances') == 4) assert(#world.creatures_named('Horestis') == 1)
+        me:teleport(at(32943, 32784, 12)) assert(me:position().y < 32782, tostring(me:position()))
+        assert(me:data('mummys_curse.chances') == 4)
+        world.creatures_named('Horestis')[1]:vanish()
+        me:set_data('mummys_curse.chances', 1)
+        me:teleport(at(32943, 32782, 12)) assert(me:data('mummys_curse.chances') == nil)
+        assert(#world.creatures_named('Horestis') == 1)",
+    );
+    // Ten minutes later whoever is still there is out, and has no other try.
+    game.step("world.creatures_named('Horestis')[1]:vanish()");
+    game.live(601_000);
+    game.step(
+        "assert(me:position().y < 32785, tostring(me:position()))
+        me:teleport(at(32943, 32782, 12)) assert(me:position().y < 32785)",
+    );
     quiet(&complaints);
 }
 
@@ -533,7 +554,7 @@ fn the_golden_key_wants_five_and_stays_whole_without_them() {
     game.use_with(20_273, lock, 20_307);
     game.step(
         "assert(me:carries(20273) == 0) for index, one in ipairs(team) do assert(one:position() == at(33525 + index, 32341, 12)) end
-        assert(#world.creatures_named('Prince Drazzak') == 1) assert(me:boss_wait_left('Prince Drazzak') > 35000)",
+        assert(#world.creatures_named('Prince Drazzak') == 1) assert(me:boss_wait_left('Prince Drazzak') == 0)",
     );
 }
 

@@ -44,7 +44,7 @@ local function price_of(blessing, level)
 end
 
 -- Retro worlds have no Twist of Fate.
-local function has_twist()
+function blessings.has_twist()
 	return not native.realm():find("retro", 1, true)
 end
 
@@ -52,7 +52,7 @@ end
 function blessings.missing(player, first, last)
 	local missing = {}
 	for blessing = first or 1, last or 8 do
-		if not player:hasBlessing(blessing) and (blessing ~= blessings.TWIST_OF_FATE or has_twist()) then
+		if not player:hasBlessing(blessing) and (blessing ~= blessings.TWIST_OF_FATE or blessings.has_twist()) then
 			missing[#missing + 1] = blessing
 		end
 	end

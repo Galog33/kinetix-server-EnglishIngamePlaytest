@@ -90,6 +90,9 @@ pub enum Refusal {
     CannotAttackCreature,
     #[error("You may not attack this person.")]
     CannotAttackPlayer,
+    // ASSUMED(15.40): the manual tells the rule and not the words.
+    #[error("You may not attack a person immediately after logging in.")]
+    CannotAttackYet,
     #[error("You may not attack a person in a protection zone.")]
     TargetInProtectionZone,
     #[error("You may not attack a person while you are in a protection zone.")]

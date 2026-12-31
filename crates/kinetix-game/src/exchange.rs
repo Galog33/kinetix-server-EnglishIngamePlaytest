@@ -8,12 +8,17 @@ use kinetix_data::items::Extra;
 
 use crate::{CreatureId, ItemHandle, Place, Refusal, World, item::FULL_STACK};
 
-/// Where goes what the player has no room or strength for.
+/// Where what is given goes when it is not to the hands of the player.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Overflow {
+    /// What it has no room or strength for falls at its feet.
     Feet,
-    /// Its inbox of the store, which takes everything.
+    /// What it has no room or strength for goes to its inbox of the store,
+    /// which takes everything.
     StoreInbox,
+    /// All of it goes to its inbox of the store, as if bought there: nobody
+    /// else can have it.
+    Bound,
 }
 
 /// Most items one exchange gives. Scripts are wrong above that.
@@ -71,11 +76,20 @@ impl World {
                 return Err(Refusal::NotPossible);
             }
         }
+        if overflow == Overflow::Bound && !self.has_room_for_bound(id, gifts) {
+            return Err(Refusal::NoRoom);
+        }
         for &(item, units) in items {
             self.remove_item(item, Some(units))?;
         }
         for &(type_id, count) in carried {
             self.take_carried(id, type_id, count, None)?;
+        }
+        if overflow == Overflow::Bound {
+            for &(type_id, count) in gifts {
+                self.give_bound(id, type_id, count);
+            }
+            return Ok(false);
         }
         let mut all_fit = true;
         for &(type_id, count) in gifts {
@@ -85,6 +99,58 @@ impl World {
             }
         }
         Ok(all_fit)
+    }
+
+    /// Piles in the store inbox that more bound units of a type can join.
+    fn bound_piles(&self, id: CreatureId, type_id: u16) -> Vec<(Place, u64, u16)> {
+        let stacks = self.types.get(type_id).is_some_and(|it| it.stackable());
+        let Some(place) = self.store_inbox(id).filter(|_| stacks) else {
+            return Vec::new();
+        };
+        let kept = self.kept_by_store(id).filter(|item| {
+            item.type_id == type_id && item.count < FULL_STACK && self.is_bound(item)
+        });
+        kept.map(|item| (place, item.id, FULL_STACK - item.count))
+            .collect()
+    }
+
+    fn has_room_for_bound(&self, id: CreatureId, gifts: &[(u16, u32)]) -> bool {
+        let Some(Place::Inside(inbox)) = self.store_inbox(id) else {
+            return false;
+        };
+        let needed = gifts.iter().map(|&(type_id, count)| {
+            if self.types.get(type_id).is_some_and(|it| it.stackable()) {
+                let piles = self.bound_piles(id, type_id).into_iter();
+                let room: u32 = piles.map(|(_, _, room)| u32::from(room)).sum();
+                count.saturating_sub(room).div_ceil(FULL_STACK.into())
+            } else {
+                count
+            }
+        });
+        let needed = usize::try_from(needed.sum::<u32>()).unwrap_or(usize::MAX);
+        self.container(inbox).is_some_and(|inbox| {
+            needed <= usize::from(inbox.capacity).saturating_sub(inbox.items.len())
+        })
+    }
+
+    fn give_bound(&mut self, id: CreatureId, type_id: u16, count: u32) {
+        let mut left = count;
+        for (place, number, room) in self.bound_piles(id, type_id) {
+            let units = u16::try_from(left).unwrap_or(u16::MAX).min(room);
+            if units > 0 {
+                self.recount(place, number, |count| count + units);
+                left -= u32::from(units);
+            }
+        }
+        let stacks = self.types.get(type_id).is_some_and(|it| it.stackable());
+        let most = if stacks { FULL_STACK } else { 1 };
+        while left > 0 {
+            let units = u16::try_from(left).unwrap_or(most).min(most);
+            let given = self.put_bound(id, type_id, units);
+            debug_assert!(given, "the room was checked");
+            left -= u32::from(units);
+        }
+        self.note_change(Some(id));
     }
 
     fn give_elsewhere(

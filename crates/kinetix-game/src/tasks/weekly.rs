@@ -3,7 +3,9 @@
 
 //! The tasks of the week: creatures to defeat and things to bring. What they
 //! are worth is paid when the week ends, on Monday at the server save.
-//! ASSUMED(15.40): the rules are those of Canary and of what players wrote.
+//! How many there are and what makes the points worth more is official
+//! (tibia.com, news 8567).
+//! ASSUMED(15.40): the rest is as in Canary and in what players wrote.
 
 use kinetix_data::{draws::Draw, tasks::Delivery};
 

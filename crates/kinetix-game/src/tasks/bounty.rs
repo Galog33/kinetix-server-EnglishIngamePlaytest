@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
 //! Bounty tasks: three creatures to choose from, one to hunt, and a prize.
-//! ASSUMED(15.40): the rules are those of Canary and of what players wrote,
-//! as the client only shows them.
+//! What an elite one changes is official (news of tibia.com).
+//! ASSUMED(15.40): the rest is as in Canary and in what players wrote, as the
+//! client only shows it.
 
 use kinetix_data::draws::Draw;
 

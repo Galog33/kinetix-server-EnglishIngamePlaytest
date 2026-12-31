@@ -312,23 +312,8 @@ impl Sessions {
         });
     }
 
-    /// Shows something to `only` one player or to all who see either place.
-    fn show(
-        &mut self,
-        world: &World,
-        places: [Position; 2],
-        only: Option<CreatureId>,
-        write: impl Fn(&mut Writer),
-    ) {
-        for id in self.witnesses(world, places, only) {
-            if let Some(session) = self.by_player.get_mut(&id) {
-                session.show(&write);
-            }
-        }
-    }
-
-    /// Like [`show`](Self::show), for what somebody may have caused: each one
-    /// is told whose it is.
+    /// Shows something to `only` one player or to all who see either place. Each
+    /// one is told whose it is.
     fn show_made(
         &mut self,
         world: &World,
@@ -718,9 +703,10 @@ impl Sessions {
                 GameEvent::Sound {
                     position,
                     sound,
+                    by,
                     only,
-                } => self.show(world, [position; 2], only, |writer| {
-                    protocol::sound(writer, position, sound);
+                } => self.show_made(world, [position; 2], by, only, |writer, maker| {
+                    protocol::sound(writer, position, sound, maker);
                 }),
                 GameEvent::Told { id, kind, text } => {
                     self.message(id, view::message_kind(kind), &text);

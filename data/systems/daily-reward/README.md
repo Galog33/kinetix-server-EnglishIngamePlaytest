@@ -15,7 +15,7 @@ The day changes in the save server. Count the sequence and give each prize once 
 | `item = 25718` e `amount = [1, 1]` | An item, in the store box. Without space or capacity, the prize awaits |
 | `experience = [10, 25]` e `minutes = 30` | More experience, in percentage, for a few minutes of hunting |
 
-- **Curingas (`most_jokers`):**  Each one pays for a lost day.
+- **Jokers (`most_jokers`):** One is granted per month, and each covers a missed day. Jokers are spent when the next reward is collected. If there are too few, the streak restarts and the jokers remain available.
 - ** Sanctuary:** It's a free prize near him, and far away, it costs a collection chip.
 - **Descanso (`[resting]`):**  how much stamina and soul come back in the rest areas for premium accounts.
 - **Desligar:**  Delete all `[[day]]`.

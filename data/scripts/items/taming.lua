@@ -5,139 +5,145 @@
 --
 --   of       the monster
 --   mount    as its name is in items/mounts.toml
---   chance   how often it works, in a hundred. ASSUMED(15.40): nobody knows them
+--   chance   how often it works, in a hundred, where it is not as usual
 --   says     when it works
 --   flees    the monster runs away, breaks: the item is lost, stays: nothing
 --            happens. When it fails, one of those it has comes by chance
 --   cursed   said instead to who is under a curse
 local items = include("items")
 
+-- ASSUMED(15.40): players tell that the test server had 10 in a hundred work,
+-- 50 flee, 35 stay and 5 break. 88 of 773 ursagrodons were tamed, and wild
+-- horses take from 100 to 200 tries (TibiaWiki, TibiaQA).
+local USUAL = 10
+local FAILURES = { { way = "flees", chance = 50 }, { way = "breaks", chance = 5 }, { way = "stays", chance = 35 } }
+
 local taming = {
 	[54638] = { -- skewered fish. ASSUMED(15.40): what is said
-		of = "Jaracal", mount = "Jaracal", chance = 40, achievement = "Six Steps Ahead", says = "You tamed the jaracal.",
+		of = "Jaracal", mount = "Jaracal", achievement = "Six Steps Ahead", says = "You tamed the jaracal.",
 		flees = "The jaracal bit you and ran away.",
 	},
 	[5907] = { -- slingshot
-		of = "Bear", mount = "War Bear", chance = 20, achievement = "Bearbaiting", says = "You have tamed the war bear.",
+		of = "Bear", mount = "War Bear", achievement = "Bearbaiting", says = "You have tamed the war bear.",
 		flees = "The bear ran away.", stays = "The bear is trying to hit you with its claws.",
 		breaks = "Oh no! The slingshot broke.",
 	},
 	[12260] = { -- hunting horn
-		of = "Boar", mount = "Rapid Boar", chance = 40, achievement = "Pig-Headed", says = "You tamed the wild boar.",
+		of = "Boar", mount = "Rapid Boar", achievement = "Pig-Headed", says = "You tamed the wild boar.",
 		flees = "The boar ran away.", stays = "The boar is refusing to obey the hunting horn.",
 		breaks = "Oh no! The hunting horn broke.",
 	},
 	[12304] = { -- maxilla maximus
-		of = "Undead Cavebear", mount = "Undead Cavebear", chance = 40, achievement = "Out of the Stone Age",
+		of = "Undead Cavebear", mount = "Undead Cavebear", achievement = "Out of the Stone Age",
 		says = "You tamed the undead cavebear.",
 		flees = "The undead cavebear ran away.", stays = "The undead cavebear is growling at you.",
 		breaks = "Oh no! The maxilla maximus broke.",
 	},
 	[12306] = { -- leather whip
-		of = "Midnight Panther", mount = "Midnight Panther", chance = 20, achievement = "Starless Night",
+		of = "Midnight Panther", mount = "Midnight Panther", achievement = "Starless Night",
 		says = "You tamed the wild panther.",
 		flees = "The midnight panther ran away.", stays = "The midnight panther is growling at you.",
 		breaks = "The whip broke.",
 	},
 	[12307] = { -- harness
-		of = "Draptor", mount = "Draptor", chance = 40, achievement = "Scales and Tail", says = "You tamed the wild draptor.",
+		of = "Draptor", mount = "Draptor", achievement = "Scales and Tail", says = "You tamed the wild draptor.",
 		flees = "The draptor has run away.", stays = "The wild draptor is struggling.",
 		breaks = "Oh no! The harness broke.",
 	},
 	[12308] = { -- reins
-		of = "Black Sheep", mount = "Black Sheep", chance = 25, achievement = "Little Ball of Wool",
+		of = "Black Sheep", mount = "Black Sheep", achievement = "Little Ball of Wool",
 		says = "You tamed the black sheep.",
 		flees = "The black sheep ran away.", stays = "The black sheep is trying to run away.",
 		breaks = "Oh no! The reins were torn.",
 	},
 	[12311] = { -- carrot on a stick
-		of = "Terror Bird", mount = "Racing Bird", chance = 15, achievement = "Pecking Order", says = "You tamed the bird.",
+		of = "Terror Bird", mount = "Racing Bird", achievement = "Pecking Order", says = "You tamed the bird.",
 		flees = "The bird ran away.", stays = "The terror bird is pecking you.",
 		breaks = "Oh no, the bird ate the carrot.",
 	},
 	[12318] = { -- giant shrimp
-		of = "Crustacea Gigantica", mount = "Titanica", chance = 40, achievement = "Fried Shrimp",
+		of = "Crustacea Gigantica", mount = "Titanica", achievement = "Fried Shrimp",
 		says = "You tamed the gigantic creature.",
 		flees = "The gigantic creature ran away.", stays = "The gigantic creature is trying to pinch you.",
 		breaks = "The crustacea ate the shrimp.",
 	},
 	[12320] = { -- sweet smelling bait
-		of = "Wailing Widow", mount = "Widow Queen", chance = 40, achievement = "Spin-Off",
+		of = "Wailing Widow", mount = "Widow Queen", achievement = "Spin-Off",
 		says = "You tamed the wailing widow.",
 		flees = "The wailing widow ran away.", stays = "The wailing widow is hissing at you.",
 		breaks = "Oh no! The wailing widow ate the bait.",
 	},
 	[12509] = { -- scorpion sceptre
-		of = "Sandstone Scorpion", mount = "Scorpion King", chance = 40, achievement = "Golden Sands",
+		of = "Sandstone Scorpion", mount = "Scorpion King", achievement = "Golden Sands",
 		says = "You tamed the sandstone scorpion.",
 		flees = "The sandstone scorpion flees.",
 		stays = "The sandstone scorpion eludes the influence of the scepter.",
 		breaks = "Oh no! The sceptre broke.",
 	},
 	[12519] = { -- slug drug
-		of = "Slug", mount = "Tiger Slug", chance = 40, achievement = "Slugging Around", says = "You drugged the slug.",
+		of = "Slug", mount = "Tiger Slug", achievement = "Slugging Around", says = "You drugged the slug.",
 		flees = "The slug flees.", stays = "The slug slips through your grasp.",
 		breaks = "This slug drug didn't seem to have any effect.",
 	},
 	[12546] = { -- fist on a stick
-		of = "Dromedary", mount = "Dromedary", chance = 40, achievement = "Fata Morgana",
+		of = "Dromedary", mount = "Dromedary", achievement = "Fata Morgana",
 		says = "You tamed the dromedary.*blaaammm*",
 		flees = "The dromedary flees.", stays = "The dromedary remains stubborn.",
 		breaks = "Swinging the fist on a stick with full force, you break the stick.",
 	},
 	[12547] = { -- diapason
-		of = "Crystal Wolf", mount = "Crystal Wolf", chance = 40, achievement = "The Right Tone",
+		of = "Crystal Wolf", mount = "Crystal Wolf", achievement = "The Right Tone",
 		says = "The smooth sound of the diapason tamed the crystal wolf.",
 		flees = "The wolf has run away.", breaks = "Oh no! The diapason broke.",
 	},
 	[12548] = { -- bag of apple slices: a player or a monster turned into a donkey
-		of = "Donkey", look = 387, mount = "Donkey", chance = 40, achievement = "Loyal Lad",
+		of = "Donkey", look = 387, mount = "Donkey", achievement = "Loyal Lad",
 		says = "Munching a large pile of apple slices tamed the donkey.",
 		flees = "The donkey transformation suddenly wears off.",
 		stays = "You did not manage to feed the donkey enough apple slices.",
 		breaks = "You scattered all of the apple slices without any success.",
 	},
 	[12549] = { -- bamboo leaves
-		of = "Panda", mount = "Tamed Panda", chance = 40, achievement = "Chequered Teddy", says = "You have tamed the panda.",
+		of = "Panda", mount = "Tamed Panda", achievement = "Chequered Teddy", says = "You have tamed the panda.",
 		flees = "The panda ran away.", breaks = "The panda ate the leaves and ran away.",
 	},
 	[12550] = { -- golden fir cone
-		of = "Enraged White Deer", mount = "Kingly Deer", chance = 40, achievement = "Friend of Elves",
+		of = "Enraged White Deer", mount = "Kingly Deer", achievement = "Friend of Elves",
 		says = "You tamed the white deer.",
 		flees = "The white deer flees.", stays = "The white deer sniffs and wheezes, trying to withstand the taming.",
 		breaks = "Oh no... the enraged deer angrily ripped the fir cone from your hands!",
 	},
 	[12802] = { -- sugar oat
-		of = "Wild Horse", mount = "War Horse", chance = 15, achievement = "Lucky Horseshoe",
+		of = "Wild Horse", mount = "War Horse", chance = 1, achievement = "Lucky Horseshoe",
 		says = "The horse eats the sugar oat and accepts you as its new master.",
 		flees = "With its last strength the horse runs to safety.", stays = "Weeeheeeehee.",
 		breaks = "The wild horse happily munches the sugar oat and runs on.",
 	},
 	[14142] = { -- foxtail
-		of = "Manta Ray", mount = "Manta Ray", chance = 30, achievement = "Beneath the Sea",
+		of = "Manta Ray", mount = "Manta Ray", achievement = "Beneath the Sea",
 		says = "You have tamed the manta ray.",
 		flees = "The manta ray fled.", stays = "The manta ray is trying to escape.",
 		breaks = "The manta ray ate the foxtail.",
 	},
 	[14143] = { -- four-leaf clover
-		of = "Ladybug", mount = "Lady Bug", chance = 30, achievement = "Lovely Dots", says = "You tamed the lady bug.",
+		of = "Ladybug", mount = "Lady Bug", achievement = "Lovely Dots", says = "You tamed the lady bug.",
 		flees = "The bug got scared and ran away.", stays = "The lady bug is trying to nibble you.",
 		breaks = "The lady bug ate the clover.",
 	},
 	[16153] = { -- iron loadstone
-		of = "Ironblight", mount = "Ironblight", chance = 30, achievement = "Magnetised", says = "You tamed the ironblight.",
+		of = "Ironblight", mount = "Ironblight", achievement = "Magnetised", says = "You tamed the ironblight.",
 		flees = "The ironblight managed to run away.", stays = "The ironblight fights the magnetic field.",
 		breaks = "Oh no! The magnet lost its power!",
 	},
 	[16154] = { -- glow wine
-		of = "Magma Crawler", mount = "Magma Crawler", chance = 30, achievement = "Way to Hell",
+		of = "Magma Crawler", mount = "Magma Crawler", achievement = "Way to Hell",
 		says = "You tamed the magma crawler.",
 		flees = "The magma crawler refused to drink the wine and vanishes into thin air.",
 		stays = "The magma crawler is smelling the glow wine suspiciously.",
 		breaks = "Argh! The magma crawler pushed you and you spilled the glow wine!",
 	},
 	[16155] = { -- decorative ribbon
-		of = "Dragonling", mount = "Dragonling", chance = 30, achievement = "Dragon Mimicry",
+		of = "Dragonling", mount = "Dragonling", achievement = "Dragon Mimicry",
 		says = "The wild dragonling has accepted you as its master.",
 		flees = "The dragonling fled.", stays = "The dragonling doesn't seem too impressed with your ribbon.",
 		breaks = "The dragonling tore the ribbon.",
@@ -147,61 +153,61 @@ local taming = {
 		says = "You now own a modified gnarlhound.",
 	},
 	[17858] = { -- leech
-		of = "Water Buffalo", mount = "Water Buffalo", chance = 30, achievement = "Swamp Beast",
+		of = "Water Buffalo", mount = "Water Buffalo", achievement = "Swamp Beast",
 		says = "The leech appeased the water buffalo and your taming was successful.",
 		flees = "The water buffalo flees.", stays = "The water buffalo ignores you.",
 		breaks = "The leech slipped through your fingers and is now following the call of nature.",
 	},
 	[19136] = { -- nail case
-		of = "Gravedigger", mount = "The Hellgrip", chance = 40, achievement = "Blacknailed", says = "You tamed the hellgrip.",
+		of = "Gravedigger", mount = "The Hellgrip", achievement = "Blacknailed", says = "You tamed the hellgrip.",
 		flees = "The gravedigger got scared and ran away.", stays = "The gravedigger is trying to nibble.",
 	},
 	[20274] = { -- nightmare horn
-		of = "Shock Head", mount = "Shock Head", chance = 30, achievement = "Personal Nightmare",
+		of = "Shock Head", mount = "Shock Head", achievement = "Personal Nightmare",
 		says = "You tamed the shock head.",
 		flees = "The shock head ran away.", stays = "The shock head is growling at you.",
 		breaks = "Oh no! The nightmare horn broke.",
 	},
 	[21186] = { -- control unit
-		of = "Walker", mount = "Walker", chance = 30, achievement = "Gear Up", says = "You tamed the walker.",
+		of = "Walker", mount = "Walker", achievement = "Gear Up", says = "You tamed the walker.",
 		stays = "The walker does not react to your control unit.",
 		breaks = "This walker is incompatible with your control unit.",
 	},
 	[21439] = { -- Lion's Heart
-		of = "Noble Lion", mount = "Noble Lion", chance = 30, achievement = "Lion King", says = "You tamed the lion.",
+		of = "Noble Lion", mount = "Noble Lion", achievement = "Lion King", says = "You tamed the lion.",
 		flees = "The lion got scared and ran away.", stays = "The lion is trying to nibble.",
 	},
 	[24960] = { -- astral shaper rune, which needs some hours to regain its strength
-		of = "Stone Rhino", mount = "Stone Rhino", chance = 30, achievement = "Rhino Rider",
+		of = "Stone Rhino", mount = "Stone Rhino", achievement = "Rhino Rider",
 		says = "You have tamed a stone rhino.",
 		breaks = "The rune expends its power to no avail. You will have to wait until the rune regains strength.",
 		into = 25059,
 	},
 	[27605] = { -- candle stump
-		of = "Mole", mount = "Mole", chance = 30, achievement = "Up the Molehill", says = "You tamed the mole.",
+		of = "Mole", mount = "Mole", achievement = "Up the Molehill", says = "You tamed the mole.",
 		flees = "The mole ran away.", breaks = "The mole is a bit capricious. Maybe you should leave it alone.",
 	},
 	[28791] = { -- library ticket
-		of = "Flying Book", mount = "Fleeting Knowledge", chance = 20, achievement = "Bibliomaniac",
+		of = "Flying Book", mount = "Fleeting Knowledge", achievement = "Bibliomaniac",
 		says = "You have converted your library ticket and receive the permission to ride a flying book.",
 		flees = "The flying book doesn't want to be read. Maybe you should leave it alone.",
 	},
 	[30170] = { -- turquoise tendril lantern
-		of = "Lacewing Moth", mount = "Lacewing Moth", chance = 20, achievement = "Lacewing Catcher",
+		of = "Lacewing Moth", mount = "Lacewing Moth", achievement = "Lacewing Catcher",
 		says = "You have tamed a lacewing moth.",
 		flees = "The lacewing moth is not interested in your lantern and flies away.",
 	},
 	[30171] = { -- purple tendril lantern
-		of = "Hibernal Moth", mount = "Hibernal Moth", chance = 20, achievement = "Moth Whisperer",
+		of = "Hibernal Moth", mount = "Hibernal Moth", achievement = "Moth Whisperer",
 		says = "You have tamed a hibernal moth.",
 		flees = "The hibernal moth is not interested in your lantern and runs away.",
 	},
 	[31576] = { -- Regalia of Suon, with a gryphon mask on
-		of = "Gryphon", mount = "Gryphon", chance = 30, achievement = "Gryphon Rider", says = "You have tamed the gryphon.",
+		of = "Gryphon", mount = "Gryphon", achievement = "Gryphon Rider", says = "You have tamed the gryphon.",
 		flees = "The gryphon flew away.", helmet = 31369,
 	},
 	[34258] = { -- red silk flower
-		of = "White Lion", mount = "White Lion", chance = 50, achievement = "Well Roared, Lion!",
+		of = "White Lion", mount = "White Lion", achievement = "Well Roared, Lion!",
 		says = "The white lion will now accompany you as a friend and ally.",
 		flees = "The white lion fled.", stays = "The white lion majestically reject the flower.",
 		breaks = "The white lion ate the flower.",
@@ -226,12 +232,12 @@ end
 
 local function fail(use, given)
 	local ways = {}
-	for _, way in ipairs({ "flees", "breaks", "stays" }) do
-		if given[way] then
-			ways[#ways + 1] = way
+	for _, failure in ipairs(FAILURES) do
+		if given[failure.way] then
+			ways[#ways + 1] = failure
 		end
 	end
-	local way, at = ways[math.random(#ways)], use.target:position()
+	local way, at = items.draw(ways).way, use.target:position()
 	if way == "breaks" then
 		if given.into then
 			use.item:become(given.into)
@@ -266,7 +272,7 @@ on.use({
 		end
 		if given.cursed and player:is_ill("curse") then
 			return player:say(given.cursed)
-		elseif math.random(100) > given.chance then
+		elseif math.random(100) > (given.chance or USUAL) then
 			return fail(use, given)
 		elseif not player:give_mount(given.mount) then
 			return
@@ -288,6 +294,7 @@ on.use({
 ------------------------------------------------------------------- machines
 
 local TIN_KEY, GOLDEN_CAN, WIND_UP_KEY = 12305, 12801, 37397
+-- ASSUMED(15.40): the chance of these, from Canary.
 local machines = {
 	[TIN_KEY] = {
 		of = 12319, mount = "Tin Lizzard", chance = 40, achievement = "Knock on Wood",

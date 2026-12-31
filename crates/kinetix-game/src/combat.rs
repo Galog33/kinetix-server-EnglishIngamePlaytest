@@ -284,7 +284,10 @@ impl World {
             if attacker_player.level < PROTECTION_LEVEL || victim_player.level < PROTECTION_LEVEL {
                 return Err(Refusal::CannotAttackPlayer);
             }
-            // ASSUMED(15.40): in optional PvP only a war lets players fight.
+            if self.now < attacker_player.settles_at && !self.has_attacked(other, one) {
+                return Err(Refusal::CannotAttackYet);
+            }
+            // Only a war lets players fight in optional PvP (manual, 5.3.11).
             if self.realm.is_peaceful() && !self.are_at_war(one, other) {
                 return Err(Refusal::CannotAttackPlayer);
             }

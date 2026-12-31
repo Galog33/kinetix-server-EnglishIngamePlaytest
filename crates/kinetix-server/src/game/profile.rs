@@ -195,7 +195,7 @@ fn write_general(session: &mut Session, world: &World, id: CreatureId) {
         level_progress: level_progress(player.level, player.experience),
         experience_rate,
         stamina_rate,
-        boosts: status::boosts_of(player, experience_rate, world.head_start(id)),
+        boosts: status::boosts_of(player, world.level_rate(id), world.head_start(id)),
         health: (creature.health(), creature.max_health()),
         mana: (player.mana, player.max_mana),
         soul: player.soul,

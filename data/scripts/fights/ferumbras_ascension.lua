@@ -44,7 +44,7 @@ sealed({
 	places = world.between(at(33201, 31475, 11), at(33197, 31475, 11)),
 	arrives = at(33215, 31470, 12),
 	area = { 33187, 31429, 33242, 31487, 12 },
-	wait = 2 * DAY,
+	wait = 44 * HOUR,
 	gate = at(33226, 31478, 12), beyond = at(33237, 31477, 13),
 	fell = remembers("TheLordOfTheLiceAccess"),
 })
@@ -214,7 +214,7 @@ local shatterer = sealed({
 	places = world.between(at(33403, 32465, 13), at(33407, 32465, 13)),
 	arrives = at(33398, 32414, 14),
 	area = { 33377, 32390, 33446, 32447, 14 },
-	wait = 2 * DAY,
+	wait = 44 * HOUR,
 	gate = at(33393, 32438, 14), beyond = at(33436, 32443, 15), stays = 2 * MINUTE,
 	began = function(room, fight)
 		chain_up()

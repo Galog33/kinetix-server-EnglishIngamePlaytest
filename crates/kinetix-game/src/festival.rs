@@ -136,7 +136,9 @@ impl World {
         let premium = self.is_premium(id);
         let given = self.bounties.iter();
         let given = given.filter(|it| (premium || !it.premium) && counts(it));
-        given.fold(today, |rate, it| rate * f64::from(it.percent) / 100.0)
+        // Each one is added to the others.
+        let all = given.fold(today, |rate, it| rate + f64::from(it.percent) / 100.0 - 1.0);
+        all.max(0.0)
     }
 
     fn tell_experience(&mut self) {

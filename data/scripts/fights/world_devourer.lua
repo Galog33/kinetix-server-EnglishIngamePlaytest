@@ -10,7 +10,7 @@ local places = include("quests/places")
 local passages = include("quests/passages")
 local at = world.position
 local QUEST = "U10_94.HeartOfDestruction."
-local MINUTE, DAY = 60, 24 * 3600
+local MINUTE, HOUR, DAY = 60, 3600, 24 * 3600
 
 local SHIFTS_EVERY, SPARKS_EVERY = 30, 10
 local CHARGES_NEEDED = 5
@@ -163,7 +163,7 @@ world.boss_room({
 	action_id = 14332,
 	places = standing, arrives = arrivals,
 	areas = areas, exit = at(32208, 31372, 14),
-	least = 3, wait = 14 * DAY, time = 30 * MINUTE,
+	least = 3, wait = 13 * DAY + 20 * HOUR, time = 45 * MINUTE,
 	team_may = function(team)
 		local columns, count = {}, 0
 		for _, player in ipairs(team) do

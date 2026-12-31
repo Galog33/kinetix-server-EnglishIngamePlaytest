@@ -38,10 +38,11 @@ fn leiden_falls_to_spirits_and_healing() {
     game.hit("Wine Cask", 20, FIRE);
     game.fight("near(only('Wine Cask'), 100) only('Liquor Spirit'):teleport(only('Leiden'):position():offset(1, 0))");
     game.hit("Liquor Spirit", 50, FIRE);
+    // The first blow heals it by 3300 when it is a critical one.
     game.fight(
         "none('Liquor Spirit')
         local health = only('Leiden'):health()
-        assert(health <= 18000 - 3000 and health >= 18000 - 6000, health)",
+        assert(health <= 18300 - 3000 and health >= 18000 - 6000, health)",
     );
     // Healing is what hurts it.
     let heal = "for _, one in ipairs(Game.getSpectators(Player('Tester'):getPosition(), false, false, 30, 30, 30, 30)) do

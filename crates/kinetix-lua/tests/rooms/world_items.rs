@@ -290,8 +290,11 @@ fn furniture() {
     bench.step("gone(37562) here(37547):remove() lay(22737, 2)");
     bench.touch(22_737);
     bench.step("here(22736) assert(here(22737):count() == 1)");
+    // The second one goes over the first, and each is rolled up by itself.
     bench.touch(22_737);
-    bench.step("here(22737):remove()");
+    bench.step("here(22736) gone(22737)");
+    bench.touch(22_736);
+    bench.step("here(22736) here(22737):remove()");
     bench.touch(22_736);
     bench.step("here(22737) gone(22736)");
 }
@@ -472,7 +475,7 @@ fn every_monster_is_tamed() {
 fn taming_fails_and_machines_start() {
     let mut bench = bench();
     // The three ways it goes wrong: away, broken and nothing.
-    for (way, left, kept) in [(1, 0, 1), (2, 1, 0), (3, 1, 1)] {
+    for (way, left, kept) in [(50, 0, 1), (55, 1, 0), (56, 1, 1)] {
         bench.step(&format!(
             "me:give(5907) world.monster('Bear', SPOT)
              math.random = function(one) return one == 100 and 100 or {way} end"

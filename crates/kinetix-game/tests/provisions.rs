@@ -11,8 +11,8 @@ use kinetix_data::{
     otbm::{RawItem, RawTile},
 };
 use kinetix_game::{
-    Affliction, Ailment, Creature, CreatureId, CreatureKind, GameEvent, Mark, Player, Refusal,
-    Trigger, UseOn, UseOrder, World,
+    Affliction, Ailment, Creature, CreatureId, CreatureKind, GameEvent, Mark, Overflow, Player,
+    Refusal, Trigger, UseOn, UseOrder, World,
 };
 
 /// Where a ladder leads to is a protection zone.
@@ -31,6 +31,7 @@ const SHIELD: u16 = 13;
 const BERSERK: u16 = 14;
 const BLOOD: u16 = 15;
 const FLASK: u16 = 20;
+const STORE_INBOX: u16 = 23_396;
 
 const FOODS: &str = r#"food = [
     { id = 6, seconds = 360, says = "Chomp." },
@@ -99,6 +100,7 @@ impl Game {
             ..light
         };
         types.insert(BAG, bag);
+        types.insert(STORE_INBOX, ItemType { wear: None, ..bag });
         let pile = ItemType {
             extra: Extra::Count,
             ..light
@@ -324,6 +326,36 @@ fn food_feeds_until_one_is_full() {
     let events = game.use_it(id, Spot::Body(0), PILL, ITSELF);
     assert_eq!(words(&events), ["Phew!"]);
     assert_eq!(game.has(id, PILL), 0);
+}
+
+#[test]
+fn the_action_bar_uses_what_the_store_keeps_after_what_is_carried() {
+    let mut game = Game::new(&[]);
+    let id = game.player("Ari", at(1, 1, 7), 8, 4);
+    game.world.equip(id, Vec::new());
+    game.world.give(id, BAG, 1).unwrap();
+    game.world.give(id, HAM, 1).unwrap();
+    let paid = [(HAM, 1)];
+    let potions = [(MANA, 2)];
+    let given = game
+        .world
+        .exchange(id, &[], &paid, &potions, Overflow::Bound);
+    assert_eq!(given, Ok(false));
+    game.world.give(id, MANA, 1).unwrap();
+    let left = |game: &Game| -> u32 {
+        let usable = game.world.usable(id).filter(|look| look.type_id == MANA);
+        usable.map(|look| u32::from(look.count)).sum()
+    };
+    assert_eq!((game.has(id, MANA), left(&game)), (1, 3));
+    game.drink(id, MANA, id);
+    assert_eq!((game.has(id, MANA), left(&game)), (0, 2));
+    let events = game.drink(id, MANA, id);
+    assert_eq!(refusals(&events), []);
+    assert_eq!(left(&game), 1);
+    // The flask is the player's.
+    assert_eq!(game.has(id, FLASK), 2);
+    game.drink(id, MANA, id);
+    assert_eq!(left(&game), 0);
 }
 
 #[test]

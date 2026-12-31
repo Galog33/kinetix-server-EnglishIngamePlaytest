@@ -153,8 +153,8 @@ mod tests {
         let kind = RewardKind::Experience { minutes: 30 };
         let amount = [20, 50];
         assert_eq!(rules.days[6], Reward { kind, amount });
-        let chances = [0, 1, 7, 8, 400].map(|streak| rules.mastery_chance(streak));
-        assert_eq!(chances, [0, 1, 7, 7, 7]);
+        let chances = [0, 1, 2, 7, 400].map(|streak| rules.mastery_chance(streak));
+        assert_eq!(chances, [0, 0, 2, 7, 7]);
         assert_eq!(RewardRules::default().mastery_chance(3), 0);
     }
 

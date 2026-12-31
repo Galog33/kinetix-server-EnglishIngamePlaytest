@@ -67,7 +67,8 @@ on.use({
 | `items` |  Several items, one unit of each |
 | `carried` |  Types and quantities that the player has with him, like `{ { 285, 10 } }` |
 | `gives` |  What he gets, same way |
-| `overflow` |  Where does anything that doesn't fit go: `"feet"` (the floor, the normal) or `"store inbox"` |
+| `overflow` | Where items that do not fit go: `"feet"` (floor) or `"store inbox"` |
+| `bound` | With `true`, all new items go to the store inbox, bound to the player like store purchases. |
 
 `items.trade`  already warns the player when it is not possible. To give another warning, use `player:exchange`, who gets the same options and returns the motive.
 

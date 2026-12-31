@@ -281,14 +281,14 @@ fn picks_break_what_is_in_the_way() {
     game.dig(PICK, vein, 22_075);
     assert!(game.told().iter().any(|text| text.contains("full moon")));
     game.on_day(14);
-    game.draw(41);
+    game.draw(28);
     game.told();
     game.dig(PICK, vein, 22_075);
     assert!(game.told().iter().any(|text| text.contains("thorough")));
     game.dig(PICK, vein, 22_075);
     assert!(game.told().iter().any(|text| text.contains("exhausted")));
     game.rested("grimvale.silver_at");
-    game.draw(40);
+    game.draw(27);
     game.dig(PICK, vein, 22_075);
     assert_eq!(game.carried(22_058), 1);
     assert!(game.has(vein, 4464));
@@ -360,6 +360,8 @@ fn shovels_do_what_quests_want() {
 
     // A swamp, once a week.
     let swamp = at(33_031, 32_106, 8);
+    // Of 71 finds that players counted, 37 were snakes and the next 22 diamonds.
+    game.draw(38);
     game.dig(SHOVEL, swamp, 8716);
     game.dig(SHOVEL, swamp, 8716);
     assert_eq!(game.carried(3028), 1);

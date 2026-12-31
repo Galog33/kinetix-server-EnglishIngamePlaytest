@@ -9,7 +9,7 @@ use kinetix_data::items::Role;
 
 use crate::{
     Creature, CreatureId, GameEvent, ItemHandle, ItemRef, Realm, Refusal, Skull, World,
-    combat::zone,
+    combat::zone, item::Place,
 };
 
 /// Whom a player may attack or block, as the official client explains it.
@@ -64,6 +64,8 @@ pub(crate) struct Maker {
     pub id: CreatureId,
     pub at: u64,
     pub stance: Stance,
+    /// Where it is, to find it again.
+    pub place: Place,
 }
 
 /// What a player leaves where nobody may harm it with that.
@@ -222,8 +224,16 @@ impl World {
     pub(crate) fn note_maker(&mut self, item: ItemHandle, by: CreatureId, harms: bool) {
         let id = self.leader(by);
         let (at, stance) = (self.now, self.stance(id));
-        self.field_makers
-            .insert(item.number(), Maker { id, at, stance });
+        let place = item.place;
+        self.field_makers.insert(
+            item.number(),
+            Maker {
+                id,
+                at,
+                stance,
+                place,
+            },
+        );
         let kind = self.item_of(item).and_then(|it| self.types.get(it.type_id));
         if !harms || kind.is_none_or(|kind| kind.role != Role::Field) {
             return;
@@ -443,6 +453,32 @@ impl World {
     pub(crate) fn note_attitude(&mut self, id: CreatureId) {
         if self.creature(id).is_some_and(|it| it.player().is_some()) {
             self.tell_once(GameEvent::AttitudeChanged { id });
+            self.show_walls_again();
+        }
+    }
+
+    /// Shows the walls that stand as each one sees them now: a fight that
+    /// begins or ends later may make one of them stop someone or not.
+    fn show_walls_again(&mut self) {
+        if !(self.realm.has_stances() || self.realm.is_peaceful()) {
+            return;
+        }
+        let walls: Vec<_> = self
+            .field_makers
+            .iter()
+            .filter_map(|(&number, maker)| {
+                let place = maker.place;
+                let place = self.whereabouts(ItemHandle { number, place })?;
+                let kind = self.item(place, number)?.type_id;
+                let is_wall = WALLS.iter().any(|pair| pair.0 == kind);
+                match place {
+                    Place::Ground(position) if is_wall => Some((position, number)),
+                    _ => None,
+                }
+            })
+            .collect();
+        for (position, number) in walls {
+            self.tell_ground_item_changed(position, number);
         }
     }
 }

@@ -182,12 +182,13 @@ pub fn write_worn(session: &mut Session, world: &World, id: CreatureId, slot: u8
     });
 }
 
-/// How much a player carries, in weight and in numbers.
+/// How much a player carries, in weight and in numbers. What the store keeps
+/// counts too, as the action bar can use it.
 pub fn write_load(session: &mut Session, world: &World, id: CreatureId) {
     status::write_stats(session, world, id);
     let types = world.item_types();
     let mut amounts: BTreeMap<(u16, u8), u32> = BTreeMap::new();
-    for look in world.carried(id) {
+    for look in world.usable(id) {
         let stackable = types.get(look.type_id).is_some_and(|item| item.stackable());
         let units = if stackable { u32::from(look.count) } else { 1 };
         *amounts.entry((look.type_id, look.tier)).or_default() += units;

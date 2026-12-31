@@ -621,6 +621,7 @@ impl World {
                 self.emit(GameEvent::Sound {
                     position,
                     sound,
+                    by: Some(person),
                     only: Some(person),
                 });
             }

@@ -263,7 +263,20 @@ fn events_of_the_year_begin_and_end_at_the_server_save() {
     assert_eq!(at("2026-12-07", 6), (100, 100, 100, 100));
     assert_eq!(at("2026-12-20", 12), (100, 100, 200, 100));
     assert_eq!(at("2026-12-24", 12), (200, 200, 100, 100));
-    at("2027-01-16", 12);
+    // The last day is the one of the server save that ends it.
+    for (name, last) in [
+        ("Demon's Lullaby", "2027-05-14"),
+        ("Bewitched", "2027-06-25"),
+        ("Halloween", "2027-11-03"),
+        ("The Lightbearer", "2027-11-15"),
+    ] {
+        world.set_epoch(day(last).at(5, 0, 0).unix());
+        assert!(world.has_festival(name), "{name}");
+        world.set_epoch(day(last).at(6, 0, 0).unix());
+        assert!(!world.has_festival(name), "{name}");
+    }
+    world.set_epoch(day("2027-01-16").at(12, 0, 0).unix());
+    world.renew_festivals();
     assert_eq!(world.festivity().forge, 20);
     assert!(world.has_festival("Forge Time") && !world.has_festival("Christmas"));
     let changed = |it: &GameEvent| *it == GameEvent::FestivalsChanged;

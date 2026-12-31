@@ -9,45 +9,49 @@ monster("Feroxa", {
 	distance = 4,
 	avoids = { "fire", "energy", "poison" },
 
+	-- TibiaWiki, from 60 bodies.
 	loot = {
-		{ "platinum coin", chance = 82, count = 20 }, -- ASSUMED(15.40): the chance
-		{ "gold coin", chance = 75 }, -- ASSUMED(15.40): the chance
-		{ "great spirit potion", chance = 21 }, -- ASSUMED(15.40): the chance
-		{ "ultimate health potion", chance = 15, count = 5 }, -- ASSUMED(15.40): the chance
-		{ "great mana potion", chance = 13, count = 2 }, -- ASSUMED(15.40): the chance
-		{ 22104, chance = 12 }, -- trophy of feroxa. ASSUMED(15.40): the chance
-		{ "werewolf helmet", chance = 10 }, -- ASSUMED(15.40): the chance
-		{ "great health potion", chance = 10 }, -- ASSUMED(15.40): the chance
-		{ "small amethyst", chance = 8.8 }, -- ASSUMED(15.40): the chance
-		{ "brown crystal splinter", chance = 8.5 }, -- ASSUMED(15.40): the chance
-		{ "small topaz", chance = 8 }, -- ASSUMED(15.40): the chance
-		{ "small sapphire", chance = 8 }, -- ASSUMED(15.40): the chance
-		{ "red crystal fragment", chance = 7.6 }, -- ASSUMED(15.40): the chance
-		{ "blue crystal splinter", chance = 7.5 }, -- ASSUMED(15.40): the chance
-		{ "small ruby", chance = 7.1 }, -- ASSUMED(15.40): the chance
-		{ "green crystal splinter", chance = 6.9 }, -- ASSUMED(15.40): the chance
-		{ "small diamond", chance = 6.9, count = 5 }, -- ASSUMED(15.40): the chance
-		{ "green crystal shard", chance = 6.2 }, -- ASSUMED(15.40): the chance
-		{ 3039, chance = 6.1 }, -- red gem. ASSUMED(15.40): the chance
-		{ "blue crystal shard", chance = 5.7, count = 5 }, -- ASSUMED(15.40): the chance
-		{ "violet crystal shard", chance = 5.6 }, -- ASSUMED(15.40): the chance
-		{ "blue gem", chance = 5.1 }, -- ASSUMED(15.40): the chance
-		{ "moonlight rod", chance = 3.5 }, -- ASSUMED(15.40): the chance
-		{ "moonlight crystals", chance = 2.5, count = 6 }, -- ASSUMED(15.40): the chance
-		{ "stone skin amulet", chance = 2.3 }, -- ASSUMED(15.40): the chance
-		{ "wand of voodoo", chance = 2.2 }, -- ASSUMED(15.40): the chance
-		{ "underworld rod", chance = 2.2 }, -- ASSUMED(15.40): the chance
-		{ "glorious axe", chance = 1.5 }, -- ASSUMED(15.40): the chance
-		{ "boots of haste", chance = 1.5 }, -- ASSUMED(15.40): the chance
-		{ "angelic axe", chance = 1.5 }, -- ASSUMED(15.40): the chance
-		{ "badger boots", chance = 1.5 }, -- ASSUMED(15.40): the chance
-		{ "fur armor", chance = 1.2 }, -- ASSUMED(15.40): the chance
-		{ "dreaded cleaver", chance = 0.96 }, -- ASSUMED(15.40): the chance
-		{ "epee", chance = 0.7 }, -- ASSUMED(15.40): the chance
-		{ "bonebreaker", chance = 0.5 }, -- ASSUMED(15.40): the chance
+		{ "moonlight crystals", chance = 100, count = 9 },
+		{ "platinum coin", chance = 100, count = 32 },
+		{ "great mana potion", chance = 68, count = 10 },
+		{ "small diamond", chance = 65, count = 5 },
+		{ "violet crystal shard", chance = 63, count = 3 },
+		{ "ultimate health potion", chance = 63, count = 9 },
+		{ "small ruby", chance = 58, count = 8 },
+		{ "red crystal fragment", chance = 53 },
+		{ "great health potion", chance = 53, count = 9 },
+		{ 3039, chance = 45 }, -- red gem
+		{ "blue gem", chance = 45 },
+		{ 22104, chance = 30 }, -- trophy of feroxa
+		{ "gold coin", chance = 25, count = 381 },
+		{ "blue crystal shard", chance = 23, count = 9 },
+		{ "blue crystal splinter", chance = 22, count = 9 },
+		{ "wereboar loincloth", chance = 13.3 },
+		{ "great spirit potion", chance = 13.3, count = 8 },
+		{ "brown crystal splinter", chance = 13.3, count = 8 },
+		{ "small sapphire", chance = 11.7, count = 9 },
+		{ "green crystal splinter", chance = 11.7, count = 9 },
+		{ "fur armor", chance = 11.7 },
+		{ "badger boots", chance = 11.7 },
+		{ "wand of voodoo", chance = 10 },
+		{ "small topaz", chance = 10, count = 8 },
+		{ "green crystal shard", chance = 10, count = 9 },
+		{ "moonlight rod", chance = 8.3 },
+		{ "werewolf amulet", chance = 8.3 },
+		{ "dreaded cleaver", chance = 6.7 },
+		{ "small amethyst", chance = 6.7, count = 8 },
+		{ "underworld rod", chance = 6.7 },
+		{ "wolf backpack", chance = 5 },
+		{ "werewolf helmet", chance = 5 },
+		{ "bonebreaker", chance = 5 },
+		{ "angelic axe", chance = 3.3 },
+		{ "glorious axe", chance = 3.3 },
+		{ "boots of haste", chance = 3.3 },
+		{ "relic sword", chance = 1.7 },
+		{ "epee", chance = 1.7 },
+		{ "small emerald", chance = 1.7, count = 3 },
+		{ "stone skin amulet", chance = 1.7 },
 		{ "skullcracker armor", chance = 0.4 }, -- ASSUMED(15.40): the chance
-		{ "werewolf amulet", chance = 0.4 }, -- ASSUMED(15.40): the chance
-		{ "wolf backpack", chance = 0.17 }, -- ASSUMED(15.40): the chance
 	},
 
 	resists = { energy = -5, holy = -10 }, -- told by players (TibiaWiki)

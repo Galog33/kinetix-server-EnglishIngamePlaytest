@@ -476,6 +476,24 @@ fn basins_burn_until_the_end_and_open_the_hall() {
 fn three_wizards_compete_for_followers() {
     let mut game = during(&["The Colours of Magic"]);
     let (complaints, _guard) = Complaints::listen();
+    // Enough for the ice only with the luck of Furb.
+    let sculpts = |game: &mut Game| {
+        let ice = Position::new(HALL.x + 1, HALL.y, HALL.z);
+        step(
+            game,
+            &format!(
+                "me:teleport(at({}, {}, {})) me:give(5908) world.create(7441, 1, at({}, {}, {}))
+                string.dice = math.random math.random = function(...) return ... and 1 or 0.35 end",
+                HALL.x, HALL.y, HALL.z, ice.x, ice.y, ice.z
+            ),
+        );
+        game.use_with(5_908, ice, 7_441);
+        step(game, "math.random = string.dice me:take(5908)");
+        let types = game.types_at(ice);
+        assert!(!types.contains(&7_441));
+        types.contains(&7_442)
+    };
+    assert!(!sculpts(&mut game));
     step(
         &game,
         "there('Nathaniel', 1) there('Friedolin', 1) there('Paulette', 1) me:give(12204)",
@@ -528,11 +546,12 @@ fn three_wizards_compete_for_followers() {
         "3 bonus points for you. You have 18 now",
     );
     step(&game, "same(me:carries(12226) + me:carries(12227), 3)");
-    let game = again(&game, &[]);
+    let mut game = again(&game, &[]);
     step(
         &game,
         "local magic = include('events/colours_of_magic') same(magic.winner(), 'orange') same(magic.points(me), 18) there('Friedolin', 0)",
     );
+    assert!(sculpts(&mut game));
     // The violet one: only some monsters teach more.
     step(
         &game,

@@ -35,7 +35,7 @@ hours = ["18:00", "22:00"]
 | `double_bestiary`, `double_bosstiary` | `true`: each death counts twice as many |
 | `fast_exercise` | `true`: training weapons twice as fast |
 
- Two events on the same day multiply. If both have the same number, it counts once.
+ Two events from this file on the same day multiply. If both have the same number, it counts once. Seasonal reward experience bonuses are added according to the experience rules.
 
 `kind` (`"bonus"`, `"special"`, `"seasonal"`), `priority` e `colors`  only change how the client calendar shows the event.
 

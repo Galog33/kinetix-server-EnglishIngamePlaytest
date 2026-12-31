@@ -192,12 +192,13 @@ fn soul_war_taints_make_it_worse() {
     }
     game.pass(4);
     assert!(game.number("#world.creatures_named('Cloak of Terror')") > known);
-    // The fourth heals some, the fifth takes a tenth every ten seconds.
+    // The fourth heals some, the fifth takes a tenth every five seconds.
     taint(&game, 1, 5);
     game.fight("me:teleport(at(33858, 31831, 3)) me:teleport(at(33875, 31870, 5)) me:set_health(me:max_health())");
-    game.pass(12);
-    let left = game.number("me:health()");
-    assert!(left < 4_700, "{left}");
+    game.pass(11);
+    let left = game.number("math.floor(me:health() * 100 / me:max_health())");
+    // Two or three times in eleven seconds, and what heals by itself.
+    assert!((70..=84).contains(&left), "{left}% left");
     let healed = game.number(
         "(function() local healed = 0
         for _ = 1, 200 do

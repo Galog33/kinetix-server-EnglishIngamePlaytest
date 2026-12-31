@@ -284,7 +284,7 @@ impl World {
         let place = match order.spot {
             Spot::Tile(position) => Some(Place::Ground(position)),
             spot => self
-                .carried_at(id, spot, order.type_id)
+                .usable_at(id, spot, order.type_id)
                 .map(|(place, _)| place),
         };
         if let Some(place) = place {
@@ -311,9 +311,25 @@ impl World {
         Ok(())
     }
 
+    /// Where something to be used is. The action bar takes what the player
+    /// carries first, and then what the store keeps (told in TibiaQA).
+    fn usable_at(&self, id: CreatureId, spot: Spot, type_id: u16) -> Option<(Place, u64)> {
+        self.carried_at(id, spot, type_id).or_else(|| {
+            let place = self.store_inbox(id).filter(|_| spot == Spot::Body(0))?;
+            let mut kept = self.kept_by_store(id);
+            let item = kept.find(|item| item.type_id == type_id)?;
+            Some((place, item.id))
+        })
+    }
+
     /// For who uses something without seeing it.
     fn tell_what_is_left(&mut self, id: CreatureId, type_id: u16) {
-        let text = match self.count_carried(id, type_id, None) {
+        let stacks = self.types.get(type_id).is_some_and(|it| it.stackable());
+        let kept = self.kept_by_store(id).filter(|it| it.type_id == type_id);
+        let kept: u32 = kept
+            .map(|it| if stacks { it.count.into() } else { 1 })
+            .sum();
+        let text = match self.count_carried(id, type_id, None) + kept {
             0 => return,
             1 => format!("Using the last {}...", self.types.name(type_id)),
             count => format!("Using one of {count} {}...", self.types.plural(type_id)),
@@ -357,7 +373,7 @@ impl World {
             let index = self.pointed_index(position, usize::from(stack), type_id)?;
             return self.point_at(position, index);
         }
-        let (place, number) = self.carried_at(id, spot, type_id)?;
+        let (place, number) = self.usable_at(id, spot, type_id)?;
         let marks = Marks {
             position: None,
             ..ItemRef::Own(self.item(place, number)?).marks()

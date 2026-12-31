@@ -28,7 +28,7 @@
 local taints = {}
 
 local LOST_AT_ONCE = 2 -- how many bosses a team loses as the last one wins
-local LOOKS_EVERY = 2 -- seconds between two rounds
+local LOOKS_EVERY, LEAPS_EVERY = 1, 2 -- seconds between two rounds, and two leaps
 local EVERYWHERE = 65535
 
 local Taints = {}
@@ -228,7 +228,7 @@ function Taints:every(seconds, run)
 	table.insert(self.rounds, { every = math.ceil(seconds / LOOKS_EVERY), run = run })
 end
 
-local PARTY_EVERY = 5 -- rounds between two looks at who is in the party
+local PARTY_EVERY = 10 -- rounds between two looks at who is in the party
 
 function Taints:look()
 	if not next(self.inside) then
@@ -299,7 +299,7 @@ end
 -- on the monster too, run
 function Taints:leaps(given)
 	local spared = {}
-	self:every(LOOKS_EVERY, function(place, players)
+	self:every(LEAPS_EVERY, function(place, players)
 		local tainted, seen = {}, {}
 		for _, player in ipairs(players) do
 			if given.chance(player) > 0 then

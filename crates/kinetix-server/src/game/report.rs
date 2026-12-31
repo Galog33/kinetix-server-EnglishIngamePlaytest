@@ -242,6 +242,11 @@ impl Game {
                  as soon as possible."
             ),
             (Ok(Answer::Known), _) => "Your report is being processed.".to_owned(),
+            // ASSUMED(15.40): the words.
+            (Ok(Answer::Barred), _) => {
+                "You cannot report anyone because too many of your last reports were invalid."
+                    .to_owned()
+            }
             (Ok(Answer::TooMany), _) => {
                 "You have sent too many reports. Please try again later.".to_owned()
             }
