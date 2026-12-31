@@ -167,8 +167,6 @@ pub struct Gear {
     pub mana: u16,
     /// In a hundred, for what is thrown.
     pub break_chance: u8,
-    /// A count-based weapon that is consumed on each use.
-    pub remove_count: bool,
     pub level: u16,
     pub magic_level: u16,
     pub vocations: Vocations,
@@ -251,7 +249,6 @@ impl Gear {
             }
             "mana" => self.mana = parse(&value)?,
             "breakchance" => self.break_chance = parse(&value)?,
-            "action" if value == "removecount" => self.remove_count = true,
             "level" => self.level = parse(&value)?,
             "mappart" => self.map_part = parse(&value)?,
             "maglevel" | "magiclevel" => self.magic_level = parse(&value)?,

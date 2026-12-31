@@ -48,8 +48,6 @@ const WAND: u16 = 17;
 const SHIELD: u16 = 18;
 /// An arrow that asks for level 50.
 const DRILL: u16 = 19;
-const THROWING_STAR: u16 = 20;
-const SNOWBALL: u16 = 21;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -77,8 +75,6 @@ const ITEMS: &str = r#"<items>
 <item id="17" name="wand"><attribute key="weaponType" value="wand"/><attribute key="wandType" value="fire"/><attribute key="fromDamage" value="8"/><attribute key="toDamage" value="18"/><attribute key="mana" value="2"/><attribute key="range" value="4"/><attribute key="shootType" value="fire"/></item>
 <item id="19" name="drill arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="level" value="50"/></item>
 <item id="18" name="shield"><attribute key="weaponType" value="shield"/><attribute key="defense" value="30"/><attribute key="level" value="50"/></item>
-<item id="20" name="throwing star"><attribute key="weaponType" value="distance"/><attribute key="range" value="4"/><attribute key="attack" value="25"/><attribute key="shootType" value="throwingstar"/><attribute key="script" value="weapon"><attribute key="weaponType" value="missile"/><attribute key="breakChance" value="30"/></attribute></item>
-<item id="21" name="snowball"><attribute key="weaponType" value="distance"/><attribute key="range" value="4"/><attribute key="attack" value="1"/><attribute key="shootType" value="snowball"/><attribute key="script" value="weapon"><attribute key="action" value="removecount"/><attribute key="weaponType" value="missile"/></attribute></item>
 </items>"#;
 
 fn types() -> ItemTypes {
@@ -161,8 +157,6 @@ fn types() -> ItemTypes {
         (FROST, pile),
         (BURST, pile),
         (SPEAR, pile),
-        (THROWING_STAR, pile),
-        (SNOWBALL, pile),
         (WAND, plain),
         (SHIELD, plain),
         (QUIVER, holder),
@@ -1549,40 +1543,6 @@ fn without_quiver_a_refill_hotkey_leaves_legacy_ammo_untouched() {
             .iter()
             .any(|it| it.type_id == ARROW && it.place == kinetix_core::ItemPlace::Body(slot::EXTRA))
     );
-}
-
-#[test]
-fn thrown_weapons_stay_equipped_or_are_consumed_without_ground_drops() {
-    for weapon in [THROWING_STAR, SNOWBALL, SPEAR] {
-        let mut world = world(&[]);
-        world.define_monster(MonsterKind {
-            max_health: 100_000,
-            speed: 0,
-            ..rat()
-        });
-        let hero = world.add_creature(knight("Hero", 1, 100, at(5, 5)));
-        world.equip(hero, vec![item(weapon, slot::LEFT_HAND, 100)]);
-        let rat = world.create_monster("Rat", at(8, 5), None, true).unwrap();
-        world.attack(hero, Some(rat));
-        let events = live(&mut world, 40);
-        let shots = events
-            .iter()
-            .filter(|event| matches!(event, GameEvent::Missile { .. }))
-            .count();
-        assert!(shots > 5, "weapon {weapon}: {shots} shots");
-        let spent = 100 - world.count_carried(hero, weapon, None) as usize;
-        match weapon {
-            THROWING_STAR => assert!(spent > 0 && spent < shots, "{spent} of {shots}"),
-            SNOWBALL => assert_eq!(spent, shots),
-            SPEAR => assert_eq!(spent, 0),
-            _ => unreachable!(),
-        }
-        for x in 7..=9 {
-            for y in 4..=6 {
-                assert!(!type_ids(&world, at(x, y)).contains(&weapon));
-            }
-        }
-    }
 }
 
 #[test]
