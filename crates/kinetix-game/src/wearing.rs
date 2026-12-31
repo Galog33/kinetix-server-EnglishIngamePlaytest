@@ -136,6 +136,13 @@ impl World {
             let Some(decay) = self.types.decay(type_id) else {
                 continue;
             };
+            if self
+                .types
+                .gear(type_id)
+                .is_some_and(|gear| !self.gear_here(id, gear))
+            {
+                continue;
+            }
             let left = left_of(item).unwrap_or(u64::from(decay.seconds) * 1000);
             let place = Place::Body(id, slot);
             // The client counts by itself, so it is not told each second.

@@ -559,6 +559,15 @@ impl World {
             self.triggers.push_back(Trigger::Stepped { id, from, to });
         }
         self.cross_regions(id, Some(from), to);
+        if (1..=crate::slot::EXTRA)
+            .filter_map(|slot| self.gear_in(id, slot))
+            .any(|(_, gear)| {
+                let part = Some(gear.map_part);
+                gear.map_part != 0 && (self.map_part(from) == part) != (self.map_part(to) == part)
+            })
+        {
+            self.after_wearing(id);
+        }
         self.note_visit(id, Some(to));
         let shelter = crate::combat::zone::PROTECTION | crate::combat::zone::NO_PVP;
         if (self.tile_flags(from) ^ self.tile_flags(to)) & shelter != 0 {

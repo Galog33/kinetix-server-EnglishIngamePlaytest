@@ -36,6 +36,9 @@ const STUB: u16 = 17;
 const HIGH_AMULET: u16 = 18;
 const TERRA_BOOTS: u16 = 19;
 const BACKPACK: u16 = 20;
+const GULLET: u16 = 21;
+const GULLET_WORN: u16 = 22;
+const AUGMENT_AMULET: u16 = 23;
 
 const NECKLACE: u8 = 2;
 const HAND: u8 = 6;
@@ -75,6 +78,9 @@ const ITEMS: &str = r#"<items>
 <item id="18" name="high amulet"><attribute key="absorbpercentearth" value="50"/>
   <attribute key="charges" value="5"/><attribute key="level" value="50"/></item>
 <item id="19" name="terra boots"><attribute key="absorbpercentearth" value="50"/></item>
+<item id="21" name="gullet ring"><attribute key="transformequipto" value="22"/><attribute key="stopduration" value="1"/></item>
+<item id="22" name="gullet ring"><attribute key="mapPart" value="547"/><attribute key="absorbpercentdeath" value="5"/><attribute key="duration" value="5"/><attribute key="transformdeequipto" value="21"/><attribute key="decayto" value="0"/></item>
+<item id="23" name="test augment amulet"><attribute key="level" value="50"/><attribute key="vocation" value="Paladin, Royal Paladin"/><attribute key="augments" value="1"><attribute key="ethereal spear" value="cooldown"><attribute key="value" value="1000"/></attribute></attribute></item>
 </items>"#;
 
 fn world() -> World {
@@ -106,6 +112,8 @@ fn world() -> World {
         ENERGY_WORN,
         DWARVEN,
         DWARVEN_WORN,
+        GULLET,
+        GULLET_WORN,
     ] {
         types.insert(ring, timed(RING));
     }
@@ -118,6 +126,13 @@ fn world() -> World {
     };
     types.insert(AMULET, amulet);
     types.insert(HIGH_AMULET, amulet);
+    types.insert(
+        AUGMENT_AMULET,
+        ItemType {
+            wear: Some(Wear::Slot(NECKLACE)),
+            ..plain
+        },
+    );
     types.insert(TORCH, plain);
     types.insert(STUB, plain);
     let backpack = ItemType {
@@ -488,4 +503,77 @@ fn time_passes_inside_bags_too() {
     assert_eq!(things(&world, id), [(TORCH, 1, Some(1_000))]);
     pass(&mut world, 1);
     assert_eq!(things(&world, id), [(STUB, 1, None)]);
+}
+
+#[test]
+fn region_limited_ring_only_works_and_spends_time_inside_its_map_part() {
+    use kinetix_data::atlas::Atlas;
+    let mut world = world();
+    world.atlas = std::sync::Arc::new(
+        Atlas::read(|name| {
+            Ok(match name {
+                "map.toml" => include_str!("../../../data/systems/cyclopedia-map/map.toml"),
+                "areas.toml" => include_str!("../../../data/systems/cyclopedia-map/areas.toml"),
+                "points.toml" => include_str!("../../../data/systems/cyclopedia-map/points.toml"),
+                "passages.toml" => {
+                    include_str!("../../../data/systems/cyclopedia-map/passages.toml")
+                }
+                "ground.txt" => "105: 106 1 547\n",
+                _ => unreachable!(),
+            }
+            .to_owned())
+        })
+        .unwrap(),
+    );
+    let me = owner(&mut world, GULLET);
+    press(&mut world, me, GULLET);
+    assert_eq!(world.resistance(me, Element::Death), 0);
+    pass(&mut world, 10);
+    assert_eq!(worn(&world, me, RING), Some(GULLET_WORN));
+    world.teleport(me, Position::new(106, 105, 7)).unwrap();
+    assert_eq!(world.resistance(me, Element::Death), 5);
+    pass(&mut world, 2);
+    world.teleport(me, Position::new(105, 105, 7)).unwrap();
+    assert_eq!(world.resistance(me, Element::Death), 0);
+    pass(&mut world, 10);
+    assert_eq!(things(&world, me), [(GULLET_WORN, 1, Some(3000))]);
+    world.teleport(me, Position::new(106, 105, 7)).unwrap();
+    pass(&mut world, 3);
+    assert_eq!(worn(&world, me, RING), None);
+}
+
+#[test]
+fn equipment_augment_is_refreshed_when_level_or_vocation_changes() {
+    use kinetix_game::{SpellFacts, SpellRules};
+    let mut world = world();
+    let rules = SpellRules {
+        number: 111,
+        cooldown: 6000,
+        ..SpellRules::default()
+    };
+    world.note_spell(SpellFacts {
+        name: "Ethereal Spear".into(),
+        rules,
+        vocations: vec![3, 7],
+        lesson: None,
+    });
+    let me = owner(&mut world, AUGMENT_AMULET);
+    world.set_vocation(me, 3);
+    press(&mut world, me, AUGMENT_AMULET);
+    assert_eq!(world.altered(me, &rules).cooldown, 6000);
+    world.take_events();
+    world.add_experience(me, kinetix_game::experience_for_level(50));
+    assert_eq!(world.altered(me, &rules).cooldown, 5000);
+    assert!(
+        world
+            .take_events()
+            .contains(&GameEvent::SpellsAltered { id: me })
+    );
+    world.set_vocation(me, 4);
+    assert_eq!(world.altered(me, &rules).cooldown, 6000);
+    assert!(
+        world
+            .take_events()
+            .contains(&GameEvent::SpellsAltered { id: me })
+    );
 }

@@ -178,6 +178,14 @@ impl World {
         self.bare_gear(id).chain(imbued)
     }
 
+    /// Region-limited gear only works in its recorded map part.
+    pub(crate) fn gear_here(&self, id: CreatureId, gear: &Gear) -> bool {
+        gear.map_part == 0
+            || self
+                .creature(id)
+                .is_some_and(|creature| self.map_part(creature.position()) == Some(gear.map_part))
+    }
+
     /// The same, without what was put on it.
     fn bare_gear(&self, id: CreatureId) -> impl Iterator<Item = &Gear> + '_ {
         (1..=slot::EXTRA)
@@ -190,8 +198,7 @@ impl World {
     /// where it is.
     pub(crate) fn helps(&self, id: CreatureId, gear: &Gear) -> bool {
         self.creature(id).is_some_and(|creature| {
-            creature.player().is_some_and(|player| player.meets(gear))
-                && (gear.map_part == 0 || self.map_part(creature.position()) == Some(gear.map_part))
+            creature.player().is_some_and(|player| player.meets(gear)) && self.gear_here(id, gear)
         })
     }
 
@@ -750,6 +757,7 @@ impl World {
             return;
         }
         self.outgrow_blessing(id, before, level);
+        self.after_wearing(id);
         self.mark_quiver(id);
         self.refresh_limits(id);
         if let Some(creature) = self.creatures.get_mut(id) {
