@@ -641,6 +641,10 @@ impl World {
     /// wheel teaches.
     #[must_use]
     pub fn taught_by_wheel(&self, id: CreatureId, spell: u16) -> Option<bool> {
+        // Great Death Beam is a regular spell since the vocation adjustments.
+        if spell == 260 {
+            return None;
+        }
         Powers::lesson(spell)?;
         Some(
             self.powers(id)
