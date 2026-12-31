@@ -1,22 +1,25 @@
 -- Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 -- SPDX-License-Identifier: GPL-2.0-only
 
--- Around Rathleton: the portal that follows the magistrate, and the dive to the
--- seacrest grounds.
-local passages = include("quests/passages")
+-- Around Rathleton: the slime slide of the magistrate, to the dungeon as the
+-- citizens voted for it, and the dive to the seacrest grounds.
+local passages, rathleton = include("quests/passages"), include("quests/rathleton")
 local at = world.position
 
--- ASSUMED(15.40): on the official servers the votes of the citizens open one of
--- the three each week. Until there is an election here, each day has its own.
-local MINOTAURS, GOLEMS, CATACOMBS = at(31254, 32604, 9), at(31061, 32605, 9), at(33459, 31715, 9)
-local by_day = { -- 1 is Sunday
-	CATACOMBS, MINOTAURS, CATACOMBS, GOLEMS, CATACOMBS, CATACOMBS, MINOTAURS,
+-- The dungeon is on the map once for each result, with its own creatures.
+local dungeons = {
+	["minotaurs"] = at(31254, 32604, 9), ["golems"] = at(31061, 32605, 9), ["wrath of evil"] = at(33459, 31715, 9),
 }
+-- From TibiaWiki. ASSUMED(15.40): the words for who has too few.
+local VOTES = 50
 
 passages.open({
 	position = at(33669, 31887, 5), effect = "green rings",
 	to = function()
-		return by_day[date("*t").wday]
+		return dungeons[rathleton.won("dungeon")]
+	end,
+	may = function(player)
+		return rathleton.cast(player) >= VOTES, ("Only those who cast at least %d votes in the magistrate may enter."):format(VOTES)
 	end,
 	passed = function(player)
 		player:say("Slrrp!")

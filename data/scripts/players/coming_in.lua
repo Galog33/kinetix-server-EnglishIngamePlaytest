@@ -10,15 +10,31 @@ local FREE_TOWNS = {
 }
 local CITIZEN = { male = 128, female = 136, colours = { 114, 120, 132, 115 } }
 
+local HAD_PREMIUM = "had_premium" -- the last time it came in
+
+-- Who comes in for the first time after the premium time wakes up in the temple
+-- of its town, or of Thais if that was a town for premium (tibia.com, support).
 -- A house without premium is given up at the server save, by the server.
 on.login(function(player)
-	local town, home = world.town(player:town()), world.town(THAIS)
-	if not town or not home or FREE_TOWNS[town.name] or player:is_premium() then
-		return
+	local had = player:data(HAD_PREMIUM)
+	if player:is_premium() then
+		return had or player:set_data(HAD_PREMIUM, true)
+	elseif had then
+		player:set_data(HAD_PREMIUM, nil)
 	end
-	player:set_town(THAIS)
-	player:teleport(home.temple)
-	player:set_look(player:is_male() and CITIZEN.male or CITIZEN.female, CITIZEN.colours)
+	local town, home = world.town(player:town()), world.town(THAIS)
+	if not town or not home then
+		return
+	elseif FREE_TOWNS[town.name] then
+		if not had then
+			return
+		end
+		player:teleport(town.temple)
+	else
+		player:set_town(THAIS)
+		player:teleport(home.temple)
+		player:set_look(player:is_male() and CITIZEN.male or CITIZEN.female, CITIZEN.colours)
+	end
 	player:refuse("Your premium time has expired!")
 end)
 

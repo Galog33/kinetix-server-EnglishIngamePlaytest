@@ -394,11 +394,8 @@ impl World {
         }
         let down = to.offset(0, 0, 1)?;
         let traits = self.traits(down);
-        (traits.climbable()
-            && traits.has_ground()
-            && !traits.walled()
-            && self.is_free_for(id, down))
-        .then_some(down)
+        (traits.landing() && traits.has_ground() && !traits.walled() && self.is_free_for(id, down))
+            .then_some(down)
     }
 
     /// Follows stairs, holes and teleports from a tile until one where the

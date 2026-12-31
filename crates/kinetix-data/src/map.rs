@@ -49,9 +49,12 @@ impl TileTraits {
     const BLOCKS_SIGHT: u8 = 1 << 3;
     const CLIMBABLE: u8 = 1 << 4;
     const WALLED: u8 = 1 << 5;
-    /// Raised items needed to reach the floor above.
-    /// ASSUMED(15.40): the wiki of the official game asks for three parcels.
+    const LANDING: u8 = 1 << 6;
+    /// Raised items needed to reach the floor above, and to come down on them.
+    /// ASSUMED(15.40): the manual only says that one climbs onto items; the
+    /// wiki of the official game asks for three parcels, and two to descend.
     const CLIMB_HEIGHT: usize = 3;
+    const LANDING_HEIGHT: usize = 2;
 
     /// Sums up a stack given from the bottom up.
     #[must_use]
@@ -69,6 +72,7 @@ impl TileTraits {
                 (item.avoided, Self::AVOIDED),
                 (item.blocks_sight, Self::BLOCKS_SIGHT),
                 (raised >= Self::CLIMB_HEIGHT, Self::CLIMBABLE),
+                (raised >= Self::LANDING_HEIGHT, Self::LANDING),
             ] {
                 if present {
                     traits.bits |= bit;
@@ -108,6 +112,12 @@ impl TileTraits {
     #[must_use]
     pub fn climbable(self) -> bool {
         self.bits & Self::CLIMBABLE != 0
+    }
+
+    /// Piled high enough to come down on it from the floor above.
+    #[must_use]
+    pub fn landing(self) -> bool {
+        self.bits & Self::LANDING != 0
     }
 }
 

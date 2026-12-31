@@ -246,28 +246,10 @@ local function bring_bullwark()
 	end
 end
 
------------------------------------------------- what the city voted for, the dungeon
-
-local DUNGEON = world.region({ areas = { { 33395, 31710, 33560, 31855, 8 } } })
--- ASSUMED(15.40): where each of them stands and how many there are of each.
-local dwellers = {
-	golems = { "Worker Golem", "War Golem" },
-	minotaurs = { "Minotaur Hunter", "Mooh'Tah Warrior", "Minotaur Amazon", "Worm Priestess", "Execowtioner", "Moohtant" },
-}
-
-local function fill_dungeon()
-	local who, place = dwellers[rathleton.won("dungeon")], 0
-	DUNGEON:change_births(function()
-		if who then
-			place = place + 1
-			return who[place % #who + 1]
-		end
-	end)
-end
+------------------------------------------------------------- the count of the votes
 
 local function count_votes()
 	rathleton.count()
-	fill_dungeon()
 	bring_bullwark()
 end
 

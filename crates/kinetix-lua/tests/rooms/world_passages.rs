@@ -191,7 +191,66 @@ fn a_shrine_lets_back_to_the_city_one_came_from() {
         player.player_mut().unwrap().level = 29;
     }
     game.step("walk(32357, 31781, 9, 32356, 31780, 9) is(32357, 31781, 9)");
-    was_told(&game, "Only players of level 30 or higher");
+    was_told(&game, "Only Premium players of level 30 or higher");
+    {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(game.player).unwrap();
+        let player = player.player_mut().unwrap();
+        (player.level, player.premium_until) = (30, 0);
+    }
+    game.step("walk(32357, 31781, 9, 32356, 31780, 9) is(32357, 31781, 9)");
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn who_loses_the_premium_wakes_up_in_a_temple_once() {
+    let game = begin();
+    let come_in = |premium_until, town: Option<&str>| {
+        {
+            let mut world = game.world.borrow_mut();
+            let player = world.creature_mut(game.player).unwrap();
+            player.player_mut().unwrap().premium_until = premium_until;
+        }
+        if let Some(town) = town {
+            game.step(&format!("me:set_town('{town}')"));
+        }
+        game.step("me:teleport(at(32369, 32300, 7))");
+        assert!(game.engine.login(game.player, game.now));
+        game.engine.settle(game.now);
+    };
+    let stays = "is(32369, 32300, 7)";
+    let temple = |town: &str| format!("assert(me:position() == world.town('{town}').temple)");
+    come_in(u32::MAX, Some("Carlin"));
+    game.step(stays);
+    come_in(0, None);
+    game.step(&temple("Carlin"));
+    come_in(0, None);
+    game.step(stays);
+    // One of the towns for premium is left for Thais.
+    come_in(u32::MAX, Some("Edron"));
+    game.step(stays);
+    come_in(0, None);
+    game.step(&temple("Thais"));
+    come_in(0, None);
+    game.step(stays);
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn the_votes_choose_the_dungeon_of_rathleton() {
+    let game = begin();
+    let (complaints, _guard) = Complaints::listen();
+    game.step("walk(33668, 31887, 5, 33669, 31887, 5) is(33668, 31887, 5)");
+    was_told(&game, "at least 50 votes");
+    game.step(
+        "me:set_data('quests.rathleton', { cast = 50, rank = 0, chosen = {} })
+        for won, to in pairs({ ['minotaurs'] = { 31254, 32604, 9 }, ['golems'] = { 31061, 32605, 9 }, ['wrath of evil'] = { 33459, 31715, 9 } }) do
+            world.set_data('rathleton.won', { dungeon = won })
+            walk(33668, 31887, 5, 33669, 31887, 5) is(unpack(to))
+            walk(to[1], to[2], to[3], to[1] + 1, to[2], to[3]) is(33668, 31887, 5)
+        end",
+    );
+    quiet(&complaints);
 }
 
 #[test]
@@ -371,6 +430,7 @@ fn the_places_that_ask_for_something() {
         world.create(2472, 1, at(32370, 32300, 7)) walk(32369, 32300, 7, 32370, 32300, 7) is(32370, 32300, 7)
         world.tile(at(32370, 32300, 7)):item(2472):remove()
         -- The portal of the magistrate, and the dive.
+        me:set_data('quests.rathleton', { cast = 50, rank = 0, chosen = {} })
         walk(33668, 31887, 5, 33669, 31887, 5) assert(me:position() ~= at(33668, 31887, 5) and me:position() ~= at(33669, 31887, 5))
         walk(33544, 31861, 7, 33545, 31859, 7) is(33544, 31861, 7)
         assert(me:give(5460)) assert(me:worn(1))

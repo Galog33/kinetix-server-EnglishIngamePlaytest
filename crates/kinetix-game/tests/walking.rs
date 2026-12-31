@@ -219,6 +219,16 @@ fn a_pile_of_three_reaches_the_floor_above_and_back() {
     let (mut world, id) = self::world(meadow(6).chain([short, above]), at(0, 0, 6));
     world.follow_path(id, [Direction::East], 0);
     assert_eq!(position(&world, id), at(1, 0, 6));
+
+    // Two are enough to come down, and one is not.
+    for (crates, lands) in [(2, at(0, 0, 6)), (1, at(1, 0, 5))] {
+        let items = [GRASS, CRATE, CRATE];
+        let pile = tile(at(0, 0, 6), &items[..=crates]);
+        let above = tile(at(1, 0, 5), &[GRASS]);
+        let (mut world, id) = self::world(meadow(6).chain([pile, above]), at(1, 0, 5));
+        world.follow_path(id, [Direction::West], 0);
+        assert_eq!(position(&world, id), lands);
+    }
 }
 
 #[test]
