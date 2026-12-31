@@ -119,7 +119,7 @@ impl World {
         require(player.soul >= rules.soul, Refusal::NotEnoughSoul)?;
         require(rules.soul == 0 || !player.practises, Refusal::NotPossible)?;
         require(
-            !rules.needs_weapon || self.has_melee_weapon(id),
+            !rules.needs_weapon || self.has_spell_weapon(id),
             Refusal::NeedsWeapon,
         )?;
         let premium = u64::from(player.premium_until) > self.unix_time();
@@ -170,10 +170,18 @@ impl World {
         }
     }
 
-    fn has_melee_weapon(&self, id: CreatureId) -> bool {
+    /// Paladins cast with what shoots or is thrown, the others with what hits.
+    fn has_spell_weapon(&self, id: CreatureId) -> bool {
         use kinetix_data::gear::Arm;
-        self.weapon(id)
-            .is_some_and(|(_, _, gear)| matches!(gear.arm, Arm::Melee(_)))
+        let paladin = self
+            .creature(id)
+            .and_then(Creature::player)
+            .is_some_and(|player| matches!(player.vocation, 3 | 7));
+        self.weapon(id).is_some_and(|(_, _, gear)| match gear.arm {
+            Arm::Launcher(_) | Arm::Thrown => paladin,
+            Arm::Melee(_) => !paladin,
+            _ => false,
+        })
     }
 
     /// Takes what a spell costs and starts its waits.

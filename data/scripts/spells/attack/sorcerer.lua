@@ -164,9 +164,11 @@ spell("Great Energy Beam", {
 	damage = { magic_power = 155, spread = 0.27 },
 })
 
+-- A regular spell since the Vocation Adjustments Update 2026, no longer one of
+-- the Wheel. TibiaWiki and tibia.gg: it still asks for the promotion.
 spell("Great Death Beam", {
 	id = 260, words = "exevo max mort", group = "attack",
-	vocations = { "sorcerer" }, level = 66, mana = 140, premium = true, learned = true,
+	vocations = { "master sorcerer" }, level = 66, mana = 140, premium = true,
 	cooldown = 6, second_group = "greatbeams", second_cooldown = 6,
 	aim = "ahead", area = areas.beam[6],
 	element = "death", effect = "death area",
