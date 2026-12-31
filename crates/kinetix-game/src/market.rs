@@ -394,7 +394,7 @@ impl World {
 
     /// What an item is sold as. Nothing for one that differs from a new one
     /// in more than the tier.
-    fn ware_of(&self, item: &Item) -> Option<(u16, u8)> {
+    pub(crate) fn ware_of(&self, item: &Item) -> Option<(u16, u8)> {
         let kind = self.types.get(item.type_id)?;
         let is_empty = |id| self.container(id).is_none_or(|it| it.items.is_empty());
         if matches!(kind.ware, 0 | TIBIA_COIN)

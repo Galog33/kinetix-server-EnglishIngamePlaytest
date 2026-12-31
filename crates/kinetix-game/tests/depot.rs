@@ -25,6 +25,8 @@ use kinetix_game::{
 const GRASS: u16 = 1;
 const ROCK: u16 = 2;
 const BLADE: u16 = 3;
+/// Has five charges.
+const AMULET: u16 = 4;
 const BACKPACK: u16 = 10;
 const TIBIA_COIN: u16 = 22118;
 const COIN: u16 = 3031;
@@ -98,6 +100,13 @@ fn world() -> World {
             },
         ),
         (
+            AMULET,
+            ItemType {
+                ware: AMULET,
+                ..plain
+            },
+        ),
+        (
             TIBIA_COIN,
             ItemType {
                 extra: Extra::Count,
@@ -120,6 +129,10 @@ fn world() -> World {
     ] {
         types.insert(id, item);
     }
+    let charged = format!(
+        r#"<items><item id="{AMULET}" name="amulet"><attribute key="charges" value="5"/></item></items>"#
+    );
+    types.apply_xml(charged.as_bytes()).unwrap();
     for id in (22797..=22813).chain([31915, 39723, 39724]) {
         types.insert(id, holder);
     }
@@ -399,6 +412,57 @@ fn the_stash_counts_common_things_only() {
     world.unstow(me, COIN, kept).unwrap();
     assert_eq!((world.stashed(me, COIN), coins(&world)), (0, 250));
     assert_eq!(world.unstow(me, COIN, 1), Err(Refusal::NotPossible));
+}
+
+#[test]
+fn the_stash_takes_equipment_as_good_as_new_from_anyone() {
+    let mut world = world();
+    let me = person(&mut world, "Ana", at(5, 5));
+    let player = world.creature_mut(me).unwrap().player_mut().unwrap();
+    player.premium_until = 0;
+    world.give(me, BLADE, 3).unwrap();
+    let tiered = world.give(me, BLADE, 1).unwrap();
+    world.set_attribute(tiered, Attributes::TIER, Some(Attribute::Number(1)));
+    world.give(me, AMULET, 2).unwrap();
+    let used = world.create_item(AMULET, 4).unwrap();
+    world.hand_over(me, used).unwrap();
+    world.give(me, BACKPACK, 1).unwrap();
+    use_it(&mut world, me, Spot::Body(BACK), BACKPACK, 5);
+    let has = |world: &World, type_id| {
+        let carried = world.count_carried(me, type_id, None);
+        (carried, world.stashed(me, type_id))
+    };
+
+    // The latest come first: the bag, the worn amulet, the two new ones.
+    for (index, type_id) in [(0, BACKPACK), (1, AMULET), (4, BLADE)] {
+        let refused = world.stow(me, (place(5, index), 0, type_id), Stow::Units(1));
+        assert_eq!(refused, Err(Refusal::CannotStow), "{type_id}");
+    }
+    // Five charges are one amulet.
+    world
+        .stow(me, (place(5, 2), 0, AMULET), Stow::Units(5))
+        .unwrap();
+    assert_eq!(has(&world, AMULET), (2, 1));
+    world
+        .stow(me, (Spot::Body(BACK), 0, BACKPACK), Stow::Contents)
+        .unwrap();
+    assert_eq!(has(&world, AMULET), (1, 2));
+    assert_eq!(has(&world, BLADE), (1, 3));
+    assert_eq!(has(&world, BACKPACK).1, 0);
+
+    // They come back new, one in each place.
+    world.unstow(me, AMULET, 2).unwrap();
+    assert_eq!(has(&world, AMULET), (3, 0));
+    assert_eq!(world.count_carried(me, AMULET, Some(5)), 2);
+    // Only as many as there is room for, and the rest stays.
+    assert!(world.add_stashed(me, BLADE, 100));
+    world.unstow(me, BLADE, 103).unwrap();
+    let (carried, kept) = has(&world, BLADE);
+    assert!(carried > 1 && kept > 0, "{carried} {kept}");
+    assert_eq!(carried + kept, 104);
+    assert_eq!(world.free_places(me), 0);
+    assert_eq!(world.unstow(me, BLADE, 1), Err(Refusal::NoRoom));
+    assert_eq!(has(&world, BLADE), (carried, kept));
 }
 
 #[test]

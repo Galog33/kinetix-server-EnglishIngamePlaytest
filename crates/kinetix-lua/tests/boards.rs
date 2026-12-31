@@ -17,7 +17,7 @@ use kinetix_data::{
     map::BaseMap,
     otbm::{RawItem, RawTile},
     rewards::RewardRules,
-    tasks::{Delivery, TaskRules},
+    tasks::TaskRules,
 };
 use kinetix_game::{GameEvent, Player, RewardNews, TaskOrder, World};
 use kinetix_lua::Folders;
@@ -170,13 +170,19 @@ fn tasks_mark_their_monsters_and_count_them() {
     let rules = TaskRules::read(read).unwrap();
     {
         let mut world = game.world.borrow_mut();
-        // A task may ask for a hundred of these.
-        let alone = rules.deliveries.iter().map(Delivery::item).filter(|&item| {
-            let kind = world.item_types().get(item);
-            !kind.is_some_and(|kind| kind.stackable() && kind.takeable)
-        });
-        assert_eq!(alone.collect::<Vec<_>>(), [0; 0], "these do not stack");
+        // A task may ask for two hundred shields, which nobody can carry.
+        let asked: Vec<_> = rules.deliveries.iter().map(|it| it.item).collect();
+        let mut left = asked.clone();
+        left.retain(|&item| !world.add_stashed(game.player, item, 1));
+        assert_eq!(left, [0; 0], "the stash does not take these");
+        for item in asked {
+            assert!(world.take_stashed(game.player, item, 1));
+        }
         world.task_rules = rules.into();
+        // The outfits and mounts of the shop are not loaded here.
+        let mut problems = world.check_task_rules();
+        problems.retain(|it| it.starts_with("deliveries"));
+        assert_eq!(problems, [""; 0]);
         let elite = TaskOrder::ChooseBounty {
             difficulty: 0,
             elite: true,

@@ -538,7 +538,7 @@ impl World {
         let mut rules = std::sync::Arc::unwrap_or_clone(std::mem::take(&mut self.task_rules));
         let mut problems = Vec::new();
         rules.deliveries.retain(|it| {
-            let item = it.item();
+            let item = it.item;
             let kind = self.types.get(item);
             let is_there = kind.is_some_and(|kind| kind.takeable);
             if !is_there {

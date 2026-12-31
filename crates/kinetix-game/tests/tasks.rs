@@ -48,7 +48,7 @@ fn rules() -> TaskRules {
     }
     rules.weekly.any_creature = 4;
     rules.talisman.item = TALISMAN;
-    rules.deliveries = vec![Delivery::Own {
+    rules.deliveries = vec![Delivery {
         item: HAM,
         amount: (30, 30),
     }];

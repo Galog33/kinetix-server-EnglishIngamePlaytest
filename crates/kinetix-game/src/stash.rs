@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-//! The supply stash: how many units of common items a player keeps, without
+//! The stash: how many units of things as good as new a player keeps, without
 //! places or weight.
 
 use kinetix_core::{Attributes, Spot};
@@ -66,8 +66,12 @@ impl World {
 
     /// Adds units to the stash, unless there would be more than it can count.
     pub fn add_stashed(&mut self, id: CreatureId, type_id: u16, amount: u32) -> bool {
-        let is_common = |kind: &ItemType| kind.stackable() && kind.ware != 0;
-        if amount == 0 || !self.types.get(type_id).is_some_and(is_common) {
+        // One that is worn or lit is sold as another, and is no longer new.
+        let is_kept = |kind: &ItemType| match kind.stackable() {
+            true => kind.ware != 0,
+            false => kind.ware == type_id && !kind.is_container(),
+        };
+        if amount == 0 || !self.types.get(type_id).is_some_and(is_kept) {
             return false;
         }
         let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) else {
@@ -79,13 +83,15 @@ impl World {
         sum.is_some()
     }
 
-    /// Only common items: what tells one from another would be lost.
+    /// Only what is as good as new, equipment too (tibia.com, news 8087): what
+    /// tells one from another, such as a tier or the wear, would be lost.
     fn is_stowable(&self, item: &Item) -> bool {
-        item.attributes.is_none()
-            && self
-                .types
-                .get(item.type_id)
-                .is_some_and(|kind| kind.stackable() && kind.ware != 0)
+        self.types.get(item.type_id).is_some_and(|kind| {
+            if kind.stackable() {
+                return item.attributes.is_none() && kind.ware != 0;
+            }
+            !kind.is_container() && self.ware_of(item) == Some((item.type_id, 0))
+        })
     }
 
     /// Shows the stash to a player at the depot, or `anywhere` with who
@@ -114,10 +120,6 @@ impl World {
         what: Stow,
     ) -> Result<(), Refusal> {
         self.check_stash(id)?;
-        let player = self.creature(id).and_then(Creature::player);
-        if !player.is_some_and(|player| player.is_premium(self.unix_time())) {
-            return Err(Refusal::NeedsPremium);
-        }
         self.reach(id, spot)?;
         let (place, number) = self.find(id, spot, stack, type_id, |_| Ok(()))?;
         let item = self.item(place, number).ok_or(Refusal::NotPossible)?;
@@ -140,7 +142,8 @@ impl World {
                 if units == 0 || units > item.count {
                     return Err(Refusal::NotPossible);
                 }
-                piles.push((place, number, units));
+                // Charges are no units: such an item goes whole.
+                piles.push((place, number, units.min(self.units_of(item))));
             }
             Stow::Contents => {
                 let inside = item.contents.ok_or(Refusal::CannotStow)?;
@@ -156,12 +159,13 @@ impl World {
                     }
                 } else if self.owner(place) == Some(id) {
                     let carried = self.carried_of(id, type_id, None);
-                    piles.extend(carried.filter(|&(place, number, _)| {
-                        self.item(place, number)
-                            .is_some_and(|it| self.is_stowable(it))
+                    // What is worn stays on, unless it is the one pointed to.
+                    piles.extend(carried.filter(|&(at, other, _)| {
+                        (matches!(at, Place::Inside(_)) || other == number)
+                            && self.item(at, other).is_some_and(|it| self.is_stowable(it))
                     }));
                 } else {
-                    piles.push((place, number, item.count));
+                    piles.push((place, number, self.units_of(item)));
                 }
             }
         }
@@ -180,6 +184,7 @@ impl World {
                 continue;
             }
             self.change_hands(place, |world| {
+                // One that does not stack goes whole, with its charges.
                 if let Some(item) = world.take(place, number, units) {
                     world.destroy(item);
                 }
@@ -201,7 +206,7 @@ impl World {
                 items
                     .filter(|item| only.is_none_or(|only| item.type_id == only))
                     .filter(|item| self.is_stowable(item))
-                    .map(|item| (Place::Inside(id), item.id, item.count)),
+                    .map(|item| (Place::Inside(id), item.id, self.units_of(item))),
             );
         }
     }
@@ -237,8 +242,11 @@ impl World {
         if strength == 0 {
             return Err(Refusal::TooHeavy);
         }
-        let room = self.free_places(id).saturating_mul(FULL_STACK.into());
         let most = amount.min(strength).min(MOST_UNITS);
+        if !kind.stackable() {
+            return self.unstow_singles(id, type_id, most);
+        }
+        let room = self.free_places(id).saturating_mul(FULL_STACK.into());
         // Piles that are not full may have room even without free places.
         let given = [most, most.min(room), most.min(FULL_STACK.into())]
             .into_iter()
@@ -254,5 +262,32 @@ impl World {
         }
         self.emit(GameEvent::StashShown { id });
         Ok(())
+    }
+
+    /// Takes things that do not stack out of the stash, one by one and into the
+    /// bags: a ring that is put on would start to wear off.
+    fn unstow_singles(&mut self, id: CreatureId, type_id: u16, most: u32) -> Result<(), Refusal> {
+        let mut result = Err(Refusal::NoRoom);
+        for _ in 0..most {
+            let units = self.types.charges(type_id).max(1);
+            let item = self.create_item(type_id, units);
+            let item = item.ok_or(Refusal::NotPossible)?;
+            match self.in_a_bag(id, item.place, item.number, units) {
+                Ok(place) if self.take_stashed(id, type_id, 1) => {
+                    self.carry_out(id, item.place, item.number, units, place);
+                    result = Ok(());
+                }
+                refused => {
+                    if let Some(unused) = self.take(item.place, item.number, u16::MAX) {
+                        self.destroy(unused);
+                    }
+                    // Those before it are out, which is not a failure.
+                    result = result.or(refused.map(|_| ()));
+                    break;
+                }
+            }
+        }
+        self.emit(GameEvent::StashShown { id });
+        result
     }
 }

@@ -15,7 +15,7 @@ Contar os monstros, guardar o progresso e dar os prêmios é com o servidor, par
 - **Desligar tudo:** `enabled = false` em `task-board.toml`.
 - **Mais ou menos monstros:** `kills` (caçadas) e `weekly_kills` (semana) em cada `[[difficulty]]`, sempre `[mínimo, máximo]`.
 - **Vender algo novo:** copie um `[[offer]]` em `shop.toml`. Serve item, objeto para a casa, montaria, roupa ou addon.
-- **Pedir outro item:** acrescente o número dele em `deliveries.toml`. Uma tarefa pode pedir cem de um item: evite os caros.
+- **Pedir outro item, ou outra quantidade:** em `deliveries.toml`, ponha o número dele no grupo da quantidade certa. Os itens caros ficam nos grupos de poucas unidades.
 
 O cliente tem quatro dificuldades, nem mais nem menos. Os pontos de promoção da roda e as três ofertas de elite estão sempre na loja.
 
