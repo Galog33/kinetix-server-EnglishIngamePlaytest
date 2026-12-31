@@ -198,7 +198,7 @@ pub use own_channel::{ChannelNews, OwnChannel};
 pub use paper::Page;
 pub use party::{Party, PartyId, Sharing, Shield};
 pub use player::{
-    Player, STAFF, Skill, experience_for_level, level_for_experience, level_progress,
+    Player, STAFF, Skill, TUTOR, experience_for_level, level_for_experience, level_progress,
 };
 pub use podium::{Display, PodiumKind, Shown, podium_name, podium_outfit};
 pub use poise::Poise;

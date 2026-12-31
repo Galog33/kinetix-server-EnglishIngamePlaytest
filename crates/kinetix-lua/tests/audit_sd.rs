@@ -179,18 +179,49 @@ fn strong_ice_wave_hits_with_the_lower_power() {
     let target = Creature::monster_of(Arc::new(kind), BESIDE);
     let target = game.world.borrow_mut().add_creature(target);
     game.world.borrow_mut().turn(game.player, Direction::South);
-    let mut most = 0;
+    // Use repeatable rolls, and distinguish the innate 5% critical chance from
+    // the spell's base damage. At level 40 and magic level 100, base power 140
+    // gives 8 + 140 * 106 / 25 = 601.6, with a 26% spread.
+    game.world.borrow_mut().choose_luck(7);
+    let (mut total, mut regular, mut critical) = (0, 0, 0);
     for _ in 0..200 {
         game.live(10_000);
-        game.world.borrow_mut().set_health(target, 100_000);
+        {
+            let mut world = game.world.borrow_mut();
+            // Monsters can wander between casts, so restore the target tile.
+            if world.creature(target).unwrap().position() != BESIDE {
+                world.teleport(target, BESIDE).unwrap();
+            }
+            world.set_health(target, 100_000);
+        }
         change(&game, |player| player.mana = 10_000);
+        game.events();
         let _ = game
             .engine
             .say(game.player, "exevo gran frigo hur", game.now);
         game.engine.settle(game.now);
-        most = most.max(100_000 - health(&game, target));
+        for event in game.events() {
+            let kinetix_game::GameEvent::Struck(dealt) = event else {
+                continue;
+            };
+            if dealt.victim.id != target {
+                continue;
+            }
+            let hit = dealt.amounts.iter().map(|(amount, _)| amount).sum::<u32>();
+            if dealt.mark.critical {
+                assert!((490..=834).contains(&hit), "critical damage {hit}");
+                critical += 1;
+            } else {
+                assert!((445..=758).contains(&hit), "regular damage {hit}");
+                total += hit;
+                regular += 1;
+            }
+        }
     }
-    // Level 40 gives 8; then 7.6 * 140 / 150 for each of 100 magic levels and
-    // 48 * 140 / 150. Before the patch the most was 816.
-    assert!((700..=763).contains(&most), "{most}");
+    assert!(
+        regular > 150 && critical > 0,
+        "{regular} regular, {critical} critical"
+    );
+    let mean = total / regular;
+    assert!((580..=624).contains(&mean), "regular mean {mean}");
 }

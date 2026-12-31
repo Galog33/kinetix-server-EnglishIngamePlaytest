@@ -804,6 +804,49 @@ async fn free_accounts_and_beginners_speak_to_fewer() {
 }
 
 #[tokio::test]
+async fn offers_are_told_among_those_with_a_vocation_or_without() {
+    let (mut game, mut requests) = game();
+    let mut knight = character(2, 1006);
+    knight.progress.vocation = 4;
+    let mut inboxes = Vec::new();
+    for (session, mut who) in [(1, character(1, 1005)), (2, knight)] {
+        who.premium_until = u32::MAX;
+        inboxes.push(enter((&mut game, &mut requests), session, who).await);
+        for channel in [5, 6] {
+            say(&mut game, session, ClientMessage::OpenChannel(channel));
+        }
+    }
+    let [beginner, knight] = &mut inboxes[..] else {
+        unreachable!()
+    };
+    say(&mut game, 1, talk(Speech::Channel(5), "a club"));
+    assert!(!heard(beginner, "a club") && !heard(knight, "a club"));
+    say(&mut game, 1, talk(Speech::Channel(6), "a torch"));
+    assert!(heard(beginner, "a torch") && !heard(knight, "a torch"));
+    say(&mut game, 2, talk(Speech::Channel(5), "a sword"));
+    assert!(heard(knight, "a sword") && !heard(beginner, "a sword"));
+
+    // The channel of the beginners is over with the vocation.
+    let id = player(&game, 1);
+    let mut world = game.world.borrow_mut();
+    let beginner_now = world.creature_mut(id).unwrap().player_mut().unwrap();
+    beginner_now.vocation = 1;
+    drop(world);
+    say(&mut game, 1, talk(Speech::Channel(6), "a rope"));
+    assert!(!heard(beginner, "a rope"));
+
+    let mut newcomer = character(3, 1007);
+    newcomer.premium_until = u32::MAX;
+    let mut newcomer = enter((&mut game, &mut requests), 3, newcomer).await;
+    say(&mut game, 3, ClientMessage::OpenChannel(6));
+    drain(beginner);
+    drain(knight);
+    say(&mut game, 3, talk(Speech::Channel(6), "a shovel"));
+    assert!(heard(&mut newcomer, "a shovel"));
+    assert!(!heard(beginner, "a shovel") && !heard(knight, "a shovel"));
+}
+
+#[tokio::test]
 async fn leaving_does_not_end_being_muted() {
     let (mut game, mut requests) = game();
     let _inbox = enter((&mut game, &mut requests), 1, character(1, 1005)).await;

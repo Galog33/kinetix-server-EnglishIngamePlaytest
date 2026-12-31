@@ -4,7 +4,7 @@
 //! Who hears what.
 
 use kinetix_core::{GROUND_FLOOR, SpellAim};
-use kinetix_game::{Channel, Creature, CreatureId, STAFF, Silence};
+use kinetix_game::{Channel, Creature, CreatureId, STAFF, Silence, TUTOR};
 use kinetix_protocol::{self as protocol, Heard, Message, Speech};
 
 use super::Game;
@@ -13,7 +13,8 @@ use super::Game;
 const LONGEST: usize = 255;
 /// How far a normal voice goes, in tiles east or west and north or south.
 /// ASSUMED(15.40): the manual says whoever sees the speaker hears it and that a
-/// yell goes far; the numbers were measured by players (tibiaqa.com/9115). The
+/// yell goes far; the numbers were measured by players (tibiaqa.com/9115), and
+/// the wiki tells 30 for the yell. The
 /// refusals are those of Canary.
 const VOICE: (u16, u16) = (8, 6);
 const YELL: (u16, u16) = (31, 31);
@@ -23,8 +24,6 @@ const HEARD_BY_ALL: u32 = 20;
 /// The first level that may write in private.
 const MAY_WRITE: u32 = 3;
 const TOO_LOW_TO_WRITE: &str = "You may not send private messages unless you have reached level 3.";
-/// The first rank that answers for the channel of help.
-const TUTOR: u8 = 2;
 /// Seconds that a tutor silences someone there.
 const SILENT_IN_HELP: u32 = 3 * 60;
 
@@ -84,7 +83,8 @@ impl Game {
             voice.speak(now).map_err(muted_for)?;
         }
         drop(world);
-        // The client lets anyone ask for red letters, which only the staff has.
+        // The client lets anyone ask for red letters, which only the staff has
+        // (manual).
         // ASSUMED(15.40): what others get for asking is not known. In a channel
         // they speak as always, and to everyone they say nothing.
         let (speech, in_red) = match speech {
@@ -170,6 +170,8 @@ impl Game {
                     let session = clients.by_player.get(&id);
                     session.is_some_and(|session| session.channels.contains(channel))
                 });
+                // It may have got a vocation since it opened the channel.
+                let channel = channel.filter(|&it| self.world.borrow().may_join(id, it));
                 let Some(channel) = channel else {
                     return Ok(());
                 };

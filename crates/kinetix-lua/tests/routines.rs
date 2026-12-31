@@ -183,6 +183,60 @@ fn monster(game: &Game, name: &str, place: Position) -> CreatureId {
 
 #[test]
 #[ignore = "needs the content of the server"]
+fn login_offers_the_advertising_channels_allowed_by_vocation_and_rank() {
+    use kinetix_game::{Channel, GameEvent};
+
+    let game = waiting(|_| ());
+    let cases = [
+        (0, 1, 3, vec![Channel::BeginnersAdvertising]),
+        (4, 1, 3, vec![Channel::Advertising]),
+        (
+            0,
+            2,
+            3,
+            vec![Channel::Advertising, Channel::BeginnersAdvertising],
+        ),
+        (
+            4,
+            4,
+            3,
+            vec![Channel::Advertising, Channel::BeginnersAdvertising],
+        ),
+        (0, 1, 2, vec![]),
+    ];
+    for (vocation, rank, town, expected) in cases {
+        {
+            let mut world = game.world.borrow_mut();
+            let player = world
+                .creature_mut(game.player)
+                .unwrap()
+                .player_mut()
+                .unwrap();
+            (player.vocation, player.rank, player.town) = (vocation, rank, town);
+        }
+        game.events();
+        enter(&game);
+        let offered: Vec<_> = game
+            .events()
+            .into_iter()
+            .filter_map(|event| match event {
+                GameEvent::ChannelOffered { id, channel }
+                    if id == game.player && channel.is_for_offers() =>
+                {
+                    Some(channel)
+                }
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            offered, expected,
+            "vocation {vocation}, rank {rank}, town {town}"
+        );
+    }
+}
+
+#[test]
+#[ignore = "needs the content of the server"]
 fn water_changes_who_is_in_it() {
     let game = start();
     let dry = look(&game);

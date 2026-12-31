@@ -15,6 +15,8 @@ use crate::{
 
 /// Ranks from which nobody can attack a player.
 pub const STAFF: u8 = 4;
+/// The first rank that answers for the channel of help.
+pub const TUTOR: u8 = 2;
 
 /// A skill level and the effort already spent towards the next one.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

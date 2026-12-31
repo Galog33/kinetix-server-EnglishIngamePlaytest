@@ -15,6 +15,8 @@ pub struct Voice {
     counted_at: u64,
     muted_until: u64,
     times_muted: u64,
+    /// The server save after which it counts how often it was muted.
+    day: u64,
     may_yell_at: u64,
     may_offer_at: u64,
 }
@@ -28,8 +30,7 @@ impl Voice {
     /// How many characters one may write to in private in [`Voice::LATELY`].
     const MOST_WRITTEN_TO: usize = 20;
     const LATELY: u64 = 10 * 60 * 1000;
-    /// How long it counts how often the player was muted.
-    /// ASSUMED(15.40): the manual only speaks of "the last hours".
+    /// How long after a mute it may still matter: a server save comes before.
     const REMEMBER: u64 = 24 * 60 * 60 * 1000;
 
     /// Seconds left while the player is muted.
@@ -38,10 +39,17 @@ impl Voice {
         self.muted_until.saturating_sub(now).div_ceil(1000)
     }
 
-    fn mute(&mut self, now: u64) -> u64 {
-        if now >= self.muted_until + Self::REMEMBER {
+    /// Forgets how often the player was muted when a server save has passed.
+    /// ASSUMED(15.40): the manual only speaks of "the last hours"; the server
+    /// save is of the wiki of the official game.
+    pub(crate) fn since(&mut self, save: u64) {
+        if self.day != save {
+            self.day = save;
             self.times_muted = 0;
         }
+    }
+
+    fn mute(&mut self, now: u64) -> u64 {
         self.times_muted += 1;
         let seconds = 5 * self.times_muted * self.times_muted;
         self.muted_until = now + seconds * 1000;
@@ -54,7 +62,7 @@ impl Voice {
     fn is_rested(&self, now: u64) -> bool {
         let written = self.written_to.iter().map(|it| it.1 + Self::LATELY);
         let muted = match self.times_muted {
-            0 => 0,
+            0 => self.muted_until,
             _ => self.muted_until + Self::REMEMBER,
         };
         let said = self.counted_at + self.recent * Self::FORGET;
@@ -248,6 +256,32 @@ mod tests {
             assert_eq!(voice.speak(6000), Ok(()));
         }
         assert_eq!(voice.speak(6000), Err(20));
+    }
+
+    #[test]
+    fn the_server_save_ends_the_count_and_not_the_silence() {
+        let mut voice = Voice::default();
+        let mut flood = |save, now| {
+            voice.since(save);
+            (0..=Voice::AT_ONCE).find_map(|_| voice.speak(now).err())
+        };
+        assert_eq!(flood(1, 0), Some(5));
+        assert_eq!(flood(1, 10_000), Some(20));
+        assert_eq!(flood(2, 20_000), Some(10));
+        assert_eq!(flood(2, 40_000), Some(5));
+    }
+
+    #[test]
+    fn an_active_mute_survives_logout_after_server_save() {
+        let mut voice = Voice::default();
+        voice.since(1);
+        assert_eq!(voice.mute(1000), 5);
+        voice.since(2);
+        let mut voices = Voices::default();
+        voices.keep(1, voice, 2000);
+        let mut voice = voices.take(1).expect("an active mute must be kept");
+        assert_eq!(voice.speak(2000), Err(4));
+        assert_eq!(voice.mute(6000), 5);
     }
 
     #[test]
