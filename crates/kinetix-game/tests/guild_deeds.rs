@@ -190,7 +190,8 @@ fn a_guild_is_founded_with_what_it_takes() {
         ("knights", GuildProblem::NameLetters),
         ("Red 7", GuildProblem::NameLetters),
         ("Red  Rose", GuildProblem::NameLetters),
-        ("Red-", GuildProblem::NameLetters),
+        ("Red'", GuildProblem::NameLetters),
+        ("Red-Rose", GuildProblem::NameLetters),
         ("R\u{e9}d", GuildProblem::NameLetters),
         ("A\nB C", GuildProblem::NameLetters),
     ] {
@@ -477,10 +478,14 @@ fn a_guild_ends_without_enough_vice_leaders() {
     load(&mut world, vec![guild]);
     let guild = world.guild(1).unwrap().clone();
     assert_eq!((guild.is_active, guild.ends_at), (true, NOW + 14 * DAY));
-    // The leader and each vice leader hear of it once.
+    // The leader and each vice leader hear of it, once a day also if the
+    // server opens again.
     assert_eq!(world.take_payments().len(), 5);
     world.review_guilds();
     assert!(world.take_payments().is_empty());
+    world.set_epoch(NOW + DAY);
+    world.review_guilds();
+    assert_eq!(world.take_payments().len(), 5);
 
     // Another one is found in time.
     let leader = member(&mut world, 101);
@@ -495,9 +500,8 @@ fn a_guild_ends_without_enough_vice_leaders() {
         let mut world = self::world(days);
         load(&mut world, vec![guild.clone()]);
         assert_eq!(world.guild(1).is_some(), is_there, "{days}");
-        // Its gold goes to who led it.
-        let gold: i64 = world.take_payments().iter().map(|it| it.gold).sum();
-        assert_eq!(gold, if is_there { 0 } else { 300 });
+        // Its gold is lost.
+        assert!(world.take_payments().iter().all(|it| it.gold == 0));
     }
     // Who turned guilds off ends none, and time does not run meanwhile.
     let mut world = self::world(20);
@@ -883,9 +887,9 @@ fn who_disbands_loses_its_wars() {
         .do_guild_deed(ana, GuildDeed::Disband("Knights".into()))
         .unwrap();
     assert!(world.guild(1).is_none() && world.guild_of(ana).is_none());
-    // 600 back, 1,000 won; what was left in the bank goes to who led.
+    // 600 back, 1,000 won; what was left in the bank is lost.
     assert_eq!(world.guild(2).unwrap().bank, 3_000 - 1_600 + 1_600);
-    assert_eq!(world.bank(ana), before + 3_000);
+    assert_eq!(world.bank(ana), before);
     let events = world.take_events();
     assert!(events.contains(&GameEvent::GuildLeft { id: ana, guild: 1 }));
     // Nothing is written about it after it is gone.

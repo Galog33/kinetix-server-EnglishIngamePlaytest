@@ -118,14 +118,15 @@ impl World {
 
     /// The name for a new guild, as it is kept.
     ///
-    /// ASSUMED(15.40): the manual only says that the rules for names and
-    /// restrictions about numbers and special characters count here too.
+    /// The manual says that the rules for names count here too, without numbers
+    /// and special characters, and the news of client 8.11 count the hyphen
+    /// among these. ASSUMED(15.40): the apostrophe is fine.
     fn guild_name(&self, name: &str) -> Result<Box<str>, GuildProblem> {
         let name = name.trim();
         if !(SHORTEST_NAME..=LONGEST_NAME).contains(&name.chars().count()) {
             return Err(GuildProblem::NameLength);
         }
-        let is_fit = |letter: char| letter.is_ascii_alphabetic() || " '-".contains(letter);
+        let is_fit = |letter: char| letter.is_ascii_alphabetic() || " '".contains(letter);
         let begins = name.starts_with(|letter: char| letter.is_ascii_uppercase());
         let ends = name.ends_with(|letter: char| letter.is_ascii_alphabetic());
         let pairs = name.as_bytes().windows(2);
@@ -219,7 +220,8 @@ impl World {
     }
 
     /// Ends a guild at once. Its guildhall is cleared when the server next
-    /// starts, as the manual says; see `follow_leader`.
+    /// starts, as the manual says; see `follow_leader`. What is left in its
+    /// bank is lost, says the support of the official game.
     pub(super) fn end_guild(&mut self, guild: u32) {
         // The others win the wars it is in.
         let wars = self.guilds.wars.values();
@@ -248,13 +250,6 @@ impl World {
         let Some(record) = self.guilds.all.remove(&guild) else {
             return;
         };
-        // ASSUMED(15.40): the manual does not say where its gold goes. The
-        // leader could have taken it before.
-        if record.bank > 0
-            && let Some((leader, _)) = record.members_of(LEADER).next()
-        {
-            self.pay_character(leader, record.bank);
-        }
         for character in record.members.keys() {
             self.guilds.homes.remove(character);
         }

@@ -6,12 +6,14 @@
 
 use std::cmp::Reverse;
 
-use kinetix_core::{GuildChange, GuildNewsKind, GuildRecord, LEADER, VICE_LEADER, WarOffer};
+use kinetix_core::{Data, GuildChange, GuildNewsKind, GuildRecord, LEADER, VICE_LEADER, WarOffer};
 
 use super::{GuildProblem, roster::MEMBER};
 use crate::{CreatureId, World};
 
 const DAY: u64 = 24 * 60 * 60;
+/// The last day on which guilds were warned that they are about to end.
+const WARNED: &str = "guilds.warned-on";
 
 impl World {
     /// How many leaders and vice leaders of a guild count: those who stay and
@@ -51,13 +53,7 @@ impl World {
             (true, 0) => (true, after(rules.days_to_recover)),
             _ => was,
         };
-        if is == was {
-            return;
-        }
         self.set_deadline(guild, is);
-        if was == (true, 0) {
-            self.warn_officers(guild, rules.days_to_recover);
-        }
     }
 
     fn set_deadline(&mut self, guild: u32, (is_active, ends_at): (bool, u64)) {
@@ -74,15 +70,33 @@ impl World {
         }
     }
 
-    /// ASSUMED(15.40): support of the official game says that the leader and
-    /// the vice leaders get a letter, not what it says.
-    fn warn_officers(&mut self, guild: u32, days: u16) {
+    /// Writes to the leaders and vice leaders of every guild that is about to
+    /// end, with each server save until then, says the support of the official
+    /// game. A guild that is still being formed knows it.
+    fn warn_ending_guilds(&mut self) {
+        let today = Some(Data::Whole(self.server_day().into()));
+        if self.data.get(WARNED) == today.as_ref() {
+            return;
+        }
+        self.data.set(WARNED, today);
+        let ending = self.guilds.all.iter();
+        let ending = ending.filter(|(_, it)| it.is_active && it.ends_at != 0);
+        for guild in ending.map(|(guild, _)| *guild).collect::<Vec<_>>() {
+            self.warn_officers(guild);
+        }
+    }
+
+    /// ASSUMED(15.40): the words are not known.
+    fn warn_officers(&mut self, guild: u32) {
+        let now = self.unix_time();
         let Some(record) = self.guild(guild) else {
             return;
         };
+        let days = record.ends_at.saturating_sub(now).div_ceil(DAY);
+        let days = format!("{days} day{}", if days == 1 { "" } else { "s" });
         let text = format!(
             "Warning!\nYour guild {} does not have a leader and enough vice leaders with \
-             premium time any more. Find who is missing within {days} days or the guild \
+             premium time any more. Find who is missing within {days} or the guild \
              will be disbanded.",
             record.name
         );
@@ -110,6 +124,7 @@ impl World {
                 self.set_deadline(guild, (record.is_active, 0));
             }
         }
+        self.warn_ending_guilds();
         self.promote_members();
         self.review_offers();
     }
