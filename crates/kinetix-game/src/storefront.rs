@@ -9,11 +9,12 @@
 use std::{borrow::Cow, sync::Arc};
 
 use kinetix_core::{Attribute, Attributes, Data, Moment, Outfit};
-use kinetix_data::catalog::{Catalog, Offer, Product, Service, Ware};
+use kinetix_data::catalog::{Catalog, Offer, Service, Ware};
 
 use crate::{
     Creature, CreatureId, GameEvent, HirelingDress, Job, MOST_HIRELINGS, MessageKind, Player,
     World,
+    boost::MOST_SECONDS,
     hireling::DRESSES,
     house::{AMOUNT, DECORATION_KIT, DESCRIPTION, PACKED},
     item::Place,
@@ -46,7 +47,7 @@ const CITIZEN: (u16, u16) = (128, 136);
 const UNAVAILABLE: &str = "This product is not available for this character.";
 
 /// Why something cannot be bought.
-type Problem = Cow<'static, str>;
+pub(crate) type Problem = Cow<'static, str>;
 
 /// What the player answered about a product that asks for something.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -175,10 +176,8 @@ impl World {
         self.creature_mut(id)?.player_mut()
     }
 
-    /// What the catalog names and this server does not have.
-    #[must_use]
-    pub fn catalog_problems(&self) -> Vec<String> {
-        let catalog = &self.catalog;
+    /// Why nobody could get something, as this server does not have it.
+    pub(crate) fn ware_problem(&self, ware: &Ware) -> Option<String> {
         let item = |type_id: u16| match self.types.get(type_id) {
             Some(kind) if kind.takeable => None,
             Some(_) => Some(format!(
@@ -191,7 +190,7 @@ impl World {
             let unknown = looks.into_iter().find(|look| !known(look))?;
             Some(format!("there is no outfit {unknown}"))
         };
-        let problem = |product: &Product| match &product.ware {
+        match ware {
             Ware::Item(it) | Ware::Unique(it) | Ware::Charged(it) => item(*it),
             Ware::Cask(it) => self
                 .types
@@ -217,7 +216,13 @@ impl World {
                 Some(format!("hirelings have no dress {key:?}"))
             }
             _ => None,
-        };
+        }
+    }
+
+    /// What the catalog names and this server does not have.
+    #[must_use]
+    pub fn catalog_problems(&self) -> Vec<String> {
+        let catalog = &self.catalog;
         let pages = catalog.pages.iter();
         let products = pages.flat_map(|page| {
             let products = catalog.products.get(page.products.clone());
@@ -226,7 +231,7 @@ impl World {
         });
         products
             .filter_map(|(page, product)| {
-                let problem = problem(product)?;
+                let problem = self.ware_problem(&product.ware)?;
                 Some(format!("{:?}, in {page:?}: {problem}", product.name))
             })
             .collect()
@@ -419,6 +424,10 @@ impl World {
                 let text = format!("You cannot own more than {MOST_REWARD_TOKENS} reward tokens.");
                 return Some(text.into());
             }
+            Service::BattlePass => return self.premium_pass_refusal(id),
+            Service::BattlePassLevel => {
+                return self.pass_level_refusal(id, u16::try_from(count).unwrap_or(u16::MAX));
+            }
             Service::CharmExpansion if player.hunts.expansion => {
                 "You already have charm expansion."
             }
@@ -462,12 +471,24 @@ impl World {
 
     /// What of an offer goes to the store inbox.
     fn pieces(&self, catalog: &Catalog, offer: &Offer, pieces: &mut Vec<Piece>) {
-        const PILE: u16 = 100;
         let Some(product) = catalog.product_of(offer) else {
             return;
         };
-        let count = offer.count;
-        match &product.ware {
+        if let Ware::Bundle(parts) = &product.ware {
+            for part in parts {
+                if let Some(offer) = catalog.offers.get(part.offer) {
+                    self.pieces(catalog, offer, pieces);
+                }
+            }
+            return;
+        }
+        self.parcels(&product.ware, offer.count, pieces);
+    }
+
+    /// What of something that is not a bundle goes to the store inbox.
+    fn parcels(&self, ware: &Ware, count: u16, pieces: &mut Vec<Piece>) {
+        const PILE: u16 = 100;
+        match ware {
             Ware::Item(type_id) => {
                 let piles = self
                     .types
@@ -489,13 +510,6 @@ impl World {
                 }
             }
             Ware::Cask(inside) => pieces.push(Piece::kit(*inside, Some(count))),
-            Ware::Bundle(parts) => {
-                for part in parts {
-                    if let Some(offer) = catalog.offers.get(part.offer) {
-                        self.pieces(catalog, offer, pieces);
-                    }
-                }
-            }
             _ => {}
         }
     }
@@ -606,6 +620,47 @@ impl World {
             return Ok(());
         }
         self.give_ware(id, &product.ware, offer.count, choice)
+    }
+
+    /// Gives something nobody paid for, bound to who gets it.
+    ///
+    /// # Errors
+    /// Tells why it was not possible; nothing changes then.
+    pub(crate) fn give_for_free(
+        &mut self,
+        id: CreatureId,
+        ware: &Ware,
+        count: u16,
+    ) -> Result<(), Problem> {
+        if self.ware_problem(ware).is_some() {
+            return Err(UNAVAILABLE.into());
+        }
+        let player = self.buyer(id).ok_or(UNAVAILABLE)?;
+        // Who has only a part of an outfit gets the rest.
+        let is_outfit = matches!(ware, Ware::Outfit { .. });
+        if !is_outfit && let Some(problem) = self.ware_refusal(id, player, ware, count) {
+            return Err(problem);
+        }
+        let mut pieces = Vec::new();
+        self.parcels(ware, count, &mut pieces);
+        if !pieces.is_empty() {
+            let inbox = self.check_store_inbox(id, &pieces)?;
+            self.fill_store_inbox(id, inbox, &pieces, false)?;
+        }
+        self.give_ware(id, ware, count, &Choice::None)
+    }
+
+    /// Adds minutes to the boost of the store, without counting them among
+    /// those bought in the day.
+    pub(crate) fn lengthen_boost(&mut self, id: CreatureId, minutes: u16) -> Result<(), Problem> {
+        let (percent, left) = self.buyer(id).ok_or(UNAVAILABLE)?.boosts().store;
+        let seconds = u32::from(left) + u32::from(minutes) * 60;
+        if seconds > MOST_SECONDS {
+            return Err("You cannot have more hours of XP boost. Use some of them first.".into());
+        }
+        let percent = if left > 0 { percent } else { 0 };
+        self.set_store_boost(id, Some(percent.max(BOOST_PERCENT)), Some(seconds));
+        Ok(())
     }
 
     /// Puts something that cannot be traded in the store inbox of a player.
@@ -751,6 +806,8 @@ impl World {
                     player.keep(REWARD_TOKENS, tokens);
                 }
             }
+            Service::BattlePass => self.give_premium_pass(id)?,
+            Service::BattlePassLevel => self.give_pass_levels(id, count)?,
             Service::CharmExpansion => self.expand_charms(id),
             Service::WeeklyTasks => {
                 self.expand_tasks(id, true);
@@ -1006,6 +1063,96 @@ mod tests {
             assert!(give(&mut world, id, 1).is_err());
         }
         assert_eq!(own(&world)[0], 1);
+    }
+
+    #[test]
+    #[allow(clippy::field_reassign_with_default)]
+    fn the_premium_battle_pass_is_sold_once_in_each_season() {
+        use kinetix_data::pass::{PassBook, PassRules};
+        let (mut world, id) =
+            world("[[product]]\nname = \"Pass\"\nservice = \"battle-pass\"\nprice = 750");
+        let refusal = |world: &World| {
+            let offer = world.catalog.offers[0];
+            world.store_refusal(id, &offer).map(Cow::into_owned)
+        };
+        let offer = world.catalog.offers[0];
+        world.set_epoch(1_800_000_000);
+        let today = Moment::of(world.last_server_save()).date;
+        let season = |season, first| {
+            let mut rules = PassRules::default();
+            rules.season = season;
+            rules.first_day = Some(first);
+            (rules.weeks, rules.levels, rules.level_points) = (1, 5, 100);
+            Arc::new(rules)
+        };
+        let seasons = vec![season(1, today), season(2, today.plus(7))];
+        let book = PassBook {
+            enabled: true,
+            seasons,
+        };
+        world.passes = Arc::new(book);
+        // Who has no vocation takes no part.
+        assert!(refusal(&world).unwrap().contains("no battle pass"));
+        world
+            .creature_mut(id)
+            .unwrap()
+            .player_mut()
+            .unwrap()
+            .vocation = 4;
+        assert_eq!(refusal(&world), None);
+        let give = |world: &mut World| world.deliver_offer(id, &offer, &Choice::None);
+        assert_eq!(give(&mut world), Ok(()));
+        assert!(world.battle_pass(id).unwrap().premium);
+        assert!(refusal(&world).unwrap().contains("already"));
+        assert!(give(&mut world).is_err());
+        // The next season asks for another one.
+        world.set_epoch(1_800_000_000 + 7 * 86_400);
+        assert_eq!(refusal(&world), None);
+        assert!(!world.battle_pass(id).unwrap().premium);
+        world.passes = Arc::default();
+        assert!(refusal(&world).is_some());
+    }
+
+    #[test]
+    #[allow(clippy::field_reassign_with_default)]
+    fn levels_of_the_battle_pass_are_only_sold_near_its_end() {
+        use kinetix_data::pass::{PassBook, PassRules};
+        let (mut world, id) = world(
+            "[[product]]\nname = \"Level\"\nservice = \"battle-pass-level\"\n\
+             amounts = [{ count = 1, price = 30 }, { count = 5, price = 150 }]",
+        );
+        world.set_epoch(1_800_000_000);
+        let mut rules = PassRules::default();
+        rules.season = 1;
+        rules.first_day = Some(Moment::of(world.last_server_save()).date);
+        (rules.weeks, rules.levels, rules.level_points) = (3, 6, 100);
+        rules.level_weeks = 2;
+        let seasons = vec![Arc::new(rules)];
+        world.passes = Arc::new(PassBook {
+            enabled: true,
+            seasons,
+        });
+        world.buyer_mut(id).unwrap().vocation = 4;
+        let give = |world: &mut World, place: usize| {
+            let offer = world.catalog.offers[place];
+            world.deliver_offer(id, &offer, &Choice::None)
+        };
+        assert!(give(&mut world, 0).unwrap_err().contains("last 2 weeks"));
+        world.set_epoch(1_800_000_000 + 7 * 86_400);
+        world.battle_pass(id).unwrap();
+        world.buyer_mut(id).unwrap().pass.points = 60;
+        assert_eq!(give(&mut world, 0), Ok(()));
+        assert_eq!(world.battle_pass(id).unwrap().points, 160);
+        assert_eq!(give(&mut world, 1), Ok(()));
+        // At the end, and with nothing for the shop.
+        assert_eq!(world.battle_pass(id).unwrap().points, 600);
+        assert!(give(&mut world, 0).unwrap_err().contains("end of the road"));
+        world.buyer_mut(id).unwrap().pass.points = 400;
+        assert!(give(&mut world, 1).unwrap_err().contains("only have 2"));
+        // Points earned beyond the road are not taken.
+        world.buyer_mut(id).unwrap().pass.points = 700;
+        assert!(give(&mut world, 0).is_err());
+        assert_eq!(world.battle_pass(id).unwrap().points, 700);
     }
 
     #[test]

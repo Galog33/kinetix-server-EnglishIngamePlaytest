@@ -62,6 +62,8 @@ pub struct World {
     pub catalog: Arc<kinetix_data::catalog::Catalog>,
     /// What the task board asks for and gives.
     pub task_rules: Arc<kinetix_data::tasks::TaskRules>,
+    /// The seasons of the battle pass.
+    pub passes: Arc<kinetix_data::pass::PassBook>,
     /// Which creatures may be drawn; see `settle_draws`.
     pub draw_rules: Arc<kinetix_data::draws::DrawRules>,
     pub(crate) drawable: Option<crate::draws::Drawable>,
@@ -280,6 +282,7 @@ impl World {
         if is_player {
             self.find_own_guild(id);
             self.open_board(id);
+            self.open_pass(id);
             self.refresh_wheel(id);
             self.refresh_perks(id);
             self.refresh_speed(id);

@@ -287,6 +287,11 @@ function Player:set_training(trains)
 	native.set_training(self, trains == true)
 end
 
+-- Counts charges of exercise weapons it used up, for the battle pass.
+function Player:note_training(charges)
+	native.note_training(self, charges or 1)
+end
+
 -- Whether it may leave the game: nobody fights with it.
 function Player:may_leave()
 	return native.may_leave(self)

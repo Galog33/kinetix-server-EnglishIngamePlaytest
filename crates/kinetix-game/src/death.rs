@@ -16,6 +16,7 @@ use crate::{
     item::Place,
     monster::Drop,
     party::PartyId,
+    pass::Deed,
     pvp::Skull,
     reward::Draw,
     toll::Verdict,
@@ -216,7 +217,16 @@ impl World {
                 }
             }
         }
+        let is_influenced = self.forge_stacks(id) > 0 || self.is_fiendish(id);
         for &hunter in &hunters {
+            if !is_uncounted {
+                let kind = &kind;
+                let deed = Deed::Killed {
+                    kind,
+                    is_influenced,
+                };
+                self.advance_pass(hunter, deed, 1);
+            }
             let twice = kind.boss.is_none() && self.learns_twice(hunter);
             let times = self.rates.bestiary * if twice { 2 } else { 1 };
             let times = times * self.betterment(hunter);

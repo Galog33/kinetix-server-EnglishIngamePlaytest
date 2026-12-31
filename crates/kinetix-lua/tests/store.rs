@@ -10,14 +10,15 @@ mod common;
 use std::{fs, sync::Arc};
 
 use common::Game;
-use kinetix_core::Position;
+use kinetix_core::{Day, Position};
 use kinetix_data::{
     catalog::{Catalog, Product, Service, Ware},
     items::ItemTypes,
     map::BaseMap,
     otbm::{RawItem, RawTile},
+    pass::{PassBook, Track},
 };
-use kinetix_game::{Choice, Creature, CreatureKind, Player, PouchMode, World};
+use kinetix_game::{Choice, Creature, CreatureKind, Player, PouchMode, World, slot};
 
 const HERE: Position = Position::new(100, 100, 7);
 
@@ -67,7 +68,7 @@ fn a_script_refuses_and_gives_what_it_sells() {
 #[test]
 fn the_catalog_of_the_server_can_be_read() {
     let catalog = catalog();
-    assert_eq!(catalog.offers.len(), 785);
+    assert_eq!(catalog.offers.len(), 788);
     assert_eq!(catalog.banners.len(), 2);
     let bare = |product: &&Product| {
         let is_bare = product.description.is_empty() || product.ware == Ware::Nothing;
@@ -103,11 +104,75 @@ fn the_pouch_is_sold_by_the_name_of_what_it_takes() {
     assert_eq!(sold(&world, "Gold Pouch"), pouch);
 }
 
+/// The first season of the battle pass, as if its owner had begun it.
+fn first_season() -> PassBook {
+    let folder = common::own_scripts().join("systems/battle-pass");
+    let main = fs::read_to_string(folder.join("battle-pass.toml")).unwrap();
+    let main = main.replace("enabled = false", "enabled = true");
+    let season = folder.join("seasons/01-the-dragon-road.toml");
+    let season = fs::read_to_string(season).unwrap();
+    let season = season.replace("# first_day", "first_day");
+    PassBook::read(&main, &[("1".into(), season)]).unwrap()
+}
+
+/// Opens every chest there is.
+fn climb_the_road(world: &mut World) {
+    let id = newcomer(world);
+    {
+        let player = world.creature_mut(id).unwrap().player_mut().unwrap();
+        player.pass.points = 6_000;
+        player.pass.premium = true;
+    }
+    let mut opened = 0;
+    let mut rounds = 0;
+    // The inbox and the boosts have a limit: what does not fit waits.
+    while opened < 90 && rounds < 20 {
+        opened += world.open_all_chests(id).unwrap_or(0);
+        rounds += 1;
+        world.set_store_boost(id, None, Some(0));
+        let player = world.creature_mut(id).unwrap().player_mut().unwrap();
+        player.preys.cards = 0;
+        let inbox = world.worn_handle(id, slot::STORE_INBOX).unwrap();
+        let inside = world.item_of(inbox).unwrap().contents().unwrap();
+        let items: Vec<_> = world.inside(inside).collect();
+        eprintln!(
+            "round {rounds}: {opened} open, {} in the inbox",
+            items.len()
+        );
+        for item in items {
+            world.remove_item(item, None).unwrap();
+        }
+    }
+    assert_eq!(opened, 90);
+    let shop = world.pass_time(id).unwrap().rules.shop.clone();
+    let player = world.creature_mut(id).unwrap().player_mut().unwrap();
+    player.pass.points = 12_000;
+    for (place, ware) in shop.iter().enumerate() {
+        assert_eq!(
+            world.buy_with_points(id, place, ware.price),
+            Ok(()),
+            "{ware:?}"
+        );
+    }
+    // The mount and the outfit are there.
+    assert!(world.has_mount(id, 111));
+    assert!(
+        world
+            .creature(id)
+            .unwrap()
+            .player()
+            .unwrap()
+            .pass
+            .has_taken(60, Track::Premium)
+    );
+}
+
 /// Somebody new, with everything that a character arrives with.
 fn newcomer(world: &mut World) -> kinetix_game::CreatureId {
     let mut player = Player::default();
     player.is_male = true;
     player.level = 200;
+    player.vocation = 4;
     player.capacity = 10_000_000;
     player.stamina_minutes = 2_520;
     player.town = 1;
@@ -144,6 +209,15 @@ fn everything_in_the_store_can_be_given() {
     let catalog = Arc::new(catalog());
     world.catalog = Arc::clone(&catalog);
     assert_eq!(world.catalog_problems(), Vec::<String>::new());
+    world.passes = Arc::new(first_season());
+    // Midday of the last day of the season.
+    let last = Day::new(2027, 3, 28).unwrap();
+    world.set_epoch(last.at(12, 0, 0).unix());
+    // There are no creatures here for the missions.
+    let mut problems = world.pass_problems();
+    problems.retain(|it| !it.contains("mission"));
+    assert!(problems.is_empty(), "{problems:?}");
+    climb_the_road(&mut world);
     let mut refused = Vec::new();
     for offer in &catalog.offers {
         let product = catalog.product_of(offer).unwrap();

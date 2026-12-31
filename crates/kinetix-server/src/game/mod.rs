@@ -30,6 +30,7 @@ mod line;
 mod mail;
 mod market;
 mod pace;
+mod passes;
 mod podium;
 mod prey;
 mod proficiency;
@@ -345,6 +346,12 @@ impl Game {
         self.world.borrow_mut().start_influence();
         for name in self.world.borrow_mut().settle_draws() {
             warn!("creature-draws: {name:?} is not in the bestiary");
+        }
+        for problem in self.world.borrow().pass_problems() {
+            warn!("battle-pass: {problem}");
+        }
+        if let Some(news) = self.world.borrow().pass_news() {
+            info!("battle-pass: {news}");
         }
         self.world.borrow_mut().choose_boosted();
         self.scripts.settle(self.now());
@@ -1396,6 +1403,7 @@ impl Game {
         self.count_reports(id);
         self.explain_failed_sale(id, character.id);
         self.greet_in_store(id);
+        self.world.borrow_mut().settle_prizes(id);
         self.world.borrow_mut().greet_hunter(id);
         self.world.borrow_mut().greet_explorer(id);
         self.world.borrow_mut().greet_quester(id);

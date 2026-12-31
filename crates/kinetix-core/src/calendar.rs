@@ -86,6 +86,16 @@ impl Day {
             day: date.day(),
         })
     }
+
+    /// How many days it is after another one; less than zero if before.
+    #[must_use]
+    pub fn days_since(self, other: Self) -> i64 {
+        let date = |day: Self| civil::Date::new(day.year, day.month, day.day);
+        let (Ok(date), Ok(other)) = (date(self), date(other)) else {
+            return 0;
+        };
+        date.duration_since(other).as_hours() / 24
+    }
 }
 
 impl Moment {
@@ -156,6 +166,8 @@ mod tests {
         assert_eq!(day.end() + 1, day.plus(1).at(0, 0, 0).unix());
         assert_eq!(Some(day.plus(1)), Day::new(2027, 1, 1));
         assert_eq!([0, 3, 4].map(|days| day.plus(days).weekday()), [3, 6, 0]);
+        let apart = [-1, 0, 59, 366].map(|days| day.plus(days).days_since(day));
+        assert_eq!(apart, [-1, 0, 59, 366]);
         for wrong in [
             "2026-02-30",
             "31/12/2026",

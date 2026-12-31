@@ -21,6 +21,7 @@ impl Game {
             ExtendedRequest::Guild(request) => return self.act_on_guild(id, *request),
             ExtendedRequest::Sale(request) => return self.act_on_sale(id, *request),
             ExtendedRequest::Instance(request) => return self.act_on_instance(id, request),
+            ExtendedRequest::Pass(request) => return self.act_on_pass(id, request),
             request => request,
         };
         let now = self.now();
@@ -35,6 +36,7 @@ impl Game {
                     self.greet_guild_window(id, session);
                     self.greet_sale_window(session);
                     super::instances::write_window(session, &self.world.borrow(), id);
+                    super::passes::write_notice(session, &self.world.borrow(), id);
                 }
             }
             ExtendedRequest::Bonuses if session.extended && now >= session.may_ask_at => {

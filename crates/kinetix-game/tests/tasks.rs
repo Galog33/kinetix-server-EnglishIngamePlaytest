@@ -520,3 +520,44 @@ fn the_soulpit_is_let_choose_once() {
     world.open_pit(id);
     assert!(world.pit_price(id, 777).is_err());
 }
+
+#[test]
+fn finished_tasks_count_for_the_battle_pass() {
+    let main = include_str!("../../../data/systems/battle-pass/battle-pass.toml")
+        .replace("enabled = false", "enabled = true")
+        .replace("count = 2", "count = 1");
+    let mission = |goal: &str, rank: &str, number: u8| {
+        format!(
+            "[[mission]]\nrank = \"{rank}\"\nkey = \"{goal}-{number}\"\n\
+             name = \"x\"\ngoal = \"{goal}\"\namount = 1\n"
+        )
+    };
+    let of_all = |number| {
+        mission("finish-bounty", "bronze", number)
+            + &mission("finish-weekly-task", "silver", number)
+            + &mission("kill-boss", "gold", number)
+            + &mission("train", "daily", number)
+    };
+    let missions: String = (0..4).map(of_all).collect();
+    let season = "number = 1\nname = \"x\"\nfirst_day = \"2026-12-27\"\n\
+                  weeks = 8\nlevels = 9\nlevel_points = 100\n";
+    let seasons = [("1".to_owned(), season.to_owned() + &missions)];
+    let passes = kinetix_data::pass::PassBook::read(&main, &seasons).unwrap();
+    let mut world = world();
+    world.passes = Arc::new(passes);
+    let id = hunter(&mut world, 4, Vec::new());
+    let points = |world: &mut World| world.battle_pass(id).unwrap().points;
+    world.order_task(id, TaskOrder::Select(1));
+    let race = board(&world, id).bounty[0].race;
+    kill(&mut world, id, race);
+    assert_eq!(points(&mut world), 0);
+    kill(&mut world, id, race);
+    assert_eq!(points(&mut world), 100);
+    // Taking the prize is not finishing it again.
+    world.order_task(id, TaskOrder::Claim);
+    assert_eq!(points(&mut world), 100);
+    world.order_task(id, TaskOrder::ChooseWeek(0));
+    assert!(world.stock_deliveries(id) > 0);
+    world.order_task(id, TaskOrder::Deliver(0));
+    assert_eq!(points(&mut world), 300);
+}

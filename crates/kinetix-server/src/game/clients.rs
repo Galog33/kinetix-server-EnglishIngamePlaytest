@@ -699,6 +699,9 @@ impl Sessions {
                 GameEvent::InstanceNews { id } => {
                     self.tell_self(world, id, super::instances::write_window);
                 }
+                GameEvent::PassNews { id } => {
+                    self.tell_self(world, id, super::passes::write_notice);
+                }
                 GameEvent::RoomsOffered {
                     id,
                     boss,

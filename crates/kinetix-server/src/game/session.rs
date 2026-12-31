@@ -54,6 +54,7 @@ pub struct Session {
     pub guild_window: GuildWindow,
     pub sale_window: SaleWindow,
     pub instances: super::instances::InstanceNews,
+    pub pass_window: super::passes::PassWindow,
 }
 
 impl Session {
@@ -76,6 +77,7 @@ impl Session {
             guild_window: GuildWindow::default(),
             sale_window: SaleWindow::default(),
             instances: super::instances::InstanceNews::default(),
+            pass_window: super::passes::PassWindow::default(),
         }
     }
 

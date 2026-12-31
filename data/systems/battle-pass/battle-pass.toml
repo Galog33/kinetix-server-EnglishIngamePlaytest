@@ -1,0 +1,69 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The battle pass: what is the same in every season. Each season has a file of
+# its own in seasons/, with its days, its road and its missions. README.md tells
+# more.
+
+# With false there is no pass, whatever the seasons say. What the characters
+# did is kept until it is on again.
+enabled = false
+
+# What a mission gives by its rank, and how many of them there are: each week
+# for bronze, silver and gold, each day for the daily ones. One who has the
+# premium pass gets premium_daily more of those.
+[bronze]
+points = 100
+count = 2
+
+[silver]
+points = 200
+count = 2
+
+[gold]
+points = 300
+count = 1
+
+[daily]
+points = 30
+count = 1
+
+[premium_daily]
+count = 1
+
+# Gold for each level of who asks for another mission in the place of one it
+# has: for the first time in a day, the second and so on. As many are allowed
+# as there are prices.
+[exchange]
+prices = [0, 500, 1_000, 2_000]
+
+# For how many weeks before the end of a season the store sells levels. With 0
+# it never does. The price is in data/systems/store/useful-things.toml.
+[level_sale]
+last_weeks = 2
+
+# The exercise weapons that prizes may give, by size. Each character gets the
+# one of its vocation; a knight, the one of its best skill.
+[exercise.regular]
+charges = 500
+sword = 28552
+axe = 28553
+club = 28554
+bow = 28555
+rod = 28556
+wand = 28557
+wraps = 50293
+
+[exercise.durable]
+charges = 1_800
+sword = 35279
+axe = 35280
+club = 35281
+bow = 35282
+rod = 35283
+wand = 35284
+wraps = 50294
+
+# What who already has the outfit or the mount of a chest gets from it.
+[already_owned]
+exercise = "durable"

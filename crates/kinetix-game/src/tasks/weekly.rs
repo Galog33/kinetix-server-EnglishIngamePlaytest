@@ -10,7 +10,7 @@
 use kinetix_data::draws::Draw;
 
 use super::TaskDone;
-use crate::{CreatureId, World, item::Place};
+use crate::{CreatureId, World, item::Place, pass::Deed};
 
 const DAY: u64 = 86_400;
 const WEEK_DAYS: u8 = 7;
@@ -294,6 +294,7 @@ impl World {
     fn praise_week(&mut self, id: CreatureId, experience: u32, is_kill: bool) {
         self.reward_experience(id, experience.into(), SOURCE);
         self.add_total(id, TASKS_DONE, 1);
+        self.advance_pass(id, Deed::WeeklyTask, 1);
         for (achievement, times) in ANY_TASK {
             self.strive(id, achievement, times);
         }

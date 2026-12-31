@@ -20,6 +20,7 @@ pub mod map;
 pub mod marks;
 pub mod notes;
 pub mod otbm;
+pub mod pass;
 pub mod proficiency;
 mod protobuf;
 pub mod provisions;

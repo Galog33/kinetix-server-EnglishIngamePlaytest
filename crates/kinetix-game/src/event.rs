@@ -370,6 +370,11 @@ pub enum GameEvent {
     InstanceNews {
         id: CreatureId,
     },
+    /// More or fewer chests of the battle pass wait for a player, or it is in
+    /// another season.
+    PassNews {
+        id: CreatureId,
+    },
     /// The leader of a team has to choose between the room of a boss and a copy
     /// of it, `None` if no more. Tells why each may not be chosen now, and
     /// whether the window of its difficulty is where to do it.

@@ -66,6 +66,7 @@ local function hit(name, own)
 		return stop(name, "You need the training weapon in the backpack, the training has stopped.")
 	end
 	local left = weapon:wear_out()
+	player:note_training()
 	teach(own)
 	world.effect(own.at, "hit area")
 	if own.kind.missile then

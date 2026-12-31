@@ -151,6 +151,9 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("set_training", |world, (who, trains): (Who, bool)| {
         world.set_training(who.0, trains);
     })?;
+    natives.change("note_training", |world, (who, charges): (Who, u32)| {
+        world.note_training(who.0, charges);
+    })?;
     natives.ask("is_training", |world, who: Who| world.is_training(who.0))?;
     natives.change(
         "show_text",

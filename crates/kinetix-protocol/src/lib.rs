@@ -31,6 +31,7 @@ mod items;
 mod login;
 mod map;
 mod market;
+mod passes;
 mod podium;
 mod prey;
 mod proficiency;
@@ -135,6 +136,7 @@ pub use market::{
     MARKET_DETAILS, MarketAction, MarketDayView, MarketPage, OfferId, OfferState, OfferView, Ware,
     market, market_details, market_left, market_offers, market_prices,
 };
+pub use passes::{PassRequest, pass_answer};
 pub use podium::{CreaturePodium, CreaturePodiumView, Races, creature_podium};
 pub use prey::{
     BonusView, PreyAction, PreyRequest, PreyState, Quarry, prey, prey_cards, prey_prices, prey_time,

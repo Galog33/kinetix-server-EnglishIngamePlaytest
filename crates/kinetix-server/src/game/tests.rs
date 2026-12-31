@@ -3271,6 +3271,213 @@ async fn a_product_is_paid_then_given_or_its_coins_go_back() {
     assert_eq!(given_back(&mut requests), Some(10));
 }
 
+/// What the pass of a character says in what was saved of it.
+fn saved_pass(save: &CharacterSave) -> Option<bool> {
+    let (_, pass) = save.data.iter().find(|(name, _)| name == "battle-pass")?;
+    let Some(kinetix_core::Data::Map(fields)) = pass else {
+        return None;
+    };
+    Some(fields.get("premium") == Some(&kinetix_core::Data::Flag(true)))
+}
+
+/// The first season of the battle pass, since a few days ago.
+fn begin_season(game: &Game) {
+    use kinetix_data::pass::PassBook;
+    let main = include_str!("../../../../data/systems/battle-pass/battle-pass.toml")
+        .replace("enabled = false", "enabled = true");
+    let season =
+        include_str!("../../../../data/systems/battle-pass/seasons/01-the-dragon-road.toml");
+    {
+        let mut world = game.world.borrow_mut();
+        let today = kinetix_core::Moment::of(world.unix_time()).date.plus(-3);
+        let first = format!(
+            "first_day = \"{}-{:02}-{:02}\"",
+            today.year, today.month, today.day
+        );
+        let season = season.replace("# first_day = \"2027-02-01\"", &first);
+        let passes = PassBook::read(&main, &[("1".into(), season)]).unwrap();
+        world.passes = std::sync::Arc::new(passes);
+    }
+}
+
+#[tokio::test]
+async fn the_premium_battle_pass_is_saved_with_its_receipt() {
+    use kinetix_data::pass::PassBook;
+    let (mut game, mut requests) =
+        store("[[product]]\nname = \"Premium\"\nservice = \"battle-pass\"\nprice = 750");
+    begin_season(&game);
+    let mut hero = character(1, 1020);
+    hero.progress.vocation = 4;
+    let mut inbox = enter((&mut game, &mut requests), 1, hero).await;
+    let id = player(&game, 1);
+    let coins = Coins {
+        regular: 1_000,
+        ..Coins::default()
+    };
+    game.world.borrow_mut().take_orders();
+    game.world.borrow_mut().set_coins(id, coins);
+    whole_saves(&mut requests);
+    drain(&mut inbox);
+
+    buy(&mut game, "Premium", StoreAnswer::None);
+    let (bill, reply) = next_charge(&mut requests).unwrap();
+    assert_eq!((bill.price.coins, &bill.goods), (750, &Goods::InGame));
+    // Nothing is given before it is paid.
+    let has_it = |game: &Game| game.world.borrow_mut().battle_pass(id).unwrap().premium;
+    assert!(!has_it(&game));
+    reply(Charge::Paid {
+        number: 91,
+        coins,
+        premium_until: None,
+    });
+    hear(&mut game).await;
+    assert!(has_it(&game));
+    assert!(tells(&drain(&mut inbox), "You have purchased Premium"));
+    game.save_due(game.now());
+    let saved = saves(&mut requests);
+    assert_eq!(saved.len(), 1);
+    assert_eq!(saved[0][0].purchases, [91]);
+    assert_eq!(saved_pass(&saved[0][0]), Some(true));
+
+    // Not twice, and nothing is charged for trying.
+    buy(&mut game, "Premium", StoreAnswer::None);
+    assert!(next_charge(&mut requests).is_none());
+    assert!(tells(
+        &drain(&mut inbox),
+        "already have the Premium Battle Pass"
+    ));
+
+    // The page does not show it while the pass is off.
+    let page = |game: &mut Game, inbox: &mut Receiver<Vec<u8>>| {
+        ask_store(game, StoreRequest::Open);
+        tells(&drain(inbox), "Premium")
+    };
+    assert!(page(&mut game, &mut inbox));
+    let mut off = PassBook::clone(&game.world.borrow().passes);
+    off.enabled = false;
+    game.world.borrow_mut().passes = std::sync::Arc::new(off);
+    assert!(!page(&mut game, &mut inbox));
+}
+
+#[tokio::test]
+async fn the_window_of_the_battle_pass_shows_it_and_opens_its_chests() {
+    use kinetix_protocol::{ExtendedRequest, PassRequest};
+    let (mut game, mut requests) =
+        store("[[product]]\nname = \"Premium\"\nservice = \"battle-pass\"\nprice = 750");
+    begin_season(&game);
+    let mut hero = character(1, 1020);
+    hero.progress.vocation = 4;
+    let mut inbox = enter((&mut game, &mut requests), 1, hero).await;
+    game.flush();
+    let ask = |game: &mut Game, request| {
+        say(game, 1, ClientMessage::Extended(request));
+        game.flush();
+    };
+    // Nobody else hears of it.
+    ask(&mut game, ExtendedRequest::Pass(PassRequest::Open));
+    assert!(!tells(&drain(&mut inbox), "The Dragon Road"));
+    ask(&mut game, ExtendedRequest::Hello);
+    assert!(tells(&drain(&mut inbox), "notice\t1\t0"));
+
+    ask(&mut game, ExtendedRequest::Pass(PassRequest::Open));
+    let shown = drain(&mut inbox);
+    let offer = game.world.borrow().catalog.offers[0].number;
+    for text in [
+        "state\nseason\t1\tThe Dragon Road\t8\t1\t",
+        "\nroad\t0\t0\t60\t100\t0\nexchange\t4\t0\n",
+        &format!("\noffer\t{offer}\tPremium\n"),
+        "\nrank\tdaily\t30\t1\t1\nrank\tbronze\t100\t2\t0\n",
+        "\nmission\t1\tbronze-",
+        "\npurse\t0\n",
+        "shop\nware\t1800\t0\toutfit\t1612\t1\t3\t",
+        "\nware\t400\t0\titem\t28675\t1\t0\t",
+        "prizes\nprize\t1\t1\twildcards\t0\t2\t0\t\t0\n",
+        // Of the vocation of who looks at it: a knight.
+        "\t1\titem\t28552\t1\t500\t",
+        "\nprize\t60\t1\toutfit\t1444\t1\t3\t",
+    ] {
+        assert!(tells(&shown, text), "{text:?}");
+    }
+
+    let id = player(&game, 1);
+    let points = |points| {
+        let mut world = game.world.borrow_mut();
+        let hero = world.creature_mut(id).unwrap();
+        hero.player_mut().unwrap().pass.points = points;
+    };
+    points(250);
+    let chest =
+        |level, is_premium| ExtendedRequest::Pass(PassRequest::Collect { level, is_premium });
+    ask(&mut game, chest(1, true));
+    let refused = drain(&mut inbox);
+    assert!(tells(
+        &refused,
+        "problem\tcollect\tThis prize is only for who"
+    ));
+    ask(&mut game, chest(4, false));
+    assert!(tells(
+        &drain(&mut inbox),
+        "problem\tcollect\tYou need to reach level 4"
+    ));
+    let whole = game.world.borrow_mut().battle_pass(id).unwrap().clone();
+    assert!(whole.missions.iter().all(|it| !it.done));
+
+    // What is beyond the road is for the shop.
+    {
+        let mut world = game.world.borrow_mut();
+        let player = world.creature_mut(id).unwrap().player_mut().unwrap();
+        player.pass.points = 6_300;
+    }
+    let buy = |place, price| ExtendedRequest::Pass(PassRequest::Buy { place, price });
+    ask(&mut game, buy(0, 1_800));
+    assert!(tells(
+        &drain(&mut inbox),
+        "problem\tbuy\tYou do not have enough"
+    ));
+    ask(&mut game, buy(4, 200));
+    let bought = drain(&mut inbox);
+    assert!(tells(&bought, "done\tbuy") && tells(&bought, "\npurse\t100\n"));
+    assert!(tells(&bought, "shop\nware"));
+
+    // An exchange asks for the price that was told.
+    let daily = whole.missions.last().unwrap();
+    let exchange = |price| {
+        ExtendedRequest::Pass(PassRequest::Exchange {
+            week: 0,
+            key: daily.key.clone(),
+            price,
+        })
+    };
+    ask(&mut game, exchange(5));
+    assert!(tells(&drain(&mut inbox), "problem\texchange\t"));
+    ask(&mut game, exchange(0));
+    let done = drain(&mut inbox);
+    assert!(tells(&done, "done\texchange") && tells(&done, "\nexchange\t3\t"));
+
+    // Too many requests at once are refused, and nothing breaks.
+    let mut answers = Vec::new();
+    for _ in 0..40 {
+        ask(&mut game, ExtendedRequest::Pass(PassRequest::Look));
+        answers.extend(drain(&mut inbox));
+    }
+    assert!(tells(&answers, "problem\tlook\tYou are too fast"));
+
+    // While the pass is off its window has nothing.
+    game.clients
+        .get()
+        .by_player
+        .get_mut(&id)
+        .unwrap()
+        .pass_window
+        .allowance
+        .rest();
+    game.world.borrow_mut().passes = std::sync::Arc::default();
+    ask(&mut game, ExtendedRequest::Pass(PassRequest::CollectAll));
+    let off = drain(&mut inbox);
+    assert!(tells(&off, "problem\tcollect-all\tThere is no battle pass"));
+    assert!(tells(&off, "state") && !tells(&off, "state\n"));
+}
+
 #[tokio::test]
 async fn pages_show_what_can_be_bought_and_prices_are_kept() {
     let (mut game, mut requests) = store(
