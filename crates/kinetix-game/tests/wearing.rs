@@ -79,7 +79,7 @@ const ITEMS: &str = r#"<items>
   <attribute key="charges" value="5"/><attribute key="level" value="50"/></item>
 <item id="19" name="terra boots"><attribute key="absorbpercentearth" value="50"/></item>
 <item id="21" name="gullet ring"><attribute key="transformequipto" value="22"/><attribute key="stopduration" value="1"/></item>
-<item id="22" name="gullet ring"><attribute key="mapPart" value="547"/><attribute key="absorbpercentdeath" value="5"/><attribute key="duration" value="5"/><attribute key="transformdeequipto" value="21"/><attribute key="decayto" value="0"/></item>
+<item id="22" name="gullet ring"><attribute key="mapPart" value="547"/><attribute key="absorbpercentdeath" value="5"/><attribute key="duration" value="5"/><attribute key="augments" value="1"><attribute key="ethereal spear" value="cooldown"><attribute key="value" value="1000"/></attribute></attribute><attribute key="transformdeequipto" value="21"/><attribute key="decayto" value="0"/></item>
 <item id="23" name="test augment amulet"><attribute key="level" value="50"/><attribute key="vocation" value="Paladin, Royal Paladin"/><attribute key="augments" value="1"><attribute key="ethereal spear" value="cooldown"><attribute key="value" value="1000"/></attribute></attribute></item>
 </items>"#;
 
@@ -506,8 +506,9 @@ fn time_passes_inside_bags_too() {
 }
 
 #[test]
-fn region_limited_ring_only_works_and_spends_time_inside_its_map_part() {
+fn region_limited_equipment_refreshes_effects_on_entering_and_leaving() {
     use kinetix_data::atlas::Atlas;
+    use kinetix_game::{SpellFacts, SpellRules};
     let mut world = world();
     world.atlas = std::sync::Arc::new(
         Atlas::read(|name| {
@@ -525,21 +526,31 @@ fn region_limited_ring_only_works_and_spends_time_inside_its_map_part() {
         })
         .unwrap(),
     );
+    let rules = SpellRules {
+        number: 111,
+        cooldown: 6000,
+        ..SpellRules::default()
+    };
+    world.note_spell(SpellFacts {
+        name: "Ethereal Spear".into(),
+        rules,
+        vocations: vec![3, 7],
+        lesson: None,
+    });
     let me = owner(&mut world, GULLET);
+    world.set_vocation(me, 3);
     press(&mut world, me, GULLET);
     assert_eq!(world.resistance(me, Element::Death), 0);
-    pass(&mut world, 10);
-    assert_eq!(worn(&world, me, RING), Some(GULLET_WORN));
-    world.teleport(me, Position::new(106, 105, 7)).unwrap();
-    assert_eq!(world.resistance(me, Element::Death), 5);
-    pass(&mut world, 2);
-    world.teleport(me, Position::new(105, 105, 7)).unwrap();
-    assert_eq!(world.resistance(me, Element::Death), 0);
-    pass(&mut world, 10);
-    assert_eq!(things(&world, me), [(GULLET_WORN, 1, Some(3000))]);
-    world.teleport(me, Position::new(106, 105, 7)).unwrap();
-    pass(&mut world, 3);
-    assert_eq!(worn(&world, me, RING), None);
+    assert_eq!(world.altered(me, &rules).cooldown, 6000);
+    world.take_events();
+    for (x, resistance, cooldown) in [(106, 5, 5000), (105, 0, 6000), (106, 5, 5000)] {
+        world.teleport(me, Position::new(x, 105, 7)).unwrap();
+        assert_eq!(world.resistance(me, Element::Death), resistance);
+        assert_eq!(world.altered(me, &rules).cooldown, cooldown);
+        let events = world.take_events();
+        assert!(events.contains(&GameEvent::SkillsChanged { id: me }));
+        assert!(events.contains(&GameEvent::SpellsAltered { id: me }));
+    }
 }
 
 #[test]
