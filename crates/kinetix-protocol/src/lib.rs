@@ -189,7 +189,8 @@ pub use team::{
     Goal, LeaderRequest, MemberRequest, TeamMemberView, TeamTerms, TeamView, own_team, teams,
 };
 pub use thing::{
-    CreatureKind, CreatureView, EchoView, IconView, ItemExtra, ItemView, Knowledge, PodiumView,
+    ContainerMarks, CreatureKind, CreatureView, EchoView, IconView, ItemExtra, ItemView, Knowledge,
+    PodiumView,
 };
 pub use trade::{
     Button, Offer, Resource, conversation, map_mark, resource, sellable, shop, shop_closed,

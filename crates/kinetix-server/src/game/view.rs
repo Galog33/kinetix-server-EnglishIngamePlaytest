@@ -12,8 +12,8 @@ use kinetix_game::{
     Page, World, slot,
 };
 use kinetix_protocol::{
-    self as protocol, Basics, Choice, Companion, CreatureView, ItemExtra, ItemView, MAX_THINGS,
-    PodiumView, WardrobeUse, WardrobeView, Writer,
+    self as protocol, Basics, Choice, Companion, ContainerMarks, CreatureView, ItemExtra, ItemView,
+    MAX_THINGS, PodiumView, WardrobeUse, WardrobeView, Writer,
 };
 
 use super::{
@@ -177,7 +177,7 @@ pub fn write_basics(session: &mut Session, world: &World, id: CreatureId) {
 pub fn write_worn(session: &mut Session, world: &World, id: CreatureId, slot: u8) {
     let worn = world.worn(id, slot);
     session.show(|writer| match worn {
-        Some(look) => protocol::worn_item(writer, slot, item_view(look, world.item_types())),
+        Some(look) => protocol::worn_item(writer, slot, item_seen(world, id, look)),
         None => protocol::empty_slot(writer, slot),
     });
 }
@@ -228,13 +228,14 @@ pub fn write_window(session: &mut Session, world: &World, id: CreatureId, window
     let types = world.item_types();
     let look = Look {
         type_id: container.type_id(),
+        inside: world.window(id, window),
         ..Look::default()
     };
     let first = world.first_shown(id, window);
     let page = container.items().skip(first.into());
     let view = protocol::ContainerView {
         window,
-        item: item_view(look, types),
+        item: item_seen(world, id, look),
         name: types.name(container.type_id()),
         capacity: container.capacity(),
         has_parent: container.has_parent(),
@@ -246,7 +247,7 @@ pub fn write_window(session: &mut Session, world: &World, id: CreatureId, window
         first,
         items: page
             .take(container.capacity().into())
-            .map(|item| item_view(item.look(), types))
+            .map(|item| item_seen(world, id, item.look()))
             .collect(),
     };
     session.show(|writer| protocol::container(writer, &view));
@@ -280,7 +281,7 @@ fn write_field(
         has_pages: true,
         total: looks.len(),
         first,
-        items: shown.map(|&look| item_view(look, types)).collect(),
+        items: shown.map(|&look| item_seen(world, id, look)).collect(),
     };
     session.show(|writer| protocol::container(writer, &view));
 }
@@ -296,13 +297,17 @@ pub fn write_window_change(
         return;
     };
     let place = |index| u16::try_from(index).unwrap_or(u16::MAX);
-    let types = world.item_types();
     session.show(|writer| match change {
         Change::Added(index, look) => {
-            protocol::added_to_container(writer, window, place(index), item_view(look, types));
+            protocol::added_to_container(writer, window, place(index), item_seen(world, id, look));
         }
         Change::Changed(index, look) => {
-            protocol::changed_in_container(writer, window, place(index), item_view(look, types));
+            protocol::changed_in_container(
+                writer,
+                window,
+                place(index),
+                item_seen(world, id, look),
+            );
         }
         Change::Removed(index) => {
             protocol::removed_from_container(writer, window, place(index));
@@ -318,17 +323,16 @@ pub fn write_tile_change(
     position: Position,
     change: Change,
 ) {
-    let types = world.item_types();
     match change {
         Change::Added(index, look) => {
             if let Some(index) = is_kept(index) {
-                let item = item_view(world.look_seen(viewer, position, look), types);
+                let item = item_seen(world, viewer, world.look_seen(viewer, position, look));
                 session.show(|writer| protocol::item_added(writer, position, index, item));
             }
         }
         Change::Changed(index, look) => {
             if let Some(index) = is_kept(index) {
-                let item = item_view(world.look_seen(viewer, position, look), types);
+                let item = item_seen(world, viewer, world.look_seen(viewer, position, look));
                 session.show(|writer| protocol::item_changed(writer, position, index, item));
             }
         }
@@ -493,7 +497,7 @@ fn write_tile(
     for item in below.take_while(|item| !is_loose(item)).take(room) {
         let mut look = item.look();
         look.type_id = world.type_seen(viewer, &item);
-        writer.item(item_view(look, types));
+        writer.item(item_seen(world, viewer, look));
         room -= 1;
     }
     let mut own_shown = false;
@@ -513,7 +517,7 @@ fn write_tile(
         room += 1;
     }
     for item in above.skip_while(|item| !is_loose(item)).take(room) {
-        writer.item(item_view(item.look(), types));
+        writer.item(item_seen(world, viewer, item.look()));
     }
     true
 }
@@ -753,6 +757,21 @@ pub fn tier_of(world: &World, item: &Item) -> Option<u8> {
     }
 }
 
+/// An item as a player sees it, with the marks of its containers.
+pub fn item_seen(world: &World, viewer: CreatureId, look: Look) -> ItemView {
+    let mut view = item_view(look, world.item_types());
+    if let (ItemExtra::Container(marks), Some(inside)) = (&mut view.extra, look.inside) {
+        let seen = world.marks_seen(viewer, inside);
+        *marks = ContainerMarks {
+            gathers: seen.gathers,
+            obtains: seen.obtains,
+            has_loot: seen.has_loot,
+        };
+    }
+    view
+}
+
+/// An item as anyone sees it.
 pub fn item_view(look: Look, types: &ItemTypes) -> ItemView {
     let small = u8::try_from(look.count).unwrap_or(u8::MAX);
     let kind = types.get(look.type_id).map(|item| item.extra);
@@ -762,7 +781,7 @@ pub fn item_view(look: Look, types: &ItemTypes) -> ItemView {
             Extra::Nothing => ItemExtra::Nothing,
             Extra::Count => ItemExtra::Count(small.max(1)),
             Extra::Fluid => ItemExtra::Fluid(small),
-            Extra::Container => ItemExtra::Container,
+            Extra::Container => ItemExtra::Container(ContainerMarks::default()),
             Extra::Podium => {
                 let stand = look.stand.unwrap_or_default();
                 ItemExtra::Podium(PodiumView {

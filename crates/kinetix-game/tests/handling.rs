@@ -15,8 +15,8 @@ use kinetix_data::{
     otbm::{RawDetails, RawItem, RawTile},
 };
 use kinetix_game::{
-    Creature, CreatureId, CreatureKind, GameEvent, MoveOrder, Player, Purpose, Refusal, SortKey,
-    Sorting, World,
+    Change, Creature, CreatureId, CreatureKind, GameEvent, Highlights, MoveOrder, Player, Purpose,
+    Refusal, SortKey, Sorting, World,
 };
 
 const GRASS: u16 = 1;
@@ -440,4 +440,113 @@ fn a_party_counts_what_monsters_leave_only_once() {
     );
     world.set_hunt_prices(id, &[(SWORD, 500)]);
     assert_eq!(loot(&world), 560);
+}
+
+/// How the inside of what lies on top of a tile is seen.
+fn corpse_marks(world: &World, viewer: CreatureId, position: Position) -> Highlights {
+    let look = world.stack(position).unwrap().last().unwrap().look();
+    look.inside
+        .map_or_else(Highlights::default, |it| world.marks_seen(viewer, it))
+}
+
+fn shown_again(world: &mut World, position: Position) -> usize {
+    let events = world.take_events().into_iter();
+    let changed = |event: &GameEvent| {
+        matches!(event, GameEvent::GroundChanged { position: at, change: Change::Changed(..), .. }
+            if *at == position)
+    };
+    events.filter(changed).count()
+}
+
+#[test]
+fn a_corpse_is_marked_while_it_has_something() {
+    let mut world = world();
+    let id = player(&mut world);
+    let place = at(5, 5);
+    let corpse = world.create_item(CORPSE, 1).unwrap();
+    world.lay_down(place, corpse).unwrap();
+    assert!(!corpse_marks(&world, id, place).has_loot);
+    world.take_events();
+    let inside = world.stack(place).unwrap().last().unwrap().look().inside;
+    for thing in [ROPE, SWORD] {
+        let thing = world.create_item(thing, 1).unwrap();
+        world.put_inside(inside.unwrap(), thing).unwrap();
+    }
+    assert!(corpse_marks(&world, id, place).has_loot);
+    assert_eq!(shown_again(&mut world, place), 1, "only the first thing");
+    world.set_gathering_fallback(id, true);
+    let target = (Spot::Tile(place), 1, CORPSE);
+    world.list_loot(id, false, vec![ROPE]);
+    world.quick_loot(id, false, target, 10_000);
+    assert!(corpse_marks(&world, id, place).has_loot, "the rope is left");
+    assert_eq!(shown_again(&mut world, place), 0);
+    world.list_loot(id, false, Vec::new());
+    world.set_time(11_000);
+    world.quick_loot(id, false, target, 11_000);
+    assert!(!corpse_marks(&world, id, place).has_loot);
+    assert_eq!(shown_again(&mut world, place), 1);
+}
+
+#[test]
+fn a_container_tells_what_it_was_chosen_for() {
+    let mut world = world();
+    let id = player(&mut world);
+    let other = world.add_creature(Creature::new("Bia", at(3, 3), 100));
+    let marks = |world: &World, viewer| {
+        let inside = world.worn(id, 3).unwrap().inside.unwrap();
+        world.marks_seen(viewer, inside)
+    };
+    let worn_again = |world: &mut World| {
+        let events = world.take_events();
+        let worn = GameEvent::WornChanged { id, slot: 3 };
+        events.iter().filter(|event| **event == worn).count()
+    };
+    let backpack = Some((Spot::Body(3), 0, BACKPACK));
+    assert_eq!(marks(&world, id), Highlights::default());
+    world.take_events();
+    world.choose_container(id, 31, Purpose::Loot, backpack);
+    assert_eq!(worn_again(&mut world), 1);
+    world.choose_container(id, 30, Purpose::Loot, backpack);
+    world.choose_container(id, 1, Purpose::Obtain, backpack);
+    let all = Highlights {
+        gathers: 1 << 31 | 1 << 30,
+        obtains: 1 << 1,
+        has_loot: false,
+    };
+    assert_eq!(marks(&world, id), all);
+    assert_eq!(
+        marks(&world, other),
+        Highlights::default(),
+        "of its own player"
+    );
+    // Another one takes its place, and both are shown.
+    world.give(id, POUCH, 1).unwrap();
+    let order = kinetix_game::UseOrder {
+        spot: Spot::Body(3),
+        stack: 0,
+        type_id: BACKPACK,
+        on: kinetix_game::UseOn::Itself { window: 0 },
+    };
+    world.use_by_default(id, order);
+    let pouch = Spot::Window {
+        window: 0,
+        index: 0,
+    };
+    world.take_events();
+    world.choose_container(id, 30, Purpose::Loot, Some((pouch, 0, POUCH)));
+    let events = world.take_events();
+    let is_shown = |event: &&GameEvent| {
+        matches!(
+            event,
+            GameEvent::WornChanged { .. }
+                | GameEvent::ContainerChanged {
+                    change: Change::Changed(..),
+                    ..
+                }
+        )
+    };
+    assert_eq!(events.iter().filter(is_shown).count(), 2);
+    assert_eq!(marks(&world, id).gathers, 1 << 31);
+    world.choose_container(id, 31, Purpose::Loot, None);
+    assert_eq!((marks(&world, id).gathers, worn_again(&mut world)), (0, 1));
 }

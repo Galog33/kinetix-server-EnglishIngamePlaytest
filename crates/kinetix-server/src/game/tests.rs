@@ -1991,7 +1991,15 @@ async fn shortcuts_for_items_reach_the_client_and_the_save() {
     let chosen = Handling::Assign(gold, (Spot::Body(BACK), BAG, 0));
     say(&mut game, 1, ClientMessage::Handle(chosen));
     let [low, high] = BAG.to_le_bytes();
-    assert_eq!(drain(&mut inbox), [CHOSEN, 0, 1, 30, low, high, 0, 0]);
+    let told = drain(&mut inbox);
+    let (told, worn) = told.split_at(8);
+    assert_eq!(told, [CHOSEN, 0, 1, 30, low, high, 0, 0]);
+    // The bag comes again, marked for that kind.
+    let worn_start = [0x78, BACK, low, high, 1];
+    assert_eq!(
+        worn,
+        [&worn_start[..], &(1u32 << 30).to_le_bytes()].concat()
+    );
 
     let here = Position::new(1019, 1006, 7);
     say(&mut game, 1, ClientMessage::Handle(Handling::Browse(here)));

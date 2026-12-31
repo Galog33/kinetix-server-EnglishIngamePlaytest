@@ -23,6 +23,8 @@ pub(crate) enum Due {
     Birth { spawn: u32, warnings: u8 },
     /// An item on the ground turns into another.
     Fade { item: u64, x: u16, y: u16, z: u8 },
+    /// A corpse is no longer only of who earned it.
+    Unclaim { item: u64, x: u16, y: u16, z: u8 },
     /// The clock of the world.
     Daylight,
     /// Time to see which offers of the market ended.
@@ -130,6 +132,12 @@ impl World {
                 self.fade(
                     item,
                     crate::Place::Ground(kinetix_core::Position::new(x, y, z)),
+                );
+            }
+            Due::Unclaim { item, x, y, z } => {
+                self.show_unclaimed(
+                    crate::Place::Ground(kinetix_core::Position::new(x, y, z)),
+                    item,
                 );
             }
             Due::FadeInside { item, inside } => self.fade(item, crate::Place::Inside(inside)),

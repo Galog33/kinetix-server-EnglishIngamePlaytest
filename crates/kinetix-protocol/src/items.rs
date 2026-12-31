@@ -165,7 +165,7 @@ mod tests {
             window: 2,
             item: ItemView {
                 id: 0x0B26,
-                extra: ItemExtra::Container,
+                extra: ItemExtra::Container(crate::ContainerMarks::default()),
             },
             name: "bag",
             capacity: 2,

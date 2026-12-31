@@ -67,6 +67,7 @@ mod loyalty;
 mod mail;
 mod map_marks;
 mod market;
+mod marking;
 mod money;
 mod monk;
 mod monster;
@@ -194,6 +195,7 @@ pub use kinetix_data::{
 pub use loyalty::{BADGES, Badge, Standing};
 pub use mail::Posted;
 pub use market::{CoinSale, MarketDay, MarketOrder, MarketSum, Step, market_fee};
+pub use marking::Highlights;
 pub use monk::{Virtue, flat_bonus};
 pub use monster::{Act, Attack, Calling, Drop, Monster, MonsterKind, Preference, Race, Voices};
 pub use moving::MoveOrder;

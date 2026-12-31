@@ -57,7 +57,7 @@ const PVP: u32 = 1 << 4;
 
 const ITEMS: &str = r#"<items>
 <item id="3" name="sword"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/></item>
-<item id="4" name="dead rat"><attribute key="decayTo" value="0"/><attribute key="duration" value="10"/></item>
+<item id="4" name="dead rat"><attribute key="decayTo" value="0"/><attribute key="duration" value="11"/></item>
 <item id="5" name="gold coin" plural="gold coins"/>
 <item id="6" name="fire field"><attribute key="type" value="magicfield"/><attribute key="decayTo" value="7"/><attribute key="duration" value="20"/>
   <attribute key="field" value="fire"><attribute key="damage" value="20"/><attribute key="ticks" value="2000"/><attribute key="count" value="3"/></attribute></item>
@@ -111,7 +111,13 @@ fn types() -> ItemTypes {
         (SWORD, plain),
         (FIRE_BOOTS, plain),
         (CLAYMORE, plain),
-        (CORPSE, holder),
+        (
+            CORPSE,
+            ItemType {
+                role: Role::Corpse,
+                ..holder
+            },
+        ),
         (
             MALE_CORPSE,
             ItemType {
@@ -762,6 +768,15 @@ fn a_corpse_belongs_to_who_earned_it_and_rots() {
         world.window(id, 0).is_some()
     };
     assert!(type_ids(&world, at(6, 5)).contains(&CORPSE));
+    // It is only marked for who may open it.
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let inside = looks.iter().filter_map(|look| look.inside);
+        inside
+            .map(|it| world.marks_seen(id, it))
+            .any(|it| it.has_loot)
+    };
+    assert!(marked(&world, hero) && !marked(&world, other));
     assert!(!open(&mut world, other));
     assert!(open(&mut world, hero));
     // For ten seconds nobody moves it, not even its owner.
@@ -779,7 +794,15 @@ fn a_corpse_belongs_to_who_earned_it_and_rots() {
     };
     assert!(!push(&mut world, other));
     assert!(!push(&mut world, hero));
-    live(&mut world, 12);
+    // Then it is of anyone, who is told so.
+    let events = live(&mut world, 9);
+    assert!(marked(&world, other));
+    assert!(events.iter().any(|event| matches!(
+        event,
+        GameEvent::GroundChanged { position, change: kinetix_game::Change::Changed(..), .. }
+            if *position == at(6, 5)
+    )));
+    live(&mut world, 2);
     assert!(!type_ids(&world, at(6, 5)).contains(&CORPSE));
     assert_eq!(world.window(hero, 0), None);
 }
@@ -2309,6 +2332,17 @@ fn the_corpse_of_a_boss_shows_each_one_its_own_share() {
         let items = shown.into_iter().flat_map(|it| it.items());
         items.map(|item| item.type_id()).collect()
     };
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let inside = looks.iter().filter_map(|look| look.inside);
+        inside
+            .map(|it| world.marks_seen(id, it))
+            .any(|it| it.has_loot)
+    };
+    assert_eq!(
+        [one, two, other].map(|id| marked(&world, id)),
+        [true, true, false]
+    );
     // Who did not fight sees nothing.
     assert_eq!(open(&mut world, other, Spot::Tile(at(6, 5)), CORPSE), None);
     let mut bags = Vec::new();

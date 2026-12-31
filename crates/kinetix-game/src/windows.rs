@@ -296,6 +296,7 @@ impl World {
         {
             self.emit(GameEvent::DepotSearched { id: owner });
         }
+        self.mark_corpse(container, change);
         let Some(found) = self.container(container) else {
             return;
         };

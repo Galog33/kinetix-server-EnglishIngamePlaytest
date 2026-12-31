@@ -14,7 +14,7 @@ pub enum ItemExtra {
     Nothing,
     Count(u8),
     Fluid(u8),
-    Container,
+    Container(ContainerMarks),
     Podium(PodiumView),
     Tier(u8),
     /// Charges left, and whether it was never used.
@@ -23,6 +23,21 @@ pub enum ItemExtra {
     Duration(u32, bool),
     /// Item inside a decoration kit.
     DecorationKit(u16),
+}
+
+/// What the client shows over a container. The kinds of things are told one bit
+/// each, by their numbers.
+///
+/// ASSUMED(15.40): there is one more, a number that is written on it. Canary
+/// uses it for the ammunition in a quiver, and here it is not told yet.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ContainerMarks {
+    /// Kinds of loot that go to it.
+    pub gathers: u32,
+    /// Kinds that go to it from the stash.
+    pub obtains: u32,
+    /// A corpse with something for who sees it.
+    pub has_loot: bool,
 }
 
 /// What a podium shows on the map.
@@ -137,7 +152,7 @@ impl Writer {
             ItemExtra::Count(value) | ItemExtra::Fluid(value) | ItemExtra::Tier(value) => {
                 self.u8(value)
             }
-            ItemExtra::Container => self.u8(0),
+            ItemExtra::Container(marks) => self.container_marks(marks),
             ItemExtra::Podium(podium) => self
                 .outfit(podium.outfit)
                 .direction(podium.direction)
@@ -147,6 +162,20 @@ impl Writer {
             }
             ItemExtra::DecorationKit(inside) => self.u16(inside),
         }
+    }
+
+    fn container_marks(&mut self, marks: ContainerMarks) -> &mut Self {
+        const GATHERS: u8 = 1;
+        const HAS_LOOT: u8 = 4;
+        const OBTAINS: u8 = 8;
+        let kinds = [(GATHERS, marks.gathers), (OBTAINS, marks.obtains)];
+        let kinds = kinds.into_iter().filter(|it| it.1 != 0);
+        let shown = kinds.clone().fold(0, |all, it| all | it.0);
+        self.u8(shown | if marks.has_loot { HAS_LOOT } else { 0 });
+        for (_, kinds) in kinds {
+            self.u32(kinds);
+        }
+        self
     }
 
     pub fn creature(&mut self, creature: &CreatureView<'_>, knowledge: Knowledge) -> &mut Self {
@@ -332,7 +361,21 @@ mod tests {
         };
         assert_eq!(item(ItemExtra::Nothing), [2, 1]);
         assert_eq!(item(ItemExtra::Count(5)), [2, 1, 5]);
-        assert_eq!(item(ItemExtra::Container), [2, 1, 0]);
+        let container = |gathers, obtains, has_loot| {
+            item(ItemExtra::Container(ContainerMarks {
+                gathers,
+                obtains,
+                has_loot,
+            }))
+        };
+        assert_eq!(container(0, 0, false), [2, 1, 0]);
+        assert_eq!(container(0, 0, true), [2, 1, 4]);
+        assert_eq!(container(1 << 31, 0, false), [2, 1, 1, 0, 0, 0, 0x80]);
+        assert_eq!(container(0, 2, false), [2, 1, 8, 2, 0, 0, 0]);
+        assert_eq!(
+            container(1 << 30, 2, false),
+            [2, 1, 9, 0, 0, 0, 0x40, 2, 0, 0, 0]
+        );
         let empty = PodiumView::default();
         let bytes = item(ItemExtra::Podium(empty));
         assert_eq!(bytes, [2, 1, 0, 0, 0, 0, 0, 0, 2, 1]);
