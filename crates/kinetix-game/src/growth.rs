@@ -266,6 +266,7 @@ impl World {
             level += i64::from(extra) + i64::from(base) * (i64::from(percent) - 100) / 100;
         }
         level += self.wheel_skill(id, skill) + self.perk_skill(id, skill);
+        level += level * self.stance_skill_percent(id, skill) / 100;
         u16::try_from(level.max(0)).unwrap_or(u16::MAX)
     }
 
