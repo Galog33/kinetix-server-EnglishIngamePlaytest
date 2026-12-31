@@ -156,16 +156,20 @@ pub async fn write(
                 rank,
                 nick,
                 joined_at,
+                is_held,
             } => sqlx::query(
-                "INSERT INTO guild_members (character_id, guild_id, rank_id, nick, joined_at) \
-                 SELECT ?, guild_id, id, ?, TIMESTAMPADD(SECOND, ?, '1970-01-01') \
+                "INSERT INTO guild_members \
+                 (character_id, guild_id, rank_id, nick, joined_at, is_held) \
+                 SELECT ?, guild_id, id, ?, TIMESTAMPADD(SECOND, ?, '1970-01-01'), ? \
                  FROM guild_ranks WHERE id = ? AND guild_id = ? \
                  ON DUPLICATE KEY UPDATE guild_id = VALUES(guild_id), \
-                 rank_id = VALUES(rank_id), nick = VALUES(nick), joined_at = VALUES(joined_at)",
+                 rank_id = VALUES(rank_id), nick = VALUES(nick), joined_at = VALUES(joined_at), \
+                 is_held = VALUES(is_held)",
             )
             .bind(character)
             .bind(nick.as_ref())
             .bind(joined_at)
+            .bind(is_held)
             .bind(rank)
             .bind(guild),
             GuildChange::Left { guild, character } => {

@@ -50,6 +50,7 @@ impl World {
             GuildDeed::MoveRank { rank, place } => self.move_rank(id, rank, place.into()),
             GuildDeed::RemoveRank(rank) => self.remove_rank(id, rank),
             GuildDeed::SetRankGoal { rank, goal } => self.set_rank_goal(id, rank, goal),
+            GuildDeed::Hold { character, is_held } => self.hold_member(id, character, is_held),
             GuildDeed::Announce(plan) => self.announce_event(id, &plan),
             GuildDeed::ChangeEvent { event, plan } => self.change_event(id, event, &plan),
             GuildDeed::CancelEvent(event) => self.cancel_event(id, event),

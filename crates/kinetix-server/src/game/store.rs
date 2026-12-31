@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use kinetix_core::{CoinDetails, Coins, Price, Sibling, StoreEntry};
 use kinetix_db::{Bill, Charge, Gift, GiftAnswer, Goods, LoadError};
-use kinetix_game::{CoinSale, Creature, CreatureId, Order, Refusal, Reply, Wanted};
+use kinetix_game::{CoinSale, Creature, CreatureId, Order, Player, Refusal, Reply, Wanted};
 use tokio::{task::JoinError, time::timeout};
 use tracing::{error, info, warn};
 
@@ -71,7 +71,10 @@ impl Game {
                     goods: match goods {
                         Wanted::InGame => Goods::InGame,
                         Wanted::Premium { days } => Goods::Premium { days },
-                        Wanted::Name(name) => Goods::Name(name),
+                        Wanted::Name(name) => Goods::Name {
+                            name,
+                            hides_old: creature.player().is_some_and(Player::is_name_locked),
+                        },
                         Wanted::Main(name) => Goods::Main(name),
                     },
                 });

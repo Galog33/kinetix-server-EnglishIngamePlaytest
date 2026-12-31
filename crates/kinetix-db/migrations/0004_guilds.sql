@@ -49,6 +49,8 @@ CREATE TABLE guild_members (
     rank_id INT UNSIGNED NOT NULL,
     nick VARCHAR(30) NOT NULL DEFAULT '',
     joined_at DATETIME NOT NULL DEFAULT (UTC_TIMESTAMP()),
+    -- Whether the leader keeps it from getting ranks by itself.
+    is_held TINYINT UNSIGNED NOT NULL DEFAULT 0,
     KEY guild_members_guild (guild_id),
     CONSTRAINT guild_members_guild FOREIGN KEY (guild_id)
         REFERENCES guilds (id) ON DELETE CASCADE,

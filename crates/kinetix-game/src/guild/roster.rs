@@ -393,6 +393,7 @@ impl World {
                 rank: member.rank,
                 nick: member.nick.clone(),
                 joined_at: member.joined_at,
+                is_held: member.is_held,
             });
             self.guilds.stirred.insert(guild);
         }

@@ -1021,6 +1021,67 @@ fn members_get_the_ranks_they_earned() {
 }
 
 #[test]
+fn the_leader_keeps_members_from_being_promoted() {
+    let mut world = world(0);
+    let days = goal(GoalKind::Days, 1);
+    load(&mut world, vec![ladder([None, days, None])]);
+    let (leader, vice) = (member(&mut world, 101), member(&mut world, 102));
+    let one = member(&mut world, 106);
+    let rank = |world: &World| world.guild(1).unwrap().members[&106].rank;
+    let hold = |character, is_held| GuildDeed::Hold { character, is_held };
+    assert_eq!(rank(&world), 14);
+    world.take_guild_changes();
+    let no = Err(GuildProblem::NotAllowed);
+    assert_eq!(world.do_guild_deed(vice, hold(106, true)), no);
+    assert_eq!(world.do_guild_deed(one, hold(106, true)), no);
+    assert_eq!(world.do_guild_deed(leader, hold(999, true)), no);
+    assert!(world.take_guild_changes().is_empty());
+
+    world.do_guild_deed(leader, hold(106, true)).unwrap();
+    // The same once more is nothing new.
+    world.do_guild_deed(leader, hold(106, true)).unwrap();
+    let changes = world.take_guild_changes();
+    assert_eq!(kinds(&changes), [GuildNewsKind::Held]);
+    let told = news(&changes)[0].1;
+    assert_eq!((&*told.who, &*told.whom), ("Knights 1", "Knights 6"));
+    let kept = GuildChange::Member {
+        guild: 1,
+        character: 106,
+        rank: 14,
+        nick: "".into(),
+        joined_at: world.guild(1).unwrap().members[&106].joined_at,
+        is_held: true,
+    };
+    assert!(changes.contains(&kept), "{changes:?}");
+
+    // Who was demoted by hand stays there, until it is let go.
+    let give = |rank| GuildDeed::GiveRank {
+        character: 106,
+        rank,
+    };
+    world.do_guild_deed(leader, give(11)).unwrap();
+    world.review_guilds();
+    assert_eq!(rank(&world), 11);
+    // Others may still promote it.
+    world.do_guild_deed(leader, give(15)).unwrap();
+    world.do_guild_deed(leader, give(11)).unwrap();
+    let mut off = rules();
+    off.automatic_promotion = false;
+    world.guild_rules = Some(off);
+    let why = Err(GuildProblem::Disabled);
+    assert_eq!(world.do_guild_deed(leader, hold(106, false)), why);
+    world.guild_rules = Some(rules());
+    world.take_guild_changes();
+    world.do_guild_deed(leader, hold(106, false)).unwrap();
+    assert_eq!(
+        kinds(&world.take_guild_changes()),
+        [GuildNewsKind::Released]
+    );
+    world.review_guilds();
+    assert_eq!(rank(&world), 14);
+}
+
+#[test]
 fn promotions_come_with_the_day_and_can_be_turned_off() {
     let mut world = world(0);
     load(&mut world, vec![ladder([None; 3])]);

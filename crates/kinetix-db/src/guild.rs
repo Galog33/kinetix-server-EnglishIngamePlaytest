@@ -147,7 +147,7 @@ async fn read_people(
         sqlx::AssertSqlSafe(query)
     };
     let members = query(
-        "m.rank_id, m.nick, TIMESTAMPDIFF(SECOND, '1970-01-01', m.joined_at) AS joined_at",
+        "m.rank_id, m.nick, m.is_held, TIMESTAMPDIFF(SECOND, '1970-01-01', m.joined_at) AS joined_at",
         "guild_members",
     );
     let members = sqlx::query(members).fetch_all(&mut *connection).await?;
@@ -199,6 +199,7 @@ async fn read_people(
             nick: text(row, "nick")?,
             joined_at: number(row, "joined_at")?,
             leaves_at,
+            is_held: number::<u8>(row, "is_held")? != 0,
         };
         if let Some(guild) = guilds.get_mut(&number(row, "guild_id")?) {
             guild.members.insert(character, member);

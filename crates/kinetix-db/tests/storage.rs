@@ -68,6 +68,8 @@ CREATE TABLE ip_bans (ip INT PRIMARY KEY, reason VARCHAR(255) NOT NULL, banned_a
 CREATE TABLE account_freezes (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL, level VARCHAR(10) NOT NULL,
   lifted_at TIMESTAMP NULL);
 CREATE TABLE player_namelocks (player_id INT PRIMARY KEY);
+CREATE TABLE player_former_names (name VARCHAR(255) PRIMARY KEY, player_id INT NOT NULL, reserved_until BIGINT NOT NULL,
+  hidden TINYINT(1) NOT NULL DEFAULT 0);
 CREATE TABLE character_options (player_id INT UNSIGNED PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
   hidden TINYINT(1) NOT NULL DEFAULT 0, main TINYINT(1) NOT NULL DEFAULT 0,
   hide_account TINYINT(1) NOT NULL DEFAULT 0);
@@ -111,6 +113,13 @@ impl Fixture {
 
     async fn count(&self, sql: &'static str) -> i64 {
         sqlx::query_scalar(sql).fetch_one(&self.game).await.unwrap()
+    }
+
+    async fn count_website(&self, sql: &'static str) -> i64 {
+        sqlx::query_scalar(sql)
+            .fetch_one(&self.website)
+            .await
+            .unwrap()
     }
 }
 
@@ -162,11 +171,11 @@ async fn from_nothing(fixture: &Fixture) {
     run("DROP TABLE recipes").await;
 
     open().await.unwrap();
-    assert_eq!(tables().await, 6);
+    assert_eq!(tables().await, 7);
     // As if the first start had been interrupted.
     run("DROP TABLE store_history").await;
     let database = open().await.unwrap();
-    assert_eq!(tables().await, 6);
+    assert_eq!(tables().await, 7);
 
     run("INSERT INTO accounts (id, name, password) VALUES (1, 'ana', ''); \
          INSERT INTO players (id, account_id, name, conditions) VALUES (1, 1, 'Ana', ''), (2, 1, 'Bia', ''); \
@@ -786,6 +795,7 @@ async fn guilds_come_back_as_they_were_left(fixture: &Fixture) {
         rank,
         nick: "Fox".into(),
         joined_at: 1_750_000_000,
+        is_held: character == 5,
     };
     let left = |guild, character| GuildChange::Left { guild, character };
     let change = |guilds| Save {
@@ -818,6 +828,7 @@ async fn guilds_come_back_as_they_were_left(fixture: &Fixture) {
         let mut new = knights.members[&1].clone();
         (new.who.name, new.who.account, new.rank) = (name.into(), account, rank);
         (new.nick, new.joined_at) = ("Fox".into(), 1_750_000_000);
+        new.is_held = character == 5;
         (new.who.experience, new.who.achievement_points) = (4200, 0);
         if account == 2 {
             new.who.premium_until = 0;
@@ -1775,14 +1786,18 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
     assert_eq!(row, (until, 30, 30));
     assert_eq!(storage.give_back(number).await, None);
 
-    let taken = storage.charge(to_beto(250, Goods::Name("Ana".into())));
+    let called = |name: &str| Goods::Name {
+        name: name.into(),
+        hides_old: false,
+    };
+    let taken = storage.charge(to_beto(250, called("Ana")));
     assert_eq!(taken.await.unwrap(), Charge::NameTaken);
     // A character of another account is not renamed.
-    let mut foreign = to_beto(250, Goods::Name("Nobody".into()));
+    let mut foreign = to_beto(250, called("Nobody"));
     foreign.character = 1;
     assert_eq!(storage.charge(foreign).await.unwrap(), Charge::Gone);
     assert_eq!(storage.coins(2).await.unwrap(), coins(0, 750));
-    let fine = storage.charge(to_beto(250, Goods::Name("Bento".into())));
+    let fine = storage.charge(to_beto(250, called("Bento")));
     assert_eq!(paid(fine.await.unwrap()).1, coins(0, 500));
     let found = storage.find("Bento".into()).await.unwrap();
     assert!(found.is_none() || found.is_some_and(|it| it.tenant.character == 2));
@@ -1802,8 +1817,44 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
     );
     let progress = &bento.progress;
     assert_eq!(facts.characters, [(progress.vocation, progress.experience)]);
-    let back = storage.charge(to_beto(0, Goods::Name("Beto".into())));
-    paid(back.await.unwrap());
+
+    // The old name is kept for half a year, even from who had it.
+    let days = "SELECT (reserved_until - UNIX_TIMESTAMP()) DIV 86400 FROM player_former_names \
+                WHERE name = 'Beto' AND player_id = 2 AND hidden = 0";
+    let days = fixture.count_website(days).await;
+    assert!((180..=184).contains(&days), "{days}");
+    for (character, account) in [(2, 2), (1, 1)] {
+        let again = Bill {
+            account,
+            character,
+            ..bill(0, called("beto"))
+        };
+        assert_eq!(storage.charge(again).await.unwrap(), Charge::NameTaken);
+    }
+    // Other capital letters leave no name behind.
+    let same = storage.charge(to_beto(0, called("BENTO"))).await.unwrap();
+    paid(same);
+    let all = "SELECT COUNT(*) FROM player_former_names";
+    assert_eq!(fixture.count_website(all).await, 1);
+    // Then it is free, and who must give up a name is not found with it.
+    let over = "UPDATE player_former_names SET reserved_until = UNIX_TIMESTAMP() - 1";
+    sqlx::query(over).execute(&fixture.website).await.unwrap();
+    let back = Goods::Name {
+        name: "Beto".into(),
+        hides_old: true,
+    };
+    paid(storage.charge(to_beto(0, back)).await.unwrap());
+    let hidden = "SELECT COUNT(*) FROM player_former_names WHERE name = 'Bento' AND hidden = 1";
+    assert_eq!(fixture.count_website(hidden).await, 1);
+    assert_eq!(fixture.count_website(all).await, 1);
+    // Without the table of the website, names are changed all the same.
+    let without = "DROP TABLE player_former_names";
+    sqlx::query(without)
+        .execute(&fixture.website)
+        .await
+        .unwrap();
+    paid(storage.charge(to_beto(0, called("Benno"))).await.unwrap());
+    paid(storage.charge(to_beto(0, called("Beto"))).await.unwrap());
     drop(storage);
     task.await.unwrap().unwrap();
 }

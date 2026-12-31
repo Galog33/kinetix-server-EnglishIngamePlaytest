@@ -3363,7 +3363,11 @@ async fn pages_show_what_can_be_bought_and_prices_are_kept() {
     drain(&mut inbox);
     buy(&mut game, "New Name", StoreAnswer::Name("ann north".into()));
     let (bill, _reply) = next_charge(&mut requests).unwrap();
-    assert_eq!(bill.goods, Goods::Name("Ann North".into()));
+    let named = Goods::Name {
+        name: "Ann North".into(),
+        hides_old: false,
+    };
+    assert_eq!(bill.goods, named);
 }
 
 const BAZAAR: u8 = 0x80;
