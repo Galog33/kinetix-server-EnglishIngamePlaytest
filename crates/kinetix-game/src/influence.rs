@@ -5,7 +5,7 @@
 //! fiendish ones that leave slivers too.
 
 use crate::{
-    Creature, CreatureId, Icon, MessageKind, World,
+    ContainerId, Creature, CreatureId, Icon, MessageKind, World,
     agenda::Due,
     combat::{share, zone},
     forge::SLIVER,
@@ -247,12 +247,26 @@ impl World {
 
     /// Slivers a monster leaves in its corpse: the harder it is, the more
     /// (tibia.com, news 7176).
-    /// ASSUMED(15.40): how many for each star of the bestiary.
-    pub(crate) fn slivers_of(&self, id: CreatureId) -> Option<(u16, u16)> {
-        let monster = self.creature(id)?.monster()?;
+    /// ASSUMED(15.40): how many for each star of the bestiary, and that what
+    /// makes loot better makes them more, as players tell.
+    pub(crate) fn leave_slivers(&mut self, id: CreatureId, corpse: ContainerId, factor: f64) {
+        let Some(monster) = self.creature(id).and_then(Creature::monster) else {
+            return;
+        };
+        if !self.is_fiendish(id) {
+            return;
+        }
         let stars = monster.kind.beast.as_ref().map_or(0, |beast| beast.stars);
         let count = stars.saturating_add(2).clamp(SLIVERS.0, SLIVERS.1);
-        self.is_fiendish(id).then_some((SLIVER, count.into()))
+        // Never negative, and the conversion stops at the limits.
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        let hundredths = (f64::from(count) * factor * 100.0).round() as u32;
+        // A part of one is the chance of a whole one.
+        let count = hundredths / 100 + u32::from(self.chance.one_in(hundredths % 100, 100));
+        let count = u16::try_from(count).unwrap_or(u16::MAX);
+        if let Some(slivers) = self.create_item(SLIVER, count) {
+            let _ = self.leave_inside(corpse, slivers);
+        }
     }
 
     /// Dust for who killed a monster and for the party that shares with it.

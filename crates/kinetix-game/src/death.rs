@@ -314,16 +314,12 @@ impl World {
             if by_gut && let Some((owner, _, _)) = owner {
                 self.note_charm(owner, crate::Charm::Gut, 0);
             }
-            if let Some((type_id, count)) = self.slivers_of(id)
-                && let Some(slivers) = self.create_item(type_id, count)
-            {
-                let _ = self.leave_inside(container, slivers);
-            }
+            self.leave_slivers(id, container, self.festivity.loot() * luck);
             self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
             if let Some((owner, _, _)) = owner {
                 let is_common = kind.boss.is_none();
                 let again = (race, is_common, luck);
-                let mut reasons = self.fill_again(owner, again, &kind.loot, container);
+                let mut reasons = self.fill_again((owner, id), again, &kind.loot, container);
                 reasons.extend(bonuses.into_iter().map(|(_, text)| text));
                 if !reasons.is_empty() {
                     let text = Attribute::Text(reasons.join(", ").into());
@@ -557,7 +553,7 @@ impl World {
     /// defeated it.
     fn fill_again(
         &mut self,
-        owner: CreatureId,
+        (owner, victim): (CreatureId, CreatureId),
         (race, is_common, factor): (u16, bool, f64),
         loot: &[Drop],
         container: crate::ContainerId,
@@ -593,6 +589,7 @@ impl World {
                 ..Draw::usual()
             };
             self.fill(container, loot, 0, draw);
+            self.leave_slivers(victim, container, self.festivity.loot() * factor);
         }
         reasons
     }

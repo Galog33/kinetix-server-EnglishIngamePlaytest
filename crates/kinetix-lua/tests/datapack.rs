@@ -316,6 +316,10 @@ fn shops_are_as_the_official_client_tells() {
         for good in kind.goods.iter() {
             let prices = [good.price, good.offer];
             note_prices(&mut ours, &kind.name, good.type_id, prices);
+            // Kevin makes mail cheaper with the first rank he gives.
+            if let (3503 | 3505, Some((_, rank))) = (good.type_id, &good.needs) {
+                assert_eq!(*rank, 1, "{}", kind.name);
+            }
         }
     }
     let file = fs::read(common::content().join("items/appearances.dat")).unwrap();

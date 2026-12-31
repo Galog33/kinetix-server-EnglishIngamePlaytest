@@ -260,8 +260,7 @@ const LAST_AVATAR: (u16, u32) = (283, 1_800_000);
 const STAGES: [(u32, u16); 3] = [(250, 4), (500, 9), (1000, 20)];
 /// Points a full slice of mastery counts as.
 const MASTERY: u32 = 125;
-/// The most that gems protect from each element.
-/// ASSUMED(15.40): the client does not say whether it is of each or of all.
+/// The most that all gems together protect from each element, as CipSoft told.
 const MOST_RESISTANCE: i16 = 3000;
 /// Health, mana and ounces that each grade of any mod gives besides.
 const EACH_GRADE: u32 = 5;
