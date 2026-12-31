@@ -62,7 +62,7 @@ impl Voice {
     fn is_rested(&self, now: u64) -> bool {
         let written = self.written_to.iter().map(|it| it.1 + Self::LATELY);
         let muted = match self.times_muted {
-            0 => 0,
+            0 => self.muted_until,
             _ => self.muted_until + Self::REMEMBER,
         };
         let said = self.counted_at + self.recent * Self::FORGET;
@@ -269,6 +269,19 @@ mod tests {
         assert_eq!(flood(1, 10_000), Some(20));
         assert_eq!(flood(2, 20_000), Some(10));
         assert_eq!(flood(2, 40_000), Some(5));
+    }
+
+    #[test]
+    fn an_active_mute_survives_logout_after_server_save() {
+        let mut voice = Voice::default();
+        voice.since(1);
+        assert_eq!(voice.mute(1000), 5);
+        voice.since(2);
+        let mut voices = Voices::default();
+        voices.keep(1, voice, 2000);
+        let mut voice = voices.take(1).expect("an active mute must be kept");
+        assert_eq!(voice.speak(2000), Err(4));
+        assert_eq!(voice.mute(6000), 5);
     }
 
     #[test]

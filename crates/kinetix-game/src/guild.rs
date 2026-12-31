@@ -278,6 +278,9 @@ impl World {
     #[must_use]
     pub fn share_channel(&self, one: CreatureId, other: CreatureId, channel: Channel) -> bool {
         match channel {
+            Channel::Advertising | Channel::BeginnersAdvertising => {
+                self.may_join(one, channel) && self.may_join(other, channel)
+            }
             _ if one == other => true,
             Channel::Guild => {
                 let guild = self.guild_heard(one);
