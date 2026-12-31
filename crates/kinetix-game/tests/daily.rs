@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use kinetix_core::{Data, Position};
+use kinetix_core::{Data, Day, Position};
 use kinetix_data::{
     items::{Extra, ItemType, ItemTypes, Layer},
     map::BaseMap,
@@ -264,12 +264,32 @@ fn each_month_brings_a_joker_up_to_three() {
     let mut world = world();
     let id = hero(&mut world, |_| {});
     let mut after = |days: u64| {
-        live_to(&mut world, days * DAY * 1_000);
+        // The character was away; advance the date without simulating hundreds
+        // of days of online creature ticks.
+        world.set_epoch(NOON + days * DAY);
         world.greet_with_reward(id);
         world.greet_with_reward(id);
         kept(&world, id, JOKERS)
     };
     assert_eq!([after(1), after(32), after(400)], [1, 2, 3]);
+}
+
+#[test]
+fn a_legacy_joker_month_does_not_grant_the_same_month_twice() {
+    const JOKER_MONTH: &str = "storage.13414";
+    let mut world = world();
+    world.set_epoch(Day::read("2026-12-30").unwrap().at(12, 0, 0).unix());
+    let id = hero(&mut world, |player| {
+        player.data.set(JOKER_MONTH, Some(Data::Whole(12)));
+        player.data.set(JOKERS, Some(Data::Whole(1)));
+    });
+    assert_eq!(kept(&world, id, JOKERS), 1);
+    assert_eq!(kept(&world, id, JOKER_MONTH), 2026 * 12 + 12);
+    world.set_epoch(Day::read("2027-01-02").unwrap().at(12, 0, 0).unix());
+    world.greet_with_reward(id);
+    assert_eq!(kept(&world, id, JOKERS), 2);
+    world.greet_with_reward(id);
+    assert_eq!(kept(&world, id, JOKERS), 2);
 }
 
 #[test]

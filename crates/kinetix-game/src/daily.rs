@@ -151,6 +151,17 @@ impl World {
             return;
         };
         let last = player.data.get(JOKER_MONTH).and_then(Data::whole);
+        // Older versions stored only the month (1–12). Use its most recent
+        // occurrence and convert it even when this month's joker was given.
+        let legacy = last.filter(|last| (1..=12).contains(last));
+        let last = legacy.map_or(last, |last| {
+            let year = (month - 1).div_euclid(12) * 12;
+            let last = year + last;
+            Some(if last > month { last - 12 } else { last })
+        });
+        if legacy.is_some() {
+            player.data.set(JOKER_MONTH, last.map(Data::Whole));
+        }
         let months = last.map_or(1, |last| month.saturating_sub(last));
         if months > 0 {
             player.data.set(JOKER_MONTH, Some(Data::Whole(month)));

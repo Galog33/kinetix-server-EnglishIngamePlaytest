@@ -270,9 +270,14 @@ fn events_of_the_year_begin_and_end_at_the_server_save() {
         ("Halloween", "2027-11-03"),
         ("The Lightbearer", "2027-11-15"),
     ] {
-        world.set_epoch(day(last).at(5, 0, 0).unix());
+        // Server-save time is configured as a UTC offset. The local civil
+        // hour can change across daylight saving time.
+        let save_at = day("2026-12-01").at(6, 0, 0).unix() % u64::from(DAY);
+        let midday = day(last).at(12, 0, 0).unix();
+        let boundary = midday - (midday - save_at) % u64::from(DAY);
+        world.set_epoch(boundary - 1);
         assert!(world.has_festival(name), "{name}");
-        world.set_epoch(day(last).at(6, 0, 0).unix());
+        world.set_epoch(boundary);
         assert!(!world.has_festival(name), "{name}");
     }
     world.set_epoch(day("2027-01-16").at(12, 0, 0).unix());
