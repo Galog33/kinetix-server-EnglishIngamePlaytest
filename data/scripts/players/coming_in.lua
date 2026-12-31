@@ -42,7 +42,8 @@ on.login(function(player)
 	player:open_channel("world")
 	local town = player:town()
 	if town ~= DAWNPORT and town ~= DAWNPORT_TUTORIAL then
-		player:open_channel("advertising")
+		player:open_channel("advertising") -- only of who has a vocation
+		player:open_channel("advertising of beginners") -- and of who has none
 		player:open_channel("guild") -- only of who is in one
 	end
 end)

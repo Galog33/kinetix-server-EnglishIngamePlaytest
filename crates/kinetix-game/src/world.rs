@@ -236,7 +236,10 @@ impl World {
 
     /// How much a player has been talking.
     pub fn voice_mut(&mut self, id: CreatureId) -> Option<&mut Voice> {
-        Some(&mut self.creature_mut(id)?.player_mut()?.voice)
+        let save = self.last_server_save();
+        let voice = &mut self.creature_mut(id)?.player_mut()?.voice;
+        voice.since(save);
+        Some(voice)
     }
 
     /// Items and creatures on a tile.

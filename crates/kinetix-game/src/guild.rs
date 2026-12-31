@@ -26,7 +26,10 @@ pub use newcomers::LONGEST_APPLICATION;
 pub use offers::LONGEST_COMMENT;
 pub use problem::GuildProblem;
 
-use crate::{Channel, ChannelNews, CreatureId, GameEvent, MessageKind, Refusal, World};
+use crate::{
+    Channel, ChannelNews, Creature, CreatureId, GameEvent, MessageKind, Refusal, STAFF, TUTOR,
+    World,
+};
 
 /// Where the world keeps the last number a guild got.
 const LAST_GUILD: &str = "guilds.last";
@@ -254,8 +257,21 @@ impl World {
             Channel::Party => self.party_of(id).is_some(),
             Channel::Own(number) => self.is_welcome(id, number),
             Channel::Team(number) => self.is_on_team(id, number),
+            // The first is for who has a vocation (manual), and the other for
+            // who has none. ASSUMED(15.40): tutors and the staff, of the wiki.
+            Channel::Advertising => {
+                self.offers_as(id, |vocation, rank| vocation > 0 || rank >= TUTOR)
+            }
+            Channel::BeginnersAdvertising => {
+                self.offers_as(id, |vocation, rank| vocation == 0 || rank >= STAFF)
+            }
             _ => true,
         }
+    }
+
+    fn offers_as(&self, id: CreatureId, may: impl Fn(u8, u8) -> bool) -> bool {
+        let player = self.creature(id).and_then(Creature::player);
+        player.is_some_and(|player| may(player.vocation, player.rank))
     }
 
     /// Whether what one says in a channel is for the other.
