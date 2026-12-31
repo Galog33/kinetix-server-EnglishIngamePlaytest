@@ -16,17 +16,52 @@ fn tentacle_pieces_become_a_bursa_obscura() {
     game.check(&format!("me:hand({PIECE}, 54)"));
     let npc = game.npc(name);
     game.visit(npc);
-    for (more, pieces, bursas) in [(0, 54, 0), (6, 5, 1)] {
+    for (more, pieces, bursas, expected) in [
+        (0, 54, 0, "need 55 tentacle pieces"),
+        (6, 5, 1, "Here is your bursa obscura"),
+    ] {
         if more > 0 {
             game.check(&format!("me:hand({PIECE}, {more})"));
         }
         game.talk("hi");
-        game.talk("bursa obscura");
+        let offer = game.talk("bursa obscura").join(" ");
+        assert!(offer.contains("55 tentacle pieces"), "{offer}");
         let said = game.talk("yes").join(" ");
         let has = (game.carried(PIECE), game.carried(BURSA));
         assert_eq!(has, (pieces, bursas), "{name}: {said}");
+        assert!(said.contains(expected), "{name}: {said}");
         game.talk("bye");
     }
+}
+
+#[test]
+#[ignore = "needs the content and the map"]
+fn bursa_sent_to_store_inbox_is_reported() {
+    const PIECE: u16 = 11_666;
+    const BURSA: u16 = 49_160;
+    let mut game = strong();
+    game.world.borrow_mut().equip(game.player, Vec::new());
+    game.check(&format!("me:hand({PIECE}, 55)"));
+    game.old("me:setCapacity(0)");
+    game.hears(
+        "Malunga",
+        &["bursa obscura", "yes"],
+        "delivered to your store inbox",
+    );
+    assert_eq!(game.carried(PIECE), 0);
+    assert_eq!(game.carried(BURSA), 0);
+    let world = game.world.borrow();
+    let inbox = world
+        .worn_handle(game.player, kinetix_game::slot::STORE_INBOX)
+        .unwrap();
+    let inside = world.item_of(inbox).unwrap().contents().unwrap();
+    assert!(
+        world
+            .container(inside)
+            .unwrap()
+            .items()
+            .any(|item| item.type_id() == BURSA)
+    );
 }
 
 #[test]

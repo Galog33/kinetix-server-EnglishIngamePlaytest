@@ -28,9 +28,11 @@ function essence.spend(player)
 	player:set_data(PAID, nil)
 end
 
--- The bursa obscura for tentacle pieces, from the Dread Guardian (tibia.com,
--- news 7987) and Malunga (news 8061).
--- ASSUMED(15.40): the words.
+-- CipSoft, 6 August and 10 September 2024: both the Dread Guardian and
+-- Malunga exchange 55 tentacle pieces for the Bursa Obscura.
+-- https://www.tibia.com/news/?id=7987&subtopic=newsarchive
+-- https://www.tibia.com/news/?id=8061&subtopic=newsarchive
+-- Confirmation keeps this separate from selling tentacles or buying a boss entry.
 function essence.bursa()
 	return {
 		"bursa obscura", also = { "bursa" },
@@ -38,13 +40,19 @@ function essence.bursa()
 		yes = {
 			reset = true,
 			text = function(player)
-				local traded = player:own():exchange({
-					carried = { { PIECE, BURSA_PRICE } }, gives = { { BURSA, 1 } }, overflow = "store inbox",
+				local delivered = player:own():exchange({
+					carried = { { PIECE, BURSA_PRICE } }, gives = { { BURSA, 1 } },
+					overflow = "store inbox",
 				})
-				return traded and "Here is your bursa obscura." or "You do not have enough tentacle pieces."
+				if delivered == "overflow" then
+					return "Your bursa obscura has been delivered to your store inbox."
+				elseif delivered then
+					return "Here is your bursa obscura."
+				end
+				return ("You need %d tentacle pieces and space for the reward."):format(BURSA_PRICE)
 			end,
 		},
-		no = "Then not.",
+		no = "Very well. Let me know if you change your mind.",
 	}
 end
 
