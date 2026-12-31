@@ -48,6 +48,24 @@ impl Poise {
     /// Shared Conservation.
     pub const SHARES: Self = Self(1 << 3);
 
+    /// Blood Rage.
+    pub const RAGES: Self = Self(1 << 4);
+    /// Protector.
+    pub const PROTECTS: Self = Self(1 << 5);
+    /// Sharpshooter.
+    pub const AIMS: Self = Self(1 << 6);
+
+    /// What a stance adds to a skill, in hundredths of all of it.
+    pub(crate) fn skill_percent(self, skill: usize) -> i64 {
+        let has = |what: Self| self.0 & what.0 != 0;
+        match skill {
+            1..=3 if has(Self::RAGES) => 25,
+            4 if has(Self::AIMS) => 32,
+            5 if has(Self::PROTECTS) => 30,
+            _ => 0,
+        }
+    }
+
     #[must_use]
     pub fn named(name: &str) -> Option<Self> {
         Some(match name {
@@ -55,6 +73,9 @@ impl Poise {
             "saps" => Self::SAPS,
             "exposes" => Self::EXPOSES,
             "shares" => Self::SHARES,
+            "rages" => Self::RAGES,
+            "protects" => Self::PROTECTS,
+            "aims" => Self::AIMS,
             _ => return None,
         })
     }
@@ -73,6 +94,7 @@ impl World {
         if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
             let before = player.poise.0 & !what.0;
             player.poise = Poise(if wanted { before | what.0 } else { before });
+            self.tell_once(crate::GameEvent::SkillsChanged { id });
         }
     }
 

@@ -270,7 +270,7 @@ impl World {
     }
 
     /// Whether two are within sight of each other.
-    fn is_beside(&self, one: CreatureId, other: CreatureId) -> bool {
+    pub(crate) fn is_beside(&self, one: CreatureId, other: CreatureId) -> bool {
         let (Some(one), Some(other)) = (self.creature(one), self.creature(other)) else {
             return false;
         };
@@ -286,7 +286,7 @@ impl World {
     }
 
     /// Hundredths of its health a creature has left, rounded.
-    fn health_left(&self, id: CreatureId) -> u32 {
+    pub(crate) fn health_left(&self, id: CreatureId) -> u32 {
         let Some(creature) = self.creature(id) else {
             return 0;
         };
