@@ -15,7 +15,6 @@ use crate::{
     Affliction, Area, Creature, CreatureId, GameEvent, Moment, Origin, Refusal, World,
     agenda::Due,
     combat::{Aim, Blow, Strike, effect},
-    inventory::slot,
     item::Place,
     pvp::Skull,
 };
@@ -343,7 +342,7 @@ impl World {
         let aim = |chance: u32, more: i8| {
             let chance = chance.saturating_add_signed(more.into());
             let chance = chance.saturating_add(self.perk(id, Gain::HitChance) / 100);
-            Some(if sharp { 100 } else { chance })
+            Some(if sharp { 100 } else { chance.min(100) })
         };
         let number = self.worn_handle(id, worn)?.number;
         let place = Place::Body(id, worn);
@@ -370,8 +369,7 @@ impl World {
                 let strength = strength.min(self.strength_with(id, shot)?);
                 let (attack, element) = shot_attack(gear, shot, more);
                 let skill = self.skill_level(id, FightSkill::Distance as usize);
-                let chance =
-                    hit_chance(Shot::of(shot.missile), shot.max_hit_chance, skill, distance);
+                let chance = configured_hit_chance(Shot::of(shot.missile), shot, skill, distance);
                 Some(Attack {
                     strike: common(attack, element, skill, level, strength, Origin::Ranged)
                         .flying(shot.missile),
@@ -388,7 +386,7 @@ impl World {
             }
             Arm::Thrown => {
                 let skill = self.skill_level(id, FightSkill::Distance as usize);
-                let chance = hit_chance(Shot::Thrown, 0, skill, distance);
+                let chance = configured_hit_chance(Shot::Thrown, gear, skill, distance);
                 Some(Attack {
                     strike: common(
                         gear.attack.saturating_add(more),
@@ -404,7 +402,11 @@ impl World {
                     hit_chance: aim(chance, 0),
                     mana: 0,
                     spends: Some((place, number)),
-                    breaks: gear.break_chance,
+                    breaks: if gear.remove_count {
+                        100
+                    } else {
+                        gear.break_chance
+                    },
                     thrown: true,
                     turns: true,
                     type_id,
@@ -555,12 +557,7 @@ impl World {
 
     /// The inside of the quiver a player wears, if its vocation can use it.
     pub(crate) fn quiver_of(&self, id: CreatureId) -> Option<crate::ContainerId> {
-        let vocation = self.creature(id)?.player()?.vocation;
-        let item = self.worn_item(id, slot::RIGHT_HAND, None)?;
-        self.types.get(item.type_id).filter(|kind| kind.quiver)?;
-        let gear = self.types.gear(item.type_id);
-        item.contents
-            .filter(|_| gear.is_none_or(|gear| gear.vocations.allow(vocation)))
+        self.equipped_quiver(id)
     }
 
     /// Whether elemental imbuements change what this ammunition does. They do
@@ -769,6 +766,16 @@ impl Shot {
     }
 }
 
+/// A projectile's explicit hit chance is a fixed percentage. The launcher can
+/// add its own bonus separately. The distinction follows the Canary and TFS
+/// weapon implementations from which the item rules originate.
+fn configured_hit_chance(shot: Shot, gear: &Gear, skill: u16, distance: u16) -> u32 {
+    if gear.hit_chance != 0 {
+        return u32::try_from(gear.hit_chance).unwrap_or(0).min(100);
+    }
+    hit_chance(shot, gear.max_hit_chance, skill, distance)
+}
+
 /// Chance to hit in a hundred, never above `best` when that is not zero.
 fn hit_chance(shot: Shot, best: u8, skill: u16, distance: u16) -> u32 {
     let (times, plus) = match (shot, distance) {
@@ -791,7 +798,7 @@ fn hit_chance(shot: Shot, best: u8, skill: u16, distance: u16) -> u32 {
         (Shot::Sniper, _) => (1.1, 1.0),
     };
     let best = match (shot, best) {
-        (Shot::Thrown, _) => 75,
+        (Shot::Thrown, 0) => 75,
         (Shot::Common, 0) => 90,
         (Shot::Sniper, 0) => 100,
         (_, best) => best,
@@ -821,6 +828,35 @@ mod tests {
         assert_eq!(hit_chance(Shot::Common, 91, 200, 3), 91);
         assert_eq!(hit_chance(Shot::Thrown, 0, 200, 4), 75);
         assert_eq!(hit_chance(Shot::Sniper, 0, 0, 6), 0);
+    }
+
+    #[test]
+    fn throwing_weapons_respect_configured_accuracy() {
+        for maximum in [76, 80, 96, 100] {
+            let gear = Gear {
+                max_hit_chance: maximum,
+                ..Gear::default()
+            };
+            assert_eq!(
+                configured_hit_chance(Shot::Thrown, &gear, 200, 3),
+                u32::from(maximum)
+            );
+            assert!(configured_hit_chance(Shot::Thrown, &gear, 10, 3) < u32::from(maximum));
+        }
+        // Viper and leaf stars supply a fixed percentage as well as a maximum.
+        for (fixed, maximum) in [(80, 76), (90, 86)] {
+            let gear = Gear {
+                hit_chance: fixed,
+                max_hit_chance: maximum,
+                ..Gear::default()
+            };
+            for skill in [10, 200] {
+                assert_eq!(
+                    configured_hit_chance(Shot::Thrown, &gear, skill, 4),
+                    u32::try_from(fixed).unwrap()
+                );
+            }
+        }
     }
 
     #[test]
