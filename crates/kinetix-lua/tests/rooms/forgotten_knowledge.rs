@@ -199,8 +199,10 @@ fn the_time_guardian_goes_through_the_times() {
     );
     let waster = {
         let world = game.world.borrow();
-        let found = world.creatures_at(Position::new(32_975, 31_668, 14)).next();
-        found.unwrap()
+        // A keeper may stand there too.
+        let mut there = world.creatures_at(Position::new(32_975, 31_668, 14));
+        let is_waster = |&id: &_| &*world.creature(id).unwrap().name == "Time Waster";
+        there.find(is_waster).unwrap()
     };
     let here = game.position();
     game.lay(23_729, 1, here);
