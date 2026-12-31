@@ -109,7 +109,6 @@ pub async fn serve(
     let enter = Command::Enter {
         session,
         pass,
-        address: address.ip(),
         outbox,
     };
     if services.game.send(enter).await.is_err() {

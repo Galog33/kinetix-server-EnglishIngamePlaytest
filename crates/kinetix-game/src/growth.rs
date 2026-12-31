@@ -750,6 +750,7 @@ impl World {
             return;
         }
         self.outgrow_blessing(id, before, level);
+        self.mark_quiver(id);
         self.refresh_limits(id);
         if let Some(creature) = self.creatures.get_mut(id) {
             let speed = BASE_SPEED + level - 1;

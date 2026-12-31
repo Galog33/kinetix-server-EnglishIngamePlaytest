@@ -297,6 +297,7 @@ impl World {
             self.emit(GameEvent::DepotSearched { id: owner });
         }
         self.mark_corpse(container, change);
+        self.mark_quiver_around(container);
         let Some(found) = self.container(container) else {
             return;
         };

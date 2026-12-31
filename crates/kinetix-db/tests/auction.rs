@@ -5,7 +5,11 @@
 //! and removed at the end. How to run it is told in `storage.rs`.
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use std::{env, sync::Arc};
+use std::{
+    env,
+    net::{IpAddr, Ipv4Addr},
+    sync::Arc,
+};
 
 use kinetix_core::{SaleEnding, SaleFilter, SaleHighlight, SaleLead, SaleOrder};
 use kinetix_db::{
@@ -159,6 +163,8 @@ impl Fixture {
     }
 }
 
+const HOME: IpAddr = IpAddr::V4(Ipv4Addr::LOCALHOST);
+
 fn pass(character: u32, account: u32) -> Pass {
     Pass {
         character,
@@ -166,6 +172,7 @@ fn pass(character: u32, account: u32) -> Pass {
         name: String::new(),
         premium_until: 0,
         rank: 1,
+        address: HOME,
     }
 }
 

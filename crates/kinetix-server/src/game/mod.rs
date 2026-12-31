@@ -101,7 +101,6 @@ pub enum Command {
     Enter {
         session: SessionId,
         pass: Pass,
-        address: IpAddr,
         /// Where the messages for the client go. Dropping it disconnects.
         outbox: mpsc::Sender<Vec<u8>>,
     },
@@ -608,9 +607,8 @@ impl Game {
             Command::Enter {
                 session,
                 pass,
-                address,
                 outbox,
-            } => self.arrive(session, pass, address, outbox),
+            } => self.arrive(session, pass, outbox),
             Command::Input { session, message } => {
                 if let Some(&id) = self.players.get(&session) {
                     self.input(id, message);
@@ -1225,13 +1223,8 @@ impl Game {
 
     /// Receives a client: the character is either in the world, and changes
     /// hands, or has to be read first.
-    fn arrive(
-        &mut self,
-        session: SessionId,
-        pass: Pass,
-        address: IpAddr,
-        outbox: mpsc::Sender<Vec<u8>>,
-    ) {
+    fn arrive(&mut self, session: SessionId, pass: Pass, outbox: mpsc::Sender<Vec<u8>>) {
+        let address = pass.address;
         if let Some(reason) = self.world.borrow().why_shut(pass.rank) {
             return refuse(&outbox, reason);
         }
@@ -1254,6 +1247,7 @@ impl Game {
                 old.end();
             }
             self.stranded.remove(&id);
+            self.storage.note_address(character, address);
             self.show_world(id, session, address, outbox);
             return self.world.borrow_mut().show_atlas(id);
         }

@@ -766,6 +766,7 @@ pub fn item_seen(world: &World, viewer: CreatureId, look: Look) -> ItemView {
             gathers: seen.gathers,
             obtains: seen.obtains,
             has_loot: seen.has_loot,
+            amount: seen.ammunition,
         };
     }
     view

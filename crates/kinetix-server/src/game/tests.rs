@@ -228,6 +228,7 @@ fn pass(character: &Character) -> Pass {
         name: character.name.clone(),
         premium_until: 0,
         rank: character.rank,
+        address: IpAddr::from([127, 0, 0, 1]),
     }
 }
 
@@ -236,7 +237,6 @@ fn arrive(game: &mut Game, session: u64, character: &Character) -> Receiver<Vec<
     game.handle(Command::Enter {
         session: SessionId(session),
         pass: pass(character),
-        address: IpAddr::from([127, 0, 0, 1]),
         outbox,
     });
     game.flush();
@@ -302,6 +302,7 @@ fn saves(requests: &mut Requests) -> Vec<Vec<CharacterSave>> {
             | Request::Befriend { .. }
             | Request::GuildNews { .. }
             | Request::PastWars { .. }
+            | Request::NoteAddress { .. }
             | Request::NoteInStore { .. } => None,
         })
         .collect()
@@ -364,6 +365,13 @@ async fn a_new_login_takes_the_character_over() {
     old.try_recv().unwrap();
     let mut new = arrive(&mut game, 2, &character(1, 1020));
     assert_eq!(first_byte(&mut old), Some(SESSION_END));
+    // The website is told from where the new one comes.
+    let mut asked = std::iter::from_fn(|| requests.try_recv().ok());
+    let home = IpAddr::from([127, 0, 0, 1]);
+    assert!(asked.any(|request| matches!(
+        request,
+        Request::NoteAddress { character: 1, address } if address == home
+    )));
     assert!(old.is_closed());
     assert_eq!(first_byte(&mut new), Some(LOGIN));
 
@@ -415,7 +423,6 @@ async fn a_full_world_makes_clients_wait_in_line() {
     game.handle(Command::Enter {
         session: SessionId(3),
         pass: noble.clone(),
-        address: IpAddr::from([127, 0, 0, 1]),
         outbox,
     });
     noble.account = 4;
@@ -474,7 +481,6 @@ async fn a_rush_makes_clients_come_back() {
     game.handle(Command::Enter {
         session: SessionId(1003),
         pass: staff,
-        address: IpAddr::from([127, 0, 0, 1]),
         outbox,
     });
     assert_eq!(game.arrivals.len(), FEW_ARRIVALS + 1);

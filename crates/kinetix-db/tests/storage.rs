@@ -8,6 +8,7 @@
 
 use std::{
     env,
+    net::{IpAddr, Ipv4Addr},
     sync::Arc,
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -88,6 +89,7 @@ CREATE TABLE players (id INT PRIMARY KEY, account_id INT, name VARCHAR(255), del
   skill_shielding INT UNSIGNED DEFAULT 10, skill_shielding_tries BIGINT UNSIGNED DEFAULT 0,
   skill_fishing INT UNSIGNED DEFAULT 12, skill_fishing_tries BIGINT UNSIGNED DEFAULT 0,
   balance BIGINT UNSIGNED DEFAULT 7, lastlogin BIGINT UNSIGNED DEFAULT 1700000000, lastlogout BIGINT UNSIGNED DEFAULT 1700000100,
+  lastip INT UNSIGNED NOT NULL DEFAULT 0,
   skull TINYINT DEFAULT 4, skulltime BIGINT DEFAULT 1900000000,
   blessings1 TINYINT DEFAULT 1, blessings2 TINYINT DEFAULT 0, blessings3 TINYINT DEFAULT 2, blessings4 TINYINT DEFAULT 0,
   blessings5 TINYINT DEFAULT 0, blessings6 TINYINT DEFAULT 0, blessings7 TINYINT DEFAULT 0, blessings8 TINYINT DEFAULT 1);
@@ -265,6 +267,10 @@ async fn scenarios(fixture: Arc<Fixture>) {
     only_the_latest_server_of_the_right_world_writes(&fixture).await;
 }
 
+/// How the website writes it: 0x0201A8C0.
+const HOME: IpAddr = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 2));
+const HOME_NUMBER: u32 = 33_663_168;
+
 fn pass(character: u32) -> Pass {
     Pass {
         character,
@@ -272,6 +278,7 @@ fn pass(character: u32) -> Pass {
         name: String::new(),
         premium_until: 0,
         rank: 1,
+        address: HOME,
     }
 }
 
@@ -577,6 +584,25 @@ async fn a_character_is_read_and_then_saved(fixture: &Fixture) {
         .await
         .unwrap();
     assert_eq!(told, [1]);
+    let from = async || -> Vec<(i32, u32)> {
+        sqlx::query_as("SELECT id, lastip FROM players WHERE lastip <> 0")
+            .fetch_all(&fixture.website)
+            .await
+            .unwrap()
+    };
+    assert_eq!(from().await, [(1, HOME_NUMBER)]);
+    // Another client takes her over, from an address in the higher half.
+    for (address, known) in [
+        ("10.0.0.200", vec![(1, 3_355_443_210)]),
+        ("::ffff:192.168.1.2", vec![(1, HOME_NUMBER)]),
+        // The website knows no address like this one.
+        ("2001:db8::1", vec![]),
+    ] {
+        storage.note_address(1, address.parse().unwrap());
+        // Answered only after that.
+        storage.find("Ana".into()).await.unwrap();
+        assert_eq!(from().await, known, "{address}");
+    }
     drop(storage);
     task.await.unwrap().unwrap();
 }
@@ -2574,6 +2600,7 @@ async fn converted_characters_are_whole() {
             name,
             premium_until: 0,
             rank: 1,
+            address: HOME,
         };
         let first = storage.load(pass.clone()).await.unwrap();
         assert_eq!(i64::try_from(first.items.len()).unwrap(), items, "{id}");

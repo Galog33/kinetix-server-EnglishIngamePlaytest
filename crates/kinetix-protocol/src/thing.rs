@@ -27,9 +27,6 @@ pub enum ItemExtra {
 
 /// What the client shows over a container. The kinds of things are told one bit
 /// each, by their numbers.
-///
-/// ASSUMED(15.40): there is one more, a number that is written on it. Canary
-/// uses it for the ammunition in a quiver, and here it is not told yet.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ContainerMarks {
     /// Kinds of loot that go to it.
@@ -38,6 +35,8 @@ pub struct ContainerMarks {
     pub obtains: u32,
     /// A corpse with something for who sees it.
     pub has_loot: bool,
+    /// A number written on it: the ammunition in a quiver.
+    pub amount: Option<u32>,
 }
 
 /// What a podium shows on the map.
@@ -166,14 +165,21 @@ impl Writer {
 
     fn container_marks(&mut self, marks: ContainerMarks) -> &mut Self {
         const GATHERS: u8 = 1;
+        const AMOUNT: u8 = 2;
         const HAS_LOOT: u8 = 4;
         const OBTAINS: u8 = 8;
-        let kinds = [(GATHERS, marks.gathers), (OBTAINS, marks.obtains)];
-        let kinds = kinds.into_iter().filter(|it| it.1 != 0);
-        let shown = kinds.clone().fold(0, |all, it| all | it.0);
+        let kinds = |kinds| Some(kinds).filter(|&kinds| kinds != 0);
+        // The client reads them in the order of their bits.
+        let numbers = [
+            (GATHERS, kinds(marks.gathers)),
+            (AMOUNT, marks.amount),
+            (OBTAINS, kinds(marks.obtains)),
+        ];
+        let numbers = numbers.into_iter().filter_map(|it| Some((it.0, it.1?)));
+        let shown = numbers.clone().fold(0, |all, it| all | it.0);
         self.u8(shown | if marks.has_loot { HAS_LOOT } else { 0 });
-        for (_, kinds) in kinds {
-            self.u32(kinds);
+        for (_, number) in numbers {
+            self.u32(number);
         }
         self
     }
@@ -366,8 +372,22 @@ mod tests {
                 gathers,
                 obtains,
                 has_loot,
+                amount: None,
             }))
         };
+        let quiver = |gathers, amount, obtains| {
+            item(ItemExtra::Container(ContainerMarks {
+                gathers,
+                obtains,
+                amount: Some(amount),
+                has_loot: false,
+            }))
+        };
+        assert_eq!(quiver(0, 0, 0), [2, 1, 2, 0, 0, 0, 0]);
+        assert_eq!(
+            quiver(1, 300, 2),
+            [2, 1, 11, 1, 0, 0, 0, 44, 1, 0, 0, 2, 0, 0, 0]
+        );
         assert_eq!(container(0, 0, false), [2, 1, 0]);
         assert_eq!(container(0, 0, true), [2, 1, 4]);
         assert_eq!(container(1 << 31, 0, false), [2, 1, 1, 0, 0, 0, 0x80]);

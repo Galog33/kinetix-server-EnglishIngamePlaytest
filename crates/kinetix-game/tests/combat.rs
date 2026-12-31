@@ -46,6 +46,8 @@ const SPEAR: u16 = 16;
 const WAND: u16 = 17;
 /// Asks for level 50.
 const SHIELD: u16 = 18;
+/// An arrow that asks for level 50.
+const DRILL: u16 = 19;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -71,6 +73,7 @@ const ITEMS: &str = r#"<items>
 <item id="15" name="burst arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="maxhitchance" value="100"/></item>
 <item id="16" name="spear"><attribute key="weaponType" value="distance"/><attribute key="attack" value="25"/><attribute key="range" value="4"/><attribute key="shootType" value="spear"/><attribute key="breakChance" value="0"/></item>
 <item id="17" name="wand"><attribute key="weaponType" value="wand"/><attribute key="wandType" value="fire"/><attribute key="fromDamage" value="8"/><attribute key="toDamage" value="18"/><attribute key="mana" value="2"/><attribute key="range" value="4"/><attribute key="shootType" value="fire"/></item>
+<item id="19" name="drill arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="level" value="50"/></item>
 <item id="18" name="shield"><attribute key="weaponType" value="shield"/><attribute key="defense" value="30"/><attribute key="level" value="50"/></item>
 </items>"#;
 
@@ -150,6 +153,7 @@ fn types() -> ItemTypes {
         (EMBERS, plain),
         (BOW, plain),
         (ARROW, pile),
+        (DRILL, pile),
         (FROST, pile),
         (BURST, pile),
         (SPEAR, pile),
@@ -1272,6 +1276,90 @@ fn bows_shoot_only_what_is_in_the_quiver() {
     let shot = |event: &GameEvent| matches!(event, GameEvent::Missile { .. });
     assert!(!events.iter().any(shot));
     assert_eq!(world.count_carried(hero, ARROW, None), 20);
+}
+
+#[test]
+fn a_quiver_in_use_tells_what_can_be_shot_from_it() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    let other = world.add_creature(knight("Other", 2, 20, at(5, 9)));
+    let mut items = archery(ARROW, 20);
+    items.push(StoredItem {
+        place: items[2].place,
+        ..item(DRILL, 1, 5)
+    });
+    world.equip(hero, items);
+    let quiver = world.worn(hero, slot::RIGHT_HAND).unwrap().inside.unwrap();
+    let left = |world: &World, viewer| world.marks_seen(viewer, quiver).ammunition;
+    let shown = |events: &[GameEvent]| {
+        let worn = GameEvent::WornChanged {
+            id: hero,
+            slot: slot::RIGHT_HAND,
+        };
+        events.contains(&worn)
+    };
+    // What asks for a higher level is not counted, and nobody else sees it.
+    assert_eq!((left(&world, hero), left(&world, other)), (Some(20), None));
+    let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    let events = live(&mut world, 10);
+    let kept = world.count_carried(hero, ARROW, None);
+    assert!(kept < 20 && shown(&events));
+    assert_eq!(left(&world, hero), Some(kept));
+    world.attack(hero, None);
+    world.take_events();
+    world.add_experience(hero, kinetix_game::experience_for_level(50));
+    assert!(shown(&world.take_events()));
+    assert_eq!(left(&world, hero), Some(kept + 5));
+}
+
+#[test]
+fn a_party_sees_at_once_which_corpses_are_its_own() {
+    let mut world = world(&[]);
+    world.define_monster(rat());
+    let [hero, bia, eva] = [(1, 5), (2, 7), (3, 9)]
+        .map(|(number, y)| world.add_creature(knight(&format!("P{number}"), number, 20, at(5, y))));
+    let rat = world.create_monster("rat", at(6, 5), None, true).unwrap();
+    world.strike(Some(hero), Aim::Creature(rat), &hurt(500));
+    live(&mut world, 1);
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let mut inside = looks.iter().filter_map(|look| look.inside);
+        inside.any(|it| world.marks_seen(id, it).has_loot)
+    };
+    let who = |world: &World| [hero, bia, eva].map(|id| marked(world, id));
+    let shown = |world: &mut World| {
+        let events = world.take_events().into_iter();
+        let changed = |event: &GameEvent| {
+            matches!(event, GameEvent::GroundChanged { position, change: kinetix_game::Change::Changed(..), .. }
+                if *position == at(6, 5))
+        };
+        events.filter(changed).count()
+    };
+    assert_eq!(who(&world), [true, false, false]);
+    for guest in [bia, eva] {
+        world.invite(hero, guest);
+        world.take_events();
+        world.join_party(guest, hero);
+        assert!(marked(&world, guest));
+        assert_eq!(shown(&mut world), 1);
+    }
+    world.part_from_party(eva);
+    assert_eq!((who(&world), shown(&mut world)), ([true, true, false], 1));
+    // The owner leaves, which ends a party of two.
+    world.part_from_party(hero);
+    assert_eq!((who(&world), shown(&mut world)), ([true, false, false], 1));
+    // One that is of anyone does not change with a party.
+    live(&mut world, 9);
+    world.invite(hero, bia);
+    world.take_events();
+    world.join_party(bia, hero);
+    assert_eq!((who(&world), shown(&mut world)), ([true; 3], 0));
 }
 
 #[test]

@@ -512,6 +512,7 @@ fn a_container_tells_what_it_was_chosen_for() {
         gathers: 1 << 31 | 1 << 30,
         obtains: 1 << 1,
         has_loot: false,
+        ammunition: None,
     };
     assert_eq!(marks(&world, id), all);
     assert_eq!(

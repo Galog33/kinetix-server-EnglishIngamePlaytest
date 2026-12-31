@@ -6,9 +6,10 @@
 
 use crate::{
     CreatureId, World,
-    event::Change,
+    event::{Change, GameEvent},
     gathering::Purpose,
     item::{ContainerId, Item, ItemRef, Place},
+    slot,
 };
 
 /// The kinds are told one bit each, by their numbers.
@@ -19,6 +20,8 @@ pub struct Highlights {
     /// Kinds that go to it from anywhere else.
     pub obtains: u32,
     pub has_loot: bool,
+    /// Ammunition that can be shot from it, for a quiver in use.
+    pub ammunition: Option<u32>,
 }
 
 impl World {
@@ -32,6 +35,9 @@ impl World {
         if let Place::Ground(_) = place {
             marks.has_loot = self.has_loot_for(viewer, place, inside);
             return marks;
+        }
+        if self.quiver_of(viewer) == Some(inside) {
+            marks.ammunition = Some(self.shots_in(viewer, inside));
         }
         let player = self.creature(viewer).and_then(crate::Creature::player);
         let chosen = player.map_or(&[][..], |it| &it.gathering.chosen);
@@ -62,6 +68,49 @@ impl World {
         let inside = number.and_then(|number| self.lootable(viewer, place, number));
         let inside = inside.and_then(|inside| self.container(inside));
         inside.is_some_and(|inside| !inside.items.is_empty())
+    }
+
+    /// How many shots of all kinds a player has the level for.
+    ///
+    /// ASSUMED(15.40): the client only writes the number. Canary counts the same,
+    /// whatever the weapon in the other hand shoots.
+    fn shots_in(&self, id: CreatureId, quiver: ContainerId) -> u32 {
+        let items = self.container(quiver).map_or(&[][..], |it| &it.items);
+        let shots = items.iter().filter(|item| self.can_spend(id, item.type_id));
+        shots.map(|item| u32::from(item.count)).sum()
+    }
+
+    /// Shows the quiver in use again, as the number on it may be another.
+    pub(crate) fn mark_quiver(&mut self, id: CreatureId) {
+        if self.quiver_of(id).is_some() {
+            let slot = slot::RIGHT_HAND;
+            self.tell_once(GameEvent::WornChanged { id, slot });
+        }
+    }
+
+    /// The same, when what changed is inside it.
+    pub(crate) fn mark_quiver_around(&mut self, changed: ContainerId) {
+        let owner = match self.container(changed).map(|it| it.place) {
+            Some(Place::Body(id, slot::RIGHT_HAND)) => id,
+            _ => return,
+        };
+        self.mark_quiver(owner);
+    }
+
+    /// Shows again the corpses still kept for any of these, as others may take
+    /// from them now, or no longer.
+    pub(crate) fn show_claimed_by(&mut self, people: &[CreatureId]) {
+        let players = people.iter().filter_map(|&id| self.creature(id)?.player());
+        let characters: Vec<_> = players.map(|player| player.character).collect();
+        let kept = self
+            .claims
+            .iter()
+            .filter(|(_, claim)| claim.until > self.now && characters.contains(&claim.character));
+        let mut kept: Vec<_> = kept.map(|(&number, claim)| (claim.place, number)).collect();
+        kept.sort_unstable_by_key(|&(_, number)| number);
+        for (place, number) in kept {
+            self.show_unclaimed(place, number);
+        }
     }
 
     /// The item that has this inside.
@@ -114,7 +163,7 @@ impl World {
         }
     }
 
-    /// Whoever could not open a corpse now can.
+    /// Shows a corpse again when who may take from it changed.
     pub(crate) fn show_unclaimed(&mut self, place: Place, number: u64) {
         let inside = self.item(place, number).and_then(|item| item.contents);
         let has_any = |inside| {

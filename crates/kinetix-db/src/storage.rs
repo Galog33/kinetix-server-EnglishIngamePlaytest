@@ -9,6 +9,7 @@
 
 use std::{
     collections::{HashMap, HashSet},
+    net::IpAddr,
     sync::Arc,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -305,6 +306,11 @@ pub enum Request {
         guild: u32,
         page: (u32, u8),
         reply: oneshot::Sender<Result<(Vec<PastWar>, u32), sqlx::Error>>,
+    },
+    /// The client of someone already in the world comes from here now.
+    NoteAddress {
+        character: u32,
+        address: IpAddr,
     },
     /// Adds to that something not paid with coins.
     NoteInStore {
@@ -811,6 +817,12 @@ impl Storage {
         async move { Ok(answer.await.map_err(|_| LoadError::Closed)??) }
     }
 
+    /// Tells the website that someone already in the world changed clients.
+    pub fn note_address(&self, character: u32, address: IpAddr) {
+        self.requests
+            .send(Request::NoteAddress { character, address });
+    }
+
     /// Adds to that something not paid with coins.
     pub fn note_in_store(&self, account: u32, entry: StoreEntry) {
         self.requests.send(Request::NoteInStore { account, entry });
@@ -1193,6 +1205,9 @@ impl Worker {
                         let _ = reply.send(guild::wars_of(&pool, guild, page).await);
                     });
                 }
+                Request::NoteAddress { character, address } => {
+                    self.tell_logins(&[(character, address)]).await;
+                }
                 Request::NoteInStore { account, entry } => {
                     let website = self.database.website.clone();
                     tokio::spawn(async move {
@@ -1257,11 +1272,12 @@ impl Worker {
                 continue;
             }
             let loader = self.loader.clone();
-            loads.spawn(async move { (loader.load(pass).await, reply) });
+            let address = pass.address;
+            loads.spawn(async move { (loader.load(pass).await, address, reply) });
         }
         let mut entered = Vec::new();
         while let Some(loaded) = loads.join_next().await {
-            let (loaded, reply) = match loaded {
+            let (loaded, address, reply) = match loaded {
                 Ok(loaded) => loaded,
                 // Its reply is gone too, which tells who waits.
                 Err(problem) => {
@@ -1270,7 +1286,7 @@ impl Worker {
                 }
             };
             let loaded = loaded.map(|(character, saved)| {
-                entered.push(character.id);
+                entered.push((character.id, address));
                 self.saved.insert(character.id, saved);
                 character
             });
@@ -1312,16 +1328,41 @@ impl Worker {
     }
 
     /// Done after the players are let in, who do not have to wait for it.
-    async fn note_logins(&self, characters: &[u32]) {
-        if characters.is_empty() {
+    async fn note_logins(&self, entered: &[(u32, IpAddr)]) {
+        if entered.is_empty() {
             return;
         }
+        let characters: Vec<_> = entered.iter().map(|it| it.0).collect();
         let noted = "UPDATE characters SET last_login_at = UTC_TIMESTAMP() WHERE id IN (";
-        if let Err(error) = update_these(&self.database.game, noted, characters).await {
+        if let Err(error) = update_these(&self.database.game, noted, &characters).await {
             warn!("could not note the login of {characters:?}: {error}");
         }
-        let told = "UPDATE players SET lastlogin = UNIX_TIMESTAMP() WHERE id IN (";
-        if let Err(error) = update_these(&self.database.website, told, characters).await {
+        self.tell_logins(entered).await;
+    }
+
+    /// The website finds by the address the accounts that share one, and bans
+    /// it. Zero is an address it cannot write.
+    async fn tell_logins(&self, entered: &[(u32, IpAddr)]) {
+        let mut query = QueryBuilder::<MySql>::new(
+            "UPDATE players SET lastlogin = UNIX_TIMESTAMP(), lastip = CASE id",
+        );
+        for &(character, address) in entered {
+            let number = staff::written(address).map_or(0, |[number, _]| number);
+            query.push(" WHEN ").push_bind(character);
+            query.push(" THEN ").push_bind(number);
+        }
+        query.push(" ELSE lastip END WHERE id IN (");
+        let mut list = query.separated(", ");
+        for (character, _) in entered {
+            list.push_bind(*character);
+        }
+        let told = query
+            .push(")")
+            .build()
+            .execute(&self.database.website)
+            .await;
+        if let Err(error) = told {
+            let characters: Vec<_> = entered.iter().map(|it| it.0).collect();
             warn!("the website does not know of the login of {characters:?}: {error}");
         }
     }
