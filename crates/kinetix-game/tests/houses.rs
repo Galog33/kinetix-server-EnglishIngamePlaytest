@@ -197,6 +197,7 @@ fn plans() -> Vec<HousePlan> {
 fn world() -> World {
     let types = types();
     let mut world = World::new(map(&types), types);
+    world.set_server_save(NOW);
     world.set_epoch(NOW);
     world.load_houses(plans());
     world
@@ -611,7 +612,7 @@ fn the_highest_limit_wins_for_as_little_as_needed() {
         world.take_house_changes(),
         world.house(HOUSE).unwrap().record().due,
     );
-    assert!(due > NOW + 5 * DAY && due <= NOW + 8 * DAY);
+    assert_eq!(due, NOW + 7 * DAY);
     let mut world = self::world();
     world.set_epoch(due);
     world.furnish_houses(states, Vec::new());
@@ -681,6 +682,29 @@ fn a_guild_pays_for_its_hall() {
     // Too much for the guild: the leader pays, and the guild gets it back.
     assert_eq!(world.bid(ana, 80, 5_000), (BidAnswer::Fine, true));
     assert_eq!((guild(&world), bank(&world, ana)), (1_000, 94_900));
+}
+
+#[test]
+fn houses_change_hands_at_the_server_save_of_the_day() {
+    const HOUR: u64 = 60 * 60;
+    let due = |world: &World| world.house(HOUSE).unwrap().record().due;
+    let (mut world, ana, _) = two();
+    // The save was five hours ago, and the client may think of another hour.
+    let save = NOW - 5 * HOUR;
+    world.set_server_save(save);
+    for (chosen, day) in [
+        (save + 2 * DAY, 2),
+        (save + 2 * DAY + 4 * HOUR, 2),
+        (save + 2 * DAY - 4 * HOUR, 2),
+        (NOW + 60, 1),
+    ] {
+        world.move_out(ana, 70, chosen).unwrap();
+        assert_eq!(due(&world), save + day * DAY);
+        world.keep_house(ana, 70, false).unwrap();
+    }
+    world.set_house_owner(HOUSE, None);
+    assert_eq!(world.bid(ana, 70, 500).0, BidAnswer::Fine);
+    assert_eq!(due(&world), save + 7 * DAY);
 }
 
 #[test]

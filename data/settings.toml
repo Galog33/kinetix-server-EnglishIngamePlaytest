@@ -95,7 +95,7 @@ globalServerSaveNotifyMessage = true
 globalServerSaveNotifyDuration = 5
 globalServerSaveCleanMap = true # once a day, as in the official game
 globalServerSaveClose = false
-globalServerSaveShutdown = true
+globalServerSaveShutdown = true # auctions, rents and moves of houses are settled as it opens again
 
 # VIP
 vipSystemEnabled = false
