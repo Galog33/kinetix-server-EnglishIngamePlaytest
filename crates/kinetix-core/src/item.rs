@@ -64,3 +64,13 @@ pub enum Spot {
         index: u8,
     },
 }
+
+impl Spot {
+    /// The place on the map, if it is one.
+    pub fn tile_mut(&mut self) -> Option<&mut Position> {
+        match self {
+            Self::Tile(at) => Some(at),
+            Self::Body(_) | Self::Window { .. } | Self::Found { .. } => None,
+        }
+    }
+}

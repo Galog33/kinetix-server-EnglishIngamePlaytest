@@ -24,6 +24,7 @@ mod houses;
 mod hunt;
 mod imbuing;
 mod inspect;
+mod instances;
 mod justice;
 mod line;
 mod mail;
@@ -347,6 +348,17 @@ impl Game {
         }
         self.world.borrow_mut().choose_boosted();
         self.scripts.settle(self.now());
+        let copies = self.world.borrow_mut().settle_instances();
+        match copies {
+            Ok(unreached) => {
+                for name in unreached {
+                    warn!("instances: the hunt {name:?} has no edge that one could walk across");
+                }
+            }
+            Err(error) => {
+                warn!("instances will look as the map file, without what was added to it: {error}");
+            }
+        }
         if count > 0 {
             info!(
                 "{count} monsters took their places in {:.2?}",
@@ -633,9 +645,10 @@ impl Game {
 
     fn input(&mut self, id: CreatureId, message: ClientMessage) {
         let now = self.now();
-        let Some(message) = self.heed_watcher(id, message) else {
+        let Some(mut message) = self.heed_watcher(id, message) else {
             return;
         };
+        self.world.borrow().from_view(id, message.places());
         // Only what the client sends by itself says nothing about the player.
         let is_automatic = matches!(message, ClientMessage::Ping | ClientMessage::Extended(_));
         if !is_automatic {
@@ -1337,7 +1350,8 @@ impl Game {
             let world = self.world.borrow();
             world.homecoming_place(character.progress.town)
         });
-        let places = [welcome, Some(character.progress.position), temple];
+        let kept = self.world.borrow().kept_place(character.id);
+        let places = [welcome, kept, Some(character.progress.position), temple];
         let entered = self
             .world
             .borrow_mut()

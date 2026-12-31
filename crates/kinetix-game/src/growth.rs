@@ -684,6 +684,7 @@ impl World {
         let blight = self.creature(id).and_then(Creature::blight);
         let blight = blight.map_or(0, |blight| blight.experience);
         let rate = rate * f64::from(1_000 + u32::from(blight)) / 1_000.0;
+        let rate = rate * self.instance_lesson(id);
         let mastery = self.animus_bonus(id, race);
         let rate = rate * f64::from(1_000 + u32::from(mastery)) / 1_000.0;
         let gained = times(amount, if boosted { rate * 2.0 } else { rate });
@@ -1190,7 +1191,7 @@ impl World {
         self.afflict(id, &food, None)
     }
 
-    pub(crate) fn tell(&mut self, id: CreatureId, kind: MessageKind, text: &str) {
+    pub fn tell(&mut self, id: CreatureId, kind: MessageKind, text: &str) {
         self.emit(GameEvent::Told {
             id,
             kind,

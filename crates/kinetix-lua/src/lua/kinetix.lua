@@ -163,7 +163,7 @@ kinetix.hooks.set_quest = kinetix.hooks.quest
 local before = {}
 
 -- What happens to creatures. Each has one answer, given by the bridge.
-for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "attacked", "struck", "stepped", "sunk" }) do
+for _, event in ipairs({ "say", "cast", "think", "born", "hurt", "dying", "death", "advance", "region", "echo", "explored", "gained", "daily_reward", "period", "heard", "party", "parted", "buying", "sold", "packet", "named", "pit", "room_choice", "attacked", "struck", "stepped", "sunk" }) do
 	kinetix.events[event] = kinetix.keep(function(...)
 		if before[event] then
 			before[event](...)
@@ -314,6 +314,25 @@ end
 
 function Player:position()
 	return position(native.creature_position(self))
+end
+
+-- Whether it is in a copy of a hunt or of the room of a boss.
+function Player:in_instance()
+	return native.in_instance(self)
+end
+
+-- Where it is on the map that everyone sees, also from inside of a copy.
+function Player:true_position()
+	return position(native.true_position(self))
+end
+
+-- Goes in the copy of the hunt whose edge it is close to, or tells why not.
+function Player:enter_instance()
+	return native.enter_instance(self)
+end
+
+function Player:leave_instance()
+	return native.leave_instance(self)
 end
 
 -- Shows the window where a player chooses how it looks.

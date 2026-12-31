@@ -570,6 +570,37 @@ impl ClientMessage {
     }
 }
 
+impl ClientMessage {
+    /// The places of the map that it speaks of.
+    pub fn places(&mut self) -> impl Iterator<Item = &mut Position> {
+        let mut places = Vec::new();
+        match self {
+            Self::MoveItem { from, to, .. } => places.extend([from.tile_mut(), to.tile_mut()]),
+            Self::UseItemOn { spot, target, .. } => {
+                places.extend([spot.tile_mut(), target.tile_mut()]);
+            }
+            Self::UseItem { spot, .. }
+            | Self::UseItemOnCreature { spot, .. }
+            | Self::TogglePack { spot, .. }
+            | Self::Stow { spot, .. }
+            | Self::Look { spot, .. }
+            | Self::OfferTrade { spot, .. }
+            | Self::OpenPodium { spot, .. }
+            | Self::Inspect(crate::Inspected::Item(spot)) => places.push(spot.tile_mut()),
+            Self::Talk {
+                aim: SpellAim::Place(at),
+                ..
+            }
+            | Self::Jump(at) => places.push(Some(at)),
+            Self::ShowCreature(podium) => places.push(Some(&mut podium.position)),
+            Self::Handle(handling) => places.push(handling.place_mut()),
+            Self::Imbuing(request) => places.push(request.place_mut()),
+            _ => {}
+        }
+        places.into_iter().flatten()
+    }
+}
+
 /// A position whose x is out of the map points to the body or to a window.
 pub(crate) fn spot(reader: &mut Reader<'_>) -> Result<Spot, WireError> {
     const NOT_ON_THE_MAP: u16 = 0xFFFF;

@@ -96,7 +96,8 @@ impl World {
         areas.peek().is_some()
             && self
                 .creature(id)
-                .is_some_and(|it| areas.any(|area| area.contains(it.position())))
+                .map(|it| self.true_place(it.position()))
+                .is_some_and(|at| areas.any(|area| area.contains(at)))
     }
 
     /// The level of a fight, which the monster remembers.

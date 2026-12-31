@@ -336,6 +336,13 @@ impl Engine {
         }
     }
 
+    /// Tells scripts which room of a boss the leader of a team chose: the
+    /// common one, a copy or, with `None`, neither.
+    pub fn choose_room(&self, id: CreatureId, copy: Option<bool>, now: u64) {
+        self.context.now.set(now);
+        self.fire("room_choice", (Who(id), copy));
+    }
+
     /// Starts a fight of a player against a race in the soulpit.
     ///
     /// # Errors

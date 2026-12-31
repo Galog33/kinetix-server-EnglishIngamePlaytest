@@ -22,15 +22,25 @@ pub(crate) struct Cradle {
     hastened: bool,
     /// Whether nothing is born there for now.
     barren: bool,
+    /// Whether it is in a copy of a part of the map.
+    copied: bool,
+    /// Whether the copy it was in is over.
+    retired: bool,
+}
+
+impl Cradle {
+    pub(crate) fn is_copied(&self) -> bool {
+        self.copied
+    }
 }
 
 /// A place where another monster is born now and then.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(crate) struct Varying {
     /// The others only come while this is who the place has.
     usual: Arc<MonsterKind>,
     /// Each with how often of ten thousand births.
-    others: Box<[(Arc<MonsterKind>, u16)]>,
+    others: Arc<[(Arc<MonsterKind>, u16)]>,
 }
 
 /// Farthest anyone sees on a floor.
@@ -136,6 +146,8 @@ impl World {
                 seconds: spawn.seconds,
                 hastened: false,
                 barren: false,
+                copied: false,
+                retired: false,
             });
             // Nobody is there yet to see it, so nobody has to be told.
             self.place(creature);
@@ -144,11 +156,64 @@ impl World {
         (born, unknown)
     }
 
+    /// Makes in a copy of the map a place like another, with its monster.
+    pub(crate) fn copy_cradle(&mut self, of: u32, copy: crate::InstanceId) -> Option<u32> {
+        let original = self.cradles.get(of as usize)?;
+        let position = self.place_in_instance(copy, original.position)?;
+        let kind = Arc::clone(&original.kind);
+        let cradle = Cradle {
+            kind: Arc::clone(&kind),
+            position,
+            copied: true,
+            ..*original
+        };
+        let barren = cradle.barren;
+        let number = match self.free_cradles.pop() {
+            Some(number) => {
+                *self.cradles.get_mut(number as usize)? = cradle;
+                number
+            }
+            None => {
+                self.cradles.push(cradle);
+                u32::try_from(self.cradles.len() - 1).ok()?
+            }
+        };
+        if let Some(varying) = self.varying.get(&of).cloned() {
+            self.varying.insert(number, varying);
+        }
+        if barren {
+            self.await_birth(number);
+            return Some(number);
+        }
+        let mut creature = Creature::monster_of(self.who_is_born(number, kind), position);
+        if let Some(monster) = creature.monster_mut() {
+            monster.spawn = Some(number);
+        }
+        // Nobody is there yet to see it.
+        self.place(creature);
+        Some(number)
+    }
+
+    /// Lets go of a place in a copy that is over. While its monster is due to
+    /// return, the place is only let go when the time comes.
+    pub(crate) fn retire_cradle(&mut self, number: u32) {
+        if let Some(cradle) = self.cradles.get_mut(number as usize) {
+            cradle.retired = true;
+        }
+    }
+
+    /// Lets another copy use a place that nobody is due to return to.
+    pub(crate) fn free_cradle(&mut self, number: u32) {
+        self.varying.remove(&number);
+        self.free_cradles.push(number);
+    }
+
     /// Monsters return faster from now on in the areas picked for it, and only
     /// there.
     pub(crate) fn hasten_births(&mut self) {
         for cradle in &mut self.cradles {
-            let area = self.atlas.area_at(cradle.position);
+            let place = self.instances.origin(cradle.position);
+            let area = self.atlas.area_at(place.unwrap_or(cradle.position));
             // ASSUMED(15.40): not those of bosses.
             cradle.hastened = cradle.kind.boss.is_none()
                 && area.is_some_and(|area| self.survey.improved.contains(&area));
@@ -158,7 +223,8 @@ impl World {
     /// Where each monster of the bestiary is born: its number there, the place
     /// and how many seconds it takes to return.
     pub fn birthplaces(&self) -> impl Iterator<Item = (u16, Position, u32)> + '_ {
-        let cradles = self.cradles.iter().filter(|cradle| !cradle.barren);
+        let cradles = self.cradles.iter();
+        let cradles = cradles.filter(|cradle| !cradle.barren && !cradle.copied);
         cradles.filter_map(|cradle| {
             let beast = cradle.kind.beast.as_ref()?;
             Some((beast.race, cradle.position, cradle.seconds))
@@ -170,8 +236,10 @@ impl World {
     #[must_use]
     pub fn births_in(&self, region: usize) -> Vec<(u32, Arc<str>)> {
         let cradles = (0_u32..).zip(&self.cradles);
+        // As those of copies come and go, they are never changed.
+        let region = self.regions.get(region);
         cradles
-            .filter(|(_, it)| self.regions_at(it.position).any(|at| at == region))
+            .filter(|(_, it)| region.is_some_and(|region| region.contains(it.position)))
             .map(|(number, it)| match it.barren {
                 true => (number, "".into()),
                 false => (number, Arc::clone(&it.kind.key)),
@@ -370,6 +438,9 @@ impl World {
         let Some(cradle) = self.cradles.get(spawn as usize) else {
             return;
         };
+        if cradle.retired {
+            return self.free_cradle(spawn);
+        }
         if cradle.barren {
             return self.await_birth(spawn);
         }
@@ -406,7 +477,7 @@ impl World {
             return kind;
         }
         let mut drawn = self.chance.below(10_000);
-        for (other, part) in &varying.others {
+        for (other, part) in varying.others.iter() {
             match drawn.checked_sub(u32::from(*part)) {
                 Some(left) => drawn = left,
                 None => return Arc::clone(other),

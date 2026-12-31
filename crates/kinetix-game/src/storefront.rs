@@ -547,6 +547,9 @@ impl World {
         let here = self.creature(id)?.position();
         let is_safe = self.is_safe_zone(here);
         match service {
+            Service::Temple if self.is_in_instance(id) => {
+                Some(crate::Refusal::NoWayOutOfInstance.to_string().into())
+            }
             Service::Temple
                 if !is_safe && (self.is_fighting(id) || self.buyer(id)?.is_locked()) =>
             {

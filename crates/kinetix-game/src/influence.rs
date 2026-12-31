@@ -238,7 +238,12 @@ impl World {
             return;
         }
         let mut wild: Vec<_> = self.creatures.keys().collect();
-        wild.retain(|&id| self.is_wild(id) && !over.contains(&id));
+        // Those of a copy are for few, and these are for the whole world.
+        let is_for_all = |id| {
+            let at = self.creature(id).map(Creature::position);
+            at.is_some_and(|at| self.instance_at(at).is_none())
+        };
+        wild.retain(|&id| self.is_wild(id) && is_for_all(id) && !over.contains(&id));
         self.chance.shuffle(&mut wild);
         for id in wild.into_iter().take(missing) {
             self.make_fiendish(id);

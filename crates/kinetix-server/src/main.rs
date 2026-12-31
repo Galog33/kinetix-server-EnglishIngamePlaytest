@@ -36,6 +36,7 @@ use kinetix_data::{
     festivals,
     guilds::GuildRules,
     houses, imbuements,
+    instances::InstanceRules,
     items::ItemTypes,
     map::MapBuilder,
     proficiency::Proficiencies,
@@ -43,6 +44,7 @@ use kinetix_data::{
     rewards::RewardRules,
     spawns::{self, Spawn},
     tasks::TaskRules,
+    zones,
 };
 use kinetix_db::{Address, Database, Estate, Opened, Storage, StorageError};
 use kinetix_game::{Store, World};
@@ -322,6 +324,29 @@ fn load_world(files: &config::Data) -> Result<World> {
         let houses = houses::read(&text(&path)?).with_context(|| invalid(&path))?;
         world.load_houses(houses);
     }
+    let mut zones: Vec<zones::Zone> = Vec::new();
+    for path in files.along("zones") {
+        let more = zones::read(&text(&path)?).with_context(|| invalid(&path))?;
+        for zone in more {
+            // The tiles of every file carry the same numbers.
+            if let Some(known) = zones.iter().find(|it| it.number == zone.number) {
+                warn!(
+                    "zones {:?} and {:?} have the same number",
+                    known.name, zone.name
+                );
+                continue;
+            }
+            zones.push(zone);
+        }
+    }
+    for name in world.chart_instances(zones) {
+        warn!("zone {name:?} has no tiles on the map");
+    }
+    let areas = world.instance_grounds().len();
+    if areas > 0 {
+        let room = world.most_instances();
+        info!("{areas} areas for instances, with room for {room} of them at once");
+    }
     // A server may go without the rest.
     let there = |path: PathBuf| Some(path).filter(|path| path.exists());
     if let Some(folder) = there(files.folder.join("raids")) {
@@ -398,6 +423,13 @@ fn load_world(files: &config::Data) -> Result<World> {
     let guilds = files.folder.join("systems/guilds/guilds.toml");
     if let Some(path) = there(guilds) {
         world.guild_rules = Some(understood(GuildRules::read(&text(&path)?), &path)?);
+    }
+    let instances = files.folder.join("systems/instances/instances.toml");
+    if let Some(path) = there(instances) {
+        world.instance_rules = understood(InstanceRules::read(&text(&path)?), &path)?;
+        for problem in world.instance_problems() {
+            warn!("instances: {problem}");
+        }
     }
     let festivals = files.folder.join("systems/events/events.toml");
     if let Some(path) = there(festivals) {

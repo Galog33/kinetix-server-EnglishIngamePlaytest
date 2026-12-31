@@ -287,6 +287,7 @@ local function close(window)
 		return
 	end
 	open[window.name] = nil
+	kinetix.end_room_offer(window.leader)
 	for _, number in ipairs(window.players) do
 		windows[number] = nil
 	end
@@ -371,10 +372,10 @@ parts.answer_packet(ANSWER, function(player, message)
 			show(one, window, CHANGED)
 		end)
 	elseif action == START then
-		local same = same_team(window)
+		local same, copy = same_team(window), kinetix.end_room_offer(window.leader) or false
 		close(window)
 		if same then
-			window.room:pull(native.numbered(player:getId()), level)
+			window.room:pull(native.numbered(player:getId()), level, copy)
 		end
 	end
 end)

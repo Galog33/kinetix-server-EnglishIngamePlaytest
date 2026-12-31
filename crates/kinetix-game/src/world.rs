@@ -135,6 +135,8 @@ pub struct World {
     pub(crate) npc_prices: FxHashMap<u16, crate::hunt::NpcPrice>,
     pub(crate) put_back: crate::hunt::PutBack,
     pub(crate) cradles: Vec<Cradle>,
+    /// Those that may be used again.
+    pub(crate) free_cradles: Vec<u32>,
     /// The few cradles where others are born now and then.
     pub(crate) varying: FxHashMap<u32, crate::spawn::Varying>,
     /// When each item on the ground that changes with time does so.
@@ -193,6 +195,9 @@ pub struct World {
     /// Those that serve each master.
     pub(crate) summons: FxHashMap<CreatureId, Vec<CreatureId>>,
     pub(crate) regions: Vec<Region>,
+    pub(crate) instances: crate::instance::Instances,
+    pub(crate) visits: crate::visit::Visits,
+    pub instance_rules: kinetix_data::instances::InstanceRules,
     /// Fights on another difficulty than the usual, by region.
     pub(crate) trials: Vec<(usize, crate::Trial)>,
     /// What there is to know of each spell, by its number.
@@ -312,6 +317,7 @@ impl World {
         }
         self.settle_on_tile(id);
         self.cross_regions(id, None, position);
+        self.note_visit(id, Some(position));
         id
     }
 
@@ -359,6 +365,7 @@ impl World {
                     .filter(|&position| {
                         !is_monster || self.is_safe_zone(place) || !self.is_safe_zone(position)
                     })
+                    .filter(|&position| !is_monster || self.stays_in_instance(place, position))
             })
         });
         creature.position = near.or_else(|| {
@@ -376,7 +383,7 @@ impl World {
 
     /// The nearest free place someone could have walked to from here, for when
     /// everything around is taken, such as in a crowded temple.
-    fn place_in_crowd(&self, start: Position) -> Option<Position> {
+    pub(crate) fn place_in_crowd(&self, start: Position) -> Option<Position> {
         /// Steps enough for the largest temples, without going around town.
         const PLACES: usize = 600;
         let house = |position| self.house_at(position).map(|house| house.plan.id);
@@ -417,6 +424,8 @@ impl World {
         self.share_spoils(id, 1.0, &[]);
         self.close_all(id);
         self.cancel_trade(id);
+        self.keep_seat(id);
+        self.note_visit(id, None);
         self.part_from_party(id);
         self.close_own_channel(id);
         self.forget_guest(id);
@@ -525,6 +534,7 @@ impl World {
         let Some(index) = self.stack_index(id) else {
             return;
         };
+        let to = self.over_the_line(id, to);
         let Some(creature) = self.creatures.get_mut(id) else {
             return;
         };
@@ -546,6 +556,7 @@ impl World {
             self.triggers.push_back(Trigger::Stepped { id, from, to });
         }
         self.cross_regions(id, Some(from), to);
+        self.note_visit(id, Some(to));
         let shelter = crate::combat::zone::PROTECTION | crate::combat::zone::NO_PVP;
         if (self.tile_flags(from) ^ self.tile_flags(to)) & shelter != 0 {
             self.note_attitude(id);

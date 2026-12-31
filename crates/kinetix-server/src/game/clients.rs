@@ -12,7 +12,7 @@ use kinetix_core::Position;
 use kinetix_game::{Channel, ChannelNews, Creature, CreatureId, Feat, GameEvent, World};
 use kinetix_lua::Audience;
 use kinetix_protocol::{
-    self as protocol, Banner, Companion, Counted, Heard, MAX_THINGS, Maker, Message, Writer,
+    self as protocol, Banner, Companion, Counted, Heard, MAX_THINGS, Maker, Message, Shift, Writer,
     container_closed,
 };
 
@@ -352,8 +352,28 @@ impl Sessions {
         witnesses
     }
 
+    /// Has who came into a copy of the map see it as the original. Who leaves
+    /// keeps that, for what it still has to be told of the copy.
+    fn follow_copies(&mut self, world: &World, events: &[GameEvent]) {
+        for event in events {
+            let &GameEvent::Moved { id, to, .. } = event else {
+                continue;
+            };
+            if let Some(shift) = world.shift_at(to)
+                && let Some(session) = self.by_player.get_mut(&id)
+            {
+                session.shift(Shift {
+                    first: shift.first,
+                    x: shift.x,
+                    y: shift.y,
+                });
+            }
+        }
+    }
+
     /// Turns what happened in the world into messages for who can see it.
     pub fn tell(&mut self, world: &World, events: Vec<GameEvent>) {
+        self.follow_copies(world, &events);
         // Tiles that someone hidden just left.
         let haunted: HashSet<_> = events
             .iter()
@@ -675,6 +695,22 @@ impl Sessions {
                     self.tell_self(world, id, |session, world, id| {
                         super::rewards::write_news(session, world, id, news);
                     });
+                }
+                GameEvent::InstanceNews { id } => {
+                    self.tell_self(world, id, super::instances::write_window);
+                }
+                GameEvent::RoomsOffered {
+                    id,
+                    boss,
+                    problems,
+                    has_difficulty,
+                } => {
+                    self.tell_self(world, id, |session, _, _| {
+                        super::instances::write_rooms(session, boss, problems, has_difficulty);
+                    });
+                }
+                GameEvent::InstanceCrossed { id } => {
+                    self.tell_self(world, id, super::instances::write_crossing);
                 }
                 GameEvent::CalendarShown { id } => {
                     self.tell_self(world, id, |session, world, id| {

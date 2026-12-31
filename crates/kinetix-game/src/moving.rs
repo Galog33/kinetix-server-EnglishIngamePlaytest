@@ -404,6 +404,10 @@ impl World {
         if place == Place::Ground(landing) {
             return Ok(None);
         }
+        // Beyond the line of a copy nobody could get it back.
+        if !self.stays_in_instance(here, landing) {
+            return Err(Refusal::CannotThrow);
+        }
         if self.takes_mail(landing) && self.receiver_of(place, number).is_some() {
             return Ok(Some(Destination::Post));
         }

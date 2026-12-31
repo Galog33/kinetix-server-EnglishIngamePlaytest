@@ -17,6 +17,7 @@ mod growth;
 mod guilds;
 mod hirelings;
 mod houses;
+mod instances;
 mod items;
 mod monsters;
 mod npcs;
@@ -127,6 +128,7 @@ pub fn table(lua: &Lua) -> mlua::Result<Table> {
     parties::add(&natives)?;
     guilds::add(&natives)?;
     houses::add(&natives)?;
+    instances::add(&natives)?;
     growth::add(&natives)?;
     powers::add(&natives)?;
     wardrobe::add(&natives)?;

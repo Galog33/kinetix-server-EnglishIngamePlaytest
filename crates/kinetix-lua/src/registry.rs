@@ -1,7 +1,7 @@
 // Kinetix Server - Copyright (C) 2026 Lucas Giovanni
 // SPDX-License-Identifier: GPL-2.0-only
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use kinetix_core::Position;
 use kinetix_game::Marks;
@@ -49,11 +49,21 @@ pub struct Command {
 pub struct Registry {
     handlers: HashMap<(Event, Key), Handler>,
     commands: HashMap<Box<str>, Command>,
+    /// Places whose handlers are no quest, but the way out of a room.
+    ways_out: HashSet<Position>,
     /// Handlers that cannot run yet and why; true once that was told.
     waiting: HashMap<u32, (Box<str>, bool)>,
 }
 
 impl Registry {
+    pub fn add_way_out(&mut self, at: Position) {
+        self.ways_out.insert(at);
+    }
+
+    pub fn is_way_out(&self, at: Position) -> bool {
+        self.ways_out.contains(&at)
+    }
+
     /// False if someone else already answers for it.
     pub fn add(&mut self, event: Event, key: Key, handler: Handler) -> bool {
         use std::collections::hash_map::Entry;
@@ -89,6 +99,16 @@ impl Registry {
         .flatten()
         .find_map(|key| self.handlers.get(&(event, key)))
         .copied()
+    }
+
+    /// Whether who answers does so for this very item, and not for its type.
+    pub fn is_particular(&self, event: Event, marks: &Marks) -> bool {
+        let common = Marks {
+            type_id: marks.type_id,
+            ..Marks::default()
+        };
+        let number = |marks| self.find(event, marks).map(|handler| handler.number);
+        number(marks).is_some() && number(marks) != number(&common)
     }
 
     pub fn at(&self, event: Event, position: Position) -> Option<Handler> {

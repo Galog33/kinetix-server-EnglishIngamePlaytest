@@ -22,7 +22,7 @@ pub struct Awaited {
 
 impl World {
     fn is_awaited(&self, position: Position) -> bool {
-        self.awaited.places.contains(&position)
+        self.awaited.places.contains(&self.true_place(position))
             || self.marks_at(position).any(|marks| {
                 self.awaited.action_ids.contains(&marks.action_id)
                     || self.awaited.unique_ids.contains(&marks.unique_id)
@@ -36,6 +36,13 @@ impl World {
         self.way_from(start)
             .find(|&(_, here)| self.leads_away(here) && self.is_awaited(here))
             .map(|(_, here)| here)
+    }
+
+    /// Keeps who walked onto a tile that leads away from being taken on.
+    pub fn hold_back(&mut self, id: CreatureId) {
+        if let Some(creature) = self.creature_mut(id) {
+            creature.walk.halted = None;
+        }
     }
 
     /// Takes on who walked onto a tile that leads away, once the scripts that

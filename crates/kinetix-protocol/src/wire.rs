@@ -78,10 +78,34 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// How places of the world become those a client knows. Copies of the map lie
+/// east of it, from the column `first` on; clients take them for the original.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Shift {
+    /// Zero for none.
+    pub first: u16,
+    pub x: u16,
+    pub y: u16,
+}
+
+impl Shift {
+    /// Not a place: things on the body or in a window.
+    const NOWHERE: u16 = u16::MAX;
+
+    #[must_use]
+    pub fn shown(self, at: Position) -> Position {
+        if self.first == 0 || at.x < self.first || at.x == Self::NOWHERE {
+            return at;
+        }
+        Position::new(at.x.wrapping_sub(self.x), at.y.wrapping_sub(self.y), at.z)
+    }
+}
+
 /// Builds a message for a client.
 #[derive(Clone, Debug, Default)]
 pub struct Writer {
     bytes: Vec<u8>,
+    shift: Shift,
 }
 
 impl Writer {
@@ -89,6 +113,16 @@ impl Writer {
     pub fn new(opcode: u8) -> Self {
         Self {
             bytes: vec![opcode],
+            ..Self::default()
+        }
+    }
+
+    /// One for a client that sees places as `shift` tells.
+    #[must_use]
+    pub fn shifted(shift: Shift) -> Self {
+        Self {
+            shift,
+            ..Self::default()
         }
     }
 
@@ -127,6 +161,7 @@ impl Writer {
     }
 
     pub fn position(&mut self, position: Position) -> &mut Self {
+        let position = self.shift.shown(position);
         self.u16(position.x).u16(position.y).u8(position.z)
     }
 
@@ -204,6 +239,24 @@ mod tests {
         assert_eq!(bytes[1..6], [4, 0xFF, 0xFF, 0xFF, 0x7F]);
         let raw = u32::from_le_bytes(bytes[7..11].try_into().unwrap());
         assert_eq!(i64::from(raw) - i64::from(i32::MAX), -4_795_010);
+    }
+
+    #[test]
+    fn places_of_a_copy_are_shown_as_the_original() {
+        let shift = Shift {
+            first: 40_000,
+            x: 10_000,
+            // The copy is north of what it shows.
+            y: 100_u16.wrapping_sub(32_100),
+        };
+        let at = |x, y| Position::new(x, y, 7);
+        assert_eq!(shift.shown(at(42_000, 105)), at(32_000, 32_105));
+        assert_eq!(shift.shown(at(32_000, 105)), at(32_000, 105));
+        assert_eq!(shift.shown(at(0xFFFF, 0x40)), at(0xFFFF, 0x40));
+        assert_eq!(Shift::default().shown(at(42_000, 105)), at(42_000, 105));
+        let mut writer = Writer::shifted(shift);
+        writer.position(at(42_000, 105));
+        assert_eq!(writer.into_bytes(), [0, 125, 0x69, 0x7D, 7]);
     }
 
     #[test]

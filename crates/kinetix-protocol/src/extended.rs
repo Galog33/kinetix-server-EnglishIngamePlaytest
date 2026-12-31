@@ -7,6 +7,7 @@
 
 use crate::{
     guilds::{GUILDS, GuildRequest},
+    instances::{INSTANCES, InstanceRequest},
     sales::{SALES, SaleRequest},
     wire::{Reader, WireError, Writer},
 };
@@ -30,6 +31,7 @@ pub enum ExtendedRequest {
     /// Apart, as it is far larger than all others.
     Guild(Box<GuildRequest>),
     Sale(Box<SaleRequest>),
+    Instance(InstanceRequest),
     /// Something the server does nothing about, such as its language.
     Unknown(u8),
 }
@@ -47,6 +49,10 @@ impl ExtendedRequest {
             },
             SALES => match SaleRequest::read(&text) {
                 Some(request) => Self::Sale(Box::new(request)),
+                None => Self::Unknown(number),
+            },
+            INSTANCES => match InstanceRequest::read(&text) {
+                Some(request) => Self::Instance(request),
                 None => Self::Unknown(number),
             },
             _ => Self::Unknown(number),

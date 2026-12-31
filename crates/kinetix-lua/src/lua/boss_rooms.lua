@@ -14,6 +14,7 @@ local TIME_AFTER = 60 -- seconds to leave once the boss fell
 local rooms = {} -- in the order they were made
 local by_region = {} -- by number of the region
 local fought = {} -- those with a fight going on, as keys
+local offers = {} -- what each leader is asked, by number of the player
 kinetix.boss_rooms = rooms
 
 local known = {
@@ -21,8 +22,11 @@ local known = {
 	lever = 1, action_id = 1, unique_id = 1, places = 1, arrives = 1, scatters = 1,
 	area = 1, areas = 1, region = 1, exit = 1, portal = 1, alone = 1, door = 1, key = 1, lock = 1,
 	level = 1, least = 1, may = 1, team_may = 1, wait = 1, time = 1, time_after = 1, difficulty = 1, closed = 1,
-	began = 1, fell = 1, ended = 1,
+	began = 1, fell = 1, ended = 1, copies = 1,
 }
+
+-- A room with one of these only has copies if it says so with `copies`.
+local own_ways = { "brings", "region", "door", "alone", "key", "began", "fell", "ended" }
 
 local Room = {}
 Room.__index = Room
@@ -116,7 +120,7 @@ function world.boss_room(given)
 	if (given.boss == nil) == (given.name == nil) then
 		error("a room needs a 'boss' or, if none is there, a 'name'", 2)
 	end
-	local room = setmetatable({}, Room)
+	local room = setmetatable({ given = given }, Room)
 	for option, value in pairs(given) do
 		room[option] = value
 	end
@@ -178,6 +182,7 @@ function world.boss_room(given)
 		})
 	end
 	if given.portal then
+		native.way_out_of_room(given.portal.x, given.portal.y, given.portal.z)
 		on.step_in({
 			position = given.portal,
 			run = function(step)
@@ -248,6 +253,7 @@ end
 
 -- Brings a monster that leaves with the fight, wherever it is by then.
 function Room:bring(name, at)
+	at = self:here(at)
 	local monster = world.monster(name, at)
 	-- What it stepped on may have taken it away already.
 	if monster and monster:exists() then
@@ -372,7 +378,11 @@ end
 
 -- What pulling the lever does. With a difficulty, the first time only opens
 -- the window where it is chosen.
-function Room:pull(leader, level)
+--
+-- Where the room may be copied, the leader is asked first: `copy` is what was
+-- chosen, true for a copy and false for the common room.
+function Room:pull(leader, level, copy)
+	local asks = copy == nil and self.copied
 	local team, arrivals = self:team()
 	local takes_part = false
 	for _, player in ipairs(team) do
@@ -382,14 +392,30 @@ function Room:pull(leader, level)
 		return false
 	elseif self.closed then
 		leader:message("The boss is temporarily disabled.")
-	elseif self:is_taken() then
+	elseif not asks and not copy and self:is_taken() then
 		leader:message(("There's already someone fighting with %s."):format(self:title()))
 	elseif self:refuses(leader, team) then
 		return true
 	elseif self.difficulty and not level then
 		kinetix.difficulty.ask(self, leader, team)
+		if asks then
+			self:offer(leader, true)
+		end
 	elseif self:still_waits(leader, team) then
 		return true
+	elseif asks then
+		self:offer(leader)
+	elseif copy then
+		local room, reason = self:open_copy()
+		if not room then
+			leader:message(reason)
+			return true
+		end
+		local _, places = room:team()
+		room:begin(team, places, level)
+		if not room.fight then
+			room:empty()
+		end
 	else
 		self:begin(team, arrivals, level)
 	end
@@ -547,11 +573,203 @@ end
 -- The time is over: everyone goes out.
 function Room:empty()
 	self:finish(self.fight ~= nil and self.fight.won == true)
-	for _, player in ipairs(self.region:players()) do
+	for _, player in ipairs(self.copy and native.players_in_copy(self.copy) or self.region:players()) do
 		player:teleport(self.exit)
 		world.effect(self.exit, "teleport")
 	end
 	self:clear()
+	if self.copy then
+		self:close_copy()
+	end
+end
+
+---------------------------------------------------------------------- copies
+
+local EMPTY_FOR = 60 -- seconds until a copy that nobody is in ends
+local LOOKS_EVERY = 5
+local ASKS_FOR = 30 -- seconds that a leader has to choose
+
+-- What a copy has at a place of the room. In the room itself, and for a place
+-- that is one of the copy already, the same place.
+function Room:here(at)
+	if not self.copy or not at then
+		return at
+	end
+	local x, y, z = native.place_in_copy(self.copy, at.x, at.y, at.z)
+	return x and world.position(x, y, z) or at
+end
+
+local function each_place(value, run)
+	if is_place(value) then
+		return run(value)
+	end
+	local list = {}
+	for index, place in ipairs(value) do
+		list[index] = run(place)
+	end
+	return list
+end
+
+-- Why a room that is in the zone of a boss has no copies.
+local function why_not_copied(room)
+	if not room.copies then
+		if type(room.monsters) == "function" then
+			return "its 'monsters' is a function"
+		end
+		for _, option in ipairs(own_ways) do
+			if room.given[option] ~= nil then
+				return ("it has '%s' and does not say `copies = true`"):format(option)
+			end
+		end
+	end
+	if room.given.region then
+		return "it has a region of its own, and only 'area' or 'areas' can be copied"
+	end
+	local lost
+	local function check(at)
+		if native.boss_area(at.x, at.y, at.z) ~= room.ground then
+			lost = lost or ("the place %d, %d, %d is not in its zone"):format(at.x, at.y, at.z)
+		end
+	end
+	each_place(room.arrives, check)
+	if room.at then
+		check(room.at)
+	end
+	for _, row in ipairs(type(room.monsters) == "table" and room.monsters or {}) do
+		each_place(row.at, check)
+	end
+	return lost
+end
+
+-- Rooms whose zone was painted as one of a boss have copies.
+function kinetix.chart_boss_rooms()
+	for _, room in ipairs(rooms) do
+		local first = room.arrives[1]
+		room.ground = native.boss_area(first.x, first.y, first.z)
+		if room.ground and room.copies ~= false then
+			local reason = why_not_copied(room)
+			room.copied = not reason
+			native.exit_of_area(room.ground, room.exit.x, room.exit.y, room.exit.z)
+			if reason then
+				native.log("warn", ("the room of %s has no instances: %s"):format(room:name(), reason))
+			end
+		end
+	end
+end
+table.insert(kinetix.after_loading, kinetix.chart_boss_rooms)
+
+-- A copy of the room, for one fight. Regions of those that ended are used
+-- again, as a region never goes away.
+function Room:open_copy()
+	local number, reason = native.open_copy(self.ground)
+	if not number then
+		return nil, reason
+	end
+	self.spare = self.spare or {}
+	local region = table.remove(self.spare) or world.region({ areas = {}, bars_servants = true })
+	native.region_of_copy(region.number)
+	local copy = setmetatable({}, Room)
+	for option, value in pairs(self) do
+		copy[option] = value
+	end
+	copy.copy, copy.origin, copy.region, copy.brought = number, self, region, {}
+	copy.fight, copy.timer, copy.copied, copy.spare = nil, nil, nil, nil
+	local function here(at) return copy:here(at) end
+	for _, area in ipairs(self.given.areas or { self.given.area }) do
+		local west, north, east, south, floor, last_floor = unpack(area)
+		local one = here(world.position(west, north, floor))
+		local other = here(world.position(east, south, last_floor or floor))
+		native.region_mark(region.number, one.x, one.y, one.z, other.x, other.y, other.z, true)
+	end
+	copy.at = here(self.at)
+	copy.arrives = each_place(self.arrives, here)
+	if type(self.monsters) == "table" then
+		copy.monsters = {}
+		for index, row in ipairs(self.monsters) do
+			copy.monsters[index] = { row[1], at = each_place(row.at, here), after = row.after }
+		end
+	end
+	by_region[region.number] = copy
+	copy:look(0)
+	return copy
+end
+
+-- Ends a copy that everyone left before its time.
+function Room:look(empty_for)
+	local number = self.copy
+	kinetix.after(LOOKS_EVERY * 1000, function()
+		if self.copy ~= number then
+			return
+		elseif #native.players_in_copy(number) > 0 then
+			return self:look(0)
+		elseif empty_for + LOOKS_EVERY >= EMPTY_FOR then
+			return self:empty()
+		end
+		self:look(empty_for + LOOKS_EVERY)
+	end)
+end
+
+function Room:close_copy()
+	if not native.close_copy(self.copy) then
+		native.log("warn", ("an instance of the room of %s did not close"):format(self:name()))
+	end
+	by_region[self.region.number] = nil
+	native.region_of_copy(self.region.number)
+	table.insert(self.origin.spare, self.region)
+	self.copy = nil
+end
+
+-- Asks the leader where to fight. With `difficulty` the answer is only kept
+-- until the window of it is closed or starts the fight.
+function Room:offer(leader, difficulty)
+	local number = leader:number()
+	local offer = { room = self, difficulty = difficulty, copy = false }
+	offers[number] = offer
+	local taken = self:is_taken() and "Someone is fighting there." or nil
+	native.offer_rooms(leader, self:title(), taken, native.why_no_copy(self.ground), difficulty == true)
+	if not difficulty then
+		kinetix.after(ASKS_FOR * 1000, function()
+			if offers[number] == offer then
+				kinetix.end_room_offer(number)
+			end
+		end)
+	end
+end
+
+-- Asks no more, and tells what the leader had chosen.
+function kinetix.end_room_offer(number)
+	local offer = offers[number]
+	offers[number] = nil
+	local player = offer and native.numbered(number)
+	if player then
+		native.offer_rooms(player)
+	end
+	return offer and offer.copy
+end
+
+function kinetix.hooks.room_choice(who, copy)
+	kinetix.choose_room(who, copy)
+end
+
+-- What the leader answers: true for a copy, false for the common room, nothing
+-- for neither. Tells whether there was a question.
+function kinetix.choose_room(player, copy)
+	local offer = offers[player:number()]
+	if not offer then
+		return false
+	elseif offer.difficulty then
+		offer.copy = copy == true
+		return true
+	end
+	kinetix.end_room_offer(player:number())
+	if copy ~= nil then
+		offer.room:pull(player, nil, copy)
+	end
+	return true
+end
+
+function world.choose_boss_room(player, copy)
+	return kinetix.choose_room(player, copy)
 end
 
 -- The room where a monster that just died ends a fight.
@@ -566,7 +784,8 @@ local function ended_by(who)
 		if not fight.won then
 			if fight.number == number and not room.ends_with then
 				return room
-			elseif fight.last[key:lower()] and room.region:contains(world.position(native.creature_position(who))) then
+			elseif fight.last[key:lower()] and not room.copy == not native.copy_of(who)
+				and room.region:contains(world.position(native.creature_position(who))) then
 				return room
 			end
 		end
@@ -614,12 +833,14 @@ on.login(function(player)
 		return
 	end
 	local at = player:position()
+	local here
 	for _, number in ipairs(native.regions_at(at.x, at.y, at.z)) do
 		local room = by_region[number]
-		if room and not (room.fight and room.fight.team[player:name()]) then
-			player:teleport(room.exit)
-			return
-		end
+		-- In a copy it is in the room that it shows too.
+		here = room and (room.copy or not here) and room or here
+	end
+	if here and not (here.fight and here.fight.team[player:name()]) then
+		player:teleport(here.exit)
 	end
 end)
 

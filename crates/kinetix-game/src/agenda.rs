@@ -52,6 +52,8 @@ pub(crate) enum Due {
     Atlas,
     /// Time to see which events of the year take place.
     Festivals,
+    /// The clock of who is in a copy of the map.
+    Visits,
 }
 
 impl World {
@@ -123,6 +125,7 @@ impl World {
             Due::RaidEnd => self.end_raids(),
             Due::Atlas => self.atlas_clock(),
             Due::Festivals => self.festival_clock(),
+            Due::Visits => self.visit_clock(),
             Due::Fade { item, x, y, z } => {
                 self.fade(
                     item,

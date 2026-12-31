@@ -26,6 +26,7 @@ mod house;
 mod hunt;
 mod imbuing;
 mod inspect;
+mod instances;
 mod items;
 mod login;
 mod map;
@@ -119,6 +120,10 @@ pub use inspect::{
     BlessingsView, Closeness, Inspected, blessings, blessings_dialog, inspection, inspection_state,
     type_names,
 };
+pub use instances::{
+    InstanceDay, InstanceHunt, InstanceOffer, InstanceRequest, InstanceWindow, instance_area,
+    instance_crossed, instance_day, instance_hunts, instance_rooms, instance_window,
+};
 pub use items::{
     ContainerView, PageView, added_to_container, belongings, changed_in_container, container,
     container_closed, empty_slot, item_added, item_changed, page, places_at_hand, raw,
@@ -194,5 +199,5 @@ pub use wheel::{
     altered_spells, gem_offered, gem_revealed, gift_of_life, known_spells, wheel,
 };
 pub use window::WindowAnswer;
-pub use wire::{Reader, WireError, Writer};
+pub use wire::{Reader, Shift, WireError, Writer};
 pub use xtea::XteaKey;

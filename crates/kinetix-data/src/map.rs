@@ -228,6 +228,39 @@ impl BaseMap {
         })
     }
 
+    /// Every place that takes who steps on it to another, by an item of it.
+    pub fn teleports(&self) -> impl Iterator<Item = (Position, Position)> + '_ {
+        let whole = |content| Tile { map: self, content };
+        let leads = |tile: &Tile<'_>| {
+            let mut items = tile.items();
+            items.find_map(|item| item.details?.destination)
+        };
+        // Few of the distinct contents do, and there are far fewer than tiles.
+        let known: HashMap<u32, Position> = (0..)
+            .zip(&self.contents)
+            .filter_map(|(number, content)| Some((number, leads(&whole(content))?)))
+            .collect();
+        let chunks = self.chunk_index.iter();
+        chunks.flat_map(move |(&key, &chunk)| {
+            let slots = self.chunks.get(chunk as usize).into_iter().flatten();
+            let known = &known;
+            let found: Vec<_> = (0_u16..)
+                .zip(slots)
+                .filter_map(|(slot, reference)| Some((slot, *known.get(reference)?)))
+                .collect();
+            let there = found.into_iter();
+            there.map(move |(slot, to)| (place_in_chunk(key, slot), to))
+        })
+    }
+
+    /// Columns of 16x16 cells up to the easternmost tile.
+    #[must_use]
+    pub fn cells_across(&self) -> u16 {
+        let columns = self.chunk_index.keys().map(|&key| key & 0xFFF);
+        let last = columns.max().and_then(|last| u16::try_from(last).ok());
+        last.map_or(0, |last| last + 1)
+    }
+
     /// Where the house with a number is.
     #[must_use]
     pub fn house(&self, id: u32) -> Option<&HouseGround> {
@@ -291,6 +324,16 @@ fn chunk_key(position: Position) -> u32 {
     let column = u32::from(position.x >> CHUNK_BITS);
     let row = u32::from(position.y >> CHUNK_BITS);
     u32::from(position.z) << 24 | row << 12 | column
+}
+
+/// The place that has a key and a slot.
+fn place_in_chunk(key: u32, slot: u16) -> Position {
+    let [z, high, middle, low] = key.to_be_bytes();
+    let column = (u16::from(middle) & 0xF) << 8 | u16::from(low);
+    let row = u16::from(high) << 4 | u16::from(middle >> 4);
+    let side = 1_u16 << CHUNK_BITS;
+    let (x, y) = (slot % side, slot / side);
+    Position::new((column << CHUNK_BITS) + x, (row << CHUNK_BITS) + y, z)
 }
 
 fn slot_in_chunk(position: Position) -> usize {

@@ -59,6 +59,9 @@ pub struct Region {
     pub bars_echoes: bool,
     /// Its monsters are as dangerous as each player chooses.
     pub is_hazardous: bool,
+    /// Its corners are places of a copy of the map. The others are the same in
+    /// every copy.
+    pub is_of_copy: bool,
 }
 
 impl Region {
@@ -71,6 +74,16 @@ impl Region {
     /// Adds, or takes away, all between two corners.
     pub fn mark(&mut self, one: Position, other: Position, inside: bool) {
         self.blocks.push((Block::between(one, other), inside));
+    }
+
+    /// Takes away all that was marked.
+    pub fn clear(&mut self) {
+        self.blocks.clear();
+    }
+
+    /// Whether it has a place, given where that is on the map too.
+    fn has(&self, at: Position, origin: Position) -> bool {
+        self.contains(if self.is_of_copy { at } else { origin })
     }
 }
 
@@ -88,8 +101,9 @@ impl World {
     /// Numbers of the regions with a tile.
     pub fn regions_at(&self, at: Position) -> impl Iterator<Item = usize> + '_ {
         let regions = self.regions.iter().enumerate();
+        let origin = self.true_place(at);
         regions
-            .filter(move |(_, region)| region.contains(at))
+            .filter(move |(_, region)| region.has(at, origin))
             .map(|(number, _)| number)
     }
 
@@ -146,9 +160,6 @@ impl World {
 
     /// Whether the regions let a creature go from its tile to another.
     pub(crate) fn regions_allow(&self, id: CreatureId, to: Position) -> bool {
-        if self.regions.is_empty() {
-            return true;
-        }
         let Some(creature) = self.creature(id) else {
             return true;
         };
@@ -158,11 +169,15 @@ impl World {
         let served = creature.master.and_then(|master| self.creature(master));
         let serves_player = served.is_some_and(|master| master.player().is_some());
         let from = creature.position();
+        if !serves_player && !self.stays_in_instance(from, to) {
+            return false;
+        }
+        let origins = (self.true_place(from), self.true_place(to));
         self.regions.iter().all(|region| {
             if !(region.bars_servants && serves_player || region.keeps_monsters) {
                 return true;
             }
-            let (was, will) = (region.contains(from), region.contains(to));
+            let (was, will) = (region.has(from, origins.0), region.has(to, origins.1));
             !(region.bars_servants && serves_player && will && !was
                 || region.keeps_monsters && was && !will)
         })
@@ -171,10 +186,12 @@ impl World {
     /// Tells the regions a creature left and got into. Someone who appears
     /// comes from nowhere.
     pub(crate) fn cross_regions(&mut self, id: CreatureId, from: Option<Position>, to: Position) {
+        let from = from.map(|from| (from, self.true_place(from)));
+        let origin = self.true_place(to);
         let mut nears_hazard = false;
         for (region, area) in self.regions.iter().enumerate() {
-            let was = from.is_some_and(|from| area.contains(from));
-            let is = area.contains(to);
+            let was = from.is_some_and(|(from, origin)| area.has(from, origin));
+            let is = area.has(to, origin);
             if was != is {
                 nears_hazard |= area.is_hazardous;
                 let entered = is;

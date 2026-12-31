@@ -37,6 +37,13 @@ pub fn add(natives: &Natives<'_>) -> mlua::Result<()> {
             true
         },
     )?;
+    // Forgets what was marked, to be the same region of another copy of the map.
+    natives.change("region_of_copy", |world, region: usize| {
+        if let Some(region) = world.region_mut(region) {
+            region.clear();
+            region.is_of_copy = true;
+        }
+    })?;
     // The difficulty of a region, or none for the usual one.
     natives.change(
         "region_trial",

@@ -60,6 +60,7 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `ends_with` | Nome de quem encerra a luta, quando não é o próprio chefe, ou uma lista de nomes, para chefe que cai em mais de uma forma | o chefe |
 | `difficulty` | `true` abre a janela de dificuldade | sem janela |
 | `closed` | `true` fecha a sala | aberta |
+| `copies` | Se a sala pode ter instâncias, quando a zona dela está pintada no mapa. `true` diz que suas funções também servem numa cópia; `false` impede | só salas sem funções próprias |
 | `alone` | Em vez da alavanca, o lugar de um portal por onde entra uma pessoa só | sem portal |
 | `door` | Em vez da alavanca, uma passagem que se abre por um tempo: `{ at = lugar, shut = item que a fecha, seconds = 8 }`. Sem `shut`, a passagem já está lá e só funciona enquanto aberta. Seu script chama `room:open()` | sem passagem |
 | `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` | Suas funções: no começo, quando o chefe cai e no fim | |
@@ -73,6 +74,7 @@ Quem estiver nos lugares vai junto. O servidor confere o nível e a espera de ca
 | `room:clear()` | Tira os monstros da sala |
 | `room:finish(venceu)` | Dá a luta por acabada, com o tempo para sair |
 | `room:empty()` | Acaba agora e tira todos |
+| `room:here(lugar)` | O mesmo lugar, na sala em que se luta. Numa instância a sala fica em outro ponto do mapa: use em todo lugar escrito nas funções de uma sala com `copies = true` |
 | `room.region` | A região da sala, como em "Regiões", abaixo |
 
 Um chefe, um monstro ou um lugar escrito errado aparece no console assim que o servidor abre.

@@ -5,7 +5,7 @@ use std::collections::HashMap;
 
 use kinetix_core::Position;
 use kinetix_game::{Channel, Creature, CreatureId, Page, World};
-use kinetix_protocol::{Farewell, Knowledge, MAX_PAYLOAD, Writer, sees};
+use kinetix_protocol::{Farewell, Knowledge, MAX_PAYLOAD, Shift, Writer, sees};
 use tokio::sync::mpsc;
 
 use super::{SessionId, guilds::GuildWindow, sales::SaleWindow, session_ended, social::Shown};
@@ -36,6 +36,8 @@ pub struct Session {
     outbox: mpsc::Sender<Vec<u8>>,
     pending: Vec<u8>,
     keeping_up: bool,
+    /// How the client takes places in a copy of the map for the original.
+    shift: Shift,
     pub known: Known,
     /// Chat channels the client has open.
     pub channels: Vec<Channel>,
@@ -51,6 +53,7 @@ pub struct Session {
     pub may_ask_at: u64,
     pub guild_window: GuildWindow,
     pub sale_window: SaleWindow,
+    pub instances: super::instances::InstanceNews,
 }
 
 impl Session {
@@ -62,6 +65,7 @@ impl Session {
             outbox,
             pending: Vec::new(),
             keeping_up: true,
+            shift: Shift::default(),
             known: Known::default(),
             channels: Vec::new(),
             tracks_imbuements: false,
@@ -71,6 +75,7 @@ impl Session {
             may_ask_at: 0,
             guild_window: GuildWindow::default(),
             sale_window: SaleWindow::default(),
+            instances: super::instances::InstanceNews::default(),
         }
     }
 
@@ -84,7 +89,16 @@ impl Session {
         let mut guest = Self::new(self.id, self.outbox.clone());
         guest.sight = Sight::Guest(whom);
         guest.known = known;
+        guest.shift = self.shift;
         guest
+    }
+
+    /// Tells how the client sees places from now on.
+    pub fn shift(&mut self, shift: Shift) {
+        self.shift = shift;
+        for guest in &mut self.guests {
+            guest.shift = shift;
+        }
     }
 
     /// Adds messages to the next frame that are only for this client. Whoever
@@ -93,7 +107,7 @@ impl Session {
         if matches!(self.sight, Sight::Guest(_)) {
             return;
         }
-        let mut writer = Writer::default();
+        let mut writer = Writer::shifted(self.shift);
         write(&mut writer);
         self.append(&writer);
     }
@@ -104,7 +118,7 @@ impl Session {
         if matches!(self.sight, Sight::Of(_)) {
             return;
         }
-        let mut writer = Writer::default();
+        let mut writer = Writer::shifted(self.shift);
         write(&mut writer);
         self.append(&writer);
         for guest in &mut self.guests {
@@ -125,7 +139,7 @@ impl Session {
     }
 
     fn append_seen(&mut self, write: &impl Fn(&mut Writer, &mut Known)) {
-        let mut writer = Writer::default();
+        let mut writer = Writer::shifted(self.shift);
         write(&mut writer, &mut self.known);
         self.append(&writer);
     }
