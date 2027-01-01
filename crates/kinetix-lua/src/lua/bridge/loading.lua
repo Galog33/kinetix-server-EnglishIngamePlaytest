@@ -22,6 +22,7 @@ parts.settings.TOGGLE_GOLD_POUCH_QUICKLOOT_ONLY = nil
 parts.settings.GOLD_POUCH_MODE = { "goldPouchMode", "gold" }
 -- What the engine reads is by kinetix-data/src/rules.rs, with the same values
 -- for what is not said.
+parts.settings.STARTING_TOWN = { "startingTown", "Newhaven" }
 parts.settings.PROTECTION_LEVEL = { "protectionLevel", 8 }
 parts.settings.PREMIUM_BONUS_EXP = { "premiumBonusExp", 0 }
 parts.settings.PREMIUM_BONUS_LOOT = { "premiumBonusLoot", 0 }

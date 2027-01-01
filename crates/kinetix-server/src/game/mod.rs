@@ -82,7 +82,7 @@ use tokio::{
 };
 use tracing::{debug, error, info, warn};
 
-use character::{creature_from, resume, save_of};
+use character::{begin, creature_from, resume, save_of};
 use clients::Clients;
 use line::{Line, Wait};
 pub use line::{RUSH, Room, after_rush};
@@ -1342,6 +1342,7 @@ impl Game {
 
     fn enter(&mut self, mut character: Character, arrival: Arrival) {
         let items = std::mem::take(&mut character.items);
+        begin(&self.world.borrow(), &mut character);
         let temple = self.world.borrow().temple(character.progress.town);
         let creature = creature_from(&character, unix_time());
         // The world may have closed while the character was read.

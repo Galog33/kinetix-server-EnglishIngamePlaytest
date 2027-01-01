@@ -275,6 +275,16 @@ impl World {
         towns.map(|town| (town.id, town.name.as_ref(), town.temple))
     }
 
+    /// The town where new characters begin, if the owner chose one that is on
+    /// the map: its number and temple.
+    #[must_use]
+    pub fn starting_town(&self) -> Option<(u32, Position)> {
+        let (id, _, temple) = self
+            .towns()
+            .find(|&(_, name, _)| *name == *self.rules.starting_town)?;
+        Some((id, temple))
+    }
+
     /// Adds a creature exactly where it says it is.
     pub fn add_creature(&mut self, creature: Creature) -> CreatureId {
         let position = creature.position;

@@ -1528,7 +1528,7 @@ fn boots_that_take_the_heat_count_each_step_on_fire() {
 fn archery(ammunition: u16, count: u16) -> Vec<StoredItem> {
     let quiver = item(QUIVER, slot::RIGHT_HAND, 1);
     let inside = StoredItem {
-        place: kinetix_core::ItemPlace::Inside(quiver.id),
+        place: ItemPlace::Inside(quiver.id),
         ..item(ammunition, 0, count)
     };
     vec![item(BOW, slot::LEFT_HAND, 1), quiver, inside]
@@ -2059,6 +2059,30 @@ fn thrown_weapons_stay_equipped_or_are_consumed_without_ground_drops() {
             }
         }
     }
+}
+
+#[test]
+fn a_refill_moves_legacy_ammunition_into_an_eligible_quiver() {
+    let mut world = world(&[]);
+    let hero = world.add_creature(knight("Hero", 1, 150, at(5, 5)));
+    world.set_vocation(hero, 3);
+    let mut items = archery(DRILL, 5);
+    items.push(item(ARROW, slot::EXTRA, 20));
+    world.equip(hero, items);
+    let inside = world.worn(hero, slot::RIGHT_HAND).unwrap().inside.unwrap();
+    world.equip_by_key(hero, ARROW, None);
+    let saved = world.belongings(hero);
+    let quiver = saved.iter().find(|it| it.type_id == QUIVER).unwrap();
+    let arrow = saved.iter().find(|it| it.type_id == ARROW).unwrap();
+    assert_eq!(arrow.place, ItemPlace::Inside(quiver.id));
+    assert_eq!(world.marks_seen(hero, inside).ammunition, Some(25));
+    world.take_events();
+    world.set_vocation(hero, 4);
+    assert_eq!(world.marks_seen(hero, inside).ammunition, None);
+    assert!(world.take_events().contains(&GameEvent::WornChanged {
+        id: hero,
+        slot: slot::RIGHT_HAND
+    }));
 }
 
 fn duel() -> (World, CreatureId, CreatureId) {

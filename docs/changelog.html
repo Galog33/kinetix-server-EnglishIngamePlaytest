@@ -38,13 +38,25 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
-<li><div><h3>Newhaven, the newcomer island</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>The island where the new characters begin in the official game came to life. The path to Thais was made in play with a night, advancing the goblins and the level; the other vocations passed in automatic testing.</p><ul>
-<li>Upon arrival, the player chooses his vocation in a window and receives her equipment.</li>
-<li> Five residents and a seagull that speaks, with shop, bank and two missions: Gustavo's goblins and Viola's lost book.</li>
-<li>Muglex camp and the haunted mine have monsters, each with their boss.</li>
-<li>On Level 8, Anna's ferry leads to Targuna, and from there a ship goes to Thais.</li>
-<li>Muglex Footman and Muglex Assassin beat weaker and release another loot, as in today's officer.</li>
-<li>The new characters continue to be born where they were born, missing Rosina Island and Legion Helmet's cave, which are not on the map.</li>
+<li><div><h3>Quivers and equipment effects</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>Two fixes from Galog33, verified in game by the upstream developer.</p><ul>
+<li>The ammunition hotkey also refills a quiver with arrows left in the legacy extra body slot.</li>
+<li>Only eligible characters can shoot from a quiver, and its ammunition count disappears when the vocation changes.</li>
+<li>Equipment bonuses are recalculated immediately when level, vocation or region changes. Previously, a reduced spell cooldown could retain its old value.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/pull/11">Quivers</a> and <a href="https://github.com/kinetix-hub/kinetix-server/pull/12">equipment</a>.</p></div></li>
+<li><div><h3>New characters begin in Newhaven</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>Following the official game's replacement of Dawnport with Newhaven. Verified in game by the upstream developer.</p><ul>
+<li>Applies to characters without a vocation who have never entered the game. Existing characters remain at their saved locations.</li>
+<li>Dawnport stays on the map, and characters already there can finish and leave normally.</li>
+<li>The server owner can choose a different starting town.</li>
+</ul>
+</div></li>
+<li><div><h3>Newhaven, the beginner island</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>The island where new characters begin in the official game is now implemented. The upstream developer tested the route to Thais with a knight, advancing the goblin kills and level by command. Other vocations passed automated tests.</p><ul>
+<li>On arrival, the player chooses a vocation in a window and receives its equipment.</li>
+<li>Five residents and a talking seagull, with a shop, bank and two missions: Gustavo's goblins and Viola's lost book.</li>
+<li>The Muglex camp and haunted mine contain monsters and their respective bosses.</li>
+<li>At level 8, Anna's ferry takes players to Targuna, where a ship sails to Thais.</li>
+<li>Muglex Footmen and Assassins deal less damage and have updated loot, as in the current official game. This also applies to Dawnport.</li>
+<li>Rosina's island and the Legion Helmet cave remain absent from the map used by upstream.</li>
 </ul>
 </div></li>
 <li><div><h3>Magics, Monk and Ad Channel</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p> Three contributions from Galog33 have brought the magics closer to the official game. Everything has gone through automatic testing; nothing has been seen at stake yet.</p><ul>

@@ -23,6 +23,18 @@ use super::{exiva, profile};
 /// Where scripts keep the hardest victory over Phosphorus.
 const PHOSPHORUS_RECORD: &str = "totals.phosphorus_record";
 
+/// Sends who was never in the game and has no vocation to where characters
+/// begin. The staff stays where it was put.
+pub fn begin(world: &World, character: &mut Character) {
+    let progress = &mut character.progress;
+    if character.last_login != 0 || progress.vocation != 0 || progress.is_staff {
+        return;
+    }
+    if let Some((town, temple)) = world.starting_town() {
+        (progress.town, progress.position) = (town, temple);
+    }
+}
+
 /// Brings a stored character to life, still without a place in the world.
 pub fn creature_from(character: &Character, now: u64) -> Creature {
     const BASE_SPEED: u32 = 110;

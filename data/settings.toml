@@ -18,6 +18,9 @@ partyShareLootBoosts = false
 partyShareLootBoostsDimishingFactor = 0.7
 
 # Players
+# Where new characters without a vocation begin, by the name of a town of the map;
+# whoever played already stays where it is. "" leaves it to the website that made them.
+startingTown = "Newhaven"
 protectionLevel = 8 # below it, no fights between players
 adventurersBlessingLevel = 21
 familiarTime = 30
