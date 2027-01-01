@@ -55,7 +55,7 @@ spell("Find Person", {
 			-- Hidden, as those behind a Prevail Shield of the Wheel are.
 			return cast:refuse("A player with this name is not online.")
 		end
-		player:message(("%s %s."):format(other:name(), where(player:position(), other:position())), "look")
+		player:message(("%s %s."):format(other:name(), where(player:true_position(), other:true_position())), "look")
 	end,
 })
 
@@ -86,7 +86,7 @@ spell("Find Fiend", {
 	effect = "blue magic",
 	cast = function(cast)
 		local player = cast.player
-		local here, nearest, least = player:position(), nil, nil
+		local here, nearest, least = player:true_position(), nil, nil
 		for _, fiend in ipairs(world.fiendish()) do
 			local at = fiend.creature:position()
 			local far = math.max(math.abs(at.x - here.x), math.abs(at.y - here.y))

@@ -62,7 +62,6 @@ elite_points = 1
 # Experience for each creature a bounty task asks for.
 experience = 15
 weekly_kills = [10, 30]
-weekly_items = [5, 15]
 weekly_points = 25
 # The most experience of a weekly kill task; 0 for no limit.
 weekly_experience = 200000
@@ -76,7 +75,6 @@ bounty_points = 7
 elite_points = 10
 experience = 97.5
 weekly_kills = [30, 60]
-weekly_items = [15, 30]
 weekly_points = 50
 weekly_experience = 800000
 
@@ -89,7 +87,6 @@ bounty_points = 16
 elite_points = 30
 experience = 510
 weekly_kills = [50, 80]
-weekly_items = [30, 50]
 weekly_points = 100
 weekly_experience = 3000000
 
@@ -102,6 +99,5 @@ bounty_points = 27
 elite_points = 60
 experience = 1875
 weekly_kills = [80, 200]
-weekly_items = [50, 100]
 weekly_points = 110
 weekly_experience = 0

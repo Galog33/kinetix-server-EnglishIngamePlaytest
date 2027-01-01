@@ -164,6 +164,50 @@ fn each_hit_takes_a_charge_and_trains() {
 
 #[test]
 #[ignore = "needs the content of the server"]
+fn each_charge_counts_for_the_battle_pass() {
+    let mut game = start();
+    let main = include_str!("../../../data/systems/battle-pass/battle-pass.toml")
+        .replace("enabled = false", "enabled = true");
+    // Only missions that ask for charges, on a season that is on now.
+    let mut missions = String::new();
+    for rank in ["daily", "bronze", "silver", "gold"] {
+        for number in 0..3 {
+            missions += &format!(
+                "[[mission]]\nrank = \"{rank}\"\nkey = \"{rank}-{number}\"\n\
+                 name = \"x\"\ngoal = \"train\"\namount = 100\n"
+            );
+        }
+    }
+    {
+        let mut world = game.world.borrow_mut();
+        // The clock of a test begins in 1970, when there is no calendar yet.
+        world.set_epoch(1_800_000_000);
+        let today = kinetix_core::Moment::of(world.unix_time()).date.plus(-3);
+        let first = format!("{}-{:02}-{:02}", today.year, today.month, today.day);
+        let season = format!(
+            "number = 1\nname = \"x\"\nfirst_day = \"{first}\"\nweeks = 1\nlevels = 9\n\
+             level_points = 100\n{missions}"
+        );
+        let seasons = [("1".to_owned(), season)];
+        let passes = kinetix_data::pass::PassBook::read(&main, &seasons).unwrap();
+        world.passes = std::sync::Arc::new(passes);
+        world
+            .creature_mut(game.player)
+            .unwrap()
+            .player_mut()
+            .unwrap()
+            .vocation = 4;
+    }
+    carry(&mut game, SWORD);
+    train(&mut game, SWORD, 2, DUMMY);
+    game.live(2 * PACE + 100);
+    let mut world = game.world.borrow_mut();
+    let pass = world.battle_pass(game.player).unwrap();
+    assert!(pass.missions.iter().all(|it| it.current == 3), "{pass:?}");
+}
+
+#[test]
+#[ignore = "needs the content of the server"]
 fn a_dummy_on_a_carpet_can_be_used() {
     let mut game = start();
     carry(&mut game, SWORD);

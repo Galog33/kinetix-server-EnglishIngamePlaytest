@@ -6,7 +6,7 @@ local DAWNPORT_TUTORIAL, DAWNPORT, THAIS = 1, 2, "Thais"
 local FREE_TOWNS = {
 	["Ab'Dendriel"] = true, Carlin = true, Kazordoon = true, Thais = true, Venore = true, Rookgaard = true,
 	Dawnport = true, ["Dawnport Tutorial"] = true, ["Island of Destiny"] = true,
-	Newhaven = true, ["Rookgaard Tutorial Island"] = true,
+	Newhaven = true, Targuna = true, ["Rookgaard Tutorial Island"] = true,
 }
 local CITIZEN = { male = 128, female = 136, colours = { 114, 120, 132, 115 } }
 

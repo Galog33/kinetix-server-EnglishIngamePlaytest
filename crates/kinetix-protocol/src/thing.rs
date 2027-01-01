@@ -14,7 +14,7 @@ pub enum ItemExtra {
     Nothing,
     Count(u8),
     Fluid(u8),
-    Container,
+    Container(ContainerMarks),
     Podium(PodiumView),
     Tier(u8),
     /// Charges left, and whether it was never used.
@@ -23,6 +23,20 @@ pub enum ItemExtra {
     Duration(u32, bool),
     /// Item inside a decoration kit.
     DecorationKit(u16),
+}
+
+/// What the client shows over a container. The kinds of things are told one bit
+/// each, by their numbers.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ContainerMarks {
+    /// Kinds of loot that go to it.
+    pub gathers: u32,
+    /// Kinds that go to it from the stash.
+    pub obtains: u32,
+    /// A corpse with something for who sees it.
+    pub has_loot: bool,
+    /// A number written on it: the ammunition in a quiver.
+    pub amount: Option<u32>,
 }
 
 /// What a podium shows on the map.
@@ -137,7 +151,7 @@ impl Writer {
             ItemExtra::Count(value) | ItemExtra::Fluid(value) | ItemExtra::Tier(value) => {
                 self.u8(value)
             }
-            ItemExtra::Container => self.u8(0),
+            ItemExtra::Container(marks) => self.container_marks(marks),
             ItemExtra::Podium(podium) => self
                 .outfit(podium.outfit)
                 .direction(podium.direction)
@@ -147,6 +161,27 @@ impl Writer {
             }
             ItemExtra::DecorationKit(inside) => self.u16(inside),
         }
+    }
+
+    fn container_marks(&mut self, marks: ContainerMarks) -> &mut Self {
+        const GATHERS: u8 = 1;
+        const AMOUNT: u8 = 2;
+        const HAS_LOOT: u8 = 4;
+        const OBTAINS: u8 = 8;
+        let kinds = |kinds| Some(kinds).filter(|&kinds| kinds != 0);
+        // The client reads them in the order of their bits.
+        let numbers = [
+            (GATHERS, kinds(marks.gathers)),
+            (AMOUNT, marks.amount),
+            (OBTAINS, kinds(marks.obtains)),
+        ];
+        let numbers = numbers.into_iter().filter_map(|it| Some((it.0, it.1?)));
+        let shown = numbers.clone().fold(0, |all, it| all | it.0);
+        self.u8(shown | if marks.has_loot { HAS_LOOT } else { 0 });
+        for (_, number) in numbers {
+            self.u32(number);
+        }
+        self
     }
 
     pub fn creature(&mut self, creature: &CreatureView<'_>, knowledge: Knowledge) -> &mut Self {
@@ -332,7 +367,35 @@ mod tests {
         };
         assert_eq!(item(ItemExtra::Nothing), [2, 1]);
         assert_eq!(item(ItemExtra::Count(5)), [2, 1, 5]);
-        assert_eq!(item(ItemExtra::Container), [2, 1, 0]);
+        let container = |gathers, obtains, has_loot| {
+            item(ItemExtra::Container(ContainerMarks {
+                gathers,
+                obtains,
+                has_loot,
+                amount: None,
+            }))
+        };
+        let quiver = |gathers, amount, obtains| {
+            item(ItemExtra::Container(ContainerMarks {
+                gathers,
+                obtains,
+                amount: Some(amount),
+                has_loot: false,
+            }))
+        };
+        assert_eq!(quiver(0, 0, 0), [2, 1, 2, 0, 0, 0, 0]);
+        assert_eq!(
+            quiver(1, 300, 2),
+            [2, 1, 11, 1, 0, 0, 0, 44, 1, 0, 0, 2, 0, 0, 0]
+        );
+        assert_eq!(container(0, 0, false), [2, 1, 0]);
+        assert_eq!(container(0, 0, true), [2, 1, 4]);
+        assert_eq!(container(1 << 31, 0, false), [2, 1, 1, 0, 0, 0, 0x80]);
+        assert_eq!(container(0, 2, false), [2, 1, 8, 2, 0, 0, 0]);
+        assert_eq!(
+            container(1 << 30, 2, false),
+            [2, 1, 9, 0, 0, 0, 0x40, 2, 0, 0, 0]
+        );
         let empty = PodiumView::default();
         let bytes = item(ItemExtra::Podium(empty));
         assert_eq!(bytes, [2, 1, 0, 0, 0, 0, 0, 0, 2, 1]);

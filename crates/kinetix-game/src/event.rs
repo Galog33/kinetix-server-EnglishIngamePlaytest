@@ -365,6 +365,29 @@ pub enum GameEvent {
         id: CreatureId,
         news: crate::RewardNews,
     },
+    /// A player came to the edge of a hunt or left it, or what its window on
+    /// copies of the map shows is another.
+    InstanceNews {
+        id: CreatureId,
+    },
+    /// More or fewer chests of the battle pass wait for a player, or it is in
+    /// another season.
+    PassNews {
+        id: CreatureId,
+    },
+    /// The leader of a team has to choose between the room of a boss and a copy
+    /// of it, `None` if no more. Tells why each may not be chosen now, and
+    /// whether the window of its difficulty is where to do it.
+    RoomsOffered {
+        id: CreatureId,
+        boss: Option<Box<str>>,
+        problems: [Option<Box<str>>; 2],
+        has_difficulty: bool,
+    },
+    /// A player went into a copy of the map, or came out of one.
+    InstanceCrossed {
+        id: CreatureId,
+    },
     /// The Anniversary Calendar opens, or changes.
     CalendarShown {
         id: CreatureId,

@@ -6,7 +6,7 @@ only_born_on_the_map = true
 
 # `never` and `always` here are for every draw; below, for one of them.
 [everywhere]
-# They live only in Dawnport, where nobody returns to.
+# They live only in Dawnport and Newhaven, where nobody returns to.
 never = ["Muglex Clan Footman", "Muglex Clan Assassin"]
 always = []
 

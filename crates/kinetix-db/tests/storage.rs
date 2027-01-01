@@ -8,6 +8,7 @@
 
 use std::{
     env,
+    net::{IpAddr, Ipv4Addr},
     sync::Arc,
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -68,6 +69,8 @@ CREATE TABLE ip_bans (ip INT PRIMARY KEY, reason VARCHAR(255) NOT NULL, banned_a
 CREATE TABLE account_freezes (id INT AUTO_INCREMENT PRIMARY KEY, account_id INT UNSIGNED NOT NULL, level VARCHAR(10) NOT NULL,
   lifted_at TIMESTAMP NULL);
 CREATE TABLE player_namelocks (player_id INT PRIMARY KEY);
+CREATE TABLE player_former_names (name VARCHAR(255) PRIMARY KEY, player_id INT NOT NULL, reserved_until BIGINT NOT NULL,
+  hidden TINYINT(1) NOT NULL DEFAULT 0);
 CREATE TABLE character_options (player_id INT UNSIGNED PRIMARY KEY, account_id INT UNSIGNED NOT NULL,
   hidden TINYINT(1) NOT NULL DEFAULT 0, main TINYINT(1) NOT NULL DEFAULT 0,
   hide_account TINYINT(1) NOT NULL DEFAULT 0);
@@ -86,6 +89,7 @@ CREATE TABLE players (id INT PRIMARY KEY, account_id INT, name VARCHAR(255), del
   skill_shielding INT UNSIGNED DEFAULT 10, skill_shielding_tries BIGINT UNSIGNED DEFAULT 0,
   skill_fishing INT UNSIGNED DEFAULT 12, skill_fishing_tries BIGINT UNSIGNED DEFAULT 0,
   balance BIGINT UNSIGNED DEFAULT 7, lastlogin BIGINT UNSIGNED DEFAULT 1700000000, lastlogout BIGINT UNSIGNED DEFAULT 1700000100,
+  lastip INT UNSIGNED NOT NULL DEFAULT 0,
   skull TINYINT DEFAULT 4, skulltime BIGINT DEFAULT 1900000000,
   blessings1 TINYINT DEFAULT 1, blessings2 TINYINT DEFAULT 0, blessings3 TINYINT DEFAULT 2, blessings4 TINYINT DEFAULT 0,
   blessings5 TINYINT DEFAULT 0, blessings6 TINYINT DEFAULT 0, blessings7 TINYINT DEFAULT 0, blessings8 TINYINT DEFAULT 1);
@@ -111,6 +115,13 @@ impl Fixture {
 
     async fn count(&self, sql: &'static str) -> i64 {
         sqlx::query_scalar(sql).fetch_one(&self.game).await.unwrap()
+    }
+
+    async fn count_website(&self, sql: &'static str) -> i64 {
+        sqlx::query_scalar(sql)
+            .fetch_one(&self.website)
+            .await
+            .unwrap()
     }
 }
 
@@ -162,11 +173,11 @@ async fn from_nothing(fixture: &Fixture) {
     run("DROP TABLE recipes").await;
 
     open().await.unwrap();
-    assert_eq!(tables().await, 6);
+    assert_eq!(tables().await, 7);
     // As if the first start had been interrupted.
     run("DROP TABLE store_history").await;
     let database = open().await.unwrap();
-    assert_eq!(tables().await, 6);
+    assert_eq!(tables().await, 7);
 
     run("INSERT INTO accounts (id, name, password) VALUES (1, 'ana', ''); \
          INSERT INTO players (id, account_id, name, conditions) VALUES (1, 1, 'Ana', ''), (2, 1, 'Bia', ''); \
@@ -256,6 +267,10 @@ async fn scenarios(fixture: Arc<Fixture>) {
     only_the_latest_server_of_the_right_world_writes(&fixture).await;
 }
 
+/// How the website writes it: 0x0201A8C0.
+const HOME: IpAddr = IpAddr::V4(Ipv4Addr::new(192, 168, 1, 2));
+const HOME_NUMBER: u32 = 33_663_168;
+
 fn pass(character: u32) -> Pass {
     Pass {
         character,
@@ -263,6 +278,7 @@ fn pass(character: u32) -> Pass {
         name: String::new(),
         premium_until: 0,
         rank: 1,
+        address: HOME,
     }
 }
 
@@ -568,6 +584,25 @@ async fn a_character_is_read_and_then_saved(fixture: &Fixture) {
         .await
         .unwrap();
     assert_eq!(told, [1]);
+    let from = async || -> Vec<(i32, u32)> {
+        sqlx::query_as("SELECT id, lastip FROM players WHERE lastip <> 0")
+            .fetch_all(&fixture.website)
+            .await
+            .unwrap()
+    };
+    assert_eq!(from().await, [(1, HOME_NUMBER)]);
+    // Another client takes her over, from an address in the higher half.
+    for (address, known) in [
+        ("10.0.0.200", vec![(1, 3_355_443_210)]),
+        ("::ffff:192.168.1.2", vec![(1, HOME_NUMBER)]),
+        // The website knows no address like this one.
+        ("2001:db8::1", vec![]),
+    ] {
+        storage.note_address(1, address.parse().unwrap());
+        // Answered only after that.
+        storage.find("Ana".into()).await.unwrap();
+        assert_eq!(from().await, known, "{address}");
+    }
     drop(storage);
     task.await.unwrap().unwrap();
 }
@@ -786,6 +821,7 @@ async fn guilds_come_back_as_they_were_left(fixture: &Fixture) {
         rank,
         nick: "Fox".into(),
         joined_at: 1_750_000_000,
+        is_held: character == 5,
     };
     let left = |guild, character| GuildChange::Left { guild, character };
     let change = |guilds| Save {
@@ -818,6 +854,7 @@ async fn guilds_come_back_as_they_were_left(fixture: &Fixture) {
         let mut new = knights.members[&1].clone();
         (new.who.name, new.who.account, new.rank) = (name.into(), account, rank);
         (new.nick, new.joined_at) = ("Fox".into(), 1_750_000_000);
+        new.is_held = character == 5;
         (new.who.experience, new.who.achievement_points) = (4200, 0);
         if account == 2 {
             new.who.premium_until = 0;
@@ -1775,14 +1812,18 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
     assert_eq!(row, (until, 30, 30));
     assert_eq!(storage.give_back(number).await, None);
 
-    let taken = storage.charge(to_beto(250, Goods::Name("Ana".into())));
+    let called = |name: &str| Goods::Name {
+        name: name.into(),
+        hides_old: false,
+    };
+    let taken = storage.charge(to_beto(250, called("Ana")));
     assert_eq!(taken.await.unwrap(), Charge::NameTaken);
     // A character of another account is not renamed.
-    let mut foreign = to_beto(250, Goods::Name("Nobody".into()));
+    let mut foreign = to_beto(250, called("Nobody"));
     foreign.character = 1;
     assert_eq!(storage.charge(foreign).await.unwrap(), Charge::Gone);
     assert_eq!(storage.coins(2).await.unwrap(), coins(0, 750));
-    let fine = storage.charge(to_beto(250, Goods::Name("Bento".into())));
+    let fine = storage.charge(to_beto(250, called("Bento")));
     assert_eq!(paid(fine.await.unwrap()).1, coins(0, 500));
     let found = storage.find("Bento".into()).await.unwrap();
     assert!(found.is_none() || found.is_some_and(|it| it.tenant.character == 2));
@@ -1802,8 +1843,44 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
     );
     let progress = &bento.progress;
     assert_eq!(facts.characters, [(progress.vocation, progress.experience)]);
-    let back = storage.charge(to_beto(0, Goods::Name("Beto".into())));
-    paid(back.await.unwrap());
+
+    // The old name is kept for half a year, even from who had it.
+    let days = "SELECT (reserved_until - UNIX_TIMESTAMP()) DIV 86400 FROM player_former_names \
+                WHERE name = 'Beto' AND player_id = 2 AND hidden = 0";
+    let days = fixture.count_website(days).await;
+    assert!((180..=184).contains(&days), "{days}");
+    for (character, account) in [(2, 2), (1, 1)] {
+        let again = Bill {
+            account,
+            character,
+            ..bill(0, called("beto"))
+        };
+        assert_eq!(storage.charge(again).await.unwrap(), Charge::NameTaken);
+    }
+    // Other capital letters leave no name behind.
+    let same = storage.charge(to_beto(0, called("BENTO"))).await.unwrap();
+    paid(same);
+    let all = "SELECT COUNT(*) FROM player_former_names";
+    assert_eq!(fixture.count_website(all).await, 1);
+    // Then it is free, and who must give up a name is not found with it.
+    let over = "UPDATE player_former_names SET reserved_until = UNIX_TIMESTAMP() - 1";
+    sqlx::query(over).execute(&fixture.website).await.unwrap();
+    let back = Goods::Name {
+        name: "Beto".into(),
+        hides_old: true,
+    };
+    paid(storage.charge(to_beto(0, back)).await.unwrap());
+    let hidden = "SELECT COUNT(*) FROM player_former_names WHERE name = 'Bento' AND hidden = 1";
+    assert_eq!(fixture.count_website(hidden).await, 1);
+    assert_eq!(fixture.count_website(all).await, 1);
+    // Without the table of the website, names are changed all the same.
+    let without = "DROP TABLE player_former_names";
+    sqlx::query(without)
+        .execute(&fixture.website)
+        .await
+        .unwrap();
+    paid(storage.charge(to_beto(0, called("Benno"))).await.unwrap());
+    paid(storage.charge(to_beto(0, called("Beto"))).await.unwrap());
     drop(storage);
     task.await.unwrap().unwrap();
 }
@@ -1811,12 +1888,14 @@ async fn what_the_website_keeps_is_sold_at_once(fixture: &Fixture) {
 async fn an_account_has_one_main_character(fixture: &Fixture) {
     let Opened { storage, task, .. } = Storage::start(fixture.database().await).await.unwrap();
     set_coins(fixture, 2, 0, 1_000).await;
-    // Beto has a sister and one who was deleted; he is the main one.
+    // Beto has a sister, one who was deleted and one who is hidden; he is the
+    // main one.
     for query in [
         "INSERT INTO players (id, account_id, name, deletion, vocation, experience) \
-         VALUES (901, 2, 'Berta', 0, 6, 100), (902, 2, 'Gone', 5, 1, 0)",
+         VALUES (901, 2, 'Berta', 0, 6, 100), (902, 2, 'Gone', 5, 1, 0), \
+         (903, 2, 'Hilda', 0, 1, 0)",
         "INSERT INTO character_options (player_id, account_id, hidden, main) \
-         VALUES (2, 2, 1, 1), (1, 1, 0, 1)",
+         VALUES (2, 2, 0, 1), (1, 1, 0, 1), (903, 2, 1, 0)",
     ] {
         let done = sqlx::query(query).execute(&fixture.website).await;
         done.unwrap();
@@ -1840,8 +1919,9 @@ async fn an_account_has_one_main_character(fixture: &Fixture) {
             ..bill(250, Goods::Main(name.into()))
         })
     };
-    // Not of the account, deleted, unknown, or already the main one: free.
-    for name in ["Ana", "Gone", "Nobody", "Beto"] {
+    // Not of the account, deleted, unknown, hidden, or already the main one:
+    // free.
+    for name in ["Ana", "Gone", "Nobody", "Hilda", "Beto"] {
         assert_eq!(choose(name).await.unwrap(), Charge::Gone, "{name}");
     }
     assert_eq!(storage.coins(2).await.unwrap(), coins(0, 1_000));
@@ -1860,12 +1940,13 @@ async fn an_account_has_one_main_character(fixture: &Fixture) {
     .unwrap();
     let expected = [
         (1, 1, false, true),
-        (2, 2, true, false),
+        (2, 2, false, false),
         (901, 2, false, true),
+        (903, 2, true, false),
     ];
     assert_eq!(options, expected);
     for query in [
-        "DELETE FROM players WHERE id IN (901, 902)",
+        "DELETE FROM players WHERE id IN (901, 902, 903)",
         "DELETE FROM character_options",
     ] {
         let done = sqlx::query(query).execute(&fixture.website).await;
@@ -2519,6 +2600,7 @@ async fn converted_characters_are_whole() {
             name,
             premium_until: 0,
             rank: 1,
+            address: HOME,
         };
         let first = storage.load(pass.clone()).await.unwrap();
         assert_eq!(i64::try_from(first.items.len()).unwrap(), items, "{id}");

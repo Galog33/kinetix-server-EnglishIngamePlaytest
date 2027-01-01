@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Features - Kinetix Server</title>
 <meta name="description" content=" Everything Kinetix Server already does, what has been proven in play and what is still missing.">
-<meta property="og:title" content="Funcionalidades - Kinetix Server">
+<meta property="og:title" content="Features - Kinetix Server">
 <meta property="og:description" content=" Everything Kinetix Server already does, what has been proven in play and what is still missing.">
 <meta property="og:image" content="https://kinetix-hub.github.io/kinetix-server/img/capa.png">
 <meta property="og:type" content="website">
@@ -65,7 +65,7 @@
 </div></article>
 <article><div><h3>Outfit memorial</h3><span class="s full">Verified in game</span></div><div><p>It shows who won the Golden Outfit and the Royal Costume and how much each part cost.</p>
 </div></article>
-<article><div><h3> Shortcuts, sorting and quick collection</h3><span class="s full">Verified in game</span></div><div><p>Use and equip items by key or by the action bar, sort backpacks and collect the loop with one click for the chosen backpack of each category.</p>
+<article><div><h3>Shortcuts, sorting and quick collection</h3><span class="s full">Verified in game</span></div><div><p>Use and equip items by key or by the stock bar, sort backpacks and collect the loot with one click for the chosen backpack of each category. The body that still has something for you or for your party shines, the backpack shows the categories it receives and the quiver, how many shots are left.</p>
 </div></article>
 <article><div><h3>Gold Pouch and Loot Pouch</h3><span class="s full">Verified in game</span></div><div><p>The store pouch holds coins in pages and always occupies the first store inbox slot. The owner can convert it to a Loot Pouch: quick loot stores any eligible loot in it, and The Lootmonger buys the contents together. The modes can be switched at any time without losing stored items.</p>
 <p class="note">Purchases, coins, payments, quick loot, pages, selling, death and mode switching were verified in game. A pouch containing 2,000 items has only been tested automatically.</p>
@@ -117,6 +117,9 @@
 <article><div><h3>Soulpit and Animus Mastery</h3><span class="s full">Verified in game</span></div><div><p>A core of soul in the obelisk opens the arena against his creature, for up to five players. Whoever wins the four waves wins her mastery, with more experience forever.</p>
 <p class="note">The fight, mastery and bonus were proved in play with two players. The soulseals window as well. The exchange of cores, falls and powers of the last creature only went through automatic testing.</p>
 </div></article>
+<article><div><h3> Hunt and boss bodies</h3><span class="s full">Verified in game</span></div><div><p>A copy of the Hunt or the Boss Room only for you or your group. Near the Hunt edge appears a bar to enter, and you continue in the same place, without portal. At the boss lever, the leader chooses between the common room and the instance. A line on the floor and the minimap shows how far it goes. A side window shows the time of the day and, from anywhere, lets restore the hours and experience. The server owner paints the areas in the map editor and changes time, prices and limits in one <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/instances/README.md">simple file</a>.</p>
+<p class="note">Missing: Chief rooms with their own mechanics still only use the common room. The choice in the difficulty window, the second half of the time and the place saved from those who leave the game went through only automatic testing.</p>
+</div></article>
 <article><div><h3>Echo Raids and Echo Wardens</h3><span class="s full">Verified in game</span></div><div><p> Echoes stopped in hunting areas call a small raid of the same creature when someone steps on them. Some come with an Echo Warden, which strengthens the others and leaves guaranteed prizes.</p>
 <p class="note">An echo with Echo Warden, the prizes and the mark on the bestiary were proved in play with two players. The other formations, the return of echoes and those who stand in place of dead creatures have only undergone automatic testing.</p>
 </div></article>
@@ -142,7 +145,7 @@
 <article><div><h3>On-screen Warnings</h3><span class="s half">Automated testing</span></div><div><p> Automatic tracks and captures when rising level or skill, conquering something, meeting a creature, winning a boss, winning clothes and riding, dying or being attacked by another player.</p>
 </div></article>
 <article><div><h3>Bestiary, charms and pestiary</h3><span class="s full">Verified in game</span></div><div><p>Progress per creature, 25 charms with three levels, selected bosses, and the creature and boss of the day. All 845 creatures listed by the official 15.40 client exist here.</p>
-<p class="note">Remaining work: 70 creatures live in areas that the map does not yet include, and approximately 40 bosses cannot yet spawn. The comparison against the client is automated.</p>
+<p class="note"> There are 70 creatures left yet to be born: part of their areas is already on the map, but empty, and about 40 bosses still have no way of showing up. Comparing with the client is done by automatic testing.</p>
 </div></article>
 <article><div><h3>Achievements</h3><span class="s half">Automated testing</span></div><div><p>You win for clothes, riding, hunting, travel, missions and bestiary. The list and what each asks stay in <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/achievements/README.md"> simple files</a>.</p>
 <p class="note">Remaining work: 56 achievements are still unobtainable, most belonging to old events or locations missing from the map.</p>
@@ -150,7 +153,10 @@
 <article><div><h3>Prey</h3><span class="s full">Verified in game</span></div><div><p>Three slots with damage, defence, experience or loot bonuses against a chosen monster. Eligible creatures match the official client.</p>
 </div></article>
 <article><div><h3>Task Board</h3><span class="s full">Verified in game</span></div><div><p>Hunting tasks, with the elite option, tasks of the week and the point shop. Only those who have the task see the mark on the monster. Difficulties, prizes and prices stay in <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/task-board/README.md"> simple files</a>.</p>
-<p class="note">The delivery of items, the improvement of the talisman and the purchases of the dot shop went through only automatic testing.</p>
+<p class="note"> From the talisman, the extra damage and the theft of life went only by automatic testing.</p>
+</div></article>
+<article><div><h3>Passe de batalha</h3><span class="s full">Verified in game</span></div><div><p>A season with day and week missions, which give points to walk through a 60-level path. Each level can have a free chest and another Premium. After the last one, the points are worth in the pass store. Everything stays in a window of our client. It does not exist in the official game and is turned off: the server owner chooses when to turn on, and creates each season in one <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/battle-pass/README.md">simple file</a>.</p>
+<p class="note">Shopping at the pass store and the end of the season went through just automatic testing.</p>
 </div></article>
 <article><div><h3>Imbuements</h3><span class="s full">Verified in game</span></div><div><p> Temporary improvements in equipment, made at the altar or with parchment.</p>
 </div></article>
@@ -172,7 +178,7 @@
 </div></article>
 <article><div><h3>Database</h3><span class="s full">Verified in game</span></div><div><p>Deposit, withdraw and exchange coins. Balance returns equal after restarting the server.</p>
 </div></article>
-<article><div><h3>Deposit, stash and mail</h3><span class="s full">Verified in game</span></div><div><p>Store items in cities, see how many there are when you get close to the closet, look for any of them, gather material in the supply stash and send letters and packages, even for those who are out of the game.</p>
+<article><div><h3>Deposit, stash and mail</h3><span class="s full">Verified in game</span></div><div><p>Store items in cities, see how many there are when you get close to the closet, look for any of them, gather new material and equipment in the stash and send letters and packages, even for those who are out of the game.</p>
 </div></article>
 <article><div><h3>Market</h3><span class="s full">Verified in game</span></div><div><p> Purchase and sale offers that complete even with the other player out of the game. Tibia Coins transferable are also sold and purchased by gold, and the store&#x27;s history shows the details of each sale.</p>
 <p class="note">Proven with two clients buying and selling items and coins.</p>
@@ -193,12 +199,12 @@
 <p class="note">The silence on the Help channel only went through automatic testing.</p>
 </div></article>
 <article><div><h3>Team commands</h3><span class="s full">Verified in game</span></div><div><p>Be invisible to the players (<i>/ghost</i>), mute (<i>/mute</i>), see who plays from the same address (<i>/mc</i>), record everything (<i>/save</i>), clean the floor (<i>/clean</i>), open, close or shut down the world, create items and monsters, travel and take care of characters. Each command checks what it receives, exists only for those who have the job and is noted with the name of the person who used it.</p>
-<p class="note"> Most of it only went through automatic testing, one command at a time, on the actual map. Missing: reload scripts with the open server.</p>
+<p class="note"> Most of it only went through automatic testing, one command at a time, on the real map.</p>
 </div></article>
 <article><div><h3>Watching a player live</h3><span class="s full">Verified in game</span></div><div><p>For staff: <i>/spy name</i> shows what the player sees in real time: the surrounding map, health, items, open backpacks and nearby conversations. The player is unaware. <i>/spy cancel</i> returns staff to their body at its original location. If the player logs out, the return is automatic.</p>
 <p class="note">Private conversations, channels and windows such as the store and market are not shown. Verified only with OTClient. Still missing: opening the broadcast to other players.</p>
 </div></article>
-<article><div><h3> Frozen bans and accounts</h3><span class="s full">Verified in game</span></div><div><p>The team bane for the game with <i>/ban</i>, <i>/ipban</i>and<i>/unban</i>. Who is banned leaves on time and does not enter again until the deadline expires. What is decided on the site also applies: banishment of the account or the address and frozen account remove from the game in up to 30 seconds.</p>
+<article><div><h3>Frozen bans and accounts</h3><span class="s full">Verified in game</span></div><div><p>The team bane for the game with <i>/ban</i>, <i>/ipban</i> and <i>/unban</i>. Who is banned leaves on time and does not enter again until the deadline expires. What is decided on the site also applies: banishment of the account or address and frozen account remove from the game in up to 30 seconds. The site panel shows which address each character entered last.</p>
 <p class="note">The ban on address and frozen account only in the economy have passed automatic testing.</p>
 </div></article>
 <article><div><h3>Complaint</h3><span class="s full">Verified in game</span></div><div><p>The player denounces a speech, a written text, a game name or a game error. The server stores what was actually said without relying on what the client sends. The team reads and resolves everything in play, with <i>/reports</i>.</p>
@@ -212,7 +218,7 @@
 <article><div><h3>Group finder</h3><span class="s full">Verified in game</span></div><div><p>Announce a group with levels, vocations, vacancies and hours, receive requests and talk on the group channel.</p>
 </div></article>
 <article><div><h3>Guilds</h3><span class="s full">Verified in game</span></div><div><p>Everything is available in our client window: founding, searching for guilds, applying, inviting, assigning ranks and titles, managing the bank, reading the log and creating an emblem. The leader sets automatic promotion goals and the guild announces events for members or everyone. The leader declares wars with a duration, kill limit and gold fees, negotiates terms and can surrender. The channel opens on login and accepts guests.</p>
-<p class="note">The server owner turns the rules on, off and adjusts them in a <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. Founding, applications, ranks, titles, bank, wars with fees, surrender, disbanding, events and level-based automatic promotion were verified in game. Invitations, leader elections, deadlines, exiva, healing and walls during wars have automated tests only. Other clients do not have the window. The guild forum, hosted on the official game's website, is absent.</p>
+<p class="note">The server owner turns the rules on, off and adjusts them in a <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/guilds/README.md">simple file</a>. Founding, candidacy, title, bank, war with fees, surrender, undo, events and automatic promotion by level, with a member taken from it, have been proven in play. Invitations, leader election, deadlines, exiva, cure and walls in war have only automatic testing. Anyone using another client does not have the window. The guild forum, which in the official stays on the site, does not exist.</p>
 </div></article>
 <article><div><h3> Friends of the account</h3><span class="s full">Verified in game</span></div><div><p> Through the Social window, accounts invite each other and become friends, in three groups: contact, friend and close friend. Each account chooses what each group and the unknowns see from it, hides insignia and blocks those who do not want.</p>
 </div></article>
@@ -231,6 +237,9 @@
 </div></article>
 <article><div><h3>Passages, levers and elevators</h3><span class="s full">Verified in game</span></div><div><p>Portals, wells and other passages are on a simple list, with the destination and who can pass: level, vocation, premium or mission. There&#x27;s <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/passages/README.md">a guide</a> . . Also the elevators, the wagons, the altars of the elements, the guild of the adventurers, Dawnport, Roshamuul Prison and Mummy&#x27;s Curse.</p>
 <p class="note">It is missing: most of the passages, the wagons, the Rathleton elevators, the prison has only passed automatic testing on the real map. A second Rathleton elevator still does not move, the return shortcuts chosen in Rathleton voting are still missing, and an Oskayat rope leads nowhere. Thais arena, which the officer took, has not returned.</p>
+</div></article>
+<article><div><h3>Newhaven, the newcomer island</h3><span class="s full">Verified in game</span></div><div><p> Those who arrive choose their vocation in a window, gain their equipment and go to the village. There are shop, bank and two missions, a camp of goblins and a haunted mine, each with their boss. On level 8, the ferry takes to Targuna, and from there a ship goes to Thais. Those who still have no vocation can go to Rookgaard with the seagull.</p>
+<p class="note">Missing: the new characters are not yet born there. Rosina Island, with the tutorial, and Legion Helmet Cave are not on the map. At stake was made the way with a knight, from the arrival to Thais, with the count of goblins and the level advanced by command; the other vocations only passed in automatic test, and the two bosses were not faced. Targunna has not yet monsters or residents, except the captain of the ship.</p>
 </div></article>
 <article><div><h3> Chiefs with tricks and routines of the world</h3><span class="s full">Verified in game</span></div><div><p>Omrafir, The Pale Count, Zavarash, Gaz&#x27;haragoth and others do what players tell of each match. Rashid changes town every day, the rented horses return to the station and Dawnport warns the time to leave. As <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/free-quests/README.md"> questions that are already open</a> and <a href="https://github.com/kinetix-hub/kinetix-server/blob/main/data/systems/ambience/README.md"> sounds of cities</a>are stored in simple lists.</p>
 <p class="note">Missing: Omrafir, The Pale Count, Zavarash, Rashid, the premium-free entry and open quests were seen. The others have only passed automatic testing on the real map. The last form of Death Priest Shargon minions is not yet available.</p>
@@ -272,7 +281,7 @@
 </div></article>
 <article><div><h3> Connection protections</h3><span class="s half">Automated testing</span></div><div><p> Limit of connections by address, maximum time of sending and cutting of those who do not follow the rhythm of the messages.</p>
 </div></article>
-<article><div><h3>Server fees</h3><span class="s half">Automated testing</span></div><div><p> Experience by level range, skill, magic, loot, bestiary and proficiency can be adjusted in configuration.</p>
+<article><div><h3>Server fees</h3><span class="s half">Automated testing</span></div><div><p> Experience by level range, skill, magic, loot, bestiary, proficiency and the speed with which monsters return can be adjusted in the configuration. You can also give a bonus to those who have Premium and change the minimum level to fight with players, the deaths to the red skull, the limit of the deposit and if there are echoes on the map. Without touching anything, everything is like in the official game.</p>
 </div></article>
 </section><section class="group" id="falta"><h2>What remains</h2>
 <article><div><h3> Preparation to open to the public</h3><span class="s none">Remaining work</span></div><div><p>Long trial with real players and final conference of each system with the official client.</p>

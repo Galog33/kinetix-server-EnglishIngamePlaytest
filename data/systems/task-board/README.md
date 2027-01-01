@@ -15,7 +15,7 @@
 - ** Shut it down:** `enabled = false` em `task-board.toml`.
 - **More or less monsters:** `kills` (hunting) and `weekly_kills` (week) each `[[difficulty]]`, sempre `[mínimo, máximo]`.
 - ** Sell something new:**  copy one `[[offer]]` em `shop.toml`. Serves item, object for the house, mount, clothing or addon.
-- ** Ask for another item:** add his number in `deliveries.toml`. A task can ask for a hundred of an item: avoid the expensive ones.
+- **Pedir outro item, ou outra quantidade:** em `deliveries.toml` Put his number in the right number group, the expensive items stay in the groups of few units.
 
 The customer has four difficulties, no more and no less. The wheel's promotion points and the three elite offers are always in the store.
 

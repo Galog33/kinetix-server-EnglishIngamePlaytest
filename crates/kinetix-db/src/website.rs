@@ -10,12 +10,13 @@ use sqlx::MySqlPool;
 use tracing::info;
 
 /// Every table of the file below.
-const SHARED: [&str; 6] = [
+const SHARED: [&str; 7] = [
     "accounts",
     "players",
     "account_sessions",
     "account_bans",
     "player_namelocks",
+    "player_former_names",
     "store_history",
 ];
 const TABLES: &str = include_str!("website.sql");

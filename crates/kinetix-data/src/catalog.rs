@@ -23,6 +23,10 @@ pub enum Service {
     PreyCards,
     PreySlot,
     RewardTokens,
+    /// The premium battle pass of the season that goes on.
+    BattlePass,
+    /// Levels of that pass, near the end of the season.
+    BattlePassLevel,
     CharmExpansion,
     WeeklyTasks,
     AllBlessings,

@@ -17,7 +17,10 @@ on.use({
 	type = TEMPLE_SCROLL,
 	run = function(use)
 		local player = use.player
-		if not player:may_leave() then
+		if player:in_instance() then
+			world.effect(player:position(), "poff")
+			return player:refuse("You cannot use this to leave an instance.")
+		elseif not player:may_leave() then
 			world.effect(player:position(), "poff")
 			return player:refuse("You can't use this when you're in a fight.")
 		end

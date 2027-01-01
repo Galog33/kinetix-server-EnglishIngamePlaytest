@@ -17,6 +17,7 @@ use crate::{
     item::Place,
     monster::Drop,
     party::PartyId,
+    pass::Deed,
     pvp::Skull,
     reward::Draw,
     toll::Verdict,
@@ -174,7 +175,9 @@ impl World {
     pub fn return_place(&self, id: CreatureId) -> Option<Position> {
         let creature = self.creature(id)?;
         let returns_to = creature.player().and_then(|player| player.returns_to);
-        Some(returns_to.unwrap_or(creature.position))
+        // A copy is not there forever.
+        let edge = || self.way_out_of(creature.position);
+        Some(returns_to.or_else(edge).unwrap_or(creature.position))
     }
 
     /// What a monster gives: experience to all who hurt it and a corpse.
@@ -215,7 +218,16 @@ impl World {
                 }
             }
         }
+        let is_influenced = self.forge_stacks(id) > 0 || self.is_fiendish(id);
         for &hunter in &hunters {
+            if !is_uncounted {
+                let kind = &kind;
+                let deed = Deed::Killed {
+                    kind,
+                    is_influenced,
+                };
+                self.advance_pass(hunter, deed, 1);
+            }
             let twice = kind.boss.is_none() && self.learns_twice(hunter);
             let times = self.rates.bestiary * if twice { 2 } else { 1 };
             let times = times * self.betterment(hunter);
@@ -303,29 +315,27 @@ impl World {
                 .iter()
                 .map(|(more, _)| 1.0 + f64::from(*more) / 10_000.0)
                 .product::<f64>();
+            let luck = luck * owner.map_or(1.0, |(owner, _, _)| self.premium_loot(owner));
+            let instance = self.instance_loot(position);
             let by_gut = self.fill(
                 container,
                 &kind.loot,
                 0,
                 Draw {
                     gut,
-                    factor: self.festivity.loot() * luck,
+                    factor: self.festivity.loot() * luck * instance,
                     ..Draw::usual()
                 },
             );
             if by_gut && let Some((owner, _, _)) = owner {
                 self.note_charm(owner, crate::Charm::Gut, 0);
             }
-            if let Some((type_id, count)) = self.slivers_of(id)
-                && let Some(slivers) = self.create_item(type_id, count)
-            {
-                let _ = self.leave_inside(container, slivers);
-            }
+            self.leave_slivers(id, container, self.festivity.loot() * luck * instance);
             self.fill_with_gems(id, kind.boss.map(|boss| boss.rank), container);
             if let Some((owner, _, _)) = owner {
                 let is_common = kind.boss.is_none();
-                let again = (race, is_common, luck);
-                let mut reasons = self.fill_again(owner, again, &kind.loot, container);
+                let again = (race, is_common, luck * instance);
+                let mut reasons = self.fill_again((owner, id), again, &kind.loot, container);
                 reasons.extend(bonuses.into_iter().map(|(_, text)| text));
                 if !reasons.is_empty() {
                     let text = Attribute::Text(reasons.join(", ").into());
@@ -582,7 +592,7 @@ impl World {
     /// defeated it.
     fn fill_again(
         &mut self,
-        owner: CreatureId,
+        (owner, victim): (CreatureId, CreatureId),
         (race, is_common, factor): (u16, bool, f64),
         loot: &[Drop],
         container: crate::ContainerId,
@@ -618,6 +628,7 @@ impl World {
                 ..Draw::usual()
             };
             self.fill(container, loot, 0, draw);
+            self.leave_slivers(victim, container, self.festivity.loot() * factor);
         }
         reasons
     }

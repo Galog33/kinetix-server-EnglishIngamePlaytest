@@ -3,7 +3,7 @@
 
 //! The window of imbuements and the list of those a player wears.
 
-use kinetix_core::Spot;
+use kinetix_core::{Position, Spot};
 
 use crate::{
     ItemView,
@@ -32,6 +32,14 @@ pub enum ImbuingRequest {
 }
 
 impl ImbuingRequest {
+    /// The place of the map that it speaks of.
+    pub(crate) fn place_mut(&mut self) -> Option<&mut Position> {
+        match self {
+            Self::Choose { spot, .. } => spot.tile_mut(),
+            _ => None,
+        }
+    }
+
     pub(crate) fn read(opcode: u8, reader: &mut Reader<'_>) -> Result<Self, WireError> {
         Ok(match opcode {
             0x60 => Self::Track(reader.u8()? != 0),

@@ -35,6 +35,21 @@ pub struct Assigned {
     pub for_loot: bool,
 }
 
+impl Handling {
+    /// The place of the map that it speaks of.
+    pub(crate) fn place_mut(&mut self) -> Option<&mut Position> {
+        match self {
+            Self::Rotate((spot, ..))
+            | Self::Loot {
+                target: (spot, ..), ..
+            }
+            | Self::Assign(_, (spot, ..)) => spot.tile_mut(),
+            Self::Browse(at) => Some(at),
+            _ => None,
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Handling {
     Equip {

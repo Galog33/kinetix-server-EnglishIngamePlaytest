@@ -133,7 +133,7 @@ impl Game {
         };
         let mut report = Report {
             reporter: (character, creature.name.to_string()),
-            position: creature.position(),
+            position: world.true_place(creature.position()),
             ..Report::default()
         };
         let outcome = match request {

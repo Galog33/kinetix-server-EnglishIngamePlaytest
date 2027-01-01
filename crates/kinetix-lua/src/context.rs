@@ -9,6 +9,7 @@ use std::{
 };
 
 use kinetix_core::{Element, Position, Spot};
+use kinetix_data::items::Role;
 use kinetix_game::{
     CreatureId, GameEvent, Hurt, ItemHandle, Period, Refusal, Trigger, UseOn, UseOrder, World,
 };
@@ -369,7 +370,18 @@ impl Context {
         let Some(pointed) = pointed else {
             return self.world().refuse(id, Refusal::NotPossible);
         };
-        let handler = self.registry.borrow().find(Event::Use, &pointed.marks);
+        // Scripts know places of the map, also for who is in a copy of it.
+        let (marks, has_quests) = {
+            let world = self.world();
+            let place = pointed.marks.position;
+            let here = place.or_else(|| Some(world.creature(id)?.position()));
+            let marks = kinetix_game::Marks {
+                position: place.map(|at| world.true_place(at)),
+                ..pointed.marks
+            };
+            (marks, here.is_none_or(|at| world.has_quests_at(at)))
+        };
+        let handler = self.registry.borrow().find(Event::Use, &marks);
         let Some(handler) = handler else {
             return self.world().use_unscripted(id, order, may_walk, now);
         };
@@ -381,6 +393,10 @@ impl Context {
             Ok(true) => {}
             Ok(false) => return,
             Err(reason) => return self.world().refuse(id, reason),
+        }
+        let is_of_quest = self.registry.borrow().is_particular(Event::Use, &marks);
+        if is_of_quest && !has_quests || self.aims_at_quest(id, &order) {
+            return self.world().refuse(id, Refusal::NoQuestsHere);
         }
         let (item, target) = {
             let mut world = self.world();
@@ -434,22 +450,63 @@ impl Context {
         }
     }
 
+    /// Whether something would be used on a part of a quest, in a copy of the
+    /// map without them. Marks on doors only tell who may pass.
+    fn aims_at_quest(&self, id: CreatureId, order: &UseOrder) -> bool {
+        let UseOn::Thing {
+            spot,
+            stack,
+            type_id,
+        } = order.on
+        else {
+            return false;
+        };
+        let world = self.world();
+        if matches!(spot, Spot::Tile(at) if world.has_quests_at(at)) {
+            return false;
+        }
+        let aimed = world.aimed_item(id, spot, stack, type_id);
+        aimed.is_some_and(|aimed| {
+            let marks = aimed.marks;
+            let kind = world.item_types().get(marks.type_id);
+            let is_door = kind.is_some_and(|it| it.role == Role::Door);
+            let is_there = matches!(spot, Spot::Tile(_));
+            is_there && !is_door && (marks.action_id | marks.unique_id) != 0
+        })
+    }
+
     fn answer_step(&self, lua: &Lua, event: Event, id: CreatureId, at: Position, from: Position) {
         let answers: Vec<(u32, Option<ItemHandle>)> = {
             let registry = self.registry.borrow();
             let mut world = self.world();
-            let place = registry.at(event, at).map(|handler| (handler.number, None));
+            let has_quests = world.has_quests_at(at) || registry.is_way_out(world.true_place(at));
+            let place = registry.at(event, world.true_place(at));
+            let mut skipped = !has_quests && place.is_some();
+            let place = place.filter(|_| has_quests);
+            let place = place.map(|handler| (handler.number, None));
             let found: Vec<_> = world
                 .marks_at(at)
                 .enumerate()
                 .filter_map(|(index, marks)| {
-                    let marks = kinetix_game::Marks {
+                    let mut marks = kinetix_game::Marks {
                         position: None,
                         ..marks
                     };
+                    if !has_quests && registry.is_particular(event, &marks) {
+                        skipped = true;
+                        (marks.action_id, marks.unique_id) = (0, 0);
+                    }
                     Some((registry.find(event, &marks)?.number, index))
                 })
                 .collect();
+            let is_player = world.creature(id).is_some_and(|it| it.player().is_some());
+            if skipped && event == Event::StepIn {
+                // Whoever the script would turn back is not taken on either.
+                world.hold_back(id);
+                if is_player {
+                    world.refuse(id, Refusal::NoQuestsHere);
+                }
+            }
             let items = found.into_iter().filter_map(|(number, index)| {
                 let pointed = world.point_at(at, index)?;
                 Some((number, Some(world.hold(&pointed)?)))
@@ -536,13 +593,19 @@ impl Context {
         let there: Vec<_> = {
             let mut world = self.world();
             let registry = self.registry.borrow();
-            let place = registry.at(event, at).map(|handler| (handler.number, None));
+            let has_quests = world.has_quests_at(at);
+            let place = registry.at(event, world.true_place(at));
+            let place = place.filter(|_| has_quests);
+            let place = place.map(|handler| (handler.number, None));
             let found = world.marks_at(at).enumerate();
             let found = found.filter_map(|(index, marks)| {
-                let marks = kinetix_game::Marks {
+                let mut marks = kinetix_game::Marks {
                     position: None,
                     ..marks
                 };
+                if !has_quests {
+                    (marks.action_id, marks.unique_id) = (0, 0);
+                }
                 Some((registry.find(event, &marks)?.number, index))
             });
             let found: Vec<_> = found.collect();

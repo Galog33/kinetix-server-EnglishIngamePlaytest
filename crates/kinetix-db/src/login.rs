@@ -26,6 +26,8 @@ pub struct Pass {
     pub premium_until: u32,
     /// What the account may do: 1 is any player, 6 has every command.
     pub rank: u8,
+    /// Where the client comes from.
+    pub address: IpAddr,
 }
 
 /// Why a character cannot enter the world.
@@ -89,6 +91,7 @@ impl Database {
             name: row.try_get("name")?,
             premium_until: number(&row, "lastday")?,
             rank: number(&row, "type")?,
+            address,
         };
 
         if pass.rank < STAFF

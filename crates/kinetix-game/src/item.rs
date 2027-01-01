@@ -187,6 +187,10 @@ impl ItemRef<'_> {
                 .and_then(|inside| u16::try_from(inside).ok())
                 .unwrap_or(0),
             stand: attributes.and_then(kinetix_core::Stand::read),
+            inside: match self {
+                Self::Map(_) => None,
+                Self::Own(item) => item.contents,
+            },
         }
     }
 }
@@ -202,6 +206,8 @@ pub struct Look {
     pub packed: u16,
     /// What a podium has on it.
     pub stand: Option<kinetix_core::Stand>,
+    /// What it has inside, whose marks depend on who sees it.
+    pub inside: Option<ContainerId>,
 }
 
 /// The containers of the world and the numbers of its items.

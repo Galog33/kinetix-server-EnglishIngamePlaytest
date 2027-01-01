@@ -30,6 +30,10 @@ pub enum Refusal {
     RewardClaimed,
     #[error("You cannot use this object.")]
     CannotUse,
+    #[error("This part of a quest does not work in an instance.")]
+    NoQuestsHere,
+    #[error("You cannot use this to leave an instance.")]
+    NoWayOutOfInstance,
     #[error("Too far away.")]
     TooFarAway,
     #[error("First go downstairs.")]

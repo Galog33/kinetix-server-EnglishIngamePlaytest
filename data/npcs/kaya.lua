@@ -5,9 +5,9 @@ npc("Kaya", {
 	shop = {
 		{ "label", id = 3507, buy = 1 },
 		{ "letter", id = 3505, buy = 8 },
-		{ "letter", id = 3505, buy = 5, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 3 } },
+		{ "letter", id = 3505, buy = 5, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 1 } },
 		{ "parcel", id = 3503, buy = 15 },
-		{ "parcel", id = 3503, buy = 10, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 3 } },
+		{ "parcel", id = 3503, buy = 10, needs = { Storage.Quest.U7_24.ThePostmanMissions.Rank, 1 } },
 	},
 	says = { "Don't forget to deposit your money here in the Tibian Bank before you head out for adventure." },
 	messages = {

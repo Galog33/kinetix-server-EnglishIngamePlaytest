@@ -171,6 +171,18 @@ CREATE TABLE IF NOT EXISTS `player_namelocks` (
   CONSTRAINT `player_namelocks_player_id_foreign` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
+-- What characters were called before: for a while nobody else gets the name,
+-- and the character is found with it unless it had to give it up.
+CREATE TABLE IF NOT EXISTS `player_former_names` (
+  `name` varchar(255) NOT NULL,
+  `player_id` int NOT NULL,
+  `reserved_until` bigint NOT NULL,
+  `hidden` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`name`),
+  KEY `player_former_names_player_id_index` (`player_id`),
+  CONSTRAINT `player_former_names_player_id_foreign` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
 CREATE TABLE IF NOT EXISTS `store_history` (
   `id` int NOT NULL AUTO_INCREMENT,
   `account_id` int unsigned NOT NULL,

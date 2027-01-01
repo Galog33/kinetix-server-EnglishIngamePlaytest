@@ -7,10 +7,10 @@
 //! (tibia.com, news 8567).
 //! ASSUMED(15.40): the rest is as in Canary and in what players wrote.
 
-use kinetix_data::{draws::Draw, tasks::Delivery};
+use kinetix_data::draws::Draw;
 
 use super::TaskDone;
-use crate::{CreatureId, World, item::Place};
+use crate::{CreatureId, World, item::Place, pass::Deed};
 
 const DAY: u64 = 86_400;
 const WEEK_DAYS: u8 = 7;
@@ -197,7 +197,7 @@ impl World {
         let (mut kills, mut deliveries) = (board.week.kills.clone(), board.week.deliveries.clone());
         // One that is finished stays, whatever happened to what it asked for.
         kills.retain(|it| it.is_done() || self.may_draw(Draw::Tasks, it.race));
-        deliveries.retain(|it| it.done || rules.deliveries.iter().any(|own| own.item() == it.item));
+        deliveries.retain(|it| it.done || rules.deliveries.iter().any(|own| own.item == it.item));
         kills.truncate(kill_tasks);
         deliveries.truncate(delivery_tasks);
         if kills.len() < kill_tasks {
@@ -217,16 +217,12 @@ impl World {
         }
         if deliveries.len() < delivery_tasks {
             let mut pool = rules.deliveries.clone();
-            pool.retain(|own| deliveries.iter().all(|it| it.item != own.item()));
+            pool.retain(|own| deliveries.iter().all(|it| it.item != own.item));
             self.chance.shuffle(&mut pool);
-            let usual = self.difficulty(difficulty).weekly_items;
             for own in pool.into_iter().take(delivery_tasks - deliveries.len()) {
-                let (least, most) = match own {
-                    Delivery::Usual(_) => usual,
-                    Delivery::Own { amount, .. } => amount,
-                };
+                let (least, most) = own.amount;
                 deliveries.push(DeliveryTask {
-                    item: own.item(),
+                    item: own.item,
                     required: self.chance.between(least.into(), most.into()),
                     done: false,
                 });
@@ -298,6 +294,7 @@ impl World {
     fn praise_week(&mut self, id: CreatureId, experience: u32, is_kill: bool) {
         self.reward_experience(id, experience.into(), SOURCE);
         self.add_total(id, TASKS_DONE, 1);
+        self.advance_pass(id, Deed::WeeklyTask, 1);
         for (achievement, times) in ANY_TASK {
             self.strive(id, achievement, times);
         }

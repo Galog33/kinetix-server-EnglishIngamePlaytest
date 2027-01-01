@@ -312,6 +312,7 @@ pub fn members(
         // Only its mates have to know who is about to be missing.
         line.field(if is_mate { member.leaves_at } else { 0 });
         line.flag(is_mate && world.has_premium_time(character, &member.who));
+        line.flag(is_mate && member.is_held);
     }
     answer
 }

@@ -28,10 +28,9 @@ const DEBT_PERIOD: u64 = 30 * DAY;
 pub const MOST_HOUSES: usize = 3;
 pub const MOST_GUILDHALLS: usize = 1;
 const HIGHEST_BID: u64 = 10_000_000_000;
-/// Days an auction runs after the first bid, and the second of the day it
-/// ends. ASSUMED(15.40): around the server save.
+/// Days an auction runs, counting that of the first bid (manual). It ends at a
+/// server save, as TibiaWiki tells.
 const AUCTION_DAYS: u64 = 7;
-const SAVE_TIME: u64 = 9 * 60 * 60;
 /// Days ahead a house can be left or handed over (manual of the game, houses).
 const FARTHEST_DATE: u64 = 30 * DAY;
 /// A world where nobody came for this long was closed.
@@ -293,7 +292,7 @@ impl World {
             self.refund(number, best);
         }
         self.charge(id, guild, cost);
-        let due = (self.unix_time() / DAY + AUCTION_DAYS) * DAY + SAVE_TIME;
+        let due = self.last_server_save() + AUCTION_DAYS * DAY;
         if let Some(house) = self.houses.all.get_mut(&number) {
             if best.is_none() {
                 house.record.due = due;
@@ -408,14 +407,18 @@ impl World {
         self.owned(id, client_id).map(|_| ())
     }
 
-    fn check_date(&self, date: u64) -> Result<(), TransferAnswer> {
+    /// The server save of the day that was chosen. The client may think of
+    /// another hour for it than the one of this server.
+    fn check_date(&self, date: u64) -> Result<u64, TransferAnswer> {
         let now = self.unix_time();
         if date <= now {
             Err(TransferAnswer::DateInThePast)
         } else if date > now + FARTHEST_DATE {
             Err(TransferAnswer::DateTooFar)
         } else {
-            Ok(())
+            let last = self.last_server_save();
+            let days = (date - last + DAY / 2) / DAY;
+            Ok(last + days.max(1) * DAY)
         }
     }
 
@@ -433,7 +436,7 @@ impl World {
         if house.record.due != 0 {
             return Err(TransferAnswer::Internal);
         }
-        self.check_date(date)?;
+        let date = self.check_date(date)?;
         self.agree(house.plan.id, date, None);
         Ok(())
     }
@@ -462,7 +465,7 @@ impl World {
         if self.bid_of_account(owner.account).is_some() {
             return Err(TransferAnswer::BiddingForHouse);
         }
-        self.check_date(date)?;
+        let date = self.check_date(date)?;
         // Whether the other one may have it is seen when it agrees.
         let offer = HouseOffer {
             by: to,
@@ -679,8 +682,8 @@ impl World {
 
     /// Only accounts with premium keep a house; what is in it goes to the inbox
     /// (tibia.com, support, 83). Nothing happens if it is not known.
-    /// ASSUMED(15.40): at the next start, after what was agreed for that day, as
-    /// players tell.
+    /// ASSUMED(15.40): at the server save, after what was agreed for that day,
+    /// as TibiaWiki tells.
     fn evict_without_premium(&mut self, house: u32, now: u64, funds: &HashMap<u32, Funds>) {
         let owner = self.house(house).and_then(House::owner);
         let own = owner.and_then(|owner| funds.get(&owner.character));

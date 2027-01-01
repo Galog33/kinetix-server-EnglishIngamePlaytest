@@ -271,7 +271,7 @@ impl World {
             creature.walk.ready_at = now + step_duration(speed, ground) * cost;
             creature.walk.detours = 0;
             creature.walk.halted = halt;
-            if target != to {
+            if target != to || creature.position != to {
                 // The rest of the path was drawn for the place left behind.
                 creature.walk.path.clear();
             }
@@ -460,10 +460,16 @@ impl World {
     }
 
     fn teleport_target(&self, position: Position) -> Option<Position> {
-        self.stack(position)?.find_map(|item| match item {
+        let target = self.stack(position)?.find_map(|item| match item {
             ItemRef::Map(item) => item.details?.destination,
             ItemRef::Own(item) => item.attributes()?.position(Attributes::DESTINATION),
-        })
+        })?;
+        // Who is in a copy goes on in it, when it has that place too.
+        let inside = self
+            .instance_at(position)
+            .and_then(|it| self.place_in_instance(it, target))
+            .filter(|&place| self.is_inside_instance(place));
+        Some(inside.unwrap_or(target))
     }
 
     /// Whether nobody is there. Who is hidden is in nobody's way.

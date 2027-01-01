@@ -8,34 +8,22 @@
 # Bosses
 bossDefaultTimeToDefeat = 1200 # seconds: 20 minutes
 bossDefaultTimeToFightAgain = 72000 # seconds: 20 hours
-rateBossHealth = 1.0
 
 # Monsters, spells and loot
-rateSpawn = 1
+rateSpawn = 1 # 2: monsters return in half the time; not bosses
 rateSpellCooldown = 1.0
-echoRaidsEnabled = true
-forgeAmountMultiplier = 3
-forgeInfluencedLimit = 300
+echoRaidsEnabled = true # false: no echoes on the map
 toogleHazardSystem = true
-sortLootByChance = false
 partyShareLootBoosts = false
 partyShareLootBoostsDimishingFactor = 0.7
-maxDamageReflection = 200
-maxElementalResistance = 200
-minElementalResistance = -200
 
 # Players
-protectionLevel = 7
+protectionLevel = 8 # below it, no fights between players
 adventurersBlessingLevel = 21
-lowLevelBonusExp = 50
-experienceDisplayRates = true
 familiarTime = 30
 removeChargesFromPotions = true
-timeBetweenExActions = 1000
 teleportPlayerToVocationRoom = true
 freePremium = false
-loyaltyEnabled = true
-loyaltyBonusPercentageMultiplier = 1.0
 bestiaryRateCharmShopPrice = 1.0
 toggleReceiveReward = false
 toggleTravelsFree = false
@@ -49,23 +37,17 @@ goldPouchMode = "gold"
 lootPouchMaxLimit = 2000 # things in a loot pouch, from 1 to 4500
 
 # Skulls and fights between players
+# Unjustified kills. Twice as many give a black skull.
 dayKillsToRedSkull = 3
 weekKillsToRedSkull = 5
 monthKillsToRedSkull = 10
-pzLocked = 60000 # milliseconds: 1 minute
-skulledDeathLoseStoreItem = false
 
 # Stamina and training
 staminaSystem = true
-staminaGreenDelay = 5
-staminaPzGain = 1
-staminaTrainer = false
-staminaTrainerDelay = 5
-staminaTrainerGain = 1
 maxAllowedOnADummy = 1
 
 # Depot
-depotBoxes = 20
+# Items in all boxes together. With less, nothing is lost, but nothing more fits.
 freeDepotLimit = 2000
 premiumDepotLimit = 15000
 
@@ -77,7 +59,6 @@ housePriceEachSQM = 1000
 # in it goes to the inbox. Guildhalls stay. If nobody at all came for a week, the
 # world was closed, and the days count again from its opening. 0 = never.
 houseLoseAfterInactivity = 30
-toggleCyclopediaHouseAuction = true
 
 # Quests
 toggleFreeQuest = true
@@ -95,12 +76,11 @@ globalServerSaveNotifyMessage = true
 globalServerSaveNotifyDuration = 5
 globalServerSaveCleanMap = true # once a day, as in the official game
 globalServerSaveClose = false
-globalServerSaveShutdown = true
+globalServerSaveShutdown = true # auctions, rents and moves of houses are settled as it opens again
 
-# VIP
-vipSystemEnabled = false
-vipBonusExp = 0
-vipBonusLoot = 0
-vipBonusSkill = 0
-vipFamiliarTimeCooldownReduction = 0
-vipStayOnline = false
+# Premium: what these accounts get more. The official game gives none of it. In
+# percent: 10 is 10% more. Bosses with a share for each one are in the loot too.
+premiumBonusExp = 0
+premiumBonusLoot = 0
+premiumBonusSkill = 0 # magic level too
+premiumFamiliarCooldownReduction = 0 # minutes

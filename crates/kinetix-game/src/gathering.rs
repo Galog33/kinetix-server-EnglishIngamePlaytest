@@ -239,6 +239,11 @@ impl World {
                 Some(number)
             }
         };
+        let gathering = self.gathering(id).map_or(&[][..], |it| &it.chosen);
+        let before = gathering
+            .iter()
+            .find(|it| (it.0, it.1) == (category, purpose));
+        let before = before.map(|it| it.2);
         if let Some(player) = self.creature_mut(id).and_then(Creature::player_mut) {
             let chosen = &mut player.gathering.chosen;
             chosen.retain(|it| (it.0, it.1) != (category, purpose));
@@ -246,6 +251,14 @@ impl World {
             chosen.sort_unstable();
         }
         self.emit(GameEvent::GatheringChanged { id });
+        for number in before
+            .into_iter()
+            .chain(number.filter(|_| number != before))
+        {
+            if let Some((container, _)) = self.own_container(id, number) {
+                self.mark_again(container);
+            }
+        }
     }
 
     /// Opens a container that was chosen.
@@ -497,7 +510,12 @@ impl World {
     }
 
     /// The inside of a corpse, if the player may take from it.
-    fn lootable(&self, id: CreatureId, place: Place, number: u64) -> Option<ContainerId> {
+    pub(crate) fn lootable(
+        &self,
+        id: CreatureId,
+        place: Place,
+        number: u64,
+    ) -> Option<ContainerId> {
         let item = self.item(place, number)?;
         let marks = ItemRef::Own(item).marks();
         let is_corpse = self.types.get(item.type_id)?.role == Role::Corpse;

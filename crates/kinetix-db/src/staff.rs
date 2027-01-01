@@ -95,7 +95,7 @@ fn unix_time() -> i64 {
 /// How the website writes an address: it knows only the fourth version, with
 /// the bytes the other way around. Its column has a sign, so that the higher
 /// half may be written below zero.
-fn written(address: IpAddr) -> Option<[i64; 2]> {
+pub(crate) fn written(address: IpAddr) -> Option<[i64; 2]> {
     let IpAddr::V4(address) = address.to_canonical() else {
         return None;
     };

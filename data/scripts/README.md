@@ -115,6 +115,7 @@ end)
 | `on.kept(nome, ...)` | It changes something saved with `player:set_data(nome, valor)` |
 | `on.every(segundos, ...)` | De tempos em tempos |
 | `on.come_back` |  Closes the death window without dying, as in certain missions |
+| `on.choose_vocation` | The player confirms a vocation in the window that `player:show_lesson(2)` abre: `player`, `vocation`. Client can send at any time: script checks who can |
 | `on.packet(número, ...)` |  There's a package that the official client doesn't have, just for those who changed the client. |
 | `on.daily(hour, minute, ...)` | Every day. The hour can be replaced by the name of a setting from `settings.toml` |
 

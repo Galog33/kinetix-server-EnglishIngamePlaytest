@@ -108,6 +108,7 @@ impl World {
         if let Some(player) = self.creatures.get_mut(id).and_then(Creature::player_mut) {
             player.vocation = vocation;
             self.after_wearing(id);
+            self.mark_quiver(id);
             self.refresh_limits(id);
             self.tell_once(GameEvent::SkillsChanged { id });
             self.emit(GameEvent::HealthChanged { id });

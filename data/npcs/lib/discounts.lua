@@ -5,7 +5,9 @@
 -- `travel = ..., cost = 160, discount = { "postman" }`: whoever has the storage
 -- with at least that value pays so much gold less.
 
--- ASSUMED(15.40): from the third rank of the Postman Missions on, 10 gold less.
+-- Kevin tells that captains charge a grand postman less, the third rank. Letters
+-- and parcels are cheaper from the first one on.
+-- ASSUMED(15.40): 10 gold, as players tell.
 NpcType.discount("postman", { storage = Storage.Quest.U7_24.ThePostmanMissions.Rank, value = 3, gold = 10 })
 
 -- ASSUMED(15.40): with the third mission of The New Frontier done, 50 gold less.

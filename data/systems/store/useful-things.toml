@@ -4,6 +4,34 @@
 name = "Useful Things"
 icon = "Category_UsefulThings.png"
 
+# Only shown while the battle pass is on; see data/systems/battle-pass.
+[[product]]
+name = "Premium Battle Pass"
+service = "battle-pass"
+price = 750
+picture = "XP_Boost.png"
+description = """
+<i>Open the premium chests of the season, those you already reached too, and get one more mission every day!</i>
+
+{character}
+{info} only for the season that goes on
+{info} prizes cannot be traded"""
+
+[[product]]
+name = "Battle Pass Level"
+service = "battle-pass-level"
+amounts = [
+    { count = 1, price = 30 },
+    { count = 5, price = 150 },
+]
+picture = "XP_Boost.png"
+description = """
+<i>Go on along the road of the season and open its chests, even without the time for more missions!</i>
+
+{character}
+{info} only sold in the last weeks of the season
+{info} only up to the end of the road"""
+
 [[product]]
 name = "Prey Wildcard"
 service = "prey-cards"

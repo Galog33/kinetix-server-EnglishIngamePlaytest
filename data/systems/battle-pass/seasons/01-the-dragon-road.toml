@@ -1,0 +1,549 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# The first season. This file stays here after it is over, as the record of how
+# it was.
+
+# Another number for each season: with it the server tells one from the other.
+number = 1
+name = "The Dragon Road"
+
+# It begins at the server save of this day and ends by itself. Without it the
+# season is only a draft.
+# first_day = "2027-02-01"
+weeks = 8
+
+# How long the road is, and the points that each level asks for.
+levels = 60
+level_points = 100
+
+# The missions of the season. Each character gets some of them by luck.
+# README.md tells what each goal is. A key may not be changed while the season
+# goes on.
+
+[[mission]]
+rank = "daily"
+key = "daily-dragons"
+name = "Smell of Smoke"
+goal = "kill"
+class = "dragon"
+amount = 25
+level = 40
+
+[[mission]]
+rank = "daily"
+key = "daily-hunt"
+name = "Daily Hunt"
+goal = "kill"
+amount = 100
+
+[[mission]]
+rank = "daily"
+key = "daily-undead"
+name = "Back to the Grave"
+goal = "kill"
+class = "undead"
+amount = 50
+
+[[mission]]
+rank = "daily"
+key = "daily-humanoids"
+name = "Trouble on the Road"
+goal = "kill"
+class = "humanoid"
+amount = 50
+
+[[mission]]
+rank = "daily"
+key = "daily-influenced"
+name = "Strange Light"
+goal = "kill-influenced"
+amount = 3
+level = 50
+
+[[mission]]
+rank = "daily"
+key = "daily-training"
+name = "Morning Practice"
+goal = "train"
+amount = 150
+
+[[mission]]
+rank = "bronze"
+key = "bronze-hatchlings"
+name = "Broken Eggs"
+goal = "kill"
+creatures = ["Dragon Hatchling", "Dragon Lord Hatchling", "Frost Dragon Hatchling"]
+amount = 60
+
+[[mission]]
+rank = "bronze"
+key = "bronze-dragons"
+name = "Dragon Tracks"
+goal = "kill"
+class = "dragon"
+amount = 100
+level = 40
+
+[[mission]]
+rank = "bronze"
+key = "bronze-hunt"
+name = "First Steps"
+goal = "kill"
+amount = 500
+
+[[mission]]
+rank = "bronze"
+key = "bronze-undead"
+name = "Bones by the Road"
+goal = "kill"
+class = "undead"
+amount = 250
+
+[[mission]]
+rank = "bronze"
+key = "bronze-vermin"
+name = "Clean Camp"
+goal = "kill"
+class = "vermin"
+amount = 250
+
+[[mission]]
+rank = "bronze"
+key = "bronze-giants"
+name = "Toll of the Giants"
+goal = "kill"
+class = "giant"
+amount = 150
+
+[[mission]]
+rank = "bronze"
+key = "bronze-influenced"
+name = "Lights in the Dark"
+goal = "kill-influenced"
+amount = 10
+level = 50
+
+[[mission]]
+rank = "bronze"
+key = "bronze-bounty"
+name = "A Name on the Board"
+goal = "finish-bounty"
+amount = 1
+
+[[mission]]
+rank = "bronze"
+key = "bronze-training"
+name = "Steady Hands"
+goal = "train"
+amount = 500
+
+[[mission]]
+rank = "silver"
+key = "silver-lords"
+name = "Lords of Fire"
+goal = "kill"
+creatures = ["Dragon Lord"]
+amount = 100
+level = 80
+
+[[mission]]
+rank = "silver"
+key = "silver-frost"
+name = "Lords of Ice"
+goal = "kill"
+creatures = ["Frost Dragon"]
+amount = 100
+level = 80
+
+[[mission]]
+rank = "silver"
+key = "silver-hunt"
+name = "Long March"
+goal = "kill"
+amount = 1_500
+
+[[mission]]
+rank = "silver"
+key = "silver-demons"
+name = "Embers"
+goal = "kill"
+class = "demon"
+amount = 250
+level = 60
+
+[[mission]]
+rank = "silver"
+key = "silver-undead"
+name = "Silent Valley"
+goal = "kill"
+class = "undead"
+amount = 600
+
+[[mission]]
+rank = "silver"
+key = "silver-bosses"
+name = "Known by Name"
+goal = "kill-boss"
+amount = 3
+
+[[mission]]
+rank = "silver"
+key = "silver-weekly"
+name = "Work for the Week"
+goal = "finish-weekly-task"
+amount = 3
+
+[[mission]]
+rank = "silver"
+key = "silver-bounty"
+name = "Bounty Hunter"
+goal = "finish-bounty"
+amount = 3
+
+[[mission]]
+rank = "silver"
+key = "silver-training"
+name = "Tempered Steel"
+goal = "train"
+amount = 1_500
+
+[[mission]]
+rank = "gold"
+key = "gold-dragons"
+name = "Dragon Slayer"
+goal = "kill"
+class = "dragon"
+amount = 800
+level = 80
+
+[[mission]]
+rank = "gold"
+key = "gold-hunt"
+name = "To the End of the Road"
+goal = "kill"
+amount = 4_000
+
+[[mission]]
+rank = "gold"
+key = "gold-bosses"
+name = "Crown Collector"
+goal = "kill-boss"
+amount = 8
+
+[[mission]]
+rank = "gold"
+key = "gold-weekly"
+name = "Tireless"
+goal = "finish-weekly-task"
+amount = 8
+
+[[mission]]
+rank = "gold"
+key = "gold-influenced"
+name = "Chaser of Lights"
+goal = "kill-influenced"
+amount = 40
+level = 50
+
+# The chests of the road. "free" is for everyone; "premium" is for who has the
+# Premium Battle Pass, which the store sells. README.md tells what may be given.
+
+[[prize]]
+level = 1
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 2
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 3
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 4
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 5
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 6
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 7
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 8
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 9
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 10
+free = { prey_wildcards = 1 }
+premium = { exercise = "durable" }
+
+[[prize]]
+level = 11
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 12
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 13
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 14
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 15
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 16
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 17
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 18
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 19
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 20
+free = { exercise = "durable" }
+premium = { exercise = "durable" }
+
+[[prize]]
+level = 21
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 22
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 23
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 24
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 25
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 26
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 27
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 28
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 29
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 30
+free = { xp_boost_minutes = 30 }
+# The Ember Saurian.
+premium = { mount = 111 }
+
+[[prize]]
+level = 31
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 32
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 33
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 34
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 35
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 36
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 37
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 38
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 39
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 40
+free = { exercise = "durable" }
+premium = { exercise = "durable" }
+
+[[prize]]
+level = 41
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 42
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 43
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 44
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 45
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 46
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 47
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 48
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 49
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 50
+free = { exercise = "regular" }
+premium = { exercise = "durable" }
+
+[[prize]]
+level = 51
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 52
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 53
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 54
+free = { xp_boost_minutes = 30 }
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 55
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 56
+free = { exercise = "regular" }
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 57
+premium = { exercise = "regular" }
+
+[[prize]]
+level = 58
+free = { prey_wildcards = 1 }
+premium = { prey_wildcards = 2 }
+
+[[prize]]
+level = 59
+premium = { xp_boost_minutes = 60 }
+
+[[prize]]
+level = 60
+free = { exercise = "durable" }
+# The Dragon Knight with both addons.
+premium = { outfit = { male = 1444, female = 1445, addons = 3 } }
+
+# The shop of the season. Who is at the end of the road goes on earning points,
+# and they buy what is here. What is left of them goes on to the next season.
+
+[[shop]]
+price = 1_800
+gives = { outfit = { male = 1612, female = 1613, addons = 3 } }
+
+[[shop]]
+price = 1_200
+gives = { mount = 208 }
+
+[[shop]]
+price = 400
+gives = { decoration = 28675 }
+
+[[shop]]
+price = 300
+gives = { decoration = 27679 }
+
+[[shop]]
+price = 200
+gives = { prey_wildcards = 2 }
+
+[[shop]]
+price = 250
+gives = { exercise = "regular" }

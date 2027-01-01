@@ -711,9 +711,8 @@ end
 -- How many times more it learns, by its level and skills: { experience, magic,
 -- fist, club, ... , loot, spawns }.
 function Creature:rates()
-	local number = configManager.getNumber
-	local rates = { loot = number(configKeys.RATE_LOOT), spawns = number(configKeys.RATE_SPAWN) }
-	local experience, skill, magic = native.learning_rates(self)
+	local experience, skill, magic, loot = native.learning_rates(self)
+	local rates = { loot = loot, spawns = configManager.getNumber(configKeys.RATE_SPAWN) }
 	rates.experience, rates.magic = experience, magic
 	for name in pairs(SKILLS) do
 		rates[name] = skill

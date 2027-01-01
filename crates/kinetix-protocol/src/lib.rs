@@ -26,10 +26,12 @@ mod house;
 mod hunt;
 mod imbuing;
 mod inspect;
+mod instances;
 mod items;
 mod login;
 mod map;
 mod market;
+mod passes;
 mod podium;
 mod prey;
 mod proficiency;
@@ -119,6 +121,10 @@ pub use inspect::{
     BlessingsView, Closeness, Inspected, blessings, blessings_dialog, inspection, inspection_state,
     type_names,
 };
+pub use instances::{
+    InstanceDay, InstanceHunt, InstanceOffer, InstanceRequest, InstanceWindow, instance_area,
+    instance_crossed, instance_day, instance_hunts, instance_rooms, instance_window,
+};
 pub use items::{
     ContainerView, PageView, added_to_container, belongings, changed_in_container, container,
     container_closed, empty_slot, item_added, item_changed, page, places_at_hand, raw,
@@ -130,6 +136,7 @@ pub use market::{
     MARKET_DETAILS, MarketAction, MarketDayView, MarketPage, OfferId, OfferState, OfferView, Ware,
     market, market_details, market_left, market_offers, market_prices,
 };
+pub use passes::{PassRequest, pass_answer};
 pub use podium::{CreaturePodium, CreaturePodiumView, Races, creature_podium};
 pub use prey::{
     BonusView, PreyAction, PreyRequest, PreyState, Quarry, prey, prey_cards, prey_prices, prey_time,
@@ -182,7 +189,8 @@ pub use team::{
     Goal, LeaderRequest, MemberRequest, TeamMemberView, TeamTerms, TeamView, own_team, teams,
 };
 pub use thing::{
-    CreatureKind, CreatureView, EchoView, IconView, ItemExtra, ItemView, Knowledge, PodiumView,
+    ContainerMarks, CreatureKind, CreatureView, EchoView, IconView, ItemExtra, ItemView, Knowledge,
+    PodiumView,
 };
 pub use trade::{
     Button, Offer, Resource, conversation, map_mark, resource, sellable, shop, shop_closed,
@@ -194,5 +202,5 @@ pub use wheel::{
     altered_spells, gem_offered, gem_revealed, gift_of_life, known_spells, wheel,
 };
 pub use window::WindowAnswer;
-pub use wire::{Reader, WireError, Writer};
+pub use wire::{Reader, Shift, WireError, Writer};
 pub use xtea::XteaKey;

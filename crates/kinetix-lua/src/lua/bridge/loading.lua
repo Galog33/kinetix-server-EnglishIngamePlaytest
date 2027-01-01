@@ -20,6 +20,55 @@ debug = {
 parts.settings.TOGGLE_GOLD_POUCH_ALLOW_ANYTHING = nil
 parts.settings.TOGGLE_GOLD_POUCH_QUICKLOOT_ONLY = nil
 parts.settings.GOLD_POUCH_MODE = { "goldPouchMode", "gold" }
+-- What the engine reads is by kinetix-data/src/rules.rs, with the same values
+-- for what is not said.
+parts.settings.PROTECTION_LEVEL = { "protectionLevel", 8 }
+parts.settings.PREMIUM_BONUS_EXP = { "premiumBonusExp", 0 }
+parts.settings.PREMIUM_BONUS_LOOT = { "premiumBonusLoot", 0 }
+parts.settings.PREMIUM_BONUS_SKILL = { "premiumBonusSkill", 0 }
+parts.settings.PREMIUM_FAMILIAR_COOLDOWN_REDUCTION = { "premiumFamiliarCooldownReduction", 0 }
+
+-- They were in settings.toml once. The server opens with them and tells that
+-- they do nothing, or what took their place.
+local RETIRED = {
+	depotBoxes = true,
+	experienceDisplayRates = true,
+	forgeAmountMultiplier = true,
+	forgeInfluencedLimit = true,
+	lowLevelBonusExp = "helps_beginners, in config.toml",
+	loyaltyBonusPercentageMultiplier = true,
+	loyaltyEnabled = true,
+	maxDamageReflection = true,
+	maxElementalResistance = true,
+	minElementalResistance = true,
+	pzLocked = true,
+	rateBossHealth = true,
+	skulledDeathLoseStoreItem = true,
+	sortLootByChance = true,
+	staminaGreenDelay = true,
+	staminaPzGain = "[resting], in systems/daily-reward/daily-reward.toml",
+	staminaTrainer = true,
+	staminaTrainerDelay = true,
+	staminaTrainerGain = true,
+	timeBetweenExActions = true,
+	toggleCyclopediaHouseAuction = true,
+	vipBonusExp = "premiumBonusExp",
+	vipBonusLoot = "premiumBonusLoot",
+	vipBonusSkill = "premiumBonusSkill",
+	vipFamiliarTimeCooldownReduction = "premiumFamiliarCooldownReduction",
+	vipStayOnline = true,
+	vipSystemEnabled = true,
+}
+
+local function told_retired(path, name)
+	local instead = RETIRED[name]
+	if not instead then
+		return false
+	end
+	native.log("warn", instead == true and ("%s: '%s' does nothing any more and may be taken out"):format(path, name)
+		or ("%s: '%s' does nothing any more; use %s"):format(path, name, instead))
+	return true
+end
 
 local function choose_pouch(path)
 	local function chosen(setting)
@@ -41,12 +90,15 @@ local function read_settings(folder)
 	end
 	for name, value in pairs(native.read_settings(path, false)) do
 		local kind = kinds[name]
-		if not kind then
+		if told_retired(path, name) then
+			goto continue
+		elseif not kind then
 			error(("%s: there is no setting '%s'"):format(path, name), 0)
 		elseif type(value) ~= kind then
 			error(("%s: '%s' is a %s, not a %s"):format(path, name, kind, type(value)), 0)
 		end
 		parts.config[name] = value
+		::continue::
 	end
 	native.keep_potions(parts.config.removeChargesFromPotions == false)
 	native.share_prey_luck(parts.config.partyShareLootBoosts and parts.config.partyShareLootBoostsDimishingFactor or nil)

@@ -18,6 +18,8 @@ use crate::{
 pub(crate) struct Claim {
     pub character: u32,
     pub until: u64,
+    /// It does not move until then.
+    pub place: Place,
 }
 
 /// How long a corpse belongs to who earned it, and stays where it is, by the
@@ -130,7 +132,17 @@ impl World {
     /// Reserves a corpse for a player.
     pub(crate) fn claim(&mut self, item: ItemHandle, character: u32) {
         let until = self.now + CLAIM_MS;
-        self.claims.insert(item.number, Claim { character, until });
+        let place = item.place;
+        let claim = Claim {
+            character,
+            until,
+            place,
+        };
+        self.claims.insert(item.number, claim);
+        if let Place::Ground(Position { x, y, z }) = place {
+            let item = item.number;
+            self.schedule(until, Due::Unclaim { item, x, y, z });
+        }
     }
 
     /// Whether something is still a corpse that nobody may move, not even who

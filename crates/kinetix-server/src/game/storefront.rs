@@ -1149,6 +1149,14 @@ fn shelve<'a>(
     };
     let colors = creature.outfit.colors;
     for &product in &chosen.products {
+        // Nobody asks for what the owner of the server does not use.
+        let is_pass = matches!(
+            product.ware,
+            Ware::Service(Service::BattlePass | Service::BattlePassLevel)
+        );
+        if is_pass && !world.passes.enabled {
+            continue;
+        }
         let group = &*product.group;
         if !group.is_empty() && !chosen.is_home && !shelf.groups.contains(&group) {
             shelf.groups.push(group);

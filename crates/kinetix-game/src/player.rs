@@ -99,6 +99,7 @@ pub struct Player {
     /// The gift for coming back that it has and is not saved with yet.
     pub(crate) homecoming: Option<u64>,
     pub tasks: crate::TaskBoard,
+    pub pass: crate::BattlePass,
     /// The reward shrine it used last.
     pub(crate) shrine: crate::daily::Shrine,
     pub(crate) rested: crate::daily::Rested,

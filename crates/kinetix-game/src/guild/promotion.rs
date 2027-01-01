@@ -43,6 +43,36 @@ impl World {
         Ok(())
     }
 
+    /// Keeps a member from getting ranks by itself, or lets it again. The
+    /// manual leaves it to the leader, for each member.
+    pub(super) fn hold_member(
+        &mut self,
+        by: CreatureId,
+        character: u32,
+        is_held: bool,
+    ) -> Result<(), GuildProblem> {
+        if !self.open_rules()?.automatic_promotion {
+            return Err(GuildProblem::Disabled);
+        }
+        let guild = self.led_by(by)?;
+        let record = self.guilds.all.get_mut(&guild);
+        let member = record.and_then(|record| record.members.get_mut(&character));
+        let member = member.ok_or(GuildProblem::NotAllowed)?;
+        if member.is_held == is_held {
+            return Ok(());
+        }
+        member.is_held = is_held;
+        let name = member.who.name.clone();
+        self.save_member(guild, character);
+        let kind = match is_held {
+            true => GuildNewsKind::Held,
+            false => GuildNewsKind::Released,
+        };
+        let by = self.own_name(by);
+        self.note_news(guild, kind, &by, &name, 0, "");
+        Ok(())
+    }
+
     /// Gives members the ranks they have earned. The manual says that it is
     /// looked at once a day, and that nobody loses a rank for not being fit
     /// for it any more.
@@ -71,7 +101,7 @@ impl World {
     /// never had.
     fn rank_earned(&self, record: &GuildRecord, character: u32, it: &GuildMember) -> Option<u32> {
         let own = record.place_of(it.rank)?;
-        if record.ranks.get(own)?.level != MEMBER {
+        if it.is_held || record.ranks.get(own)?.level != MEMBER {
             return None;
         }
         let who = self.person_now(character, &it.who);

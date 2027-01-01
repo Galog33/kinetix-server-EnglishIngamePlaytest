@@ -98,10 +98,10 @@ on.say({
 })
 
 on.say({
-	words = { "!vip", "!checkvip" },
+	words = "!premium",
 	about = "Tells how long your premium time still lasts.",
 	run = function(player)
-		if not player:is_vip() then
+		if not player:is_premium() then
 			return player:message("You have no premium time.")
 		end
 		local left = player:premium_until() - time()

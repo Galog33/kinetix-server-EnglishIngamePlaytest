@@ -21,7 +21,7 @@ use kinetix_data::tasks::Difficulty;
 
 use crate::{
     Creature, CreatureId, Elite, Favor, GameEvent, MessageKind, Player, Quarry, Talisman, World,
-    player::STAFF, slot,
+    pass::Deed, player::STAFF, slot,
 };
 
 /// Icons beside the name of what is hunted, as the client numbers them.
@@ -409,6 +409,9 @@ impl World {
 
     fn finish_task(&mut self, id: CreatureId, done: TaskDone) {
         self.emit(GameEvent::TaskDone { id, done });
+        if matches!(done, TaskDone::Bounty(_)) {
+            self.advance_pass(id, Deed::Bounty, 1);
+        }
         self.mark_quarries(id);
     }
 
@@ -538,7 +541,7 @@ impl World {
         let mut rules = std::sync::Arc::unwrap_or_clone(std::mem::take(&mut self.task_rules));
         let mut problems = Vec::new();
         rules.deliveries.retain(|it| {
-            let item = it.item();
+            let item = it.item;
             let kind = self.types.get(item);
             let is_there = kind.is_some_and(|kind| kind.takeable);
             if !is_there {

@@ -109,7 +109,7 @@ end
 ------------------------------------------------------------------------ itself
 
 -- Whether it pays for what is only for those with premium.
-function Player:is_vip()
+function Player:is_premium()
 	return (native.creature(self, "premium_until") or 0) > os.time()
 end
 
@@ -121,6 +121,11 @@ end
 -- One of the lessons that the client shows to who is new, by its number.
 function Player:show_lesson(number)
 	old(self):sendTutorial(whole(number, "number", 1, 255))
+end
+
+-- "Off to New Shores": it may leave the village where it began.
+function Player:show_new_shores()
+	old(self):sendGameEvent(GAME_EVENT_SIMPLE, GAME_EVENT_SIMPLE_LEAVE_NEWHAVEN)
 end
 
 -- Where its town takes those who die.

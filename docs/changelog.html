@@ -38,16 +38,102 @@
 <div class="in">
 <p>The project does not yet have numbered versions. Each item below is a delivery already published in the repository.</p>
 <ol class="log" reversed>
-<li><div><h3>Chat rules and advertising channels</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Chat channels, spam mutes, red messages and frozen accounts have been checked against the official manual and player reports.</p><ul><li>Advertising is reserved for characters with a vocation. Characters without a vocation use Advertising-Rookgaard, which opens on eligible logins.</li><li>The spam-mute escalation resets at server save. A mute already in effect still expires at its scheduled time.</li></ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/50c951d7">View on GitHub</a></p></div></li>
-<li><div><h3>World rules and Rathleton voting</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>World rules were compared with the official documentation and player measurements, and the changes passed automatic tests.</p><ul><li>The Rathleton Magistrate portal follows the citizens' vote and requires 50 votes cast.</li><li>When premium expires, the character wakes up in its home temple once; premium-only towns move the character to Thais.</li><li>Elemental altars require premium and level 30.</li><li>Standing in deep water without a helmet causes 20 damage every four seconds, five times; moving restarts the count.</li><li>Ordinary traps and jungle maws deal 30 damage before armor. Jungle maws also close when an item lands on them and reopen after 150 seconds.</li><li>Two raised items allow a character to descend a floor; three are required to climb.</li></ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/0a263218">View on GitHub</a></p></div></li>
-<li><div><h3>Seasonal events and world changes</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Spring into Life, Demon's Lullaby, Bewitched, Annual Autumn Vintage, Halloween and The Lightbearer end on the correct server save. Orcsoberfest starts on the second Friday in March and October. Orange wizard sculpting luck works, and Yasir appears on 15% of days.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/ebf4e489">View on GitHub</a></p></div></li>
-<li><div><h3>Daily rewards, tasks and map rules</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Jokers are spent only when the reward is collected; if there are too few, the streak restarts and they remain. Missed months grant their jokers, up to three. The streak proficiency bonus starts on the second day. Task, map and calendar rules were checked.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/eb21844f">View on GitHub</a></p></div></li>
-<li><div><h3>Special item rules</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Cask and keg potions are bound and sent to the store inbox; no charge is consumed if there is no space. The action bar also counts and uses inbox items. Up to three carpets fit on a house tile. Taming succeeds around 10% of the time for most mounts, with rare item loss. Ferumbras scrolls have a 1% chance of the Ferumbras appearance. Dice results are visible within two tiles. Swamp finds and tool rules were corrected.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1444c7be">View on GitHub</a></p></div></li>
-<li><div><h3>Boss encounters and world changes</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Horestis access is earned per broken jar. The Mad Mage requires 25 cleaned slime pieces and has a two-hour limit. The fifth Goshnar taint drains 10% health and mana every five seconds. Boss cooldowns and fight durations, the five-day Deeplings phase and 27% Grimvale silver chance were corrected.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/4bef31b2">View on GitHub</a></p></div></li>
-<li><div><h3>Experience and stamina</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Experience bonuses add together. Zero stamina yields no experience. The creature of the day respawns twice as fast and cannot repeat for 30 days. Resting soul points respect vocation limits.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/d1c7d19b">View on GitHub</a></p></div></li>
-<li><div><h3>PvP, death and other corrections</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Newly logged-in players wait ten seconds before attacking another player unless defending themselves. Death Redemption covers the latest three deaths. Regular blessing packages include seven blessings; Twist of Fate is separate and unavailable in retro worlds. Spells and runes use their client sounds where available. Magic walls change appearance when combat status changes. Reports can be marked invalid, and ten invalid reports within 30 days prevent further player reports. Loot and wand ranges were corrected.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/88760e2b">View on GitHub</a></p></div></li>
-<li><div><h3>Spell power and combat rules</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>About forty spells and runes were compared with the base power in the 15.40 client. The damage formula is an estimate based on player measurements. Knight spells account for weapon attack and skill, and Knight healing includes shielding.</p><ul><li>Shields stop physical ranged attacks against players. Spells, wands and elemental ammunition bypass them.</li><li>Party spells reach 37 tiles on the same floor; Heal Party requires food. Wild Growth lasts 30–60 seconds. Sorcerer auras last 10 seconds, and familiar timers pause offline.</li><li>Monk weapons now use updated attacks and minimum levels.</li></ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3ba7e82c">View on GitHub</a></p></div></li>
-<li><div><h3>Ranged combat and equipment</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Bows and crossbows take ammunition from the quiver, thrown weapons remain in the hand unless consumed, wands return mana, equipment applies supported spell augments and loot overflows without being lost. The upstream item catalogue adds 79 items including Storm Arrows and Crypt, Stag, Rat and Ink equipment. Bursa Obscura exchanges, Adlerauge loot and Gerimor and Cledwyn rewards were corrected.</p><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/feb64ff7">View on GitHub</a></p></div></li>
+<li><div><h3>Newhaven, the newcomer island</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>The island where the new characters begin in the official game came to life. The path to Thais was made in play with a night, advancing the goblins and the level; the other vocations passed in automatic testing.</p><ul>
+<li>Upon arrival, the player chooses his vocation in a window and receives her equipment.</li>
+<li> Five residents and a seagull that speaks, with shop, bank and two missions: Gustavo's goblins and Viola's lost book.</li>
+<li>Muglex camp and the haunted mine have monsters, each with their boss.</li>
+<li>On Level 8, Anna's ferry leads to Targuna, and from there a ship goes to Thais.</li>
+<li>Muglex Footman and Muglex Assassin beat weaker and release another loot, as in today's officer.</li>
+<li>The new characters continue to be born where they were born, missing Rosina Island and Legion Helmet's cave, which are not on the map.</li>
+</ul>
+</div></li>
+<li><div><h3>Magics, Monk and Ad Channel</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p> Three contributions from Galog33 have brought the magics closer to the official game. Everything has gone through automatic testing; nothing has been seen at stake yet.</p><ul>
+<li>Healing runes no longer work on other players, and Great Death Beam has been common magic since level 66.</li>
+<li>Paladins can again use Ethereal Barrage with bow or beast. Arrow Call makes 30 arrows.</li>
+<li>Monk's Harmony bonus doubles with every charge, and the healing of virtues also reaches those who have less life in the party.</li>
+<li>The postures count the entire skill, with equipment and potions.</li>
+<li>The ad channel only reaches those who can enter it, and leaving the game does not erase a silence that is still worth.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/pull/7">Spells</a>, <a href="https://github.com/kinetix-hub/kinetix-server/pull/9">canal</a> and <a href="https://github.com/kinetix-hub/kinetix-server/pull/10">Monk</a> no GitHub</p></div></li>
+<li><div><h3>More rules in the server owner's hand</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p> Options that were in the configuration file and didn't change anything now work. The ones that weren't used came out. Everything went through automatic testing.</p><ul>
+<li> They work: minimum level to fight players, deaths to the red skull, deposit limit, speed with which monsters return and echoes on the map.</li>
+<li>Premium account bonuses: more experience, loot and skill, in percentage. Comes in zero, as in the official game.</li>
+<li>The command showing Premium time now is <code>!premium</code>.</li>
+<li> Whoever has an old configuration keeps opening the server: the options that came out appear as a warning, with the name of the one that was in place when it exists.</li>
+</ul>
+</div></li>
+<li><div><h3>Map with new areas</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>The map on which the server is made and tested now has the regions that arrived at the game in the latest updates. For now it is only the scenario: still no monsters or NPCs in them.</p><ul>
+<li>Entraram Newhaven, Targuna, Aragonia, Isle of Ada, Norcferatu Fortress, Thalassara e as terras em volta dela.</li>
+<li> Nothing that ever existed has changed places: the missions and the monsters are still where they were.</li>
+<li>The map remains out of the project, because it is too heavy. The content also works with the previous map.</li>
+</ul>
+</div></li>
+<li><div><h3>Passe de batalha</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p> Seasons with missions, a prize path and a store of its own, in a window of our client. It does not exist in the official game and comes off. Missions, trunks, Premium and purchase of levels have been proven in play; the purchases in the pass shop and the end of the season have passed only by automatic testing.</p><ul>
+<li>Day and week missions give points, and every 100 the character walks one level in the way. It is 60 levels, with free chests and Premium.</li>
+<li>Premium is purchased in the store, with receipt and history, and also releases the chests from the levels already reached.</li>
+<li>The last two weeks, you can buy levels, and after the last, the points are worth at the pass store.</li>
+<li>The server owner creates a season with only one file: dates, missions, awards and store. The ones that passed stay as a record.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/7940d2b">See in GitHub</a></p></div></li>
+<li><div><h3>Bodies with loot and marked backpacks</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>The server started sending out the marks that the official client shows on the containers.</p><ul>
+<li>The body shines as long as there's something you can take.</li>
+<li> When the body ceases to be just the one you killed, after ten seconds, it shines to the others as well.</li>
+<li>The backpacks chosen for the quick collection show the categories they receive.</li>
+<li> Whoever enters a party sees when the bodies that are already hers shine, and stops seeing when they leave.</li>
+<li>The quiver in use shows how many arrows or virotes you can shoot.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/b4af907">See in GitHub</a></p></div></li>
+<li><div><h3> Address of who plays on the site panel</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>At each entry in the game, the server tells the site from which address the character came.</p><ul>
+<li>The team sees back on the panel the accounts that play from the same address, searching for it and banishing it.</li>
+<li>It's only for IPv4 addresses, the only ones the site holds.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/41f97de">See in GitHub</a></p></div></li>
+<li><div><h3> Hunt and boss bodies</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p>A copy of the Hunt or the boss's room only for you or for your group. The entrance, party, buying time and a boss's fight were proved in play with two characters; the rest underwent automatic testing.</p><ul>
+<li>Hunt: A bar near the edge leads to the copy, without portal and without leaving the place. A line on the floor and on the minimap shows how far it goes.</li>
+<li>A side window shows the time of day, losses and Hunts that have instance. From it are bought the hours and experience back, with the prices of the day in sight before confirming.</li>
+<li> Boss: Whoever pulls the lever chooses between the common room and the instance. For now it is worth to the rooms only with lever and monsters.</li>
+<li>The server owner paints the areas in the Kinetix map editor and changes time, prices, losses and limits. Without painted areas, nothing changes.</li>
+<li>In other customers, the command !instance does the same as the bar.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/2148641">See in GitHub</a></p></div></li>
+<li><div><h3> Automatic promotion by member and former name reserved</h3><time datetime="2026-12-31">December 31, 2026</time></div><div><p> Two rules of the officer that were still missing, proven in play with two characters.</p><ul>
+<li>Guilds: The leader takes a member from the automatic promotion, or returns it to it, in the window member tab. Thus, the one who has been demoted does not rise again the next day. The change is in the guild record.</li>
+<li> Change name: the old name is reserved for 6 months, and in that time the search for the site still finds the character for it.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/d09f716">See in GitHub</a></p></div></li>
+<li><div><h3>Weekly deliveries and stash as in officer</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p> Task rules, map and awards of the day were compared with the official customer, CipSoft news and what players tell. The stash and one delivery of the week were proved in play; the rest underwent automatic testing.</p><ul>
+<li>The week's deliveries now require the 504 items the official customer marks. Before that there were 287, and nine of them, like gold, meat and bread, are not ordered on the officer.</li>
+<li>The amount requested depends on the item, and no longer on the difficulty.</li>
+<li>The stash also stores new equipment, without tier, imbuement or use. Before it only kept what stacks.</li>
+<li> Those who don't have premiums can also store it in the stash.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9fed077">See in GitHub</a></p></div></li>
+<li><div><h3> Minor sections of the rules conferred</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Potions, death, party, forge, proficiency, prey, Tibiadrome, items that are spent, Market and character auction were compared with the CipSoft manual and what players count on. Almost everything was right; two rules changed. Everything went through automatic testing.</p><ul>
+<li> Letters and parcels are cheaper already in the first rank of Postman Missions, as Kevin says. Before only in the third, which is the discount on boats.</li>
+<li>Loot bonuses also increase the Finnish slivers. In the double loop event, comes double.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/f228403">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de guildas conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of the guilds were compared with the manual, support and news from CipSoft.</p><ul>
+<li>The gold left in the bank of a broken guild is lost, as in the officer, before going to the leader.</li>
+<li>Guild near the end warns the leader and the vice presidents with a letter to each save server.</li>
+<li>The name of a new guild can't have hyphen.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/2663132">See in GitHub</a></p></div></li>
+<li><div><h3>Regras da loja conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of the store and coins were compared with the CipSoft manual and what the players count on. Two have changed. Everything has been automatically tested.</p><ul>
+<li>The coins in the backpack pay first, whatever the guy is, Gold Pouch only completes what's missing.</li>
+<li> Hidden character can no longer be chosen as the principal in the store, as in the officer.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3033e7e">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de casas conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Auction, rent, lists, beds and hires were compared with the CipSoft manual and what players count on. Almost everything was right; changed dates. Everything went through automatic testing.</p><ul>
+<li>The auction of a house ends up in the save server that the server owner set up. Before the time was fixed, and in another zone could delay a day.</li>
+<li> Exits and transfers also follow this schedule, even if the client shows another.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/4db3d4d">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de conversa conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Channels, over-message silence, red letters and frozen accounts were compared to the CipSoft manual and what players count on. Everything went through automatic testing.</p><ul>
+<li>The Advertising channel is now only of those who have vocation. Those who still do not have advertise in the Advertising-Rookgaard, which already opens when entering.</li>
+<li>The time of silence for over-messages returns to 5 seconds in the save server. Before they were needed 24 hours without being mute.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/50c951d">See in GitHub</a></p></div></li>
 <li><div><h3>Quests and world changes tested in game</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The new quests and world changes were played with two clients in a test world. Long counters started near completion, and the world change of the day was selected directly. The issues revealed by those tests were fixed.</p><ul>
 <li>Passages that perform an action before transporting the character, including those that require a quest, now work everywhere.</li>
 <li>Corpses thrown into the Port Hope lake now count.</li>
@@ -55,7 +141,99 @@
 <li>King Tibianus and Queen Eloise understand “bye” and greet players again afterward.</li>
 <li>Armenius now lets players he has just expelled leave the cellar.</li>
 <li>Ottokar, Orockle and the gravestone crypt no longer stop partway through the conversation or ritual.</li>
-</ul></div></li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/0a26321">See in GitHub</a></p></div></li>
+<li><div><h3>Party rules and world changes conferred</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The parties were compared with CipSoft news and what players count on. Awards and goals were already right; the dates, the luck of the orange wizard and Yasir's chance changed. Everything went through automatic testing.</p><ul>
+<li>Spring into Life, Demon's Lullaby, Bewitched, Annual Autumn Vintage, Halloween e The Lightbearer acabam no server save certo. Antes duravam um dia a mais.</li>
+<li>The Orcsoberfest begins on the second Friday of March and October and lasts a week.</li>
+<li> When the orange wizard wins, carving ice and marble works more often, before that prize didn't work.</li>
+<li>Yasir appears in 15% of the days, before it was 33%.</li>
+</ul>
+<p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/ebf4e48">See in GitHub</a></p></div></li>
+<li><div><h3> Task rules, map and prizes awarded</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of the taskframe, Cyclopedia map, daily prize and calendar were compared with the client 15.40, CipSoft manual and news. Almost all were already right. The changes went through automatic testing.</p><ul>
+<li> Every day's prize jokers are only spent picking up the prize, before they were spent getting in the game.</li>
+<li> If the jokers don't keep the sequence, it starts again and they're saved.</li>
+<li>The prize window warns how many wildcards will be used or whether the sequence will start again.</li>
+<li> Those who have been away for months receive the joker every month, up to three.</li>
+<li>The chance of double proficiency experience starts on the second day in a row. Before it started on the first.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/eb21844">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de itens especiais conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The special item rules were compared with the manual, CipSoft news and player counts. The barrel and shortcut were tested with the client open; the rest underwent automatic testing.</p><ul>
+<li>The potions taken from the barrels go to the inbox in the store and cannot be exchanged or sold. Before they went out as common potions.</li>
+<li>The action bar also uses and counts what is in the store inbox, after what the player loads.</li>
+<li> They fit up to three carpets on every painting in the house.</li>
+<li>Domar mounts became more difficult: 10% chance in the majority. In return, the item rarely gets lost.</li>
+<li>The Ferumbras scroll turns into Ferumbras 1 time in 100, and the result of the data appears only to 2 frames.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1444c7b">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de ferramentas e objetos conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The tool rules were compared with the client 15.40, the manual, the CipSoft news and the players' counts. Only that of the swamps was different than what was found; for others there is no source. The change went by automatic test.</p><ul>
+<li>In the swamps, the dead snake comes out more often, and the little diamond and the leech, less.</li>
+<li>The fragments of each gem and the sorcerer and druid magic limit at Dawnport were confirmed by CipSoft.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/1444c7b">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de loot e chefes conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of loot and bosses were compared with the customer 15.40, the news of CipSoft and what the players tell. The entry into the Horestis crypt and the fight against Mad Mage were proved with two customers; the rest went through automatic testing.</p><ul>
+<li> Only enters the crypt of Horestis who broke a pitcher once for each pitcher.</li>
+<li>The others wait outside, and the group has two hours to beat him.</li>
+<li> Goshnar's fifth taint takes 10% of life and mana every five seconds.</li>
+<li>Neferi, Sister Hetai and Amenef have 20 hours to wait, and Prince Drazzak has none.</li>
+<li>The Lord of the Lice e The Shatterer pedem 44 horas, e o World Devourer, 13 dias e 20 horas.</li>
+<li>The World Devourer and First Dragon fights last up to 45 minutes.</li>
+<li>The last phase of the Deeplings lasts five days, and the chance to find silver in Grimvale is 27%.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/4bef31b">See in GitHub</a></p></div></li>
+<li><div><h3> Rules of experience</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of experience and stamina were compared with the manual and with what CipSoft wrote on the forum. The sum of the bonuses and the effect of stamina were proven in play; the rest, with automatic tests.</p><ul>
+<li> Experience bonuses add up instead of multiplying by each other. With several at the same time, you earn less than before.</li>
+<li> If you're out of stamina, you don't get experience.</li>
+<li>The creature of the day returns twice as fast and does not repeat itself for 30 days.</li>
+<li>In the resting area, the soul points stop at 100 for those who are not promoted.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/d1c7d19">See in GitHub</a></p></div></li>
+<li><div><h3>Erros pequenos corrigidos</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>Items from the to-do list, checked with the client 15.40, TibiaWiki manual and counts. The magic wall and the complaints were proved with two customers; the rest underwent automatic testing.</p><ul>
+<li>Magics and runes have sound, the same as the official customer brings to each.</li>
+<li>Zamulosh can release the Book of Lies, and the Thawing Dragon Lord, an Ice Cube that gets caught.</li>
+<li> Bosses of The Curse Spreads don't release everything in every death. The Beast's loot follows the players' counts.</li>
+<li>A magic wall already in sight changes appearance when a fight starts or ends and it starts holding the player, or stops holding.</li>
+<li> Lion Wand and Dream Blossom Staff reach four paintings, not five.</li>
+<li>The team can mark a complaint as invalid. Those who join ten in 30 days can no longer report players.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/88760e2">See in GitHub</a></p></div></li>
+<li><div><h3>PvP and death checked with the official manual</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The PvP and death rules that were “checking” were compared with the CipSoft manual and news. The waiting when entering the game was proved with two customers; the rest underwent automatic testing.</p><ul>
+<li> Whoever just joined the game doesn't attack other players for 10 seconds, unless they're defending themselves.</li>
+<li> Death Redemption is for the last three deaths, not just the last.</li>
+<li>The store's All Regular Blessings package brings the seven common blessings. Twist of Fate is sold separately.</li>
+<li>In retro worlds, Twist of Fate is no longer sold, neither in the store nor by the NPCs, because it doesn't work there.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/88760e2">See in GitHub</a></p></div></li>
+<li><div><h3>Power of magic equal to that of the client</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The power of each magic was compared to what the official client shows. The ones using old accounts changed. CipSoft does not publish how power turns to damage; the account used comes from player measurements. Four magics were measured in play with two customers; the others went through automatic testing.</p><ul>
+<li>Ficaram mais fortes: Divine Grenade, Divine Caldera, Great Energy Beam, Berserk, Restore Balance, Nature's Embrace, Heavy Magic Missile, Stalagmite e, em menor grau, Intense Healing, Restoration e Great Fire Wave.</li>
+<li> They became weaker: Terra Burst, Ice Burst, Annihilation, Executioner's Throw, Lesser Front Sweep and, with high magical level, Rage of the Skies, Wrath of Nature, Hell's Core and Heal Friend.</li>
+<li>Berserk, Whirlwind Throw and the other Knights now depend on the skill times the weapon attack, as the client reports.</li>
+<li>Knight's cures start counting shilling. Intense Wound Cleansing heals less, but it could already be used every two minutes instead of 10.</li>
+<li>Paladin's spears remained as they were: a measure of the official game was missing.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3ba7e82">See in GitHub</a></p></div></li>
+<li><div><h3>Regras de combate conferidas</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The rules of combat that were “checking” were compared with the official client and with the CipSoft news. What differed was corrected, passed an automatic test and was played with two customers. Only the duration of the auras, the split cure and part of Monk’s weapons were in the automatic test.</p><ul>
+<li>Group magic reaches the 37 paintings around on the same floor instead of 36 paintings on any floor.</li>
+<li>The character's shield now also for arrows, spears and stones. Shooting at monsters continues to ignore their defense.</li>
+<li>Heal Party doesn't help people who are hungry, and that person doesn't increase the spent mana.</li>
+<li>Forked Glacier hits up to seven monsters, and Strong Ice Wave gets a little weaker.</li>
+<li>Wild Growth fica de 30 a 60 segundos.</li>
+<li>As auras do Sorcerer duram 10 segundos, em vez de 16.</li>
+<li>Shared Conservation's split cure follows the size of the game window.</li>
+<li>The family time for while the character is out of the game.</li>
+<li>Monk's weapons received the October 2025 fit attack. Traditional Sai and Staff are now Monk's weapons.</li>
+<li>Drachaku, Pair of Iron Fists, Traditional Sai, Staff, Jade Conical Hat and Rending Inferniarch Claws ask for the level that the official customer shows.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/3ba7e82">See in GitHub</a></p></div></li>
+<li><div><h3> Missions and changes of the world played for real</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>The missions and changes of the new world were played with two clients in a test world. Long counts began near the end, and the change of the day was chosen rather than drawn. What failed was fixed.</p><ul>
+<li> Tickets that do something before taking the character, like those that ask for a mission, now work everywhere.</li>
+<li>Os corpos jogados no lago de Port Hope passam a contar.</li>
+<li> Creatures that appear in a change of the world or in a party are no longer born in closed corners, where no one arrives.</li>
+<li>O rei Tibianus e a rainha Eloise entendem “bye” e cumprimentam de novo em seguida.</li>
+<li> Armenius lets out of the basement who he just kicked out.</li>
+<li>Ottokar, Orockle and the tombstone crypt no longer stop in the middle of conversation or ritual.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/9f064e1">See in GitHub</a></p></div></li>
+<li><div><h3> Combating distance and new equipment</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>A list of a player’s tests was checked, item by item, with the official client 15.40. What was wrong was corrected and passed in automatic test. Combat, exchanges, loot and rewards were also repeated in play with two customers.</p><ul>
+<li>Bows and beasts only use the quiver's ammunition, and the shortcut fills the quiver. New paladins already start with one.</li>
+<li>Unbreakable spears are still in the hand.</li>
+<li>Wands return mana every attack.</li>
+<li> Equipment without the level or vocation requested gives no more bonuses.</li>
+<li>Items that promise to improve magic now truly improve.</li>
+<li>79 new items: the five storm arrows, quivering, crypt weapons, the Stag, Rat and Ink sets, amulets, rings and backpacks.</li>
+<li>The loot that doesn't fit into the monster's body is no longer lost.</li>
+<li>Entraram a troca por Bursa Obscura e o loot de Adlerauge. As recompensas de Gerimor e a recarga de Cledwyn foram corrigidas.</li>
+</ul><p class="note"><a href="https://github.com/kinetix-hub/kinetix-server/commit/feb64ff">See in GitHub</a></p></div></li>
 <li><div><h3>Complete Bestiary, achievements and world changes</h3><time datetime="2026-12-30">December 30, 2026</time></div><div><p>A major revision of the game data, compared against the official 15.40 client and TibiaWiki. Everything passed automated tests on the real map. Bestiary, prey and shops were also retested in game; the new quests and world changes still await in-game testing.</p><ul>
 <li>All 845 creatures in the official Bestiary exist on the server, with revised health, defences and loot. Many have been placed on the map.</li>
 <li>Prey offers the same creatures permitted by the official game.</li>

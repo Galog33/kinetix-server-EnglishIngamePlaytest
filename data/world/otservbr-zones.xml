@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<zones>
+	<zone name="Cyclops Thais" zoneid="2" type="hunt" />
+	<zone name="Infernatil Sea" zoneid="3" type="hunt" />
+	<zone name="Unnamed zone 1" zoneid="1" />
+</zones>

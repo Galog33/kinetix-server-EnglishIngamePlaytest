@@ -19,7 +19,7 @@ const STORE_PERCENT: &str = "store-xp-boost.percent";
 const STORE_SECONDS: &str = "store-xp-boost.seconds";
 pub(crate) const FAVOR_SECONDS: &str = "anniversary-calendar.buff-seconds";
 /// The store sells no more than this at a time.
-const MOST_SECONDS: u32 = 12 * 3600;
+pub(crate) const MOST_SECONDS: u32 = 12 * 3600;
 
 /// What adds to the experience of a hunt, in a hundred, and for how many
 /// seconds of hunting.

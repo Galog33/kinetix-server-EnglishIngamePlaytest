@@ -760,8 +760,9 @@ fn cities_are_raided_and_visitors_come() {
         "there('Santa Claus', 15) there('Rosemarie', 1) there('Ned Nobel', 1) there('Valentina', 1) there('Jean Pierre', 1)
         assert(count('Dragon Hatchling') >= 8, count('Dragon Hatchling')) assert(has(24414, 32300, 32261, 7), 'no table')",
     );
+    // Late in the day, the next is the first one of tomorrow.
     let ahead = game.number(
-        "(function() for _, plan in ipairs(include('events/cities').order(time(), { Rathleton = true })) do if plan.starts > time() + 60 then return plan.starts - time() + 1 end end return 86400 end)()",
+        "(function() local plans = include('events/cities').order(time(), { Rathleton = true }) for _, plan in ipairs(plans) do if plan.starts > time() + 60 then return plan.starts - time() + 1 end end return plans[1].starts + 86400 - time() + 1 end)()",
     );
     game.later(u32::try_from(ahead).unwrap());
     game.wait(20_000);

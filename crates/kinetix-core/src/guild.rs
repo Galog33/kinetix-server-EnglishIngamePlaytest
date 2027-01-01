@@ -150,6 +150,8 @@ pub struct GuildMember {
     pub joined_at: u64,
     /// Unix time when the character is deleted; zero if it stays.
     pub leaves_at: u64,
+    /// Whether the leader keeps it from getting ranks by itself.
+    pub is_held: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -331,6 +333,9 @@ pub enum GuildNewsKind {
     EventCancelled = 40,
     /// A member got a rank by itself.
     Advanced = 41,
+    /// A member gets no rank by itself any more, or does again.
+    Held = 42,
+    Released = 43,
 }
 
 impl GuildNewsKind {
@@ -378,6 +383,8 @@ impl GuildNewsKind {
             Self::EventChanged,
             Self::EventCancelled,
             Self::Advanced,
+            Self::Held,
+            Self::Released,
         ]
         .into_iter()
         .find(|it| *it as u8 == number)
@@ -455,6 +462,11 @@ pub enum GuildDeed {
     SetRankGoal {
         rank: u32,
         goal: Option<RankGoal>,
+    },
+    /// Whether a member is kept from getting ranks by itself.
+    Hold {
+        character: u32,
+        is_held: bool,
     },
     Announce(EventPlan),
     ChangeEvent {
@@ -594,6 +606,7 @@ pub enum GuildChange {
         rank: u32,
         nick: Box<str>,
         joined_at: u64,
+        is_held: bool,
     },
     Left {
         guild: u32,

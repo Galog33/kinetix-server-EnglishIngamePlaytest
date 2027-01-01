@@ -62,6 +62,8 @@ pub struct World {
     pub catalog: Arc<kinetix_data::catalog::Catalog>,
     /// What the task board asks for and gives.
     pub task_rules: Arc<kinetix_data::tasks::TaskRules>,
+    /// The seasons of the battle pass.
+    pub passes: Arc<kinetix_data::pass::PassBook>,
     /// Which creatures may be drawn; see `settle_draws`.
     pub draw_rules: Arc<kinetix_data::draws::DrawRules>,
     pub(crate) drawable: Option<crate::draws::Drawable>,
@@ -135,6 +137,8 @@ pub struct World {
     pub(crate) npc_prices: FxHashMap<u16, crate::hunt::NpcPrice>,
     pub(crate) put_back: crate::hunt::PutBack,
     pub(crate) cradles: Vec<Cradle>,
+    /// Those that may be used again.
+    pub(crate) free_cradles: Vec<u32>,
     /// The few cradles where others are born now and then.
     pub(crate) varying: FxHashMap<u32, crate::spawn::Varying>,
     /// When each item on the ground that changes with time does so.
@@ -161,6 +165,7 @@ pub struct World {
     /// Nothing if this world sells no characters.
     pub bazaar: Option<kinetix_data::bazaar::BazaarRules>,
     pub house_rules: kinetix_data::houses::HouseRules,
+    pub rules: kinetix_data::rules::WorldRules,
     /// Nothing if guilds are not founded nor changed in this world.
     pub guild_rules: Option<kinetix_data::guilds::GuildRules>,
     pub festivals: Arc<Vec<kinetix_data::festivals::Festival>>,
@@ -193,6 +198,9 @@ pub struct World {
     /// Those that serve each master.
     pub(crate) summons: FxHashMap<CreatureId, Vec<CreatureId>>,
     pub(crate) regions: Vec<Region>,
+    pub(crate) instances: crate::instance::Instances,
+    pub(crate) visits: crate::visit::Visits,
+    pub instance_rules: kinetix_data::instances::InstanceRules,
     /// Fights on another difficulty than the usual, by region.
     pub(crate) trials: Vec<(usize, crate::Trial)>,
     /// What there is to know of each spell, by its number.
@@ -275,6 +283,7 @@ impl World {
         if is_player {
             self.find_own_guild(id);
             self.open_board(id);
+            self.open_pass(id);
             self.refresh_wheel(id);
             self.refresh_perks(id);
             self.refresh_speed(id);
@@ -312,6 +321,7 @@ impl World {
         }
         self.settle_on_tile(id);
         self.cross_regions(id, None, position);
+        self.note_visit(id, Some(position));
         id
     }
 
@@ -359,6 +369,7 @@ impl World {
                     .filter(|&position| {
                         !is_monster || self.is_safe_zone(place) || !self.is_safe_zone(position)
                     })
+                    .filter(|&position| !is_monster || self.stays_in_instance(place, position))
             })
         });
         creature.position = near.or_else(|| {
@@ -376,7 +387,7 @@ impl World {
 
     /// The nearest free place someone could have walked to from here, for when
     /// everything around is taken, such as in a crowded temple.
-    fn place_in_crowd(&self, start: Position) -> Option<Position> {
+    pub(crate) fn place_in_crowd(&self, start: Position) -> Option<Position> {
         /// Steps enough for the largest temples, without going around town.
         const PLACES: usize = 600;
         let house = |position| self.house_at(position).map(|house| house.plan.id);
@@ -417,6 +428,8 @@ impl World {
         self.share_spoils(id, 1.0, &[]);
         self.close_all(id);
         self.cancel_trade(id);
+        self.keep_seat(id);
+        self.note_visit(id, None);
         self.part_from_party(id);
         self.close_own_channel(id);
         self.forget_guest(id);
@@ -525,6 +538,7 @@ impl World {
         let Some(index) = self.stack_index(id) else {
             return;
         };
+        let to = self.over_the_line(id, to);
         let Some(creature) = self.creatures.get_mut(id) else {
             return;
         };
@@ -546,12 +560,16 @@ impl World {
             self.triggers.push_back(Trigger::Stepped { id, from, to });
         }
         self.cross_regions(id, Some(from), to);
-        if self.gear_in(id, 9).is_some_and(|(_, gear)| {
-            let part = Some(gear.map_part);
-            gear.map_part != 0 && (self.map_part(from) == part) != (self.map_part(to) == part)
-        }) {
-            self.tell_once(GameEvent::SkillsChanged { id });
+        if (1..=crate::slot::EXTRA)
+            .filter_map(|slot| self.gear_in(id, slot))
+            .any(|(_, gear)| {
+                let part = Some(gear.map_part);
+                gear.map_part != 0 && (self.map_part(from) == part) != (self.map_part(to) == part)
+            })
+        {
+            self.after_wearing(id);
         }
+        self.note_visit(id, Some(to));
         let shelter = crate::combat::zone::PROTECTION | crate::combat::zone::NO_PVP;
         if (self.tile_flags(from) ^ self.tile_flags(to)) & shelter != 0 {
             self.note_attitude(id);

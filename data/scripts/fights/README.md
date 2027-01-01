@@ -60,6 +60,7 @@ The server checks the level and waits for each one, says who stops the fight, do
 | `ends_with` |  Name of who ends the fight, when it is not the boss himself, or a list of names, for boss who falls in more than one way | the boss |
 | `difficulty` | `true`  open the difficulty window | no window |
 | `closed` | `true` fecha a sala |  open |
+| `copies` |  If the room can have instances, when her area is painted on the map. `true`  says his duties also serve in a copy; `false` impede |  only rooms without their own functions |
 | `alone` |  Instead of the lever, the place of a portal through which only one person enters | no portal |
 | `door` |  Instead of the lever, a passage that opens for a while: `{ at = lugar, shut = item que a fecha, seconds = 8 }`- No, no, no, no. `shut`, the passage is already there and only works while open. Your script calls `room:open()` | no pass |
 | `began(room, fight, team)`, `fell(room, players)`, `ended(room, won)` |  Their functions: at first, when the boss falls and at the end | |
@@ -73,6 +74,7 @@ The server checks the level and waits for each one, says who stops the fight, do
 | `room:clear()` | Get the monsters out of the room. |
 | `room:finish(venceu)` |  Gives the fight to finish, in time to get out |
 | `room:empty()` |  Finish now and take them all off. |
+| `room:here(lugar)` | The same place, in the room where you fight. In one instance the room is at another point on the map: use everywhere written in the functions of a room with `copies = true` |
 | `room.region` | The region of the room, as in "Regions", below |
 
 A boss, a monster or a wrong written place appears on the console as soon as the server opens.

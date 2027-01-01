@@ -19,7 +19,9 @@ local function begin()
 			native.region_rule(zone.number, "bars_echoes", true)
 		end
 	end
-	native.start_echoes()
+	if configManager.getBoolean(configKeys.ECHO_RAIDS_ENABLED) then
+		native.start_echoes()
+	end
 end
 
 --------------------------------------------------------------------- players

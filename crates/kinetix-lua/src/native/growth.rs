@@ -151,6 +151,9 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("set_training", |world, (who, trains): (Who, bool)| {
         world.set_training(who.0, trains);
     })?;
+    natives.change("note_training", |world, (who, charges): (Who, u32)| {
+        world.note_training(who.0, charges);
+    })?;
     natives.ask("is_training", |world, who: Who| world.is_training(who.0))?;
     natives.change(
         "show_text",
@@ -252,11 +255,11 @@ fn add_players(natives: &Natives<'_>) -> mlua::Result<()> {
     natives.change("show_title", |world, (who, number): (Who, u8)| {
         world.show_title(who.0, number).is_ok()
     })?;
-    // How many times the usual: experience, skills and magic level.
+    // How many times the usual: experience, skills, magic level and loot.
     natives.ask("learning_rates", |world, who: Who| {
-        let (skill, magic) = world.training_rates();
+        let (skill, magic) = world.training_rates(who.0);
         let experience = f64::from(world.experience_rates(who.0).0) / 100.0;
-        (experience, skill, magic)
+        (experience, skill, magic, world.loot_rate(who.0))
     })?;
     natives.change("titles", |world, who: Who| {
         let player = world

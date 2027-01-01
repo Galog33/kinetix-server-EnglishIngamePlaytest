@@ -15,7 +15,7 @@ impl World {
     /// Items of a tile in the order the client shows them, without the
     /// creatures. `None` where there is no tile.
     pub fn stack(&self, position: Position) -> Option<impl Iterator<Item = ItemRef<'_>>> {
-        let tile = self.map.tile(position);
+        let tile = self.instances.tile(&self.map, position);
         let pile = self.piles.get(&position);
         if tile.is_none() && pile.is_none() {
             return None;
@@ -39,8 +39,8 @@ impl World {
         match self.piles.get(&position) {
             Some(pile) => pile.traits,
             None => self
-                .map
-                .tile(position)
+                .instances
+                .tile(&self.map, position)
                 .map_or_else(TileTraits::default, |tile| tile.traits()),
         }
     }
@@ -49,8 +49,8 @@ impl World {
     /// protection zone.
     #[must_use]
     pub fn tile_flags(&self, position: Position) -> u32 {
-        self.map
-            .tile(position)
+        self.instances
+            .tile(&self.map, position)
             .map_or(0, |tile| match tile.house_id() {
                 Some(_) => tile.flags() | crate::combat::zone::PROTECTION,
                 None => tile.flags(),
@@ -73,7 +73,7 @@ impl World {
     }
 
     pub(crate) fn pile_mut(&mut self, position: Position) -> &mut Pile {
-        let tile = self.map.tile(position);
+        let tile = self.instances.tile(&self.map, position);
         self.piles.entry(position).or_insert_with(|| {
             let count = tile.map_or(0, |tile| tile.items().count());
             Pile {
@@ -96,7 +96,7 @@ impl World {
             },
             None => index,
         };
-        let tile = self.map.tile(position)?;
+        let tile = self.instances.tile(&self.map, position)?;
         let source = tile.item(source)?;
         let mut item = self
             .items

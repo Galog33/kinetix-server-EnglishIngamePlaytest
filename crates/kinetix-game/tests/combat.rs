@@ -61,6 +61,8 @@ const SPEAR: u16 = 27;
 const WAND: u16 = 28;
 /// Asks for level 50.
 const SHIELD: u16 = 29;
+/// An arrow that asks for level 50.
+const DRILL: u16 = 30;
 const POOL: u16 = 2889;
 const MALE_CORPSE: u16 = 4240;
 
@@ -72,7 +74,7 @@ const PVP: u32 = 1 << 4;
 
 const ITEMS: &str = r#"<items>
 <item id="3" name="sword"><attribute key="weaponType" value="sword"/><attribute key="attack" value="50"/></item>
-<item id="4" name="dead rat"><attribute key="decayTo" value="0"/><attribute key="duration" value="10"/></item>
+<item id="4" name="dead rat"><attribute key="decayTo" value="0"/><attribute key="duration" value="11"/></item>
 <item id="5" name="gold coin" plural="gold coins"/>
 <item id="6" name="fire field"><attribute key="type" value="magicfield"/><attribute key="decayTo" value="7"/><attribute key="duration" value="20"/>
   <attribute key="field" value="fire"><attribute key="damage" value="20"/><attribute key="ticks" value="2000"/><attribute key="count" value="3"/></attribute></item>
@@ -98,6 +100,7 @@ const ITEMS: &str = r#"<items>
 <item id="27" name="spear"><attribute key="weaponType" value="distance"/><attribute key="attack" value="25"/><attribute key="range" value="4"/><attribute key="shootType" value="spear"/><attribute key="breakChance" value="0"/></item>
 <item id="28" name="wand"><attribute key="weaponType" value="wand"/><attribute key="wandType" value="fire"/><attribute key="fromDamage" value="8"/><attribute key="toDamage" value="18"/><attribute key="mana" value="2"/><attribute key="range" value="4"/><attribute key="shootType" value="fire"/></item>
 <item id="29" name="shield"><attribute key="weaponType" value="shield"/><attribute key="defense" value="30"/><attribute key="level" value="50"/></item>
+<item id="30" name="drill arrow"><attribute key="weaponType" value="ammunition"/><attribute key="ammoType" value="arrow"/><attribute key="attack" value="25"/><attribute key="shootType" value="arrow"/><attribute key="level" value="50"/></item>
 </items>"#;
 
 fn types() -> ItemTypes {
@@ -137,7 +140,13 @@ fn types() -> ItemTypes {
         (SWORD, plain),
         (FIRE_BOOTS, plain),
         (CLAYMORE, plain),
-        (CORPSE, holder),
+        (
+            CORPSE,
+            ItemType {
+                role: Role::Corpse,
+                ..holder
+            },
+        ),
         (
             PLAIN_CORPSE,
             ItemType {
@@ -199,6 +208,7 @@ fn types() -> ItemTypes {
         (THROWING_STAR, pile),
         (SNOWBALL, pile),
         (UNBREAKABLE_THROWN, pile),
+        (DRILL, pile),
         (FROST, pile),
         (BURST, pile),
         (SPEAR, pile),
@@ -457,6 +467,43 @@ fn hunting_gives_experience_and_loot_and_the_monster_comes_back() {
     world.teleport(hero, at(23, 23)).unwrap();
     live(&mut world, 40);
     assert_eq!(world.creatures_at(at(10, 10)).count(), 1);
+}
+
+#[test]
+fn monsters_return_as_fast_as_the_owner_says_but_bosses_do_not() {
+    let returns = |rate: f64, is_boss: bool| {
+        let mut world = world(&[]);
+        world.rules.rate_spawn = rate;
+        let mut kind = rat();
+        if is_boss {
+            kind.boss = Some(kinetix_game::Boss::default());
+        }
+        world.define_monster(kind);
+        world.populate(&[Spawn {
+            name: "Rat".into(),
+            position: at(10, 10),
+            seconds: 40,
+            others: Vec::new(),
+        }]);
+        let prey = world.creatures_at(at(10, 10)).next().unwrap();
+        world.strike(None, Aim::Creature(prey), &hurt(5_000));
+        live(&mut world, 1);
+        let start = world.now();
+        while world.creatures_at(at(10, 10)).next().is_none() {
+            live(&mut world, 1);
+        }
+        (world.now() - start) / 1_000
+    };
+    let near = |seconds: u64, expected: u64| seconds.abs_diff(expected) <= 2;
+    for (rate, is_boss, expected) in [
+        (1.0, false, 40),
+        (2.0, false, 20),
+        (0.5, false, 80),
+        (2.0, true, 40),
+    ] {
+        let seconds = returns(rate, is_boss);
+        assert!(near(seconds, expected), "{rate}, {is_boss}: {seconds}");
+    }
 }
 
 #[test]
@@ -824,6 +871,15 @@ fn a_corpse_belongs_to_who_earned_it_and_rots() {
         world.window(id, 0).is_some()
     };
     assert!(type_ids(&world, at(6, 5)).contains(&CORPSE));
+    // It is only marked for who may open it.
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let inside = looks.iter().filter_map(|look| look.inside);
+        inside
+            .map(|it| world.marks_seen(id, it))
+            .any(|it| it.has_loot)
+    };
+    assert!(marked(&world, hero) && !marked(&world, other));
     assert!(!open(&mut world, other));
     assert!(open(&mut world, hero));
     // For ten seconds nobody moves it, not even its owner.
@@ -841,7 +897,15 @@ fn a_corpse_belongs_to_who_earned_it_and_rots() {
     };
     assert!(!push(&mut world, other));
     assert!(!push(&mut world, hero));
-    live(&mut world, 12);
+    // Then it is of anyone, who is told so.
+    let events = live(&mut world, 9);
+    assert!(marked(&world, other));
+    assert!(events.iter().any(|event| matches!(
+        event,
+        GameEvent::GroundChanged { position, change: kinetix_game::Change::Changed(..), .. }
+            if *position == at(6, 5)
+    )));
+    live(&mut world, 2);
     assert!(!type_ids(&world, at(6, 5)).contains(&CORPSE));
     assert_eq!(world.window(hero, 0), None);
 }
@@ -1493,6 +1557,91 @@ fn bows_shoot_only_what_is_in_the_quiver() {
 }
 
 #[test]
+fn a_quiver_in_use_tells_what_can_be_shot_from_it() {
+    let mut world = world(&[]);
+    world.define_monster(MonsterKind {
+        max_health: 10_000,
+        speed: 0,
+        ..rat()
+    });
+    let hero = world.add_creature(knight("Hero", 1, 20, at(5, 5)));
+    let other = world.add_creature(knight("Other", 2, 20, at(5, 9)));
+    world.set_vocation(hero, 3);
+    let mut items = archery(ARROW, 20);
+    items.push(StoredItem {
+        place: items[2].place,
+        ..item(DRILL, 1, 5)
+    });
+    world.equip(hero, items);
+    let quiver = world.worn(hero, slot::RIGHT_HAND).unwrap().inside.unwrap();
+    let left = |world: &World, viewer| world.marks_seen(viewer, quiver).ammunition;
+    let shown = |events: &[GameEvent]| {
+        let worn = GameEvent::WornChanged {
+            id: hero,
+            slot: slot::RIGHT_HAND,
+        };
+        events.contains(&worn)
+    };
+    // What asks for a higher level is not counted, and nobody else sees it.
+    assert_eq!((left(&world, hero), left(&world, other)), (Some(20), None));
+    let rat = world.create_monster("Rat", at(9, 5), None, true).unwrap();
+    world.attack(hero, Some(rat));
+    let events = live(&mut world, 10);
+    let kept = world.count_carried(hero, ARROW, None);
+    assert!(kept < 20 && shown(&events));
+    assert_eq!(left(&world, hero), Some(kept));
+    world.attack(hero, None);
+    world.take_events();
+    world.add_experience(hero, kinetix_game::experience_for_level(50));
+    assert!(shown(&world.take_events()));
+    assert_eq!(left(&world, hero), Some(kept + 5));
+}
+
+#[test]
+fn a_party_sees_at_once_which_corpses_are_its_own() {
+    let mut world = world(&[]);
+    world.define_monster(rat());
+    let [hero, bia, eva] = [(1, 5), (2, 7), (3, 9)]
+        .map(|(number, y)| world.add_creature(knight(&format!("P{number}"), number, 20, at(5, y))));
+    let rat = world.create_monster("rat", at(6, 5), None, true).unwrap();
+    world.strike(Some(hero), Aim::Creature(rat), &hurt(500));
+    live(&mut world, 1);
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let mut inside = looks.iter().filter_map(|look| look.inside);
+        inside.any(|it| world.marks_seen(id, it).has_loot)
+    };
+    let who = |world: &World| [hero, bia, eva].map(|id| marked(world, id));
+    let shown = |world: &mut World| {
+        let events = world.take_events().into_iter();
+        let changed = |event: &GameEvent| {
+            matches!(event, GameEvent::GroundChanged { position, change: kinetix_game::Change::Changed(..), .. }
+                if *position == at(6, 5))
+        };
+        events.filter(changed).count()
+    };
+    assert_eq!(who(&world), [true, false, false]);
+    for guest in [bia, eva] {
+        world.invite(hero, guest);
+        world.take_events();
+        world.join_party(guest, hero);
+        assert!(marked(&world, guest));
+        assert_eq!(shown(&mut world), 1);
+    }
+    world.part_from_party(eva);
+    assert_eq!((who(&world), shown(&mut world)), ([true, true, false], 1));
+    // The owner leaves, which ends a party of two.
+    world.part_from_party(hero);
+    assert_eq!((who(&world), shown(&mut world)), ([true, false, false], 1));
+    // One that is of anyone does not change with a party.
+    live(&mut world, 9);
+    world.invite(hero, bia);
+    world.take_events();
+    world.join_party(bia, hero);
+    assert_eq!((who(&world), shown(&mut world)), ([true; 3], 0));
+}
+
+#[test]
 fn spears_that_do_not_break_stay_in_the_hand() {
     let mut world = world(&[]);
     world.define_monster(MonsterKind {
@@ -1959,6 +2108,70 @@ fn killing_without_reason_ends_in_a_red_skull() {
     let player = world.creature(one).unwrap().player().unwrap();
     assert_eq!((player.kills.len(), player.skull), (3, Skull::Red));
     assert!(player.skull_until > world.unix_time());
+}
+
+#[test]
+fn the_owner_says_how_many_kills_give_a_red_skull() {
+    let (mut world, one, other) = duel();
+    world.rules.day_kills_to_red_skull = 2;
+    assert_eq!(world.unjustified(one).map(|it| it.1), [2, 5, 10]);
+    for expected in [Skull::White, Skull::Red, Skull::Red, Skull::Black] {
+        world.strike(Some(one), Aim::Creature(other), &hurt(100_000));
+        live(&mut world, 1);
+        world.take_fallen();
+        live(&mut world, 1);
+        let player = world.creature(one).unwrap().player().unwrap();
+        assert_eq!(player.skull, expected, "{} kills", player.kills.len());
+    }
+}
+
+#[test]
+fn the_owner_says_from_which_level_players_fight() {
+    let (mut world, one, other) = duel();
+    assert!(world.may_harm(one, other).is_ok());
+    world.rules.protection_level = 50;
+    assert!(world.may_harm(one, other).is_ok(), "both are of this level");
+    world.rules.protection_level = 51;
+    let refused = world.may_harm(one, other);
+    assert_eq!(refused, Err(Refusal::CannotAttackPlayer));
+}
+
+#[test]
+fn premium_accounts_get_more_only_if_the_owner_says_so() {
+    let hunted = |premium_until: u32, percent: u16| {
+        let mut world = world(&[]);
+        world.rules.premium_bonus_exp = percent;
+        world.rules.premium_bonus_loot = percent;
+        world.rules.premium_bonus_skill = percent;
+        let mut prey = rat();
+        // Always there with twice the chance, and never as it is.
+        prey.loot[0].chance = Drop::ALWAYS / 2;
+        world.define_monster(prey);
+        let hero = world.add_creature(knight("Hero", 1, 200, at(5, 5)));
+        let player = world.creature_mut(hero).unwrap().player_mut().unwrap();
+        player.premium_until = premium_until;
+        player.stamina_minutes = 2_000;
+        let (exp, tries) = (player.experience, player.skills[2].tries);
+        world.train(hero, 2, 10);
+        let mut found = 0;
+        for _ in 0..40 {
+            let prey = world.create_monster("rat", at(6, 5), None, true).unwrap();
+            world.strike(Some(hero), Aim::Creature(prey), &hurt(5_000));
+            let events = live(&mut world, 1);
+            let told = told(&events, MessageKind::Loot);
+            found += told.iter().filter(|it| it.contains("150 gold")).count();
+        }
+        let player = world.creature(hero).unwrap().player().unwrap();
+        let learned = (player.experience - exp) / 40;
+        (learned, player.skills[2].tries - tries, found)
+    };
+    let usual = hunted(u32::MAX, 0);
+    assert_eq!((usual.0, usual.1), (20_000, 10));
+    assert!((8..=32).contains(&usual.2), "{usual:?}");
+    let without = hunted(0, 100);
+    assert_eq!((without.0, without.1), (20_000, 10));
+    assert!((8..=32).contains(&without.2), "{without:?}");
+    assert_eq!(hunted(u32::MAX, 100), (40_000, 20, 40));
 }
 
 #[test]
@@ -2816,6 +3029,17 @@ fn the_corpse_of_a_boss_shows_each_one_its_own_share() {
         let items = shown.into_iter().flat_map(|it| it.items());
         items.map(|item| item.type_id()).collect()
     };
+    let marked = |world: &World, id| {
+        let looks: Vec<_> = world.stack(at(6, 5)).unwrap().map(|it| it.look()).collect();
+        let inside = looks.iter().filter_map(|look| look.inside);
+        inside
+            .map(|it| world.marks_seen(id, it))
+            .any(|it| it.has_loot)
+    };
+    assert_eq!(
+        [one, two, other].map(|id| marked(&world, id)),
+        [true, true, false]
+    );
     // Who did not fight sees nothing.
     assert_eq!(open(&mut world, other, Spot::Tile(at(6, 5)), CORPSE), None);
     let mut bags = Vec::new();

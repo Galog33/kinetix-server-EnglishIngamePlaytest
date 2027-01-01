@@ -129,6 +129,8 @@ impl World {
         odds: &[(CreatureId, Odds)],
     ) -> Vec<(CreatureId, Vec<u16>)> {
         let fighters = self.efforts(boss);
+        let at = self.creature(boss).map(Creature::position);
+        let instance = at.map_or(1.0, |at| self.instance_loot(at));
         // Never more than what a fight can reach.
         #[allow(clippy::cast_precision_loss)]
         let part = |one: u64, all: u64| one as f64 / all.max(1) as f64;
@@ -157,7 +159,7 @@ impl World {
             let draw = Draw {
                 // Double loot does not reach these bosses; they have an event
                 // of their own.
-                factor: factor * self.festivity.boss_loot(),
+                factor: factor * self.festivity.boss_loot() * instance * self.premium_loot(who),
                 unique: order == 0,
                 odds: own.map_or(&[], |(_, odds)| odds),
                 ..Draw::usual()

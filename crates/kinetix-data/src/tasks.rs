@@ -101,32 +101,17 @@ pub struct Difficulty {
     /// Experience of each kill a bounty task asks for.
     pub experience: f64,
     pub weekly_kills: Range,
-    pub weekly_items: Range,
     /// Hunting task points of each weekly kill task.
     pub weekly_points: u32,
     /// The most experience a weekly kill task gives; zero for no limit.
     pub weekly_experience: u32,
 }
 
-/// Something that weekly tasks may ask for.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
-#[serde(untagged)]
-pub enum Delivery {
-    /// As many as the difficulty says.
-    Usual(u16),
-    Own {
-        item: u16,
-        amount: Range,
-    },
-}
-
-impl Delivery {
-    #[must_use]
-    pub fn item(&self) -> u16 {
-        match *self {
-            Self::Usual(item) | Self::Own { item, .. } => item,
-        }
-    }
+/// Something the weekly deliveries may ask for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Delivery {
+    pub item: u16,
+    pub amount: Range,
 }
 
 /// What hunting task points buy.
@@ -167,7 +152,16 @@ struct RawMain {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawDeliveries {
-    items: Vec<Delivery>,
+    #[serde(default, rename = "group")]
+    groups: Vec<RawGroup>,
+}
+
+/// Items asked for in the same amount.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawGroup {
+    amount: Range,
+    items: Vec<u16>,
 }
 
 #[derive(Deserialize)]
@@ -237,7 +231,7 @@ impl TaskRules {
             return wrong("there must be four of [[difficulty]], as in the client".into());
         };
         for it in &difficulties {
-            let ranges = [it.kills, it.weekly_kills, it.weekly_items];
+            let ranges = [it.kills, it.weekly_kills];
             if ranges
                 .iter()
                 .any(|&(least, most)| least == 0 || least > most)
@@ -305,20 +299,19 @@ impl TaskRules {
         if offers.len() > MOST_OFFERS {
             return Err(format!("{SHOP}: there is room for {MOST_OFFERS} offers"));
         }
-        let mut seen = Vec::new();
-        for delivery in &deliveries.items {
-            let item = delivery.item();
-            if seen.contains(&item) {
-                return Err(format!("{DELIVERIES}: item {item} is there twice"));
-            }
-            if let Delivery::Own { amount, .. } = delivery
-                && (amount.0 == 0 || amount.0 > amount.1)
-            {
+        let mut asked: Vec<Delivery> = Vec::new();
+        for RawGroup { amount, items } in deliveries.groups {
+            if amount.0 == 0 || amount.0 > amount.1 {
                 return Err(format!(
-                    "{DELIVERIES}: item {item}: 'amount' is [least, most], from 1 on"
+                    "{DELIVERIES}: {amount:?}: 'amount' is [least, most], from 1 on"
                 ));
             }
-            seen.push(item);
+            for item in items {
+                if asked.iter().any(|it| it.item == item) {
+                    return Err(format!("{DELIVERIES}: item {item} is there twice"));
+                }
+                asked.push(Delivery { item, amount });
+            }
         }
         Ok(Self {
             enabled: main.enabled,
@@ -327,7 +320,7 @@ impl TaskRules {
             talisman: main.talisman,
             weekly: main.weekly,
             difficulties,
-            deliveries: deliveries.items,
+            deliveries: asked,
             offers,
         })
     }
@@ -336,6 +329,7 @@ impl TaskRules {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::protobuf::Fields;
 
     const RULES: &str = include_str!("../../../data/systems/task-board/task-board.toml");
 
@@ -353,12 +347,56 @@ mod tests {
     fn the_files_say_what_the_board_does() -> Result<(), String> {
         let rules = read(
             RULES,
-            "items = [10, { item = 11, amount = [1, 3] }]",
+            "[[group]]\namount = [1, 3]\nitems = [10, 11]",
             "[[offer]]\nname = \"A\"\nprice = 5\noutfit = [1, 2]\naddon = 2\n[[offer]]\nname = \"B\"\nprice = 6\nkit = [7, 8]",
         )?;
         assert_eq!(rules.difficulties[3].level, 400);
-        assert_eq!(rules.deliveries[1].item(), 11);
+        assert_eq!(
+            (rules.deliveries[1].item, rules.deliveries[1].amount),
+            (11, (1, 3))
+        );
         assert_eq!(rules.offers[1].prize, TaskPrize::Kit(7, Some(8)));
+        Ok(())
+    }
+
+    /// The client marks what the weekly deliveries may ask for.
+    #[test]
+    #[ignore = "needs the content"]
+    fn the_deliveries_are_those_of_the_client() -> Result<(), String> {
+        const OBJECT: u64 = 1;
+        const DELIVERY: u64 = 65;
+        let data = concat!(env!("CARGO_MANIFEST_DIR"), "/../../data");
+        let told = |error: &dyn std::fmt::Display| error.to_string();
+        let file = std::fs::read(format!("{data}/items/appearances.dat"));
+        let file = file.map_err(|it| told(&it))?;
+        let mut marked = Vec::new();
+        for field in Fields::new(&file) {
+            let (OBJECT, object) = field.map_err(|it| told(&it))? else {
+                continue;
+            };
+            let mut id = 0;
+            for field in object.message().map_err(|it| told(&it))? {
+                match field.map_err(|it| told(&it))? {
+                    (1, number) => id = number.number().map_err(|it| told(&it))?,
+                    (3, flags) => {
+                        for flag in flags.message().map_err(|it| told(&it))? {
+                            if let (DELIVERY, _) = flag.map_err(|it| told(&it))? {
+                                marked.push(id);
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        let folder = format!("{data}/systems/task-board");
+        let rules = TaskRules::read(|name| {
+            std::fs::read_to_string(format!("{folder}/{name}")).map_err(|it| told(&it))
+        })?;
+        let mut asked: Vec<_> = rules.deliveries.iter().map(|it| it.item.into()).collect();
+        asked.sort_unstable();
+        marked.sort_unstable();
+        assert_eq!((asked.len(), asked), (504, marked));
         Ok(())
     }
 
@@ -366,23 +404,28 @@ mod tests {
     fn mistakes_are_told_with_their_file() {
         let shop = "[[offer]]\nname = \"A\"\nprice = 5\n";
         for (main, deliveries, shop, told) in [
-            (RULES, "items = []", shop, "shop.toml: \"A\": it needs one"),
-            (RULES, "items = [3, 3]", "", "item 3 is there twice"),
+            (RULES, "", shop, "shop.toml: \"A\": it needs one"),
             (
                 RULES,
-                "items = [{ item = 3, amount = [4, 1] }]",
+                "[[group]]\namount = [1, 1]\nitems = [3, 3]",
+                "",
+                "item 3 is there twice",
+            ),
+            (
+                RULES,
+                "[[group]]\namount = [4, 1]\nitems = [3]",
                 "",
                 "'amount'",
             ),
             (
                 &*RULES.replace("steps = 15", "steps = 0"),
-                "items = []",
+                "",
                 "",
                 "'steps'",
             ),
             (
                 &*RULES.replace("steps", "stops"),
-                "items = []",
+                "",
                 "",
                 "task-board.toml: ",
             ),

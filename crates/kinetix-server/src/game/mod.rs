@@ -24,11 +24,13 @@ mod houses;
 mod hunt;
 mod imbuing;
 mod inspect;
+mod instances;
 mod justice;
 mod line;
 mod mail;
 mod market;
 mod pace;
+mod passes;
 mod podium;
 mod prey;
 mod proficiency;
@@ -99,7 +101,6 @@ pub enum Command {
     Enter {
         session: SessionId,
         pass: Pass,
-        address: IpAddr,
         /// Where the messages for the client go. Dropping it disconnects.
         outbox: mpsc::Sender<Vec<u8>>,
     },
@@ -345,8 +346,25 @@ impl Game {
         for name in self.world.borrow_mut().settle_draws() {
             warn!("creature-draws: {name:?} is not in the bestiary");
         }
+        for problem in self.world.borrow().pass_problems() {
+            warn!("battle-pass: {problem}");
+        }
+        if let Some(news) = self.world.borrow().pass_news() {
+            info!("battle-pass: {news}");
+        }
         self.world.borrow_mut().choose_boosted();
         self.scripts.settle(self.now());
+        let copies = self.world.borrow_mut().settle_instances();
+        match copies {
+            Ok(unreached) => {
+                for name in unreached {
+                    warn!("instances: the hunt {name:?} has no edge that one could walk across");
+                }
+            }
+            Err(error) => {
+                warn!("instances will look as the map file, without what was added to it: {error}");
+            }
+        }
         if count > 0 {
             info!(
                 "{count} monsters took their places in {:.2?}",
@@ -589,9 +607,8 @@ impl Game {
             Command::Enter {
                 session,
                 pass,
-                address,
                 outbox,
-            } => self.arrive(session, pass, address, outbox),
+            } => self.arrive(session, pass, outbox),
             Command::Input { session, message } => {
                 if let Some(&id) = self.players.get(&session) {
                     self.input(id, message);
@@ -633,9 +650,10 @@ impl Game {
 
     fn input(&mut self, id: CreatureId, message: ClientMessage) {
         let now = self.now();
-        let Some(message) = self.heed_watcher(id, message) else {
+        let Some(mut message) = self.heed_watcher(id, message) else {
             return;
         };
+        self.world.borrow().from_view(id, message.places());
         // Only what the client sends by itself says nothing about the player.
         let is_automatic = matches!(message, ClientMessage::Ping | ClientMessage::Extended(_));
         if !is_automatic {
@@ -1024,6 +1042,9 @@ impl Game {
             ClientMessage::ComeBack => {
                 let _ = self.scripts.receive(id, 0x0F, &[], now);
             }
+            ClientMessage::ChooseVocation(vocation) => {
+                let _ = self.scripts.receive(id, 0x6E, &[vocation], now);
+            }
             ClientMessage::Extended(request) => self.answer_extended(id, request),
             ClientMessage::PingBack | ClientMessage::About => {}
         }
@@ -1205,13 +1226,8 @@ impl Game {
 
     /// Receives a client: the character is either in the world, and changes
     /// hands, or has to be read first.
-    fn arrive(
-        &mut self,
-        session: SessionId,
-        pass: Pass,
-        address: IpAddr,
-        outbox: mpsc::Sender<Vec<u8>>,
-    ) {
+    fn arrive(&mut self, session: SessionId, pass: Pass, outbox: mpsc::Sender<Vec<u8>>) {
+        let address = pass.address;
         if let Some(reason) = self.world.borrow().why_shut(pass.rank) {
             return refuse(&outbox, reason);
         }
@@ -1234,6 +1250,7 @@ impl Game {
                 old.end();
             }
             self.stranded.remove(&id);
+            self.storage.note_address(character, address);
             self.show_world(id, session, address, outbox);
             return self.world.borrow_mut().show_atlas(id);
         }
@@ -1337,7 +1354,8 @@ impl Game {
             let world = self.world.borrow();
             world.homecoming_place(character.progress.town)
         });
-        let places = [welcome, Some(character.progress.position), temple];
+        let kept = self.world.borrow().kept_place(character.id);
+        let places = [welcome, kept, Some(character.progress.position), temple];
         let entered = self
             .world
             .borrow_mut()
@@ -1382,6 +1400,7 @@ impl Game {
         self.count_reports(id);
         self.explain_failed_sale(id, character.id);
         self.greet_in_store(id);
+        self.world.borrow_mut().settle_prizes(id);
         self.world.borrow_mut().greet_hunter(id);
         self.world.borrow_mut().greet_explorer(id);
         self.world.borrow_mut().greet_quester(id);

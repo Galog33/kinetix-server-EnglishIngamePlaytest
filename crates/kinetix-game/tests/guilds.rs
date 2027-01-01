@@ -58,6 +58,31 @@ fn player(world: &mut World, name: &str, (level, vocation): (u32, u8), at: Posit
     world.add_creature(creature)
 }
 
+#[test]
+fn advertising_messages_are_shared_only_with_eligible_players() {
+    let mut world = world();
+    let beginner = player(&mut world, "Beginner", (8, 0), at(4, 4));
+    let knight = player(&mut world, "Knight", (20, 4), at(5, 5));
+    let tutor = player(&mut world, "Tutor", (20, 4), at(6, 6));
+    world
+        .creature_mut(tutor)
+        .unwrap()
+        .player_mut()
+        .unwrap()
+        .rank = 4;
+    for (channel, allowed, forbidden) in [
+        (Channel::Advertising, knight, beginner),
+        (Channel::BeginnersAdvertising, beginner, knight),
+    ] {
+        assert!(world.may_join(allowed, channel));
+        assert!(!world.may_join(forbidden, channel));
+        assert!(world.share_channel(allowed, tutor, channel));
+        assert!(!world.share_channel(allowed, forbidden, channel));
+        assert!(!world.share_channel(forbidden, allowed, channel));
+        assert!(!world.share_channel(forbidden, forbidden, channel));
+    }
+}
+
 fn guild(id: u32, name: &str, bank: u64) -> GuildRecord {
     let rank = |level: u8| GuildRank {
         id: id * 10 + u32::from(level),

@@ -151,7 +151,8 @@ impl World {
     /// Sees which part of the map each monster of the bestiary is born in.
     fn note_echo_parts(&mut self) {
         let births = (0_u32..).zip(&self.cradles);
-        for (number, cradle) in births.filter(|(_, cradle)| cradle.kind.beast.is_some()) {
+        let births = births.filter(|(_, it)| it.kind.beast.is_some() && !it.is_copied());
+        for (number, cradle) in births {
             let Some(part) = self.atlas.part_at(cradle.position) else {
                 continue;
             };

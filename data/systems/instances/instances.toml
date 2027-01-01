@@ -1,0 +1,59 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+# Hunts and boss rooms that players may have for themselves. The areas are
+# painted in the map editor, as zones of type Hunt or Boss. README.md tells
+# more.
+
+# maximum: how many copies of the same area may be open at once. Who comes when
+#   all of them are taken waits until one ends. Zero for as many as fit.
+# quests: whether quests can be done in there. Without them, chests, levers and
+#   floors with an action or unique id do nothing. Doors, stairs and holes work
+#   either way.
+# blessings: how many of them one needs to go in.
+# loot_loss: percent less chance of each item.
+[hunt]
+maximum = 5
+quests = false
+blessings = 5
+loot_loss = 20
+
+[boss]
+maximum = 5
+quests = false
+blessings = 0
+loot_loss = 0
+
+# How long a character may hunt in there each day, until the server save. In
+# the second half monsters give that many percent less experience.
+[time]
+free_minutes = 120
+premium_minutes = 180
+experience_loss = 30
+
+# Gold for each level of the player: the first purchase of the day, the second
+# and so on. Write more prices to allow more, or [] to sell none.
+[prices]
+hours = [10000, 15000]
+experience = [7500, 10000]
+
+[waits]
+# Seconds until who left may go in again.
+again_seconds = 10
+# The same for another copy of the same hunt, so that nobody goes from copy to
+# copy to find all monsters alive.
+other_copy_seconds = 120
+# How long an empty copy stays open, and the place of who left the game in it.
+kept_minutes = 10
+# Seconds until who left the party has to leave its copy too.
+stranger_seconds = 60
+# Steps from the edge of the hunt where one may go in.
+steps_from_edge = 5
+
+# Areas that differ from the others, by the name of their zone:
+#
+# [[area]]
+# name = "Cyclops Thais"
+# maximum = 10
+# quests = true
+# loot_loss = 15

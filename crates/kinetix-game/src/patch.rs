@@ -80,7 +80,7 @@ impl World {
 
     /// Everything that was put or changed on a tile is gone, but for what
     /// belongs to players, which is given back.
-    fn clear_ground(&mut self, position: Position) -> Vec<Item> {
+    pub(crate) fn clear_ground(&mut self, position: Position) -> Vec<Item> {
         let own: Vec<_> = self
             .piles
             .get(&position)

@@ -1,0 +1,38 @@
+# Kinetix Server - Copyright (C) 2026 Lucas Giovanni
+# SPDX-License-Identifier: GPL-2.0-only
+
+name = "Newhaven Quest"
+# From which value of which number of the quest it is in the log.
+starts = { quest = "Newhaven.Welcome", at = 1 }
+
+# ASSUMED(15.40): the words of all of them.
+[[missions]]
+number = 10551
+name = "Welcome to Newhaven"
+follows = "Newhaven.Welcome"
+from = 1
+to = 2
+[missions.texts]
+1 = "Reach level 8 on Newhaven. Then talk to Anna in the ferry house and sail to the island Targuna."
+2 = "You left Newhaven to start your real adventure."
+
+[[missions]]
+number = 10552
+name = "Protect the Village"
+follows = "Newhaven.Goblins"
+from = 1
+to = 3
+[missions.texts]
+1 = "Gustavo, the guard of Newhaven, asked you to take down goblins of the Muglex Clan. You killed {Newhaven.GoblinsKilled} of 20 footmen and assassins so far."
+2 = "You killed enough goblins of the Muglex Clan. Tell Gustavo."
+3 = "You made life in the village safer again."
+
+[[missions]]
+number = 10553
+name = "Lost Wisdom"
+follows = "Newhaven.Book"
+from = 1
+to = 2
+[missions.texts]
+1 = "Viola misses one of her books. A ghost took it into the mines in the north-east of the island. Find it and bring it back to her."
+2 = "You brought the lost book back to Viola."

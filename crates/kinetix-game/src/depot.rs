@@ -32,10 +32,6 @@ const BOXES: [u16; ItemPlace::BOXES as usize] = [
     22810, 22811, 22812, 22813, 31915, 39723, 39724,
 ];
 
-/// Most items in the boxes together, without premium and with it.
-/// ASSUMED(15.40): the same as in Canary.
-const DEPOT_LIMITS: [usize; 2] = [2_000, 15_000];
-
 /// What may go in and out of a container.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) enum Hold {
@@ -293,13 +289,14 @@ impl World {
     #[must_use]
     pub fn depot_limit(&self, id: CreatureId) -> usize {
         let player = self.creature(id).and_then(Creature::player);
-        let [free, premium] = DEPOT_LIMITS;
-        if player.is_some_and(|player| player.rank >= STAFF || player.is_premium(self.unix_time()))
+        let limit = if player
+            .is_some_and(|player| player.rank >= STAFF || player.is_premium(self.unix_time()))
         {
-            premium
+            self.rules.premium_depot_limit
         } else {
-            free
-        }
+            self.rules.free_depot_limit
+        };
+        usize::try_from(limit).unwrap_or(usize::MAX)
     }
 
     /// Items inside a container, at any depth.

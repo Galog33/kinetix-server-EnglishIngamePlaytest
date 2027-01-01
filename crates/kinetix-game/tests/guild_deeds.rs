@@ -190,7 +190,8 @@ fn a_guild_is_founded_with_what_it_takes() {
         ("knights", GuildProblem::NameLetters),
         ("Red 7", GuildProblem::NameLetters),
         ("Red  Rose", GuildProblem::NameLetters),
-        ("Red-", GuildProblem::NameLetters),
+        ("Red'", GuildProblem::NameLetters),
+        ("Red-Rose", GuildProblem::NameLetters),
         ("R\u{e9}d", GuildProblem::NameLetters),
         ("A\nB C", GuildProblem::NameLetters),
     ] {
@@ -477,10 +478,14 @@ fn a_guild_ends_without_enough_vice_leaders() {
     load(&mut world, vec![guild]);
     let guild = world.guild(1).unwrap().clone();
     assert_eq!((guild.is_active, guild.ends_at), (true, NOW + 14 * DAY));
-    // The leader and each vice leader hear of it once.
+    // The leader and each vice leader hear of it, once a day also if the
+    // server opens again.
     assert_eq!(world.take_payments().len(), 5);
     world.review_guilds();
     assert!(world.take_payments().is_empty());
+    world.set_epoch(NOW + DAY);
+    world.review_guilds();
+    assert_eq!(world.take_payments().len(), 5);
 
     // Another one is found in time.
     let leader = member(&mut world, 101);
@@ -495,9 +500,8 @@ fn a_guild_ends_without_enough_vice_leaders() {
         let mut world = self::world(days);
         load(&mut world, vec![guild.clone()]);
         assert_eq!(world.guild(1).is_some(), is_there, "{days}");
-        // Its gold goes to who led it.
-        let gold: i64 = world.take_payments().iter().map(|it| it.gold).sum();
-        assert_eq!(gold, if is_there { 0 } else { 300 });
+        // Its gold is lost.
+        assert!(world.take_payments().iter().all(|it| it.gold == 0));
     }
     // Who turned guilds off ends none, and time does not run meanwhile.
     let mut world = self::world(20);
@@ -883,9 +887,9 @@ fn who_disbands_loses_its_wars() {
         .do_guild_deed(ana, GuildDeed::Disband("Knights".into()))
         .unwrap();
     assert!(world.guild(1).is_none() && world.guild_of(ana).is_none());
-    // 600 back, 1,000 won; what was left in the bank goes to who led.
+    // 600 back, 1,000 won; what was left in the bank is lost.
     assert_eq!(world.guild(2).unwrap().bank, 3_000 - 1_600 + 1_600);
-    assert_eq!(world.bank(ana), before + 3_000);
+    assert_eq!(world.bank(ana), before);
     let events = world.take_events();
     assert!(events.contains(&GameEvent::GuildLeft { id: ana, guild: 1 }));
     // Nothing is written about it after it is gone.
@@ -1014,6 +1018,67 @@ fn members_get_the_ranks_they_earned() {
     let guild = world.guild(1).unwrap();
     let held = guild.members.values().map(|member| member.rank);
     assert_eq!(held.collect::<Vec<_>>(), [13, 12, 12, 12, 12, 15]);
+}
+
+#[test]
+fn the_leader_keeps_members_from_being_promoted() {
+    let mut world = world(0);
+    let days = goal(GoalKind::Days, 1);
+    load(&mut world, vec![ladder([None, days, None])]);
+    let (leader, vice) = (member(&mut world, 101), member(&mut world, 102));
+    let one = member(&mut world, 106);
+    let rank = |world: &World| world.guild(1).unwrap().members[&106].rank;
+    let hold = |character, is_held| GuildDeed::Hold { character, is_held };
+    assert_eq!(rank(&world), 14);
+    world.take_guild_changes();
+    let no = Err(GuildProblem::NotAllowed);
+    assert_eq!(world.do_guild_deed(vice, hold(106, true)), no);
+    assert_eq!(world.do_guild_deed(one, hold(106, true)), no);
+    assert_eq!(world.do_guild_deed(leader, hold(999, true)), no);
+    assert!(world.take_guild_changes().is_empty());
+
+    world.do_guild_deed(leader, hold(106, true)).unwrap();
+    // The same once more is nothing new.
+    world.do_guild_deed(leader, hold(106, true)).unwrap();
+    let changes = world.take_guild_changes();
+    assert_eq!(kinds(&changes), [GuildNewsKind::Held]);
+    let told = news(&changes)[0].1;
+    assert_eq!((&*told.who, &*told.whom), ("Knights 1", "Knights 6"));
+    let kept = GuildChange::Member {
+        guild: 1,
+        character: 106,
+        rank: 14,
+        nick: "".into(),
+        joined_at: world.guild(1).unwrap().members[&106].joined_at,
+        is_held: true,
+    };
+    assert!(changes.contains(&kept), "{changes:?}");
+
+    // Who was demoted by hand stays there, until it is let go.
+    let give = |rank| GuildDeed::GiveRank {
+        character: 106,
+        rank,
+    };
+    world.do_guild_deed(leader, give(11)).unwrap();
+    world.review_guilds();
+    assert_eq!(rank(&world), 11);
+    // Others may still promote it.
+    world.do_guild_deed(leader, give(15)).unwrap();
+    world.do_guild_deed(leader, give(11)).unwrap();
+    let mut off = rules();
+    off.automatic_promotion = false;
+    world.guild_rules = Some(off);
+    let why = Err(GuildProblem::Disabled);
+    assert_eq!(world.do_guild_deed(leader, hold(106, false)), why);
+    world.guild_rules = Some(rules());
+    world.take_guild_changes();
+    world.do_guild_deed(leader, hold(106, false)).unwrap();
+    assert_eq!(
+        kinds(&world.take_guild_changes()),
+        [GuildNewsKind::Released]
+    );
+    world.review_guilds();
+    assert_eq!(rank(&world), 14);
 }
 
 #[test]

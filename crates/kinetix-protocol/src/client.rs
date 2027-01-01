@@ -280,6 +280,8 @@ pub enum ClientMessage {
     Extended(crate::ExtendedRequest),
     /// What the client tells about itself, which nothing here depends on.
     About,
+    /// Chose what to be for good, as the client numbers it.
+    ChooseVocation(u8),
     /// Something the server does not handle yet.
     Other {
         opcode: u8,
@@ -500,8 +502,9 @@ impl ClientMessage {
                 reader.u8()?;
                 Self::TurnWhenBlocked(reader.u8()? != 0)
             }
-            // Its own checks, its vocation in a tutorial and its computer.
-            0x63 | 0x6E | 0xC1 => Self::About,
+            // Its own checks and its computer.
+            0x63 | 0xC1 => Self::About,
+            0x6E => Self::ChooseVocation(reader.u8()?),
             0x73 => Self::Jump(Position::new(reader.u16()?, reader.u16()?, reader.u8()?)),
             0x74 => Self::TrainAway(reader.u8()?),
             0x86 => Self::OpenPodium {
@@ -570,6 +573,37 @@ impl ClientMessage {
     }
 }
 
+impl ClientMessage {
+    /// The places of the map that it speaks of.
+    pub fn places(&mut self) -> impl Iterator<Item = &mut Position> {
+        let mut places = Vec::new();
+        match self {
+            Self::MoveItem { from, to, .. } => places.extend([from.tile_mut(), to.tile_mut()]),
+            Self::UseItemOn { spot, target, .. } => {
+                places.extend([spot.tile_mut(), target.tile_mut()]);
+            }
+            Self::UseItem { spot, .. }
+            | Self::UseItemOnCreature { spot, .. }
+            | Self::TogglePack { spot, .. }
+            | Self::Stow { spot, .. }
+            | Self::Look { spot, .. }
+            | Self::OfferTrade { spot, .. }
+            | Self::OpenPodium { spot, .. }
+            | Self::Inspect(crate::Inspected::Item(spot)) => places.push(spot.tile_mut()),
+            Self::Talk {
+                aim: SpellAim::Place(at),
+                ..
+            }
+            | Self::Jump(at) => places.push(Some(at)),
+            Self::ShowCreature(podium) => places.push(Some(&mut podium.position)),
+            Self::Handle(handling) => places.push(handling.place_mut()),
+            Self::Imbuing(request) => places.push(request.place_mut()),
+            _ => {}
+        }
+        places.into_iter().flatten()
+    }
+}
+
 /// A position whose x is out of the map points to the body or to a window.
 pub(crate) fn spot(reader: &mut Reader<'_>) -> Result<Spot, WireError> {
     const NOT_ON_THE_MAP: u16 = 0xFFFF;
@@ -633,6 +667,13 @@ mod tests {
         assert_eq!(parse(&[0x64, 3, 1, 7]), Err(WireError::Truncated));
         assert_eq!(parse(&[0x64, 1, 9]), Err(WireError::InvalidValue));
         assert_eq!(parse(&[]), Err(WireError::Truncated));
+    }
+
+    #[test]
+    fn reads_the_vocation_that_was_chosen() {
+        let parse = |bytes: &[u8]| ClientMessage::parse(bytes);
+        assert_eq!(parse(&[0x6E, 5]), Ok(ClientMessage::ChooseVocation(5)));
+        assert!(parse(&[0x6E]).is_err());
     }
 
     #[test]

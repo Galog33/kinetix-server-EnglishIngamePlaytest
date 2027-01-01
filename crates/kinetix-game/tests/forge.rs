@@ -454,3 +454,53 @@ fn conversions_are_made_anywhere_but_not_fusions() {
             .contains(&GameEvent::ForgeClosed { id: me })
     );
 }
+
+#[test]
+fn slivers_double_while_loot_does() {
+    let slivers = |day: &str| {
+        let mut world = world(5);
+        let year = include_str!("../../../data/systems/events/events.toml");
+        world.festivals = Arc::new(kinetix_data::festivals::read(year).unwrap());
+        let day = kinetix_core::Day::read(day).unwrap();
+        world.set_server_save(day.at(10, 0, 0).unix() % 86_400);
+        world.set_epoch(day.at(12, 0, 0).unix());
+        world.renew_festivals();
+        world.define_monster(MonsterKind {
+            key: "rat".into(),
+            name: "Rat".into(),
+            max_health: 200,
+            corpse: CHEST,
+            beast: Some(Box::new(Beast {
+                race: 21,
+                stars: 3,
+                ..Beast::default()
+            })),
+            ..MonsterKind::default()
+        });
+        let me = smith(&mut world, &[]);
+        let place = Position::new(106, 106, 7);
+        let rat = world.create_monster("rat", place, None, true).unwrap();
+        assert!(world.make_fiendish(rat));
+        let strike = Strike {
+            blow: Blow {
+                amount: Some((90_000, 90_000)),
+                aggressive: true,
+                ..Blow::default()
+            },
+            ..Strike::default()
+        };
+        world.strike(Some(me), Aim::Creature(rat), &strike);
+        let mut count = 0;
+        while let Some(trigger) = world.take_trigger() {
+            if let Trigger::Death { corpse, .. } = trigger {
+                let inside = world.item_of(corpse.unwrap()).unwrap().contents();
+                let inside = world.container(inside.unwrap()).unwrap();
+                let slivers = inside.items().filter(|it| it.type_id() == SLIVER);
+                count += slivers.map(|it| it.look().count).sum::<u16>();
+            }
+        }
+        count
+    };
+    assert_eq!(slivers("2026-12-17"), 5);
+    assert_eq!(slivers("2026-12-18"), 10);
+}

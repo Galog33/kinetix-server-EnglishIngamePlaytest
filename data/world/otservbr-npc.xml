@@ -3043,4 +3043,25 @@
 	<npc centerx="33135" centery="32326" centerz="12" radius="1">
 		<npc name="Heliodor" x="0" y="0" z="12" spawntime="60" />
 	</npc>
+	<npc centerx="32554" centery="32505" centerz="7" radius="1">
+		<npc name="Avriel" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32552" centery="32497" centerz="7" radius="1">
+		<npc name="Anna" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32566" centery="32489" centerz="7" radius="1">
+		<npc name="Flavius" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32571" centery="32507" centerz="7" radius="1">
+		<npc name="Viola" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32560" centery="32488" centerz="7" radius="1">
+		<npc name="Gustavo, the Guard" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32535" centery="32512" centerz="7" radius="1">
+		<npc name="A Seagull" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="31973" centery="31892" centerz="6" radius="1">
+		<npc name="Captain Indigo" x="0" y="0" z="6" spawntime="60" />
+	</npc>
 </npcs>

@@ -85920,6 +85920,11 @@ Granted by TibiaGoals.com"/>
 		<attribute key="hitchance" value="1"/>
 		<attribute key="weight" value="3250"/>
 	</item>
+	<item id="51977" article="a" name="book of wisdom">
+		<attribute key="primarytype" value="quest items"/>
+		<attribute key="description" value="Its written in an unrecognizable language. Showing strange drawings, multiple notes and mystic figures. It might be useful for someone."/>
+		<attribute key="weight" value="100"/>
+	</item>
 	<item id="51978" article="a" name="bounty talisman">
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>

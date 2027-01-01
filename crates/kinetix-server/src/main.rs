@@ -36,13 +36,17 @@ use kinetix_data::{
     festivals,
     guilds::GuildRules,
     houses, imbuements,
+    instances::InstanceRules,
     items::ItemTypes,
     map::MapBuilder,
+    pass::PassBook,
     proficiency::Proficiencies,
     raids::{self, Raid},
     rewards::RewardRules,
+    rules::WorldRules,
     spawns::{self, Spawn},
     tasks::TaskRules,
+    zones,
 };
 use kinetix_db::{Address, Database, Estate, Opened, Storage, StorageError};
 use kinetix_game::{Store, World};
@@ -322,6 +326,29 @@ fn load_world(files: &config::Data) -> Result<World> {
         let houses = houses::read(&text(&path)?).with_context(|| invalid(&path))?;
         world.load_houses(houses);
     }
+    let mut zones: Vec<zones::Zone> = Vec::new();
+    for path in files.along("zones") {
+        let more = zones::read(&text(&path)?).with_context(|| invalid(&path))?;
+        for zone in more {
+            // The tiles of every file carry the same numbers.
+            if let Some(known) = zones.iter().find(|it| it.number == zone.number) {
+                warn!(
+                    "zones {:?} and {:?} have the same number",
+                    known.name, zone.name
+                );
+                continue;
+            }
+            zones.push(zone);
+        }
+    }
+    for name in world.chart_instances(zones) {
+        warn!("zone {name:?} has no tiles on the map");
+    }
+    let areas = world.instance_grounds().len();
+    if areas > 0 {
+        let room = world.most_instances();
+        info!("{areas} areas for instances, with room for {room} of them at once");
+    }
     // A server may go without the rest.
     let there = |path: PathBuf| Some(path).filter(|path| path.exists());
     if let Some(folder) = there(files.folder.join("raids")) {
@@ -389,7 +416,9 @@ fn load_world(files: &config::Data) -> Result<World> {
         world.rewards = Arc::new(read.with_context(|| invalid(&rewards))?);
     }
     if let Some(path) = there(files.folder.join("settings.toml")) {
-        world.house_rules = understood(houses::HouseRules::read(&text(&path)?), &path)?;
+        let settings = text(&path)?;
+        world.house_rules = understood(houses::HouseRules::read(&settings), &path)?;
+        world.rules = understood(WorldRules::read(&settings), &path)?;
     }
     let bazaar = files.folder.join("systems/char-bazaar/char-bazaar.toml");
     if let Some(path) = there(bazaar) {
@@ -398,6 +427,16 @@ fn load_world(files: &config::Data) -> Result<World> {
     let guilds = files.folder.join("systems/guilds/guilds.toml");
     if let Some(path) = there(guilds) {
         world.guild_rules = Some(understood(GuildRules::read(&text(&path)?), &path)?);
+    }
+    if let Some(folder) = there(files.folder.join("systems/battle-pass")) {
+        world.passes = Arc::new(understood(read_passes(&folder), &folder)?);
+    }
+    let instances = files.folder.join("systems/instances/instances.toml");
+    if let Some(path) = there(instances) {
+        world.instance_rules = understood(InstanceRules::read(&text(&path)?), &path)?;
+        for problem in world.instance_problems() {
+            warn!("instances: {problem}");
+        }
     }
     let festivals = files.folder.join("systems/events/events.toml");
     if let Some(path) = there(festivals) {
@@ -474,19 +513,39 @@ fn open_houses(world: &mut World, estate: Estate) {
     info!("{} houses, {owned} with an owner", world.houses().count());
 }
 
-/// Reads every file of a folder. One with a mistake is left out; the others
-/// count.
-fn read_raids(folder: &Path) -> Result<Vec<Raid>> {
-    let entries =
-        fs::read_dir(folder).with_context(|| format!("could not read {}", folder.display()))?;
+/// The files of a folder with settings, by name.
+fn settings_in(folder: &Path) -> std::io::Result<Vec<PathBuf>> {
     let mut paths = Vec::new();
-    for entry in entries {
+    for entry in fs::read_dir(folder)? {
         let path = entry?.path();
         if path.extension().is_some_and(|it| it == "toml") {
             paths.push(path);
         }
     }
     paths.sort();
+    Ok(paths)
+}
+
+/// Reads the battle pass: what is of every season, and each one of them.
+fn read_passes(folder: &Path) -> Result<PassBook, String> {
+    let read = |path: &Path| {
+        fs::read_to_string(path).map_err(|error| format!("{}: {error}", path.display()))
+    };
+    let main = read(&folder.join("battle-pass.toml"))?;
+    let paths = settings_in(&folder.join("seasons"));
+    let paths = paths.map_err(|error| format!("seasons: {error}"))?;
+    let seasons = paths.iter().map(|path| {
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        Ok((format!("seasons/{name}"), read(path)?))
+    });
+    PassBook::read(&main, &seasons.collect::<Result<Vec<_>, String>>()?)
+}
+
+/// Reads every file of a folder. One with a mistake is left out; the others
+/// count.
+fn read_raids(folder: &Path) -> Result<Vec<Raid>> {
+    let paths = settings_in(folder);
+    let paths = paths.with_context(|| format!("could not read {}", folder.display()))?;
     let mut all: Vec<Raid> = Vec::new();
     for path in paths {
         let read = fs::read_to_string(&path).map_err(anyhow::Error::from);
@@ -580,4 +639,19 @@ async fn shutdown_requested() -> Result<()> {
         _ = terminate.recv() => {}
     }
     Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_seasons_of_the_battle_pass_come_from_their_folder() {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/systems/battle-pass");
+        let passes = read_passes(&folder).unwrap();
+        assert_eq!(passes.seasons[0].season, 1);
+        let told = read_passes(&folder.join("seasons")).unwrap_err();
+        assert!(told.contains("battle-pass.toml"), "{told}");
+    }
 }

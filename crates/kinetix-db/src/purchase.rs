@@ -29,8 +29,9 @@ pub enum Goods {
     Market,
     /// Days of premium, which the website keeps.
     Premium { days: u16 },
-    /// Another name for the character, which the website keeps.
-    Name(String),
+    /// Another name for the character, which the website keeps. The old one
+    /// is not told to anyone if it had to give it up.
+    Name { name: String, hides_old: bool },
     /// Another main character for the account, by its name. The website keeps
     /// which one it is.
     Main(String),
@@ -241,24 +242,9 @@ pub(crate) async fn charge(
             premium_until =
                 Some(extend_premium(&mut transaction, bill.account, *days, true).await?);
         }
-        Goods::Name(name) => {
-            let taken = sqlx::query("SELECT id FROM players WHERE name = ? AND id <> ? FOR UPDATE")
-                .bind(name)
-                .bind(bill.character)
-                .fetch_optional(&mut *transaction)
-                .await?;
-            if taken.is_some() {
-                return Ok(Charge::NameTaken);
-            }
-            let renamed =
-                sqlx::query("UPDATE players SET name = ? WHERE id = ? AND account_id = ?")
-                    .bind(name)
-                    .bind(bill.character)
-                    .bind(bill.account)
-                    .execute(&mut *transaction)
-                    .await?;
-            if renamed.rows_affected() == 0 {
-                return Ok(Charge::Gone);
+        Goods::Name { name, hides_old } => {
+            if let Err(problem) = rename(&mut transaction, bill, name, *hides_old).await? {
+                return Ok(problem);
             }
         }
         Goods::Main(name) => {
@@ -283,7 +269,7 @@ pub(crate) async fn charge(
     };
     let state = match bill.goods {
         Goods::InGame | Goods::Market => PAID,
-        Goods::Premium { .. } | Goods::Name(_) | Goods::Main(_) => DELIVERED,
+        Goods::Premium { .. } | Goods::Name { .. } | Goods::Main(_) => DELIVERED,
     };
     let query = format!(
         "INSERT INTO {game}.store_purchases (id, account_id, character_id, product, regular, \
@@ -310,15 +296,84 @@ pub(crate) async fn charge(
     })
 }
 
+/// Gives a character another name and keeps the old one for a while, as the
+/// website does.
+/// ASSUMED(15.40): the manual says that a character is found with its old name
+/// for 6 months, and players that nobody gets it at once, not even who had it.
+/// For how long is not told: here it is as long as that.
+async fn rename(
+    connection: &mut MySqlConnection,
+    bill: &Bill,
+    name: &str,
+    hides_old: bool,
+) -> Result<Result<(), Charge>, sqlx::Error> {
+    let taken = sqlx::query("SELECT id FROM players WHERE name = ? AND id <> ? FOR UPDATE")
+        .bind(name)
+        .bind(bill.character)
+        .fetch_optional(&mut *connection)
+        .await?;
+    if taken.is_some() {
+        return Ok(Err(Charge::NameTaken));
+    }
+    // An older website may not have the table yet.
+    let known: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM information_schema.TABLES \
+         WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'player_former_names'",
+    )
+    .fetch_one(&mut *connection)
+    .await?;
+    if known > 0 {
+        let reserved = sqlx::query(
+            "SELECT 1 FROM player_former_names \
+             WHERE name = ? AND reserved_until > UNIX_TIMESTAMP() FOR UPDATE",
+        )
+        .bind(name)
+        .fetch_optional(&mut *connection)
+        .await?;
+        if reserved.is_some() {
+            return Ok(Err(Charge::NameTaken));
+        }
+        sqlx::query("DELETE FROM player_former_names WHERE name = ?")
+            .bind(name)
+            .execute(&mut *connection)
+            .await?;
+        // Other capital letters are not another name.
+        sqlx::query(
+            "INSERT INTO player_former_names (name, player_id, reserved_until, hidden) \
+             SELECT name, id, UNIX_TIMESTAMP(NOW() + INTERVAL 6 MONTH), ? FROM players \
+             WHERE id = ? AND account_id = ? AND name <> ? \
+             ON DUPLICATE KEY UPDATE player_id = VALUES(player_id), \
+             reserved_until = VALUES(reserved_until), hidden = VALUES(hidden)",
+        )
+        .bind(hides_old)
+        .bind(bill.character)
+        .bind(bill.account)
+        .bind(name)
+        .execute(&mut *connection)
+        .await?;
+    }
+    let renamed = sqlx::query("UPDATE players SET name = ? WHERE id = ? AND account_id = ?")
+        .bind(name)
+        .bind(bill.character)
+        .bind(bill.account)
+        .execute(&mut *connection)
+        .await?;
+    Ok(match renamed.rows_affected() {
+        0 => Err(Charge::Gone),
+        _ => Ok(()),
+    })
+}
+
 /// Makes a character the main one of its account, the way the website does.
-/// False if it is not of the account or already is.
+/// False if it is not of the account, already is, or is hidden, as the manual
+/// tells.
 async fn make_main(
     connection: &mut MySqlConnection,
     account: u32,
     name: &str,
 ) -> Result<bool, sqlx::Error> {
     let row = sqlx::query(
-        "SELECT p.id, COALESCE(o.main, 0) AS main FROM players p \
+        "SELECT p.id, COALESCE(o.main, 0) + COALESCE(o.hidden, 0) AS barred FROM players p \
          LEFT JOIN character_options o ON o.player_id = p.id \
          WHERE p.name = ? AND p.account_id = ? AND p.deletion = 0 FOR UPDATE",
     )
@@ -328,7 +383,7 @@ async fn make_main(
     .await?;
     let Some(row) = row else { return Ok(false) };
     let character: u32 = number(&row, "id")?;
-    if number::<i64>(&row, "main")? != 0 {
+    if number::<i64>(&row, "barred")? != 0 {
         return Ok(false);
     }
     sqlx::query("UPDATE character_options SET main = 0 WHERE account_id = ? AND player_id <> ?")
@@ -347,7 +402,7 @@ async fn make_main(
     Ok(true)
 }
 
-/// The characters of an account, without its main one. Those that already
+/// The characters of an account that may become its main one. Those that already
 /// played here are told as they are now, not as the website made them.
 pub(crate) async fn siblings(
     database: &Database,
@@ -361,6 +416,7 @@ pub(crate) async fn siblings(
          LEFT JOIN {game}.characters c ON c.id = p.id \
          LEFT JOIN {options} o ON o.player_id = p.id \
          WHERE p.account_id = ? AND p.deletion = 0 AND COALESCE(o.main, 0) = 0 \
+         AND COALESCE(o.hidden, 0) = 0 \
          ORDER BY p.name"
     );
     let rows = sqlx::query(AssertSqlSafe(query))

@@ -320,6 +320,7 @@ impl World {
             party,
             joined: true,
         });
+        self.show_claimed_by(&self.people_of(party));
         self.after_change(party);
     }
 
@@ -440,6 +441,7 @@ impl World {
         self.tell(id, MessageKind::PartyNews, "You have left the party.");
         self.tell_party(party, &format!("{name} has left the party."));
         self.show_shields(&[id]);
+        self.show_claimed_by(&[self.people_of(party), vec![id]].concat());
         self.after_change(party);
     }
 
@@ -494,6 +496,7 @@ impl World {
             self.drop_from(party, person);
         }
         self.parties.remove(&party);
+        self.show_claimed_by(&people);
         self.show_shields(&[people, invited].concat());
     }
 

@@ -548,6 +548,13 @@ impl World {
         })
     }
 
+    /// Whether a player has what this ammunition asks for.
+    pub(crate) fn can_spend(&self, id: CreatureId, type_id: u16) -> bool {
+        self.types.gear(type_id).is_some_and(|gear| {
+            matches!(gear.arm, Arm::Ammunition(_)) && self.strength_with(id, gear).is_some()
+        })
+    }
+
     /// The inside of the quiver a player wears, if its vocation can use it.
     pub(crate) fn quiver_of(&self, id: CreatureId) -> Option<crate::ContainerId> {
         self.equipped_quiver(id)
