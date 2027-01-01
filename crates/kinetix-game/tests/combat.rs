@@ -1595,6 +1595,13 @@ fn a_quiver_in_use_tells_what_can_be_shot_from_it() {
     world.add_experience(hero, kinetix_game::experience_for_level(50));
     assert!(shown(&world.take_events()));
     assert_eq!(left(&world, hero), Some(kept + 5));
+    world.take_events();
+    world.set_vocation(hero, 4);
+    assert!(shown(&world.take_events()));
+    assert_eq!(left(&world, hero), None);
+    world.set_vocation(hero, 3);
+    assert!(shown(&world.take_events()));
+    assert_eq!(left(&world, hero), Some(kept + 5));
 }
 
 #[test]
