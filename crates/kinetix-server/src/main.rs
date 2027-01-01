@@ -191,6 +191,7 @@ async fn run(config: Config) -> Result<()> {
     world.number_items_from(storage.first_item());
     world.data = Store::loaded(data);
     note_towns(&mut world);
+    check_starting_town(&world);
     for (product, sold) in sales {
         world.count_sales(&product, sold);
     }
@@ -484,6 +485,17 @@ fn follow_festivals(world: &mut World, config: &config::World) -> anyhow::Result
         fs::write(path, events).with_context(|| format!("could not write {}", path.display()))?;
     }
     Ok(())
+}
+
+/// Tells the owner when new characters cannot begin where they should.
+fn check_starting_town(world: &World) {
+    let name = &world.rules.starting_town;
+    if !name.is_empty() && world.starting_town().is_none() {
+        warn!(
+            "there is no town {name:?} on the map: new characters begin where the website says; \
+             see startingTown in settings.toml"
+        );
+    }
 }
 
 /// Leaves the names of the towns where the website finds them: it does not

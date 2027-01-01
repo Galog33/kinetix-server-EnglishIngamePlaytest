@@ -6,9 +6,12 @@
 
 use serde::Deserialize;
 
-#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct WorldRules {
+    /// The town where who has no vocation comes into the world for the first
+    /// time. Empty leaves it to the website.
+    pub starting_town: Box<str>,
     /// Below it nobody attacks or is attacked by players.
     /// ASSUMED(15.40): 8, as in the published manual.
     pub protection_level: u32,
@@ -33,6 +36,7 @@ pub struct WorldRules {
 impl Default for WorldRules {
     fn default() -> Self {
         Self {
+            starting_town: "Newhaven".into(),
             protection_level: 8,
             day_kills_to_red_skull: 3,
             week_kills_to_red_skull: 5,
@@ -106,6 +110,7 @@ mod tests {
             "rateSpawn = 101",
             "protectionLevel = -1",
             "freeDepotLimit = 'a'",
+            "startingTown = 33",
             "premiumBonusLoot = -5",
         ] {
             assert!(WorldRules::read(wrong).is_err(), "{wrong}");

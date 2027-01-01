@@ -13,7 +13,7 @@ use kinetix_data::{
     houses::HousePlan,
     items::{Extra, ItemType, ItemTypes, Layer, Role, Wear},
     map::BaseMap,
-    otbm::{RawItem, RawTile},
+    otbm::{RawItem, RawTile, Town},
 };
 use kinetix_db::{
     Answer, Bill, Character, CharacterSave, Charge, Goods, Known, Present, Progress, Ranked,
@@ -48,6 +48,7 @@ const LOCKER: u16 = 3497;
 const LOCKER_AT: Position = Position::new(1020, 1005, 7);
 const HOUSE: u32 = 4;
 const HOUSE_IN_CLIENT: u32 = 40;
+const BEGINNINGS_AT: Position = Position::new(1005, 1035, 7);
 const HOUSE_AT: Position = Position::new(1039, 1039, 7);
 
 const LOGIN: u8 = 0x17;
@@ -152,7 +153,13 @@ fn game() -> (Game, Requests) {
             ..RawTile::default()
         })
         .collect();
-    let mut world = World::new(BaseMap::from_tiles(&tiles, &types).unwrap(), types);
+    let mut map = BaseMap::from_tiles(&tiles, &types).unwrap();
+    map.towns.push(Town {
+        id: 33,
+        name: "Beginnings".into(),
+        temple: BEGINNINGS_AT,
+    });
+    let mut world = World::new(map, types);
     world.load_houses(vec![HousePlan {
         id: HOUSE,
         client_id: HOUSE_IN_CLIENT,
@@ -3789,4 +3796,29 @@ async fn sales_are_closed_by_the_clock() {
         requests.try_recv(),
         Ok(Request::CloseSales { .. })
     ));
+}
+
+#[tokio::test]
+async fn new_characters_begin_in_the_town_of_the_owner() {
+    const ELSEWHERE: (u32, u16) = (1, 1020);
+    let begins = async |town: &str, change: fn(&mut Character)| {
+        let (mut game, mut requests) = game();
+        game.world.borrow_mut().rules.starting_town = town.into();
+        let mut who = character(1, 1020);
+        change(&mut who);
+        let _inbox = enter((&mut game, &mut requests), 1, who).await;
+        let world = game.world.borrow();
+        let creature = world.creature(game.players[&SessionId(1)]).unwrap();
+        (creature.player().unwrap().town, creature.position().x)
+    };
+    let there = (33, BEGINNINGS_AT.x);
+    assert_eq!(begins("Beginnings", |_| ()).await, there);
+    // Only the first time, without a vocation, and not the staff.
+    let been = begins("Beginnings", |who| who.last_login = 5).await;
+    let knight = begins("Beginnings", |who| who.progress.vocation = 4).await;
+    let staff = begins("Beginnings", |who| who.progress.is_staff = true).await;
+    assert_eq!([been, knight, staff], [ELSEWHERE; 3]);
+    // The website decides if the owner leaves it, or the map has no such town.
+    assert_eq!(begins("", |_| ()).await, ELSEWHERE);
+    assert_eq!(begins("Atlantis", |_| ()).await, ELSEWHERE);
 }
